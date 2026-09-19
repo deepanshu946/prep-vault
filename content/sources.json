@@ -267,5 +267,49 @@
    "bank/jam_bl/2016.json"
   ],
   "status": "live"
+ },
+ "web_edurev_jam_bt": {
+  "kind": "web_bank",
+  "name": "EduRev · IIT JAM Biotechnology practice questions",
+  "paper_url": "https://edurev.in/courses/18296_Test-Series-of-IIT-JAM-Biotechnology",
+  "license": "Questions from EduRev tests listed for IIT JAM Biotechnology (per-question source_url); answers re-solved; solutions original",
+  "builder": "tools/papers/bank_edurev_jam_bt.py",
+  "files": [
+   "bank/web_edurev/jam_bt.json"
+  ],
+  "status": "live"
+ },
+ "web_edurev_gate_xl": {
+  "kind": "web_bank",
+  "name": "EduRev · GATE Life Sciences (XL) mock tests",
+  "paper_url": "https://edurev.in/courses/92371_GATE-Life-Sciences-CYM-Marker-3-Mock-Test-Series",
+  "license": "Questions from EduRev tests listed for GATE Life Sciences (per-question source_url); answer key and explanation as published there; excludes pages the site tags as previous-year papers",
+  "builder": "tools/papers/bank_web_edurev_gate_xl.py",
+  "files": [
+   "bank/web_edurev/gate_xl.json"
+  ],
+  "status": "live"
+ },
+ "web_ebc_gate_xl": {
+  "kind": "web_bank",
+  "name": "EasyBiologyClass · GATE XL mock tests",
+  "paper_url": "https://easybiologyclass.com/gate-life-sciences-model-questions-papers-and-free-online-mock-tests/",
+  "license": "Questions from EasyBiologyClass mock tests listed for GATE XL (per-question source_url); answer key as published there; excludes past-paper pages",
+  "builder": "tools/papers/bank_web_ebc_gate_xl.py",
+  "files": [
+   "bank/web_ebc/gate_xl.json"
+  ],
+  "status": "live"
+ },
+ "web_ebc_tifr": {
+  "kind": "web_bank",
+  "name": "EasyBiologyClass · TIFR GS Biology mock tests",
+  "paper_url": "https://easybiologyclass.com/tifr-gs-biology-mock-test-free-practice-questions-with-answer-key/",
+  "license": "Questions from EasyBiologyClass mock tests listed for TIFR GS Biology (per-question source_url); answer key as published there",
+  "builder": "tools/papers/bank_web_ebc_tifr.py",
+  "files": [
+   "bank/web_ebc/tifr.json"
+  ],
+  "status": "live"
  }
 }
