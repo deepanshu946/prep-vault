@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, Navigate } from 'react-router'
 import { useApp } from '../state'
 import { firebaseConfigured, setGuest } from '../lib/data'
+import { Logo } from '../components/ui'
 
 const msg = (e: any) => {
   const c = String(e?.code ?? '')
@@ -25,17 +26,20 @@ export function Login() {
   const run = (f: () => Promise<void>) => { setErr(''); setNote(''); setBusy(true); f().catch((e) => setErr(msg(e))).finally(() => setBusy(false)) }
   const submit = (e: FormEvent) => { e.preventDefault(); run(() => (up ? be!.signUpEmail(name, email, pw) : be!.signInEmail(email, pw))) }
   const qCount = index ? index.papers.reduce((s, p) => s + p.count, 0) + index.bank.reduce((s, b) => s + b.count, 0) : null
-  const bioCh = index?.taxonomy.subjects.find((s) => s.id === 'bio')?.chapters.length
 
   return (
     <div className="login">
       <div className="login-hero">
-        <div className="eyebrow" style={{ color: 'inherit', opacity: 0.75 }}>Free · no ads · syncs across devices</div>
+        <span className="brand"><Logo /> Question Bank</span>
         <h2>Every past paper, solved and timed, for biology entrance exams.</h2>
         <p>Chapter-wise practice with written solutions, and full-length PYQ mocks that follow each exam's real marking scheme, negative marks included.</p>
-        <div className="exams">{Object.values(index?.taxonomy.exams ?? {}).map((e) => <span key={e}>{e}</span>)}</div>
-        {index && <dl><dt>{qCount!.toLocaleString()}</dt><dt>{index.papers.length}</dt><dt>{bioCh}</dt><dd>questions with solutions</dd><dd>past papers as mocks</dd><dd>biology chapters</dd></dl>}
-        <svg className="helix" viewBox="0 0 200 260" fill="none" stroke="currentColor" strokeWidth="3"><path d="M40 0c0 65 120 65 120 130S40 195 40 260M160 0c0 65-120 65-120 130s120 65 120 130" /><path d="M58 30h84M52 100h96M52 160h96M58 230h84" strokeWidth="2" /></svg>
+        <figure className="specimen" aria-label="Sample question">
+          <figcaption><span>JAM BT 2026 · Q.43</span><span>NAT · 1 mark</span></figcaption>
+          <p>The nucleotide sequence of one strand is <span className="dna">GCTGTAACGATAGCACGC</span>. The GC content (in %) of the double-stranded DNA is ______.</p>
+          <p className="ans"><b>55.56</b> <span>10 of 18 bases are G or C, and the complementary strand has the same count.</span></p>
+        </figure>
+        <p className="stats mono">{index ? `${qCount!.toLocaleString()} questions · ${index.papers.length} past papers · ${Object.keys(index.taxonomy.exams).length} exams` : '\u00a0'}</p>
+        <p className="exams">{Object.values(index?.taxonomy.exams ?? {}).join(' · ')}</p>
       </div>
       <form className="login-form" onSubmit={submit}>
         {local && (firebaseConfigured
