@@ -321,5 +321,42 @@
    "verification": "flagged",
    "verified": false
   }
+ },
+ {
+  "qid": "gate_xl-2026-q120",
+  "file": "pyq/gate_xl/2026.json",
+  "source": "gate_xl_2026",
+  "status": "flagged",
+  "reason": "Debatable key (ACD): helix handedness is set by L-amino acid backbone chirality; R-groups only sterically favour right-handed helices, and left-handed α-helices are very rare.",
+  "paper_url": "https://gate2026.iitg.ac.in/",
+  "key_url": "https://gate2026.iitg.ac.in/",
+  "question": {
+   "id": "gate_xl-2026-q120",
+   "number": 120,
+   "section": "XL-U",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "type": "msq",
+   "marks": 2,
+   "stem": "In a α-helix, the R-groups on the amino acid residues",
+   "options": [
+    "are found on the outside of the helix",
+    "participate in the backbone H-bonding that stabilize the helix",
+    "allow formation of right-handed helices",
+    "allow formation of left-handed helices"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "Side chains project outward from the α-helix; backbone C=O/N–H groups (not R-groups) form the helix H-bonds. The official key also treats the R-groups as allowing both right- and left-handed helices.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Debatable key (ACD): helix handedness is set by L-amino acid backbone chirality; R-groups only sterically favour right-handed helices, and left-handed α-helices are very rare.",
+   "verification": "flagged",
+   "verified": false
+  }
  }
 ]
