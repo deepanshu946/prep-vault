@@ -75,7 +75,13 @@ def key(year, dpi=100, reach=34):
 if __name__ == "__main__":
     k, n, weak = key(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 100)
     print(f"{sys.argv[1]}: {n} questions found")
-    print("KEY", k.upper())
+    print("KEY (reading order)", k.upper())
+    if n == 60:  # canonical order (General, Physics, Chemistry, Biology) via the text parser's reading order
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from tifr_old_text import parse
+        qs = parse(sys.argv[1])
+        if len(qs) == 60:
+            print("KEY (canonical)     ", "".join(k[qs[i]["ro"] - 1] for i in range(1, 61)).upper())
     for i, q in weak:
         print("  unclear Q", i, q)
     sys.exit(0 if n == 60 and "?" not in k else 1)
