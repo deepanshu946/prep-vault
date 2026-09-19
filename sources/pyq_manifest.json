@@ -1,0 +1,47 @@
+{
+  "_doc": "Where each 10-year PYQ paper/key came from (2017-2026). provenance: official = exam body's site; mirror = exact copy of the official paper + official key hosted elsewhere (never memory-based). key: where the answers are. null url = not recorded when first downloaded. Built papers are also registered in content/sources.json.",
+  "jam_bt": {
+    "paper_url": "https://jam2026.iitb.ac.in/files/BT{year}.pdf (2026: BT_QP.pdf)",
+    "note": "2017-2022 papers verified byte-identical to jam2026.iitb.ac.in on 2026-09-19. Keys parse to 60/60 via parse_jam_key except 2017 (scanned key: Q59 missing, Q44 needs override) -> read visually.",
+    "years": {
+      "2017": {"paper": "papers/jam_BT2017.pdf", "key": "papers/jam_BT2017_key.pdf", "key_url": null, "notes": "paper and key scanned (no text layer)", "status": "downloaded"},
+      "2018": {"paper": "papers/jam_BT2018.pdf", "key": "papers/jam_BT2018_key.pdf", "key_url": null, "status": "downloaded"},
+      "2019": {"paper": "papers/jam_BT2019.pdf", "key": "papers/jam_BT2019_key.pdf", "key_url": null, "notes": "Q10 key has a text note", "status": "downloaded"},
+      "2020": {"paper": "papers/jam_BT2020.pdf", "key": "papers/jam_BT2020_key.pdf", "key_url": null, "status": "downloaded"},
+      "2021": {"paper": "papers/jam_BT2021.pdf", "key": "papers/jam_BT2021_key.pdf", "key_url": null, "status": "downloaded"},
+      "2022": {"paper": "papers/jam_BT2022.pdf", "key": "papers/jam_BT2022_key.pdf", "key_url": null, "notes": "math fonts: rewrite equations in LaTeX", "status": "downloaded"},
+      "2023": {"status": "live"}, "2024": {"status": "live"}, "2025": {"status": "live"}, "2026": {"status": "live"}
+    }
+  },
+  "tifr": {
+    "index_url": "https://www.tifr.res.in/academics/past_question_papers.php",
+    "note": "All official from tifr.res.in/academics/docs/past_QP/. Every PDF is the final answer key; the marking style differs by year. Questions marked 'removed' -> dropped.",
+    "years": {
+      "2017": {"paper": "papers/tifr_GS2017_bio.pdf", "url": "https://www.tifr.res.in/academics/docs/past_QP/GS2017_QP_BIO.pdf", "key": "last page: filled OMR 'Correct Answer Template' (sections A-D)", "status": "downloaded"},
+      "2018": {"paper": "papers/tifr_GS2018_bio.pdf", "url": "https://www.tifr.res.in/academics/docs/past_QP/GS2018_QP_BIO.pdf", "key": "key table at end of PDF (text layer)", "status": "downloaded"},
+      "2019": {"paper": "papers/tifr_GS2019_bio.pdf", "url": "https://www.tifr.res.in/academics/docs/past_QP/GS2019_QP_BIO.pdf", "key": "green ticks", "status": "downloaded"},
+      "2020": {"paper": "papers/tifr_GS2020_bio.pdf", "url": "https://www.tifr.res.in/academics/docs/past_QP/GS2020_QP_BIO.pdf", "key": "marked in PDF", "status": "downloaded"},
+      "2021": {"paper": "papers/tifr_GS2021_bio.pdf", "url": "https://www.tifr.res.in/academics/docs/past_QP/GS2021_QP_BIO.pdf", "key": "yellow highlight", "status": "downloaded"},
+      "2022": {"paper": "papers/tifr_GS2022_bio.pdf", "url": "https://www.tifr.res.in/academics/docs/past_QP/GS2022_QP_BIO.pdf", "key": "yellow highlight; no question numbers or option letters in the PDF, so number by order", "status": "downloaded"},
+      "2023": {"paper": "papers/tifr_GS2023_bio.pdf", "url": "https://www.tifr.res.in/academics/docs/past_QP/GS2023_QP_BIO.pdf", "key": "marked in PDF", "status": "downloaded"},
+      "2024": {"paper": "papers/tifr_GS2024_bio.pdf", "url": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Bio_JGEEBILS.pdf", "key": "marked in PDF", "status": "downloaded"},
+      "2025": {"status": "live"},
+      "2026": {"paper": "papers/tifr_GS2026_bio.pdf", "url": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf", "key": "red text", "status": "downloaded"}
+    }
+  },
+  "gate_xl": {
+    "note": "Key-row counts checked: 2017-2020 = 125 (GA10, P15, Q-U 20 each); 2022-2026 = 122 (GA10, P17, Q-U 19 each). Mirror 2024 key == official 2024 key (122/122). Each builder must parse its year's key and assert the count.",
+    "years": {
+      "2017": {"paper": "papers/gate_XL2017.pdf", "provenance": "mirror (pathfinderacademy.in): official paper + official key appended", "status": "downloaded"},
+      "2018": {"paper": "papers/gate_XL2018.pdf", "provenance": "mirror (pathfinderacademy.in): official paper + official key appended", "status": "downloaded"},
+      "2019": {"paper": "papers/gate_XL2019.pdf", "provenance": "mirror (pathfinderacademy.in): official paper + official key appended; official copy (gate2025.iitr.ac.in/doc/download/2019/xl_2019.pdf) is a scan without a key", "notes": "simple parser finds 124/125 key rows: one XL-U row wraps", "status": "downloaded"},
+      "2020": {"paper": "papers/gate_XL2020.pdf", "provenance": "official, key appended", "url": "https://gate2025.iitr.ac.in/doc/download/2020/xl_2020.pdf", "status": "downloaded"},
+      "2021": {"paper": "papers/gate_XL2021.pdf", "provenance": "mirror (pathfinderacademy.in): official paper + official key appended; official per-section papers and keys: https://gate.iitb.ac.in/G21/21_Final_QP.php", "notes": "key has an extra negative-marks column; XL-P Q4 key blank (check for marks-to-all)", "status": "downloaded"},
+      "2022": {"paper": "papers/gate_XL2022.pdf", "provenance": "official, key appended", "url": "https://gate2025.iitr.ac.in/doc/download/2022/xl_2022.pdf", "status": "downloaded"},
+      "2023": {"paper": "papers/gate_XL2023.pdf", "provenance": "mirror (pathfinderacademy.in): official paper + official key appended; official paper https://gate2025.iitr.ac.in/doc/download/2023/xl_2023.pdf, official key https://gate.iitk.ac.in/GATE2023/doc/papers/2023/ANS/XL_ANS_GATE2023.pdf", "notes": "key has MTA (marks to all) rows", "status": "downloaded"},
+      "2024": {"paper": "papers/gate_XL2024.pdf", "key": "papers/gate_XL2024_key.pdf", "provenance": "official", "url": "https://gate2025.iitr.ac.in/doc/download/2024/XL24S6.pdf", "key_url": "https://gate2025.iitr.ac.in/doc/download/2024/XLFinalAnswerKey.pdf", "status": "downloaded"},
+      "2025": {"paper": "papers/gate_XL2025.pdf", "key": "papers/gate_XL2025_key.pdf", "provenance": "official", "status": "downloaded"},
+      "2026": {"paper": "papers/gate_XL2026.pdf", "key": "papers/gate_XL2026_key.pdf", "provenance": "official", "status": "downloaded"}
+    }
+  }
+}
