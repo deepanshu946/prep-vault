@@ -53,7 +53,7 @@ export function Exam() {
           </div>
           <div className="card pad">
             <div className="sec-title"><span>Syllabus</span><span className="row" style={{ gap: 14, fontSize: 12, color: 'var(--muted)', fontWeight: 400 }}><span>solved / total</span><span>accuracy</span></span></div>
-            <SyllabusTree exams={[id]} />
+            <SyllabusTree exam={id} />
           </div>
         </div>
         <div className="card pad">

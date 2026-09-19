@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useApp, useTargets } from '../state'
-import { Bar, SHORT } from '../components/ui'
+import { Bar, shortName } from '../components/ui'
 import { chapterOf } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 
@@ -75,15 +75,15 @@ export function Home() {
           <div><div className="stat-v">{latest.size.toLocaleString()}</div><div className="stat-l">questions solved</div><div className="stat-d">+{week} this week</div></div>
           <div><div className="stat-v">{pct(a30)}</div><div className="stat-l">accuracy, last 30 d</div></div>
           <div><div className="stat-v">{st.current} d</div><div className="stat-l">current streak</div><div className="fine">best {st.best} d</div></div>
-          <div><div className="stat-v">{done[0]?.result ? done[0].result.score.toFixed(1) : '—'}</div><div className="stat-l">{done[0] ? `last mock /${done[0].result!.total} · ${SHORT[done[0].exam] ?? done[0].exam} ${done[0].year}` : 'no mock yet'}</div></div>
+          <div><div className="stat-v">{done[0]?.result ? done[0].result.score.toFixed(1) : '—'}</div><div className="stat-l">{done[0] ? `last mock /${done[0].result!.total} · ${shortName(tax, done[0].exam)} ${done[0].year}` : 'no mock yet'}</div></div>
         </div>
         <div className="entry">
-          <Link to="/practice"><span className="eyebrow">Practice</span><h3>Chapter-wise question bank</h3><span className="muted" style={{ fontSize: 14 }}>Biology chapters plus Chemistry, Physics, Maths and Aptitude. Filter by subtopic, source and what you got wrong.</span><span className="go">Browse chapters →</span></Link>
+          <Link to="/practice"><span className="eyebrow">Practice</span><h3>Question bank by exam</h3><span className="muted" style={{ fontSize: 14 }}>Each exam's syllabus, section by section: {targets.map((e) => shortName(tax, e)).join(', ')}. Filter by subtopic, source and what you got wrong.</span><span className="go">Choose an exam →</span></Link>
           <Link to="/mocks"><span className="eyebrow">PYQ mock tests</span><h3>Full papers, real timer</h3><span className="muted" style={{ fontSize: 14 }}>{index.papers.length} past papers with section tabs, palette and each exam's negative marking.</span><span className="go">Pick a paper →</span></Link>
         </div>
         <div className="row" style={{ gap: 8 }}>
           <span className="eyebrow">Exam pages</span>
-          {Object.keys(tax.exams).map((e) => <Link key={e} className="chip" to={`/exam/${e}`}>{SHORT[e] ?? e}</Link>)}
+          {Object.keys(tax.exams).map((e) => <Link key={e} className="chip" to={`/exam/${e}`}>{shortName(tax, e)}</Link>)}
         </div>
       </div>
       <aside className="grid" style={{ alignContent: 'start' }}>

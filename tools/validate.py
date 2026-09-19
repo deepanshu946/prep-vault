@@ -21,6 +21,17 @@ SOURCES = {f: sid for sid, src in json.loads((ROOT / "sources.json").read_text()
 TREE = {s["id"]: {c["id"]: set(c["subtopics"]) for c in s["chapters"]} for s in tax["subjects"]}
 
 errors, ids, stems = [], set(), {}
+
+# each exam's practice sections must cover exactly the chapters tagged for that exam
+for exam, syl in tax.get("exam_syllabus", {}).items():
+    placed = {c for sec in syl["sections"] for c in sec["chapters"]}
+    tagged = {f"{s}/{c['id']}" for s in TREE for c in next(x for x in tax["subjects"] if x["id"] == s)["chapters"] if exam in c["exams"]}
+    for c in sorted(placed - tagged):
+        errors.append(f"exam_syllabus[{exam}]: {c} is not a chapter tagged for {exam}")
+    for c in sorted(tagged - placed):
+        errors.append(f"exam_syllabus[{exam}]: chapter {c} is tagged for {exam} but in no section")
+for exam in EXAMS - set(tax.get("exam_syllabus", {})):
+    errors.append(f"exam {exam} has no exam_syllabus entry")
 by_chapter, by_source, by_exam = Counter(), Counter(), Counter()
 
 

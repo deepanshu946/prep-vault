@@ -31,6 +31,8 @@ export interface PaperEntry extends FileEntry {
 export interface Taxonomy {
   exams: Record<string, string>
   subjects: { id: string; name: string; chapters: { id: string; name: string; exams: string[]; subtopics: Record<string, string> }[] }[]
+  /** Each exam's own practice sections, as in its official syllabus. Chapters are "subject/chapter" ids. */
+  exam_syllabus?: Record<string, { short: string; source?: string; sections: { id: string; name: string; chapters: string[] }[] }>
 }
 export interface ContentIndex {
   taxonomy: Taxonomy; papers: PaperEntry[]; bank: FileEntry[]
@@ -54,5 +56,7 @@ export interface MockSession {
   submittedAt?: number; result?: MockResult
 }
 export interface Profile { name: string; targets: string[] }
-export interface UserData { profile: Profile; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }
+/** Running totals kept on users/{uid}: per "subject/chapter/subtopic" counts, plus every day (YYYY-MM-DD) with an attempt. */
+export interface Stats { sub: Record<string, { n: number; correct: number; ms: number }>; days: string[] }
+export interface UserData { profile: Profile; stats: Stats; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }
 export interface User { uid: string; name: string; email?: string; local?: boolean }

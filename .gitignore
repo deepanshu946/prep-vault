@@ -16,3 +16,10 @@ sources/papers/*/
 sources/papers/bl/r/
 sources/**/*.txt
 sources/nptel/*.png
+
+# personal data exported from Firestore, and Firebase service-account keys
+backups/
+*service-account*.json
+*-firebase-adminsdk-*.json
+# dev-server scratch
+.claude/
