@@ -9,5 +9,5 @@ from tifr_old_text import parse
 
 
 def old_draft(year):
-    return {n: {"stem": re.sub(r"\s*\n\s*", " ", q["stem"]).strip(), "options": [re.sub(r"\s+", " ", o).strip() for o in q["options"]]}
+    return {n: {"stem": re.sub(r"\s*\n\s*", " ", q["stem"]).strip(), "options": [re.sub(r"\s+", " ", o.split("Answer sheet template")[0]).strip() for o in q["options"]]}
             for n, q in parse(year).items()}
