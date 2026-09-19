@@ -6,7 +6,7 @@ from pathlib import Path
 
 pdf, out = sys.argv[1], Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
-for spec in sys.argv[3:]:
+for spec in " ".join(sys.argv[3:]).split():
     name, p, x, y, w, h = spec.split(":")
     subprocess.run(["pdftoppm", "-r", "150", "-png", "-f", p, "-l", p, "-x", x, "-y", y, "-W", w, "-H", h, "-singlefile", pdf, str(out / name)], check=True)
     print(out / f"{name}.png")

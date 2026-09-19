@@ -121,21 +121,22 @@ JAM = dict(marks_of=lambda n: 1 if n <= 10 or 41 <= n <= 50 else 2,
 TIFR_SECTIONS = [("A", "General", 1, 15), ("B", "Physics", 16, 30), ("C", "Chemistry", 31, 45), ("D", "Biology", 46, 60)]
 
 
-def tifr_paper(year, rows, key, url, notes="", sections=TIFR_SECTIONS, one_mark=10, restart=False):
+def tifr_paper(year, rows, key, url, notes="", sections=TIFR_SECTIONS, one_mark=10, restart=False, duration_min=180, key_url=None, draft=None):
     """TIFR JGEEBILS paper: key = 'ABCD…' string (one letter per question, '-' = dropped) or {n: letter}.
     Marks inferred as `one_mark` × 1-mark then 2-mark questions per section (as labelled in GS2024)."""
     key = dict(enumerate(key, 1)) if isinstance(key, str) else key
     assert len(key) == sections[-1][3] and all(r[0] in key for r in rows), (len(rows), len(key))  # rows may skip questions
     sec = lambda n: next(s for s in sections if s[2] <= n <= s[3])
-    meta = {"source": f"TIFR GS {year} Biology (JGEEBILS)", "exam": "tifr", "year": year, "duration_min": 180,
-            "source_url": url, "key_url": url,
+    meta = {"source": f"TIFR GS {year} Biology (JGEEBILS)", "exam": "tifr", "year": year, "duration_min": duration_min,
+            "source_url": url, "key_url": key_url or url,
             "license": "Official question paper and final answer key © TIFR, reproduced for education; solutions original",
             "sections": [{"id": a, "name": f"{b} (Q{lo}–Q{hi})", "type": "mcq"} for a, b, lo, hi in sections],
             "negative_fraction": {"mcq": 0.5},
             "notes": ("Marks per question inferred (1-mark then 2-mark questions per section, as labelled in GS2024). "
                       "Negative marking amount not stated officially; 0.5 × marks assumed. " + notes).strip()}
     keys = {n: None if k == "-" else "ABCD".index(k.upper()) for n, k in key.items()}
-    draft = draft_text(Path(__file__).resolve().parent.parent / "sources/papers" / f"tifr_GS{year}_bio.pdf", restart=restart)
+    if draft is None:
+        draft = draft_text(Path(__file__).resolve().parent.parent / "sources/papers" / f"tifr_GS{year}_bio.pdf", restart=restart)
     junk = r"\s*(\(ans[.:][^)]*\)|\(?2 MARKS? QUESTIONS\)?|\(?2 marks?\)?|JGEEBILS [A-Z]\w+|CHEMISTRY|BIOLOGY|PHYSICS).*$"
     for q in draft.values():  # answer notes and section headers leak into the last option
         q["options"] = [re.sub(junk, "", o).strip() for o in q["options"]]
