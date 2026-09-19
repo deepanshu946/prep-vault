@@ -49,6 +49,8 @@ def draft(pdf, first_page=1, restart=False):
     out, cur, opt, base = {}, None, None, 0
     for l in lines:
         m = Q.match(l)
+        if not m and q_style and cur and re.match(rf"^{cur + 1}\.\s", l):  # "100." with the "Q." missing (GATE 2025)
+            m = re.match(r"^(\d{1,3})\.()\s*(.*)$", l)
         if m and not re.match(r"^Section|^Q\.\d+\s*[–-]\s*Q", l):
             n = int(m[1] or m[2])
             if restart and n == 1 and cur and cur - base >= 10:

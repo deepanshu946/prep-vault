@@ -527,5 +527,77 @@
    "verification": "flagged",
    "verified": false
   }
+ },
+ {
+  "qid": "gate_xl-2025-q62",
+  "file": "pyq/gate_xl/2025.json",
+  "source": "gate_xl_2025",
+  "status": "flagged",
+  "reason": "Official key (AC) includes option A, which lists succinate dehydrogenase after ubiquinone in the NADH → O₂ path; SDH (complex II) is a separate entry point, not part of NADH oxidation.",
+  "paper_url": "https://gate2025.iitr.ac.in/question-papers.html",
+  "key_url": "https://gate2025.iitr.ac.in/doc/2025/2025_Key/XL_Keys.pdf",
+  "question": {
+   "id": "gate_xl-2025-q62",
+   "number": 62,
+   "section": "XL-R",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "oxphos",
+   "type": "msq",
+   "marks": 2,
+   "stem": "Which of the following sequential reactions correctly represent(s) the flow of electrons from NADH to O2 in plant mitochondrial electron transport chain?",
+   "options": [
+    "NADH dehydrogenase → Ubiquinone → Succinate dehydrogenase → Cytochrome bc1 → Cytochrome c → Cytochrome c oxidase",
+    "NADH dehydrogenase → Succinate dehydrogenase → Ubiquinone → Cytochrome c → Cytochrome bc1 → Cytochrome c oxidase",
+    "NADH dehydrogenase → Ubiquinone → Alternative oxidase",
+    "NADH dehydrogenase → Alternative oxidase → Ubiquinone"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "Electrons from NADH enter via complex I to ubiquinone, then go either through the cytochrome pathway (bc₁ → cyt c → cyt c oxidase) or via the plant alternative oxidase (UQ → AOX → O₂).",
+   "images": [],
+   "reviewed": false,
+   "flag": "Official key (AC) includes option A, which lists succinate dehydrogenase after ubiquinone in the NADH → O₂ path; SDH (complex II) is a separate entry point, not part of NADH oxidation.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2025-q73",
+  "file": "pyq/gate_xl/2025.json",
+  "source": "gate_xl_2025",
+  "status": "flagged",
+  "reason": "Official key (AD) also accepts 'mesosome'; mesosomes are now regarded as fixation artefacts, so only the inner (cytoplasmic) membrane is correct.",
+  "paper_url": "https://gate2025.iitr.ac.in/question-papers.html",
+  "key_url": "https://gate2025.iitr.ac.in/doc/2025/2025_Key/XL_Keys.pdf",
+  "question": {
+   "id": "gate_xl-2025-q73",
+   "number": 73,
+   "section": "XL-S",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "prokaryotic-structure",
+   "type": "msq",
+   "marks": 1,
+   "stem": "Which of the following sites is/are the location(s) of ATP generation through oxidative phosphorylation in Escherichia coli?",
+   "options": [
+    "Inner membrane only",
+    "Outer membrane only",
+    "Both outer membrane and inner membrane",
+    "Mesosome"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "In E. coli the respiratory chain and ATP synthase sit in the cytoplasmic (inner) membrane.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Official key (AD) also accepts 'mesosome'; mesosomes are now regarded as fixation artefacts, so only the inner (cytoplasmic) membrane is correct.",
+   "verification": "flagged",
+   "verified": false
+  }
  }
 ]
