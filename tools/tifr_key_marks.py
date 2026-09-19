@@ -13,6 +13,9 @@ REPO = Path(__file__).resolve().parent.parent
 TMP = Path(os.environ.get("CLAUDE_JOB_DIR", "/tmp")) / "tmp"  # scratch renders
 
 
+LABEL = r"[a-d][.)]"  # lowercase only: stems sometimes contain "(A)" ... "(D)" lists; use --upper for papers with uppercase options
+
+
 def labels(pdf):
     """[(page, y, x, letter)] for option labels, in reading order; also page sizes in pt."""
     xml = subprocess.run(["pdftotext", "-bbox", str(pdf), "-"], capture_output=True, text=True).stdout
@@ -22,7 +25,7 @@ def labels(pdf):
         if m:
             page += 1; size[page] = (float(m[1]), float(m[2]))
         m = re.search(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="[\d.]+" yMax="[\d.]+">([^<]*)</word>', line)
-        if m and re.fullmatch(r"\(?[a-dA-D][.)]", m[3]) and float(m[1]) < 260:
+        if m and re.fullmatch(LABEL, m[3]) and float(m[1]) < 260:
             out.append((page, float(m[2]), float(m[1]), re.sub(r'[^a-dA-D]', '', m[3]).lower()))
     return sorted(out), size
 
@@ -73,6 +76,9 @@ def key(year, dpi=100, reach=34):
 
 
 if __name__ == "__main__":
+    if "--upper" in sys.argv:
+        sys.argv.remove("--upper")
+        LABEL = r"\(?[a-dA-D][.)]"
     k, n, weak = key(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 100)
     print(f"{sys.argv[1]}: {n} questions found")
     print("KEY (reading order)", k.upper())
