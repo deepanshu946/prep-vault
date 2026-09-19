@@ -3,19 +3,62 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { useApp, useTargets } from '../state'
 import { Question } from '../components/Question'
 import { Md } from '../components/Md'
-import { SyllabusTree } from '../components/ui'
+import { SyllabusTree, examSections, shortName } from '../components/ui'
 import { chapterOf, examsOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, latestByQ, pct } from '../lib/stats'
 import type { Question as Q, Response } from '../lib/types'
 
+/** /practice: pick one of your exams. Each exam has its own sections (see PracticeExam). */
 export function PracticeIndex() {
+  const { index } = useApp()
   const targets = useTargets()
+  if (!index) return null
+  if (targets.length === 1) return <Navigate to={`/practice/${targets[0]}`} replace />
   return (
     <div className="grid" style={{ gap: 14 }}>
-      <div><div className="eyebrow">Practice</div><h2 style={{ fontSize: 24, marginTop: 4 }}>Chapter-wise question bank</h2>
-        <p className="muted" style={{ marginTop: 4 }}>Open a chapter or subtopic. Chapters are filtered by your target exams on Home.</p></div>
-      <div className="card pad"><SyllabusTree exams={targets} /></div>
+      <div><div className="eyebrow">Practice</div><h2 style={{ fontSize: 24, marginTop: 4 }}>Choose an exam</h2>
+        <p className="muted" style={{ marginTop: 4 }}>Each exam's question bank follows that exam's own syllabus sections. Change your exams on <Link to="/">Home</Link>.</p></div>
+      <div className="grid g-3">
+        {targets.map((e) => {
+          const n = Object.values(index.counts[e] ?? {}).reduce((t, c) => t + c.n, 0)
+          const secs = examSections(index.taxonomy, e)
+          return (
+            <Link key={e} to={`/practice/${e}`} className="card pad" style={{ display: 'grid', gap: 6 }}>
+              <span className="eyebrow">{shortName(index.taxonomy, e)}</span>
+              <h3 style={{ fontSize: 17 }}>{index.taxonomy.exams[e]}</h3>
+              <span className="muted" style={{ fontSize: 14 }}>{secs.length} sections · {n} questions</span>
+              <span className="go">Practise →</span>
+            </Link>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/** /practice/:exam: that exam's syllabus sections > chapters > subtopics, with a switcher between your exams. */
+export function PracticeExam() {
+  const { exam = '' } = useParams()
+  const { index } = useApp()
+  const targets = useTargets()
+  if (!index) return null
+  if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
+  const tabs = targets.includes(exam) ? targets : [...targets, exam]
+  const syl = index.taxonomy.exam_syllabus?.[exam]
+  return (
+    <div className="grid" style={{ gap: 14 }}>
+      <div><div className="eyebrow">Practice</div><h2 style={{ fontSize: 24, marginTop: 4 }}>{index.taxonomy.exams[exam]}</h2>
+        {syl?.source && <p className="muted" style={{ marginTop: 4 }}>Sections follow the {syl.source}.</p>}</div>
+      {tabs.length > 1 && (
+        <div className="row" role="tablist" style={{ gap: 8, flexWrap: 'wrap' }}>
+          {tabs.map((e) => <Link key={e} role="tab" aria-selected={e === exam} className={`chip ${e === exam ? 'on' : ''}`} to={`/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
+        </div>
+      )}
+      <div className="card pad">
+        <div className="sec-title"><span>Syllabus</span><span className="row" style={{ gap: 14, fontSize: 12, color: 'var(--muted)', fontWeight: 400 }}><span>solved / total</span><span>accuracy</span></span></div>
+        <SyllabusTree exam={exam} />
+      </div>
     </div>
   )
 }
@@ -46,7 +89,9 @@ export function Practice() {
     loadChapter(subject, chapter).then(setQs, (e) => setErr(e.message))
   }, [index, key])
 
-  const inScope = useMemo(() => (qs ?? []).filter((q) => examsOf(q).some((e) => targets.includes(e))), [qs, targets])
+  const exam = sp.get('exam')
+  const scope = exam ? [exam] : targets
+  const inScope = useMemo(() => (qs ?? []).filter((q) => examsOf(q).some((e) => scope.includes(e))), [qs, scope.join()])
   const latest = useMemo(() => latestByQ(data?.attempts ?? []), [data?.attempts])
   const bms = new Set(data?.bookmarks.map((b) => b.qid))
   const f = { sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), src: csv(sp.get('src')), verified: sp.get('verified') === '1', q: sp.get('q') }
@@ -93,7 +138,7 @@ export function Practice() {
   return (
     <div className="grid" style={{ gap: 14 }}>
       <div>
-        <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">{subj?.name}</Link> › <b>{ch.name}</b></div>
+        <div className="crumbs" style={{ padding: 0, fontSize: 13 }}>{exam ? <Link to={`/practice/${exam}`}>{index ? shortName(index.taxonomy, exam) : exam}</Link> : <Link to="/practice">{subj?.name}</Link>} › <b>{ch.name}</b></div>
         <div className="row between" style={{ marginTop: 4 }}>
           <h2 style={{ fontSize: 22 }}>{ch.name}</h2>
           <span className="mono muted" style={{ fontSize: 13 }}>{solved.length} / {inScope.length} solved · {pct(a)}</span>

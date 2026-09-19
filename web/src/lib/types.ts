@@ -31,6 +31,8 @@ export interface PaperEntry extends FileEntry {
 export interface Taxonomy {
   exams: Record<string, string>
   subjects: { id: string; name: string; chapters: { id: string; name: string; exams: string[]; subtopics: Record<string, string> }[] }[]
+  /** Each exam's own practice sections, as in its official syllabus. Chapters are "subject/chapter" ids. */
+  exam_syllabus?: Record<string, { short: string; source?: string; sections: { id: string; name: string; chapters: string[] }[] }>
 }
 export interface ContentIndex {
   taxonomy: Taxonomy; papers: PaperEntry[]; bank: FileEntry[]
