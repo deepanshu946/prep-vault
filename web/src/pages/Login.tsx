@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate } from 'react-router'
 import { useApp } from '../state'
+import { firebaseConfigured, setGuest } from '../lib/data'
+import { Logo } from '../components/ui'
 
 const msg = (e: any) => {
   const c = String(e?.code ?? '')
@@ -9,6 +11,8 @@ const msg = (e: any) => {
   if (/weak-password/.test(c)) return 'Use at least 6 characters.'
   if (/invalid-email/.test(c)) return "That doesn't look like an email address."
   if (/popup-closed/.test(c)) return ''
+  if (/operation-not-allowed|configuration-not-found|admin-restricted/.test(c)) return 'This sign-in method is not enabled yet. Use "Continue without an account" for now.'
+  if (/unauthorized-domain/.test(c)) return 'This domain is not authorised for sign-in yet (Firebase → Authentication → Settings → Authorized domains).'
   return e?.message ?? String(e)
 }
 
@@ -22,20 +26,25 @@ export function Login() {
   const run = (f: () => Promise<void>) => { setErr(''); setNote(''); setBusy(true); f().catch((e) => setErr(msg(e))).finally(() => setBusy(false)) }
   const submit = (e: FormEvent) => { e.preventDefault(); run(() => (up ? be!.signUpEmail(name, email, pw) : be!.signInEmail(email, pw))) }
   const qCount = index ? index.papers.reduce((s, p) => s + p.count, 0) + index.bank.reduce((s, b) => s + b.count, 0) : null
-  const bioCh = index?.taxonomy.subjects.find((s) => s.id === 'bio')?.chapters.length
 
   return (
     <div className="login">
       <div className="login-hero">
-        <div className="eyebrow" style={{ color: 'inherit', opacity: 0.75 }}>Free · no ads · syncs across devices</div>
+        <span className="brand"><Logo /> Question Bank</span>
         <h2>Every past paper, solved and timed, for biology entrance exams.</h2>
         <p>Chapter-wise practice with written solutions, and full-length PYQ mocks that follow each exam's real marking scheme, negative marks included.</p>
-        <div className="exams">{Object.values(index?.taxonomy.exams ?? {}).map((e) => <span key={e}>{e}</span>)}</div>
-        {index && <dl><dt>{qCount!.toLocaleString()}</dt><dt>{index.papers.length}</dt><dt>{bioCh}</dt><dd>questions with solutions</dd><dd>past papers as mocks</dd><dd>biology chapters</dd></dl>}
-        <svg className="helix" viewBox="0 0 200 260" fill="none" stroke="currentColor" strokeWidth="3"><path d="M40 0c0 65 120 65 120 130S40 195 40 260M160 0c0 65-120 65-120 130s120 65 120 130" /><path d="M58 30h84M52 100h96M52 160h96M58 230h84" strokeWidth="2" /></svg>
+        <figure className="specimen" aria-label="Sample question">
+          <figcaption><span>JAM BT 2026 · Q.43</span><span>NAT · 1 mark</span></figcaption>
+          <p>The nucleotide sequence of one strand is <span className="dna">GCTGTAACGATAGCACGC</span>. The GC content (in %) of the double-stranded DNA is ______.</p>
+          <p className="ans"><b>55.56</b> <span>10 of 18 bases are G or C, and the complementary strand has the same count.</span></p>
+        </figure>
+        <p className="stats mono">{index ? `${qCount!.toLocaleString()} questions · ${index.papers.length} past papers · ${Object.keys(index.taxonomy.exams).length} exams` : '\u00a0'}</p>
+        <p className="exams">{Object.values(index?.taxonomy.exams ?? {}).join(' · ')}</p>
       </div>
       <form className="login-form" onSubmit={submit}>
-        {local && <div className="warnbox"><b>Local mode.</b> Firebase isn't configured, so sign-in is disabled and progress stays in this browser. <Link to="/">Continue locally →</Link></div>}
+        {local && (firebaseConfigured
+          ? <div className="warnbox"><b>Guest mode.</b> Progress stays in this browser. <button type="button" className="linkbtn" style={{ color: 'var(--accent)', margin: 0 }} onClick={() => setGuest(false)}>Sign in instead</button> · <Link to="/">Continue as guest →</Link></div>
+          : <div className="warnbox"><b>Local mode.</b> Firebase isn't configured, so sign-in is disabled and progress stays in this browser. <Link to="/">Continue locally →</Link></div>)}
         <div className="seg" role="tablist">
           <button type="button" className={up ? '' : 'on'} onClick={() => setUp(false)}>Sign in</button>
           <button type="button" className={up ? 'on' : ''} onClick={() => setUp(true)}>Create account</button>
@@ -59,7 +68,8 @@ export function Login() {
           {note && <div className="fine" style={{ marginTop: 5, color: 'var(--ok)' }}>{note}</div>}
         </div>
         <button className="btn primary" style={{ padding: 11 }} disabled={busy || local}>{up ? 'Create account' : 'Sign in'}</button>
-        <p className="fine">Your progress, bookmarks and mock attempts are saved to your account. Question content credits its source on every item.</p>
+        {!local && <button type="button" className="btn ghost" onClick={() => setGuest(true)}>Continue without an account</button>}
+        <p className="fine">Your progress, bookmarks and mock attempts are saved to your account. Without an account they stay in this browser only. Question content credits its source on every item.</p>
       </form>
     </div>
   )

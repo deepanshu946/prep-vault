@@ -1,7 +1,18 @@
-import type { Attempt } from './types'
+import type { Attempt, Stats } from './types'
 
 export const dayKey = (ts: number) => new Date(ts).toLocaleDateString('en-CA') // YYYY-MM-DD, local time
 export const DAY = 86400000
+
+/** Adds attempts to the running totals (pure; also used to build the Firestore increments for one flush). */
+export function foldStats(s: Stats, list: Attempt[]): Stats {
+  const sub = { ...s.sub }, days = new Set(s.days)
+  for (const a of list) {
+    const k = `${a.subject}/${a.chapter}/${a.subtopic}`, c = sub[k] ?? { n: 0, correct: 0, ms: 0 }
+    sub[k] = { n: c.n + 1, correct: c.correct + (a.ok ? 1 : 0), ms: c.ms + a.ms }
+    days.add(dayKey(a.at))
+  }
+  return { sub, days: [...days].sort() }
+}
 
 export function latestByQ(attempts: Attempt[]) {
   const m = new Map<string, Attempt>()

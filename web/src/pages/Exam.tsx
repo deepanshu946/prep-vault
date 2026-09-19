@@ -17,7 +17,7 @@ export function Exam() {
   return (
     <div className="grid" style={{ gap: 18 }}>
       <div className="row between">
-        <div><div className="eyebrow">Exam</div><h2 style={{ fontSize: 24, marginTop: 4 }}>{exams[id]}</h2></div>
+        <div className="page-head"><span className="eyebrow">Exam</span><h2>{exams[id]}</h2></div>
         <div className="seg">{Object.keys(exams).map((e) => <button key={e} className={e === id ? 'on' : ''} onClick={() => nav(`/exam/${e}`)}>{SHORT[e] ?? e}</button>)}</div>
       </div>
       <div className="exam-grid">
@@ -53,7 +53,7 @@ export function Exam() {
           </div>
           <div className="card pad">
             <div className="sec-title"><span>Syllabus</span><span className="row" style={{ gap: 14, fontSize: 12, color: 'var(--muted)', fontWeight: 400 }}><span>solved / total</span><span>accuracy</span></span></div>
-            <SyllabusTree exams={[id]} />
+            <SyllabusTree exam={id} />
           </div>
         </div>
         <div className="card pad">
@@ -71,7 +71,7 @@ export function Mocks() {
   if (!index) return null
   return (
     <div className="grid" style={{ gap: 18 }}>
-      <div><div className="eyebrow">PYQ mock tests</div><h2 style={{ fontSize: 24, marginTop: 4 }}>Full papers, real timer</h2></div>
+      <div className="page-head"><span className="eyebrow">PYQ mock tests</span><h2>Full papers, real timer</h2></div>
       <div className="grid mocks-grid">
         {targets.map((e) => (
           <div className="card pad" key={e}>

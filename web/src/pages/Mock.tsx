@@ -75,9 +75,10 @@ export function Mock() {
       saveMock({ id: `${paper.exam}-${paper.year}-${t}`, file: paper.file, exam: paper.exam, year: paper.year, title, startedAt: t, endsAt: t + (meta.duration_min ?? 180) * 60000, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0 }, true)
     }
     return (
-      <div className="app-body" style={{ maxWidth: 720, margin: '0 auto' }}>
+      <div className="mock-intro">
+        <Link to="/mocks" className="back">← All mock tests</Link>
         <div className="card pad grid" style={{ gap: 14 }}>
-          <div><div className="eyebrow">{meta.source}</div><h2 style={{ fontSize: 22, marginTop: 4 }}>Full-length PYQ mock</h2></div>
+          <div className="page-head"><span className="eyebrow">{meta.source}</span><h2>Full-length PYQ mock</h2></div>
           <p className="mono muted">{qs.length} questions · {paper.total_marks} marks · {meta.duration_min} min</p>
           <div className="tscroll"><table className="pattern">
             <thead><tr><th>Section</th><th>Questions</th><th>Negative</th></tr></thead>
@@ -91,7 +92,7 @@ export function Mock() {
             <li>Answers save automatically. "Answered &amp; marked" questions are evaluated; marked without an answer are not.</li>
             <li>Dropped questions are shown but not scored.</li>
           </ul>
-          <div className="row"><button className="btn primary" onClick={start}>Start mock</button><Link className="btn ghost" to={`/exam/${paper.exam}`}>Back</Link>
+          <div className="row"><button className="btn primary" onClick={start}>Start mock</button><Link className="btn ghost" to={`/exam/${paper.exam}`}>Exam page</Link>
             {last && <Link className="btn ghost" to={`/result/${last.id}`}>Last result</Link>}</div>
         </div>
       </div>
@@ -112,7 +113,8 @@ export function Mock() {
   const update = (patch: Partial<MockSession>) => saveMock({ ...s, ...patch })
   const go = (i: number, patch: Partial<MockSession> = {}) => {
     if (i < 0) return
-    saveMock({ ...withTime({ ...s, ...patch }), cur: Math.min(i, qs.length - 1) }); setSheet(false)
+    const to = Math.min(i, qs.length - 1)
+    saveMock({ ...withTime({ ...s, ...patch }), cur: to }, qs[to]?.section !== cur.section); setSheet(false)
   }
   const setAnswer = (r: Response) => {
     if (limitHit) return

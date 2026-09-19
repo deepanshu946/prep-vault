@@ -32,6 +32,7 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
   const [report, setReport] = useState<'closed' | 'open' | 'sent'>('closed')
   const [reason, setReason] = useState(REASONS[0])
   const [text, setText] = useState('')
+  const [reportErr, setReportErr] = useState('')
   const mock = mode === 'mock', done = mode === 'review' || checked
   const neg = q.meta?.negative_fraction ?? {}
   const negMarks = marksOf(q) * (neg[q.type] ?? 0)
@@ -58,7 +59,7 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
       <div className="q-head">
         <span className="q-no">{label}</span>
         <span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span>
-        {q.verified && <span className="pill ok" title="Answer key verified by a reviewer">✓ Verified</span>}
+        {q.verified && <span className="vmark" title={q.corrected ? 'The official key was wrong; the answer shown is the corrected one' : 'Answer key checked against the official key and an independent solve'}>✓ {q.corrected ? 'corrected key' : 'checked key'}</span>}
         <span className="q-marks">+{fmtMarks(marksOf(q))}{negMarks ? <> <span className="n">−{fmtMarks(negMarks)}</span></> : q.type !== 'mcq' ? ' · no negative' : ''}</span>
         <span className="q-tools">
           {onBookmark && <button className={`ibtn ${bookmarked ? 'on' : ''}`} onClick={onBookmark} aria-label="Bookmark" aria-pressed={!!bookmarked}>{bookmarked ? I.bmOn : I.bm}</button>}
@@ -67,7 +68,8 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
       </div>
       {!mock && crumbs && <div className="crumbs">{crumbs}</div>}
       {!mock && q.dropped && <div className="flag">{I.warn}<span><strong>Dropped.</strong> Removed from scoring by the exam body; shown for completeness.{q.flag ? ` ${q.flag}` : ''}</span></div>}
-      {!mock && q.flag && !q.dropped && <div className="flag">{I.warn}<span><strong>Under review.</strong> {q.flag} Scored against the official key.</span></div>}
+      {!mock && q.corrected && !q.dropped && <div className="flag fixed">{I.warn}<span><strong>Answer corrected.</strong> {q.flag ?? `The official key (${keyText(q, q.official_answer ?? null)}) was wrong; this question is scored against the corrected answer.`}</span></div>}
+      {!mock && q.flag && !q.corrected && !q.dropped && <div className="flag">{I.warn}<span><strong>Under review.</strong> {q.flag} Scored against the official key until review is complete.</span></div>}
       {marked && <div className="review-note">● Marked for review</div>}
 
       <div className="q-body">
@@ -144,9 +146,10 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
                   <b>Report an error in {label}</b>
                   <div className="reasons">{REASONS.map((r) => <button key={r} type="button" className={`chip ${r === reason ? 'on' : ''}`} onClick={() => setReason(r)}>{r}</button>)}</div>
                   <textarea value={text} onChange={(e) => setText(e.target.value)} maxLength={3000} placeholder="What's wrong? A page number or reference helps us fix it faster." />
+                  {reportErr && <p className="err" role="alert">{reportErr}</p>}
                   <div className="row" style={{ justifyContent: 'flex-end' }}>
                     <button className="btn ghost sm" onClick={() => setReport('closed')}>Cancel</button>
-                    <button className="btn primary sm" onClick={() => onReport(reason, text).then(() => setReport('sent'), (e) => alert(e.message))}>Send report</button>
+                    <button className="btn primary sm" onClick={() => { setReportErr(''); onReport(reason, text).then(() => setReport('sent'), (e) => setReportErr(e.message || 'Could not send the report. Try again.')) }}>Send report</button>
                   </div>
                 </>
               )}

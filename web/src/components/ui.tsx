@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import type { ReactNode } from 'react'
 import { useApp } from '../state'
 import { acc, accCls, latestByQ, pct } from '../lib/stats'
-import type { MockSession, PaperEntry } from '../lib/types'
+import type { MockSession, PaperEntry, Taxonomy } from '../lib/types'
 
 export const I = {
   bm: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 3h12v18l-6-4-6 4z" /></svg>,
@@ -19,13 +19,15 @@ export const Logo = () => (
 export const Loading = ({ what = 'Loading' }: { what?: string }) => <div className="app-body muted">{what}…</div>
 
 export const SHORT: Record<string, string> = { tifr: 'TIFR', gate_xl: 'GATE XL', jam_bt: 'JAM BT', gatb: 'GAT-B' }
+/** Short exam label; new exams get theirs from taxonomy.exam_syllabus[exam].short. */
+export const shortName = (tax: Taxonomy | undefined, e: string) => tax?.exam_syllabus?.[e]?.short ?? SHORT[e] ?? e
 
 export function Bar({ v, color }: { v: number; color?: string }) {
   return <span className="bar"><i style={{ width: `${Math.min(100, v)}%`, background: color }} /></span>
 }
 
-/** Subject > chapter > subtopic tree with solved/total and accuracy. `exams` filters chapters and counts. */
-// Open/closed state of the syllabus tree survives navigating away and back (per browser tab).
+/** One exam's syllabus: its own sections (taxonomy.exam_syllabus) > chapter > subtopic, with solved/total and accuracy for that exam. */
+// Open/closed state survives navigating away and back (per browser tab).
 const TREE_KEY = 'tree-open'
 function readOpen(): Set<string> {
   try { return new Set(JSON.parse(sessionStorage.getItem(TREE_KEY) || '[]')) } catch { return new Set() }
@@ -37,40 +39,54 @@ function saveOpen(id: string, open: boolean) {
 }
 const onToggle = (id: string) => (e: React.SyntheticEvent<HTMLDetailsElement>) => saveOpen(id, e.currentTarget.open)
 
-export function SyllabusTree({ exams }: { exams: string[] }) {
+/** Sections of an exam: its official structure if defined, else subjects filtered to the exam's chapters. */
+export function examSections(tax: Taxonomy, exam: string) {
+  type Ch = Taxonomy['subjects'][number]['chapters'][number]
+  const byKey = new Map<string, { subject: string; ch: Ch }>(tax.subjects.flatMap((s) => s.chapters.map((c) => [`${s.id}/${c.id}`, { subject: s.id, ch: c }] as [string, { subject: string; ch: Ch }])))
+  const defined = tax.exam_syllabus?.[exam]?.sections
+  const raw = defined ?? tax.subjects.map((s) => ({ id: s.id, name: s.name, chapters: s.chapters.filter((c) => c.exams.includes(exam)).map((c) => `${s.id}/${c.id}`) }))
+  return raw.map((sec) => ({ ...sec, chapters: sec.chapters.map((k) => byKey.get(k)).filter((x): x is { subject: string; ch: Ch } => !!x) })).filter((sec) => sec.chapters.length)
+}
+
+export function SyllabusTree({ exam }: { exam: string }) {
   const { index, data } = useApp()
   const opened = readOpen()
   if (!index || !data) return null
-  const latest = latestByQ(data.attempts.filter((a) => a.exams.some((e) => exams.includes(e))))
-  const all = [...latest.values()]
-  const total = (key: string, st?: string) => {
-    const per = exams.map((e) => index.counts[e]?.[key]).filter(Boolean)
-    // ponytail: a bank item tagged for several exams is counted once per exam here; max() avoids double counting at the cost of a slight undercount.
-    return Math.max(0, ...per.map((c) => (st ? c!.sub[st] ?? 0 : c!.n)))
-  }
+  const all = [...latestByQ(data.attempts.filter((a) => a.exams.includes(exam))).values()]
+  const total = (key: string, st?: string) => { const c = index.counts[exam]?.[key]; return c ? (st ? c.sub[st] ?? 0 : c.n) : 0 }
   return (
     <div className="tree">
-      {index.taxonomy.subjects.map((s) => {
-        const chs = s.chapters.filter((c) => c.exams.some((e) => exams.includes(e)))
-        if (!chs.length) return null
+      {examSections(index.taxonomy, exam).map((sec) => {
+        const sid = `${exam}:${sec.id}`
         return (
-          <details className="subj" key={s.id} open={opened.has(s.id)} onToggle={onToggle(s.id)}>
-            <summary><span className="car">▸</span><span>{s.name}</span><span /><span /></summary>
-            {chs.map((c) => {
-              const key = `${s.id}/${c.id}`, mine = all.filter((a) => `${a.subject}/${a.chapter}` === key)
-              const n = total(key), a = acc(mine)
+          <details className="subj" key={sec.id} open={opened.has(sid)} onToggle={onToggle(sid)}>
+            {(() => {
+              const keys = new Set(sec.chapters.map(({ subject, ch }) => `${subject}/${ch.id}`))
+              const mine = all.filter((a) => keys.has(`${a.subject}/${a.chapter}`)), n = [...keys].reduce((t, k) => t + total(k), 0), a = acc(mine)
               return (
-                <details className="chap" key={c.id} open={opened.has(key)} onToggle={onToggle(key)}>
+                <summary>
+                  <span className="car">▸</span>
+                  <span><Link to={`/practice/${exam}/s/${sec.id}`} title={`Practise all of ${sec.name}`}>{sec.name}</Link><span className="n">{sec.chapters.length} ch</span></span>
+                  <span className="prog"><span>{mine.length} / {n}</span><Bar v={n ? (100 * mine.length) / n : 0} /></span>
+                  <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
+                </summary>
+              )
+            })()}
+            {sec.chapters.map(({ subject, ch: c }) => {
+              const key = `${subject}/${c.id}`, cid = `${sid}:${key}`, mine = all.filter((a) => `${a.subject}/${a.chapter}` === key)
+              const n = total(key), a = acc(mine), to = `/practice/${subject}/${c.id}?exam=${exam}`
+              return (
+                <details className="chap" key={key} open={opened.has(cid)} onToggle={onToggle(cid)}>
                   <summary>
                     <span className="car">▸</span>
-                    <span><Link to={`/practice/${s.id}/${c.id}`}>{c.name}</Link><span className="tags">{c.exams.map((e) => <b key={e}>{SHORT[e]}</b>)}</span></span>
+                    <span><Link to={to}>{c.name}</Link></span>
                     <span className="prog"><span>{mine.length} / {n}</span><Bar v={n ? (100 * mine.length) / n : 0} /></span>
                     <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
                   </summary>
                   {Object.entries(c.subtopics).map(([id, name]) => {
                     const sm = mine.filter((x) => x.subtopic === id), sn = total(key, id), sa = acc(sm)
                     return (
-                      <Link className="st" key={id} to={`/practice/${s.id}/${c.id}?sub=${id}`}>
+                      <Link className="st" key={id} to={`${to}&sub=${id}`}>
                         <span>{name}</span>
                         <span className="prog"><span>{sm.length} / {sn}</span><Bar v={sn ? (100 * sm.length) / sn : 0} /></span>
                         <span className={`acc ${accCls(sa)}`}>{pct(sa)}</span>

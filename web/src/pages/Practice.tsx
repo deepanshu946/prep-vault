@@ -3,19 +3,64 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { useApp, useTargets } from '../state'
 import { Question } from '../components/Question'
 import { Md } from '../components/Md'
-import { SyllabusTree } from '../components/ui'
+import { Bar, SyllabusTree, examSections, shortName } from '../components/ui'
 import { chapterOf, examsOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, latestByQ, pct } from '../lib/stats'
 import type { Question as Q, Response } from '../lib/types'
 
+/** /practice: pick one of your exams. Each exam has its own sections (see PracticeExam). */
 export function PracticeIndex() {
+  const { index, data } = useApp()
   const targets = useTargets()
+  if (!index || !data) return null
+  if (targets.length === 1) return <Navigate to={`/practice/${targets[0]}`} replace />
   return (
-    <div className="grid" style={{ gap: 14 }}>
-      <div><div className="eyebrow">Practice</div><h2 style={{ fontSize: 24, marginTop: 4 }}>Chapter-wise question bank</h2>
-        <p className="muted" style={{ marginTop: 4 }}>Open a chapter or subtopic. Chapters are filtered by your target exams on Home.</p></div>
-      <div className="card pad"><SyllabusTree exams={targets} /></div>
+    <div className="grid" style={{ gap: 18 }}>
+      <div className="page-head"><span className="eyebrow">Practice</span><h2>Choose an exam</h2>
+        <p>Each exam's question bank follows that exam's own syllabus sections. Change your exams on <Link to="/">Home</Link>.</p></div>
+      <div className="grid g-2">
+        {targets.map((e) => {
+          const n = Object.values(index.counts[e] ?? {}).reduce((t, c) => t + c.n, 0)
+          const solved = latestByQ(data.attempts.filter((a) => a.exams.includes(e))).size
+          const secs = examSections(index.taxonomy, e)
+          return (
+            <Link key={e} to={`/practice/${e}`} className="card pad card-link exam-card">
+              <span className="eyebrow">{shortName(index.taxonomy, e)}</span>
+              <h3>{index.taxonomy.exams[e]}</h3>
+              <p className="secs">{secs.map((s) => s.name).join(' · ')}</p>
+              <div className="foot"><span>{solved} / {n} solved</span><Bar v={n ? (100 * solved) / n : 0} /></div>
+              <span className="go">Practise {shortName(index.taxonomy, e)} →</span>
+            </Link>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/** /practice/:exam: that exam's syllabus sections > chapters > subtopics, with tabs between your exams. */
+export function PracticeExam() {
+  const { exam = '' } = useParams()
+  const { index } = useApp()
+  const targets = useTargets()
+  if (!index) return null
+  if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
+  const tabs = targets.includes(exam) ? targets : [...targets, exam]
+  const syl = index.taxonomy.exam_syllabus?.[exam]
+  return (
+    <div className="grid" style={{ gap: 16 }}>
+      <div className="page-head"><span className="eyebrow">Practice</span><h2>{index.taxonomy.exams[exam]}</h2>
+        {syl?.source && <p>Sections follow the {syl.source}.</p>}</div>
+      {tabs.length > 1 && (
+        <nav className="tabs" aria-label="Your exams">
+          {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={`/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
+        </nav>
+      )}
+      <div className="card pad">
+        <div className="sec-title"><span>Syllabus</span><span className="row" style={{ gap: 14, fontSize: 12, color: 'var(--muted)', fontWeight: 400 }}><span>solved / total</span><span>accuracy</span></span></div>
+        <SyllabusTree exam={exam} />
+      </div>
     </div>
   )
 }
@@ -24,8 +69,9 @@ const STATUS = ['all', 'unsolved', 'wrong', 'bookmarked'] as const
 const TYPES = ['mcq', 'msq', 'nat'] as const
 const csv = (s: string | null) => (s ? s.split(',').filter(Boolean) : [])
 
+/** Practice list for one chapter (/practice/:subject/:chapter) or a whole exam section (/practice/:exam/s/:section). */
 export function Practice() {
-  const { subject = '', chapter = '' } = useParams()
+  const { subject = '', chapter = '', exam: sectionExam = '', section = '' } = useParams()
   const [sp, setSp] = useSearchParams()
   const { index, data, addAttempts, toggleBookmark, report } = useApp()
   const targets = useTargets()
@@ -35,28 +81,41 @@ export function Practice() {
   const [showFilters, setShowFilters] = useState(false)
   const opened = useRef(Date.now())
   const pane = useRef<HTMLDivElement>(null)
-  const key = `${subject}/${chapter}`
-  const { subject: subj, chapter: ch } = index ? chapterOf(index.taxonomy, subject, chapter) : { subject: undefined, chapter: undefined }
+  const sec = index && section ? examSections(index.taxonomy, sectionExam).find((x) => x.id === section) : undefined
+  const chs = useMemo(() => {
+    if (!index) return []
+    if (section) return sec?.chapters.map(({ subject: s, ch: c }) => ({ subject: s, ch: c, subj: chapterOf(index.taxonomy, s, c.id).subject })) ?? []
+    const { subject: sj, chapter: c } = chapterOf(index.taxonomy, subject, chapter)
+    return c ? [{ subject, ch: c, subj: sj }] : []
+  }, [index, subject, chapter, sectionExam, section])
+  const multi = chs.length > 1
+  const scopeKey = chs.map((c) => `${c.subject}/${c.ch.id}`).join(',')
+  const chOf = (q: Q) => chs.find((c) => c.subject === q.subject && c.ch.id === q.chapter)
 
   useEffect(() => {
     if (!index) return
     setQs(null)
-    // a chapter with no questions yet has no file
-    if (!Object.values(index.counts).some((c) => c[key])) { setQs([]); return }
-    loadChapter(subject, chapter).then(setQs, (e) => setErr(e.message))
-  }, [index, key])
+    // chapters with no questions yet have no file
+    const withQs = chs.filter((c) => Object.values(index.counts).some((n) => n[`${c.subject}/${c.ch.id}`]))
+    Promise.all(withQs.map((c) => loadChapter(c.subject, c.ch.id))).then((all) => setQs(all.flat()), (e) => setErr(e.message))
+  }, [index, scopeKey])
 
-  const inScope = useMemo(() => (qs ?? []).filter((q) => examsOf(q).some((e) => targets.includes(e))), [qs, targets])
+  const exam = sectionExam || sp.get('exam')
+  const scope = exam ? [exam] : targets
+  const inScope = useMemo(() => (qs ?? []).filter((q) => examsOf(q).some((e) => scope.includes(e))), [qs, scope.join()])
   const latest = useMemo(() => latestByQ(data?.attempts ?? []), [data?.attempts])
   const bms = new Set(data?.bookmarks.map((b) => b.qid))
-  const f = { sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), src: csv(sp.get('src')), verified: sp.get('verified') === '1', q: sp.get('q') }
+  const f = { ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), src: csv(sp.get('src')), verified: sp.get('verified') === '1', q: sp.get('q') }
+  const chKey = (q: Q) => `${q.subject}/${q.chapter}`
+  // subtopic ids repeat across chapters, so in a section they are qualified by chapter
+  const subKey = (q: Q) => (multi ? `${q.chapter}.${q.subtopic}` : q.subtopic)
   const set = (k: string, v: string | string[] | null) => {
     const n = new URLSearchParams(sp), s = Array.isArray(v) ? v.join(',') : v
     if (s) n.set(k, s); else n.delete(k)
     setSp(n, { replace: true })
   }
   // empty list = everything selected
-  const toggleIn = (k: 'sub' | 'type' | 'src', v: string, all: string[] = []) => {
+  const toggleIn = (k: 'ch' | 'sub' | 'type' | 'src', v: string, all: string[] = []) => {
     const cur = f[k].length ? f[k] : all
     const nxt = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]
     set(k, all.length && nxt.length === all.length ? null : nxt)
@@ -65,7 +124,7 @@ export function Practice() {
 
   const list = inScope.filter((q) => {
     const st = latest.get(q.id)
-    return (!f.sub.length || f.sub.includes(q.subtopic)) && (!f.type.length || f.type.includes(q.type)) && (!f.src.length || f.src.includes(groupOf(q))) && (!f.verified || !!q.verified) &&
+    return (!f.ch.length || f.ch.includes(chKey(q))) && (!f.sub.length || f.sub.includes(subKey(q))) && (!f.type.length || f.type.includes(q.type)) && (!f.src.length || f.src.includes(groupOf(q))) && (!f.verified || !!q.verified) &&
       (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)))
   })
   const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list[0]
@@ -75,7 +134,9 @@ export function Practice() {
   }, [open?.id])
 
   if (!index || !data) return null
-  if (!ch) return <Navigate to="/practice" replace />
+  if (!chs.length) return <Navigate to={exam ? `/practice/${exam}` : '/practice'} replace />
+  const title = sec?.name ?? chs[0].ch.name
+  const inCh = f.ch.length ? chs.filter((c) => f.ch.includes(`${c.subject}/${c.ch.id}`)) : chs
   const solved = inScope.filter((q) => latest.has(q.id))
   const a = acc(solved.map((q) => latest.get(q.id)!))
   const count = (pred: (q: Q) => boolean) => inScope.filter(pred).length
@@ -87,15 +148,15 @@ export function Practice() {
   const check = () => {
     if (!open) return
     if (!f.q) set('q', open.id) // keep it open even if the status filter would now hide it
-    addAttempts([{ qid: open.id, file: open.file!, subject, chapter, subtopic: open.subtopic, exams: examsOf(open), ok: isCorrect(open, resp), at: Date.now(), ms: Math.min(Date.now() - opened.current, 600000), mode: 'practice' }])
+    addAttempts([{ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, subtopic: open.subtopic, exams: examsOf(open), ok: isCorrect(open, resp), at: Date.now(), ms: Math.min(Date.now() - opened.current, 600000), mode: 'practice' }])
   }
 
   return (
     <div className="grid" style={{ gap: 14 }}>
       <div>
-        <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">{subj?.name}</Link> › <b>{ch.name}</b></div>
+        <div className="crumbs" style={{ padding: 0, fontSize: 13 }}>{exam ? <Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
         <div className="row between" style={{ marginTop: 4 }}>
-          <h2 style={{ fontSize: 22 }}>{ch.name}</h2>
+          <h2 style={{ fontSize: 22 }}>{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h2>
           <span className="mono muted" style={{ fontSize: 13 }}>{solved.length} / {inScope.length} solved · {pct(a)}</span>
         </div>
       </div>
@@ -105,11 +166,21 @@ export function Practice() {
       </div>
       <div className="practice">
         <div className={`filters card pad ${showFilters ? 'show' : ''}`}>
+          {multi && <div><h5>Chapter</h5><div className="cks">
+            <label><input type="checkbox" checked={!f.ch.length} onChange={() => { const n = new URLSearchParams(sp); n.delete('ch'); n.delete('sub'); setSp(n, { replace: true }) }} /> All <small>{inScope.length}</small></label>
+            {chs.map((c) => {
+              const k = `${c.subject}/${c.ch.id}`, n = count((q) => chKey(q) === k)
+              return <label key={k} className={n ? '' : 'none'}><input type="checkbox" checked={f.ch.includes(k)} disabled={!n} onChange={() => toggleIn('ch', k)} /> {c.ch.name} <small>{n}</small></label>
+            })}
+          </div></div>}
           <div><h5>Subtopic</h5><div className="cks">
-            <label><input type="checkbox" checked={!f.sub.length} onChange={() => set('sub', null)} /> All <small>{inScope.length}</small></label>
-            {Object.entries(ch.subtopics).map(([id, name]) => {
-              const n = count((q) => q.subtopic === id)
-              return n ? <label key={id}><input type="checkbox" checked={f.sub.includes(id)} onChange={() => toggleIn('sub', id)} /> {name} <small>{n}</small></label> : null
+            <label><input type="checkbox" checked={!f.sub.length} onChange={() => set('sub', null)} /> All <small>{inScope.filter((q) => !f.ch.length || f.ch.includes(chKey(q))).length}</small></label>
+            {inCh.map((c) => {
+              const rows = Object.entries(c.ch.subtopics).map(([id, name]) => {
+                const k = multi ? `${c.ch.id}.${id}` : id, n = count((q) => chKey(q) === `${c.subject}/${c.ch.id}` && q.subtopic === id)
+                return n ? <label key={k}><input type="checkbox" checked={f.sub.includes(k)} onChange={() => toggleIn('sub', k)} /> {name} <small>{n}</small></label> : null
+              }).filter(Boolean)
+              return rows.length ? <div key={c.ch.id} className="cks">{inCh.length > 1 && <span className="subgrp">{c.ch.name}</span>}{rows}</div> : null
             })}
           </div></div>
           <div><h5>Status</h5><div className="row" style={{ gap: 6 }}>
@@ -136,7 +207,7 @@ export function Practice() {
                 <span className={`sdot ${st ? (st.ok ? 'ok' : 'bad') : 'new'}`} aria-label={st ? (st.ok ? 'correct' : 'wrong') : 'unsolved'}>{st ? (st.ok ? '✓' : '✗') : ''}</span>
                 <span>
                   <Md inline className="stem">{stemPreview(q.stem)}</Md>
-                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span><span>{sourceTag(q)}</span>{q.number ? <span>· Q.{q.number}</span> : null}{q.verified && <span className="pill ok">✓</span>}{bms.has(q.id) && <span>· bookmarked</span>}</span>
+                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span><span>{sourceTag(q)}</span>{q.number ? <span>· Q.{q.number}</span> : null}{q.corrected ? <span className="qflag fixed">· answer corrected</span> : q.flag && !q.dropped ? <span className="qflag">· under review</span> : null}{bms.has(q.id) && <span>· bookmarked</span>}</span>
                 </span>
               </button>
             )
@@ -146,10 +217,10 @@ export function Practice() {
           {open && (
             <div className="grid" style={{ gap: 10 }}>
               <Question key={open.id} q={open} mode="practice" label={open.number ? `Q.${open.number}` : `#${idx + 1}`}
-                crumbs={`${sourceTag(open)} · ${subj?.name} › ${ch.name} › ${ch.subtopics[open.subtopic] ?? open.subtopic}`}
+                crumbs={`${sourceTag(open)} · ${chOf(open)?.subj?.name} › ${chOf(open)?.ch.name} › ${chOf(open)?.ch.subtopics[open.subtopic] ?? open.subtopic}`}
                 response={resp} onResponse={setResp} onCheck={check}
                 bookmarked={bms.has(open.id)}
-                onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject, chapter, label: plain(open.stem), tag: sourceTag(open), at: Date.now() })}
+                onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: sourceTag(open), at: Date.now() })}
                 onReport={(reason, text) => report({ qid: open.id, reason, text })} />
               <div className="row between">
                 <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}</span>

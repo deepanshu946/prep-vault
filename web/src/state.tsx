@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { backend, type Backend } from './lib/data'
 import { loadIndex } from './lib/content'
+import { foldStats } from './lib/stats'
 import type { Attempt, Bookmark, ContentIndex, MockSession, User, UserData } from './lib/types'
 
 interface App {
@@ -8,7 +9,7 @@ interface App {
   setTargets(t: string[]): void
   addAttempts(list: Attempt[]): void
   toggleBookmark(b: Bookmark): void
-  /** Updates state now; persists debounced (flush=true writes immediately). */
+  /** Updates state now; persists at most every 20 s with Firebase (flush=true writes now: start, section change, submit). */
   saveMock(m: MockSession, flush?: boolean): Promise<void>
   report(r: { qid: string; reason: string; text: string }): Promise<void>
 }
@@ -22,6 +23,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState<ContentIndex | null>(null)
   const [error, setError] = useState('')
   const timers = useRef<Record<string, number>>({})
+  const pendingMocks = useRef<Record<string, MockSession>>({})
+  const writeMock = (id: string) => {
+    const m = pendingMocks.current[id]
+    clearTimeout(timers.current[id]); delete timers.current[id]; delete pendingMocks.current[id]
+    return m && persist(be?.saveMock(uid, m))
+  }
+  useEffect(() => {
+    const hide = () => { if (document.visibilityState === 'hidden') Object.keys(pendingMocks.current).forEach(writeMock) }
+    document.addEventListener('visibilitychange', hide)
+    return () => document.removeEventListener('visibilitychange', hide)
+  })
 
   useEffect(() => {
     loadIndex().then(setIndex, (e) => setError(String(e.message ?? e)))
@@ -53,7 +65,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
     },
     addAttempts(list) {
-      setData((d) => d && { ...d, attempts: [...d.attempts, ...list] }); persist(be?.addAttempts(uid, list))
+      setData((d) => d && { ...d, stats: foldStats(d.stats, list), attempts: [...d.attempts, ...list] }); persist(be?.addAttempts(uid, list))
     },
     toggleBookmark(b) {
       const on = !data?.bookmarks.some((x) => x.qid === b.qid)
@@ -62,9 +74,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     saveMock(m, flush) {
       setData((d) => d && { ...d, mocks: d.mocks.filter((x) => x.id !== m.id).concat([m]) })
-      clearTimeout(timers.current[m.id])
-      if (flush) return persist(be?.saveMock(uid, m)) as Promise<void>
-      timers.current[m.id] = window.setTimeout(() => persist(be?.saveMock(uid, m)), 800)
+      pendingMocks.current[m.id] = m
+      if (flush) return (writeMock(m.id) ?? Promise.resolve()) as Promise<void>
+      timers.current[m.id] ??= window.setTimeout(() => writeMock(m.id), be?.mode === 'firebase' ? 20000 : 800)
       return Promise.resolve()
     },
     async report(r) { await be?.report(uid, r) },
