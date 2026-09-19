@@ -285,5 +285,41 @@
    "verification": "flagged",
    "verified": false
   }
+ },
+ {
+  "qid": "tifr-2017-q15",
+  "file": "pyq/tifr/2017.json",
+  "source": "tifr_2017",
+  "status": "flagged",
+  "reason": "Both (a) non-decreasing and (d) increasing are true: 1 + cos x vanishes only at isolated points, so x + sin x is strictly increasing. Official key (a); (d) also accepted.",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2017_QP_BIO.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2017_QP_BIO.pdf",
+  "question": {
+   "id": "tifr-2017-q15",
+   "number": 15,
+   "section": "A",
+   "subject": "math",
+   "chapter": "calculus",
+   "subtopic": "differentiation",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "The function $x + \\sin x$ is best described as",
+   "options": [
+    "non-decreasing",
+    "non-increasing",
+    "decreasing",
+    "increasing"
+   ],
+   "answer": 0,
+   "solution": "d/dx(x + sin x) = 1 + cos x ≥ 0, equal to 0 only at isolated points (x = π, 3π, …), so the function never decreases.",
+   "images": [],
+   "reviewed": false,
+   "alt_answers": [
+    3
+   ],
+   "flag": "Both (a) non-decreasing and (d) increasing are true: 1 + cos x vanishes only at isolated points, so x + sin x is strictly increasing. Official key (a); (d) also accepted.",
+   "verification": "flagged",
+   "verified": false
+  }
  }
 ]

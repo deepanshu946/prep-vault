@@ -11,7 +11,7 @@ from collections import Counter
 def draft(pdf, first_page=1, restart=False):
     """restart=True: numbering restarts at 1 in each section (e.g. TIFR 2020); numbers continue across sections."""
     text = subprocess.run(["pdftotext", "-layout", "-f", str(first_page), str(pdf), "-"], capture_output=True, text=True).stdout
-    text = unicodedata.normalize("NFKC", text)
+    text = unicodedata.normalize("NFKC", text).split("Answer Keys")[0]  # key tables appended at the end (TIFR 2018)
     pages = text.split("\f")
     lines_per_page = [[re.sub(r"\s+", " ", l).strip() for l in p.splitlines() if l.strip()] for p in pages]
     common = Counter(l for p in lines_per_page for l in set(p))
