@@ -1,0 +1,1760 @@
+{
+ "meta": {
+  "kind": "concept_practice",
+  "source": "MedMCQA (AIIMS / NEET-PG style questions), validation split",
+  "source_url": "https://huggingface.co/datasets/openlifescienceai/medmcqa",
+  "license": "Apache 2.0. Curated: clinical items dropped, text artefacts fixed, solutions original.",
+  "notes": "Pilot: 57 of 196 Biochemistry/Microbiology single-answer rows kept. Source keys are noisy; every kept item's answer was checked."
+ },
+ "questions": [
+  {
+   "id": "medmcqa-7111d7b2-7e80-4e23-b5d0-9f42595c6a80",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "2, 3-BPG binds to sites of haemoglobin and the affinity for oxygen",
+   "options": [
+    "4, decreases",
+    "1, decreases",
+    "4, increases",
+    "1, increases"
+   ],
+   "answer": 1,
+   "solution": "One 2,3-BPG binds in the central cavity of deoxy-Hb, between the β chains. It stabilises the T state and lowers O₂ affinity (right shift).",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "2,3-BPG binds one site (central cavity of deoxyHb) and lowers O2 affinity."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-3624dceb-9318-4aa7-add1-b4c2fbac3065",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "vitamins-coenzymes",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which vitamin is required for glycogen Phosphorylase?",
+   "options": [
+    "PLP",
+    "TPP",
+    "Riboflavin",
+    "Lipoic acid"
+   ],
+   "answer": 0,
+   "solution": "Glycogen phosphorylase uses pyridoxal phosphate (vitamin B6); its phosphate group acts as an acid–base catalyst in phosphorolysis.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Glycogen phosphorylase uses pyridoxal phosphate."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-d1d16eda-c34e-4492-bee4-1b8c4246daf3",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "vitamins-coenzymes",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Due to which of the following enzyme deficiency, vitamin C cannot be synthesised in humans?",
+   "options": [
+    "L-Glucuronic acid oxidase",
+    "L-Gulonic acid reductase",
+    "L-Gulonolactone oxidase",
+    "L-Gulonolactone reductase"
+   ],
+   "answer": 2,
+   "solution": "Humans lack L-gulonolactone oxidase, the last enzyme of ascorbate synthesis, so vitamin C is essential in the diet.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "Humans lack L-gulonolactone oxidase."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-6167ceda-f896-4511-a570-ae19f725e1e7",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "lipid-metabolism",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following types of lipase is controlled by glucagon?",
+   "options": [
+    "Lipoprotein lipase",
+    "Hormone-sensitive lipase",
+    "Gastric lipase",
+    "Pancreatic lipase"
+   ],
+   "answer": 1,
+   "solution": "Glucagon (via cAMP/PKA) phosphorylates and activates hormone-sensitive lipase in adipocytes, releasing fatty acids during fasting.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "Glucagon (via cAMP/PKA) activates hormone-sensitive lipase."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-3ea8bac5-2e0f-4f6f-8f5e-c9c1ef405a76",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "nitrogen-metabolism",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Ammonia from brain is removed as:",
+   "options": [
+    "Urea",
+    "Alanine",
+    "Glutamate",
+    "Glutamine"
+   ],
+   "answer": 3,
+   "solution": "The brain lacks a urea cycle. It traps NH₃ on glutamate (glutamine synthetase) and exports glutamine.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "Brain detoxifies ammonia via glutamine synthetase; exported as glutamine."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-535bf03d-8714-46a8-84a0-13bf499129f7",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "rna-processing",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following does not require 5'capping?",
+   "options": [
+    "tRNA of alanine",
+    "mRNA for histone",
+    "U6 snRNA",
+    "siRNA"
+   ],
+   "answer": 0,
+   "solution": "The 5′ cap is added to RNA polymerase II transcripts (mRNAs, most snRNAs). tRNAs are Pol III transcripts and are not capped.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "medium",
+    "note": "tRNA, siRNA both lack caps; U6 has a non-m7G (gamma-methyl phosphate) cap. More than one option arguably correct; tRNA is the intended answer."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-ef3c0dca-5a44-4569-ba14-14ed9fd9a5a5",
+   "subject": "bio",
+   "chapter": "cell-biology",
+   "subtopic": "membranes-transport",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "Method of transport of glucose in the intestine is:",
+   "options": [
+    "Primary active transport",
+    "Secondary active transport",
+    "Simple diffusion",
+    "Counter transport"
+   ],
+   "answer": 1,
+   "solution": "SGLT1 couples glucose uptake to the Na⁺ gradient made by the Na⁺/K⁺-ATPase: secondary active transport.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "SGLT1 Na+-glucose symport = secondary active transport."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-662c0f6c-a3d9-48a4-b21a-0cc20ef76b87",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following is having Maximum buffering capacity",
+   "options": [
+    "Histidine",
+    "Cysteine",
+    "Tyrosine",
+    "Arginine"
+   ],
+   "answer": 0,
+   "solution": "Histidine's imidazole side chain has pKa ≈ 6.0, the closest to physiological pH, so it buffers best.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Histidine imidazole pKa ~6 gives maximal buffering near physiological pH."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-714eb700-67f2-4ce9-ab0d-ffdf8660ac08",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "lipids",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following has least density?",
+   "options": [
+    "VLDL",
+    "LDL",
+    "HDL",
+    "Chylomicrons"
+   ],
+   "answer": 3,
+   "solution": "Chylomicrons carry the most triglyceride and the least protein, so they are the largest and least dense lipoproteins.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "Chylomicrons have highest lipid content and lowest density."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-422e1a54-04f3-4193-ac55-61c4ae8b23a9",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "nitrogen-metabolism",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "intermediate of kreb cycle used in heme synthesis;",
+   "options": [
+    "succinyl-CoA",
+    "Alpha ketoglutarate",
+    "Citrate",
+    "Aspartate"
+   ],
+   "answer": 0,
+   "solution": "Heme synthesis starts with succinyl-CoA + glycine → δ-aminolevulinate (ALA synthase).",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Succinyl-CoA + glycine -> ALA."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-8b3e79da-c35a-4d0c-8bb1-ba5bb9f20949",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following is not a technique for protein precipitation?",
+   "options": [
+    "Trichloroacetic acid",
+    "Heat precipitation",
+    "Isoelectric point method",
+    "Titration with reducing sugar"
+   ],
+   "answer": 3,
+   "solution": "TCA, heat and isoelectric precipitation all precipitate proteins. Titration with reducing sugar is not a precipitation method.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "TCA, heat, isoelectric precipitation are methods; reducing sugar titration is not."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-64fb619d-cfcf-450f-a317-cb760dca53e3",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "carbohydrates",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which is not a monosaccharide?",
+   "options": [
+    "Glucose",
+    "Galactose",
+    "Maltose",
+    "Fructose"
+   ],
+   "answer": 2,
+   "solution": "Maltose is a disaccharide (glucose-α1,4-glucose); the others are monosaccharides.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "Maltose is a disaccharide."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-08f3bf0c-adda-4d6b-9a65-04885defc090",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "translation",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following binds mRNA with ribosome in prokaryotes?",
+   "options": [
+    "tRNA",
+    "Shine Dalgarno sequence",
+    "7 methyl guanosine capping",
+    "Poly A tail"
+   ],
+   "answer": 1,
+   "solution": "The Shine–Dalgarno sequence pairs with the 3′ end of 16S rRNA, positioning the start codon on the prokaryotic ribosome.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "Shine-Dalgarno sequence pairs with 16S rRNA to position mRNA."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-ea373189-624d-4fb7-bb2b-2168c1e77d61",
+   "subject": "bio",
+   "chapter": "cell-biology",
+   "subtopic": "chromatin",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "The protein rich in basic amino acids, which functions in the packaging of DNA in chromosomes, is:",
+   "options": [
+    "Histone",
+    "Collagen",
+    "Hyaluronic acid binding protein",
+    "Fibrinogen"
+   ],
+   "answer": 0,
+   "solution": "Histones are rich in lysine and arginine; their positive charge binds DNA phosphates to form nucleosomes.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Histones are Lys/Arg-rich DNA-packaging proteins."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-e29e5110-d051-49bc-a105-14ddc2fa2ae8",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "epigenetics-rnai",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "CG islands in our DNA are important for:",
+   "options": [
+    "Methylation",
+    "Acetylation",
+    "t-RNA synthesis",
+    "DNA replication"
+   ],
+   "answer": 0,
+   "solution": "CpG islands near promoters are the main targets of cytosine methylation, which silences genes.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "CpG islands are sites of cytosine methylation regulating promoters."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-68d6b9df-1044-405b-9fe4-4f0b37dfd0f0",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "At physiological pH, which of these amino acids has a positive charge?",
+   "options": [
+    "Valine",
+    "Aspartic acid",
+    "Arginine",
+    "Isoleucine"
+   ],
+   "answer": 2,
+   "solution": "Arginine's guanidinium group (pKa ≈ 12.5) is protonated at pH 7.4, giving a positive charge.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "Arginine side chain (pKa ~12.5) is positive at pH 7.4."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-81f36a50-554d-4c45-a8e2-8df9dce0ca2f",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "tca",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "What high energy phosphate compound is formed in the citric acid cycle through substrate level phosphorylation:",
+   "options": [
+    "ATP",
+    "TTP",
+    "ITP",
+    "GTP"
+   ],
+   "answer": 3,
+   "solution": "Succinyl-CoA synthetase forms GTP (in some tissues ATP) by substrate-level phosphorylation.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "Minor: some tissues use ATP-forming succinyl-CoA synthetase; GTP is the textbook answer."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-d0de8433-05e9-4391-ad03-5b228436ccd5",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "glycolysis-gluconeogenesis",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following is not glucogenic?",
+   "options": [
+    "Pyruvate",
+    "Oxaloacetate",
+    "Acetyl-CoA",
+    "Lactate"
+   ],
+   "answer": 2,
+   "solution": "Pyruvate dehydrogenase is irreversible and both acetyl-CoA carbons are lost in the TCA cycle, so acetyl-CoA gives no net glucose.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "Acetyl-CoA cannot yield net glucose (PDH irreversible)."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-01473bdc-5f91-40c0-a4e0-976ffd9e12f3",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "vitamins-coenzymes",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Coenzyme A contains which of the following vitamins:",
+   "options": [
+    "Biotin",
+    "Pyridoxine",
+    "Pantothenic acid",
+    "Niacin"
+   ],
+   "answer": 2,
+   "solution": "Coenzyme A contains pantothenic acid (vitamin B5).",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "CoA contains pantothenic acid."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-00b68a41-476c-4506-9961-35e03dd44243",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "glycolysis-gluconeogenesis",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following enzyme is common between glycogenesis and glycogenolysis?",
+   "options": [
+    "Glycogen synthase",
+    "Glycogen phosphorylase",
+    "Glucan transferase",
+    "Phosphoglucomutase"
+   ],
+   "answer": 3,
+   "solution": "Phosphoglucomutase interconverts glucose-1-P and glucose-6-P in both glycogen synthesis and breakdown.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "Phosphoglucomutase interconverts G1P/G6P in both pathways."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-64be099e-1057-4cd8-b5f1-f2e521c9ba6e",
+   "subject": "bio",
+   "chapter": "cell-signalling",
+   "subtopic": "signal-transduction",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "Second messenger for smooth muscle relaxation mediated by NO is:",
+   "options": [
+    "Ca'",
+    "cAMP",
+    "cGMP",
+    "Magnesium"
+   ],
+   "answer": 2,
+   "solution": "NO activates soluble guanylyl cyclase. cGMP then activates PKG, causing smooth-muscle relaxation.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "NO activates soluble guanylyl cyclase -> cGMP."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-b874e4a2-0b9e-4333-b9b0-70a44664022a",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "tca",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of these is an example of anaplerotic reaction?",
+   "options": [
+    "Pyruvate to oxaloacetate",
+    "Pyruvate to Acetyl CoA",
+    "Pyruvate to lactic acid",
+    "Pyruvate to acetaldehyde"
+   ],
+   "answer": 0,
+   "solution": "Pyruvate carboxylase replenishes oxaloacetate: the classic anaplerotic reaction.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Pyruvate carboxylase replenishes OAA."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-9ca33423-8e19-4c59-9f3b-c4240d97ee3e",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Following are the essential amino acids:",
+   "options": [
+    "Phenylalanine, Tryptophan, Lysine",
+    "Phenylalanine, Asparagine, Methionine",
+    "Phenylalanine, Valine, Glycine",
+    "Histidine, Glutamine, Valine"
+   ],
+   "answer": 0,
+   "solution": "Phenylalanine, tryptophan and lysine are all essential. Asparagine, glycine and glutamine are not.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Phe, Trp, Lys all essential; other options contain non-essential AAs."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-54054782-8948-4be1-861f-dd67a24a5b9c",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "replication",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Klenow fragment lacks the activity of?",
+   "options": [
+    "3'-5' exonuclease",
+    "5'-3' exonuclease",
+    "5'-3' DNA polymerase",
+    "3'-5' DNA polymerase"
+   ],
+   "answer": 1,
+   "solution": "Klenow fragment is DNA Pol I without the N-terminal 5′→3′ exonuclease domain; it keeps polymerase and 3′→5′ proofreading activity.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "Klenow lacks the 5'->3' exonuclease domain of Pol I."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-da9ed7ba-2935-4d4c-a9f5-2f4205c1eb00",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "glycolysis-gluconeogenesis",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "The conversion of glucose-6-P to fructose-6-P is an example of which of the following reactions:",
+   "options": [
+    "Phosphate transfer",
+    "Isomerisation",
+    "Dehydration",
+    "Aldol cleavage"
+   ],
+   "answer": 1,
+   "solution": "Phosphoglucose isomerase converts an aldose (G6P) to a ketose (F6P): isomerisation.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "Phosphoglucose isomerase: aldose-ketose isomerisation."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-bdf95c69-99f7-4884-b014-53ec47ef3130",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "epigenetics-rnai",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "RNAi causes the following in a gene:",
+   "options": [
+    "Knock in",
+    "Knock out",
+    "Knock down",
+    "Knock up"
+   ],
+   "answer": 2,
+   "solution": "RNAi degrades or blocks the mRNA, reducing expression without altering the gene: a knock-down, not a knock-out.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "RNAi reduces expression (knockdown)."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-0ef0297d-91cb-4320-9d3e-6d04ae3e9c07",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "translation",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following is not required for protein synthesis of eukaryotes:",
+   "options": [
+    "RNA polymerase",
+    "Ribosomes",
+    "Peptidyl transferase",
+    "Amino acyl tRNA synthetase"
+   ],
+   "answer": 0,
+   "solution": "Translation needs ribosomes (peptidyl transferase) and aminoacyl-tRNA synthetases. RNA polymerase acts in transcription.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "medium",
+    "note": "RNA polymerase is for transcription, not translation."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-1f154298-9b29-4661-a4da-3b88bc5acc64",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "lipid-metabolism",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "β-oxidation of odd-chain fatty acids produce:",
+   "options": [
+    "Succinyl CoA",
+    "Propionyl CoA",
+    "Acetyl CoA",
+    "Malonyl CoA"
+   ],
+   "answer": 1,
+   "solution": "The last thiolysis of an odd-chain fatty acid releases propionyl-CoA (3C), which is converted to succinyl-CoA.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "Acetyl-CoA also produced; propionyl-CoA is the distinguishing product."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-ff410d96-12d4-43ba-8b24-7bfbd8ad360c",
+   "subject": "bio",
+   "chapter": "enzymes-bioenergetics",
+   "subtopic": "enzyme-catalysis",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "Enzymes help by:",
+   "options": [
+    "Lowering the activation energy",
+    "Increasing the substrate concentration",
+    "Decreasing the surface tension",
+    "Increasing the activation energy"
+   ],
+   "answer": 0,
+   "solution": "Enzymes stabilise the transition state, lowering activation energy; they do not change ΔG or the equilibrium.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Enzymes lower activation energy."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-a4dc69af-5979-42bd-aa75-154aad4d8565",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "lipids",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following is ω9 family?",
+   "options": [
+    "Oleic Acid",
+    "Linoleic acid",
+    "Linolenic acid",
+    "Arachidonic acid"
+   ],
+   "answer": 0,
+   "solution": "Oleic acid (18:1) has its double bond 9 carbons from the methyl (ω) end: ω-9. Linoleic is ω-6, linolenic ω-3.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Oleic acid is 18:1 n-9."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-36535f13-db82-4771-afd8-3f210207b234",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "vitamins-coenzymes",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following conversions does not require Biotin as a cofactor?",
+   "options": [
+    "Gamma carboxylation of glutamate",
+    "Acetyl Co-A to Malonyl Co-A",
+    "Propionyl Co-A to methyl malonyl Co-A",
+    "Pyruvate to oxaloacetate"
+   ],
+   "answer": 0,
+   "solution": "γ-Carboxylation of glutamate uses vitamin K. The other three carboxylations are biotin-dependent.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Gamma-carboxylation of Glu requires vitamin K, not biotin."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-31a240fd-6563-4450-a2c1-9dd108c57a84",
+   "subject": "bio",
+   "chapter": "rdna",
+   "subtopic": "pcr",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following is not used in polymerase chain reaction?",
+   "options": [
+    "DNA Polymerase",
+    "Taq polymerase",
+    "Dideoxyribonucleotides",
+    "DNA template"
+   ],
+   "answer": 2,
+   "solution": "Dideoxynucleotides terminate chains and are used in Sanger sequencing, not PCR.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "ddNTPs are for Sanger sequencing, not PCR."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-d32f0f04-48eb-4a63-bae0-705aed8793a3",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "translation",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Binding of Eukaryotic mRNA to Ribosomes is facilitated by",
+   "options": [
+    "Capping",
+    "Poly-A tail",
+    "tRNA",
+    "Shine-Dalgarno sequence"
+   ],
+   "answer": 0,
+   "solution": "The 5′ cap is bound by eIF4E, recruiting the 40S subunit for cap-dependent initiation.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "5' cap recognized by eIF4E for ribosome recruitment."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-c2b92bd3-f89c-429e-be8d-25d2d6c5806e",
+   "subject": "bio",
+   "chapter": "techniques",
+   "subtopic": "flow-cytometry",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "What does forward scatter in flow cytometry used to assess?",
+   "options": [
+    "Cell death",
+    "Cell size",
+    "Cell granules",
+    "Cell fluorescence"
+   ],
+   "answer": 1,
+   "solution": "Forward scatter is roughly proportional to cell size. Side scatter reports granularity and internal complexity.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "Forward scatter correlates with cell size; side scatter with granularity."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-3171c368-25b8-4025-b7ae-ef22cc2f3f8c",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "rna-processing",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following is not a post transcriptional modification of RNA?",
+   "options": [
+    "Splicing",
+    "5' capping",
+    "3' polyadenylation",
+    "Glycosylation"
+   ],
+   "answer": 3,
+   "solution": "Capping, splicing and polyadenylation are mRNA processing steps. Glycosylation is a protein modification.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "Glycosylation is a protein modification, not RNA processing."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-587ef917-abf4-4b32-985c-e2020bd397cb",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "glycolysis-gluconeogenesis",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Anaerobic glycolysis of which of these produces 3 ATPs per unit glucose consumed?",
+   "options": [
+    "Amino acid",
+    "Fructose",
+    "Galactose",
+    "Glycogen"
+   ],
+   "answer": 3,
+   "solution": "Glycogen phosphorolysis gives glucose-1-P without spending ATP at hexokinase, so the net anaerobic yield is 3 ATP per glucose unit.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "Glycogen-derived G1P bypasses hexokinase: net 3 ATP anaerobically."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-3f95d1b3-f038-4875-993a-4e9afde8bd62",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "translation",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "What is the codon for selenocysteine?",
+   "options": [
+    "UAG",
+    "UGA",
+    "UAA",
+    "GUA"
+   ],
+   "answer": 1,
+   "solution": "UGA (normally stop) encodes selenocysteine when a SECIS element is present in the mRNA.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "Selenocysteine is encoded by UGA with SECIS element."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-a2af6946-d041-4695-aab9-c1944c575b44",
+   "subject": "bio",
+   "chapter": "rdna",
+   "subtopic": "mutagenesis-editing",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "In CRISPR-Cas 9 system, which repair mechanism is used for genome editing?",
+   "options": [
+    "Non homologous end repair",
+    "Homologous repair",
+    "Mismatch repair",
+    "Nucleotide excision repair"
+   ],
+   "answer": 0,
+   "solution": "Cas9 makes a double-strand break that is most often repaired by error-prone non-homologous end joining, creating indels (HDR is used when a template is supplied).",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "medium",
+    "note": "Cas9 edits via both NHEJ and HDR; option 0 is the default/predominant pathway but option 1 is also used."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-94377365-084a-4a08-9081-c1f2aa7b1b84",
+   "subject": "bio",
+   "chapter": "rdna",
+   "subtopic": "restriction-enzymes",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "Restriction endonuclease cuts at",
+   "options": [
+    "AAGGAA",
+    "AAGAAG",
+    "AAGTTC",
+    "AAGCTT"
+   ],
+   "answer": 3,
+   "solution": "Type II restriction sites are palindromes: AAGCTT (HindIII) reads the same 5′→3′ on both strands.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "AAGCTT is palindromic HindIII site."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-1f536213-3abd-44b5-9011-773e21fe138f",
+   "subject": "bio",
+   "chapter": "enzymes-bioenergetics",
+   "subtopic": "atp",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "During exercise, the most rapid way to synthesize ATP is:",
+   "options": [
+    "Glycogenolysis",
+    "Glycolysis",
+    "TCA cycle",
+    "Creatine phosphate"
+   ],
+   "answer": 3,
+   "solution": "Creatine kinase transfers phosphate from creatine phosphate to ADP in one step, the fastest ATP buffer at the onset of exercise.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "Creatine phosphate regenerates ATP fastest (creatine kinase)."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-1738bd76-9a60-42d8-8a35-90cb6542d4a5",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "nitrogen-metabolism",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following amino acids is quickly converted to tyrosine?",
+   "options": [
+    "Arginine",
+    "Glycine",
+    "Phenylalanine",
+    "Leucine"
+   ],
+   "answer": 2,
+   "solution": "Phenylalanine hydroxylase converts phenylalanine to tyrosine (defective in PKU).",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "Phenylalanine hydroxylase converts Phe to Tyr."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-89954831-6a35-49a3-811d-95cd7edc2c7c",
+   "subject": "bio",
+   "chapter": "techniques",
+   "subtopic": "electrophoresis",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "After a point mutation, glutamic acid is replaced by valine, which leads to formation of sickle cell hemoglobin. The mobility of HbS as compared with normal hemoglobin on gel electrophoresis will be:",
+   "options": [
+    "Decreased",
+    "Increased",
+    "Dependent on HbS concentration",
+    "Unchanged."
+   ],
+   "answer": 0,
+   "solution": "Glu→Val removes a negative charge, so at alkaline pH HbS moves more slowly towards the anode than HbA.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Glu->Val removes a negative charge, so HbS migrates slower toward anode at pH 8.6."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-9c1caee2-628f-4a80-b55e-8480760cb634",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "methods-sterilization",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "The component that sensitizes bacteria and virus to UV irradiation",
+   "options": [
+    "Lipids",
+    "Carbohydrates",
+    "Inorganic salts",
+    "Nucleic acids"
+   ],
+   "answer": 3,
+   "solution": "Nucleic acids absorb UV maximally at ~260 nm, forming pyrimidine dimers; this is why UV kills microbes.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "high",
+    "note": "Nucleic acids absorb UV (260 nm), forming thymine dimers."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-0f2fc319-7fca-4f39-b2e9-be49e7abe79d",
+   "subject": "bio",
+   "chapter": "immunology",
+   "subtopic": "innate",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Chemotactic cytokine is",
+   "options": [
+    "IL-1",
+    "IL-6",
+    "IL-8",
+    "TNF"
+   ],
+   "answer": 2,
+   "solution": "IL-8 (CXCL8) is a chemokine that attracts neutrophils.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "IL-8 (CXCL8) is a chemokine."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-ac2748f3-0547-47df-ad39-72daa75fbd21",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "methods-sterilization",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Compared with autoclave, use of a dry heat oven for sterilization has the following disadvantage:",
+   "options": [
+    "Time-consuming",
+    "Less effective",
+    "Causes instruments to rust",
+    "Causes sharp instruments to dull"
+   ],
+   "answer": 0,
+   "solution": "Dry heat needs 160 °C for about 2 h versus 121 °C for about 15 min in an autoclave, so it is slow.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Dry heat requires longer exposure (e.g. 160C 2h); it does not rust or dull instruments."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-84edf98d-5d16-4377-95fc-2bb67058e7d4",
+   "subject": "bio",
+   "chapter": "immunology",
+   "subtopic": "tolerance-disorders",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "When horse serum is injected intravenously in to a rabbit and again in to the skin two or three weeks later, what is the necrotising reaction that occurs at the site of the second injection?",
+   "options": [
+    "Atopy",
+    "Anaphylaxis",
+    "Arthus phenomenon",
+    "Serum sickness"
+   ],
+   "answer": 2,
+   "solution": "A local skin challenge in an animal with high circulating antibody forms immune complexes in vessel walls: the Arthus reaction (type III hypersensitivity).",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "Local necrotic immune-complex reaction in sensitized animal = Arthus phenomenon."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-a06fc39f-e910-48cc-990f-fd3b93ede264",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "taxonomy-diversity",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "\"Grape bunch\" shaped colonies are seen in:",
+   "options": [
+    "Streptococcus",
+    "Staphylococcus",
+    "E.coli",
+    "Gonococci"
+   ],
+   "answer": 1,
+   "solution": "Staphylococci divide in several planes, forming grape-like clusters (Greek *staphyle* = bunch of grapes).",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "Wording: 'grape bunch' describes cell arrangement, not colonies."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-03b86472-e565-4e69-bd54-d84383824de1",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "growth-nutrition",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following is microaerophilic -",
+   "options": [
+    "Campylobacter",
+    "Vibrio",
+    "Bacteroides",
+    "Pseudomonas"
+   ],
+   "answer": 0,
+   "solution": "Campylobacter needs reduced O₂ (about 5%) and increased CO₂: a microaerophile.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Campylobacter is microaerophilic."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-97ad9005-24a1-4eb2-b57a-64e7060897c0",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "pathogenesis",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Which of the following enzyme is required to induce the formation of a plasma clot pathogenic staphylococci",
+   "options": [
+    "Lysozyme",
+    "Fibrinolysin",
+    "Coagulase",
+    "S protein"
+   ],
+   "answer": 2,
+   "solution": "Coagulase converts fibrinogen to fibrin, clotting plasma; this is the key marker of *S. aureus*.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "high",
+    "note": "Coagulase causes plasma clotting."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-0d8286b5-43b3-4ea2-9af4-d39822a11972",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "methods-sterilization",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Dry heat destroys microorganisms by",
+   "options": [
+    "Lysis",
+    "Oxidation",
+    "Hydrolysis of DNA",
+    "Coagulation of proteins"
+   ],
+   "answer": 1,
+   "solution": "Dry heat kills by oxidising cell constituents; moist heat kills by coagulating proteins.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 1,
+    "agree": true,
+    "confidence": "high",
+    "note": "Dry heat kills by oxidation (moist heat by coagulation)."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-9010a09d-b097-4371-afbc-c2532fe02740",
+   "subject": "bio",
+   "chapter": "techniques",
+   "subtopic": "microscopy",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb"
+   ],
+   "type": "mcq",
+   "stem": "Phase-contrast microscopy is based on the principle of:",
+   "options": [
+    "Different refractive indices of object",
+    "Different reflective indices of object",
+    "Light scattering",
+    "Light attenuation"
+   ],
+   "answer": 0,
+   "solution": "Phase-contrast turns differences in refractive index (phase shifts) into differences in brightness, letting unstained cells be seen.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Phase contrast converts refractive-index-induced phase differences to contrast."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-43b91e2e-4010-45d7-9e9e-be49ac4ed250",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "methods-sterilization",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Purpose of sterilization is to eliminate",
+   "options": [
+    "Bacteria",
+    "Viruses",
+    "Spore formers",
+    "Fungus"
+   ],
+   "answer": 2,
+   "solution": "Sterilisation removes all life, including resistant bacterial spores; disinfection does not.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 2,
+    "agree": true,
+    "confidence": "medium",
+    "note": "Sterilization eliminates all microbes; spores are the defining target, wording imprecise."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-e14c42e1-754e-40a6-9b50-5d27b40e5a7d",
+   "subject": "bio",
+   "chapter": "immunology",
+   "subtopic": "antibodies",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Hydrolysis of IgG with papain will lead to formation of following fragments:",
+   "options": [
+    "1 Fc and 2 Fab fragments",
+    "2 Fc and 1 Fab fragment",
+    "1 variable chain and 1 constant chain",
+    "1 Fab and 1 hypervariable region"
+   ],
+   "answer": 0,
+   "solution": "Papain cleaves above the hinge, giving 2 Fab fragments and 1 Fc. Pepsin gives one F(ab′)₂.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Papain yields 2 Fab + 1 Fc."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-78396a0e-60b7-4aa4-9586-8d38825f08ab",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "virology",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "Cytopathic effect is shown by:",
+   "options": [
+    "Virus",
+    "Bacteria",
+    "Spirochete",
+    "Anaerobe"
+   ],
+   "answer": 0,
+   "solution": "Cytopathic effect is the visible damage viruses cause to cultured cells (rounding, syncytia, inclusions).",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 0,
+    "agree": true,
+    "confidence": "high",
+    "note": "Cytopathic effect is a viral feature in cell culture."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  },
+  {
+   "id": "medmcqa-a1fa0704-7aab-4226-990d-5790d34c5d27",
+   "subject": "bio",
+   "chapter": "immunology",
+   "subtopic": "lymphoid-organs-cells",
+   "exam_tags": [
+    "gate_xl",
+    "jam_bt",
+    "gatb",
+    "tifr"
+   ],
+   "type": "mcq",
+   "stem": "(gd) T cell is associated with?",
+   "options": [
+    "CD4",
+    "CD5",
+    "Cd8",
+    "First line defense against bacterial peptides"
+   ],
+   "answer": 3,
+   "solution": "γδ T cells mostly lack CD4/CD8, recognise non-peptide antigens without MHC, and act early at epithelial barriers.",
+   "images": [],
+   "reviewed": false,
+   "blind_check": {
+    "answer": 3,
+    "agree": true,
+    "confidence": "medium",
+    "note": "γδ T cells mostly recognize non-peptide antigens (phosphoantigens, lipids); 'bacterial peptides' is imprecise but other options are wrong (mostly CD4-CD8-)."
+   },
+   "verification": "blind_agree",
+   "verified": true
+  }
+ ]
+}

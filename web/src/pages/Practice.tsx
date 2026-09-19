@@ -1,0 +1,164 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router'
+import { useApp, useTargets } from '../state'
+import { Question } from '../components/Question'
+import { Md } from '../components/Md'
+import { SyllabusTree } from '../components/ui'
+import { chapterOf, examsOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
+import { isCorrect } from '../lib/scoring'
+import { acc, latestByQ, pct } from '../lib/stats'
+import type { Question as Q, Response } from '../lib/types'
+
+export function PracticeIndex() {
+  const targets = useTargets()
+  return (
+    <div className="grid" style={{ gap: 14 }}>
+      <div><div className="eyebrow">Practice</div><h2 style={{ fontSize: 24, marginTop: 4 }}>Chapter-wise question bank</h2>
+        <p className="muted" style={{ marginTop: 4 }}>Open a chapter or subtopic. Chapters are filtered by your target exams on Home.</p></div>
+      <div className="card pad"><SyllabusTree exams={targets} /></div>
+    </div>
+  )
+}
+
+const STATUS = ['all', 'unsolved', 'wrong', 'bookmarked'] as const
+const TYPES = ['mcq', 'msq', 'nat'] as const
+const csv = (s: string | null) => (s ? s.split(',').filter(Boolean) : [])
+
+export function Practice() {
+  const { subject = '', chapter = '' } = useParams()
+  const [sp, setSp] = useSearchParams()
+  const { index, data, addAttempts, toggleBookmark, report } = useApp()
+  const targets = useTargets()
+  const [qs, setQs] = useState<Q[] | null>(null)
+  const [err, setErr] = useState('')
+  const [resp, setResp] = useState<Response>(null)
+  const [showFilters, setShowFilters] = useState(false)
+  const opened = useRef(Date.now())
+  const pane = useRef<HTMLDivElement>(null)
+  const key = `${subject}/${chapter}`
+  const { subject: subj, chapter: ch } = index ? chapterOf(index.taxonomy, subject, chapter) : { subject: undefined, chapter: undefined }
+
+  useEffect(() => {
+    if (!index) return
+    setQs(null)
+    // a chapter with no questions yet has no file
+    if (!Object.values(index.counts).some((c) => c[key])) { setQs([]); return }
+    loadChapter(subject, chapter).then(setQs, (e) => setErr(e.message))
+  }, [index, key])
+
+  const inScope = useMemo(() => (qs ?? []).filter((q) => examsOf(q).some((e) => targets.includes(e))), [qs, targets])
+  const latest = useMemo(() => latestByQ(data?.attempts ?? []), [data?.attempts])
+  const bms = new Set(data?.bookmarks.map((b) => b.qid))
+  const f = { sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), src: csv(sp.get('src')), verified: sp.get('verified') === '1', q: sp.get('q') }
+  const set = (k: string, v: string | string[] | null) => {
+    const n = new URLSearchParams(sp), s = Array.isArray(v) ? v.join(',') : v
+    if (s) n.set(k, s); else n.delete(k)
+    setSp(n, { replace: true })
+  }
+  // empty list = everything selected
+  const toggleIn = (k: 'sub' | 'type' | 'src', v: string, all: string[] = []) => {
+    const cur = f[k].length ? f[k] : all
+    const nxt = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]
+    set(k, all.length && nxt.length === all.length ? null : nxt)
+  }
+  const groupOf = (q: Q) => q.file!.startsWith('pyq/') ? 'pyq' : q.file!.split('/')[1]
+
+  const list = inScope.filter((q) => {
+    const st = latest.get(q.id)
+    return (!f.sub.length || f.sub.includes(q.subtopic)) && (!f.type.length || f.type.includes(q.type)) && (!f.src.length || f.src.includes(groupOf(q))) && (!f.verified || !!q.verified) &&
+      (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)))
+  })
+  const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list[0]
+  useEffect(() => {
+    setResp(null); opened.current = Date.now()
+    if (f.q && window.innerWidth < 1100) pane.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [open?.id])
+
+  if (!index || !data) return null
+  if (!ch) return <Navigate to="/practice" replace />
+  const solved = inScope.filter((q) => latest.has(q.id))
+  const a = acc(solved.map((q) => latest.get(q.id)!))
+  const count = (pred: (q: Q) => boolean) => inScope.filter(pred).length
+  const groups = [...new Set(inScope.map(groupOf))]
+  const groupName = (g: string) => g === 'pyq' ? 'Official papers (PYQ)' : index.bank.find((b) => b.group === g)?.name?.split(/[(,·]/)[0].trim() ?? g
+  const idx = open ? list.findIndex((q) => q.id === open.id) : -1
+  const next = list[idx + 1]
+
+  const check = () => {
+    if (!open) return
+    if (!f.q) set('q', open.id) // keep it open even if the status filter would now hide it
+    addAttempts([{ qid: open.id, file: open.file!, subject, chapter, subtopic: open.subtopic, exams: examsOf(open), ok: isCorrect(open, resp), at: Date.now(), ms: Math.min(Date.now() - opened.current, 600000), mode: 'practice' }])
+  }
+
+  return (
+    <div className="grid" style={{ gap: 14 }}>
+      <div>
+        <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">{subj?.name}</Link> › <b>{ch.name}</b></div>
+        <div className="row between" style={{ marginTop: 4 }}>
+          <h2 style={{ fontSize: 22 }}>{ch.name}</h2>
+          <span className="mono muted" style={{ fontSize: 13 }}>{solved.length} / {inScope.length} solved · {pct(a)}</span>
+        </div>
+      </div>
+      <div className="mobile-filter row" style={{ overflowX: 'auto', flexWrap: 'nowrap' }}>
+        <button className={`chip ${showFilters ? 'on' : ''}`} onClick={() => setShowFilters(!showFilters)}>Filters ▾</button>
+        {STATUS.map((s) => <button key={s} className={`chip ${f.status === s ? 'on' : ''}`} onClick={() => set('status', s === 'all' ? null : s)}>{s[0].toUpperCase() + s.slice(1)}</button>)}
+      </div>
+      <div className="practice">
+        <div className={`filters card pad ${showFilters ? 'show' : ''}`}>
+          <div><h5>Subtopic</h5><div className="cks">
+            <label><input type="checkbox" checked={!f.sub.length} onChange={() => set('sub', null)} /> All <small>{inScope.length}</small></label>
+            {Object.entries(ch.subtopics).map(([id, name]) => {
+              const n = count((q) => q.subtopic === id)
+              return n ? <label key={id}><input type="checkbox" checked={f.sub.includes(id)} onChange={() => toggleIn('sub', id)} /> {name} <small>{n}</small></label> : null
+            })}
+          </div></div>
+          <div><h5>Status</h5><div className="row" style={{ gap: 6 }}>
+            {STATUS.map((s) => <button key={s} className={`chip ${f.status === s ? 'on' : ''}`} onClick={() => set('status', s === 'all' ? null : s)}>{s[0].toUpperCase() + s.slice(1)}</button>)}
+          </div></div>
+          <div><h5>Type</h5><div className="row" style={{ gap: 6 }}>
+            {TYPES.map((t) => <button key={t} className={`chip ${!f.type.length || f.type.includes(t) ? 'on' : ''}`} aria-pressed={!f.type.length || f.type.includes(t)} onClick={() => toggleIn('type', t, [...TYPES])}>{t.toUpperCase()} <small className="mono">{count((q) => q.type === t)}</small></button>)}
+          </div></div>
+          <div><h5>Answer key</h5><div className="cks">
+            <label><input type="checkbox" checked={f.verified} onChange={() => set('verified', f.verified ? null : '1')} /> Verified only <small>{count((q) => !!q.verified)}</small></label>
+          </div></div>
+          <div><h5>Source</h5><div className="cks">
+            {groups.map((g) => <label key={g}><input type="checkbox" checked={!f.src.length || f.src.includes(g)} onChange={() => toggleIn('src', g, groups)} /> {groupName(g)} <small>{count((q) => groupOf(q) === g)}</small></label>)}
+          </div></div>
+        </div>
+        <div className="card qlist">
+          {err && <p className="err pad">{err}</p>}
+          {!qs && !err && <p className="muted pad">Loading questions…</p>}
+          {qs && !list.length && <p className="muted pad">No questions match these filters{inScope.length ? '' : ' for your target exams'}.</p>}
+          {list.map((q) => {
+            const st = latest.get(q.id)
+            return (
+              <button key={q.id} className={`qrow ${open?.id === q.id ? 'cur' : ''}`} onClick={() => set('q', q.id)}>
+                <span className={`sdot ${st ? (st.ok ? 'ok' : 'bad') : 'new'}`} aria-label={st ? (st.ok ? 'correct' : 'wrong') : 'unsolved'}>{st ? (st.ok ? '✓' : '✗') : ''}</span>
+                <span>
+                  <Md inline className="stem">{stemPreview(q.stem)}</Md>
+                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span><span>{sourceTag(q)}</span>{q.number ? <span>· Q.{q.number}</span> : null}{q.verified && <span className="pill ok">✓</span>}{bms.has(q.id) && <span>· bookmarked</span>}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+        <div className="pv" ref={pane}>
+          {open && (
+            <div className="grid" style={{ gap: 10 }}>
+              <Question key={open.id} q={open} mode="practice" label={open.number ? `Q.${open.number}` : `#${idx + 1}`}
+                crumbs={`${sourceTag(open)} · ${subj?.name} › ${ch.name} › ${ch.subtopics[open.subtopic] ?? open.subtopic}`}
+                response={resp} onResponse={setResp} onCheck={check}
+                bookmarked={bms.has(open.id)}
+                onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject, chapter, label: plain(open.stem), tag: sourceTag(open), at: Date.now() })}
+                onReport={(reason, text) => report({ qid: open.id, reason, text })} />
+              <div className="row between">
+                <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}</span>
+                {next && <button className="btn" onClick={() => set('q', next.id)}>Next question →</button>}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

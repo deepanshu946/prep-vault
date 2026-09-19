@@ -1,0 +1,18 @@
+# dependencies & build output
+node_modules/
+web/dist/
+# generated from ../content by web/scripts/build-content.mjs
+web/public/content/
+# secrets (Firebase config etc.)
+.env
+.env.*
+!.env.example
+# OS / Python
+.DS_Store
+__pycache__/
+# scratch page renders and text dumps made while extracting papers
+sources/papers/*/
+!sources/papers/bl/
+sources/papers/bl/r/
+sources/**/*.txt
+sources/nptel/*.png

@@ -1,0 +1,58 @@
+export type QType = 'mcq' | 'msq' | 'nat'
+export type NatKey = number | { min: number; max: number }
+export type Key = number | number[] | NatKey | null
+
+export interface Section { id: string; name: string; type: QType; attempt_limit?: number; count?: number; marks?: number[] }
+export type NegFrac = Partial<Record<QType, number>>
+
+export interface Meta {
+  source: string; source_url?: string; license?: string; exam?: string; year?: number
+  duration_min?: number; total_marks?: number; sections?: Section[]; negative_fraction?: NegFrac; notes?: string
+}
+
+export interface Question {
+  id: string; number?: number; section?: string
+  subject: string; chapter: string; subtopic: string
+  type: QType; marks?: number; stem: string; options?: string[]
+  answer: Key; alt_answers?: Key[]; dropped?: boolean; flag?: string
+  solution?: string; images?: string[]; reviewed?: boolean; exam_tags?: string[]
+  /** Answer key checked by a human. Missing = unverified (still shown). */
+  verified?: boolean
+  // attached at load time
+  file?: string; meta?: Meta
+}
+
+export interface ContentFile { meta: Meta; questions: Question[] }
+
+export interface FileEntry { file: string; group: string; name: string; license?: string; count: number; chapters: string[] }
+export interface PaperEntry extends FileEntry {
+  exam: string; year: number; duration_min?: number; total_marks: number; negative_fraction: NegFrac; sections: Section[]
+}
+export interface Taxonomy {
+  exams: Record<string, string>
+  subjects: { id: string; name: string; chapters: { id: string; name: string; exams: string[]; subtopics: Record<string, string> }[] }[]
+}
+export interface ContentIndex {
+  taxonomy: Taxonomy; papers: PaperEntry[]; bank: FileEntry[]
+  counts: Record<string, Record<string, { n: number; sub: Record<string, number> }>>
+}
+
+/** User response: mcq option index, msq index list, nat raw text. */
+export type Response = number | number[] | string | null | undefined
+
+// ---- per-user data ----
+export interface Attempt {
+  qid: string; file: string; subject: string; chapter: string; subtopic: string
+  exams: string[]; ok: boolean; at: number; ms: number; mode: 'practice' | 'mock'
+}
+export interface Bookmark { qid: string; file: string; subject: string; chapter: string; label: string; tag: string; at: number }
+export interface MockResult { score: number; total: number; earned: number; negative: number; correct: number; wrong: number; unattempted: number }
+export interface MockSession {
+  id: string; file: string; exam: string; year: number; title: string
+  startedAt: number; endsAt: number
+  answers: Record<string, Response>; marked: string[]; visited: string[]; timeMs: Record<string, number>; cur: number
+  submittedAt?: number; result?: MockResult
+}
+export interface Profile { name: string; targets: string[] }
+export interface UserData { profile: Profile; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }
+export interface User { uid: string; name: string; email?: string; local?: boolean }

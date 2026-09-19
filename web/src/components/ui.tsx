@@ -1,0 +1,150 @@
+import { Link } from 'react-router'
+import type { ReactNode } from 'react'
+import { useApp } from '../state'
+import { acc, accCls, latestByQ, pct } from '../lib/stats'
+import type { MockSession, PaperEntry } from '../lib/types'
+
+export const I = {
+  bm: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 3h12v18l-6-4-6 4z" /></svg>,
+  bmOn: <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.8"><path d="M6 3h12v18l-6-4-6 4z" /></svg>,
+  flag: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 21V4h11l-2 4 2 4H5" /></svg>,
+  warn: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01" /></svg>,
+  src: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5" /></svg>,
+}
+
+export const Logo = () => (
+  <span className="logo"><svg viewBox="0 0 16 16" fill="none" stroke="var(--accent-ink)" strokeWidth="1.6" strokeLinecap="round"><path d="M4 2c0 4 8 4 8 8s-8 4-8 4M12 2c0 4-8 4-8 8s8 4 8 4M5.2 5h5.6M5.2 11h5.6" /></svg></span>
+)
+
+export const Loading = ({ what = 'Loading' }: { what?: string }) => <div className="app-body muted">{what}…</div>
+
+export const SHORT: Record<string, string> = { tifr: 'TIFR', gate_xl: 'GATE XL', jam_bt: 'JAM BT', gatb: 'GAT-B' }
+
+export function Bar({ v, color }: { v: number; color?: string }) {
+  return <span className="bar"><i style={{ width: `${Math.min(100, v)}%`, background: color }} /></span>
+}
+
+/** Subject > chapter > subtopic tree with solved/total and accuracy. `exams` filters chapters and counts. */
+// Open/closed state of the syllabus tree survives navigating away and back (per browser tab).
+const TREE_KEY = 'tree-open'
+function readOpen(): Set<string> {
+  try { return new Set(JSON.parse(sessionStorage.getItem(TREE_KEY) || '[]')) } catch { return new Set() }
+}
+function saveOpen(id: string, open: boolean) {
+  const set = readOpen()
+  if (open) set.add(id); else set.delete(id)
+  try { sessionStorage.setItem(TREE_KEY, JSON.stringify([...set])) } catch { /* storage unavailable: state just won't persist */ }
+}
+const onToggle = (id: string) => (e: React.SyntheticEvent<HTMLDetailsElement>) => saveOpen(id, e.currentTarget.open)
+
+export function SyllabusTree({ exams }: { exams: string[] }) {
+  const { index, data } = useApp()
+  const opened = readOpen()
+  if (!index || !data) return null
+  const latest = latestByQ(data.attempts.filter((a) => a.exams.some((e) => exams.includes(e))))
+  const all = [...latest.values()]
+  const total = (key: string, st?: string) => {
+    const per = exams.map((e) => index.counts[e]?.[key]).filter(Boolean)
+    // ponytail: a bank item tagged for several exams is counted once per exam here; max() avoids double counting at the cost of a slight undercount.
+    return Math.max(0, ...per.map((c) => (st ? c!.sub[st] ?? 0 : c!.n)))
+  }
+  return (
+    <div className="tree">
+      {index.taxonomy.subjects.map((s) => {
+        const chs = s.chapters.filter((c) => c.exams.some((e) => exams.includes(e)))
+        if (!chs.length) return null
+        return (
+          <details className="subj" key={s.id} open={opened.has(s.id)} onToggle={onToggle(s.id)}>
+            <summary><span className="car">▸</span><span>{s.name}</span><span /><span /></summary>
+            {chs.map((c) => {
+              const key = `${s.id}/${c.id}`, mine = all.filter((a) => `${a.subject}/${a.chapter}` === key)
+              const n = total(key), a = acc(mine)
+              return (
+                <details className="chap" key={c.id} open={opened.has(key)} onToggle={onToggle(key)}>
+                  <summary>
+                    <span className="car">▸</span>
+                    <span><Link to={`/practice/${s.id}/${c.id}`}>{c.name}</Link><span className="tags">{c.exams.map((e) => <b key={e}>{SHORT[e]}</b>)}</span></span>
+                    <span className="prog"><span>{mine.length} / {n}</span><Bar v={n ? (100 * mine.length) / n : 0} /></span>
+                    <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
+                  </summary>
+                  {Object.entries(c.subtopics).map(([id, name]) => {
+                    const sm = mine.filter((x) => x.subtopic === id), sn = total(key, id), sa = acc(sm)
+                    return (
+                      <Link className="st" key={id} to={`/practice/${s.id}/${c.id}?sub=${id}`}>
+                        <span>{name}</span>
+                        <span className="prog"><span>{sm.length} / {sn}</span><Bar v={sn ? (100 * sm.length) / sn : 0} /></span>
+                        <span className={`acc ${accCls(sa)}`}>{pct(sa)}</span>
+                      </Link>
+                    )
+                  })}
+                </details>
+              )
+            })}
+          </details>
+        )
+      })}
+    </div>
+  )
+}
+
+export const activeMock = (mocks: MockSession[], file: string) =>
+  mocks.find((m) => m.file === file && !m.submittedAt)
+export const lastResult = (mocks: MockSession[], file: string) =>
+  mocks.filter((m) => m.file === file && m.submittedAt).sort((a, b) => b.submittedAt! - a.submittedAt!)[0]
+
+export function PaperList({ papers }: { papers: PaperEntry[] }) {
+  const { data } = useApp()
+  if (!papers.length) return <p className="muted">No past papers for this exam yet. More are being added.</p>
+  return (
+    <div className="papers">
+      {papers.map((p) => {
+        const to = `/mock/${p.exam}/${p.year}`, act = data && activeMock(data.mocks, p.file), last = data && lastResult(data.mocks, p.file)
+        let meta: ReactNode = <>{p.count} Q · {p.duration_min ? `${p.duration_min / 60} h` : ''} · not attempted</>
+        let btns: ReactNode = <Link className="btn primary sm" to={to}>Start mock</Link>
+        if (act) {
+          meta = <><span className="inprog">In progress</span> · {Object.keys(act.answers).length}/{p.count}</>
+          btns = <Link className="btn primary sm" to={to}>Resume</Link>
+        } else if (last?.result) {
+          meta = <><span className="score">{last.result.score.toFixed(2)}</span><span className="muted"> / {last.result.total} · {new Date(last.submittedAt!).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></>
+          btns = <><Link className="btn sm" to={`/result/${last.id}`}>Review</Link><Link className="btn ghost sm" to={to}>Retake</Link></>
+        }
+        return (
+          <div key={p.file}>
+            <span className="yr">{p.year}</span>
+            <span className="meta">{p.name}<br />{meta}</span>
+            <span className="row" style={{ gap: 6 }}>{btns}</span>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Minimal SVG line chart; series values may contain nulls (gaps). */
+export function LineChart({ series, labels, min, max, ticks, goal, fmt = (v) => String(v) }: {
+  series: { v: (number | null)[]; c: string; area?: boolean }[]; labels: string[]; min: number; max: number; ticks: number[]; goal?: number; fmt?: (v: number) => string
+}) {
+  const W = 560, H = 210, L = 36, R = 12, T = 12, B = 28, n = Math.max(2, labels.length)
+  const x = (i: number) => L + (i * (W - L - R)) / (n - 1), y = (v: number) => H - B - ((v - min) / (max - min)) * (H - B - T)
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img">
+      {ticks.map((v) => <g key={v}><line className="gl" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text className="ax" x={L - 6} y={y(v) + 4} textAnchor="end">{fmt(v)}</text></g>)}
+      {labels.map((l, i) => l && <text key={i} className="ax" x={x(i)} y={H - 8} textAnchor="middle">{l}</text>)}
+      {goal != null && <line x1={L} x2={W - R} y1={y(goal)} y2={y(goal)} stroke="var(--faint)" strokeDasharray="4 4" />}
+      {series.map(({ v, c, area }, si) => {
+        const pts = v.map((d, i) => (d == null ? null : ([x(i), y(d), d] as const))).filter(Boolean) as (readonly [number, number, number])[]
+        if (!pts.length) return null
+        const p = pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('')
+        const last = pts[pts.length - 1]
+        return (
+          <g key={si}>
+            {area && <path d={`${p}L${last[0]} ${y(min)}L${pts[0][0]} ${y(min)}Z`} fill={c} opacity=".12" />}
+            <path d={p} fill="none" stroke={c} strokeWidth="2.2" strokeLinejoin="round" />
+            {pts.map((q, i) => <circle key={i} cx={q[0]} cy={q[1]} r={i === pts.length - 1 ? 4.5 : 2.6} fill={i === pts.length - 1 ? c : 'var(--surface)'} stroke={c} strokeWidth="1.8"><title>{fmt(q[2])}</title></circle>)}
+            <text className="ax" x={last[0] - 8} y={last[1] - 10} textAnchor="end" style={{ fill: c, fontWeight: 600 }}>{fmt(last[2])}</text>
+          </g>
+        )
+      })}
+    </svg>
+  )
+}

@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each user reads and writes only their own profile and subcollections
+    // (attempts, bookmarks, mocks).
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Error reports: signed-in users may create reports tagged with their own uid; nobody reads them from the client.
+    match /reports/{id} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.text is string && request.resource.data.text.size() < 4000;
+    }
+  }
+}

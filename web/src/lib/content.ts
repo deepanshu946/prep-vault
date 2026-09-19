@@ -1,0 +1,63 @@
+import type { ContentFile, ContentIndex, Meta, Question } from './types'
+
+const cache = new Map<string, Promise<any>>()
+const get = <T,>(path: string): Promise<T> => {
+  if (!cache.has(path)) {
+    const p = fetch(`/content/${path}`).then((r) => {
+      if (!r.ok) throw new Error(`Could not load ${path} (${r.status})`)
+      return r.json()
+    })
+    p.catch(() => cache.delete(path))
+    cache.set(path, p)
+  }
+  return cache.get(path)!
+}
+
+export const loadIndex = () => get<ContentIndex>('index.json')
+
+/** Loads a content file; each question gets `file` and `meta` attached. */
+export async function loadFile(file: string): Promise<ContentFile> {
+  const doc = await get<ContentFile>(file)
+  for (const q of doc.questions) { q.file = file; q.meta = doc.meta }
+  return doc
+}
+
+/** All live questions of one chapter across sources (one prebuilt file per chapter). */
+export async function loadChapter(subject: string, chapter: string): Promise<Question[]> {
+  const doc = await get<{ metas: Record<string, Meta>; questions: Question[] }>(`chapters/${subject}/${chapter}.json`)
+  for (const q of doc.questions) q.meta = doc.metas[q.file!]
+  return doc.questions
+}
+
+/** "img/x.png" (content-relative) -> "/content/img/x.png". */
+export const contentUrl = (u: string) => (/^img\//.test(u) ? `/content/${u}` : u)
+
+/** Exams a question counts for: the paper's exam, or the bank item's exam_tags. */
+export const examsOf = (q: Question) => (q.meta?.exam ? [q.meta.exam] : q.exam_tags ?? [])
+
+/** Short source tag, e.g. "JAM 26", "TIFR 25", "NPTEL". */
+export function sourceTag(q: Question): string {
+  const m = q.meta
+  if (m?.exam && m.year) return `${({ jam_bt: 'JAM', tifr: 'TIFR', gate_xl: 'GATE', gatb: 'GAT-B' } as Record<string, string>)[m.exam] ?? m.exam} ${String(m.year).slice(-2)}`
+  return (q.file?.split('/')[1] ?? 'bank').toUpperCase()
+}
+
+/** Short licence badge: "Official paper", "CC BY-SA 4.0", "Apache 2.0". */
+export function licenseBadge(license = ''): string {
+  if (/^official/i.test(license)) return 'Official paper'
+  return license.split(/[.(;]/)[0].trim() || 'Original'
+}
+
+export function chapterOf(tax: import('./types').Taxonomy, subject: string, chapter: string) {
+  const s = tax.subjects.find((x) => x.id === subject)
+  return { subject: s, chapter: s?.chapters.find((c) => c.id === chapter) }
+}
+
+/** First paragraph of a markdown stem without images/tables, for list rows. */
+export const stemPreview = (md: string) =>
+  (md.split(/\n\s*\n/)[0] ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, '[figure]').replace(/^\|.*$/gm, '').trim()
+/** Rough plain text, for bookmark labels. */
+export const plain = (md: string, n = 90) => {
+  const t = stemPreview(md).replace(/\$+([^$]*)\$+/g, '$1').replace(/[*_`\\{}]/g, '').replace(/\s+/g, ' ')
+  return t.length > n ? t.slice(0, n - 1) + '…' : t
+}

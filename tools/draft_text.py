@@ -1,0 +1,58 @@
+"""Split a paper's pdftotext output into {number: {stem, options}} drafts (text-layer papers only).
+
+Usage: python3 tools/draft_text.py paper.pdf [--first-page N] > draft.json
+Recognises 'Q.12' / 'Q12.' / '12.' question markers and '(A)'/'A.'/'a.'/'(a)' option markers.
+Page headers/footers repeated on every page are dropped. Math and figures still need manual fixes.
+"""
+import json, re, subprocess, sys, unicodedata
+from collections import Counter
+
+
+def draft(pdf, first_page=1):
+    text = subprocess.run(["pdftotext", "-layout", "-f", str(first_page), str(pdf), "-"], capture_output=True, text=True).stdout
+    text = unicodedata.normalize("NFKC", text)
+    pages = text.split("\f")
+    lines_per_page = [[re.sub(r"\s+", " ", l).strip() for l in p.splitlines() if l.strip()] for p in pages]
+    common = Counter(l for p in lines_per_page for l in set(p))
+    boiler = {l for l, c in common.items() if c >= max(3, len(pages) // 2)}
+    lines = [l for p in lines_per_page for l in p if l not in boiler
+             and not re.fullmatch(r"([A-Z]{2}|Page)?\s*\d+\s*(/|of)\s*\d+", l) and not re.match(r"Section [A-D]\s*:", l)]
+    lines = [re.sub(r"\s+[A-Z]{2} \d+\s*/\s*\d+$", "", l) for l in lines]
+    joined = "\n".join(lines)
+    # drop section headers like "SECTION – A MULTIPLE CHOICE QUESTIONS (MCQ)" and "Q. 1 – Q.10 carry one mark each."
+    joined = re.sub(r"SECTION\s*[–—‐-]\s*[A-D][\s\S]{0,80}?\((?:MCQ|MSQ|NAT)\)", "\n", joined)
+    joined = re.sub(r"Q\.\s*\d+\s*[–-]\s*Q\.\s*\d+\s*carry [a-z]+ marks? each\.?", "\n", joined)
+    joined = re.sub(r"(?<=\S)\s+(?=Q\.\s?\d{1,2}\s)", "\n", joined)          # a question marker mid-line starts a new line
+    joined = re.sub(r"\s+(?=\([B-D]\)\s)", "\n", joined)                     # inline options (A) x (B) y ...
+    lines = [l.strip() for l in joined.split("\n") if l.strip()]
+    q_style = any(re.match(r"^Q\.?\s*\d{1,2}\b", l) for l in lines)
+
+    Q = re.compile(r"^(?:Q\.?\s*(\d{1,2})\.?|(\d{1,2})\.)\s*(.*)$") if not q_style else re.compile(r"^Q\.?\s*(\d{1,2})\.?()\s*(.*)$")
+    OPT = re.compile(r"^\(?([A-Da-d])[\).]\s+(.*)$")
+    out, cur, opt = {}, None, None
+    for l in lines:
+        m = Q.match(l)
+        if m and not re.match(r"^Section|^Q\.\d+\s*[–-]\s*Q", l):
+            n = int(m[1] or m[2])
+            if cur is None or n == cur + 1:
+                cur, opt = n, None
+                out[n] = {"stem": m[3], "options": []}
+                continue
+        if cur is None:
+            continue
+        m = OPT.match(l)
+        if m and len(out[cur]["options"]) == "abcd".index(m[1].lower()):
+            out[cur]["options"].append(m[2]); opt = True
+            continue
+        if opt:
+            out[cur]["options"][-1] += " " + l
+        else:
+            out[cur]["stem"] += (" " if out[cur]["stem"] else "") + l
+    for q in out.values():
+        q["stem"] = re.sub(r"[ \t]+", " ", q["stem"]).strip()
+        q["options"] = [re.sub(r"\s+", " ", o).strip() for o in q["options"]]
+    return out
+
+
+if __name__ == "__main__":
+    json.dump(draft(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1), sys.stdout, indent=1, ensure_ascii=False)

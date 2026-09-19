@@ -1,0 +1,131 @@
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { useApp } from '../state'
+import { Question } from '../components/Question'
+import { Loading } from '../components/ui'
+import { chapterOf, loadFile, plain, sourceTag } from '../lib/content'
+import { fmtMarks, keyText, responseText, scorePaper, signed, type Status } from '../lib/scoring'
+import { fmtDur } from '../lib/stats'
+import type { ContentFile } from '../lib/types'
+
+const f2 = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(2)}` : v.toFixed(2))
+const COLOR: Record<Status, string> = { correct: 'var(--ok)', wrong: 'var(--bad)', unattempted: 'var(--nv)', dropped: 'var(--line-2)' }
+
+export function Results() {
+  const { sid } = useParams()
+  const { data, index, toggleBookmark, report } = useApp()
+  const s = data?.mocks.find((m) => m.id === sid)
+  const [doc, setDoc] = useState<ContentFile | null>(null)
+  const [filter, setFilter] = useState<'all' | 'wrong' | 'unattempted' | 'marked'>('all')
+  const [open, setOpen] = useState<string | null>(null)
+  useEffect(() => { if (s) loadFile(s.file).then(setDoc) }, [s?.file])
+
+  if (!data || !index) return null
+  if (!s || !s.submittedAt) return <p className="muted">Result not found. <Link to="/mocks">Back to mock tests</Link></p>
+  if (!doc) return <Loading what="Scoring" />
+  const neg = doc.meta.negative_fraction ?? {}
+  // Re-scored from the current key, so corrections to the key show up here.
+  const { per, total, sections } = scorePaper(doc.questions, s.answers, neg)
+  const secs = doc.meta.sections?.length ? doc.meta.sections : [{ id: '', name: 'All', type: 'mcq' as const }]
+  const used = s.submittedAt - s.startedAt
+  const nth = data.mocks.filter((m) => m.file === s.file && m.submittedAt && m.submittedAt <= s.submittedAt!).length
+  const t = (id: string) => s.timeMs[id] ?? 0
+  const avg = per.length ? per.reduce((a, p) => a + t(p.q.id), 0) / per.length : 0
+  const wrongNeg = per.filter((p) => p.marks < 0).length
+  const shown = per.filter((p) => filter === 'all' || (filter === 'marked' ? s.marked.includes(p.q.id) : p.status === filter))
+  const openP = per.find((p) => p.q.id === open)
+  const bms = new Set(data.bookmarks.map((b) => b.qid))
+
+  // time-per-question chart
+  const W = 720, H = 190, L = 34, B = 24, T = 14, maxMin = Math.max(3, Math.ceil(Math.max(...per.map((p) => t(p.q.id))) / 60000))
+  const bw = (W - L - 6) / Math.max(1, per.length), y = (m: number) => H - B - (m / maxMin) * (H - B - T)
+  const ticks = [0, Math.round(maxMin / 3), Math.round((2 * maxMin) / 3), maxMin]
+
+  return (
+    <div className="grid" style={{ gap: 22 }}>
+      <div className="res-hero">
+        <div>
+          <div className="eyebrow">{s.title} · submitted {new Date(s.submittedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</div>
+          <div className="bigscore" style={{ marginTop: 8 }}>{total.score.toFixed(2)}<small> / {total.max}</small></div>
+          <div className="fine" style={{ marginTop: 6 }}>{fmtDur(used)} of {fmtDur((doc.meta.duration_min ?? 0) * 60000)} used · attempt #{nth}{total.dropped ? ` · ${total.dropped} dropped question${total.dropped > 1 ? 's' : ''} not scored` : ''}</div>
+          <div className="row" style={{ marginTop: 10 }}><Link className="btn sm" to={`/mock/${s.exam}/${s.year}`}>Retake</Link><Link className="btn ghost sm" to={`/exam/${s.exam}`}>Exam page</Link></div>
+        </div>
+        <div className="ledger">
+          <div><div className="v pos">+{total.earned.toFixed(2)}</div><div className="l">marks earned ({total.correct} correct)</div></div>
+          <div><div className="v neg">{f2(total.negative)}</div><div className="l">negative ({wrongNeg} wrong)</div></div>
+          <div><div className="v">{total.attempted ? ((100 * total.correct) / total.attempted).toFixed(1) : '0'}%</div><div className="l">accuracy ({total.correct} / {total.attempted} attempted)</div></div>
+          <div><div className="v">{total.unattempted}</div><div className="l">left unattempted</div></div>
+        </div>
+      </div>
+
+      <div className="card pad">
+        <div className="sec-title">Section-wise</div>
+        <div className="tscroll"><table className="sect">
+          <thead><tr><th>Section</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Earned</th><th>Negative</th><th>Score</th><th>Avg time/Q</th></tr></thead>
+          <tbody>{secs.map((x) => {
+            const c = sections[x.id]; if (!c) return null
+            const f = neg[x.type] ?? 0, time = per.filter((p) => (p.q.section ?? '') === x.id).reduce((a, p) => a + t(p.q.id), 0)
+            return <tr key={x.id}><td>{x.name} ({f ? `−${fmtMarks(f)} of marks` : 'no negative'})</td><td>{c.attempted} / {c.count - c.dropped}</td><td>{c.correct}</td><td>{c.wrong}</td><td>+{c.earned.toFixed(2)}</td><td className={c.negative ? 'n' : ''}>{f2(c.negative)}</td><td>{c.score.toFixed(2)} / {c.max}</td><td>{fmtDur(time / Math.max(1, c.count))}</td></tr>
+          })}</tbody>
+          <tfoot><tr><td>Total</td><td>{total.attempted} / {total.count - total.dropped}</td><td>{total.correct}</td><td>{total.wrong}</td><td>+{total.earned.toFixed(2)}</td><td className="n">{f2(total.negative)}</td><td>{total.score.toFixed(2)} / {total.max}</td><td>{fmtDur(avg)}</td></tr></tfoot>
+        </table></div>
+      </div>
+
+      <div className="card pad chart">
+        <div className="sec-title"><span>Time per question</span>
+          <span className="lg"><span><i style={{ background: 'var(--ok)', height: 10, width: 10 }} />correct</span><span><i style={{ background: 'var(--bad)', height: 10, width: 10 }} />wrong</span><span><i style={{ background: 'var(--nv)', height: 10, width: 10 }} />unattempted</span><span><i style={{ background: 'var(--ink)', height: 2 }} />avg {fmtDur(avg)}</span></span>
+        </div>
+        <div className="tscroll"><div style={{ minWidth: 560 }}>
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Time spent per question, ${per.length} questions`}>
+            {ticks.map((v) => <g key={v}><line className="gl" x1={L} x2={W} y1={y(v)} y2={y(v)} /><text className="ax" x={L - 6} y={y(v) + 4} textAnchor="end">{v}m</text></g>)}
+            {per.map((p, i) => {
+              const m = t(p.q.id) / 60000
+              return <rect key={p.q.id} x={L + i * bw + 1} y={y(m)} width={Math.max(1, bw - 2)} height={y(0) - y(m)} rx="1.5" fill={COLOR[p.status]} style={{ cursor: 'pointer' }} onClick={() => setOpen(p.q.id)}><title>Q.{p.q.number ?? i + 1}: {fmtDur(t(p.q.id))} · {p.status}</title></rect>
+            })}
+            {secs.map((x) => {
+              const i = per.findIndex((p) => (p.q.section ?? '') === x.id)
+              return i < 0 ? null : <g key={x.id}>{i > 0 && <line x1={L + i * bw} x2={L + i * bw} y1={T} y2={y(0)} stroke="var(--line-2)" strokeDasharray="3 3" />}<text className="ax" x={L + i * bw + 4} y={T} style={{ fontWeight: 600 }}>Sec {x.id}</text></g>
+            })}
+            <line x1={L} x2={W} y1={y(avg / 60000)} y2={y(avg / 60000)} stroke="var(--ink)" strokeWidth="1.2" strokeDasharray="5 4" />
+          </svg>
+        </div></div>
+        <p className="fine" style={{ marginTop: 6 }}>Tall red bars are the costly ones: long time <em>and</em> lost marks. Click a bar to review that question.</p>
+      </div>
+
+      <div className="card pad">
+        <div className="sec-title"><span>Review answers</span>
+          <span className="row" style={{ gap: 6 }}>
+            {([['all', `All ${per.length}`], ['wrong', `Wrong ${total.wrong}`], ['unattempted', `Unattempted ${total.unattempted}`], ['marked', `Marked ${s.marked.length}`]] as const).map(([k, l]) =>
+              <button key={k} className={`chip ${filter === k ? 'on' : ''}`} onClick={() => setFilter(k)}>{l}</button>)}
+          </span>
+        </div>
+        <div className="revlist">
+          <div className="rr h"><span>Q</span><span>Type</span><span>Topic</span><span>Yours</span><span>Key</span><span>Marks</span><span /></div>
+          {shown.map((p) => {
+            const ch = chapterOf(index.taxonomy, p.q.subject, p.q.chapter).chapter
+            return (
+              <div className="rr" key={p.q.id}>
+                <span className="mono">Q.{p.q.number}</span>
+                <span className={`pill ${p.q.type}`}>{p.q.type.toUpperCase()}</span>
+                <span><span className="mono muted" style={{ fontSize: 12 }}>{fmtDur(t(p.q.id))}</span> · {ch?.subtopics[p.q.subtopic] ?? ch?.name ?? p.q.chapter}</span>
+                <span className="mono">{responseText(p.q, s.answers[p.q.id])}</span>
+                <span className="mono">{p.status === 'dropped' ? 'dropped' : keyText(p.q)}</span>
+                <span className="mono" style={{ color: `var(--${p.marks < 0 ? 'bad' : p.marks > 0 ? 'ok' : 'muted'})` }}>{p.status === 'dropped' ? '—' : signed(p.marks)}</span>
+                <button className={`btn sm ${open === p.q.id ? 'primary' : ''}`} onClick={() => setOpen(open === p.q.id ? null : p.q.id)}>{open === p.q.id ? 'Close' : 'View'}</button>
+              </div>
+            )
+          })}
+        </div>
+        {openP && (
+          <div style={{ marginTop: 14 }}>
+            <Question key={openP.q.id} q={openP.q} mode="review" label={`Q.${openP.q.number}`} response={s.answers[openP.q.id]}
+              crumbs={`${s.title} · ${chapterOf(index.taxonomy, openP.q.subject, openP.q.chapter).chapter?.name ?? ''}`}
+              bookmarked={bms.has(openP.q.id)}
+              onBookmark={() => toggleBookmark({ qid: openP.q.id, file: s.file, subject: openP.q.subject, chapter: openP.q.chapter, label: plain(openP.q.stem), tag: sourceTag(openP.q), at: Date.now() })}
+              onReport={(reason, text) => report({ qid: openP.q.id, reason, text })} />
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

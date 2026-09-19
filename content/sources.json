@@ -1,0 +1,120 @@
+{
+ "_doc": "One entry per content source. tools/validate.py fails if a content file is not listed here; tools/build_all.py runs every builder. status: live | draft | retired.",
+ "jam_bt_2023": {
+  "kind": "pyq",
+  "exam": "jam_bt",
+  "year": 2023,
+  "name": "IIT JAM 2023 Biotechnology (BT)",
+  "paper_url": "https://jam2026.iitb.ac.in/files/BT2023.pdf",
+  "key_url": "https://media.collegedekho.com/media/uploads/2023/08/01/biotechnology-key.pdf",
+  "license": "Official question paper and answer key (JAM 2023), reproduced for education; solutions original",
+  "builder": "tools/papers/jam_bt_2023.py",
+  "files": [
+   "pyq/jam_bt/2023.json"
+  ],
+  "status": "live"
+ },
+ "jam_bt_2024": {
+  "kind": "pyq",
+  "exam": "jam_bt",
+  "year": 2024,
+  "name": "IIT JAM 2024 Biotechnology (BT)",
+  "paper_url": "https://jam2026.iitb.ac.in/files/BT2024.pdf",
+  "key_url": "https://jam.iitm.ac.in/jam24/syllabus/qp_download.php?name=KeyBT",
+  "license": "Official question paper and answer key (JAM 2024), reproduced for education; solutions original",
+  "builder": "tools/papers/jam_bt_2024.py",
+  "files": [
+   "pyq/jam_bt/2024.json"
+  ],
+  "status": "live"
+ },
+ "jam_bt_2025": {
+  "kind": "pyq",
+  "exam": "jam_bt",
+  "year": 2025,
+  "name": "IIT JAM 2025 Biotechnology (BT)",
+  "paper_url": "https://jam2026.iitb.ac.in/files/BT2025.pdf",
+  "key_url": "https://jam2025.iitd.ac.in/jam2025/BT_Finalkey.pdf",
+  "license": "Official question paper and answer key (JAM 2025), reproduced for education; solutions original",
+  "builder": "tools/papers/jam_bt_2025.py",
+  "files": [
+   "pyq/jam_bt/2025.json"
+  ],
+  "status": "live"
+ },
+ "jam_bt_2026": {
+  "kind": "pyq",
+  "exam": "jam_bt",
+  "year": 2026,
+  "name": "IIT JAM 2026 Biotechnology (BT)",
+  "paper_url": "https://jam2026.iitb.ac.in/files/BT_QP.pdf",
+  "key_url": "https://jam2026.iitb.ac.in/files/BT_AK.pdf",
+  "license": "Official question paper © IIT Bombay (JAM 2026), reproduced for education; solutions original",
+  "builder": "tools/papers/jam_bt_2026.py",
+  "files": [
+   "pyq/jam_bt/2026.json"
+  ],
+  "status": "live"
+ },
+ "tifr_2025": {
+  "kind": "pyq",
+  "exam": "tifr",
+  "year": 2025,
+  "name": "TIFR GS 2025 Biology (JGEEBILS)",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_Biology.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_Biology.pdf",
+  "license": "Official question paper and final answer key © TIFR, reproduced for education; solutions original",
+  "builder": "tools/papers/tifr_2025.py",
+  "files": [
+   "pyq/tifr/2025.json"
+  ],
+  "status": "live"
+ },
+ "jam_bl_2019": {
+  "kind": "sister_exam",
+  "exam": "jam_bl",
+  "year": 2019,
+  "name": "IIT JAM 2019 Biological Sciences (BL)",
+  "paper_url": "https://drive.google.com/file/d/1ZcGHDX4n91Hf1ovXxY-IENcDV9m_1kTi/view",
+  "key_url": "https://drive.google.com/file/d/1zDRsZaTZCl1OmpHb5o8S1cUAng1Ibb3J/view",
+  "license": "Official JAM 2019 question paper and answer key (via jam.iitb.ac.in), reproduced for education; solutions original",
+  "builder": "tools/papers/bank_jam_bl_2019.py",
+  "files": [
+   "bank/jam_bl/2019.json"
+  ],
+  "status": "live"
+ },
+ "nptel": {
+  "kind": "concept_practice",
+  "name": "NPTEL · Biochemistry (IIT Madras), noc21_bt19 assignments",
+  "paper_url": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/102106087/",
+  "license": "CC BY-SA 4.0 (NPTEL). Adapted: string-answer questions omitted; solutions original.",
+  "builder": "tools/papers/bank_nptel.py",
+  "files": [
+   "bank/nptel/noc21_bt19.json"
+  ],
+  "status": "live"
+ },
+ "medmcqa": {
+  "kind": "concept_practice",
+  "name": "MedMCQA (AIIMS / NEET-PG style questions), validation split",
+  "paper_url": "https://huggingface.co/datasets/openlifescienceai/medmcqa",
+  "license": "Apache 2.0. Curated: clinical items dropped, text artefacts fixed, solutions original.",
+  "builder": "tools/papers/bank_medmcqa.py",
+  "files": [
+   "bank/medmcqa/biochem_micro_val.json"
+  ],
+  "status": "live"
+ },
+ "orig": {
+  "kind": "original",
+  "name": "Original TIFR-style questions (drafted by Claude)",
+  "paper_url": "n/a",
+  "license": "Original content of this site",
+  "builder": "tools/papers/bank_orig.py",
+  "files": [
+   "bank/original/tifr_style_01.json"
+  ],
+  "status": "live"
+ }
+}

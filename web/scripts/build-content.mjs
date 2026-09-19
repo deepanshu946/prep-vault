@@ -1,0 +1,62 @@
+// Copies ../content into public/content and writes public/content/index.json
+// (taxonomy + paper list + bank file list + question counts per exam/chapter/subtopic),
+// plus chapters/<subject>/<chapter>.json: every live question of one chapter across sources, so a chapter page loads one file.
+// Nothing here is per-paper: every *.json under pyq/ and bank/ is picked up. Admin/build files are not published.
+import fs from 'node:fs'
+import path from 'node:path'
+
+const SRC = path.resolve(import.meta.dirname, '../../content')
+const DST = path.resolve(import.meta.dirname, '../public/content')
+
+fs.rmSync(DST, { recursive: true, force: true })
+const PRIVATE = ['sources.json', 'reviews.json', 'review_queue.json', 'corrections.json']
+fs.cpSync(SRC, DST, { recursive: true, filter: (f) => !PRIVATE.includes(path.relative(SRC, f)) })
+
+const taxonomy = JSON.parse(fs.readFileSync(path.join(SRC, 'taxonomy.json'), 'utf8'))
+const papers = [], bank = [], counts = {}, shards = {}
+const jsonFiles = (dir) => fs.existsSync(dir)
+  ? fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.json')).map((f) => path.join(dir, f)).sort()
+  : []
+
+for (const kind of ['pyq', 'bank']) {
+  for (const abs of jsonFiles(path.join(SRC, kind))) {
+    const file = path.relative(SRC, abs).split(path.sep).join('/')
+    let doc
+    try { doc = JSON.parse(fs.readFileSync(abs, 'utf8')) } catch (e) { console.warn(`skip ${file}: ${e.message}`); continue }
+    const meta = doc.meta ?? {}, qs = doc.questions ?? []
+    const live = qs.filter((q) => !q.dropped && !q.retired)
+    const chapters = [...new Set(live.map((q) => `${q.subject}/${q.chapter}`))]
+    const group = kind === 'pyq' ? 'pyq' : file.split('/')[1]
+    for (const q of live) {
+      const sh = (shards[`${q.subject}/${q.chapter}`] ??= { metas: {}, questions: [] })
+      sh.metas[file] = meta
+      sh.questions.push({ ...q, file })
+      for (const ex of kind === 'pyq' ? [meta.exam] : (q.exam_tags ?? [])) {
+        const c = ((counts[ex] ??= {})[`${q.subject}/${q.chapter}`] ??= { n: 0, sub: {} })
+        c.n++
+        c.sub[q.subtopic] = (c.sub[q.subtopic] ?? 0) + 1
+      }
+    }
+    const base = { file, group, name: meta.source, license: meta.license, count: qs.length, chapters }
+    if (kind === 'bank') { bank.push(base); continue }
+    papers.push({
+      ...base,
+      exam: meta.exam, year: meta.year, duration_min: meta.duration_min,
+      total_marks: meta.total_marks ?? qs.filter((q) => !q.dropped).reduce((s, q) => s + (q.marks ?? 0), 0),
+      negative_fraction: meta.negative_fraction ?? {},
+      sections: (meta.sections ?? []).map((s) => {
+        const sq = qs.filter((q) => q.section === s.id)
+        return { ...s, count: sq.length, marks: [...new Set(sq.map((q) => q.marks))].sort() }
+      }),
+    })
+  }
+}
+papers.sort((a, b) => a.exam.localeCompare(b.exam) || b.year - a.year)
+
+// ponytail: one file per chapter; split into parts if a chapter file passes ~2 MB.
+for (const [key, doc] of Object.entries(shards)) {
+  fs.mkdirSync(path.join(DST, 'chapters', key.split('/')[0]), { recursive: true })
+  fs.writeFileSync(path.join(DST, 'chapters', `${key}.json`), JSON.stringify(doc))
+}
+fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify({ taxonomy, papers, bank, counts, built: new Date().toISOString() }))
+console.log(`content: ${papers.length} papers, ${bank.length} bank files, ${Object.keys(shards).length} chapter files`)
