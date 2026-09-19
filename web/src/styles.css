@@ -514,3 +514,7 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 /* phones: keep the top bar on one line; the nav scrolls sideways if needed */
 @media (max-width:560px){.app-top{flex-wrap:nowrap}.app-top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.app-top nav::-webkit-scrollbar{display:none}.themebtn{margin-left:0}}
 .app-top nav a{white-space:nowrap}
+/* section practice */
+.h-sub{font:500 13px var(--ui);color:var(--faint);margin-left:10px;vertical-align:3px}
+.filters label.none{color:var(--faint)}
+.filters .subgrp{font-size:12px;font-weight:600;color:var(--faint);margin-top:6px}

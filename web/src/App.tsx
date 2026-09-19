@@ -28,6 +28,7 @@ export function App() {
               <Route path="/exam/:id" element={<Exam />} />
               <Route path="/practice" element={<PracticeIndex />} />
               <Route path="/practice/:exam" element={<PracticeExam />} />
+              <Route path="/practice/:exam/s/:section" element={<Practice />} />
               <Route path="/practice/:subject/:chapter" element={<Practice />} />
               <Route path="/mocks" element={<Mocks />} />
               <Route path="/result/:sid" element={<Results />} />

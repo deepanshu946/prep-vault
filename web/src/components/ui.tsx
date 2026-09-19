@@ -66,7 +66,7 @@ export function SyllabusTree({ exam }: { exam: string }) {
               return (
                 <summary>
                   <span className="car">▸</span>
-                  <span>{sec.name}<span className="n">{sec.chapters.length} ch</span></span>
+                  <span><Link to={`/practice/${exam}/s/${sec.id}`} title={`Practise all of ${sec.name}`}>{sec.name}</Link><span className="n">{sec.chapters.length} ch</span></span>
                   <span className="prog"><span>{mine.length} / {n}</span><Bar v={n ? (100 * mine.length) / n : 0} /></span>
                   <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
                 </summary>
