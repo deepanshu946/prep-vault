@@ -391,5 +391,104 @@
    "verification": "flagged",
    "verified": false
   }
+ },
+ {
+  "qid": "gate_xl-2023-q54",
+  "file": "pyq/gate_xl/2023.json",
+  "source": "gate_xl_2023",
+  "status": "flagged",
+  "reason": "Answer 12 assumes an unreduced (diploid) pollen from total nondisjunction; single-chromosome nondisjunction would give 7 or 9.",
+  "paper_url": "https://gate2025.iitr.ac.in/doc/download/2023/xl_2023.pdf",
+  "key_url": "https://gate.iitk.ac.in/GATE2023/doc/papers/2023/ANS/XL_ANS_GATE2023.pdf",
+  "question": {
+   "id": "gate_xl-2023-q54",
+   "number": 54,
+   "section": "XL-R",
+   "subject": "bio",
+   "chapter": "plant-biology",
+   "subtopic": "development",
+   "type": "nat",
+   "marks": 1,
+   "stem": "The ovule of a diploid species with 2n = 8 undergoes double fertilization. If the pollen is contributed by an individual with meiotic nondisjunction, the chromosome number of the zygote will be _________.",
+   "answer": 12.0,
+   "solution": "n = 4. Complete meiotic nondisjunction gives an unreduced (2n = 8) male gamete, so the zygote = 4 + 8 = 12.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Answer 12 assumes an unreduced (diploid) pollen from total nondisjunction; single-chromosome nondisjunction would give 7 or 9.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2023-q80",
+  "file": "pyq/gate_xl/2023.json",
+  "source": "gate_xl_2023",
+  "status": "flagged",
+  "reason": "Carboxysomes are also bounded only by a protein shell (not a lipid membrane); official key (BD) counts them as bounded.",
+  "paper_url": "https://gate2025.iitr.ac.in/doc/download/2023/xl_2023.pdf",
+  "key_url": "https://gate.iitk.ac.in/GATE2023/doc/papers/2023/ANS/XL_ANS_GATE2023.pdf",
+  "question": {
+   "id": "gate_xl-2023-q80",
+   "number": 80,
+   "section": "XL-S",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "prokaryotic-structure",
+   "type": "msq",
+   "marks": 2,
+   "stem": "Which of the following is/are non-membrane bound inclusion bodies?",
+   "options": [
+    "Carboxysomes",
+    "Cyanophycin granules",
+    "Poly-β-hydroxybutyrate granules",
+    "Polyphosphate granules"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Cyanophycin and polyphosphate granules lie free in the cytoplasm; PHB granules are coated by a protein/phospholipid layer.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Carboxysomes are also bounded only by a protein shell (not a lipid membrane); official key (BD) counts them as bounded.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2023-q112",
+  "file": "pyq/gate_xl/2023.json",
+  "source": "gate_xl_2023",
+  "status": "flagged",
+  "reason": "Two correct pairs: vinegar–Acetobacter aceti (official key A) and ethanol–Saccharomyces cerevisiae (C); both accepted.",
+  "paper_url": "https://gate2025.iitr.ac.in/doc/download/2023/xl_2023.pdf",
+  "key_url": "https://gate.iitk.ac.in/GATE2023/doc/papers/2023/ANS/XL_ANS_GATE2023.pdf",
+  "question": {
+   "id": "gate_xl-2023-q112",
+   "number": 112,
+   "section": "XL-U",
+   "subject": "bio",
+   "chapter": "food-technology",
+   "subtopic": "food-microbiology",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Some of the industrial products are produced by fermentation processes. Identify the correct pair of product and fermentative microorganism.",
+   "options": [
+    "Vinegar - Acetobacter aceti",
+    "Citric acid - Enterbacter aerogenes",
+    "Ethanol - Saccharomyces cerevisiae",
+    "L-Lysine - Aspergillus niger"
+   ],
+   "answer": 0,
+   "solution": "Acetobacter aceti oxidises ethanol to acetic acid (vinegar). Saccharomyces cerevisiae for ethanol is also a correct pair.",
+   "images": [],
+   "reviewed": false,
+   "alt_answers": [
+    2
+   ],
+   "flag": "Two correct pairs: vinegar–Acetobacter aceti (official key A) and ethanol–Saccharomyces cerevisiae (C); both accepted.",
+   "verification": "flagged",
+   "verified": false
+  }
  }
 ]
