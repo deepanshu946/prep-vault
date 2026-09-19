@@ -125,7 +125,7 @@ def tifr_paper(year, rows, key, url, notes="", sections=TIFR_SECTIONS, one_mark=
     """TIFR JGEEBILS paper: key = 'ABCD…' string (one letter per question, '-' = dropped) or {n: letter}.
     Marks inferred as `one_mark` × 1-mark then 2-mark questions per section (as labelled in GS2024)."""
     key = dict(enumerate(key, 1)) if isinstance(key, str) else key
-    assert len(rows) == len(key) == sections[-1][3], (len(rows), len(key))
+    assert len(key) == sections[-1][3] and all(r[0] in key for r in rows), (len(rows), len(key))  # rows may skip questions
     sec = lambda n: next(s for s in sections if s[2] <= n <= s[3])
     meta = {"source": f"TIFR GS {year} Biology (JGEEBILS)", "exam": "tifr", "year": year, "duration_min": 180,
             "source_url": url, "key_url": url,
