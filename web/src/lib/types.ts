@@ -54,5 +54,7 @@ export interface MockSession {
   submittedAt?: number; result?: MockResult
 }
 export interface Profile { name: string; targets: string[] }
-export interface UserData { profile: Profile; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }
+/** Running totals kept on users/{uid}: per "subject/chapter/subtopic" counts, plus every day (YYYY-MM-DD) with an attempt. */
+export interface Stats { sub: Record<string, { n: number; correct: number; ms: number }>; days: string[] }
+export interface UserData { profile: Profile; stats: Stats; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }
 export interface User { uid: string; name: string; email?: string; local?: boolean }

@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, NavLink, Outlet, Route, Routes, useNavigate } from 'react-router'
 import { AppProvider, useApp } from './state'
 import { Loading, Logo } from './components/ui'
+import { firebaseConfigured, setGuest } from './lib/data'
 import { Login } from './pages/Login'
 import { Home } from './pages/Home'
 import { Exam, Mocks } from './pages/Exam'
@@ -8,6 +9,10 @@ import { Practice, PracticeIndex } from './pages/Practice'
 import { Mock } from './pages/Mock'
 import { Results } from './pages/Results'
 import { Dashboard } from './pages/Dashboard'
+import { lazy, Suspense } from 'react'
+
+// Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
+const AdminReview = import.meta.env.DEV ? lazy(() => import('./pages/AdminReview')) : null
 
 export function App() {
   return (
@@ -15,6 +20,7 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
+          {AdminReview && <Route path="/admin/review" element={<Suspense><AdminReview /></Suspense>} />}
           <Route element={<Gate />}>
             <Route path="/mock/:exam/:year" element={<Mock />} />
             <Route element={<Shell />}>
@@ -69,7 +75,9 @@ function Shell() {
           ? <span className="avatar" title="Local mode: progress is stored in this browser only">{initials}</span>
           : <button className="avatar" title={`Signed in as ${user?.email ?? user?.name}. Click to sign out.`} onClick={() => be?.signOut().then(() => nav('/login'))}>{initials}</button>}
       </header>
-      {user?.local && <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>}
+      {user?.local && (firebaseConfigured
+        ? <div className="localbar">Guest mode — progress is saved in this browser only. <button className="linkbtn" style={{ margin: 0 }} onClick={() => setGuest(false)}>Sign in to sync it across devices</button></div>
+        : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
       <main className="app-body"><Outlet /></main>
     </>
   )

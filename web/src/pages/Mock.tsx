@@ -112,7 +112,8 @@ export function Mock() {
   const update = (patch: Partial<MockSession>) => saveMock({ ...s, ...patch })
   const go = (i: number, patch: Partial<MockSession> = {}) => {
     if (i < 0) return
-    saveMock({ ...withTime({ ...s, ...patch }), cur: Math.min(i, qs.length - 1) }); setSheet(false)
+    const to = Math.min(i, qs.length - 1)
+    saveMock({ ...withTime({ ...s, ...patch }), cur: to }, qs[to]?.section !== cur.section); setSheet(false)
   }
   const setAnswer = (r: Response) => {
     if (limitHit) return
