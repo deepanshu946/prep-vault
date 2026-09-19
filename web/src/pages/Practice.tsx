@@ -183,7 +183,7 @@ export function Practice() {
                 <span className={`sdot ${st ? (st.ok ? 'ok' : 'bad') : 'new'}`} aria-label={st ? (st.ok ? 'correct' : 'wrong') : 'unsolved'}>{st ? (st.ok ? '✓' : '✗') : ''}</span>
                 <span>
                   <Md inline className="stem">{stemPreview(q.stem)}</Md>
-                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span><span>{sourceTag(q)}</span>{q.number ? <span>· Q.{q.number}</span> : null}{q.verified && <span className="pill ok">✓</span>}{bms.has(q.id) && <span>· bookmarked</span>}</span>
+                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span><span>{sourceTag(q)}</span>{q.number ? <span>· Q.{q.number}</span> : null}{q.corrected ? <span className="qflag fixed">· answer corrected</span> : q.flag && !q.dropped ? <span className="qflag">· under review</span> : null}{bms.has(q.id) && <span>· bookmarked</span>}</span>
                 </span>
               </button>
             )
