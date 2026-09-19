@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import type { ReactNode } from 'react'
 import { useApp } from '../state'
 import { acc, accCls, latestByQ, pct } from '../lib/stats'
-import type { MockSession, PaperEntry, Taxonomy } from '../lib/types'
+import type { Kind, MockSession, PaperEntry, Taxonomy } from '../lib/types'
 
 export const I = {
   bm: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 3h12v18l-6-4-6 4z" /></svg>,
@@ -48,12 +48,15 @@ export function examSections(tax: Taxonomy, exam: string) {
   return raw.map((sec) => ({ ...sec, chapters: sec.chapters.map((k) => byKey.get(k)).filter((x): x is { subject: string; ch: Ch } => !!x) })).filter((sec) => sec.chapters.length)
 }
 
-export function SyllabusTree({ exam }: { exam: string }) {
+export function SyllabusTree({ exam, kind }: { exam: string; kind?: Kind }) {
   const { index, data } = useApp()
   const opened = readOpen()
   if (!index || !data) return null
-  const all = [...latestByQ(data.attempts.filter((a) => a.exams.includes(exam))).values()]
-  const total = (key: string, st?: string) => { const c = index.counts[exam]?.[key]; return c ? (st ? c.sub[st] ?? 0 : c.n) : 0 }
+  // with `kind`, only that section's questions and attempts count (previous-year papers vs question bank)
+  const all = [...latestByQ(data.attempts.filter((a) => a.exams.includes(exam) && (!kind || (a.file.startsWith('pyq/') ? 'pyq' : 'bank') === kind))).values()]
+  const counts = kind ? index.counts_by?.[kind] ?? {} : index.counts
+  const total = (key: string, st?: string) => { const c = counts[exam]?.[key]; return c ? (st ? c.sub[st] ?? 0 : c.n) : 0 }
+  const base = kind ? `/practice/${exam}/${kind}` : `/practice/${exam}`
   return (
     <div className="tree">
       {examSections(index.taxonomy, exam).map((sec) => {
@@ -66,7 +69,7 @@ export function SyllabusTree({ exam }: { exam: string }) {
               return (
                 <summary>
                   <span className="car">▸</span>
-                  <span><Link to={`/practice/${exam}/s/${sec.id}`} title={`Practise all of ${sec.name}`}>{sec.name}</Link><span className="n">{sec.chapters.length} ch</span></span>
+                  <span><Link to={`${base}/s/${sec.id}`} title={`Practise all of ${sec.name}`}>{sec.name}</Link><span className="n">{sec.chapters.length} ch</span></span>
                   <span className="prog"><span>{mine.length} / {n}</span><Bar v={n ? (100 * mine.length) / n : 0} /></span>
                   <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
                 </summary>
@@ -74,7 +77,7 @@ export function SyllabusTree({ exam }: { exam: string }) {
             })()}
             {sec.chapters.map(({ subject, ch: c }) => {
               const key = `${subject}/${c.id}`, cid = `${sid}:${key}`, mine = all.filter((a) => `${a.subject}/${a.chapter}` === key)
-              const n = total(key), a = acc(mine), to = `/practice/${subject}/${c.id}?exam=${exam}`
+              const n = total(key), a = acc(mine), to = `/practice/${subject}/${c.id}?exam=${exam}${kind ? `&kind=${kind}` : ''}`
               return (
                 <details className="chap" key={key} open={opened.has(cid)} onToggle={onToggle(cid)}>
                   <summary>

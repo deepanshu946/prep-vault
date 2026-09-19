@@ -142,7 +142,7 @@ def write(site, exam):
     out = REPO / "content/bank" / f"web_{site}" / f"{exam}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"meta": {
-        "kind": "web_bank", "source": f"{SITES[site]} practice questions listed for {exam}", "source_url": qs[0]["source_url"] if qs else "",
+        "kind": "web_bank", "source": f"{SITES[site]} practice sets", "source_url": qs[0]["source_url"] if qs else "",
         "license": f"Questions from {SITES[site]} pages listed for this exam (per-question source_url); answer key and explanation as published there, checked for consistency; excludes PYQs",
         "notes": "auto_tag: chapter/subtopic assigned by keyword rules (tools/webtag.py), best effort."}, "questions": qs}, indent=1, ensure_ascii=False))
     print(out.relative_to(REPO), len(qs))

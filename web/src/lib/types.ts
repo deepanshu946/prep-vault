@@ -21,11 +21,15 @@ export interface Question {
   /** The official key was wrong: `answer` is the corrected key, `official_answer` what the exam body published. */
   corrected?: boolean; official_answer?: Key
   // attached at load time
+  /** Web question-bank items: the page they came from, and whether chapter/subtopic were assigned by keyword rules. */
+  source_url?: string; source_label?: string; auto_tag?: boolean
   file?: string; meta?: Meta
 }
 
 export interface ContentFile { meta: Meta; questions: Question[] }
 
+export type Kind = 'pyq' | 'bank'
+export type Counts = Record<string, Record<string, { n: number; sub: Record<string, number> }>>
 export interface FileEntry { file: string; group: string; name: string; license?: string; count: number; chapters: string[] }
 export interface PaperEntry extends FileEntry {
   exam: string; year: number; duration_min?: number; total_marks: number; negative_fraction: NegFrac; sections: Section[]
@@ -38,7 +42,9 @@ export interface Taxonomy {
 }
 export interface ContentIndex {
   taxonomy: Taxonomy; papers: PaperEntry[]; bank: FileEntry[]
-  counts: Record<string, Record<string, { n: number; sub: Record<string, number> }>>
+  counts: Counts
+  /** counts split by kind: previous-year papers vs question bank */
+  counts_by?: Record<Kind, Counts>
 }
 
 /** User response: mcq option index, msq index list, nat raw text. */

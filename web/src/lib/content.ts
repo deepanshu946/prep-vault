@@ -39,8 +39,12 @@ export const examsOf = (q: Question) => (q.meta?.exam ? [q.meta.exam] : q.exam_t
 export function sourceTag(q: Question): string {
   const m = q.meta
   if (m?.exam && m.year) return `${({ jam_bt: 'JAM', tifr: 'TIFR', gate_xl: 'GATE', gatb: 'GAT-B' } as Record<string, string>)[m.exam] ?? m.exam} ${String(m.year).slice(-2)}`
+  if (q.source_label) return q.source_label.split(' · ')[0]
   return (q.file?.split('/')[1] ?? 'bank').toUpperCase()
 }
+
+/** Which section a question belongs to: previous-year papers or the question bank. */
+export const kindOf = (q: Question): 'pyq' | 'bank' => (q.file?.startsWith('pyq/') ? 'pyq' : 'bank')
 
 /** Short licence badge: "Official paper", "CC BY-SA 4.0", "Apache 2.0". */
 export function licenseBadge(license = ''): string {
