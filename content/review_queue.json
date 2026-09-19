@@ -78,5 +78,526 @@
    "verification": "flagged",
    "verified": false
   }
+ },
+ {
+  "qid": "tifr-2026-q05",
+  "file": "pyq/tifr/2026.json",
+  "source": "tifr_2026",
+  "status": "flagged",
+  "reason": "Underdetermined as written: one strand's cytosine count does not fix the duplex length unless C is assumed to be split equally between the strands (the official key, 1200 bp, assumes this).",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
+  "question": {
+   "id": "tifr-2026-q05",
+   "number": 5,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "nucleic-acids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A DNA molecule is 60% G + C. If one strand has 360 cytosine bases, what is the total number of base pairs?",
+   "options": [
+    "1500",
+    "1200",
+    "600",
+    "3000"
+   ],
+   "answer": 1,
+   "solution": "The intended reading: the 360 C on one strand is half of all C. Total C = 720 = total G, so G + C = 1440 bases = 60% of all bases → 2400 bases = 1200 bp. (Strictly, one strand's C count alone does not fix the total; the key assumes C is split equally between strands.)",
+   "images": [],
+   "reviewed": false,
+   "flag": "Underdetermined as written: one strand's cytosine count does not fix the duplex length unless C is assumed to be split equally between the strands (the official key, 1200 bp, assumes this).",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "tifr-2026-q45",
+  "file": "pyq/tifr/2026.json",
+  "source": "tifr_2026",
+  "status": "flagged",
+  "reason": "Graph C (backward rate high, forward rate zero, converging to the same value) is also a valid approach to equilibrium if the reaction starts from products. Official key B assumes a start from reactants.",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
+  "question": {
+   "id": "tifr-2026-q45",
+   "number": 45,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "equilibrium",
+   "subtopic": "chemical-equilibrium",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Which of the following graphs correctly represents the equilibrium condition? (r_f = rate of forward reaction, r_b = rate of backward reaction)",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 1,
+   "solution": "Starting from reactants, the forward rate starts high and falls while the backward rate starts at zero and rises; equilibrium is reached when the two become equal and stay constant (graph B). A never equalises; D has both rates rising from zero.",
+   "images": [
+    "img/tifr/2026/q45.png"
+   ],
+   "reviewed": false,
+   "flag": "Graph C (backward rate high, forward rate zero, converging to the same value) is also a valid approach to equilibrium if the reaction starts from products. Official key B assumes a start from reactants.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "tifr-2024-q36",
+  "file": "pyq/tifr/2024.json",
+  "source": "tifr_2024",
+  "status": "flagged",
+  "reason": "Debatable key: acetyl bromide is generally the more reactive acylating agent (better leaving group). The official key (b, acetyl chloride) reads 'better electrophilic center' as carbonyl δ+ from the more electronegative Cl.",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Bio_JGEEBILS.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Bio_JGEEBILS.pdf",
+  "question": {
+   "id": "tifr-2024-q36",
+   "number": 36,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "organic-compounds",
+   "subtopic": "carbonyls-acids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which is a better electrophilic center?",
+   "options": [
+    "CH3(CO)CH3",
+    "CH3(CO)Cl",
+    "CH3(CO)H",
+    "CH3(CO)Br"
+   ],
+   "answer": 1,
+   "solution": "Chlorine's strong −I effect (with weak +M back-donation) makes the acyl-chloride carbonyl carbon highly δ+, more than in ketones or aldehydes. The key prefers the chloride over the bromide on electronegativity.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Debatable key: acetyl bromide is generally the more reactive acylating agent (better leaving group). The official key (b, acetyl chloride) reads 'better electrophilic center' as carbonyl δ+ from the more electronegative Cl.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "tifr-2021-q22",
+  "file": "pyq/tifr/2021.json",
+  "source": "tifr_2021",
+  "status": "flagged",
+  "reason": "Key (b) not independently verifiable from first principles; membrane tension depends on composition and cytoskeletal attachment.",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2021_QP_BIO.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2021_QP_BIO.pdf",
+  "question": {
+   "id": "tifr-2021-q22",
+   "number": 22,
+   "section": "B",
+   "subject": "bio",
+   "chapter": "cell-biology",
+   "subtopic": "membranes-transport",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which of the following is true regarding the surface tension of plasma membrane?",
+   "options": [
+    "Surface tension of plasma membrane is more than pure lipid structures",
+    "Surface tension of plasma membrane is less than pure lipid structures",
+    "Surface tension of plasma membrane is same as that of pure lipid structures",
+    "Plasma membranes do not have surface tension"
+   ],
+   "answer": 1,
+   "solution": "Proteins and other components inserted in the lipid bilayer lower the membrane's effective tension compared with a pure lipid bilayer (official key).",
+   "images": [],
+   "reviewed": false,
+   "flag": "Key (b) not independently verifiable from first principles; membrane tension depends on composition and cytoskeletal attachment.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "tifr-2019-q22",
+  "file": "pyq/tifr/2019.json",
+  "source": "tifr_2019",
+  "status": "flagged",
+  "reason": "Options (a) 'T1 is greater than T2' and (b) 'T2 is less than T1' are equivalent; both are accepted. Official key (a).",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2019_QP_BIO.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2019_QP_BIO.pdf",
+  "question": {
+   "id": "tifr-2019-q22",
+   "number": 22,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "electromagnetism",
+   "subtopic": "current",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The voltage measured across a metal bar is plotted as a function of applied current, at two different temperatures (T1 and T2). Which of the following statements is correct?",
+   "options": [
+    "T1 is greater than T2",
+    "T2 is less than T1",
+    "T1 is equal to T2",
+    "T1 could be less than or greater than T2 depending on which metal it is"
+   ],
+   "answer": 0,
+   "solution": "The slope V/I is the resistance; T1 has the higher resistance. A metal's resistance rises with temperature, so T1 > T2. (Options (a) and (b) say the same thing.)",
+   "images": [
+    "img/tifr/2019/q22.png"
+   ],
+   "reviewed": false,
+   "alt_answers": [
+    1
+   ],
+   "flag": "Options (a) 'T1 is greater than T2' and (b) 'T2 is less than T1' are equivalent; both are accepted. Official key (a).",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "tifr-2019-q52",
+  "file": "pyq/tifr/2019.json",
+  "source": "tifr_2019",
+  "status": "flagged",
+  "reason": "Debatable key: textbooks (e.g. Alberts) contrast channels (rate rises roughly linearly with concentration, graph A) with carriers (saturating, graph D). The official key gives (D).",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2019_QP_BIO.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2019_QP_BIO.pdf",
+  "question": {
+   "id": "tifr-2019-q52",
+   "number": 52,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "cell-biology",
+   "subtopic": "membranes-transport",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Of the graphs shown below, which is most representative of the kinetics of ion transport through a membrane channel?",
+   "options": [
+    "Graph (A)",
+    "Graph (B)",
+    "Graph (C)",
+    "Graph (D)"
+   ],
+   "answer": 3,
+   "solution": "The official key takes the saturating curve (D): at high ion concentrations the channel's conduction rate levels off.",
+   "images": [
+    "img/tifr/2019/q52.png"
+   ],
+   "reviewed": false,
+   "flag": "Debatable key: textbooks (e.g. Alberts) contrast channels (rate rises roughly linearly with concentration, graph A) with carriers (saturating, graph D). The official key gives (D).",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "tifr-2017-q15",
+  "file": "pyq/tifr/2017.json",
+  "source": "tifr_2017",
+  "status": "flagged",
+  "reason": "Both (a) non-decreasing and (d) increasing are true: 1 + cos x vanishes only at isolated points, so x + sin x is strictly increasing. Official key (a); (d) also accepted.",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2017_QP_BIO.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2017_QP_BIO.pdf",
+  "question": {
+   "id": "tifr-2017-q15",
+   "number": 15,
+   "section": "A",
+   "subject": "math",
+   "chapter": "calculus",
+   "subtopic": "differentiation",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "The function $x + \\sin x$ is best described as",
+   "options": [
+    "non-decreasing",
+    "non-increasing",
+    "decreasing",
+    "increasing"
+   ],
+   "answer": 0,
+   "solution": "d/dx(x + sin x) = 1 + cos x ≥ 0, equal to 0 only at isolated points (x = π, 3π, …), so the function never decreases.",
+   "images": [],
+   "reviewed": false,
+   "alt_answers": [
+    3
+   ],
+   "flag": "Both (a) non-decreasing and (d) increasing are true: 1 + cos x vanishes only at isolated points, so x + sin x is strictly increasing. Official key (a); (d) also accepted.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2026-q120",
+  "file": "pyq/gate_xl/2026.json",
+  "source": "gate_xl_2026",
+  "status": "flagged",
+  "reason": "Debatable key (ACD): helix handedness is set by L-amino acid backbone chirality; R-groups only sterically favour right-handed helices, and left-handed α-helices are very rare.",
+  "paper_url": "https://gate2026.iitg.ac.in/",
+  "key_url": "https://gate2026.iitg.ac.in/",
+  "question": {
+   "id": "gate_xl-2026-q120",
+   "number": 120,
+   "section": "XL-U",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "type": "msq",
+   "marks": 2,
+   "stem": "In a α-helix, the R-groups on the amino acid residues",
+   "options": [
+    "are found on the outside of the helix",
+    "participate in the backbone H-bonding that stabilize the helix",
+    "allow formation of right-handed helices",
+    "allow formation of left-handed helices"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": "Side chains project outward from the α-helix; backbone C=O/N–H groups (not R-groups) form the helix H-bonds. The official key also treats the R-groups as allowing both right- and left-handed helices.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Debatable key (ACD): helix handedness is set by L-amino acid backbone chirality; R-groups only sterically favour right-handed helices, and left-handed α-helices are very rare.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2024-q111",
+  "file": "pyq/gate_xl/2024.json",
+  "source": "gate_xl_2024",
+  "status": "flagged",
+  "reason": "Silica gel by itself is mainly a desiccant/carrier rather than an ethylene absorber; official key (C) calcium hydroxide.",
+  "paper_url": "https://gate2025.iitr.ac.in/doc/download/2024/XL24S6.pdf",
+  "key_url": "https://gate2025.iitr.ac.in/doc/download/2024/XLFinalAnswerKey.pdf",
+  "question": {
+   "id": "gate_xl-2024-q111",
+   "number": 111,
+   "section": "XL-U",
+   "subject": "bio",
+   "chapter": "food-technology",
+   "subtopic": "food-products",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which one of the following absorbents is NOT used as an ethylene absorber in active packaging of fruits and vegetables?",
+   "options": [
+    "Potassium permanganate",
+    "Activated carbon",
+    "Calcium hydroxide",
+    "Silica gel"
+   ],
+   "answer": 2,
+   "solution": "Calcium hydroxide absorbs CO₂, not ethylene. KMnO₄ (often on silica/alumina carriers) and activated carbon remove ethylene.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Silica gel by itself is mainly a desiccant/carrier rather than an ethylene absorber; official key (C) calcium hydroxide.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2023-q54",
+  "file": "pyq/gate_xl/2023.json",
+  "source": "gate_xl_2023",
+  "status": "flagged",
+  "reason": "Answer 12 assumes an unreduced (diploid) pollen from total nondisjunction; single-chromosome nondisjunction would give 7 or 9.",
+  "paper_url": "https://gate2025.iitr.ac.in/doc/download/2023/xl_2023.pdf",
+  "key_url": "https://gate.iitk.ac.in/GATE2023/doc/papers/2023/ANS/XL_ANS_GATE2023.pdf",
+  "question": {
+   "id": "gate_xl-2023-q54",
+   "number": 54,
+   "section": "XL-R",
+   "subject": "bio",
+   "chapter": "plant-biology",
+   "subtopic": "development",
+   "type": "nat",
+   "marks": 1,
+   "stem": "The ovule of a diploid species with 2n = 8 undergoes double fertilization. If the pollen is contributed by an individual with meiotic nondisjunction, the chromosome number of the zygote will be _________.",
+   "answer": 12.0,
+   "solution": "n = 4. Complete meiotic nondisjunction gives an unreduced (2n = 8) male gamete, so the zygote = 4 + 8 = 12.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Answer 12 assumes an unreduced (diploid) pollen from total nondisjunction; single-chromosome nondisjunction would give 7 or 9.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2023-q80",
+  "file": "pyq/gate_xl/2023.json",
+  "source": "gate_xl_2023",
+  "status": "flagged",
+  "reason": "Carboxysomes are also bounded only by a protein shell (not a lipid membrane); official key (BD) counts them as bounded.",
+  "paper_url": "https://gate2025.iitr.ac.in/doc/download/2023/xl_2023.pdf",
+  "key_url": "https://gate.iitk.ac.in/GATE2023/doc/papers/2023/ANS/XL_ANS_GATE2023.pdf",
+  "question": {
+   "id": "gate_xl-2023-q80",
+   "number": 80,
+   "section": "XL-S",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "prokaryotic-structure",
+   "type": "msq",
+   "marks": 2,
+   "stem": "Which of the following is/are non-membrane bound inclusion bodies?",
+   "options": [
+    "Carboxysomes",
+    "Cyanophycin granules",
+    "Poly-β-hydroxybutyrate granules",
+    "Polyphosphate granules"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": "Cyanophycin and polyphosphate granules lie free in the cytoplasm; PHB granules are coated by a protein/phospholipid layer.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Carboxysomes are also bounded only by a protein shell (not a lipid membrane); official key (BD) counts them as bounded.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2023-q112",
+  "file": "pyq/gate_xl/2023.json",
+  "source": "gate_xl_2023",
+  "status": "flagged",
+  "reason": "Two correct pairs: vinegar–Acetobacter aceti (official key A) and ethanol–Saccharomyces cerevisiae (C); both accepted.",
+  "paper_url": "https://gate2025.iitr.ac.in/doc/download/2023/xl_2023.pdf",
+  "key_url": "https://gate.iitk.ac.in/GATE2023/doc/papers/2023/ANS/XL_ANS_GATE2023.pdf",
+  "question": {
+   "id": "gate_xl-2023-q112",
+   "number": 112,
+   "section": "XL-U",
+   "subject": "bio",
+   "chapter": "food-technology",
+   "subtopic": "food-microbiology",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Some of the industrial products are produced by fermentation processes. Identify the correct pair of product and fermentative microorganism.",
+   "options": [
+    "Vinegar - Acetobacter aceti",
+    "Citric acid - Enterbacter aerogenes",
+    "Ethanol - Saccharomyces cerevisiae",
+    "L-Lysine - Aspergillus niger"
+   ],
+   "answer": 0,
+   "solution": "Acetobacter aceti oxidises ethanol to acetic acid (vinegar). Saccharomyces cerevisiae for ethanol is also a correct pair.",
+   "images": [],
+   "reviewed": false,
+   "alt_answers": [
+    2
+   ],
+   "flag": "Two correct pairs: vinegar–Acetobacter aceti (official key A) and ethanol–Saccharomyces cerevisiae (C); both accepted.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2022-q72",
+  "file": "pyq/gate_xl/2022.json",
+  "source": "gate_xl_2022",
+  "status": "flagged",
+  "reason": "%G+C content is also a classic identification/classification criterion; official key (ABC) excludes it.",
+  "paper_url": "https://gate2025.iitr.ac.in/doc/download/2022/xl_2022.pdf",
+  "key_url": "https://gate2025.iitr.ac.in/doc/download/2022/xl_2022.pdf",
+  "question": {
+   "id": "gate_xl-2022-q72",
+   "number": 72,
+   "section": "XL-S",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "taxonomy-diversity",
+   "type": "msq",
+   "marks": 1,
+   "stem": "Which of the following methods are used for the identification of microorganisms?",
+   "options": [
+    "Nucleic acid hybridization",
+    "Southern blotting",
+    "16s rRNA sequencing",
+    "Percentage G-C content"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "solution": "Nucleic acid hybridisation, Southern blotting (probe-based) and 16S rRNA sequencing identify microbes.",
+   "images": [],
+   "reviewed": false,
+   "flag": "%G+C content is also a classic identification/classification criterion; official key (ABC) excludes it.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2025-q62",
+  "file": "pyq/gate_xl/2025.json",
+  "source": "gate_xl_2025",
+  "status": "flagged",
+  "reason": "Official key (AC) includes option A, which lists succinate dehydrogenase after ubiquinone in the NADH → O₂ path; SDH (complex II) is a separate entry point, not part of NADH oxidation.",
+  "paper_url": "https://gate2025.iitr.ac.in/question-papers.html",
+  "key_url": "https://gate2025.iitr.ac.in/doc/2025/2025_Key/XL_Keys.pdf",
+  "question": {
+   "id": "gate_xl-2025-q62",
+   "number": 62,
+   "section": "XL-R",
+   "subject": "bio",
+   "chapter": "metabolism",
+   "subtopic": "oxphos",
+   "type": "msq",
+   "marks": 2,
+   "stem": "Which of the following sequential reactions correctly represent(s) the flow of electrons from NADH to O2 in plant mitochondrial electron transport chain?",
+   "options": [
+    "NADH dehydrogenase → Ubiquinone → Succinate dehydrogenase → Cytochrome bc1 → Cytochrome c → Cytochrome c oxidase",
+    "NADH dehydrogenase → Succinate dehydrogenase → Ubiquinone → Cytochrome c → Cytochrome bc1 → Cytochrome c oxidase",
+    "NADH dehydrogenase → Ubiquinone → Alternative oxidase",
+    "NADH dehydrogenase → Alternative oxidase → Ubiquinone"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": "Electrons from NADH enter via complex I to ubiquinone, then go either through the cytochrome pathway (bc₁ → cyt c → cyt c oxidase) or via the plant alternative oxidase (UQ → AOX → O₂).",
+   "images": [],
+   "reviewed": false,
+   "flag": "Official key (AC) includes option A, which lists succinate dehydrogenase after ubiquinone in the NADH → O₂ path; SDH (complex II) is a separate entry point, not part of NADH oxidation.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "gate_xl-2025-q73",
+  "file": "pyq/gate_xl/2025.json",
+  "source": "gate_xl_2025",
+  "status": "flagged",
+  "reason": "Official key (AD) also accepts 'mesosome'; mesosomes are now regarded as fixation artefacts, so only the inner (cytoplasmic) membrane is correct.",
+  "paper_url": "https://gate2025.iitr.ac.in/question-papers.html",
+  "key_url": "https://gate2025.iitr.ac.in/doc/2025/2025_Key/XL_Keys.pdf",
+  "question": {
+   "id": "gate_xl-2025-q73",
+   "number": 73,
+   "section": "XL-S",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "prokaryotic-structure",
+   "type": "msq",
+   "marks": 1,
+   "stem": "Which of the following sites is/are the location(s) of ATP generation through oxidative phosphorylation in Escherichia coli?",
+   "options": [
+    "Inner membrane only",
+    "Outer membrane only",
+    "Both outer membrane and inner membrane",
+    "Mesosome"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": "In E. coli the respiratory chain and ATP synthase sit in the cytoplasmic (inner) membrane.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Official key (AD) also accepts 'mesosome'; mesosomes are now regarded as fixation artefacts, so only the inner (cytoplasmic) membrane is correct.",
+   "verification": "flagged",
+   "verified": false
+  }
  }
 ]

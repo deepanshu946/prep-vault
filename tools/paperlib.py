@@ -118,6 +118,83 @@ JAM = dict(marks_of=lambda n: 1 if n <= 10 or 41 <= n <= 50 else 2,
            section_of=lambda n: "A" if n <= 30 else "B" if n <= 40 else "C", type_of=jam_type)
 
 
+TIFR_SECTIONS = [("A", "General", 1, 15), ("B", "Physics", 16, 30), ("C", "Chemistry", 31, 45), ("D", "Biology", 46, 60)]
+
+
+def tifr_paper(year, rows, key, url, notes="", sections=TIFR_SECTIONS, one_mark=10, restart=False):
+    """TIFR JGEEBILS paper: key = 'ABCD…' string (one letter per question, '-' = dropped) or {n: letter}.
+    Marks inferred as `one_mark` × 1-mark then 2-mark questions per section (as labelled in GS2024)."""
+    key = dict(enumerate(key, 1)) if isinstance(key, str) else key
+    assert len(key) == sections[-1][3] and all(r[0] in key for r in rows), (len(rows), len(key))  # rows may skip questions
+    sec = lambda n: next(s for s in sections if s[2] <= n <= s[3])
+    meta = {"source": f"TIFR GS {year} Biology (JGEEBILS)", "exam": "tifr", "year": year, "duration_min": 180,
+            "source_url": url, "key_url": url,
+            "license": "Official question paper and final answer key © TIFR, reproduced for education; solutions original",
+            "sections": [{"id": a, "name": f"{b} (Q{lo}–Q{hi})", "type": "mcq"} for a, b, lo, hi in sections],
+            "negative_fraction": {"mcq": 0.5},
+            "notes": ("Marks per question inferred (1-mark then 2-mark questions per section, as labelled in GS2024). "
+                      "Negative marking amount not stated officially; 0.5 × marks assumed. " + notes).strip()}
+    keys = {n: None if k == "-" else "ABCD".index(k.upper()) for n, k in key.items()}
+    draft = draft_text(Path(__file__).resolve().parent.parent / "sources/papers" / f"tifr_GS{year}_bio.pdf", restart=restart)
+    junk = r"\s*(\(ans[.:][^)]*\)|\(?2 MARKS? QUESTIONS\)?|\(?2 marks?\)?|JGEEBILS [A-Z]\w+|CHEMISTRY|BIOLOGY|PHYSICS).*$"
+    for q in draft.values():  # answer notes and section headers leak into the last option
+        q["options"] = [re.sub(junk, "", o).strip() for o in q["options"]]
+    rows = [r if len(r) > 6 or key[r[0]] != "-" else (*r[:5], r[5] if len(r) > 5 else [], {"dropped": True}) for r in rows]
+    return write_paper("tifr", year, meta, rows, keys, marks_of=lambda n: 1 if n - sec(n)[2] < one_mark else 2,
+                       section_of=lambda n: sec(n)[0], type_of=lambda n: "mcq", img=f"img/tifr/{year}/",
+                       draft=draft)
+
+
+GATE_SECTIONS = {"GA": "General Aptitude", "XL-P": "Chemistry", "XL-Q": "Biochemistry", "XL-R": "Botany",
+                 "XL-S": "Microbiology", "XL-T": "Zoology", "XL-U": "Food Technology"}
+_GATE_ANS = r"MTA|Marks to All|-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?|[A-D](?:\s*[;,]\s*[A-D])+|[A-D]|-?\d+(?:\.\d+)?"
+_GATE_ROW = re.compile(rf"^\s*(\d{{1,3}})\s+(?:\d\s+)?(MCQ|MSQ|NAT)\s+(GA|XL\s*[-‐]\s*[P-U])\s+({_GATE_ANS})\*?\s+([12])\b", re.I)
+
+
+def gate_key(pdf, total=None):
+    """Official GATE key table → {n: (type, section, answer, marks)}. MCQ → index, MSQ → [indices],
+    NAT → number or {min, max}, 'MTA' (marks to all) kept as 'MTA'. Asserts 1..total are all present."""
+    text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
+    text = re.sub("[‐‑‒–—−]", "-", text)
+    out = {}
+    for line in text.splitlines():
+        m = _GATE_ROW.match(line)
+        if not m:
+            continue
+        n, typ, sec, key, marks = int(m[1]), m[2].lower(), re.sub(r"\s", "", m[3]), m[4].strip(), int(m[5])
+        if re.search(r"MTA|Marks to All", key, re.I):
+            ans = "MTA"
+        elif typ == "nat":
+            r = re.fullmatch(r"(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)", key, re.I)
+            lo, hi = (float(r[1]), float(r[2])) if r else (float(key), float(key))
+            ans = lo if lo == hi else {"min": lo, "max": hi}
+        elif typ == "msq":
+            ans = sorted("ABCD".index(c) for c in re.findall(r"[A-D]", key))
+        else:
+            ans = "ABCD".index(key.strip()[0])
+        out.setdefault(n, (typ, sec, ans, marks))
+    if total:
+        assert sorted(out) == list(range(1, total + 1)), [n for n in range(1, total + 1) if n not in out]
+    return out
+
+
+def gate_paper(year, rows, key, paper_url, key_url, notes="", draft=None):
+    """GATE XL paper. key = gate_key(...) result. Rows may skip questions (not included)."""
+    secs = []
+    for n in sorted(key):
+        if key[n][1] not in secs:
+            secs.append(key[n][1])
+    meta = {"source": f"GATE {year} Life Sciences (XL)", "exam": "gate_xl", "year": year, "duration_min": 180, "total_marks": 100,
+            "source_url": paper_url, "key_url": key_url,
+            "license": f"Official question paper and answer key (GATE {year}), reproduced for education; solutions original",
+            "sections": [{"id": s, "name": f"{GATE_SECTIONS[s]} ({s})", "optional": s not in ("GA", "XL-P")} for s in secs],
+            "negative_fraction": {"mcq": 1 / 3, "msq": 0, "nat": 0}, "msq_scoring": "all-or-nothing",
+            "notes": ("Candidates answer GA + XL-P (Chemistry) + any two of XL-Q to XL-U. " + notes).strip()}
+    keys = {n: v[2] for n, v in key.items()}
+    return write_paper("gate_xl", year, meta, rows, keys, marks_of=lambda n: key[n][3], section_of=lambda n: key[n][1],
+                       type_of=lambda n: key[n][0], img=f"img/gate_xl/{year}/", draft=draft)
+
+
 if __name__ == "__main__":  # self-check: parse every JAM key we have and compare 2026 with the stored paper
     src = Path(__file__).resolve().parent.parent / "sources" / "papers"
     for y in range(2016, 2027):

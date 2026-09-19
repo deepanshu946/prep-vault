@@ -8,9 +8,22 @@ import json, re, subprocess, sys, unicodedata
 from collections import Counter
 
 
-def draft(pdf, first_page=1):
+def draft(pdf, first_page=1, restart=False):
+    """restart=True: numbering restarts at 1 in each section (e.g. TIFR 2020); numbers continue across sections."""
     text = subprocess.run(["pdftotext", "-layout", "-f", str(first_page), str(pdf), "-"], capture_output=True, text=True).stdout
-    text = unicodedata.normalize("NFKC", text)
+    text = unicodedata.normalize("NFKC", text).split("Answer Keys")[0]  # key tables appended at the end (TIFR 2018)
+    # GATE layout centres "Q.45" vertically in its row, so the stem's first line comes before the marker:
+    # move a marker found inside a paragraph (block of non-blank lines) to the paragraph's first line.
+    def lift(par):
+        ls = par.split("\n")
+        for i, l in enumerate(ls[1:], 1):
+            m = re.match(r"^(\s*)(Q\.\s?\d{1,3})(\s+)", l)
+            if m and not re.match(r"^\s*Q\.", ls[0]) and not re.match(r"\s*[–-]", l[m.end():]):  # not "Q.1 – Q.5 Carry…"
+                ls[i] = m[1] + " " * len(m[2]) + m[3] + l[m.end():]
+                ls[0] = m[2] + " " + ls[0].lstrip()
+                break
+        return "\n".join(ls)
+    text = re.sub(r"(?<=\n\n)[^\n]+(?:\n[^\n]+)+", lambda p: lift(p[0]), text)
     pages = text.split("\f")
     lines_per_page = [[re.sub(r"\s+", " ", l).strip() for l in p.splitlines() if l.strip()] for p in pages]
     common = Counter(l for p in lines_per_page for l in set(p))
@@ -18,22 +31,31 @@ def draft(pdf, first_page=1):
     lines = [l for p in lines_per_page for l in p if l not in boiler
              and not re.fullmatch(r"([A-Z]{2}|Page)?\s*\d+\s*(/|of)\s*\d+", l) and not re.match(r"Section [A-D]\s*:", l)]
     lines = [re.sub(r"\s+[A-Z]{2} \d+\s*/\s*\d+$", "", l) for l in lines]
+    # GATE boilerplate: "Q.1 – Q.5 Carry ONE mark Each", "Organizing Institute: … Page 3 of 81", "Chemistry (XL-P)"
+    lines = [re.sub(r"\s*Organizing Institute:.*$", "", l) for l in lines]
+    lines = [l for l in lines if l and not re.match(r"^Q\.\s*\d+\s*[–-]\s*Q\.\s*\d+\b", l)
+             and not re.fullmatch(r"[A-Za-z ,&]+\((XL-[P-U]|GA|XL)\)", l)]
     joined = "\n".join(lines)
     # drop section headers like "SECTION – A MULTIPLE CHOICE QUESTIONS (MCQ)" and "Q. 1 – Q.10 carry one mark each."
     joined = re.sub(r"SECTION\s*[–—‐-]\s*[A-D][\s\S]{0,80}?\((?:MCQ|MSQ|NAT)\)", "\n", joined)
     joined = re.sub(r"Q\.\s*\d+\s*[–-]\s*Q\.\s*\d+\s*carry [a-z]+ marks? each\.?", "\n", joined)
-    joined = re.sub(r"(?<=\S)\s+(?=Q\.\s?\d{1,2}\s)", "\n", joined)          # a question marker mid-line starts a new line
+    joined = re.sub(r"(?<=\S)\s+(?=Q\.\s?\d{1,3}\s)", "\n", joined)          # a question marker mid-line starts a new line
     joined = re.sub(r"\s+(?=\([B-D]\)\s)", "\n", joined)                     # inline options (A) x (B) y ...
     lines = [l.strip() for l in joined.split("\n") if l.strip()]
     q_style = any(re.match(r"^Q\.?\s*\d{1,2}\b", l) for l in lines)
 
-    Q = re.compile(r"^(?:Q\.?\s*(\d{1,2})\.?|(\d{1,2})\.)\s*(.*)$") if not q_style else re.compile(r"^Q\.?\s*(\d{1,2})\.?()\s*(.*)$")
+    Q = re.compile(r"^(?:Q\.?\s*(\d{1,3})\.?|(\d{1,2})\.)\s*(.*)$") if not q_style else re.compile(r"^Q\.?\s*(\d{1,3})\.?()\s*(.*)$")
     OPT = re.compile(r"^\(?([A-Da-d])[\).]\s+(.*)$")
-    out, cur, opt = {}, None, None
+    out, cur, opt, base = {}, None, None, 0
     for l in lines:
         m = Q.match(l)
+        if not m and q_style and cur and re.match(rf"^{cur + 1}\.\s", l):  # "100." with the "Q." missing (GATE 2025)
+            m = re.match(r"^(\d{1,3})\.()\s*(.*)$", l)
         if m and not re.match(r"^Section|^Q\.\d+\s*[–-]\s*Q", l):
             n = int(m[1] or m[2])
+            if restart and n == 1 and cur and cur - base >= 10:
+                base = cur
+            n += base
             if cur is None or n == cur + 1:
                 cur, opt = n, None
                 out[n] = {"stem": m[3], "options": []}
@@ -48,7 +70,12 @@ def draft(pdf, first_page=1):
             out[cur]["options"][-1] += " " + l
         else:
             out[cur]["stem"] += (" " if out[cur]["stem"] else "") + l
+    head = r"^[–-]\s*Q\.\s*\d+\s*Carry \w+ marks? [Ee]ach\s*Q\.\s*\d+\s*"               # GATE 2023 "XL-P: Q.11 – Q.19 Carry…"
+    tail = r"\s*(?:[A-Z][A-Za-z ]*[–-]\s*[P-U]\s*\(Compulsory\)\s*)?XL-[P-U]:\s*$"   # "Chemistry – P (Compulsory) XL-P:"
     for q in out.values():
+        q["stem"] = re.sub(tail, "", re.sub(head, "", q["stem"]))
+        if q["options"]:
+            q["options"][-1] = re.sub(tail, "", q["options"][-1])
         q["stem"] = re.sub(r"[ \t]+", " ", q["stem"]).strip()
         q["options"] = [re.sub(r"\s+", " ", o).strip() for o in q["options"]]
     return out
