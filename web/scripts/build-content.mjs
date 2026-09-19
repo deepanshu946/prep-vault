@@ -14,6 +14,7 @@ fs.cpSync(SRC, DST, { recursive: true, filter: (f) => !PRIVATE.includes(path.rel
 
 const taxonomy = JSON.parse(fs.readFileSync(path.join(SRC, 'taxonomy.json'), 'utf8'))
 const papers = [], bank = [], counts = {}, shards = {}
+const counts_by = { pyq: {}, bank: {} } // same shape as counts, split by kind for the PYQ / question-bank sections
 const jsonFiles = (dir) => fs.existsSync(dir)
   ? fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.json')).map((f) => path.join(dir, f)).sort()
   : []
@@ -35,6 +36,9 @@ for (const kind of ['pyq', 'bank']) {
         const c = ((counts[ex] ??= {})[`${q.subject}/${q.chapter}`] ??= { n: 0, sub: {} })
         c.n++
         c.sub[q.subtopic] = (c.sub[q.subtopic] ?? 0) + 1
+        const k = ((counts_by[kind][ex] ??= {})[`${q.subject}/${q.chapter}`] ??= { n: 0, sub: {} })
+        k.n++
+        k.sub[q.subtopic] = (k.sub[q.subtopic] ?? 0) + 1
       }
     }
     const base = { file, group, name: meta.source, license: meta.license, count: qs.length, chapters }
@@ -58,5 +62,5 @@ for (const [key, doc] of Object.entries(shards)) {
   fs.mkdirSync(path.join(DST, 'chapters', key.split('/')[0]), { recursive: true })
   fs.writeFileSync(path.join(DST, 'chapters', `${key}.json`), JSON.stringify(doc))
 }
-fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify({ taxonomy, papers, bank, counts, built: new Date().toISOString() }))
+fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify({ taxonomy, papers, bank, counts, counts_by, built: new Date().toISOString() }))
 console.log(`content: ${papers.length} papers, ${bank.length} bank files, ${Object.keys(shards).length} chapter files`)

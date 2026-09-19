@@ -4,10 +4,10 @@ import { useApp, useTargets } from '../state'
 import { Question } from '../components/Question'
 import { Md } from '../components/Md'
 import { Bar, SyllabusTree, examSections, shortName } from '../components/ui'
-import { chapterOf, examsOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
+import { chapterOf, examsOf, kindOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, latestByQ, pct } from '../lib/stats'
-import type { Question as Q, Response } from '../lib/types'
+import type { Kind, Question as Q, Response } from '../lib/types'
 
 /** /practice: pick one of your exams. Each exam has its own sections (see PracticeExam). */
 export function PracticeIndex() {
@@ -18,7 +18,7 @@ export function PracticeIndex() {
   return (
     <div className="grid" style={{ gap: 18 }}>
       <div className="page-head"><span className="eyebrow">Practice</span><h2>Choose an exam</h2>
-        <p>Each exam's question bank follows that exam's own syllabus sections. Change your exams on <Link to="/">Home</Link>.</p></div>
+        <p>For each exam, practise previous year papers or the question bank, both organised by that exam's syllabus. Change your exams on <Link to="/">Home</Link>.</p></div>
       <div className="grid g-2">
         {targets.map((e) => {
           const n = Object.values(index.counts[e] ?? {}).reduce((t, c) => t + c.n, 0)
@@ -39,27 +39,74 @@ export function PracticeIndex() {
   )
 }
 
-/** /practice/:exam: that exam's syllabus sections > chapters > subtopics, with tabs between your exams. */
-export function PracticeExam() {
-  const { exam = '' } = useParams()
+const KINDS: Record<Kind, { name: string; short: string; blurb: string; go: string }> = {
+  pyq: { name: 'Previous year papers', short: 'PYQ', go: 'Practise PYQs',
+    blurb: 'Real questions from past official papers, grouped by the exam syllabus. Attempt a whole paper as a timed mock from Mocks.' },
+  bank: { name: 'Question bank', short: 'Question bank', go: 'Practise the question bank',
+    blurb: 'Extra practice questions from mock tests and question sets. None are from past papers, and each links to where it came from.' },
+}
+const inKind = (a: { file: string }, k: Kind) => (a.file.startsWith('pyq/') ? 'pyq' : 'bank') === k
+
+function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
   const { index } = useApp()
   const targets = useTargets()
   if (!index) return null
-  if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
   const tabs = targets.includes(exam) ? targets : [...targets, exam]
   const syl = index.taxonomy.exam_syllabus?.[exam]
   return (
-    <div className="grid" style={{ gap: 16 }}>
-      <div className="page-head"><span className="eyebrow">Practice</span><h2>{index.taxonomy.exams[exam]}</h2>
-        {syl?.source && <p>Sections follow the {syl.source}.</p>}</div>
+    <>
+      {kind && <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">Practice</Link> › <Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link> › <b>{KINDS[kind].name}</b></div>}
+      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h2>{index.taxonomy.exams[exam]}</h2>
+        {syl?.source && <p>{kind ? `${KINDS[kind].name} follow` : 'Sections follow'} the {syl.source}.</p>}</div>
       {tabs.length > 1 && (
         <nav className="tabs" aria-label="Your exams">
-          {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={`/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
+          {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={kind ? `/practice/${e}/${kind}` : `/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
         </nav>
       )}
+    </>
+  )
+}
+
+/** /practice/:exam: choose previous-year papers or the question bank for this exam. */
+export function PracticeExam() {
+  const { exam = '' } = useParams()
+  const { index, data } = useApp()
+  if (!index || !data) return null
+  if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
+  return (
+    <div className="grid" style={{ gap: 16 }}>
+      <ExamHead exam={exam} />
+      <div className="grid g-2">
+        {(Object.keys(KINDS) as Kind[]).map((k) => {
+          const n = Object.values(index.counts_by?.[k]?.[exam] ?? {}).reduce((t, c) => t + c.n, 0)
+          const solved = latestByQ(data.attempts.filter((a) => a.exams.includes(exam) && inKind(a, k))).size
+          return (
+            <Link key={k} to={`/practice/${exam}/${k}`} className="card pad card-link exam-card">
+              <span className="eyebrow">{KINDS[k].short}</span>
+              <h3>{KINDS[k].name}</h3>
+              <p className="secs">{KINDS[k].blurb}</p>
+              <div className="foot"><span>{n ? `${solved} / ${n} solved` : 'No questions yet'}</span><Bar v={n ? (100 * solved) / n : 0} /></div>
+              <span className="go">{KINDS[k].go} →</span>
+            </Link>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/** /practice/:exam/pyq and /practice/:exam/bank: that exam's syllabus sections > chapters > subtopics for one kind of question. */
+export function PracticeKind({ kind }: { kind: Kind }) {
+  const { exam = '' } = useParams()
+  const { index } = useApp()
+  if (!index) return null
+  if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
+  return (
+    <div className="grid" style={{ gap: 16 }}>
+      <ExamHead exam={exam} kind={kind} />
       <div className="card pad">
         <div className="sec-title"><span>Syllabus</span><span className="row" style={{ gap: 14, fontSize: 12, color: 'var(--muted)', fontWeight: 400 }}><span>solved / total</span><span>accuracy</span></span></div>
-        <SyllabusTree exam={exam} />
+        <SyllabusTree exam={exam} kind={kind} />
       </div>
     </div>
   )
@@ -70,7 +117,7 @@ const TYPES = ['mcq', 'msq', 'nat'] as const
 const csv = (s: string | null) => (s ? s.split(',').filter(Boolean) : [])
 
 /** Practice list for one chapter (/practice/:subject/:chapter) or a whole exam section (/practice/:exam/s/:section). */
-export function Practice() {
+export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const { subject = '', chapter = '', exam: sectionExam = '', section = '' } = useParams()
   const [sp, setSp] = useSearchParams()
   const { index, data, addAttempts, toggleBookmark, report } = useApp()
@@ -101,8 +148,9 @@ export function Practice() {
   }, [index, scopeKey])
 
   const exam = sectionExam || sp.get('exam')
+  const kind: Kind | undefined = kindProp ?? (['pyq', 'bank'].includes(sp.get('kind') ?? '') ? (sp.get('kind') as Kind) : undefined)
   const scope = exam ? [exam] : targets
-  const inScope = useMemo(() => (qs ?? []).filter((q) => examsOf(q).some((e) => scope.includes(e))), [qs, scope.join()])
+  const inScope = useMemo(() => (qs ?? []).filter((q) => examsOf(q).some((e) => scope.includes(e)) && (!kind || kindOf(q) === kind)), [qs, scope.join(), kind])
   const latest = useMemo(() => latestByQ(data?.attempts ?? []), [data?.attempts])
   const bms = new Set(data?.bookmarks.map((b) => b.qid))
   const f = { ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), src: csv(sp.get('src')), verified: sp.get('verified') === '1', q: sp.get('q') }
@@ -134,7 +182,7 @@ export function Practice() {
   }, [open?.id])
 
   if (!index || !data) return null
-  if (!chs.length) return <Navigate to={exam ? `/practice/${exam}` : '/practice'} replace />
+  if (!chs.length) return <Navigate to={exam ? `/practice/${exam}${kind ? `/${kind}` : ''}` : '/practice'} replace />
   const title = sec?.name ?? chs[0].ch.name
   const inCh = f.ch.length ? chs.filter((c) => f.ch.includes(`${c.subject}/${c.ch.id}`)) : chs
   const solved = inScope.filter((q) => latest.has(q.id))
@@ -154,7 +202,7 @@ export function Practice() {
   return (
     <div className="grid" style={{ gap: 14 }}>
       <div>
-        <div className="crumbs" style={{ padding: 0, fontSize: 13 }}>{exam ? <Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
+        <div className="crumbs" style={{ padding: 0, fontSize: 13 }}>{exam ? <><Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link>{kind && <> › <Link to={`/practice/${exam}/${kind}`}>{KINDS[kind].short}</Link></>}</> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
         <div className="row between" style={{ marginTop: 4 }}>
           <h2 style={{ fontSize: 22 }}>{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h2>
           <span className="mono muted" style={{ fontSize: 13 }}>{solved.length} / {inScope.length} solved · {pct(a)}</span>
@@ -192,9 +240,9 @@ export function Practice() {
           <div><h5>Answer key</h5><div className="cks">
             <label><input type="checkbox" checked={f.verified} onChange={() => set('verified', f.verified ? null : '1')} /> Verified only <small>{count((q) => !!q.verified)}</small></label>
           </div></div>
-          <div><h5>Source</h5><div className="cks">
+          {groups.length > 1 && <div><h5>Source</h5><div className="cks">
             {groups.map((g) => <label key={g}><input type="checkbox" checked={!f.src.length || f.src.includes(g)} onChange={() => toggleIn('src', g, groups)} /> {groupName(g)} <small>{count((q) => groupOf(q) === g)}</small></label>)}
-          </div></div>
+          </div></div>}
         </div>
         <div className="card qlist">
           {err && <p className="err pad">{err}</p>}

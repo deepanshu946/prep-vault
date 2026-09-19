@@ -5,7 +5,7 @@ import { firebaseConfigured, setGuest } from './lib/data'
 import { Login } from './pages/Login'
 import { Home } from './pages/Home'
 import { Exam, Mocks } from './pages/Exam'
-import { Practice, PracticeExam, PracticeIndex } from './pages/Practice'
+import { Practice, PracticeExam, PracticeIndex, PracticeKind } from './pages/Practice'
 import { Mock } from './pages/Mock'
 import { Results } from './pages/Results'
 import { Dashboard } from './pages/Dashboard'
@@ -28,6 +28,10 @@ export function App() {
               <Route path="/exam/:id" element={<Exam />} />
               <Route path="/practice" element={<PracticeIndex />} />
               <Route path="/practice/:exam" element={<PracticeExam />} />
+              <Route path="/practice/:exam/pyq" element={<PracticeKind kind="pyq" />} />
+              <Route path="/practice/:exam/bank" element={<PracticeKind kind="bank" />} />
+              <Route path="/practice/:exam/pyq/s/:section" element={<Practice kind="pyq" />} />
+              <Route path="/practice/:exam/bank/s/:section" element={<Practice kind="bank" />} />
               <Route path="/practice/:exam/s/:section" element={<Practice />} />
               <Route path="/practice/:subject/:chapter" element={<Practice />} />
               <Route path="/mocks" element={<Mocks />} />
