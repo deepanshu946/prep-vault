@@ -38,7 +38,7 @@ export default function AdminReview() {
   if (!queue) return <div className="app-body muted">{msg || 'Loading review queue…'}</div>
   return (
     <main className="app-body grid" style={{ gap: 14, maxWidth: 900, margin: '0 auto' }}>
-      <div><div className="eyebrow">Admin · dev only</div><h2 style={{ fontSize: 22, marginTop: 4 }}>Review queue ({queue.length})</h2>
+      <div className="page-head"><span className="eyebrow">Admin · dev only</span><h2>Review queue ({queue.length})</h2>
         <p className="muted">Flagged, disputed and unverified questions. Every decision is written to content/reviews.json or corrections.json and the content is rebuilt.</p></div>
       {msg && <pre className="card pad" style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{msg}</pre>}
       {queue.map((x) => <ReviewCard key={x.qid} x={x} decide={decide} />)}

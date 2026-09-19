@@ -53,7 +53,7 @@ export function Dashboard() {
   return (
     <div>
       <div className="row between" style={{ marginBottom: 14 }}>
-        <div><div className="eyebrow">Dashboard</div><h2 style={{ fontSize: 24, marginTop: 4 }}>Your progress</h2></div>
+        <div className="page-head"><span className="eyebrow">Dashboard</span><h2>Your progress</h2></div>
         <span className="fine">Filtered by target exams: {targets.map((t) => SHORT[t] ?? t).join(', ')} (change on Home)</span>
       </div>
       <div className="kpis">

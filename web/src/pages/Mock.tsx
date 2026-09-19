@@ -77,7 +77,7 @@ export function Mock() {
     return (
       <div className="app-body" style={{ maxWidth: 720, margin: '0 auto' }}>
         <div className="card pad grid" style={{ gap: 14 }}>
-          <div><div className="eyebrow">{meta.source}</div><h2 style={{ fontSize: 22, marginTop: 4 }}>Full-length PYQ mock</h2></div>
+          <div className="page-head"><span className="eyebrow">{meta.source}</span><h2>Full-length PYQ mock</h2></div>
           <p className="mono muted">{qs.length} questions · {paper.total_marks} marks · {meta.duration_min} min</p>
           <div className="tscroll"><table className="pattern">
             <thead><tr><th>Section</th><th>Questions</th><th>Negative</th></tr></thead>
