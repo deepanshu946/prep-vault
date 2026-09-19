@@ -18,6 +18,8 @@ export interface Question {
   solution?: string; images?: string[]; reviewed?: boolean; exam_tags?: string[]
   /** Answer key checked by a human. Missing = unverified (still shown). */
   verified?: boolean
+  /** The official key was wrong: `answer` is the corrected key, `official_answer` what the exam body published. */
+  corrected?: boolean; official_answer?: Key
   // attached at load time
   file?: string; meta?: Meta
 }

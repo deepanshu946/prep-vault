@@ -505,3 +505,12 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 .empty-dash{display:flex;flex-direction:column;gap:12px;max-width:640px;padding:24px}
 .empty-dash h3{font:600 20px var(--serif)}
 .empty-dash p{color:var(--muted)}
+/* question card: quieter metadata, corrections styled as information (not warnings) */
+.vmark{font-size:12px;color:var(--ok)}
+.flag.fixed{background:var(--accent-soft)}
+.flag.fixed svg,.flag.fixed strong{color:var(--accent-2)}
+.qflag{color:var(--warn)}
+.qflag.fixed{color:var(--accent)}
+/* phones: keep the top bar on one line; the nav scrolls sideways if needed */
+@media (max-width:560px){.app-top{flex-wrap:nowrap}.app-top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.app-top nav::-webkit-scrollbar{display:none}.themebtn{margin-left:0}}
+.app-top nav a{white-space:nowrap}
