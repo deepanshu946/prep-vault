@@ -3,7 +3,7 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { useApp, useTargets } from '../state'
 import { Question } from '../components/Question'
 import { Md } from '../components/Md'
-import { SyllabusTree, examSections, shortName } from '../components/ui'
+import { Bar, SyllabusTree, examSections, shortName } from '../components/ui'
 import { chapterOf, examsOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, latestByQ, pct } from '../lib/stats'
@@ -11,24 +11,26 @@ import type { Question as Q, Response } from '../lib/types'
 
 /** /practice: pick one of your exams. Each exam has its own sections (see PracticeExam). */
 export function PracticeIndex() {
-  const { index } = useApp()
+  const { index, data } = useApp()
   const targets = useTargets()
-  if (!index) return null
+  if (!index || !data) return null
   if (targets.length === 1) return <Navigate to={`/practice/${targets[0]}`} replace />
   return (
-    <div className="grid" style={{ gap: 14 }}>
-      <div><div className="eyebrow">Practice</div><h2 style={{ fontSize: 24, marginTop: 4 }}>Choose an exam</h2>
-        <p className="muted" style={{ marginTop: 4 }}>Each exam's question bank follows that exam's own syllabus sections. Change your exams on <Link to="/">Home</Link>.</p></div>
-      <div className="grid g-3">
+    <div className="grid" style={{ gap: 18 }}>
+      <div className="page-head"><span className="eyebrow">Practice</span><h2>Choose an exam</h2>
+        <p>Each exam's question bank follows that exam's own syllabus sections. Change your exams on <Link to="/">Home</Link>.</p></div>
+      <div className="grid g-2">
         {targets.map((e) => {
           const n = Object.values(index.counts[e] ?? {}).reduce((t, c) => t + c.n, 0)
+          const solved = latestByQ(data.attempts.filter((a) => a.exams.includes(e))).size
           const secs = examSections(index.taxonomy, e)
           return (
-            <Link key={e} to={`/practice/${e}`} className="card pad" style={{ display: 'grid', gap: 6 }}>
+            <Link key={e} to={`/practice/${e}`} className="card pad card-link exam-card">
               <span className="eyebrow">{shortName(index.taxonomy, e)}</span>
-              <h3 style={{ fontSize: 17 }}>{index.taxonomy.exams[e]}</h3>
-              <span className="muted" style={{ fontSize: 14 }}>{secs.length} sections · {n} questions</span>
-              <span className="go">Practise →</span>
+              <h3>{index.taxonomy.exams[e]}</h3>
+              <p className="secs">{secs.map((s) => s.name).join(' · ')}</p>
+              <div className="foot"><span>{solved} / {n} solved</span><Bar v={n ? (100 * solved) / n : 0} /></div>
+              <span className="go">Practise {shortName(index.taxonomy, e)} →</span>
             </Link>
           )
         })}
@@ -37,7 +39,7 @@ export function PracticeIndex() {
   )
 }
 
-/** /practice/:exam: that exam's syllabus sections > chapters > subtopics, with a switcher between your exams. */
+/** /practice/:exam: that exam's syllabus sections > chapters > subtopics, with tabs between your exams. */
 export function PracticeExam() {
   const { exam = '' } = useParams()
   const { index } = useApp()
@@ -47,13 +49,13 @@ export function PracticeExam() {
   const tabs = targets.includes(exam) ? targets : [...targets, exam]
   const syl = index.taxonomy.exam_syllabus?.[exam]
   return (
-    <div className="grid" style={{ gap: 14 }}>
-      <div><div className="eyebrow">Practice</div><h2 style={{ fontSize: 24, marginTop: 4 }}>{index.taxonomy.exams[exam]}</h2>
-        {syl?.source && <p className="muted" style={{ marginTop: 4 }}>Sections follow the {syl.source}.</p>}</div>
+    <div className="grid" style={{ gap: 16 }}>
+      <div className="page-head"><span className="eyebrow">Practice</span><h2>{index.taxonomy.exams[exam]}</h2>
+        {syl?.source && <p>Sections follow the {syl.source}.</p>}</div>
       {tabs.length > 1 && (
-        <div className="row" role="tablist" style={{ gap: 8, flexWrap: 'wrap' }}>
-          {tabs.map((e) => <Link key={e} role="tab" aria-selected={e === exam} className={`chip ${e === exam ? 'on' : ''}`} to={`/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
-        </div>
+        <nav className="tabs" aria-label="Your exams">
+          {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={`/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
+        </nav>
       )}
       <div className="card pad">
         <div className="sec-title"><span>Syllabus</span><span className="row" style={{ gap: 14, fontSize: 12, color: 'var(--muted)', fontWeight: 400 }}><span>solved / total</span><span>accuracy</span></span></div>

@@ -60,7 +60,18 @@ export function SyllabusTree({ exam }: { exam: string }) {
         const sid = `${exam}:${sec.id}`
         return (
           <details className="subj" key={sec.id} open={opened.has(sid)} onToggle={onToggle(sid)}>
-            <summary><span className="car">▸</span><span>{sec.name}</span><span /><span /></summary>
+            {(() => {
+              const keys = new Set(sec.chapters.map(({ subject, ch }) => `${subject}/${ch.id}`))
+              const mine = all.filter((a) => keys.has(`${a.subject}/${a.chapter}`)), n = [...keys].reduce((t, k) => t + total(k), 0), a = acc(mine)
+              return (
+                <summary>
+                  <span className="car">▸</span>
+                  <span>{sec.name}<span className="n">{sec.chapters.length} ch</span></span>
+                  <span className="prog"><span>{mine.length} / {n}</span><Bar v={n ? (100 * mine.length) / n : 0} /></span>
+                  <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
+                </summary>
+              )
+            })()}
             {sec.chapters.map(({ subject, ch: c }) => {
               const key = `${subject}/${c.id}`, cid = `${sid}:${key}`, mine = all.filter((a) => `${a.subject}/${a.chapter}` === key)
               const n = total(key), a = acc(mine), to = `/practice/${subject}/${c.id}?exam=${exam}`
