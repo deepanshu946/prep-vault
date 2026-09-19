@@ -50,6 +50,17 @@ export function Dashboard() {
   ].sort((a, b) => b.at - a.at).slice(0, 7)
   const when = (t: number) => (dayKey(t) === dayKey(now) ? 'Today' : dayKey(t) === dayKey(now - DAY) ? 'Yesterday' : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))
 
+  if (!mine.length && !data.mocks.some((m) => m.submittedAt)) return (
+    <div className="grid" style={{ gap: 16 }}>
+      <div className="page-head"><span className="eyebrow">Dashboard</span><h2>Your progress</h2></div>
+      <div className="card pad empty-dash">
+        <h3>Nothing to chart yet</h3>
+        <p>Once you answer questions, this page shows your accuracy by chapter, the subtopics to revise, your daily activity and your mock scores for {targets.map((t) => SHORT[t] ?? t).join(', ')}.</p>
+        <div className="row"><Link className="btn primary" to="/practice">Start practising</Link><Link className="btn" to="/mocks">Take a mock test</Link></div>
+      </div>
+    </div>
+  )
+
   return (
     <div>
       <div className="row between" style={{ marginBottom: 14 }}>

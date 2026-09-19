@@ -75,7 +75,8 @@ export function Mock() {
       saveMock({ id: `${paper.exam}-${paper.year}-${t}`, file: paper.file, exam: paper.exam, year: paper.year, title, startedAt: t, endsAt: t + (meta.duration_min ?? 180) * 60000, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0 }, true)
     }
     return (
-      <div className="app-body" style={{ maxWidth: 720, margin: '0 auto' }}>
+      <div className="mock-intro">
+        <Link to="/mocks" className="back">← All mock tests</Link>
         <div className="card pad grid" style={{ gap: 14 }}>
           <div className="page-head"><span className="eyebrow">{meta.source}</span><h2>Full-length PYQ mock</h2></div>
           <p className="mono muted">{qs.length} questions · {paper.total_marks} marks · {meta.duration_min} min</p>
@@ -91,7 +92,7 @@ export function Mock() {
             <li>Answers save automatically. "Answered &amp; marked" questions are evaluated; marked without an answer are not.</li>
             <li>Dropped questions are shown but not scored.</li>
           </ul>
-          <div className="row"><button className="btn primary" onClick={start}>Start mock</button><Link className="btn ghost" to={`/exam/${paper.exam}`}>Back</Link>
+          <div className="row"><button className="btn primary" onClick={start}>Start mock</button><Link className="btn ghost" to={`/exam/${paper.exam}`}>Exam page</Link>
             {last && <Link className="btn ghost" to={`/result/${last.id}`}>Last result</Link>}</div>
         </div>
       </div>

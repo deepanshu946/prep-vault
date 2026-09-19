@@ -87,11 +87,6 @@ label.lbl{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
 .login-hero h2{font:600 34px/1.12 var(--serif);letter-spacing:-.01em;max-width:18ch}
 .login-hero p{opacity:.85;max-width:44ch}
 .login-hero .exams{display:flex;flex-wrap:wrap;gap:8px}
-.login-hero .exams span{border:1px solid color-mix(in srgb,var(--accent-ink) 35%,transparent);border-radius:6px;padding:5px 11px;font-size:13px}
-.login-hero dl{display:grid;grid-template-columns:repeat(3,auto);gap:4px 28px;margin:0;justify-content:start}
-.login-hero dt{font:600 26px var(--mono)}
-.login-hero dd{margin:0;font-size:12.5px;opacity:.8}
-.helix{position:absolute;right:-40px;bottom:-30px;width:260px;opacity:.18}
 .login-form{padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:420px;width:100%;margin:0 auto}
 .seg{display:inline-flex;background:var(--surface-2);border-radius:7px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;padding:6px 14px;border-radius:8px;font-weight:600;font-size:13.5px;color:var(--muted)}
@@ -409,7 +404,6 @@ img{max-width:100%;height:auto}
 .app-body{max-width:1280px;margin:0 auto;padding:22px 16px 64px}
 .localbar{background:var(--warn-soft);color:var(--ink);font-size:12.5px;padding:6px 16px;text-align:center}
 .login{min-height:100vh}
-.login-hero dl{grid-auto-flow:row}
 .gbtn[disabled]{opacity:.5;cursor:not-allowed}
 .clamp1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .side-list a{color:inherit;text-decoration:none}.side-list a:hover{color:var(--accent)}
@@ -489,3 +483,25 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 .app-body h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
 .modal-back{background:rgba(20,19,18,.5)}
 .entry h3,.cont h3{font-family:var(--serif);font-size:18px}
+/* login: paper panel with a real sample question instead of a decorative hero */
+.login-hero{background:var(--surface-2);color:var(--ink);border-right:1px solid var(--line);justify-content:center}
+.login-hero .brand{font-size:15px}
+.login-hero h2{color:var(--ink)}
+.login-hero p{opacity:1;color:var(--muted)}
+.login-hero .stats{font-size:13px;color:var(--ink)}
+.login-hero .exams{font-size:13px}
+.specimen{margin:0;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:14px 16px;max-width:520px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.specimen figcaption{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--faint)}
+.specimen p{font:16px/1.5 var(--serif);color:var(--ink)}
+.specimen .ans{font:13.5px/1.45 var(--ui);color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.specimen .ans b{font:600 14px var(--mono);color:var(--ok);margin-right:6px}
+/* mock intro sits in the page, not glued to the top edge */
+.mock-intro{max-width:720px;margin:0 auto;padding:40px 16px 64px;display:flex;flex-direction:column;gap:12px}
+.mock-intro .back{font-size:14px;color:var(--muted);text-decoration:none}
+.mock-intro .back:hover{color:var(--ink)}
+.login-form h3{font-family:var(--serif)}
+.specimen .dna{word-break:normal;white-space:nowrap}
+@media (max-width:600px){.specimen .dna{white-space:normal;word-break:break-all}}
+.empty-dash{display:flex;flex-direction:column;gap:12px;max-width:640px;padding:24px}
+.empty-dash h3{font:600 20px var(--serif)}
+.empty-dash p{color:var(--muted)}
