@@ -78,5 +78,106 @@
    "verification": "flagged",
    "verified": false
   }
+ },
+ {
+  "qid": "tifr-2026-q05",
+  "file": "pyq/tifr/2026.json",
+  "source": "tifr_2026",
+  "status": "flagged",
+  "reason": "Underdetermined as written: one strand's cytosine count does not fix the duplex length unless C is assumed to be split equally between the strands (the official key, 1200 bp, assumes this).",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
+  "question": {
+   "id": "tifr-2026-q05",
+   "number": 5,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "nucleic-acids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A DNA molecule is 60% G + C. If one strand has 360 cytosine bases, what is the total number of base pairs?",
+   "options": [
+    "1500",
+    "1200",
+    "600",
+    "3000"
+   ],
+   "answer": 1,
+   "solution": "The intended reading: the 360 C on one strand is half of all C. Total C = 720 = total G, so G + C = 1440 bases = 60% of all bases → 2400 bases = 1200 bp. (Strictly, one strand's C count alone does not fix the total; the key assumes C is split equally between strands.)",
+   "images": [],
+   "reviewed": false,
+   "flag": "Underdetermined as written: one strand's cytosine count does not fix the duplex length unless C is assumed to be split equally between the strands (the official key, 1200 bp, assumes this).",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "tifr-2026-q45",
+  "file": "pyq/tifr/2026.json",
+  "source": "tifr_2026",
+  "status": "flagged",
+  "reason": "Graph C (backward rate high, forward rate zero, converging to the same value) is also a valid approach to equilibrium if the reaction starts from products. Official key B assumes a start from reactants.",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
+  "question": {
+   "id": "tifr-2026-q45",
+   "number": 45,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "equilibrium",
+   "subtopic": "chemical-equilibrium",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Which of the following graphs correctly represents the equilibrium condition? (r_f = rate of forward reaction, r_b = rate of backward reaction)",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 1,
+   "solution": "Starting from reactants, the forward rate starts high and falls while the backward rate starts at zero and rises; equilibrium is reached when the two become equal and stay constant (graph B). A never equalises; D has both rates rising from zero.",
+   "images": [
+    "img/tifr/2026/q45.png"
+   ],
+   "reviewed": false,
+   "flag": "Graph C (backward rate high, forward rate zero, converging to the same value) is also a valid approach to equilibrium if the reaction starts from products. Official key B assumes a start from reactants.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "tifr-2024-q36",
+  "file": "pyq/tifr/2024.json",
+  "source": "tifr_2024",
+  "status": "flagged",
+  "reason": "Debatable key: acetyl bromide is generally the more reactive acylating agent (better leaving group). The official key (b, acetyl chloride) reads 'better electrophilic center' as carbonyl δ+ from the more electronegative Cl.",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Bio_JGEEBILS.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Bio_JGEEBILS.pdf",
+  "question": {
+   "id": "tifr-2024-q36",
+   "number": 36,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "organic-compounds",
+   "subtopic": "carbonyls-acids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which is a better electrophilic center?",
+   "options": [
+    "CH3(CO)CH3",
+    "CH3(CO)Cl",
+    "CH3(CO)H",
+    "CH3(CO)Br"
+   ],
+   "answer": 1,
+   "solution": "Chlorine's strong −I effect (with weak +M back-donation) makes the acyl-chloride carbonyl carbon highly δ+, more than in ketones or aldehydes. The key prefers the chloride over the bromide on electronegativity.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Debatable key: acetyl bromide is generally the more reactive acylating agent (better leaving group). The official key (b, acetyl chloride) reads 'better electrophilic center' as carbonyl δ+ from the more electronegative Cl.",
+   "verification": "flagged",
+   "verified": false
+  }
  }
 ]

@@ -118,6 +118,33 @@ JAM = dict(marks_of=lambda n: 1 if n <= 10 or 41 <= n <= 50 else 2,
            section_of=lambda n: "A" if n <= 30 else "B" if n <= 40 else "C", type_of=jam_type)
 
 
+TIFR_SECTIONS = [("A", "General", 1, 15), ("B", "Physics", 16, 30), ("C", "Chemistry", 31, 45), ("D", "Biology", 46, 60)]
+
+
+def tifr_paper(year, rows, key, url, notes="", sections=TIFR_SECTIONS, one_mark=10, restart=False):
+    """TIFR JGEEBILS paper: key = 'ABCD…' string (one letter per question, '-' = dropped) or {n: letter}.
+    Marks inferred as `one_mark` × 1-mark then 2-mark questions per section (as labelled in GS2024)."""
+    key = dict(enumerate(key, 1)) if isinstance(key, str) else key
+    assert len(rows) == len(key) == sections[-1][3], (len(rows), len(key))
+    sec = lambda n: next(s for s in sections if s[2] <= n <= s[3])
+    meta = {"source": f"TIFR GS {year} Biology (JGEEBILS)", "exam": "tifr", "year": year, "duration_min": 180,
+            "source_url": url, "key_url": url,
+            "license": "Official question paper and final answer key © TIFR, reproduced for education; solutions original",
+            "sections": [{"id": a, "name": f"{b} (Q{lo}–Q{hi})", "type": "mcq"} for a, b, lo, hi in sections],
+            "negative_fraction": {"mcq": 0.5},
+            "notes": ("Marks per question inferred (1-mark then 2-mark questions per section, as labelled in GS2024). "
+                      "Negative marking amount not stated officially; 0.5 × marks assumed. " + notes).strip()}
+    keys = {n: None if k == "-" else "ABCD".index(k.upper()) for n, k in key.items()}
+    draft = draft_text(Path(__file__).resolve().parent.parent / "sources/papers" / f"tifr_GS{year}_bio.pdf", restart=restart)
+    junk = r"\s*(\(ans[.:][^)]*\)|\(?2 MARKS? QUESTIONS\)?|\(?2 marks?\)?|JGEEBILS [A-Z]\w+|CHEMISTRY|BIOLOGY|PHYSICS).*$"
+    for q in draft.values():  # answer notes and section headers leak into the last option
+        q["options"] = [re.sub(junk, "", o).strip() for o in q["options"]]
+    rows = [r if len(r) > 6 or key[r[0]] != "-" else (*r[:5], r[5] if len(r) > 5 else [], {"dropped": True}) for r in rows]
+    return write_paper("tifr", year, meta, rows, keys, marks_of=lambda n: 1 if n - sec(n)[2] < one_mark else 2,
+                       section_of=lambda n: sec(n)[0], type_of=lambda n: "mcq", img=f"img/tifr/{year}/",
+                       draft=draft)
+
+
 if __name__ == "__main__":  # self-check: parse every JAM key we have and compare 2026 with the stored paper
     src = Path(__file__).resolve().parent.parent / "sources" / "papers"
     for y in range(2016, 2027):

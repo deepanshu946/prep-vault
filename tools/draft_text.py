@@ -8,7 +8,8 @@ import json, re, subprocess, sys, unicodedata
 from collections import Counter
 
 
-def draft(pdf, first_page=1):
+def draft(pdf, first_page=1, restart=False):
+    """restart=True: numbering restarts at 1 in each section (e.g. TIFR 2020); numbers continue across sections."""
     text = subprocess.run(["pdftotext", "-layout", "-f", str(first_page), str(pdf), "-"], capture_output=True, text=True).stdout
     text = unicodedata.normalize("NFKC", text)
     pages = text.split("\f")
@@ -29,11 +30,14 @@ def draft(pdf, first_page=1):
 
     Q = re.compile(r"^(?:Q\.?\s*(\d{1,2})\.?|(\d{1,2})\.)\s*(.*)$") if not q_style else re.compile(r"^Q\.?\s*(\d{1,2})\.?()\s*(.*)$")
     OPT = re.compile(r"^\(?([A-Da-d])[\).]\s+(.*)$")
-    out, cur, opt = {}, None, None
+    out, cur, opt, base = {}, None, None, 0
     for l in lines:
         m = Q.match(l)
         if m and not re.match(r"^Section|^Q\.\d+\s*[–-]\s*Q", l):
             n = int(m[1] or m[2])
+            if restart and n == 1 and cur and cur - base >= 10:
+                base = cur
+            n += base
             if cur is None or n == cur + 1:
                 cur, opt = n, None
                 out[n] = {"stem": m[3], "options": []}
