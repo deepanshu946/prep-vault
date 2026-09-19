@@ -6,7 +6,7 @@ D = "D"
 KEY = "CDBCACBAADDCDAA" "BCAADBCBCADDABC" "ABBCDBCBCCDBDAA" "DACDBDABCDBACAC"
 R = [
 (1,"chem/organic-compounds/biomolecule-chemistry","",D,"Wöhler made urea (an 'organic', biological compound) from inorganic ammonium cyanate, refuting vitalism: organic compounds do not need living organisms."),
-(2,"bio/rdna/markers-fingerprinting","",D,"DNA evidence can be degraded, contaminated, or (with few markers) insufficient to match one person uniquely; all three limit certainty."),
+(2,"bio/genetics/human-genetics","",D,"DNA evidence can be degraded, contaminated, or (with few markers) insufficient to match one person uniquely; all three limit certainty."),
 (3,"apt/reasoning/spatial","",D,"A normal (right-handed) thread opens anticlockwise when viewed from above. Opening clockwise means a left-handed thread."),
 (4,"bio/animal-physiology/respiratory","",D,"The fraction of O₂ is the same, but total pressure (and so O₂ partial pressure) falls with altitude, reducing oxygen loading in the lungs."),
 (5,"bio/techniques/spectroscopy","",D,"A/A₀ = 12/16 = 0.75 = (1/2)^(t/5700) ⇒ t = 5700 × log₂(4/3) = 5700 × 0.415 ≈ 2370 years."),
@@ -55,14 +55,14 @@ R = [
 (48,"bio/techniques/spectroscopy","",D,"Kinases transfer the terminal (γ) phosphate of ATP, so γ-³²P-ATP labels phosphorylated proteins."),
 (49,"bio/animal-physiology/nervous","",D,"Ca²⁺ influx (3) → transmitter release (4) → diffusion (1) → receptor binding (2) → Na⁺ influx (6) → postsynaptic action potential (5)."),
 (50,"bio/cell-biology/cell-cycle","",D,"Meiotic products differ genetically (crossing over, independent assortment), so daughter cells do not receive the same kinds of chromosomes."),
-(51,"bio/animal-biotech/cloning-transgenics","",D,"Next-generation sequencing reads DNA; it does not introduce transgenes. SCNT, pronuclear injection and ES cells are routes to transgenic animals."),
+(51,"bio/developmental-biology/stem-cells","",D,"Next-generation sequencing reads DNA; it does not introduce transgenes. SCNT, pronuclear injection and ES cells are routes to transgenic animals."),
 (52,"bio/molecular-biology/replication","",D,"Helicase unwinds the DNA, primase lays down RNA primers, then DNA polymerase extends them."),
 (53,"bio/genetics/mutations","",D,"CAA (Gln) → TAA (stop) is a nonsense mutation that truncates the protein. The others are stop→stop or synonymous changes."),
 (54,"bio/genetics/sex-linked","",D,"Every daughter gets her father's only X (carrying 'green'); sons get his Y. With a non-carrier mother, all daughters are carriers and no sons are affected (for a recessive trait)."),
 (55,"bio/microbiology/microbial-genetics","",D,"Horizontal gene transfer (plasmids, transposons via conjugation, transformation, transduction) spreads resistance genes rapidly among bacteria."),
 (56,"bio/animal-physiology/muscular-skeletal","",D,"At rest, cytosolic Ca²⁺ is kept low by the SR pump; without Ca²⁺ binding troponin, tropomyosin blocks myosin binding sites on actin."),
 (57,"bio/techniques/centrifugation","",D,"Density: Golgi (lipid-rich, lightest) < smooth ER < rough ER (ribosomes add RNA and density)."),
-(58,"bio/rdna/pcr","",D,"The gene is expressed as mRNA; reverse transcription then PCR with a gene-specific 5′ primer and oligo-dT (3′ RACE) amplifies the full coding sequence to the poly(A) tail, which is then sequenced."),
+(58,"bio/molecular-biology/replication","",D,"The gene is expressed as mRNA; reverse transcription then PCR with a gene-specific 5′ primer and oligo-dT (3′ RACE) amplifies the full coding sequence to the poly(A) tail, which is then sequenced."),
 (59,"bio/techniques/chromatography","In a purification experiment, a mixture of 3 proteins A, B and C are separated through gel exclusion or cation exchange chromatography. During elution, the buffer used is of pH 7. Which of the following statements is true?\n\n| Protein | Molecular weight | Isoelectric point |\n|---|---|---|\n| A | 45 kDa | 11 |\n| B | 70 kDa | 3 |\n| C | 115 kDa | 9 |",D,"Gel exclusion: the smallest protein (A, 45 kDa) enters the pores most and elutes last. Cation exchange at pH 7: A (pI 11) is the most positively charged and binds tightest, eluting last."),
 (60,"bio/evolution/phylogeny","Which of the following can be reasonably inferred based on this phylogeny of four species?",D,"C and D share a common ancestor with each other, and that ancestor's lineage shares one common ancestor with A (the root). So A is equally related to C and D. Outgroups are still related, and extant species are not 'older' than one another.",["q60.png"]),
 ]

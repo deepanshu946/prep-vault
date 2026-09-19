@@ -11,9 +11,9 @@ O = ["(A)", "(B)", "(C)", "(D)"]
 T = lambda head, cols, *rows: head + "\n\n| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n" + "\n".join("| " + " | ".join(r) + " |" for r in rows)
 R = [
 (1,"apt/verbal/grammar-vocab","",D,"Walk → jog → sprint rises in intensity; likewise bothered → fazed (disturbed) → daunted (intimidated)."),
-(2,"math/algebra/pnc-binomial","",D,"All orders of 4 distinct elements: 4! = 24 attempts each."),
+(2,"apt/quantitative/arithmetic","",D,"All orders of 4 distinct elements: 4! = 24 attempts each."),
 (3,"apt/quantitative/arithmetic","",D,"8500 students like at least one. Core = C, other = 4C, both = 500: C + 4C − 500 = 8500 ⇒ C = 1800."),
-(4,"math/algebra/logarithms","For positive non-zero real variables x and y, if $\\ln\\left(\\dfrac{x+y}{2}\\right) = \\dfrac{1}{2}[\\ln(x) + \\ln(y)]$, then the value of $\\dfrac{x}{y} + \\dfrac{y}{x}$ is",D,"(x + y)/2 = √(xy): the AM equals the GM, which happens only when x = y. Then x/y + y/x = 2."),
+(4,"apt/quantitative/arithmetic","For positive non-zero real variables x and y, if $\\ln\\left(\\dfrac{x+y}{2}\\right) = \\dfrac{1}{2}[\\ln(x) + \\ln(y)]$, then the value of $\\dfrac{x}{y} + \\dfrac{y}{x}$ is",D,"(x + y)/2 = √(xy): the AM equals the GM, which happens only when x = y. Then x/y + y/x = 2."),
 (5,"apt/quantitative/series","",D,"Differences 3, 5, 7, 9, 11: 6, 9, 14, 21, 30, 41. x = 21."),
 (6,"apt/verbal/comprehension","",D,"S introduces the event (the bedrock collision), P describes its energy and uplift, R the cooling and CO₂ absorption, and Q concludes that the Himalayas are an active event: SPRQ."),
 (7,"apt/quantitative/arithmetic","",D,"Selling price S: costs S/1.1 + S/0.9 = 2.0202S for revenue 2S, a loss of 0.0202S/2.0202S ≈ 1%."),

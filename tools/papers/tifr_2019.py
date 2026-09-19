@@ -7,7 +7,7 @@ KEY = "BDACBBCCABBDABC" "DACBBDABCDCCDBD" "CDBBABBCCBDCCDC" "BBBCDCDDCBBBACC"
 R = [
 (1,"bio/ecology/biomes-biogeography","",D,"Species richness increases towards the equator (latitudinal diversity gradient): more energy, stable climate and longer evolutionary time. Karnataka (~15°N) is tropical; Ontario (~50°N) is temperate."),
 (2,"math/probability-statistics/descriptive","",D,"The sample SD estimates the population SD; as n grows it fluctuates and settles around the true value rather than steadily rising or falling (it is the standard error of the mean that decreases)."),
-(3,"apt/verbal/comprehension","",D,"Standard abbreviations are common knowledge; reused sentences, paragraphs or Wikipedia text must be cited (or not copied at all)."),
+(3,"apt/reasoning/logic","",D,"Standard abbreviations are common knowledge; reused sentences, paragraphs or Wikipedia text must be cited (or not copied at all)."),
 (4,"phy/optics/wave","",D,"Red petals reflect red light, so they still look red. The green stalk absorbs red and reflects only green, which is absent: it looks black."),
 (5,"bio/ecology/pollution-climate","",D,"Deforestation, construction on floodplains and changed drainage (land-use change) greatly amplify flooding from heavy rain; El Niño years tend to weaken the Indian monsoon."),
 (6,"phy/mechanics/gravitation","",D,"Kepler's second law: the Earth moves fastest at perihelion, a single point on its elliptical orbit (and slowest at aphelion)."),

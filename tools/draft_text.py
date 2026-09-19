@@ -68,7 +68,12 @@ def draft(pdf, first_page=1, restart=False):
             out[cur]["options"][-1] += " " + l
         else:
             out[cur]["stem"] += (" " if out[cur]["stem"] else "") + l
+    head = r"^[–-]\s*Q\.\s*\d+\s*Carry \w+ marks? [Ee]ach\s*Q\.\s*\d+\s*"               # GATE 2023 "XL-P: Q.11 – Q.19 Carry…"
+    tail = r"\s*(?:[A-Z][A-Za-z ]*[–-]\s*[P-U]\s*\(Compulsory\)\s*)?XL-[P-U]:\s*$"   # "Chemistry – P (Compulsory) XL-P:"
     for q in out.values():
+        q["stem"] = re.sub(tail, "", re.sub(head, "", q["stem"]))
+        if q["options"]:
+            q["options"][-1] = re.sub(tail, "", q["options"][-1])
         q["stem"] = re.sub(r"[ \t]+", " ", q["stem"]).strip()
         q["options"] = [re.sub(r"\s+", " ", o).strip() for o in q["options"]]
     return out

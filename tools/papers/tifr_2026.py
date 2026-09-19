@@ -65,7 +65,7 @@ R = [
 (57,"bio/evolution/phylogeny","",D,"Red sensitivity is in A, B, D and E (both clades) but not C. Only the root node (rectangle) is ancestral to both clades: one gain there plus one loss in C = 2 changes. A gain at the star would still need a second gain at the circle and a loss in C (3 changes); the circle alone cannot explain A and B.",["q57.png"]),
 (58,"bio/animal-diversity-behaviour/behaviour","",["Female frogs have a stronger preference for visual signal (vocal sac inflation) as compared to the auditory signal","Female frogs have a stronger preference for auditory signal as compared to the visual signal","Female frogs show strongest preference for males that display both visual and auditory signals together","Both b and c"],"Sound only (B, ~43) beats vocal sac only (C, ~25), and both together (D, ~67) gets the most approaches. So (b) and (c) are both true.",["q58.png"]),
 (59,"bio/cell-biology/organelles","",["~3000","~25 × 10³","~11 × 10⁸","~500"],"Average diameters: hepatocyte 25 µm, peroxisome 0.55 µm. Volume ratio = (25/0.55)³ ≈ 9.4 × 10⁴. Peroxisomes occupy 20% of the cell: 0.2 × 9.4 × 10⁴ ≈ 1.9 × 10⁴, closest to ~25 × 10³."),
-(60,"bio/rdna/restriction-enzymes","",D,"The plasmid is circular, so n cut sites give n fragments. BamHI (3) + EcoRI (3) = 6 distinct sites → 6 fragments."),
+(60,"bio/techniques/electrophoresis","",D,"The plasmid is circular, so n cut sites give n fragments. BamHI (3) + EcoRI (3) = 6 distinct sites → 6 fragments."),
 ]
 if __name__ == "__main__":
     print(tifr_paper(2026, R, KEY, "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
