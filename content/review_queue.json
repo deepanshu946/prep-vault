@@ -599,5 +599,73 @@
    "verification": "flagged",
    "verified": false
   }
+ },
+ {
+  "qid": "tifr-2012-q05",
+  "file": "pyq/tifr/2012.json",
+  "source": "tifr_2012",
+  "status": "flagged",
+  "reason": "Official key (c) says 100%. Worker bees from one hive share 75% of their genes if they have the same father and 25% if not (haplodiploidy), so (b) or (d) looks more defensible. Review.",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2012_QP_BIO.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2012_QP_BIO.pdf",
+  "question": {
+   "id": "tifr-2012-q05",
+   "number": 5,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "evolution",
+   "subtopic": "natural-selection",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "What proportion of the genes of two worker bees from a hive will be identical?",
+   "options": [
+    "50%",
+    "25 - 75 %",
+    "100%",
+    "depends on the parentage of the bees concerned"
+   ],
+   "answer": 2,
+   "solution": "Official key: 100%. Worker bees are haplodiploid sisters: those with the same father share 75% of their genes, those with different fathers share 25%, so the true answer depends on parentage (range 25–75%) and the published key is doubtful. Kept as published and flagged.",
+   "images": [],
+   "reviewed": false,
+   "flag": "Official key (c) says 100%. Worker bees from one hive share 75% of their genes if they have the same father and 25% if not (haplodiploidy), so (b) or (d) looks more defensible. Review.",
+   "verification": "flagged",
+   "verified": false
+  }
+ },
+ {
+  "qid": "tifr-2015-q27",
+  "file": "pyq/tifr/2015.json",
+  "source": "tifr_2015",
+  "status": "flagged",
+  "reason": "Official key (C) shows an odd, discontinuous function; a ground state is nodeless with a cusp at the delta (A or B). The key looks doubtful. Review.",
+  "paper_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2015_QP_BIO.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2015_QP_BIO.pdf",
+  "question": {
+   "id": "tifr-2015-q27",
+   "number": 27,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "modern-physics",
+   "subtopic": "dual-nature",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Consider a particle in a parabolic potential with a Dirac delta potential at the middle. The ground state wavefunction of the particle could be depicted as",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 2,
+   "solution": "Official key: C. A delta potential at the centre gives the wavefunction a cusp at x = 0, and the ground state has no nodes. Graph C is an odd function with a jump at the origin, which looks unlike a ground state, so the published key is doubtful. Kept as published and flagged.",
+   "images": [
+    "img/tifr/2015/q27.png"
+   ],
+   "reviewed": false,
+   "flag": "Official key (C) shows an odd, discontinuous function; a ground state is nodeless with a cusp at the delta (A or B). The key looks doubtful. Review.",
+   "verification": "flagged",
+   "verified": false
+  }
  }
 ]
