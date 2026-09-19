@@ -18,7 +18,7 @@ def draft(pdf, first_page=1, restart=False):
         ls = par.split("\n")
         for i, l in enumerate(ls[1:], 1):
             m = re.match(r"^(\s*)(Q\.\s?\d{1,3})(\s+)", l)
-            if m and not re.match(r"^\s*Q\.", ls[0]):
+            if m and not re.match(r"^\s*Q\.", ls[0]) and not re.match(r"\s*[–-]", l[m.end():]):  # not "Q.1 – Q.5 Carry…"
                 ls[i] = m[1] + " " * len(m[2]) + m[3] + l[m.end():]
                 ls[0] = m[2] + " " + ls[0].lstrip()
                 break
