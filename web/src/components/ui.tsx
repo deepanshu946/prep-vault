@@ -13,12 +13,19 @@ export const I = {
 }
 
 export const Logo = () => (
-  // vault dial over a stack of pages: the "vault" of past papers
-  <span className="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
-    <circle cx="12" cy="9.4" r="4.9" /><circle cx="12" cy="9.4" r="1.5" />
-    <path d="M12 2.6v1.7M12 14.5v1.7M4.9 9.4h1.7M17.4 9.4h1.7" />
-    <path d="M4.6 18.4h14.8M7.3 21.3h9.4" />
-  </svg></span>
+  // "Marked paper": a question paper with a two-tone ribbon laid over it.
+  // The sheet is drawn in currentColor so it works on either theme; the ribbon keeps its brand reds.
+  // Below ~20px the sheet stops reading — the favicon in index.html is the ribbon alone.
+  <span className="logo">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <g transform="rotate(-6 11 12)">
+        <rect x="3.6" y="3.4" width="12.8" height="17.2" rx="1.6" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M6.4 9h7M6.4 12.6h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity=".4" />
+      </g>
+      <path d="M14.4 1.8h6.4v13.4l-3.2-2.7-3.2 2.7z" fill="#C6502F" />
+      <path d="M14.4 1.8h3.2v14.1l-3.2-.7z" fill="#E2703F" />
+    </svg>
+  </span>
 )
 
 export const Loading = ({ what = 'Loading' }: { what?: string }) => <div className="app-body muted">{what}…</div>
