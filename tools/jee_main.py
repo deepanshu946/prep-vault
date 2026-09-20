@@ -86,10 +86,10 @@ def render_pages(pdf, pages, tmp, dpi=DPI):
     return out
 
 
-def content_bottom(page, top_px):
-    """First row below the last row that has real ink (the faint watermark stays above the threshold)."""
+def content_bottom(page, top_px, limit_px=None):
+    """First row below the last row that has real ink (the faint watermark stays above the threshold); nothing below limit_px counts."""
     w, h, rgb = page
-    for y in range(h - 1, top_px, -1):
+    for y in range(min(h, limit_px or h) - 1, top_px, -1):
         row = rgb[y * w * 3:(y + 1) * w * 3]
         if min(row) < 150:
             return y + 1
@@ -160,7 +160,8 @@ def build_paper(year, date, shift, code):
         download(code, pdf)
     words, size = pdf_words(pdf)
     key = read_key(pdf, len(size))
-    marks = [(w[0], int(w[5][1:].rstrip(".")), w[2]) for w in words if re.fullmatch(r"Q\d+\.?", w[5]) and 30 < w[1] < 50]
+    marks = [(w[0], int(w[5][1:].rstrip(".")), w[2], w[1]) for w in words if re.fullmatch(r"Q\d+\.?", w[5]) and 15 < w[1] < 60]  # (page, n, y, x)
+    marks.sort(key=lambda m: (m[0], m[2]))  # by position: some PDFs list the words out of reading order
     nums = [m[1] for m in marks]
     if nums != list(range(1, len(nums) + 1)) or sorted(key) != nums:
         raise SystemExit(f"{slug}: question markers {nums[:3]}..{nums[-3:]} ({len(nums)}) do not match key ({len(key)})")
@@ -172,16 +173,20 @@ def build_paper(year, date, shift, code):
         pages = render_pages(pdf, range(1, len(size) + 1), tmp)
     # content bottom of each question page
     top_px = int(top_pt * PT)
-    bottom = {p: content_bottom(pages[p], top_px) for p in range(1, last_q_page + 1)}
+    # some PDFs carry a promo line at the foot of every page (2024: "Join the Most Relevant Test Series...", y ~ 805pt); it must not enter a crop
+    footer = min((w[2] for w in words if w[2] > 790), default=size[1][1] + 2)
+    limit_px = int((footer - 2) * PT)
+    bottom = {p: content_bottom(pages[p], top_px, limit_px) for p in range(1, last_q_page + 1)}
     # the key page follows the last question page; make sure Q_last does not run into it
-    x0 = int(28 * PT)
-    x1 = int((size[1][0] - 28) * PT)
+    margin = min(m[3] for m in marks) - 6  # the question numbers sit at the left margin (it differs a little between PDFs)
+    x0 = int(margin * PT)
+    x1 = int((size[1][0] - margin) * PT)
     pad = int(3 * PT)
     imgdir = CONTENT / "img/jee_main" / slug
     for old in imgdir.glob("q*.png") if imgdir.exists() else []:
         old.unlink()
     qs, texts = [], []
-    for i, (pg, n, y) in enumerate(marks):
+    for i, (pg, n, y, _x) in enumerate(marks):
         nxt = marks[i + 1] if i + 1 < len(marks) else None
         segs = []  # (page, y0_px, y1_px)
         y0 = int(y * PT) - pad
@@ -207,15 +212,19 @@ def build_paper(year, date, shift, code):
     def is_mcq(q):
         t = q["text"]
         return any(w.startswith("(1)") for w in t) and any(w.startswith("(4)") for w in t)
-    typ = ["mcq" if is_mcq(q) else "nat" for q in qs]
-    runs = [(k, len(list(g))) for k, g in itertools.groupby(typ)]
-    if [k for k, _ in runs] != ["mcq", "nat"] * 3:
-        raise SystemExit(f"{slug}: expected 3 blocks of MCQ then NAT, got {runs}")
-    blocks, at = [], 0
-    for b in range(3):
-        nm, nn = runs[2 * b][1], runs[2 * b + 1][1]
-        blocks.append((at, nm, nn))
-        at += nm + nn
+    # Every paper from 2020 on has 3 subjects x (20 MCQ, then the numericals). Structure comes from that and the question count;
+    # the printed "(1)..(4)" options are only a cross-check (a numerical stem can contain such text), and an MCQ key must be 1-4.
+    if len(qs) % 3 or len(qs) // 3 < 25:
+        raise SystemExit(f"{slug}: {len(qs)} questions does not fit 3 subjects of 20 MCQ + numericals")
+    per_subject = len(qs) // 3
+    blocks = [(b * per_subject, 20, per_subject - 20) for b in range(3)]
+    for a, nm, nn in blocks:
+        for j in range(nm + nn):
+            q = qs[a + j]
+            if (j < nm) != is_mcq(q):
+                print(f"  note {slug} q{a + j + 1}: options {'not found' if j < nm else 'text found'} in the question text; kept as {'MCQ' if j < nm else 'numerical'} by position")
+            if j < nm and key[q["n"]] not in ("1", "2", "3", "4"):
+                raise SystemExit(f"{slug} q{q['n']}: MCQ key '{key[q['n']]}' is not 1-4")
     subj, score = classify([" ".join(texts[a:a + nm + nn]) for a, nm, nn in blocks])
     if len(set(subj)) != 3:
         raise SystemExit(f"{slug}: could not tell the subjects apart {score}")
