@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { useApp, useTargets } from '../state'
 import { Bar, shortName } from '../components/ui'
-import { chapterOf } from '../lib/content'
+import { chapterOf, mockPath } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening' }
@@ -65,7 +65,7 @@ export function Home() {
                     <span className="mono">{Object.keys(active.answers).length} answered</span>
                     <span className="mono">{active.endsAt > Date.now() ? `${clock(active.endsAt - Date.now())} left` : 'time up'}</span>
                   </div>
-                  <div className="row"><Link className="btn sm" to={`/mock/${active.exam}/${active.year}`}>Resume mock</Link><span className="fine">The timer keeps running while you're away</span></div>
+                  <div className="row"><Link className="btn sm" to={mockPath(active)}>Resume mock</Link><span className="fine">The timer keeps running while you're away</span></div>
                 </div>
               )}
             </div>

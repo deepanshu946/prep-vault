@@ -28,7 +28,8 @@ for (const kind of ['pyq', 'bank']) {
     const live = qs.filter((q) => !q.dropped && !q.retired)
     const chapters = [...new Set(live.map((q) => `${q.subject}/${q.chapter}`))]
     const group = kind === 'pyq' ? 'pyq' : file.split('/')[1]
-    for (const q of live) {
+    // practice:false papers (not chapter-tagged yet, e.g. JEE shifts) are mocks only: no chapter shards or syllabus counts
+    for (const q of meta.practice === false ? [] : live) {
       const sh = (shards[`${q.subject}/${q.chapter}`] ??= { metas: {}, questions: [] })
       sh.metas[file] = meta
       sh.questions.push({ ...q, file })
@@ -46,16 +47,18 @@ for (const kind of ['pyq', 'bank']) {
     papers.push({
       ...base,
       exam: meta.exam, year: meta.year, duration_min: meta.duration_min,
+      paper: meta.paper, label: meta.label, date: meta.date, interface: meta.interface,
       total_marks: meta.total_marks ?? qs.filter((q) => !q.dropped).reduce((s, q) => s + (q.marks ?? 0), 0),
       negative_fraction: meta.negative_fraction ?? {},
       sections: (meta.sections ?? []).map((s) => {
         const sq = qs.filter((q) => q.section === s.id)
-        return { ...s, count: sq.length, marks: [...new Set(sq.map((q) => q.marks))].sort() }
+        const num = (xs) => [...new Set(xs)].sort((a, b) => a - b)
+        return { ...s, count: sq.length, marks: num(sq.map((q) => q.marks)), negative: num(sq.filter((q) => q.negative != null).map((q) => q.negative)), partial: sq.some((q) => q.partial) }
       }),
     })
   }
 }
-papers.sort((a, b) => a.exam.localeCompare(b.exam) || b.year - a.year)
+papers.sort((a, b) => a.exam.localeCompare(b.exam) || b.year - a.year || (b.date ?? '').localeCompare(a.date ?? '') || a.file.localeCompare(b.file))
 
 // ponytail: one file per chapter; split into parts if a chapter file passes ~2 MB.
 for (const [key, doc] of Object.entries(shards)) {
