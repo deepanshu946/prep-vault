@@ -35,6 +35,12 @@ export function Results() {
   const shown = per.filter((p) => filter === 'all' || (filter === 'marked' ? s.marked.includes(p.q.id) : p.status === filter))
   const openP = per.find((p) => p.q.id === open)
   const bms = new Set(data.bookmarks.map((b) => b.qid))
+  // papers that number per subject (JEE Advanced) repeat Q.1, Q.2, ...: name the subject then
+  const perSubject = new Set(doc.questions.map((q) => q.number)).size < doc.questions.length
+  const qLabel = (q: { number?: number; section?: string }) => {
+    const g = perSubject ? doc.meta.sections?.find((x) => x.id === q.section)?.group : undefined
+    return `${g ? `${g.slice(0, 4)} ` : ''}Q.${q.number}`
+  }
 
   // time-per-question chart
   const W = 720, H = 190, L = 34, B = 24, T = 14, maxMin = Math.max(3, Math.ceil(Math.max(...per.map((p) => t(p.q.id))) / 60000))
@@ -108,7 +114,7 @@ export function Results() {
             const ch = chapterOf(index.taxonomy, p.q.subject, p.q.chapter).chapter
             return (
               <div className="rr" key={p.q.id}>
-                <span className="mono">Q.{p.q.number}</span>
+                <span className="mono">{qLabel(p.q)}</span>
                 <span className={`pill ${p.q.type}`}>{p.q.type.toUpperCase()}</span>
                 <span><span className="mono muted" style={{ fontSize: 12 }}>{fmtDur(t(p.q.id))}</span> · {ch?.subtopics[p.q.subtopic] ?? ch?.name ?? p.q.chapter}</span>
                 <span className="mono">{responseText(p.q, s.answers[p.q.id])}</span>
@@ -121,7 +127,7 @@ export function Results() {
         </div>
         {openP && (
           <div style={{ marginTop: 14 }}>
-            <Question key={openP.q.id} q={openP.q} mode="review" label={`Q.${openP.q.number}`} response={s.answers[openP.q.id]}
+            <Question key={openP.q.id} q={openP.q} mode="review" label={qLabel(openP.q)} response={s.answers[openP.q.id]}
               crumbs={`${s.title} · ${chapterOf(index.taxonomy, openP.q.subject, openP.q.chapter).chapter?.name ?? ''}`}
               bookmarked={bms.has(openP.q.id)}
               onBookmark={() => toggleBookmark({ qid: openP.q.id, file: s.file, subject: openP.q.subject, chapter: openP.q.chapter, label: plain(openP.q.stem), tag: sourceTag(openP.q), at: Date.now() })}
