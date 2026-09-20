@@ -3,7 +3,8 @@
     "tifr": "TIFR GS Biology (JGEEBILS)",
     "gate_xl": "GATE Life Sciences (XL)",
     "jam_bt": "IIT JAM Biotechnology (BT)",
-    "gatb": "GAT-B"
+    "gatb": "GAT-B",
+    "jee_main": "JEE Main"
   },
   "subjects": [
     {
@@ -572,6 +573,16 @@
             "photochemistry": "Photochemistry",
             "spectroscopy-basics": "Spectroscopy Basics"
           }
+        },
+        {
+          "id": "jee-unsorted",
+          "name": "JEE (chapters to be tagged)",
+          "exams": [
+            "jee_main"
+          ],
+          "subtopics": {
+            "all": "All questions"
+          }
         }
       ]
     },
@@ -654,6 +665,16 @@
             "atoms-nuclei": "Atoms & Nuclei",
             "semiconductors": "Semiconductors & Electronics"
           }
+        },
+        {
+          "id": "jee-unsorted",
+          "name": "JEE (chapters to be tagged)",
+          "exams": [
+            "jee_main"
+          ],
+          "subtopics": {
+            "all": "All questions"
+          }
         }
       ]
     },
@@ -735,6 +756,16 @@
             "distributions": "Binomial, Poisson & Normal Distributions",
             "descriptive": "Mean, Median, Mode & SD",
             "regression": "Correlation & Regression"
+          }
+        },
+        {
+          "id": "jee-unsorted",
+          "name": "JEE (chapters to be tagged)",
+          "exams": [
+            "jee_main"
+          ],
+          "subtopics": {
+            "all": "All questions"
           }
         }
       ]
@@ -1085,6 +1116,33 @@
             "bio/animal-physiology",
             "bio/animal-biotech",
             "bio/bioprocess"
+          ]
+        }
+      ]
+    },
+    "jee_main": {
+      "short": "JEE Main",
+      "source": "NTA JEE (Main) Paper 1: B.E./B.Tech, 75 questions in Physics, Chemistry and Mathematics",
+      "sections": [
+        {
+          "id": "physics",
+          "name": "Physics",
+          "chapters": [
+            "phy/jee-unsorted"
+          ]
+        },
+        {
+          "id": "chemistry",
+          "name": "Chemistry",
+          "chapters": [
+            "chem/jee-unsorted"
+          ]
+        },
+        {
+          "id": "mathematics",
+          "name": "Mathematics",
+          "chapters": [
+            "math/jee-unsorted"
           ]
         }
       ]
