@@ -32,7 +32,7 @@ export function Login() {
     <div className="login">
       <section className="login-hero">
         <span className="brand"><Logo /><span className="brand-name">Prep Vault</span></span>
-        <h2>Every past paper, solved and timed, for biology entrance exams.</h2>
+        <h2>Every past paper, timed and answer-keyed, for competitive exams.</h2>
         <p>Chapter-wise practice with written solutions, and full-length PYQ mocks that follow each exam's real marking scheme, negative marks included.</p>
         <figure className="specimen" aria-label="Sample question">
           <figcaption><span>JAM BT 2026 · Q.43</span><span>NAT · 1 mark</span></figcaption>
