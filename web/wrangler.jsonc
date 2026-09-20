@@ -6,7 +6,10 @@
   "compatibility_date": "2026-09-20",
   "assets": {
     "directory": "./dist",
-    // unknown paths serve index.html, so /practice, /mocks and friends survive a reload
+    // Unknown paths serve index.html, so /practice, /mocks and friends survive a reload.
+    // This replaces the Pages-style "_redirects" rule `/* /index.html 200`, which Workers
+    // rejects as an infinite loop (/index.html matches /* again). Moving back to Pages?
+    // Re-add web/public/_redirects with that line.
     "not_found_handling": "single-page-application"
   }
 }

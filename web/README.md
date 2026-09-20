@@ -32,7 +32,7 @@ Without Firebase settings the app runs in **local mode**: you are signed in as a
 
 1. Go to <https://console.firebase.google.com>, click **Add project**, and give it a name (Analytics can stay off).
 2. **Build → Authentication → Get started.** Under *Sign-in method*, enable **Google** and **Email/Password**.
-   Under *Settings → Authorized domains*, add your Cloudflare Pages domain (e.g. `your-project.pages.dev`) and any custom domain.
+   Under *Settings → Authorized domains*, add your deployed domain (e.g. `prep-vault.<subdomain>.workers.dev`) and any custom domain.
 3. **Build → Firestore Database → Create database** (production mode, a region near your users, e.g. `asia-south1`).
    Open the **Rules** tab, paste the contents of `web/firestore.rules`, and click **Publish**.
 4. **Project settings → General → Your apps → Web (</>)** to register a web app. Copy the config values.
@@ -45,12 +45,24 @@ is hidden, and on sign-out; running mocks save at most every 20 s plus on start,
 A login costs about 1 + (months with activity) + bookmarks + mocks reads.
 All storage code is in `src/lib/data.ts`. To use another backend, write a new object with the same `Backend` interface there.
 
-## Deploy on Cloudflare Pages (free)
+## Deploy on Cloudflare (free)
+
+Deployed as a **Workers** static site (`web/wrangler.jsonc`). Cloudflare Pages also works — see the note at the end.
 
 1. Push the repository to GitHub or GitLab.
-2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
-3. Build settings: framework preset **None**, **root directory** `web`, **build command** `npm run build`, **build output directory** `dist`.
-4. Under **Environment variables**, add the six `VITE_FIREBASE_*` values (and `NODE_VERSION` = `22` or newer).
-5. Deploy. `public/_redirects` (`/* /index.html 200`) makes deep links like `/practice/bio/genetics` work.
+2. Cloudflare dashboard → **Workers & Pages → Create → Workers → Import a repository**, pick the repo.
+3. Build settings: **Path** `/web`, **build command** `npm run build`, **deploy command** `npx wrangler deploy`.
+   Leave *Protect with Cloudflare Access* off, or visitors hit a login wall.
+4. Under **Variables**, add the six `VITE_FIREBASE_*` values. Vite inlines them at build time, so a change needs a new build, not just a restart.
+5. Deploy, then add the deployed host (`<name>.<subdomain>.workers.dev` and any custom domain) to
+   Firebase → Authentication → Settings → **Authorized domains**, or Google sign-in fails there.
+
+Routing and caching come from two files: `wrangler.jsonc` sets `not_found_handling: single-page-application`
+so deep links like `/practice/bio/genetics` survive a reload, and `public/_headers` caches hashed `/assets/*`
+for a year while keeping `/content/*` and `index.html` revalidating.
+
+**Using Pages instead?** Root directory `web`, build command `npm run build`, output `dist`, same variables —
+and re-add `web/public/_redirects` containing `/* /index.html 200`, which Pages needs for deep links.
+(That file is absent here because Workers rejects the rule as an infinite loop.)
 
 The build reads `../content`, so the whole repository (not just `web/`) must be in the connected repo.
