@@ -13,7 +13,12 @@ export const I = {
 }
 
 export const Logo = () => (
-  <span className="logo"><svg viewBox="0 0 16 16" fill="none" stroke="var(--accent-ink)" strokeWidth="1.6" strokeLinecap="round"><path d="M4 2c0 4 8 4 8 8s-8 4-8 4M12 2c0 4-8 4-8 8s8 4 8 4M5.2 5h5.6M5.2 11h5.6" /></svg></span>
+  // vault dial over a stack of pages: the "vault" of past papers
+  <span className="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+    <circle cx="12" cy="9.4" r="4.9" /><circle cx="12" cy="9.4" r="1.5" />
+    <path d="M12 2.6v1.7M12 14.5v1.7M4.9 9.4h1.7M17.4 9.4h1.7" />
+    <path d="M4.6 18.4h14.8M7.3 21.3h9.4" />
+  </svg></span>
 )
 
 export const Loading = ({ what = 'Loading' }: { what?: string }) => <div className="app-body muted">{what}…</div>

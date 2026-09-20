@@ -1,6 +1,6 @@
-import { BrowserRouter, Navigate, NavLink, Outlet, Route, Routes, useNavigate } from 'react-router'
+import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useNavigate } from 'react-router'
 import { AppProvider, useApp } from './state'
-import { Loading, Logo } from './components/ui'
+import { Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, setGuest } from './lib/data'
 import { Login } from './pages/Login'
 import { Home } from './pages/Home'
@@ -9,7 +9,7 @@ import { Practice, PracticeExam, PracticeIndex, PracticeKind } from './pages/Pra
 import { Mock } from './pages/Mock'
 import { Results } from './pages/Results'
 import { Dashboard } from './pages/Dashboard'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 
 // Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
 const AdminReview = import.meta.env.DEV ? lazy(() => import('./pages/AdminReview')) : null
@@ -54,13 +54,27 @@ function Gate() {
   return <Outlet />
 }
 
-function toggleTheme() {
+const isDark = () => {
   const r = document.documentElement
-  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-  r.dataset.theme = dark ? 'light' : 'dark'
-  try { localStorage.setItem('qb-theme', r.dataset.theme) } catch {}
+  return r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+}
+function setTheme(dark: boolean) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  try { localStorage.setItem('qb-theme', dark ? 'dark' : 'light') } catch {}
 }
 try { const t = localStorage.getItem('qb-theme'); if (t) document.documentElement.dataset.theme = t } catch {}
+
+function ThemeButton() {
+  const [dark, setDark] = useState(isDark)
+  return (
+    <button className="iconbtn" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'}
+      onClick={() => { setTheme(!dark); setDark(!dark) }}>
+      {dark
+        ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" /></svg>
+        : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M20 14.2A8.4 8.4 0 1 1 9.8 4a6.8 6.8 0 0 0 10.2 10.2z" /></svg>}
+    </button>
+  )
+}
 
 function Shell() {
   const { user, be } = useApp()
@@ -69,22 +83,60 @@ function Shell() {
   return (
     <>
       <header className="app-top">
-        <NavLink to="/" className="brand"><Logo /><span className="brand-name">Question Bank</span></NavLink>
-        <nav>
-          <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/practice">Practice</NavLink>
-          <NavLink to="/mocks">Mock tests</NavLink>
-          <NavLink to="/dashboard">Dashboard</NavLink>
-        </nav>
-        <button className="themebtn" onClick={toggleTheme} aria-label="Toggle theme">◐</button>
-        {user?.local
-          ? <span className="avatar" title="Local mode: progress is stored in this browser only">{initials}</span>
-          : <button className="avatar" title={`Signed in as ${user?.email ?? user?.name}. Click to sign out.`} onClick={() => be?.signOut().then(() => nav('/login'))}>{initials}</button>}
+        <div className="app-top-in">
+          <NavLink to="/" className="brand"><Logo /><span className="brand-name">Prep Vault</span></NavLink>
+          <nav>
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/practice">Practice</NavLink>
+            <NavLink to="/mocks">Mock tests</NavLink>
+            <NavLink to="/dashboard">Dashboard</NavLink>
+          </nav>
+          <div className="app-top-act">
+            <ThemeButton />
+            {user?.local
+              ? <span className="avatar" title="Guest: progress is stored in this browser only">{initials}</span>
+              : <button className="avatar" title={`Signed in as ${user?.email ?? user?.name}. Click to sign out.`} onClick={() => be?.signOut().then(() => nav('/login'))}>{initials}</button>}
+          </div>
+        </div>
       </header>
       {user?.local && (firebaseConfigured
         ? <div className="localbar">Guest mode — progress is saved in this browser only. <button className="linkbtn" style={{ margin: 0 }} onClick={() => setGuest(false)}>Sign in to sync it across devices</button></div>
         : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
       <main className="app-body"><Outlet /></main>
+      <SiteFooter />
     </>
+  )
+}
+
+function SiteFooter() {
+  const { index } = useApp()
+  const tax = index?.taxonomy
+  return (
+    <footer className="app-foot">
+      <div className="app-foot-in">
+        <div className="foot-brand">
+          <span className="brand"><Logo /><span className="brand-name">Prep Vault</span></span>
+          <p>Past papers, chapter-wise practice and full-length timed mocks for biology entrance exams. Free, no ads, and every question credits its source.</p>
+        </div>
+        <nav aria-label="Practise">
+          <h3>Practise</h3>
+          <Link to="/practice">Question bank</Link>
+          <Link to="/mocks">PYQ mock tests</Link>
+          <Link to="/dashboard">Your progress</Link>
+        </nav>
+        <nav aria-label="Exams">
+          <h3>Exams</h3>
+          {Object.keys(tax?.exams ?? {}).map((e) => <Link key={e} to={`/exam/${e}`}>{tax ? shortName(tax, e) : e}</Link>)}
+        </nav>
+        <div className="foot-note">
+          <h3>Content</h3>
+          <p>Official question papers and answer keys, reproduced for education; solutions written by us. Open-licensed sources keep their licence. Answers are checked against the official key and an independent re-solve.</p>
+        </div>
+      </div>
+      <div className="app-foot-bar">
+        <span>© {new Date().getFullYear()} Prep Vault</span>
+        <span>{index ? `${index.papers.length} past papers · ${Object.keys(index.taxonomy.exams).length} exams` : ''}</span>
+      </div>
+    </footer>
   )
 }
