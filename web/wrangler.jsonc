@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers static-site config, used by the dashboard's "Workers Builds" flow:
+  // set Path to /web, build command `npm run build`, deploy command `npx wrangler deploy`.
+  // Deploying through Cloudflare Pages instead? Pages ignores this file — nothing to change.
+  "name": "prep-vault",
+  "compatibility_date": "2026-09-20",
+  "assets": {
+    "directory": "./dist",
+    // unknown paths serve index.html, so /practice, /mocks and friends survive a reload
+    "not_found_handling": "single-page-application"
+  }
+}
