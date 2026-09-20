@@ -9,7 +9,7 @@ import { Practice, PracticeExam, PracticeIndex, PracticeKind } from './pages/Pra
 import { Mock } from './pages/Mock'
 import { Results } from './pages/Results'
 import { Dashboard } from './pages/Dashboard'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 
 // Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
 const AdminReview = import.meta.env.DEV ? lazy(() => import('./pages/AdminReview')) : null
@@ -76,10 +76,53 @@ function ThemeButton() {
   )
 }
 
-function Shell() {
+/** Avatar menu: who you are, and the one action that fits — sign out, or leave guest mode and sign in. */
+function AccountMenu() {
   const { user, be } = useApp()
   const nav = useNavigate()
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const guest = !!user?.local
   const initials = (user?.name ?? '?').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open])
+
+  return (
+    <div className="acct" ref={box}>
+      <button className="avatar" aria-haspopup="menu" aria-expanded={open} aria-label="Account"
+        title={guest ? 'Guest — progress is saved in this browser only' : `Signed in as ${user?.email ?? user?.name}`}
+        onClick={() => setOpen(!open)}>{initials}</button>
+      {open && (
+        <div className="acct-menu" role="menu">
+          <div className="acct-who">
+            <b>{guest ? 'Guest' : user?.name}</b>
+            <span>{guest ? 'Progress is saved in this browser only' : user?.email ?? 'Signed in'}</span>
+          </div>
+          {guest ? (
+            <>
+              <button role="menuitem" className="acct-item" onClick={() => setGuest(false)}>
+                {firebaseConfigured ? 'Sign in or create account' : 'Go to the sign-in page'}
+              </button>
+              {!firebaseConfigured && <p className="acct-note">Accounts need Firebase — see the README.</p>}
+            </>
+          ) : (
+            <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); be?.signOut().then(() => nav('/login')) }}>Sign out</button>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Shell() {
+  const { user } = useApp()
   return (
     <>
       <header className="app-top">
@@ -93,9 +136,7 @@ function Shell() {
           </nav>
           <div className="app-top-act">
             <ThemeButton />
-            {user?.local
-              ? <span className="avatar" title="Guest: progress is stored in this browser only">{initials}</span>
-              : <button className="avatar" title={`Signed in as ${user?.email ?? user?.name}. Click to sign out.`} onClick={() => be?.signOut().then(() => nav('/login'))}>{initials}</button>}
+            <AccountMenu />
           </div>
         </div>
       </header>
