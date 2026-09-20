@@ -1,0 +1,10 @@
+# Hashed filenames never change contents: cache them hard.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Question content is rewritten in place by the build, so it must revalidate.
+/content/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
