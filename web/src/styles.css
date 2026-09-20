@@ -9,6 +9,8 @@
   --warn:#946018; --warn-soft:#F7EDD9; --review:#6E4A96; --review-soft:#EEE7F5;
   --nv:#C0BBAD;
   --shadow:0 1px 2px rgba(29,28,26,.06),0 6px 20px -12px rgba(29,28,26,.16);
+  /* one page column: wide enough to use the screen, with a gutter that grows on big displays */
+  --page-max:1600px; --page-pad:clamp(16px,2.2vw,30px);
   --ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -398,8 +400,8 @@ img{max-width:100%;height:auto}
 .app-top{position:sticky;top:0;z-index:20;flex-wrap:wrap}
 .app-top nav a.active{color:var(--ink);font-weight:600}
 .app-top .avatar{border:0;padding:0}
-@media (max-width:560px){.app-top .brand-name{display:none}.app-top-in{gap:10px;padding:9px 14px}.app-top nav{gap:2px}}
-.app-body{max-width:1280px;margin:0 auto;padding:22px 16px 64px}
+@media (max-width:560px){.app-top .brand-name{display:none}.app-top-in{gap:10px;padding:9px var(--page-pad)}.app-top nav{gap:2px}}
+.app-body{max-width:var(--page-max);margin:0 auto;padding:22px var(--page-pad) 56px}
 .localbar{background:var(--warn-soft);color:var(--ink);font-size:12.5px;padding:6px 16px;text-align:center}
 .login{min-height:100vh}
 .gbtn[disabled]{opacity:.5;cursor:not-allowed}
@@ -526,7 +528,7 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 
 /* header and footer share the content column width, so the logo lines up with the page below it */
 .app-top{display:block;padding:0}
-.app-top-in{max-width:1280px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:20px}
+.app-top-in{max-width:var(--page-max);margin:0 auto;padding:11px var(--page-pad);display:flex;align-items:center;gap:20px}
 .app-top-act{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
 .app-top .avatar{margin-left:0}
 .brand{gap:9px;letter-spacing:-.01em;font-size:15.5px}
@@ -543,7 +545,7 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 
 /* footer */
 .app-foot{margin-top:48px;background:var(--surface);border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
-.app-foot-in{max-width:1280px;margin:0 auto;padding:32px 16px 24px;display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px}
+.app-foot-in{max-width:var(--page-max);margin:0 auto;padding:32px var(--page-pad) 24px;display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px}
 .app-foot h3{font:600 12px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
 .app-foot nav{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .app-foot a{color:var(--muted);text-decoration:none}
@@ -551,7 +553,7 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 .foot-brand p,.foot-note p{margin:10px 0 0;line-height:1.55;max-width:46ch}
 .foot-brand .brand{color:var(--ink)}
 .app-foot-bar{border-top:1px solid var(--line)}
-.app-foot-bar{max-width:1280px;margin:0 auto;padding:14px 16px 22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font:12px var(--mono);color:var(--faint)}
+.app-foot-bar{max-width:var(--page-max);margin:0 auto;padding:14px var(--page-pad) 22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font:12px var(--mono);color:var(--faint)}
 @media (max-width:860px){.app-foot-in{grid-template-columns:1fr 1fr;gap:24px}.foot-brand{grid-column:1/-1}}
 @media (max-width:520px){.app-foot-in{grid-template-columns:1fr}}
 
