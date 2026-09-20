@@ -1,11 +1,25 @@
 import { useState } from 'react'
 import { Md } from './Md'
 import { I } from './ui'
-import { evaluate, fmtMarks, isAttempted, keyText, marksOf, signed } from '../lib/scoring'
+import { evaluate, fmtMarks, isAttempted, keyText, labelsOf, marksOf, negOf, signed } from '../lib/scoring'
 import { licenseBadge } from '../lib/content'
 import type { Question as Q, Response } from '../lib/types'
 
-const KEYS = 'ABCDEFGH'
+/** NTA-style on-screen numeric keypad (JEE mocks: the answer box is filled from here, not the keyboard). */
+function Keypad({ value, onChange, disabled }: { value: string; onChange: (v: string) => void; disabled: boolean }) {
+  const add = (c: string) => {
+    if (c === '-') return onChange(value.startsWith('-') ? value.slice(1) : '-' + value)
+    if (c === '.' && value.includes('.')) return
+    onChange(value + c)
+  }
+  return (
+    <div className="keypad" role="group" aria-label="Numeric keypad">
+      {['7', '8', '9', '4', '5', '6', '1', '2', '3', '0', '.', '-'].map((c) => <button key={c} type="button" disabled={disabled} onClick={() => add(c)}>{c === '-' ? '±' : c}</button>)}
+      <button type="button" className="wide" disabled={disabled} onClick={() => onChange(value.slice(0, -1))} aria-label="Backspace">⌫</button>
+      <button type="button" className="wide" disabled={disabled} onClick={() => onChange('')}>Clear</button>
+    </div>
+  )
+}
 const REASONS = ['Wrong answer key', 'Typo in question', 'Figure / table missing', 'Solution unclear', 'Other']
 
 export interface QuestionProps {
@@ -35,11 +49,14 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
   const [reportErr, setReportErr] = useState('')
   const mock = mode === 'mock', done = mode === 'review' || checked
   const neg = q.meta?.negative_fraction ?? {}
-  const negMarks = marksOf(q) * (neg[q.type] ?? 0)
+  const negMarks = negOf(q, neg)
+  const KEYS = labelsOf(q), jee = mock && q.meta?.interface === 'jee'
   const attempted = isAttempted(q, response)
   const v = evaluate(q, response, neg)
   const opts = q.options ?? []
   const imgOpts = opts.some((o) => o.includes('!['))
+  // options that only exist as buttons: the printed options are inside the question image
+  const bare = opts.length > 0 && opts.every((o) => !o.trim())
   const inline = q.stem + opts.join('')
   const extraImgs = (q.images ?? []).filter((p) => !inline.includes(p))
   const disabled = done || !!locked
@@ -60,7 +77,7 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
         <span className="q-no">{label}</span>
         <span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span>
         {q.verified && <span className="vmark" title={q.corrected ? 'The official key was wrong; the answer shown is the corrected one' : 'Answer key checked against the official key and an independent solve'}>✓ {q.corrected ? 'corrected key' : 'checked key'}</span>}
-        <span className="q-marks">+{fmtMarks(marksOf(q))}{negMarks ? <> <span className="n">−{fmtMarks(negMarks)}</span></> : q.type !== 'mcq' ? ' · no negative' : ''}</span>
+        <span className="q-marks">+{fmtMarks(marksOf(q))}{negMarks ? <> <span className="n">−{fmtMarks(negMarks)}</span></> : q.type !== 'mcq' ? ' · no negative' : ''}{q.partial ? ' · partial marks' : ''}</span>
         <span className="q-tools">
           {onBookmark && <button className={`ibtn ${bookmarked ? 'on' : ''}`} onClick={onBookmark} aria-label="Bookmark" aria-pressed={!!bookmarked}>{bookmarked ? I.bmOn : I.bm}</button>}
           {!mock && onReport && <button className="ibtn" onClick={() => setReport(report === 'open' ? 'closed' : 'open')} aria-label="Report an error">{I.flag}</button>}
@@ -78,20 +95,21 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
         {q.type === 'nat' ? (
           <>
             <div className={`nat ${done && !mock ? (v.status === 'correct' ? 'ok' : 'bad') : ''}`}>
-              <input inputMode="decimal" placeholder="0.00" aria-label="Numeric answer" disabled={disabled}
+              <input inputMode={jee ? 'none' : 'decimal'} placeholder={jee ? '' : '0.00'} aria-label="Numeric answer" disabled={disabled} readOnly={jee}
                 value={typeof response === 'string' || typeof response === 'number' ? String(response) : ''}
                 onChange={(e) => onResponse?.(e.target.value.replace(/[^0-9.eE+-]/g, ''))} />
             </div>
+            {jee && <Keypad disabled={disabled} value={typeof response === 'string' ? response : typeof response === 'number' ? String(response) : ''} onChange={(v) => onResponse?.(v)} />}
             {done && !mock
               ? <div className="natfb" style={{ color: `var(--${v.status === 'correct' ? 'ok' : 'bad'})` }}>
                   {v.status === 'correct' ? '✓ Accepted' : attempted ? '✗ Not accepted' : 'Not answered'} · answer <b className="mono">{keyText(q)}</b>
                   {q.alt_answers?.length ? <> (also accepted: {q.alt_answers.map((k) => keyText(q, k)).join('; ')})</> : null}
                 </div>
-              : <div className="hint">Numeric answer · round as the question asks</div>}
+              : <div className="hint">{jee ? 'Enter the numerical value with the keypad' : 'Numeric answer · round as the question asks'}</div>}
           </>
         ) : (
           <>
-            <div className={`opts ${q.type === 'msq' ? 'msq' : ''} ${imgOpts ? 'img' : ''}`} role={q.type === 'msq' ? 'group' : 'radiogroup'}>
+            <div className={`opts ${q.type === 'msq' ? 'msq' : ''} ${imgOpts ? 'img' : ''} ${bare ? 'bare' : ''}`} role={q.type === 'msq' ? 'group' : 'radiogroup'}>
               {opts.map((o, i) => {
                 const sel = isSel(i), cor = keys.has(i)
                 let c = sel ? 'sel' : '', tag = ''
@@ -103,12 +121,12 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
                 }
                 return (
                   <button key={i} className={`opt ${c}`} disabled={disabled} onClick={() => pick(i)} role={q.type === 'msq' ? 'checkbox' : 'radio'} aria-checked={sel}>
-                    <span className="key">{KEYS[i]}</span><Md inline>{o}</Md><span className="tag">{tag}</span>
+                    <span className="key">{KEYS[i]}</span>{!bare && <Md inline>{o}</Md>}<span className="tag">{tag}</span>
                   </button>
                 )
               })}
             </div>
-            {q.type === 'msq' && !done && <div className="hint">One or more correct · all-or-nothing, no negative marks</div>}
+            {q.type === 'msq' && !done && <div className="hint">{q.partial ? `One or more correct · partial marks for each correct option if none is wrong${negMarks ? `, −${fmtMarks(negMarks)} for any wrong option` : ''}` : 'One or more correct · all-or-nothing, no negative marks'}</div>}
           </>
         )}
         {locked && <div className="hint" style={{ color: 'var(--warn)' }}>{locked}</div>}
@@ -124,11 +142,11 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
               </>
             ) : (
               <>
-                <span className={`verdict ${v.status === 'correct' ? 'ok' : v.marks < 0 ? 'bad' : 'zero'}`}>
-                  {{ correct: 'Correct', wrong: 'Incorrect', unattempted: 'Not attempted', dropped: 'Dropped · not scored' }[v.status]}
+                <span className={`verdict ${v.status === 'correct' || v.status === 'partial' ? 'ok' : v.marks < 0 ? 'bad' : 'zero'}`}>
+                  {{ correct: 'Correct', partial: 'Partly correct', wrong: 'Incorrect', unattempted: 'Not attempted', dropped: 'Dropped · not scored' }[v.status]}
                   {v.status !== 'dropped' && <span className="mk">{signed(v.marks)}</span>}
                 </span>
-                {v.status === 'wrong' && q.type === 'msq' && <span className="fine">all-or-nothing</span>}
+                {v.status === 'wrong' && q.type === 'msq' && !q.partial && <span className="fine">all-or-nothing</span>}
               </>
             )}
             <button className={`btn ${done ? '' : 'ghost'} sm solbtn`} onClick={() => setSol(!sol)} aria-expanded={sol}>{sol ? 'Hide' : 'Show'} solution</button>

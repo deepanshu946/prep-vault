@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useApp, useTargets } from '../state'
 import { Bar, PaperList, SHORT, SyllabusTree, activeMock, lastResult, shortName } from '../components/ui'
+import { mockPath, paperTitle } from '../lib/content'
 import { fmtMarks } from '../lib/scoring'
 import { clock } from '../lib/stats'
 import type { PaperEntry } from '../lib/types'
@@ -37,10 +38,11 @@ export function Exam() {
                     <thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Marks each</th><th>Negative</th></tr></thead>
                     <tbody>
                       {latest.sections.map((s) => {
-                        const n = neg(s.marks ?? [], latest.negative_fraction[s.type])
+                        // JEE sections state their negative marks per question; older exams use a fraction of the marks
+                        const n = s.negative?.length ? s.negative.map((x) => (x ? `−${fmtMarks(x)}` : '0')).join(' or ') : neg(s.marks ?? [], latest.negative_fraction[s.type])
                         return (
                           <tr key={s.id}>
-                            <td>{s.name}</td><td>{s.type.toUpperCase()}</td>
+                            <td>{s.name}</td><td>{s.type.toUpperCase()}{s.partial ? ' · partial' : ''}</td>
                             <td>{s.count}{s.attempt_limit ? ` (attempt ${s.attempt_limit})` : ''}</td>
                             <td>{(s.marks ?? []).join(' or ')}</td>
                             <td className={n === '0' ? 'zero' : 'neg'}>{n}</td>
@@ -50,7 +52,7 @@ export function Exam() {
                     </tbody>
                   </table>
                 </div>
-                <p className="fine" style={{ marginTop: 8 }}>From the {latest.year} paper. MSQ is all-or-nothing; NAT answers are accepted within the official range. Dropped questions are not scored.</p>
+                <p className="fine" style={{ marginTop: 8 }}>From the {paperTitle(latest)} paper. {latest.sections.some((s) => s.partial) ? 'Multiple-correct questions give partial marks when no wrong option is chosen.' : 'MSQ is all-or-nothing.'} NAT answers are accepted within the official range. Dropped questions are not scored.</p>
               </>
             ) : <p className="muted">Pattern appears once a past paper for this exam is added.</p>}
           </div>
@@ -97,7 +99,7 @@ export function Mocks() {
             <h3>{running.title}</h3>
             <span className="mono fine">{Object.keys(running.answers).length} of {runPaper.count} answered · {running.endsAt > Date.now() ? `${clock(running.endsAt - Date.now())} left` : 'time up'}</span>
           </div>
-          <Link className="btn primary" to={`/mock/${running.exam}/${running.year}`}>Resume mock</Link>
+          <Link className="btn primary" to={mockPath(running)}>Resume mock</Link>
         </div>
       )}
 
@@ -127,9 +129,15 @@ export function Mocks() {
               <span>{tax.exams[e]} <span className="h-sub">{list.length} papers{negText ? ` · ${negText}` : ''}</span></span>
               <Link to={`/exam/${e}`}>Exam page →</Link>
             </div>
-            <div className="mock-grid">
-              {list.map((p) => <MockCard key={p.file} p={p} />)}
-            </div>
+            {/* exams with many papers per year (JEE shifts) get a heading per year */}
+            {[...new Set(list.map((p) => p.year))].map((y) => (
+              <div key={y} className="grid" style={{ gap: 8 }}>
+                {list.some((p) => p.label) && <h4 className="yr-head">{y}<span className="fine"> · {list.filter((p) => p.year === y).length} papers</span></h4>}
+                <div className="mock-grid">
+                  {list.filter((p) => p.year === y).map((p) => <MockCard key={p.file} p={p} />)}
+                </div>
+              </div>
+            ))}
           </section>
         )
       })}
@@ -142,14 +150,14 @@ export function Mocks() {
 /** One paper: year, pattern, and what you did with it last time. */
 function MockCard({ p }: { p: PaperEntry }) {
   const { data } = useApp()
-  const to = `/mock/${p.exam}/${p.year}`
+  const to = mockPath(p)
   const act = data && activeMock(data.mocks, p.file)
   const last = data && lastResult(data.mocks, p.file)
   const pctScore = last?.result ? Math.max(0, (100 * last.result.score) / last.result.total) : null
   return (
     <article className={`mock-card${act ? ' live' : ''}`}>
       <div className="mc-top">
-        <span className="mc-yr">{p.year}</span>
+        <span className="mc-yr">{paperTitle(p)}</span>
         {act ? <span className="pill warnp">In progress</span>
           : last?.result ? <span className="pill ok">Attempted</span> : null}
       </div>

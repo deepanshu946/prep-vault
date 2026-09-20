@@ -3,24 +3,39 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useApp } from '../state'
 import { Question } from '../components/Question'
 import { activeMock, lastResult, Loading } from '../components/ui'
-import { examsOf, loadFile } from '../lib/content'
-import { fmtMarks, isAttempted, scorePaper } from '../lib/scoring'
+import { examsOf, loadFile, paperTitle } from '../lib/content'
+import { fmtMarks, isAttempted, marksOf, negOf, scorePaper } from '../lib/scoring'
 import { clock } from '../lib/stats'
 import type { ContentFile, MockSession, Question as Q, Response } from '../lib/types'
 
 type PB = 'nv' | 'na' | 'an' | 'mr' | 'am'
 const LEGEND: [PB, string][] = [['an', 'Answered'], ['na', 'Not answered'], ['nv', 'Not visited'], ['mr', 'Marked'], ['am', 'Answered & marked (evaluated)']]
 
+const TYPE_NAME = { mcq: 'Single correct (MCQ)', msq: 'One or more correct', nat: 'Numerical value' } as const
+const uniq = (xs: number[]) => [...new Set(xs)].sort((a, b) => b - a)
+const list = (xs: number[], f: (n: number) => string) => xs.map(f).join(' or ')
+
+/** Marking of one section, read from its questions: "+4" / "−1", plus whether it has partial marking. */
+function ruleOf(qs: Q[]) {
+  const plus = uniq(qs.map(marksOf)), minus = uniq(qs.map((q) => negOf(q)))
+  return {
+    correct: list(plus, (n) => `+${fmtMarks(n)}`),
+    wrong: minus.every((n) => !n) ? '0' : list(minus, (n) => (n ? `−${fmtMarks(n)}` : '0')),
+    partial: qs.some((q) => q.partial),
+  }
+}
+
 export function Mock() {
-  const { exam, year } = useParams()
-  const { index, data, saveMock, addAttempts } = useApp()
+  const { exam, paper: paperKey } = useParams()
+  const { index, data, user, saveMock, addAttempts } = useApp()
   const nav = useNavigate()
-  const paper = index?.papers.find((p) => p.exam === exam && String(p.year) === year)
+  const paper = index?.papers.find((p) => p.exam === exam && (p.paper ?? String(p.year)) === paperKey)
   const [doc, setDoc] = useState<ContentFile | null>(null)
   const [err, setErr] = useState('')
   const [now, setNow] = useState(Date.now())
   const [confirm, setConfirm] = useState(false)
   const [sheet, setSheet] = useState(false)
+  const [read, setRead] = useState(false)
   const since = useRef(Date.now())
   const submitting = useRef(false)
 
@@ -65,14 +80,52 @@ export function Mock() {
   if (err) return <div className="app-body err">{err}</div>
   if (!doc) return <Loading what="Loading paper" />
   const meta = doc.meta, secs = meta.sections?.length ? meta.sections : [{ id: '', name: 'All questions', type: 'mcq' as const }]
-  const title = `${index.taxonomy.exams[paper.exam] ?? paper.exam} ${paper.year}`
+  const title = `${index.taxonomy.exams[paper.exam] ?? paper.exam} ${paperTitle(paper)}`, jee = meta.interface === 'jee'
 
   if (!s) {
     const last = lastResult(data.mocks, paper.file)
     const start = () => {
       const t = Date.now()
       since.current = t
-      saveMock({ id: `${paper.exam}-${paper.year}-${t}`, file: paper.file, exam: paper.exam, year: paper.year, title, startedAt: t, endsAt: t + (meta.duration_min ?? 180) * 60000, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0 }, true)
+      saveMock({ id: `${paper.exam}-${paper.paper ?? paper.year}-${t}`, file: paper.file, exam: paper.exam, year: paper.year, paper: paper.paper, title, startedAt: t, endsAt: t + (meta.duration_min ?? 180) * 60000, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0 }, true)
+    }
+    if (jee) {
+      return (
+        <div className="mock-intro jee-intro">
+          <Link to="/mocks" className="back">← All mock tests</Link>
+          <div className="card pad grid" style={{ gap: 14 }}>
+            <div className="page-head"><span className="eyebrow">{meta.source}</span><h2>General instructions</h2></div>
+            <p className="mono muted">{qs.length} questions · {paper.total_marks} marks · {meta.duration_min} min</p>
+            <ol className="rules">
+              <li>The clock runs from a fixed end time and is shown at the top right. Refreshing, closing the tab or switching devices does not pause it. When it reaches zero the paper is submitted automatically.</li>
+              <li>The question palette on the right shows each question's status:
+                <div className="legend rules-legend">{LEGEND.map(([k, l]) => <span key={k}><i className={`pb ${k}`} />{l}</span>)}</div>
+              </li>
+              <li>Choose a subject tab at the top, then a section, to move between parts of the paper. Click a number in the palette to jump to that question.</li>
+              <li>Select an option to answer; select it again, or press <b>Clear response</b>, to remove your answer. Numerical answers are entered with the on-screen keypad.</li>
+              <li><b>Mark for review &amp; next</b> flags a question to revisit. A question that is answered <em>and</em> marked for review is evaluated; one marked without an answer is not.</li>
+              <li>Marking scheme for each section:</li>
+            </ol>
+            <div className="tscroll"><table className="pattern">
+              <thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Correct</th><th>Wrong</th></tr></thead>
+              <tbody>{secs.map((x) => {
+                const sq = qs.filter((q) => (q.section ?? '') === x.id), r = ruleOf(sq)
+                return (
+                  <tr key={x.id}>
+                    <td>{x.name}</td>
+                    <td>{TYPE_NAME[x.type]}{r.partial ? <small className="fine"><br />partial marks: +1 per correct option chosen, if no wrong option is chosen</small> : null}</td>
+                    <td>{sq.length}{x.attempt_limit ? <small className="fine"><br />attempt any {x.attempt_limit}</small> : null}</td>
+                    <td className="mono">{r.correct}</td><td className={`mono ${r.wrong === '0' ? 'zero' : 'neg'}`}>{r.wrong}</td>
+                  </tr>
+                )
+              })}</tbody>
+            </table></div>
+            <label className="agree"><input type="checkbox" checked={read} onChange={(e) => setRead(e.target.checked)} /> I have read and understood the instructions.</label>
+            <div className="row"><button className="btn primary" onClick={start} disabled={!read}>Start test</button><Link className="btn ghost" to={`/exam/${paper.exam}`}>Exam page</Link>
+              {last && <Link className="btn ghost" to={`/result/${last.id}`}>Last result</Link>}</div>
+          </div>
+        </div>
+      )
     }
     return (
       <div className="mock-intro">
@@ -107,6 +160,14 @@ export function Mock() {
   const cur = qs[s.cur], sec = secs.find((x) => x.id === (cur.section ?? '')) ?? secs[0]
   const inSec = (id: string) => qs.map((q, i) => [q, i] as const).filter(([q]) => (q.section ?? '') === id)
   const secAnswered = (id: string) => inSec(id).filter(([q]) => answered(q)).length
+  // JEE: sections sit under subject tabs (Physics / Chemistry / Mathematics); the palette lists the whole subject
+  const groups = [...new Set(secs.map((x) => x.group).filter((g): g is string => !!g))]
+  const inGroup = (g: string) => secs.filter((x) => x.group === g)
+  const groupQs = (g: string) => inGroup(g).flatMap((x) => inSec(x.id))
+  const shownSecs = sec.group ? inGroup(sec.group) : [sec] // sections listed in the palette
+  const tabSecs = sec.group ? inGroup(sec.group) : secs // sections listed as tabs
+  const legendQs = sec.group ? shownSecs.flatMap((x) => inSec(x.id)).map(([q]) => q) : qs // legend counts: the subject, or the whole paper
+  const plain = (x: (typeof secs)[number]) => (x.group && x.name.startsWith(`${x.group} · `) ? x.name.slice(x.group.length + 3) : x.name)
   const limitHit = !!sec.attempt_limit && secAnswered(sec.id) >= sec.attempt_limit && !answered(cur)
   const lockMsg = limitHit ? `Locked — ${sec.name} attempt limit (${sec.attempt_limit}) reached. Clear another answer to attempt this one.` : undefined
 
@@ -132,33 +193,48 @@ export function Mock() {
   const palette = (
     <aside className={`palette ${sheet ? 'open' : ''}`}>
       <div className="grab" onClick={() => setSheet(false)} />
-      <div className="legend">{LEGEND.map(([k, l]) => <span key={k} style={k === 'am' ? { gridColumn: '1/-1' } : undefined}><i className={`pb ${k}`}>{qs.filter((q) => state(q) === k).length}</i>{l}</span>)}</div>
-      <div>
-        <div className="eyebrow" style={{ marginBottom: 8 }}>{sec.name}{sec.attempt_limit ? ` · attempted ${secAnswered(sec.id)} / ${sec.attempt_limit}` : ''}</div>
-        <div className="pal">{inSec(sec.id).map(([q, i]) => (
-          <button key={q.id} className={`pb ${state(q)} ${i === s.cur ? 'cur' : ''}`} onClick={() => go(i)} aria-label={`Question ${q.number ?? i + 1}, ${state(q)}`}>{q.number ?? i + 1}</button>
-        ))}</div>
-      </div>
+      <div className="legend">{LEGEND.map(([k, l]) => <span key={k} style={k === 'am' ? { gridColumn: '1/-1' } : undefined}><i className={`pb ${k}`}>{legendQs.filter((q) => state(q) === k).length}</i>{l}</span>)}</div>
+      {shownSecs.map((x) => (
+        <div key={x.id}>
+          <div className="eyebrow" style={{ marginBottom: 8 }}>{sec.group ? `${sec.group} · ${plain(x)}` : x.name}{x.attempt_limit ? ` · attempted ${secAnswered(x.id)} / ${x.attempt_limit}` : ''}</div>
+          <div className="pal">{inSec(x.id).map(([q, i]) => (
+            <button key={q.id} className={`pb ${state(q)} ${i === s.cur ? 'cur' : ''}`} onClick={() => go(i)} aria-label={`Question ${q.number ?? i + 1}, ${state(q)}`}>{q.number ?? i + 1}</button>
+          ))}</div>
+        </div>
+      ))}
       <p className="fine">Answered + marked for review <b>is evaluated</b>. Marked without an answer is not.</p>
     </aside>
   )
 
   return (
-    <div className="mock">
+    <div className={`mock ${jee ? 'jee' : ''}`}>
       <div className="mock-top">
-        <div><div className="eyebrow">{meta.source}</div><h3>Full-length PYQ mock</h3></div>
+        <div>{jee ? <><div className="eyebrow">Computer based test</div><h3>{title}</h3></> : <><div className="eyebrow">{meta.source}</div><h3>Full-length PYQ mock</h3></>}</div>
+        {jee && user && <div className="cand"><span className="fine">Candidate</span><b>{user.name}</b></div>}
         <div className="timer">
           <span className="fine">Time left</span>
           <span className={`t mono ${left < 300000 ? 'low' : ''}`} role="timer">{clock(left)}</span>
           <button className="btn primary sm" onClick={() => setConfirm(true)}>Submit</button>
         </div>
       </div>
-      <div className="sectabs">
-        {secs.map((x) => {
+      {groups.length > 0 && (
+        <div className="sectabs subjects" role="tablist">
+          {groups.map((g) => {
+            const first = groupQs(g)[0], all = groupQs(g)
+            return first ? (
+              <button key={g} role="tab" aria-selected={g === sec.group} className={g === sec.group ? 'on' : ''} onClick={() => go(first[1])}>
+                {g}<small>{all.filter(([q]) => answered(q)).length}/{all.length}</small>
+              </button>
+            ) : null
+          })}
+        </div>
+      )}
+      <div className={`sectabs ${groups.length ? 'sub' : ''}`}>
+        {tabSecs.map((x) => {
           const first = inSec(x.id)[0]
           return first ? (
             <button key={x.id} className={x.id === sec.id ? 'on' : ''} onClick={() => go(first[1])}>
-              {x.name}<small>{secAnswered(x.id)}/{x.attempt_limit ?? inSec(x.id).length}</small>
+              {plain(x)}<small>{secAnswered(x.id)}/{x.attempt_limit ?? inSec(x.id).length}</small>
             </button>
           ) : null
         })}

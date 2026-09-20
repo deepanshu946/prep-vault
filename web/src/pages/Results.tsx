@@ -3,13 +3,13 @@ import { Link, useParams } from 'react-router'
 import { useApp } from '../state'
 import { Question } from '../components/Question'
 import { Loading } from '../components/ui'
-import { chapterOf, loadFile, plain, sourceTag } from '../lib/content'
-import { fmtMarks, keyText, responseText, scorePaper, signed, type Status } from '../lib/scoring'
+import { chapterOf, loadFile, mockPath, plain, sourceTag } from '../lib/content'
+import { fmtMarks, keyText, negOf, responseText, scorePaper, signed, type Status } from '../lib/scoring'
 import { fmtDur } from '../lib/stats'
 import type { ContentFile } from '../lib/types'
 
 const f2 = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(2)}` : v.toFixed(2))
-const COLOR: Record<Status, string> = { correct: 'var(--ok)', wrong: 'var(--bad)', unattempted: 'var(--nv)', dropped: 'var(--line-2)' }
+const COLOR: Record<Status, string> = { correct: 'var(--ok)', partial: 'var(--ok)', wrong: 'var(--bad)', unattempted: 'var(--nv)', dropped: 'var(--line-2)' }
 
 export function Results() {
   const { sid } = useParams()
@@ -48,7 +48,7 @@ export function Results() {
           <div className="eyebrow">{s.title} · submitted {new Date(s.submittedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</div>
           <div className="bigscore" style={{ marginTop: 8 }}>{total.score.toFixed(2)}<small> / {total.max}</small></div>
           <div className="fine" style={{ marginTop: 6 }}>{fmtDur(used)} of {fmtDur((doc.meta.duration_min ?? 0) * 60000)} used · attempt #{nth}{total.dropped ? ` · ${total.dropped} dropped question${total.dropped > 1 ? 's' : ''} not scored` : ''}</div>
-          <div className="row" style={{ marginTop: 10 }}><Link className="btn sm" to={`/mock/${s.exam}/${s.year}`}>Retake</Link><Link className="btn ghost sm" to={`/exam/${s.exam}`}>Exam page</Link></div>
+          <div className="row" style={{ marginTop: 10 }}><Link className="btn sm" to={mockPath(s)}>Retake</Link><Link className="btn ghost sm" to={`/exam/${s.exam}`}>Exam page</Link></div>
         </div>
         <div className="ledger">
           <div><div className="v pos">+{total.earned.toFixed(2)}</div><div className="l">marks earned ({total.correct} correct)</div></div>
@@ -64,8 +64,11 @@ export function Results() {
           <thead><tr><th>Section</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Earned</th><th>Negative</th><th>Score</th><th>Avg time/Q</th></tr></thead>
           <tbody>{secs.map((x) => {
             const c = sections[x.id]; if (!c) return null
-            const f = neg[x.type] ?? 0, time = per.filter((p) => (p.q.section ?? '') === x.id).reduce((a, p) => a + t(p.q.id), 0)
-            return <tr key={x.id}><td>{x.name} ({f ? `−${fmtMarks(f)} of marks` : 'no negative'})</td><td>{c.attempted} / {c.count - c.dropped}</td><td>{c.correct}</td><td>{c.wrong}</td><td>+{c.earned.toFixed(2)}</td><td className={c.negative ? 'n' : ''}>{f2(c.negative)}</td><td>{c.score.toFixed(2)} / {c.max}</td><td>{fmtDur(time / Math.max(1, c.count))}</td></tr>
+            const sq = per.filter((p) => (p.q.section ?? '') === x.id), time = sq.reduce((a, p) => a + t(p.q.id), 0)
+            // JEE questions carry their own negative marks; older papers use a fraction of the question's marks
+            const marks = [...new Set(sq.map((p) => negOf(p.q, neg)))].filter((n) => n > 0).sort((a, b) => b - a)
+            const f = neg[x.type] ?? 0, label = sq.some((p) => p.q.negative != null) ? (marks.length ? `−${marks.map(fmtMarks).join(' / ')}` : 'no negative') : f ? `−${fmtMarks(f)} of marks` : 'no negative'
+            return <tr key={x.id}><td>{x.name} ({label})</td><td>{c.attempted} / {c.count - c.dropped}</td><td>{c.correct}{c.partial ? ` + ${c.partial} partial` : ''}</td><td>{c.wrong}</td><td>+{c.earned.toFixed(2)}</td><td className={c.negative ? 'n' : ''}>{f2(c.negative)}</td><td>{c.score.toFixed(2)} / {c.max}</td><td>{fmtDur(time / Math.max(1, c.count))}</td></tr>
           })}</tbody>
           <tfoot><tr><td>Total</td><td>{total.attempted} / {total.count - total.dropped}</td><td>{total.correct}</td><td>{total.wrong}</td><td>+{total.earned.toFixed(2)}</td><td className="n">{f2(total.negative)}</td><td>{total.score.toFixed(2)} / {total.max}</td><td>{fmtDur(avg)}</td></tr></tfoot>
         </table></div>
@@ -84,7 +87,7 @@ export function Results() {
             })}
             {secs.map((x) => {
               const i = per.findIndex((p) => (p.q.section ?? '') === x.id)
-              return i < 0 ? null : <g key={x.id}>{i > 0 && <line x1={L + i * bw} x2={L + i * bw} y1={T} y2={y(0)} stroke="var(--line-2)" strokeDasharray="3 3" />}<text className="ax" x={L + i * bw + 4} y={T} style={{ fontWeight: 600 }}>Sec {x.id}</text></g>
+              return i < 0 ? null : <g key={x.id}>{i > 0 && <line x1={L + i * bw} x2={L + i * bw} y1={T} y2={y(0)} stroke="var(--line-2)" strokeDasharray="3 3" />}<text className="ax" x={L + i * bw + 4} y={T} style={{ fontWeight: 600 }}>{x.group ? `${x.group.slice(0, 4)} ${x.id.slice(-1).toUpperCase()}` : `Sec ${x.id}`}</text></g>
             })}
             <line x1={L} x2={W} y1={y(avg / 60000)} y2={y(avg / 60000)} stroke="var(--ink)" strokeWidth="1.2" strokeDasharray="5 4" />
           </svg>

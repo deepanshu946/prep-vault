@@ -33,12 +33,17 @@ export async function loadChapter(subject: string, chapter: string): Promise<Que
 export const contentUrl = (u: string) => (/^img\//.test(u) ? `/content/${u}` : u)
 
 /** Exams a question counts for: the paper's exam, or the bank item's exam_tags. */
+/** Route of a paper's mock. JEE has many papers (shifts) per year, so those carry their own slug. */
+export const mockPath = (p: { exam: string; year: number; paper?: string }) => `/mock/${p.exam}/${p.paper ?? p.year}`
+/** "2026 · 21 Jan, Shift 1" for multi-paper exams, plain year otherwise. */
+export const paperTitle = (p: { year: number; label?: string }) => (p.label ? `${p.year} · ${p.label}` : String(p.year))
+
 export const examsOf = (q: Question) => (q.meta?.exam ? [q.meta.exam] : q.exam_tags ?? [])
 
 /** Short source tag, e.g. "JAM 26", "TIFR 25", "NPTEL". */
 export function sourceTag(q: Question): string {
   const m = q.meta
-  if (m?.exam && m.year) return `${({ jam_bt: 'JAM', tifr: 'TIFR', gate_xl: 'GATE', gatb: 'GAT-B' } as Record<string, string>)[m.exam] ?? m.exam} ${String(m.year).slice(-2)}`
+  if (m?.exam && m.year) return `${({ jam_bt: 'JAM', tifr: 'TIFR', gate_xl: 'GATE', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Adv' } as Record<string, string>)[m.exam] ?? m.exam} ${String(m.year).slice(-2)}`
   if (q.source_label) return q.source_label.split(' · ')[0]
   return (q.file?.split('/')[1] ?? 'bank').toUpperCase()
 }
