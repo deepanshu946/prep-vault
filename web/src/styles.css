@@ -638,3 +638,33 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .mc-act .btn{flex:1;justify-content:center}
 .pill.warnp{background:var(--warn-soft);color:var(--warn)}
 .sec-title .h-sub{margin-left:8px;font:400 12.5px var(--ui);color:var(--faint)}
+
+/* ---------- practice: per-question timer and focus mode ---------- */
+.practice-page{display:grid;gap:14px}
+.pv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ibtn.sm{width:24px;height:24px;border-radius:6px}
+.ibtn.sm svg{width:13px;height:13px}
+
+/* timer chip: value + pause + hide */
+.tchip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 4px 3px 10px}
+.tchip .tval{font:600 13.5px/1 var(--mono);color:var(--ink);min-width:44px;letter-spacing:.02em}
+.tchip.paused .tval{color:var(--faint)}
+.tchip .ibtn{color:var(--muted)}
+.tchip .ibtn:hover{color:var(--ink);background:var(--surface-2)}
+
+/* focus mode: the practice screen takes over the viewport, filters step aside */
+.practice-page.focus{position:fixed;inset:0;z-index:60;margin:0;padding:0;background:var(--bg);display:flex;flex-direction:column;gap:0;max-width:none}
+.focus-bar{display:flex;align-items:center;gap:14px;padding:9px 16px;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
+.fb-title{font:600 15px var(--serif);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-count{font-size:12.5px;white-space:nowrap}
+.fb-act{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.practice-page.focus .ph-head,.practice-page.focus .mobile-filter,.practice-page.focus .filters{display:none}
+.practice-page.focus .practice{flex:1;min-height:0;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:14px;padding:14px 16px;overflow:hidden;align-items:stretch}
+.practice-page.focus .qlist{max-height:none;height:100%}
+.practice-page.focus .pv{position:static;height:100%;overflow-y:auto;padding-right:2px}
+@media (max-width:820px){
+  .practice-page.focus .practice{grid-template-columns:1fr;overflow-y:auto}
+  .practice-page.focus .qlist{max-height:38vh}
+  .practice-page.focus .pv{height:auto;overflow:visible}
+  .fb-count{display:none}
+}
