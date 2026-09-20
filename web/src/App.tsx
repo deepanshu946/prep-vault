@@ -22,7 +22,7 @@ export function App() {
           <Route path="/login" element={<Login />} />
           {AdminReview && <Route path="/admin/review" element={<Suspense><AdminReview /></Suspense>} />}
           <Route element={<Gate />}>
-            <Route path="/mock/:exam/:year" element={<Mock />} />
+            <Route path="/mock/:exam/:paper" element={<Mock />} />
             <Route element={<Shell />}>
               <Route index element={<Home />} />
               <Route path="/exam/:id" element={<Exam />} />

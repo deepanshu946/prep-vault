@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import type { ReactNode } from 'react'
 import { useApp } from '../state'
 import { acc, accCls, latestByQ, pct } from '../lib/stats'
+import { mockPath } from '../lib/content'
 import type { Kind, MockSession, PaperEntry, Taxonomy } from '../lib/types'
 
 export const I = {
@@ -30,7 +31,7 @@ export const Logo = () => (
 
 export const Loading = ({ what = 'Loading' }: { what?: string }) => <div className="app-body muted">{what}…</div>
 
-export const SHORT: Record<string, string> = { tifr: 'TIFR', gate_xl: 'GATE XL', jam_bt: 'JAM BT', gatb: 'GAT-B' }
+export const SHORT: Record<string, string> = { tifr: 'TIFR', gate_xl: 'GATE XL', jam_bt: 'JAM BT', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Advanced' }
 /** Short exam label; new exams get theirs from taxonomy.exam_syllabus[exam].short. */
 export const shortName = (tax: Taxonomy | undefined, e: string) => tax?.exam_syllabus?.[e]?.short ?? SHORT[e] ?? e
 
@@ -129,7 +130,7 @@ export function PaperList({ papers }: { papers: PaperEntry[] }) {
   return (
     <div className="papers">
       {papers.map((p) => {
-        const to = `/mock/${p.exam}/${p.year}`, act = data && activeMock(data.mocks, p.file), last = data && lastResult(data.mocks, p.file)
+        const to = mockPath(p), act = data && activeMock(data.mocks, p.file), last = data && lastResult(data.mocks, p.file)
         let meta: ReactNode = <>{p.count} Q · {p.duration_min ? `${p.duration_min / 60} h` : ''} · not attempted</>
         let btns: ReactNode = <Link className="btn primary sm" to={to}>Start mock</Link>
         if (act) {
@@ -141,7 +142,7 @@ export function PaperList({ papers }: { papers: PaperEntry[] }) {
         }
         return (
           <div key={p.file}>
-            <span className="yr">{p.year}</span>
+            <span className="yr">{p.label ? p.label : p.year}</span>
             <span className="meta">{p.name}<br />{meta}</span>
             <span className="row" style={{ gap: 6 }}>{btns}</span>
           </div>

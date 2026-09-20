@@ -2,18 +2,31 @@ export type QType = 'mcq' | 'msq' | 'nat'
 export type NatKey = number | { min: number; max: number }
 export type Key = number | number[] | NatKey | null
 
-export interface Section { id: string; name: string; type: QType; attempt_limit?: number; count?: number; marks?: number[] }
+/** `group` puts sections under one top-level tab (JEE: the subject). `negative`/`partial` are derived from the questions by the index builder. */
+export interface Section { id: string; name: string; type: QType; group?: string; attempt_limit?: number; count?: number; marks?: number[]; negative?: number[]; partial?: boolean }
 export type NegFrac = Partial<Record<QType, number>>
 
 export interface Meta {
   source: string; source_url?: string; license?: string; exam?: string; year?: number
   duration_min?: number; total_marks?: number; sections?: Section[]; negative_fraction?: NegFrac; notes?: string
+  /** Several papers per exam-year (JEE shifts): unique slug within the exam, a short label and an ISO date for ordering. */
+  paper?: string; label?: string; date?: string
+  /** 'jee': NTA-style test screen (subject tabs, on-screen numeric keypad, instructions page). */
+  interface?: 'jee'
+  /** Option letters, default "ABCDEFGH"; JEE Main prints its options 1-4. */
+  option_labels?: string
+  /** false: keep out of chapter practice (paper not chapter-tagged yet). */
+  practice?: boolean
 }
 
 export interface Question {
   id: string; number?: number; section?: string
   subject: string; chapter: string; subtopic: string
   type: QType; marks?: number; stem: string; options?: string[]
+  /** Marks lost for a wrong answer (absolute). Default: marks x meta.negative_fraction[type]. */
+  negative?: number
+  /** msq: +1 per correct option chosen when no wrong option is chosen (JEE Advanced partial marking). */
+  partial?: boolean
   answer: Key; alt_answers?: Key[]; dropped?: boolean; flag?: string
   solution?: string; images?: string[]; reviewed?: boolean; exam_tags?: string[]
   /** Answer key checked by a human. Missing = unverified (still shown). */
@@ -33,6 +46,7 @@ export type Counts = Record<string, Record<string, { n: number; sub: Record<stri
 export interface FileEntry { file: string; group: string; name: string; license?: string; count: number; chapters: string[] }
 export interface PaperEntry extends FileEntry {
   exam: string; year: number; duration_min?: number; total_marks: number; negative_fraction: NegFrac; sections: Section[]
+  paper?: string; label?: string; date?: string; interface?: 'jee'
 }
 export interface Taxonomy {
   exams: Record<string, string>
@@ -59,6 +73,8 @@ export interface Bookmark { qid: string; file: string; subject: string; chapter:
 export interface MockResult { score: number; total: number; earned: number; negative: number; correct: number; wrong: number; unattempted: number }
 export interface MockSession {
   id: string; file: string; exam: string; year: number; title: string
+  /** slug of the paper within the exam (JEE shifts); absent for one-paper-per-year exams */
+  paper?: string
   startedAt: number; endsAt: number
   answers: Record<string, Response>; marked: string[]; visited: string[]; timeMs: Record<string, number>; cur: number
   submittedAt?: number; result?: MockResult

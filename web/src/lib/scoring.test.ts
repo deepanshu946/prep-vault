@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { evaluate, scorePaper } from './scoring'
+import { evaluate, keyText, responseText, scorePaper } from './scoring'
 import type { Question } from './types'
 
 const base = { subject: 'bio', chapter: 'c', subtopic: 's', stem: '' }
@@ -39,5 +39,39 @@ describe('scoring', () => {
     expect(total.max).toBe(5)
     expect(total.dropped).toBe(1)
     expect(sections.A.negative).toBeCloseTo(-2 / 3)
+  })
+  it('JEE Main: +4 / -1 per question, numerical has no negative', () => {
+    const m: Question = { ...mcq, marks: 4, negative: 1 }, n: Question = { ...nat, marks: 4, negative: 0, answer: 34 }
+    expect(evaluate(m, 1)).toEqual({ status: 'correct', marks: 4 })
+    expect(evaluate(m, 3)).toEqual({ status: 'wrong', marks: -1 })
+    expect(evaluate(n, '35')).toEqual({ status: 'wrong', marks: 0 })
+  })
+  it('JEE Advanced multi-correct: partial +1 per correct option, -2 if any wrong option is chosen', () => {
+    const q: Question = { ...msq, marks: 4, negative: 2, partial: true, answer: [0, 1, 3] }
+    expect(evaluate(q, [0, 1, 3])).toEqual({ status: 'correct', marks: 4 })
+    expect(evaluate(q, [0, 3])).toEqual({ status: 'partial', marks: 2 })
+    expect(evaluate(q, [1])).toEqual({ status: 'partial', marks: 1 })
+    expect(evaluate(q, [0, 2])).toEqual({ status: 'wrong', marks: -2 })
+    expect(evaluate(q, [])).toEqual({ status: 'unattempted', marks: 0 })
+    const { total } = scorePaper([q], { s: [0, 3] })
+    expect(total).toMatchObject({ score: 2, earned: 2, partial: 1, attempted: 1, correct: 0 })
+  })
+  it('"attempt any N" section: maximum counts N questions, only the first N answered are evaluated', () => {
+    const meta = { source: '', sections: [{ id: 'B', name: 'B', type: 'nat' as const, attempt_limit: 2 }] }
+    const mk = (i: number): Question => ({ ...base, id: `n${i}`, type: 'nat', marks: 4, negative: 1, answer: i, section: 'B', meta })
+    const qs = [1, 2, 3, 4].map(mk)
+    // all four answered correctly: only the first two count
+    const all = scorePaper(qs, { n1: '1', n2: '2', n3: '3', n4: '4' })
+    expect(all.total).toMatchObject({ score: 8, max: 8, attempted: 2, correct: 2, unattempted: 0, count: 2 })
+    // one answered, one wrong: 4 - 1, one of the two allowed left unattempted
+    const some = scorePaper(qs, { n1: '1', n3: '9' })
+    expect(some.total).toMatchObject({ score: 3, max: 8, attempted: 2, unattempted: 0 })
+    expect(scorePaper(qs, { n2: '2' }).total).toMatchObject({ score: 4, max: 8, attempted: 1, unattempted: 1 })
+  })
+  it('option labels come from the paper (JEE Main prints 1-4)', () => {
+    const q: Question = { ...mcq, meta: { source: '', option_labels: '1234' } }
+    expect(keyText(q)).toBe('2')
+    expect(responseText(q, 0)).toBe('1')
+    expect(keyText(mcq)).toBe('B')
   })
 })
