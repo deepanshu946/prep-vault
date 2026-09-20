@@ -73,12 +73,12 @@ def read_key(pdf, n_pages):
     return key
 
 
-def render_pages(pdf, pages, tmp):
-    """{page: (w_px, h_px, rgb bytes)} rendered at DPI (PPM is trivial to read and crop with the standard library)."""
+def render_pages(pdf, pages, tmp, dpi=DPI):
+    """{page: (w_px, h_px, rgb bytes)} rendered at `dpi` (PPM is trivial to read and crop with the standard library)."""
     out = {}
     for p in pages:
         base = Path(tmp) / f"p{p}"
-        _run("pdftoppm", "-r", str(DPI), "-f", str(p), "-l", str(p), "-singlefile", str(pdf), str(base))
+        _run("pdftoppm", "-r", str(dpi), "-f", str(p), "-l", str(p), "-singlefile", str(pdf), str(base))
         raw = base.with_suffix(".ppm").read_bytes()
         m = re.match(rb"P6\s+(\d+)\s+(\d+)\s+255\s", raw)
         w, h = int(m.group(1)), int(m.group(2))
@@ -257,24 +257,34 @@ def build_paper(year, date, shift, code):
     return slug, path, meta, [len(q["stem"]) for q in out]
 
 
-def register(year, slugs, builder):
+def register(year, slugs, builder, license, paper_url=PAGE_URL, key_url=PAGE_URL):
     reg_path = CONTENT / "sources.json"
     reg = json.loads(reg_path.read_text())
-    reg[f"jee_main_{year}"] = {"kind": "pyq", "exam": "jee_main", "year": year, "name": f"JEE Main {year} (all shifts)", "paper_url": PAGE_URL, "key_url": PAGE_URL,
-                               "license": "Question papers: National Testing Agency. Copies from the MathonGo PYQ archive; answer keys as printed there.",
-                               "builder": builder, "files": [f"pyq/jee_main/{s}.json" for s in slugs], "status": "live"}
+    reg[f"jee_main_{year}"] = {"kind": "pyq", "exam": "jee_main", "year": year, "name": f"JEE Main {year} (all shifts)", "paper_url": paper_url, "key_url": key_url,
+                               "license": license, "builder": builder, "files": [f"pyq/jee_main/{s}.json" for s in slugs], "status": "live"}
     reg_path.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
 
 
+LICENSE = {"mathongo": "Question papers: National Testing Agency. Copies from the MathonGo PYQ archive; answer keys as printed there.",
+           "nta": "Question papers and final answer keys: National Testing Agency (JEE Main). Questions cropped from the NTA PDFs.",
+           "nta_response": "Question papers and final answer keys: National Testing Agency (JEE Main). Question images from NTA candidate response sheets (candidate details and responses not used)."}
+
+
 def build_year(year, only=None):
+    """Build every shift of a year listed in the manifest. An entry is a MathonGo shift ({date, shift, code}) or an NTA one ({date, shift, src: nta, url, key_url})."""
+    import jee_nta
     shifts = json.loads(MANIFEST.read_text())[str(year)]
-    slugs = []
+    slugs, srcs = [], set()
     for s in shifts:
         if only and f"{s['date']}:{s['shift']}" not in only:
             continue
-        slug, path, meta, _ = build_paper(year, s["date"], s["shift"], s["code"])
+        src = s.get("src", "mathongo")
+        srcs.add(src)
+        slug, path, meta = (jee_nta.build_paper(year, s) if src in ("nta", "nta_response") else build_paper(year, s["date"], s["shift"], s["code"]))[:3]
         print(f"{slug}: {len(json.loads(path.read_text())['questions'])} questions")
         slugs.append(slug)
     if not only:
-        register(year, slugs, f"tools/papers/jee_main_{year}.py")
+        lic = " ".join(LICENSE[x] for x in sorted(srcs))
+        nta_only = srcs <= {"nta", "nta_response"}  # NTA-sourced years point at the NTA site, never at a candidate's response sheet
+        register(year, slugs, f"tools/papers/jee_main_{year}.py", lic, *(["https://jeemain.nta.nic.in/"] * 2 if nta_only else []))
     return slugs
