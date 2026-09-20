@@ -38,8 +38,8 @@ def fetch(url, dest):
 
 
 # ---------------------------------------------------------------- reading the paper
-def parse_paper(pdf):
-    """Questions in paper order: {n, qid, type, subject, section, stem: [bbox], opt_ids: [str], opts: [[bbox]]}. bbox = (page, left, top, w, h) in pdftohtml units."""
+def _events(pdf):
+    """Images and text of every page in reading order: (page, top, left, 'img', bbox) / (page, top, left, 'txt', text). bbox = (page, left, top, w, h), pdftohtml units."""
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["pdftohtml", "-xml", "-q", str(pdf), f"{tmp}/x"], check=True, capture_output=True)
         xml = Path(f"{tmp}/x.xml").read_text(encoding="utf8", errors="replace")
@@ -53,6 +53,12 @@ def parse_paper(pdf):
             t, l = int(m.group(1)), int(m.group(2))
             ev.append((p, t, l, "txt", html.unescape(re.sub(r"<[^>]+>", "", m.group(5))).strip()))
     ev.sort(key=lambda e: (e[0], e[1], e[2]))
+    return ev
+
+
+def parse_paper(pdf):
+    """Questions in paper order: {n, qid, type, subject, section, stem: [bbox], opt_ids: [str], opts: [[bbox]]}. bbox = (page, left, top, w, h) in pdftohtml units."""
+    ev = _events(pdf)
     qs, cur, sec = [], None, None
     for p, t, l, kind, val in ev:
         if kind == "txt":
@@ -71,10 +77,64 @@ def parse_paper(pdf):
                 cur["opt_pos"].append((p, t))
         elif cur:
             (cur["opt_imgs"] if cur["in_opts"] else cur["stem"]).append(val)
-    for q in qs:  # group each option image with the option id printed beside it
-        groups = [[] for _ in q["opt_ids"]]
+    return _finish(qs)
+
+
+def parse_response(pdf):
+    """Same result for an NTA candidate response sheet: 'Q.n' + question image + 'Options' + '1.'..'4.' beside option images, and a right-hand column
+    of ids. Only the question id, question type and option ids are read from that column; the candidate's status, chosen option and given answer are ignored,
+    and only image boxes are ever cropped, so nothing personal (the header table, responses) reaches the output."""
+    qs, cur, sec, label = [], None, None, None
+    for p, t, l, kind, val in _events(pdf):
+        if kind == "img":
+            if cur:
+                (cur["opt_imgs"] if cur["in_opts"] else cur["stem"]).append(val)
+            continue
+        m = re.match(r"(Mathematics|Physics|Chemistry) Section ([AB])$", val)
+        if m:
+            sec = (SUBJ[m.group(1)], m.group(1), m.group(2))
+            continue
+        m = re.fullmatch(r"Q\.(\d+)", val)
+        if m and l < 60:
+            prev, cur = cur, {"n": int(m.group(1)), "qid": None, "type": None, "sec": sec, "stem": [], "opt_ids": [], "opt_pos": [], "opt_imgs": [], "in_opts": False}
+            qs.append(cur)
+            label = None
+            if prev:  # the question image can sit a unit above its label, so it was filed under the previous question
+                for lst in (prev["stem"], prev["opt_imgs"]):
+                    for b in [b for b in lst if b[0] == p and b[2] >= t - 6]:
+                        lst.remove(b)
+                        cur["stem"].append(b)
+        elif cur and val == "Options":
+            cur["in_opts"] = True
+            # the first option image can sit a unit above the label and so sort before it: option images are indented more than the question image
+            late = [b for b in cur["stem"] if b[0] == p and b[1] >= 78 and b[2] >= t - 15]
+            for b in late:
+                cur["stem"].remove(b)
+                cur["opt_imgs"].append(b)
+        elif cur and cur["in_opts"] and l < 80 and re.fullmatch(r"\d+\.", val):
+            cur["opt_pos"].append((p, t))
+        elif cur and l >= 600:  # the id column: a label ending in ':' then its value
+            if val.endswith(":"):
+                label = val
+            elif label:
+                if label == "Question Type :":
+                    cur["type"] = val
+                elif label == "Question ID :":
+                    cur["qid"] = val
+                elif re.fullmatch(r"Option \d ID :", label):
+                    cur["opt_ids"].append(val)
+                label = None
+    for q in qs:
+        if not q["qid"] or not q["type"]:
+            raise SystemExit(f"question {q['n']}: question id / type not found")
+    return _finish(qs, wide=78)
+
+
+def _finish(qs, wide=100):
+    for q in qs:  # group each option image with the option label printed beside it
+        groups = [[] for _ in q["opt_pos"]]
         for b in q["opt_imgs"]:
-            if b[1] < 100:  # a wide option: NTA prints its id on the line above and the image below, at the left margin
+            if b[1] < wide:  # a wide option: NTA prints its id on the line above and the image below, at the left margin
                 above = [i for i, pos in enumerate(q["opt_pos"]) if pos <= (b[0], b[2])]
                 groups[above[-1] if above else 0].append(b)
             else:  # a narrow option: the image sits beside its id, which is at or a little below the image top
@@ -102,12 +162,22 @@ def read_key(pdf, date, shift):
         head = b.split("\n", 1)[0]
         if not head.startswith(want) or ("First" if shift == 1 else "Second") not in head:
             continue
+        prev = []  # (question id, value column) of the last row that had entries
         for line in b.split("\n")[1:]:
             if "QUESTION ID" in line or "NATIONAL" in line or "SESSION" in line:
                 continue
             # a row holds (question id, answer) for up to 3 subject columns; an answer is an option id, a number, "41 or 42", "Dropped" or "Any non -negative Integer"
-            for m in re.finditer(r"(\d{6,})\s+(.+?)(?=\s{2,}\d{6,}\s|\s*$)", line):
-                out[m.group(1)] = re.sub(r"\s+", " ", m.group(2).strip())
+            row = [(m.group(1), m.start(2), m.group(2)) for m in re.finditer(r"(\d{6,})\s+(.+?)(?=\s{2,}\d{6,}\s|\s*$)", line)]
+            if row:
+                for qid, _, val in row:
+                    out[qid] = re.sub(r"\s+", " ", val.strip())
+                prev = [(qid, col) for qid, col, _ in row]
+            elif line.strip() and prev:
+                # a long list of accepted options wraps onto the next line, directly under its value column
+                for m in re.finditer(r"\d[\d, ]*\d,?", line):
+                    hit = [qid for qid, col in prev if abs(col - m.start()) <= 3 and out[qid].endswith(",")]
+                    if hit:
+                        out[hit[0]] += " " + m.group(0).strip()
     if not out:
         raise SystemExit(f"no answer key found for {date} shift {shift} in {pdf}")
     return out
@@ -174,7 +244,8 @@ def build_paper(year, entry):
     keypdf = J.CACHE / ("key_" + re.sub(r"\W", "", entry["key_url"])[-24:] + ".pdf")
     if not keypdf.exists():
         fetch(entry["key_url"], keypdf)
-    qs = parse_paper(pdf)
+    response = entry.get("src") == "nta_response"  # a candidate response sheet: the sheet's URL and contents are never published, only the question images
+    qs = (parse_response if response else parse_paper)(pdf)
     key = read_key(keypdf, date, shift)
     nums = [q["n"] for q in qs]
     if nums != list(range(1, len(nums) + 1)):
@@ -221,7 +292,7 @@ def build_paper(year, entry):
         raw = key[q["qid"]]
         if mcq:
             d["options"] = ["", "", "", ""]
-        if raw == "Dropped":
+        if re.fullmatch(r"drop(ped)?|bonus", raw, re.I):
             d["answer"], d["dropped"], d["flag"] = None, True, "Dropped by the NTA in the final answer key (marks are awarded to all candidates)."
         elif mcq:
             ids = re.split(r"\s*(?:\bor\b|,)\s*", raw)  # "A or B" / "A, B": either option is accepted
@@ -242,8 +313,9 @@ def build_paper(year, entry):
         out.append(d)
     meta = {"source": f"JEE Main {year} · {label}", "exam": "jee_main", "year": year, "paper": slug, "label": label, "date": date,
             "duration_min": 180, "total_marks": marks * 3 * (n_mcq + (limit or n_nat)), "interface": "jee", "option_labels": "1234", "practice": False,
-            "source_url": entry["url"], "key_url": entry["key_url"],
-            "license": "Question paper and final answer key: National Testing Agency (JEE Main). Questions cropped from the NTA PDF; key as published by the NTA.",
+            "source_url": "https://jeemain.nta.nic.in/" if response else entry["url"], "key_url": entry["key_url"],
+            "license": ("Question paper and final answer key: National Testing Agency (JEE Main). Question images taken from an NTA candidate response sheet (the candidate's details and responses are not used); answers from the NTA final key."
+                        if response else "Question paper and final answer key: National Testing Agency (JEE Main). Questions cropped from the NTA PDF; key as published by the NTA."),
             "sections": sections, "negative_fraction": {}}
     path = J.CONTENT / "pyq/jee_main" / f"{slug}.json"
     path.parent.mkdir(parents=True, exist_ok=True)

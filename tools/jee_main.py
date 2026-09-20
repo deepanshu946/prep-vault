@@ -266,7 +266,8 @@ def register(year, slugs, builder, license, paper_url=PAGE_URL, key_url=PAGE_URL
 
 
 LICENSE = {"mathongo": "Question papers: National Testing Agency. Copies from the MathonGo PYQ archive; answer keys as printed there.",
-           "nta": "Question papers and final answer keys: National Testing Agency (JEE Main). Questions cropped from the NTA PDFs."}
+           "nta": "Question papers and final answer keys: National Testing Agency (JEE Main). Questions cropped from the NTA PDFs.",
+           "nta_response": "Question papers and final answer keys: National Testing Agency (JEE Main). Question images from NTA candidate response sheets (candidate details and responses not used)."}
 
 
 def build_year(year, only=None):
@@ -279,10 +280,11 @@ def build_year(year, only=None):
             continue
         src = s.get("src", "mathongo")
         srcs.add(src)
-        slug, path, meta = (jee_nta.build_paper(year, s) if src == "nta" else build_paper(year, s["date"], s["shift"], s["code"]))[:3]
+        slug, path, meta = (jee_nta.build_paper(year, s) if src in ("nta", "nta_response") else build_paper(year, s["date"], s["shift"], s["code"]))[:3]
         print(f"{slug}: {len(json.loads(path.read_text())['questions'])} questions")
         slugs.append(slug)
     if not only:
         lic = " ".join(LICENSE[x] for x in sorted(srcs))
-        register(year, slugs, f"tools/papers/jee_main_{year}.py", lic)
+        nta_only = srcs <= {"nta", "nta_response"}  # NTA-sourced years point at the NTA site, never at a candidate's response sheet
+        register(year, slugs, f"tools/papers/jee_main_{year}.py", lic, *(["https://jeemain.nta.nic.in/"] * 2 if nta_only else []))
     return slugs
