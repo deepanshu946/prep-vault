@@ -43,7 +43,7 @@ export function Home() {
     <div className="home">
       <div className="grid" style={{ gap: 22 }}>
         <div className="hello grid" style={{ gap: 10 }}>
-          <h2>{greet()}, {data.profile.name.split(' ')[0]}</h2>
+          <h2 className="h-page">{greet()}, {data.profile.name.split(' ')[0]}</h2>
           <span className="eyebrow">Preparing for</span>
           <div className="target">
             {Object.entries(tax.exams).map(([id, name]) => (

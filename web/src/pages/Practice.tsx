@@ -204,7 +204,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
       <div>
         <div className="crumbs" style={{ padding: 0, fontSize: 13 }}>{exam ? <><Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link>{kind && <> › <Link to={`/practice/${exam}/${kind}`}>{KINDS[kind].short}</Link></>}</> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
         <div className="row between" style={{ marginTop: 4 }}>
-          <h2 style={{ fontSize: 22 }}>{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h2>
+          <h2 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h2>
           <span className="mono muted" style={{ fontSize: 13 }}>{solved.length} / {inScope.length} solved · {pct(a)}</span>
         </div>
       </div>

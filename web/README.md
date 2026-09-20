@@ -1,4 +1,4 @@
-# Question Bank — web app
+# Prep Vault — web app
 
 Vite + React + TypeScript SPA for the free biology entrance-exam question bank (TIFR GS Biology, GATE XL, IIT JAM BT, GAT-B).
 Content comes from `../content` (read-only); per-user progress goes to Firebase, or to `localStorage` in local mode.

@@ -398,9 +398,7 @@ img{max-width:100%;height:auto}
 .app-top{position:sticky;top:0;z-index:20;flex-wrap:wrap}
 .app-top nav a.active{color:var(--ink);font-weight:600}
 .app-top .avatar{border:0;padding:0}
-.themebtn{margin-left:auto;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:13px}
-.themebtn+.avatar{margin-left:0}
-@media (max-width:560px){.brand-name{display:none}.app-top{gap:10px;padding:10px 16px}.app-top nav{gap:12px}}
+@media (max-width:560px){.app-top .brand-name{display:none}.app-top-in{gap:10px;padding:9px 14px}.app-top nav{gap:2px}}
 .app-body{max-width:1280px;margin:0 auto;padding:22px 16px 64px}
 .localbar{background:var(--warn-soft);color:var(--ink);font-size:12.5px;padding:6px 16px;text-align:center}
 .login{min-height:100vh}
@@ -512,9 +510,94 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 .qflag{color:var(--warn)}
 .qflag.fixed{color:var(--accent)}
 /* phones: keep the top bar on one line; the nav scrolls sideways if needed */
-@media (max-width:560px){.app-top{flex-wrap:nowrap}.app-top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.app-top nav::-webkit-scrollbar{display:none}.themebtn{margin-left:0}}
+@media (max-width:560px){.app-top-in{flex-wrap:nowrap}.app-top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.app-top nav::-webkit-scrollbar{display:none}.app-top nav a{padding:7px 9px}}
 .app-top nav a{white-space:nowrap}
 /* section practice */
 .h-sub{font:500 13px var(--ui);color:var(--faint);margin-left:10px;vertical-align:3px}
 .filters label.none{color:var(--faint)}
 .filters .subgrp{font-size:12px;font-weight:600;color:var(--faint);margin-top:6px}
+
+/* ---------- Prep Vault: shell, header, footer (final pre-deploy pass) ---------- */
+/* page fills the viewport so the footer sits at the bottom on short pages */
+#root{display:flex;flex-direction:column;min-height:100vh}
+#root>.app-body,#root>main.app-body{flex:1 0 auto}
+
+/* header and footer share the content column width, so the logo lines up with the page below it */
+.app-top{display:block;padding:0}
+.app-top-in{max-width:1280px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:20px}
+.app-top-act{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.app-top .avatar{margin-left:0}
+.brand{gap:9px;letter-spacing:-.01em;font-size:15.5px}
+.logo{width:28px;height:28px;border-radius:8px;color:var(--accent-ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.logo svg{width:18px;height:18px}
+.app-top nav{gap:2px;font-size:14px}
+.app-top nav a{padding:7px 11px;border-radius:7px;color:var(--muted);font-weight:500;line-height:1}
+.app-top nav a:hover{color:var(--ink);background:var(--surface-2)}
+.app-top nav a.active{color:var(--accent-2);background:var(--accent-soft);font-weight:600}
+.iconbtn{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:8px;color:var(--muted);padding:0}
+.iconbtn:hover{color:var(--ink);border-color:var(--line-2)}
+.iconbtn svg{width:17px;height:17px}
+.localbar{border-bottom:1px solid var(--line)}
+
+/* footer */
+.app-foot{margin-top:48px;background:var(--surface);border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.app-foot-in{max-width:1280px;margin:0 auto;padding:32px 16px 24px;display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px}
+.app-foot h3{font:600 12px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+.app-foot nav{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.app-foot a{color:var(--muted);text-decoration:none}
+.app-foot a:hover{color:var(--accent)}
+.foot-brand p,.foot-note p{margin:10px 0 0;line-height:1.55;max-width:46ch}
+.foot-brand .brand{color:var(--ink)}
+.app-foot-bar{border-top:1px solid var(--line)}
+.app-foot-bar{max-width:1280px;margin:0 auto;padding:14px 16px 22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font:12px var(--mono);color:var(--faint)}
+@media (max-width:860px){.app-foot-in{grid-template-columns:1fr 1fr;gap:24px}.foot-brand{grid-column:1/-1}}
+@media (max-width:520px){.app-foot-in{grid-template-columns:1fr}}
+
+/* ---------- login ---------- */
+.login{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch}
+.login-hero{gap:20px;padding:48px 40px}
+.login-hero .brand{color:var(--ink)}
+.login-hero h2{font-size:32px;max-width:17ch}
+.login-hero p{max-width:46ch;line-height:1.55}
+.login-hero .trust{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:var(--muted);max-width:46ch}
+.login-hero .trust li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.login-hero .trust li::before{content:"\2713";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--ok-soft);color:var(--ok);font:700 10px/16px var(--ui);text-align:center}
+.login-hero .exams{font-size:12.5px;color:var(--faint)}
+.login-side{display:flex;align-items:center;justify-content:center;padding:32px 20px;background:var(--bg)}
+.login-form{gap:15px;padding:0;max-width:390px}
+.login-head h3{font:600 23px/1.2 var(--serif);margin:0}
+.login-head p{margin:5px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.login-form .seg{align-self:stretch;display:grid;grid-template-columns:1fr 1fr}
+.login-form .seg button{padding:8px 14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.lbl{font-size:12.5px;font-weight:600;color:var(--muted)}
+.input::placeholder{color:var(--faint)}
+.pw{position:relative;display:flex}
+.pw .input{padding-right:64px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font:600 12px var(--ui);padding:6px 8px;border-radius:6px}
+.pw-toggle:hover{color:var(--ink);background:var(--surface-2)}
+.btn.lg{padding:11px 16px;font-size:15px;justify-content:center}
+.login-form .btn.ghost{border:1px solid var(--line);color:var(--muted)}
+.login-form .btn.ghost:hover{color:var(--ink);border-color:var(--line-2);background:var(--surface)}
+.login-foot{margin-top:2px;font:11.5px/1.5 var(--ui);color:var(--faint);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){
+  .login{grid-template-columns:1fr}
+  .login-hero{padding:30px 20px 26px;border-right:0;border-bottom:1px solid var(--line)}
+  .login-hero h2{font-size:25px}
+  .login-side{padding:26px 20px 40px}
+  .login-form{max-width:none}
+}
+
+/* ---------- consistency pass ---------- */
+/* one heading size for every page title (page-head h2, Home greeting, chapter view) */
+.app-body h2,.h-page{font:600 26px/1.15 var(--serif);letter-spacing:-.01em}
+.hello h2{font-size:26px}
+@media (max-width:560px){.app-body h2,.h-page,.hello h2{font-size:22px}}
+/* grid children never push the page wider than the viewport */
+.app-body>*,.home>*,.grid>*{min-width:0}
+/* buttons and links share one focus ring */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.btn,.chip,.gbtn,.seg button,.iconbtn,.avatar,.pw-toggle,.linkbtn{cursor:pointer}
+.btn,.chip,.card-link,.iconbtn,.gbtn{transition:background-color .15s,border-color .15s,color .15s}
+/* consistent card padding helper already exists (.pad); keep section titles aligned with it */
+.sec-title{letter-spacing:-.005em}
