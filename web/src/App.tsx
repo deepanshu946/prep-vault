@@ -157,7 +157,7 @@ function SiteFooter() {
       <div className="app-foot-in">
         <div className="foot-brand">
           <span className="brand"><Logo /><span className="brand-name">Prep Vault</span></span>
-          <p>Past papers, chapter-wise practice and full-length timed mocks for biology entrance exams. Free, no ads, and every question credits its source.</p>
+          <p>Past papers, chapter-wise practice and full-length timed mocks for competitive exams. Free, no ads, and every question credits its source.</p>
         </div>
         <nav aria-label="Practise">
           <h3>Practise</h3>
