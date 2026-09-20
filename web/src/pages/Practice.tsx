@@ -117,6 +117,67 @@ const TYPES = ['mcq', 'msq', 'nat'] as const
 const csv = (s: string | null) => (s ? s.split(',').filter(Boolean) : [])
 
 /** Practice list for one chapter (/practice/:subject/:chapter) or a whole exam section (/practice/:exam/s/:section). */
+
+const TIMER_KEY = 'qb:timer-hidden'
+const mmss = (ms: number) => {
+  const t = Math.floor(ms / 1000)
+  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`
+}
+const ICON = {
+  pause: <svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1" /><rect x="13.4" y="5" width="3.6" height="14" rx="1" /></svg>,
+  play: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>,
+  eye: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /></svg>,
+  eyeOff: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 4l16 16M9.9 5.9A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.3 4.1M6.5 8A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1 0 1.9-.2 2.7-.5" /></svg>,
+  expand: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M9 4H4v5M20 9V4h-5M15 20h5v-5M4 15v5h5" /></svg>,
+  shrink: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 9h5V4M20 9h-5V4M15 20v-5h5M9 20v-5H4" /></svg>,
+}
+
+/**
+ * Time on the question in front of you. Starts when the question opens and resets with the next one.
+ * Pausing stops the clock (paused time is left out of the recorded attempt too); hiding keeps it running.
+ * State lives in the page, not in the chip, so moving between the pane and focus mode never restarts it.
+ */
+function useStopwatch(qid: string) {
+  const [hidden, setHidden] = useState(() => { try { return localStorage.getItem(TIMER_KEY) === '1' } catch { return false } })
+  const [running, setRunning] = useState(true)
+  const [ms, setMs] = useState(0)
+  const elapsed = useRef(0)   // ms banked while paused; refs update synchronously, state does not
+  const from = useRef(Date.now())
+
+  useEffect(() => { elapsed.current = 0; from.current = Date.now(); setMs(0); setRunning(true) }, [qid])
+  useEffect(() => {
+    if (!running) return
+    from.current = Date.now() - elapsed.current
+    const t = setInterval(() => setMs(Date.now() - from.current), 500)
+    return () => clearInterval(t)
+  }, [running, qid])
+
+  return {
+    ms, running, hidden,
+    /** exact elapsed time right now, without waiting for the next tick */
+    read: () => (running ? Date.now() - from.current : elapsed.current),
+    toggleRun() {
+      if (running) { elapsed.current = Date.now() - from.current; setMs(elapsed.current) }
+      setRunning(!running)
+    },
+    toggleHidden() {
+      const h = !hidden
+      setHidden(h)
+      try { localStorage.setItem(TIMER_KEY, h ? '1' : '0') } catch { /* private mode: preference just won't stick */ }
+    },
+  }
+}
+
+function TimerChip({ sw }: { sw: ReturnType<typeof useStopwatch> }) {
+  return (
+    <span className={`tchip${sw.running ? '' : ' paused'}`} title={sw.hidden ? 'Timer is running, but hidden' : 'Time on this question'}>
+      <span className="tval">{sw.hidden ? '\u2022\u2022:\u2022\u2022' : mmss(sw.ms)}</span>
+      <button className="ibtn sm" onClick={sw.toggleRun} aria-label={sw.running ? 'Pause timer' : 'Start timer'}>{sw.running ? ICON.pause : ICON.play}</button>
+      <button className="ibtn sm" onClick={sw.toggleHidden} aria-label={sw.hidden ? 'Show timer' : 'Hide timer'} aria-pressed={sw.hidden}>{sw.hidden ? ICON.eyeOff : ICON.eye}</button>
+    </span>
+  )
+}
+
 export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const { subject = '', chapter = '', exam: sectionExam = '', section = '' } = useParams()
   const [sp, setSp] = useSearchParams()
@@ -126,7 +187,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const [err, setErr] = useState('')
   const [resp, setResp] = useState<Response>(null)
   const [showFilters, setShowFilters] = useState(false)
-  const opened = useRef(Date.now())
+  const [focus, setFocus] = useState(false)
   const pane = useRef<HTMLDivElement>(null)
   const sec = index && section ? examSections(index.taxonomy, sectionExam).find((x) => x.id === section) : undefined
   const chs = useMemo(() => {
@@ -176,8 +237,28 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
       (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)))
   })
   const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list[0]
+  const sw = useStopwatch(open?.id ?? '')   // declared here: needs `open`, and must stay above the early returns
+  // Esc leaves focus mode, F enters/leaves it (ignored while typing in a field)
   useEffect(() => {
-    setResp(null); opened.current = Date.now()
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null
+      if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return
+      if (e.key === 'Escape') setFocus(false)
+      else if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) setFocus((v) => !v)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+  // while focused the page behind must not scroll
+  useEffect(() => {
+    if (!focus) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [focus])
+
+  useEffect(() => {
+    setResp(null)
     if (f.q && window.innerWidth < 1100) pane.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [open?.id])
 
@@ -196,12 +277,23 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const check = () => {
     if (!open) return
     if (!f.q) set('q', open.id) // keep it open even if the status filter would now hide it
-    addAttempts([{ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, subtopic: open.subtopic, exams: examsOf(open), ok: isCorrect(open, resp), at: Date.now(), ms: Math.min(Date.now() - opened.current, 600000), mode: 'practice' }])
+    addAttempts([{ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, subtopic: open.subtopic, exams: examsOf(open), ok: isCorrect(open, resp), at: Date.now(), ms: Math.min(sw.read(), 600000), mode: 'practice' }])
   }
 
   return (
-    <div className="grid" style={{ gap: 14 }}>
-      <div>
+    <div className={`practice-page${focus ? ' focus' : ''}`}>
+      {focus && (
+        <div className="focus-bar">
+          <span className="fb-title">{title}</span>
+          <span className="mono muted fb-count">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''} · {solved.length}/{inScope.length} solved</span>
+          <span className="fb-act">
+            {open && <TimerChip sw={sw} />}
+            {next && <button className="btn sm" onClick={() => set('q', next.id)}>Next →</button>}
+            <button className="ibtn" onClick={() => setFocus(false)} aria-label="Leave focus mode" title="Leave focus mode (Esc)">{ICON.shrink}</button>
+          </span>
+        </div>
+      )}
+      <div className="ph-head">
         <div className="crumbs" style={{ padding: 0, fontSize: 13 }}>{exam ? <><Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link>{kind && <> › <Link to={`/practice/${exam}/${kind}`}>{KINDS[kind].short}</Link></>}</> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
         <div className="row between" style={{ marginTop: 4 }}>
           <h2 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h2>
@@ -264,6 +356,12 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
         <div className="pv" ref={pane}>
           {open && (
             <div className="grid" style={{ gap: 10 }}>
+              {!focus && (
+                <div className="pv-bar">
+                  <TimerChip sw={sw} />
+                  <button className="ibtn" onClick={() => setFocus(true)} aria-label="Focus mode" title="Focus mode — question and list only (F)">{ICON.expand}</button>
+                </div>
+              )}
               <Question key={open.id} q={open} mode="practice" label={open.number ? `Q.${open.number}` : `#${idx + 1}`}
                 crumbs={`${sourceTag(open)} · ${chOf(open)?.subj?.name} › ${chOf(open)?.ch.name} › ${chOf(open)?.ch.subtopics[open.subtopic] ?? open.subtopic}`}
                 response={resp} onResponse={setResp} onCheck={check}
