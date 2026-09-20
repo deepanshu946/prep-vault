@@ -4,7 +4,8 @@
     "gate_xl": "GATE Life Sciences (XL)",
     "jam_bt": "IIT JAM Biotechnology (BT)",
     "gatb": "GAT-B",
-    "jee_main": "JEE Main"
+    "jee_main": "JEE Main",
+    "jee_adv": "JEE Advanced"
   },
   "subjects": [
     {
@@ -578,7 +579,8 @@
           "id": "jee-unsorted",
           "name": "JEE (chapters to be tagged)",
           "exams": [
-            "jee_main"
+            "jee_main",
+            "jee_adv"
           ],
           "subtopics": {
             "all": "All questions"
@@ -670,7 +672,8 @@
           "id": "jee-unsorted",
           "name": "JEE (chapters to be tagged)",
           "exams": [
-            "jee_main"
+            "jee_main",
+            "jee_adv"
           ],
           "subtopics": {
             "all": "All questions"
@@ -762,7 +765,8 @@
           "id": "jee-unsorted",
           "name": "JEE (chapters to be tagged)",
           "exams": [
-            "jee_main"
+            "jee_main",
+            "jee_adv"
           ],
           "subtopics": {
             "all": "All questions"
@@ -1123,6 +1127,33 @@
     "jee_main": {
       "short": "JEE Main",
       "source": "NTA JEE (Main) Paper 1: B.E./B.Tech, 75 questions in Physics, Chemistry and Mathematics",
+      "sections": [
+        {
+          "id": "physics",
+          "name": "Physics",
+          "chapters": [
+            "phy/jee-unsorted"
+          ]
+        },
+        {
+          "id": "chemistry",
+          "name": "Chemistry",
+          "chapters": [
+            "chem/jee-unsorted"
+          ]
+        },
+        {
+          "id": "mathematics",
+          "name": "Mathematics",
+          "chapters": [
+            "math/jee-unsorted"
+          ]
+        }
+      ]
+    },
+    "jee_adv": {
+      "short": "JEE Adv",
+      "source": "JEE (Advanced): Paper 1 and Paper 2, each in Physics, Chemistry and Mathematics",
       "sections": [
         {
           "id": "physics",
