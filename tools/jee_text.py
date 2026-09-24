@@ -27,6 +27,8 @@ TEXT = REPO / "tools/jee_text"
 TAX = json.loads((CONTENT / "taxonomy.json").read_text())
 TREE = {s["id"]: {c["id"]: set(c["subtopics"]) for c in s["chapters"] if c["id"] != "jee-unsorted"} for s in TAX["subjects"]}
 FIG = re.compile(r"\{fig(\d+)\}")
+_P = REPO / "tools/jee_transcribe/figs_pending.json"
+PENDING = set(json.loads(_P.read_text())["papers"]) if _P.exists() else set()
 PAD = 4
 
 
@@ -124,6 +126,9 @@ def check_entry(q, e):
                 errs.append("'|' inside math in a table row (breaks the table): use \\lvert ... \\rvert")
     if any(re.search(r"</?[a-zA-Z][^>]*>", s) for s in [e.get("stem", "")] + list(e.get("options") or [])):
         errs.append("raw HTML tag (the site's markdown renderer does not render HTML)")
+    text = " ".join([e.get("stem", "")] + list(e.get("options") or [])).lower()
+    if not e.get("figs") and re.search(r"\b(figure|fig\.|diagram|graph|circuit shown|following (circuit|graph|figure|diagram|arrangement|set ?up))\b", text):
+        errs.append("the text refers to a figure but no figure box was given")
     refs = {int(m) for s in [e.get("stem", "")] + list(e.get("options") or []) for m in FIG.findall(s)}
     if refs - set(range(1, len(e.get("figs") or []) + 1)):
         errs.append(f"{{fig}} refs {sorted(refs)} but {len(e.get('figs') or [])} boxes")
@@ -199,17 +204,29 @@ def apply(verbose=True):
             e = entries.get(k)
             if not e:
                 continue
+            if e.get("figs") and f"{exam}/{paper}" in PENDING:  # figure boxes not verified yet: show the original image
+                scan = scan_of(q)
+                q["stem"] = f"![Q{q['number']}]({scan})"
+                if q["type"] in ("mcq", "msq"):
+                    q["options"] = [""] * len(q.get("options") or [])
+                q["images"], q["scan"] = [], scan
+                q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
+                continue
             errs = check_entry(q, e)
             if errs:
                 raise SystemExit(f"{f.relative_to(REPO)} {k}: {'; '.join(errs)}")
             scan = scan_of(q)
             img, paths = None, []
-            for i, box in enumerate(e.get("figs") or [], 1):
-                rel = f"img/{exam}/{paper}/{k}-f{i}.png"
-                if not (CONTENT / rel).exists():
-                    img = img or read_png(CONTENT / scan)
-                    crop(img, box, CONTENT / rel)
-                paths.append(rel)
+            try:
+                for i, box in enumerate(e.get("figs") or [], 1):
+                    rel = f"img/{exam}/{paper}/{k}-f{i}.png"
+                    if not (CONTENT / rel).exists():
+                        img = img or read_png(CONTENT / scan)
+                        crop(img, box, CONTENT / rel)
+                    paths.append(rel)
+            except SystemExit as err:  # a bad figure box: keep this question as its image until the box is fixed
+                print(f"jee_text: {exam}/{paper} {k}: {err}; left as image")
+                continue
             used = set()
             def sub(s):
                 def r(m):
