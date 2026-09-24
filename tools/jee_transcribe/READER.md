@@ -47,12 +47,12 @@ Write ONE JSON file (path given in your task) with the Write tool. It maps each 
    - Give each figure a pixel box `[x0, y0, x1, y1]` in the image's own coordinates (origin top-left, x to the right, y down), in `figs`, in order of appearance.
    - Put `{fig1}`, `{fig2}` ... in the stem where the figure appears. If a whole option is a picture, the option string is just `"{fig2}"`.
    - The box must contain the whole figure with its labels, and **no** question text lines, no option labels like "(1)" or "(A)", and no other option's figure.
-   - **Check every box:** run `python3 /home/user/prep-vault/tools/jee_text.py peek <image> x0 y0 x1 y1 /tmp/claude-0/peek_<you>_<n>.png`, then Read the output PNG. Adjust the box until the crop is complete and clean.
+   - Measure the box from the image carefully. Leave a margin of about 6 px on every side, but do not reach into neighbouring text. Do **not** crop or re-view figures to check them; a separate pass checks every figure box.
    - Text inside a figure stays in the figure. Don't duplicate it in the stem.
 6. **Tag the question.** `subject` is fixed (given in your task). Pick the `chapter` and `subtopic` ids from the list for that subject in your task: the concept the question mainly tests. If it spans several chapters, pick the one a JEE teacher would file it under. Use only ids from the list.
 7. **Don't guess.** If a character is genuinely unreadable, write your best reading and add `"note": "q07: unsure whether ... or ..."` to that entry. Never leave something out silently.
 
-Before finishing, re-view each image next to your entry once more and fix every difference: signs, exponents, subscripts, option order, and missing words.
+Before writing the file, compare each entry with the image you already viewed (do not open it again) and fix any difference in signs, exponents, subscripts, option order or missing words.
 
 ## Extra rule (tables)
 Inside a markdown table row, never write `|` in math, because it breaks the table. For an absolute value or determinant bars use `\lvert ... \rvert`; for a norm use `\lVert ... \rVert`. Outside tables, `|x|` is fine.

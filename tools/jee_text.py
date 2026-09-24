@@ -124,6 +124,9 @@ def check_entry(q, e):
                 errs.append("'|' inside math in a table row (breaks the table): use \\lvert ... \\rvert")
     if any(re.search(r"</?[a-zA-Z][^>]*>", s) for s in [e.get("stem", "")] + list(e.get("options") or [])):
         errs.append("raw HTML tag (the site's markdown renderer does not render HTML)")
+    text = " ".join([e.get("stem", "")] + list(e.get("options") or [])).lower()
+    if not e.get("figs") and re.search(r"\b(figure|fig\.|diagram|graph|shown (below|above|in)|as shown|circuit shown|following (circuit|graph|figure|diagram|structure|arrangement|set ?up))\b", text):
+        errs.append("the text refers to a figure but no figure box was given")
     refs = {int(m) for s in [e.get("stem", "")] + list(e.get("options") or []) for m in FIG.findall(s)}
     if refs - set(range(1, len(e.get("figs") or []) + 1)):
         errs.append(f"{{fig}} refs {sorted(refs)} but {len(e.get('figs') or [])} boxes")
@@ -204,12 +207,16 @@ def apply(verbose=True):
                 raise SystemExit(f"{f.relative_to(REPO)} {k}: {'; '.join(errs)}")
             scan = scan_of(q)
             img, paths = None, []
-            for i, box in enumerate(e.get("figs") or [], 1):
-                rel = f"img/{exam}/{paper}/{k}-f{i}.png"
-                if not (CONTENT / rel).exists():
-                    img = img or read_png(CONTENT / scan)
-                    crop(img, box, CONTENT / rel)
-                paths.append(rel)
+            try:
+                for i, box in enumerate(e.get("figs") or [], 1):
+                    rel = f"img/{exam}/{paper}/{k}-f{i}.png"
+                    if not (CONTENT / rel).exists():
+                        img = img or read_png(CONTENT / scan)
+                        crop(img, box, CONTENT / rel)
+                    paths.append(rel)
+            except SystemExit as err:  # a bad figure box: keep this question as its image until the box is fixed
+                print(f"jee_text: {exam}/{paper} {k}: {err}; left as image")
+                continue
             used = set()
             def sub(s):
                 def r(m):

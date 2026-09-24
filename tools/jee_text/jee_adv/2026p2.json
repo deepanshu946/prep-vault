@@ -151,6 +151,34 @@
   "stem": "For a real number $\\alpha$, let $[\\alpha]$ denote the greatest integer less than or equal to $\\alpha$. For a finite set $S$, let $|S|$ denote the number of elements in the set $S$.\n\nConsider the functions $f : (-3, 3) \\rightarrow (-\\infty, \\infty)$ and $g : (-3, 3) \\rightarrow (-\\infty, \\infty)$ defined by $$f(x) = [x^{3}]\\log_{e}\\left(1 + \\sin^{2}\\left(\\pi(x - [x])\\right)\\right)$$ and $$g(x) = x^{3}\\sin^{2}\\left(\\pi\\log_{e}(1 + x - [x])\\right).$$ Let $$A = \\{x \\in (-3, 3) : f \\text{ is discontinuous at } x\\}$$ and $$B = \\{x \\in (-3, 3) : g \\text{ is discontinuous at } x\\}.$$ Then the value of $|A| + 2|B| - |A \\cap B|$ is ______.",
   "figs": []
  },
+ "q15": {
+  "subject": "math",
+  "chapter": "integral-calculus",
+  "subtopic": "area",
+  "stem": "Consider the curve $C_1$ given by $y = e^{-x}$ for $x \\in [0, 10\\pi]$, and the curve $C_2$ given by $y = e^{-x}(\\sin x + \\cos x)$ for $x \\in [0, 10\\pi]$. Let $n$ be the total number of points of intersection of the curves $C_1$ and $C_2$. Suppose that $\\alpha_1, \\alpha_2, \\ldots, \\alpha_n \\in [0, 10\\pi]$ are the $x$-coordinates of the points of intersection of the curves $C_1$ and $C_2$ such that $\\alpha_1 < \\alpha_2 < \\cdots < \\alpha_n$.\n\nThe value of $n$ is ______.",
+  "figs": []
+ },
+ "q16": {
+  "subject": "math",
+  "chapter": "integral-calculus",
+  "subtopic": "area",
+  "stem": "Consider the curve $C_1$ given by $y = e^{-x}$ for $x \\in [0, 10\\pi]$, and the curve $C_2$ given by $y = e^{-x}(\\sin x + \\cos x)$ for $x \\in [0, 10\\pi]$. Let $n$ be the total number of points of intersection of the curves $C_1$ and $C_2$. Suppose that $\\alpha_1, \\alpha_2, \\ldots, \\alpha_n \\in [0, 10\\pi]$ are the $x$-coordinates of the points of intersection of the curves $C_1$ and $C_2$ such that $\\alpha_1 < \\alpha_2 < \\cdots < \\alpha_n$.\n\nLet $\\beta$ be the area of the region enclosed between the curves $C_1$, $C_2$, and the lines $x = \\alpha_1$ and $x = \\alpha_4$. Then the value of $$\\frac{1}{\\pi} \\log_e \\left( \\beta - 2 e^{-\\pi/2} \\right)$$ is ______.",
+  "figs": []
+ },
+ "q17": {
+  "subject": "math",
+  "chapter": "coordinate-geometry",
+  "subtopic": "ellipse-hyperbola",
+  "stem": "Consider the ellipses given by $x^2 + 4y^2 = 1$ and $4x^2 + y^2 = 1$.\n\nLet $P$ be the point in the first quadrant where the given ellipses intersect. If $\\theta$ is the acute angle between the tangents to the given ellipses at the point $P$, then the value of $4 \\tan \\theta$ is ______.",
+  "figs": []
+ },
+ "q18": {
+  "subject": "math",
+  "chapter": "coordinate-geometry",
+  "subtopic": "ellipse-hyperbola",
+  "stem": "Consider the ellipses given by $x^2 + 4y^2 = 1$ and $4x^2 + y^2 = 1$.\n\nIf $a$ is the area of the common region that lies inside both the given ellipses, then the value of $\\cot a$ is ______.",
+  "figs": []
+ },
  "q19": {
   "subject": "phy",
   "chapter": "current-electricity",
@@ -330,6 +358,62 @@
   "subtopic": "units-dimensions",
   "stem": "In a new system of units, the units of mass, length, time and current are 5 kg, 5 m, 5 s and 5 A, respectively. If $\\mu_{0}$ and $\\epsilon_{0}$ are the permeability and permittivity of free space, respectively, then in this new system of units, the magnitude of one SI unit of $\\sqrt{\\mu_{0}/\\epsilon_{0}}$, is:",
   "figs": []
+ },
+ "q33": {
+  "subject": "phy",
+  "chapter": "electrostatics",
+  "subtopic": "capacitors",
+  "stem": "A container of height $2\\text{ m}$, length $2\\text{ m}$ and breadth $1\\text{ m}$ is made of insulating vertical walls and two large area horizontal metal plates ($M_1$ and $M_2$) which extend far beyond the vertical walls in all directions. The container is partitioned into two equal chambers with a thin insulating vertical wall. The partition wall contains a small hole of cross-sectional area $\\sqrt{10}\\text{ cm}^2$ near its bottom edge. Initially the hole is closed and the left chamber of the container is completely filled with a liquid of dielectric constant $\\varepsilon_r = 15$ and the right chamber is empty ($\\varepsilon_r = 1$). At time $t = 0$, the hole is opened and the liquid flows from the left chamber to the right chamber. In both the chambers, the space above the liquid has $\\varepsilon_r = 1$ and is maintained at atmospheric pressure. The schematic of the container at a time $t > 0$ is shown in the figure.\n[Given: acceleration due to gravity is $10\\text{ ms}^{-2}$.]\n\n{fig1}\n\nThe height (in m) of the liquid in left chamber at $t = 500\\text{ s}$ is:",
+  "figs": [
+   [
+    160,
+    295,
+    830,
+    575
+   ]
+  ]
+ },
+ "q34": {
+  "subject": "phy",
+  "chapter": "electrostatics",
+  "subtopic": "capacitors",
+  "stem": "A container of height $2\\text{ m}$, length $2\\text{ m}$ and breadth $1\\text{ m}$ is made of insulating vertical walls and two large area horizontal metal plates ($M_1$ and $M_2$) which extend far beyond the vertical walls in all directions. The container is partitioned into two equal chambers with a thin insulating vertical wall. The partition wall contains a small hole of cross-sectional area $\\sqrt{10}\\text{ cm}^2$ near its bottom edge. Initially the hole is closed and the left chamber of the container is completely filled with a liquid of dielectric constant $\\varepsilon_r = 15$ and the right chamber is empty ($\\varepsilon_r = 1$). At time $t = 0$, the hole is opened and the liquid flows from the left chamber to the right chamber. In both the chambers, the space above the liquid has $\\varepsilon_r = 1$ and is maintained at atmospheric pressure. The schematic of the container at a time $t > 0$ is shown in the figure.\n[Given: acceleration due to gravity is $10\\text{ ms}^{-2}$.]\n\n{fig1}\n\nThe difference in the capacitance (in F) between the metal plates at $t = 0$ and that at $t = 500\\text{ s}$ is $(8 - n)\\varepsilon_0$, where $\\varepsilon_0$ is the permittivity of free space. The value of $n$ is:",
+  "figs": [
+   [
+    160,
+    295,
+    830,
+    575
+   ]
+  ]
+ },
+ "q35": {
+  "subject": "phy",
+  "chapter": "rotational-motion",
+  "subtopic": "torque-angular-momentum",
+  "stem": "A uniform circular disk of radius $0.2\\text{ m}$ and mass $1\\text{ kg}$ is pivoted at its top point $C$ such that it can rotate freely around $C$ in the $XY$ plane, as shown in the figure. Initially, when the disk is at rest, a particle of mass $20\\text{ g}$, travelling along negative $x$ direction in the $XY$ plane with speed $100\\text{ ms}^{-1}$, hits the circumference of the disk at a point $P$. After collision the particle moves along negative $y$ direction at a speed of $90\\text{ ms}^{-1}$.\n[Given: the acceleration due to gravity $(g) = -10\\text{ j ms}^{-2}$]\n\n{fig1}\n\nAfter the collision the disk starts to rotate around point $C$ in the $XY$ plane. The maximum change in the height (in m) of its center $O$ is:",
+  "figs": [
+   [
+    300,
+    330,
+    700,
+    450
+   ]
+  ]
+ },
+ "q36": {
+  "subject": "phy",
+  "chapter": "work-energy-power",
+  "subtopic": "collisions-momentum",
+  "stem": "A uniform circular disk of radius $0.2\\text{ m}$ and mass $1\\text{ kg}$ is pivoted at its top point $C$ such that it can rotate freely around $C$ in the $XY$ plane, as shown in the figure. Initially, when the disk is at rest, a particle of mass $20\\text{ g}$, travelling along negative $x$ direction in the $XY$ plane with speed $100\\text{ ms}^{-1}$, hits the circumference of the disk at a point $P$. After collision the particle moves along negative $y$ direction at a speed of $90\\text{ ms}^{-1}$.\n[Given: the acceleration due to gravity $(g) = -10\\text{ j ms}^{-2}$]\n\n{fig1}\n\nAmount of energy loss (in J) in the collision is:",
+  "figs": [
+   [
+    300,
+    330,
+    700,
+    450
+   ]
+  ]
  },
  "q37": {
   "subject": "chem",
@@ -574,5 +658,47 @@
   "subtopic": "polymers",
   "stem": "In the following reaction sequence, major products X and Y are acyclic monomers.\n\n$$\\mathrm{CH_3I} \\xrightarrow{\\begin{array}{l} \\text{1. KCN} \\\\ \\text{2. } \\mathrm{H_3O^{+}},\\ \\Delta \\\\ \\text{3. Red P, } \\mathrm{Br_2} \\\\ \\text{4. } \\mathrm{NH_3} \\text{ (excess)} \\end{array}} \\mathrm{X}$$\n\n$$\\text{Caprolactam} \\xrightarrow[\\Delta]{\\mathrm{H_3O^{+}}} \\mathrm{Y}$$\n\n500 mol of X completely reacts with 500 mol of Y to give 1 mol of a single biodegradable acyclic copolymer Z as the only product. The amount of Z formed in grams is ______.\n\nGiven:\nAtomic mass (in amu): H : 1, C : 12, N : 14, O : 16, Br : 80",
   "figs": []
+ },
+ "q51": {
+  "subject": "chem",
+  "chapter": "solutions",
+  "subtopic": "concentration-raoult",
+  "stem": "Two volatile liquids A and B form an ideal solution. Consider a 5 molar solution of B in A inside a closed container having a total vapour pressure of 100 mm Hg at 300 K. The vapour pressure of pure A at 300K is 105 mm Hg. Assume that A and B behave as ideal gases in the vapour phase.\n\nGiven:\nThe gas constant $R = 0.08$ L atm $K^{-1}$ mol$^{-1}$\nMolar mass of A is 50 g mol$^{-1}$\nMolar mass of B is 57 g mol$^{-1}$\nDensity of liquid B at 300 K is 0.5 g/mL\n1 atm = 760 mm Hg\n\nAt 300 K, the ratio of the molar volume of pure B in vapour phase to its molar volume in liquid phase is ______.",
+  "figs": []
+ },
+ "q52": {
+  "subject": "chem",
+  "chapter": "solutions",
+  "subtopic": "concentration-raoult",
+  "stem": "Two volatile liquids A and B form an ideal solution. Consider a 5 molar solution of B in A inside a closed container having a total vapour pressure of 100 mm Hg at 300 K. The vapour pressure of pure A at 300K is 105 mm Hg. Assume that A and B behave as ideal gases in the vapour phase.\n\nGiven:\nThe gas constant $R = 0.08$ L atm $K^{-1}$ mol$^{-1}$\nMolar mass of A is 50 g mol$^{-1}$\nMolar mass of B is 57 g mol$^{-1}$\nDensity of liquid B at 300 K is 0.5 g/mL\n1 atm = 760 mm Hg\n\nThe mole fraction of B in vapour phase which is in equilibrium with this solution is ______.",
+  "figs": []
+ },
+ "q53": {
+  "subject": "chem",
+  "chapter": "purification-characterisation",
+  "subtopic": "quantitative-analysis",
+  "stem": "Consider the following reaction sequence in which J, K, L and M are the major products.\n\n{fig1}\n\nGiven:\nAtomic mass (in amu): H : 1, C : 12, N : 14, O : 16, S : 32, Br : 80, Ba : 137\n\nThe volume of 1 M aqueous $\\mathrm{H_2SO_4}$ required to completely neutralize the ammonia evolved from 5.72 g of L in Kjeldahl's method of nitrogen estimation is _____ mL.",
+  "figs": [
+   [
+    40,
+    115,
+    770,
+    400
+   ]
+  ]
+ },
+ "q54": {
+  "subject": "chem",
+  "chapter": "purification-characterisation",
+  "subtopic": "quantitative-analysis",
+  "stem": "Consider the following reaction sequence in which J, K, L and M are the major products.\n\n{fig1}\n\nGiven:\nAtomic mass (in amu): H : 1, C : 12, N : 14, O : 16, S : 32, Br : 80, Ba : 137\n\nIn sulphur estimation by Carius method, the amount of $\\mathrm{BaSO_4}$ formed from 3.79 g of M is _____ g.",
+  "figs": [
+   [
+    40,
+    115,
+    770,
+    400
+   ]
+  ]
  }
 }
