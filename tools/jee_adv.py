@@ -3,7 +3,8 @@
 Source PDFs are the organising institute's own: the paper with "Answer: C" / "Answer: A, C" / "Answer: [1.15 to 1.25]" under each question
 (2025 past-papers page, 2026 final-key documents, 2024 "With Final Keys" files). Everything is read from the PDF itself: the subject of each block,
 each section's type, marks, negative and partial marking (from its marking box), each question's answer. Each question is cropped from the page
-(from where it starts, including a repeated PARAGRAPH block, down to just above its "Answer" line, so the key never appears in the image).
+(from its "Q.n" line down to just above its "Answer" line, so the key never appears in the image). Questions that share a passage
+("PARAGRAPH", or "Question Stem for Question Nos. 15 and 16" from 2026) get that passage on top of their own image, every one of them.
 
 Manifest tools/jee_adv_sources.json: {"<year>": [{"paper": 1, "url": <pdf with key>, "paper_url": ..., "key_url": ...}, ...]}. Standard library + poppler only.
 """
@@ -17,6 +18,7 @@ MANIFEST = J.REPO / "tools/jee_adv_sources.json"
 DPI = 130
 PT = DPI / 72
 TOP, BOTTOM = 50, 790  # pt: page header above, page footer ("3/9") below
+PASSAGE = r"[“\"']?PARAGRAPH|Question Stem for Question"  # a passage shared by the next questions
 X0, X1 = 38, 557  # pt
 SUBJ_NAME = dict(J.SUBJECTS)
 
@@ -133,6 +135,7 @@ def build_paper(year, entry):
     qs, sec, sec_text, sec_open = [], None, [], False
     start, qn, secs = None, None, {}
     pending = None  # (page, y) where the next question's region begins
+    para = None  # the passage the following questions share: {"start": (page, y), "end": (page, y) or None}
     for li, (p, y0, y1, x0, t, lw) in enumerate(lines):
         if y1 < TOP or (y0 > BOTTOM and not t.startswith("Answer")):  # page header / footer (an answer can be pushed down into the footer zone)
             continue
@@ -140,18 +143,23 @@ def build_paper(year, entry):
         m = re.match(r"SECTION (\d+) \(Maximum Marks", t)
         if m:
             sec = {"block": b, "n": int(m.group(1))}
-            sec_text, sec_open, pending, qn = [t], True, None, None
+            sec_text, sec_open, pending, qn, para = [t], True, None, None, None
             secs[(b, sec["n"])] = sec
             continue
         is_q = re.match(r"Q\.(\d+)\b", t) and x0 < 70
-        is_par = re.match(r"[“\"']?PARAGRAPH", t)
+        is_par = re.match(PASSAGE, t)
         if sec_open and not (is_q or is_par):
             sec_text.append(t)
             continue
         if sec_open:  # the box ends where the first question (or paragraph) starts
             sec.update(parse_section(" ".join(sec_text)))
             sec_open = False
-        if is_q or is_par:
+        if is_par:  # a passage starts; it ends where its first question starts
+            para, pending = {"start": (p, y0 - 3), "end": None}, None
+            continue
+        if is_q:
+            if para is not None and para["end"] is None:
+                para["end"] = (p, y0 - 3)
             if pending is None:
                 pending = (p, y0 - 3)
             if is_q:
@@ -164,7 +172,7 @@ def build_paper(year, entry):
                 m = re.match(r"Answer(?: Q\d+)?\s*:\s*(.*)$", tail) or re.match(r"(?:Question Dropped\.?\s*)?(MARKS TO ALL|BONUS)\b", tail)  # a dropped question has no answer
                 if m:
                     # on its own line the answer ends the question; when it shares a line with an option row (2024) the question goes on below it
-                    qs.append({"block": b, "sec": sec, "q": qn, "start": pending, "end": (p, y0 - 2) if i == 0 else None, "li": li, "raw": m.group(1),
+                    qs.append({"block": b, "sec": sec, "q": qn, "start": pending, "end": (p, y0 - 2) if i == 0 else None, "para": para, "li": li, "raw": m.group(1),
                                "blank": (p, min(w[1] for w in lw[i:]), y0, max(w[3] for w in lw[i:]), y1)})  # the answer words (and their red box), painted out of the page image
                     pending, qn = None, None
                     break
@@ -176,7 +184,7 @@ def build_paper(year, entry):
         for p, y0, y1, x0, t, _w in lines[li + 1:]:
             if y1 < TOP or y0 > BOTTOM:
                 continue
-            if re.match(r"SECTION \d+ \(Maximum Marks", t) or (re.match(r"Q\.\d+\b", t) and x0 < 70) or re.match(r"[“\"']?PARAGRAPH", t) or t.startswith("END OF THE QUESTION PAPER"):
+            if re.match(r"SECTION \d+ \(Maximum Marks", t) or (re.match(r"Q\.\d+\b", t) and x0 < 70) or re.match(PASSAGE, t) or t.startswith("END OF THE QUESTION PAPER"):
                 return (p, y0 - 3)
         raise SystemExit(f"{slug}: no end found for a question whose answer is on an option line")
     for q in qs:
@@ -215,10 +223,14 @@ def build_paper(year, entry):
             old.unlink()
         texts = [[] for _ in range(3)]
         for i, q in enumerate(qs):
-            (sp, sy), (ep, ey) = q["start"], q["end"]
-            segs = [(sp, int(sy * PT), int(ey * PT))] if sp == ep else \
-                [(sp, int(sy * PT), bot_px)] + [(mp, top_px, bot_px) for mp in range(sp + 1, ep)] + [(ep, top_px, int(ey * PT))]
-            rows = [r for p, a, b in segs for r in J.crop_rows(pages[p], max(a, top_px) if p != sp else a, min(b, bot_px), x0, x1)]
+            def region(start, end):
+                (sp, sy), (ep, ey) = start, end
+                return [(sp, int(sy * PT), int(ey * PT))] if sp == ep else \
+                    [(sp, int(sy * PT), bot_px)] + [(mp, top_px, bot_px) for mp in range(sp + 1, ep)] + [(ep, top_px, int(ey * PT))]
+            segs = region(q["start"], q["end"])
+            if q["para"]:  # the shared passage first, then this question
+                segs = region(q["para"]["start"], q["para"]["end"]) + segs
+            rows = [r for p, a, b in segs for r in J.crop_rows(pages[p], max(a, top_px), min(b, bot_px), x0, x1)]
             red = lambda r: any(a > 150 and b < 120 and c < 120 for a, b, c in zip(r[0::3], r[1::3], r[2::3]))
             while rows and (min(rows[-1]) > 245 or red(rows[-1])):  # trim blank rows and stray bits of the answer's red box at the end, and blank rows at the start
                 rows.pop()
