@@ -170,6 +170,7 @@ def compare(exam, paper, a_path, b_path):
             for i, (x, y) in enumerate(zip(na[1:], nb[1:])):
                 if flat(x) != flat(y):
                     why.append(f"option {i + 1} differs:\n    A: {x['norm']}\n    B: {y['norm']}")
+            why += [f"{side} note: {e['note']}" for side, e in (("A", a), ("B", b)) if e.get("note")]
             for f in ("chapter", "subtopic"):
                 if a.get(f) != b.get(f):
                     why.append(f"{f}: A {a.get(f)} / B {b.get(f)}")

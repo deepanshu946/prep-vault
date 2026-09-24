@@ -16,7 +16,7 @@ function mathNorm(tex) {
   for (const m of ml.matchAll(/<(\/?)([a-z]+)[^>]*>([^<]*)/g)) {
     const [, close, tag, text] = m
     if (KEEP.has(tag)) out.push(close ? ')' : `${tag}(`)
-    const t = fold(text).replace(/\s+/g, '')
+    const t = fold(text).replace(/[\s\u2061-\u2064]+/g, '')
     if (t) out.push(t)
   }
   return out.join('')
