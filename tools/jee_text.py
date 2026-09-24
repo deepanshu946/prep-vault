@@ -27,6 +27,8 @@ TEXT = REPO / "tools/jee_text"
 TAX = json.loads((CONTENT / "taxonomy.json").read_text())
 TREE = {s["id"]: {c["id"]: set(c["subtopics"]) for c in s["chapters"] if c["id"] != "jee-unsorted"} for s in TAX["subjects"]}
 FIG = re.compile(r"\{fig(\d+)\}")
+_P = REPO / "tools/jee_transcribe/figs_pending.json"
+PENDING = set(json.loads(_P.read_text())["papers"]) if _P.exists() else set()
 PAD = 4
 
 
@@ -201,6 +203,14 @@ def apply(verbose=True):
             k = key_of(q)
             e = entries.get(k)
             if not e:
+                continue
+            if e.get("figs") and f"{exam}/{paper}" in PENDING:  # figure boxes not verified yet: show the original image
+                scan = scan_of(q)
+                q["stem"] = f"![Q{q['number']}]({scan})"
+                if q["type"] in ("mcq", "msq"):
+                    q["options"] = [""] * len(q.get("options") or [])
+                q["images"], q["scan"] = [], scan
+                q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
                 continue
             errs = check_entry(q, e)
             if errs:
