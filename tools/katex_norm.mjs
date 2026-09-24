@@ -1,11 +1,14 @@
 // Normalise markdown+LaTeX strings so two independent transcriptions can be compared symbol by symbol.
 // stdin: JSON array of strings. stdout: JSON array of {norm, error}. Math ($...$, $$...$$) is rendered to MathML by KaTeX
 // (the same renderer the site uses) and reduced to its element structure + leaf text, so `\frac12` == `\frac{1}{2}`,
-// `\left(` == `(`, and spacing commands vanish; text is reduced to lowercase words and symbols. A LaTeX error is reported.
+// `\left(` == `(`, limits below `\sum`/`\lim` == subscripts, and spacing commands vanish; text keeps its case, so
+// "circle C" == "circle $C$" once the math markers are dropped by the comparison. A LaTeX error is reported.
 import katex from '../web/node_modules/katex/dist/katex.mjs'
 
 const MATH = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g
 const KEEP = new Set(['mfrac', 'msup', 'msub', 'msubsup', 'msqrt', 'mroot', 'mover', 'munder', 'munderover', 'mtable', 'mtr', 'mtd'])
+// limits under/over a big operator are display style only: the same content as sub/superscripts
+const SAME = { munder: 'msub', mover: 'msup', munderover: 'msubsup' }
 const CHARS = { '−': '-', '–': '-', '—': '-', '×': '×', '⋅': '·', '′': "'", '’': "'", '‘': "'", '“': '"', '”': '"', ' ': ' ' }
 const fold = (s) => s.replace(/[−–—×⋅′’‘“” ]/g, (c) => CHARS[c])
 
@@ -15,7 +18,7 @@ function mathNorm(tex) {
   const out = []
   for (const m of ml.matchAll(/<(\/?)([a-z]+)[^>]*>([^<]*)/g)) {
     const [, close, tag, text] = m
-    if (KEEP.has(tag)) out.push(close ? ')' : `${tag}(`)
+    if (KEEP.has(tag)) out.push(close ? ')' : `${SAME[tag] ?? tag}(`)
     const t = fold(text).replace(/[\s\u2061-\u2064]+/g, '')
     if (t) out.push(t)
   }
@@ -23,7 +26,7 @@ function mathNorm(tex) {
 }
 
 function textNorm(s) {
-  return fold(s).toLowerCase().replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim()
+  return fold(s).replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim()
 }
 
 function norm(s) {

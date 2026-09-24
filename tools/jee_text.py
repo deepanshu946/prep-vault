@@ -122,6 +122,8 @@ def check_entry(q, e):
         for line in s.splitlines():
             if line.lstrip().startswith("|") and any("|" in m for m in re.findall(r"\$\$?(.+?)\$\$?", line)):
                 errs.append("'|' inside math in a table row (breaks the table): use \\lvert ... \\rvert")
+    if any(re.search(r"</?[a-zA-Z][^>]*>", s) for s in [e.get("stem", "")] + list(e.get("options") or [])):
+        errs.append("raw HTML tag (the site's markdown renderer does not render HTML)")
     refs = {int(m) for s in [e.get("stem", "")] + list(e.get("options") or []) for m in FIG.findall(s)}
     if refs - set(range(1, len(e.get("figs") or []) + 1)):
         errs.append(f"{{fig}} refs {sorted(refs)} but {len(e.get('figs') or [])} boxes")
