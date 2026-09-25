@@ -54,7 +54,7 @@ def prompt(subj, text, shots):
             f"Now classify this question.\nQuestion: {text[:900]}\n\nAnswer with only the chapter id.")
 
 
-def predict(items):
+def predict(items, paper_id):
     """items: [(key, subject, text)] -> {key: {"tagger": (chapter, subtopic), "llm": chapter|None, "top": [chapters]}}"""
     g = gold()
     t = Tagger("jee_main")
@@ -71,7 +71,7 @@ def predict(items):
         near = [i for i, _ in sorted(sim.items(), key=lambda kv: -kv[1]) if t.examples[i][1].startswith(subj + "/")][:K]
         prompts.append({"key": key, "prompt": prompt(subj, text, [(ex_text[i], t.examples[i][1].split("/")[1]) for i in near])})
         res[key] = {"tagger": tuple(r.tag.split("/")[1:]) if r.tag else (None, None), "top": [x.split("/")[1] for x, _ in r.top], "scores": t.scores(text, (), subj)}
-    work = R.REVIEW / "tag" / "work"
+    work = R.REVIEW / "tag" / paper_id.replace("/", "-")  # per paper: llm_worker caches answers by key (q05...), and every paper has a q05
     work.mkdir(parents=True, exist_ok=True)
     (work / "in.json").write_text(json.dumps(prompts))
     subprocess.run([str(REPO / ".venv-vlm" / "bin" / "python"), str(REPO / "ingestion" / "llm_worker.py"), str(work / "in.json"), str(work / "out.json")], check=True, capture_output=True)
@@ -100,7 +100,7 @@ def tag(paper_id):
     todo = [(k, byk[k]["subject"], text_of(e)) for k, e in json.loads(tf.read_text()).items() if not e.get("chapter") and k in byk and (paper_id, k) not in waiting]
     if not todo:
         return {"auto": 0, "queued": 0}
-    pred = predict(todo)  # slow (LLM): runs without the lock
+    pred = predict(todo, paper_id)  # slow (LLM): runs without the lock
     auto, queued = {}, []
     for k, subj, text in todo:
         p = pred[k]

@@ -240,6 +240,8 @@ def apply(verbose=True):
             q["images"] = [p for i, p in enumerate(paths, 1) if i not in used]
             if e.get("chapter") is not None:
                 q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
+            else:  # untagged text: mock-only until tagged
+                q["chapter"], q["subtopic"] = "jee-unsorted", "all"
             q["scan"] = scan
             done += 1
         live = [q for q in doc["questions"] if not q.get("retired")]
