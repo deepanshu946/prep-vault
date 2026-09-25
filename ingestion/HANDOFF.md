@@ -19,7 +19,7 @@ every question on a local site; nothing is auto-published unseen.
 |---|---|
 | JEE Main 2024 27 Jan S1 .. 6 Apr S1 (15 papers = 1,350 questions) | **done**: text + figures + tags, practice on |
 | JEE Main 2024 6 Apr S2, 8 Apr S1/S2, 9 Apr S1/S2 (450) | **done** (text + figures + tags, practice on; branch figmark-batch2, PR #27) |
-| JEE Main 2025, 10 papers (750) | read by Paddle, not reviewed |
+| JEE Main 2025, 10 papers (750) + 2026 21 Jan S1/S2 | **done** (reviewed, 14 rejects transcribed, tagged, practice on; branch figmark-old) |
 | JEE Main 2026: 21 Jan S1 (75, whole paper) + ~90 figure questions in 8 partly done papers | read by Paddle, not reviewed (the 8 papers are already tagged; only their image questions remain) |
 | JEE Advanced 2024/2025 (4 papers, 198) | reader support done (branch figmark-adv: `(A)-(D)` labels via `review.labels_of`, msq/nat/range answers shown, tagger knows Advanced chapters + gold); **read by Paddle, waiting for the user's review** (`jee_adv-2024p1/p2`, `2025p1/p2` on the site). 20 of 198 are flagged (picture options, match lists, Paddle loops): expect rejects -> transcribe. Paragraph questions repeat the passage in every question's image, so the text stem repeats it too. Answers = official IIT final keys |
 Total image-only left: 1,113 questions (was 1,563): Main 2025 750 + Main 2026 165 + Advanced 198. Answers come from the papers' existing keys (MathonGo for 2024/2025, unverified vs the NTA final key: the user said fine for now).
@@ -70,3 +70,8 @@ VIEW the image for those before deciding.**
 2. Advanced: support is built; after the user finalizes `jee_adv/<paper>` run `review tag jee_adv/<paper>` (tagger picks from Main + Advanced chapters, incl. states-of-matter / surface-chemistry) and decide the queue as for Main; rejects go through `review resolve` (options may be `[]` for nat).
 3. Ask the user about checking the 2024/2025 MathonGo keys against the NTA final keys.
 4. Optional: audit a sample of the automatic tags (96 % precision estimated); the site's Report button is the user-facing correction path.
+
+## Session end 2026-09-27
+- JEE Main 2015-2023 (122 papers) are image papers in main; Paddle read ~24 of them (data/review, git-ignored); conveyor STOPPED: restart with `nohup .venv/bin/python -m ingestion.conveyor >> data/review/conveyor_old.log &` (tuned worker: loops cut, tables dropped).
+- 2026 figure questions in the 8 papers of `tools/jee_transcribe/figs_pending.json`: their old boxes are placeholders (14 empty, 20 badly clipped: `tools/jee_readcheck.py`-style check in the session notes); the user is re-reviewing them on the site (boxes_checked entries are shown as text). Not in this commit: 20260122s2, 20260123s1/s2, 20260124s2, 20260128s1/s2, 20260404s1. Tag them with `review tag` after Finalize.
+- Advanced 2024/25: read, waiting for review (PR #28 code is included here).

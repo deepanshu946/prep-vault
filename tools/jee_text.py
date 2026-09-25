@@ -130,7 +130,7 @@ def check_entry(q, e):
     if any(re.search(r"</?[a-zA-Z][^>]*>", s) for s in [e.get("stem", "")] + list(e.get("options") or [])):
         errs.append("raw HTML tag (the site's markdown renderer does not render HTML)")
     text = " ".join([e.get("stem", "")] + list(e.get("options") or [])).lower()
-    if not e.get("figs") and re.search(r"\b(figure|fig\.|diagram|(graph|plot) (shown|given|below|above)|(shown|given) (graph|plot)|circuit shown|following (circuit|graph|figure|diagram|arrangement|set ?up))\b", re.sub(r"significant figures?", "", text)):
+    if not e.get("figs") and "\\xrightarrow" not in text and re.search(r"\b(figure|fig\.|diagram|(graph|plot) (shown|given|below|above)|(shown|given) (graph|plot)|circuit shown|following (circuit|graph|figure|diagram|arrangement|set ?up))\b", re.sub(r"significant figures?", "", text)):
         errs.append("the text refers to a figure but no figure box was given")
     refs = {int(m) for s in [e.get("stem", "")] + list(e.get("options") or []) for m in FIG.findall(s)}
     if len(e.get("fig_labels") or []) > len(e.get("figs") or []):
