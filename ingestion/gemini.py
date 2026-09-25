@@ -141,12 +141,17 @@ def fix_math(t):
     return re.sub(r"\\\(\s*(.+?)\s*\\\)", lambda m: "$" + m[1] + "$", t, flags=re.S)
 
 
-def split_options(raw):
+MARK_ABCD = re.compile(r"(?<![A-Za-z0-9])[(〈<]\s*([A-D])\s*[)〉>]")  # JEE Advanced: (A) .. (D); its match lists use (P) (Q) / (1) (2) and stay in the stem
+
+
+def split_options(raw, labels="1234"):
     """PaddleOCR gives one text: stem, then "(1) ..", "(2) .." on separate lines or side by side ("(1) a (2) b"). Takes the LAST run of markers
-    1, 2, 3.. in order (stem lists like "(1) .. (2) .." stay in the stem). -> (stem, [options]); fewer than two markers -> (raw, [])."""
+    1, 2, 3.. in order (stem lists like "(1) .. (2) .." stay in the stem). labels="ABCD": the same with (A) (B) (C) (D).
+    -> (stem, [options]); fewer than two markers -> (raw, [])."""
     t = raw.strip()
     masked = re.sub(r"\$\$.+?\$\$|\$[^$]+?\$", lambda m: "\0" * len(m[0]), t, flags=re.S)  # markers inside math (f'(1), f''(2)) are not options
-    ms = [(m.start(), m.end(), int(m[1])) for m in MARK.finditer(masked)]
+    mark, num = (MARK_ABCD, lambda s: ord(s) - 64) if labels == "ABCD" else (MARK, int)
+    ms = [(m.start(), m.end(), num(m[1])) for m in mark.finditer(masked)]
     for i in reversed([j for j, m in enumerate(ms) if m[2] == 1]):
         chain, want = [ms[i]], 2
         for m in ms[i + 1:]:
@@ -159,14 +164,14 @@ def split_options(raw):
     return t, []
 
 
-def paddle_entry(raw):
+def paddle_entry(raw, labels="1234"):
     """Raw PaddleOCR-VL text -> {"stem", "options"} in the site's format ($..$ math). Not passed through repair(): that one turns \\n into newlines."""
-    stem, opts = split_options(fix_math(raw))
-    stem = re.sub(r"^\s*Q\s*\.?\s*\d+\s*[.:)]\s*", "", stem)  # the image's own "Q39." label
+    stem, opts = split_options(fix_math(raw), labels)
+    stem = re.sub(r"^\s*Q\s*\.?\s*\d+(?:\s*[.:)]|(?=\s))\s*", "", stem)  # the image's own "Q39." / "Q.7" label
     return {"stem": stem, "options": opts}
 
 
-def read_local(items, work, reader="qwen"):
+def read_local(items, work, reader="qwen", labels="1234"):
     """Local vision reader in .venv-vlm. reader="qwen": Qwen3-VL-8B (ingestion/vlm_worker.py) -> {key: {stem, options}} in work/qwen.json.
     reader="paddle": PaddleOCR-VL (ingestion/paddle_worker.py) -> raw text in work/paddle.json, returned as {key: {stem, options}}. Resumable."""
     work.mkdir(parents=True, exist_ok=True)
@@ -175,7 +180,7 @@ def read_local(items, work, reader="qwen"):
         done = json.loads((work / "paddle.json").read_text()) if (work / "paddle.json").exists() else {}
         if not all(k in done for k, _ in items):  # nothing left to read = no model load (and no GPU needed)
             subprocess.run([str(REPO / ".venv-vlm" / "bin" / "python"), str(REPO / "ingestion" / "paddle_worker.py"), str(work / "in.json"), str(work / "paddle.json")], check=True)
-        return {k: paddle_entry(v["raw"]) for k, v in json.loads((work / "paddle.json").read_text()).items()}
+        return {k: paddle_entry(v["raw"], labels) for k, v in json.loads((work / "paddle.json").read_text()).items()}
     (work / "in.json").write_text(json.dumps([{"key": k, "path": str(p)} for k, p in items]))
     (work / "rules.json").write_text(json.dumps(RULES))
     subprocess.run([str(REPO / ".venv-vlm" / "bin" / "python"), str(REPO / "ingestion" / "vlm_worker.py"), str(work / "in.json"),

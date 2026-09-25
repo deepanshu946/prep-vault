@@ -26,6 +26,13 @@ e = paddle_entry(r"Q85. Let \(f(x) = x^{3} + x^{2}f'(1) + xf''(2) + f'''(3)\). T
 assert e == {"stem": "Let $f(x) = x^{3} + x^{2}f'(1) + xf''(2) + f'''(3)$. Then $f'(10)$ is equal to", "options": []}, e
 assert paddle_entry("Q39. Which is acidic?\n(1) a (2) b")["stem"] == "Which is acidic?"
 
+# JEE Advanced: (A)..(D), the stem's own (P)/(1) lists and "is (are) TRUE" stay in the stem; (1)-(4) options are not read as A-D and vice versa
+e = paddle_entry("Q.7 Which of the following statements is (are) TRUE?\n(A) There is a triangle of area 1\n(B) There are two points \\(L\\), \\(M\\)\n(C) infinitely many\n(D) a square", "ABCD")
+assert e["stem"] == "Which of the following statements is (are) TRUE?" and len(e["options"]) == 4 and e["options"][1] == "There are two points $L$, $M$", e
+e = paddle_entry("Match List-I with List-II.\n(P) a (1) x\n(Q) b (2) y\nChoose:\n(A) P→1; Q→2 (B) P→2; Q→1\n(C) P→1; Q→1 (D) P→2; Q→2", "ABCD")
+assert e["options"] == ["P→1; Q→2", "P→2; Q→1", "P→1; Q→1", "P→2; Q→2"] and e["stem"].endswith("Choose:"), e
+assert paddle_entry("Pick:\n(1) a\n(2) b", "ABCD")["options"] == [] and paddle_entry("Pick:\n(A) a\n(B) b")["options"] == []
+
 # numerical question: no options, text untouched
 assert paddle_entry("The value is ___.") == {"stem": "The value is ___.", "options": []}
 assert split_options("(1) alone") == ("(1) alone", [])

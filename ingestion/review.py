@@ -22,6 +22,11 @@ IMG_ONLY = re.compile(r"^!\[[^\]]*\]\(img/[^)]*\)\s*$")
 FIGWORDS = re.compile(r"\b(figure|fig\.|diagram|graph|circuit|shown|arrangement|set ?up|as under)\b", re.I)
 
 
+def labels_of(exam):
+    """Option labels printed in the question images: JEE Main (1)-(4), JEE Advanced (A)-(D)."""
+    return "ABCD" if exam == "jee_adv" else "1234"
+
+
 def locked(fn):
     """One writer at a time for tools/jee_text + content (Finalize on the site, resolve, tagging in the conveyor)."""
     @functools.wraps(fn)
@@ -47,8 +52,8 @@ def render(entries):
     return json.loads(r.stdout)
 
 
-def card(r):
-    o = "".join(f'<div class="opt"><b>({i + 1})</b><div>{h}</div></div>' for i, h in enumerate(r["options"]))
+def card(r, labels="1234"):
+    o = "".join(f'<div class="opt"><b>({labels[i] if i < len(labels) else i + 1})</b><div>{h}</div></div>' for i, h in enumerate(r["options"]))
     return f'<div class="qcard">{r["stem"]}<div class="opts">{o}</div></div>'
 
 
@@ -66,7 +71,8 @@ def prep(paper_id):
         if not link.exists():
             link.symlink_to(CONTENT / J.scan_of(q))
         items.append((k, link))
-    reads = G.read_local(items, d / "read", "paddle")  # resumable; {k: {stem, options}}
+    labels = labels_of(exam)
+    reads = G.read_local(items, d / "read", "paddle", labels)  # resumable; {k: {stem, options}}
     raw = json.loads((d / "read" / "paddle.json").read_text())
     strings = [s for k, _ in items for s in [reads[k]["stem"]] + reads[k]["options"]]
     norm = iter(G.norm(strings))  # None = KaTeX cannot render it
@@ -89,14 +95,15 @@ def prep(paper_id):
         if empty:
             flags.append(f"empty option(s) {empty}: picture options?")
         ans = q.get("answer")
-        key = "no key" if ans is None else ("option " + ", ".join(f"({a + 1})" for a in (ans if isinstance(ans, list) else [ans]))) if q["type"] != "nat" else f"answer {ans}"
+        key = "no key" if ans is None else ("option " + ", ".join(f"({labels[a]})" for a in (ans if isinstance(ans, list) else [ans]))) if q["type"] != "nat" else \
+            (f"answer {ans['min']} to {ans['max']}" if isinstance(ans, dict) else f"answer {ans}")
         results[k] = {"panels": [
-            {"title": "How it will look on the website (final text, after the \\( \\) → $ $ fix)", "kind": "html", "body": card(rendered[k])},
-            {"title": f"Answer on the site (MathonGo key): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
+            {"title": "How it will look on the website (final text, after the \\( \\) → $ $ fix)", "kind": "html", "body": card(rendered[k], labels)},
+            {"title": f"Answer on the site ({'official final key' if exam == 'jee_adv' else 'MathonGo key'}): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
             {"title": f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
             "flags": flags, "meta": {"type": q["type"], "options": n, "figwords": bool(FIGWORDS.search(e["stem"]))}}
     (d / "results.json").write_text(json.dumps(results, ensure_ascii=False))
-    (d / "paper.json").write_text(json.dumps({"id": paper_id, "label": doc["meta"].get("source", paper_id), "count": len(qs), "options": max([len(q.get('options') or []) for q in qs] + [4])}))
+    (d / "paper.json").write_text(json.dumps({"id": paper_id, "label": doc["meta"].get("source", paper_id), "count": len(qs), "options": max([len(q.get('options') or []) for q in qs] + [4]), "labels": labels}))
     print(f"{paper_id}: {len(qs)} questions read -> {d}; {sum(bool(r['flags']) for r in results.values())} flagged")
 
 
@@ -178,7 +185,7 @@ def finalize(paper_id):
     exam, paper, d = _split(paper_id)
     st = json.loads((d / "marks.json").read_text()) if (d / "marks.json").exists() else {}
     status, marks, edits = st.get("status", {}), st.get("marks", {}), st.get("edits", {})
-    reads = {k: G.paddle_entry(v["raw"]) for k, v in json.loads((d / "read" / "paddle.json").read_text()).items()}
+    reads = {k: G.paddle_entry(v["raw"], labels_of(exam)) for k, v in json.loads((d / "read" / "paddle.json").read_text()).items()}
     for k, e in edits.items():  # text the reviewer edited on the site replaces what the reader extracted
         reads[k] = {"stem": e["stem"], "options": [o for o in e["options"]]}
     doc = json.loads(J.paper_file(exam, paper).read_text())

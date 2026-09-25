@@ -22,7 +22,8 @@ REPO = R.REPO
 J = R.J
 SUBJ = {"phy": "Physics", "chem": "Chemistry", "math": "Mathematics"}
 TAX = J.TAX
-CH = {s["id"]: {c["id"]: (c["name"], c["subtopics"]) for c in s["chapters"] if "jee_main" in c.get("exams", []) and c["id"] != "jee-unsorted"} for s in TAX["subjects"]}
+CHS = {e: {s["id"]: {c["id"]: (c["name"], c["subtopics"]) for c in s["chapters"] if e in c.get("exams", []) and c["id"] != "jee-unsorted"} for s in TAX["subjects"]}
+       for e in ("jee_main", "jee_adv")}  # JEE Advanced adds states-of-matter and surface-chemistry
 AUTO_MARGIN = 1.15  # calibrated leave-one-paper-out: 96 % precision on the auto-tagged half
 QUEUE = R.REVIEW / "tag_queue.jsonl"
 
@@ -31,27 +32,29 @@ def text_of(e):
     return re.sub(r"\{fig\d+\}|!\[[^\]]*\]\([^)]*\)", "[figure]", e["stem"] + "\n" + "\n".join(e.get("options") or []))[:1400]
 
 
-def gold():
-    """Tagged tools/jee_text entries a person or Claude tagged (not the automatic ones): [[text, subject, chapter, subtopic]]."""
+def gold(exam="jee_main"):
+    """Tagged tools/jee_text entries a person or Claude tagged (not the automatic ones): [[text, subject, chapter, subtopic]].
+    JEE Advanced learns from the Main gold too; Main papers keep learning from Main only."""
     out = []
-    for f in sorted((J.TEXT / "jee_main").glob("*.json")):
+    for f in sorted(f for x in (["jee_main", "jee_adv"] if exam == "jee_adv" else ["jee_main"]) for f in (J.TEXT / x).glob("*.json")):
         for k, e in json.loads(f.read_text()).items():
             if e.get("chapter") and e.get("tagged_by") != "auto":
                 out.append([text_of(e), e["subject"], e["chapter"], e["subtopic"]])
     return out
 
 
-def predict(items, paper_id):
+def predict(items, paper_id, exam="jee_main"):
     """items: [(key, subject, text)] -> {key: {"chapter", "subtopic", "margin", "top"}} (worker runs on the CPU in .venv-vlm)."""
     work = R.REVIEW / "tag" / paper_id.replace("/", "-")
     work.mkdir(parents=True, exist_ok=True)
-    (work / "in.json").write_text(json.dumps({"gold": gold(), "items": [{"key": k, "subject": s, "text": t} for k, s, t in items]}))
+    (work / "in.json").write_text(json.dumps({"exam": exam, "gold": gold(exam), "items": [{"key": k, "subject": s, "text": t} for k, s, t in items]}))
     subprocess.run([str(REPO / ".venv-vlm" / "bin" / "python"), str(REPO / "ingestion" / "tag_worker.py"), str(work / "in.json"), str(work / "out.json"), str(R.REVIEW / "tag" / "emb_cache.npz")],
                    check=True, capture_output=True)
     return json.loads((work / "out.json").read_text())
 
 
-def valid(subj, chapter, subtopic):
+def valid(subj, chapter, subtopic, exam="jee_main"):
+    CH = CHS[exam]
     return chapter in CH[subj] and subtopic in CH[subj][chapter][1]
 
 
@@ -66,11 +69,12 @@ def tag(paper_id):
     todo = [(k, byk[k]["subject"], text_of(e)) for k, e in json.loads(tf.read_text()).items() if not e.get("chapter") and k in byk and (paper_id, k) not in waiting]
     if not todo:
         return {"auto": 0, "queued": 0}
-    pred = predict(todo, paper_id)
+    CH = CHS[exam]
+    pred = predict(todo, paper_id, exam)
     auto, queued = {}, []
     for k, subj, text in todo:
         p = pred[k]
-        if p["margin"] >= AUTO_MARGIN and valid(subj, p["chapter"], p["subtopic"]):
+        if p["margin"] >= AUTO_MARGIN and valid(subj, p["chapter"], p["subtopic"], exam):
             auto[k] = {"subject": subj, "chapter": p["chapter"], "subtopic": p["subtopic"], "tagged_by": "auto"}
         else:
             queued.append({"paper": paper_id, "key": k, "subject": subj, "guess": [p["chapter"], p["subtopic"]], "margin": round(p["margin"], 2), "top": [c for c, _ in p["top"]],
@@ -110,6 +114,7 @@ def tags(path):
     bad, done = {}, {}
     for pid, new in data.items():
         exam, paper, _ = R._split(pid)
+        CH = CHS[exam]
         byk = {J.key_of(q): q for q in json.loads(J.paper_file(exam, paper).read_text())["questions"]}
         ok = {}
         for k, t in new.items():
@@ -117,7 +122,7 @@ def tags(path):
             if t.get("chapter") in CH[s] and t.get("subtopic") in CH[s][t["chapter"]][1]:
                 ok[k] = {"subject": s, "chapter": t["chapter"], "subtopic": t["subtopic"], "tagged_by": "claude"}
             else:
-                bad[f"{pid}:{k}"] = f"{s}/{t.get('chapter')}/{t.get('subtopic')} is not in the JEE Main syllabus"
+                bad[f"{pid}:{k}"] = f"{s}/{t.get('chapter')}/{t.get('subtopic')} is not in the {exam} syllabus"
         _write(exam, paper, ok, overwrite=True)
         done[pid] = list(ok)
     if QUEUE.exists():

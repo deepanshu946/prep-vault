@@ -61,7 +61,8 @@ const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('
 const key = i => S.images[i].replace('.png', '');
 const M = () => S.marks[key(cur)] || [];
 const COL = p => p === 'stem' ? '#5b8cff' : ['#ff6b6b', '#3ecf8e', '#f5b942', '#c78bff', '#4dd0e1', '#ff9f68'][(+p.split(':')[1] - 1) % 6];
-const LBL = p => p === 'stem' ? 'stem' : 'opt ' + p.split(':')[1];
+const OL = i => (S.labels || '1234')[i] || i + 1;  // option label shown in the image: 1-4 (JEE Main) or A-D (JEE Advanced)
+const LBL = p => p === 'stem' ? 'stem' : 'opt ' + OL(+p.split(':')[1] - 1);
 const q = () => 'paper=' + encodeURIComponent(P);
 
 let saveT;
@@ -108,7 +109,7 @@ function panels() {
   if (S.edits[key(cur)]) showEdited(key(cur));
   preview();
 }
-const cardHtml = r => '<div class="qcard">' + r.stem + '<div class="opts">' + r.options.map((h, i) => `<div class="opt"><b>(${i + 1})</b><div>${h}</div></div>`).join('') + '</div></div>';
+const cardHtml = r => '<div class="qcard">' + r.stem + '<div class="opts">' + r.options.map((h, i) => `<div class="opt"><b>(${OL(i)})</b><div>${h}</div></div>`).join('') + '</div></div>';
 const original = k => S.texts[k] || { stem: '', options: [] };
 const effective = k => S.edits[k] || original(k);
 const nOpts = k => { const m = (S.results[k] || {}).meta || {}; return m.type === 'nat' ? 0 : Math.max(m.options || 0, original(k).options.length); };
@@ -130,7 +131,7 @@ function editor() {
   const ed = $('editor'), k = key(cur); ed.className = editorOn ? 'on' : ''; if (!editorOn) { ed.innerHTML = ''; return; }
   const e = effective(k), opts = e.options.length ? e.options : Array(nOpts(k)).fill(''), fig = i => (S.marks[k] || []).some(b => b.part === 'option:' + (i + 1));
   ed.innerHTML = `<b>Edit the extracted text</b> <span style="color:var(--muted)">(markdown + $LaTeX$ — the preview below updates as you type; what you see there is what gets stored)</span><label>Stem</label><textarea data-i="-1" rows="3"></textarea>` +
-    opts.map((_, i) => `<label>Option (${i + 1})${fig(i) ? ' — replaced by the figure you marked' : ''} <button class="rm" data-i="${i}" title="remove this option">✕ remove</button></label><textarea data-i="${i}" rows="1"></textarea>`).join('') +
+    opts.map((_, i) => `<label>Option (${OL(i)})${fig(i) ? ' — replaced by the figure you marked' : ''} <button class="rm" data-i="${i}" title="remove this option">✕ remove</button></label><textarea data-i="${i}" rows="1"></textarea>`).join('') +
     `<div class="row"><button id="addOpt">+ Add option</button><button id="resetEdit">Reset to extracted text</button><span>${S.edits[k] ? 'edited ✎' : 'not edited'} · ${opts.length} options</span></div>`;
   const after = () => { save(); side(); renderNow(k); };
   ed.querySelectorAll('textarea').forEach(t => {

@@ -40,7 +40,12 @@ def texts_of(paper):
         return {}
     sys.path.insert(0, str(REPO))
     from ingestion.gemini import paddle_entry
-    return {k: paddle_entry(v["raw"]) for k, v in raw.items()}
+    return {k: paddle_entry(v["raw"], labels_of(paper)) for k, v in raw.items()}
+
+
+def labels_of(paper):
+    """Option labels of the paper's images ("1234" JEE Main, "ABCD" JEE Advanced), written by `ingestion review prep` into paper.json."""
+    return read_json(paper["meta"], {}).get("labels", "1234") if paper["meta"] else "1234"
 
 
 def render(entry):
@@ -112,7 +117,7 @@ def main():
                 p = self._paper()
                 if not p:
                     return self._send(404, b"no such paper", "text/plain")
-                self._send(200, {"images": names(p), **load_marks(p["marks"]), "results": read_json(p["results"], {}), "texts": texts_of(p), "options": a.options})
+                self._send(200, {"images": names(p), **load_marks(p["marks"]), "results": read_json(p["results"], {}), "texts": texts_of(p), "options": a.options, "labels": labels_of(p)})
             elif path.startswith("/img/"):
                 p = papers.get(path.split("/")[2]) if path.count("/") == 3 else None
                 n = path.split("/")[3] if p else ""
