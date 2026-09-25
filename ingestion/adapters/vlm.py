@@ -34,13 +34,14 @@ def _read(readers, items, out_dir):
         if cache.exists():  # resumable: a finished read is never paid for twice
             reads[name] = json.loads(cache.read_text())
             continue
-        if name == "qwen":
-            got = G.read_local(items, out_dir)
+        if name in ("qwen", "paddle"):
+            got = G.read_local(items, out_dir, name)
         elif name == "gemini":
             got, _ = G.read(G.MODELS["lite"], items, G.api_key())
         else:
             raise ValueError(f"unknown reader {name}")
-        reads[name] = {k: G.repair_entry(v) for k, v in got.items()}
+        # paddle entries are already cleaned (gemini.paddle_entry); repair() would turn a literal \n (\neq, \nu) into a newline
+        reads[name] = got if name == "paddle" else {k: G.repair_entry(v) for k, v in got.items()}
         cache.write_text(json.dumps(reads[name], ensure_ascii=False, indent=1))
     return reads
 

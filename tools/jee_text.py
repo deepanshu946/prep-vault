@@ -107,12 +107,13 @@ def norm(strings):
 def check_entry(q, e):
     """Structural problems of one entry against its question (type, options, tags, figure refs)."""
     errs = []
-    if TREE.get(e.get("subject"), {}).get(e.get("chapter")) is None:
-        errs.append(f"unknown chapter {e.get('subject')}/{e.get('chapter')}")
-    elif e.get("subtopic") not in TREE[e["subject"]][e["chapter"]]:
-        errs.append(f"unknown subtopic {e.get('subtopic')}")
-    if e.get("subject") != q["subject"]:
-        errs.append(f"subject {e.get('subject')} but the paper section says {q['subject']}")
+    if e.get("chapter") is not None:  # untagged entries (text + figures only, tagged later) skip the tag checks
+        if TREE.get(e.get("subject"), {}).get(e.get("chapter")) is None:
+            errs.append(f"unknown chapter {e.get('subject')}/{e.get('chapter')}")
+        elif e.get("subtopic") not in TREE[e["subject"]][e["chapter"]]:
+            errs.append(f"unknown subtopic {e.get('subtopic')}")
+        if e.get("subject") != q["subject"]:
+            errs.append(f"subject {e.get('subject')} but the paper section says {q['subject']}")
     n = len(e.get("options") or [])
     if q["type"] in ("mcq", "msq") and n != len(q.get("options") or []):
         errs.append(f"{n} options, paper has {len(q.get('options') or [])}")
@@ -237,14 +238,16 @@ def apply(verbose=True):
             if q["type"] in ("mcq", "msq"):
                 q["options"] = [sub(o) for o in e["options"]]
             q["images"] = [p for i, p in enumerate(paths, 1) if i not in used]
-            q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
+            if e.get("chapter") is not None:
+                q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
             q["scan"] = scan
             done += 1
         live = [q for q in doc["questions"] if not q.get("retired")]
-        doc["meta"]["practice"] = done == len(live)
+        # practice mode needs every question to have text AND a chapter (untagged text stays mock-only)
+        doc["meta"]["practice"] = done == len(live) and all(q.get("chapter") != "jee-unsorted" for q in live)
         path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
         if verbose:
-            print(f"jee_text: {exam}/{paper}: {done}/{len(live)} questions with text{' (practice on)' if done == len(live) else ''}")
+            print(f"jee_text: {exam}/{paper}: {done}/{len(live)} questions with text{' (practice on)' if doc['meta']['practice'] else ''}")
 
 
 if __name__ == "__main__":

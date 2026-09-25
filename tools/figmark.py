@@ -1,38 +1,71 @@
-"""Mark figures on question images by hand; boxes are saved as JSON for `ingest --adapter vlm --figures`.
+"""Review site for question images: skim extracted text, draw figure boxes, Approve / Reject. Stdlib only.
 
-    python tools/figmark.py DIR [--out figures.json] [--port 8765] [--options 4] [--results results.json --katex web/node_modules/katex/dist]
+    python tools/figmark.py --root data/review                     one entry per paper prepared by `python -m ingestion review prep EXAM/PAPER`
+    python tools/figmark.py DIR [--out marks.json] [--results results.json]   a single folder of qNN.png images (no papers)
+    common: [--port 8765] [--options 4] [--katex web/node_modules/katex/dist]
 
-DIR = folder of qNN.png question images. Opens http://127.0.0.1:PORT (drag a box, pick stem / option k). Saves on every change.
-figures.json: {"q02": [{"box": [x0, y0, x1, y1], "part": "stem"}, {"box": [...], "part": "option:3"}], "q04": []}
-Boxes are in the image's own pixels. [] = checked, no figure; a missing key = not checked yet.
+Root mode: data/review/<exam>-<paper>/{images/, results.json, paper.json, marks.json}. Saves on every change.
+marks.json: {"marks": {"q02": [{"box": [x0, y0, x1, y1], "part": "stem" | "option:3"}]}, "status": {"q02": "approved" | "rejected"}}
+Boxes are in the question image's own pixels. "Finalize" runs `python -m ingestion review finalize` for the paper.
 """
-import argparse, json, os, re
+import argparse, json, os, re, subprocess, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+MIME = {".css": "text/css", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".js": "text/javascript"}
+
+
+def num(n):
+    return int(re.sub(r"\D", "", n) or 0)
+
+
+def read_json(p, default):
+    return json.loads(p.read_text()) if p.exists() else default
+
+
+def load_marks(p):
+    d = read_json(p, {})
+    if "marks" not in d and "status" not in d:  # older format: {q: [boxes]}
+        d = {"marks": d, "status": {}}
+    return {"marks": d.get("marks", {}), "status": d.get("status", {})}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("dir")
+    ap.add_argument("dir", nargs="?")
+    ap.add_argument("--root")
     ap.add_argument("--out")
+    ap.add_argument("--results")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--options", type=int, default=4, help="options per MCQ (buttons in the part chooser)")
-    ap.add_argument("--results", help='JSON {"q02": {"panels": [{"title": "...", "kind": "text"|"html", "body": "..."}]}} shown beside each image')
-    ap.add_argument("--katex", help="katex/dist folder, served at /katex/ so html panels can show math")
+    ap.add_argument("--katex", default=str(REPO / "web/node_modules/katex/dist"), help="served at /katex/ so html panels can show math")
     a = ap.parse_args()
-    results = json.loads(Path(a.results).read_text()) if a.results else {}
-    katex = Path(a.katex).resolve() if a.katex else None
-    mime = {".css": "text/css", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".js": "text/javascript"}
-    d = Path(a.dir).resolve()
-    out = Path(a.out).resolve() if a.out else d / "figures.json"
-    names = sorted((p.name for p in d.glob("q*.png")), key=lambda n: int(re.sub(r"\D", "", n) or 0))
-    if not names:
-        raise SystemExit(f"no qNN.png images in {d}")
+    katex = Path(a.katex).resolve()
+    papers = {}  # id -> {"images": Path, "marks": Path, "results": Path, "meta": Path|None}
+
+    def scan_root():
+        for d in sorted(Path(a.root).resolve().glob("*/results.json")):
+            p = d.parent
+            papers[p.name] = {"images": p / "images", "marks": p / "marks.json", "results": d, "meta": p / "paper.json"}
+
+    if a.root:
+        scan_root()
+    elif a.dir:
+        d = Path(a.dir).resolve()
+        papers["single"] = {"images": d, "marks": Path(a.out).resolve() if a.out else d / "figures.json",
+                            "results": Path(a.results).resolve() if a.results else Path("/nonexistent"), "meta": None}
+    else:
+        raise SystemExit(__doc__)
+
+    def names(p):
+        return sorted((f.name for f in p["images"].glob("q*.png")), key=num)
 
     class H(BaseHTTPRequestHandler):
-        def _send(self, code, body, ctype):
+        def _send(self, code, body, ctype="application/json"):
+            body = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode()
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
@@ -40,38 +73,73 @@ def main():
             self.end_headers()
             self.wfile.write(body)
 
+        def _paper(self):
+            q = parse_qs(urlparse(self.path).query)
+            return papers.get((q.get("paper") or ["single"])[0])
+
         def do_GET(self):
-            self.path = self.path.split("?")[0]
-            if self.path in ("/", "/index.html"):
+            path = urlparse(self.path).path
+            if a.root:
+                scan_root()  # pick up papers prepared while the site is running
+            if path in ("/", "/index.html"):
                 self._send(200, (HERE / "figmark.html").read_bytes(), "text/html; charset=utf-8")
-            elif self.path == "/api/state":
-                marks = json.loads(out.read_text()) if out.exists() else {}
-                self._send(200, json.dumps({"images": names, "marks": marks, "options": a.options, "out": str(out), "results": results}).encode(), "application/json")
-            elif self.path.startswith("/img/") and self.path[5:] in names:
-                self._send(200, (d / self.path[5:]).read_bytes(), "image/png")
-            elif katex and self.path.startswith("/katex/") and (katex / self.path[7:]).resolve().is_relative_to(katex) and (katex / self.path[7:]).is_file():
-                f = katex / self.path[7:]
-                self._send(200, f.read_bytes(), mime.get(f.suffix, "application/octet-stream"))
+            elif path == "/api/papers":
+                out = []
+                for pid, p in papers.items():
+                    st = load_marks(p["marks"])["status"]
+                    meta = read_json(p["meta"], {}) if p["meta"] else {}
+                    n = len(names(p))
+                    out.append({"id": pid, "label": meta.get("label", pid), "count": n, "approved": sum(v == "approved" for v in st.values()),
+                                "rejected": sum(v == "rejected" for v in st.values()), "options": meta.get("options", a.options)})
+                self._send(200, out)
+            elif path == "/api/state":
+                p = self._paper()
+                if not p:
+                    return self._send(404, b"no such paper", "text/plain")
+                self._send(200, {"images": names(p), **load_marks(p["marks"]), "results": read_json(p["results"], {}), "options": a.options})
+            elif path.startswith("/img/"):
+                p = papers.get(path.split("/")[2]) if path.count("/") == 3 else None
+                n = path.split("/")[3] if p else ""
+                if p and n in names(p):
+                    self._send(200, (p["images"] / n).read_bytes(), "image/png")
+                else:
+                    self._send(404, b"not found", "text/plain")
+            elif path.startswith("/katex/") and (katex / path[7:]).resolve().is_relative_to(katex) and (katex / path[7:]).is_file():
+                f = katex / path[7:]
+                self._send(200, f.read_bytes(), MIME.get(f.suffix, "application/octet-stream"))
             else:
                 self._send(404, b"not found", "text/plain")
 
         def do_POST(self):
-            if self.path != "/save":
-                return self._send(404, b"not found", "text/plain")
-            try:
-                marks = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
-                assert isinstance(marks, dict) and all(isinstance(v, list) for v in marks.values())
-            except Exception:
-                return self._send(400, b"bad json", "text/plain")
-            tmp = out.with_suffix(".tmp")
-            tmp.write_text(json.dumps(marks, indent=1))
-            os.replace(tmp, out)  # never leave a half-written file
-            self._send(200, b"ok", "text/plain")
+            path, p = urlparse(self.path).path, self._paper()
+            if not p:
+                return self._send(404, b"no such paper", "text/plain")
+            if path == "/save":
+                try:
+                    d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+                    assert isinstance(d.get("marks"), dict) and isinstance(d.get("status"), dict)
+                except Exception:
+                    return self._send(400, b"bad json", "text/plain")
+                tmp = p["marks"].with_suffix(".tmp")
+                tmp.write_text(json.dumps(d, indent=1))
+                os.replace(tmp, p["marks"])  # never leave a half-written file
+                self._send(200, b"ok", "text/plain")
+            elif path == "/finalize" and a.root:
+                pid = (parse_qs(urlparse(self.path).query).get("paper") or [""])[0]
+                exam, _, paper = pid.partition("-")
+                r = subprocess.run([sys.executable, "-m", "ingestion", "review", "finalize", f"{exam}/{paper}"], capture_output=True, text=True, cwd=REPO)
+                last = (r.stdout.strip().splitlines() or [""])[-1]
+                try:
+                    self._send(200, json.loads(last))
+                except json.JSONDecodeError:
+                    self._send(500, {"error": (r.stderr or r.stdout)[-800:]})
+            else:
+                self._send(404, b"not found", "text/plain")
 
         def log_message(self, *_):
             pass
 
-    print(f"{len(names)} images from {d}\nmarks -> {out}\nopen http://127.0.0.1:{a.port}")
+    print(f"{len(papers)} paper(s); open http://127.0.0.1:{a.port}", flush=True)
     ThreadingHTTPServer(("127.0.0.1", a.port), H).serve_forever()
 
 
