@@ -32,7 +32,7 @@ JEE Advanced 2024/2025 (4 papers): needs (A)-(D) option labels in `gemini.split_
 ## Do not run at the same time (16 GB RAM)
 PaddleOCR conveyor + LLM tagging + embedding experiments together exhausted memory and killed the GPU compiler service. Run one GPU job at a time.
 
-## Tagging (open)
+## Tagging (PAUSED by the user - do not run `conveyor --tag` / `review tag`; a different method will be chosen)
 Subject is fixed by the paper section. Measured leave-one-paper-out on 1,350 tagged JEE questions: TF-IDF tagger 62 % chapters, local LLM + 6 nearest tagged
 questions 78 % (6-12 s/question), MiniLM embedding kNN 71 % (75 ms/question, subtopic 80 % given the right chapter). Agreement of LLM and tagger: 63 % of
 questions at 88 % right. Next: measure embedding + tagger agreement (no LLM) - if it is as good, tagging becomes seconds per paper.
