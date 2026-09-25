@@ -33,6 +33,7 @@
   .md table{border-collapse:collapse;font-size:14px;margin:6px 0}.md th,.md td{padding:5px 10px;border-bottom:1px solid #ddd;text-align:left}.md img{display:block;max-height:420px;margin:6px 0}
   #editor { display: none; border: 1px solid var(--accent); border-radius: 8px; background: var(--panel); padding: 10px 14px; } #editor.on { display: block; }
   #editor label { display: block; color: var(--muted); font-size: 12px; margin: 8px 0 3px; } #editor textarea { width: 100%; background: #0e1016; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font: 13px ui-monospace, Menlo, monospace; resize: vertical; }
+  #editor .rm { padding: 1px 8px; margin-left: 8px; font-size: 11px; background: #4a2020; border-color: #6b2a2a; }
   #editor .row { display: flex; gap: 10px; align-items: center; margin-top: 8px; color: var(--muted); font-size: 12px; }
   #result { display: none; position: fixed; inset: 0; background: #000b; z-index: 9; align-items: center; justify-content: center; } #result .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; max-width: 640px; max-height: 80vh; overflow: auto; }
   #result li { margin: 4px 0; } #result a { color: var(--accent); cursor: pointer; }
@@ -123,21 +124,26 @@ async function renderNow(k) {
   if (r.error) { $('saved').textContent = 'render failed'; return; }
   S.rendered = { ...(S.rendered || {}), [k]: cardHtml(r) }; showEdited(k);
 }
+const readEditor = () => { const ed = $('editor'); return { stem: ed.querySelector('[data-i="-1"]').value, options: [...ed.querySelectorAll('textarea')].filter(x => +x.dataset.i >= 0).map(x => x.value) }; };
+const setEdit = (k, v) => { const o = original(k); if (JSON.stringify(v) === JSON.stringify({ stem: o.stem, options: o.options })) delete S.edits[k]; else S.edits[k] = v; };
 function editor() {
   const ed = $('editor'), k = key(cur); ed.className = editorOn ? 'on' : ''; if (!editorOn) { ed.innerHTML = ''; return; }
-  const e = effective(k), n = nOpts(k);
+  const e = effective(k), opts = e.options.length ? e.options : Array(nOpts(k)).fill(''), fig = i => (S.marks[k] || []).some(b => b.part === 'option:' + (i + 1));
   ed.innerHTML = `<b>Edit the extracted text</b> <span style="color:var(--muted)">(markdown + $LaTeX$ — the preview below updates as you type; what you see there is what gets stored)</span><label>Stem</label><textarea data-i="-1" rows="3"></textarea>` +
-    Array.from({ length: n }, (_, i) => `<label>Option (${i + 1})${(S.marks[k] || []).some(b => b.part === 'option:' + (i + 1)) ? ' — replaced by the figure you marked' : ''}</label><textarea data-i="${i}" rows="1"></textarea>`).join('') +
-    `<div class="row"><button id="resetEdit">Reset to extracted text</button><span>${S.edits[k] ? 'edited ✎' : 'not edited'}</span></div>`;
+    opts.map((_, i) => `<label>Option (${i + 1})${fig(i) ? ' — replaced by the figure you marked' : ''} <button class="rm" data-i="${i}" title="remove this option">✕ remove</button></label><textarea data-i="${i}" rows="1"></textarea>`).join('') +
+    `<div class="row"><button id="addOpt">+ Add option</button><button id="resetEdit">Reset to extracted text</button><span>${S.edits[k] ? 'edited ✎' : 'not edited'} · ${opts.length} options</span></div>`;
+  const after = () => { save(); side(); renderNow(k); };
   ed.querySelectorAll('textarea').forEach(t => {
-    const i = +t.dataset.i; t.value = i < 0 ? e.stem : (e.options[i] || '');
+    const i = +t.dataset.i; t.value = i < 0 ? e.stem : (opts[i] || '');
     const fit = () => { t.style.height = 'auto'; t.style.height = Math.min(320, t.scrollHeight + 2) + 'px'; }; fit();
-    t.oninput = () => {
-      fit(); const cur_ = { stem: ed.querySelector('[data-i="-1"]').value, options: [...ed.querySelectorAll('textarea')].filter(x => +x.dataset.i >= 0).map(x => x.value) };
-      const o = original(k); if (JSON.stringify(cur_) === JSON.stringify({ stem: o.stem, options: [...o.options, ...Array(Math.max(0, cur_.options.length - o.options.length)).fill('')].slice(0, cur_.options.length) })) delete S.edits[k]; else S.edits[k] = cur_;
-      clearTimeout(renderT); renderT = setTimeout(() => { renderNow(k); save(); side(); ed.querySelector('.row span').textContent = S.edits[k] ? 'edited ✎' : 'not edited'; }, 350);
-    };
+    t.oninput = () => { fit(); setEdit(k, readEditor()); clearTimeout(renderT); renderT = setTimeout(() => { after(); ed.querySelector('.row span').textContent = (S.edits[k] ? 'edited ✎' : 'not edited') + ' · ' + readEditor().options.length + ' options'; }, 350); };
   });
+  ed.querySelectorAll('.rm').forEach(bt => bt.onclick = () => {  // drop option i; a figure box marked on it goes too, boxes on later options move up one
+    const i = +bt.dataset.i, v = readEditor(); v.options.splice(i, 1); setEdit(k, v);
+    S.marks[k] = (S.marks[k] || []).filter(b => b.part !== 'option:' + (i + 1)).map(b => { const m = /^option:(\d+)$/.exec(b.part); return m && +m[1] > i + 1 ? { ...b, part: 'option:' + (+m[1] - 1) } : b; });
+    editor(); after(); draw(); boxes();
+  });
+  $('addOpt').onclick = () => { const v = readEditor(); v.options.push(''); setEdit(k, v); editor(); after(); const ts = document.querySelectorAll('#editor textarea'); ts[ts.length - 1].focus(); };
   $('resetEdit').onclick = () => { delete S.edits[k]; delete (S.rendered || {})[k]; save(); side(); panels(); editor(); };
 }
 function preview() {  // the site preview follows the boxes: a marked option shows its image INSTEAD of the extracted text, a stem figure goes under the stem
