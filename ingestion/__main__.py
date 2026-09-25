@@ -10,6 +10,8 @@
   review                                  write data/ingest/llm_queue.jsonl (all non-auto records), print summary
   review prep EXAM/PAPER                  PaddleOCR reads a paper's image-only questions for the review site (see ingestion/review.py)
   review finalize EXAM/PAPER              approved questions -> tools/jee_text + content, rejected -> data/review/rejects.jsonl
+  review tag EXAM/PAPER                   chapter/subtopic tags: LLM + tagger agree -> auto, else tag_queue.jsonl (ingestion/tagger.py)
+  review queue [N] | review tags FILE     questions waiting for a tag decision | store those decisions
   review resolve FILE.json                rejected questions transcribed by hand ({paper: {qNN: {stem, options, figs}}}) -> same checks + storage
   status                                  jobs, routes, duplicates
   bench [--only EXAM|EXAM-YEAR] [--ocr]   PDF adapter vs hand-verified content -> reports/ingest_bench.md
@@ -54,9 +56,9 @@ def main(argv=None):
             iss = Counter(i for r in recs for i in r["validation"]["issues"])
             print(p, dict(Counter(r["processing"]["route"] for r in recs)), dict(iss.most_common()))
         return 0
-    if a.cmd == "review" and a.paths[:1] in (["prep"], ["finalize"], ["resolve"]):  # human review of PaddleOCR text + figures (ingestion/review.py)
-        from . import review
-        return 0 if getattr(review, a.paths[0])(a.paths[1]) is not False else 1
+    if a.cmd == "review" and a.paths[:1] in (["prep"], ["finalize"], ["resolve"], ["tag"], ["queue"], ["tags"]):  # human review of PaddleOCR text + figures (ingestion/review.py)
+        from . import review, tagger
+        return 0 if getattr(tagger if a.paths[0] in ("tag", "queue", "tags") else review, a.paths[0])(*a.paths[1:]) is not False else 1
     if a.cmd == "review":
         rows = P.review_queue()
         print(f"{len(rows)} records need a look ({dict(Counter(r['route'] for r in rows))}) -> {P.DATA / 'llm_queue.jsonl'}")
