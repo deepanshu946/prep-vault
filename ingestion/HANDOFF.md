@@ -50,6 +50,7 @@ Total image-only left: 1,113 questions (was 1,563). Answers come from the papers
 VIEW the image for those before deciding.**
 
 ## Gotchas (each one bit us)
+- **Start the review site with `/Users/HP/Desktop/Question_bank/.venv/bin/python tools/figmark.py --root data/review`, never plain `python3`**: Finalize runs `sys.executable -m ingestion ...`, which needs PyMuPDF (only in `.venv`); otherwise the page shows "Finalize failed ... No module named 'pymupdf'". Restart after changing `tools/figmark.py`/`ingestion/*` (the page just needs a refresh; marks are files).
 - Only one GPU job at a time (16 GB Mac). Paddle + LLM + embeddings together crashed `MTLCompilerService`; a reboot fixed it. Test: `.venv-vlm/bin/python /Users/HP/.claude/jobs/b7fce6ad/tmp/gpu_test.py` (prints `GPU ok: 45`; recreate if missing).
 - **Never test against the live review server or real `data/review`**: the page autosaves its whole state (last writer wins) and a finalize writes into tracked content. Use a scratch `--root` dir and a scratch port.
 - Site math: only `$..$` / fenced `$$\n..\n$$` render (a one-line `$$..$$` is inline). `\( \)` is converted by `gemini.fix_math`. `\ce{}` is NOT supported (reject/transcribe by hand). `\mu\mathrm{F}` fails the repo's katex_norm: write `20 $\mu$F`.
