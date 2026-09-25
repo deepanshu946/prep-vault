@@ -6,6 +6,7 @@ jee_adv-2026p1-q17; JEE Advanced restarts the printed number in each subject):
   {"subject": "phy", "chapter": "kinematics", "subtopic": "relative-motion",
    "stem": "markdown + $LaTeX$, may contain {fig1}", "options": ["...", "{fig2}", ...],   # mcq/msq only
    "figs": [[x0, y0, x1, y1], ...],                                                      # boxes in the question image, px
+   "boxes_checked": true,                                                                # boxes drawn/checked by a person (review site): not held back as "figure boxes unverified"
    "fig_labels": ["Fig. 1: P-V diagram", ""]}   # optional, one per box: caption shown right below the cropped image on the site ("" = none)
 Each entry comes from two independent readings of the question image that agree after KaTeX normalisation
 (`compare`), with every disagreement settled by a third look. `apply` merges the entries into content/pyq/<exam>/<paper>.json
@@ -208,13 +209,14 @@ def apply(verbose=True):
             e = entries.get(k)
             if not e:
                 continue
-            if e.get("figs") and f"{exam}/{paper}" in PENDING:  # figure boxes not verified yet: show the original image
+            if e.get("figs") and not e.get("boxes_checked") and f"{exam}/{paper}" in PENDING:  # figure boxes not verified yet: show the original image (boxes drawn on the review site are: boxes_checked)
                 scan = scan_of(q)
                 q["stem"] = f"![Q{q['number']}]({scan})"
                 if q["type"] in ("mcq", "msq"):
                     q["options"] = [""] * len(q.get("options") or [])
                 q["images"], q["scan"] = [], scan
-                q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
+                if e.get("chapter") is not None:
+                    q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
                 continue
             errs = check_entry(q, e)
             if errs:

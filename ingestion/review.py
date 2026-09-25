@@ -125,7 +125,7 @@ def build_entry(read, boxes, q):
             i = int(b["part"].split(":")[1]) - 1
             if i < len(opts):
                 opts[i] = f"{{fig{len(figs)}}}"
-    e = {"stem": stem, "options": opts if q["type"] in ("mcq", "msq") else [], "figs": figs}
+    e = {"stem": stem, "options": opts if q["type"] in ("mcq", "msq") else [], "figs": figs, **({"boxes_checked": True} if figs else {})}  # the reviewer drew these boxes
     labels = [str(b.get("label") or "").strip() for b in boxes]  # caption typed under the box on the review site: shown below the cropped image
     if any(labels):
         e["fig_labels"] = labels
@@ -166,7 +166,7 @@ def resolve(path):
         entries = json.loads(tf.read_text()) if tf.exists() else {}
         problems, ok = {}, []
         for k, e in new.items():
-            e = {"stem": e["stem"], "options": e.get("options", []), "figs": e.get("figs", []), **({"fig_labels": e["fig_labels"]} if e.get("fig_labels") else {})}
+            e = {"stem": e["stem"], "options": e.get("options", []), "figs": e.get("figs", []), **({"boxes_checked": True} if e.get("figs") else {}), **({"fig_labels": e["fig_labels"]} if e.get("fig_labels") else {})}
             errs = J.check_entry(byk[k], e) + [f"option {i + 1} is empty" for i, o in enumerate(e["options"]) if not o.strip()]
             errs += ["LaTeX does not render" for x in G.norm([e["stem"]] + e["options"]) if x is None][:1]
             if errs:
