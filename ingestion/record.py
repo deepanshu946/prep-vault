@@ -84,7 +84,9 @@ def record(*, id, stem, options=(), type="mcq", number=None, exam=None, exam_tag
 
 
 GARBLE = re.compile(r"[�-]|\(cid:\d+\)")  # replacement char, private-use glyphs, unmapped CIDs
-FIGURE_WORDS = re.compile(r"\b(figure|fig\.|shown (below|above|here)|given (below|above)|diagram|graph|plot|structure below|image)\b", re.I)
+FIGURE_WORDS = re.compile(r"\b(figure|fig\.|shown (below|above|here)|given (below|above)|diagram|graph|plot|structure below|image"
+                          r"|(the )?following ([\w-]+ ){0,3}(reactions?|equations?|schemes?|compounds?|structures?|graphs?|plots?|circuits?|pedigrees?"
+                          r"|maps?|mechanisms?|figures?|diagrams?|images?|spectr(um|a)|molecules?|reaction sequence)\s*[:.,]?)", re.I)
 
 
 def validate(r, root=None):

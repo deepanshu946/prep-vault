@@ -80,8 +80,9 @@ def compare(gold, got):
             used.add(best)
             r = got[best]
             go, ro = g["options"], r["options"]
+            img_opt = lambda rec, o: any(x["part"] == f"option:{o['label']}" for x in rec["assets"])
             opt_ok = len(go) == len(ro) and all(sim(R.text_of(a["text"]), R.text_of(b["text"])) >= 0.85
-                                               or (a["assets"] or any(x["part"] == f"option:{a['label']}" for x in g["assets"]))
+                                               or img_opt(g, a) or (img_opt(r, b) and len(R.norm_text(R.text_of(a["text"]))) <= 2)
                                                for a, b in zip(go, ro))
             ga, ra = ans_index(g), ans_index(r)
             if isinstance(ga, dict) and isinstance(ra, dict):
@@ -93,7 +94,9 @@ def compare(gold, got):
             else:
                 a_ok = ga == ra or (g["answer"]["alternatives"] and ra in [ans_index({**g, "answer": {"value": x}}) for x in g["answer"]["alternatives"]])
             if bs < 0.9 and any(a["kind"] == "table" for a in r["assets"]):
-                bs = max(bs, sim(re.sub(r"(?m)^\s*\|.*$", "", gs), R.text_of(r["stem"])))
+                # table cropped as an image: the gold typed it out (markdown or plain). Compare the text around it.
+                ex = R.text_of(r["stem"])
+                bs = max(bs, sim(re.sub(r"(?m)^\s*\|.*$", "", gs), ex), sim(R.norm_text(gs)[:len(R.norm_text(ex))], ex))
             row.update(id=r["id"], stem_ok=bs >= 0.9, options_ok=opt_ok, answer_ok=bool(a_ok), route=r["processing"]["route"],
                        confidence=r["processing"]["confidence"], issues=r["validation"]["issues"], assets=len(r["assets"]),
                        chapter_ok=f"{r['taxonomy']['subject']}/{r['taxonomy']['chapter']}" == row["gold_chapter"],
@@ -104,7 +107,7 @@ def compare(gold, got):
 
 
 def run(only=None, log=print):
-    papers = [p for p in gold_papers() if not only or p["exam"] == only]
+    papers = [p for p in gold_papers() if not only or p["exam"] == only or f"{p['exam']}-{p['year']}" == only]
     all_rows, per = [], []
     for p in papers:
         gold = [q for q in legacy.extract({"input": legacy.CONTENT / p["gold"]})["records"]]

@@ -87,7 +87,12 @@ def page_rows(page, pno):
 
 
 def _row(lines, pno, rotated):
-    spans = sorted((s for l in lines for s in l["spans"]), key=lambda s: s["bbox"][0])
+    spans, seen = [], set()
+    for s in sorted((s for l in lines for s in l["spans"]), key=lambda s: s["bbox"][0]):
+        k = (s["text"], round(s["bbox"][0]), round(s["bbox"][1]))
+        if k not in seen:  # fake bold: the same span printed twice at the same spot
+            seen.add(k)
+            spans.append(s)
     main = statistics.median(s["size"] for s in spans) if spans else 10
     base = statistics.median(s["origin"][1] for s in spans if s["size"] >= main * 0.9) if spans else 0
     text, last_x, math, colors, bold = "", None, False, Counter(), 0
@@ -116,18 +121,23 @@ def _row(lines, pno, rotated):
 
 # ---------------------------------------------------------------- layout: boilerplate + order
 def drop_boilerplate(pages, heights):
-    """Rows repeated in the top/bottom margin band of many pages (titles, 'Page 3 of 76', logos) and rotated
-    watermark text. Digits are masked so running page numbers still repeat."""
+    """Headers/footers: rows in the top/bottom 10% band that either repeat (digits masked, so 'Page 3 of 76' repeats)
+    on >= 3 pages, or sit on a header/footer baseline used by >= 40% of pages (section-specific running titles like
+    'Botany (XL-R)'). Question/option markers are never dropped. Rotated rows (diagonal watermarks) are dropped."""
     n = len(pages)
     key = lambda r: re.sub(r"\d+", "#", R.norm_text(r["text"]) or r["text"])
     band = lambda r: r["bbox"][1] < heights[r["page"] - 1] * 0.1 or r["bbox"][3] > heights[r["page"] - 1] * 0.9
+    marker = lambda r: bool(Q_PREFIXED.match(r["text"]) and re.match(r"^Q", r["text"], re.I)) or bool(OPT.match(r["text"]))
     seen = Counter(k for rows in pages for k in {key(r) for r in rows if band(r)})
-    thresh = max(3, n * 0.4) if n >= 3 else n + 1
+    lines = Counter(y for rows in pages for y in {round(r["bbox"][1] / 3) for r in rows if band(r)})
+    header_y = {y for y, c in lines.items() if n >= 3 and c >= n * 0.4}
     dropped = []
     for rows in pages:
         keep = []
         for r in rows:
-            if r["rotated"] or (band(r) and (seen[key(r)] >= thresh or re.fullmatch(r"(page\s*)?\d+(\s*(of|/)\s*\d+)?", r["text"], re.I))):
+            boiler = band(r) and not marker(r) and (seen[key(r)] >= 3 or round(r["bbox"][1] / 3) in header_y
+                                                    or re.fullmatch(r"(page\s*)?\d+(\s*(of|/)\s*\d+)?", r["text"], re.I))
+            if r["rotated"] or boiler:
                 dropped.append(r["text"])
             else:
                 keep.append(r)
@@ -176,19 +186,42 @@ def _rect(r):
 def figure_boxes(page, repeated_xrefs):
     W, H = page.rect.width, page.rect.height
     big = lambda r: r.width > W * 0.6 and r.height > H * 0.6
-    boxes = []
+    boxes, glyphs = [], []
     for info in page.get_image_info(xrefs=True):
         r = _rect(info["bbox"]) & page.rect
-        if r.is_empty or big(r) or info.get("xref") in repeated_xrefs or r.width < 12 or r.height < 12:
+        if r.is_empty or big(r) or info.get("xref") in repeated_xrefs:
             continue
-        boxes.append([r, "image"])
-    draws = [d["rect"] for d in page.get_drawings() if not big(d["rect"])]
-    seeds = [r for r in draws if r.width > 3 and r.height > 3]
+        # tiny images are often glyphs of a structure/equation typeset as pictures: cluster them like strokes
+        (glyphs if r.width < 12 or r.height < 12 else boxes).append(r)
+    boxes = [[r, "image"] for r in boxes]
+    # page layout: rectangle-only paths (question cells, frames, answer boxes) spanning half the page
+    layout = lambda d: all(i[0] == "re" for i in d["items"]) and (d["rect"].width > W * 0.5 or d["rect"].height > H * 0.5)
+    draws = [d["rect"] for d in page.get_drawings() if not big(d["rect"]) and not layout(d)]
+    # glyph images of one equation/structure sit up to ~20 pt apart (chemistry typesetting): group them first
+    gl = []
+    for g in sorted(glyphs, key=lambda r: (r.y0, r.x0)):
+        i = next((i for i, c in enumerate(gl) if c.x0 - 20 <= g.x1 and g.x0 - 20 <= c.x1 and c.y0 - 12 <= g.y1 and g.y0 - 12 <= c.y1), None)
+        if i is None:
+            gl.append(pymupdf.Rect(g))
+        else:
+            gl[i] = gl[i] | g
+    for _ in range(3):  # groups that grew into each other
+        merged = []
+        for c in gl:
+            i = next((i for i, m in enumerate(merged) if m.x0 - 20 <= c.x1 and c.x0 - 20 <= m.x1 and m.y0 - 12 <= c.y1 and c.y0 - 12 <= m.y1), None)
+            if i is None:
+                merged.append(c)
+            else:
+                merged[i] = merged[i] | c
+        gl = merged
+    glyph_groups = gl
+    seeds = [r for r in draws if r.width > 3 and r.height > 3] + glyph_groups
     # grow: merge seeds and strokes that touch (6 pt tolerance). Thin strokes (table rules, bonds drawn as lines)
     # join a cluster but never start one, so answer grids and table borders alone are not figures.
     near = lambda a, b: a.x0 - 6 <= b.x1 and b.x0 - 6 <= a.x1 and a.y0 - 6 <= b.y1 and b.y0 - 6 <= a.y1
     clusters = [pymupdf.Rect(s) for s in seeds]
-    pending = [d for d in draws if not (d.width > 3 and d.height > 3)]
+    # thin strokes join clusters, except page-long rules/frames, which would chain the whole page into one "figure"
+    pending = [d for d in draws if not (d.width > 3 and d.height > 3) and d.width < W * 0.5 and d.height < H * 0.5]
     changed = True
     while changed:
         changed = False
@@ -209,7 +242,9 @@ def figure_boxes(page, repeated_xrefs):
                 out[i] = out[i] | d  # each stroke is absorbed once, so the loop always terminates
                 changed = True
         clusters, pending = out, rest
-    boxes += [[c, "drawing"] for c in clusters if c.width >= 20 and c.height >= 20 and c.width * c.height >= 600]
+    # a figure is >= 20x20 pt, or a one-line equation made of glyph images (wide, >= 8 pt tall)
+    boxes += [[c, "drawing"] for c in clusters if (c.width >= 20 and c.height >= 20 and c.width * c.height >= 600)
+              or any(g in c for g in glyph_groups)]  # glyph pieces of any size: size-checked after line merging
     # merge images with overlapping drawing clusters (labels/arrows drawn over a raster)
     merged = []
     for r, kind in sorted(boxes, key=lambda b: -b[0].get_area()):
@@ -219,7 +254,20 @@ def figure_boxes(page, repeated_xrefs):
                 break
         else:
             merged.append([pymupdf.Rect(r), kind])
-    return [m[0] for m in merged]
+    # pieces of one scheme on the same line (reactant -> arrow -> product) become one crop
+    out = [m[0] for m in merged]
+    changed = True
+    while changed:
+        changed = False
+        for i, a in enumerate(out):
+            j = next((j for j, b in enumerate(out) if j != i and min(a.y1, b.y1) - max(a.y0, b.y0) > 0.3 * min(a.height, b.height)
+                      and max(a.x0, b.x0) - min(a.x1, b.x1) < 30), None)
+            if j is not None:
+                out[i] = a | out[j]
+                del out[j]
+                changed = True
+                break
+    return [r for r in out if r.width >= 20 and r.height >= 8]
 
 
 def table_boxes(page):
@@ -382,8 +430,27 @@ def extract(job, out_dir):
         is_marker = lambda r: bool((Q_PREFIXED if prefer_prefixed else Q_BARE).match(r["text"])) or bool(OPT.match(r["text"]))
         # a detected "table" that holds question/option markers is page layout, not content
         tabs = [t for t in tabs if not any(is_marker(r) and _rect(r["bbox"]).intersects(t) for r in rows)]
-        figs = [f for f in figure_boxes(page, repeated) if not any(is_marker(r) and _rect(r["bbox"]).intersects(f) and not _rect(r["bbox"]) in f + (-2, -2, 2, 2) for r in rows)]
+        qmark = lambda r: bool((Q_PREFIXED if prefer_prefixed else Q_BARE).match(r["text"]))
+        # a "figure" holding a question number, or covering half the page, is page layout (frames, answer grids)
+        figs = [f for f in figure_boxes(page, repeated)
+                if f.get_area() < 0.5 * page.rect.get_area() and not any(qmark(r) and _rect(r["bbox"]).intersects(f) for r in rows)]
         figs = [f for f in figs if not any(f in t + (-2, -2, 2, 2) for t in tabs)]
+        # stacked pieces of one scheme (a reaction on two lines) -> one crop, unless a question/option label is between them
+        changed = True
+        while changed:
+            changed = False
+            for i, a in enumerate(figs):
+                for j, b in enumerate(figs):
+                    if i == j or not (min(a.x1, b.x1) > max(a.x0, b.x0)) or not (0 <= b.y0 - a.y1 < 20):
+                        continue
+                    gap = pymupdf.Rect(min(a.x0, b.x0), a.y1, max(a.x1, b.x1), b.y0)
+                    if not any(is_marker(r) and _rect(r["bbox"]).intersects(gap + (-200, 0, 200, 0)) for r in rows):
+                        figs[i] = a | b
+                        del figs[j]
+                        changed = True
+                        break
+                if changed:
+                    break
         items = [{"fig": True, "kind": "figure", "page": pno + 1, "bbox": list(f), "rect": f} for f in figs]
         items += [{"fig": True, "kind": "table", "page": pno + 1, "bbox": list(t), "rect": t} for t in tabs]
         inside = lambda r: any(_rect(r["bbox"]) in (f["rect"] + (-2, -2, 2, 2)) for f in items)
