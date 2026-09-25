@@ -14,6 +14,7 @@ REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
 CACHE = REPO / "sources/papers/jee_main"
 MANIFEST = REPO / "tools/jee_main_sources.json"
+HOLDS = REPO / "tools/jee_subject_holds.json"
 DPI = 130
 PT = DPI / 72
 PAGE_URL = "https://www.mathongo.com/iit-jee/jee-main-previous-year-question-paper"
@@ -73,7 +74,18 @@ def read_key(pdf, n_pages):
         t = _run("pdftotext", "-f", str(p), "-l", str(p), "-layout", str(pdf), "-").decode("utf8", "replace")
         if "ANSWER KEYS" in t or text:
             text += t
-    key = {int(n): v.strip() for n, v in re.findall(r"(\d+)\.\s*\(([^)]*)\)", text.split("ANSWER KEYS", 1)[-1])}
+    body = text.split("ANSWER KEYS", 1)[-1]
+    key = {int(n): v.strip() for n, v in re.findall(r"(\d+)\.\s*\(([^)]*)\)", body)}
+    # a long value can wrap: "25.   26. (1)  27. (3) ..." then "(10553.14)" alone on the next line = the answer of Q25 (2020 Sep 4 S1)
+    pending = None
+    for line in body.split("\n"):
+        m = re.fullmatch(r"\s*\(([^)]*)\)\s*", line)
+        if m and pending is not None and pending not in key:
+            key[pending] = m.group(1).strip()
+            pending = None
+            continue
+        bare = re.findall(r"(?<!\d)(\d+)\.(?=\s{2,}\d+\.\s*\(|\s*$)", line)
+        pending = int(bare[-1]) if bare else None
     if not key:
         raise SystemExit(f"{pdf}: no answer key found")
     return key
@@ -202,6 +214,15 @@ def verify_subjects(slug, texts, blocks):
         det3.append(win)
         shares.append({"votes": votes, "share": round(votes[win] / max(1, sum(votes.values())), 2)})
     ev = {"substring_classifier": det1, "word_classifier": det2, "per_question_majority": det3, "word_scores": score2, "majority_votes": shares, "margin": [top, second]}
+    # per-question outliers: the block's subject has no keyword in the question while another subject has strong evidence (a misplaced question)
+    sus = []
+    for (a, nm, nn), subj_id in zip(blocks, det1):
+        for j in range(nm + nn):
+            sc = {sid: sum(1 for x in _tokens(texts[a + j]) if x in kw[sid]) for sid, _ in SUBJECTS}
+            other = max((v, k) for k, v in sc.items() if k != subj_id)
+            if (other[0] >= 2 and sc[subj_id] == 0) or (other[0] >= 4 and other[0] >= 3 * sc[subj_id]):
+                sus.append({"q": a + j + 1, "block_subject": subj_id, "looks_like": other[1], "scores": sc})
+    ev["suspect_questions"] = sus
     if not (det1 == det2 == det3) or len(set(det1)) != 3 or top < 1.3 * second or any(s["share"] < 0.5 for s in shares):
         raise SubjectUnverified(f"{slug}: subject signals disagree or are weak: {ev}")
     return det1, ev
@@ -218,7 +239,10 @@ def build_paper(year, date, shift, code, file=None):
         download(code, pdf)
     words, size = pdf_words(pdf)
     key = read_key(pdf, len(size))
-    marks = [(w[0], int(w[5][1:].rstrip(".")), w[2], w[1]) for w in words if re.fullmatch(r"Q\d+\.?", w[5]) and 15 < w[1] < 60]  # (page, n, y, x)
+    cand = [(w[0], int(w[5][1:].rstrip(".")), w[2], w[1]) for w in words if re.fullmatch(r"Q\d+\.?", w[5]) and 15 < w[1] < 130]  # (page, n, y, x)
+    # the question numbers sit at one left margin (37pt in most PDFs, 78pt in some): keep the candidates at the most common x
+    mode_x = max(set(round(c[3]) for c in cand), key=lambda x: sum(1 for c in cand if abs(c[3] - x) < 4), default=0)
+    marks = [c for c in cand if abs(c[3] - mode_x) < 4]
     marks.sort(key=lambda m: (m[0], m[2]))  # by position: some PDFs list the words out of reading order
     nums = [m[1] for m in marks]
     if nums != list(range(1, len(nums) + 1)) or sorted(key) != nums:
@@ -283,6 +307,9 @@ def build_paper(year, date, shift, code, file=None):
             if j < nm and re.fullmatch(r"\d+", key[q["n"]]) and key[q["n"]] not in ("1", "2", "3", "4"):
                 raise SystemExit(f"{slug} q{q['n']}: MCQ key '{key[q['n']]}' is not 1-4")
     subj, evidence = verify_subjects(slug, texts, blocks)
+    holds = json.loads(HOLDS.read_text()) if HOLDS.exists() else {}  # papers held back after a look at their images (tools/jee_subject_holds.json)
+    if slug in holds:
+        raise SubjectUnverified(f"{slug}: held: {holds[slug]}")
     marks_, neg_m, neg_n, limit = scheme(year, n_mcq, n_nat)
     sections, out = [], []
     names = dict(SUBJECTS)
@@ -365,9 +392,10 @@ def build_year(year, only=None, resume=False):
             continue
         try:
             res = jee_nta.build_paper(year, s) if src in ("nta", "nta_response") else build_paper(year, s["date"], s["shift"], s["code"], s.get("file"))
-        except SubjectUnverified as e:
-            print(f"SKIPPED {want}: {e}")
-            save_evidence(want, {"status": "subject_unverified", "reason": str(e)})
+        except (SubjectUnverified, SystemExit) as e:  # a paper that fails a check is not written; the reason is recorded and the batch goes on
+            status = "subject_unverified" if isinstance(e, SubjectUnverified) else "build_failed"
+            print(f"SKIPPED {want} ({status}): {e}")
+            save_evidence(want, {"status": status, "reason": str(e)})
             skipped.append(want)
             continue
         slug, path, meta = res[:3]
