@@ -183,6 +183,28 @@ def read_key(pdf, date, shift):
     return out
 
 
+def read_key_subjects(pdf, date, shift):
+    """{question id: subject} from the "( Physics ) ( Chemistry ) ( Mathematics )" column headers of the key block of one shift (2021 keys), or {} when the key
+    has none. An independent signal against the subject headers printed in the paper itself."""
+    text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout.split("(For Centers Outside India)")[0]
+    want = f"{date[8:]}.{date[5:7]}.{date[:4]}"
+    out = {}
+    for b in re.split(r"Exam Date\s*:\s*", text)[1:]:
+        head = b.split("\n", 1)[0]
+        if not head.startswith(want) or ("First" if shift == 1 else "Second") not in head:
+            continue
+        cols = []  # (start column, subject) of the latest header line
+        for line in b.split("\n")[1:]:
+            hdr = [(m.start(), SUBJ[m.group(1)]) for m in re.finditer(r"\(\s*(Physics|Chemistry|Mathematics)\s*\)", line)]
+            if hdr:
+                cols = hdr
+                continue
+            for m in re.finditer(r"(?<!\d)(\d{6,})(?=\s|$)", line):
+                if cols:
+                    out[m.group(1)] = min(cols, key=lambda c: abs(c[0] - m.start(1)))[1]
+    return out
+
+
 # ---------------------------------------------------------------- image assembly
 def _crop(pages, b):
     p, l, t, w, h = b
@@ -238,10 +260,11 @@ def build_paper(year, entry):
     date, shift = entry["date"], entry["shift"]
     slug = f"{date.replace('-', '')}s{shift}"
     label = f"{int(date[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(date[5:7]) - 1]} · Shift {shift}"
-    pdf = J.CACHE / f"{slug}.pdf"
+    # local mode: "file" / "key_file" (paths under sources/jee/) are read as they are, nothing is downloaded
+    pdf = J.REPO / "sources/jee" / entry["file"] if entry.get("file") else J.CACHE / f"{slug}.pdf"
     if not pdf.exists():
         fetch(entry["url"], pdf)
-    keypdf = J.CACHE / ("key_" + re.sub(r"\W", "", entry["key_url"])[-24:] + ".pdf")
+    keypdf = J.REPO / "sources/jee" / entry["key_file"] if entry.get("key_file") else J.CACHE / ("key_" + re.sub(r"\W", "", entry["key_url"])[-24:] + ".pdf")
     if not keypdf.exists():
         fetch(entry["key_url"], keypdf)
     response = entry.get("src") == "nta_response"  # a candidate response sheet: the sheet's URL and contents are never published, only the question images
@@ -253,6 +276,11 @@ def build_paper(year, entry):
     missing = [q["qid"] for q in qs if q["qid"] not in key]
     if missing:
         raise SystemExit(f"{slug}: {len(missing)} question ids not in the key, e.g. {missing[:3]}")
+    col = read_key_subjects(keypdf, date, shift)
+    if col:
+        bad = [q["n"] for q in qs if col.get(q["qid"]) != q["sec"][0]]
+        if bad:
+            raise J.SubjectUnverified(f"{slug}: the paper's section headers and the key's subject columns disagree for questions {bad[:10]}")
     with tempfile.TemporaryDirectory() as tmp:
         pages = J.render_pages(pdf, sorted({b[0] for q in qs for b in q["stem"] + [x for g in q["opts"] for x in g]}), tmp, dpi=DPI)
     imgdir = J.CONTENT / "img/jee_main" / slug
@@ -290,6 +318,7 @@ def build_paper(year, entry):
              "type": "mcq" if mcq else "nat", "marks": marks, "negative": neg_m if mcq else neg_n,
              "stem": f"![Q{q['n']}](img/jee_main/{slug}/q{q['n']:02d}.png)", "images": [], "reviewed": False, "verification": "official_key"}
         raw = key[q["qid"]]
+        d["verified"] = True
         if mcq:
             d["options"] = ["", "", "", ""]
         if re.fullmatch(r"drop(ped)?|bonus", raw, re.I):
@@ -310,7 +339,15 @@ def build_paper(year, entry):
             d["answer"] = num(nums[0])
             if len(nums) > 1:
                 d["alt_answers"] = [num(x) for x in nums[1:]]
+        if d.get("dropped"):
+            d.pop("verified", None)
         out.append(d)
+    blocks = {}
+    for q in qs:
+        b = blocks.setdefault(q["sec"][0], [q["n"], q["n"]])
+        b[0], b[1] = min(b[0], q["n"]), max(b[1], q["n"])
+    evidence = {"printed_section_headers": [f"{s[1]} Section {s[2]}" for s in order],
+                "key_subject_columns": "agree with the paper headers for every question" if col else "this key has no subject columns", "blocks": blocks}
     meta = {"source": f"JEE Main {year} · {label}", "exam": "jee_main", "year": year, "paper": slug, "label": label, "date": date,
             "duration_min": 180, "total_marks": marks * 3 * (n_mcq + (limit or n_nat)), "interface": "jee", "option_labels": "1234", "practice": False,
             "source_url": "https://jeemain.nta.nic.in/" if response else entry["url"], "key_url": entry["key_url"],
@@ -320,4 +357,4 @@ def build_paper(year, entry):
     path = J.CONTENT / "pyq/jee_main" / f"{slug}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"meta": meta, "questions": out}, indent=1, ensure_ascii=False))
-    return slug, path, meta
+    return slug, path, meta, evidence

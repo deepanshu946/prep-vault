@@ -8,7 +8,7 @@ each section's type, marks, negative and partial marking (from its marking box),
 
 Manifest tools/jee_adv_sources.json: {"<year>": [{"paper": 1, "url": <pdf with key>, "paper_url": ..., "key_url": ...}, ...]}. Standard library + poppler only.
 """
-import json, re, tempfile, urllib.request
+import json, re, subprocess, tempfile, urllib.request
 from pathlib import Path
 
 import jee_main as J
@@ -279,13 +279,260 @@ def build_paper(year, entry):
     return slug, path, meta
 
 
-def build_year(year):
-    slugs = []
+# ---------------------------------------------------------------- papers before 2024 (text layer, printed PART headers, key inline or in a table)
+PART_RE = re.compile(r"^PART[\s\-]*[IVX]+\s*[:\-]?\s*(PHYSICS|CHEMISTRY|MATHEMATICS)\b", re.I)
+FOOT_RE = re.compile(r"^\d+/\d+(?:\s+Paper.*)?$")  # page footer "5/36 Paper-1 Code 1" (2017) or "2/12" (2018)
+STOP_RE = re.compile(r"Answer for the above question|Space for rough work|END OF |JEE \(ADVANCED\) \d{4} PAPER")  # last: the title at the top of a part's first page (2018)  # where a question's own area ends
+SUBJ_ID = {"PHYSICS": "phy", "CHEMISTRY": "chem", "MATHEMATICS": "math"}
+
+
+def norm_numeric(raw):
+    """Key cells -> the forms parse_answer knows: '2992 [2989.00,2995.00]*' / '(7.00 to 10.00)*' -> '[lo to hi]', '1.2 OR 2*' -> '1.2 OR 2', '(6)' -> '6'."""
+    r = raw.replace("*", "").strip()
+    m = re.search(r"[\[(]\s*(-?[\d.]+)\s*(?:to|,|–)\s*(-?[\d.]+)\s*[\])]", r, re.I)
+    if m:
+        return f"[{m.group(1)} to {m.group(2)}]"
+    return r.strip("() ")
+
+
+def read_key_inline(pdf):
+    """{q: raw} from 'Ans for Q.4: (C)' lines (2017); two answers can share a line."""
+    text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+    out = {}
+    for line in text.split("\n"):
+        for n, raw in re.findall(r"Ans for Q\.(\d+)\s*:\s*(.+?)(?=\s{2,}Ans for Q|\s*$)", line):
+            if int(n) in out:
+                raise SystemExit(f"{pdf.name}: answer for Q.{n} printed twice")
+            out[int(n)] = raw.strip()
+    for n in re.findall(r"in Q\.(\d+)[^.]{0,80}?(?:\n[^\n]*){0,3}?marks will be awarded to all", text):  # "Due to printing inconsistency in Q.29 ... +3 marks will be awarded to all candidates"
+        if int(n) in out:
+            raise SystemExit(f"{pdf.name}: Q.{n} has both an answer and a marks-to-all note")
+        out[int(n)] = "MARKS TO ALL"
+    return out, None
+
+
+def read_key_table(pdf, paper):
+    """{(subject id, q): raw} from a key table with one column per subject (2018, 2019). Returns (key, column subjects in printed order)."""
+    text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+    parts = re.split(r"(?i)\bPAPER\s*[–\-]?\s*([12])\b", text)
+    body = None
+    for i in range(1, len(parts) - 1, 2):
+        if int(parts[i]) == paper:
+            body = parts[i + 1]
+    if body is None:
+        if not re.search(r"(?i)\bPAPER\s*[–\-]?\s*[12]\b", text):
+            body = text  # a key file for one paper without the paper number in the text
+        else:
+            raise SystemExit(f"{pdf.name}: no key block for paper {paper}")
+    hdr = next((l for l in body.split("\n") if re.search(r"PHYSICS", l, re.I) and re.search(r"MATHEMATICS", l, re.I)), None)
+    if hdr is None:
+        raise SystemExit(f"{pdf.name}: no subject column header")
+    cols = [SUBJ_ID[m.group(1).upper()] for m in sorted(re.finditer(r"(PHYSICS|CHEMISTRY|MATHEMATICS)", hdr, re.I), key=lambda m: m.start())]
+    key = {}
+    for line in body.split("\n"):
+        m = re.match(r"^\s*(\d{1,2})\s{2,}(.+?)\s*$", line)
+        if not m:
+            continue
+        cells = re.split(r"\s{2,}", m.group(2).strip())
+        if len(cells) != 3:
+            raise SystemExit(f"{pdf.name}: row Q{m.group(1)} has {len(cells)} cells: {line.strip()}")
+        for c, cell in zip(cols, cells):
+            if (c, int(m.group(1))) in key:
+                raise SystemExit(f"{pdf.name}: duplicate row {c} Q{m.group(1)}")
+            key[(c, int(m.group(1)))] = cell
+    return key, cols
+
+
+def build_paper_old(year, entry):
+    """Text-layer papers before 2024. entry: {paper, file, key: {kind: inline | table, file?}, paper_url, key_url} (paths under sources/jee/). Blocks come from the
+    printed 'PART I : PHYSICS' headers; the subject is confirmed by the key's column headers (tables) and the keyword classifier; every answer's type must match
+    its section's type. Questions end at the next marker (question, paragraph, section, part, 'Space for rough work', 'Answer for the above question')."""
+    paper, slug = entry["paper"], f"{year}p{entry['paper']}"
+    pdf = J.REPO / "sources/jee" / entry["file"]
+    words, size = J.pdf_words(pdf)
+    if len(words) < 500:
+        raise SystemExit(f"{slug}: no text layer in {pdf.name} (scanned paper)")
+    lines = lines_of(words)
+    foot = {p: y0 - 2 for p, y0, y1, x0, t, _w in lines if FOOT_RE.match(t) and y0 > 700}
+    bottom = lambda p: foot.get(p, BOTTOM)
+    items, parts, secs, sec, sec_text, sec_open = [], [], {}, None, [], False  # items: (kind, page, y, ...) in reading order
+    para, block = None, -1
+    for li, (p, y0, y1, x0, t, lw) in enumerate(lines):
+        if y1 < TOP or y0 >= bottom(p):
+            continue
+        m = PART_RE.match(t)
+        if m:
+            block += 1
+            parts.append(SUBJ_ID[m.group(1).upper()])
+            sec_open, para = False, None
+            items.append(("part", p, y0))
+            continue
+        m = re.match(r"SECTION (\d+) \(Maximum Marks", t)
+        if m:
+            sec = {"block": block, "n": int(m.group(1))}
+            sec_text, sec_open, para = [t], True, None
+            secs[(block, sec["n"])] = sec
+            items.append(("sec", p, y0))
+            continue
+        is_q = re.match(r"Q\.(\d+)\b", t) and x0 < 70
+        is_par = re.match(PASSAGE, t)
+        if sec_open and not (is_q or is_par):
+            sec_text.append(t)
+            continue
+        if sec_open:
+            sec.update(parse_section(" ".join(sec_text)))
+            sec_open = False
+        if is_par:
+            para = {"start": (p, y0 - 3), "end": None}
+            items.append(("para", p, y0, para))
+        elif is_q:
+            if para is not None and para["end"] is None:
+                para["end"] = (p, y0 - 3)
+            items.append(("q", p, y0, int(re.match(r"Q\.(\d+)", t).group(1)), sec, block, para))
+        elif STOP_RE.search(t):
+            items.append(("stop", p, y0))
+    if len(parts) != 3 or len(set(parts)) != 3:
+        raise SystemExit(f"{slug}: expected 3 printed PART headers with distinct subjects, found {parts}")
+    qs = []
+    for k, it in enumerate(items):
+        if it[0] != "q":
+            continue
+        nxt = items[k + 1] if k + 1 < len(items) else None
+        if nxt is None:
+            raise SystemExit(f"{slug}: no end marker after Q.{it[3]}")
+        qs.append({"q": it[3], "sec": it[4], "block": it[5], "para": it[6], "start": (it[1], it[2] - 3), "end": (nxt[1], nxt[2] - 3)})
+    if not qs:
+        raise SystemExit(f"{slug}: no questions found")
+    # ---- key
+    kind = entry["key"]["kind"]
+    if kind == "inline":
+        key, key_cols = read_key_inline(pdf)
+        lookup = lambda subj, n: key.get(n)
+    elif kind == "table":
+        key, key_cols = read_key_table(J.REPO / "sources/jee" / entry["key"]["file"], paper)
+        lookup = lambda subj, n: key.get((subj, n))
+    else:
+        raise SystemExit(f"{slug}: unknown key kind {kind}")
+    # ---- checks against the printed marking boxes
+    for (b, n), s in secs.items():
+        got = [q for q in qs if q["sec"] is s]
+        if not got or len(got) * s["marks"] != s["max"]:
+            raise SystemExit(f"{slug}: block {b} section {n}: {len(got)} questions x {s.get('marks')} != printed maximum {s.get('max')}")
+    total = sum(s["max"] for s in secs.values())
+    per_block = {b: sum(1 for q in qs if q["block"] == b) for b in range(3)}
+    if len(set(per_block.values())) != 1:
+        raise SystemExit(f"{slug}: unequal question counts per subject {per_block}")
+    # ---- render + crop
+    x0, x1 = int(X0 * PT), int(X1 * PT)
+
+    def region(start, end):
+        (sp, sy), (ep, ey) = start, end
+        if sp == ep:
+            return [(sp, sy, ey)]
+        return [(sp, sy, bottom(sp))] + [(mp, TOP, bottom(mp)) for mp in range(sp + 1, ep)] + ([(ep, TOP, ey)] if ey > TOP + 2 else [])
+    subj_words = [[] for _ in range(3)]
+    with tempfile.TemporaryDirectory() as tmp:
+        pages = J.render_pages(pdf, range(1, len(size) + 1), tmp, dpi=DPI)
+        imgdir = CONTENT / "img/jee_adv" / slug
+        for old in imgdir.glob("q*.png") if imgdir.exists() else []:
+            old.unlink()
+        for q in qs:
+            segs = region(q["start"], q["end"])
+            if q["para"]:
+                segs = region(q["para"]["start"], q["para"]["end"]) + segs
+            rows = [r for p, a, b in segs for r in J.crop_rows(pages[p], max(int(a * PT), int(TOP * PT)), int(b * PT), x0, x1)]
+            rule = lambda r: sum(1 for v in r[0::3] if v < 150) > 0.5 * (len(r) // 3)  # a page rule / separator line spanning the crop
+            while rows and (min(rows[-1]) > 245 or rule(rows[-1])):
+                rows.pop()
+            while rows and min(rows[0]) > 245:
+                rows.pop(0)
+            if len(rows) < 20:
+                raise SystemExit(f"{slug} Q.{q['q']}: empty crop")
+            q["rows"] = rows
+            q["words"] = " ".join(w[5] for w in words if any(w[0] == p and a <= w[2] and w[4] <= b + 2 for p, a, b in segs)).lower()
+            subj_words[q["block"]].append(q["words"])
+    # ---- subjects: printed PART headers (parts) must equal the key's column headers (tables) and the keyword classifier
+    blocks, a = [], 0
+    for b in range(3):
+        blocks.append((a, per_block[b], 0))
+        a += per_block[b]
+    texts = [t for blk in subj_words for t in blk]
+    det, ev = J.verify_subjects(slug, texts, blocks)
+    if det != parts:
+        raise J.SubjectUnverified(f"{slug}: printed PART headers {parts} differ from the keyword classifier {det}")
+    if key_cols is not None and sorted(key_cols) != sorted(parts):
+        raise J.SubjectUnverified(f"{slug}: key columns {key_cols} differ from the paper's parts {parts}")
+    ev.update({"printed_part_headers": parts, "key_subject_columns": key_cols or "inline answers (no columns)"})
+    # ---- answers and output
+    out, sections, seen = [], [], {}
+    for n, q in enumerate(qs, 1):
+        s, subj = q["sec"], parts[q["block"]]
+        sid = f"{subj}-{s['n']}"
+        if sid not in seen:
+            seen[sid] = True
+            sections.append({"id": sid, "name": f"{SUBJ_NAME[subj]} · Section {s['n']}", "group": SUBJ_NAME[subj], "type": s["type"]})
+        size_b = J.write_png(imgdir / f"q{n:02d}.png", q["rows"], x1 - x0)
+        if size_b > 200_000:
+            raise SystemExit(f"{slug} q{n}: image {size_b // 1000} KB (limit 200 KB)")
+        d = {"id": f"jee_adv-{slug}-q{n:02d}", "number": q["q"], "section": sid, "subject": subj, "chapter": "jee-unsorted", "subtopic": "all", "type": s["type"],
+             "marks": s["marks"], "negative": s["negative"], "stem": f"![Q{n}](img/jee_adv/{slug}/q{n:02d}.png)", "images": [], "reviewed": False, "verification": "official_key"}
+        if s["partial"]:
+            d["partial"] = True
+        if s["type"] in ("mcq", "msq"):
+            d["options"] = ["", "", "", ""]
+        raw = lookup(subj, q["q"])
+        if raw is None:
+            raise SystemExit(f"{slug}: no key entry for {SUBJ_NAME[subj]} Q.{q['q']}")
+        raw = norm_numeric(raw) if s["type"] == "nat" else raw.replace("*", "").strip()
+        if re.match(r"(MARKS TO ALL|BONUS)", raw, re.I):
+            d["answer"], d["dropped"], d["flag"] = None, True, "Marks to all (question dropped by the exam body)."
+        else:
+            d["answer"], alts = parse_answer(raw, s["type"], f"{slug} {SUBJ_NAME[subj]} Q.{q['q']}")
+            d["verified"] = True
+            if alts:
+                d["alt_answers"] = alts
+        out.append(d)
+    if kind == "table":  # every key row must have been used exactly once
+        unused = set(key) - {(parts[q["block"]], q["q"]) for q in qs}
+        if unused:
+            raise SystemExit(f"{slug}: key rows not matched to a question: {sorted(unused)[:6]}")
+    elif set(key) != {q["q"] for q in qs}:
+        raise SystemExit(f"{slug}: inline answers for {sorted(set(key) ^ {q['q'] for q in qs})[:8]} do not match the questions")
+    ev["blocks"] = {parts[b]: [sum(per_block[x] for x in range(b)) + 1, sum(per_block[x] for x in range(b + 1))] for b in range(3)}
+    meta = {"source": f"JEE Advanced {year} · Paper {paper}", "exam": "jee_adv", "year": year, "paper": slug, "label": f"Paper {paper}", "duration_min": 180, "total_marks": total,
+            "interface": "jee", "option_labels": "ABCD", "practice": False, "source_url": entry["paper_url"], "key_url": entry["key_url"],
+            "license": entry.get("license", f"Official question paper and final answer key of JEE (Advanced) {year} (organising IIT). Each question is a crop of the official PDF."),
+            "sections": sections, "negative_fraction": {}}
+    path = CONTENT / "pyq/jee_adv" / f"{slug}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"meta": meta, "questions": out}, indent=1, ensure_ascii=False))
+    return slug, path, meta, ev
+
+
+def build_year(year, only=None, resume=False):
+    slugs, skipped = [], []
     for e in json.loads(MANIFEST.read_text())[str(year)]:
-        slug, path, meta = build_paper(year, e)
+        if only and e["paper"] not in only:
+            continue
+        want = f"{year}p{e['paper']}"
+        if resume and (CONTENT / "pyq/jee_adv" / f"{want}.json").exists():
+            slugs.append(want)
+            continue
+        try:
+            res = build_paper_old(year, e) if e.get("file") else build_paper(year, e)
+        except J.SubjectUnverified as ex:
+            print(f"SKIPPED {want}: {ex}")
+            J.save_evidence("adv-" + want, {"status": "subject_unverified", "reason": str(ex)})
+            skipped.append(want)
+            continue
+        slug, path, meta = res[:3]
+        if len(res) > 3:
+            J.save_evidence("adv-" + slug, {"status": "ok", **res[3]})
         qs = json.loads(path.read_text())["questions"]
         print(f"{slug}: {len(qs)} questions, {meta['total_marks']} marks")
         slugs.append(slug)
+    if only:
+        return slugs, skipped
     reg_path = CONTENT / "sources.json"
     reg = json.loads(reg_path.read_text())
     e0 = json.loads(MANIFEST.read_text())[str(year)][0]
@@ -293,3 +540,4 @@ def build_year(year):
                               "license": f"Official question papers and final answer keys of JEE (Advanced) {year}.", "builder": f"tools/papers/jee_adv_{year}.py",
                               "files": [f"pyq/jee_adv/{s}.json" for s in slugs], "status": "live"}
     reg_path.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
+    return slugs, skipped

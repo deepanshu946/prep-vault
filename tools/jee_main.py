@@ -37,6 +37,12 @@ KEYWORDS = {
 # ---------------------------------------------------------------- scheme
 def scheme(year, n_mcq, n_nat):
     """(marks, negative for MCQ, negative for NAT, attempt limit for NAT or None) per the NTA information bulletin of that year."""
+    if year <= 2019 and n_nat == 0:  # 90 MCQ (30 per subject), 360 marks: +4 / -1 (CBSE bulletins 2015-18, NTA 2019)
+        return 4, 1, 0, None
+    if year == 2020 and n_nat == 5:  # 20 MCQ + 5 numerical per subject, 300 marks; numerical: +4, no negative (NTA bulletin Jan 2020 and Sep 2020)
+        return 4, 1, 0, None
+    if year == 2021 and n_nat == 10:  # 20 MCQ + 10 numerical (attempt any 5), 300 marks; numerical: +4, no negative (NTA bulletin 2021)
+        return 4, 1, 0, 5
     if year >= 2025 and n_nat == 5:  # 20 MCQ + 5 numerical, all compulsory, negative marking in both sections
         return 4, 1, 1, None
     if 2022 <= year <= 2024 and n_nat == 10:  # 20 MCQ + 10 numerical, attempt any 5
@@ -152,11 +158,63 @@ def classify(texts):
     return [SUBJECTS[best[b]][0] for b in range(3)], score
 
 
-def build_paper(year, date, shift, code):
+class SubjectUnverified(Exception):
+    """The subject blocks of a paper could not be established by every independent signal: the paper must not be written as finished."""
+
+
+def structure(year, n_q):
+    """(MCQs, numericals) per subject; the printed question count must be the one that year's bulletin prescribes."""
+    per = n_q // 3
+    if n_q % 3 == 0 and ((year <= 2019 and per == 30) or (year == 2020 and per == 25) or (2021 <= year <= 2024 and per == 30) or (year >= 2025 and per == 25)):
+        return (per, 0) if year <= 2019 else (20, per - 20)
+    raise SystemExit(f"{year}: {n_q} questions does not fit the bulletin structure (3 x 30 MCQ up to 2019, 3 x 25 in 2020, 3 x 30 in 2021-24, 3 x 25 from 2025)")
+
+
+def _tokens(text):
+    return [t[:-1] if t.endswith("s") and len(t) > 3 else t for t in re.findall(r"[a-z]+", text.lower())]
+
+
+def _best(score):
+    """(best permutation of subjects over the three blocks, its total, the runner-up total)."""
+    tot = sorted(((sum(score[b][perm[b]] for b in range(3)), perm) for perm in itertools.permutations(range(3))), reverse=True)
+    return tot[0][1], tot[0][0], tot[1][0]
+
+
+def verify_subjects(slug, texts, blocks):
+    """Subject of each block from three keyword signals that must all agree: (1) the substring classifier, (2) whole-word scores, (3) the per-question majority
+    inside each block. MathonGo PDFs print no subject headers, so structure (block sizes) and the boundary images are checked separately.
+    Returns (subject ids in block order, evidence); raises SubjectUnverified on any disagreement."""
+    block_text = [" ".join(texts[a:a + nm + nn]) for a, nm, nn in blocks]
+    det1, score1 = classify(block_text)
+    kw = {s: {w[:-1] if w.endswith("s") and len(w) > 3 else w for w in KEYWORDS[s]} for s, _ in SUBJECTS}
+    score2 = [[sum(1 for t in _tokens(bt) if t in kw[s]) for s, _ in SUBJECTS] for bt in block_text]
+    perm2, top, second = _best(score2)
+    det2 = [SUBJECTS[perm2[b]][0] for b in range(3)]
+    det3, shares = [], []
+    for a, nm, nn in blocks:
+        votes = {s: 0 for s, _ in SUBJECTS}
+        for t in texts[a:a + nm + nn]:
+            sc = {s: sum(1 for x in _tokens(t) if x in kw[s]) for s, _ in SUBJECTS}
+            m = max(sc.values())
+            if m and list(sc.values()).count(m) == 1:
+                votes[max(sc, key=sc.get)] += 1
+        win = max(votes, key=votes.get)
+        det3.append(win)
+        shares.append({"votes": votes, "share": round(votes[win] / max(1, sum(votes.values())), 2)})
+    ev = {"substring_classifier": det1, "word_classifier": det2, "per_question_majority": det3, "word_scores": score2, "majority_votes": shares, "margin": [top, second]}
+    if not (det1 == det2 == det3) or len(set(det1)) != 3 or top < 1.3 * second or any(s["share"] < 0.5 for s in shares):
+        raise SubjectUnverified(f"{slug}: subject signals disagree or are weak: {ev}")
+    return det1, ev
+
+
+def build_paper(year, date, shift, code, file=None):
+    """`file`: PDF path relative to sources/jee/ (local mode: nothing is downloaded); otherwise the MathonGo short link `code` is fetched into the cache."""
     slug = f"{date.replace('-', '')}s{shift}"
     label = f"{int(date[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(date[5:7]) - 1]} · Shift {shift}"
-    pdf = CACHE / f"{slug}.pdf"
+    pdf = REPO / "sources/jee" / file if file else CACHE / f"{slug}.pdf"
     if not pdf.exists():
+        if file:
+            raise SystemExit(f"{slug}: local source {pdf} is missing (python3 tools/jee_fetch_sources.py)")
         download(code, pdf)
     words, size = pdf_words(pdf)
     key = read_key(pdf, len(size))
@@ -214,37 +272,34 @@ def build_paper(year, date, shift, code):
         return any(w.startswith("(1)") for w in t) and any(w.startswith("(4)") for w in t)
     # Every paper from 2020 on has 3 subjects x (20 MCQ, then the numericals). Structure comes from that and the question count;
     # the printed "(1)..(4)" options are only a cross-check (a numerical stem can contain such text), and an MCQ key must be 1-4.
-    if len(qs) % 3 or len(qs) // 3 < 25:
-        raise SystemExit(f"{slug}: {len(qs)} questions does not fit 3 subjects of 20 MCQ + numericals")
-    per_subject = len(qs) // 3
-    blocks = [(b * per_subject, 20, per_subject - 20) for b in range(3)]
+    n_mcq, n_nat = structure(year, len(qs))
+    per_subject = n_mcq + n_nat
+    blocks = [(b * per_subject, n_mcq, n_nat) for b in range(3)]
     for a, nm, nn in blocks:
         for j in range(nm + nn):
             q = qs[a + j]
             if (j < nm) != is_mcq(q):
                 print(f"  note {slug} q{a + j + 1}: options {'not found' if j < nm else 'text found'} in the question text; kept as {'MCQ' if j < nm else 'numerical'} by position")
-            if j < nm and key[q["n"]] not in ("1", "2", "3", "4"):
+            if j < nm and re.fullmatch(r"\d+", key[q["n"]]) and key[q["n"]] not in ("1", "2", "3", "4"):
                 raise SystemExit(f"{slug} q{q['n']}: MCQ key '{key[q['n']]}' is not 1-4")
-    subj, score = classify([" ".join(texts[a:a + nm + nn]) for a, nm, nn in blocks])
-    if len(set(subj)) != 3:
-        raise SystemExit(f"{slug}: could not tell the subjects apart {score}")
-    n_mcq, n_nat = blocks[0][1], blocks[0][2]
+    subj, evidence = verify_subjects(slug, texts, blocks)
     marks_, neg_m, neg_n, limit = scheme(year, n_mcq, n_nat)
     sections, out = [], []
     names = dict(SUBJECTS)
     for (a, nm, nn), s in zip(blocks, subj):
         sections.append({"id": f"{s}-a", "name": f"{names[s]} · Section A", "group": names[s], "type": "mcq"})
-        sec_b = {"id": f"{s}-b", "name": f"{names[s]} · Section B", "group": names[s], "type": "nat"}
-        if limit:
-            sec_b["attempt_limit"] = limit
-        sections.append(sec_b)
+        if nn:
+            sec_b = {"id": f"{s}-b", "name": f"{names[s]} · Section B", "group": names[s], "type": "nat"}
+            if limit:
+                sec_b["attempt_limit"] = limit
+            sections.append(sec_b)
         for j in range(nm + nn):
             n = a + j + 1
             mcq = j < nm
             raw = key[n]
             q = {"id": f"jee_main-{slug}-q{n:02d}", "number": n, "section": f"{s}-{'a' if mcq else 'b'}", "subject": s, "chapter": "jee-unsorted", "subtopic": "all",
                  "type": "mcq" if mcq else "nat", "marks": marks_, "negative": neg_m if mcq else neg_n,
-                 "stem": f"![Q{n}](img/jee_main/{slug}/q{n:02d}.png)", "images": [], "reviewed": False, "verification": "source_key"}
+                 "stem": f"![Q{n}](img/jee_main/{slug}/q{n:02d}.png)", "images": [], "reviewed": False, "verification": "official_key"}
             if mcq:
                 q["options"] = ["", "", "", ""]
             try:
@@ -252,6 +307,7 @@ def build_paper(year, date, shift, code):
                 if mcq and v not in (1, 2, 3, 4):
                     raise ValueError
                 q["answer"] = int(v) - 1 if mcq else (int(v) if v == int(v) else v)
+                q["verified"] = True
             except ValueError:
                 q["answer"], q["dropped"], q["flag"] = None, True, f"Key printed as '{raw}': check against the NTA final key."
             out.append(q)
@@ -263,7 +319,8 @@ def build_paper(year, date, shift, code):
     path = CONTENT / "pyq/jee_main" / f"{slug}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"meta": meta, "questions": out}, indent=1, ensure_ascii=False))
-    return slug, path, meta, [len(q["stem"]) for q in out]
+    evidence["blocks"] = {s: [a + 1, a + nm + nn] for (a, nm, nn), s in zip(blocks, subj)}
+    return slug, path, meta, evidence
 
 
 def register(year, slugs, builder, license, paper_url=PAGE_URL, key_url=PAGE_URL):
@@ -279,21 +336,47 @@ LICENSE = {"mathongo": "Question papers: National Testing Agency. Copies from th
            "nta_response": "Question papers and final answer keys: National Testing Agency (JEE Main). Question images from NTA candidate response sheets (candidate details and responses not used)."}
 
 
-def build_year(year, only=None):
-    """Build every shift of a year listed in the manifest. An entry is a MathonGo shift ({date, shift, code}) or an NTA one ({date, shift, src: nta, url, key_url})."""
+EVIDENCE = REPO / "reports/jee_2015_2023_subjects.json"
+
+
+def save_evidence(slug, ev):
+    """paper -> subject block ranges and the signals behind them (audit trail; `null` = not verified)."""
+    d = json.loads(EVIDENCE.read_text()) if EVIDENCE.exists() else {}
+    d[slug] = ev
+    EVIDENCE.parent.mkdir(exist_ok=True)
+    EVIDENCE.write_text(json.dumps(dict(sorted(d.items())), indent=1, ensure_ascii=False) + "\n")
+
+
+def build_year(year, only=None, resume=False):
+    """Build every shift of a year listed in the manifest. An entry is a MathonGo shift ({date, shift, code[, file]}) or an NTA one ({date, shift, src: nta, url, key_url}).
+    `file` (path under sources/jee/) = local mode: nothing is downloaded. resume=True keeps papers already written. A paper whose subjects cannot be verified is
+    not written; its reason is recorded in the subject evidence file and returned in `skipped`."""
     import jee_nta
     shifts = json.loads(MANIFEST.read_text())[str(year)]
-    slugs, srcs = [], set()
+    slugs, srcs, skipped = [], set(), []
     for s in shifts:
         if only and f"{s['date']}:{s['shift']}" not in only:
             continue
         src = s.get("src", "mathongo")
         srcs.add(src)
-        slug, path, meta = (jee_nta.build_paper(year, s) if src in ("nta", "nta_response") else build_paper(year, s["date"], s["shift"], s["code"]))[:3]
+        want = f"{s['date'].replace('-', '')}s{s['shift']}"
+        if resume and (CONTENT / "pyq/jee_main" / f"{want}.json").exists():
+            slugs.append(want)
+            continue
+        try:
+            res = jee_nta.build_paper(year, s) if src in ("nta", "nta_response") else build_paper(year, s["date"], s["shift"], s["code"], s.get("file"))
+        except SubjectUnverified as e:
+            print(f"SKIPPED {want}: {e}")
+            save_evidence(want, {"status": "subject_unverified", "reason": str(e)})
+            skipped.append(want)
+            continue
+        slug, path, meta = res[:3]
+        if len(res) > 3 and res[3]:
+            save_evidence(slug, {"status": "ok", **res[3]})
         print(f"{slug}: {len(json.loads(path.read_text())['questions'])} questions")
         slugs.append(slug)
     if not only:
         lic = " ".join(LICENSE[x] for x in sorted(srcs))
         nta_only = srcs <= {"nta", "nta_response"}  # NTA-sourced years point at the NTA site, never at a candidate's response sheet
         register(year, slugs, f"tools/papers/jee_main_{year}.py", lic, *(["https://jeemain.nta.nic.in/"] * 2 if nta_only else []))
-    return slugs
+    return slugs, skipped
