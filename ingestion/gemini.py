@@ -8,6 +8,8 @@ the verified transcription. What matters: when the two models AGREE, how often a
 import base64, json, re, subprocess, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
+from .paddle_clean import cut_loops, drop_tables
+
 REPO = Path(__file__).resolve().parent.parent
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 MODELS = {"flash": ["gemini-flash-latest", "gemini-3-flash-preview"], "lite": ["gemini-flash-lite-latest"], "qwen": None}  # first that answers
@@ -166,6 +168,8 @@ def split_options(raw, labels="1234"):
 
 def paddle_entry(raw, labels="1234"):
     """Raw PaddleOCR-VL text -> {"stem", "options"} in the site's format ($..$ math). Not passed through repair(): that one turns \\n into newlines."""
+    raw, _ = cut_loops(raw)  # a picture the reader kept repeating (older reads may still contain it)
+    raw, _ = drop_tables(raw)  # table rows are not kept as text: the reviewer draws a figure box around the table
     stem, opts = split_options(fix_math(raw), labels)
     stem = re.sub(r"^\s*Q\s*\.?\s*\d+(?:\s*[.:)]|(?=\s))\s*", "", stem)  # the image's own "Q39." / "Q.7" label
     return {"stem": stem, "options": opts}

@@ -36,4 +36,16 @@ assert paddle_entry("Pick:\n(1) a\n(2) b", "ABCD")["options"] == [] and paddle_e
 # numerical question: no options, text untouched
 assert paddle_entry("The value is ___.") == {"stem": "The value is ___.", "options": []}
 assert split_options("(1) alone") == ("(1) alone", [])
+
+# figure/table cleanup (paddle_clean): loops are cut, picture options and normal text are not, tables become a figure-box job
+from .paddle_clean import cut_loops, drop_tables, loop_at
+loop = "Which ion?\n" + "".join(f"({c}) \\([FeCl_4]^{{2-}}\\)\n" for c in "EFGHIJKL")
+assert cut_loops(loop) == ("Which ion?\n(E) \\([FeCl_4]^{2-}\\)", True) or cut_loops(loop)[1], cut_loops(loop)
+assert loop_at("(1) \\(\\overrightarrow{v}\\)\n(2) \\(\\overrightarrow{v}\\)\n(3) \\(\\overrightarrow{v}\\)\n(4) \\(\\overrightarrow{v}\\)") is None  # 4 picture options
+t = "Structure: " + "\\mathrm{O} \\quad " * 30
+assert cut_loops(t) == ("Structure: \\mathrm{O} \\quad", True), cut_loops(t)
+assert cut_loops("A normal question about $x^{2} + 2x = 0$ with (1) 1 (2) 2") == ("A normal question about $x^{2} + 2x = 0$ with (1) 1 (2) 2", False)
+assert cut_loops("Fill ________________________ and ..........................") [1] is False
+assert drop_tables("Match:\n| A | I |\n|---|---|\n| B | II |\nChoose:") == ("Match:\nChoose:", 3)
+assert paddle_entry("Match:\n| A | I |\n|---|---|\n(1) x\n(2) y")["options"] == ["x", "y"]
 print("ok")

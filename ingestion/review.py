@@ -11,6 +11,7 @@ import contextlib, fcntl, functools, html, json, re, subprocess, sys
 from pathlib import Path
 
 from . import gemini as G
+from .paddle_clean import drop_tables, loop_at
 
 REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
@@ -91,6 +92,10 @@ def prep(paper_id):
             flags.append("empty stem")
         if fails:
             flags.append("LaTeX does not render")
+        if raw[k].get("looped") or loop_at(raw[k]["raw"]) is not None:
+            flags.append("the reader repeated itself over a figure: text cut there, check the rest against the image")
+        if drop_tables(raw[k]["raw"])[1]:
+            flags.append("table in the image: not kept as text, draw a figure box around it")
         empty = [i + 1 for i, o in enumerate(e["options"]) if not o.strip()]
         if empty:
             flags.append(f"empty option(s) {empty}: picture options?")
