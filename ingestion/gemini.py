@@ -137,7 +137,7 @@ MARK = re.compile(r"(?<![A-Za-z0-9])[(〈<]\s*(\d)\s*[)〉>]")  # (1)  〈1〉  
 def fix_math(t):
     r"""PaddleOCR writes math as \( .. \) and \[ .. \]; the site (remark-math) only reads $..$ and $$..$$, so the formulas would show
     as raw text. Deterministic conversion; leaves everything else untouched (no \n / \t guessing: \neq, \nu, \nabla stay intact)."""
-    t = re.sub(r"\\\[\s*(.+?)\s*\\\]", lambda m: "\n$$" + m[1] + "$$\n", t, flags=re.S)
+    t = re.sub(r"\\\[\s*(.+?)\s*\\\]", lambda m: "\n\n$$\n" + m[1] + "\n$$\n\n", t, flags=re.S)
     return re.sub(r"\\\(\s*(.+?)\s*\\\)", lambda m: "$" + m[1] + "$", t, flags=re.S)
 
 

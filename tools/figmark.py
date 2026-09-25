@@ -30,7 +30,23 @@ def load_marks(p):
     d = read_json(p, {})
     if "marks" not in d and "status" not in d:  # older format: {q: [boxes]}
         d = {"marks": d, "status": {}}
-    return {"marks": d.get("marks", {}), "status": d.get("status", {})}
+    return {"marks": d.get("marks", {}), "status": d.get("status", {}), "edits": d.get("edits", {})}
+
+
+def texts_of(paper):
+    """{qNN: {stem, options}}: the extracted text as it would be stored (root mode: from the reader's raw output)."""
+    raw = read_json(paper["marks"].parent / "read" / "paddle.json", {})
+    if not raw:
+        return {}
+    sys.path.insert(0, str(REPO))
+    from ingestion.gemini import paddle_entry
+    return {k: paddle_entry(v["raw"]) for k, v in raw.items()}
+
+
+def render(entry):
+    """Markdown + LaTeX -> html with the site's own renderer (tools/render_md.mjs)."""
+    r = subprocess.run(["node", str(HERE / "render_md.mjs")], input=json.dumps({"q": entry}), capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)["q"]
 
 
 def main():
@@ -96,7 +112,7 @@ def main():
                 p = self._paper()
                 if not p:
                     return self._send(404, b"no such paper", "text/plain")
-                self._send(200, {"images": names(p), **load_marks(p["marks"]), "results": read_json(p["results"], {}), "options": a.options})
+                self._send(200, {"images": names(p), **load_marks(p["marks"]), "results": read_json(p["results"], {}), "texts": texts_of(p), "options": a.options})
             elif path.startswith("/img/"):
                 p = papers.get(path.split("/")[2]) if path.count("/") == 3 else None
                 n = path.split("/")[3] if p else ""
@@ -117,13 +133,19 @@ def main():
             if path == "/save":
                 try:
                     d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
-                    assert isinstance(d.get("marks"), dict) and isinstance(d.get("status"), dict)
+                    assert isinstance(d.get("marks"), dict) and isinstance(d.get("status"), dict) and isinstance(d.get("edits", {}), dict)
                 except Exception:
                     return self._send(400, b"bad json", "text/plain")
                 tmp = p["marks"].with_suffix(".tmp")
                 tmp.write_text(json.dumps(d, indent=1))
                 os.replace(tmp, p["marks"])  # never leave a half-written file
                 self._send(200, b"ok", "text/plain")
+            elif path == "/render":
+                try:
+                    e = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+                    self._send(200, render({"stem": str(e.get("stem", "")), "options": [str(o) for o in e.get("options", [])]}))
+                except Exception as err:
+                    self._send(500, {"error": str(err)[:300]})
             elif path == "/finalize" and a.root:
                 pid = (parse_qs(urlparse(self.path).query).get("paper") or [""])[0]
                 exam, _, paper = pid.partition("-")

@@ -31,6 +31,9 @@
   .qcard .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 10px; } .qcard .opt { display: flex; gap: 8px; } .qcard .opt b { font: 600 13px system-ui; color: #555; min-width: 24px; }
   .md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}.md p{margin:0 0 .6em}.md-p{display:block}
   .md table{border-collapse:collapse;font-size:14px;margin:6px 0}.md th,.md td{padding:5px 10px;border-bottom:1px solid #ddd;text-align:left}.md img{display:block;max-height:420px;margin:6px 0}
+  #editor { display: none; border: 1px solid var(--accent); border-radius: 8px; background: var(--panel); padding: 10px 14px; } #editor.on { display: block; }
+  #editor label { display: block; color: var(--muted); font-size: 12px; margin: 8px 0 3px; } #editor textarea { width: 100%; background: #0e1016; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font: 13px ui-monospace, Menlo, monospace; resize: vertical; }
+  #editor .row { display: flex; gap: 10px; align-items: center; margin-top: 8px; color: var(--muted); font-size: 12px; }
   #result { display: none; position: fixed; inset: 0; background: #000b; z-index: 9; align-items: center; justify-content: center; } #result .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; max-width: 640px; max-height: 80vh; overflow: auto; }
   #result li { margin: 4px 0; } #result a { color: var(--accent); cursor: pointer; }
 </style>
@@ -39,19 +42,20 @@
   <div id="bar">
     <select id="paper"></select><span id="prog"></span>
     <button id="prev">&larr;</button><button id="next">&rarr;</button><b id="title" style="min-width:44px"></b>
-    <button id="approve" class="ok">Approve (Enter)</button><button id="reject" class="no">Reject (r)</button><button id="undo">Undo box (u)</button>
+    <button id="approve" class="ok">Approve (Enter)</button><button id="reject" class="no">Reject (r)</button><button id="undo">Undo box (u)</button><button id="edit">Edit text (e)</button>
     <button id="finalize" class="go">Finalize paper…</button><span id="saved"></span>
   </div>
   <div id="flags"></div>
   <p class="hint">Drag a box around each figure (whole figure with its labels, no question text), then press <kbd>s</kbd> for the stem or <kbd>1</kbd>–<kbd>4</kbd> for an option. Drag a corner to resize, the inside to move, <kbd>Del</kbd> removes the selected box. No figure and the text is right: <kbd>Enter</kbd>. Text wrong: <kbd>r</kbd>.</p>
   <div id="cols">
     <div><div id="wrap"><canvas id="cv"></canvas><div id="chooser"></div></div><div id="boxes"></div></div>
+    <div id="editor"></div>
     <div id="panels"></div>
   </div>
 </div>
 <div id="result"><div class="box"><div id="resbody"></div><p><button id="resclose">Close</button></p></div></div>
 <script>
-let S = { images: [], marks: {}, status: {}, results: {}, options: 4 }, PL = [], P = null, cur = 0, img = new Image(), scale = 1, sel = -1, drag = null, pending = null;
+let S = { images: [], marks: {}, status: {}, edits: {}, texts: {}, results: {}, options: 4 }, PL = [], P = null, cur = 0, img = new Image(), scale = 1, sel = -1, drag = null, pending = null;
 const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d');
 const key = i => S.images[i].replace('.png', '');
 const M = () => S.marks[key(cur)] || [];
@@ -63,7 +67,7 @@ let saveT;
 function save() {
   clearTimeout(saveT);
   saveT = setTimeout(async () => {
-    const r = await fetch('/save?' + q(), { method: 'POST', body: JSON.stringify({ marks: S.marks, status: S.status }) });
+    const r = await fetch('/save?' + q(), { method: 'POST', body: JSON.stringify({ marks: S.marks, status: S.status, edits: S.edits }) });
     $('saved').textContent = r.ok ? 'saved ✓ ' + new Date().toLocaleTimeString() : 'SAVE FAILED'; $('saved').style.color = r.ok ? '' : 'var(--bad)';
   }, 150);
 }
@@ -76,7 +80,7 @@ function side() {
   $('side').innerHTML = '';
   S.images.forEach((n, i) => {
     const st = S.status[key(i)], f = (S.marks[key(i)] || []).length, d = document.createElement('div'); if (i === cur) d.className = 'cur';
-    d.innerHTML = `<span>${key(i)}${f ? ` <span class="fg">▣${f}</span>` : ''}</span><span class="st ${st || ''}">${st === 'approved' ? '✓' : st === 'rejected' ? '✗' : '·'}</span>`;
+    d.innerHTML = `<span>${key(i)}${f ? ` <span class="fg">▣${f}</span>` : ''}${S.edits[key(i)] ? ' <span class="fg" title="edited">✎</span>' : ''}</span><span class="st ${st || ''}">${st === 'approved' ? '✓' : st === 'rejected' ? '✗' : '·'}</span>`;
     d.onclick = () => go(i); $('side').appendChild(d);
   });
   progress();
@@ -86,7 +90,7 @@ function go(i) {
   img = new Image(); img.onload = () => {
     scale = Math.min(1.3, Math.max(560, Math.min(1240, $('main').clientWidth - 40)) / img.naturalWidth); cv.width = Math.round(img.naturalWidth * scale); cv.height = Math.round(img.naturalHeight * scale); draw(); boxes(); preview();
   };
-  img.src = `/img/${encodeURIComponent(P)}/${S.images[cur]}`; $('title').textContent = key(cur); side(); panels();
+  img.src = `/img/${encodeURIComponent(P)}/${S.images[cur]}`; $('title').textContent = key(cur); side(); panels(); editor();
   const t = document.querySelector('#side .cur'); if (t) t.scrollIntoView({ block: 'nearest' });
 }
 function panels() {
@@ -100,7 +104,41 @@ function panels() {
     else { const b = document.createElement('pre'); b.textContent = p.body; d.appendChild(b); }
     el.appendChild(d);
   });
+  if (S.edits[key(cur)]) showEdited(key(cur));
   preview();
+}
+const cardHtml = r => '<div class="qcard">' + r.stem + '<div class="opts">' + r.options.map((h, i) => `<div class="opt"><b>(${i + 1})</b><div>${h}</div></div>`).join('') + '</div></div>';
+const original = k => S.texts[k] || { stem: '', options: [] };
+const effective = k => S.edits[k] || original(k);
+const nOpts = k => { const m = (S.results[k] || {}).meta || {}; return m.type === 'nat' ? 0 : Math.max(m.options || 0, original(k).options.length); };
+let renderT, editorOn = false;
+function showEdited(k, html) {  // put the rendered edited text into the site-preview panel
+  const body = document.querySelector('#panels .panel .body'); if (!body || k !== key(cur)) return;
+  if (html) S.rendered = { ...(S.rendered || {}), [k]: html };
+  const h = (S.rendered || {})[k]; if (!h) return renderNow(k);
+  body.innerHTML = h; preview();
+}
+async function renderNow(k) {
+  const e = effective(k); const r = await (await fetch('/render?' + q(), { method: 'POST', body: JSON.stringify(e) })).json();
+  if (r.error) { $('saved').textContent = 'render failed'; return; }
+  S.rendered = { ...(S.rendered || {}), [k]: cardHtml(r) }; showEdited(k);
+}
+function editor() {
+  const ed = $('editor'), k = key(cur); ed.className = editorOn ? 'on' : ''; if (!editorOn) { ed.innerHTML = ''; return; }
+  const e = effective(k), n = nOpts(k);
+  ed.innerHTML = `<b>Edit the extracted text</b> <span style="color:var(--muted)">(markdown + $LaTeX$ — the preview below updates as you type; what you see there is what gets stored)</span><label>Stem</label><textarea data-i="-1" rows="3"></textarea>` +
+    Array.from({ length: n }, (_, i) => `<label>Option (${i + 1})${(S.marks[k] || []).some(b => b.part === 'option:' + (i + 1)) ? ' — replaced by the figure you marked' : ''}</label><textarea data-i="${i}" rows="1"></textarea>`).join('') +
+    `<div class="row"><button id="resetEdit">Reset to extracted text</button><span>${S.edits[k] ? 'edited ✎' : 'not edited'}</span></div>`;
+  ed.querySelectorAll('textarea').forEach(t => {
+    const i = +t.dataset.i; t.value = i < 0 ? e.stem : (e.options[i] || '');
+    const fit = () => { t.style.height = 'auto'; t.style.height = Math.min(320, t.scrollHeight + 2) + 'px'; }; fit();
+    t.oninput = () => {
+      fit(); const cur_ = { stem: ed.querySelector('[data-i="-1"]').value, options: [...ed.querySelectorAll('textarea')].filter(x => +x.dataset.i >= 0).map(x => x.value) };
+      const o = original(k); if (JSON.stringify(cur_) === JSON.stringify({ stem: o.stem, options: [...o.options, ...Array(Math.max(0, cur_.options.length - o.options.length)).fill('')].slice(0, cur_.options.length) })) delete S.edits[k]; else S.edits[k] = cur_;
+      clearTimeout(renderT); renderT = setTimeout(() => { renderNow(k); save(); side(); ed.querySelector('.row span').textContent = S.edits[k] ? 'edited ✎' : 'not edited'; }, 350);
+    };
+  });
+  $('resetEdit').onclick = () => { delete S.edits[k]; delete (S.rendered || {})[k]; save(); side(); panels(); editor(); };
 }
 function preview() {  // the site preview follows the boxes: a marked option shows its image INSTEAD of the extracted text, a stem figure goes under the stem
   const card = document.querySelector('#panels .qcard'); if (!card || !img.naturalWidth) return;
@@ -182,18 +220,19 @@ window.onmouseup = e => {
   } else changed();
 };
 window.onkeydown = e => {
-  if (e.target.tagName === 'SELECT' || $('result').style.display === 'flex') return;
+  if (['SELECT', 'TEXTAREA', 'INPUT'].includes(e.target.tagName) || $('result').style.display === 'flex') return;
   if (pending) { const ch = $('chooser'); if (e.key === 'Escape') { pending = null; ch.style.display = 'none'; draw(); } else if (e.key === 's') ch.add('stem'); else if (/^[1-9]$/.test(e.key) && +e.key <= S.options) ch.add('option:' + e.key); return; }
   if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1);
-  else if (e.key === 'Enter' || e.key === 'a') $('approve').click(); else if (e.key === 'r') $('reject').click(); else if (e.key === 'u') $('undo').click();
+  else if (e.key === 'Enter' || e.key === 'a') $('approve').click(); else if (e.key === 'r') $('reject').click(); else if (e.key === 'u') $('undo').click(); else if (e.key === 'e') { e.preventDefault(); $('edit').click(); }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && sel >= 0) { M().splice(sel, 1); sel = -1; changed(); }
 };
 $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
 $('approve').onclick = () => setStatus('approved'); $('reject').onclick = () => setStatus('rejected');
+$('edit').onclick = () => { editorOn = !editorOn; editor(); if (editorOn) { const t = document.querySelector('#editor textarea'); if (t) t.focus(); } };
 $('undo').onclick = () => { if (M().length) { M().pop(); sel = -1; changed(); } };
 $('resclose').onclick = () => { $('result').style.display = 'none'; };
 $('finalize').onclick = async () => {
-  const b = $('finalize'); b.disabled = true; b.textContent = 'Finalizing…'; await new Promise(r => { clearTimeout(saveT); saveT = null; fetch('/save?' + q(), { method: 'POST', body: JSON.stringify({ marks: S.marks, status: S.status }) }).then(r); });
+  const b = $('finalize'); b.disabled = true; b.textContent = 'Finalizing…'; await new Promise(r => { clearTimeout(saveT); saveT = null; fetch('/save?' + q(), { method: 'POST', body: JSON.stringify({ marks: S.marks, status: S.status, edits: S.edits }) }).then(r); });
   let html; try { const r = await (await fetch('/finalize?' + q(), { method: 'POST' })).json();
     if (r.error) html = `<h3>Finalize failed</h3><pre>${r.error.replace(/</g, '&lt;')}</pre>`;
     else { const pr = Object.entries(r.problems || {}); html = `<h3>Finalized</h3><ul><li>stored with text: <b>${r.written}</b></li><li>rejected (sent to the rejects queue): <b>${r.rejected}</b></li><li>not reviewed yet: <b>${r.pending}</b></li></ul>` + (pr.length ? `<h4>Not stored, needs your attention (${pr.length})</h4><ul>${pr.map(([k, e]) => `<li><a onclick="document.getElementById('result').style.display='none';go(S.images.indexOf('${k}.png'))">${k}</a>: ${e.join('; ').replace(/</g, '&lt;')}</li>`).join('')}</ul>` : ''); }

@@ -10,6 +10,7 @@
   review                                  write data/ingest/llm_queue.jsonl (all non-auto records), print summary
   review prep EXAM/PAPER                  PaddleOCR reads a paper's image-only questions for the review site (see ingestion/review.py)
   review finalize EXAM/PAPER              approved questions -> tools/jee_text + content, rejected -> data/review/rejects.jsonl
+  review resolve FILE.json                rejected questions transcribed by hand ({paper: {qNN: {stem, options, figs}}}) -> same checks + storage
   status                                  jobs, routes, duplicates
   bench [--only EXAM|EXAM-YEAR] [--ocr]   PDF adapter vs hand-verified content -> reports/ingest_bench.md
                                           (--ocr: ignore text layers and OCR every page, to measure OCR accuracy)
@@ -53,7 +54,7 @@ def main(argv=None):
             iss = Counter(i for r in recs for i in r["validation"]["issues"])
             print(p, dict(Counter(r["processing"]["route"] for r in recs)), dict(iss.most_common()))
         return 0
-    if a.cmd == "review" and a.paths[:1] in (["prep"], ["finalize"]):  # human review of PaddleOCR text + figures (ingestion/review.py)
+    if a.cmd == "review" and a.paths[:1] in (["prep"], ["finalize"], ["resolve"]):  # human review of PaddleOCR text + figures (ingestion/review.py)
         from . import review
         return 0 if getattr(review, a.paths[0])(a.paths[1]) is not False else 1
     if a.cmd == "review":

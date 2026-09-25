@@ -7,7 +7,7 @@
 
 Text is stored untagged (chapter stays jee-unsorted, paper stays mock-only) until a tagging step runs.
 """
-import html, json, re, subprocess, sys
+import contextlib, fcntl, functools, html, json, re, subprocess, sys
 from pathlib import Path
 
 from . import gemini as G
@@ -20,6 +20,17 @@ import jee_text as J  # noqa: E402  (check_entry, apply, key_of, scan_of, paper_
 
 IMG_ONLY = re.compile(r"^!\[[^\]]*\]\(img/[^)]*\)\s*$")
 FIGWORDS = re.compile(r"\b(figure|fig\.|diagram|graph|circuit|shown|arrangement|set ?up|as under)\b", re.I)
+
+
+def locked(fn):
+    """One writer at a time for tools/jee_text + content (Finalize on the site, resolve, tagging in the conveyor)."""
+    @functools.wraps(fn)
+    def wrapper(*a, **kw):
+        REVIEW.mkdir(parents=True, exist_ok=True)
+        with (REVIEW / ".lock").open("w") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            return fn(*a, **kw)
+    return wrapper
 
 
 def _split(paper_id):
@@ -106,11 +117,69 @@ def build_entry(read, boxes, q):
     return e
 
 
+def _store(exam, paper, entries, keys):
+    """Write tools/jee_text entries, merge them into content (jee_text.apply cuts the crops) and check they landed.
+    apply() leaves a question as its image when a crop fails, so a stem that is still an image = failure. -> {key: [errors]}"""
+    if not keys:
+        return {}
+    tf = J.TEXT / exam / f"{paper}.json"
+    tf.parent.mkdir(parents=True, exist_ok=True)
+    tf.write_text(json.dumps(entries, indent=1, ensure_ascii=False))
+    J.apply(verbose=True)
+    after = {J.key_of(q): q for q in json.loads(J.paper_file(exam, paper).read_text())["questions"]}
+    failed = {k: ["a figure box has no ink in it (or is outside the image), so the question was left as its image: redraw the box"]
+              for k in keys if IMG_ONLY.match((after[k].get("stem") or "").strip())}
+    for k in failed:
+        del entries[k]
+    if failed:
+        tf.write_text(json.dumps(entries, indent=1, ensure_ascii=False))
+    return failed
+
+
+@locked
+def resolve(path):
+    """Questions rejected in review that a stronger reader (Claude) transcribed by hand.
+    FILE = {"jee_main/20240127s1": {"q13": {"stem": "...", "options": [...], "figs": [[x0, y0, x1, y1]]}}}
+    Same checks and storage as approved questions (+ every string must render in KaTeX); resolved keys leave rejects.jsonl for rejects.done.jsonl."""
+    data = json.loads(Path(path).read_text())
+    rj, done = REVIEW / "rejects.jsonl", REVIEW / "rejects.done.jsonl"
+    report = {}
+    for pid, new in data.items():
+        exam, paper, _ = _split(pid)
+        byk = {J.key_of(q): q for q in json.loads(J.paper_file(exam, paper).read_text())["questions"]}
+        tf = J.TEXT / exam / f"{paper}.json"
+        entries = json.loads(tf.read_text()) if tf.exists() else {}
+        problems, ok = {}, []
+        for k, e in new.items():
+            e = {"stem": e["stem"], "options": e.get("options", []), "figs": e.get("figs", [])}
+            errs = J.check_entry(byk[k], e) + [f"option {i + 1} is empty" for i, o in enumerate(e["options"]) if not o.strip()]
+            errs += ["LaTeX does not render" for x in G.norm([e["stem"]] + e["options"]) if x is None][:1]
+            if errs:
+                problems[k] = errs
+            else:
+                entries[k] = e
+                ok.append(k)
+        problems.update(_store(exam, paper, entries, ok))
+        ok = [k for k in ok if k not in problems]
+        report[pid] = {"stored": ok, "problems": problems}
+        if ok and rj.exists():
+            lines = [json.loads(l) for l in rj.read_text().splitlines()]
+            keep = [r for r in lines if not (r["paper"] == pid and r["key"] in ok)]
+            with done.open("a") as f:
+                f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in lines if r not in keep)
+            rj.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep))
+    print(json.dumps(report, ensure_ascii=False))
+    return report
+
+
+@locked
 def finalize(paper_id):
     exam, paper, d = _split(paper_id)
     st = json.loads((d / "marks.json").read_text()) if (d / "marks.json").exists() else {}
-    status, marks = st.get("status", {}), st.get("marks", {})
+    status, marks, edits = st.get("status", {}), st.get("marks", {}), st.get("edits", {})
     reads = {k: G.paddle_entry(v["raw"]) for k, v in json.loads((d / "read" / "paddle.json").read_text()).items()}
+    for k, e in edits.items():  # text the reviewer edited on the site replaces what the reader extracted
+        reads[k] = {"stem": e["stem"], "options": [o for o in e["options"]]}
     doc = json.loads(J.paper_file(exam, paper).read_text())
     byk = {J.key_of(q): q for q in doc["questions"]}
     tf = J.TEXT / exam / f"{paper}.json"
@@ -122,23 +191,19 @@ def finalize(paper_id):
         elif s == "approved":
             e = build_entry(reads[k], marks.get(k, []), byk[k])
             errs = J.check_entry(byk[k], e) + [f"option {i + 1} is empty" for i, o in enumerate(e["options"]) if not o.strip()]
+            if k in edits and any(x is None for x in G.norm([e["stem"]] + e["options"])):
+                errs.append("the edited text has LaTeX that does not render")
             if errs:
                 problems[k] = errs
             else:
                 entries[k] = e
                 written.append(k)
-    if written:
-        tf.parent.mkdir(parents=True, exist_ok=True)
-        tf.write_text(json.dumps(entries, indent=1, ensure_ascii=False))
-        J.apply(verbose=True)
-        after = {J.key_of(q): q for q in json.loads(J.paper_file(exam, paper).read_text())["questions"]}
-        for k in [k for k in written if IMG_ONLY.match((after[k].get("stem") or "").strip())]:  # apply leaves a question as its image when a crop fails
-            problems[k] = ["a figure box has no ink in it (or is outside the image), so the question was left as its image: redraw the box"]
-            written.remove(k)
-            del entries[k]
-            tf.write_text(json.dumps(entries, indent=1, ensure_ascii=False))
+    for k, errs in _store(exam, paper, entries, written).items():
+        problems[k] = errs
+        written.remove(k)
     rj = REVIEW / "rejects.jsonl"
-    seen = {(r["paper"], r["key"]) for r in map(json.loads, rj.read_text().splitlines())} if rj.exists() else set()
+    dn = REVIEW / "rejects.done.jsonl"
+    seen = {(r["paper"], r["key"]) for f_ in (rj, dn) if f_.exists() for r in map(json.loads, f_.read_text().splitlines())}
     with rj.open("a") as f:
         for k in rejected:
             if (paper_id, k) not in seen:

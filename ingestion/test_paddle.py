@@ -3,7 +3,7 @@ from .gemini import fix_math, paddle_entry, split_options
 
 # \( \) -> $ $ and \[ \] -> $$ $$; backslash commands that start with n must survive
 assert fix_math(r"If \(x \neq 0\) and \(\nu = 2\)") == r"If $x \neq 0$ and $\nu = 2$"
-assert fix_math(r"see \[ \frac{a}{b} \] here") == "see \n$$\\frac{a}{b}$$\n here"
+assert fix_math(r"see \[ \frac{a}{b} \] here") == "see \n\n$$\n\\frac{a}{b}\n$$\n\n here"  # fenced: a one-line $$..$$ is inline math to remark-math
 assert fix_math("already $x^2$ math") == "already $x^2$ math"
 assert fix_math(r"mol\(^{-1}\) and \(\nabla f\)") == r"mol$^{-1}$ and $\nabla f$"
 
