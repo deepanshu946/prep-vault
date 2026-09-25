@@ -126,6 +126,9 @@ def build_entry(read, boxes, q):
             if i < len(opts):
                 opts[i] = f"{{fig{len(figs)}}}"
     e = {"stem": stem, "options": opts if q["type"] in ("mcq", "msq") else [], "figs": figs}
+    labels = [str(b.get("label") or "").strip() for b in boxes]  # caption typed under the box on the review site: shown below the cropped image
+    if any(labels):
+        e["fig_labels"] = labels
     return e
 
 
@@ -151,7 +154,7 @@ def _store(exam, paper, entries, keys):
 @locked
 def resolve(path):
     """Questions rejected in review that a stronger reader (Claude) transcribed by hand.
-    FILE = {"jee_main/20240127s1": {"q13": {"stem": "...", "options": [...], "figs": [[x0, y0, x1, y1]]}}}
+    FILE = {"jee_main/20240127s1": {"q13": {"stem": "...", "options": [...], "figs": [[x0, y0, x1, y1]], "fig_labels": ["caption under the figure"]}}}
     Same checks and storage as approved questions (+ every string must render in KaTeX); resolved keys leave rejects.jsonl for rejects.done.jsonl."""
     data = json.loads(Path(path).read_text())
     rj, done = REVIEW / "rejects.jsonl", REVIEW / "rejects.done.jsonl"
@@ -163,7 +166,7 @@ def resolve(path):
         entries = json.loads(tf.read_text()) if tf.exists() else {}
         problems, ok = {}, []
         for k, e in new.items():
-            e = {"stem": e["stem"], "options": e.get("options", []), "figs": e.get("figs", [])}
+            e = {"stem": e["stem"], "options": e.get("options", []), "figs": e.get("figs", []), **({"fig_labels": e["fig_labels"]} if e.get("fig_labels") else {})}
             errs = J.check_entry(byk[k], e) + [f"option {i + 1} is empty" for i, o in enumerate(e["options"]) if not o.strip()]
             errs += ["LaTeX does not render" for x in G.norm([e["stem"]] + e["options"]) if x is None][:1]
             if errs:

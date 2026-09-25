@@ -37,6 +37,12 @@ Total image-only left: 1,113 questions (was 1,563): Main 2025 750 + Main 2026 16
 5. Commit per batch (`Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>`), `git push origin figmark-batch2`. Never push/merge to main.
 6. Tag queue = the embedding pipeline's own guess (`guess` field of `tag_queue.jsonl`); override it only where the image/text clearly shows it is wrong (about half of the low-margin guesses were wrong in 6 Apr S2/8 Apr). `jee_text.check_entry` only flags "graph shown/given/below/above" now, not the bare word "graph".
 
+## Figure captions (added 2026-09-27)
+Every figure box on the review site has a "caption below this figure on PrepVault (optional)" field. It is stored in `marks.json` (`label` on the box), written by Finalize into
+`tools/jee_text/<exam>/<paper>.json` as `"fig_labels": ["...", ""]` (parallel to `figs`; `""` = no caption) and by `jee_text.apply` into the question as the markdown image title
+`![Figure 1](img/... "caption")`; `web/src/components/Md.tsx` renders the title as a caption right below the image (stems, options, practice and mock alike; `Md.test.tsx`).
+Captions for figures that are already stored: add `"fig_labels"` to the entry in `tools/jee_text/<exam>/<paper>.json` (or in a `review resolve` file), then `python3 tools/jee_text.py apply`.
+
 ## Decisions and rules from the user (do not re-litigate)
 - Text extraction = PaddleOCR-VL (Qwen too slow); **no local LLM** for tagging; embeddings only. Figures: the user draws boxes; no automatic figure finder.
 - Reviewer approves/rejects (and may edit); rejected questions are transcribed by Claude (check the formatting), not left as images.
