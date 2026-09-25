@@ -8,8 +8,8 @@ Every JEE Main / Advanced question that the site still shows as an image (`![Qn]
 every question on a local site; nothing is auto-published unseen.
 
 ## Where things live
-- Worktree `/Users/HP/Desktop/Question_bank/.claude/worktrees/figmark`, branch `figmark-tool` (base `ingestion-engine` eb6d253), **pushed to origin, NOT merged to main**.
-  PR: https://github.com/deepanshu946/prep-vault/pull/new/figmark-tool. The user decides when to merge/deploy (Cloudflare Pages from main).
+- Worktree `/Users/HP/Desktop/Question_bank/.claude/worktrees/figmark`. `figmark-tool` was **merged to main by the user on 2026-09-26 (PR #25)**; later batches go on `figmark-batch2` (off origin/main), pushed, PR opened as draft.
+  The user decides when to merge/deploy (Cloudflare Pages from main). Never push/merge to main. The worktree has no `.venv`: use `/Users/HP/Desktop/Question_bank/.venv/bin/python`.
 - Worktree symlinks (git-excluded in `.git/info/exclude`): `data` -> main checkout `data/`, `web/node_modules`, `.venv-vlm`. `.venv` (PyMuPDF, main python) is used by absolute path
   `/Users/HP/Desktop/Question_bank/.venv/bin/python`. `data/` is git-ignored: `ingestion/review_state/` holds a snapshot of the irreplaceable parts (Paddle reads, review marks, queues).
 - Finished content is tracked: `tools/jee_text/jee_main/<paper>.json` (text, figure boxes, tags = source of truth), `content/pyq/jee_main/<paper>.json`, `content/img/jee_main/<paper>/qNN-fK.png`.
@@ -18,11 +18,12 @@ every question on a local site; nothing is auto-published unseen.
 | scope | state |
 |---|---|
 | JEE Main 2024 27 Jan S1 .. 6 Apr S1 (15 papers = 1,350 questions) | **done**: text + figures + tags, practice on |
-| JEE Main 2024 6 Apr S2, 8 Apr S1/S2, 9 Apr S1/S2 (450) | read by Paddle, waiting for the user's review on the site |
+| JEE Main 2024 6 Apr S2, 8 Apr S1/S2, 9 Apr S1 (360) | **done** (text + figures + tags, practice on; branch figmark-batch2) |
+| JEE Main 2024 9 Apr S2 (90) | read by Paddle, waiting for the user's review on the site |
 | JEE Main 2025, 10 papers (750) | read by Paddle, not reviewed |
 | JEE Main 2026: 21 Jan S1 (75, whole paper) + ~90 figure questions in 8 partly done papers | read by Paddle, not reviewed (the 8 papers are already tagged; only their image questions remain) |
 | JEE Advanced 2024/2025 (4 papers, 198) | **not started**: options are (A)-(D), multi-answer and integer types; `gemini.split_options` only knows `(1)..(4)` |
-Total image-only left: 1,563 questions. Answers come from the papers' existing keys (MathonGo for 2024/2025, unverified vs the NTA final key: the user said fine for now).
+Total image-only left: 1,203 questions (was 1,563). Answers come from the papers' existing keys (MathonGo for 2024/2025, unverified vs the NTA final key: the user said fine for now).
 
 ## The flow (per paper)
 1. `nohup .venv/bin/python -m ingestion.conveyor &`  PaddleOCR-VL reads every image-only paper (2 s/question, GPU) -> `data/review/<exam>-<paper>/`. Already done for all 39 papers except Advanced.
@@ -34,7 +35,8 @@ Total image-only left: 1,563 questions. Answers come from the papers' existing k
 4. Tags: `python -m ingestion review tag jee_main/<paper>` (CPU, ~35 s/paper, no LLM) -> ~45 % automatic, the rest to `data/review/tag_queue.jsonl`.
    `python -m ingestion review queue 50` prints them; decide chapter+subtopic from the JEE Main syllabus in `content/taxonomy.json`; store with
    `python -m ingestion review tags FILE` ({paper: {qNN: {chapter, subtopic}}}; decisions overwrite earlier tags). The paper turns practice-ready once every question is tagged.
-5. Commit per batch (`Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>`), `git push origin figmark-tool`. Never push/merge to main.
+5. Commit per batch (`Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>`), `git push origin figmark-batch2`. Never push/merge to main.
+6. Tag queue = the embedding pipeline's own guess (`guess` field of `tag_queue.jsonl`); override it only where the image/text clearly shows it is wrong (about half of the low-margin guesses were wrong in 6 Apr S2/8 Apr). `jee_text.check_entry` only flags "graph shown/given/below/above" now, not the bare word "graph".
 
 ## Decisions and rules from the user (do not re-litigate)
 - Text extraction = PaddleOCR-VL (Qwen too slow); **no local LLM** for tagging; embeddings only. Figures: the user draws boxes; no automatic figure finder.
@@ -58,7 +60,7 @@ VIEW the image for those before deciding.**
 - `jee_text.apply` is authoritative for tags (untagged entries stay `jee-unsorted`); `review resolve` keeps an entry's existing tag.
 
 ## Suggested next steps
-1. Start the site, let the user review 6 Apr S2, 8-9 Apr (5 papers), then JEE Main 2025 (10) and 2026 (21 Jan S1 + figure questions). After each Finalize: rejects -> resolve, `review tag`, queue -> decide, commit, push.
+1. Start the site (running on :8765), let the user review 9 Apr S2, then JEE Main 2025 (10) and 2026 (21 Jan S1 + figure questions). After each Finalize: rejects -> resolve, `review tag`, queue -> decide, commit, push.
 2. Advanced: extend `gemini.split_options` / `review.prep` for (A)-(D) labels, multi-answer and integer types, paragraph questions (numbering restarts per subject), then run through the same flow.
-3. Ask the user about merging `figmark-tool` (PR link above) and about checking the 2024/2025 MathonGo keys against the NTA final keys.
+3. Ask the user about checking the 2024/2025 MathonGo keys against the NTA final keys.
 4. Optional: audit a sample of the automatic tags (96 % precision estimated); the site's Report button is the user-facing correction path.
