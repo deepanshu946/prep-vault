@@ -172,7 +172,9 @@ def read_local(items, work, reader="qwen"):
     work.mkdir(parents=True, exist_ok=True)
     if reader == "paddle":
         (work / "in.json").write_text(json.dumps([{"key": k, "path": str(p)} for k, p in items]))
-        subprocess.run([str(REPO / ".venv-vlm" / "bin" / "python"), str(REPO / "ingestion" / "paddle_worker.py"), str(work / "in.json"), str(work / "paddle.json")], check=True)
+        done = json.loads((work / "paddle.json").read_text()) if (work / "paddle.json").exists() else {}
+        if not all(k in done for k, _ in items):  # nothing left to read = no model load (and no GPU needed)
+            subprocess.run([str(REPO / ".venv-vlm" / "bin" / "python"), str(REPO / "ingestion" / "paddle_worker.py"), str(work / "in.json"), str(work / "paddle.json")], check=True)
         return {k: paddle_entry(v["raw"]) for k, v in json.loads((work / "paddle.json").read_text()).items()}
     (work / "in.json").write_text(json.dumps([{"key": k, "path": str(p)} for k, p in items]))
     (work / "rules.json").write_text(json.dumps(RULES))
