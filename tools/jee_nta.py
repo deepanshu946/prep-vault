@@ -130,6 +130,52 @@ def parse_response(pdf):
     return _finish(qs, wide=78)
 
 
+def parse_paper_2022(pdf):
+    """The two other NTA layouts of 2022. (a) 30 Jun: "Q:" n, "Topic Name:" <Subject>-Section A|B, "ItemCode:" id, stem image, "Question:", then each option's image beside a
+    letter A-D (the key answers with the letter). (b) 30 Jul: "Topic:" <Subject>-Section A|B, "Item No:" n, "Question ID:" id, "Question Type:" MCQ|SA, stem image, "Question:",
+    then "A:".."D:" with each option's image (the key answers with 1-4). Same result as parse_paper; opt_ids are the letters (a) / the digits 1-4 (b)."""
+    events = _events(pdf)
+    style = "a" if any(k == "txt" and v.replace("\xa0", " ").strip() == "Q:" for _, _, _, k, v in events) else "b"
+    qs, cur, pending = [], None, None
+    for p, t, l, kind, val in events:  # values are recognised by pattern and column, not by the order of their labels: at a page break a value can sort above its label
+        if kind == "img":
+            if cur:
+                (cur["opt_imgs"] if cur["in_opts"] else cur["stem"]).append(val)
+            continue
+        val = val.replace("\xa0", " ").strip()
+        m = re.fullmatch(r"(Mathematics|Physics|Chemistry)-Section ([AB])", val)
+        if m:
+            pending = (SUBJ[m.group(1)], m.group(1), m.group(2))
+            if style == "a" and cur and cur["sec"] is None:
+                cur["sec"] = pending
+            continue
+        if re.fullmatch(r"\d{1,2}", val) and ((style == "a" and 15 <= l <= 30) or (style == "b" and l >= 100)):  # the question number
+            cur = {"n": int(val), "qid": None, "type": None, "sec": pending if style == "b" else None, "stem": [], "opt_ids": [], "opt_pos": [], "opt_imgs": [], "in_opts": False}
+            qs.append(cur)
+            continue
+        if re.fullmatch(r"\d{5,}", val) and cur and cur["qid"] is None:  # ItemCode / Question ID
+            cur["qid"] = val
+            continue
+        if cur and re.fullmatch(r"Question Type:\s*\w+", val):
+            cur["type"] = val.split(":")[1].strip()
+            continue
+        m = re.fullmatch(r"([A-D]):?", val)
+        if m and cur and l < 40 and (cur["in_opts"] or cur["stem"]):
+            if not cur["in_opts"]:  # the first option's image can sit a unit or two above its letter and so sort before it: it is indented like the option images
+                late = [b for b in cur["stem"][1:] if b[0] == p and b[2] - 3 <= t <= b[2] + b[4] + 3 and b[1] >= 20]  # the image's vertical extent contains the letter
+                for b in late:
+                    cur["stem"].remove(b)
+                    cur["opt_imgs"].append(b)
+            cur["in_opts"] = True
+            cur["opt_ids"].append(m.group(1) if style == "a" else str("ABCD".index(m.group(1)) + 1))
+            cur["opt_pos"].append((p, t))
+    for q in qs:
+        q["type"] = "MCQ" if q["opt_ids"] else "SA"
+        if not q["qid"] or not q["sec"]:
+            raise SystemExit(f"question {q['n']}: id or topic not found")
+    return _finish(qs, wide=20)
+
+
 def _finish(qs, wide=100):
     for q in qs:  # group each option image with the option label printed beside it
         groups = [[] for _ in q["opt_pos"]]
@@ -151,6 +197,13 @@ def _finish(qs, wide=100):
     return qs
 
 
+def _head_ok(head, date, shift):
+    """Does a key block header ("26.08.2021  Exam Shift : First" / "30-07-2022  Shift : 2") name this date and shift?"""
+    m = re.match(r"\s*(\d\d)[.-](\d\d)[.-](\d{4})", head)
+    sh = re.search(r"Shift\s*:\s*(\w+)", head)
+    return bool(m and sh and f"{m.group(3)}-{m.group(2)}-{m.group(1)}" == date and {"1": 1, "first": 1, "2": 2, "second": 2}.get(sh.group(1).lower()) == shift)
+
+
 def read_key(pdf, date, shift):
     """{question id: correct option id or number} for one shift, from the block for centres in India (the overseas block follows it)."""
     text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
@@ -160,7 +213,7 @@ def read_key(pdf, date, shift):
     out = {}
     for b in blocks:
         head = b.split("\n", 1)[0]
-        if not head.startswith(want) or ("First" if shift == 1 else "Second") not in head:
+        if not _head_ok(head, date, shift):
             continue
         prev = []  # (question id, value column) of the last row that had entries
         for line in b.split("\n")[1:]:
@@ -180,6 +233,28 @@ def read_key(pdf, date, shift):
                         out[hit[0]] += " " + m.group(0).strip()
     if not out:
         raise SystemExit(f"no answer key found for {date} shift {shift} in {pdf}")
+    return out
+
+
+def read_key_subjects(pdf, date, shift):
+    """{question id: subject} from the "( Physics ) ( Chemistry ) ( Mathematics )" column headers of the key block of one shift (2021 keys), or {} when the key
+    has none. An independent signal against the subject headers printed in the paper itself."""
+    text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout.split("(For Centers Outside India)")[0]
+    want = f"{date[8:]}.{date[5:7]}.{date[:4]}"
+    out = {}
+    for b in re.split(r"Exam Date\s*:\s*", text)[1:]:
+        head = b.split("\n", 1)[0]
+        if not _head_ok(head, date, shift):
+            continue
+        cols = []  # (start column, subject) of the latest header line
+        for line in b.split("\n")[1:]:
+            hdr = [(m.start(), SUBJ[m.group(1)]) for m in re.finditer(r"\(\s*(Physics|Chemistry|Mathematics)\s*\)", line)]
+            if hdr:
+                cols = hdr
+                continue
+            for m in re.finditer(r"(?<!\d)(\d{6,})(?=\s|$)", line):
+                if cols:
+                    out[m.group(1)] = min(cols, key=lambda c: abs(c[0] - m.start(1)))[1]
     return out
 
 
@@ -238,14 +313,15 @@ def build_paper(year, entry):
     date, shift = entry["date"], entry["shift"]
     slug = f"{date.replace('-', '')}s{shift}"
     label = f"{int(date[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(date[5:7]) - 1]} · Shift {shift}"
-    pdf = J.CACHE / f"{slug}.pdf"
+    # local mode: "file" / "key_file" (paths under sources/jee/) are read as they are, nothing is downloaded
+    pdf = J.REPO / "sources/jee" / entry["file"] if entry.get("file") else J.CACHE / f"{slug}.pdf"
     if not pdf.exists():
         fetch(entry["url"], pdf)
-    keypdf = J.CACHE / ("key_" + re.sub(r"\W", "", entry["key_url"])[-24:] + ".pdf")
+    keypdf = J.REPO / "sources/jee" / entry["key_file"] if entry.get("key_file") else J.CACHE / ("key_" + re.sub(r"\W", "", entry["key_url"])[-24:] + ".pdf")
     if not keypdf.exists():
         fetch(entry["key_url"], keypdf)
     response = entry.get("src") == "nta_response"  # a candidate response sheet: the sheet's URL and contents are never published, only the question images
-    qs = (parse_response if response else parse_paper)(pdf)
+    qs = (parse_response if response else parse_paper_2022 if entry.get("layout") == "2022" else parse_paper)(pdf)
     key = read_key(keypdf, date, shift)
     nums = [q["n"] for q in qs]
     if nums != list(range(1, len(nums) + 1)):
@@ -253,6 +329,11 @@ def build_paper(year, entry):
     missing = [q["qid"] for q in qs if q["qid"] not in key]
     if missing:
         raise SystemExit(f"{slug}: {len(missing)} question ids not in the key, e.g. {missing[:3]}")
+    col = read_key_subjects(keypdf, date, shift)
+    if col:
+        bad = [q["n"] for q in qs if col.get(q["qid"]) != q["sec"][0]]
+        if bad:
+            raise J.SubjectUnverified(f"{slug}: the paper's section headers and the key's subject columns disagree for questions {bad[:10]}")
     with tempfile.TemporaryDirectory() as tmp:
         pages = J.render_pages(pdf, sorted({b[0] for q in qs for b in q["stem"] + [x for g in q["opts"] for x in g]}), tmp, dpi=DPI)
     imgdir = J.CONTENT / "img/jee_main" / slug
@@ -290,6 +371,7 @@ def build_paper(year, entry):
              "type": "mcq" if mcq else "nat", "marks": marks, "negative": neg_m if mcq else neg_n,
              "stem": f"![Q{q['n']}](img/jee_main/{slug}/q{q['n']:02d}.png)", "images": [], "reviewed": False, "verification": "official_key"}
         raw = key[q["qid"]]
+        d["verified"] = True
         if mcq:
             d["options"] = ["", "", "", ""]
         if re.fullmatch(r"drop(ped)?|bonus", raw, re.I):
@@ -310,7 +392,15 @@ def build_paper(year, entry):
             d["answer"] = num(nums[0])
             if len(nums) > 1:
                 d["alt_answers"] = [num(x) for x in nums[1:]]
+        if d.get("dropped"):
+            d.pop("verified", None)
         out.append(d)
+    blocks = {}
+    for q in qs:
+        b = blocks.setdefault(q["sec"][0], [q["n"], q["n"]])
+        b[0], b[1] = min(b[0], q["n"]), max(b[1], q["n"])
+    evidence = {"printed_section_headers": [f"{s[1]} Section {s[2]}" for s in order],
+                "key_subject_columns": "agree with the paper headers for every question" if col else "this key has no subject columns", "blocks": blocks}
     meta = {"source": f"JEE Main {year} · {label}", "exam": "jee_main", "year": year, "paper": slug, "label": label, "date": date,
             "duration_min": 180, "total_marks": marks * 3 * (n_mcq + (limit or n_nat)), "interface": "jee", "option_labels": "1234", "practice": False,
             "source_url": "https://jeemain.nta.nic.in/" if response else entry["url"], "key_url": entry["key_url"],
@@ -320,4 +410,4 @@ def build_paper(year, entry):
     path = J.CONTENT / "pyq/jee_main" / f"{slug}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"meta": meta, "questions": out}, indent=1, ensure_ascii=False))
-    return slug, path, meta
+    return slug, path, meta, evidence
