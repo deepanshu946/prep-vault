@@ -231,7 +231,11 @@ def verify_subjects(slug, texts, blocks):
 def build_paper(year, date, shift, code, file=None):
     """`file`: PDF path relative to sources/jee/ (local mode: nothing is downloaded); otherwise the MathonGo short link `code` is fetched into the cache."""
     slug = f"{date.replace('-', '')}s{shift}"
-    label = f"{int(date[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(date[5:7]) - 1]} · Shift {shift}"
+    day = f"{int(date[8:])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(date[5:7]) - 1]}"
+    if int(year) <= 2018:  # 2015-2018: one paper per day, pen-and-paper ("Offline", file without "Online") or computer-based ("Online"); 2018-04-15 had two online shifts
+        label = f"{day} · " + ("Online" if "Online" in (file or "") else "Offline") + (f" · Shift {shift}" if date == "2018-04-15" else "")
+    else:
+        label = f"{day} · Shift {shift}"
     pdf = REPO / "sources/jee" / file if file else CACHE / f"{slug}.pdf"
     if not pdf.exists():
         if file:
