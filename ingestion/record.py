@@ -121,6 +121,9 @@ def validate(r, root=None):
         iss.append("ANSWER_NOT_AN_OPTION")
     elif typ == "nat" and not (isinstance(ans, (int, float)) or isinstance(ans, dict) and ans.get("min", 1) <= ans.get("max", 0)):
         iss.append("ANSWER_BAD_NAT")
+    outside = lambda t: re.sub(r"\$\$.+?\$\$|\$[^$]+\$", "", t, flags=re.S)
+    if any(re.search(r"\\[A-Za-z]+", outside(t)) for t in [stem] + [text_of(o["text"]) for o in opts]):
+        iss.append("RAW_LATEX_OUTSIDE_MATH")  # would show as code on the site (e.g. "\\vec{v}" without $...$)
     if FIGURE_WORDS.search(stem) and not r["assets"]:
         iss.append("FIGURE_REFERENCED_NOT_FOUND")
     for a in r["assets"]:
@@ -138,7 +141,7 @@ def validate(r, root=None):
 # issue -> confidence cap. Anything that can put a wrong question in front of a user caps below the LLM band.
 CAPS = {"STEM_MISSING": 0.0, "OPTIONS_MISSING": 0.3, "ANSWER_MISSING": 0.5, "ANSWER_NOT_AN_OPTION": 0.3, "ANSWER_BAD_NAT": 0.3,
         "ANSWER_CONFLICT": 0.3, "GARBLED_TEXT": 0.5, "OPTION_EMPTY": 0.6, "OPTION_LABEL_DUP": 0.3, "BAD_TYPE": 0.0,
-        "ASSET_MISSING": 0.3, "KEY_TYPE_MISMATCH": 0.3, "KEY_ALIGNMENT_SUSPECT": 0.3, "NO_PROVENANCE": 0.5, "STEM_SHORT": 0.85, "FIGURE_REFERENCED_NOT_FOUND": 0.85, "ASSET_TINY": 0.85}
+        "ASSET_MISSING": 0.3, "KEY_TYPE_MISMATCH": 0.3, "KEY_ALIGNMENT_SUSPECT": 0.3, "LATEX_RENDER_FAIL": 0.3, "FIGURE_UNCERTAIN": 0.85, "RAW_LATEX_OUTSIDE_MATH": 0.3, "NO_PROVENANCE": 0.5, "STEM_SHORT": 0.85, "FIGURE_REFERENCED_NOT_FOUND": 0.85, "ASSET_TINY": 0.85}
 
 
 def score(r):

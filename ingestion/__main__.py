@@ -2,6 +2,8 @@
 
   ingest PATH... [--exam E --year Y --paper P --key KEY.pdf --url URL --license L --permission P --force]
          PATH = a PDF, a folder of PDFs (x_key.pdf pairs with x.pdf), content/ or a content JSON (legacy adapter)
+  ingest DIR --adapter vlm --exam E --paper P [--readers qwen,gemini] [--option-labels 1234] [--key key.json]
+         question images (one PNG per question) read by local Qwen3-VL / Gemini; see ingestion/adapters/vlm.py
   ingest --manifest jobs.json            [{"input": ..., "key": ..., "exam": ..., "year": ..., "url": ..., "license": ...}, ...]
   validate data/ingest/<job>/questions.json   re-run validation + scoring, print issue counts
   classify data/ingest/<job>/questions.json   (re)classify records that have no chapter
@@ -21,7 +23,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m ingestion", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["ingest", "validate", "classify", "review", "status", "bench"])
     ap.add_argument("paths", nargs="*")
-    for f in ("exam", "paper", "key", "url", "key-url", "license", "permission", "organization", "manifest", "only"):
+    for f in ("exam", "paper", "key", "url", "key-url", "license", "permission", "organization", "manifest", "only", "adapter", "readers", "option-labels"):
         ap.add_argument(f"--{f}")
     ap.add_argument("--year", type=int)
     ap.add_argument("--force", action="store_true")
@@ -34,8 +36,9 @@ def main(argv=None):
         else:
             meta = {k: v for k, v in {"exam": a.exam, "year": a.year, "paper": a.paper, "key": a.key, "url": a.url, "key_url": a.key_url,
                                       "license": a.license, "permission": a.permission, "organization": a.organization,
-                                      "force_ocr": a.ocr or None}.items() if v is not None}
-            jobs = [{**meta, **j} for j in P.expand(a.paths)]
+                                      "force_ocr": a.ocr or None, "adapter": a.adapter, "option_labels": a.option_labels,
+                                      "readers": a.readers.split(",") if a.readers else None}.items() if v is not None}
+            jobs = [{**meta, "input": p} for p in a.paths] if a.adapter == "vlm" else [{**meta, **j} for j in P.expand(a.paths)]
         tot = P.ingest(jobs, a.force)
         return 1 if tot["FAILED"] else 0
     if a.cmd in ("validate", "classify"):

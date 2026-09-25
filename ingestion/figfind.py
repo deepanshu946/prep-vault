@@ -168,10 +168,8 @@ def ink_kept(png, pred, gold):
     return kept / tot if tot else 1.0
 
 
-def score():
-    from ingestion.figpilot import cover, iou
-    tests = json.loads(Path("/tmp/figset.json").read_text()) if len(sys.argv) < 2 else None
-    papers = ['20260402s1', '20260402s2', '20260404s2', '20260405s1']
+def test_set(papers=("20260402s1", "20260402s2", "20260404s2", "20260405s1")):
+    """Figure questions of fully verified JEE papers (tools/jee_text, Sonnet-checked boxes) as a benchmark."""
     tests = []
     for p in papers:
         for k, e in json.loads((REPO / "tools/jee_text/jee_main" / f"{p}.json").read_text()).items():
@@ -181,6 +179,12 @@ def score():
                     w = [("stem" if j == 0 else f"option {j}") for j, t in enumerate([e["stem"]] + list(e.get("options") or [])) if f"{{fig{i}}}" in t]
                     parts.append(w[0] if w else "?")
                 tests.append({"paper": p, "key": k, "figs": e["figs"], "parts": parts, "n_opts": len(e.get("options") or [])})
+    return tests
+
+
+def score():
+    from ingestion.figpilot import cover, iou
+    tests = test_set()
     tot = dict(gold=0, found=0, complete=0, tight=0, part=0, extra=0, q_ok=0)
     rows = []
     for t in tests:

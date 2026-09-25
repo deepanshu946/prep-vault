@@ -108,7 +108,7 @@ def expand(paths):
 
 
 def run_job(job, state, force=False):
-    adapter = pick(job["input"])
+    adapter = pick(job["input"], job.get("adapter"))
     jid = slug(job.get("id") or (f"{job['exam']}-{job.get('paper') or job.get('year')}" if job.get("exam") else Path(job["input"]).stem))
     job["sha256"] = sha256(job["input"])
     st = state.get(jid, {})

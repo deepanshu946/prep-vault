@@ -1,6 +1,7 @@
 """Figure pilot: can the local VLM find diagrams in a question image well enough for code checks to finish the job?
 
-    python3 -m ingestion.figpilot       (test set /tmp/figset.json: verified 2026 JEE figure questions + Sonnet-checked boxes)
+    .venv/bin/python -m ingestion.figpilot [--score]   (test set: figfind.test_set(), verified 2026 JEE figure boxes)
+Result 2026-09-25: Qwen boxes are unusable (8/53 found; merges figures, cuts edges) -> figures come from figfind/PDF instead.
 Qwen returns text with {figN} and a box per figure (Qwen3-VL grounding: coordinates on a 0-1000 scale of the image).
 Scores per gold figure: found (IoU >= 0.5), complete (predicted box covers >= 97% of the gold box), right part.
 fix_box(): grow any side whose border still has ink, so a figure is never cut; scored before and after.
@@ -58,7 +59,8 @@ def fix_box(png, b, step=3, limit=60):
 
 
 def main():
-    tests = json.loads(Path("/tmp/figset.json").read_text())[:29]
+    from ingestion.figfind import test_set
+    tests = test_set()[:29]
     WORK.mkdir(parents=True, exist_ok=True)
     items = [{"key": f"{t['paper']}-{t['key']}", "path": str(REPO / "content/img/jee_main" / t["paper"] / f"{t['key']}.png")} for t in tests]
     (WORK / "in.json").write_text(json.dumps(items))
