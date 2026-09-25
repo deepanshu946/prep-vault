@@ -7,7 +7,8 @@
   classify data/ingest/<job>/questions.json   (re)classify records that have no chapter
   review                                  write data/ingest/llm_queue.jsonl (all non-auto records), print summary
   status                                  jobs, routes, duplicates
-  bench [--only EXAM]                     PDF adapter vs hand-verified content -> reports/ingest_bench.md
+  bench [--only EXAM|EXAM-YEAR] [--ocr]   PDF adapter vs hand-verified content -> reports/ingest_bench.md
+                                          (--ocr: ignore text layers and OCR every page, to measure OCR accuracy)
 """
 import argparse, json, sys
 from collections import Counter
@@ -24,6 +25,7 @@ def main(argv=None):
         ap.add_argument(f"--{f}")
     ap.add_argument("--year", type=int)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--ocr", action="store_true", help="OCR every page even if it has a text layer (OCR benchmark)")
     a = ap.parse_args(argv)
 
     if a.cmd == "ingest":
@@ -31,7 +33,8 @@ def main(argv=None):
             jobs = json.loads(Path(a.manifest).read_text())
         else:
             meta = {k: v for k, v in {"exam": a.exam, "year": a.year, "paper": a.paper, "key": a.key, "url": a.url, "key_url": a.key_url,
-                                      "license": a.license, "permission": a.permission, "organization": a.organization}.items() if v is not None}
+                                      "license": a.license, "permission": a.permission, "organization": a.organization,
+                                      "force_ocr": a.ocr or None}.items() if v is not None}
             jobs = [{**meta, **j} for j in P.expand(a.paths)]
         tot = P.ingest(jobs, a.force)
         return 1 if tot["FAILED"] else 0
@@ -59,7 +62,7 @@ def main(argv=None):
         return 0
     if a.cmd == "bench":
         from . import bench
-        bench.run(a.only)
+        bench.run(a.only, ocr=a.ocr)
         return 0
 
 

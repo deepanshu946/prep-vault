@@ -106,12 +106,14 @@ def compare(gold, got):
     return rows
 
 
-def run(only=None, log=print):
+def run(only=None, ocr=False, log=print):
     papers = [p for p in gold_papers() if not only or p["exam"] == only or f"{p['exam']}-{p['year']}" == only]
     all_rows, per = [], []
     for p in papers:
         gold = [q for q in legacy.extract({"input": legacy.CONTENT / p["gold"]})["records"]]
         job = {k: (str(v) if isinstance(v, Path) else v) for k, v in p.items() if k != "gold" and v is not None}
+        if ocr:
+            job.update(force_ocr=True, id=f"{p['exam']}-{p['year']}-ocr")
         t0 = time.time()
         state = P.load_state()
         jid, st, _ = P.run_job(job, state, force=True)

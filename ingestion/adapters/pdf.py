@@ -4,7 +4,8 @@ page -> rows (spans merged along a baseline, super/subscripts kept) -> drop repe
 watermarks -> reading order (column gutter detection) -> figures/tables (embedded images + vector-drawing clusters +
 detected tables, cropped from the page) -> question/option grammar constrained by numbering sequence -> records.
 
-Pages without a text layer are reported in raw["scanned_pages"]; they need the OCR adapter (not built yet).
+Pages without a usable text layer are OCR'd (adapters/ocr.py, Tesseract) and then read like native pages;
+they are listed in raw["scanned_pages"] and their questions carry an `ocr` confidence signal.
 """
 import hashlib, re, statistics, unicodedata
 from collections import Counter
@@ -13,7 +14,7 @@ from pathlib import Path
 import pymupdf
 
 from .. import record as R
-from . import answer_key
+from . import answer_key, ocr
 
 NAME, VERSION = "pdf_native", "pdf_native/0.1.0"
 DPI = 150  # crop resolution; the site keeps images <= 200 KB
@@ -378,6 +379,12 @@ def segment(stream, prefer_prefixed):
             s = _label_set(cur["options"][-1]["label"])
             i = s.index(cur["options"][-1]["label"]) + 1
             expect = s[i] if i < len(s) else "~"
+        if expect and expect != "~" and "ocr_conf" in it and not match_option(t, expect):
+            m = re.match(r"^\(\s*[0-9A-Za-z$&§]\s*\)\s+", t)  # OCR misread the label: "(3)" for "(B)", "(2)" for "(D)"
+            restart = re.match(r"^\(\s*[Aa1]\s*\)", t)  # "(A)" again = a new question whose marker was lost, not a slip
+            if m and not restart and cur["options"] and not cur["options"][-1]["label"].isdigit():
+                t = f"({expect}) " + t[m.end():]
+                cur["ocr_label_guess"] = True
         if match_option(t, expect):
             _add_options(cur, t, it)
         elif cur["options"]:
@@ -409,30 +416,42 @@ def _add_options(cur, text, it):
 def extract(job, out_dir):
     pdf = Path(job["input"])
     doc = pymupdf.open(pdf)
-    heights = [p.rect.height for p in doc]
     xref_pages = Counter(x for p in doc for x in {i[0] for i in p.get_images()})
     repeated = {x for x, c in xref_pages.items() if c >= max(3, len(doc) * 0.4)}
-    pages, scanned = [], []
+    pages, scanned, work, words, langs = [], [], [], {}, {}
     for pno, page in enumerate(doc):
         rows = page_rows(page, pno + 1)
-        if sum(len(r["text"]) for r in rows) < 40 and page.get_images():
+        if job.get("force_ocr") or needs_ocr(page, rows):
+            # scanned / garbled page: OCR it into an upright page with a text layer and read that page instead
+            odoc, words[pno + 1], langs[pno + 1] = ocr.ocr_page(page, job.get("lang"))
+            page = odoc[0]
+            rows = page_rows(page, pno + 1)
+            ocr.row_confidence(rows, words[pno + 1])
+            # rows Tesseract barely believes (< 40) are watermarks, stamps, logos and diagram strokes read as letters:
+            # as text they only invent columns and junk; their ink still reaches the crops
+            rows = [r for r in rows if r["ocr_conf"] >= 40]
+            for r in rows:  # typical OCR slips: "Q.15" read as "0.15" / "O.15"; answer-box border read as "|"
+                r["text"] = re.sub(r"^[0OoQ]\s?[.,]\s?(\d{1,3})(?=\s)", r"Q.\1", r["text"])
+                r["text"] = re.sub(r"^(\(\s*[A-Da-d1-4]\s*\))\s*[|\]\[]\s*", r"\1 ", r["text"])
             scanned.append(pno + 1)
+        work.append(page)
         pages.append(rows)
+    heights = [p.rect.height for p in work]
     dropped = drop_boilerplate(pages, heights)
     marker_counts = Counter("prefixed" if Q_PREFIXED.match(r["text"]) and re.match(r"^Q", r["text"], re.I) else "bare" if Q_BARE.match(r["text"]) else None
                             for rows in pages for r in rows)
     prefer_prefixed = marker_counts["prefixed"] >= 5
 
     stream, raw_pages, figs_by_page = [], [], {}
-    for pno, page in enumerate(doc):
+    for pno, page in enumerate(work):
         rows = pages[pno]
-        tabs = table_boxes(page)
+        tabs = table_boxes(page) if pno + 1 not in words else []
         is_marker = lambda r: bool((Q_PREFIXED if prefer_prefixed else Q_BARE).match(r["text"])) or bool(OPT.match(r["text"]))
         # a detected "table" that holds question/option markers is page layout, not content
         tabs = [t for t in tabs if not any(is_marker(r) and _rect(r["bbox"]).intersects(t) for r in rows)]
         qmark = lambda r: bool((Q_PREFIXED if prefer_prefixed else Q_BARE).match(r["text"]))
         # a "figure" holding a question number, or covering half the page, is page layout (frames, answer grids)
-        figs = [f for f in figure_boxes(page, repeated)
+        figs = [f for f in (ocr.scan_figures(page, words[pno + 1]) if pno + 1 in words else figure_boxes(page, repeated))
                 if f.get_area() < 0.5 * page.rect.get_area() and not any(qmark(r) and _rect(r["bbox"]).intersects(f) for r in rows)]
         figs = [f for f in figs if not any(f in t + (-2, -2, 2, 2) for t in tabs)]
         # stacked pieces of one scheme (a reaction on two lines) -> one crop, unless a question/option label is between them
@@ -461,17 +480,33 @@ def extract(job, out_dir):
         rows = [r for r in rows if not r["in_figure"] or len(r["text"]) > 40]
         g = gutter(rows, page.rect.width)
         stream += reading_order(rows + items, g)
-        raw_pages.append({"page": pno + 1, "gutter": g, "rows": [{k: r[k] for k in ("bbox", "text", "size", "math_font", "color", "bold")} for r in rows],
+        raw_pages.append({"page": pno + 1, "gutter": g, "ocr": pno + 1 in words,
+                          "rows": [{k: r[k] for k in ("bbox", "text", "size", "math_font", "color", "bold", "ocr_conf") if k in r} for r in rows],
                           "figures": [[round(v, 1) for v in f["bbox"]] + [f["kind"]] for f in items]})
         figs_by_page[pno + 1] = page
 
     qs, orphans = segment(stream, prefer_prefixed)
     key = answer_key.load(job.get("key")) if job.get("key") else {}
-    records = build_records(job, qs, key, doc, out_dir)
-    raw = {"adapter": VERSION, "pdf": str(pdf), "pages": raw_pages, "scanned_pages": scanned, "boilerplate": sorted(set(dropped))[:200],
+    records = build_records(job, qs, key, work, out_dir)
+    if scanned:
+        eng = ocr.version()
+        for r in records:
+            pg = set(r["source"]["pages"]) & set(scanned)
+            confs = [x[4] for p in pg for x in words[p] if x[4] >= 0]
+            r["processing"]["ocr"] = {"engine": eng, "lang": sorted({langs[p] for p in pg}), "pages": sorted(pg),
+                                      "confidence": round(sum(confs) / len(confs), 1) if confs else None} if pg else None
+    raw = {"adapter": VERSION, "pdf": str(pdf), "pages": raw_pages, "scanned_pages": scanned, "ocr_engine": ocr.version() if scanned else None, "boilerplate": sorted(set(dropped))[:200],
            "orphans": [{"page": o["page"], "text": o.get("text", o.get("kind")), "bbox": [round(v, 1) for v in o["bbox"]]} for o in orphans],
            "key": {str(k): v for k, v in key.items()} if key else None}
     return {"records": records, "raw": raw, "scanned_pages": scanned}
+
+
+def needs_ocr(page, rows):
+    """No real text layer (scan/photo) or a garbled one (unmapped font glyphs) -> OCR the page."""
+    text = "".join(r["text"] for r in rows)
+    if len(text) < 40:
+        return bool(page.get_images()) or bool(page.get_drawings())
+    return len(R.GARBLE.findall(text)) > 0.05 * len(text)
 
 
 def _text_by_lang(parts):
@@ -497,7 +532,7 @@ def _marked(q):
     return None
 
 
-def build_records(job, qs, key, doc, out_dir):
+def build_records(job, qs, key, doc, out_dir):  # doc: pages (original, or the OCR'd page for scans)
     exam = job.get("exam")
     base = f"{exam}-{job.get('paper') or job.get('year')}" if exam else re.sub(r"[^a-z0-9]+", "-", Path(job["input"]).stem.lower()).strip("-")
     src = {"adapter": NAME, "uri": str(job["input"]), "sha256": job.get("sha256"), "url": job.get("url"), "key_uri": job.get("key"),
@@ -550,6 +585,11 @@ def build_records(job, qs, key, doc, out_dir):
             sig["spans_pages"] = 0.97
         if q["orphans"]:
             sig["unassigned_text"] = 0.85
+        oc = [r["ocr_conf"] for r in q["rows"] if "ocr_conf" in r]
+        if oc:  # OCR'd text: Tesseract word confidence of the weakest row decides
+            sig["ocr"] = 1.0 if min(oc) >= 92 else 0.9 if min(oc) >= 80 else 0.7
+        if q.get("ocr_label_guess"):
+            sig["ocr_label_guess"] = 0.9
         if any(r.get("in_figure") for r in q["rows"]):
             sig["figure_text_overlap"] = 0.85
         starts = {id(o["row"]) for o in q["options"]}
