@@ -1,0 +1,157 @@
+{
+  "id": "ssc_cgl",
+  "name": "SSC CGL",
+  "full_name": "Staff Selection Commission Combined Graduate Level Examination",
+  "category": "SSC",
+  "purpose": "Recruitment to Group 'B' and Group 'C' posts (Pay Levels 4-8) in central Ministries/Departments, constitutional and statutory bodies, e.g. Assistant Audit Officer, Assistant Section Officer, Inspector (Income Tax / Central Excise / Preventive Officer / Examiner), Sub-Inspector (CBI/NIA), Junior Statistical Officer, Auditor, Accountant, Tax Assistant, UDC.",
+  "conducting_body": "Staff Selection Commission (SSC), Government of India",
+  "official_website": "https://ssc.gov.in",
+  "level": "Recruitment",
+  "frequency": "Once a year",
+  "mode": "CBT",
+  "languages": ["English", "Hindi"],
+  "approx_applicants": "28+ lakh (2026, reported by coaching sites; no official figure found)",
+  "seats_or_vacancies": "~12,256 tentative (notice 21-05-2026); revised to 10,731 tentative on 24-09-2026 (per coaching-site reports of SSC's revised vacancy list)",
+  "eligibility": {
+    "education": "Bachelor's degree from a recognised university (final-year students may apply but must hold the degree by 01-08-2026). JSO: Bachelor's with at least 60% in Mathematics at 12th level, or Statistics as a degree subject. Statistical Investigator Gr-II: Bachelor's in Statistics/Mathematics/Economics/Demography/Population Studies/OR/IT/CS/Computer Engg/Computer Application/Data Science/AI. AAO/AAO (State Cadre) additionally list desirable professional qualifications.",
+    "age": "Post-wise, as on 01-08-2026: 18-27, 20-30, 18-30 or 18-32 years. Relaxation: SC/ST 5 yrs, OBC 3 yrs, PwBD 10 yrs (OBC 13, SC/ST 15), ESM 3 yrs after deducting service.",
+    "attempts": "No limit (within age limit)",
+    "nationality": "Citizen of India, or subject of Nepal/Bhutan, or specified persons of Indian origin (certificate of eligibility needed). Only male candidates for BRO vacancies."
+  },
+  "application_fee": "₹100; women, SC, ST, PwBD and ESM eligible for reservation are exempted (2026 notice)",
+  "pattern": {
+    "stages": ["Tier-I (CBT)", "Tier-II (CBT, incl. Computer Knowledge Test and Data Entry Speed Test)", "Document Verification"],
+    "papers": [
+      {
+        "name": "Tier-I",
+        "duration_min": 60,
+        "total_questions": 100,
+        "total_marks": 200,
+        "question_types": ["MCQ (objective, single correct)"],
+        "marking": {"correct": 2, "wrong": -0.5, "unattempted": 0, "notes": "Qualifying/shortlisting stage; marks normalised across shifts. Questions in English & Hindi except English Comprehension."},
+        "sections": [
+          {"name": "General Intelligence and Reasoning", "questions": 25, "marks": 50, "notes": "Sectional timer 15 min"},
+          {"name": "General Awareness", "questions": 25, "marks": 50, "notes": "Sectional timer 15 min"},
+          {"name": "Quantitative Aptitude", "questions": 25, "marks": 50, "notes": "Sectional timer 15 min; 10th-standard level"},
+          {"name": "English Comprehension", "questions": 25, "marks": 50, "notes": "Sectional timer 15 min"}
+        ]
+      },
+      {
+        "name": "Tier-II Paper-I (compulsory for all posts)",
+        "duration_min": 150,
+        "total_questions": 150,
+        "total_marks": 450,
+        "question_types": ["MCQ (objective, single correct)", "Data Entry Speed Test (skill, qualifying)"],
+        "marking": {"correct": 3, "wrong": -1, "unattempted": 0, "notes": "Session-I (2 h 15 min) = Sections I-III; Session-II (15 min) = DEST, same day. Every section must be qualified separately. Section-III (CKT) and Section-IV (DEST) are qualifying only; merit uses Sections I and II (390 marks)."},
+        "sections": [
+          {"name": "Section-I A: Mathematical Abilities", "questions": 30, "marks": 90, "notes": "Section-I is 1 hour, sectional timer 30 min per part; matriculation level"},
+          {"name": "Section-I B: Reasoning and General Intelligence", "questions": 30, "marks": 90, "notes": "Sectional timer 30 min"},
+          {"name": "Section-II A: English Language and Comprehension", "questions": 45, "marks": 135, "notes": "Section-II is 1 hour; sectional timer 40 min; 10+2 level"},
+          {"name": "Section-II B: General Awareness", "questions": 25, "marks": 75, "notes": "Sectional timer 20 min"},
+          {"name": "Section-III: Computer Knowledge Test", "questions": 20, "marks": 60, "notes": "15 min; qualifying"},
+          {"name": "Section-IV: Data Entry Speed Test", "questions": null, "marks": null, "notes": "15 min; one data-entry task of ~2000 key depressions; qualifying"}
+        ]
+      },
+      {
+        "name": "Tier-II Paper-II (Statistics) - only for JSO / Statistical Investigator Gr-II",
+        "duration_min": 120,
+        "total_questions": 100,
+        "total_marks": 200,
+        "question_types": ["MCQ (objective, single correct)"],
+        "marking": {"correct": 2, "wrong": -0.5, "unattempted": 0, "notes": "Graduation level"},
+        "sections": [{"name": "Statistics", "questions": 100, "marks": 200, "notes": null}]
+      },
+      {
+        "name": "Tier-II Paper-III (General Studies - Finance and Economics) - only for AAO / AAO (Accounts)",
+        "duration_min": 120,
+        "total_questions": 100,
+        "total_marks": 200,
+        "question_types": ["MCQ (objective, single correct)"],
+        "marking": {"correct": 2, "wrong": -0.5, "unattempted": 0, "notes": "Graduation level"},
+        "sections": [
+          {"name": "Part A: Finance and Accounts", "questions": null, "marks": 80, "notes": null},
+          {"name": "Part B: Economics and Governance", "questions": null, "marks": 120, "notes": null}
+        ]
+      }
+    ],
+    "notes": "Scribe-eligible candidates get extra time (Tier-I 80 min; Tier-II per-section extensions). Tier-I is for shortlisting; final merit is based on Tier-II only."
+  },
+  "syllabus": [
+    {"section": "General Intelligence and Reasoning", "units": [
+      {"name": "Verbal and non-verbal reasoning (Tier-I & Tier-II)", "topics": ["Semantic, symbolic/number and figural analogy", "Semantic, symbolic/number and figural classification", "Semantic, number and figural series", "Problem solving", "Word building", "Coding and decoding", "Numerical and symbolic operations", "Trends", "Space orientation and visualisation", "Venn diagrams", "Drawing inferences", "Punched hole / pattern folding and unfolding", "Figural pattern folding and completion", "Indexing, address matching, date & city matching", "Classification of centre codes / roll numbers", "Embedded figures", "Critical thinking", "Emotional intelligence", "Social intelligence", "Statement-conclusion, syllogistic reasoning"]}
+    ]},
+    {"section": "General Awareness", "units": [
+      {"name": "General awareness (Tier-I & Tier-II)", "topics": ["Current events", "Everyday science", "History", "Culture", "Geography", "Economic scene", "General policy", "Scientific research (India and neighbouring countries)"]}
+    ]},
+    {"section": "Quantitative Aptitude / Mathematical Abilities", "units": [
+      {"name": "Number systems", "topics": ["Whole numbers, decimals, fractions", "Relationship between numbers"]},
+      {"name": "Arithmetic", "topics": ["Percentage", "Ratio and proportion", "Square roots", "Averages", "Simple and compound interest", "Profit and loss", "Discount", "Partnership", "Mixture and alligation", "Time and distance", "Time and work"]},
+      {"name": "Algebra", "topics": ["Basic algebraic identities", "Elementary surds", "Graphs of linear equations"]},
+      {"name": "Geometry", "topics": ["Triangle and its centres", "Congruence and similarity of triangles", "Circle: chords, tangents, angles subtended by chords, common tangents"]},
+      {"name": "Mensuration", "topics": ["Triangle, quadrilaterals, regular polygons, circle", "Right prism, cone, cylinder, sphere, hemisphere", "Rectangular parallelepiped", "Regular right pyramid (triangular/square base)"]},
+      {"name": "Trigonometry", "topics": ["Trigonometric ratios", "Degree and radian measure", "Standard identities", "Complementary angles", "Heights and distances"]},
+      {"name": "Statistics and probability", "topics": ["Histogram, frequency polygon, bar diagram, pie chart", "Mean, median, mode, standard deviation (Tier-II)", "Simple probability (Tier-II)"]}
+    ]},
+    {"section": "English Comprehension / English Language", "units": [
+      {"name": "English (Tier-I & Tier-II)", "topics": ["Vocabulary", "Grammar", "Sentence structure", "Synonyms/homonyms, antonyms", "Spot the error", "Fill in the blanks", "Spellings / misspelt words", "Idioms and phrases", "One-word substitution", "Sentence improvement", "Active/passive voice", "Direct/indirect narration", "Shuffling of sentence parts / sentences", "Cloze passage", "Comprehension passages"]}
+    ]},
+    {"section": "Computer Knowledge (Tier-II Section-III)", "units": [
+      {"name": "Computer basics", "topics": ["Organisation of a computer", "CPU", "Input/output devices", "Memory and memory organisation", "Backup devices", "Ports", "Windows Explorer", "Keyboard shortcuts"]},
+      {"name": "Software", "topics": ["Windows OS", "MS Word, MS Excel, PowerPoint"]},
+      {"name": "Internet and e-mail", "topics": ["Web browsing and searching", "Downloading and uploading", "Managing e-mail", "e-Banking"]},
+      {"name": "Networking and cyber security", "topics": ["Networking devices and protocols", "Security threats (hacking, virus, worms, Trojans)", "Preventive measures"]}
+    ]},
+    {"section": "Statistics (Tier-II Paper-II)", "units": [
+      {"name": "Statistics", "topics": ["Collection, classification and presentation of data", "Measures of central tendency and partition values", "Measures of dispersion", "Moments, skewness and kurtosis", "Correlation and regression", "Probability theory incl. Bayes' theorem", "Random variables and distributions (Binomial, Poisson, Normal, Exponential)", "Sampling theory", "Statistical inference (estimation, hypothesis tests: Z, t, Chi-square, F)", "Analysis of variance", "Time series analysis", "Index numbers"]}
+    ]},
+    {"section": "General Studies - Finance and Economics (Tier-II Paper-III)", "units": [
+      {"name": "Part A: Finance and Accounts (80 marks)", "topics": ["Financial accounting: nature, scope, concepts, GAAP", "Single and double entry, journal, ledgers, trial balance", "Bank reconciliation, rectification of errors", "Trading, P&L appropriation accounts, balance sheet", "Capital vs revenue expenditure", "Depreciation, inventory valuation", "Non-profit organisation accounts", "Bills of exchange, self-balancing ledgers"]},
+      {"name": "Part B: Economics and Governance (120 marks)", "topics": ["CAG: constitutional provisions and role", "Finance Commission", "Micro-economics basics, demand and supply, elasticity", "Consumer behaviour", "Production and cost", "Market forms and price determination", "Indian economy: sectors, national income, population, poverty, unemployment, infrastructure", "Economic reforms since 1991", "Money and banking: RBI, commercial banks/RRBs/payment banks, monetary/fiscal policy", "Budget, fiscal deficit, balance of payments, FRBM Act 2003", "IT in governance"]}
+    ]}
+  ],
+  "syllabus_source": "Official: SSC Notice of CGL Examination 2026 (21-05-2026), paras 13.10-13.11 (Indicative Syllabus)",
+  "timeline": {
+    "cycle": "2026",
+    "events": [
+      {"event": "Notification / application opens", "date": "2026-05-21"},
+      {"event": "Application closes (original)", "date": "2026-06-22"},
+      {"event": "Application window re-opened (reported)", "date": "2026-06-23"},
+      {"event": "Application closes (extended, reported)", "date": "2026-06-25"},
+      {"event": "Application correction window (reported, revised)", "date": "2026-07-01"},
+      {"event": "Exam city intimation", "date": "2026-09-21"},
+      {"event": "Revised tentative vacancies (10,731) (reported)", "date": "2026-09-24"},
+      {"event": "Tier-I exam starts", "date": "2026-09-30"},
+      {"event": "Tier-I exam ends", "date": "2026-10-30"},
+      {"event": "Tier-II exam (tentative per notice)", "date": "2026-12"}
+    ],
+    "typical_months": "Notification May-June, Tier-I Aug-Oct, Tier-II Dec-Jan, final result a few months later"
+  },
+  "selection_process": "Tier-I (shortlisting, category-wise) -> Tier-II (Paper-I for all; Paper-II for JSO/SI Gr-II; Paper-III for AAO/AAO accounts) -> Document Verification. Final merit on Tier-II scores plus post preference; CKT and DEST qualifying, with higher standards for posts needing computer proficiency / DEST.",
+  "cutoff_notes": "Minimum qualifying marks in Tier-I and each Tier-II section/paper: UR 30%, OBC/EWS 25%, others 20%. DEST max errors: UR 20%, OBC/EWS 25%, others 30%. Separate cut-offs for JSO/SI Gr-II and AAO. Actual cut-offs vary by post and category each year.",
+  "pyq_availability": "SSC uploads tentative answer keys with candidate response sheets (question paper plus responses) for a limited window via candidate login; no permanent public archive. Shift-wise papers are widely reproduced by coaching sites.",
+  "question_bank_fit": "Four common SSC subjects (Reasoning, GA, Quant, English) shared with CHSL/MTS; Quant and Reasoning overlap with bank exams. Paper-II Statistics overlaps with ISS/statistics content.",
+  "extraction": {
+    "paper_access": "login-only (response sheets). SSC uploads 'Tentative Answer Keys along with Question Paper(s)' / candidate response sheets per shift behind candidate login for a few days (CGL 2025 Tier-I: 16-19 Oct 2025, ₹50 per challenged question); final keys are also login-only and time-limited. No public official PDF archive of papers found on ssc.gov.in.",
+    "pyq_papers": [],
+    "question_formats": ["MCQ"],
+    "key_format": "Candidate response sheet per shift: each question with a Question ID and four options with Option IDs; chosen option and correct option are marked. Answers are identified by Option ID, not A-D. Dropped/changed questions are handled in the final key.",
+    "sample_or_mock_papers": [],
+    "chapter_tagging": "Existing 'apt' subject (quantitative, reasoning, verbal) is too coarse. New subjects needed: ssc_quant (number system, percentage, ratio-proportion, averages, interest, profit-loss-discount, partnership, mixture-alligation, time-distance, time-work, algebra, geometry, mensuration, trigonometry, statistics/DI), ssc_reasoning (analogy, classification, series, coding-decoding, Venn diagrams, problem solving, non-verbal: paper folding, embedded figures, figure completion), ssc_english (vocabulary, error spotting, fill blanks, idioms, one-word substitution, voice, narration, para-jumbles, cloze, comprehension), general_awareness (history, polity, geography, economy, general science, static GK, current affairs), computer_knowledge. Tier-II Paper-II Statistics can partly reuse math 'statistics-probability'; Paper-III needs accounting + economics chapters.",
+    "overlap_with": ["ssc_chsl", "ssc_mts", "ibps_po", "ibps_clerk", "sbi_po", "sbi_clerk"],
+    "legal_notes": "SSC papers are Government of India material; take them only from official response sheets/keys or faithful mirrors of those (record host). Never copy coaching-site questions or solutions (tools/CONTENT_GUIDE.md rule 5).",
+    "gotchas": ["Dozens of shifts per tier per year (Tier-I 2026: 30 Sep-30 Oct, 4 shifts a day); treat each shift as a paper", "Paper/key access is login-only and expires; must be captured during the window", "Question text is bilingual (English + Hindi) except the English section", "Many reasoning questions are image-based (paper folding, embedded figures, mirror images)", "Scores are normalised across shifts", "Tier-II marking (+3/-1) differs from Tier-I (+2/-0.5)"],
+    "suggested_first_steps": ["Add SSC exams and new SSC subjects/chapters to content/taxonomy.json from the official syllabus above", "Obtain CGL 2025 Tier-I/Tier-II response sheets (from a candidate, or a public mirror of the official sheets; record the host)", "Write a parser for the SSC response-sheet layout (Question ID / Option ID) keyed on the official correct option", "Start with text-only Quant, English and GA questions; queue image-based reasoning separately"]
+  },
+  "sources": [
+    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2025.pdf",
+    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Write_up_tentative_answer_key_21012025.pdf",
+    "https://www.careerpower.in/blog/ssc-cgl-answer-key-2025-out",
+    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20Notice%202026_cgle_2026_12092026.pdf",
+    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/cgle_2026_city_live_21092026.pdf",
+    "https://www.adda247.com/exams/ssc/ssc-cgl-exam-date-2026-out/",
+    "https://testbook.com/news/ssc-cgl-tier-1-exam-date-2026-out/",
+    "https://testbook.com/news/ssc-cgl-vacancy-2026-27-out/",
+    "https://www.careerpower.in/blog/over-28-lakh-applicants-applied-for-ssc-cgl-2026-exam-online-form-re-opened"
+  ],
+  "last_verified": "2026-09-25"
+}

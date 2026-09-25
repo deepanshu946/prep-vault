@@ -1,0 +1,189 @@
+{
+ "id": "jam_ph",
+ "name": "IIT JAM Physics (PH)",
+ "full_name": "Joint Admission Test for Masters - Physics (PH)",
+ "category": "Science & Research",
+ "purpose": "M.Sc./Joint M.Sc.-PhD/M.Sc.-Ph.D dual degree admissions at IITs, IISc and other institutes (COAP)",
+ "conducting_body": "IIT Bombay (JAM 2026); IIT Kharagpur (JAM 2027); rotates among IITs/IISc",
+ "official_website": "https://jam2026.iitb.ac.in (2027: https://jam.iitkgp.ac.in)",
+ "level": "PG entrance",
+ "frequency": "Once a year (Feb, Sunday)",
+ "mode": "CBT",
+ "languages": [
+  "English"
+ ],
+ "approx_applicants": null,
+ "seats_or_vacancies": null,
+ "eligibility": {
+  "education": "Bachelor's degree with paper-specific subject combination (see JAM brochure)",
+  "age": "No limit",
+  "attempts": "Unlimited",
+  "nationality": "Indian & foreign"
+ },
+ "application_fee": "Not verified",
+ "pattern": {
+  "stages": null,
+  "papers": [
+   {
+    "name": "JAM paper",
+    "duration_min": 180,
+    "total_questions": 60,
+    "total_marks": 100,
+    "question_types": [
+     "MCQ (Section A, 30 Qs)",
+     "MSQ (Section B, 10 Qs)",
+     "NAT (Section C, 20 Qs)"
+    ],
+    "marking": {
+     "correct": "1 or 2",
+     "wrong": "Section A only: -1/3 (1-mark), -2/3 (2-mark)",
+     "unattempted": 0,
+     "notes": "Section A: 10 x 1-mark + 20 x 2-mark = 50 marks; Section B: 10 x 2-mark (all correct options needed) = 20; Section C: 10 x 1 + 10 x 2 = 30. Section B and C have no negative marking"
+    },
+    "sections": [
+     {
+      "name": "Section A MCQ",
+      "questions": 30,
+      "marks": 50,
+      "notes": null
+     },
+     {
+      "name": "Section B MSQ",
+      "questions": 10,
+      "marks": 20,
+      "notes": null
+     },
+     {
+      "name": "Section C NAT",
+      "questions": 20,
+      "marks": 30,
+      "notes": null
+     }
+    ]
+   }
+  ],
+  "notes": "JAM 2026 had 7 papers: BT, CY, EN, GG, MA, MS, PH. Candidate can pick up to 2 papers."
+ },
+ "syllabus": [
+  {
+   "section": "Mathematical methods",
+   "units": [
+    {
+     "name": "Calculus, vector analysis, ODE/PDE, linear algebra",
+     "topics": []
+    }
+   ]
+  },
+  {
+   "section": "Mechanics & general properties",
+   "units": [
+    {
+     "name": "Newtonian, rotation, gravitation, fluids",
+     "topics": []
+    }
+   ]
+  },
+  {
+   "section": "Oscillations, waves & optics",
+   "units": [
+    {
+     "name": "SHM, waves, interference, diffraction",
+     "topics": []
+    }
+   ]
+  },
+  {
+   "section": "Electricity & magnetism",
+   "units": [
+    {
+     "name": "Electrostatics, magnetostatics, Maxwell equations",
+     "topics": []
+    }
+   ]
+  },
+  {
+   "section": "Kinetic theory & thermodynamics",
+   "units": [
+    {
+     "name": "Laws, distributions, statistical basics",
+     "topics": []
+    }
+   ]
+  },
+  {
+   "section": "Modern physics",
+   "units": [
+    {
+     "name": "Special relativity, quantum mechanics, atoms/nuclei",
+     "topics": []
+    }
+   ]
+  },
+  {
+   "section": "Solid state & electronics",
+   "units": [
+    {
+     "name": "Band theory, semiconductors, circuits",
+     "topics": []
+    }
+   ]
+  }
+ ],
+ "syllabus_source": "JAM brochure (paper syllabus), https://jam2026.iitb.ac.in/files/JAM2026_Admission_Brochure.pdf",
+ "timeline": {
+  "cycle": "JAM 2026 (done); JAM 2027 announced",
+  "events": [
+   {
+    "event": "JAM 2026 exam",
+    "date": "2026-02-15"
+   },
+   {
+    "event": "JAM 2026 result",
+    "date": "2026-03-19"
+   },
+   {
+    "event": "JAM 2027 exam",
+    "date": "2027-02-14"
+   }
+  ],
+  "typical_months": "Registration Sep-Oct; exam mid-Feb; result mid-Mar; COAP Apr-Jun"
+ },
+ "selection_process": "JAM score -> COAP counselling for IIT/IISc/NIT/CFTI M.Sc. seats",
+ "cutoff_notes": "Paper & category-wise qualifying marks in result",
+ "pyq_availability": "Official question papers and provisional/final answer keys are posted on each year's JAM website (public). Repo has a key parser (parse_jam_key in tools/paperlib.py) covering 2016-2026 formats",
+ "question_bank_fit": "New subject: Physics taxonomy; overlaps jee_main/jee_adv physics and jest",
+ "extraction": {
+  "paper_access": "public PDFs (official, per-year JAM site)",
+  "pyq_papers": [],
+  "question_formats": [
+   "MCQ",
+   "MSQ",
+   "NAT"
+  ],
+  "key_format": "Key PDF: Q no, section, type, answer (letter / letters / NAT range); 'or' alternatives, dropped Qs (MTA); 2024 key has Section column",
+  "sample_or_mock_papers": [],
+  "chapter_tagging": "See fit",
+  "overlap_with": [
+   "jest",
+   "jee_main",
+   "jee_adv"
+  ],
+  "legal_notes": "Official papers only or mirrors of official papers; never copy coaching-site questions/solutions (tools/CONTENT_GUIDE.md rule 5).",
+  "gotchas": [
+   "Diagrams and equations: LaTeX + images",
+   "Math fonts from 2022+: rewrite equations in LaTeX",
+   "Older papers (<=2015) may be scanned"
+  ],
+  "suggested_first_steps": [
+   "Download 2023-2026 papers + keys to sources/papers/jam_ph/",
+   "Copy tools/papers/jam_bt_2023.py as builder template"
+  ]
+ },
+ "confidence": "medium: from search summaries; brochure is authoritative",
+ "sources": [
+  "https://jam2026.iitb.ac.in",
+  "https://jam.iitkgp.ac.in",
+  "https://www.adda247.com/blog/iit-jam-exam-pattern.html"
+ ],
+ "last_verified": "2026-09-25"
+}
