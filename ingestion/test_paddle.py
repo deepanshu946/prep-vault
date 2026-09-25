@@ -1,0 +1,32 @@
+"""Checks for the PaddleOCR text cleanup:  .venv/bin/python -m ingestion.test_paddle"""
+from .gemini import fix_math, paddle_entry, split_options
+
+# \( \) -> $ $ and \[ \] -> $$ $$; backslash commands that start with n must survive
+assert fix_math(r"If \(x \neq 0\) and \(\nu = 2\)") == r"If $x \neq 0$ and $\nu = 2$"
+assert fix_math(r"see \[ \frac{a}{b} \] here") == "see \n\n$$\n\\frac{a}{b}\n$$\n\n here"  # fenced: a one-line $$..$$ is inline math to remark-math
+assert fix_math("already $x^2$ math") == "already $x^2$ math"
+assert fix_math(r"mol\(^{-1}\) and \(\nabla f\)") == r"mol$^{-1}$ and $\nabla f$"
+
+# (1)..(4) options, also written 〈1〉; multi-line options; stem keeps its own line breaks
+e = paddle_entry("Let \\(x\\) be real.\n\n(1) 20\n\n(2) 31\n(3) \\(\\frac{1}{2}\\)\n(4) 75")
+assert e == {"stem": "Let $x$ be real.", "options": ["20", "31", r"$\frac{1}{2}$", "75"]}, e
+e = paddle_entry("Number of ways?\n〈1〉 15400\n〈2〉 17800\n〈3〉 16800\n〈4〉 29400")
+assert e["options"] == ["15400", "17800", "16800", "29400"] and e["stem"] == "Number of ways?", e
+e = paddle_entry("Statements:\n(a) first\n(b) second\nChoose:\n(1) a only\n(2) b only\n(3) both\n(4) none")
+assert e["stem"] == "Statements:\n(a) first\n(b) second\nChoose:" and len(e["options"]) == 4, e
+
+# options side by side on one line (2 columns in the image); a bracket after a letter (f(2)) is not an option marker
+e = paddle_entry("Gravity would be:\n(1)\\(\\frac{g}{4}\\) (2)2g\n(3)\\(\\frac{g}{2}\\) (4)4g")
+assert e == {"stem": "Gravity would be:", "options": [r"$\frac{g}{4}$", "2g", r"$\frac{g}{2}$", "4g"]}, e
+e = paddle_entry("Find f(2) if:\n(1) f(2) = 3 (2) f(3)\n(3) 5 (4) none")
+assert e["options"] == ["f(2) = 3", "f(3)", "5", "none"] and e["stem"] == "Find f(2) if:", e
+
+# markers inside math are not options (f'(1), f''(2)); the image's own "Q39." label is dropped
+e = paddle_entry(r"Q85. Let \(f(x) = x^{3} + x^{2}f'(1) + xf''(2) + f'''(3)\). Then \(f'(10)\) is equal to")
+assert e == {"stem": "Let $f(x) = x^{3} + x^{2}f'(1) + xf''(2) + f'''(3)$. Then $f'(10)$ is equal to", "options": []}, e
+assert paddle_entry("Q39. Which is acidic?\n(1) a (2) b")["stem"] == "Which is acidic?"
+
+# numerical question: no options, text untouched
+assert paddle_entry("The value is ___.") == {"stem": "The value is ___.", "options": []}
+assert split_options("(1) alone") == ("(1) alone", [])
+print("ok")
