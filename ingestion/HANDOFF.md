@@ -21,8 +21,8 @@ every question on a local site; nothing is auto-published unseen.
 | JEE Main 2024 6 Apr S2, 8 Apr S1/S2, 9 Apr S1/S2 (450) | **done** (text + figures + tags, practice on; branch figmark-batch2, PR #27) |
 | JEE Main 2025, 10 papers (750) | read by Paddle, not reviewed |
 | JEE Main 2026: 21 Jan S1 (75, whole paper) + ~90 figure questions in 8 partly done papers | read by Paddle, not reviewed (the 8 papers are already tagged; only their image questions remain) |
-| JEE Advanced 2024/2025 (4 papers, 198) | **not started**: options are (A)-(D), multi-answer and integer types; `gemini.split_options` only knows `(1)..(4)` |
-Total image-only left: 1,113 questions (was 1,563). Answers come from the papers' existing keys (MathonGo for 2024/2025, unverified vs the NTA final key: the user said fine for now).
+| JEE Advanced 2024/2025 (4 papers, 198) | reader support done (branch figmark-adv: `(A)-(D)` labels via `review.labels_of`, msq/nat/range answers shown, tagger knows Advanced chapters + gold); **read by Paddle, waiting for the user's review** (`jee_adv-2024p1/p2`, `2025p1/p2` on the site). 20 of 198 are flagged (picture options, match lists, Paddle loops): expect rejects -> transcribe. Paragraph questions repeat the passage in every question's image, so the text stem repeats it too. Answers = official IIT final keys |
+Total image-only left: 1,113 questions (was 1,563): Main 2025 750 + Main 2026 165 + Advanced 198. Answers come from the papers' existing keys (MathonGo for 2024/2025, unverified vs the NTA final key: the user said fine for now).
 
 ## The flow (per paper)
 1. `nohup .venv/bin/python -m ingestion.conveyor &`  PaddleOCR-VL reads every image-only paper (2 s/question, GPU) -> `data/review/<exam>-<paper>/`. Already done for all 39 papers except Advanced.
@@ -61,6 +61,6 @@ VIEW the image for those before deciding.**
 
 ## Suggested next steps
 1. Start the site (running on :8765), let the user review JEE Main 2025 (10) and 2026 (21 Jan S1 + figure questions). After each Finalize: rejects -> resolve, `review tag`, queue -> decide, commit, push.
-2. Advanced: extend `gemini.split_options` / `review.prep` for (A)-(D) labels, multi-answer and integer types, paragraph questions (numbering restarts per subject), then run through the same flow.
+2. Advanced: support is built; after the user finalizes `jee_adv/<paper>` run `review tag jee_adv/<paper>` (tagger picks from Main + Advanced chapters, incl. states-of-matter / surface-chemistry) and decide the queue as for Main; rejects go through `review resolve` (options may be `[]` for nat).
 3. Ask the user about checking the 2024/2025 MathonGo keys against the NTA final keys.
 4. Optional: audit a sample of the automatic tags (96 % precision estimated); the site's Report button is the user-facing correction path.
