@@ -157,7 +157,8 @@ def resolve(path):
             if errs:
                 problems[k] = errs
             else:
-                entries[k] = e
+                keep = {x: entries[k][x] for x in ("subject", "chapter", "subtopic", "tagged_by") if k in entries and entries[k].get(x)}  # a text fix keeps the tag
+                entries[k] = {**keep, **e}
                 ok.append(k)
         problems.update(_store(exam, paper, entries, ok))
         ok = [k for k in ok if k not in problems]
