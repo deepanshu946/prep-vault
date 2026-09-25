@@ -5,7 +5,9 @@ Source of truth: tools/jee_text/<exam>/<paper>.json, one entry per question, key
 jee_adv-2026p1-q17; JEE Advanced restarts the printed number in each subject):
   {"subject": "phy", "chapter": "kinematics", "subtopic": "relative-motion",
    "stem": "markdown + $LaTeX$, may contain {fig1}", "options": ["...", "{fig2}", ...],   # mcq/msq only
-   "figs": [[x0, y0, x1, y1], ...]}                                                      # boxes in the question image, px
+   "figs": [[x0, y0, x1, y1], ...],                                                      # boxes in the question image, px
+   "boxes_checked": true,                                                                # boxes drawn/checked by a person (review site): not held back as "figure boxes unverified"
+   "fig_labels": ["Fig. 1: P-V diagram", ""]}   # optional, one per box: caption shown right below the cropped image on the site ("" = none)
 Each entry comes from two independent readings of the question image that agree after KaTeX normalisation
 (`compare`), with every disagreement settled by a third look. `apply` merges the entries into content/pyq/<exam>/<paper>.json
 (run by build_all.py after the builders, so rebuilding a paper keeps its text): stem, options, tags, figure crops
@@ -128,9 +130,11 @@ def check_entry(q, e):
     if any(re.search(r"</?[a-zA-Z][^>]*>", s) for s in [e.get("stem", "")] + list(e.get("options") or [])):
         errs.append("raw HTML tag (the site's markdown renderer does not render HTML)")
     text = " ".join([e.get("stem", "")] + list(e.get("options") or [])).lower()
-    if not e.get("figs") and re.search(r"\b(figure|fig\.|diagram|graph|circuit shown|following (circuit|graph|figure|diagram|arrangement|set ?up))\b", re.sub(r"significant figures?", "", text)):
+    if not e.get("figs") and "\\xrightarrow" not in text and re.search(r"\b(figure|fig\.|diagram|(graph|plot) (shown|given|below|above)|(shown|given) (graph|plot)|circuit shown|following (circuit|graph|figure|diagram|arrangement|set ?up))\b", re.sub(r"significant figures?", "", text)):
         errs.append("the text refers to a figure but no figure box was given")
     refs = {int(m) for s in [e.get("stem", "")] + list(e.get("options") or []) for m in FIG.findall(s)}
+    if len(e.get("fig_labels") or []) > len(e.get("figs") or []):
+        errs.append(f"{len(e['fig_labels'])} figure labels but {len(e.get('figs') or [])} boxes")
     if refs - set(range(1, len(e.get("figs") or []) + 1)):
         errs.append(f"{{fig}} refs {sorted(refs)} but {len(e.get('figs') or [])} boxes")
     return errs
@@ -205,13 +209,14 @@ def apply(verbose=True):
             e = entries.get(k)
             if not e:
                 continue
-            if e.get("figs") and f"{exam}/{paper}" in PENDING:  # figure boxes not verified yet: show the original image
+            if e.get("figs") and not e.get("boxes_checked") and f"{exam}/{paper}" in PENDING:  # figure boxes not verified yet: show the original image (boxes drawn on the review site are: boxes_checked)
                 scan = scan_of(q)
                 q["stem"] = f"![Q{q['number']}]({scan})"
                 if q["type"] in ("mcq", "msq"):
                     q["options"] = [""] * len(q.get("options") or [])
                 q["images"], q["scan"] = [], scan
-                q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
+                if e.get("chapter") is not None:
+                    q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
                 continue
             errs = check_entry(q, e)
             if errs:
@@ -231,8 +236,12 @@ def apply(verbose=True):
             used = set()
             def sub(s):
                 def r(m):
-                    used.add(int(m[1]))
-                    return f"![Figure {m[1]}]({paths[int(m[1]) - 1]})"
+                    n = int(m[1])
+                    used.add(n)
+                    labs = e.get("fig_labels") or []
+                    cap = " ".join(str(labs[n - 1]).replace('"', "'").split()) if n <= len(labs) else ""
+                    title = f' "{cap}"' if cap else ""  # markdown image title = the caption shown below the image (web/src/components/Md.tsx)
+                    return f"![Figure {n}]({paths[n - 1]}{title})"
                 return FIG.sub(r, s)
             q["stem"] = sub(e["stem"])
             if q["type"] in ("mcq", "msq"):

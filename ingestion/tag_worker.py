@@ -62,7 +62,7 @@ def main(src, dst, cache=None):
     G = embed([clean(g[0]) for g in gold], cache)
     Q = embed([clean(i["text"]) for i in items], cache)
     gs = np.array([g[1] for g in gold]); gc = np.array([g[2] for g in gold]); gst = np.array([g[3] for g in gold])
-    tg = Tagger("jee_main")
+    tg = Tagger(d.get("exam", "jee_main"))
     tg.add_examples([(clean(g[0]), f"{g[1]}/{g[2]}/{g[3]}") for g in gold])
     models = {}
     for s in set(gs):

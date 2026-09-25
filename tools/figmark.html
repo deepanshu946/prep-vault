@@ -24,7 +24,7 @@
   #wrap { position: relative; display: inline-block; } canvas { border: 1px solid var(--line); cursor: crosshair; display: block; background: #fff; }
   #chooser { position: absolute; background: var(--panel); border: 2px solid var(--accent); border-radius: 8px; padding: 8px; display: none; z-index: 5; box-shadow: 0 4px 16px #000a; }
   #chooser button { margin: 2px; }
-  #boxes { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; } .bx { border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--panel); } .bx canvas { max-width: 220px; max-height: 150px; cursor: default; border: 1px solid var(--line); }
+  #boxes { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; } .bx { border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--panel); } .bx input.lbl { display: block; width: 100%; margin-top: 6px; box-sizing: border-box; font: 12px system-ui; padding: 4px 6px; background: var(--bg, #111); color: inherit; border: 1px solid var(--line); border-radius: 5px; } .bx canvas { max-width: 220px; max-height: 150px; cursor: default; border: 1px solid var(--line); }
   .panel { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; background: var(--panel); } .panel > summary { cursor: pointer; padding: 7px 12px; font-weight: 600; border-radius: 8px; }
   .panel pre { white-space: pre-wrap; margin: 0; padding: 8px 12px 12px; font-size: 12.5px; color: var(--muted); } .panel .body { padding: 4px 12px 12px; }
   .qcard { background: #fff; color: #111; border-radius: 8px; padding: 14px 16px; font-family: Georgia, 'Times New Roman', serif; font-size: 16.5px; line-height: 1.55; }
@@ -61,7 +61,9 @@ const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('
 const key = i => S.images[i].replace('.png', '');
 const M = () => S.marks[key(cur)] || [];
 const COL = p => p === 'stem' ? '#5b8cff' : ['#ff6b6b', '#3ecf8e', '#f5b942', '#c78bff', '#4dd0e1', '#ff9f68'][(+p.split(':')[1] - 1) % 6];
-const LBL = p => p === 'stem' ? 'stem' : 'opt ' + p.split(':')[1];
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const OL = i => (S.labels || '1234')[i] || i + 1;  // option label shown in the image: 1-4 (JEE Main) or A-D (JEE Advanced)
+const LBL = p => p === 'stem' ? 'stem' : 'opt ' + OL(+p.split(':')[1] - 1);
 const q = () => 'paper=' + encodeURIComponent(P);
 
 let saveT;
@@ -108,7 +110,7 @@ function panels() {
   if (S.edits[key(cur)]) showEdited(key(cur));
   preview();
 }
-const cardHtml = r => '<div class="qcard">' + r.stem + '<div class="opts">' + r.options.map((h, i) => `<div class="opt"><b>(${i + 1})</b><div>${h}</div></div>`).join('') + '</div></div>';
+const cardHtml = r => '<div class="qcard">' + r.stem + '<div class="opts">' + r.options.map((h, i) => `<div class="opt"><b>(${OL(i)})</b><div>${h}</div></div>`).join('') + '</div></div>';
 const original = k => S.texts[k] || { stem: '', options: [] };
 const effective = k => S.edits[k] || original(k);
 const nOpts = k => { const m = (S.results[k] || {}).meta || {}; return m.type === 'nat' ? 0 : Math.max(m.options || 0, original(k).options.length); };
@@ -130,7 +132,7 @@ function editor() {
   const ed = $('editor'), k = key(cur); ed.className = editorOn ? 'on' : ''; if (!editorOn) { ed.innerHTML = ''; return; }
   const e = effective(k), opts = e.options.length ? e.options : Array(nOpts(k)).fill(''), fig = i => (S.marks[k] || []).some(b => b.part === 'option:' + (i + 1));
   ed.innerHTML = `<b>Edit the extracted text</b> <span style="color:var(--muted)">(markdown + $LaTeX$ — the preview below updates as you type; what you see there is what gets stored)</span><label>Stem</label><textarea data-i="-1" rows="3"></textarea>` +
-    opts.map((_, i) => `<label>Option (${i + 1})${fig(i) ? ' — replaced by the figure you marked' : ''} <button class="rm" data-i="${i}" title="remove this option">✕ remove</button></label><textarea data-i="${i}" rows="1"></textarea>`).join('') +
+    opts.map((_, i) => `<label>Option (${OL(i)})${fig(i) ? ' — replaced by the figure you marked' : ''} <button class="rm" data-i="${i}" title="remove this option">✕ remove</button></label><textarea data-i="${i}" rows="1"></textarea>`).join('') +
     `<div class="row"><button id="addOpt">+ Add option</button><button id="resetEdit">Reset to extracted text</button><span>${S.edits[k] ? 'edited ✎' : 'not edited'} · ${opts.length} options</span></div>`;
   const after = () => { save(); side(); renderNow(k); };
   ed.querySelectorAll('textarea').forEach(t => {
@@ -149,7 +151,7 @@ function editor() {
 function preview() {  // the site preview follows the boxes: a marked option shows its image INSTEAD of the extracted text, a stem figure goes under the stem
   const card = document.querySelector('#panels .qcard'); if (!card || !img.naturalWidth) return;
   if (card.dataset.orig === undefined) card.dataset.orig = card.innerHTML; card.innerHTML = card.dataset.orig;
-  const holder = card.querySelector('.opts'), thumb = b => { const [x0, y0, x1, y1] = b.box, c = document.createElement('canvas'); c.width = x1 - x0; c.height = y1 - y0; c.getContext('2d').drawImage(img, x0, y0, x1 - x0, y1 - y0, 0, 0, x1 - x0, y1 - y0); return `<img src="${c.toDataURL()}" style="display:block;max-width:100%;max-height:220px;margin:4px 0">`; };
+  const holder = card.querySelector('.opts'), thumb = b => { const [x0, y0, x1, y1] = b.box, c = document.createElement('canvas'); c.width = x1 - x0; c.height = y1 - y0; c.getContext('2d').drawImage(img, x0, y0, x1 - x0, y1 - y0, 0, 0, x1 - x0, y1 - y0); return `<img src="${c.toDataURL()}" style="display:block;max-width:100%;max-height:220px;margin:4px 0">` + (b.label ? `<div style="font:13px system-ui;color:#555;margin:0 0 6px">${esc(b.label)}</div>` : ''); };
   M().forEach(b => {
     if (b.part === 'stem') { holder.insertAdjacentHTML('beforebegin', thumb(b)); return; }
     const k = +b.part.split(':')[1];
@@ -175,6 +177,10 @@ function boxes() {
     const parts = ['stem', ...Array.from({ length: S.options }, (_, k) => 'option:' + (k + 1))];
     d.innerHTML = `<b>${i + 1}</b> <select>${parts.map(p => `<option value="${p}" ${p === b.part ? 'selected' : ''}>${LBL(p)}</option>`).join('')}</select> <button>delete</button><br><small style="color:var(--muted)">${x0},${y0} → ${x1},${y1} (${x1 - x0}×${y1 - y0}px)</small><br>`;
     d.querySelector('select').onchange = e => { b.part = e.target.value; changed(); };
+    const lb = document.createElement('input'); lb.className = 'lbl'; lb.value = b.label || ''; lb.placeholder = 'caption below this figure on PrepVault (optional)';
+    lb.oninput = () => { b.label = lb.value; if (!b.label) delete b.label; save(); preview(); };  // not changed(): that rebuilds this list and the input would lose focus
+    lb.onclick = lb.onkeydown = e => e.stopPropagation();
+    d.appendChild(lb);
     d.querySelector('button').onclick = () => { M().splice(i, 1); sel = -1; changed(); };
     d.appendChild(c); d.onclick = e => { if (e.target.tagName === 'DIV') { sel = i; draw(); boxes(); } }; el.appendChild(d);
   });

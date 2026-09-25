@@ -7,7 +7,10 @@ import { contentUrl } from '../lib/content'
 const remark = [remarkGfm, remarkMath], rehype = [rehypeKatex]
 const url = (u: string) => contentUrl(defaultUrlTransform(u))
 const components = {
-  img: (p: any) => <img src={p.src} alt={p.alt ?? ''} loading="lazy" />,
+  // a markdown image title is the figure's caption, shown right below the image: ![Figure 1](img/x.png "P-V diagram")
+  img: (p: any) => p.title
+    ? <span className="figcap"><img src={p.src} alt={p.alt ?? ''} loading="lazy" /><span className="cap">{p.title}</span></span>
+    : <img src={p.src} alt={p.alt ?? ''} loading="lazy" />,
   table: (p: any) => <div className="tscroll"><table>{p.children}</table></div>,
 }
 const inline = { ...components, p: (p: any) => <span className="md-p">{p.children}</span> }
