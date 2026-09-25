@@ -1,7 +1,15 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Figure marker</title>
+<link rel="stylesheet" href="/katex/katex.min.css">
 <style>
+  #cols { display: flex; gap: 18px; align-items: flex-start; } #panels { flex: 1; min-width: 380px; }
+  .panel { border: 1px solid #ccc; border-radius: 8px; margin: 0 0 12px; } .panel > summary { cursor: pointer; padding: 6px 10px; font-weight: 600; background: #f3f5fa; border-radius: 8px; }
+  .panel pre { white-space: pre-wrap; margin: 0; padding: 8px 10px; font-size: 12.5px; } .panel .body { padding: 8px 12px; }
+  .qcard { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.5; } .qcard .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 10px; } .qcard .opt { display: flex; gap: 8px; } .qcard .opt b { font-family: system-ui; font-size: 13px; color: #555; min-width: 22px; }
+  .md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}.md p{margin:0 0 .6em}.md-p{display:block}
+  .md table{border-collapse:collapse;font-size:14px;margin:6px 0}.md th,.md td{padding:5px 10px;border-bottom:1px solid #ddd;text-align:left}
+  .md img{display:block;max-height:420px;margin:6px 0}
   body { font: 14px system-ui; margin: 0; display: flex; height: 100vh; }
   #side { width: 170px; overflow: auto; border-right: 1px solid #ccc; padding: 6px; flex: none; }
   #side div { padding: 4px 6px; cursor: pointer; border-radius: 4px; display: flex; justify-content: space-between; }
@@ -25,8 +33,11 @@
     <span id="saved"></span>
   </div>
   <p style="color:#555;margin:4px 0">Drag a rectangle around a figure (whole figure with its labels, no question text), then pick <kbd>s</kbd>tem or option <kbd>1</kbd>-<kbd>4</kbd>. Drag a box's corner to resize, its inside to move, <kbd>Del</kbd> removes the selected box. <kbd>←</kbd>/<kbd>→</kbd> move between questions.</p>
-  <div id="wrap"><canvas id="cv"></canvas><div id="chooser"></div></div>
-  <div id="boxes"></div>
+  <div id="cols">
+    <div><div id="wrap"><canvas id="cv"></canvas><div id="chooser"></div></div>
+    <div id="boxes"></div></div>
+    <div id="panels"></div>
+  </div>
 </div>
 <script>
 let S = { images: [], marks: {}, options: 4 }, cur = 0, img = new Image(), scale = 1, sel = -1, drag = null, pending = null;
@@ -56,9 +67,20 @@ function side() {
 function go(i) {
   cur = Math.max(0, Math.min(S.images.length - 1, i)); sel = -1; pending = null; $('chooser').style.display = 'none';
   img = new Image(); img.onload = () => {
-    scale = Math.min(1, 900 / img.naturalWidth); cv.width = Math.round(img.naturalWidth * scale); cv.height = Math.round(img.naturalHeight * scale); draw(); boxes();
+    scale = Math.min(1, (S.results && Object.keys(S.results).length ? 560 : 900) / img.naturalWidth); cv.width = Math.round(img.naturalWidth * scale); cv.height = Math.round(img.naturalHeight * scale); draw(); boxes();
   };
-  img.src = '/img/' + S.images[cur]; $('title').textContent = key(cur); side();
+  img.src = '/img/' + S.images[cur]; $('title').textContent = key(cur); side(); panels();
+}
+function panels() {
+  const el = $('panels'); el.innerHTML = ''; const r = (S.results || {})[key(cur)];
+  if (!r) return;
+  (r.panels || []).forEach((p, i) => {
+    const d = document.createElement('details'); d.className = 'panel'; d.open = p.open !== false;
+    const s = document.createElement('summary'); s.textContent = p.title; d.appendChild(s);
+    if (p.kind === 'html') { const b = document.createElement('div'); b.className = 'body'; b.innerHTML = p.body; d.appendChild(b); }
+    else { const b = document.createElement('pre'); b.textContent = p.body; d.appendChild(b); }
+    el.appendChild(d);
+  });
 }
 function draw() {
   ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height);

@@ -1,6 +1,6 @@
 """Mark figures on question images by hand; boxes are saved as JSON for `ingest --adapter vlm --figures`.
 
-    python tools/figmark.py DIR [--out figures.json] [--port 8765] [--options 4]
+    python tools/figmark.py DIR [--out figures.json] [--port 8765] [--options 4] [--results results.json --katex web/node_modules/katex/dist]
 
 DIR = folder of qNN.png question images. Opens http://127.0.0.1:PORT (drag a box, pick stem / option k). Saves on every change.
 figures.json: {"q02": [{"box": [x0, y0, x1, y1], "part": "stem"}, {"box": [...], "part": "option:3"}], "q04": []}
@@ -19,7 +19,12 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--options", type=int, default=4, help="options per MCQ (buttons in the part chooser)")
+    ap.add_argument("--results", help='JSON {"q02": {"panels": [{"title": "...", "kind": "text"|"html", "body": "..."}]}} shown beside each image')
+    ap.add_argument("--katex", help="katex/dist folder, served at /katex/ so html panels can show math")
     a = ap.parse_args()
+    results = json.loads(Path(a.results).read_text()) if a.results else {}
+    katex = Path(a.katex).resolve() if a.katex else None
+    mime = {".css": "text/css", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".js": "text/javascript"}
     d = Path(a.dir).resolve()
     out = Path(a.out).resolve() if a.out else d / "figures.json"
     names = sorted((p.name for p in d.glob("q*.png")), key=lambda n: int(re.sub(r"\D", "", n) or 0))
@@ -41,9 +46,12 @@ def main():
                 self._send(200, (HERE / "figmark.html").read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/api/state":
                 marks = json.loads(out.read_text()) if out.exists() else {}
-                self._send(200, json.dumps({"images": names, "marks": marks, "options": a.options, "out": str(out)}).encode(), "application/json")
+                self._send(200, json.dumps({"images": names, "marks": marks, "options": a.options, "out": str(out), "results": results}).encode(), "application/json")
             elif self.path.startswith("/img/") and self.path[5:] in names:
                 self._send(200, (d / self.path[5:]).read_bytes(), "image/png")
+            elif katex and self.path.startswith("/katex/") and (katex / self.path[7:]).resolve().is_relative_to(katex) and (katex / self.path[7:]).is_file():
+                f = katex / self.path[7:]
+                self._send(200, f.read_bytes(), mime.get(f.suffix, "application/octet-stream"))
             else:
                 self._send(404, b"not found", "text/plain")
 
