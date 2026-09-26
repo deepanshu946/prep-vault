@@ -8,8 +8,8 @@
   "duration_min": 180,
   "total_marks": 100,
   "option_labels": "ABCD",
-  "practice": false,
-  "draft": true,
+  "practice": true,
+  "draft": false,
   "source_url": "https://jam2026.iitb.ac.in/files/MA2025.pdf",
   "key_url": "https://jam2025.iitd.ac.in/jam2025/MA_FinalKey.pdf",
   "license": "Official question paper and answer key (JAM 2025), reproduced for education",
@@ -43,926 +43,966 @@
    "number": 1,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "power-series",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q1](img/jam_ma/2025/q01.png)",
+   "stem": "The sum of the infinite series\n$\\sum_{n=1}^{\\infty}(-1)^{n+1}\\frac{\\pi^{2n+1}}{2^{2n+1}(2n)!}$\n\nis equal to",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$-\\pi$",
+    "$\\frac{\\pi}{4}$",
+    "$\\frac{\\pi}{2}$",
+    "$-\\frac{\\pi}{4}$"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q01.png"
   },
   {
    "id": "jam_ma-2025-q02",
    "number": 2,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q2](img/jam_ma/2025/q02.png)",
+   "stem": "For which one of the following choices of $N(x, y)$, is the equation $(e^x \\sin y - 2y \\sin x) \\, \\mathrm{d}x + N(x, y) \\, \\mathrm{d}y = 0$\n\nan exact differential equation?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$N(x, y) = e^x \\sin y + 2 \\cos x$",
+    "$N(x, y) = e^x \\cos y + 2 \\cos x$",
+    "$N(x, y) = e^x \\cos y + 2 \\sin x$",
+    "$N(x, y) = e^x \\sin y + 2 \\sin x$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q02.png"
   },
   {
    "id": "jam_ma-2025-q03",
    "number": 3,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "limit-continuity",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q3](img/jam_ma/2025/q03.png)",
+   "stem": "Let $f$, $g\\colon \\mathbb{R} \\to \\mathbb{R}$ be two functions defined by\n\n\n\n$$\nf(x) = \\begin{cases} x \\left|x\\right| \\left|\\sin\\frac{1}{x}\\right| & \\text{if } x \\neq 0 \\\\ 0 & \\text{if } x = 0\\end{cases}\n$$\n\n\n\nand\n\n\n\n$$\ng(x) = \\begin{cases} x^2 \\sin\\frac{1}{x} + x \\cos\\frac{1}{x} & \\text{if } x \\neq 0 \\\\ 0 & \\text{if } x = 0\\end{cases}\n$$\n\n\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f$ is differentiable at $x = 0$, and $g$ is NOT differentiable at $x = 0$",
+    "$f$ is NOT differentiable at $x = 0$, and $g$ is differentiable at $x = 0$",
+    "$f$ is differentiable at $x = 0$, and $g$ is differentiable at $x = 0$",
+    "$f$ is NOT differentiable at $x = 0$, and $g$ is NOT differentiable at $x = 0$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q03.png"
   },
   {
    "id": "jam_ma-2025-q04",
    "number": 4,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "limit-continuity",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q4](img/jam_ma/2025/q04.png)",
+   "stem": "Let $f, g : \\mathbb{R} \\to \\mathbb{R}$ be two functions defined by\n\n\n$$\nf(x) = \\begin{cases} |x|^{1/8} \\left| \\sin \\frac{1}{x} \\right| \\cos x & \\text{if} \\quad x \\neq 0 \\\\ 0 & \\text{if} \\quad x = 0 \\end{cases}\n$$\n\n\nand\n\n\n$$\ng(x) = \\begin{cases} e^x \\cos \\frac{1}{x} & \\text{if} \\quad x \\neq 0 \\\\ 1 & \\text{if} \\quad x = 0 \\end{cases}\n$$\n\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f$ is continuous at $x = 0$, and $g$ is NOT continuous at $x = 0$",
+    "$f$ is NOT continuous at $x = 0$, and $g$ is continuous at $x = 0$",
+    "$f$ is continuous at $x = 0$, and $g$ is continuous at $x = 0$",
+    "$f$ is NOT continuous at $x = 0$, and $g$ is NOT continuous at $x = 0$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q04.png"
   },
   {
    "id": "jam_ma-2025-q05",
    "number": 5,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "second-order-odes",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q5](img/jam_ma/2025/q05.png)",
+   "stem": "Which one of the following is the general solution of the differential equation\n\n$\\frac{d^2y}{dx^2} - 8\\frac{dy}{dx} + 16y = 2e^{4x}$ ?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\alpha_1e^{4x} + \\alpha_2xe^{4x} + x^2e^{4x}$, where $\\alpha_1, \\alpha_2 \\in \\mathbb{R}$",
+    "$\\alpha_1e^{4x} + \\alpha_2xe^{4x} + 2x^2e^{4x}$, where $\\alpha_1, \\alpha_2 \\in \\mathbb{R}$",
+    "$\\alpha_1e^{-4x} + \\alpha_2e^{4x} + 2x^2e^{4x}$, where $\\alpha_1, \\alpha_2 \\in \\mathbb{R}$",
+    "$\\alpha_1xe^{-4x} + \\alpha_2x^2e^{-4x} + x^2e^{4x}$, where $\\alpha_1, \\alpha_2 \\in \\mathbb{R}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q05.png"
   },
   {
    "id": "jam_ma-2025-q06",
    "number": 6,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q6](img/jam_ma/2025/q06.png)",
+   "stem": "Define $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ by\n$T(x, y, z) = (x + z, 2x + 3y + 5z, 2y + 2z)$, for all $(x, y, z) \\in \\mathbb{R}^3$.\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "T is one-one and T is NOT onto",
+    "T is NOT one-one and T is onto",
+    "T is one-one and T is onto",
+    "T is NOT one-one and T is NOT onto"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q06.png"
   },
   {
    "id": "jam_ma-2025-q07",
    "number": 7,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-matrices",
+   "subtopic": "eigenvalues-vectors",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q7](img/jam_ma/2025/q07.png)",
+   "stem": "Let $M = \\left( \\begin{array}{cccc} 2 & 0 & -1 \\\\ 4 & 1 & -4 \\\\ 2 & 0 & x \\end{array} \\right)$ for some real number x.\nIf 0 is an eigenvalue of M, then $(M^{4} + M)\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$ is equal to",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$",
+    "$\\begin{pmatrix}2\\\\0\\\\2\\end{pmatrix}$",
+    "$\\begin{pmatrix}5\\\\0\\\\5\\end{pmatrix}$",
+    "$\\begin{pmatrix}17\\\\0\\\\17\\end{pmatrix}$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q07.png"
   },
   {
    "id": "jam_ma-2025-q08",
    "number": 8,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q8](img/jam_ma/2025/q08.png)",
+   "stem": "Let $T: P_2(\\mathbb{R}) \\to P_2(\\mathbb{R})$ be the linear transformation defined by\n$T(p(x)) = p(x + 1)$, for all $p(x) \\in P_2(\\mathbb{R})$. If M is the matrix representation of\nT with respect to the ordered basis $\\{1, x, x^2\\}$ of $P_2(\\mathbb{R})$, then which one of the\nfollowing is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "The determinant of M is 2",
+    "The rank of M is 2",
+    "1 is the only eigenvalue of M",
+    "The nullity of M is 2"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q08.png"
   },
   {
    "id": "jam_ma-2025-q09",
    "number": 9,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "subgroups-lagrange",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q9](img/jam_ma/2025/q09.png)",
+   "stem": "Let $G$ be a finite abelian group of order 10. Let $x_0$ be an element of order 2 in $G$.\n\nIf $X = \\{x \\in G: x^3 = x_0\\}$, then which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$X$ has exactly one element",
+    "$X$ has exactly two elements",
+    "$X$ has exactly three elements",
+    "$X$ is an empty set"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q09.png"
   },
   {
    "id": "jam_ma-2025-q10",
    "number": 10,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "double-triple-integrals",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q10](img/jam_ma/2025/q10.png)",
+   "stem": "The value of\n$\\int_{0}^{1}\\left(\\int_{\\sqrt{y}}^{1}3e^{x^{3}}\\,dx\\right)dy$\n\nis equal to",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$e - 1$",
+    "$\\frac{e - 1}{2}$",
+    "$\\sqrt{e} - 1$",
+    "$\\frac{\\sqrt{e} - 1}{2}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q10.png"
   },
   {
    "id": "jam_ma-2025-q11",
    "number": 11,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q11](img/jam_ma/2025/q11.png)",
+   "stem": "Let $\\mathcal{C}$ denote the family of curves described by $yx^2 = \\lambda$, for $\\lambda \\in (0, \\infty)$ and lying in the first quadrant of the $xy$ plane. Let $\\mathcal{O}$ denote the family of orthogonal trajectories of $\\mathcal{C}$.\n\nWhich one of the following curves is a member of $\\mathcal{O}$, and passes through the point $(2, 1)$?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$y = \\frac{x^2}{4}$, $x > 0$, $y > 0$",
+    "$x^2 - 2y^2 = 2$, $x > 0$, $y > 0$",
+    "$x - y = 1$, $x > 0$, $y > 0$",
+    "$2x - y^2 = 3$, $x > 0$, $y > 0$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q11.png"
   },
   {
    "id": "jam_ma-2025-q12",
    "number": 12,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q12](img/jam_ma/2025/q12.png)",
+   "stem": "Let $\\varphi : (0, \\infty) \\to \\mathbb{R}$ be the solution of the differential equation\n\n\n\n$$\nx \\frac{dy}{dx} = (\\ln y - \\ln x)y,\n$$\n\n\n\nsatisfying $\\varphi(1) = e^2$. Then, the value of $\\varphi(2)$ is equal to",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$e^2$",
+    "$2e^3$",
+    "$3e^2$",
+    "$6e^3$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q12.png"
   },
   {
    "id": "jam_ma-2025-q13",
    "number": 13,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "permutation-groups",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q13](img/jam_ma/2025/q13.png)",
+   "stem": "Let $X = \\{x \\in S_4 : x^3 = id\\}$ and $Y = \\{x \\in S_4 : x^2 \\neq id\\}$.\n\nIf $m$ and $n$ denote the number of elements in $X$ and $Y$, respectively, then which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$m$ is even and $n$ is even",
+    "$m$ is odd and $n$ is even",
+    "$m$ is even and $n$ is odd",
+    "$m$ is odd and $n$ is odd"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q13.png"
   },
   {
    "id": "jam_ma-2025-q14",
    "number": 14,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q14](img/jam_ma/2025/q14.png)",
+   "stem": "Let $\\varphi: \\mathbb{R} \\to \\mathbb{R}$ be the solution of the differential equation\n$\\frac{dy}{dx} = (y - 1)(y - 3)$,\nsatisfying $\\varphi(0) = 2$. Then, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\lim_{x \\to \\infty} \\varphi(x) = 0$",
+    "$\\lim_{x \\to \\ln \\sqrt{2}} \\varphi(x) = 1$",
+    "$\\lim_{x \\to -\\infty} \\varphi(x) = 3$",
+    "$\\lim_{x \\to \\ln \\frac{1}{\\sqrt{2}}} \\varphi(x) = 6$"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q14.png"
   },
   {
    "id": "jam_ma-2025-q15",
    "number": 15,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-matrices",
+   "subtopic": "linear-systems",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q15](img/jam_ma/2025/q15.png)",
+   "stem": "Let $M = \\begin{pmatrix} 6 & 2 & -6 & 8 \\\\ 5 & 3 & -9 & 8 \\\\ 3 & 1 & -2 & 4 \\end{pmatrix}$. Consider the system S of linear equations given by\n\n$6x_1 + 2x_2 - 6x_3 + 8x_4 = 8$\n\n$5x_1 + 3x_2 - 9x_3 + 8x_4 = 16$\n\n$3x_1 + x_2 - 2x_3 + 4x_4 = 32$\n\nwhere $x_1, x_2, x_3, x_4$ are unknowns.\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "The rank of M is 3, and the system S has a solution",
+    "The rank of M is 3, and the system S does NOT have a solution",
+    "The rank of M is 2, and the system S has a solution",
+    "The rank of M is 2, and the system S does NOT have a solution"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q15.png"
   },
   {
    "id": "jam_ma-2025-q16",
    "number": 16,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-matrices",
+   "subtopic": "eigenvalues-vectors",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q16](img/jam_ma/2025/q16.png)",
+   "stem": "Let $M = \\left(\\begin{array}{ccc}-2 & 0 & 0 \\\\ 3 & 2 & 3 \\\\ 4 & -1 & x\\end{array}\\right)$ for some real number x. Suppose that -2 and 3 are eigenvalues of M. If $M^3 \\begin{pmatrix} 0 \\\\ 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 125 \\\\ 125 \\end{pmatrix}$, then which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "x = 5, and the matrix $M^2 + M$ is invertible",
+    "$x \\neq 5$, and the matrix $M^2 + M$ is invertible",
+    "x = 5, and the matrix $M^2 + M$ is NOT invertible",
+    "x ≠ 5, and the matrix $M^2 + M$ is NOT invertible"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q16.png"
   },
   {
    "id": "jam_ma-2025-q17",
    "number": 17,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "taylor-extrema",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q17](img/jam_ma/2025/q17.png)",
+   "stem": "Let $f(x) = 10x^2 + e^x - \\sin(2x) - \\cos x$, $x \\in \\mathbb{R}$. The number of points at which the function $f$ has a local minimum is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "0",
+    "1",
+    "2",
+    "greater than or equal to 3"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q17.png"
   },
   {
    "id": "jam_ma-2025-q18",
    "number": 18,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "series-tests",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q18](img/jam_ma/2025/q18.png)",
+   "stem": "For $n \\in \\mathbb{N}$, define $x_n$ and $y_n$ by\n\n$x_n = (-1)^n \\cos \\frac{1}{n}$ and $y_n = \\sum_{k=1}^{n} \\frac{1}{n + k}$.\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\sum_{n=1}^{\\infty} x_n$ converges, and $\\sum_{n=1}^{\\infty} y_n$ does NOT converge",
+    "$\\sum_{n=1}^{\\infty} x_n$ does NOT converge, and $\\sum_{n=1}^{\\infty} y_n$ converges",
+    "$\\sum_{n=1}^{\\infty} x_n$ converges, and $\\sum_{n=1}^{\\infty} y_n$ converges",
+    "$\\sum_{n=1}^{\\infty} x_n$ does NOT converge, and $\\sum_{n=1}^{\\infty} y_n$ does NOT converge"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q18.png"
   },
   {
    "id": "jam_ma-2025-q19",
    "number": 19,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "sequences-convergence",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q19](img/jam_ma/2025/q19.png)",
+   "stem": "Let $x_1 = \\frac{5}{2}$. For $n \\in \\mathbb{N}$, define\n\n$x_{n+1} = \\frac{1}{5}(x_n^2 + 6)$.\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$(x_n)$ is an increasing sequence, and $(x_n)$ is NOT a bounded sequence",
+    "$(x_n)$ is NOT an increasing sequence, and $(x_n)$ is NOT a bounded sequence",
+    "$(x_n)$ is NOT a decreasing sequence, and $(x_n)$ is a bounded sequence",
+    "$(x_n)$ is a decreasing sequence, and $(x_n)$ is a bounded sequence"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q19.png"
   },
   {
    "id": "jam_ma-2025-q20",
    "number": 20,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "sequences-convergence",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q20](img/jam_ma/2025/q20.png)",
+   "stem": "Let $x_1 = 2$ and $x_{n+1} = 2 + \\frac{1}{2x_n}$ for all $n \\in \\mathbb{N}$.\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$x_{n+1} \\geq \\frac{4}{x_n}$ for all $n \\in \\mathbb{N}$, and $(x_n)$ is a Cauchy sequence",
+    "$x_{n+1} < \\frac{4}{x_n}$ for some $n \\in \\mathbb{N}$, and $(x_n)$ is a Cauchy sequence",
+    "$x_{n+1} \\geq \\frac{4}{x_n}$ for all $n \\in \\mathbb{N}$, and $(x_n)$ is NOT a Cauchy sequence",
+    "$x_{n+1} < \\frac{4}{x_n}$ for some $n \\in \\mathbb{N}$, and $(x_n)$ is NOT a Cauchy sequence"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q20.png"
   },
   {
    "id": "jam_ma-2025-q21",
    "number": 21,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "series-tests",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q21](img/jam_ma/2025/q21.png)",
+   "stem": "For $n \\in \\mathbb{N}$, define $x_n$ and $y_n$ by\n\n$x_n = (-1)^n \\frac{3^n}{n^3}$ and $y_n = (4^n + (-1)^n 3^n)^{1/n}$.\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$(x_n)$ has a convergent subsequence, and NO subsequence of $(y_n)$ is convergent",
+    "NO subsequence of $(x_n)$ is convergent, and $(y_n)$ has a convergent subsequence",
+    "$(x_n)$ has a convergent subsequence, and $(y_n)$ has a convergent subsequence",
+    "NO subsequence of $(x_n)$ is convergent, and NO subsequence of $(y_n)$ is\nconvergent"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q21.png"
   },
   {
    "id": "jam_ma-2025-q22",
    "number": 22,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-matrices",
+   "subtopic": "rank-nullity-inverse",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q22](img/jam_ma/2025/q22.png)",
+   "stem": "Let $M = (m_{ij})$ be a $3 \\times 3$ real, invertible matrix and $\\sigma \\in S_3$ be the permutation defined by $\\sigma(1) = 2$, $\\sigma(2) = 3$ and $\\sigma(3) = 1$. The matrix $M_{\\sigma} = (n_{ij})$ is defined by $n_{ij} = m_{i\\sigma(j)}$ for all $i, j \\in \\{1, 2, 3\\}$.\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\det(M) = \\det(M_{\\sigma})$, and nullity of the matrix $M - M_{\\sigma}$ is 0",
+    "$\\det(M) = -\\det(M_{\\sigma})$, and nullity of the matrix $M - M_{\\sigma}$ is 1",
+    "$\\det(M) = \\det(M_{\\sigma})$, and nullity of the matrix $M - M_{\\sigma}$ is 1",
+    "$\\det(M) = -\\det(M_{\\sigma})$, and nullity of the matrix $M - M_{\\sigma}$ is 0"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q22.png"
   },
   {
    "id": "jam_ma-2025-q23",
    "number": 23,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "homomorphisms",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q23](img/jam_ma/2025/q23.png)",
+   "stem": "Let $\\mathbb{R}/\\mathbb{Z}$ denote the quotient group, where $\\mathbb{Z}$ is considered as a subgroup of the additive group of real numbers $\\mathbb{R}$.\n\nLet $m$ denote the number of injective (one-one) group homomorphisms from $\\mathbb{Z}_3$ to $\\mathbb{R}/\\mathbb{Z}$ and $n$ denote the number of group homomorphisms from $\\mathbb{R}/\\mathbb{Z}$ to $\\mathbb{Z}_3$.\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$m = 2$ and $n = 1$",
+    "$m = 3$ and $n = 3$",
+    "$m = 2$ and $n = 3$",
+    "$m = 1$ and $n = 1$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q23.png"
   },
   {
    "id": "jam_ma-2025-q24",
    "number": 24,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q24](img/jam_ma/2025/q24.png)",
+   "stem": "Let $f_{1},f_{2},f_{3}$ be nonzero linear transformations from $\\mathbb{R}^{4}$ to $\\mathbb{R}$ and $\\ker(f_{1})\\subseteq \\ker(f_{2})\\cap \\ker(f_{3})$.\n\nLet $T:\\mathbb{R}^{4}\\to \\mathbb{R}^{3}$ be the linear transformation defined by\n\n$$T(v)=(f_{1}(v),f_{2}(v),f_{3}(v))\\quad\\text{for all } v\\in \\mathbb{R}^{4}.$$\n\nThen, the nullity of $T$ is equal to",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q24.png"
   },
   {
    "id": "jam_ma-2025-q25",
    "number": 25,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "series-tests",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q25](img/jam_ma/2025/q25.png)",
+   "stem": "Let $x_{1}=1$. For $n\\in \\mathbb{N}$, define\n\n$$x_{n+1}=\\left(\\frac{1}{2}+\\frac{\\sin^{2}n}{n}\\right)x_{n}.$$\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\sum_{n=1}^{\\infty}x_{n}$ converges",
+    "$\\sum_{n=1}^{\\infty}x_{n}$ does NOT converge",
+    "$\\sum_{n=1}^{\\infty}x_{n}^{2}$ does NOT converge",
+    "$\\sum_{n=1}^{\\infty}x_{n}x_{n+1}$ does NOT converge"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q25.png"
   },
   {
    "id": "jam_ma-2025-q26",
    "number": 26,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "sequences-convergence",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q26](img/jam_ma/2025/q26.png)",
+   "stem": "Let $x_1 > 0$. For $n \\in \\mathbb{N}$, define $x_{n+1} = x_n + 4$. If\n\n\n$$\n\\lim_{n \\to \\infty} \\left( \\frac{1}{x_2 x_3} + \\frac{1}{x_3 x_4} + \\cdots + \\frac{1}{x_{n+1} x_{n+2}} \\right) = \\frac{1}{24},\n$$\n\n\nthen the value of $x_1$ is equal to",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "2",
+    "3",
+    "8"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q26.png"
   },
   {
    "id": "jam_ma-2025-q27",
    "number": 27,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "extrema-mv",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q27](img/jam_ma/2025/q27.png)",
+   "stem": "Let $f: \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n$f(x, y) = e^y (x^2 + y^2)$ for all $(x, y) \\in \\mathbb{R}^2$.\n\nThen, which one of the following is TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "The number of points at which $f$ has a local minimum is 2",
+    "The number of points at which $f$ has a local maximum is 2",
+    "The number of points at which $f$ has a local minimum is 1",
+    "The number of points at which $f$ has a local maximum is 1"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q27.png"
   },
   {
    "id": "jam_ma-2025-q28",
    "number": 28,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "double-triple-integrals",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q28](img/jam_ma/2025/q28.png)",
+   "stem": "Let $\\Omega$ be the bounded region in $\\mathbb{R}^3$ lying in the first octant ($x \\geq 0$, $y \\geq 0$, $z \\geq 0$), and bounded by the surfaces $z = x^2 + y^2$, $z = 4$, $x = 0$ and $y = 0$.\n\nThen, the volume of $\\Omega$ is equal to",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\pi$",
+    "$2\\pi$",
+    "$3\\pi$",
+    "$4\\pi$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q28.png"
   },
   {
    "id": "jam_ma-2025-q29",
    "number": 29,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "riemann-integration",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q29](img/jam_ma/2025/q29.png)",
+   "stem": "Let $\\varphi\\colon [0,\\infty) \\to \\mathbb{R}$ be the continuous function satisfying\n\n$\\varphi(x) = \\left( \\int_0^x \\varphi(t) \\, dt \\right) + \\sin x$, for all $x \\in [0,\\infty)$.\n\nThen, the value of $\\lim_{x \\to \\pi/2} (2\\varphi(x) - e^x)$ is equal to",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "2",
+    "3",
+    "4"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q29.png"
   },
   {
    "id": "jam_ma-2025-q30",
    "number": 30,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "limit-continuity",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q30](img/jam_ma/2025/q30.png)",
+   "stem": "The number of elements in the set\n{x ∈ ℝ : 8x^2 + x^4 + x^8 = cos x}\nis equal to",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "0",
+    "1",
+    "2",
+    "greater than or equal to 3"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q30.png"
   },
   {
    "id": "jam_ma-2025-q31",
    "number": 31,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "limit-continuity-mv",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q31](img/jam_ma/2025/q31.png)",
+   "stem": "Let $f:\\mathbb{R}^{2}\\to \\mathbb{R}$ be defined by\n\n$$f(x,y)=\\begin{cases}\\dfrac{xy^{2}+y^{5}}{x^{2}+y^{4}} & \\text{if }(x,y)\\neq(0,0),\\\\ 0 & \\text{if }(x,y)=(0,0).\\end{cases}$$\n\nThen, which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "The iterated limits $\\displaystyle\\lim_{x\\to 0}\\left(\\lim_{y\\to 0}f(x,y)\\right)$ and $\\displaystyle\\lim_{y\\to 0}\\left(\\lim_{x\\to 0}f(x,y)\\right)$ exist",
+    "Exactly one of the partial derivatives $\\dfrac{\\partial f}{\\partial x}$ and $\\dfrac{\\partial f}{\\partial y}$ exists at $(0,0)$",
+    "Both the partial derivatives $\\dfrac{\\partial f}{\\partial x}$ and $\\dfrac{\\partial f}{\\partial y}$ exist at $(0,0)$",
+    "$f$ is NOT differentiable at $(0,0)$"
    ],
    "answer": [
     0,
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q31.png"
   },
   {
    "id": "jam_ma-2025-q32",
    "number": 32,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q32](img/jam_ma/2025/q32.png)",
+   "stem": "If $M, N, \\mu, w$: $\\mathbb{R}^2 \\to \\mathbb{R}$ are differentiable functions with continuous partial derivatives, satisfying\n\n$\\mu(x, y)M(x, y)dx + \\mu(x, y)N(x, y)dy = dw$\n\nthen which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\mu w$ is an integrating factor for $M(x, y)dx + N(x, y)dy = 0$",
+    "$\\mu w^2$ is an integrating factor for $M(x, y)dx + N(x, y)dy = 0$",
+    "$w(x, y) = w(0,0) + \\int_0^x (\\mu M)(s, 0)ds + \\int_0^y (\\mu N)(x, t)dt$, for all $(x, y) \\in \\mathbb{R}^2$",
+    "$w(x, y) = w(0,0) + \\int_0^x (\\mu M)(s, y)ds + \\int_0^x (\\mu N)(0,t)dt$, for all $(x, y) \\in \\mathbb{R}^2$"
    ],
    "answer": [
     0,
     1,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q32.png"
   },
   {
    "id": "jam_ma-2025-q33",
    "number": 33,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q33](img/jam_ma/2025/q33.png)",
+   "stem": "Let $\\varphi: (-1, \\infty) \\to (0, \\infty)$ be the solution of the differential equation\n\n$\\frac{dy}{dx} - 2ye^x = 2e^x\\sqrt{y}$,\n\nsatisfying $\\varphi(0) = 1$.\n\nThen, which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\varphi$ is an unbounded function",
+    "$\\lim_{x \\to \\ln 2} \\varphi(x) = (2e - 1)^2$",
+    "$\\lim_{x \\to \\ln 2} \\varphi(x) = \\sqrt{2e - 1}$",
+    "$\\varphi$ is a strictly increasing function on the interval $(0, \\infty)$"
    ],
    "answer": [
     0,
     1,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q33.png"
   },
   {
    "id": "jam_ma-2025-q34",
    "number": 34,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "limit-continuity-mv",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q34](img/jam_ma/2025/q34.png)",
+   "stem": "Let $f:\\mathbb{R}^{2}\\to \\mathbb{R}$ be defined by\n\n$$f(x,y)=\\begin{cases}\\dfrac{(x^{2}+\\sin x)y^{2}}{x^{2}+y^{2}} & \\text{if }(x,y)\\neq(0,0),\\\\ 0 & \\text{if }(x,y)=(0,0).\\end{cases}$$\n\nThen, which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\displaystyle\\lim_{(x,y)\\to (0,0)}f(x,y)$ exists and $\\displaystyle\\lim_{(x,y)\\to (0,0)}f(x,y)=1$",
+    "$\\displaystyle\\lim_{(x,y)\\to (0,0)}f(x,y)$ exists and $\\displaystyle\\lim_{(x,y)\\to (0,0)}f(x,y)=0$",
+    "$f$ is differentiable at $(0,0)$",
+    "$f$ is NOT differentiable at $(0,0)$"
    ],
    "answer": [
     1,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q34.png"
   },
   {
    "id": "jam_ma-2025-q35",
    "number": 35,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "basis-dimension",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q35](img/jam_ma/2025/q35.png)",
+   "stem": "Let\n\n$$u_{1}=(1,0,0,-1),\\ u_{2}=(0,2,0,-1),\\ u_{3}=(0,0,1,-1)\\ \\text{and}\\ u_{4}=(0,0,0,1)$$\n\nbe elements in the real vector space $\\mathbb{R}^{4}$.\n\nThen, which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\{u_{1},u_{2},u_{3},u_{4}\\}$ is a linearly independent set in $\\mathbb{R}^{4}$",
+    "$\\{u_{1}-u_{2},\\ u_{2}-u_{3},\\ u_{3}-u_{4},\\ u_{4}-u_{1}\\}$ is NOT a linearly independent set in $\\mathbb{R}^{4}$",
+    "$\\{u_{1},\\ -u_{2},\\ u_{3},\\ -u_{4}\\}$ is NOT a linearly independent set in $\\mathbb{R}^{4}$",
+    "$\\{u_{1}+u_{2},\\ u_{2}+u_{3},\\ u_{3}+u_{4},\\ u_{4}+u_{1}\\}$ is a linearly independent set in $\\mathbb{R}^{4}$"
    ],
    "answer": [
     0,
     1
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q35.png"
   },
   {
    "id": "jam_ma-2025-q36",
    "number": 36,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "sequences-convergence",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q36](img/jam_ma/2025/q36.png)",
+   "stem": "For $n \\in \\mathbb{N}$, let\n\n$x_n = \\sum_{k=1}^{n} \\frac{k}{n^2 + k}$.\n\nThen, which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "The sequence $(x_n)$ converges",
+    "The series $\\sum_{n=1}^{\\infty} x_n$ converges",
+    "The series $\\sum_{n=1}^{\\infty} x_n$ does NOT converge",
+    "The series $\\sum_{n=1}^{\\infty} x_n^n$ converges"
    ],
    "answer": [
     0,
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q36.png"
   },
   {
    "id": "jam_ma-2025-q37",
    "number": 37,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "differentiation-mvt",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q37](img/jam_ma/2025/q37.png)",
+   "stem": "Let $f\\colon \\mathbb{R} \\to \\mathbb{R}$ be a twice differentiable function such that\n$f(0) = 0, f'(0) = 2$ and $f(1) = -3$.\n\nThen, which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$|f'(x)| \\leq 2$ for all $x \\in [0,1]$",
+    "$|f'(x_1)| > 2$ for some $x_1 \\in [0,1]$",
+    "$|f''(x)| < 10$ for all $x \\in [0,1]$",
+    "$|f''(x_2)| \\geq 10$ for some $x_2 \\in [0,1]$"
    ],
    "answer": [
     1,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q37.png"
   },
   {
    "id": "jam_ma-2025-q38",
    "number": 38,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "differentiation-mvt",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q38](img/jam_ma/2025/q38.png)",
+   "stem": "Let $f\\colon \\mathbb{R} \\to \\mathbb{R}$ be a twice differentiable function such that\n$f(0) = 4, f(1) = -2, f(2) = 8$ and $f(3) = 2$.\n\nThen, which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$|f'(x)| < 5$ for all $x \\in [0,1]$",
+    "$|f'(x_1)| \\geq 5$ for some $x_1 \\in [0,1]$",
+    "$f'(x_2) = 0$ for some $x_2 \\in [0,3]$",
+    "$f''(x_3) = 0$ for some $x_3 \\in [0,3]$"
    ],
    "answer": [
     1,
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q38.png"
   },
   {
    "id": "jam_ma-2025-q39",
    "number": 39,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "subgroups-lagrange",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q39](img/jam_ma/2025/q39.png)",
+   "stem": "For $n \\in \\mathbb{N}$, consider the set $U(n) = \\{\\bar{x} \\in \\mathbb{Z}_n : \\gcd(x, n) = 1\\}$ as a group under multiplication modulo $n$.\n\nThen, which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$U(8)$ is a cyclic group",
+    "$U(5)$ is a cyclic group",
+    "$U(12)$ is a cyclic group",
+    "$U(9)$ is a cyclic group"
    ],
    "answer": [
     1,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q39.png"
   },
   {
    "id": "jam_ma-2025-q40",
    "number": 40,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "basis-dimension",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q40](img/jam_ma/2025/q40.png)",
+   "stem": "Consider the following subspaces of the real vector space $\\mathbb{R}^3$:\n$V_1 = \\text{span}\\{(1,2,3),(1,1,0)\\}$,\n$V_2 = \\text{span}\\{(1,-1,0)\\}$,\n$V_3 = \\text{span}\\{(1,1,1)\\}$,\n$V_4 = \\text{span}\\{(1,3,6)\\}$ and\n$V_5 = \\text{span}\\{(1,0,-3)\\}$.\nThen, which of the following is/are TRUE?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$V_1 \\cup V_2$ is a subspace of $\\mathbb{R}^3$",
+    "$V_1 \\cup V_3$ is a subspace of $\\mathbb{R}^3$",
+    "$V_1 \\cup V_4$ is a subspace of $\\mathbb{R}^3$",
+    "$V_1 \\cup V_5$ is a subspace of $\\mathbb{R}^3$"
    ],
    "answer": [
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q40.png"
   },
   {
    "id": "jam_ma-2025-q41",
    "number": 41,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "power-series",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q41](img/jam_ma/2025/q41.png)",
+   "stem": "The radius of convergence of the power series\n$\\sum_{n=1}^{\\infty}\\frac{(x+\\frac{1}{4})^{n}}{(-2)^{n}n^{2}}$\nabout $x = -\\frac{1}{4}$, is equal to _____ (rounded off to two decimal places).\n\n![Figure 1](img/jam_ma/2025/q41-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -970,18 +1010,19 @@
     "min": 1.98,
     "max": 2.02
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q41.png"
   },
   {
    "id": "jam_ma-2025-q42",
    "number": 42,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "limit-continuity",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q42](img/jam_ma/2025/q42.png)",
+   "stem": "The value of\n$\\lim_{n\\to \\infty}8n\\left(e^{\\left(\\frac{1}{2n}\\right)}-1\\right)\\left(\\sin\\frac{1}{2n}+\\left|\\cos\\frac{1}{2n}\\right|\\right)$\nis equal to _____ (rounded off to two decimal places).\n\n![Figure 1](img/jam_ma/2025/q42-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -989,18 +1030,19 @@
     "min": 3.98,
     "max": 4.02
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q42.png"
   },
   {
    "id": "jam_ma-2025-q43",
    "number": 43,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "limit-continuity",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q43](img/jam_ma/2025/q43.png)",
+   "stem": "Let $\\alpha$ be the real number such that\n$\\lim_{x \\to 0} \\frac{(1 - \\cos x)(2^{2+x} - 4)}{x^3} = \\alpha \\ln 2$.\nThen, the value of $\\alpha$ is equal to ___ (rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1008,18 +1050,19 @@
     "min": 1.98,
     "max": 2.02
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q43.png"
   },
   {
    "id": "jam_ma-2025-q44",
    "number": 44,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "second-order-odes",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q44](img/jam_ma/2025/q44.png)",
+   "stem": "Let $\\varphi\\colon \\mathbb{R} \\to \\mathbb{R}$ be the solution of the differential equation\n\n$4\\frac{d^2y}{dx^2} + 16\\frac{dy}{dx} + 25y = 0$\n\nsatisfying $\\varphi(0) = 1$ and $\\varphi'(0) = -\\frac{1}{2}$.\n\nThen, the value of $\\lim_{x \\to \\pi/6} e^{2x}\\varphi(x)$ is equal to ___ (rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1027,18 +1070,19 @@
     "min": 1.39,
     "max": 1.43
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q44.png"
   },
   {
    "id": "jam_ma-2025-q45",
    "number": 45,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "areas-volumes",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q45](img/jam_ma/2025/q45.png)",
+   "stem": "Let S be the surface area of the portion of the plane z = x + y + 3, which lies inside the cylinder $x^{2} + y^{2} = 1$.\nThen, the value of $\\left(\\frac{S}{\\pi}\\right)^{2}$ is equal to ___ (rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1046,34 +1090,36 @@
     "min": 2.98,
     "max": 3.02
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q45.png"
   },
   {
    "id": "jam_ma-2025-q46",
    "number": 46,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "basis-dimension",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q46](img/jam_ma/2025/q46.png)",
+   "stem": "Consider the following subspaces of $\\mathbb{R}^4$:\n\n$V_1 = \\{(x, y, z, w) \\in \\mathbb{R}^4 : x + y + 2w = 0\\},$\n\n$V_2 = \\{(x, y, z, w) \\in \\mathbb{R}^4 : 2y + z + w = 0\\},$\n\n$V_3 = \\{(x, y, z, w) \\in \\mathbb{R}^4 : x + 3y + z + 3w = 0\\}.$\n\nThen, the dimension of the subspace $V_1 \\cap V_2 \\cap V_3$ is equal to ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 2.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q46.png"
   },
   {
    "id": "jam_ma-2025-q47",
    "number": 47,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q47](img/jam_ma/2025/q47.png)",
+   "stem": "Consider the real vector space $\\mathbb{R}^3$. Let $T : \\mathbb{R}^3 \\to \\mathbb{R}$ be a linear transformation such that\n$T(1,1,1)=0,\\quad T(1,-1,1)=0$ and $T(0,0,1)=16.$\nThen, the value of $T\\left(\\frac{1}{2}, \\frac{2}{3}, \\frac{3}{4}\\right)$ is equal to ___ (rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1081,18 +1127,19 @@
     "min": 3.98,
     "max": 4.02
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q47.png"
   },
   {
    "id": "jam_ma-2025-q48",
    "number": 48,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "double-triple-integrals",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q48](img/jam_ma/2025/q48.png)",
+   "stem": "Let T denote the triangle in the xy plane bounded by the x axis and the lines y = x and x = 1. The value of the double integral (over T )\n\n$\\iint_{T}(5-y)dx dy$\n\nis equal to ___ (rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1100,34 +1147,36 @@
     "min": 2.31,
     "max": 2.35
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q48.png"
   },
   {
    "id": "jam_ma-2025-q49",
    "number": 49,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q49](img/jam_ma/2025/q49.png)",
+   "stem": "Let $T, S: P_4(\\mathbb{R}) \\to P_4(\\mathbb{R})$ be the linear transformations defined by $T(p(x)) = xp'(x)$ and $S(p(x)) = (x+1)p'(x)$\n\nfor all $p(x) \\in P_4(\\mathbb{R})$.\n\nThen, the nullity of the composition $S \\circ T$ is ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 1.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q49.png"
   },
   {
    "id": "jam_ma-2025-q50",
    "number": 50,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "limit-continuity-mv",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q50](img/jam_ma/2025/q50.png)",
+   "stem": "Let $f\\colon \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n\n$f(x,y) = \\begin{cases} \\dfrac{(x^2 - y^2)xy}{x^2 + y^2} & \\text{if } (x,y) \\neq (0,0) \\\\ 0 & \\text{if } (x,y) = (0,0) \\end{cases}$\n\nThen, the value of $\\dfrac{\\partial f}{\\partial y}(1,0) - \\dfrac{\\partial f}{\\partial x}(0,2)$ is equal to ___ (rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1135,18 +1184,19 @@
     "min": 2.98,
     "max": 3.02
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q50.png"
   },
   {
    "id": "jam_ma-2025-q51",
    "number": 51,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "riemann-integration",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q51](img/jam_ma/2025/q51.png)",
+   "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a continuous function satisfying\n$\\int_{0}^{\\pi/4}\\left(\\sin(x)f(x)+\\cos(x)\\int_{0}^{x}f(t)dt\\right)dx=\\sqrt{2}$\nThen, the value of $\\int_{0}^{\\pi/4}f(x)dx$ is equal to ___ (rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1154,50 +1204,53 @@
     "min": 1.98,
     "max": 2.02
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q51.png"
   },
   {
    "id": "jam_ma-2025-q52",
    "number": 52,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "permutation-groups",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q52](img/jam_ma/2025/q52.png)",
+   "stem": "Let $\\sigma \\in S_4$ be the permutation defined by $\\sigma(1) = 2$, $\\sigma(2) = 3$, $\\sigma(3) = 1$ and $\\sigma(4) = 4$. The number of elements in the set\n$\\{\\tau \\in S_4 : \\tau \\sigma \\tau^{-1} = \\sigma\\}$\nis equal to ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 3.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q52.png"
   },
   {
    "id": "jam_ma-2025-q53",
    "number": 53,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "limit-continuity",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q53](img/jam_ma/2025/q53.png)",
+   "stem": "Let $f(x) = 2x - \\sin x$, for all $x \\in \\mathbb{R}$. Let $k \\in \\mathbb{N}$ be such that\n$\\lim_{x \\to 0} \\left( \\frac{1}{x} \\sum_{i=1}^{k} i^2 f\\left( \\frac{x}{i} \\right) \\right) = 45.$\nThen, the value of k is equal to ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 9.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q53.png"
   },
   {
    "id": "jam_ma-2025-q54",
    "number": 54,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "series-tests",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q54](img/jam_ma/2025/q54.png)",
+   "stem": "The value of the infinite series\n$\\sum_{n=1}^{\\infty}n\\left(\\frac{3}{4}\\right)^{2(n-1)}$\nis equal to ___ (rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1205,18 +1258,19 @@
     "min": 5.2,
     "max": 5.24
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q54.png"
   },
   {
    "id": "jam_ma-2025-q55",
    "number": 55,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "second-order-odes",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q55](img/jam_ma/2025/q55.png)",
+   "stem": "Let $\\varphi$: (0, $\\infty$) $\\rightarrow$ $\\mathbb{R}$ be the solution of the differential equation\n\n$x^2 \\frac{d^2 y}{dx^2} - x \\frac{dy}{dx} + y = 6x \\ln x$\n\nsatisfying $\\varphi(1) = -3$ and $\\varphi(e) = 0$.\n\nThen, the value of $|\\varphi'(1)|$ is equal to ___ (rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1224,18 +1278,19 @@
     "min": 0.98,
     "max": 1.02
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q55.png"
   },
   {
    "id": "jam_ma-2025-q56",
    "number": 56,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q56](img/jam_ma/2025/q56.png)",
+   "stem": "Let $\\varphi\\colon \\mathbb{R} \\to \\mathbb{R}$ be the solution of the differential equation\n\n$\\frac{dy}{dx} + 2xy = 2 + 4x^2$\n\nsatisfying $\\varphi(0) = 0$.\n\nThen, the value of $\\varphi(2)$ is equal to ___ (rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1243,72 +1298,77 @@
     "min": 3.98,
     "max": 4.02
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q56.png"
   },
   {
    "id": "jam_ma-2025-q57",
    "number": 57,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "double-triple-integrals",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q57](img/jam_ma/2025/q57.png)",
+   "stem": "Let $\\Omega$ be the solid bounded by the planes $z = 0, y = 0, x = \\frac{1}{2}, 2y = x$ and $2x + y + z = 4$.\nIf $V$ is the volume of $\\Omega$, then the value of 64 $V$ is equal to ___\n(rounded off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": null,
    "dropped": true,
-   "flag": "Marks to all (question dropped by the exam body)."
+   "flag": "Marks to all (question dropped by the exam body).",
+   "scan": "img/jam_ma/2025/q57.png"
   },
   {
    "id": "jam_ma-2025-q58",
    "number": 58,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q58](img/jam_ma/2025/q58.png)",
+   "stem": "Let the subspace $H$ of $P_3(\\mathbb{R})$ be defined as\n\n$H = \\{p(x) \\in P_3(\\mathbb{R}) : xp'(x) = 3p(x)\\}$.\n\nThen, the dimension of $H$ is equal to \\_\\_\\_\\_\\_.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 1.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q58.png"
   },
   {
    "id": "jam_ma-2025-q59",
    "number": 59,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "subgroups-lagrange",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q59](img/jam_ma/2025/q59.png)",
+   "stem": "Let G be an abelian group of order 35. Let m denote the number of elements of order 5 in G, and let n denote the number of elements of order 7 in G.\nThen, the value of $m + n$ is equal to _____.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 10.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q59.png"
   },
   {
    "id": "jam_ma-2025-q60",
    "number": 60,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "homomorphisms",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q60](img/jam_ma/2025/q60.png)",
+   "stem": "The number of surjective (onto) group homomorphisms from $S_4$ to $Z_6$ is equal to ____.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 0.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2025/q60.png"
   }
  ]
 }

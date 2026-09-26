@@ -1,0 +1,742 @@
+{
+ "q01": {
+  "stem": "Consider the $2 \\times 2$ matrix $M = \\begin{pmatrix} 1 & 1 \\\\ 1 & 0 \\end{pmatrix} \\in M_2(\\mathbb{R})$. If the eighth power of $M$ satisfies $M^8 \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} x \\\\ y \\end{pmatrix}$, then the value of $x$ is",
+  "options": [
+   "21",
+   "22",
+   "34",
+   "35"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q02": {
+  "stem": "The rank of the $4\\times6$ matrix\n$\\begin{pmatrix}\n1&1&1&0&0&0\\\\\n1&0&0&1&1&0\\\\\n0&1&0&1&0&1\\\\\n0&0&1&0&1&1\n\\end{pmatrix}$ with entries in $\\mathbb{R}$, is",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "rank-nullity-inverse",
+  "tagged_by": "claude"
+ },
+ "q03": {
+  "stem": "Let V be the real vector space consisting of all polynomials in one variable with real coefficients and having degree at most 6, together with the zero polynomial. Then which one of the following is true?",
+  "options": [
+   "$\\{f \\in V : f(1/2) \\notin \\mathbb{Q}\\}$ is a subspace of V.",
+   "$\\{f \\in V : f(1/2) = 1\\}$ is a subspace of V.",
+   "$\\{f \\in V : f(1/2) = f(1)\\}$ is a subspace of V.",
+   "$\\{f \\in V : f'(1/2) = 1\\}$ is a subspace of V."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "basis-dimension",
+  "tagged_by": "claude"
+ },
+ "q04": {
+  "stem": "Let G be a group of order 2022. Let H and K be subgroups of G of order 337 and 674, respectively. If $H \\cup K$ is also a subgroup of G, then which one of the following is FALSE?",
+  "options": [
+   "H is a normal subgroup of $H \\cup K$.",
+   "The order of $H \\cup K$ is 1011.",
+   "The order of $H \\cup K$ is 674.",
+   "K is a normal subgroup of $H \\cup K$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q06": {
+  "stem": "Let $(x_n)$ and $(y_n)$ be sequences of real numbers defined by\n\n$x_1 = 1$, $y_1 = \\frac{1}{2}$, $x_{n+1} = \\frac{x_n + y_n}{2}$, and $y_{n+1} = \\sqrt{x_n y_n}$ for all $n \\in \\mathbb{N}$.\n\nThen which one of the following is true?",
+  "options": [
+   "$(x_n)$ is convergent, but $(y_n)$ is not convergent.",
+   "$(x_n)$ is not convergent, but $(y_n)$ is convergent.",
+   "Both $(x_n)$ and $(y_n)$ are convergent and $\\lim_{n \\to \\infty} x_n > \\lim_{n \\to \\infty} y_n$.",
+   "Both $(x_n)$ and $(y_n)$ are convergent and $\\lim_{n \\to \\infty} x_n = \\lim_{n \\to \\infty} y_n$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q07": {
+  "stem": "Suppose\n$a_n = \\frac{3^n + 3}{5^n - 5}$ and $b_n = \\frac{1}{(1 + n^2)^{\\frac{1}{4}}}$ for $n = 2, 3, 4, \\ldots$.\nThen which one of the following is true?",
+  "options": [
+   "Both $\\sum_{n=2}^{\\infty} a_n$ and $\\sum_{n=2}^{\\infty} b_n$ are convergent.",
+   "Both $\\sum_{n=2}^{\\infty} a_n$ and $\\sum_{n=2}^{\\infty} b_n$ are divergent.",
+   "$\\sum_{n=2}^{\\infty} a_n$ is convergent and $\\sum_{n=2}^{\\infty} b_n$ is divergent.",
+   "$\\sum_{n=2}^{\\infty} a_n$ is divergent and $\\sum_{n=2}^{\\infty} b_n$ is convergent."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q08": {
+  "stem": "Consider the series\n$\\sum_{n=1}^{\\infty}\\frac{1}{n^{m}\\left(1+\\frac{1}{n^{p}}\\right)}$\nwhere m and p are real numbers.\nUnder which of the following conditions does the above series converge?",
+  "options": [
+   "$m > 1$.",
+   "$0 < m < 1$ and $p > 1$.",
+   "$0 < m \\leq 1$ and $0 \\leq p \\leq 1$.",
+   "$m = 1$ and $p > 1$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q09": {
+  "stem": "Let $c$ be a positive real number and let $u: \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n\n\n$$\nu(x,t) = \\frac{1}{2c} \\intop_{x-ct}^{x+ct} e^{s^2} ds \\quad \\text{for} \\quad (x,t) \\in \\mathbb{R}^2.\n$$\n\n\nThen which one of the following is true?",
+  "options": [
+   "$\\frac{\\partial^2 u}{\\partial t^2} = c^2 \\frac{\\partial^2 u}{\\partial x^2} \\quad \\text{on} \\quad \\mathbb{R}^2.$",
+   "$\\frac{\\partial u}{\\partial t} = c^2 \\frac{\\partial^2 u}{\\partial x^2} \\quad \\text{on} \\quad \\mathbb{R}^2.$",
+   "$\\frac{\\partial u}{\\partial t} \\frac{\\partial u}{\\partial x} = 0 \\quad \\text{on} \\quad \\mathbb{R}^2.$",
+   "$\\frac{\\partial^2 u}{\\partial t \\partial x} = 0 \\quad \\text{on} \\quad \\mathbb{R}^2.$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q11": {
+  "stem": "Consider the open rectangle $G = \\{(s, t) \\in \\mathbb{R}^2 : 0 < s < 1 \\text{ and } 0 < t < 1\\}$ and the map $T: G \\to \\mathbb{R}^2$ given by\n\n\n$$\nT(s, t) = \\left( \\frac{\\pi s(1 - t)}{2}, \\frac{\\pi(1 - s)}{2} \\right) \\quad \\text{for} \\quad (s, t) \\in G.\n$$\n\n\nThen the area of the image $T(G)$ of the map $T$ is equal to",
+  "options": [
+   "$\\frac{\\pi}{4}$",
+   "$\\frac{\\pi^2}{4}$",
+   "$\\frac{\\pi^2}{8}$",
+   "1"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q12": {
+  "stem": "Let $T$ denote the sum of the convergent series\n\n$$1-\\frac{1}{2}+\\frac{1}{3}-\\frac{1}{4}+\\frac{1}{5}-\\frac{1}{6}+\\cdots+\\frac{(-1)^{n+1}}{n}+\\cdots$$\n\nand let $S$ denote the sum of the convergent series\n\n$$1-\\frac{1}{2}-\\frac{1}{4}+\\frac{1}{3}-\\frac{1}{6}-\\frac{1}{8}+\\frac{1}{5}-\\frac{1}{10}-\\frac{1}{12}+\\cdots=\\sum_{n=1}^{\\infty}a_{n},$$\n\nwhere\n\n$$a_{3m-2}=\\frac{1}{2m-1},\\quad a_{3m-1}=\\frac{-1}{4m-2}\\quad\\text{and}\\quad a_{3m}=\\frac{-1}{4m}\\quad\\text{for } m\\in \\mathbb{N}.$$\n\nThen which one of the following is true?",
+  "options": [
+   "$T = S$ and $S \\neq 0$.",
+   "$2T = S$ and $S \\neq 0$.",
+   "$T = 2S$ and $S \\neq 0$.",
+   "$T = S = 0$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q13": {
+  "stem": "Let $u\\colon \\mathbb{R} \\to \\mathbb{R}$ be a twice continuously differentiable function such that $u(0) > 0$ and $u'(0) > 0$. Suppose $u$ satisfies\n$u''(x) = \\frac{u(x)}{1 + x^2}$ for all $x \\in \\mathbb{R}$.\nConsider the following two statements:\nI. The function $u u'$ is monotonically increasing on $[0, \\infty)$.\nII. The function $u$ is monotonically increasing on $[0, \\infty)$.\nThen which one of the following is correct?",
+  "options": [
+   "Both I and II are false.",
+   "Both I and II are true.",
+   "I is false, but II is true.",
+   "I is true, but II is false."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q14": {
+  "stem": "The value of\n$\\lim_{n \\to \\infty} \\sum_{k=2}^{n} \\frac{\\sqrt{n+1} - \\sqrt{n}}{k(\\ln k)^2}$\n\nis equal to",
+  "options": [
+   "$\\infty$",
+   "1",
+   "e",
+   "0"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q16": {
+  "stem": "Let $P \\in M_4(\\mathbb{R})$ be such that $P^4$ is the zero matrix, but $P^3$ is a nonzero matrix. Then which one of the following is FALSE?",
+  "options": [
+   "For every nonzero vector $v \\in \\mathbb{R}^4$, the subset $\\{v, P v, P^2 v, P^3 v\\}$ of the real vector space $\\mathbb{R}^4$ is linearly independent.",
+   "The rank of $P^k$ is 4 - k for every $k \\in \\{1,2,3,4\\}$.",
+   "0 is an eigenvalue of P.",
+   "If $Q \\in M_4(\\mathbb{R})$ is such that $Q^4$ is the zero matrix, but $Q^3$ is a nonzero matrix, then there exists a nonsingular matrix $S \\in M_4(\\mathbb{R})$ such that $S^{-1} Q S = P$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "rank-nullity-inverse",
+  "tagged_by": "claude"
+ },
+ "q17": {
+  "stem": "For $X, Y \\in M_2(\\mathbb{R})$, define $(X, Y) = XY - YX$. Let $\\mathbf{0} \\in M_2(\\mathbb{R})$ denote the zero matrix. Consider the two statements:\n\nP: $(X, (Y, Z)) + (Y, (Z, X)) + (Z, (X, Y)) = \\mathbf{0}$ for all $X, Y, Z \\in M_2(\\mathbb{R})$.\n\nQ: $(X, (Y, Z)) = ((X, Y), Z)$ for all $X, Y, Z \\in M_2(\\mathbb{R})$.\n\nThen which one of the following is correct?",
+  "options": [
+   "Both P and Q are true.",
+   "P is true, but Q is false.",
+   "P is false, but Q is true.",
+   "Both P and Q are false."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q18": {
+  "stem": "Consider the system of linear equations\n\n$$\\begin{aligned}x+y+t&=4,\\\\ 2x-4t&=7,\\\\ x+y+z&=5,\\\\ x-3y-z-10t&=\\lambda,\\end{aligned}$$\n\nwhere $x,y,z,t$ are variables and $\\lambda$ is a constant. Then which one of the following is true?",
+  "options": [
+   "If $\\lambda = 1$, then the system has a unique solution.",
+   "If $\\lambda = 2$, then the system has infinitely many solutions.",
+   "If $\\lambda = 1$, then the system has infinitely many solutions.",
+   "If $\\lambda = 2$, then the system has a unique solution."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "linear-systems",
+  "tagged_by": "claude"
+ },
+ "q19": {
+  "stem": "Consider the group $(\\mathbb{Q}, +)$ and its subgroup $(\\mathbb{Z}, +)$.\n\nFor the quotient group $\\mathbb{Q}/\\mathbb{Z}$, which one of the following is FALSE?",
+  "options": [
+   "$\\mathbb{Q}/\\mathbb{Z}$ contains a subgroup isomorphic to $(\\mathbb{Z}, +)$.",
+   "There is exactly one group homomorphism from $\\mathbb{Q}/\\mathbb{Z}$ to $(\\mathbb{Q}, +)$.",
+   "For all $n \\in \\mathbb{N}$, there exists $g \\in \\mathbb{Q}/\\mathbb{Z}$ such that the order of $g$ is n.",
+   "$\\mathbb{Q}/\\mathbb{Z}$ is not a cyclic group."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q20": {
+  "stem": "For $P \\in M_5(\\mathbb{R})$ and $i, j \\in \\{1,2, ..., 5\\}$, let $p_{ij}$ denote the $(i,j)^{\\text{th}}$ entry of P. Let\n$S = \\{P \\in M_5(\\mathbb{R}) : p_{ij} = p_{rs}$ for $i, j, r, s \\in \\{1,2, ..., 5\\}$ with $i + r = j + s\\}$.\nThen which one of the following is FALSE?",
+  "options": [
+   "S is a subspace of the vector space over $\\mathbb{R}$ of all $5 \\times 5$ symmetric matrices.",
+   "The dimension of S over $\\mathbb{R}$ is 5.",
+   "The dimension of S over $\\mathbb{R}$ is 11.",
+   "If $P \\in S$ and all the entries of P are integers, then 5 divides the sum of all the diagonal entries of P."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "rank-nullity-inverse",
+  "tagged_by": "claude"
+ },
+ "q22": {
+  "stem": "Let $H: \\mathbb{R} \\to \\mathbb{R}$ be the function given by $H(x) = \\frac{1}{2}(e^x + e^{-x})$ for $x \\in \\mathbb{R}$.\n\nLet $f: \\mathbb{R} \\to \\mathbb{R}$ be defined by\n\n$f(x) = \\int_0^\\pi H(x \\sin\\theta) d\\theta$ for $x \\in \\mathbb{R}$.\n\nThen which one of the following is true?",
+  "options": [
+   "$xf''(x) + f'(x) + xf(x) = 0$ for all $x \\in \\mathbb{R}$.",
+   "$xf''(x) - f'(x) + xf(x) = 0$ for all $x \\in \\mathbb{R}$.",
+   "$xf''(x) + f'(x) - xf(x) = 0$ for all $x \\in \\mathbb{R}$.",
+   "$xf''(x) - f'(x) - xf(x) = 0$ for all $x \\in \\mathbb{R}$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q23": {
+  "stem": "Consider the differential equation\n\n$y'' + ay' + y = \\sin x$ for $x \\in \\mathbb{R}$.  (**)\n\nThen which one of the following is true?",
+  "options": [
+   "If $a = 0$, then all the solutions of (**) are unbounded over $\\mathbb{R}$.",
+   "If $a = 1$, then all the solutions of (**) are unbounded over $(0, \\infty)$.",
+   "If $a = 1$, then all the solutions of (**) tend to zero as $x \\to \\infty$.",
+   "If $a = 2$, then all the solutions of (**) are bounded over $(-\\infty, 0)$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q24": {
+  "stem": "For $g \\in \\mathbb{Z}$, let $\\overline{g} \\in \\mathbb{Z}_{37}$ denote the residue class of $g$ modulo 37. Consider the group $U_{37} = \\{\\overline{g} \\in \\mathbb{Z}_{37} : 1 \\leq g \\leq 37 \\text{ with } gcd(g, 37) = 1\\}$ with respect to multiplication modulo 37. Then which one of the following is FALSE?",
+  "options": [
+   "The set $\\{\\overline{g} \\in U_{37} : \\overline{g} = (\\overline{g})^{-1}\\}$ contains exactly 2 elements.",
+   "The order of the element $\\overline{10}$ in $U_{37}$ is 36.",
+   "There is exactly one group homomorphism from $U_{37}$ to $(\\mathbb{Z}, +)$.",
+   "There is exactly one group homomorphism from $U_{37}$ to $(\\mathbb{Q}, +)$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q25": {
+  "stem": "For some real number $c$ with $0 < c < 1$, let $\\phi: (1 - c, 1 + c) \\to (0, \\infty)$ be a differentiable function such that $\\phi(1) = 1$ and $y = \\phi(x)$ is a solution of the differential equation\n$(x^2 + y^2)dx - 4xy dy = 0$.\nThen which one of the following is true?",
+  "options": [
+   "$\\left(3\\left(\\phi(x)\\right)^2 + x^2\\right)^2 = 4x$.",
+   "$\\left(3\\left(\\phi(x)\\right)^2 - x^2\\right)^2 = 4x$.",
+   "$\\left(3\\left(\\phi(x)\\right)^2 + x^2\\right)^2 = 4\\phi(x)$.",
+   "$\\left(3\\left(\\phi(x)\\right)^2 - x^2\\right)^2 = 4\\phi(x)$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q26": {
+  "stem": "For a $4 \\times 4$ matrix $M \\in M_4(\\mathbb{C})$, let $\\overline{M}$ denote the matrix obtained from M by replacing each entry of M by its complex conjugate. Consider the real vector space\n\n\n$$\nH = \\{M \\in M_4(\\mathbb{C}) : M^\\top = \\overline{M}\\}\n$$\n\n\nwhere $M^\\top$ denotes the transpose of M. The dimension of H as a vector space over $\\mathbb{R}$ is equal to",
+  "options": [
+   "6",
+   "16",
+   "15",
+   "12"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q27": {
+  "stem": "Let $a, b$ be positive real numbers such that $a < b$. Given that\n$\\lim_{N \\to \\infty} \\int_{0}^{N} e^{-t^2} dt = \\frac{\\sqrt{\\pi}}{2}$,\nthe value of\n$\\lim_{N \\to \\infty} \\int_{0}^{N} \\frac{1}{t^2} (e^{-at^2} - e^{-bt^2}) dt$\nis equal to",
+  "options": [
+   "$\\sqrt{\\pi}(\\sqrt{a} - \\sqrt{b})$.",
+   "$\\sqrt{\\pi}(\\sqrt{a} + \\sqrt{b})$.",
+   "$-\\sqrt{\\pi}(\\sqrt{a} + \\sqrt{b})$.",
+   "$\\sqrt{\\pi}(\\sqrt{b} - \\sqrt{a})$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q29": {
+  "stem": "For $n \\in \\mathbb{N}$ and $x \\in [1, \\infty)$, let\n$f_n(x) = \\int_{0}^{\\pi} \\left( x^2 + (\\cos\\theta)\\sqrt{x^2 - 1} \\right)^n d\\theta$.\n\nThen which one of the following is true?",
+  "options": [
+   "$f_n(x)$ is not a polynomial in $x$ if $n$ is odd and $n \\geq 3$.",
+   "$f_n(x)$ is not a polynomial in $x$ if $n$ is even and $n \\geq 4$.",
+   "$f_n(x)$ is a polynomial in $x$ for all $n \\in \\mathbb{N}$.",
+   "$f_n(x)$ is not a polynomial in $x$ for any $n \\geq 3$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q30": {
+  "stem": "Let $P$ be a $3 \\times 3$ real matrix having eigenvalues $\\lambda_{1}=0, \\lambda_{2}=1$ and $\\lambda_{3}=-1$.\n\nFurther, $v_{1}=\\begin{pmatrix}1\\\\ 0\\\\ 0\\end{pmatrix}, v_{2}=\\begin{pmatrix}1\\\\ 1\\\\ 0\\end{pmatrix}$ and $v_{3}=\\begin{pmatrix}1\\\\ 0\\\\ 1\\end{pmatrix}$ are eigenvectors of the matrix $P$ corresponding to the eigenvalues $\\lambda_{1}, \\lambda_{2}$ and $\\lambda_{3}$, respectively. Then the entry in the first row and the third column of $P$ is",
+  "options": [
+   "0",
+   "1",
+   "-1",
+   "2"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q31": {
+  "stem": "Let $(-c, c)$ be the largest open interval in $\\mathbb{R}$ (where $c$ is either a positive real number or $c = \\infty$) on which the solution $y(x)$ of the differential equation $\\frac{dy}{dx} = x^2 + y^2 + 1$ with initial condition $y(0) = 0$ exists and is unique. Then which of the following is/are true?",
+  "options": [
+   "$y(x)$ is an odd function on $(-c, c)$.",
+   "$y(x)$ is an even function on $(-c, c)$.",
+   "$(y(x))^2$ has a local minimum at 0.",
+   "$(y(x))^2$ has a local maximum at 0."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q33": {
+  "stem": "Define $f:[0,1] \\to [0,1]$ by\n$f(x) = \\begin{cases} \n1 & \\text{if } x = 0, \\\\\n\\frac{1}{n} & \\text{if } x = \\frac{m}{n} \\text{ for some } m, n \\in \\mathbb{N} \\text{ with } m \\leq n \\text{ and } gcd(m,n) = 1, \\\\\n0 & \\text{if } x \\in [0,1] \\text{ is irrational}.\n\\end{cases}$\nand define $g:[0,1] \\to [0,1]$ by\n$g(x) = \\begin{cases} \n0 & \\text{if } x = 0, \\\\\n1 & \\text{if } x \\in (0,1].\n\\end{cases}$\nThen which of the following is/are true?",
+  "options": [
+   "$f$ is Riemann integrable on $[0,1]$.",
+   "$g$ is Riemann integrable on $[0,1]$.",
+   "The composite function $f \\circ g$ is Riemann integrable on $[0,1]$.",
+   "The composite function $g \\circ f$ is Riemann integrable on $[0,1]$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q34": {
+  "stem": "Let S be the set of all functions $f\\colon \\mathbb{R} \\to \\mathbb{R}$ satisfying\n$\\left|f(x) - f(y)\\right|^2 \\leq |x - y|^3$ for all $x, y \\in \\mathbb{R}$.\nThen which of the following is/are true?",
+  "options": [
+   "Every function in S is differentiable.",
+   "There exists a function $f \\in S$ such that f is differentiable, but f is not twice differentiable.",
+   "There exists a function $f \\in S$ such that f is twice differentiable, but f is not thrice differentiable.",
+   "Every function in S is infinitely differentiable."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q35": {
+  "stem": "A real-valued function $y(x)$ defined on $\\mathbb{R}$ is said to be periodic if there exists a real number $T > 0$ such that $y(x + T) = y(x)$ for all $x \\in \\mathbb{R}$.\n\nConsider the differential equation\n\n$\\frac{d^2 y}{d x^2} + 4 y = \\sin(a x)$, $x \\in \\mathbb{R}$, (*)\n\nwhere $a \\in \\mathbb{R}$ is a constant.\n\nThen which of the following is/are true?",
+  "options": [
+   "All solutions of (*) are periodic for every choice of $a$.",
+   "All solutions of (*) are periodic for every choice of $a \\in \\mathbb{R} - \\{-2, 2\\}$.",
+   "All solutions of (*) are periodic for every choice of $a \\in \\mathbb{Q} - \\{-2, 2\\}$.",
+   "If $a \\in \\mathbb{R} - \\mathbb{Q}$, then there is a unique periodic solution of (*)."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q36": {
+  "stem": "Let $M$ be a positive real number and let $u, v : \\mathbb{R}^2 \\to \\mathbb{R}$ be continuous functions satisfying\n$\\sqrt{u(x,y)^2 + v(x,y)^2} \\geq M\\sqrt{x^2 + y^2}$ for all $(x,y) \\in \\mathbb{R}^2$.\n\nLet $F: \\mathbb{R}^2 \\to \\mathbb{R}^2$ be given by\n$F(x,y) = (u(x,y), v(x,y))$ for $(x,y) \\in \\mathbb{R}^2$.\n\nThen which of the following is/are true?",
+  "options": [
+   "$F$ is injective.",
+   "If $K$ is open in $\\mathbb{R}^2$, then $F(K)$ is open in $\\mathbb{R}^2$.",
+   "If $K$ is closed in $\\mathbb{R}^2$, then $F(K)$ is closed in $\\mathbb{R}^2$.",
+   "If $E$ is closed and bounded in $\\mathbb{R}^2$, then $F^{-1}(E)$ is closed and bounded in $\\mathbb{R}^2$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "limit-continuity-mv",
+  "tagged_by": "claude"
+ },
+ "q37": {
+  "stem": "Let $G$ be a finite group of order at least two and let $e$ denote the identity element of $G$. Let $\\sigma: G \\to G$ be a bijective group homomorphism that satisfies the following two conditions:\n(i) If $\\sigma(g) = g$ for some $g \\in G$, then $g = e$,\n(ii) $(\\sigma \\circ \\sigma)(g) = g$ for all $g \\in G$.\nThen which of the following is/are correct?",
+  "options": [
+   "For each $g \\in G$, there exists $h \\in G$ such that $h^{-1}\\sigma(h) = g$.",
+   "There exists $x \\in G$ such that $x\\sigma(x) \\neq e$.",
+   "The map $\\sigma$ satisfies $\\sigma(x) = x^{-1}$ for every $x \\in G$.",
+   "The order of the group $G$ is an odd number."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "homomorphisms",
+  "tagged_by": "claude"
+ },
+ "q38": {
+  "stem": "Let $(x_n)$ be a sequence of real numbers. Consider the set\n\n\n$$\nP = \\{n \\in \\mathbb{N} : x_n > x_m \\text{ for all } m \\in \\mathbb{N} \\text{ with } m > n\\}.\n$$\n\n\nThen which of the following is/are true?",
+  "options": [
+   "If $P$ is finite, then $(x_n)$ has a monotonically increasing subsequence.",
+   "If $P$ is finite, then no subsequence of $(x_n)$ is monotonically increasing.",
+   "If $P$ is infinite, then $(x_n)$ has a monotonically decreasing subsequence.",
+   "If $P$ is infinite, then no subsequence of $(x_n)$ is monotonically decreasing."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q39": {
+  "stem": "Let V be the real vector space consisting of all polynomials in one variable with real coefficients and having degree at most 5, together with the zero polynomial. Let $T: V \\to \\mathbb{R}$ be the linear map defined by $T(1) = 1$ and $T(x(x-1)\\cdots(x-k+1)) = 1$ for $1 \\leq k \\leq 5$. Then which of the following is/are true?",
+  "options": [
+   "$T(x^4) = 15$.",
+   "$T(x^3) = 5$.",
+   "$T(x^4) = 14$.",
+   "$T(x^3) = 3$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "basis-dimension",
+  "tagged_by": "claude"
+ },
+ "q40": {
+  "stem": "Let $P$ be a fixed $3 \\times 3$ matrix with entries in $\\mathbb{R}$. Which of the following maps from $M_3(\\mathbb{R})$ to $M_3(\\mathbb{R})$ is/are linear?",
+  "options": [
+   "$T_1: M_3(\\mathbb{R}) \\to M_3(\\mathbb{R})$ given by $T_1(M) = MP - PM$ for $M \\in M_3(\\mathbb{R})$.",
+   "$T_2: M_3(\\mathbb{R}) \\to M_3(\\mathbb{R})$ given by $T_2(M) = M^2P - P^2M$ for $M \\in M_3(\\mathbb{R})$.",
+   "$T_3: M_3(\\mathbb{R}) \\to M_3(\\mathbb{R})$ given by $T_3(M) = MP^2 + P^2M$ for $M \\in M_3(\\mathbb{R})$.",
+   "$T_4: M_3(\\mathbb{R}) \\to M_3(\\mathbb{R})$ given by $T_4(M) = MP^2 - PM^2$ for $M \\in M_3(\\mathbb{R})$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q41": {
+  "stem": "The value of the limit\n$\\lim_{n \\to \\infty} \\left( \\frac{(1^4 + 2^4 + \\cdots + n^4)}{n^5} + \\frac{1}{\\sqrt{n}} \\left( \\frac{1}{\\sqrt{n+1}} + \\frac{1}{\\sqrt{n+2}} + \\cdots + \\frac{1}{\\sqrt{4n}} \\right) \\right)$\nis equal to ___. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q42": {
+  "stem": "Consider the function $u: \\mathbb{R}^3 \\to \\mathbb{R}$ given by\n\n$u(x_1, x_2, x_3) = x_1 x_2^4 x_3^2 - x_1^3 x_3^4 - 26 x_1^2 x_2^2 x_3^3$.\n\nLet $c \\in \\mathbb{R}$ and $k \\in \\mathbb{N}$ be such that\n\n$x_1 \\frac{\\partial u}{\\partial x_2} + 2 x_2 \\frac{\\partial u}{\\partial x_3}$\n\nevaluated at the point $(t, t^2, t^3)$, equals $ct^k$ for every $t \\in \\mathbb{R}$. Then the value of $k$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q43": {
+  "stem": "Let $y(x)$ be the solution of the differential equation\n$\\frac{dy}{dx} + 3x^2y = x^2$, for $x \\in \\mathbb{R}$,\nsatisfying the initial condition $y(0) = 4$.\nThen $\\lim_{x \\to \\infty} y(x)$ is equal to _____ . (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q44": {
+  "stem": "The sum of the series\n$\\sum_{n=1}^{\\infty}\\frac{1}{(4n-3)(4n+1)}$\nis equal to _____. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q45": {
+  "stem": "The number of distinct subgroups of $\\mathbb{Z}_{999}$ is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "cyclic-abelian-groups",
+  "tagged_by": "claude"
+ },
+ "q46": {
+  "stem": "The number of elements of order 12 in the symmetric group $S_{7}$ is equal to _____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "permutation-groups",
+  "tagged_by": "claude"
+ },
+ "q47": {
+  "stem": "Let $y(x)$ be the solution of the differential equation\n\n$xy^{2}y' + y^{3} = \\frac{\\sin x}{x}$ for $x > 0$,\n\nsatisfying $y\\left(\\frac{\\pi}{2}\\right) = 0$.\n\nThen the value of $y\\left(\\frac{5\\pi}{2}\\right)$ is equal to ___. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q48": {
+  "stem": "Consider the region $G = \\{(x, y, z) \\in \\mathbb{R}^3 : 0 < z < x^2 - y^2, x^2 + y^2 < 1\\}$.\n\nThen the volume of $G$ is equal to ____. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q49": {
+  "stem": "Given that $y(x)$ is a solution of the differential equation\n\n$x^2 y'' + xy' - 4y = x^2$\n\non the interval $(0, \\infty)$ such that $\\lim_{x \\to 0^+} y(x)$ exists and $y(1) = 1$. The value of $y'(1)$ is equal to ___. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q50": {
+  "stem": "Consider the family $\\mathcal{F}_1$ of curves lying in the region\n$\\{(x,y)\\in \\mathbb{R}^2:y>0\\text{ and }0<x<\\pi\\}$\nand given by\n$y=\\frac{c(1-\\cos x)}{\\sin x}$, where $c$ is a positive real number.\nLet $\\mathcal{F}_2$ be the family of orthogonal trajectories to $\\mathcal{F}_1$. Consider the curve $C$ belonging to the family $\\mathcal{F}_2$ passing through the point $\\left(\\frac{\\pi}{3},1\\right)$. If $a$ is a real number such that $\\left(\\frac{\\pi}{4},a\\right)$ lies on $\\mathcal{C}$, then the value of $a^4$ is equal to ___.\n(Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q51": {
+  "stem": "For $t\\in \\mathbb{R}$, let $[t]$ denote the greatest integer less than or equal to $t$.\n\nLet $D=\\{(x,y)\\in \\mathbb{R}^{2}:x^{2}+y^{2}<4\\}$. Let $f:D\\to \\mathbb{R}$ and $g:D\\to \\mathbb{R}$ be defined by $f(0,0)=g(0,0)=0$ and\n\n$$f(x,y)=[x^{2}+y^{2}]\\frac{x^{2}y^{2}}{x^{4}+y^{4}},\\quad g(x,y)=[y^{2}]\\frac{xy}{x^{2}+y^{2}}$$\n\nfor $(x,y)\\neq(0,0)$. Let $E$ be the set of points of $D$ at which both $f$ and $g$ are discontinuous. The number of elements in the set $E$ is _____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "limit-continuity-mv",
+  "tagged_by": "claude"
+ },
+ "q52": {
+  "stem": "If $G$ is the region in $\\mathbb{R}^2$ given by\n\n\n$$\nG = \\left\\{ (x,y) \\in \\mathbb{R}^2 : x^2 + y^2 < 1, \\quad \\frac{x}{\\sqrt{3}} < y < \\sqrt{3}x, \\quad x > 0, \\quad y > 0 \\right\\}\n$$\n\n\nthen the value of\n\n\n$$\n\\frac{200}{\\pi} \\iint_G x^2 dx dy\n$$\n\n\nis equal to _____. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q53": {
+  "stem": "Let $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\\\ -1 & 1 \\end{pmatrix}$ and let $A^{\\top}$ denote the transpose of $A$. Let $u = \\begin{pmatrix} u_1 \\\\ u_2 \\end{pmatrix}$ and $v = \\begin{pmatrix} v_1 \\\\ v_2 \\\\ v_3 \\end{pmatrix}$ be column vectors with entries in $\\mathbb{R}$ such that $u_1^2 + u_2^2 = 1$ and $v_1^2 + v_2^2 + v_3^2 = 1$. Suppose\n\n$Au = \\sqrt{2} v$ and $A^{\\top} v = \\sqrt{2} u$.\n\nThen $|u_1 + 2\\sqrt{2} v_1|$ is equal to ___. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "rank-nullity-inverse",
+  "tagged_by": "claude"
+ },
+ "q55": {
+  "stem": "Let r be the radius of convergence of the power series\n$\\frac{1}{3} + \\frac{x}{5} + \\frac{x^2}{3^2} + \\frac{x^3}{5^2} + \\frac{x^4}{3^3} + \\frac{x^5}{5^3} + \\frac{x^6}{3^4} + \\frac{x^7}{5^4} + \\cdots$.\nThen the value of $r^2$ is equal to ___. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "power-series",
+  "tagged_by": "claude"
+ },
+ "q57": {
+  "stem": "Consider the $4 \\times 4$ matrix $M = \\begin{pmatrix} 11 & 10 & 10 & 10 \\\\ 10 & 11 & 10 & 10 \\\\ 10 & 10 & 11 & 10 \\\\ 10 & 10 & 10 & 11 \\end{pmatrix}$. Then the value of the\ndeterminant of M is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q58": {
+  "stem": "Let $\\sigma$ be the permutation in the symmetric group $S_{5}$ given by\n$\\sigma(1) = 2, \\quad \\sigma(2) = 3, \\quad \\sigma(3) = 1, \\quad \\sigma(4) = 5, \\quad \\sigma(5) = 4$.\n\nDefine\n$N(\\sigma) = \\{\\tau \\in S_{5} : \\sigma \\circ \\tau = \\tau \\circ \\sigma\\}$.\n\nThen the number of elements in $N(\\sigma)$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "permutation-groups",
+  "tagged_by": "claude"
+ },
+ "q59": {
+  "stem": "Let $f:(-1,1) \\to \\mathbb{R}$ and $g:(-1,1) \\to \\mathbb{R}$ be thrice continuously differentiable functions such that $f(x) \\neq g(x)$ for every nonzero $x \\in (-1,1)$. Suppose\n\n$f(0) = \\ln 2$, $f'(0) = \\pi$, $f''(0) = \\pi^2$, and $f'''(0) = \\pi^9$ and\n\n$g(0) = \\ln 2$, $g'(0) = \\pi$, $g''(0) = \\pi^2$, and $g'''(0) = \\pi^3$.\n\nThen the value of the limit\n\n$\\lim_{x \\to 0} \\frac{e^{f(x)} - e^{g(x)}}{f(x) - g(x)}$\n\nis equal to ___. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "taylor-extrema",
+  "tagged_by": "claude"
+ },
+ "q60": {
+  "stem": "If $f\\colon [0,\\infty)\\to \\mathbb{R}$ and $g\\colon [0,\\infty)\\to [0,\\infty)$ are continuous functions such that\n$\\int_{0}^{x^3+x^2}f(t)dt = x^2$ and $\\int_{0}^{g(x)}t^2dt = 9(x+1)^3$ for all $x\\in [0,\\infty)$,\nthen the value of\n$f(2)+g(2)+16f(12)$\nis equal to ___. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q05": {
+  "stem": "The radius of convergence of the power series\n\n$$\\sum_{n=1}^{\\infty}\\left(\\frac{n^{3}}{4^{n}}\\right)x^{5n}$$\n\nis",
+  "options": [
+   "$4$",
+   "$\\sqrt[5]{4}$",
+   "$\\frac{1}{4}$",
+   "$\\frac{1}{\\sqrt[5]{4}}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "power-series",
+  "tagged_by": "claude"
+ },
+ "q21": {
+  "stem": "On the open interval $(-c,c)$, where $c$ is a positive real number, $y(x)$ is an infinitely differentiable solution of the differential equation\n\n$$\\frac{dy}{dx}=y^{2}-1+\\cos x,$$\n\nwith the initial condition $y(0)=0$. Then which one of the following is correct?",
+  "options": [
+   "$y(x)$ has a local maximum at the origin.",
+   "$y(x)$ has a local minimum at the origin.",
+   "$y(x)$ is strictly increasing on the open interval $(-\\delta,\\delta)$ for some positive real number $\\delta$.",
+   "$y(x)$ is strictly decreasing on the open interval $(-\\delta,\\delta)$ for some positive real number $\\delta$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q28": {
+  "stem": "For $-1\\leq x\\leq 1$, if $f(x)$ is the sum of the convergent power series\n\n$$x+\\frac{x^{2}}{2^{2}}+\\frac{x^{3}}{3^{2}}+\\cdots+\\frac{x^{n}}{n^{2}}+\\cdots$$\n\nthen $f\\left(\\frac{1}{2}\\right)$ is equal to",
+  "options": [
+   "$\\displaystyle\\int_{0}^{\\frac{1}{2}}\\frac{\\ln(1-t)}{t}\\,dt.$",
+   "$\\displaystyle-\\int_{0}^{\\frac{1}{2}}\\frac{\\ln(1-t)}{t}\\,dt.$",
+   "$\\displaystyle\\int_{0}^{\\frac{1}{2}}t\\ln(1+t)\\,dt.$",
+   "$\\displaystyle\\int_{0}^{\\frac{1}{2}}t\\ln(1-t)\\,dt.$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "power-series",
+  "tagged_by": "claude"
+ },
+ "q10": {
+  "stem": "Let $\\theta\\in \\left(\\frac{\\pi}{4},\\frac{\\pi}{2}\\right)$. Consider the functions\n\n$$u:\\mathbb{R}^{2}-\\{(0,0)\\}\\to \\mathbb{R}\\quad\\text{and}\\quad v:\\mathbb{R}^{2}-\\{(0,0)\\}\\to \\mathbb{R}$$\n\ngiven by\n\n$$u(x,y)=x-\\frac{x}{x^{2}+y^{2}}\\quad\\text{and}\\quad v(x,y)=y+\\frac{y}{x^{2}+y^{2}}.$$\n\nThe value of the determinant $\\begin{vmatrix}\\frac{\\partial u}{\\partial x} & \\frac{\\partial u}{\\partial y}\\\\ \\frac{\\partial v}{\\partial x} & \\frac{\\partial v}{\\partial y}\\end{vmatrix}$ at the point $(\\cos\\theta,\\sin\\theta)$ is equal to",
+  "options": [
+   "$4\\sin\\theta$.",
+   "$4\\cos\\theta$.",
+   "$4\\sin^{2}\\theta$.",
+   "$4\\cos^{2}\\theta$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q15": {
+  "stem": "For $t\\in \\mathbb{R}$, let $[t]$ denote the greatest integer less than or equal to $t$. Define functions $h:\\mathbb{R}^{2}\\to \\mathbb{R}$ and $g:\\mathbb{R}\\to \\mathbb{R}$ by\n\n$$h(x,y)=\\begin{cases}\\dfrac{-1}{x^{2}-y} & \\text{if } x^{2}\\neq y,\\\\ 0 & \\text{if } x^{2}=y\\end{cases}\\qquad\\text{and}\\qquad g(x)=\\begin{cases}\\dfrac{\\sin x}{x} & \\text{if } x\\neq 0,\\\\ 0 & \\text{if } x=0.\\end{cases}$$\n\nThen which one of the following is FALSE?",
+  "options": [
+   "$\\displaystyle\\lim_{(x,y)\\to (\\sqrt{2},\\pi)}\\cos\\left(\\frac{x^{2}y}{x^{2}+1}\\right)=\\frac{-1}{2}.$",
+   "$\\displaystyle\\lim_{(x,y)\\to (\\sqrt{2},2)}e^{h(x,y)}=0.$",
+   "$\\displaystyle\\lim_{(x,y)\\to (e,e)}\\ln\\left(x^{y-[y]}\\right)=e-2.$",
+   "$\\displaystyle\\lim_{(x,y)\\to (0,0)}e^{2y}g(x)=1.$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "limit-continuity-mv",
+  "tagged_by": "claude"
+ },
+ "q32": {
+  "stem": "Let $S$ be the set of all continuous functions $f:[-1,1]\\to \\mathbb{R}$ satisfying the following three conditions:\n\n(i) $f$ is infinitely differentiable on the open interval $(-1,1)$,\n\n(ii) the Taylor series\n\n$$f(0)+f'(0)x+\\frac{f''(0)}{2!}x^{2}+\\cdots$$\n\nof $f$ at $0$ converges to $f(x)$ for each $x\\in (-1,1)$,\n\n(iii) $f\\left(\\frac{1}{n}\\right)=0$ for all $n\\in \\mathbb{N}$.\n\nThen which of the following is/are true?",
+  "options": [
+   "$f(0)=0$ for every $f\\in S$.",
+   "$f'\\left(\\frac{1}{2}\\right)=0$ for every $f\\in S$.",
+   "There exists $f\\in S$ such that $f'\\left(\\frac{1}{2}\\right)\\neq 0$.",
+   "There exists $f\\in S$ such that $f(x)\\neq 0$ for some $x\\in [-1,1]$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "taylor-extrema",
+  "tagged_by": "claude"
+ },
+ "q54": {
+  "stem": "Let $f:[0,\\pi]\\to \\mathbb{R}$ be the function defined by\n\n$$f(x)=\\begin{cases}(x-\\pi)e^{\\sin x} & \\text{if } 0\\leq x\\leq\\frac{\\pi}{2},\\\\[2pt] xe^{\\sin x}+\\dfrac{4}{\\pi} & \\text{if } \\frac{\\pi}{2}< x\\leq\\pi.\\end{cases}$$\n\nThen the value of\n\n$$\\int_{0}^{\\pi}f(x)\\,dx$$\n\nis equal to _____. (Rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q56": {
+  "stem": "Define $f:\\mathbb{R}^{2}\\to \\mathbb{R}$ by\n\n$$f(x,y)=x^{2}+2y^{2}-x\\quad\\text{for }(x,y)\\in \\mathbb{R}^{2}.$$\n\nLet $D=\\{(x,y)\\in \\mathbb{R}^{2}:x^{2}+y^{2}\\leq 1\\}$ and $E=\\left\\{(x,y)\\in \\mathbb{R}^{2}:\\frac{x^{2}}{4}+\\frac{y^{2}}{9}\\leq 1\\right\\}$. Consider the sets\n\n$$D_{\\max}=\\{(a,b)\\in D: f \\text{ has absolute maximum on } D \\text{ at } (a,b)\\},$$\n$$D_{\\min}=\\{(a,b)\\in D: f \\text{ has absolute minimum on } D \\text{ at } (a,b)\\},$$\n$$E_{\\max}=\\{(c,d)\\in E: f \\text{ has absolute maximum on } E \\text{ at } (c,d)\\},$$\n$$E_{\\min}=\\{(c,d)\\in E: f \\text{ has absolute minimum on } E \\text{ at } (c,d)\\}.$$\n\nThen the total number of elements in the set\n\n$$D_{\\max}\\cup D_{\\min}\\cup E_{\\max}\\cup E_{\\min}$$\n\nis equal to _____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "extrema-mv",
+  "tagged_by": "claude"
+ }
+}

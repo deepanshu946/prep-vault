@@ -8,8 +8,8 @@
   "duration_min": 180,
   "total_marks": 100,
   "option_labels": "ABCD",
-  "practice": false,
-  "draft": true,
+  "practice": true,
+  "draft": false,
   "source_url": "https://jam2026.iitb.ac.in/files/MA2023.pdf",
   "key_url": "https://drive.google.com/uc?export=download&id=1SwGEKL2b7wTzThSYj6ch4CFdiRqawos_",
   "license": "Official question paper and answer key (JAM 2023), reproduced for education",
@@ -43,959 +43,1001 @@
    "number": 1,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "cyclic-abelian-groups",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q1](img/jam_ma/2023/q01.png)",
+   "stem": "Let G be a finite group. Then G is necessarily a cyclic group if the order of G is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "7",
+    "6",
+    "10"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q01.png"
   },
   {
    "id": "jam_ma-2023-q02",
    "number": 2,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-matrices",
+   "subtopic": "linear-systems",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q2](img/jam_ma/2023/q02.png)",
+   "stem": "Let $\\mathbf{v}_{1},\\ldots,\\mathbf{v}_{9}$ be the column vectors of a non-zero $9\\times 9$ real matrix $A$. Let $a_{1},\\ldots,a_{9}\\in \\mathbb{R}$, not all zero, be such that $\\sum_{i=1}^{9}a_{i}\\mathbf{v}_{i}=\\mathbf{0}$. Then the system $A\\mathbf{x}=\\sum_{i=1}^{9}\\mathbf{v}_{i}$ has",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "no solution",
+    "a unique solution",
+    "more than one but only finitely many solutions",
+    "infinitely many solutions"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q02.png"
   },
   {
    "id": "jam_ma-2023-q03",
    "number": 3,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "basis-dimension",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q3](img/jam_ma/2023/q03.png)",
+   "stem": "Which of the following is a subspace of the real vector space $\\mathbb{R}^3$?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\{(x, y, z) \\in \\mathbb{R}^3 : (y + z)^2 + (2x - 3y)^2 = 0\\}$",
+    "$\\{(x, y, z) \\in \\mathbb{R}^3 : y \\in \\mathbb{Q}\\}$",
+    "$\\{(x, y, z) \\in \\mathbb{R}^3 : y z = 0\\}$",
+    "$\\{(x, y, z) \\in \\mathbb{R}^3 : x + 2y - 3z + 1 = 0\\}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q03.png"
   },
   {
    "id": "jam_ma-2023-q04",
    "number": 4,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q4](img/jam_ma/2023/q04.png)",
+   "stem": "Consider the initial value problem\n\n$$\\frac{dy}{dx}+\\alpha y=0,\\qquad y(0)=1,$$\n\nwhere $\\alpha\\in \\mathbb{R}$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "there is an $\\alpha$ such that $y(1) = 0$",
+    "there is a unique $\\alpha$ such that $\\lim_{x \\to \\infty} y(x) = 0$",
+    "there is NO $\\alpha$ such that $y(2) = 1$",
+    "there is a unique $\\alpha$ such that $y(1) = 2$"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q04.png"
   },
   {
    "id": "jam_ma-2023-q05",
    "number": 5,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "differentiation-mvt",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q5](img/jam_ma/2023/q05.png)",
+   "stem": "Let $p(x) = x^{57} + 3x^{10} - 21x^{3} + x^{2} + 21$ and\n$q(x) = p(x) + \\sum_{j=1}^{57} p^{(j)}(x)$ for all $x \\in \\mathbb{R}$,\nwhere $p^{(j)}(x)$ denotes the $j^{th}$ derivative of $p(x)$. Then the function q admits",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "NEITHER a global maximum NOR a global minimum on R",
+    "a global maximum but NOT a global minimum on R",
+    "a global minimum but NOT a global maximum on R",
+    "a global minimum and a global maximum on R"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q05.png"
   },
   {
    "id": "jam_ma-2023-q06",
    "number": 6,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "riemann-integration",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q6](img/jam_ma/2023/q06.png)",
+   "stem": "The limit\n\n$$\\lim_{a\\to 0}\\left(\\frac{\\displaystyle\\int_{0}^{a}\\sin(x^{2})\\,dx}{\\displaystyle\\int_{0}^{a}\\left(\\ln(x+1)\\right)^{2}dx}\\right)$$\n\nis",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$0$",
+    "$1$",
+    "$\\dfrac{\\pi}{e}$",
+    "non-existent"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q06.png"
   },
   {
    "id": "jam_ma-2023-q07",
    "number": 7,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "double-triple-integrals",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q7](img/jam_ma/2023/q07.png)",
+   "stem": "The value of\n$\\int_{0}^{1}\\int_{0}^{1-x}\\cos(x^{3}+y^{2})dy dx-\\int_{0}^{1}\\int_{0}^{1-y}\\cos(x^{3}+y^{2})dx dy$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "0",
+    "$\\frac{\\cos(1)}{2}$",
+    "$\\frac{\\sin(1)}{2}$",
+    "$\\cos\\left(\\frac{1}{2}\\right)-\\sin\\left(\\frac{1}{2}\\right)$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q07.png"
   },
   {
    "id": "jam_ma-2023-q08",
    "number": 8,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "partial-total-derivatives",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q8](img/jam_ma/2023/q08.png)",
+   "stem": "Let $f:\\mathbb{R}^{2}\\to \\mathbb{R}^{2}$ be defined by $f(x,y)=(e^{x}\\cos(y),\\,e^{x}\\sin(y))$. Then the number of points in $\\mathbb{R}^{2}$ that do NOT lie in the range of $f$ is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "0",
+    "1",
+    "2",
+    "infinite\n"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q08.png"
   },
   {
    "id": "jam_ma-2023-q09",
    "number": 9,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "sequences-convergence",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q9](img/jam_ma/2023/q09.png)",
+   "stem": "Let $a_{n}=\\left(1+\\frac{1}{n}\\right)^{n}$ and $b_{n}=n\\cos\\left(\\frac{n!\\,\\pi}{2^{10}}\\right)$ for $n\\in \\mathbb{N}$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$(a_{n})$ is convergent and $(b_{n})$ is bounded",
+    "$(a_{n})$ is NOT convergent and $(b_{n})$ is bounded",
+    "$(a_{n})$ is convergent and $(b_{n})$ is unbounded",
+    "$(a_{n})$ is NOT convergent and $(b_{n})$ is unbounded"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q09.png"
   },
   {
    "id": "jam_ma-2023-q10",
    "number": 10,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "sequences-convergence",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q10](img/jam_ma/2023/q10.png)",
+   "stem": "Let $(a_{n})$ be a sequence of real numbers defined by\n\n$$a_{n}=\\begin{cases}1 & \\text{if } n \\text{ is prime},\\\\ -1 & \\text{if } n \\text{ is not prime.}\\end{cases}$$\n\nLet $b_{n}=\\dfrac{a_{n}}{n}$ for $n\\in \\mathbb{N}$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "both $(a_{n})$ and $(b_{n})$ are convergent",
+    "$(a_{n})$ is convergent but $(b_{n})$ is NOT convergent",
+    "$(a_{n})$ is NOT convergent but $(b_{n})$ is convergent",
+    "both $(a_{n})$ and $(b_{n})$ are NOT convergent"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q10.png"
   },
   {
    "id": "jam_ma-2023-q11",
    "number": 11,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "series-tests",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q11](img/jam_ma/2023/q11.png)",
+   "stem": "Let $a_n = \\sin\\left(\\frac{1}{n^3}\\right)$ and $b_n = \\sin\\left(\\frac{1}{n}\\right)$ for $n \\in \\mathbb{N}$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "both $\\sum_{n=1}^{\\infty} a_n$ and $\\sum_{n=1}^{\\infty} b_n$ are convergent",
+    "$\\sum_{n=1}^{\\infty} a_n$ is convergent but $\\sum_{n=1}^{\\infty} b_n$ is NOT convergent",
+    "$\\sum_{n=1}^{\\infty} a_n$ is NOT convergent but $\\sum_{n=1}^{\\infty} b_n$ is convergent",
+    "both $\\sum_{n=1}^{\\infty} a_n$ and $\\sum_{n=1}^{\\infty} b_n$ are NOT convergent"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q11.png"
   },
   {
    "id": "jam_ma-2023-q12",
    "number": 12,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q12](img/jam_ma/2023/q12.png)",
+   "stem": "Consider the following statements:\n\nI. There exists a linear transformation from $\\mathbb{R}^{3}$ to itself such that its range space and null space are the same.\n\nII. There exists a linear transformation from $\\mathbb{R}^{2}$ to itself such that its range space and null space are the same.\n\nThen",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "both I and II are TRUE",
+    "I is TRUE but II is FALSE",
+    "II is TRUE but I is FALSE",
+    "both I and II are FALSE\n\n"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q12.png"
   },
   {
    "id": "jam_ma-2023-q13",
    "number": 13,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-matrices",
+   "subtopic": "eigenvalues-vectors",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q13](img/jam_ma/2023/q13.png)",
+   "stem": "Let\n\n$A = \\begin{pmatrix} 1 & -1 & 0 \\\\ 0 & 0 & 0 \\\\ -2 & 2 & 2 \\end{pmatrix}$\n\nand $B = A^{5} + A^{4} + I_{3}$. Which of the following is NOT an eigenvalue of B?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "1",
+    "2",
+    "49",
+    "3"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q13.png"
   },
   {
    "id": "jam_ma-2023-q14",
    "number": 14,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-matrices",
+   "subtopic": "linear-systems",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q14](img/jam_ma/2023/q14.png)",
+   "stem": "The system of linear equations in $x_{1},x_{2},x_{3}$\n\n$$\\begin{pmatrix}1&1&1\\\\0&-1&1\\\\2&3&\\alpha\\end{pmatrix}\\begin{pmatrix}x_{1}\\\\x_{2}\\\\x_{3}\\end{pmatrix}=\\begin{pmatrix}3\\\\1\\\\\\beta\\end{pmatrix}$$\n\nwhere $\\alpha,\\beta\\in \\mathbb{R}$, has",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "at least one solution for any $\\alpha$ and $\\beta$",
+    "a unique solution for any $\\beta$ when $\\alpha \\neq 1$",
+    "NO solution for any $\\alpha$ when $\\beta \\neq 5$",
+    "infinitely many solutions for any $\\alpha$ when $\\beta = 5$\n\n"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q14.png"
   },
   {
    "id": "jam_ma-2023-q15",
    "number": 15,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "basis-dimension",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q15](img/jam_ma/2023/q15.png)",
+   "stem": "Let S and T be non-empty subsets of $\\mathbb{R}^2$, and W be a non-zero proper subspace of $\\mathbb{R}^2$.\n\nConsider the following statements:\n\nI. If $\\operatorname{span}(S) = \\mathbb{R}^2$, then $\\operatorname{span}(S \\cap W) = W$.\n\nII. $\\operatorname{span}(S \\cup T) = \\operatorname{span}(S) \\cup \\operatorname{span}(T)$.\n\nThen",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "both I and II are TRUE",
+    "I is TRUE but II is FALSE",
+    "II is TRUE but I is FALSE",
+    "both I and II are FALSE"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q15.png"
   },
   {
    "id": "jam_ma-2023-q16",
    "number": 16,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "partial-total-derivatives",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q16](img/jam_ma/2023/q16.png)",
+   "stem": "Let $f(x,y)=e^{x^{2}+y^{2}}$ for $(x,y)\\in \\mathbb{R}^{2}$, and $a_{n}$ be the determinant of the matrix\n\n$$\\begin{pmatrix}\\dfrac{\\partial^{2}f}{\\partial x^{2}} & \\dfrac{\\partial^{2}f}{\\partial x\\partial y}\\\\[8pt] \\dfrac{\\partial^{2}f}{\\partial y\\partial x} & \\dfrac{\\partial^{2}f}{\\partial y^{2}}\\end{pmatrix}$$\n\nevaluated at the point $(\\cos(n),\\sin(n))$. Then the limit $\\lim_{n\\to \\infty}a_{n}$ is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "non-existent",
+    "$0$",
+    "$6e^{2}$",
+    "$12e^{2}$"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q16.png"
   },
   {
    "id": "jam_ma-2023-q17",
    "number": 17,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "extrema-mv",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q17](img/jam_ma/2023/q17.png)",
+   "stem": "Let $f(x,y)=\\ln(1+x^{2}+y^{2})$ for $(x,y)\\in \\mathbb{R}^{2}$. Define\n\n$$P=\\left.\\frac{\\partial^{2}f}{\\partial x^{2}}\\right|_{(0,0)},\\qquad Q=\\left.\\frac{\\partial^{2}f}{\\partial x\\partial y}\\right|_{(0,0)},$$\n\n$$R=\\left.\\frac{\\partial^{2}f}{\\partial y\\partial x}\\right|_{(0,0)},\\qquad S=\\left.\\frac{\\partial^{2}f}{\\partial y^{2}}\\right|_{(0,0)}.$$\n\nThen",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$PS - QR > 0$ and $P < 0$",
+    "$PS - QR > 0$ and $P > 0$",
+    "$PS - QR < 0$ and $P > 0$",
+    "$PS - QR < 0$ and $P < 0$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q17.png"
   },
   {
    "id": "jam_ma-2023-q18",
    "number": 18,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "areas-volumes",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q18](img/jam_ma/2023/q18.png)",
+   "stem": "The area of the curved surface\n\n$\\mathcal{S} = \\{(x, y, z) \\in \\mathbb{R}^3 : z^2 = (x-1)^2 + (y-2)^2\\}$\n\nlying between the planes $z = 2$ and $z = 3$ is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$4\\pi\\sqrt{2}$",
+    "$5\\pi\\sqrt{2}$",
+    "$9\\pi$",
+    "$9\\pi\\sqrt{2}$\n\n"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q18.png"
   },
   {
    "id": "jam_ma-2023-q19",
    "number": 19,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "sequences-convergence",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q19](img/jam_ma/2023/q19.png)",
+   "stem": "Let $a_n = \\frac{1 + 2^{-2} + \\cdots + n^{-2}}{n}$ for $n \\in \\mathbb{N}$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "both the sequence $(a_n)$ and the series $\\sum_{n=1}^{\\infty} a_n$ are convergent",
+    "the sequence $(a_n)$ is convergent but the series $\\sum_{n=1}^{\\infty} a_n$ is NOT convergent",
+    "both the sequence $(a_n)$ and the series $\\sum_{n=1}^{\\infty} a_n$ are NOT convergent",
+    "the sequence $(a_n)$ is NOT convergent but the series $\\sum_{n=1}^{\\infty} a_n$ is convergent"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q19.png"
   },
   {
    "id": "jam_ma-2023-q20",
    "number": 20,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "power-series",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q20](img/jam_ma/2023/q20.png)",
+   "stem": "Let $(a_{n})$ be a sequence of real numbers such that the series $\\sum_{n=0}^{\\infty}a_{n}(x-2)^{n}$ converges at $x=-5$. Then this series also converges at",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$x=9$",
+    "$x=12$",
+    "$x=5$",
+    "$x=-6$"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q20.png"
   },
   {
    "id": "jam_ma-2023-q21",
    "number": 21,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "sequences-convergence",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q21](img/jam_ma/2023/q21.png)",
+   "stem": "Let $(a_{n})$ and $(b_{n})$ be sequences of real numbers such that\n\n$$|a_{n}-a_{n+1}|=\\frac{1}{2^{n}}\\quad\\text{and}\\quad|b_{n}-b_{n+1}|=\\frac{1}{\\sqrt{n}}\\quad\\text{for } n\\in \\mathbb{N}.$$\n\nThen",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "both $(a_{n})$ and $(b_{n})$ are Cauchy sequences",
+    "$(a_{n})$ is a Cauchy sequence but $(b_{n})$ need NOT be a Cauchy sequence",
+    "$(a_{n})$ need NOT be a Cauchy sequence but $(b_{n})$ is a Cauchy sequence",
+    "both $(a_{n})$ and $(b_{n})$ need NOT be Cauchy sequences"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q21.png"
   },
   {
    "id": "jam_ma-2023-q22",
    "number": 22,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q22](img/jam_ma/2023/q22.png)",
+   "stem": "Consider the family of curves $x^{2}+y^{2}=2x+4y+k$ with a real parameter $k>-5$. Then the orthogonal trajectory to this family of curves passing through $(2,3)$ also passes through",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$(3,4)$",
+    "$(-1,1)$",
+    "$(1,0)$",
+    "$(3,5)$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q22.png"
   },
   {
    "id": "jam_ma-2023-q23",
    "number": 23,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "subgroups-lagrange",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q23](img/jam_ma/2023/q23.png)",
+   "stem": "Consider the following statements:\nI. Every infinite group has infinitely many subgroups.\nII. There are only finitely many non-isomorphic groups of a given finite order.\nThen",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "both I and II are TRUE",
+    "I is TRUE but II is FALSE",
+    "I is FALSE but II is TRUE",
+    "both I and II are FALSE"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q23.png"
   },
   {
    "id": "jam_ma-2023-q24",
    "number": 24,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "power-series",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q24](img/jam_ma/2023/q24.png)",
+   "stem": "Suppose $f:(-1,1)\\to \\mathbb{R}$ is an infinitely differentiable function such that the series $\\sum_{j=0}^{\\infty}a_{j}\\dfrac{x^{j}}{j!}$ converges to $f(x)$ for each $x\\in (-1,1)$, where,\n\n$$a_{j}=\\int_{0}^{\\pi/2}\\theta^{j}\\cos^{j}(\\tan\\theta)\\,d\\theta+\\int_{\\pi/2}^{\\pi}(\\theta-\\pi)^{j}\\cos^{j}(\\tan\\theta)\\,d\\theta$$\n\nfor $j\\geq 0$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f(x)=0$ for all $x\\in (-1,1)$",
+    "$f$ is a non-constant even function on $(-1,1)$",
+    "$f$ is a non-constant odd function on $(-1,1)$",
+    "$f$ is NEITHER an odd function NOR an even function on $(-1,1)$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q24.png"
   },
   {
    "id": "jam_ma-2023-q25",
    "number": 25,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "taylor-extrema",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q25](img/jam_ma/2023/q25.png)",
+   "stem": "Let $f(x) = \\cos(x)$ and $g(x) = 1 - \\frac{x^2}{2}$ for $x \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f(x) \\geq g(x)$ for all $x \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$",
+    "$f(x) \\leq g(x)$ for all $x \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$",
+    "$f(x) - g(x)$ changes sign exactly once on $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$",
+    "$f(x) - g(x)$ changes sign more than once on $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q25.png"
   },
   {
    "id": "jam_ma-2023-q26",
    "number": 26,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "limit-continuity-mv",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q26](img/jam_ma/2023/q26.png)",
+   "stem": "Let\n\n$$f(x,y)=\\iint_{(u-x)^{2}+(v-y)^{2}\\leq 1}e^{-\\sqrt{(u-x)^{2}+(v-y)^{2}}}\\,du\\,dv.$$\n\nThen $\\lim_{n\\to \\infty}f(n,n^{2})$ is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "non-existent",
+    "0",
+    "$\\pi(1 - e^{-1})$",
+    "$2\\pi(1 - 2e^{-1})$\n\n"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q26.png"
   },
   {
    "id": "jam_ma-2023-q27",
    "number": 27,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "homomorphisms",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q27](img/jam_ma/2023/q27.png)",
+   "stem": "How many group homomorphisms are there from $\\mathbb{Z}_{2}$ to $S_{5}$?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "40",
+    "41",
+    "26",
+    "25"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q27.png"
   },
   {
    "id": "jam_ma-2023-q28",
    "number": 28,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "differentiation-mvt",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q28](img/jam_ma/2023/q28.png)",
+   "stem": "Let $y: \\mathbb{R} \\to \\mathbb{R}$ be a twice differentiable function such that $y''$ is continuous on $[0,1]$ and $y(0) = y(1) = 0$. Suppose $y''(x) + x^2 < 0$ for all $x \\in [0,1]$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$y(x) > 0$ for all $x \\in (0,1)$",
+    "$y(x) < 0$ for all $x \\in (0,1)$",
+    "$y(x) = 0$ has exactly one solution in $(0,1)$",
+    "$y(x) = 0$ has more than one solution in $(0,1)$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q28.png"
   },
   {
    "id": "jam_ma-2023-q29",
    "number": 29,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "homomorphisms",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q29](img/jam_ma/2023/q29.png)",
+   "stem": "From the additive group $\\mathbb{Q}$ to which one of the following groups does there exist a non-trivial group homomorphism?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\mathbb{R}^{\\times}$, the multiplicative group of non-zero real numbers",
+    "$\\mathbb{Z}$, the additive group of integers",
+    "$\\mathbb{Z}_{2}$, the additive group of integers modulo 2",
+    "$\\mathbb{Q}^{\\times}$, the multiplicative group of non-zero rational numbers"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q29.png"
   },
   {
    "id": "jam_ma-2023-q30",
    "number": 30,
    "section": "A",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "taylor-extrema",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q30](img/jam_ma/2023/q30.png)",
+   "stem": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be an infinitely differentiable function such that $f''$ has exactly two distinct zeroes. Then\n\n",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f'$ has at most 3 distinct zeroes",
+    "$f'$ has at least 1 zero",
+    "$f$ has at most 3 distinct zeroes",
+    "$f$ has at least 2 distinct zeroes\n\n"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q30.png"
   },
   {
    "id": "jam_ma-2023-q31",
    "number": 31,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "areas-volumes",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q31](img/jam_ma/2023/q31.png)",
+   "stem": "For each $t\\in (0,1)$, the surface $P_{t}$ in $\\mathbb{R}^{3}$ is defined by\n\n$$P_{t}=\\{(x,y,z):(x^{2}+y^{2})z=1,\\ t^{2}\\leq x^{2}+y^{2}\\leq 1\\}.$$\n\nLet $a_{t}\\in \\mathbb{R}$ be the surface area of $P_{t}$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "![Figure 1](img/jam_ma/2023/q31-f1.png)",
+    "![Figure 2](img/jam_ma/2023/q31-f2.png)",
+    "the limit $\\lim_{t\\to 0^{+}}a_{t}$ does NOT exist",
+    "the limit $\\lim_{t\\to 0^{+}}a_{t}$ exists"
    ],
    "answer": [
     0,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q31.png"
   },
   {
    "id": "jam_ma-2023-q32",
    "number": 32,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "subgroups-lagrange",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q32](img/jam_ma/2023/q32.png)",
+   "stem": "Let $A\\subseteq \\mathbb{Z}$ with $0\\in A$. For $r,s\\in \\mathbb{Z}$, define\n\n$$rA=\\{ra:a\\in A\\},\\qquad rA+sA=\\{ra+sb:\\ a,b\\in A\\}.$$\n\nWhich of the following conditions imply that $A$ is a subgroup of the additive group $\\mathbb{Z}$?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$-2A \\subseteq A$, $A + A = A$",
+    "$A = -A$, $A + 2A = A$",
+    "$A = -A$, $A + A = A$",
+    "$2A \\subseteq A$, $A + A = A$"
    ],
    "answer": [
     0,
     1,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q32.png"
   },
   {
    "id": "jam_ma-2023-q33",
    "number": 33,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q33](img/jam_ma/2023/q33.png)",
+   "stem": "Let $y:\\left(\\sqrt{2/3},\\infty\\right)\\to \\mathbb{R}$ be the solution of\n\n$$(2x-y)y'+(2y-x)=0,\\qquad y(1)=3.$$\n\nThen",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$y(3) = 1$",
+    "$y(2) = 4 + \\sqrt{10}$",
+    "$y'$ is bounded on $(\\sqrt{2/3}, 1)$",
+    "$y'$ is bounded on $(1, \\infty)$"
    ],
    "answer": [
     1,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q33.png"
   },
   {
    "id": "jam_ma-2023-q34",
    "number": 34,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "differentiation-mvt",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q34](img/jam_ma/2023/q34.png)",
+   "stem": "Let $f:(-1,1)\\to \\mathbb{R}$ be a differentiable function satisfying $f(0)=0$. Suppose there exists an $M>0$ such that $|f'(x)|\\leq M|x|$ for all $x\\in (-1,1)$. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f'$ is continuous at $x=0$",
+    "$f'$ is differentiable at $x=0$",
+    "$ff'$ is differentiable at $x=0$",
+    "$(f')^{2}$ is differentiable at $x=0$"
    ],
    "answer": [
     0,
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q34.png"
   },
   {
    "id": "jam_ma-2023-q35",
    "number": 35,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "riemann-integration",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q35](img/jam_ma/2023/q35.png)",
+   "stem": "Which of the following functions is/are Riemann integrable on [0, 1]?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f(x)=\\int_{0}^{x}\\left|\\frac{1}{2}-t\\right|dt$",
+    "$f(x)=\\begin{cases}x\\sin(1/x) & \\text{if } x\\neq 0,\\\\ 0 & \\text{if } x=0\\end{cases}$",
+    "$f(x)=\\begin{cases}1 & \\text{if } x\\in \\mathbb{Q}\\cap[0,1],\\\\ -1 & \\text{otherwise}\\end{cases}$",
+    "$f(x)=\\begin{cases}x & \\text{if } x\\in [0,1),\\\\ 0 & \\text{if } x=1\\end{cases}$"
    ],
    "answer": [
     0,
     1,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q35.png"
   },
   {
    "id": "jam_ma-2023-q36",
    "number": 36,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "limit-continuity",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q36](img/jam_ma/2023/q36.png)",
+   "stem": "A subset $S\\subseteq \\mathbb{R}^{2}$ is said to be *bounded* if there is an $M>0$ such that $|x|\\leq M$ and $|y|\\leq M$ for all $(x,y)\\in S$. Which of the following subsets of $\\mathbb{R}^{2}$ is/are bounded?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\{(x,y)\\in \\mathbb{R}^{2}: e^{x^{2}}+y^{2}\\leq 4\\}$",
+    "$\\{(x,y)\\in \\mathbb{R}^{2}: x^{4}+y^{2}\\leq 4\\}$",
+    "$\\{(x,y)\\in \\mathbb{R}^{2}: |x|+|y|\\leq 4\\}$",
+    "$\\{(x,y)\\in \\mathbb{R}^{2}: e^{x^{3}}+y^{2}\\leq 4\\}$"
    ],
    "answer": [
     0,
     1,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q36.png"
   },
   {
    "id": "jam_ma-2023-q37",
    "number": 37,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "limit-continuity-mv",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q37](img/jam_ma/2023/q37.png)",
+   "stem": "Let $f: \\mathbb{R}^2 \\to \\mathbb{R}$ be defined as follows:\n\n\n$$\nf(x, y) = \\begin{cases} \\dfrac{x^4 y^3}{x^6 + y^6} & \\text{if } (x, y) \\neq (0, 0) \\\\ 0 & \\text{if } (x, y) = (0, 0).\\end{cases}\n$$\n\n\nThen",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\lim_{t \\to 0} \\dfrac{f(t, t) - f(0, 0)}{t}$ exists and equals $\\dfrac{1}{2}$",
+    "$\\left.\\dfrac{\\partial f}{\\partial x}\\right|_{(0,0)}$ exists and equals $0$",
+    "$\\left. \\dfrac{\\partial f}{\\partial y} \\right|_{(0,0)}$ exists and equals 0",
+    "$\\lim_{t \\to 0} \\dfrac{f(t, 2t) - f(0, 0)}{t}$ exists and equals $\\dfrac{1}{3}$"
    ],
    "answer": [
     0,
     1,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q37.png"
   },
   {
    "id": "jam_ma-2023-q38",
    "number": 38,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q38](img/jam_ma/2023/q38.png)",
+   "stem": "Which of the following is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Every linear transformation from $\\mathbb{R}^{2}$ to $\\mathbb{R}^{2}$ maps lines onto points or lines",
+    "Every surjective linear transformation from $\\mathbb{R}^{2}$ to $\\mathbb{R}^{2}$ maps lines onto lines",
+    "Every bijective linear transformation from $\\mathbb{R}^{2}$ to $\\mathbb{R}^{2}$ maps pairs of parallel lines to pairs of parallel lines",
+    "Every bijective linear transformation from $\\mathbb{R}^{2}$ to $\\mathbb{R}^{2}$ maps pairs of perpendicular lines to pairs of perpendicular lines"
    ],
    "answer": [
     0,
     1,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q38.png"
   },
   {
    "id": "jam_ma-2023-q39",
    "number": 39,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q39](img/jam_ma/2023/q39.png)",
+   "stem": "Which of the following is/are linear transformations?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$T: \\mathbb{R} \\to \\mathbb{R}$ given by $T(x) = \\sin(x)$",
+    "$T: M_2(\\mathbb{R}) \\to \\mathbb{R}$ given by $T(A) = \\text{trace}(A)$",
+    "$T: \\mathbb{R}^2 \\to \\mathbb{R}$ given by $T(x, y) = x + y + 1$",
+    "$T: P_2(\\mathbb{R}) \\to \\mathbb{R}$ given by $T(p(x)) = p(1)$"
    ],
    "answer": [
     1,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q39.png"
   },
   {
    "id": "jam_ma-2023-q40",
    "number": 40,
    "section": "B",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "power-series",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q40](img/jam_ma/2023/q40.png)",
+   "stem": "Let $R_1$ and $R_2$ be the radii of convergence of the power series $\\sum_{n=1}^{\\infty}(-1)^n x^{n-1}$ and $\\sum_{n=1}^{\\infty}(-1)^n \\frac{x^{n+1}}{n(n+1)}$, respectively. Then",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$R_1 = R_2$",
+    "$R_2 > 1$",
+    "$\\sum_{n=1}^{\\infty}(-1)^n x^{n-1}$ converges for all $x \\in [-1,1]$",
+    "$\\sum_{n=1}^{\\infty}(-1)^n \\frac{x^{n+1}}{n(n+1)}$ converges for all $x \\in [-1,1]$\n\n"
    ],
    "answer": [
     0,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q40.png"
   },
   {
    "id": "jam_ma-2023-q41",
    "number": 41,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "limit-continuity-mv",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q41](img/jam_ma/2023/q41.png)",
+   "stem": "Let $f: \\mathbb{R}^2 \\to \\mathbb{R}$ be the function defined as follows:\n\n$f(x, y) = \\begin{cases} (x^2 - 1)^2 \\cos^2\\left(\\frac{y^2}{(x^2 - 1)^2}\\right) & \\text{if } x \\neq \\pm 1 \\\\ 0 & \\text{if } x = \\pm 1. \\end{cases}$\n\nThe number of points of discontinuity of $f(x, y)$ is equal to ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 0.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q41.png"
   },
   {
    "id": "jam_ma-2023-q42",
    "number": 42,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "linear-transformations",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q42](img/jam_ma/2023/q42.png)",
+   "stem": "Let $T:P_{2}(\\mathbb{R})\\to P_{4}(\\mathbb{R})$ be the linear transformation given by $T(p(x))=p(x^{2})$. Then the rank of $T$ is equal to _____.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 3.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q42.png"
   },
   {
    "id": "jam_ma-2023-q43",
    "number": 43,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q43](img/jam_ma/2023/q43.png)",
+   "stem": "If $y$ is the solution of\n\n$$y''-2y'+y=e^{x},\\qquad y(0)=0,\\quad y'(0)=-\\tfrac{1}{2},$$\n\nthen $y(1)$ is equal to _____. (rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1003,18 +1045,19 @@
     "min": -0.01,
     "max": 0.01
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q43.png"
   },
   {
    "id": "jam_ma-2023-q44",
    "number": 44,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "riemann-integration",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q44](img/jam_ma/2023/q44.png)",
+   "stem": "The value of $\\lim_{n\\to \\infty}\\left(n\\int_{0}^{1}\\frac{x^n}{x+1}dx\\right)$ is equal to ___. (rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1022,50 +1065,53 @@
     "min": 0.49,
     "max": 0.51
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q44.png"
   },
   {
    "id": "jam_ma-2023-q45",
    "number": 45,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "permutation-groups",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q45](img/jam_ma/2023/q45.png)",
+   "stem": "For $\\sigma \\in S_8$, let $o(\\sigma)$ denote the order of $\\sigma$. Then $\\max\\{o(\\sigma) : \\sigma \\in S_8\\}$ is equal to ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 15.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q45.png"
   },
   {
    "id": "jam_ma-2023-q46",
    "number": 46,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "subgroups-lagrange",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q46](img/jam_ma/2023/q46.png)",
+   "stem": "For $g \\in \\mathbb{Z}$, let $\\bar{g} \\in \\mathbb{Z}_8$ denote the residue class of $g$ modulo 8. Consider the group $\\mathbb{Z}_8^\\times = \\{\\bar{x} \\in \\mathbb{Z}_8 : 1 \\leq x \\leq 7, \\gcd(x, 8) = 1\\}$ with respect to multiplication modulo 8. The number of group isomorphisms from $\\mathbb{Z}_8^\\times$ onto itself is equal to ___.\n\n",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 6.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q46.png"
   },
   {
    "id": "jam_ma-2023-q47",
    "number": 47,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-real-functions",
+   "subtopic": "differentiation-mvt",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q47](img/jam_ma/2023/q47.png)",
+   "stem": "Let $f(x) = \\sqrt[3]{x}$ for $x \\in (0, \\infty)$, and $\\theta(h)$ be a function such that\n$f(3+h)-f(3)=hf'(3+\\theta(h)h)$\nfor all $h\\in (-1,1)$. Then $\\lim_{h\\to 0}\\theta(h)$ is equal to ___.\n(rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1073,18 +1119,19 @@
     "min": 0.49,
     "max": 0.51
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q47.png"
   },
   {
    "id": "jam_ma-2023-q48",
    "number": 48,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "double-triple-integrals",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q48](img/jam_ma/2023/q48.png)",
+   "stem": "Let $V$ be the volume of the region $S\\subseteq \\mathbb{R}^{3}$ defined by\n\n$$S=\\{(x,y,z)\\in \\mathbb{R}^{3}:\\ xy\\leq z\\leq 4,\\ 0\\leq x^{2}+y^{2}\\leq 1\\}.$$\n\nThen $\\dfrac{V}{\\pi}$ is equal to _____. (rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1092,18 +1139,19 @@
     "min": 3.99,
     "max": 4.01
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q48.png"
   },
   {
    "id": "jam_ma-2023-q49",
    "number": 49,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "series-tests",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q49](img/jam_ma/2023/q49.png)",
+   "stem": "The sum of the series $\\sum_{n=1}^{\\infty} \\frac{2n+1}{(n^2+1)(n^2+2n+2)}$ is equal to ___.\n(rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1111,18 +1159,19 @@
     "min": 0.49,
     "max": 0.51
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q49.png"
   },
   {
    "id": "jam_ma-2023-q50",
    "number": 50,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "sequences-convergence",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q50](img/jam_ma/2023/q50.png)",
+   "stem": "The value of $\\lim_{n\\to \\infty}\\left(1+\\frac{1}{2^{n}}+\\frac{1}{3^{n}}+\\cdots+\\frac{1}{(2023)^{n}}\\right)^{\\frac{1}{n}}$ is equal to _____.\n\n(rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1130,18 +1179,19 @@
     "min": 0.99,
     "max": 1.01
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q50.png"
   },
   {
    "id": "jam_ma-2023-q51",
    "number": 51,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "partial-total-derivatives",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q51](img/jam_ma/2023/q51.png)",
+   "stem": "Let $f: \\mathbb{R}^{3} \\to \\mathbb{R}$ be defined as $f(x, y, z) = x^{3} + y^{3} + z^{3}$, and let $L: \\mathbb{R}^{3} \\to \\mathbb{R}$ be the linear map satisfying\n$\\lim_{(x,y,z)\\to (0,0,0)}\\frac{f(1+x,1+y,1+z)-f(1,1,1)-L(x,y,z)}{\\sqrt{x^{2}+y^{2}+z^{2}}}=0.$\nThen $L(1,2,4)$ is equal to _____. (rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1149,18 +1199,19 @@
     "min": 20.99,
     "max": 21.01
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q51.png"
   },
   {
    "id": "jam_ma-2023-q52",
    "number": 52,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-multivariable-functions",
+   "subtopic": "extrema-mv",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q52](img/jam_ma/2023/q52.png)",
+   "stem": "The global minimum value of\n\n$$f(x)=|x-1|+|x-2|^{2}$$\n\non $\\mathbb{R}$ is equal to _____. (rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1168,18 +1219,19 @@
     "min": 0.74,
     "max": 0.76
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q52.png"
   },
   {
    "id": "jam_ma-2023-q53",
    "number": 53,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "second-order-odes",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q53](img/jam_ma/2023/q53.png)",
+   "stem": "Let $y:(1,\\infty)\\to \\mathbb{R}$ be the solution of the differential equation\n\n$$y''-\\frac{2y}{(1-x)^{2}}=0$$\n\nsatisfying $y(2)=1$ and $\\lim_{x\\to \\infty}y(x)=0$. Then $y(3)$ is equal to _____.\n\n(rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1187,34 +1239,36 @@
     "min": 0.49,
     "max": 0.51
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q53.png"
   },
   {
    "id": "jam_ma-2023-q54",
    "number": 54,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-groups",
+   "subtopic": "permutation-groups",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q54](img/jam_ma/2023/q54.png)",
+   "stem": "The number of permutations in $S_{4}$ that have exactly two cycles in their cycle decompositions is equal to ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 11.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q54.png"
   },
   {
    "id": "jam_ma-2023-q55",
    "number": 55,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-integral-calculus",
+   "subtopic": "double-triple-integrals",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q55](img/jam_ma/2023/q55.png)",
+   "stem": "Let $S$ be the triangular region whose vertices are $(0,0)$, $\\left(0,\\frac{\\pi}{2}\\right)$, and $\\left(\\frac{\\pi}{2},0\\right)$. The value of $\\iint\\limits_{S}\\sin(x)\\cos(y)dx dy$ is equal to ___.\n(rounded off to two decimal places)\n",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1222,66 +1276,70 @@
     "min": 0.49,
     "max": 0.51
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q55.png"
   },
   {
    "id": "jam_ma-2023-q56",
    "number": 56,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-matrices",
+   "subtopic": "rank-nullity-inverse",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q56](img/jam_ma/2023/q56.png)",
+   "stem": "Let\n\n$A = \\begin{pmatrix} 1 & 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 & 3 \\\\ 1 & 1 & 4 & 4 & 4 \\end{pmatrix}$\n\nand B be a $5 \\times 5$ real matrix such that AB is the zero matrix. Then the maximum possible rank of B is equal to ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 2.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q56.png"
   },
   {
    "id": "jam_ma-2023-q57",
    "number": 57,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-vector-spaces",
+   "subtopic": "basis-dimension",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q57](img/jam_ma/2023/q57.png)",
+   "stem": "Let W be the subspace of $M_{3}(\\mathbb{R})$ consisting of all matrices with the property that the sum of the entries in each row is zero and the sum of the entries in each column is zero. Then the dimension of W is equal to ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 4.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q57.png"
   },
   {
    "id": "jam_ma-2023-q58",
    "number": 58,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-matrices",
+   "subtopic": "eigenvalues-vectors",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q58](img/jam_ma/2023/q58.png)",
+   "stem": "The maximum number of linearly independent eigenvectors of the matrix\n\n$$\\begin{pmatrix}1&1&0&0\\\\2&2&0&0\\\\0&0&3&0\\\\0&0&1&3\\end{pmatrix}$$\n\nis equal to _____.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 3.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q58.png"
   },
   {
    "id": "jam_ma-2023-q59",
    "number": 59,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-differential-equations",
+   "subtopic": "first-order-odes",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q59](img/jam_ma/2023/q59.png)",
+   "stem": "Let $S$ be the set of all real numbers $\\alpha$ such that the solution $y$ of the initial value problem\n\n$$\\frac{dy}{dx}=y(2-y),\\qquad y(0)=\\alpha,$$\n\nexists on $[0,\\infty)$. Then the minimum of the set $S$ is equal to _____.\n\n(rounded off to two decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1289,18 +1347,19 @@
     "min": -0.01,
     "max": 0.01
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q59.png"
   },
   {
    "id": "jam_ma-2023-q60",
    "number": 60,
    "section": "C",
    "subject": "math",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jama-sequences-series",
+   "subtopic": "power-series",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q60](img/jam_ma/2023/q60.png)",
+   "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a bijective function such that for all $x \\in \\mathbb{R}$, $f(x) = \\sum_{n=1}^{\\infty} a_n x^n$ and $f^{-1}(x) = \\sum_{n=1}^{\\infty} b_n x^n$, where $f^{-1}$ is the inverse function of $f$. If $a_1 = 2$ and $a_2 = 4$, then $b_1$ is equal to ____.\n\n",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1308,7 +1367,8 @@
     "min": 0.49,
     "max": 0.51
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ma/2023/q60.png"
   }
  ]
 }

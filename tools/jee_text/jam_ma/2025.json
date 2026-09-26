@@ -1,0 +1,758 @@
+{
+ "q01": {
+  "stem": "The sum of the infinite series\n$\\sum_{n=1}^{\\infty}(-1)^{n+1}\\frac{\\pi^{2n+1}}{2^{2n+1}(2n)!}$\n\nis equal to",
+  "options": [
+   "$-\\pi$",
+   "$\\frac{\\pi}{4}$",
+   "$\\frac{\\pi}{2}$",
+   "$-\\frac{\\pi}{4}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "power-series",
+  "tagged_by": "claude"
+ },
+ "q02": {
+  "stem": "For which one of the following choices of $N(x, y)$, is the equation $(e^x \\sin y - 2y \\sin x) \\, \\mathrm{d}x + N(x, y) \\, \\mathrm{d}y = 0$\n\nan exact differential equation?",
+  "options": [
+   "$N(x, y) = e^x \\sin y + 2 \\cos x$",
+   "$N(x, y) = e^x \\cos y + 2 \\cos x$",
+   "$N(x, y) = e^x \\cos y + 2 \\sin x$",
+   "$N(x, y) = e^x \\sin y + 2 \\sin x$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q03": {
+  "stem": "Let $f$, $g\\colon \\mathbb{R} \\to \\mathbb{R}$ be two functions defined by\n\n\n\n$$\nf(x) = \\begin{cases} x \\left|x\\right| \\left|\\sin\\frac{1}{x}\\right| & \\text{if } x \\neq 0 \\\\ 0 & \\text{if } x = 0\\end{cases}\n$$\n\n\n\nand\n\n\n\n$$\ng(x) = \\begin{cases} x^2 \\sin\\frac{1}{x} + x \\cos\\frac{1}{x} & \\text{if } x \\neq 0 \\\\ 0 & \\text{if } x = 0\\end{cases}\n$$\n\n\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "$f$ is differentiable at $x = 0$, and $g$ is NOT differentiable at $x = 0$",
+   "$f$ is NOT differentiable at $x = 0$, and $g$ is differentiable at $x = 0$",
+   "$f$ is differentiable at $x = 0$, and $g$ is differentiable at $x = 0$",
+   "$f$ is NOT differentiable at $x = 0$, and $g$ is NOT differentiable at $x = 0$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q04": {
+  "stem": "Let $f, g : \\mathbb{R} \\to \\mathbb{R}$ be two functions defined by\n\n\n$$\nf(x) = \\begin{cases} |x|^{1/8} \\left| \\sin \\frac{1}{x} \\right| \\cos x & \\text{if} \\quad x \\neq 0 \\\\ 0 & \\text{if} \\quad x = 0 \\end{cases}\n$$\n\n\nand\n\n\n$$\ng(x) = \\begin{cases} e^x \\cos \\frac{1}{x} & \\text{if} \\quad x \\neq 0 \\\\ 1 & \\text{if} \\quad x = 0 \\end{cases}\n$$\n\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "$f$ is continuous at $x = 0$, and $g$ is NOT continuous at $x = 0$",
+   "$f$ is NOT continuous at $x = 0$, and $g$ is continuous at $x = 0$",
+   "$f$ is continuous at $x = 0$, and $g$ is continuous at $x = 0$",
+   "$f$ is NOT continuous at $x = 0$, and $g$ is NOT continuous at $x = 0$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q05": {
+  "stem": "Which one of the following is the general solution of the differential equation\n\n$\\frac{d^2y}{dx^2} - 8\\frac{dy}{dx} + 16y = 2e^{4x}$ ?",
+  "options": [
+   "$\\alpha_1e^{4x} + \\alpha_2xe^{4x} + x^2e^{4x}$, where $\\alpha_1, \\alpha_2 \\in \\mathbb{R}$",
+   "$\\alpha_1e^{4x} + \\alpha_2xe^{4x} + 2x^2e^{4x}$, where $\\alpha_1, \\alpha_2 \\in \\mathbb{R}$",
+   "$\\alpha_1e^{-4x} + \\alpha_2e^{4x} + 2x^2e^{4x}$, where $\\alpha_1, \\alpha_2 \\in \\mathbb{R}$",
+   "$\\alpha_1xe^{-4x} + \\alpha_2x^2e^{-4x} + x^2e^{4x}$, where $\\alpha_1, \\alpha_2 \\in \\mathbb{R}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q06": {
+  "stem": "Define $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ by\n$T(x, y, z) = (x + z, 2x + 3y + 5z, 2y + 2z)$, for all $(x, y, z) \\in \\mathbb{R}^3$.\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "T is one-one and T is NOT onto",
+   "T is NOT one-one and T is onto",
+   "T is one-one and T is onto",
+   "T is NOT one-one and T is NOT onto"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q07": {
+  "stem": "Let $M = \\left( \\begin{array}{cccc} 2 & 0 & -1 \\\\ 4 & 1 & -4 \\\\ 2 & 0 & x \\end{array} \\right)$ for some real number x.\nIf 0 is an eigenvalue of M, then $(M^{4} + M)\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$ is equal to",
+  "options": [
+   "$\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$",
+   "$\\begin{pmatrix}2\\\\0\\\\2\\end{pmatrix}$",
+   "$\\begin{pmatrix}5\\\\0\\\\5\\end{pmatrix}$",
+   "$\\begin{pmatrix}17\\\\0\\\\17\\end{pmatrix}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q08": {
+  "stem": "Let $T: P_2(\\mathbb{R}) \\to P_2(\\mathbb{R})$ be the linear transformation defined by\n$T(p(x)) = p(x + 1)$, for all $p(x) \\in P_2(\\mathbb{R})$. If M is the matrix representation of\nT with respect to the ordered basis $\\{1, x, x^2\\}$ of $P_2(\\mathbb{R})$, then which one of the\nfollowing is TRUE?",
+  "options": [
+   "The determinant of M is 2",
+   "The rank of M is 2",
+   "1 is the only eigenvalue of M",
+   "The nullity of M is 2"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q09": {
+  "stem": "Let $G$ be a finite abelian group of order 10. Let $x_0$ be an element of order 2 in $G$.\n\nIf $X = \\{x \\in G: x^3 = x_0\\}$, then which one of the following is TRUE?",
+  "options": [
+   "$X$ has exactly one element",
+   "$X$ has exactly two elements",
+   "$X$ has exactly three elements",
+   "$X$ is an empty set"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q10": {
+  "stem": "The value of\n$\\int_{0}^{1}\\left(\\int_{\\sqrt{y}}^{1}3e^{x^{3}}\\,dx\\right)dy$\n\nis equal to",
+  "options": [
+   "$e - 1$",
+   "$\\frac{e - 1}{2}$",
+   "$\\sqrt{e} - 1$",
+   "$\\frac{\\sqrt{e} - 1}{2}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q11": {
+  "stem": "Let $\\mathcal{C}$ denote the family of curves described by $yx^2 = \\lambda$, for $\\lambda \\in (0, \\infty)$ and lying in the first quadrant of the $xy$ plane. Let $\\mathcal{O}$ denote the family of orthogonal trajectories of $\\mathcal{C}$.\n\nWhich one of the following curves is a member of $\\mathcal{O}$, and passes through the point $(2, 1)$?",
+  "options": [
+   "$y = \\frac{x^2}{4}$, $x > 0$, $y > 0$",
+   "$x^2 - 2y^2 = 2$, $x > 0$, $y > 0$",
+   "$x - y = 1$, $x > 0$, $y > 0$",
+   "$2x - y^2 = 3$, $x > 0$, $y > 0$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q12": {
+  "stem": "Let $\\varphi : (0, \\infty) \\to \\mathbb{R}$ be the solution of the differential equation\n\n\n\n$$\nx \\frac{dy}{dx} = (\\ln y - \\ln x)y,\n$$\n\n\n\nsatisfying $\\varphi(1) = e^2$. Then, the value of $\\varphi(2)$ is equal to",
+  "options": [
+   "$e^2$",
+   "$2e^3$",
+   "$3e^2$",
+   "$6e^3$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q13": {
+  "stem": "Let $X = \\{x \\in S_4 : x^3 = id\\}$ and $Y = \\{x \\in S_4 : x^2 \\neq id\\}$.\n\nIf $m$ and $n$ denote the number of elements in $X$ and $Y$, respectively, then which one of the following is TRUE?",
+  "options": [
+   "$m$ is even and $n$ is even",
+   "$m$ is odd and $n$ is even",
+   "$m$ is even and $n$ is odd",
+   "$m$ is odd and $n$ is odd"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "permutation-groups",
+  "tagged_by": "claude"
+ },
+ "q14": {
+  "stem": "Let $\\varphi: \\mathbb{R} \\to \\mathbb{R}$ be the solution of the differential equation\n$\\frac{dy}{dx} = (y - 1)(y - 3)$,\nsatisfying $\\varphi(0) = 2$. Then, which one of the following is TRUE?",
+  "options": [
+   "$\\lim_{x \\to \\infty} \\varphi(x) = 0$",
+   "$\\lim_{x \\to \\ln \\sqrt{2}} \\varphi(x) = 1$",
+   "$\\lim_{x \\to -\\infty} \\varphi(x) = 3$",
+   "$\\lim_{x \\to \\ln \\frac{1}{\\sqrt{2}}} \\varphi(x) = 6$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q15": {
+  "stem": "Let $M = \\begin{pmatrix} 6 & 2 & -6 & 8 \\\\ 5 & 3 & -9 & 8 \\\\ 3 & 1 & -2 & 4 \\end{pmatrix}$. Consider the system S of linear equations given by\n\n$6x_1 + 2x_2 - 6x_3 + 8x_4 = 8$\n\n$5x_1 + 3x_2 - 9x_3 + 8x_4 = 16$\n\n$3x_1 + x_2 - 2x_3 + 4x_4 = 32$\n\nwhere $x_1, x_2, x_3, x_4$ are unknowns.\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "The rank of M is 3, and the system S has a solution",
+   "The rank of M is 3, and the system S does NOT have a solution",
+   "The rank of M is 2, and the system S has a solution",
+   "The rank of M is 2, and the system S does NOT have a solution"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "linear-systems",
+  "tagged_by": "claude"
+ },
+ "q16": {
+  "stem": "Let $M = \\left(\\begin{array}{ccc}-2 & 0 & 0 \\\\ 3 & 2 & 3 \\\\ 4 & -1 & x\\end{array}\\right)$ for some real number x. Suppose that -2 and 3 are eigenvalues of M. If $M^3 \\begin{pmatrix} 0 \\\\ 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 125 \\\\ 125 \\end{pmatrix}$, then which one of the following is TRUE?",
+  "options": [
+   "x = 5, and the matrix $M^2 + M$ is invertible",
+   "$x \\neq 5$, and the matrix $M^2 + M$ is invertible",
+   "x = 5, and the matrix $M^2 + M$ is NOT invertible",
+   "x ≠ 5, and the matrix $M^2 + M$ is NOT invertible"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q17": {
+  "stem": "Let $f(x) = 10x^2 + e^x - \\sin(2x) - \\cos x$, $x \\in \\mathbb{R}$. The number of points at which the function $f$ has a local minimum is",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "greater than or equal to 3"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "taylor-extrema",
+  "tagged_by": "claude"
+ },
+ "q18": {
+  "stem": "For $n \\in \\mathbb{N}$, define $x_n$ and $y_n$ by\n\n$x_n = (-1)^n \\cos \\frac{1}{n}$ and $y_n = \\sum_{k=1}^{n} \\frac{1}{n + k}$.\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "$\\sum_{n=1}^{\\infty} x_n$ converges, and $\\sum_{n=1}^{\\infty} y_n$ does NOT converge",
+   "$\\sum_{n=1}^{\\infty} x_n$ does NOT converge, and $\\sum_{n=1}^{\\infty} y_n$ converges",
+   "$\\sum_{n=1}^{\\infty} x_n$ converges, and $\\sum_{n=1}^{\\infty} y_n$ converges",
+   "$\\sum_{n=1}^{\\infty} x_n$ does NOT converge, and $\\sum_{n=1}^{\\infty} y_n$ does NOT converge"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q19": {
+  "stem": "Let $x_1 = \\frac{5}{2}$. For $n \\in \\mathbb{N}$, define\n\n$x_{n+1} = \\frac{1}{5}(x_n^2 + 6)$.\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "$(x_n)$ is an increasing sequence, and $(x_n)$ is NOT a bounded sequence",
+   "$(x_n)$ is NOT an increasing sequence, and $(x_n)$ is NOT a bounded sequence",
+   "$(x_n)$ is NOT a decreasing sequence, and $(x_n)$ is a bounded sequence",
+   "$(x_n)$ is a decreasing sequence, and $(x_n)$ is a bounded sequence"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q20": {
+  "stem": "Let $x_1 = 2$ and $x_{n+1} = 2 + \\frac{1}{2x_n}$ for all $n \\in \\mathbb{N}$.\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "$x_{n+1} \\geq \\frac{4}{x_n}$ for all $n \\in \\mathbb{N}$, and $(x_n)$ is a Cauchy sequence",
+   "$x_{n+1} < \\frac{4}{x_n}$ for some $n \\in \\mathbb{N}$, and $(x_n)$ is a Cauchy sequence",
+   "$x_{n+1} \\geq \\frac{4}{x_n}$ for all $n \\in \\mathbb{N}$, and $(x_n)$ is NOT a Cauchy sequence",
+   "$x_{n+1} < \\frac{4}{x_n}$ for some $n \\in \\mathbb{N}$, and $(x_n)$ is NOT a Cauchy sequence"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q21": {
+  "stem": "For $n \\in \\mathbb{N}$, define $x_n$ and $y_n$ by\n\n$x_n = (-1)^n \\frac{3^n}{n^3}$ and $y_n = (4^n + (-1)^n 3^n)^{1/n}$.\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "$(x_n)$ has a convergent subsequence, and NO subsequence of $(y_n)$ is convergent",
+   "NO subsequence of $(x_n)$ is convergent, and $(y_n)$ has a convergent subsequence",
+   "$(x_n)$ has a convergent subsequence, and $(y_n)$ has a convergent subsequence",
+   "NO subsequence of $(x_n)$ is convergent, and NO subsequence of $(y_n)$ is\nconvergent"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q22": {
+  "stem": "Let $M = (m_{ij})$ be a $3 \\times 3$ real, invertible matrix and $\\sigma \\in S_3$ be the permutation defined by $\\sigma(1) = 2$, $\\sigma(2) = 3$ and $\\sigma(3) = 1$. The matrix $M_{\\sigma} = (n_{ij})$ is defined by $n_{ij} = m_{i\\sigma(j)}$ for all $i, j \\in \\{1, 2, 3\\}$.\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "$\\det(M) = \\det(M_{\\sigma})$, and nullity of the matrix $M - M_{\\sigma}$ is 0",
+   "$\\det(M) = -\\det(M_{\\sigma})$, and nullity of the matrix $M - M_{\\sigma}$ is 1",
+   "$\\det(M) = \\det(M_{\\sigma})$, and nullity of the matrix $M - M_{\\sigma}$ is 1",
+   "$\\det(M) = -\\det(M_{\\sigma})$, and nullity of the matrix $M - M_{\\sigma}$ is 0"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "rank-nullity-inverse",
+  "tagged_by": "claude"
+ },
+ "q23": {
+  "stem": "Let $\\mathbb{R}/\\mathbb{Z}$ denote the quotient group, where $\\mathbb{Z}$ is considered as a subgroup of the additive group of real numbers $\\mathbb{R}$.\n\nLet $m$ denote the number of injective (one-one) group homomorphisms from $\\mathbb{Z}_3$ to $\\mathbb{R}/\\mathbb{Z}$ and $n$ denote the number of group homomorphisms from $\\mathbb{R}/\\mathbb{Z}$ to $\\mathbb{Z}_3$.\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "$m = 2$ and $n = 1$",
+   "$m = 3$ and $n = 3$",
+   "$m = 2$ and $n = 3$",
+   "$m = 1$ and $n = 1$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "homomorphisms",
+  "tagged_by": "claude"
+ },
+ "q24": {
+  "stem": "Let $f_{1},f_{2},f_{3}$ be nonzero linear transformations from $\\mathbb{R}^{4}$ to $\\mathbb{R}$ and $\\ker(f_{1})\\subseteq \\ker(f_{2})\\cap \\ker(f_{3})$.\n\nLet $T:\\mathbb{R}^{4}\\to \\mathbb{R}^{3}$ be the linear transformation defined by\n\n$$T(v)=(f_{1}(v),f_{2}(v),f_{3}(v))\\quad\\text{for all } v\\in \\mathbb{R}^{4}.$$\n\nThen, the nullity of $T$ is equal to",
+  "options": [
+   "$1$",
+   "$2$",
+   "$3$",
+   "$4$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q26": {
+  "stem": "Let $x_1 > 0$. For $n \\in \\mathbb{N}$, define $x_{n+1} = x_n + 4$. If\n\n\n$$\n\\lim_{n \\to \\infty} \\left( \\frac{1}{x_2 x_3} + \\frac{1}{x_3 x_4} + \\cdots + \\frac{1}{x_{n+1} x_{n+2}} \\right) = \\frac{1}{24},\n$$\n\n\nthen the value of $x_1$ is equal to",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "8"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q27": {
+  "stem": "Let $f: \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n$f(x, y) = e^y (x^2 + y^2)$ for all $(x, y) \\in \\mathbb{R}^2$.\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "The number of points at which $f$ has a local minimum is 2",
+   "The number of points at which $f$ has a local maximum is 2",
+   "The number of points at which $f$ has a local minimum is 1",
+   "The number of points at which $f$ has a local maximum is 1"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "extrema-mv",
+  "tagged_by": "claude"
+ },
+ "q28": {
+  "stem": "Let $\\Omega$ be the bounded region in $\\mathbb{R}^3$ lying in the first octant ($x \\geq 0$, $y \\geq 0$, $z \\geq 0$), and bounded by the surfaces $z = x^2 + y^2$, $z = 4$, $x = 0$ and $y = 0$.\n\nThen, the volume of $\\Omega$ is equal to",
+  "options": [
+   "$\\pi$",
+   "$2\\pi$",
+   "$3\\pi$",
+   "$4\\pi$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q29": {
+  "stem": "Let $\\varphi\\colon [0,\\infty) \\to \\mathbb{R}$ be the continuous function satisfying\n\n$\\varphi(x) = \\left( \\int_0^x \\varphi(t) \\, dt \\right) + \\sin x$, for all $x \\in [0,\\infty)$.\n\nThen, the value of $\\lim_{x \\to \\pi/2} (2\\varphi(x) - e^x)$ is equal to",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q30": {
+  "stem": "The number of elements in the set\n{x ∈ ℝ : 8x^2 + x^4 + x^8 = cos x}\nis equal to",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "greater than or equal to 3"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q32": {
+  "stem": "If $M, N, \\mu, w$: $\\mathbb{R}^2 \\to \\mathbb{R}$ are differentiable functions with continuous partial derivatives, satisfying\n\n$\\mu(x, y)M(x, y)dx + \\mu(x, y)N(x, y)dy = dw$\n\nthen which of the following is/are TRUE?",
+  "options": [
+   "$\\mu w$ is an integrating factor for $M(x, y)dx + N(x, y)dy = 0$",
+   "$\\mu w^2$ is an integrating factor for $M(x, y)dx + N(x, y)dy = 0$",
+   "$w(x, y) = w(0,0) + \\int_0^x (\\mu M)(s, 0)ds + \\int_0^y (\\mu N)(x, t)dt$, for all $(x, y) \\in \\mathbb{R}^2$",
+   "$w(x, y) = w(0,0) + \\int_0^x (\\mu M)(s, y)ds + \\int_0^x (\\mu N)(0,t)dt$, for all $(x, y) \\in \\mathbb{R}^2$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q33": {
+  "stem": "Let $\\varphi: (-1, \\infty) \\to (0, \\infty)$ be the solution of the differential equation\n\n$\\frac{dy}{dx} - 2ye^x = 2e^x\\sqrt{y}$,\n\nsatisfying $\\varphi(0) = 1$.\n\nThen, which of the following is/are TRUE?",
+  "options": [
+   "$\\varphi$ is an unbounded function",
+   "$\\lim_{x \\to \\ln 2} \\varphi(x) = (2e - 1)^2$",
+   "$\\lim_{x \\to \\ln 2} \\varphi(x) = \\sqrt{2e - 1}$",
+   "$\\varphi$ is a strictly increasing function on the interval $(0, \\infty)$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q36": {
+  "stem": "For $n \\in \\mathbb{N}$, let\n\n$x_n = \\sum_{k=1}^{n} \\frac{k}{n^2 + k}$.\n\nThen, which of the following is/are TRUE?",
+  "options": [
+   "The sequence $(x_n)$ converges",
+   "The series $\\sum_{n=1}^{\\infty} x_n$ converges",
+   "The series $\\sum_{n=1}^{\\infty} x_n$ does NOT converge",
+   "The series $\\sum_{n=1}^{\\infty} x_n^n$ converges"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q37": {
+  "stem": "Let $f\\colon \\mathbb{R} \\to \\mathbb{R}$ be a twice differentiable function such that\n$f(0) = 0, f'(0) = 2$ and $f(1) = -3$.\n\nThen, which of the following is/are TRUE?",
+  "options": [
+   "$|f'(x)| \\leq 2$ for all $x \\in [0,1]$",
+   "$|f'(x_1)| > 2$ for some $x_1 \\in [0,1]$",
+   "$|f''(x)| < 10$ for all $x \\in [0,1]$",
+   "$|f''(x_2)| \\geq 10$ for some $x_2 \\in [0,1]$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q38": {
+  "stem": "Let $f\\colon \\mathbb{R} \\to \\mathbb{R}$ be a twice differentiable function such that\n$f(0) = 4, f(1) = -2, f(2) = 8$ and $f(3) = 2$.\n\nThen, which of the following is/are TRUE?",
+  "options": [
+   "$|f'(x)| < 5$ for all $x \\in [0,1]$",
+   "$|f'(x_1)| \\geq 5$ for some $x_1 \\in [0,1]$",
+   "$f'(x_2) = 0$ for some $x_2 \\in [0,3]$",
+   "$f''(x_3) = 0$ for some $x_3 \\in [0,3]$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q39": {
+  "stem": "For $n \\in \\mathbb{N}$, consider the set $U(n) = \\{\\bar{x} \\in \\mathbb{Z}_n : \\gcd(x, n) = 1\\}$ as a group under multiplication modulo $n$.\n\nThen, which of the following is/are TRUE?",
+  "options": [
+   "$U(8)$ is a cyclic group",
+   "$U(5)$ is a cyclic group",
+   "$U(12)$ is a cyclic group",
+   "$U(9)$ is a cyclic group"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q40": {
+  "stem": "Consider the following subspaces of the real vector space $\\mathbb{R}^3$:\n$V_1 = \\text{span}\\{(1,2,3),(1,1,0)\\}$,\n$V_2 = \\text{span}\\{(1,-1,0)\\}$,\n$V_3 = \\text{span}\\{(1,1,1)\\}$,\n$V_4 = \\text{span}\\{(1,3,6)\\}$ and\n$V_5 = \\text{span}\\{(1,0,-3)\\}$.\nThen, which of the following is/are TRUE?",
+  "options": [
+   "$V_1 \\cup V_2$ is a subspace of $\\mathbb{R}^3$",
+   "$V_1 \\cup V_3$ is a subspace of $\\mathbb{R}^3$",
+   "$V_1 \\cup V_4$ is a subspace of $\\mathbb{R}^3$",
+   "$V_1 \\cup V_5$ is a subspace of $\\mathbb{R}^3$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "basis-dimension",
+  "tagged_by": "claude"
+ },
+ "q41": {
+  "stem": "The radius of convergence of the power series\n$\\sum_{n=1}^{\\infty}\\frac{(x+\\frac{1}{4})^{n}}{(-2)^{n}n^{2}}$\nabout $x = -\\frac{1}{4}$, is equal to _____ (rounded off to two decimal places).\n\n{fig1}",
+  "options": [],
+  "figs": [
+   [
+    388,
+    55,
+    557,
+    165
+   ]
+  ],
+  "boxes_checked": true,
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "power-series",
+  "tagged_by": "claude"
+ },
+ "q42": {
+  "stem": "The value of\n$\\lim_{n\\to \\infty}8n\\left(e^{\\left(\\frac{1}{2n}\\right)}-1\\right)\\left(\\sin\\frac{1}{2n}+\\left|\\cos\\frac{1}{2n}\\right|\\right)$\nis equal to _____ (rounded off to two decimal places).\n\n{fig1}",
+  "options": [],
+  "figs": [
+   [
+    271,
+    53,
+    662,
+    136
+   ]
+  ],
+  "boxes_checked": true,
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q43": {
+  "stem": "Let $\\alpha$ be the real number such that\n$\\lim_{x \\to 0} \\frac{(1 - \\cos x)(2^{2+x} - 4)}{x^3} = \\alpha \\ln 2$.\nThen, the value of $\\alpha$ is equal to ___ (rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q44": {
+  "stem": "Let $\\varphi\\colon \\mathbb{R} \\to \\mathbb{R}$ be the solution of the differential equation\n\n$4\\frac{d^2y}{dx^2} + 16\\frac{dy}{dx} + 25y = 0$\n\nsatisfying $\\varphi(0) = 1$ and $\\varphi'(0) = -\\frac{1}{2}$.\n\nThen, the value of $\\lim_{x \\to \\pi/6} e^{2x}\\varphi(x)$ is equal to ___ (rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q45": {
+  "stem": "Let S be the surface area of the portion of the plane z = x + y + 3, which lies inside the cylinder $x^{2} + y^{2} = 1$.\nThen, the value of $\\left(\\frac{S}{\\pi}\\right)^{2}$ is equal to ___ (rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "areas-volumes",
+  "tagged_by": "claude"
+ },
+ "q46": {
+  "stem": "Consider the following subspaces of $\\mathbb{R}^4$:\n\n$V_1 = \\{(x, y, z, w) \\in \\mathbb{R}^4 : x + y + 2w = 0\\},$\n\n$V_2 = \\{(x, y, z, w) \\in \\mathbb{R}^4 : 2y + z + w = 0\\},$\n\n$V_3 = \\{(x, y, z, w) \\in \\mathbb{R}^4 : x + 3y + z + 3w = 0\\}.$\n\nThen, the dimension of the subspace $V_1 \\cap V_2 \\cap V_3$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "basis-dimension",
+  "tagged_by": "claude"
+ },
+ "q47": {
+  "stem": "Consider the real vector space $\\mathbb{R}^3$. Let $T : \\mathbb{R}^3 \\to \\mathbb{R}$ be a linear transformation such that\n$T(1,1,1)=0,\\quad T(1,-1,1)=0$ and $T(0,0,1)=16.$\nThen, the value of $T\\left(\\frac{1}{2}, \\frac{2}{3}, \\frac{3}{4}\\right)$ is equal to ___ (rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q48": {
+  "stem": "Let T denote the triangle in the xy plane bounded by the x axis and the lines y = x and x = 1. The value of the double integral (over T )\n\n$\\iint_{T}(5-y)dx dy$\n\nis equal to ___ (rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q49": {
+  "stem": "Let $T, S: P_4(\\mathbb{R}) \\to P_4(\\mathbb{R})$ be the linear transformations defined by $T(p(x)) = xp'(x)$ and $S(p(x)) = (x+1)p'(x)$\n\nfor all $p(x) \\in P_4(\\mathbb{R})$.\n\nThen, the nullity of the composition $S \\circ T$ is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q50": {
+  "stem": "Let $f\\colon \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n\n$f(x,y) = \\begin{cases} \\dfrac{(x^2 - y^2)xy}{x^2 + y^2} & \\text{if } (x,y) \\neq (0,0) \\\\ 0 & \\text{if } (x,y) = (0,0) \\end{cases}$\n\nThen, the value of $\\dfrac{\\partial f}{\\partial y}(1,0) - \\dfrac{\\partial f}{\\partial x}(0,2)$ is equal to ___ (rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "limit-continuity-mv",
+  "tagged_by": "claude"
+ },
+ "q51": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a continuous function satisfying\n$\\int_{0}^{\\pi/4}\\left(\\sin(x)f(x)+\\cos(x)\\int_{0}^{x}f(t)dt\\right)dx=\\sqrt{2}$\nThen, the value of $\\int_{0}^{\\pi/4}f(x)dx$ is equal to ___ (rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q52": {
+  "stem": "Let $\\sigma \\in S_4$ be the permutation defined by $\\sigma(1) = 2$, $\\sigma(2) = 3$, $\\sigma(3) = 1$ and $\\sigma(4) = 4$. The number of elements in the set\n$\\{\\tau \\in S_4 : \\tau \\sigma \\tau^{-1} = \\sigma\\}$\nis equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "permutation-groups",
+  "tagged_by": "claude"
+ },
+ "q53": {
+  "stem": "Let $f(x) = 2x - \\sin x$, for all $x \\in \\mathbb{R}$. Let $k \\in \\mathbb{N}$ be such that\n$\\lim_{x \\to 0} \\left( \\frac{1}{x} \\sum_{i=1}^{k} i^2 f\\left( \\frac{x}{i} \\right) \\right) = 45.$\nThen, the value of k is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q54": {
+  "stem": "The value of the infinite series\n$\\sum_{n=1}^{\\infty}n\\left(\\frac{3}{4}\\right)^{2(n-1)}$\nis equal to ___ (rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q55": {
+  "stem": "Let $\\varphi$: (0, $\\infty$) $\\rightarrow$ $\\mathbb{R}$ be the solution of the differential equation\n\n$x^2 \\frac{d^2 y}{dx^2} - x \\frac{dy}{dx} + y = 6x \\ln x$\n\nsatisfying $\\varphi(1) = -3$ and $\\varphi(e) = 0$.\n\nThen, the value of $|\\varphi'(1)|$ is equal to ___ (rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q56": {
+  "stem": "Let $\\varphi\\colon \\mathbb{R} \\to \\mathbb{R}$ be the solution of the differential equation\n\n$\\frac{dy}{dx} + 2xy = 2 + 4x^2$\n\nsatisfying $\\varphi(0) = 0$.\n\nThen, the value of $\\varphi(2)$ is equal to ___ (rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q57": {
+  "stem": "Let $\\Omega$ be the solid bounded by the planes $z = 0, y = 0, x = \\frac{1}{2}, 2y = x$ and $2x + y + z = 4$.\nIf $V$ is the volume of $\\Omega$, then the value of 64 $V$ is equal to ___\n(rounded off to two decimal places).",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q58": {
+  "stem": "Let the subspace $H$ of $P_3(\\mathbb{R})$ be defined as\n\n$H = \\{p(x) \\in P_3(\\mathbb{R}) : xp'(x) = 3p(x)\\}$.\n\nThen, the dimension of $H$ is equal to \\_\\_\\_\\_\\_.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q59": {
+  "stem": "Let G be an abelian group of order 35. Let m denote the number of elements of order 5 in G, and let n denote the number of elements of order 7 in G.\nThen, the value of $m + n$ is equal to _____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q60": {
+  "stem": "The number of surjective (onto) group homomorphisms from $S_4$ to $Z_6$ is equal to ____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "homomorphisms",
+  "tagged_by": "claude"
+ },
+ "q35": {
+  "stem": "Let\n\n$$u_{1}=(1,0,0,-1),\\ u_{2}=(0,2,0,-1),\\ u_{3}=(0,0,1,-1)\\ \\text{and}\\ u_{4}=(0,0,0,1)$$\n\nbe elements in the real vector space $\\mathbb{R}^{4}$.\n\nThen, which of the following is/are TRUE?",
+  "options": [
+   "$\\{u_{1},u_{2},u_{3},u_{4}\\}$ is a linearly independent set in $\\mathbb{R}^{4}$",
+   "$\\{u_{1}-u_{2},\\ u_{2}-u_{3},\\ u_{3}-u_{4},\\ u_{4}-u_{1}\\}$ is NOT a linearly independent set in $\\mathbb{R}^{4}$",
+   "$\\{u_{1},\\ -u_{2},\\ u_{3},\\ -u_{4}\\}$ is NOT a linearly independent set in $\\mathbb{R}^{4}$",
+   "$\\{u_{1}+u_{2},\\ u_{2}+u_{3},\\ u_{3}+u_{4},\\ u_{4}+u_{1}\\}$ is a linearly independent set in $\\mathbb{R}^{4}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "basis-dimension",
+  "tagged_by": "claude"
+ },
+ "q25": {
+  "stem": "Let $x_{1}=1$. For $n\\in \\mathbb{N}$, define\n\n$$x_{n+1}=\\left(\\frac{1}{2}+\\frac{\\sin^{2}n}{n}\\right)x_{n}.$$\n\nThen, which one of the following is TRUE?",
+  "options": [
+   "$\\sum_{n=1}^{\\infty}x_{n}$ converges",
+   "$\\sum_{n=1}^{\\infty}x_{n}$ does NOT converge",
+   "$\\sum_{n=1}^{\\infty}x_{n}^{2}$ does NOT converge",
+   "$\\sum_{n=1}^{\\infty}x_{n}x_{n+1}$ does NOT converge"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q31": {
+  "stem": "Let $f:\\mathbb{R}^{2}\\to \\mathbb{R}$ be defined by\n\n$$f(x,y)=\\begin{cases}\\dfrac{xy^{2}+y^{5}}{x^{2}+y^{4}} & \\text{if }(x,y)\\neq(0,0),\\\\ 0 & \\text{if }(x,y)=(0,0).\\end{cases}$$\n\nThen, which of the following is/are TRUE?",
+  "options": [
+   "The iterated limits $\\displaystyle\\lim_{x\\to 0}\\left(\\lim_{y\\to 0}f(x,y)\\right)$ and $\\displaystyle\\lim_{y\\to 0}\\left(\\lim_{x\\to 0}f(x,y)\\right)$ exist",
+   "Exactly one of the partial derivatives $\\dfrac{\\partial f}{\\partial x}$ and $\\dfrac{\\partial f}{\\partial y}$ exists at $(0,0)$",
+   "Both the partial derivatives $\\dfrac{\\partial f}{\\partial x}$ and $\\dfrac{\\partial f}{\\partial y}$ exist at $(0,0)$",
+   "$f$ is NOT differentiable at $(0,0)$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "limit-continuity-mv",
+  "tagged_by": "claude"
+ },
+ "q34": {
+  "stem": "Let $f:\\mathbb{R}^{2}\\to \\mathbb{R}$ be defined by\n\n$$f(x,y)=\\begin{cases}\\dfrac{(x^{2}+\\sin x)y^{2}}{x^{2}+y^{2}} & \\text{if }(x,y)\\neq(0,0),\\\\ 0 & \\text{if }(x,y)=(0,0).\\end{cases}$$\n\nThen, which of the following is/are TRUE?",
+  "options": [
+   "$\\displaystyle\\lim_{(x,y)\\to (0,0)}f(x,y)$ exists and $\\displaystyle\\lim_{(x,y)\\to (0,0)}f(x,y)=1$",
+   "$\\displaystyle\\lim_{(x,y)\\to (0,0)}f(x,y)$ exists and $\\displaystyle\\lim_{(x,y)\\to (0,0)}f(x,y)=0$",
+   "$f$ is differentiable at $(0,0)$",
+   "$f$ is NOT differentiable at $(0,0)$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "limit-continuity-mv",
+  "tagged_by": "claude"
+ }
+}

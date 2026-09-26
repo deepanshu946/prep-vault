@@ -1,0 +1,750 @@
+{
+ "q01": {
+  "stem": "The sequence $\\{s_n\\}$ of real numbers given by\n\n$s_n = \\frac{\\sin \\frac{\\pi}{2}}{1 \\cdot 2} + \\frac{\\sin \\frac{\\pi}{2^2}}{2 \\cdot 3} + \\cdots + \\frac{\\sin \\frac{\\pi}{2^n}}{n \\cdot (n+1)}$\n\nis",
+  "options": [
+   "a divergent sequence",
+   "an oscillatory sequence",
+   "not a Cauchy sequence",
+   "a Cauchy sequence"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q02": {
+  "stem": "Let P be the vector space (over $\\mathbb{R}$) of all polynomials of degree $\\leq$ 3 with real coefficients. Consider the linear transformation $T: P \\to P$ defined by\n$T(a_{0} + a_{1}x + a_{2}x^{2} + a_{3}x^{3}) = a_{3} + a_{2}x + a_{1}x^{2} + a_{0}x^{3}$.\nThen the matrix representation M of T with respect to the ordered basis $\\{1, x, x^2, x^3\\}$ satisfies",
+  "options": [
+   "$M^{2} + I_{4} = 0$",
+   "$M^{2} - I_{4} = 0$",
+   "$M - I_{4} = 0$",
+   "$M + I_{4} = 0$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q03": {
+  "stem": "Let $f\\colon[-1,1]\\to \\mathbb{R}$ be a continuous function. Then the integral\n\n$\\int_{0}^{\\pi} x f(\\sin x) \\, dx$\n\nis equivalent to",
+  "options": [
+   "$\\frac{\\pi}{2} \\int_{0}^{\\pi} f(\\sin x) \\, dx$",
+   "$\\frac{\\pi}{2} \\int_{0}^{\\pi} f(\\cos x) \\, dx$",
+   "$\\pi \\int_{0}^{\\pi} f(\\cos x) \\, dx$",
+   "$\\pi \\int_{0}^{\\pi} f(\\sin x) \\, dx$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q04": {
+  "stem": "Let $\\sigma$ be an element of the permutation group $S_{5}$. Then the maximum possible order of $\\sigma$ is",
+  "options": [
+   "5",
+   "6",
+   "10",
+   "15"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "permutation-groups",
+  "tagged_by": "claude"
+ },
+ "q05": {
+  "stem": "Let f be a strictly monotonic continuous real valued function defined on $[a, b]$ such that $f(a) < a$ and $f(b) > b$. Then which one of the following is TRUE?",
+  "options": [
+   "There exists exactly one $c \\in (a, b)$ such that $f(c) = c$",
+   "There exist exactly two points $c_{1}, c_{2} \\in (a, b)$ such that $f(c_{i}) = c_{i}, i = 1, 2$",
+   "There exists no $c \\in (a, b)$ such that $f(c) = c$",
+   "There exist infinitely many points $c \\in (a, b)$ such that $f(c) = c$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q06": {
+  "stem": "The value of $\\lim_{(x, y) \\to (2, -2)} \\frac{\\sqrt{(x-y)} - 2}{x - y - 4}$ is",
+  "options": [
+   "0",
+   "$\\frac{1}{4}$",
+   "$\\frac{1}{3}$",
+   "$\\frac{1}{2}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "limit-continuity-mv",
+  "tagged_by": "claude"
+ },
+ "q07": {
+  "stem": "Let $\\overrightarrow{r} = \\left( x \\hat{i} + y \\hat{j} + z \\hat{k} \\right)$ and $r = |\\overrightarrow{r}|$. If $f(r) = \\ln r$ and $g(r) = \\frac{1}{r}$, $r \\neq 0$, satisfy $2 \\nabla f + h(r) \\nabla g = \\overrightarrow{0}$, then $h(r)$ is",
+  "options": [
+   "$r$",
+   "$\\frac{1}{r}$",
+   "$2r$",
+   "$\\frac{2}{r}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q08": {
+  "stem": "The nonzero value of n for which the differential equation\n$(3xy^{2} + n^{2}x^{2}y)dx + (nx^{3} + 3x^{2}y)dy = 0,\\quad x \\neq 0,$\nbecomes exact is",
+  "options": [
+   "-3",
+   "-2",
+   "2",
+   "3"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q09": {
+  "stem": "One of the points which lies on the solution curve of the differential equation\n$(y - x)dx + (x + y)dy = 0,$\nwith the given condition $y(0) = 1$, is",
+  "options": [
+   "$(1, -2)$",
+   "$(2, -1)$",
+   "$(2, 1)$",
+   "$(-1, 2)$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q10": {
+  "stem": "Let S be a closed subset of $\\mathbb{R}$, T a compact subset of $\\mathbb{R}$ such that $S \\cap T \\neq \\phi$. Then $S \\cap T$ is",
+  "options": [
+   "closed but not compact",
+   "not closed",
+   "compact",
+   "neither closed nor compact"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q11": {
+  "stem": "Let S be the series (first image)\n\nand T be the series (second image)\n\nof real numbers. Then which one of the following is TRUE?\n\n{fig1}",
+  "options": [
+   "Both the series S and T are convergent",
+   "S is convergent and T is divergent",
+   "S is divergent and T is convergent",
+   "Both the series S and T are divergent"
+  ],
+  "figs": [
+   [
+    348,
+    45,
+    548,
+    216
+   ]
+  ],
+  "boxes_checked": true,
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q12": {
+  "stem": "Let $\\{a_n\\}$ be a sequence of positive real numbers satisfying\n$\\frac{4}{a_{n+1}} = \\frac{3}{a_n} + \\frac{a_n^3}{81}, \\quad n \\geq 1, \\quad a_1 = 1.$\n\nThen all the terms of the sequence lie in",
+  "options": [
+   "$\\left[\\frac{1}{2}, \\frac{3}{2}\\right]$",
+   "$[0, 1]$",
+   "$[1, 2]$",
+   "$[1, 3]$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q13": {
+  "stem": "The largest eigenvalue of the matrix $\\begin{bmatrix} 1 & 4 & 16 \\\\ 4 & 16 & 1 \\\\ 16 & 1 & 4 \\end{bmatrix}$ is",
+  "options": [
+   "16",
+   "21",
+   "48",
+   "64"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q14": {
+  "stem": "The value of the integral\n\n$\\frac{(2n)!}{2^{2n}(n!)} \\int_{-1}^{1}(1-x^{2})^{n} \\, dx,\\qquad n \\in \\mathbb{N}$\n\nis",
+  "options": [
+   "$\\frac{2}{(2n+1)!}$",
+   "$\\frac{2n}{(2n+1)!}$",
+   "$\\frac{2^{(n)!}}{2n+1}$",
+   "$\\frac{(n+1)!}{2n+1}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q16": {
+  "stem": "The surface area of the portion of the plane $y + 2z = 2$ within the cylinder $x^{2} + y^{2} = 3$ is",
+  "options": [
+   "$\\frac{3\\sqrt{5}}{2}\\pi$",
+   "$\\frac{5\\sqrt{5}}{2}\\pi$",
+   "$\\frac{7\\sqrt{5}}{2}\\pi$",
+   "$\\frac{9\\sqrt{5}}{2}\\pi$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "areas-volumes",
+  "tagged_by": "claude"
+ },
+ "q17": {
+  "stem": "Let $f\\colon \\mathbb{R}^{2}\\to \\mathbb{R}$ be defined by\n\n$f(x,y)=\\begin{cases}\\dfrac{xy^{2}}{x+y}&\\text{if}x+y\\neq0\\\\0&\\text{if}x+y=0\\end{cases}$.\n\nThen the value of $\\left(\\dfrac{\\partial^{2}f}{\\partial x\\,\\partial y}+\\dfrac{\\partial^{2}f}{\\partial y\\,\\partial x}\\right)$ at the point $(0,0)$ is",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "4"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q18": {
+  "stem": "The function $f(x,y) = 3x^{2}y + 4y^{3} - 3x^{2} - 12y^{2} + 1$ has a saddle point at",
+  "options": [
+   "$(0, 0)$",
+   "$(0, 2)$",
+   "$(1, 1)$",
+   "$(-2, 1)$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "extrema-mv",
+  "tagged_by": "claude"
+ },
+ "q19": {
+  "stem": "Consider the vector field $\\overrightarrow{F} = r^\\beta(y\\,\\hat{i} - x\\,\\hat{j})$, where $\\beta \\in \\mathbb{R}$, $\\overrightarrow{r} = x\\,\\hat{i} + y\\,\\hat{j}$ and $r = |\\overrightarrow{r}|$. If the absolute value of the line integral $\\oint_c \\overrightarrow{F} \\cdot d\\overrightarrow{r}$ along the closed curve $C: x^2 + y^2 = a^2$ (oriented counter clockwise) is $2\\pi$, then $\\beta$ is",
+  "options": [
+   "-2",
+   "-1",
+   "1",
+   "2"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q20": {
+  "stem": "Let S be the surface of the cone $z = \\sqrt{x^{2} + y^{2}}$ bounded by the planes z = 0 and z = 3. Further, let C be the closed curve forming the boundary of the surface S. A vector field $\\overrightarrow{F}$ is such that $\\nabla \\times \\overrightarrow{F} = -x\\overrightarrow{i} - y\\overrightarrow{j}$. The absolute value of the line integral $\\oint_{c} \\overrightarrow{F} \\cdot d\\overrightarrow{r}$, where $\\overrightarrow{r} = x\\overrightarrow{i} + y\\overrightarrow{j} + z\\overrightarrow{k}$ and $r = |\\overrightarrow{r}|$, is",
+  "options": [
+   "0",
+   "$9\\pi$",
+   "$15\\pi$",
+   "$18\\pi$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q21": {
+  "stem": "Let $y(x)$ be the solution of the differential equation\n\n$\\frac{d}{dx}\\left(x\\frac{dy}{dx}\\right)=x;\\quad y(1)=0,\\quad\\left.\\frac{dy}{dx}\\right|_{x=1}=0$\n\nThen $y(2)$ is",
+  "options": [
+   "$\\frac{3}{4}+\\frac{1}{2}\\ln2$",
+   "$\\frac{3}{4}-\\frac{1}{2}\\ln2$",
+   "$\\frac{3}{4}+\\ln2$",
+   "$\\frac{3}{4}-\\ln2$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q22": {
+  "stem": "The general solution of the differential equation with constant coefficients\n\n$\\frac{d^{2}y}{dx^{2}} + b\\frac{dy}{dx} + cy = 0$\n\napproaches zero as $x \\to \\infty$, if",
+  "options": [
+   "b is negative and c is positive",
+   "b is positive and c is negative",
+   "both b and c are positive",
+   "both b and c are negative"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q23": {
+  "stem": "Let $S \\subset \\mathbb{R}$ and $\\partial S$ denote the set of points $x$ in $\\mathbb{R}$ such that every neighbourhood of $x$ contains some points of $S$ as well as some points of complement of $S$. Further, let $\\overline{S}$ denote the closure of $S$. Then which one of the following is FALSE?",
+  "options": [
+   "$\\partial \\mathbb{Q} = \\mathbb{R}$",
+   "$\\partial (\\mathbb{R} \\setminus T) = \\partial T$, $T \\subset \\mathbb{R}$",
+   "$\\partial (T \\cup V) = \\partial T \\cup \\partial V$, $T, V \\subset \\mathbb{R}$, $T \\cap V \\neq \\emptyset$",
+   "$\\partial T = \\overline{T} \\cap (\\mathbb{R} \\setminus T)$, $T \\subset \\mathbb{R}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q24": {
+  "stem": "The sum of the series\n\n$\\sum_{n=2}^{\\infty}\\frac{(-1)^{n}}{n^{2}+n-2}$",
+  "options": [
+   "$\\frac{1}{3}\\ln 2 - \\frac{5}{18}$",
+   "$\\frac{1}{3}\\ln 2 - \\frac{5}{6}$",
+   "$\\frac{2}{3}\\ln 2 - \\frac{5}{18}$",
+   "$\\frac{2}{3}\\ln 2 - \\frac{5}{6}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q25": {
+  "stem": "Let $f(x) = \\frac{1}{1+|x|} + \\frac{1}{1+|x-1|}$ for all $x \\in [-1, 1]$. Then which one of the following is TRUE?",
+  "options": [
+   "Maximum value of $f(x)$ is $\\frac{3}{2}$",
+   "Minimum value of $f(x)$ is $\\frac{1}{3}$",
+   "Maximum of $f(x)$ occurs at $x = \\frac{1}{2}$",
+   "Minimum of $f(x)$ occurs at x = 1"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q26": {
+  "stem": "The matrix $M = \\begin{bmatrix} \\cos \\alpha & \\sin \\alpha \\\\ i \\sin \\alpha & i \\cos \\alpha \\end{bmatrix}$ is a unitary matrix when $\\alpha$ is",
+  "options": [
+   "$(2n+1)\\frac{\\pi}{2}, n\\in \\mathbb{Z}$",
+   "$(3n+1)\\frac{\\pi}{3}, n\\in \\mathbb{Z}$",
+   "$(4n+1)\\frac{\\pi}{4}, n\\in \\mathbb{Z}$",
+   "$(5n+1)\\frac{\\pi}{5}, n\\in \\mathbb{Z}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "rank-nullity-inverse",
+  "tagged_by": "claude"
+ },
+ "q27": {
+  "stem": "Let $M = \\begin{bmatrix} 0 & 1 & -2 \\\\ -1 & 0 & \\alpha \\\\ 2 & -\\alpha & 0 \\end{bmatrix}$, $\\alpha \\in \\mathbb{R} \\setminus \\{0\\}$ and $\\boldsymbol{b}$ a non-zero vector such that $M\\boldsymbol{x} = \\boldsymbol{b}$ for some $\\boldsymbol{x} \\in \\mathbb{R}^3$. Then the value of $\\boldsymbol{x}^T \\boldsymbol{b}$ is",
+  "options": [
+   "$-\\alpha$",
+   "$\\alpha$",
+   "$0$",
+   "$1$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q28": {
+  "stem": "The number of group homomorphisms from the cyclic group $\\mathbb{Z}_4$ to the cyclic group $\\mathbb{Z}_7$ is",
+  "options": [
+   "7",
+   "3",
+   "2",
+   "1"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "homomorphisms",
+  "tagged_by": "claude"
+ },
+ "q29": {
+  "stem": "In the permutation group $S_{n}$ ($n \\geq 5$), if H is the smallest subgroup containing all the 3-cycles, then which one of the following is TRUE?",
+  "options": [
+   "Order of H is 2",
+   "Index of H in $S_{n}$ is 2",
+   "H is abelian",
+   "$H = S_{n}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "permutation-groups",
+  "tagged_by": "claude"
+ },
+ "q31": {
+  "stem": "Let $\\{s_n\\}$ be a sequence of positive real numbers satisfying\n$2 s_{n+1} = s_n^2 + \\frac{3}{4}, \\quad n \\geq 1.$\n\nIf $\\alpha$ and $\\beta$ are the roots of the equation $x^2 - 2x + \\frac{3}{4} = 0$ and $\\alpha < s_1 < \\beta$, then which of the following statement(s) is(are) TRUE?",
+  "options": [
+   "$\\{s_n\\}$ is monotonically decreasing",
+   "$\\{s_n\\}$ is monotonically increasing",
+   "$\\lim_{n \\to \\infty} s_n = \\alpha$",
+   "$\\lim_{n \\to \\infty} s_n = \\beta$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q32": {
+  "stem": "The value(s) of the integral\n\n$\\int_{-\\pi}^{\\pi}|x|\\cos nx\\,dx\\ ,\\ n\\geq1$\n\nis (are)",
+  "options": [
+   "0 when n is even",
+   "0 when n is odd",
+   "$-\\frac{4}{n^2}$ when n is even",
+   "$-\\frac{4}{n^2}$ when n is odd"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q33": {
+  "stem": "Let $f\\colon \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n\n$f(x,y) = \\begin{cases} \\dfrac{xy}{|x|} & \\text{if } x \\neq 0 \\\\ 0 & \\text{elsewhere} \\end{cases}$\n\nThen at the point $(0,0)$, which of the following statement(s) is(are) TRUE?",
+  "options": [
+   "$f$ is not continuous",
+   "$f$ is continuous",
+   "$f$ is differentiable",
+   "Both first order partial derivatives of $f$ exist"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "limit-continuity-mv",
+  "tagged_by": "claude"
+ },
+ "q34": {
+  "stem": "Consider the vector field $\\vec{F} = x\\hat{i} + y\\hat{j}$ on an open connected set $S \\subset R^2$. Then which of the following statement(s) is(are) TRUE?",
+  "options": [
+   "Divergence of $\\vec{F}$ is zero on S",
+   "The line integral of $\\vec{F}$ is independent of path in S",
+   "$\\vec{F}$ can be expressed as a gradient of a scalar function on S",
+   "The line integral of $\\vec{F}$ is zero around any piecewise smooth closed path in S"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q35": {
+  "stem": "Consider the differential equation\n\n$\\sin 2x \\frac{dy}{dx} = 2y + 2\\cos x, \\quad y\\left(\\frac{\\pi}{4}\\right) = 1 - \\sqrt{2}.$\n\nThen which of the following statement(s) is(are) TRUE?",
+  "options": [
+   "The solution is unbounded when $x \\to 0$",
+   "The solution is unbounded when $x \\to \\frac{\\pi}{2}$",
+   "The solution is bounded when $x \\to 0$",
+   "The solution is bounded when $x \\to \\frac{\\pi}{2}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q36": {
+  "stem": "Which of the following statement(s) is(are) TRUE?",
+  "options": [
+   "There exists a connected set in $\\mathbb{R}$ which is not compact",
+   "Arbitrary union of closed intervals in $\\mathbb{R}$ need not be compact",
+   "Arbitrary union of closed intervals in $\\mathbb{R}$ is always closed",
+   "Every bounded infinite subset $V$ of $\\mathbb{R}$ has a limit point in $V$ itself"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q37": {
+  "stem": "Let $P(x) = \\left(\\frac{5}{13}\\right)^x + \\left(\\frac{12}{13}\\right)^x - 1$ for all $x \\in \\mathbb{R}$. Then which of the following statement(s) is(are) TRUE?",
+  "options": [
+   "The equation $P(x) = 0$ has exactly one solution in $\\mathbb{R}$",
+   "$P(x)$ is strictly increasing for all $x \\in \\mathbb{R}$",
+   "The equation $P(x) = 0$ has exactly two solutions in $\\mathbb{R}$",
+   "$P(x)$ is strictly decreasing for all $x \\in \\mathbb{R}$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q38": {
+  "stem": "Let G be a finite group and $o(G)$ denotes its order. Then which of the following statement(s) is(are) TRUE?",
+  "options": [
+   "G is abelian if $o(G) = pq$ where p and q are distinct primes",
+   "G is abelian if every non-identity element of G is of order 2",
+   "G is a belian if the quotient group $\\frac{G}{Z(G)}$ is cyclic, where $Z(G)$ is the center of G",
+   "G is a belian if $o(G) = p^3$, where p is prime"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q39": {
+  "stem": "Consider the set $V = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} \\in \\mathbb{R}^3 \\bigg| \\quad \\alpha x + \\beta y + z = \\gamma, \\alpha, \\beta, \\gamma \\in \\mathbb{R} \\right\\}$. For which of the following choice(s) the set V becomes a two dimensional subspace of $R^3$ over $R$?",
+  "options": [
+   "$\\alpha = 0, \\beta = 1, \\gamma = 0$",
+   "$\\alpha = 0, \\beta = 1, \\gamma = 1$",
+   "$\\alpha = 1, \\beta = 0, \\gamma = 0$",
+   "$\\alpha = 1, \\beta = 1, \\gamma = 0$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "basis-dimension",
+  "tagged_by": "claude"
+ },
+ "q40": {
+  "stem": "Let $S = \\left\\{\\frac{1}{3^n} + \\frac{1}{7^m}\\right\\}$, $n, m \\in \\mathbb{N}$. Then which of the following statement(s) is(are) TRUE?",
+  "options": [
+   "S is closed",
+   "S is not open",
+   "S is connected",
+   "0 is a limit point of S"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q41": {
+  "stem": "Let $\\{s_n\\}$ be a sequence of real numbers given by\n\n\n$$\ns_n = 2^{(-1)^n} \\left(1 - \\frac{1}{n}\\right) \\sin \\frac{n\\pi}{2}, \\quad n \\in \\mathbb{N}.\n$$\n\n\nThen the least upper bound of the sequence $\\{s_n\\}$ is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q42": {
+  "stem": "Let $\\{s_k\\}$ be a sequence of real numbers, where\n\n$s_k = k^{\\alpha/k}, \\quad k \\geq 1, \\quad \\alpha > 0$.\n\nThen\n\n$\\lim_{n \\to \\infty} \\left( s_1 \\, s_2 \\, \\ldots \\, s_n \\right)^{1/n}$\n\nis ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q43": {
+  "stem": "Let $\\boldsymbol{x} = \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix} \\in \\mathbb{R}^3$ be a non-zero vector and $A = \\frac{\\boldsymbol{x} \\boldsymbol{x}^T}{\\boldsymbol{x}^T \\boldsymbol{x}}$. Then the dimension of the vector space $\\left\\{ \\boldsymbol{y} \\in \\mathbb{R}^3 \\mid A \\boldsymbol{y} = \\boldsymbol{0} \\right\\}$ over $\\mathbb{R}$ is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q44": {
+  "stem": "Let $f$ be a real valued function defined by\n\n$$f(x,y)=2\\ln\\left(x^{2}y^{2}e^{\\frac{y}{x}}\\right),\\quad x>0,\\ y>0.$$\n\nThen the value of $x\\frac{\\partial f}{\\partial x}+y\\frac{\\partial f}{\\partial y}$ at any point $(x,y)$, where $x>0$, $y>0$, is _____",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q45": {
+  "stem": "Let $\\overrightarrow{F} = \\sqrt{x} \\, \\hat{i} + (x + y^3)j$ be a vector field for all $(x, y)$ with $x \\geq 0$ and $\\overrightarrow{r} = x\\hat{i} + y\\hat{j}$. Then the value of the line integral $\\int_C \\overrightarrow{F} \\cdot d\\overrightarrow{r}$ from (0,0) to (1,1) along the path\nC: $x = t^{2}$, $y = t^{3}$, 0 ≤ t ≤ 1 is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q46": {
+  "stem": "If $f: (-1, \\infty) \\to \\mathbb{R}$ defined by $f(x) = \\frac{x}{1+x}$ is expressed as\n\n$f(x) = \\frac{2}{3} + \\frac{1}{9} (x - 2) + \\frac{c(x - 2)^2}{(1 + \\xi)^3}$,\n\nwhere $\\xi$ lies between 2 and $x$, then the value of $c$ is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "taylor-extrema",
+  "tagged_by": "claude"
+ },
+ "q47": {
+  "stem": "Let $y_{1}(x)$, $y_{2}(x)$ and $y_{3}(x)$ be linearly independent solutions of the differential equation\n$\\frac{d^{3}y}{dx^{3}}-6\\frac{d^{2}y}{dx^{2}}+11\\frac{dy}{dx}-6y=0.$\nIf the Wronskian $W(y_{1}, y_{2}, y_{3})$ is of the form $ke^{bx}$ for some constant k, then the value of b is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q48": {
+  "stem": "The radius of convergence of the power series\n$\\sum_{n=1}^{\\infty}\\frac{(-4)^{n}}{n(n+1)}(x+2)^{2n}$ is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "power-series",
+  "tagged_by": "claude"
+ },
+ "q50": {
+  "stem": "Let G be a cyclic group of order 12. Then the number of non-isomorphic subgroups of G is_____",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "cyclic-abelian-groups",
+  "tagged_by": "claude"
+ },
+ "q51": {
+  "stem": "The value of $\\lim_{n\\to \\infty}\\left(8n-\\frac{1}{n}\\right)^{\\frac{(-1)^n}{n^2}}$ is equal to ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q52": {
+  "stem": "Let R be the region enclosed by $x^2 + 4y^2 \\geq 1$ and $x^2 + y^2 \\leq 1$. Then the value of\n$\\iint\\limits_R |xy| \\, dx \\, dy$ is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q53": {
+  "stem": "Let\n\n$M = \\begin{bmatrix} \\alpha & 1 & 1 \\\\ 1 & \\beta & 1 \\\\ 1 & 1 & \\gamma \\end{bmatrix}$, $\\alpha\\beta\\gamma = 1$, $\\alpha,\\beta,\\gamma \\in \\mathbb{R}$ and $\\mathbf{x} = \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix} \\in \\mathbb{R}^3$.\n\nThen $M\\mathbf{x} = \\mathbf{0}$ has infinitely many solutions if $trace(M)$ is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q54": {
+  "stem": "Let $C$ be the boundary of the region enclosed by $y = x^{2}$, $y = x + 2$, and $x = 0$. Then the value of the line integral\n$\\oint_{C}(xy-y^{2})dx-x^{3}dy$,\nwhere $C$ is traversed in the counter clockwise direction, is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q55": {
+  "stem": "Let S be the closed surface forming the boundary of the region V bounded by $x^{2} + y^{2} = 3$, z = 0, z = 6. A vector field $\\overrightarrow{F}$ is defined over V with $\\nabla \\cdot \\overrightarrow{F} = 2y + z + 1$. Then the value of\n$\\frac{1}{\\pi}\\iint\\limits_{S}\\overrightarrow{F}\\cdot\\hat{n}\\,ds$,\nwhere $\\hat{n}$ is the unit outward drawn normal to the surface S, is ___,",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q56": {
+  "stem": "Let $y(x)$ be the solution of the differential equation\n\n$$\\frac{d^{2}y}{dx^{2}}+5\\frac{dy}{dx}+6y=0,\\quad y(0)=1,\\quad \\left.\\frac{dy}{dx}\\right|_{x=0}=-1.$$\n\nThen $y(x)$ attains its maximum value at $x=$ _____",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q57": {
+  "stem": "The value of the double integral\n$\\int_{0}^{\\pi}\\int_{0}^{x}\\frac{\\sin y}{\\pi-y} dy dx$\nis_____",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q58": {
+  "stem": "Let H denote the group of all $2 \\times 2$ invertible matrices over $Z_{5}$ under usual matrix multiplication. Then the order of the matrix $\\left[\\begin{matrix}{2}&{3}\\\\ {1}&{2} \\end{matrix}\\right]$ in H is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q59": {
+  "stem": "Let $A = \\begin{bmatrix} 1 & 2 & 0 \\\\ -1 & 5 & 2 \\end{bmatrix}$, $B = \\begin{bmatrix} 1 & 2 \\\\ -1 & 0 \\\\ 3 & 1 \\end{bmatrix}$, $N(A)$ the null space of A and $R(B)$ the range space of B. Then the dimension of $N(A) \\cap R(B)$ over $\\mathbb{R}$ is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "rank-nullity-inverse",
+  "tagged_by": "claude"
+ },
+ "q60": {
+  "stem": "The maximum value of $f(x, y) = x^2 + 2y^2$ subject to the constraint\n$y - x^2 + 1 = 0$ is ___",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "extrema-mv",
+  "tagged_by": "claude"
+ },
+ "q15": {
+  "stem": "If the triple integral over the region bounded by the planes\n\n$$2x+y+z=4,\\quad x=0,\\quad y=0,\\quad z=0$$\n\nis given by\n\n$$\\int_{0}^{2}\\int_{0}^{\\lambda(x)}\\int_{0}^{\\mu(x,y)} dz\\,dy\\,dx,$$\n\nthen the function $\\lambda(x)-\\mu(x,y)$ is",
+  "options": [
+   "$x+y$",
+   "$x-y$",
+   "$x$",
+   "$y$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q30": {
+  "stem": "Let $f:\\mathbb{R}\\to \\mathbb{R}$ be defined as\n\n$$f(x)=\\begin{cases} x\\left(1+x^{\\alpha}\\sin(\\ln x^{2})\\right) & \\text{if } x\\neq 0,\\\\ 0 & \\text{if } x=0.\\end{cases}$$\n\nThen, at $x=0$, the function $f$ is",
+  "options": [
+   "continuous and differentiable when $\\alpha=0$",
+   "continuous and differentiable when $\\alpha>0$",
+   "continuous and differentiable when $-1< \\alpha<0$",
+   "continuous and differentiable when $\\alpha<-1$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q49": {
+  "stem": "Let $f:(0,\\infty)\\to \\mathbb{R}$ be a continuous function such that\n\n$$\\int_{0}^{x} f(t)\\,dt=-2+\\frac{x^{2}}{2}+4x\\sin 2x+2\\cos 2x.$$\n\nThen the value of $\\frac{1}{\\pi}f\\left(\\frac{\\pi}{4}\\right)$ is _____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ }
+}
