@@ -8,8 +8,8 @@
   "duration_min": 180,
   "total_marks": 100,
   "option_labels": "ABCD",
-  "practice": false,
-  "draft": true,
+  "practice": true,
+  "draft": false,
   "source_url": "https://jam2026.iitb.ac.in/files/MS2022.pdf",
   "key_url": "https://jam.iitr.ac.in/assets/AK2022/AnswerKey_MS_JAM2022.pdf",
   "license": "Official question paper and answer key (JAM 2022), reproduced for education",
@@ -43,706 +43,737 @@
    "number": 1,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sequences-series",
+   "subtopic": "sequences-limits",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q1](img/jam_ms/2022/q01.png)",
+   "stem": "Let $\\{a_n\\}_{n\\geq1}$ be a sequence of non-zero real numbers. Then which one of the following statements is true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "If $\\left\\{\\frac{a_{n+1}}{a_n}\\right\\}_{n\\geq1}$ is a convergent sequence, then $\\{a_n\\}_{n\\geq1}$ is also a convergent sequence",
+    "If $\\{a_n\\}_{n\\geq1}$ is a bounded sequence, then $\\{a_n\\}_{n\\geq1}$ is a convergent sequence",
+    "If $|a_{n+2}-a_{n+1}|\\leq\\frac{3}{4}|a_{n+1}-a_n|$ for all $n\\geq1$, then $\\{a_n\\}_{n\\geq1}$ is a Cauchy sequence",
+    "If $\\{|a_n|\\}_{n\\geq1}$ is a Cauchy sequence, then $\\{a_n\\}_{n\\geq1}$ is also a Cauchy sequence"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q01.png"
   },
   {
    "id": "jam_ms-2022-q02",
    "number": 2,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-differential-calculus",
+   "subtopic": "one-variable",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q2](img/jam_ms/2022/q02.png)",
+   "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be the function defined by\n\n\n$$\nf(x) = \\begin{cases} \\lim\\limits_{h \\to 0}\\dfrac{(x+h)\\sin\\left(\\dfrac{1}{x}+h\\right)-x\\sin\\dfrac{1}{x}}{h}, & x \\neq 0 \\\\ 0, & x = 0.\\end{cases}\n$$\n\n\nThen which one of the following statements is NOT true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f\\left(\\frac{2}{\\pi}\\right) = 1$",
+    "$f\\left(\\frac{1}{\\pi}\\right) = \\frac{1}{\\pi}$",
+    "$f\\left(-\\frac{2}{\\pi}\\right) = -1$",
+    "$f$ is not continuous at $x = 0$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q02.png"
   },
   {
    "id": "jam_ms-2022-q03",
    "number": 3,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-matrices",
+   "subtopic": "determinants",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q3](img/jam_ms/2022/q03.png)",
+   "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be the function defined by\n\n\n$$\nf(x) = \\det\\left(\\begin{array}{ccc}1+x & 9 & 9 \\\\ 9 & 1+x & 9 \\\\ 9 & 9 & 1+x\\end{array}\\right).\n$$\n\n\nThen the maximum value of $f$ on the interval $[9,10]$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "118",
+    "112",
+    "114",
+    "116"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q03.png"
   },
   {
    "id": "jam_ms-2022-q04",
    "number": 4,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-probability",
+   "subtopic": "events-axioms",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q4](img/jam_ms/2022/q04.png)",
+   "stem": "Let $A$ and $B$ be two events such that $0 < P(A) < 1$ and $0 < P(B) < 1$. Then which one of the following statements is NOT true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "If $P(A|B) > P(A)$, then $P(B|A) > P(B)$",
+    "If $P(A \\cup B) = 1$, then $A$ and $B$ cannot be independent",
+    "If $P(A|B) > P(A)$, then $P(A^{c}|B) < P(A^{c})$",
+    "If $P(A|B) > P(A)$, then $P(A^{c}|B^{c}) < P(A^{c})$"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q04.png"
   },
   {
    "id": "jam_ms-2022-q05",
    "number": 5,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "expectation-mgf",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q5](img/jam_ms/2022/q05.png)",
+   "stem": "If $M(t)$, $t \\in \\mathbb{R}$, is the moment generating function of a random variable, then which one of the following is NOT the moment generating function of any random variable?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{5e^{-5t}}{1-4t^2} M(t)$, $|t| < \\frac{1}{2}$",
+    "$e^{-t} M(t)$, $t \\in \\mathbb{R}$",
+    "$\\frac{1+e^t}{2(2-e^t)} M(t)$, $t < \\ln 2$",
+    "$M(4t)$, $t \\in \\mathbb{R}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q05.png"
   },
   {
    "id": "jam_ms-2022-q06",
    "number": 6,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "discrete-distributions",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q6](img/jam_ms/2022/q06.png)",
+   "stem": "Let $X$ be a random variable having binomial distribution with parameters $n (> 1)$ and $p (0 < p < 1)$. Then $E\\left(\\frac{1}{1+X}\\right)$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1-(1-p)^{n+1}}{(n+1)p}$",
+    "$\\frac{1-p^{n+1}}{(n+1)(1-p)}$",
+    "$\\frac{(1-p)^{n+1}}{n(1-p)}$",
+    "$\\frac{1-p^n}{(n+1)p}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q06.png"
   },
   {
    "id": "jam_ms-2022-q07",
    "number": 7,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-multivariate-distributions",
+   "subtopic": "joint-marginal-conditional",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q7](img/jam_ms/2022/q07.png)",
+   "stem": "Let $(X, Y)$ be a random vector having the joint probability density function $f(x, y) = \\begin{cases} \\frac{\\sqrt{2}}{\\sqrt{\\pi}} & e^{-2x} e^{-\\frac{(y-x)^2}{2}}, \\\\ 0, & \\text{otherwise.} \\end{cases}$\n\nThen $E(Y)$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1}{2}$",
+    "2",
+    "1",
+    "$\\frac{1}{4}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q07.png"
   },
   {
    "id": "jam_ms-2022-q08",
    "number": 8,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "transformations",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q8](img/jam_ms/2022/q08.png)",
+   "stem": "Let $X_1$ and $X_2$ be two independent and identically distributed discrete random variables having the probability mass function\n\n$$f(x)=\\begin{cases}\\left(\\frac{1}{2}\\right)^x, & x=1,2,3,\\ldots\\\\0, & \\text{otherwise}.\\end{cases}$$\n\nThen $P(\\min\\{X_1,X_2\\}\\geq5)$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1}{256}$",
+    "$\\frac{1}{512}$",
+    "$\\frac{1}{64}$",
+    "$\\frac{9}{256}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q08.png"
   },
   {
    "id": "jam_ms-2022-q09",
    "number": 9,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-estimation",
+   "subtopic": "estimation-methods",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q9](img/jam_ms/2022/q09.png)",
+   "stem": "Let $X_1, X_2, \\ldots, X_n$ ($n \\geq 2$) be a random sample from $\\text{Exp}\\left(\\frac{1}{\\theta}\\right)$ distribution, where $\\theta > 0$ is unknown. If $\\overline{X} = \\frac{1}{n} \\sum_{i=1}^{n} X_i$, then which one of the following statements is NOT true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\overline{X}$ is the uniformly minimum variance unbiased estimator of $\\theta$",
+    "$\\overline{X}^2$ is the uniformly minimum variance unbiased estimator of $\\theta^2$",
+    "$\\frac{n}{n+1} \\overline{X}^2$ is the uniformly minimum variance unbiased estimator of $\\theta^2$",
+    "$\\text{Var}\\left(E(X_n \\mid \\overline{X})\\right) \\leq \\text{Var}(X_n)$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q09.png"
   },
   {
    "id": "jam_ms-2022-q10",
    "number": 10,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-estimation",
+   "subtopic": "unbiased-sufficiency",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q10](img/jam_ms/2022/q10.png)",
+   "stem": "Let $X_1, X_2, \\ldots, X_n$ ($n \\geq 3$) be a random sample from a $N(\\mu, \\sigma^2)$ distribution, where $\\mu \\in \\mathbb{R}$ and $\\sigma > 0$ are both unknown. Then which one of the following is a simple null hypothesis?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$H_0: \\mu < 5$, $\\sigma^2 = 3$",
+    "$H_0: \\mu = 5$, $\\sigma^2 > 3$",
+    "$H_0: \\mu = 5$, $\\sigma^2 = 3$",
+    "$H_0: \\mu = 5$"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q10.png"
   },
   {
    "id": "jam_ms-2022-q11",
    "number": 11,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-integral-calculus",
+   "subtopic": "integral-theorems",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q11](img/jam_ms/2022/q11.png)",
+   "stem": "$\\lim_{n \\to \\infty} \\frac{6}{n+2} \\left( \\left( 2 + \\frac{1}{n} \\right)^2 + \\left( 2 + \\frac{2}{n} \\right)^2 + \\cdots + \\left( 2 + \\frac{n-1}{n} \\right)^2 \\right)$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "38",
+    "36",
+    "32",
+    "30"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q11.png"
   },
   {
    "id": "jam_ms-2022-q12",
    "number": 12,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-differential-calculus",
+   "subtopic": "two-variables",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q12](img/jam_ms/2022/q12.png)",
+   "stem": "Let $f: \\mathbb{R}^2 \\to \\mathbb{R}$ be the function defined by $f(x, y) = \\begin{cases} x^2 \\sin \\frac{1}{x} + y^2 \\cos y, & x \\neq 0 \\\\ 0, & x = 0. \\end{cases}$ Then which one of the following statements is NOT true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f$ is continuous at $(0, 0)$",
+    "The partial derivative of $f$ with respect to $x$ is not continuous at $(0, 0)$",
+    "The partial derivative of $f$ with respect to $y$ is continuous at $(0, 0)$",
+    "$f$ is not differentiable at $(0, 0)$"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q12.png"
   },
   {
    "id": "jam_ms-2022-q13",
    "number": 13,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-integral-calculus",
+   "subtopic": "integral-theorems",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q13](img/jam_ms/2022/q13.png)",
+   "stem": "Let $f\\colon [1,2]\\to\\mathbb{R}$ be the function defined by $f(t)=\\int_{1}^{t}\\sqrt{x^{2}e^{x^{2}}-1}\\,dx$. Then the arc length of the graph of $f$ over the interval $[1,2]$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$e^{2} - \\sqrt{e}$",
+    "$e - \\sqrt{e}$",
+    "$e^{2} - e$",
+    "$e^{2} - 1$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q13.png"
   },
   {
    "id": "jam_ms-2022-q14",
    "number": 14,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-integral-calculus",
+   "subtopic": "integral-theorems",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q14](img/jam_ms/2022/q14.png)",
+   "stem": "Let $F:[0,2]\\to\\mathbb{R}$ be the function defined by $F(x)=\\int_{x^2}^{x+2} e^x [t]\\,dt$, where $[t]$ denotes the greatest integer less than or equal to $t$. Then the value of the derivative of $F$ at $x=1$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$e^{3} + 2e^{2} - e$",
+    "$e^{3} - e^{2} + 2e$",
+    "$e^{3} - 2e^{2} + e$",
+    "$e^{3} + 2e^{2} + e$"
    ],
    "answer": null,
    "dropped": true,
-   "flag": "Marks to all (question dropped by the exam body)."
+   "flag": "Marks to all (question dropped by the exam body).",
+   "scan": "img/jam_ms/2022/q14.png"
   },
   {
    "id": "jam_ms-2022-q15",
    "number": 15,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-matrices",
+   "subtopic": "rank-linear-systems",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q15](img/jam_ms/2022/q15.png)",
+   "stem": "Let the system of equations\n$\\begin{array}{c}\nx + ay + z = 1\\\\\n2x + 4y + z = -b\\\\\n3x + y + 2z = b + 2\\\\\n\\text{have infinitely many solutions, where } a \\text{ and } b \\text{ are real constants. Then the value of } 2a + 8b \\text{ equals} \\\\\n\\end{array}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "-11",
+    "-10",
+    "-13",
+    "-14"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q15.png"
   },
   {
    "id": "jam_ms-2022-q16",
    "number": 16,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-matrices",
+   "subtopic": "matrix-algebra",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q16](img/jam_ms/2022/q16.png)",
+   "stem": "Let $A = \\begin{pmatrix} 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 1 \\end{pmatrix}$. Then the sum of all the elements of $A^{100}$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "101",
+    "103",
+    "102",
+    "100"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q16.png"
   },
   {
    "id": "jam_ms-2022-q17",
    "number": 17,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-probability",
+   "subtopic": "events-axioms",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q17](img/jam_ms/2022/q17.png)",
+   "stem": "Suppose that four persons enter a lift on the ground floor of a building. There are seven floors above the ground floor and each person independently chooses her exit floor as one of these seven floors. If each of them chooses the topmost floor with probability $\\frac{1}{3}$ and each of the remaining floors with an equal probability, then the probability that no two of them exit at the same floor equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{200}{729}$",
+    "$\\frac{220}{729}$",
+    "$\\frac{240}{729}$",
+    "$\\frac{180}{729}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q17.png"
   },
   {
    "id": "jam_ms-2022-q18",
    "number": 18,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-probability",
+   "subtopic": "conditional-bayes",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q18](img/jam_ms/2022/q18.png)",
+   "stem": "A year is chosen at random from the set of years {2012, 2013, ..., 2021}. From the chosen year, a month is chosen at random and from the chosen month, a day is chosen at random. Given that the chosen day is the $29^{th}$ of a month, the conditional probability that the chosen month is February equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{279}{9965}$",
+    "$\\frac{289}{9965}$",
+    "$\\frac{269}{9965}$",
+    "$\\frac{259}{9965}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q18.png"
   },
   {
    "id": "jam_ms-2022-q19",
    "number": 19,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "discrete-distributions",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q19](img/jam_ms/2022/q19.png)",
+   "stem": "Suppose that a fair coin is tossed repeatedly and independently. Let X denote the number of tosses required to obtain for the first time a tail that is immediately preceded by a head. Then $E(X)$ and $P(X > 4)$, respectively, are",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "4 and $\\frac{5}{16}$",
+    "4 and $\\frac{11}{16}$",
+    "6 and $\\frac{5}{16}$",
+    "6 and $\\frac{11}{16}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q19.png"
   },
   {
    "id": "jam_ms-2022-q20",
    "number": 20,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "expectation-mgf",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q20](img/jam_ms/2022/q20.png)",
+   "stem": "Let X be a random variable with the moment generating function $M(t) = \\frac{1}{(1 - 4t)^5}$, $t < \\frac{1}{4}$. Then the lower bounds for $P(X < 40)$, using Chebyshev's inequality and Markov's inequality, respectively, are",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{4}{5}$ and $\\frac{1}{2}$",
+    "$\\frac{5}{6}$ and $\\frac{1}{2}$",
+    "$\\frac{4}{5}$ and $\\frac{5}{6}$",
+    "$\\frac{5}{6}$ and $\\frac{5}{6}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q20.png"
   },
   {
    "id": "jam_ms-2022-q21",
    "number": 21,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "continuous-distributions",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q21](img/jam_ms/2022/q21.png)",
+   "stem": "In a store, the daily demand for milk (in litres) is a random variable having $\\text{Exp}(\\lambda)$ distribution, where $\\lambda > 0$. At the beginning of the day, the store purchases $c (> 0)$ litres of milk at a fixed price $b (> 0)$ per litre. The milk is then sold to the customers at a fixed price $s (> b)$ per litre. At the end of the day, the unsold milk is discarded. Then the value of $c$ that maximizes the expected net profit for the store equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$-\\frac{1}{\\lambda}\\ln\\left(\\frac{b}{s}\\right)$",
+    "$-\\frac{1}{\\lambda}\\ln\\left(\\frac{b}{s+b}\\right)$",
+    "$-\\frac{1}{\\lambda}\\ln\\left(\\frac{s-b}{s}\\right)$",
+    "$-\\frac{1}{\\lambda}\\ln\\left(\\frac{s}{s+b}\\right)$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q21.png"
   },
   {
    "id": "jam_ms-2022-q22",
    "number": 22,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sampling-distributions",
+   "subtopic": "order-statistics",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q22](img/jam_ms/2022/q22.png)",
+   "stem": "Let $X_1, X_2$ and $X_3$ be three independent and identically distributed random variables having $U(0,1)$ distribution. Then $E\\left[\\left(\\frac{\\ln X_1}{\\ln X_1 X_2 X_3}\\right)^2\\right]$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1}{6}$",
+    "$\\frac{1}{3}$",
+    "$\\frac{1}{8}$",
+    "$\\frac{1}{4}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q22.png"
   },
   {
    "id": "jam_ms-2022-q23",
    "number": 23,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-multivariate-distributions",
+   "subtopic": "multinomial-bivariate-normal",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q23](img/jam_ms/2022/q23.png)",
+   "stem": "Let $(X, Y)$ be a random vector having bivariate normal distribution with parameters $E(X) = 0$, Var(X) = 1, $E(Y) = -1$, Var(Y) = 4 and $\\rho(X, Y) = -\\frac{1}{2}$, where $\\rho(X, Y)$ denotes the correlation coefficient between X and Y. Then $P(X + Y > 1 \\mid 2X - Y = 1)$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\Phi\\left(-\\frac{1}{2}\\right)$",
+    "$\\Phi\\left(-\\frac{1}{3}\\right)$",
+    "$\\Phi\\left(-\\frac{1}{4}\\right)$",
+    "$\\Phi\\left(-\\frac{4}{3}\\right)$"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q23.png"
   },
   {
    "id": "jam_ms-2022-q24",
    "number": 24,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-limit-theorems",
+   "subtopic": "laws-clt",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q24](img/jam_ms/2022/q24.png)",
+   "stem": "Let $\\{X_n\\}_{n\\geq1}$ be a sequence of independent and identically distributed random variables having the common probability density function\n\n$$f(x)=\\begin{cases}\\dfrac{2}{x^3}, & x\\geq1\\\\0, & \\text{otherwise.}\\end{cases}$$\n\nIf $\\lim_{n\\to\\infty}P\\left(\\left|\\frac{1}{n}\\sum_{i=1}^{n}X_i-\\theta\\right|<\\epsilon\\right)=1$ for all $\\epsilon>0$, then $\\theta$ equals",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "4",
+    "2",
+    "$\\ln 4$",
+    "$\\ln 2$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q24.png"
   },
   {
    "id": "jam_ms-2022-q25",
    "number": 25,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-nonparametric",
+   "subtopic": "runs-empirical-ks",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q25](img/jam_ms/2022/q25.png)",
+   "stem": "Let 0.2, 1.2, 1.4, 0.3, 0.9, 0.7 be the observed values of a random sample of size 6 from a continuous distribution with the probability density function $f(x) = \\begin{cases} 1, & 0 < x \\leq \\frac{1}{2} \\\\ \\frac{1}{2\\theta - 1}, & \\frac{1}{2} < x \\leq \\theta \\\\ 0, & \\text{otherwise}, \\end{cases}$ where $\\theta > \\frac{1}{2}$ is unknown. Then the maximum likelihood estimate and the method of moments estimate of $\\theta$, respectively, are",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{7}{5}$ and 2",
+    "$\\frac{47}{60}$ and $\\frac{32}{15}$",
+    "$\\frac{7}{5}$ and $\\frac{32}{15}$",
+    "$\\frac{7}{5}$ and $\\frac{47}{60}$"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q25.png"
   },
   {
    "id": "jam_ms-2022-q26",
    "number": 26,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-multivariate-distributions",
+   "subtopic": "covariance-mgf",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q26](img/jam_ms/2022/q26.png)",
+   "stem": "For $n=1,2,3,\\ldots$, let the joint moment generating function of $(X,Y_n)$ be $M_{X,Y_n}(t_1,t_2)=e^{\\frac{t_1^2}{2}}(1-2t_2)^{-\\frac{n}{2}}$, $t_1\\in\\mathbb{R},t_2<\\frac{1}{2}$. If $T_n=\\frac{\\sqrt{n}X}{\\sqrt{Y_n}}$, $n\\geq1$, then which one of the following statements is true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "The minimum value of $n$ for which $Var(T_n)$ is finite is 2",
+    "$E(T_{10}^3)=10$",
+    "$Var(X+Y_4)=7$",
+    "$\\lim_{n\\to\\infty}P(|T_n|>3)=1-\\frac{\\sqrt{2}}{\\sqrt{\\pi}}\\int_0^3e^{-\\frac{t^2}{2}}dt$"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q26.png"
   },
   {
    "id": "jam_ms-2022-q27",
    "number": 27,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sampling-distributions",
+   "subtopic": "order-statistics",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q27](img/jam_ms/2022/q27.png)",
+   "stem": "Let $X_{(1)} < X_{(2)} < \\cdots < X_{(9)}$ be the order statistics corresponding to a random sample of size 9 from $U(0,1)$ distribution. Then which one of the following statements is NOT true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$E\\left(\\frac{X_{(9)}}{1-X_{(9)}}\\right)$ is finite",
+    "$E(X_{(5)}) = 0.5$",
+    "The median of $X_{(5)}$ is 0.5",
+    "The mode of $X_{(5)}$ is 0.5"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q27.png"
   },
   {
    "id": "jam_ms-2022-q28",
    "number": 28,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-hypothesis-testing",
+   "subtopic": "likelihood-ratio",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q28](img/jam_ms/2022/q28.png)",
+   "stem": "Let $X_1, X_2, \\ldots, X_{16}$ be a random sample from a $N(4\\mu, 1)$ distribution and $Y_1, Y_2, \\ldots, Y_8$ be a random sample from a $N(\\mu, 1)$ distribution, where $\\mu \\in \\mathbb{R}$ is unknown. Assume that the two random samples are independent. If you are looking for a confidence interval for $\\mu$ based on the statistic $8\\overline{X} + \\overline{Y}$, where $\\overline{X} = \\frac{1}{16}\\sum_{i=1}^{16} X_i$ and $\\overline{Y} = \\frac{1}{8}\\sum_{i=1}^{8} Y_i$, then which one of the following statements is true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "There exists a 90% confidence interval for $\\mu$ of length less than 0.1",
+    "There exists a 90% confidence interval for $\\mu$ of length greater than 0.3",
+    "$\\left[\\frac{8\\overline{X} + \\overline{Y}}{33} - \\frac{1.645}{2\\sqrt{66}}, \\frac{8\\overline{X} + \\overline{Y}}{33} + \\frac{1.645}{2\\sqrt{66}}\\right]$ is the unique 90% confidence interval for $\\mu$",
+    "$\\mu$ always belongs to its 90% confidence interval"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q28.png"
   },
   {
    "id": "jam_ms-2022-q29",
    "number": 29,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-hypothesis-testing",
+   "subtopic": "errors-power",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q29](img/jam_ms/2022/q29.png)",
+   "stem": "Let $X_1, X_2, X_3, X_4$ be a random sample from a distribution with the probability mass function\n\n$$f(x) = \\begin{cases} \\theta^x (1 - \\theta)^{1 - x}, & x = 0, 1 \\\\ 0, & \\text{otherwise}, \\end{cases}$$\n\nwhere $\\theta \\in (0, 1)$ is unknown. Let $0 < \\alpha \\leq 1$. To test the hypothesis $H_0: \\theta = \\frac{1}{2}$ against $H_1: \\theta > \\frac{1}{2}$, consider the size $\\alpha$ test that rejects $H_0$ if and only if $\\sum_{i=1}^{4} X_i \\geq k_\\alpha$, for some $k_\\alpha \\in \\{0, 1, 2, 3, 4\\}$. Then for which one of the following values of $\\alpha$, the size $\\alpha$ test does NOT exist?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1}{16}$",
+    "$\\frac{1}{4}$",
+    "$\\frac{11}{16}$",
+    "$\\frac{5}{16}$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q29.png"
   },
   {
    "id": "jam_ms-2022-q30",
    "number": 30,
    "section": "A",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-hypothesis-testing",
+   "subtopic": "mp-ump-neyman-pearson",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q30](img/jam_ms/2022/q30.png)",
+   "stem": "Let $X_1$, $X_2$, $X_3$, $X_4$ be a random sample from a Poisson distribution with unknown mean $\\lambda > 0$. For testing the hypothesis $H_0: \\lambda = 1$ against $H_1: \\lambda = 1.5$, let $\\beta$ denote the power of the test that rejects $H_0$ if and only if $\\sum_{i=1}^{4} X_i \\geq 5$. Then which one of the following statements is true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\beta > 0.80$",
+    "$0.75 < \\beta \\leq 0.80$",
+    "$0.70 < \\beta \\leq 0.75$",
+    "$0.65 < \\beta \\leq 0.70$"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q30.png"
   },
   {
    "id": "jam_ms-2022-q31",
    "number": 31,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sequences-series",
+   "subtopic": "sequences-limits",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q31](img/jam_ms/2022/q31.png)",
+   "stem": "Let $\\{a_n\\}_{n \\geq 1}$ be a sequence of real numbers such that $a_n = \\frac{1}{3^n}$ for all $n \\geq 1$. Then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\sum_{n=1}^{\\infty} (-1)^{n+1} a_n$ is a convergent series",
+    "$\\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{n} (a_1 + a_2 + \\ldots + a_n)$ is a convergent series",
+    "The radius of convergence of the power series $\\sum_{n=1}^{\\infty} a_n x^n$ is $\\frac{1}{3}$",
+    "$\\sum_{n=1}^{\\infty} a_n \\sin \\frac{1}{a_n}$ is a convergent series"
    ],
    "answer": [
     0,
     1,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q31.png"
   },
   {
    "id": "jam_ms-2022-q32",
    "number": 32,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-differential-calculus",
+   "subtopic": "two-variables",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q32](img/jam_ms/2022/q32.png)",
+   "stem": "Let $f: \\mathbb{R}^2 \\to \\mathbb{R}$ be the function defined by $f(x, y) = 8(x^2 - y^2) - x^4 + y^4$. Then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$f$ has 9 critical points",
+    "$f$ has a saddle point at $(2, 2)$",
+    "$f$ has a local maximum at $(-2, 0)$",
+    "$f$ has a local minimum at $(0, -2)$"
    ],
    "answer": [
     0,
@@ -750,130 +781,135 @@
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q32.png"
   },
   {
    "id": "jam_ms-2022-q33",
    "number": 33,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sequences-series",
+   "subtopic": "sequences-limits",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q33](img/jam_ms/2022/q33.png)",
+   "stem": "If $n \\geq 2$, then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "If $A$ and $B$ are $n \\times n$ real orthogonal matrices such that\n$\\det(A) + \\det(B) = 0$, then $A + B$ is a singular matrix",
+    "If $A$ is an $n \\times n$ real matrix such that $I_n + A$ is non-singular, then\n$I_n + (I_n + A)^{-1}(I_n - A)$ is a singular matrix",
+    "If $A$ is an $n \\times n$ real skew-symmetric matrix, then $I_n - A^2$ is a non-\nsingular matrix",
+    "If $A$ is an $n \\times n$ real orthogonal matrix, then $\\det(A - \\lambda I_n) \\neq 0$ for all\n$\\lambda \\in \\{x \\in \\mathbb{R} : x \\neq \\pm 1\\}$"
    ],
    "answer": [
     0,
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q33.png"
   },
   {
    "id": "jam_ms-2022-q34",
    "number": 34,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-probability",
+   "subtopic": "events-axioms",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q34](img/jam_ms/2022/q34.png)",
+   "stem": "Let $\\Omega = \\{1, 2, 3, \\ldots\\}$ be the sample space of a random experiment and suppose that all subsets of $\\Omega$ are events. Further, let $P$ be a probability function such that $P(\\{i\\}) > 0$ for all $i \\in \\Omega$. Then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "For every $\\epsilon > 0$, there exists an event $A$ such that $0 < P(A) < \\epsilon$",
+    "There exists a sequence of disjoint events $\\{A_k\\}_{k \\geq 1}$ with $P(A_k) \\geq 10^{-6}$ for all $k \\geq 1$",
+    "There exists $j \\in \\Omega$ such that $P(\\{j\\}) \\geq P(\\{i\\})$ for all $i \\in \\Omega$",
+    "Let $\\{A_k\\}_{k \\geq 1}$ be a sequence of events such that $\\sum_{k=1}^{\\infty} P(A_k) < \\infty$. Then for each $i \\in \\Omega$ there exists $N \\geq 1$ (which may depend on $i$) such that $i \\notin \\bigcup_{k=N}^{\\infty} A_k$"
    ],
    "answer": [
     0,
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q34.png"
   },
   {
    "id": "jam_ms-2022-q35",
    "number": 35,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "expectation-mgf",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q35](img/jam_ms/2022/q35.png)",
+   "stem": "A university bears the yearly medical expenses of each of its employees up to a maximum of Rs. 1000. If the yearly medical expenses of an employee exceed Rs. 1000, then the employee gets the excess amount from an insurance policy up to a maximum of Rs. 500. If the yearly medical expenses of a randomly selected employee has $U(250,1750)$ distribution and Y denotes the amount the employee gets from the insurance policy, then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$E(Y)=\\frac{500}{3}$",
+    "$P(Y>300)=\\frac{3}{10}$",
+    "The median of Y is zero",
+    "The quantile of order 0.6 for Y equals 100"
    ],
    "answer": [
     0,
     1,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q35.png"
   },
   {
    "id": "jam_ms-2022-q36",
    "number": 36,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "transformations",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q36](img/jam_ms/2022/q36.png)",
+   "stem": "Let X and Y be two independent random variables having $N(0, \\sigma_{1}^{2})$ and $N(0, \\sigma_{2}^{2})$ distributions, respectively, where $0 < \\sigma_{1} < \\sigma_{2}$. Then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$X + Y$ and X - Y are independent",
+    "$2X + Y$ and X - Y are independent if $2\\sigma_{1}^{2} = \\sigma_{2}^{2}$",
+    "X + Y and X - Y are identically distributed",
+    "X + Y and 2X - Y are independent if $2\\sigma_{1}^{2} = \\sigma_{2}^{2}$"
    ],
    "answer": [
     1,
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q36.png"
   },
   {
    "id": "jam_ms-2022-q37",
    "number": 37,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-multivariate-distributions",
+   "subtopic": "joint-marginal-conditional",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q37](img/jam_ms/2022/q37.png)",
+   "stem": "Let $(X, Y)$ be a discrete random vector. Then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "If X and Y are independent, then $X^{2}$ and $|Y|$ are also independent.",
+    "If the correlation coefficient between X and Y is 1, then $P(Y = aX + b) = 1$ for some $a, b \\in \\mathbb{R}$",
+    "If X and Y are independent and $E[(XY)^{2}] = 0$, then $P(X = 0) = 1$ or $P(Y = 0) = 1$",
+    "If $Var(X) = 0$, then X and Y are independent"
    ],
    "answer": [
     0,
@@ -881,125 +917,131 @@
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q37.png"
   },
   {
    "id": "jam_ms-2022-q38",
    "number": 38,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sampling-distributions",
+   "subtopic": "chi-square",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q38](img/jam_ms/2022/q38.png)",
+   "stem": "Let $X_1$, $X_2$ and $X_3$ be three independent and identically distributed random variables having $N(0,1)$ distribution. If $U = \\frac{2X_1^2}{(X_2 + X_3)^2}$ and $V = \\frac{2(X_2 - X_3)^2}{2X_1^2 + (X_2 + X_3)^2}$, then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "U has $F_{1,1}$ distribution and V has $F_{1,2}$ distribution",
+    "U has $F_{1,1}$ distribution and V has $F_{2,1}$ distribution",
+    "U and V are independent",
+    "$\\frac{1}{2}V(1+U)$ has $F_{2,3}$ distribution"
    ],
    "answer": [
     0,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q38.png"
   },
   {
    "id": "jam_ms-2022-q39",
    "number": 39,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sampling-distributions",
+   "subtopic": "order-statistics",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q39](img/jam_ms/2022/q39.png)",
+   "stem": "Let $X_1$, $X_2$, $X_3$, $X_4$ be a random sample from a continuous distribution with the probability density function $f(x) = \\frac{1}{2} e^{-|x-\\theta|}$, $x \\in \\mathbb{R}$, where $\\theta \\in \\mathbb{R}$ is unknown. Let the corresponding order statistics be denoted by $X_{(1)} < X_{(2)} < X_{(3)} < X_{(4)}$. Then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1}{2}(X_{(2)} + X_{(3)})$ is the unique maximum likelihood estimator of $\\theta$",
+    "$(X_{(1)}, X_{(2)}, X_{(3)}, X_{(4)})$ is a sufficient statistic for $\\theta$",
+    "$\\frac{1}{4}(X_{(2)} + X_{(3)})(X_{(2)} + X_{(3)} + 2)$ is a maximum likelihood estimator of $\\theta(\\theta + 1)$",
+    "$(X_1 X_2 X_3, X_1 X_2 X_4)$ is a complete statistic"
    ],
    "answer": [
     1,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q39.png"
   },
   {
    "id": "jam_ms-2022-q40",
    "number": 40,
    "section": "B",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-estimation",
+   "subtopic": "confidence-intervals",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q40](img/jam_ms/2022/q40.png)",
+   "stem": "Let $X_1, X_2, \\ldots, X_n$ (n > 1) be a random sample from a $N(\\mu, 1)$ distribution, where $\\mu \\in \\mathbb{R}$ is unknown. Let $0 < \\alpha < 1$. To test the hypothesis $H_0: \\mu = 0$ against $H_1: \\mu = \\delta$, where $\\delta > 0$ is a constant, let $\\beta$ denote the power of the size $\\alpha$ test that rejects $H_0$ if and only if $\\frac{1}{n} \\sum_{i=1}^{n} X_i > c_\\alpha$, for some constant $c_\\alpha$. Then which of the following statements is/are true?",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "For a fixed value of $\\delta$, $\\beta$ increases as $\\alpha$ increases",
+    "For a fixed value of $\\alpha$, $\\beta$ increases as $\\delta$ increases",
+    "For a fixed value of $\\delta$, $\\beta$ decreases as $\\alpha$ increases",
+    "For a fixed value of $\\alpha$, $\\beta$ decreases as $\\delta$ increases"
    ],
    "answer": [
     0,
     1
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q40.png"
   },
   {
    "id": "jam_ms-2022-q41",
    "number": 41,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sequences-series",
+   "subtopic": "sequences-limits",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q41](img/jam_ms/2022/q41.png)",
+   "stem": "Let $\\{a_n\\}_{n\\geq1}$ be a sequence of real numbers such that $a_{1+5m}=2$, $a_{2+5m}=3$, $a_{3+5m}=4$, $a_{4+5m}=5$, $a_{5+5m}=6$, $m=0,1,2,\\ldots$. Then $\\limsup_{n\\to\\infty}a_n+\\liminf_{n\\to\\infty}a_n$ equals ___",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 8.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q41.png"
   },
   {
    "id": "jam_ms-2022-q42",
    "number": 42,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-differential-calculus",
+   "subtopic": "one-variable",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q42](img/jam_ms/2022/q42.png)",
+   "stem": "Let $f\\colon\\mathbb{R}\\to\\mathbb{R}$ be a function such that\n    $20(x-y)\\leq f(x)-f(y)\\leq20(x-y)+2(x-y)^{2}$\nfor all $x,y\\in\\mathbb{R}$ and $f(0)=2$. Then $f(101)$ equals ___",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 2022.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q42.png"
   },
   {
    "id": "jam_ms-2022-q43",
    "number": 43,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-matrices",
+   "subtopic": "determinants",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q43](img/jam_ms/2022/q43.png)",
+   "stem": "Let A be a $3 \\times 3$ real matrix such that $\\det(A) = 6$ and\n\n$adj A = \\begin{pmatrix} 1 & -1 & 2 \\\\ 5 & 7 & 1 \\\\ -1 & 1 & 1 \\end{pmatrix}$,\n\nwhere $adj A$ denotes the adjoint of A.\n\nThen the trace of A equals $\\text{____}$ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1007,18 +1049,19 @@
     "min": 3.45,
     "max": 3.55
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q43.png"
   },
   {
    "id": "jam_ms-2022-q44",
    "number": 44,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-multivariate-distributions",
+   "subtopic": "transformations-expectation",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q44](img/jam_ms/2022/q44.png)",
+   "stem": "Let X and Y be two independent and identically distributed random variables having $U(0,1)$ distribution. Then $P(X^{2}<Y<X)$ equals $\\underline{\\qquad}$ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1026,34 +1069,36 @@
     "min": 0.15,
     "max": 0.18
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q44.png"
   },
   {
    "id": "jam_ms-2022-q45",
    "number": 45,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "discrete-distributions",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q45](img/jam_ms/2022/q45.png)",
+   "stem": "Consider a sequence of independent Bernoulli trials, where $\\frac{3}{4}$ is the probability of success in each trial. Let X be a random variable defined as follows: If the first trial is a success, then X counts the number of failures before the next success. If the first trial is a failure, then X counts the number of successes before the next failure. Then $2E(X)$ equals $\\underline{\\qquad}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 2.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q45.png"
   },
   {
    "id": "jam_ms-2022-q46",
    "number": 46,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "expectation-mgf",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q46](img/jam_ms/2022/q46.png)",
+   "stem": "Let X be a random variable denoting the amount of loss in a business. The moment generating function of X is\n$M(t) = \\left(\\frac{2}{2-t}\\right)^2$, t < 2.\n\nIf an insurance policy pays 60% of the loss, then the variance of the amount paid by the insurance policy equals $\\text{____}$ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1061,18 +1106,19 @@
     "min": 0.17,
     "max": 0.19
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q46.png"
   },
   {
    "id": "jam_ms-2022-q47",
    "number": 47,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-multivariate-distributions",
+   "subtopic": "covariance-mgf",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q47](img/jam_ms/2022/q47.png)",
+   "stem": "Let $(X, Y)$ be a random vector having the joint moment generating function\n\n$M(t_1, t_2) = \\left( \\frac{1}{2} e^{-t_1} + \\frac{1}{2} e^{t_1} \\right)^2 \\left( \\frac{1}{2} + \\frac{1}{2} e^{t_2} \\right)^2$, $(t_1, t_2) \\in \\mathbb{R}^2$.\n\nThen $P(|X + Y| = 2)$ equals ___ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1080,18 +1126,19 @@
     "min": 0.23,
     "max": 0.27
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q47.png"
   },
   {
    "id": "jam_ms-2022-q48",
    "number": 48,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sampling-distributions",
+   "subtopic": "chi-square",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q48](img/jam_ms/2022/q48.png)",
+   "stem": "Let $X_{1}$ and $X_{2}$ be two independent and identically distributed random variables having $\\chi_{2}^{2}$ distribution and $W = X_{1} + X_{2}$. Then $P(W > E(W))$ equals ___ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1099,18 +1146,19 @@
     "min": 0.39,
     "max": 0.43
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q48.png"
   },
   {
    "id": "jam_ms-2022-q49",
    "number": 49,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-estimation",
+   "subtopic": "estimation-methods",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q49](img/jam_ms/2022/q49.png)",
+   "stem": "Let 2.5, -1.0, 0.5, 1.5 be the observed values of a random sample of size 4 from a continuous distribution with the probability density function\n\n\n$$\nf(x) = \\frac{1}{8} e^{-|x-2|} + \\frac{3}{4\\sqrt{2\\pi}} e^{-\\frac{1}{2}(x-\\theta)^2}, \\quad x \\in \\mathbb{R},\n$$\n\n\nwhere $\\theta \\in \\mathbb{R}$ is unknown. Then the method of moments estimate of $\\theta$ equals $\\underline{\\qquad}$ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1118,18 +1166,19 @@
     "min": 0.48,
     "max": 0.52
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q49.png"
   },
   {
    "id": "jam_ms-2022-q50",
    "number": 50,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-hypothesis-testing",
+   "subtopic": "likelihood-ratio",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q50](img/jam_ms/2022/q50.png)",
+   "stem": "Let $X_1, X_2, \\ldots, X_{25}$ be a random sample from a $N(\\mu, 1)$ distribution, where $\\mu \\in \\mathbb{R}$ is unknown. Consider testing of the hypothesis $H_0: \\mu = 5.2$ against $H_1: \\mu = 5.6$. The null hypothesis is rejected if and only if $\\frac{1}{25} \\sum_{i=1}^{25} X_i > k$, for some constant $k$. If the size of the test is 0.05, then the probability of type-II error equals $\\text{____}_{\\text{round off to 2 decimal places}}$.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1137,34 +1186,36 @@
     "min": 0.34,
     "max": 0.38
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q50.png"
   },
   {
    "id": "jam_ms-2022-q51",
    "number": 51,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-differential-calculus",
+   "subtopic": "two-variables",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q51](img/jam_ms/2022/q51.png)",
+   "stem": "Let $f: \\mathbb{R}^2 \\to \\mathbb{R}$ be the function defined by $f(x, y) = x^2 - 12y$.\nIf $M$ and $m$ be the maximum value and the minimum value, respectively,\nof the function $f$ on the circle $x^2 + y^2 = 49$, then $|M| + |m|$\nequals ___",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 169.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q51.png"
   },
   {
    "id": "jam_ms-2022-q52",
    "number": 52,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-integral-calculus",
+   "subtopic": "multiple-integrals-applications",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q52](img/jam_ms/2022/q52.png)",
+   "stem": "The value of\n$\\int_{0}^{2}\\int_{0}^{2-x}(x+y)^{2}e^{\\frac{2y}{x+y}}dy dx$\nequals $\\underline{\\hspace{2cm}}$ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1172,18 +1223,19 @@
     "min": 12.7,
     "max": 12.9
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q52.png"
   },
   {
    "id": "jam_ms-2022-q53",
    "number": 53,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-matrices",
+   "subtopic": "eigen-cayley-hamilton",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q53](img/jam_ms/2022/q53.png)",
+   "stem": "Let $A = \\begin{pmatrix} 1 & -1 & 2 \\\\ -1 & 0 & 1 \\\\ 2 & 1 & 1 \\end{pmatrix}$ and let $\\begin{pmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{pmatrix}$ be an eigenvector corresponding to\n\nthe smallest eigenvalue of A, satisfying $x_1^2 + x_2^2 + x_3^2 = 1$. Then the value of\n\n$|x_1| + |x_2| + |x_3|$ equals ___ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1191,18 +1243,19 @@
     "min": 1.7,
     "max": 1.76
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q53.png"
   },
   {
    "id": "jam_ms-2022-q54",
    "number": 54,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-probability",
+   "subtopic": "events-axioms",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q54](img/jam_ms/2022/q54.png)",
+   "stem": "Five men go to a restaurant together and each of them orders a dish that is different from the dishes ordered by the other members of the group. However, the waiter serves the dishes randomly. Then the probability that exactly one of them gets the dish he ordered equals $\\underline{\\text{round off to 2 decimal places)}}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1210,18 +1263,19 @@
     "min": 0.35,
     "max": 0.4
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q54.png"
   },
   {
    "id": "jam_ms-2022-q55",
    "number": 55,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-univariate-distributions",
+   "subtopic": "continuous-distributions",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q55](img/jam_ms/2022/q55.png)",
+   "stem": "Let X be a random variable having the probability density function\n    $f(x) = \\begin{cases} ax^2 + b, & 0 \\leq x \\leq 3 \\\\ 0, & \\text{otherwise}, \\end{cases}$\nwhere a and b are real constants, and $P(X \\geq 2) = \\frac{2}{3}$.\nThen $E(X)$ equals ___ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1229,18 +1283,19 @@
     "min": 2.1,
     "max": 2.25
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q55.png"
   },
   {
    "id": "jam_ms-2022-q56",
    "number": 56,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-probability",
+   "subtopic": "conditional-bayes",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q56](img/jam_ms/2022/q56.png)",
+   "stem": "A vaccine, when it is administered to an individual, produces no side effects with probability $\\frac{4}{5}$, mild side effects with probability $\\frac{2}{15}$ and severe side effects with probability $\\frac{1}{15}$. Assume that the development of side effects is independent across individuals. The vaccine was administered to 1000 randomly selected individuals. If $X_{1}$ denotes the number of individuals who developed mild side effects and $X_{2}$ denotes the number of individuals who developed severe side effects, then the coefficient of variation of $X_{1} + X_{2}$ equals $\\underline{\\hspace{2cm}}$ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1248,18 +1303,19 @@
     "min": 0.05,
     "max": 0.07
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q56.png"
   },
   {
    "id": "jam_ms-2022-q57",
    "number": 57,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-limit-theorems",
+   "subtopic": "laws-clt",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q57](img/jam_ms/2022/q57.png)",
+   "stem": "Let $\\{X_n\\}_{n\\geq1}$ be a sequence of independent and identically distributed random variables having $U(0,1)$ distribution. Let $Y_n = n \\min\\{X_1, X_2, \\ldots, X_n\\}$, $n \\geq 1$. If $Y_n$ converges to Y in distribution, then the median of Y equals _____ (round off to 2 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1267,34 +1323,36 @@
     "min": 0.67,
     "max": 0.71
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q57.png"
   },
   {
    "id": "jam_ms-2022-q58",
    "number": 58,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-sampling-distributions",
+   "subtopic": "order-statistics",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q58](img/jam_ms/2022/q58.png)",
+   "stem": "Let $X_{(1)} < X_{(2)} < X_{(3)} < X_{(4)} < X_{(5)}$ be the order statistics based on a random sample of size 5 from a continuous distribution with the probability density function\n\n$f(x) = \\begin{cases} \\frac{1}{x^2}, & 1 < x < \\infty \\\\ 0, & \\text{otherwise.} \\end{cases}$\n\nThen the sum of all possible values of $r \\in \\{1, 2, 3, 4, 5\\}$ for which $E(X_{(r)})$ is finite equals ___",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 10.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q58.png"
   },
   {
    "id": "jam_ms-2022-q59",
    "number": 59,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-estimation",
+   "subtopic": "least-squares-regression",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q59](img/jam_ms/2022/q59.png)",
+   "stem": "Consider the linear regression model $y_{i} = \\beta_{0} + \\beta_{1}x_{i} + \\epsilon_{i}, i=1,2,\\ldots,6$, where $\\beta_{0}$ and $\\beta_{1}$ are unknown parameters and $\\epsilon_{i}$'s are independent and identically distributed random variables having $N(0,1)$ distribution. The data on $(x_{i},y_{i})$ are given in the following table.\n\nIf $\\widehat{\\beta}_{0}$ and $\\widehat{\\beta}_{1}$ are the least squares estimates of $\\beta_{0}$ and $\\beta_{1}$, respectively, based on the above data, then $\\widehat{\\beta}_{0} + \\widehat{\\beta}_{1}$ equals _____ (round off to 2 decimal places)\n\n![Figure 1](img/jam_ms/2022/q59-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1302,18 +1360,19 @@
     "min": 2.0,
     "max": 2.1
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q59.png"
   },
   {
    "id": "jam_ms-2022-q60",
    "number": 60,
    "section": "C",
    "subject": "stat",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jams-estimation",
+   "subtopic": "confidence-intervals",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q60](img/jam_ms/2022/q60.png)",
+   "stem": "Let $X_1, X_2, \\ldots, X_9$ be a random sample from a $N(\\mu, \\sigma^2)$ distribution, where $\\mu \\in \\mathbb{R}$ and $\\sigma > 0$ are unknown. Let the observed values of $\\overline{X} = \\frac{1}{9} \\sum_{i=1}^{9} X_i$ and $S^2 = \\frac{1}{8} \\sum_{i=1}^{9} (X_i - \\overline{X})^2$ be 9.8 and 1.44, respectively. If the likelihood ratio test is used to test the hypothesis $H_0: \\mu = 8.8$ against $H_1: \\mu > 8.8$, then the $p$-value of the test equals ___ (round off to 3 decimal places)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1321,7 +1380,8 @@
     "min": 0.017,
     "max": 0.021
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ms/2022/q60.png"
   }
  ]
 }

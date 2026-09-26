@@ -1,0 +1,742 @@
+{
+ "q01": {
+  "stem": "Let $\\{a_n\\}_{n\\geq1}$ and $\\{b_n\\}_{n\\geq1}$ be sequences given by\n\n$a_n = \\left[ \\frac{n^2}{n+1} \\right]$ and $b_n = \\frac{n^2}{n+1} - a_n$.\n\nThen\n\nMCQ1",
+  "options": [
+   "$\\{a_n\\}_{n\\geq1}$ converges and $\\{b_n\\}_{n\\geq1}$ diverges",
+   "$\\{a_n\\}_{n\\geq1}$ diverges and $\\{b_n\\}_{n\\geq1}$ converges",
+   "Both $\\{a_n\\}_{n\\geq1}$ and $\\{b_n\\}_{n\\geq1}$ diverge",
+   "Both $\\{a_n\\}_{n\\geq1}$ and $\\{b_n\\}_{n\\geq1}$ converge"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q02": {
+  "stem": "Let a, b, c be real numbers with $b \\ne c$. Define the matrix\n\n$M = \\begin{pmatrix} a & b & c \\\\ c & a & b \\\\ b & c & a \\end{pmatrix}$.\n\nThen the number of characteristic roots of M that are real is\n\nMCQ1",
+  "options": [
+   "3",
+   "2",
+   "1",
+   "0"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q03": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a continuous odd function that is not identically zero.\nFurther, suppose that $f$ is a periodic function. Define\n$g(x) = \\int_0^x f(t) \\, dt$.\nThen\nMCQ1",
+  "options": [
+   "$g$ is odd and not periodic",
+   "$g$ is odd and periodic",
+   "$g$ is even and not periodic",
+   "$g$ is even and periodic"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q04": {
+  "stem": "Suppose $Z_1, Z_2, \\ldots, Z_{128}$ are i.i.d. $\\mathrm{Bin}(1, 0.5)$ random variables. Define\n\n$\\mathbf{X} = (Z_1, Z_2, \\ldots, Z_{64})^T$ and $\\mathbf{Y} = (Z_{65}, Z_{66}, \\ldots, Z_{128})^T$.\n\nThen the value of $\\mathrm{Var}(\\mathbf{X}^T \\mathbf{Y})$ is\n\nMCQ1",
+  "options": [
+   "4",
+   "8",
+   "12",
+   "16"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q05": {
+  "stem": "Let $X_1, X_2, X_3$ be i.i.d. $\\text{Bin}(1, \\theta)$ random variables. Consider the problem of\ntesting the null hypothesis $H_0: \\theta = \\frac{1}{2}$ against the alternative hypothesis\n$H_1: \\theta = \\frac{1}{4}$ based on $X_1, X_2, X_3$. Then the power of the most powerful test of\nsize 0.125 is\n\nMCQ1",
+  "options": [
+   "0",
+   "$\\frac{1}{64}$",
+   "$\\frac{27}{64}$",
+   "$\\frac{7}{8}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "mp-ump-neyman-pearson",
+  "tagged_by": "claude"
+ },
+ "q06": {
+  "stem": "Suppose $X$ is a Poisson($\\lambda$) random variable. Define $Y=(-1)^X X$. Then the\nexpected value of $Y$ is\n\nMCQ1",
+  "options": [
+   "$-\\lambda e^{2\\lambda}$",
+   "$-\\lambda e^{\\lambda}$",
+   "$\\lambda e^{-2\\lambda}$",
+   "$-\\lambda$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "discrete-distributions",
+  "tagged_by": "claude"
+ },
+ "q07": {
+  "stem": "Let $\\{Y_k\\}_{k\\geq1}$ be a sequence of i.i.d. $\\text{Bin}(1, p)$ random variables, where $0 < p < 1$ is an unknown parameter. Let $\\hat{p}_n$ be the maximum likelihood estimator of p based on $Y_1, Y_2, \\ldots, Y_n$. It is claimed that:\n\n(I) $\\frac{\\hat{p}_n - p}{\\sqrt{\\frac{p(1-p)}{n}}}\\xrightarrow{d} N(0,1)$ as $n \\to \\infty$\n\n(II) $\\frac{\\hat{p}_n - p}{\\sqrt{\\frac{\\hat{p}_n(1-\\hat{p}_n)}{n}}}\\xrightarrow{d} N(0,1)$ as $n \\to \\infty$\n\nWhich of the following statements is correct?\n\nMCQ1",
+  "options": [
+   "(I) is correct and (II) is incorrect",
+   "(I) is incorrect and (II) is correct",
+   "Both (I) and (II) are correct",
+   "Both (I) and (II) are incorrect"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q08": {
+  "stem": "Let $X$ be a continuous random variable with probability density function $f(x)$.\nConsider the problem of testing the null hypothesis\n$H_0: f(x) = \\begin{cases} 1 & \\text{if } 0 < x < 1, \\\\ 0 & \\text{otherwise}, \\end{cases}$\nagainst the alternative hypothesis\n$H_1: f(x) = \\begin{cases} 2x & \\text{if } 0 < x < 1, \\\\ 0 & \\text{otherwise}, \\end{cases}$\nThen the power of the most powerful size $\\alpha$ test, where $0 < \\alpha < 1$, based on a single sample, is\nMCQ1",
+  "options": [
+   "$a(1-\\alpha)$",
+   "$a(2-\\alpha)$",
+   "$1-\\alpha$",
+   "$\\alpha$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "mp-ump-neyman-pearson",
+  "tagged_by": "claude"
+ },
+ "q09": {
+  "stem": "Suppose $X \\sim N(0, 4)$ and $Y \\sim N(0, 9)$ are independent random variables. Then the value of $\\mathbb{P}(9X^2 + 4Y^2 < 6)$ is\n\nMCQ1",
+  "options": [
+   "$1 - e^{-1/4}$",
+   "$1 - e^{-1/12}$",
+   "$1 - e^{-1/6}$",
+   "$1 - e^{-1/9}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "transformations-expectation",
+  "tagged_by": "claude"
+ },
+ "q11": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be given by $f(x) = x + \\pi \\cos x$. Then the number of solutions of the equation $f(x) = 0$ is\n\nMCQ2",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q12": {
+  "stem": "A fair die is thrown three times independently. The probability that 4 is the\nmaximum value that appears among these throws is equal to\n\nMCQ2",
+  "options": [
+   "$\\frac{8}{27}$",
+   "$\\frac{1}{216}$",
+   "$\\frac{37}{216}$",
+   "$\\frac{1}{2}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "events-axioms",
+  "tagged_by": "claude"
+ },
+ "q14": {
+  "stem": "Let $V$ be a subspace of $\\mathbb{R}^{10}$. Suppose $A$ is a $10 \\times 10$ matrix with real entries.\nLet $A^k(V) = \\{A^k x : x \\in V\\}$ for $k \\geq 1$ and $A(V) = A^1(V)$. Which one of the\nfollowing statements is NOT true?\n\nMCQ2",
+  "options": [
+   "If $A$ is nonsingular, then $\\dim(V) = \\dim(A(V))$ necessarily holds",
+   "It is possible that $A$ is singular and $\\dim(V) = \\dim(A(V))$",
+   "If $\\text{rank}(A) = 8$, then $\\dim(A(V)) \\geq \\dim(V) - 2$ necessarily holds",
+   "If $\\dim(V) = \\dim(A(V)) = \\dim(A^2(V)) = \\cdots = \\dim(A^5(V))$, then\n$\\dim(A^6(V)) = \\dim(V)$ necessarily holds"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "vector-spaces",
+  "tagged_by": "claude"
+ },
+ "q15": {
+  "stem": "A function $f:(0,1)\\to\\mathbb{R}$ is said to have property $\\mathcal{I}$ if, for any $0<x_1<x_2<1$ and for any $c$ between $f(x_1)$ and $f(x_2)$, there exists $y\\in[x_1,x_2]$ such that $f(y)=c$. Consider the following statements:\n\n(I) If $g:(0,1)\\to\\mathbb{R}$ satisfies property $\\mathcal{I}$, then $g$ is necessarily continuous.\n\n(II) If $h:(0,1)\\to\\mathbb{R}$ is differentiable, then $h'$ necessarily satisfies property $\\mathcal{I}$.\n\nThen\n\nMCQ2",
+  "options": [
+   "(I) is correct and (II) is incorrect",
+   "(I) is incorrect and (II) is correct",
+   "Both (I) and (II) are correct",
+   "Both (I) and (II) are incorrect"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q16": {
+  "stem": "Suppose $f$ is a polynomial of degree $n$ with real coefficients, and $A$ is an $n \\times n$ matrix with real entries satisfying $f(A) = 0$. Consider the following statements:\n\n(I) If $f(0) \\neq 0$, then $A$ is necessarily nonsingular.\n\n(II) If $f(0) = 0$, then $A$ is necessarily singular.\n\nThen\n\nMCQ2",
+  "options": [
+   "(I) is correct and (II) is incorrect",
+   "(I) is incorrect and (II) is correct",
+   "Both (I) and (II) are correct",
+   "Both (I) and (II) are incorrect"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q17": {
+  "stem": "Let $X_1$ and $X_2$ be i.i.d. $N(0, \\sigma^2)$ random variables. Define $Z_1 = X_1 + X_2$ and $Z_2 = X_1 - X_2$. Then which one of the following statements is NOT correct?\n\nMCQ2",
+  "options": [
+   "$Z_1$ and $Z_2$ are independently distributed",
+   "$Z_1$ and $Z_2$ are identically distributed",
+   "$\\mathbb{P}\\left(\\frac{Z_1}{Z_2} < 1\\right) = 0.5$",
+   "$\\frac{Z_1}{Z_2}$ and $Z_1^2 + Z_2^2$ are independently distributed"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "transformations-expectation",
+  "tagged_by": "claude"
+ },
+ "q18": {
+  "stem": "Consider a circle C with unit radius and center at $A=(0,0)$. Let $B=(1,0)$.\nSuppose $\\Theta \\sim U(0,\\pi)$ and $D=(\\cos\\Theta,\\sin\\Theta)$. Note that the angle $\\angle DAB = \\Theta$.\nThen the expected area of the triangle ABD is\nMCQ2",
+  "options": [
+   "$\\frac{1}{\\pi}$",
+   "$\\frac{2}{\\pi}$",
+   "$\\frac{1}{2\\pi}$",
+   "1"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "transformations",
+  "tagged_by": "claude"
+ },
+ "q19": {
+  "stem": "Suppose $Y \\sim \\mathrm{U}(0,1)$ and the conditional distribution of X given Y = y is\nBin(6, y), for 0 < y < 1. Then the probability that $(X + 1)$ is an even number is\nMCQ2",
+  "options": [
+   "$\\frac{3}{7}$",
+   "$\\frac{1}{2}$",
+   "$\\frac{4}{7}$",
+   "$\\frac{5}{14}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q21": {
+  "stem": "Let $X_1, X_2, \\ldots, X_s$ be i.i.d. $N(0, \\sigma^2)$ random variables. Suppose $c$ is such that\n\n\n$$\n\\mathbb{E}\\left(c\\sqrt{\\sum_{i=1}^{5} X_i^2}\\right) = \\sigma.\n$$\n\n\nThen the value of $c$ is\nMCQ2",
+  "options": [
+   "$\\sqrt{\\frac{9\\pi}{128}}$",
+   "$\\sqrt{\\frac{9\\pi}{64}}$",
+   "$\\sqrt{\\frac{9}{128\\pi}}$",
+   "$\\sqrt{\\frac{3}{64\\pi}}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "chi-square",
+  "tagged_by": "claude"
+ },
+ "q22": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be a random sample from a continuous distribution with probability density function\n\n\n\n$$\nf(x; \\theta) = \\frac{1}{2\\theta} e^{-\\frac{|x|}{\\theta}}, \\quad x \\in \\mathbb{R},\n$$\n\n\n\nwhere $\\theta > 0$ is an unknown parameter. The critical region for the uniformly most powerful test for testing the null hypothesis $H_0 : \\theta = 2$ against the alternative hypothesis $H_1 : \\theta > 2$ at level $\\alpha$, where $0 < \\alpha < 1$, is\n\nMCQ2",
+  "options": [
+   "$\\left\\{ (x_1, \\ldots, x_n) \\in \\mathbb{R}^n : 2 \\sum_{t=1}^{n} |x_t| < \\chi_{2n,1-\\alpha}^2 \\right\\}$",
+   "$\\left\\{ (x_1, \\ldots, x_n) \\in \\mathbb{R}^n : 2 \\sum_{t=1}^{n} |x_t| > \\chi_{2n,\\alpha}^2 \\right\\}$",
+   "$\\left\\{ (x_1, \\ldots, x_n) \\in \\mathbb{R}^n : \\sum_{t=1}^{n} |x_t| < \\chi_{2n,1-\\alpha}^2 \\right\\}$",
+   "$\\left\\{ (x_1, \\ldots, x_n) \\in \\mathbb{R}^n : \\sum_{t=1}^{n} |x_t| > \\chi_{2n,\\alpha}^2 \\right\\}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q23": {
+  "stem": "Let $(X,Y)$ have the $N_2(0,0,1,1,0.25)$ distribution. Then the correlation coefficient between $e^X$ and $e^{2/Y}$ is\n\nMCQ2",
+  "options": [
+   "$\\frac{e^3 - e^{5/2}}{\\left(e^5(e-1)(e^4-1)\\right)^{1/2}}$",
+   "$\\frac{e^3 - e^{5/2}}{\\left(e^4(e-1)(e^5-1)\\right)^{1/2}}$",
+   "$\\frac{e^2 - e^{5/2}}{\\left(e^5(e-1)(e^4-1)\\right)^{1/2}}$",
+   "$\\frac{e^{3/2} - e^{5/2}}{\\left(e^5(e^2-1)(e^4-1)\\right)^{1/2}}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "multinomial-bivariate-normal",
+  "tagged_by": "claude"
+ },
+ "q24": {
+  "stem": "Let $\\{X_k\\}_{k\\geq1}$ be a sequence of i.i.d. U(-1,1) random variables. Suppose\n\n$Y_n = \\sqrt{3n} \\frac{\\sum_{i=1}^{n} X_i}{\\sum_{i=1}^{n} X_i^4}$.\n\nThen $\\{Y_n\\}_{n\\geq1}$ converges in distribution as $n \\to \\infty$ to a\n\nMCQ2",
+  "options": [
+   "$N(0,1)$ random variable",
+   "random variable degenerate at 0",
+   "$N(0,25)$ random variable",
+   "$N(0,0.04)$ random variable"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q25": {
+  "stem": "If $(X,Y)\\sim N_2(0,0,1,1,0.5)$, then the value of $\\mathbb{E}(e^{-XY})$ is\n\nMCQ2",
+  "options": [
+   "$\\frac{2}{\\sqrt{5}}$",
+   "$\\frac{2}{\\sqrt{3}}$",
+   "$\\frac{1}{\\sqrt{2}}$",
+   "$\\frac{1}{2}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "multinomial-bivariate-normal",
+  "tagged_by": "claude"
+ },
+ "q26": {
+  "stem": "Let $(X_1, Y_1), (X_2, Y_2), \\ldots, (X_n, Y_n)$ be a random sample from a $N_2(0, 0, 1, 1, \\rho)$ distribution, where $\\rho$ is an unknown parameter. Which of the following statements is NOT correct?\n\nMCQ2",
+  "options": [
+   "$\\left( \\sum_{i=1}^{n} X_i^2, \\sum_{i=1}^{n} Y_i^2, \\sum_{i=1}^{n} X_i Y_i \\right)$ is a sufficient statistic for $\\rho$",
+   "$\\left( \\sum_{i=1}^{n} X_i^2, \\sum_{i=1}^{n} Y_i^2, \\sum_{i=1}^{n} X_i Y_i \\right)$ is not a minimal sufficient statistic for $\\rho$",
+   "$\\sum_{i=1}^{n} X_i^2$ is an ancillary statistic",
+   "$\\left( \\sum_{i=1}^{n} X_i^2, \\sum_{i=1}^{n} Y_i^2 \\right)$ is an ancillary statistic"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q27": {
+  "stem": "Let $(Y_1, Y_2, Y_3) \\in \\{0,1, \\ldots, n\\}^3$ be a discrete random vector having joint probability mass function\n\n$\\mathbb{P}(Y_1 = y_1, Y_2 = y_2, Y_3 = y_3) = \\begin{cases} \\frac{n!}{y_1! y_2! y_3!} p^n (2p)^{y_2} (1-3p)^{y_3} & \\text{if } y_1 + y_2 + y_3 = n, \\\\ 0 & \\text{otherwise}, \\end{cases}$\n\nwhere $0 \\leq p \\leq \\frac{1}{3}$ is an unknown parameter. Assume the convention $0^0 = 1$. The maximum likelihood estimator of $p$ is denoted by $\\hat{p}$. Which of the following statements is correct?\n\nMCQ2",
+  "options": [
+   "$\\mathbb{E}(\\hat{p}) > p$",
+   "$\\hat{p}$ is an unbiased estimator of $p$, but not the uniformly minimum variance unbiased estimator of $p$",
+   "$\\hat{p}$ is the uniformly minimum variance unbiased estimator of $p$",
+   "$\\mathbb{E}(\\hat{p}) < p$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "multinomial-bivariate-normal",
+  "tagged_by": "claude"
+ },
+ "q28": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be i.i.d. $N(0,1)$ random variables, where $n > 3$. If\n\n$\\bar{X} = \\frac{1}{n} \\sum_{i=1}^{n} X_i$ and $S^2 = \\frac{1}{n-1} \\sum_{i=1}^{n} \\left( X_i - \\bar{X} \\right)^2$,\n\nthen $\\text{Var}\\left(\\frac{\\bar{X}}{S}\\right)$ is equal to\n\nMCQ2",
+  "options": [
+   "$\\frac{(n-3)}{n(n-1)}$",
+   "$\\frac{(n-1)}{n(n-3)}$",
+   "$\\frac{(n-1)}{n(n-2)}$",
+   "$\\frac{(n-2)}{n(n-1)}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "chi-square",
+  "tagged_by": "claude"
+ },
+ "q29": {
+  "stem": "Suppose $(X_i, Y_i), i=1,2,...,200$, are i.i.d. random vectors each having joint probability density function\n\n$f(x,y)=\\begin{cases}\\dfrac{1}{25\\pi}&\\text{if}x^2+y^2\\leq25,\\\\0&\\text{otherwise}.\\end{cases}$\n\nLet $M$ be the cardinality of the set $\\{i\\in\\{1,2,...,200\\}:X_i^2+Y_i^2\\leq0.25\\}$. Then\n\n$\\mathbb{P}(M\\geq1)$ is closest to\n\nMCQ2",
+  "options": [
+   "$\\Phi(0.5)$",
+   "$1-e^{-1}$",
+   "$\\Phi(3)$",
+   "$1-e^{-2}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q30": {
+  "stem": "Let $\\{X_n\\}_{n\\geq1}$ be a sequence of random variables, where $X_n \\sim \\text{Bin}(n, p_n)$ with $p_n \\in (0,1)$. Which of the following conditions implies that $X_n \\xrightarrow{d} 0$ as $n \\to \\infty$?\n\nMCQ2",
+  "options": [
+   "$\\lim_{n \\to \\infty} p_n = 0$",
+   "$\\lim_{n \\to \\infty} \\mathbb{P}(X_n = k) = 0$ for each $k \\in \\mathbb{N}$",
+   "$\\lim_{n \\to \\infty} \\mathbb{E}(X_n) = 0$",
+   "$\\sup_{n \\geq 1} \\text{Var}(X_n) < \\infty$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q31": {
+  "stem": "Let $\\{x_n\\}_{n \\geq 1}$ be a sequence given by\n\n$x_n = \\frac{2}{3} \\left( x_{n-1} + \\frac{2}{x_{n-1}} \\right)$, for $n \\geq 2$,\n\nwith $x_1 = -10$. Then which of the following statement(s) is/are correct?\n\nMSQ2",
+  "options": [
+   "$\\{x_n\\}_{n \\geq 1}$ converges",
+   "$\\{x_n\\}_{n \\geq 1}$ diverges",
+   "$x_{2025} - x_{2024}$ is positive",
+   "$x_{2025} - x_{2024}$ is negative"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q33": {
+  "stem": "Suppose $f:(0,\\infty)\\to(0,\\infty)$ is continuously differentiable. Assume further that $\\lim\\limits_{x\\to\\infty}f(x)=0$. Which of the following statements is/are necessarily true?\n\nMSQ2",
+  "options": [
+   "$\\lim\\limits_{x\\to\\infty}f'(x)$ exists and is equal to 0",
+   "$\\limsup\\limits_{x\\to\\infty}f'(x)=0$",
+   "$\\liminf\\limits_{x\\to\\infty}f'(x)=0$",
+   "$\\liminf\\limits_{x\\to\\infty}|f'(x)|=0$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q35": {
+  "stem": "The joint probability density function of X and Y is given by\n$f(x,y)=\\begin{cases}c(x+y)&\\text{if }0\\leq x,y\\leq1,\\\\0&\\text{otherwise},\\end{cases}$\nfor some constant c. Which of the following statements is/are correct?\n\nMSQ2",
+  "options": [
+   "$c=1$",
+   "X and Y are independent",
+   "The probability density function of X is $g(x)=\\begin{cases}2x & \\text{if } 0 \\leq x \\leq 1, \\\\0 & \\text{otherwise}.\\end{cases}$",
+   "X+Y has a probability density function"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q36": {
+  "stem": "Let $X_1, X_2, \\ldots, X_{20}$ be a random sample from a $N(\\mu, \\sigma^2)$ population. Suppose\n\n$P = \\frac{1}{10} \\sum_{i=1}^{10} X_i$ and $Q = \\frac{1}{9} \\sum_{i=1}^{10} (X_i - P)^2$.\n\nThen which of the following statements is/are correct?\n\nMSQ2",
+  "options": [
+   "$\\frac{X_{11} + P - X_{12} - X_{20}}{\\sqrt{Q}} \\sim \\sqrt{\\frac{31}{10}} t_9$",
+   "$\\frac{P - X_{15}}{\\sqrt{9Q + (X_{18} - \\mu)^2}} \\sim \\frac{\\sqrt{11}}{10} t_{10}$",
+   "$\\frac{(X_{12} - X_{20})^2}{Q} \\sim 2 F_{1,9}$",
+   "$\\frac{P - X_{14}}{\\sqrt{Q}} \\sim \\frac{\\sqrt{11}}{10} t_9$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "chi-square",
+  "tagged_by": "claude"
+ },
+ "q37": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$, where $n > 1$, be a random sample from a $N(\\theta, \\theta)$ distribution, where $\\theta > 0$ is an unknown parameter. Suppose\n\n$T_n = \\frac{1}{n} \\sum_{i=1}^{n} X_i$ and $S_n^2 = \\frac{1}{n} \\sum_{i=1}^{n} (X_i - T_n)^2$.\n\nThen which of the following statements is/are correct?\n\nMSQ2",
+  "options": [
+   "$T_n S_n^2$ is a consistent estimator for $\\theta^2$",
+   "$T_n^4 S_n^{-4}$ is a consistent estimator for $\\theta^2$",
+   "$\\left( \\sum_{i=1}^{n} X_i, \\sum_{i=1}^{n} X_i^2 \\right)$ is a complete statistic",
+   "$\\sum_{i=1}^{n} X_i^2$ is a complete sufficient statistic for $\\theta$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q38": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$, where $n > 1$, be a random sample from a continuous distribution with probability density function\n\n$f(x; \\theta) = \\begin{cases} \\theta x^{\\theta-1} & \\text{if } 0 < x < 1, \\\\ 0 & \\text{otherwise}, \\end{cases}$\n\nwhere $\\theta > 0$ is an unknown parameter. Then which of the following statistics is/are sufficient for $\\theta$?\n\nMSQ2",
+  "options": [
+   "$(X_1, X_2, \\ldots, X_n)$",
+   "$(X_{(1)}, X_{(2)}, \\ldots, X_{(n)})$, where $X_{(r)}$ is the $r^{th}$ order statistic, $r = 1, \\ldots, n$",
+   "$\\sum_{i=1}^{n} X_i$",
+   "$\\prod_{i=1}^{n} X_i$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q39": {
+  "stem": "A simple linear regression model $Y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i$, with $x_i = (-1)^i$ for $i = 1, 2, \\ldots, 20$, is fitted. The random error variables $\\epsilon_i$ are uncorrelated with mean 0 and finite variance $\\sigma^2 > 0$. Let $\\hat{\\beta}_0$ and $\\hat{\\beta}_1$ be the least squares estimators of $\\beta_0$ and $\\beta_1$ respectively. Let $\\hat{Y}_i$ be the fitted value of the $i^{th}$ response variable $Y_i$, for $i = 1, \\ldots, 20$. Which of the following statements is/are correct?\n\nMSQ2",
+  "options": [
+   "$\\operatorname{Cov}(\\hat{\\beta}_0, \\hat{\\beta}_1) = 0$",
+   "$\\operatorname{Var}(\\hat{\\beta}_0) = \\operatorname{Var}(\\hat{\\beta}_1)$",
+   "$\\operatorname{Var}(\\hat{\\beta}_0) = \\operatorname{Cov}(\\hat{Y}_i, \\hat{\\beta}_0)$ for all $i = 1, \\ldots, 20$",
+   "$\\operatorname{Var}(\\hat{\\beta}_1) = \\operatorname{Cov}(\\hat{Y}_{i}, \\hat{\\beta}_1)$ for all $i = 1, \\ldots, 20$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "least-squares-regression",
+  "tagged_by": "claude"
+ },
+ "q40": {
+  "stem": "Let $Y_1, Y_2, \\ldots, Y_n$ be i.i.d. discrete random variables from a population with probability mass function\n\n$\\mathbb{P}(Y = y; \\theta) = \\begin{cases} \\theta (1 - \\theta)^y & \\text{if } y \\in \\mathbb{N} \\cup \\{0\\}, \\\\ 0 & \\text{otherwise}, \\end{cases}$\n\nwhere $0 < \\theta \\leq 1$ is an unknown parameter. Assume the convention $0^0 = 1$. If $\\hat{\\theta}$ is the method of moments estimator of $\\theta$, then which of the following statements is/are correct?\n\nMSQ2",
+  "options": [
+   "$\\hat{\\theta}$ is also the maximum likelihood estimator of $\\theta$",
+   "$\\hat{\\theta}$ is an unbiased estimator of $\\theta$",
+   "$\\hat{\\theta}$ is a consistent estimator of $\\theta$",
+   "$\\frac{1}{\\hat{\\theta}}$ is an unbiased estimator of $\\frac{1}{\\theta}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q41": {
+  "stem": "Let $A$ be a $7\\times7$ real matrix with rank($A$) = 1. Suppose the trace of $A^2$ is 2025.\nLet the characteristic polynomial of $A$ be written as\n$\\sum_{n=0}^{7} a_n x^n$.\n\nThen $\\sum_{n=0}^{7} |a_n|$ is ___\n\n(answer in integer)\n\nNAT1",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q42": {
+  "stem": "The radius of convergence of the power series\n\n$\\sum_{n \\geq 1} \\frac{n!}{n^n} x^n$\n\nis equal to ___\n\n(round off to 2 decimal places)\n\nNAT1",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "power-series",
+  "tagged_by": "claude"
+ },
+ "q43": {
+  "stem": "Let\n\n    $f(x) = x \\sin\\left(\\frac{\\pi}{2x}\\right), x > 0$\n\nThen\n\n    $\\lim_{h \\to 0} \\frac{1}{\\pi^2 h^2} [3f(1) - 2f(1 + h) - f(1 - 2h)]$\n\n    is equal to _____\n\n    (round off to 2 decimal places)\n\nNAT1",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q44": {
+  "stem": "Let $\\{X_k\\}_{k\\geq1}$ be a sequence of i.i.d. random variables with $\\mathbb{E}(X_1) = \\mu$ and $\\operatorname{Var}(X_1) = \\sigma^2 < \\infty$. Suppose c is a constant that does not depend on n such that\n\n$\\frac{c}{n} \\sum_{i=1}^{n} (X_{2i} - X_{2i-1})^2$\n\nis a consistent estimator of $\\sigma^2$. Then c is equal to \\_\\_\\_\\_\\_\\_ (round off to 2 decimal places)\n\nNAT1",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q45": {
+  "stem": "Let $X_1, X_2, \\ldots, X_{10}$ be i.i.d. U $(0, \\theta)$ random variables, where $\\theta > 0$ is unknown. For testing the null hypothesis $H_0: \\theta = 1$ against the alternative hypothesis $H_1: \\theta = 0.9$, consider a test that rejects $H_0$ if\n\n$X_{(10)} = \\max\\{X_1, X_2, \\ldots, X_{10}\\} < 0.8$.\n\nThen the probability of type I error of the test is equal to _____ (round off to 2 decimal places).\n\nNATI",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q46": {
+  "stem": "Let $(X_1, Y_1), (X_2, Y_2), \\ldots, (X_{100}, Y_{100})$ be i.i.d. discrete random vectors each having joint probability mass function\n\n$\\mathbb{P}(X = x, Y = y) = \\frac{e^{-(1+x)\\lambda} ((1+x)\\lambda)^y}{y!} p^x (1-p)^{1-x}, \\quad x \\in \\{0,1\\}, \\quad y \\in \\mathbb{N} \\cup \\{0\\}$,\n\nwhere $\\lambda > 0$ and $0 < p < 1$ are unknown parameters. If the observed values of\n\n$\\sum_{i=1}^{100} X_i$ and $\\sum_{i=1}^{100} Y_i$ are 54 and 521 respectively, the maximum likelihood estimate of $\\lambda$ is equal to ___.\n\n(round off to 2 decimal places)\n\nNAT1",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q47": {
+  "stem": "Let X and Y be i.i.d. random variables with probability density function\n\n$f(x) = \\begin{cases} \\dfrac{1}{x^2} & \\text{if } x \\geq 1, \\\\ 0 & \\text{otherwise.} \\end{cases}$\n\nSuppose $Z = \\min\\{X, Y\\}$, then $\\mathbb{E}(Z)$ is equal to ___\n\n(answer in integer)\n\nNAT1",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q49": {
+  "stem": "Suppose $U_1$ and $U_2$ are i.i.d. $U(0,1)$ random variables. Further, let $X$ be a\nBin(2, 0.5) random variable that is independent of $(U_1, U_2)$. Then\n36 $\\mathbb{P}(U_1 + U_2 > X)$\nis equal to _____\n(answer in integer)\n\nNATI",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "transformations-expectation",
+  "tagged_by": "claude"
+ },
+ "q50": {
+  "stem": "A drawer contains 5 pairs of shoes of different sizes. Assume that all 10 shoes are distinguishable. A person selects 5 shoes from the drawer at random. Then the probability that there are exactly 2 complete pairs of shoes among these 5 shoes is equal to _____ (round off to 2 decimal places)\n\nNATI",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "events-axioms",
+  "tagged_by": "claude"
+ },
+ "q51": {
+  "stem": "Let $C = \\{(x, y) \\in \\mathbb{R}^2 : x^2 + y^2 = 12\\}$ be a circle in the plane. Let $(a, b)$ be the point on $C$ which minimizes the distance to the point $(1, 2)$. Then $b - a$ is \\_\\_\\_ (round off to 2 decimal places)\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "two-variables",
+  "tagged_by": "claude"
+ },
+ "q52": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ and $g: \\mathbb{R} \\to \\mathbb{R}$ be given by $f(x) = x^3 + 2x^2 - 15x$ and $g(x) = x$ respectively. Let $x_0$ be the smallest strictly positive number such that $f(x_0) = 0$. Then the area of the region enclosed by the graphs of $f$ and $g$ between the lines $x = 0$ and $x = x_0$ is _____ (round off to 2 decimal places)\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q53": {
+  "stem": "Let $V$ be the volume of the region\n\n\n$$\n\\left\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+\\frac{z^2}{4}\\leq1\\text{ and }|z|\\leq1\\right\\}.\n$$\n\n\nThen $\\frac{V}{\\pi}$ is equal to ___\n(round off to 2 decimal places)\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q54": {
+  "stem": "Suppose $X_1, X_2, \\ldots, X_{10}, Y_1, Y_2, \\ldots, Y_{10}$ are independent random variables, where $X_i \\sim N(0, \\sigma^2)$ and $Y_i \\sim N(0, 3\\sigma^2)$ for $i=1,2, \\ldots, 10$. The observables are $D_1, \\ldots, D_{10}$, where $D_i$ denotes the Euclidean distance between the points $(X_i, Y_i, 0)$ and $(0, 0, 5)$ for $i=1,2, \\ldots, 10$. If the observed value of $\\sum_{i=1}^{10} D_i^2$ is equal to 1050, then the method of moments estimate of $\\sigma^2$ is equal to ___(answer in integer)\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "likelihood-ratio",
+  "tagged_by": "claude"
+ },
+ "q55": {
+  "stem": "Consider a sequence of independent Bernoulli trials with success probability\n$p = \\frac{1}{7}$. Then the expected number of trials required to get two consecutive\nsuccesses for the first time is equal to _____\n(answer in integer)\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "discrete-distributions",
+  "tagged_by": "claude"
+ },
+ "q56": {
+  "stem": "Let $X$ be a real valued random variable with $\\mathbb{E}(X)=1$, $\\mathbb{E}(X^2)=4$, $\\mathbb{E}(X^4)=16$. Then $\\mathbb{E}(X^3)$ is equal to ___ (answer in integer)\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q57": {
+  "stem": "Let $X_1, X_2, X_3, X_4$ be a random sample from a continuous distribution with probability density function\n\n$f(x; \\theta) = \\begin{cases} 2\\theta^2 x^{-3} & \\text{if } \\theta < x < \\infty, \\\\ 0 & \\text{otherwise}, \\end{cases}$\n\nwhere $\\theta > 0$ is an unknown parameter. It is known that\n\n$X_{(1)} = \\min\\{X_1, X_2, X_3, X_4\\}$ is a complete sufficient statistic for $\\theta$. If the observed values are $x_1 = 15$, $x_2 = 11$, $x_3 = 10$, $x_4 = 17$, the uniformly minimum variance unbiased estimate of $\\theta^2$ is equal to \\_\\_\\_\\_\\_ (answer in integer)\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "order-statistics",
+  "tagged_by": "claude"
+ },
+ "q58": {
+  "stem": "Let X be a random variable with probability density function\n\n$f(x) = \\begin{cases} 3x^2 & \\text{if } 0 < x < 1, \\\\ 0 & \\text{otherwise.} \\end{cases}$\n\nLet $\\delta$ denote the conditional expectation of X given that $X \\leq \\frac{1}{2}$.\n\nThen the value of $80\\delta$ is equal to ___\n\n(answer in integer)\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q59": {
+  "stem": "Let $X_1, X_2, \\ldots, X_7$ be i.i.d. continuous random variables with median $\\theta$. If\n$X_{(1)} < X_{(2)} < \\cdots < X_{(7)}$ are the corresponding order statistics, then $\\mathbb{P}(X_{(2)} > \\theta)$\nis equal to _____\n(round off to 3 decimal places).\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "order-statistics",
+  "tagged_by": "claude"
+ },
+ "q60": {
+  "stem": "Suppose $(X, Y)$ has the $N_2(3, 0, 4, 1, 0.5)$ distribution. Then\n4 $\\operatorname{Cov}(X + Y, Y^3)$ is equal to _____\n(answer in integer)\n\nNAT2",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "multinomial-bivariate-normal",
+  "tagged_by": "claude"
+ },
+ "q10": {
+  "stem": "Let $X$ be a single sample from a continuous distribution with probability density function\n\n$f(x; \\theta) = \\begin{cases} \\dfrac{2(\\theta - x)}{\\theta^2} & \\text{if } 0 < x < \\theta, \\\\ 0 & \\text{otherwise,} \\end{cases}$\n\nwhere $\\theta > 0$ is an unknown parameter. For $0 < \\alpha < 0.05$, a $100(1-\\alpha)\\%$ confidence interval for $\\theta$ based on $X$ is",
+  "options": [
+   "$\\left(\\dfrac{X}{1 - \\sqrt{\\alpha/2}},\\ \\dfrac{X}{1 - \\sqrt{1 - \\alpha/2}}\\right)$",
+   "$\\left(\\dfrac{X}{1 - \\sqrt{\\alpha}},\\ \\dfrac{X}{1 - \\sqrt{1 - \\alpha}}\\right)$",
+   "$\\left(\\left(1 - \\sqrt{1 - \\alpha/2}\\right)X,\\ \\left(1 - \\sqrt{\\alpha/2}\\right)X\\right)$",
+   "$\\left(\\dfrac{\\alpha}{2}X,\\ \\left(1 - \\dfrac{\\alpha}{2}\\right)X\\right)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "confidence-intervals",
+  "tagged_by": "claude"
+ },
+ "q13": {
+  "stem": "Let $A$ be an $n \\times n$ matrix. Which of the following statements is NOT necessarily true?",
+  "options": [
+   "If $\\mathrm{rank}(A^5) = \\mathrm{rank}(A^6)$, then $\\mathrm{rank}(A^6) = \\mathrm{rank}(A^7)$",
+   "If $\\mathrm{rank}(A) = n$, then it is possible to obtain a singular matrix by suitably changing a single entry of $A$",
+   "If $\\mathrm{rank}(A) = n$, then $\\mathrm{rank}(A + A^T) \\geq \\dfrac{n}{2}$",
+   "If $\\mathrm{rank}(A) < n$, then it is possible to obtain a nonsingular matrix by suitably changing $n - \\mathrm{rank}(A)$ entries of $A$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "rank-linear-systems",
+  "tagged_by": "claude"
+ },
+ "q20": {
+  "stem": "Let $X$ be an $\\mathrm{Exp}(\\lambda)$ random variable. Suppose $Y = \\min\\{X, 2\\}$. Let $F_X$ and $F_Y$ denote the distribution functions of $X$ and $Y$ respectively. Then which of the following statements is true?",
+  "options": [
+   "$F_Y$ is a continuous function",
+   "$F_Y(y)$ is discontinuous at $y = 2$",
+   "$F_Y(t) \\leq F_X(t)$ for all $t \\in \\mathbb{R}$",
+   "$\\mathbb{E}(Y) > \\mathbb{E}(X)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "random-variables-cdf",
+  "tagged_by": "claude"
+ },
+ "q32": {
+  "stem": "Let $a, b \\in \\mathbb{R}$. Consider the system of linear equations\n\n$\\begin{aligned} x + y + 3z &= 5, \\\\ ax - y + 4z &= 11, \\\\ 2x + by + z &= 3. \\end{aligned}$\n\nThen which of the following statements is/are correct?",
+  "options": [
+   "There are finitely many pairs $(a, b)$ such that the system has a unique solution",
+   "There are finitely many pairs $(a, b)$ such that the system has no solution",
+   "There are finitely many pairs $(a, b)$ such that the system has infinitely many solutions",
+   "If $a = b = 1$, the system has no solution"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "rank-linear-systems",
+  "tagged_by": "claude"
+ },
+ "q34": {
+  "stem": "The joint moment generating function of $(X, Y)$ is given by\n\n$M_{X,Y}(s, t) = \\left(\\dfrac{1}{4} + \\dfrac{1}{2}e^{s} + \\dfrac{1}{4}e^{t}\\right)^{2}, \\quad (s, t) \\in \\mathbb{R}^2.$\n\nThen which of the following statements is/are correct?",
+  "options": [
+   "$\\mathbb{E}(X) = 1$",
+   "$\\mathbb{E}(Y^2) = \\dfrac{3}{8}$",
+   "$\\mathrm{Cov}(X, Y) = -\\dfrac{1}{4}$",
+   "$\\mathrm{Var}(X) = \\dfrac{1}{2}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "covariance-mgf",
+  "tagged_by": "claude"
+ },
+ "q48": {
+  "stem": "The joint probability density function of the random vector $(X, Y, Z)$ is given by\n\n$f(x, y, z) = \\begin{cases} \\dfrac{1}{xy} & \\text{if } 0 < z < y < x < 1, \\\\ 0 & \\text{otherwise.} \\end{cases}$\n\nThen the value of $\\mathbb{P}(X > 5Y)$ is equal to _____. (round off to 2 decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ }
+}
