@@ -82,7 +82,7 @@ def find_markers(words, size):
             rows.setdefault(round(w[2] / 3), []).append(w)
         for row in rows.values():
             line = " ".join(w[5] for w in sorted(row, key=lambda w: w[1]))
-            if re.match(r"Q\.?\s*\d+\s*[–-]\s*Q\.?\s*\d+\s+carry\b", line, re.I):
+            if re.match(r"Q\.?\s*\d+\D{0,6}Q\.?\s*\d+\s+carry\b", line, re.I):
                 banners.append((p, min(w[2] for w in row)))
     return marks, banners, mode_x
 
