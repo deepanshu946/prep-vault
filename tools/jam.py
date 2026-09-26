@@ -35,7 +35,15 @@ def find_markers(words, size):
     """[(page, n, y_top_pt)] of every 'Q.n' at the table's left margin, plus 'Section X:' banner rows [(page, y)] (they end the question above)."""
     cand = [(w[0], int(re.fullmatch(r"Q\.?(\d+)\.?", w[5])[1]), w[2], w[1]) for w in words if re.fullmatch(r"Q\.?\d+\.?", w[5]) and 15 < w[1] < 130]
     mode_x = max(set(round(c[3]) for c in cand), key=lambda x: sum(1 for c in cand if abs(c[3] - x) < 4))
-    marks = sorted((c for c in cand if abs(c[3] - mode_x) < 4), key=lambda m: (m[0], m[2]))
+    # the questions are a strict 1..60 sequence in reading order: take, for each n, the first marker after the previous one, at the margin if there is one
+    # (some pages shift the margin by a few points, a stray "Q30" in the preamble must not count), else any 'Q.n' in the left part of the page
+    marks, prev = [], (0, 0.0)
+    for n in range(1, 61):
+        after = [c for c in cand if c[1] == n and (c[0], c[2]) > prev]
+        pick = sorted((c for c in after if abs(c[3] - mode_x) < 10), key=lambda m: (m[0], m[2])) or sorted(after, key=lambda m: (m[0], m[2]))
+        if pick:
+            marks.append(pick[0])
+            prev = (pick[0][0], pick[0][2])
     by_page = {}
     for w in words:
         by_page.setdefault(w[0], []).append(w)
@@ -58,6 +66,8 @@ def find_markers(words, size):
 
 def build(exam, year):
     code, subj, subj_name, title = EXAMS[exam]
+    if (REPO / "tools/jee_text" / exam / f"{year}.json").exists():
+        raise SystemExit(f"{exam} {year}: already reviewed (tools/jee_text): not rebuilding")
     pdf = SRC / code / f"{code}{year}.pdf"
     words, size = pdf_words(pdf)
     if not words:
@@ -128,7 +138,7 @@ def build(exam, year):
             q["alt_answers"] = alts[n]
         out.append(q)
     meta = {"source": f"{title} {year}", "exam": exam, "year": year, "paper": str(year), "label": str(year), "duration_min": 180, "total_marks": 100, "option_labels": "ABCD",
-            "practice": False, "source_url": f"https://jam2026.iitb.ac.in/files/{code}{year}.pdf" if year < 2026 else f"https://jam2026.iitb.ac.in/files/{code}_QP.pdf",
+            "practice": False, "draft": True, "source_url": f"https://jam2026.iitb.ac.in/files/{code}{year}.pdf" if year < 2026 else f"https://jam2026.iitb.ac.in/files/{code}_QP.pdf",
             "key_url": next((json.loads(l)["url"] for l in open(SRC / "manifest.jsonl") if json.loads(l)["file"] == f"{code}/{code}{year}_key.pdf"), None),
             "license": f"Official question paper and answer key (JAM {year}), reproduced for education",
             "sections": [{"id": "A", "name": "Section A · MCQ", "type": "mcq"}, {"id": "B", "name": "Section B · MSQ", "type": "msq"}, {"id": "C", "name": "Section C · NAT", "type": "nat"}],

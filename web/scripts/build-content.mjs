@@ -25,6 +25,7 @@ for (const kind of ['pyq', 'bank']) {
     let doc
     try { doc = JSON.parse(fs.readFileSync(abs, 'utf8')) } catch (e) { console.warn(`skip ${file}: ${e.message}`); continue }
     const meta = doc.meta ?? {}, qs = doc.questions ?? []
+    if (meta.draft) { console.log(`held back (draft, not fully reviewed): ${file}`); continue } // JAM papers stay off the site until every question is reviewed and tagged
     const live = qs.filter((q) => !q.dropped && !q.retired)
     const chapters = [...new Set(live.map((q) => `${q.subject}/${q.chapter}`))]
     const group = kind === 'pyq' ? 'pyq' : file.split('/')[1]
