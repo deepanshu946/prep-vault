@@ -3,6 +3,7 @@ import type { ContentFile, ContentIndex, Meta, Question } from './types'
 const env = import.meta.env
 /** 'supabase': questions from Supabase, images from R2 (see tools/publish_supabase.py). Default: static files under /content. */
 const SB = env.VITE_CONTENT_SOURCE === 'supabase'
+const KEY = String(env.VITE_SUPABASE_ANON_KEY ?? '')
 const IMG = String(env.VITE_IMG_BASE ?? '').replace(/\/$/, '')
 
 const cache = new Map<string, Promise<any>>()
@@ -24,7 +25,7 @@ async function rows<T>(query: string): Promise<T[]> {
   const out: T[] = []
   for (;;) {
     const r = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/${query}&limit=1000&offset=${out.length}`, {
-      headers: { apikey: env.VITE_SUPABASE_ANON_KEY, Authorization: `Bearer ${env.VITE_SUPABASE_ANON_KEY}` },
+      headers: KEY.startsWith('eyJ') ? { apikey: KEY, Authorization: `Bearer ${KEY}` } : { apikey: KEY }, // new sb_publishable_ keys are apikey-only
     })
     if (!r.ok) throw new Error(`Could not load questions (${r.status})`)
     const page: T[] = await r.json()

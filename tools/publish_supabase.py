@@ -114,7 +114,9 @@ def compare_shards(got, label, metas):
 # ---- Supabase (PostgREST over plain HTTP) ----
 def rest(method, path, key, body=None, prefer=None, extra=None):
     url = need("SUPABASE_URL")[0].rstrip("/") + "/rest/v1/" + path
-    h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json", **(extra or {})}
+    h = {"apikey": key, "Content-Type": "application/json", **(extra or {})}
+    if key.startswith("eyJ"):  # legacy JWT keys also go in Authorization; new sb_publishable_/sb_secret_ keys are apikey-only
+        h["Authorization"] = f"Bearer {key}"
     if prefer:
         h["Prefer"] = prefer
     data = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
