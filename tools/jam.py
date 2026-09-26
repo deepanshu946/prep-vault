@@ -32,6 +32,44 @@ def paper_key(code, year):
     return keys, alts
 
 
+def pdf_words_ocr(pdf, dpi=200):
+    """Word boxes of an image-only paper by Tesseract (same shape as pdf_words: [(page, x0, y0, x1, y1, text)] in points), cached in data/ocr/. Only used when there is no text layer."""
+    cache = REPO / "data/ocr" / f"{Path(pdf).parent.name}-{Path(pdf).stem}.json"
+    if cache.exists():
+        d = json.loads(cache.read_text())
+        return [tuple(w) for w in d["words"]], {int(k): tuple(v) for k, v in d["size"].items()}
+    words, size = [], {}
+    with tempfile.TemporaryDirectory() as tmp:
+        n = int(re.search(r"Pages:\s+(\d+)", _run("pdfinfo", str(pdf)).decode()).group(1))
+        for p in range(1, n + 1):
+            base = Path(tmp) / f"p{p}"
+            _run("pdftoppm", "-r", str(dpi), "-f", str(p), "-l", str(p), "-gray", "-png", "-singlefile", str(pdf), str(base))
+            tsv = _run("tesseract", str(base) + ".png", "stdout", "--psm", "11", "tsv").decode("utf8", "replace")
+            png = (base.with_suffix(".png")).read_bytes()
+            wpx, hpx = int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")
+            k = 72 / dpi
+            size[p] = (wpx * k, hpx * k)
+            for row in tsv.splitlines()[1:]:
+                c = row.split("\t")
+                if len(c) == 12 and c[0] == "5" and c[11].strip() and float(c[10]) >= 0:
+                    l, t, w, h = int(c[6]), int(c[7]), int(c[8]), int(c[9])
+                    words.append((p, l * k, t * k, (l + w) * k, (t + h) * k, c[11].strip()))
+            # second pass on the left-margin strip only, digits and "Q." allowed: question numbers are lost or misspelt ("Ql") in the full-page pass, the watermark sits on some
+            sd = 300
+            xs, ws_ = int(40 / 72 * sd), int(110 / 72 * sd)
+            strip = Path(tmp) / f"s{p}"
+            _run("pdftoppm", "-r", str(sd), "-f", str(p), "-l", str(p), "-x", str(xs), "-y", "0", "-W", str(ws_), "-H", str(int(size[p][1] / 72 * sd)), "-gray", "-png", "-singlefile", str(pdf), str(strip))
+            tsv = _run("tesseract", str(strip) + ".png", "stdout", "--psm", "11", "-c", "tessedit_char_whitelist=Q.0123456789", "tsv").decode("utf8", "replace")
+            for row in tsv.splitlines()[1:]:
+                c = row.split("\t")
+                if len(c) == 12 and re.fullmatch(r"Q\.?\d{1,2}\.?", c[11].strip()):
+                    l, t, w, h = int(c[6]) + xs, int(c[7]), int(c[8]), int(c[9])
+                    words.append((p, l * 72 / sd, t * 72 / sd, (l + w) * 72 / sd, (t + h) * 72 / sd, c[11].strip()))
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps({"words": words, "size": {str(k): v for k, v in size.items()}}))
+    return words, size
+
+
 def merge_q(words):
     """Some papers (2021, 2023) print 'Q.' and '1' as two words: join a 'Q.'/'Q' with the digit word right of it on the same line into 'Q.1' (same order, one word)."""
     digits = {}
@@ -93,8 +131,9 @@ def build(exam, year):
         raise SystemExit(f"{exam} {year}: already reviewed (tools/jee_text): not rebuilding")
     pdf = SRC / code / f"{code}{year}.pdf"
     words, size = pdf_words(pdf)
-    if not words:
-        raise SystemExit(f"{pdf}: no text layer (image-only paper: markers need OCR)")
+    ocr = not words
+    if ocr:  # image-only paper: the same checks run on Tesseract's word boxes
+        words, size = pdf_words_ocr(pdf)
     words = merge_q(words)
     keys, alts = paper_key(code, year)
     marks, banners, mode_x = find_markers(words, size)
@@ -114,8 +153,8 @@ def build(exam, year):
     printed = {(int(a), int(b)): (1 if m.upper() == "ONE" else 2) for a, b, m in re.findall(r"Q\.\s*(\d+)\s*[–-]\s*Q\.\s*(\d+)\s*Carry\s+(ONE|TWO)", text, re.I)}
     bad = [(r, m) for r, m in printed.items() if any(MARKS(n) != m for n in range(r[0], r[1] + 1))]
     ev = {"paper_header_names_subject": header_ok, "header_pages": f"{len(head_pages)}/{len(size)}", "printed_mark_banners": {f"{a}-{b}": m for (a, b), m in sorted(printed.items())},
-          "banners_disagree_with_structure": bad, "markers": len(marks), "keys": len(keys)}
-    if not header_ok or bad or not printed:
+          "banners_disagree_with_structure": bad, "markers": len(marks), "keys": len(keys), "ocr_markers": ocr}
+    if not header_ok or bad or (not printed and not ocr):  # OCR cannot read the marks banners reliably: the key rows carry marks and are checked in jam_key
         raise SystemExit(f"{exam} {year}: subject/marks not verified: {ev}")
     # ---- crops
     header_ys = {k[1] for k in header}
