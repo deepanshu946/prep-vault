@@ -8,9 +8,12 @@ import path from 'node:path'
 const SRC = path.resolve(import.meta.dirname, '../../content')
 const DST = path.resolve(import.meta.dirname, '../public/content')
 
+// VITE_CONTENT_SOURCE=supabase: questions live in Supabase and images in R2 (tools/publish_supabase.py), so the deploy carries only index.json, taxonomy and exam info.
+const SLIM = process.env.VITE_CONTENT_SOURCE === 'supabase'
 fs.rmSync(DST, { recursive: true, force: true })
 const PRIVATE = ['sources.json', 'reviews.json', 'review_queue.json', 'corrections.json']
-fs.cpSync(SRC, DST, { recursive: true, filter: (f) => !PRIVATE.includes(path.relative(SRC, f)) })
+const HEAVY = ['img', 'pyq', 'bank']
+fs.cpSync(SRC, DST, { recursive: true, filter: (f) => { const rel = path.relative(SRC, f); return !PRIVATE.includes(rel) && !(SLIM && HEAVY.includes(rel.split(path.sep)[0])) } })
 
 const taxonomy = JSON.parse(fs.readFileSync(path.join(SRC, 'taxonomy.json'), 'utf8'))
 const papers = [], bank = [], counts = {}, shards = {}
@@ -62,9 +65,9 @@ for (const kind of ['pyq', 'bank']) {
 papers.sort((a, b) => a.exam.localeCompare(b.exam) || b.year - a.year || (b.date ?? '').localeCompare(a.date ?? '') || a.file.localeCompare(b.file))
 
 // ponytail: one file per chapter; split into parts if a chapter file passes ~2 MB.
-for (const [key, doc] of Object.entries(shards)) {
+for (const [key, doc] of SLIM ? [] : Object.entries(shards)) {
   fs.mkdirSync(path.join(DST, 'chapters', key.split('/')[0]), { recursive: true })
   fs.writeFileSync(path.join(DST, 'chapters', `${key}.json`), JSON.stringify(doc))
 }
 fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify({ taxonomy, papers, bank, counts, counts_by, built: new Date().toISOString() }))
-console.log(`content: ${papers.length} papers, ${bank.length} bank files, ${Object.keys(shards).length} chapter files`)
+console.log(`content: ${papers.length} papers, ${bank.length} bank files, ${Object.keys(shards).length} chapter files${SLIM ? ' (slim: questions + images served from Supabase/R2)' : ''}`)

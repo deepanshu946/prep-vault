@@ -1,36 +1,71 @@
 import type { ContentFile, ContentIndex, Meta, Question } from './types'
 
+const env = import.meta.env
+/** 'supabase': questions from Supabase, images from R2 (see tools/publish_supabase.py). Default: static files under /content. */
+const SB = env.VITE_CONTENT_SOURCE === 'supabase'
+const IMG = String(env.VITE_IMG_BASE ?? '').replace(/\/$/, '')
+
 const cache = new Map<string, Promise<any>>()
-const get = <T,>(path: string): Promise<T> => {
-  if (!cache.has(path)) {
-    const p = fetch(`/content/${path}`).then((r) => {
-      if (!r.ok) throw new Error(`Could not load ${path} (${r.status})`)
-      return r.json()
-    })
-    p.catch(() => cache.delete(path))
-    cache.set(path, p)
+const cached = <T,>(key: string, load: () => Promise<T>): Promise<T> => {
+  if (!cache.has(key)) {
+    const p = load()
+    p.catch(() => cache.delete(key))
+    cache.set(key, p)
   }
-  return cache.get(path)!
+  return cache.get(key)!
 }
+const get = <T,>(path: string): Promise<T> => cached(path, () => fetch(`/content/${path}`).then((r) => {
+  if (!r.ok) throw new Error(`Could not load ${path} (${r.status})`)
+  return r.json()
+}))
+
+/** All rows of a Supabase REST query, paged past its 1000-row response cap. `query` must include an `order`. */
+async function rows<T>(query: string): Promise<T[]> {
+  const out: T[] = []
+  for (;;) {
+    const r = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/${query}&limit=1000&offset=${out.length}`, {
+      headers: { apikey: env.VITE_SUPABASE_ANON_KEY, Authorization: `Bearer ${env.VITE_SUPABASE_ANON_KEY}` },
+    })
+    if (!r.ok) throw new Error(`Could not load questions (${r.status})`)
+    const page: T[] = await r.json()
+    out.push(...page)
+    if (page.length < 1000) return out
+  }
+}
+const eq = encodeURIComponent
+/** file -> meta for every paper (a couple hundred small rows, fetched once). */
+const metas = () => cached('sb:metas', async () => Object.fromEntries((await rows<{ file: string; meta: Meta }>('papers?select=file,meta&order=file')).map((r) => [r.file, r.meta])))
 
 export const loadIndex = () => get<ContentIndex>('index.json')
 
 /** Loads a content file; each question gets `file` and `meta` attached. */
 export async function loadFile(file: string): Promise<ContentFile> {
-  const doc = await get<ContentFile>(file)
+  const doc = await (SB
+    ? cached(`sb:${file}`, async () => ({
+        meta: (await metas())[file],
+        questions: (await rows<{ doc: Question }>(`questions?select=doc&file=eq.${eq(file)}&order=seq`)).map((r) => r.doc),
+      }))
+    : get<ContentFile>(file))
   for (const q of doc.questions) { q.file = file; q.meta = doc.meta }
   return doc
 }
 
 /** All live questions of one chapter across sources (one prebuilt file per chapter). */
 export async function loadChapter(subject: string, chapter: string): Promise<Question[]> {
+  if (SB) {
+    const qs = await cached(`sb:${subject}/${chapter}`, async () =>
+      (await rows<{ doc: Question }>(`questions?select=doc&live=eq.true&subject=eq.${eq(subject)}&chapter=eq.${eq(chapter)}&order=seq`)).map((r) => r.doc))
+    const m = await metas()
+    for (const q of qs) q.meta = m[q.file!]
+    return qs
+  }
   const doc = await get<{ metas: Record<string, Meta>; questions: Question[] }>(`chapters/${subject}/${chapter}.json`)
   for (const q of doc.questions) q.meta = doc.metas[q.file!]
   return doc.questions
 }
 
-/** "img/x.png" (content-relative) -> "/content/img/x.png". */
-export const contentUrl = (u: string) => (/^img\//.test(u) ? `/content/${u}` : u)
+/** "img/x.png" (content-relative) -> "/content/img/x.png", or the R2 base URL in supabase mode. */
+export const contentUrl = (u: string) => (/^img\//.test(u) ? `${SB && IMG ? IMG : '/content'}/${u}` : u)
 
 /** Exams a question counts for: the paper's exam, or the bank item's exam_tags. */
 /** Route of a paper's mock. JEE has many papers (shifts) per year, so those carry their own slug. */
