@@ -120,7 +120,7 @@ def find_markers(words, size):
             rows.setdefault(round(w[2] / 3), []).append(w)
         for row in rows.values():
             line = " ".join(w[5] for w in sorted(row, key=lambda w: w[1]))
-            if re.match(r"Q\.?\s*\d+\D{0,6}Q\.?\s*\d+\s+carry\b", line, re.I):
+            if re.search(r"Q\.?\s*\d+\D{0,6}Q\.?\s*\d+\s+carry\b", line, re.I):
                 banners.append((p, min(w[2] for w in row)))
     return marks, banners, mode_x
 
@@ -148,7 +148,7 @@ def build(exam, year, images_only=False):
         raise SystemExit(f"{exam} {year}: already reviewed (tools/jee_text): not rebuilding")
     pdf = SRC / code / f"{code}{year}.pdf"
     words, size = pdf_words(pdf)
-    ocr = not words
+    ocr = sum(1 for w in words if w[0] < len(size)) < 20 * (len(size) - 1)  # image-only paper (2017 scans keep a text layer only on the appended key page)
     if ocr:  # image-only paper: the same checks run on Tesseract's word boxes
         words, size = pdf_words_ocr(pdf)
     words = merge_q(words)
@@ -162,14 +162,15 @@ def build(exam, year, images_only=False):
     for w in words:
         if w[4] < 0.15 * size[1][1]:
             seen.setdefault((round(w[1]), round(w[2]), w[5]), set()).add(w[0])
-    header = [k for k, pgs in seen.items() if len(pgs) >= 0.8 * len(size)]  # running header: same text at the same position on nearly every page
-    head_pages = {p for p in size if any(re.sub(r"\W", "", k[2].lower()) in subj_name.lower().replace("-", " ").split() and p in seen[k] for k in header)}
-    header_ok = len(head_pages) >= 0.9 * len(size)
+    qp = marks[-1][0]  # the question pages: 2016-2018 papers append the key pages, which have no running header
+    header = [k for k, pgs in seen.items() if len({p for p in pgs if p <= qp}) >= 0.8 * qp]  # running header: same text at the same position on nearly every page
+    head_pages = {p for p in size if p <= qp and any(re.sub(r"\W", "", k[2].lower()) in subj_name.lower().replace("-", " ").split() and p in seen[k] for k in header)}
+    header_ok = len(head_pages) >= 0.9 * qp
     # ---- printed marks banners ("Q.11 - Q.30 Carry TWO marks each") vs the fixed JAM structure
     text = " ".join(w[5] for w in words)
     printed = {(int(a), int(b)): (1 if m.upper() == "ONE" else 2) for a, b, m in re.findall(r"Q\.\s*(\d+)\s*[–-]\s*Q\.\s*(\d+)\s*Carry\s+(ONE|TWO)", text, re.I)}
     bad = [(r, m) for r, m in printed.items() if any(MARKS(n) != m for n in range(r[0], r[1] + 1))]
-    ev = {"paper_header_names_subject": header_ok, "header_pages": f"{len(head_pages)}/{len(size)}", "printed_mark_banners": {f"{a}-{b}": m for (a, b), m in sorted(printed.items())},
+    ev = {"paper_header_names_subject": header_ok, "header_pages": f"{len(head_pages)}/{qp}", "printed_mark_banners": {f"{a}-{b}": m for (a, b), m in sorted(printed.items())},
           "banners_disagree_with_structure": bad, "markers": len(marks), "keys": len(keys), "ocr_markers": ocr}
     if not header_ok or bad or (not printed and not ocr):  # OCR cannot read the marks banners reliably: the key rows carry marks and are checked in jam_key
         raise SystemExit(f"{exam} {year}: subject/marks not verified: {ev}")
@@ -210,9 +211,11 @@ def build(exam, year, images_only=False):
             raise SystemExit(f"{exam} {year} q{n}: image {kb // 1000} KB (limit 200 KB)")
         typ = jam_type(n)
         # completeness: the words inside the crop hold the marker once and, for MCQ/MSQ, (B)(C)(D) exactly once and (A) at least once
-        inq = [w[5] for w in words if any(w[0] == p and a <= w[2] * PT and w[4] * PT <= b + PAD * PT for p, a, b in segs)]
-        opts = [inq.count(f"({c})") + inq.count(f"{c})") for c in "ABCD"]  # some papers print "A)" without the bracket
-        others = [t for t in inq if re.fullmatch(r"Q\.?\d+\.?", t) and t.strip("Q.") != str(n)]
+        inw = [w for w in words if any(w[0] == p and a <= w[2] * PT and w[4] * PT <= b + PAD * PT for p, a, b in segs)]
+        dup = lambda w: any(o is not w and o[0] == w[0] and abs(o[1] - w[1]) < 3 and abs(o[2] - w[2]) < 3 and (re.fullmatch(r"[A-Za-z]+Q\d+", o[5]) or re.fullmatch(r"Q\.?%d\.?" % n, o[5])) for o in inw)  # OCR: the digits pass repeats "MCQ1" as "Q1", or misreads the marker, in the same box
+        inq = [w[5] for w in inw]
+        opts = [sum(1 for t in inq if t.startswith(f"({c})") or t in (f"{c})", f"({c}")) for c in "ABCD"]  # "(A)X is granite": the label may be glued to the first word  # some papers print "A)" without the bracket
+        others = [w[5] for w in inw if re.fullmatch(r"Q\.?\d+\.?", w[5]) and w[5].strip("Q.") != str(n) and not dup(w) and (not ocr or abs(w[1] - mode_x) < 6)]  # OCR: stray digits-pass tokens sit off the marker column
         if not any(re.fullmatch(r"Q\.?%d\.?" % n, t) for t in inq) or others or (typ != "nat" and ((sum(o >= 1 for o in opts) < 3) if ocr else (opts[0] < 1 or opts[1:] != [1, 1, 1]))):  # (A) may also be a symbol in the stem; OCR may miss one label
             raise SystemExit(f"{exam} {year} q{n}: crop incomplete or mixed (markers {others}, options {opts})")
         q = {"id": f"{exam}-{year}-q{n:02d}", "number": n, "section": SECTION(n), "subject": subj, "chapter": "jam-unsorted", "subtopic": "all", "type": typ,

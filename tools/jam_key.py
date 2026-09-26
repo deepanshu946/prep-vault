@@ -16,6 +16,8 @@ ONE = rf"(?:MTA|Marks to All|{RANGE}|{LET}|{NUM})"
 KEY = rf"{ONE}(?:\s+(?:or|OR|and)\s+{ONE})*"
 SUBJECTS = {"PH", "CY", "MA", "MS", "GG", "EN", "BT"}
 TYPED = re.compile(r"^\s*(\d{1,2})\s+(?:\d{6,}\s+)?(?:\d\s+)?(?:[A-Z]{2}\s+)?(MCQ|MSQ|NAT)\b\s*(.*?)\s+([12])\s*$")
+BLK_M = re.compile(r"(?<![\d.])(\d{1,2})\s+(MCQ|MSQ|NAT)\b\s*(.*?)\s+([12])(?=\s+\d{1,2}\s+(?:MCQ|MSQ|NAT)\b|\s*$)")  # 2016: several "n TYPE key marks" blocks per line
+BLK_N = re.compile(r"(?<![\d.])(\d{1,2})\s+(MCQ|MSQ|NAT)\b\s*(.*?)(?=\s+\d{1,2}\s+(?:MCQ|MSQ|NAT)\b|\s*$)")  # 2018: no marks column
 PAIR = re.compile(rf"(?<![\d.\-])(\d{{1,2}})\s+({KEY})(?![\w.])")
 
 
@@ -64,7 +66,8 @@ def lines_layout(pdf):
 def lines_words(pdf, tol=2.5):
     out = []
     for page in pymupdf.open(pdf):
-        ws = sorted(((y0 + y1) / 2, x0, w) for x0, y0, x1, y1, w, *_ in page.get_text("words"))
+        rot = page.rotation_matrix  # 2016 key pages are rotated 90 degrees: read the words in the orientation a person sees
+        ws = sorted(((r.y0 + r.y1) / 2, r.x0, w) for x0, y0, x1, y1, w, *_ in page.get_text("words") for r in [pymupdf.Rect(x0, y0, x1, y1) * rot])
         rows, last = [], None
         for yc, x0, w in ws:  # a new row when the centre is > tol pt below the previous word's
             if last is None or yc - last > tol:
@@ -78,6 +81,9 @@ def lines_words(pdf, tol=2.5):
 def parse(lines):
     """({n: (value, alts, type_col, marks_col)}, problems) from the text lines of a key."""
     lines = [re.sub("[‐-―−]", "-", l) for l in lines]
+    lines = [re.sub(rf"\(\s*({NUM})\s*[,\s]\s*({NUM})\s*\)", r"\1 to \2", l) for l in lines]  # 2017 MS: "(2.0, 2.0)" / "(0.15 0.17)" ranges
+    lines = [re.sub(r"(?<=\d):(?=-?\d)", " to ", l) for l in lines]  # 2016 MA: "0.5:0.5"
+    lines = [re.sub(r"(?<=\d)(?:\s+-\s+|-)(?=\d)", " to ", re.sub(r"(?i)marks to all", "Marks to All", l)) for l in lines]  # 2017 GG: "300 - 300"; PH: "Marks to all"
     head = " ".join(lines[:12])
     has_section, has_subject = bool(re.search(r"\bSection\b", head)), bool(re.search(r"\bSubject\b", head))
     got, problems = {}, []
@@ -112,6 +118,22 @@ def parse(lines):
                 up, down = frag(lines[i - 1]), frag(lines[i + 1])
                 rest = " ".join(x for x in ((up if re.search(r"\b(?:or|OR|and)$", up) else ""), down) if x)
             put(n, rest, typ, marks)
+    elif sum(1 for l in lines for _ in (BLK_M if re.search(r"Mark", head) else BLK_N).finditer(l)) >= 50:  # typed blocks (2016, 2018)
+        has_marks = bool(re.search(r"Mark", head))
+        for i, l in enumerate(lines):
+            for m in (BLK_M if has_marks else BLK_N).finditer(l):
+                n, typ, rest = int(m[1]), m[2].lower(), m[3].strip()
+                if has_section:
+                    sec = {"mcq": "A", "msq": "B", "nat": "C"}[typ]
+                    tok = rest.split(None, 1)
+                    if tok and tok[0] == sec:
+                        rest = tok[1] if len(tok) == 2 else ""
+                if typ == "nat" and re.fullmatch(rf"1\s+{RANGE}", rest):  # 2018 MS Q58: the printed Section cell reads "1" instead of "C"
+                    rest = rest[1:].strip()
+                if not rest and 0 < i < len(lines) - 1:  # 2018: a long "x to y or z to w" key wraps around its row (first part above, rest below)
+                    pieces = [x.strip() for x in (lines[i - 1], lines[i + 1]) if x.strip() and not BLK_N.search(x) and re.fullmatch(rf"(?:{KEY}|to\s+{NUM})(?:\s+(?:or|OR))?", x.strip())]
+                    rest = " ".join(pieces)
+                put(n, rest, typ, int(m[4]) if has_marks else None)
     else:  # pair layouts (2019, 2021): "Q. No.  Key" blocks side by side
         for l in lines:
             for m in PAIR.finditer(l):
