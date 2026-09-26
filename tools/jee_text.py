@@ -79,7 +79,7 @@ def write_png(path, rows, width):
                            + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
 
 
-NEUTRAL_WM = {("jam_ph", "2024")}  # papers whose watermark is neutral grey (IIT Madras, grey level 219) and whose figures have no light-grey fills: grey 219 is whitened there too
+NEUTRAL_WM = set()  # ponytail: per-paper grey-watermark whitening (IIT Madras 2024) is superseded by tools/flatfield.py; kept as an option
 
 
 COLOR_WM = set()  # ponytail: whitening every saturated pixel removes the red/yellow IIT Guwahati 2023 bands but also breaks figure lines that cross them (tested on PH 2023): left empty
