@@ -79,8 +79,21 @@ def write_png(path, rows, width):
                            + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
 
 
-def crop(img, box, dest):
-    """Crop box (clamped, padded) and trim white margins."""
+def dewatermark(rows):
+    """IIT JAM page watermarks are pale and TINTED (lavender, cyan): whiten pale tinted pixels. Dark ink and neutral greys (light fills in diagrams) stay."""
+    out = []
+    for r in rows:
+        b = bytearray(r)
+        for i in range(0, len(b) - 2, 3):
+            lo, hi = min(b[i:i + 3]), max(b[i:i + 3])
+            if lo >= 185 and hi - lo >= 10:
+                b[i] = b[i + 1] = b[i + 2] = 255
+        out.append(bytes(b))
+    return out
+
+
+def crop(img, box, dest, clean=False):
+    """Crop box (clamped, padded) and trim white margins. clean: whiten the pale tinted page watermark (IIT JAM)."""
     w, h, rows = img
     x0, y0, x1, y1 = max(0, box[0] - PAD), max(0, box[1] - PAD), min(w, box[2] + PAD), min(h, box[3] + PAD)
     ink = lambda r, a, b: any(v < 200 for v in r[a * 3:b * 3])
@@ -90,7 +103,8 @@ def crop(img, box, dest):
     if not ys or not xs:
         raise SystemExit(f"{dest}: empty figure box {box}")
     a, b = max(x0, xs[0] - PAD), min(x1, xs[-1] + 1 + PAD)
-    write_png(dest, [r[a * 3:b * 3] for r in part[max(0, ys[0] - PAD):ys[-1] + 1 + PAD]], b - a)
+    out = [r[a * 3:b * 3] for r in part[max(0, ys[0] - PAD):ys[-1] + 1 + PAD]]
+    write_png(dest, dewatermark(out) if clean else out, b - a)
 
 
 # ---------------------------------------------------------------- helpers
@@ -233,7 +247,7 @@ def apply(verbose=True):
                     rel = f"img/{exam}/{paper}/{k}-f{i}.png"
                     if not (CONTENT / rel).exists():
                         img = img or read_png(CONTENT / scan)
-                        crop(img, box, CONTENT / rel)
+                        crop(img, box, CONTENT / rel, clean=exam.startswith("jam_"))
                     paths.append(rel)
             except SystemExit as err:  # a bad figure box: keep this question as its image until the box is fixed
                 print(f"jee_text: {exam}/{paper} {k}: {err}; left as image")

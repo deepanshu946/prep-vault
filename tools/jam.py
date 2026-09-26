@@ -9,6 +9,7 @@ import json, re, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jee_main import PT, _run, content_bottom, crop_rows, pdf_words, render_pages, write_png  # noqa: E402
+from jee_text import dewatermark  # noqa: E402
 from jam_key import jam_type, read_key  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -29,6 +30,26 @@ def paper_key(code, year):
         raise SystemExit(f"{code} {year}: no key file {f} (see sources/jam/README.md for the gaps)")
     keys, alts, _ = read_key(f)  # raises unless two independent readers agree on all 60 (tools/jam_key.py)
     return keys, alts
+
+
+def merge_q(words):
+    """Some papers (2021, 2023) print 'Q.' and '1' as two words: join a 'Q.'/'Q' with the digit word right of it on the same line into 'Q.1' (same order, one word)."""
+    digits = {}
+    for i, w in enumerate(words):
+        if re.fullmatch(r"\d{1,2}", w[5]):
+            digits.setdefault(w[0], []).append(i)
+    used, out = set(), []
+    for i, w in enumerate(words):
+        if i in used:
+            continue
+        if w[5] in ("Q.", "Q"):
+            hit = next((j for j in digits.get(w[0], []) if j not in used and abs(words[j][2] - w[2]) < 3 and 0 <= words[j][1] - w[3] < 12), None)
+            if hit is not None:
+                used.add(hit)
+                d = words[hit]
+                w = (w[0], w[1], min(w[2], d[2]), d[3], max(w[4], d[4]), "Q." + d[5])
+        out.append(w)
+    return out
 
 
 def find_markers(words, size):
@@ -74,6 +95,7 @@ def build(exam, year):
     words, size = pdf_words(pdf)
     if not words:
         raise SystemExit(f"{pdf}: no text layer (image-only paper: markers need OCR)")
+    words = merge_q(words)
     keys, alts = paper_key(code, year)
     marks, banners, mode_x = find_markers(words, size)
     nums = [m[1] for m in marks]
@@ -85,7 +107,7 @@ def build(exam, year):
         if w[4] < 0.15 * size[1][1]:
             seen.setdefault((round(w[1]), round(w[2]), w[5]), set()).add(w[0])
     header = [k for k, pgs in seen.items() if len(pgs) >= 0.8 * len(size)]  # running header: same text at the same position on nearly every page
-    head_pages = {p for p in size if any(k[2].lower() in subj_name.lower().replace("-", " ").split() and p in seen[k] for k in header)}
+    head_pages = {p for p in size if any(re.sub(r"\W", "", k[2].lower()) in subj_name.lower().replace("-", " ").split() and p in seen[k] for k in header)}
     header_ok = len(head_pages) >= 0.9 * len(size)
     # ---- printed marks banners ("Q.11 - Q.30 Carry TWO marks each") vs the fixed JAM structure
     text = " ".join(w[5] for w in words)
@@ -122,7 +144,7 @@ def build(exam, year):
             segs = [(pg, y0, bottom[pg])] + [(mid, top_px, bottom[mid]) for mid in range(pg + 1, nxt[0])]
             if nxt[1] - head > 30:  # the next stop is well below the header: this question continues on that page
                 segs.append((nxt[0], top_px, int((nxt[1] - PAD) * PT)))
-        rows = [r for p, a, b in segs for r in crop_rows(pages[p], a, b, x0, x1)]
+        rows = dewatermark([r for p, a, b in segs for r in crop_rows(pages[p], a, b, x0, x1)])  # pale tinted page watermark -> white (Paddle then never reads it)
         kb = write_png(imgdir / f"q{n:02d}.png", rows, x1 - x0)
         if kb > 200_000:
             raise SystemExit(f"{exam} {year} q{n}: image {kb // 1000} KB (limit 200 KB)")
