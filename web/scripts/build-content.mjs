@@ -15,6 +15,14 @@ const PRIVATE = ['sources.json', 'reviews.json', 'review_queue.json', 'correctio
 const HEAVY = ['img', 'pyq', 'bank']
 fs.cpSync(SRC, DST, { recursive: true, filter: (f) => { const rel = path.relative(SRC, f); return !PRIVATE.includes(rel) && !(SLIM && HEAVY.includes(rel.split(path.sep)[0])) } })
 
+// Only images a published question shows are deployed: drafts and the unused whole-question scans would push the site past the host's 20,000-file limit.
+const usedImgs = new Set()
+const collectImgs = (v) => {
+  if (typeof v === 'string') for (const m of v.matchAll(/img\/[^\s)"'\]]+?\.(?:png|jpe?g|svg|webp|gif)/gi)) usedImgs.add(m[0])
+  else if (Array.isArray(v)) v.forEach(collectImgs)
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'scan') collectImgs(x)
+}
+
 const taxonomy = JSON.parse(fs.readFileSync(path.join(SRC, 'taxonomy.json'), 'utf8'))
 const papers = [], bank = [], counts = {}, shards = {}
 const counts_by = { pyq: {}, bank: {} } // same shape as counts, split by kind for the PYQ / question-bank sections
@@ -28,7 +36,8 @@ for (const kind of ['pyq', 'bank']) {
     let doc
     try { doc = JSON.parse(fs.readFileSync(abs, 'utf8')) } catch (e) { console.warn(`skip ${file}: ${e.message}`); continue }
     const meta = doc.meta ?? {}, qs = doc.questions ?? []
-    if (meta.draft) { console.log(`held back (draft, not fully reviewed): ${file}`); continue } // JAM papers stay off the site until every question is reviewed and tagged
+    if (meta.draft) { console.log(`held back (draft, not fully reviewed): ${file}`); continue }
+    collectImgs(doc.questions) // JAM papers stay off the site until every question is reviewed and tagged
     const live = qs.filter((q) => !q.dropped && !q.retired)
     const chapters = [...new Set(live.map((q) => `${q.subject}/${q.chapter}`))]
     const group = kind === 'pyq' ? 'pyq' : file.split('/')[1]
@@ -61,6 +70,15 @@ for (const kind of ['pyq', 'bank']) {
       }),
     })
   }
+}
+// prune the copied images down to the referenced ones
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]))
+const imgRoot = path.join(DST, 'img')
+let pruned = 0
+if (fs.existsSync(imgRoot)) {
+  for (const f of walk(imgRoot)) if (!usedImgs.has(path.relative(DST, f).split(path.sep).join('/'))) { fs.unlinkSync(f); pruned++ }
+  const rmEmpty = (x) => { for (const e of fs.readdirSync(x, { withFileTypes: true })) if (e.isDirectory()) rmEmpty(path.join(x, e.name)); if (!fs.readdirSync(x).length) fs.rmdirSync(x) }
+  for (const d of fs.readdirSync(imgRoot)) rmEmpty(path.join(imgRoot, d))
 }
 papers.sort((a, b) => a.exam.localeCompare(b.exam) || b.year - a.year || (b.date ?? '').localeCompare(a.date ?? '') || a.file.localeCompare(b.file))
 
