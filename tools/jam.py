@@ -45,6 +45,14 @@ def find_markers(words, size):
         for a, b in zip(ws, ws[1:]):
             if a[5].lower() == "section" and abs(a[1] - mode_x) < 15 and re.fullmatch(r"[ABC]:?", b[5]) and abs(a[2] - b[2]) < 3:
                 banners.append((p, a[2]))
+    for p, ws in by_page.items():  # 2016-2021 style banner line: "Q. 11 - Q. 30 carry two marks each."
+        rows = {}
+        for w in ws:
+            rows.setdefault(round(w[2] / 3), []).append(w)
+        for row in rows.values():
+            line = " ".join(w[5] for w in sorted(row, key=lambda w: w[1]))
+            if re.match(r"Q\.?\s*\d+\s*[–-]\s*Q\.?\s*\d+\s+carry\b", line, re.I):
+                banners.append((p, min(w[2] for w in row)))
     return marks, banners, mode_x
 
 
