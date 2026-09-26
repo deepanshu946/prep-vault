@@ -21,8 +21,8 @@ Read with `ingestion/HANDOFF_NEW_EXAM.md` (on branch figmark-old2 until it is me
 ## Status (2026-09-27 ~02:10) — PR #34 (branch worktree-jam-pyq)
 | stage | papers |
 |---|---|
-| **DONE** (reviewed, tagged, key = strict two-extraction read of the official key, practice on, published) — 51 | PH 2019-2024, 2026; **CY 2016, 2018-2026 (all 9 built)**; MA 2021; MS 2016, 2018, 2021-2026; EN 2021-2026; GG 2016, 2018, 2021-2026 |
-| Paddle-read, waiting for the user's review (review site :8766) | MA 2016, 2018, 2022-2026; PH 2016, 2018, 2025 |
+| **DONE** (reviewed, tagged, key = strict two-extraction read of the official key, practice on, published) — 54 | **PH 2016, 2018-2026 (all 10 built)**; CY 2016, 2018-2026; MA 2021; MS 2016, 2018, 2021-2026; EN 2021-2026; GG 2016, 2018, 2021-2026 |
+| Paddle-read, waiting for the user's review (review site :8766) | MA 2016, 2018, 2022-2026 |
 | Not buildable yet | 2017 (scans); MA/MS/GG 2019-2020 (no final key found); 2012-2015 (no key) |
 
 ## Publishing (since 2026-09-26): agents do NOT publish
