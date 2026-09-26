@@ -18,14 +18,20 @@ Read with `ingestion/HANDOFF_NEW_EXAM.md` (on branch figmark-old2 until it is me
 - `tools/build_all.py` fails on main (sources.json lists JEE builders that do not exist) and regenerates ~1200 unrelated files: do not run it in this branch.
 - The Monitor watcher expires after 30 min: re-arm ONE, not two.
 
-## Status at hand-off (2026-09-26 ~15:40) — 38 papers, PR #31 (branch worktree-jam-pyq)
+## Status (2026-09-26 late) — PR #31 (branch worktree-jam-pyq)
 | stage | papers |
 |---|---|
-| **LIVE on the site** (reviewed, tagged, key verified visually, practice on) — 5 | PH 2020, 2022, 2023, 2024, 2026 |
-| Reviewed by the user, not finished — 1 | CY 2026 (56/60 text, 3 rejects to transcribe, then tag; key check) |
-| Paddle-read, waiting for the user's review — 15 | PH 2019, 2021; CY 2019-2024; MA 2021-2024, 2026; MS 2021, 2022 |
-| Built (PNG + key + subject), waiting for Paddle — 17 | EN 2021-2026; GG 2021-2026; MA 2025; MS 2023, 2024, 2026; PH 2025 |
+| **LIVE** (reviewed, tagged, key checked against the official key page, practice on) — 11 | PH 2019, 2020, 2021, 2022, 2023, 2024, 2026; CY 2023, 2024, 2026; MA 2021 |
+| Paddle-read, waiting for the user's review | PH 2019 done -> see above; CY 2019-2022; MA 2022-2024, 2026; MS 2021, 2022 |
+| Built (PNG + key + subject), waiting for Paddle | EN 2021-2026; GG 2021-2026; MA 2025; MS 2023, 2024, 2026; PH 2025 |
 | Not buildable yet | CY 2025, MS 2025 (OCR marker checks fail); MA/MS/GG 2019-2020 (no final key); all 2012-2018 (2016-2018 keys are inside the paper PDFs, parser not written) |
+
+## How the last batch was finished (and what the user decided)
+- **User instruction: check only the questions the user rejected; do not audit every question** (a full visual audit of PH 2019/2021, CY 2023/2024 found real misreads — see below — but the user prefers speed; keep the audit to the rejects unless asked). Rejects = questions missing from `tools/jee_text/<exam>/<paper>.json`; transcribe from the image with `python -m ingestion review resolve FILE.json` (keeps tags, validates LaTeX).
+- Errors the reviewed reads contained (all fixed in the six papers above, unaudited papers may have the same): `\overrightarrow{i}` for hats, dropped formulas (MA 2021 Q16, CY 2023 Q18), a whole reaction scheme missing (CY 2023 Q41), wrong option (CY 2023 Q20 "p" for "r"), truncated stems (MA 2021 Q57), diagram/figure labels and page footers pasted into stems/options, blanks lost ("is $\rho$" for a blank), text on the wrong side of `{figN}`, `\ce{}` (mhchem is NOT loaded on the site: use `\mathrm{}`), chemical formulas as `CH_{3}` outside `$...$`. `tools/jam_recheck.py scan <exam>/<paper>` finds the mechanical ones (footers, watermark words, unbalanced math, LaTeX outside math, duplicate options).
+- `tools/jam_audit_img.py exam year 1 2 3` renders padded crops straight from the source PDF (the review crops can clip the top line, e.g. an exponent, or cut a tall matrix: MA 2021 Q58-60).
+- Keys: all six papers' stored answers were compared with the official key pages by eye (MCQ, MSQ, NAT ranges, "or" alternatives, MTA).
+- Tags: cold start, Claude decided all 360 from the syllabus chapters (`review tags FILE`). Re-Finalizing a paper in the review site drops tags and can re-introduce misreads that were fixed by hand (PH 2020 Q6 lost its overbar again): do not re-Finalize a paper that is already live.
 
 ## Do next (in order)
 1. Background jobs may still be running: `pgrep -fl "conveyor|chain"` (Paddle chain: MA -> MS -> GG -> EN, then a second pass), review site `:8766` (`tools/figmark.py --root data/review_jam`; link new reads with symlinks into data/review_jam and restart). If they died, restart: `.venv/bin/python -m ingestion.conveyor --exam jam_<x>` one exam at a time.
