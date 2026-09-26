@@ -27,7 +27,12 @@ REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
 TEXT = REPO / "tools/jee_text"
 TAX = json.loads((CONTENT / "taxonomy.json").read_text())
-TREE = {s["id"]: {c["id"]: set(c["subtopics"]) for c in s["chapters"] if c["id"] != "jee-unsorted"} for s in TAX["subjects"]}
+TREE = {s["id"]: {c["id"]: set(c["subtopics"]) for c in s["chapters"] if not c["id"].endswith("-unsorted")} for s in TAX["subjects"]}
+
+
+def unsorted(exam):
+    """Placeholder chapter of questions that have text but no tag yet."""
+    return "jam-unsorted" if exam.startswith("jam_") else "jee-unsorted"
 FIG = re.compile(r"\{fig(\d+)\}")
 _P = REPO / "tools/jee_transcribe/figs_pending.json"
 PENDING = set(json.loads(_P.read_text())["papers"]) if _P.exists() else set()
@@ -250,12 +255,12 @@ def apply(verbose=True):
             if e.get("chapter") is not None:
                 q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
             else:  # untagged text: mock-only until tagged
-                q["chapter"], q["subtopic"] = "jee-unsorted", "all"
+                q["chapter"], q["subtopic"] = unsorted(exam), "all"
             q["scan"] = scan
             done += 1
         live = [q for q in doc["questions"] if not q.get("retired")]
         # practice mode needs every question to have text AND a chapter (untagged text stays mock-only)
-        doc["meta"]["practice"] = done == len(live) and all(q.get("chapter") != "jee-unsorted" for q in live)
+        doc["meta"]["practice"] = done == len(live) and all(q.get("chapter") != unsorted(exam) for q in live)
         path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
         if verbose:
             print(f"jee_text: {exam}/{paper}: {done}/{len(live)} questions with text{' (practice on)' if doc['meta']['practice'] else ''}")
