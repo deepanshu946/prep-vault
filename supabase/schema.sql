@@ -13,11 +13,13 @@ create table if not exists questions (
   seq     int  not null,           -- global order, keeps chapter/paper order stable across pages
   subject text not null,
   chapter text not null,
+  exams   text[] not null default '{}', -- exams this question counts for (paper's exam, or a bank item's exam_tags): what a per-exam paywall policy keys on
   live    boolean not null,        -- not dropped/retired and paper is chapter-practice (mirrors build-content.mjs)
   doc     jsonb not null,          -- the whole question, verbatim: the frontend reads this and nothing else
   build   text not null
 );
 create index if not exists questions_chapter on questions (subject, chapter, seq) where live;
+create index if not exists questions_exams on questions using gin (exams);
 create index if not exists questions_file on questions (file, seq);
 
 -- Public read-only; writes need the service-role key (bypasses RLS).
