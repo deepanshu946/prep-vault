@@ -21,8 +21,7 @@ Read with `ingestion/HANDOFF_NEW_EXAM.md` (on branch figmark-old2 until it is me
 ## Status (2026-09-27 ~02:10) — PR #34 (branch worktree-jam-pyq)
 | stage | papers |
 |---|---|
-| **DONE** (reviewed, tagged, key = strict two-extraction read of the official key, practice on, published) — 54 | **PH 2016, 2018-2026 (all 10 built)**; CY 2016, 2018-2026; MA 2021; MS 2016, 2018, 2021-2026; EN 2021-2026; GG 2016, 2018, 2021-2026 |
-| Paddle-read, waiting for the user's review (review site :8766) | MA 2016, 2018, 2022-2026 |
+| **DONE** (reviewed, tagged, key = strict two-extraction read of the official key, practice on, published) — 61 | PH 2016, 2018-2026; CY 2016, 2018-2026; **MA 2016, 2018, 2021-2026 (all 8 built)**; MS 2016, 2018, 2021-2026; EN 2021-2026; GG 2016, 2018, 2021-2026 |
 | Not buildable yet | 2017 (scans); MA/MS/GG 2019-2020 (no final key found); 2012-2015 (no key) |
 
 ## Publishing (since 2026-09-26): agents do NOT publish
@@ -48,3 +47,6 @@ The live site reads Supabase (questions/papers) + AWS S3/CloudFront (images), no
 
 ## CY 2025 was processed without any user review (2026-09-27, ~6m45s wall clock)
 All 60 Paddle reads were audited against the images (montage per 3-6 questions, `blocks.py`-style ink-band detection for figure boxes), 41 structures/schemes cut as figures, tags from `tags_cy.py`, key = strict reader. See the git log of `tools/jee_text/jam_cy/2025.json`.
+
+## MA (last exam, 2026-09-27)
+MA text had the most defects: missing equations after `Let`/`define` (2023 Q4, 14, 17, 26, 32, 33, 43, 52, 58), `\in\mathbb{R}` renderer quirk (needs a space: every store fixed with a safe regex, never split `\int`/`\infty`), `<p<e` looks like an HTML tag (write `< p <`), wrong exponents/indices (2023 Q42 `P_4`, Q50 `1/n`, Q48 `\mathbb{R}^3`), 4-space indented lines (markdown code block). 36 rejects transcribed by Claude; the rest was human-verified by the user and only mechanically fixed.
