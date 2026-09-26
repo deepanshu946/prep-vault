@@ -5,7 +5,7 @@ A JAM paper is 60 questions: Q1-30 MCQ (A), Q31-40 MSQ (B), Q41-60 NAT (C); 1 ma
 Every paper is ONE subject, printed in the page header; it is checked on the pages and stored on each question.
 Usage: python3 tools/jam.py jam_ph 2026        (run with the .venv python: PyMuPDF reads the key, poppler the pages)
 """
-import json, re, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jee_main import PT, _run, content_bottom, crop_rows, pdf_words, render_pages, write_png  # noqa: E402
@@ -125,9 +125,26 @@ def find_markers(words, size):
     return marks, banners, mode_x
 
 
-def build(exam, year):
+def render_clean(pdf, last_page, tmp):
+    """{page: (w, h, rgb)} of the pages with the page watermark divided out (tools/flatfield.py, numpy in .venv-vlm); None if that is not possible (scan, few pages, no numpy)."""
+    py = REPO / ".venv-vlm/bin/python"
+    if not py.exists():
+        return None
+    out = Path(tmp) / "ff"
+    if subprocess.run([str(py), str(REPO / "tools/flatfield.py"), str(pdf), "130", str(out)], capture_output=True).returncode:
+        return None
+    res = {}
+    for p in range(1, last_page + 1):
+        raw = (out / f"p{p}.ppm").read_bytes()
+        m = re.match(rb"P6\s+(\d+)\s+(\d+)\s+255\s", raw)
+        res[p] = (int(m[1]), int(m[2]), raw[m.end():])
+    return res
+
+
+def build(exam, year, images_only=False):
+    """images_only: redo the PNGs only (same geometry, cleaner pixels) for a paper that already exists or is already reviewed; nothing else is written."""
     code, subj, subj_name, title = EXAMS[exam]
-    if (REPO / "tools/jee_text" / exam / f"{year}.json").exists():
+    if not images_only and (REPO / "tools/jee_text" / exam / f"{year}.json").exists():
         raise SystemExit(f"{exam} {year}: already reviewed (tools/jee_text): not rebuilding")
     pdf = SRC / code / f"{code}{year}.pdf"
     words, size = pdf_words(pdf)
@@ -165,11 +182,12 @@ def build(exam, year):
     last_page = marks[-1][0]
     with tempfile.TemporaryDirectory() as tmp:
         pages = render_pages(pdf, range(1, last_page + 1), tmp)
+        clean = (None if ocr else render_clean(pdf, last_page, tmp)) or pages  # crop geometry comes from `pages`, pixels from `clean`
     bottom = {p: content_bottom(pages[p], top_px, limit_px) for p in pages}
     ends = [(w[0], w[2]) for w, w2 in zip(words, words[1:]) if w[5] == "END" and w2[5] == "OF" and w2[0] == w[0] and abs(w2[2] - w[2]) < 3]  # "END OF THE QUESTION PAPER"
     stops = sorted([(m[0], m[2], "q") for m in marks] + [(p, y, "s") for p, y in banners + ends])  # question starts and section banners in page order
     imgdir = CONTENT / "img" / exam / str(year)
-    for old in imgdir.glob("q*.png") if imgdir.exists() else []:
+    for old in imgdir.glob("q*.png") if imgdir.exists() and not images_only else []:
         old.unlink()
     out = []
     for i, (pg, n, y) in enumerate([(m[0], m[1], m[2]) for m in marks]):
@@ -183,14 +201,17 @@ def build(exam, year):
             segs = [(pg, y0, bottom[pg])] + [(mid, top_px, bottom[mid]) for mid in range(pg + 1, nxt[0])]
             if nxt[1] - head > 30:  # the next stop is well below the header: this question continues on that page
                 segs.append((nxt[0], top_px, int((nxt[1] - PAD) * PT)))
-        rows = dewatermark([r for p, a, b in segs for r in crop_rows(pages[p], a, b, x0, x1)])  # pale tinted page watermark -> white (Paddle then never reads it)
-        kb = write_png(imgdir / f"q{n:02d}.png", rows, x1 - x0)
+        rows = [r for p, a, b in segs for r in crop_rows(clean[p], a, b, x0, x1)]  # watermark divided out (flat-field)
+        if clean is pages:  # no flat-field possible (scan, few pages): whiten the pale tinted watermark instead
+            rows = dewatermark(rows)
+        kb = write_png(imgdir / f"q{n:02d}.tmp.png", rows, x1 - x0)
+        os.replace(imgdir / f"q{n:02d}.tmp.png", imgdir / f"q{n:02d}.png")  # atomic: a running Paddle read never sees a half-written file
         if kb > 200_000:
             raise SystemExit(f"{exam} {year} q{n}: image {kb // 1000} KB (limit 200 KB)")
         typ = jam_type(n)
         # completeness: the words inside the crop hold the marker once and, for MCQ/MSQ, (B)(C)(D) exactly once and (A) at least once
         inq = [w[5] for w in words if any(w[0] == p and a <= w[2] * PT and w[4] * PT <= b + PAD * PT for p, a, b in segs)]
-        opts = [inq.count(f"({c})") for c in "ABCD"]
+        opts = [inq.count(f"({c})") + inq.count(f"{c})") for c in "ABCD"]  # some papers print "A)" without the bracket
         others = [t for t in inq if re.fullmatch(r"Q\.?\d+\.?", t) and t.strip("Q.") != str(n)]
         if not any(re.fullmatch(r"Q\.?%d\.?" % n, t) for t in inq) or others or (typ != "nat" and ((sum(o >= 1 for o in opts) < 3) if ocr else (opts[0] < 1 or opts[1:] != [1, 1, 1]))):  # (A) may also be a symbol in the stem; OCR may miss one label
             raise SystemExit(f"{exam} {year} q{n}: crop incomplete or mixed (markers {others}, options {opts})")
@@ -212,6 +233,8 @@ def build(exam, year):
             "license": f"Official question paper and answer key (JAM {year}), reproduced for education",
             "sections": [{"id": "A", "name": "Section A · MCQ", "type": "mcq"}, {"id": "B", "name": "Section B · MSQ", "type": "msq"}, {"id": "C", "name": "Section C · NAT", "type": "nat"}],
             "negative_fraction": {"mcq": 1 / 3, "msq": 0, "nat": 0}, "msq_scoring": "all-or-nothing"}
+    if images_only:
+        return imgdir, ev
     path = CONTENT / "pyq" / exam / f"{year}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"meta": meta, "questions": out}, indent=1, ensure_ascii=False))
@@ -224,5 +247,13 @@ def build(exam, year):
 
 
 if __name__ == "__main__":
-    path, ev = build(sys.argv[1], int(sys.argv[2]))
-    print(path, json.dumps(ev))
+    if sys.argv[1] == "images":  # python tools/jam.py images [exam year]: refresh the PNGs of one paper, or of every paper that exists
+        todo = [(sys.argv[2], int(sys.argv[3]))] if len(sys.argv) > 3 else [(f.parent.name, int(f.stem)) for f in sorted((CONTENT / "pyq").glob("jam_*/20*.json")) if f.parent.name in EXAMS]
+        for exam, year in todo:
+            try:
+                print(exam, year, build(exam, year, images_only=True)[0], flush=True)
+            except SystemExit as e:
+                print(exam, year, "SKIPPED:", str(e)[:200], flush=True)
+    else:
+        path, ev = build(sys.argv[1], int(sys.argv[2]))
+        print(path, json.dumps(ev))

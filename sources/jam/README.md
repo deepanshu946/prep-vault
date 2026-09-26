@@ -30,8 +30,12 @@ Paper format (2016+): 60 questions / 100 marks. A = 30 MCQ (Q1-10 1 mark, Q11-30
 - 2016: 60/60 for all five. 2017/2018: a few lines missed by the parser (PH 2017 Q29, PH 2018 Q47/Q56, CY 2018 Q56: wrapped "or" alternatives) -> read visually when built.
 - Keys can list several accepted answers ("A or B"), ranges for NAT, and "MTA"/dropped questions: the builder must keep them (`alt_answers`).
 
+## Status (see also PR #31)
+Built as drafts (per-question PNG + verified subject + official key) for: PH 2019-2026, CY 2019-2024/2026, MA 2021-2024/2026, MS 2021-2023/2026, GG 2021-2024/2026, EN 2021-2024/2026 (2025 papers are image-only: markers by Tesseract, `tools/jam.py`).
+A draft (`meta.draft`) stays off the site until every question is reviewed text + tagged. Keys: `tools/jam_key.py` (two independent extractions must agree; the repo's `parse_jam_key` is wrong for NAT "or" alternatives).
+
 ## Caveats / gaps
-- **No key** for MA/MS/GG 2019 and 2020 (official hosts `jam.iitkgp.ac.in` / `jam.iitk.ac.in` are offline; Wayback holds only the PH/CY/BL/BT files). Held until a source is found.
+- **No key** for MA/MS/GG 2019 and 2020. A mirror of the 2019 MA key exists (careers360 `MA_key_ga3KwAp.pdf`, Word 2016, created 25 Feb 2019 = the *provisional* model key, 60/60 parses) but the FINAL key came later and could not be found, so it is NOT used (official hosts `jam.iitkgp.ac.in` / `jam.iitk.ac.in` are offline; Wayback holds only the PH/CY/BL/BT files). Held until a source is found.
 - The official archive lists **no** answer keys; keys come from each year's own JAM site (the sites above are gone or replaced, hence Wayback).
 - 2025 archive papers have no text layer (image PDFs); 2013/2014/2017 scans too. Text layers of 2022+ papers use math fonts (garbled equations).
 - Question order/option order in JAM papers is that of the *master* paper; candidate response sheets may differ (the official note says so).
