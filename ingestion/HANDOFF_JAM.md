@@ -18,16 +18,15 @@ Read with `ingestion/HANDOFF_NEW_EXAM.md` (on branch figmark-old2 until it is me
 - `tools/build_all.py` fails on main (sources.json lists JEE builders that do not exist) and regenerates ~1200 unrelated files: do not run it in this branch.
 - The Monitor watcher expires after 30 min: re-arm ONE, not two.
 
-## Status (2026-09-26 late) — PR #31 (branch worktree-jam-pyq)
+## Status (2026-09-27 night) — PR #34 (branch worktree-jam-pyq)
 | stage | papers |
 |---|---|
-| **LIVE** (reviewed, tagged, key checked against the official key page, practice on) — 11 | PH 2019, 2020, 2021, 2022, 2023, 2024, 2026; CY 2023, 2024, 2026; MA 2021 |
-| Paddle-read, waiting for the user's review (review site :8766, 29+ papers) | CY 2019-2022, 2025; EN 2021-2026; GG 2021-2026; MA 2022-2026; MS 2021-2024, 2025, 2026; PH 2025 |
-| Built 2026-09-26 late, Paddle read queued/running (`ingestion.conveyor --exam jam_x`) | 2016: PH, CY, MA, MS, GG; 2018: PH, CY, MA, MS, GG |
-| Not buildable yet | 2017 (all five: scans, OCR finds no running header and 58/60 markers for MA); MA/MS/GG 2019-2020 (no final key found); 2012-2015 (no key) |
+| **DONE** (reviewed, tagged, key = strict two-extraction read of the official key, practice on) — 38 | PH 2019-2024, 2026; CY 2019, 2023, 2024, 2026; MA 2021; **MS 2016, 2018, 2021-2026 (all 8)**; **EN 2021-2026 (all 6)**; **GG 2016, 2018, 2021-2024** |
+| Paddle-read, waiting for the user's review (review site :8766) | CY 2016, 2018, 2020-2022, 2025; GG 2025, 2026; MA 2016, 2018, 2022-2026; PH 2016, 2018, 2025 |
+| Not buildable yet | 2017 (scans); MA/MS/GG 2019-2020 (no final key found); 2012-2015 (no key) |
 
 ## Publishing (since 2026-09-26): agents do NOT publish
-The live site reads Supabase (questions/papers) + AWS S3/CloudFront (images), not the git files (see CLAUDE.md on branch worktree-content-supabase, `supabase/README.md`). After a JAM batch is finished: commit, push, PR, then tell the user to publish: `python3 tools/build_all.py` is NOT usable here (exits 1: `tools/papers/jee_main_2015.py` missing, and it rewrites ~1,180 JEE files: if you ran it, `git checkout -- . ':!content/pyq/jam_*' ':!content/img/jam_*'`), so use `(cd web && npm run content)`, `python3 tools/publish_supabase.py --dry-run` (offline; last run: 226 papers, 0 mismatches), then the user runs `python3 tools/publish_supabase.py` (db + images) and `--verify`. Every JAM paper carries `meta.exam` (jam_ph ...), which becomes `questions.exams`. Never touch `.env.publish`.
+The live site reads Supabase (questions/papers) + AWS S3/CloudFront (images), not the git files (see CLAUDE.md on branch worktree-content-supabase, `supabase/README.md`). After a JAM batch is finished: commit, push, PR, then tell the user to publish: `python3 tools/build_all.py` is NOT usable here (exits 1: `tools/papers/jee_main_2015.py` missing, and it rewrites ~1,180 JEE files: if you ran it, `git checkout -- . ':!content/pyq/jam_*' ':!content/img/jam_*'`), so use `(cd web && npm run content)`, `python3 tools/publish_supabase.py --dry-run` (offline; last run: 226 papers, 0 mismatches), then the user runs `python3 tools/publish_supabase.py` (db + images) and `--verify`. Every JAM paper carries `meta.exam` (jam_ph ...), which becomes `questions.exams`. Never touch `.env.publish`. **2026-09-27: the user explicitly authorised the publish for the papers above** (`(cd web && npm run content)`, `--dry-run` 0 mismatches, `livecmp`-style check that no live paper is missing from the build because the DB step deletes rows of older builds, then `.venv/bin/python tools/publish_supabase.py` from a shell that has the `.env.publish` variables, then `--verify`).
 
 ## How the last batch was finished (and what the user decided)
 - **User instruction: check only the questions the user rejected; do not audit every question** (a full visual audit of PH 2019/2021, CY 2023/2024 found real misreads — see below — but the user prefers speed; keep the audit to the rejects unless asked). Rejects = questions missing from `tools/jee_text/<exam>/<paper>.json`; transcribe from the image with `python -m ingestion review resolve FILE.json` (keeps tags, validates LaTeX).
@@ -35,6 +34,10 @@ The live site reads Supabase (questions/papers) + AWS S3/CloudFront (images), no
 - `tools/jam_audit_img.py exam year 1 2 3` renders padded crops straight from the source PDF (the review crops can clip the top line, e.g. an exponent, or cut a tall matrix: MA 2021 Q58-60).
 - Keys: all six papers' stored answers were compared with the official key pages by eye (MCQ, MSQ, NAT ranges, "or" alternatives, MTA).
 - Tags: cold start, Claude decided all 360 from the syllabus chapters (`review tags FILE`). Re-Finalizing a paper in the review site drops tags and can re-introduce misreads that were fixed by hand (PH 2020 Q6 lost its overbar again): do not re-Finalize a paper that is already live.
+
+## Cleanups the reviewed text needed again this round (scan for them before tagging)
+- Stem/option tails from the page: `SECTION - B/C ... (MSQ)/(NAT)` glued to option 4 of Q30/Q40, `_____` separator lines at the end of options/stems, `Q.NN` and `( ) NN` number prefixes at the start of stems (EN 2026: 29 stems), a match-table read into option 4 instead of the stem (GG 2022 Q15, GG 2023 Q27), `\uwave{}`/`\underline{th}` for a degree sign or a superscript (GG 2023 Q46 "46°" was read "46th"), matrices/cases `\begin{cases}` lost their conditions (EN 2023 Q40).
+- `tools/jee_text.py check_entry` false positives for geology terms (interference figure, triangular diagram) are excluded.
 
 ## Do next (in order)
 1. Background jobs may still be running: `pgrep -fl "conveyor|chain"` (Paddle chain: MA -> MS -> GG -> EN, then a second pass), review site `:8766` (`tools/figmark.py --root data/review_jam`; link new reads with symlinks into data/review_jam and restart). If they died, restart: `.venv/bin/python -m ingestion.conveyor --exam jam_<x>` one exam at a time.
