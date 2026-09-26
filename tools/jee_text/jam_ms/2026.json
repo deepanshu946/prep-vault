@@ -1,0 +1,766 @@
+{
+ "q01": {
+  "stem": "If $R$ denotes the radius of convergence of the power series\n$\\sum_{n=1}^{\\infty}\\left(\\frac{2\\cdot4\\cdot6\\cdots2n}{2\\cdot5\\cdot8\\cdots(3n-1)}\\right)^2x^n$,\nthen which one of the following statements is true?",
+  "options": [
+   "$9R=4$",
+   "$4R=9$",
+   "$R=1$",
+   "$2R=1$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "power-series",
+  "tagged_by": "claude"
+ },
+ "q02": {
+  "stem": "Let $g: \\mathbb{R} \\to \\mathbb{R}$ be a function defined by $g(x) = \\int_{0}^{x^3} (t^2 - 9t + 8) dt$.\nWhich one of the following statements is NOT true?",
+  "options": [
+   "$g$ has a local minimum at x = 1",
+   "$g$ has a point of inflection at x = 0",
+   "x = 0, x = 1, x = 2 are critical points of g",
+   "$g''(x) = 0$ has at least two distinct solutions, where $g''$ denotes the second order derivative of g"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q03": {
+  "stem": "Let $A$ be a $2 \\times 2$ real symmetric matrix such that the trace of $A$ is 6 and the determinant of $A$ is 5. Which one of the following statements is true?",
+  "options": [
+   "$A - I_2$ is positive definite",
+   "$A - 3I_2$ is negative definite",
+   "$A^2 + A - 3I_2$ is positive definite",
+   "$A^2 - 6A$ is negative definite"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q04": {
+  "stem": "Let X be a positive continuous random variable. Consider the transformation $Y = X^{4}$. Then, the Jacobian of the inverse transformation is",
+  "options": [
+   "$\\frac{3}{4} y^{-\\frac{3}{4}}$",
+   "$y^{\\frac{3}{4}}$",
+   "$\\frac{1}{4} y^{-\\frac{3}{4}}$",
+   "$y^{\\frac{1}{4}}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "transformations",
+  "tagged_by": "claude"
+ },
+ "q05": {
+  "stem": "A retail shop sells three brands of tea, namely Brand A, Brand B, and Brand C, and each in two varieties, namely regular and premium. The proportion of customers buying the Brands A, B, and C are 40%, 35%, and 25%, respectively. Out of those customers who buy Brand A, 30% buy the premium variety, out of those who buy Brand B, 40% buy the premium variety, while out of those who buy Brand C, 60% buy the premium variety. Given that a randomly selected customer has bought the premium variety of tea, the probability that he/she has bought Brand B equals",
+  "options": [
+   "$\\frac{14}{41}$",
+   "$\\frac{13}{31}$",
+   "$\\frac{15}{51}$",
+   "$\\frac{16}{61}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "conditional-bayes",
+  "tagged_by": "claude"
+ },
+ "q06": {
+  "stem": "Let $(X, Y)$ be a random vector with $Var(X) = Var(Y) = 1$ and $Cov(X, Y) = -0.5$. For which one of the following values of b, the random variables $U = bX + Y$ and $V = X + bY$ are uncorrelated?",
+  "options": [
+   "$2 - \\sqrt{3}$",
+   "$\\sqrt{3} - 2$",
+   "$\\sqrt{3}$",
+   "2"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "covariance-mgf",
+  "tagged_by": "claude"
+ },
+ "q07": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be a random sample of size $n$ ($n \\geq 2$) from a $N(0, \\sigma^2)$ distribution, where $\\sigma > 0$ is an unknown parameter. Which one of the following statements is true?",
+  "options": [
+   "$\\sum_{i=1}^{n} X_i$ is a sufficient statistic for $\\sigma^2$",
+   "$\\sum_{i=1}^{n} X_i^2$ is a sufficient statistic for $\\sigma^2$",
+   "$\\sum_{i=1}^{n} X_i$ is a complete statistic",
+   "$\\frac{1}{n} \\sum_{i=1}^{n} X_i^2$ is a biased estimator of $\\sigma^2$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "chi-square",
+  "tagged_by": "claude"
+ },
+ "q08": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be a random sample of size $n (n \\geq 2)$ from a $N(\\mu, 1)$ distribution, where $\\mu \\in \\mathbb{R}$ is an unknown parameter. Consider the problem of testing $H_0: \\mu = 5$ against $H_1: \\mu \\neq 5$. Which one of the following statements is true?",
+  "options": [
+   "The power function of the likelihood ratio test at level 0.05 has a local maximum at $\\mu = 5$",
+   "The power function of the likelihood ratio test at level 0.05 is decreasing on $(5, \\infty)$",
+   "The power function of the likelihood ratio test at level 0.05 is decreasing on $(-\\infty, 5)$",
+   "The power function of the likelihood ratio test at level 0.05 is increasing on $(0, 5)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "umvue-cramer-rao",
+  "tagged_by": "claude"
+ },
+ "q09": {
+  "stem": "Consider a discrete time Markov chain with state space $S = \\{1,2\\}$ and the transition probability diagram\n\nIf $\\pi = (\\pi_1, \\pi_2)$ is the stationary distribution of the Markov chain, then which one of the following statements is true?\n\n{fig1}",
+  "options": [
+   "$(\\pi_1, \\pi_2) = \\left(\\frac{1}{2}, \\frac{1}{2}\\right)$",
+   "$(\\pi_1, \\pi_2) = \\left(\\frac{2}{5}, \\frac{3}{5}\\right)$",
+   "$(\\pi_1, \\pi_2) = \\left(\\frac{1}{4}, \\frac{3}{4}\\right)$",
+   "$(\\pi_1, \\pi_2) = \\left(\\frac{1}{3}, \\frac{2}{3}\\right)$"
+  ],
+  "figs": [
+   [
+    213,
+    95,
+    718,
+    294
+   ]
+  ],
+  "boxes_checked": true,
+  "subject": "stat",
+  "chapter": "jams-stochastic-processes",
+  "subtopic": "markov-chains",
+  "tagged_by": "claude"
+ },
+ "q10": {
+  "stem": "Let $X_1, X_2, \\ldots, X_9, Y$ be independent and identically distributed $N(\\mu, \\sigma^2)$ random variables. Define $\\bar{X} = \\frac{1}{9} \\sum_{i=1}^{9} X_i$, $S^2 = \\frac{1}{8} \\sum_{i=1}^{9} (X_i - \\bar{X})^2$. The distribution of $\\frac{3}{\\sqrt{10}} \\left( \\frac{\\bar{X} - Y}{S} \\right)$ is",
+  "options": [
+   "$\\chi_{8}^{2}$",
+   "$\\chi_{9}^{2}$",
+   "$t_{8}$",
+   "$t_{9}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "chi-square",
+  "tagged_by": "claude"
+ },
+ "q11": {
+  "stem": "Let $f: \\mathbb{N} \\to \\{1, 2, 3, \\ldots, 100\\}$ be an onto function. Consider the following statements.\n\nP: If $g(n) = \\sup\\{f(2n), f(2n+2), f(2n+4), \\ldots\\}$, $n \\geq 1$, then\n$\\lim_{n \\to \\infty} g(n) = \\limsup_{n \\to \\infty} f(n)$.\n\nQ: If $h(n) = \\inf\\{f(n), f(n+1), f(n+2), \\ldots\\}$, $n \\geq 1$, then\n$\\lim_{n \\to \\infty} h(4n+1) = \\liminf_{n \\to \\infty} f(n)$.\n\nThen",
+  "options": [
+   "P is correct and Q is NOT correct",
+   "P is NOT correct and Q is correct",
+   "Both P and Q are correct",
+   "Neither P nor Q is correct"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q12": {
+  "stem": "Let $h: \\mathbb{R} \\to \\mathbb{R}$ and $g: \\mathbb{R} \\to \\mathbb{R}$ be two bounded functions. Define the function $f: \\mathbb{R} \\to \\mathbb{R}$ by\n$$f(x) = \\left\\{ \\begin{array}{ll} xg(x) + x^2h(x), & x > 0, \\\\ cx + dx^2, & x \\leq 0, \\end{array} \\right.$$\nwhere $c, d$ are real constants. Consider the following statements.\n\nP: If $c = g(0) = h(0)$, then $f$ is differentiable at $x = 0$.\n\nQ: If $f, g$, and $h$ are thrice differentiable functions with $g(0) = 0$ and $g'(0) + h(0) > 0$, then $f$ has a local minimum at $x = 0$.\n\nThen",
+  "options": [
+   "$P$ is correct and $\\mathcal{Q}$ is NOT correct",
+   "$P$ is NOT correct and $\\mathcal{Q}$ is correct",
+   "Both $P$ and $\\mathcal{Q}$ are correct",
+   "Neither $P$ nor $\\mathcal{Q}$ is correct"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q13": {
+  "stem": "Consider the function $f: \\mathbb{R}^2 \\to \\mathbb{R}$ given by\n$f(x, y) = xy(5x + 3y - 6)$.\nWhich one of the following statements is NOT true?",
+  "options": [
+   "$f$ has exactly 4 critical points",
+   "$f$ has more than one saddle point",
+   "$f$ has two local minima",
+   "$f$ has a critical point of the form $(a, b)$ such that $a + b = \\frac{16}{15}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "two-variables",
+  "tagged_by": "claude"
+ },
+ "q14": {
+  "stem": "Let $f\\colon\\mathbb{R}\\setminus\\{0\\}\\to\\mathbb{R}$ and $g\\colon\\mathbb{R}\\setminus\\{0\\}\\to\\mathbb{R}$ be two bounded and differentiable functions. Define $F\\colon\\mathbb{R}^2\\to\\mathbb{R}$ by\n\n\n$$\nF(x,y)=\\left\\{\\begin{array}{ll}xf(y)+y^2g(x),&\\quad xy\\neq0,\\\\0,&\\quad xy=0.\\end{array}\\right.\n$$\n\n\nConsider the following statements.\n\n$P\\colon F$ is continuous at $(0,0)$.\n\n$Q\\colon$ Both the partial derivatives $\\frac{\\partial F}{\\partial x}$ and $\\frac{\\partial F}{\\partial y}$ exist at $(1,0)$.\n\nThen",
+  "options": [
+   "$P$ is correct and $Q$ is NOT correct",
+   "$P$ is NOT correct and $Q$ is correct",
+   "Both $P$ and $Q$ are correct",
+   "Neither $P$ nor $Q$ is correct"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q15": {
+  "stem": "The bounded region enclosed by the curve $y = x^2 + 2$ and the line $y = 4x - 1$ is revolved about the x-axis to generate a solid. The volume of the generated solid equals",
+  "options": [
+   "$\\frac{88}{5}\\pi$",
+   "$\\frac{84}{5}\\pi$",
+   "$\\frac{82}{5}\\pi$",
+   "$\\frac{92}{5}\\pi$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q16": {
+  "stem": "Let A be an $n \\times n$ real matrix. Consider the following statements.\nP: If A is skew-symmetric, then $X^{T}AX = 0$, for every $n \\times 1$ real matrix X.\nQ: If A is skew-symmetric and orthogonal, then n is even.\nThen",
+  "options": [
+   "P is correct and Q is NOT correct",
+   "P is NOT correct and Q is correct",
+   "Both P and Q are correct",
+   "Neither P nor Q is correct"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q17": {
+  "stem": "Two different brands, namely Brand A and Brand B, of mobile batteries are tested and the following data on their lifetimes (in months) are obtained:\n\nBrand A 27 28 30 32 33\nBrand B 17 19 20 21 23\n\nLet $CV_A$ and $CV_B$ denote the sample coefficients of variation for Brand A and Brand B, respectively. Let $s_A$ and $s_B$ denote the sample standard deviations for Brand A and Brand B, respectively. Which one of the following statements is true?\n\n{fig1}",
+  "options": [
+   "$CV_A < CV_B$ and $s_A < s_B$",
+   "$CV_A < CV_B$ and $s_A > s_B$",
+   "$CV_A > CV_B$ and $s_A < s_B$",
+   "$CV_A > CV_B$ and $s_A > s_B$"
+  ],
+  "figs": [
+   [
+    219,
+    90,
+    705,
+    210
+   ]
+  ],
+  "boxes_checked": true,
+  "subject": "stat",
+  "chapter": "jams-nonparametric",
+  "subtopic": "sign-mann-whitney",
+  "tagged_by": "claude"
+ },
+ "q18": {
+  "stem": "Consider the matrix\n    $A = \\begin{bmatrix} X_{11} & X_{12} & X_{13} \\\\ X_{21} & X_{22} & X_{23} \\\\ X_{31} & X_{32} & X_{33} \\end{bmatrix}$,\nwhere $X_{ij}$, $1 \\leq i, j \\leq 3$, are independent and identically distributed random variables with the probability mass function\n    $f(x) = \\begin{cases} \\frac{1}{3}, & x = -1, 0, 1, 0, \\text{ otherwise.} \\\\ \\end{cases}$\nThe probability that $A$ is orthogonal equals",
+  "options": [
+   "$\\frac{2^{4}}{3^{8}}$",
+   "$\\frac{1}{3^{5}}$",
+   "$\\frac{2^{5}}{3^{9}}$",
+   "$\\frac{2^{3}}{3^{7}}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "rank-linear-systems",
+  "tagged_by": "claude"
+ },
+ "q19": {
+  "stem": "Let $A, B, C$ be three events such that $P(C)P(C^c) > 0$. Consider the following statements.\n\n$S1: P(A|C) > P(B|C)$ and $P(A|C^c) > P(B|C^c)$ together imply that $P(A) > P(B)$.\n\n$S2: P(A|C) = P(A|C^c)$ implies that $A$ and $C$ are independent. Then",
+  "options": [
+   "$S1$ is correct and $S2$ is NOT correct",
+   "$S1$ is NOT correct and $S2$ is correct",
+   "Both $S1$ and $S2$ are correct",
+   "Neither $S1$ nor $S2$ is correct"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "conditional-bayes",
+  "tagged_by": "claude"
+ },
+ "q20": {
+  "stem": "Let $X$ be a random variable having the moment generating function $M_X(t) = e^2(e^{t}-1)$, $t \\in \\mathbb{R}$. Then, $Var(2X + 3)$ equals",
+  "options": [
+   "16",
+   "4",
+   "6",
+   "8"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "discrete-distributions",
+  "tagged_by": "claude"
+ },
+ "q21": {
+  "stem": "If $X$ is a random variable with the cumulative distribution function $F(x) = \\begin{cases} 0, & x \\leq 0, \\\\ 1 - e^{-\\frac{x^2}{2}}, & x > 0, \\end{cases}$ then $E(X)$ equals",
+  "options": [
+   "$\\sqrt{\\frac{\\pi}{2}}$",
+   "$\\sqrt{2\\pi}$",
+   "$\\sqrt{\\frac{2}{\\pi}}$",
+   "1"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q22": {
+  "stem": "Let the random variables X and Y denote the time to failure of component A and component B, respectively, of an instrument. The joint probability density function of $(X,Y)$ is given by\n$f(x,y)=\\left\\{\\begin{array}{ll}\\frac{1}{10}e^{-\\frac{1}{2}(y+3-x)}, & 5<x<10, \\\\ 0, & \\text{otherwise}.\\end{array}\\right.$\nThe probability, that component B fails before component A, is equal to",
+  "options": [
+   "$\\frac{e\\sqrt{e}-1}{e\\sqrt{e}}$",
+   "$\\frac{e\\sqrt{e}}{e\\sqrt{e}+1}$",
+   "$\\frac{e\\sqrt{e}-1}{e\\sqrt{e}+1}$",
+   "$\\frac{1}{e\\sqrt{e}}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q23": {
+  "stem": "Let $X_1, X_2, \\ldots$ be a sequence of independent random variables with $P(X_n = n) = \\frac{1}{n^2} = 1 - P(X_n = 0)$, for $n = 1, 2, \\ldots$.\n\nConsider the following statements.\n\nP: $\\{X_n\\}$ converges in mean-square to 0.\n\nQ: $\\{X_n\\}$ converges in probability to 0.\n\nThen",
+  "options": [
+   "P is correct and Q is NOT correct",
+   "P is NOT correct and Q is correct",
+   "Both P and Q are correct",
+   "Neither P nor Q is correct"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "modes-of-convergence",
+  "tagged_by": "claude"
+ },
+ "q24": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be a random sample of size $n$ ($n \\geq 1$) from a distribution with the probability density function\n$$f(x) = \\frac{1}{2\\beta^3} e^{3x - \\frac{e^x}{\\beta}}, \\quad x \\in \\mathbb{R}$$,\nwhere $\\beta > 0$ is an unknown parameter. Which one of the following is a maximum likelihood estimator of $\\beta$?",
+  "options": [
+   "$\\frac{3}{n} \\sum_{i=1}^{n} e^{X_i}$",
+   "$\\frac{1}{n} \\sum_{i=1}^{n} X_i$",
+   "$\\frac{1}{3n} \\sum_{i=1}^{n} e^{X_i}$",
+   "$\\frac{1}{n} \\sum_{i=1}^{n} X_i^3$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q25": {
+  "stem": "Let $X_1, X_2, \\ldots, X_{10}$ be a random sample of size 10 from an $\\text{Exp}(\\beta)$ distribution, where $\\beta > 0$ is an unknown parameter. Let $T = \\frac{1}{10} \\sum_{i=1}^{10} X_i$. Consider the following statements.\n\nP: $(\\log_e 2)T$ is a maximum likelihood estimator of median of $X_{(1)}$.\n\nQ: $e^{-\\frac{2}{T}}$ is a maximum likelihood estimator of $P(X_1 < 2)$.\n\nThen",
+  "options": [
+   "$P$ is correct and $Q$ is NOT correct",
+   "$P$ is NOT correct and $Q$ is correct",
+   "Both $P$ and $Q$ are correct",
+   "Neither $P$ nor $Q$ is correct"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "confidence-intervals",
+  "tagged_by": "claude"
+ },
+ "q26": {
+  "stem": "Let $X_1, X_2, X_3, X_4$ be a random sample of size 4 from a $\\chi_m^2$ distribution, where $m \\in \\mathbb{N}$ is an unknown parameter. To test $H_0: m = 1$ against $H_1: m = 2$, the critical region $\\sum_{i=1}^{4} X_i > 6$ is being used. If $\\alpha$ and $\\beta$ denote the probabilities of Type-I error and Type-II error, respectively, then which one of the following statements is true?\n\n[You may use $\\chi_1, 0.0143 = \\chi_2, 0.0498 = \\chi_4, 0.1991 = \\chi_8, 0.6472 = 6$]",
+  "options": [
+   "$0.20 < \\frac{3}{4} \\alpha + \\frac{1}{4} \\beta < 0.25$",
+   "$\\alpha > 0.20$",
+   "$\\beta < 0.30$",
+   "The power of the test lies in the interval $(0, \\frac{1}{2})$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q27": {
+  "stem": "Let $X$ be a random sample of size 1 from a $U(0,\\theta)$ distribution, where $\\theta>0$ is an unknown parameter. To test $H_{0}:\\theta\\geq1$ against $H_{1}:\\theta<1$, the critical region $X<\\frac{3}{4}$ is being used. If $\\beta(\\cdot)$ is the power function of the test, then which one of the following statements is NOT true?",
+  "options": [
+   "The size of the test is $\\frac{3}{4}$",
+   "$\\inf_{\\theta<1}\\beta(\\theta)=\\frac{3}{4}$",
+   "For all $\\theta>0,\\beta(\\theta)<1$",
+   "$\\lim_{\\theta\\to0}\\beta(\\theta)=1$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "mp-ump-neyman-pearson",
+  "tagged_by": "claude"
+ },
+ "q28": {
+  "stem": "The recorded air quality index (AQI) at a place in a city for 16 consecutive days for the current year is compared with the historical average AQI. The direction of the recorded AQI is noted as ‘+’ if it is above the historical average and as ‘−’ if it is below the historical average. The dataset is as below:\n\n+ + - + - - - + + + - - - - + -\nThe total number of runs, R, is being used to test\n$H_{0}$: The direction of the recorded AQI is random\nagainst\n$H_{1}$: The direction of the recorded AQI is not random\nConsider the following statements.\n\nP: The observed value of total number of runs is 8.\n\nQ: Based on the above dataset, $H_{0}$ is rejected in favor of $H_{1}$ at level 0.05. Then which one of the following is true?\n\n[You may use: Under $H_{0}$, with 7 negative signs and 9 positive signs, $P(R \\leq 6) = 0.108$, $P(R \\leq 7) = 0.231$, $P(R \\leq 8) = 0.427]$",
+  "options": [
+   "P is correct and Q is NOT correct",
+   "P is NOT correct and Q is correct",
+   "Both P and Q are correct",
+   "Neither P nor Q is correct"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-nonparametric",
+  "subtopic": "runs-empirical-ks",
+  "tagged_by": "claude"
+ },
+ "q29": {
+  "stem": "Consider a discrete time Markov chain with state space $S = \\{1, 2, 3\\}$ and the transition probability matrix\n\n$\\begin{bmatrix}\n\\frac{1}{2} & \\frac{1}{4} & \\frac{1}{4} \\\\\n0 & \\frac{1}{5} & \\frac{4}{5} \\\\\n0 & 1 & 0\n\\end{bmatrix}$\n\nWhich one of the following statements is true?",
+  "options": [
+   "The Markov chain is irreducible.",
+   "1 is a recurrent state.",
+   "2 is a transient state.",
+   "3 is a recurrent state."
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-stochastic-processes",
+  "subtopic": "markov-chains",
+  "tagged_by": "claude"
+ },
+ "q30": {
+  "stem": "Let $X_{1}, X_{2}, X_{3}$ be three independent random variables such that $X_{1} \\sim N\\left(0, \\frac{1}{2}\\right)$, $X_{2} \\sim N(0, 2)$, and $X_{3} \\sim N(0, 4)$. Consider the following statements.\n\nP: $\\frac{16X_{1}^{2}}{2X_{2}^{2} + X_{3}^{2}}$ has F distribution with 1 and 2 degrees of freedom.\n\nQ: $\\frac{2X_{1} - X_{2}}{2X_{1} + X_{2}}$ has standard Cauchy distribution.\n\nThen",
+  "options": [
+   "P is correct and Q is NOT correct",
+   "P is NOT correct and Q is correct",
+   "Both P and Q are correct",
+   "Neither P nor Q is correct"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "chi-square",
+  "tagged_by": "claude"
+ },
+ "q31": {
+  "stem": "Let $\\{a_n\\}_{n\\geq1}$ be a sequence of real numbers given by\n\n$$a_1=1,\\ a_{n+1}=\\frac{a_n+6}{a_n+2},\\ n\\geq1.$$\n\nWhich of the following statements is/are true?",
+  "options": [
+   "$a_{2024}-a_{2026}\\geq0$",
+   "$\\{a_n\\}_{n\\geq9}$ is a monotone sequence",
+   "$\\{a_n\\}_{n\\geq1}$ is a convergent sequence",
+   "$a_n\\leq3$ for all $n$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q32": {
+  "stem": "Let $A$ be an $m \\times n$ real matrix with non-zero entries. Which of the following statements is/are true?",
+  "options": [
+   "If $m < n$, then there exists a non-zero $n \\times 1$ real matrix $X$ such that $AX = \\mathbf{0}$, where $\\mathbf{0}$ is the $m \\times 1$ zero matrix",
+   "If $m > n$, then $A^T A$ is a singular matrix",
+   "If $n = 1$ and $m > 1$, then $AA^T$ has nullity $m - 1$",
+   "If there exists an $n \\times m$ matrix $B$ such that $AB = I_m$ and an $n \\times m$ matrix $C$ such that $CA = I_n$, then $n = m$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "rank-linear-systems",
+  "tagged_by": "claude"
+ },
+ "q33": {
+  "stem": "The following data represent the lifetimes (in months) of a sample of eleven bulbs:\n15, 10, 12, 10, 17, 12, 14, 20, 13, 22, 15\nWhich of the following statements is/are true?",
+  "options": [
+   "The sample mean is greater than the sample median",
+   "The mean deviation about the point 15 equals 3",
+   "The range of the data is twice the interquartile range of the data",
+   "The sample standard deviation as well as the sample median are scaled by 2 if every data point is scaled by 2"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-descriptive-statistics",
+  "subtopic": "central-dispersion",
+  "tagged_by": "claude"
+ },
+ "q34": {
+  "stem": "Let $S = \\{1, 2, 3, \\ldots\\}$ and suppose that every subset of $S$ is an event. Let $\\mathcal{P}(S)$ denote the power set of $S$. Which of the following statements is/are true?",
+  "options": [
+   "There exists a probability function $P: \\mathcal{P}(S) \\to [0, \\infty)$ such that $P\\left(\\{n\\}\\right) = \\frac{1}{n+1}$, $n \\geq 1$",
+   "There exists a probability function $P: \\mathcal{P}(S) \\to [0, \\infty)$ such that $P(A) = 0$ if $A$ is a finite set and $P(A) = 1$ if $A$ is an infinite set",
+   "There exists a probability function $P: \\mathcal{P}(S) \\to [0, \\infty)$ such that $P\\left(\\{1, 2, \\ldots, n\\}\\right) = \\int_{1}^{n} \\frac{1}{x} dx$, $n \\geq 1$",
+   "There exists a probability function $P: \\mathcal{P}(S) \\to [0, \\infty)$ such that $P\\left(\\{1, 2, \\ldots, n\\}\\right) = \\int_{0}^{n} e^{-x} dx$, $n \\geq 1$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "events-axioms",
+  "tagged_by": "claude"
+ },
+ "q35": {
+  "stem": "Let $X$ be a random variable with the probability density function\n\n\n$$\nf_{X}(x) = \\begin{cases} \\frac{1}{2}, & 0 < x < 1, \\\\ \\frac{1}{4}, & 1 < x < 3, \\\\ 0, & \\text{otherwise.} \\end{cases}\n$$\n\n\nIf $Y = X^{2}$ and $Z = \\frac{1}{X}$, then which of the following statements is/are true?",
+  "options": [
+   "A probability density function of $Y$ is given by\n\n\n$$\nf_{Y}(y) = \\begin{cases} \\frac{1}{4\\sqrt{y}}, & 0 < y < 1, \\\\ \\frac{1}{8\\sqrt{y}}, & 1 < y < 9, \\\\ 0, & \\text{otherwise} \\end{cases}\n$$",
+   "A probability density function of $Z$ is given by\n\n\n$$\nf_{Z}(z) = \\begin{cases} \\frac{1}{4z^{2}}, & \\frac{1}{3} < z < 1, \\\\ \\frac{1}{2z^{2}}, & 1 < z < \\infty, \\\\ 0, & \\text{otherwise} \\end{cases}\n$$",
+   "$E(Y) < \\infty$ and $E(Z) < \\infty$",
+   "The distribution of $Y$ is positively skewed"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "transformations",
+  "tagged_by": "claude"
+ },
+ "q36": {
+  "stem": "Let $(X, Y)$ be a random vector with the joint probability density function $f(x, y) = \\begin{cases} x e^{-x(y+1)}, & x > 0, y > 0, \\\\ 0, & \\text{otherwise.} \\\\ \\end{cases}$\n\nWhich of the following statements is/are true?",
+  "options": [
+   "The marginal distribution of X is $\\text{Exp}(1)$",
+   "$E(Y|X = 4) = 0.25$",
+   "$E(XY) = 1.5$",
+   "$E(Y)$ is not finite"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q37": {
+  "stem": "Let $X_1, X_2$ be a random sample of size 2 from an $\\text{Exp}(\\theta)$ distribution, where $\\theta > 0$ is an unknown parameter. Let\n\n\n$$\nT_1 = \\left\\{\n\\begin{array}{ll}\n1, & X_1 > 2, \\\\\n0, & \\text{otherwise},\n\\end{array}\n\\right.\n$$\n\n\nand $T_2 = \\max\\left\\{0, \\frac{X_1 + X_2 - 2}{X_1 + X_2}\\right\\}$. Which of the following statements is/are true?",
+  "options": [
+   "$T_1$ is an unbiased estimator of $e^{-2/\\theta}$",
+   "$T_2$ is the uniformly minimum variance unbiased estimator of $e^{-2/\\theta}$",
+   "$\\text{Var}(T_1) \\leq \\frac{2}{\\theta} e^{-4/\\theta}$ for all $\\theta > 0$",
+   "$(X_1, X_2)$ is a complete sufficient statistic\n$\\frac{1}{2}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "mp-ump-neyman-pearson",
+  "tagged_by": "claude"
+ },
+ "q38": {
+  "stem": "Consider a simple linear regression model\n\n$Y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i,\\quad i = 1,2,3,4,5,$\n\nwhere the random errors $\\epsilon_i$ have mean $0$ and variance $36$, and are uncorrelated. Let $\\hat{\\beta}_0$ and $\\hat{\\beta}_1$ be the least squares estimators of $\\beta_0$ and $\\beta_1$, respectively. The above model is fitted to the following dataset\n\n{fig1}\n\nwhere $(a,b)\\in \\mathbb{R}^{2}$. Which of the following statements is/are true?",
+  "options": [
+   "If the observed value of $(\\hat{\\beta}_0, \\hat{\\beta}_1)$ is $(0,-0.11)$, then $(a,b)=(-4.6,4.3)$",
+   "If $(a,b)=(0,1)$, then the observed value of $(\\hat{\\beta}_0, \\hat{\\beta}_1)$ is $(0.26,0.20)$",
+   "$\\text{Cov}(\\bar{Y}, \\hat{\\beta}_0) = 7.2$, where $\\bar{Y} = \\frac{1}{5}\\sum_{i=1}^{5} Y_i$",
+   "$\\text{Var}(\\hat{\\beta}_0) = 2 \\text{Var}(\\hat{\\beta}_1)$"
+  ],
+  "figs": [
+   [
+    218,
+    225,
+    701,
+    350
+   ]
+  ],
+  "boxes_checked": true,
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "least-squares-regression",
+  "tagged_by": "claude"
+ },
+ "q39": {
+  "stem": "Let $Y_1, Y_2$ be a random sample of size 2 from a distribution with the probability mass function\n$f(y) = \\left\\{ \\begin{array}{ll} \\theta(1 - \\theta)^y, & y = 0, 1, 2, \\ldots \\\\ 0, & \\text{otherwise}, \\end{array} \\right.$\nwhere $\\theta \\in (0, 1)$ is an unknown parameter. Let $\\psi$ be the most powerful\nrandomized test for testing $H_0 : \\theta = 0.20$ against $H_1 : \\theta = 0.75$ at level 0.05. Which of the following statements is/are true?",
+  "options": [
+   "The test $\\psi$ rejects $H_0$ with probability 1 if the observed value of $Y_1 + Y_2$ is 0",
+   "The test $\\psi$ rejects $H_0$ with probability 1 if the observed value of $Y_1 + Y_2$ is 1",
+   "The test $\\psi$ rejects $H_0$ with probability $\\frac{5}{16}$ if the observed value of $Y_1Y_2$ is 1",
+   "The power of the test $\\psi$ is $\\frac{621}{1024}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q40": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be a random sample of size $n$ ($n > 1$) from an $\\text{Exp}(\\beta)$ distribution, where $\\beta > 0$. If $T = \\sum_{i=1}^{n} X_i$, then which of the following statements is/are true?",
+  "options": [
+   "$T$ follows a gamma distribution with mean $(n-1)\\beta$ and variance $(n-1)\\beta^2$",
+   "$\\frac{2T}{\\beta}$ follows a $\\chi^2_{2n}$ distribution",
+   "$\\frac{\\beta T}{2}$ follows a gamma distribution with mean $\\frac{n\\beta^2}{2}$ and variance $\\frac{n\\beta^4}{4}$",
+   "The mode of $T$ is $(n-1)\\beta$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "umvue-cramer-rao",
+  "tagged_by": "claude"
+ },
+ "q41": {
+  "stem": "Let $f\\colon \\mathbb{R} \\to \\mathbb{R}$ be the function defined by $f(x) = 3\\,e^x \\cos 2x$.\n\nIf $p(x) = a\\,x^3 + b\\,x^2 + c\\,x + d$ is the third degree Taylor polynomial\nof $f$ at $x = 0$, then $|a| + |b| + |c| + |d|$ equals ___ (in integer)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q42": {
+  "stem": "If the system of linear equations\n$\\begin{array}{r l r l r l r l r l r}\\\\ &x+y+z&=1\\\\ x+2y-z&=b\\\\ a x+7y+z&=b+1,\\end{array}$\nwhere a and b are real constants, has infinitely many solutions, then $a+b$ equals ___ (in integer)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "rank-linear-systems",
+  "tagged_by": "claude"
+ },
+ "q43": {
+  "stem": "In a singing competition, two judges award ranks for each of the 10 contestants. Based on the ranks awarded by the two judges, the Spearman's rank correlation coefficient $\\rho$ for the 10 contestants was computed to be 0.6. It was found later that the difference in ranks awarded by the two judges for one of the contestant was incorrectly taken as 2, instead of the correct value 5. If the correct difference is taken into account, then the corrected value of $\\rho$ equals ___ (rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-descriptive-statistics",
+  "subtopic": "bivariate-correlation",
+  "tagged_by": "claude"
+ },
+ "q44": {
+  "stem": "A point is chosen at random from a square region whose sides are of 2 metres. If the centre of the square is defined to be the point of intersection of its two diagonals, then the probability that the randomly chosen point is closer to the centre of the square than to any of its four corners equals _____ (rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "events-axioms",
+  "tagged_by": "claude"
+ },
+ "q45": {
+  "stem": "Let X be a continuous random variable with mean 2 and variance 4. Using Chebyshev's inequality, the lower bound for $P(-4 \\leq X \\leq 8)$ equals ___ (rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "inequalities",
+  "tagged_by": "claude"
+ },
+ "q46": {
+  "stem": "Let $(X, Y)$ be a random vector having the bivariate normal distribution with $E(X) = 2, E(Y) = 10, Var(X) = 9, Var(Y) = 25$, and the correlation coefficient between X and Y equals $\\rho > 0$. If $P(4 < Y < 16 \\mid X = 2) = 0.8664$, then $\\rho$ equals _____ (rounded off to two decimal places)\n\n[You may use $\\Phi(1.5) = 0.9332, \\Phi(2) = 0.9772$]",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "multinomial-bivariate-normal",
+  "tagged_by": "claude"
+ },
+ "q47": {
+  "stem": "Let $\\{X_n\\}_{n\\geq1}$ be a sequence of independent and identically distributed random variables having $U(0,3)$ distribution. If $Y_n=\\frac{1}{n}\\sum_{i=1}^n X_i^2, n\\geq1$, then $\\{Y_n\\}_{n\\geq1}$ converges in probability to _____ (in integer)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q48": {
+  "stem": "Let $X_{1}, X_{2}, X_{3}, X_{4}$ be a random sample of size 4 from a distribution with the probability density function\n$f(x) = \\begin{cases} \\alpha(\\alpha + 1)x^{\\alpha-1}(1 - x), & 0 < x < 1, \\\\ 0, & \\text{otherwise}, \\end{cases}$\nwhere $\\alpha > 0$ is an unknown parameter. Based on the observed data\n0.2, 0.1, 0.3, 0.4, the method of moments estimate of $\\alpha$ equals _____\n(rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q49": {
+  "stem": "Let $\\{N(t), t \\geq 0\\}$ be a Poisson process with rate $\\lambda = 1$. Then\n$E[N(8) N(5)]$ equals ___ (in integer)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-stochastic-processes",
+  "subtopic": "poisson-process",
+  "tagged_by": "claude"
+ },
+ "q50": {
+  "stem": "Let $X_1, X_2, X_3$ be a random sample of size 3 from $U(1, 2)$ distribution. Then $P(X_{(3)} > 1.5)$ equals _____ (rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "order-statistics",
+  "tagged_by": "claude"
+ },
+ "q51": {
+  "stem": "The area of the region in the first quadrant that is bounded by the parabola $y^{2}=36x$, the line y=3x-9 and x-axis equals ___ (in integer)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q52": {
+  "stem": "Consider the real matrices\n$\\boldsymbol{A} = \\left[\\begin{array}{ccc}a & 3d & 3 \\\\ b & 3e & -2 \\\\ c & 3f & 1\\end{array}\\right], \\boldsymbol{B} = \\left[\\begin{array}{ccc}a & b & c \\\\ 1 & -3 & 5 \\\\ 2d & 2e & 2f\\end{array}\\right], \\boldsymbol{C} = \\left[\\begin{array}{ccc}a & b & c \\\\ d & e & f \\\\ -1 & -4 & 9\\end{array}\\right].$\n\nIf the determinant of $\\boldsymbol{A}$ is -48 and the determinant of $\\boldsymbol{B}$ is 2, then the\ndeterminant of $\\boldsymbol{C}$ equals ___ (in integer)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "determinants",
+  "tagged_by": "claude"
+ },
+ "q53": {
+  "stem": "A fair six-sided die is rolled 4 times independently. If p is the probability that the sum of the outcomes is 14, then 10p equals ___ (rounded off to three decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "events-axioms",
+  "tagged_by": "claude"
+ },
+ "q54": {
+  "stem": "Let X be a random variable with the probability density function\n$f(x)=\\left\\{\\begin{array}{ll}\\frac{3}{4}x(2-x), & 0<x<2, \\\\ 0, & \\text{otherwise}.\\end{array}\\right.$\nIf $Z = |X - 1|$ and m is the median of Z, then $12m - 4m^{3}$ equals ___ (in integer)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "transformations",
+  "tagged_by": "claude"
+ },
+ "q55": {
+  "stem": "If $(X,Y)$ is a random vector with the joint probability mass function\n\n\n$$\nf(x,y)=\\begin{cases}2e^{-3}\\dfrac{3^{2x-y-1}}{x!},&x=0,1,2,\\ldots;y=x,x+1,x+2,\\ldots,\\\\0,&otherwise,\\end{cases}\n$$\n\n\nthen $Var(Y|X=2)$ equals _____ (rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q56": {
+  "stem": "Let $X_1, X_2, \\ldots$ be a sequence of independent and identically distributed random variables with mean 4 and variance 9. If $T_n = \\frac{1}{n} \\sum_{i=1}^{n} X_i$, then\n$\\lim_{n \\to \\infty} P(4\\sqrt{n} - 3 < \\sqrt{n} T_n < 6 + 4\\sqrt{n})$ equals _____ (rounded off to two decimal places)\n[You may use $\\Phi(2) = 0.9772, \\Phi(1.5) = 0.9332, \\Phi(1) = 0.8413$]",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q57": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be a random sample of size $n$ ($n > 1$) from a $N(\\mu, 1)$ distribution, where $\\mu \\in \\mathbb{R}$ is an unknown parameter. If $\\bar{X} = \\frac{1}{n} \\sum_{i=1}^{n} X_i$, then the minimum value of $n$ such that $P(2\\bar{X} - 1 < 2\\mu < 2\\bar{X} + 1) \\geq 0.99$ equals ___ (in integer)\n\n[You may use $\\Phi(2.58) = 0.9951, \\Phi(2.48) = 0.9934$]",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "confidence-intervals",
+  "tagged_by": "claude"
+ },
+ "q58": {
+  "stem": "Let $X_1, X_2$ be a random sample of size 2 from a distribution with the probability density function\n$f(x) = \\begin{cases} \\alpha x^{\\alpha-1}, & 0 < x < 1, \\\\ 0, & \\text{otherwise}, \\end{cases}$\nwhere $\\alpha > 0$ is an unknown parameter. To test $H_0: \\alpha = 1$ against\n$H_1: \\alpha = 2$, the most powerful test is being used. If the observed value of the\nrandom sample is $\\frac{1}{4}$, $\\frac{1}{2}$, then the p-value of the test equals _____\n(rounded off to three decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "mp-ump-neyman-pearson",
+  "tagged_by": "claude"
+ },
+ "q59": {
+  "stem": "The observed value of a random sample of size 9 from a distribution having continuous and strictly increasing cumulative distribution function is as below:\n1.00, -0.01, 0.70, 0.25, -1.00, 1.20, -0.33, 0.68, -2.00\nLet M be the unknown median of the distribution. To test $H_{0}: M = 0$ against $H_{1}: M > 0$, the sign test is being used. If\n$\\eta = \\left\\{ \\begin{array}{ll} 1, & \\text{if } H_{0} \\text{ is accepted at level } 0.05, \\\\ 0, & \\text{if } H_{0} \\text{ is rejected at level } 0.05, \\end{array} \\right.$\nand p is the p-value of the test, then based on the above data $p + \\eta$ equals _____(rounded off to two decimal places)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-nonparametric",
+  "subtopic": "sign-mann-whitney",
+  "tagged_by": "claude"
+ },
+ "q60": {
+  "stem": "Let $X_{1}, X_{2}, X_{3}$ be a random sample of size 3 from $\\text{Exp}(1)$ distribution. Then, $E(4X_{(2)}e^{X_{(2)}})$ equals ___ (in integer)",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "order-statistics",
+  "tagged_by": "claude"
+ }
+}

@@ -20,9 +20,9 @@ Paper format (2016+): 60 questions / 100 marks. A = 30 MCQ (Q1-10 1 mark, Q11-30
 | 2021 | IISc | archive paper | official key of 17 Mar (`KEY<S>2021_17M.pdf`, Wayback copy) |
 | 2020 | IIT Kanpur | archive paper | official final key: **PH, CY only** (Wayback); MA, MS, GG not found yet |
 | 2019 | IIT Kharagpur | archive paper | official final key: **PH, CY only** (Wayback); MA, MS, GG not found yet |
-| 2018 | (not checked) | archive paper | key table **appended to the paper PDF** (last 2-3 pages) |
+| 2018 | (not checked) | archive paper | key table **appended to the paper PDF** (last 2-3 pages): `tools/jam_key_from_paper.py` cuts it into `<S>2018_key.pdf`, read by the strict reader (MS Q58's Section cell misprints "1"; PH Q47/Q56 keys wrap over 3 lines) |
 | 2017 | IIT Delhi | archive paper is a **scan**; key page has a text layer | key page inside the paper PDF |
-| 2016 | (not checked) | archive paper | key table appended to the paper PDF |
+| 2016 | (not checked) | archive paper | key table appended to the paper PDF (last page, rotated 90°, 3 blocks per row): same tool |
 | 2012-2015 | | archive papers (2013/2014 scans; old MCQ-only format for 2012-2014) | **no key found**; not in scope until a key source exists |
 
 ## Checks done

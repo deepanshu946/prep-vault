@@ -18,18 +18,35 @@ Read with `ingestion/HANDOFF_NEW_EXAM.md` (on branch figmark-old2 until it is me
 - `tools/build_all.py` fails on main (sources.json lists JEE builders that do not exist) and regenerates ~1200 unrelated files: do not run it in this branch.
 - The Monitor watcher expires after 30 min: re-arm ONE, not two.
 
-## Status at hand-off (2026-09-26 ~15:40) — 38 papers, PR #31 (branch worktree-jam-pyq)
+## Status (2026-09-27 ~02:10) — PR #34 (branch worktree-jam-pyq)
 | stage | papers |
 |---|---|
-| **LIVE on the site** (reviewed, tagged, key verified visually, practice on) — 5 | PH 2020, 2022, 2023, 2024, 2026 |
-| Reviewed by the user, not finished — 1 | CY 2026 (56/60 text, 3 rejects to transcribe, then tag; key check) |
-| Paddle-read, waiting for the user's review — 15 | PH 2019, 2021; CY 2019-2024; MA 2021-2024, 2026; MS 2021, 2022 |
-| Built (PNG + key + subject), waiting for Paddle — 17 | EN 2021-2026; GG 2021-2026; MA 2025; MS 2023, 2024, 2026; PH 2025 |
-| Not buildable yet | CY 2025, MS 2025 (OCR marker checks fail); MA/MS/GG 2019-2020 (no final key); all 2012-2018 (2016-2018 keys are inside the paper PDFs, parser not written) |
+| **DONE** (reviewed, tagged, key = strict two-extraction read of the official key, practice on, published) — 61 | PH 2016, 2018-2026; CY 2016, 2018-2026; **MA 2016, 2018, 2021-2026 (all 8 built)**; MS 2016, 2018, 2021-2026; EN 2021-2026; GG 2016, 2018, 2021-2026 |
+| Not buildable yet | 2017 (scans); MA/MS/GG 2019-2020 (no final key found); 2012-2015 (no key) |
+
+## Publishing (since 2026-09-26): agents do NOT publish
+The live site reads Supabase (questions/papers) + AWS S3/CloudFront (images), not the git files (see CLAUDE.md on branch worktree-content-supabase, `supabase/README.md`). After a JAM batch is finished: commit, push, PR, then tell the user to publish: `python3 tools/build_all.py` is NOT usable here (exits 1: `tools/papers/jee_main_2015.py` missing, and it rewrites ~1,180 JEE files: if you ran it, `git checkout -- . ':!content/pyq/jam_*' ':!content/img/jam_*'`), so use `(cd web && npm run content)`, `python3 tools/publish_supabase.py --dry-run` (offline; last run: 226 papers, 0 mismatches), then the user runs `python3 tools/publish_supabase.py` (db + images) and `--verify`. Every JAM paper carries `meta.exam` (jam_ph ...), which becomes `questions.exams`. Never touch `.env.publish`. **2026-09-27: the user explicitly authorised the publish for the papers above** (`(cd web && npm run content)`, `--dry-run` 0 mismatches, `livecmp`-style check that no live paper is missing from the build because the DB step deletes rows of older builds, then `.venv/bin/python tools/publish_supabase.py` from a shell that has the `.env.publish` variables, then `--verify`).
+
+## How the last batch was finished (and what the user decided)
+- **User instruction: check only the questions the user rejected; do not audit every question** (a full visual audit of PH 2019/2021, CY 2023/2024 found real misreads — see below — but the user prefers speed; keep the audit to the rejects unless asked). Rejects = questions missing from `tools/jee_text/<exam>/<paper>.json`; transcribe from the image with `python -m ingestion review resolve FILE.json` (keeps tags, validates LaTeX).
+- Errors the reviewed reads contained (all fixed in the six papers above, unaudited papers may have the same): `\overrightarrow{i}` for hats, dropped formulas (MA 2021 Q16, CY 2023 Q18), a whole reaction scheme missing (CY 2023 Q41), wrong option (CY 2023 Q20 "p" for "r"), truncated stems (MA 2021 Q57), diagram/figure labels and page footers pasted into stems/options, blanks lost ("is $\rho$" for a blank), text on the wrong side of `{figN}`, `\ce{}` (mhchem is NOT loaded on the site: use `\mathrm{}`), chemical formulas as `CH_{3}` outside `$...$`. `tools/jam_recheck.py scan <exam>/<paper>` finds the mechanical ones (footers, watermark words, unbalanced math, LaTeX outside math, duplicate options).
+- `tools/jam_audit_img.py exam year 1 2 3` renders padded crops straight from the source PDF (the review crops can clip the top line, e.g. an exponent, or cut a tall matrix: MA 2021 Q58-60).
+- Keys: all six papers' stored answers were compared with the official key pages by eye (MCQ, MSQ, NAT ranges, "or" alternatives, MTA).
+- Tags: cold start, Claude decided all 360 from the syllabus chapters (`review tags FILE`). Re-Finalizing a paper in the review site drops tags and can re-introduce misreads that were fixed by hand (PH 2020 Q6 lost its overbar again): do not re-Finalize a paper that is already live.
+
+## Cleanups the reviewed text needed again this round (scan for them before tagging)
+- Stem/option tails from the page: `SECTION - B/C ... (MSQ)/(NAT)` glued to option 4 of Q30/Q40, `_____` separator lines at the end of options/stems, `Q.NN` and `( ) NN` number prefixes at the start of stems (EN 2026: 29 stems), a match-table read into option 4 instead of the stem (GG 2022 Q15, GG 2023 Q27), `\uwave{}`/`\underline{th}` for a degree sign or a superscript (GG 2023 Q46 "46°" was read "46th"), matrices/cases `\begin{cases}` lost their conditions (EN 2023 Q40).
+- `tools/jee_text.py check_entry` false positives for geology terms (interference figure, triangular diagram) are excluded.
 
 ## Do next (in order)
 1. Background jobs may still be running: `pgrep -fl "conveyor|chain"` (Paddle chain: MA -> MS -> GG -> EN, then a second pass), review site `:8766` (`tools/figmark.py --root data/review_jam`; link new reads with symlinks into data/review_jam and restart). If they died, restart: `.venv/bin/python -m ingestion.conveyor --exam jam_<x>` one exam at a time.
 2. Process every Finalize the user does (rejects -> view image -> `ingestion review resolve`; tags -> `ingestion review tags`; then verify the key page visually). Before tagging run the scans in this file's lessons (duplicate options, i-hat, watermark, figure without figure) and, once GPU is free, `tools/jam_recheck.py read|diff jam_ph/<paper>` on EVERY reviewed paper: the reviewed text of PH 2022 still has suspect items (Q36 theta-hat, Q41 stem garbled, Q58 `\underline{\text{degrees}}`) that were not yet audited. PH 2023 Q59 is a defect of the official paper (missing glyphs) kept as printed.
 3. Images: `python tools/jam.py images` refreshes PNGs of every paper with the flat-field watermark removal (identical geometry). Done for PH 2019-2026 (not 2025), CY 2019, 2020, 2022-2026, EN, GG, MA, MS. NOT done for CY 2021 (builder now crops it a few px differently: leave it or rebuild it before anyone reviews it). After refreshing a REVIEWED paper: delete its `qNN-f*.png` and run `python3 tools/jee_text.py apply`.
-4. Fix the remaining builds: CY 2025 and MS 2025 (marker checks with OCR), then 2016-2018 (keys embedded in the paper PDFs), the missing 2019/2020 MA/MS/GG keys (final keys not found; a provisional 2019 MA mirror exists, not used).
+4. (DONE for CY/MS 2025 and 2016/2018: keys cut from the paper PDFs by `tools/jam_key_from_paper.py`, strict reader extended.) Remaining builds: CY 2025 and MS 2025 (marker checks with OCR), then 2016-2018 (keys embedded in the paper PDFs), the missing 2019/2020 MA/MS/GG keys (final keys not found; a provisional 2019 MA mirror exists, not used).
 5. The site publishes a paper only when `meta.draft` is false (every question text + tagged). The tagger is cold-start per exam: Claude decides every tag from the exam's own syllabus in `content/taxonomy.json`.
+
+## CY 2025 was processed without any user review (2026-09-27, ~6m45s wall clock)
+All 60 Paddle reads were audited against the images (montage per 3-6 questions, `blocks.py`-style ink-band detection for figure boxes), 41 structures/schemes cut as figures, tags from `tags_cy.py`, key = strict reader. See the git log of `tools/jee_text/jam_cy/2025.json`.
+
+## MA (last exam, 2026-09-27)
+MA text had the most defects: missing equations after `Let`/`define` (2023 Q4, 14, 17, 26, 32, 33, 43, 52, 58), `\in\mathbb{R}` renderer quirk (needs a space: every store fixed with a safe regex, never split `\int`/`\infty`), `<p<e` looks like an HTML tag (write `< p <`), wrong exponents/indices (2023 Q42 `P_4`, Q50 `1/n`, Q48 `\mathbb{R}^3`), 4-space indented lines (markdown code block). 36 rejects transcribed by Claude; the rest was human-verified by the user and only mechanically fixed.

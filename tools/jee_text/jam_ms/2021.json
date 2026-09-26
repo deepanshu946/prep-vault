@@ -1,0 +1,742 @@
+{
+ "q01": {
+  "stem": "The value of the limit\n\n$\\lim_{n \\to \\infty} \\left( \\left( 1 + \\frac{1}{n} \\right) \\left( 1 + \\frac{2}{n} \\right) \\cdots \\left( 1 + \\frac{n}{n} \\right) \\right)^{\\frac{1}{n}}$\n\nis equal to",
+  "options": [
+   "$e$",
+   "$\\frac{1}{e}$",
+   "$\\frac{3}{e}$",
+   "$\\frac{4}{e}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q02": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a function defined by $f(x) = x^7 + 5x^3 + 11x + 15$, $x \\in \\mathbb{R}$.\nThen, which of the following statements is TRUE?",
+  "options": [
+   "$f$ is both one-one and onto",
+   "$f$ is neither one-one nor onto",
+   "$f$ is one-one but NOT onto",
+   "$f$ is onto but NOT one-one"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q03": {
+  "stem": "The value of the limit\n\n$\\lim_{x \\to 0} \\frac{e^{-3x} - e^x + 4x}{5(1 - \\cos x)}$",
+  "options": [
+   "1",
+   "0",
+   "$\\frac{2}{5}$",
+   "$\\frac{8}{5}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q04": {
+  "stem": "The value of the limit\n\n$\\lim_{n \\to \\infty} \\sum_{k=0}^{n} \\binom{2n}{k} \\frac{1}{4^n}$\n\nis equal to",
+  "options": [
+   "1",
+   "$\\frac{1}{2}$",
+   "0",
+   "$\\frac{1}{4}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q05": {
+  "stem": "Let $\\{X_n\\}_{n\\geq1}$ be a sequence of independent and identically distributed random variables with probability density function\n\n$f(x)=\\begin{cases}1,&\\text{if }0<x<1\\\\0,&\\text{otherwise}\\end{cases}$\n\nThen, the value of the limit\n\n$\\lim_{n\\to\\infty}P\\left(-\\frac{1}{n}\\sum_{i=1}^{n}\\ln X_i\\leq1+\\frac{1}{\\sqrt{n}}\\right)$\n\nis equal to",
+  "options": [
+   "$\\frac{1}{2}$",
+   "$\\Phi(1)$",
+   "0",
+   "$\\Phi(2)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q06": {
+  "stem": "Let $X$ be a $U(0,1)$ random variable and let $Y = X^{2}$. If $\\rho$ is the correlation coefficient between the random variables $X$ and $Y$, then $48\\rho^{2}$ is equal to",
+  "options": [
+   "48",
+   "45",
+   "35",
+   "30"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "covariance-mgf",
+  "tagged_by": "claude"
+ },
+ "q07": {
+  "stem": "Let $M$ be a $3 \\times 3$ real matrix. Let $\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}, \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}$ and $\\begin{pmatrix} 0 \\\\ -1 \\\\ \\alpha \\end{pmatrix}$ be the eigenvectors of $M$ corresponding to three distinct eigenvalues of $M$, where $\\alpha$ is a real number. Then, which of the following is NOT a possible value of $\\alpha$?",
+  "options": [
+   "0",
+   "1",
+   "-2",
+   "2"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q08": {
+  "stem": "If the series $\\sum_{n=1}^{\\infty}a_{n}$ converges absolutely, then which of the following series diverges?",
+  "options": [
+   "$\\sum_{n=1}^{\\infty}|a_{2n}|$",
+   "$\\sum_{n=1}^{\\infty}\\frac{a_{n}+a_{n+1}}{2}$",
+   "$\\sum_{n=1}^{\\infty}(a_{n})^{3}$",
+   "$\\sum_{n=2}^{\\infty}\\left(\\frac{1}{(\\ln n)^{2}}+a_{n}\\right)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q09": {
+  "stem": "There are three urns, labeled, Urn 1, Urn 2 and Urn 3. Urn 1 contains 2 white balls and 2 black balls, Urn 2 contains 1 white ball and 3 black balls and Urn 3 contains 3 white balls and 1 black ball. Consider two coins with probability of obtaining head in their single trials as 0.2 and 0.3. The two coins are tossed independently once, and an urn is selected according to the following scheme: Urn 1 is selected if 2 heads are obtained; Urn 3 is selected if 2 tails are obtained; otherwise Urn 2 is selected. A ball is then drawn at random from the selected urn. Then\n\nP(Urn 1 is selected | the ball drawn is white)\n\nis equal to",
+  "options": [
+   "$\\frac{6}{109}$",
+   "$\\frac{12}{109}$",
+   "$\\frac{1}{18}$",
+   "$\\frac{1}{9}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "conditional-bayes",
+  "tagged_by": "claude"
+ },
+ "q10": {
+  "stem": "Let $X$ be a random variable with probability density function\n\n\n$$\nf(x) = \\frac{1}{2} e^{-|x|}, \\quad -\\infty < x < \\infty.\n$$\n\n\nThen, which of the following statements is FALSE?",
+  "options": [
+   "$E(X|X|) = 0$",
+   "$E(X|X|^2) = 0$",
+   "$E\\left(|X| \\sin\\left(\\frac{X}{|X|}\\right)\\right) = 0$",
+   "$E\\left(|X| \\sin^2\\left(\\frac{X}{|X|}\\right)\\right) = 0$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q11": {
+  "stem": "Let $f\\colon\\mathbb{R}^{2}\\to\\mathbb{R}$ be a function defined by\n$f(x,y)=\\left\\{\\begin{aligned}&\\frac{y^{3}}{x^{2}+y^{2}},&(x,y)\\neq(0,0)\\\\&0,&(x,y)=(0,0)\\end{aligned}\\right.$\nLet $f_{x}(x,y)$ and $f_{y}(x,y)$ denote the first order partial derivatives of $f(x,y)$ with respect to $x$ and $y$ respectively, at the point $(x,y)$. Then, which of the following statements is FALSE?",
+  "options": [
+   "$f_{x}(x,y)$ exists and is bounded at every $(x,y)\\in\\mathbb{R}^{2}$",
+   "$f_{y}(x,y)$ exists and is bounded at every $(x,y)\\in\\mathbb{R}^{2}$",
+   "$f_{y}(0,0)$ exists and $f_{y}(x,y)$ is continuous at $(0,0)$",
+   "$f$ is NOT differentiable at $(0,0)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "two-variables",
+  "tagged_by": "claude"
+ },
+ "q12": {
+  "stem": "Let $\\{X_n\\}_{n\\geq1}$ be a sequence of independent and identically distributed $N(0,1)$ random variables. Then,\n$\\lim_{n\\to\\infty}P\\left(\\frac{\\sum_{i=1}^{n}X_{i}^{4}-3n}{\\sqrt{32\\ n}}\\leq\\sqrt{6}\\right)$\nis equal to",
+  "options": [
+   "$\\frac{1}{2}$",
+   "$\\Phi(\\sqrt{2})$",
+   "0",
+   "$\\Phi(1)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q13": {
+  "stem": "Consider a sequence of independent Bernoulli trials with probability of success in each trial as $\\frac{1}{3}$.\n\nThe probability that three successes occur before four failures is equal to",
+  "options": [
+   "$\\frac{179}{243}$",
+   "$\\frac{179}{841}$",
+   "$\\frac{233}{729}$",
+   "$\\frac{179}{1215}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "discrete-distributions",
+  "tagged_by": "claude"
+ },
+ "q14": {
+  "stem": "Let $X$ and $Y$ be independent $N(0,1)$ random variables and $Z = \\frac{|X|}{|Y|}$. Then, which of the following expectations is finite?",
+  "options": [
+   "$E\\left(\\frac{1}{\\sqrt{2}}\\right)$",
+   "$E(Z\\sqrt{Z})$",
+   "$E(Z)$",
+   "$E\\left(\\frac{1}{Z\\sqrt{2}}\\right)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "chi-square",
+  "tagged_by": "claude"
+ },
+ "q15": {
+  "stem": "Consider three coins having probabilities of obtaining head in a single trial as $\\frac{1}{4}, \\frac{1}{2}$ and $\\frac{3}{4}$, respectively. A player selects one of these three coins at random (each coin is equally likely to be selected). If the player tosses the selected coin five times independently, then the probability of obtaining two tails in five tosses is equal to",
+  "options": [
+   "$\\frac{85}{384}$",
+   "$\\frac{255}{384}$",
+   "$\\frac{125}{384}$",
+   "$\\frac{64}{384}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "conditional-bayes",
+  "tagged_by": "claude"
+ },
+ "q16": {
+  "stem": "Let X be a random variable having the probability density function\n\n$f(x) = \\begin{cases} e^{-x}, & x > 0 \\\\ 0, & x \\leq 0 \\end{cases}$.\n\nDefine $Y = [X]$, where [X] denotes the largest integer not exceeding X. Then, $E(Y^2)$ is equal to",
+  "options": [
+   "$\\frac{e(e+1)}{e-1}$",
+   "$\\frac{e+1}{(e-1)^2}$",
+   "$\\frac{e(e+1)^2}{e-1}$",
+   "$\\frac{(e+1)^2}{(e-1)^2}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "transformations",
+  "tagged_by": "claude"
+ },
+ "q17": {
+  "stem": "Let X be a continuous random variable having the moment generating function\n\n$M(t) = \\frac{e^t - 1}{t}, \\quad t \\ne 0.$\n\nLet $\\alpha = P(48X^2 - 40X + 3 > 0)$ and $\\beta = P((\\ln X)^2 + 2\\ln X - 3 > 0).$\n\nThen, the value of $\\alpha - 2\\ln\\beta$ is equal to",
+  "options": [
+   "$\\frac{10}{3}$",
+   "$\\frac{19}{3}$",
+   "$\\frac{13}{3}$",
+   "$\\frac{17}{3}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q18": {
+  "stem": "Let $X_{1}, X_{2}, \\ldots, X_{n} (n \\geq 3)$ be a random sample from Poisson $(\\theta)$, where $\\theta \\in (0, \\infty)$ is unknown and let\n\n$T = \\sum_{i=1}^{n} X_{i}$.\n\nThen, the uniformly minimum variance unbiased estimator of $e^{-2\\theta} \\theta^{3}$",
+  "options": [
+   "is $\\frac{T}{n}\\left(\\frac{T}{n}-1\\right)\\left(\\frac{T}{n}-2\\right)\\left(1-\\frac{2}{n}\\right)^{T-3}$",
+   "is $\\frac{T(T-1)(T-2)(n-2)^{T-3}}{n^{T}}$",
+   "does NOT exist",
+   "is $e^{-\\frac{2T}{n}}\\left(\\frac{T}{n}\\right)^{3}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "umvue-cramer-rao",
+  "tagged_by": "claude"
+ },
+ "q19": {
+  "stem": "Let $X_{1}, X_{2}, \\ldots, X_{n}$ ($n \\geq 2$) be a random sample from $U(\\theta - 5, \\theta + 5)$, where $\\theta \\in (0, \\infty)$ is unknown. Let $T = \\max\\{X_{1}, X_{2}, \\ldots, X_{n}\\}$ and $U = \\min\\{X_{1}, X_{2}, \\ldots, X_{n}\\}$. Then, which of the following statements is TRUE?",
+  "options": [
+   "$\\frac{T+U}{2}$ is the unique MLE of $\\theta$",
+   "$\\frac{2}{T+U}$ is an MLE of $\\frac{1}{\\theta}$",
+   "MLE of $\\frac{1}{\\theta}$ does NOT exist",
+   "$U + 8$ is an MLE of $\\theta$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q20": {
+  "stem": "Let X and Y be random variables having chi-square distributions with 6 and 3 degrees of freedom, respectively. Then, which of the following statements is TRUE?",
+  "options": [
+   "$P(X > 0.7) > P(Y > 0.7)$",
+   "$P(X > 0.7) < P(Y > 0.7)$",
+   "$P(X > 3) < P(Y > 3)$",
+   "$P(X < 6) > P(Y < 6)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sampling-distributions",
+  "subtopic": "chi-square",
+  "tagged_by": "claude"
+ },
+ "q21": {
+  "stem": "Let $(X, Y)$ be a random vector with joint moment generating function\n\n$M(t_1, t_2) = \\frac{1}{(1 - (t_1 + t_2))(1 - t_2)}, \\quad -\\infty < t_1 < \\infty, -\\infty < t_2 < \\min\\{1, 1, t_1\\}.$\n\nLet $Z = X + Y$. Then, $\\operatorname{Var}(Z)$ is equal to",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "covariance-mgf",
+  "tagged_by": "claude"
+ },
+ "q22": {
+  "stem": "Let X be a continuous random variable with distribution function\n\nfor some real constant a. Then, $E(X)$ is equal to",
+  "options": [
+   "$\\frac{4}{3}$",
+   "$\\frac{1}{4}$",
+   "1",
+   "0"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "random-variables-cdf",
+  "tagged_by": "claude"
+ },
+ "q23": {
+  "stem": "Let $X_{1}, X_{2}, \\ldots, X_{n}$ be a random sample from an exponential distribution with probability density function\n\n$f(x; \\theta) = \\begin{cases} \\theta e^{-\\theta x}, & x > 0 \\\\ 0, & \\text{otherwise} \\end{cases}$,\n\nwhere $\\theta \\in (0, \\infty)$ is unknown. Let $\\alpha \\in (0,1)$ be fixed and let $\\beta$ be the power of the most powerful test of size $\\alpha$ for testing $H_0: \\theta = 1$ against $H_1: \\theta = 2$.\n\nConsider the critical region\n\n$R = \\left\\{ (x_1, x_2, \\ldots, x_n) \\in \\mathbb{R}^n : \\sum_{i=1}^n x_i > \\frac{1}{2} \\chi_{2n}^2 (1 - \\alpha) \\right\\}$,\n\nwhere for any $\\gamma \\in (0,1)$, $\\chi_{2n}^2(\\gamma)$ is a fixed point such that $P\\left(\\chi_{2n}^2 > \\chi_{2n}^2(\\gamma)\\right) = \\gamma$. Then, the critical region $R$ corresponds to the",
+  "options": [
+   "most powerful test of size $\\alpha$ for testing $H_0: \\theta = 1$ against $H_1: \\theta = 2$",
+   "most powerful test of size $1 - \\alpha$ for testing $H_0^*: \\theta = 2$ against $H_1: \\theta = 1$",
+   "most powerful test of size $\\beta$ for testing $H_0^*: \\theta = 2$ against $H_1: \\theta = 1$",
+   "most powerful test of size $1 - \\beta$ for testing $H_0^*: \\theta = 2$ against $H_1^*: \\theta = 1$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q24": {
+  "stem": "Let\n\n$S = \\sum_{k=1}^{\\infty} (-1)^{k-1} \\frac{1}{k} \\left( \\frac{1}{4} \\right)^k$ and $T = \\sum_{k=1}^{\\infty} \\frac{1}{k} \\left( \\frac{1}{5} \\right)^k$.\n\nThen, which of the following statements is TRUE?",
+  "options": [
+   "$S - T = 0$",
+   "$5S - 4T = 0$",
+   "$4S - 5T = 0$",
+   "$16S - 25T = 0$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q25": {
+  "stem": "Let $E_{1}$, $E_{2}$, $E_{3}$ and $E_{4}$ be four events such that\n\n$P(E_{i}\\mid E_{4}) = \\frac{2}{3},\\ i = 1, 2, 3;\\quad P(E_{i} \\cap E_{j}^{c}\\mid E_{4}) = \\frac{1}{6},\\ i,j = 1, 2, 3,\\ i \\neq j;\\quad$ and $P(E_{1} \\cap E_{2} \\cap E_{3}^{c}\\mid E_{4}) = \\frac{1}{6}$\n\nThen, $P(E_{1} \\cup E_{2} \\cup E_{3}\\mid E_{4})$ is equal to",
+  "options": [
+   "$\\frac{1}{2}$",
+   "$\\frac{2}{3}$",
+   "$\\frac{5}{6}$",
+   "$\\frac{7}{12}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "conditional-bayes",
+  "tagged_by": "claude"
+ },
+ "q26": {
+  "stem": "Let $a_{1}=5$ and define recursively\n$a_{n+1}=\\frac{1}{3^{4}}(a_{n})^{\\frac{3}{4}},\\qquad n\\geq1.$\nThen, which of the following statements is TRUE?",
+  "options": [
+   "$\\{a_{n}\\}$ is monotone increasing, and $\\lim_{n\\to\\infty}a_{n}=3$",
+   "$\\{a_{n}\\}$ is monotone decreasing, and $\\lim_{n\\to\\infty}a_{n}=3$",
+   "$\\{a_{n}\\}$ is non-monotone, and $\\lim_{n\\to\\infty}a_{n}=3$",
+   "$\\{a_{n}\\}$ is decreasing, and $\\lim_{n\\to\\infty}a_{n}=0$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q27": {
+  "stem": "Consider the problem of testing $H_{0}: X \\sim f_{0}$ against $H_{1}: X \\sim f_{1}$ based on a sample of size 1, where $f_{0}(x) = \\begin{cases} 1, & 0 \\leq x \\leq 1 \\\\ 0, & \\text{otherwise} \\end{cases}$ and $f_{1}(x) = \\begin{cases} 2 - 2x, & 0 < x \\leq 1 \\\\ 0, & \\text{otherwise} \\end{cases}$\n\nThen, the probability of Type II error of the most powerful test of size $\\alpha = 0.1$ is equal to",
+  "options": [
+   "0.81",
+   "0.91",
+   "0.1",
+   "1"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "mp-ump-neyman-pearson",
+  "tagged_by": "claude"
+ },
+ "q28": {
+  "stem": "For $a \\in \\mathbb{R}$, consider the system of linear equations\n\n$ax + ay = a + 2$\n\n$x + ay + (a - 1)z = a - 4$\n\n$ax + ay + (a - 2)z = -8$\n\nin the unknowns x, y and z. Then, which of the following statements is TRUE?",
+  "options": [
+   "The given system has a unique solution for a = 1",
+   "The given system has infinitely many solutions for a = 2",
+   "The given system has a unique solution for a = -2",
+   "The given system has infinitely many solutions for a = -2"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "rank-linear-systems",
+  "tagged_by": "claude"
+ },
+ "q29": {
+  "stem": "Let $\\{a_n\\}_{n \\geq 1}$ be a sequence of real numbers such that $a_n \\geq 1$, for all $n \\geq 1$. Then, which of the following conditions imply the divergence of $\\{a_n\\}_{n \\geq 1}$?",
+  "options": [
+   "$\\{a_n\\}_{n \\geq 1}$ is non-increasing",
+   "$\\sum_{n=1}^{\\infty} b_n$ converges, where $b_1 = a_1$ and $b_n = a_{n+1} - a_n$, for all $n > 1$",
+   "$\\lim_{n \\to \\infty} \\frac{a_{2n+1}}{a_{2n}} = \\frac{1}{2}$",
+   "$\\left\\{ \\sqrt{a_n} \\right\\}_{n \\geq 1}$ converges"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q30": {
+  "stem": "Let $E_1, E_2$ and $E_3$ be three events such that $P(E_1) = \\frac{4}{5}$, $P(E_2) = \\frac{1}{2}$ and $P(E_3) = \\frac{9}{10}$. Then, which of the following statements is FALSE?",
+  "options": [
+   "$P(E_1 \\cup E_2 \\cup E_3) \\geq \\frac{9}{10}$",
+   "$P(E_2 \\cap E_3) \\leq \\frac{1}{2}$",
+   "$P(E_1 \\cap E_2 \\cap E_3) \\leq \\frac{1}{6}$",
+   "$P(E_1 \\cup E_2) \\geq \\frac{4}{5}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "events-axioms",
+  "tagged_by": "claude"
+ },
+ "q31": {
+  "stem": "Consider the linear system $A\\underline{x}=\\underline{b}$, where A is an $m\\times n$ matrix, $\\underline{x}$ is an $n\\times1$ vector of unknowns and $\\underline{b}$ is an $m\\times1$ vector. Further, suppose there exists an $m\\times1$ vector $\\underline{c}$ such that the linear system $A\\underline{x}=\\underline{c}$ has NO solution. Then, which of the following statements is/are necessarily TRUE?",
+  "options": [
+   "If $m \\leq n$ and $\\underline{d}$ is the first column of A, then the linear system $Ax = \\underline{d}$ has a unique solution",
+   "If $m \\geq n$, then Rank(A) < n",
+   "Rank(A) < m",
+   "If m > n, then the linear system $A\\underline{x} = \\underline{0}$ has a solution other than $\\underline{x} = \\underline{0}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "rank-linear-systems",
+  "tagged_by": "claude"
+ },
+ "q32": {
+  "stem": "Let $A$ be a $3 \\times 3$ real matrix such that $A \\neq I_3$ and the sum of the entries in each row of $A$ is 1. Then, which of the following statements is/are necessarily TRUE?",
+  "options": [
+   "$A - I_3$ is an invertible matrix",
+   "The set $\\left\\{ \\underline{x} \\in \\mathbb{R}^3 : (A - I_3)\\underline{x} = \\underline{0} \\right\\}$ has at least two elements ($\\underline{x}$ is a column vector)",
+   "The characteristic polynomial, $p(\\lambda)$, of $A + 2 A^2 + A^3$ has ($\\lambda - 4$) as a factor",
+   "$A$ cannot be an orthogonal matrix"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q33": {
+  "stem": "Let $X_{1}, X_{2}, \\ldots, X_{n}$ be a random sample from $N(\\theta, 1)$, where $\\theta \\in (-\\infty, \\infty)$ is unknown. Consider the problem of testing $H_{0}: \\theta \\leq 0$ against $H_{1}: \\theta > 0$. Let $\\beta(\\theta)$ denote the power function of the likelihood ratio test of size $\\alpha$ ($0 < \\alpha < 1$) for testing $H_{0}$ against $H_{1}$. Then, which of the following statements is/are TRUE?",
+  "options": [
+   "$\\beta(\\theta) > \\beta(0)$, for all $\\theta > 0$",
+   "$\\beta(\\theta) < \\beta(0)$, for all $\\theta > 0$",
+   "The critical region of the likelihood test of size $\\alpha$ is\n$\\left\\{(x_{1},x_{2},\\ldots,x_{n})\\in\\mathbb{R}^{n}:\\sqrt{n}\\frac{\\sum_{i=1}^{n}x_{i}}{n}>\\tau_{\\alpha/2}\\right\\}$\nwhere $\\tau_{\\alpha/2}$ is a fixed point such that $P(Z>\\tau_{\\alpha/2})=\\frac{\\alpha}{2}Z\\sim N(0,1)$",
+   "The critical region of the likelihood test of size $\\alpha$ is\n$\\left\\{(x_{1},x_{2},\\ldots,x_{n})\\in\\mathbb{R}^{n}:\\sqrt{n}\\frac{\\sum_{i=1}^{n}x_{i}}{n}<\\tau_{\\alpha}\\right\\}$\nwhere $\\tau_{\\alpha}$ is a fixed point such that $P(Z>\\tau_{\\alpha})=\\alpha$, $Z\\sim N(0,1)$."
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "umvue-cramer-rao",
+  "tagged_by": "claude"
+ },
+ "q34": {
+  "stem": "Consider the function\n$f(x,y) = 3x^2 + 4xy + y^2$, $(x,y) \\in \\mathbb{R}^2$.\nIf $S = \\{(x,y) \\in \\mathbb{R}^2 : x^2 + y^2 = 1\\}$, then which of the following statements is/are TRUE?",
+  "options": [
+   "The maximum value of f on S is $3 + \\sqrt{5}$",
+   "The minimum value of f on S is $3 - \\sqrt{5}$",
+   "The maximum value of f on S is $2 + \\sqrt{5}$",
+   "The minimum value of f on S is $2 - \\sqrt{5}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "two-variables",
+  "tagged_by": "claude"
+ },
+ "q35": {
+  "stem": "Let $f\\colon \\mathbb{R} \\to \\mathbb{R}$ be a twice differentiable function. Then, which of the following statements is/are necessarily TRUE?",
+  "options": [
+   "$f''$ is continuous",
+   "If $f'(0) = f'(1)$, then $f''(x) = 0$ has a solution in (0, 1)",
+   "$f'$ is bounded on [8, 10]",
+   "$f''$ is bounded on (0, 1)"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q36": {
+  "stem": "Let $X_{1}, X_{2}, \\ldots, X_{n} (n \\geq 2)$ be independent and identically distributed random variables with probability density function\n\n$f(x) = \\begin{cases} \\frac{1}{x^{2}}, & x \\geq 1 \\\\ 0, & \\text{otherwise} \\end{cases}$\n\nThen, which of the following random variables has/have finite expectation?",
+  "options": [
+   "$X_{1}$",
+   "$\\frac{1}{X_{2}}$",
+   "$\\sqrt{X_{1}}$",
+   "$\\min\\{X_{1}, \\ldots, X_{n}\\}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "umvue-cramer-rao",
+  "tagged_by": "claude"
+ },
+ "q37": {
+  "stem": "A sample of size $n$ is drawn randomly (without replacement) from an urn containing $5n^{2}$ balls, of which $2n^{2}$ are red balls and $3n^{2}$ are black balls. Let $X_{n}$ denote the number of red balls in the selected sample. If $\\ell = \\lim_{n \\to \\infty} \\frac{E(X_{n})}{n}$ and $m = \\lim_{n \\to \\infty} \\frac{\\text{Var}(X_{n})}{n}$, then which of the following statements is/are TRUE?",
+  "options": [
+   "$\\ell + m = \\frac{16}{25}$",
+   "$\\ell - m = \\frac{3}{25}$",
+   "$\\ell m = \\frac{14}{125}$",
+   "$\\frac{\\ell}{m} = \\frac{5}{3}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q38": {
+  "stem": "Let $X_{1}, X_{2}, \\ldots, X_{n} (n \\geq 2)$ be a random sample from a distribution with probability density function $f(x; \\theta) = \\begin{cases} \\frac{1}{2\\theta}, & -\\theta \\leq x \\leq \\theta, \\\\ 0, & |x| > \\theta \\end{cases}$,\nwhere $\\theta\\in(0,\\infty)$ is unknown. If $R=\\min\\{X_{1},X_{2},\\ldots,X_{n}\\}$ and $S=\\max\\{X_{1},X_{2},\\ldots,X_{n}\\}$, then which of the following statements is/are TRUE?",
+  "options": [
+   "$(R,S)$ is jointly sufficient for $\\theta$",
+   "$S$ is an MLE of $\\theta$",
+   "$\\max\\{|X_{1}|,|X_{2}|,\\ldots,|X_{n}|\\}$ is a complete and sufficient statistic for $\\theta$",
+   "Distribution of $\\frac{R}{S}$ does NOT depend on $\\theta$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q39": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ ($n \\geq 2$) be a random sample from a distribution with probability density function $f(x; \\theta) = \\begin{cases} \\frac{3x^2}{\\theta} e^{-x^3/\\theta}, & x > 0 \\\\ 0, & \\text{otherwise} \\end{cases}$,\nwhere $\\theta \\in (0, \\infty)$ is unknown.\nIf $T = \\sum_{i=1}^{n} X_{i}^{3}$, then which of the following statements is/are TRUE?",
+  "options": [
+   "$\\frac{n-1}{T}$ is the unique uniformly minimum variance unbiased estimator of $\\frac{1}{\\theta}$",
+   "$\\frac{n}{T}$ is the unique uniformly minimum variance unbiased estimator of $\\frac{1}{\\theta}$",
+   "$(n-1)\\sum_{i=1}^{n}\\frac{1}{X_{i}^{3}}$ is the unique uniformly minimum variance unbiased estimator of $\\frac{1}{\\theta}$",
+   "$\\frac{n}{T}$ is the MLE of $\\frac{1}{\\theta}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "umvue-cramer-rao",
+  "tagged_by": "claude"
+ },
+ "q40": {
+  "stem": "Let $X_1, X_2, ..., X_n$ ($n \\geq 2$) be a random sample from a distribution with probability density function $f(x; \\theta) = \\begin{cases} \\theta x^{\\theta-1}, & 0 \\leq x \\leq 1 \\\\ 0, & \\text{otherwise} \\end{cases}$\n\nwhere $\\theta \\in (0, \\infty)$ is unknown. Then, which of the following statements is/are TRUE?",
+  "options": [
+   "Cramer-Rao lower bound, based on $X_1, X_2, ..., X_n$, for the estimand $\\theta^3$ is $9 \\frac{\\theta^6}{n}$",
+   "Cramer-Rao lower bound, based on $X_1, X_2, ..., X_n$, for the estimand $\\theta^3$ is $\\frac{\\theta^2}{n}$",
+   "There does NOT exist any unbiased estimator of $\\frac{1}{\\theta}$ which attains the Cramer-Rao lower bound",
+   "There exists an unbiased estimator of $\\frac{1}{\\theta}$ which attains the Cramer-Rao lower bound"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "umvue-cramer-rao",
+  "tagged_by": "claude"
+ },
+ "q41": {
+  "stem": "Let $\\alpha, \\beta$ and $\\gamma$ be the eigenvalues of $M = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 3 & 3 \\\\ -1 & 2 & 2 \\end{bmatrix}$. If $\\gamma = 1$ and $\\alpha > \\beta$, then the value of $2\\alpha + 3\\beta$ is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q42": {
+  "stem": "Let $M = \\begin{pmatrix} 5 & -6 \\\\ 3 & -4 \\end{pmatrix}$ be a $2 \\times 2$ matrix. If $\\alpha = \\det(M^4 - 6I_2)$, then the value of $\\alpha^2$ is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q43": {
+  "stem": "Let $S = \\{(x, y) \\in \\mathbb{R}^2 : 2 \\leq x \\leq y \\leq 4\\}$. Then, the value of the integral is $ \\iint\\limits_S \\frac{1}{4 - x} \\, dx \\, dy $",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q44": {
+  "stem": "Let $A = \\{(x, y, z) \\in \\mathbb{R}^3 : 0 \\leq x \\leq y \\leq z \\leq 1\\}$. Let $\\alpha$ be the value of the integral\n\n$\\iiint\\limits_A x y z \\, dx \\, dy \\, dz$.\n\nThen, 384 $\\alpha$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q46": {
+  "stem": "Let 5, 10, 4, 15, 6 be an observed random sample of size 5 from a distribution with probability density function\n$f(x;\\theta)=\\left\\{\\begin{aligned}&e^{-(x-\\theta)},&&x\\geq\\theta\\\\ &0,&& \\text{otherwise}\\end{aligned}\\right.$\n$\\theta\\in(-\\infty,3]$ is unknown. Then, the maximum likelihood estimate of $\\theta$ based on the observed sample is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q47": {
+  "stem": "Let\n\n$\\alpha = \\lim_{n \\to \\infty} \\sum_{m=n^2}^{2n^2} \\frac{1}{\\sqrt{5} n^4 + n^3 + m}$\n\nThen, $10 \\sqrt{5} \\alpha$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q48": {
+  "stem": "Let $X$ be a random variable having the probability density function.\n$f(x) = \\frac{1}{8\\sqrt{2\\pi}} \\left( 2 e^{-\\frac{x^2}{2}} + 3 e^{-\\frac{x^2}{8}} \\right) \\quad -\\infty < x < \\infty.$\nThen, $4 E(X^4)$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q49": {
+  "stem": "Let $X$ be a random variable with moment generating function\n\n$$M_{X}(t) = \\frac{1}{12} + \\frac{1}{6} e^{t} + \\frac{1}{3} e^{2t} + \\frac{1}{4} e^{-t} + \\frac{1}{6} e^{-2t}, t \\in \\mathbb{R}.$$\n\nThen, $8 E(X)$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "discrete-distributions",
+  "tagged_by": "claude"
+ },
+ "q50": {
+  "stem": "Let $\\beta$ denote the length of the curve $y = \\ln(\\sec x)$ from $x = 0$ to $x = \\frac{\\pi}{4}$.\n\nThen, the value of $3\\sqrt{2}(e^{\\beta} - 1)$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "integral-theorems",
+  "tagged_by": "claude"
+ },
+ "q51": {
+  "stem": "Let $S \\subseteq R^{2}$ be the region bounded by the parallelogram with vertices at the points $(1,0)$, $(3,2)$, $(3,5)$ and $(1,3)$. Then, the value of the integral $\\iint_{S} (x+2\\,y)\\,dx\\,dy$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q52": {
+  "stem": "Let $A = \\left\\{ (x, y) \\in \\mathbb{R}^2: x^2 - \\frac{1}{2\\sqrt{\\pi}} < y < x^2 + \\frac{1}{2\\sqrt{\\pi}} \\right\\}$ and let the joint probability density function of $(X, Y)$ be\n\n\n$$\nf(x, y) = \\left\\{ \\begin{array}{ll} e^{-(x-1)^2}, & (x, y) \\in A \\\\ 0, & \\text{otherwise} \\end{array} \\right.\n$$\n\n\nThen, the covariance between the random variables X and Y is equal to",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q53": {
+  "stem": "Let $X_{1}$ and $X_{2}$ be independent $N(0,1)$ random variables. Define\nsgn$(u)=\\left\\{\\begin{array}{ll}-1,&\\text{if }u<0\\\\0,&\\text{if }u=0\\\\1,&\\text{if }u>0\\end{array}\\right.$\n\nLet $Y_{1}=X_{1}\\operatorname{sgn}(X_{2})$ and $Y_{2}=X_{2}\\operatorname{sgn}(X_{1})$. If the correlation coefficient between $Y_{1}$ and $Y_{2}$ is $\\alpha$, then $\\pi\\alpha$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "transformations-expectation",
+  "tagged_by": "claude"
+ },
+ "q54": {
+  "stem": "Let\n\n$a_n = \\sum_{k=2}^{n} \\binom{n}{k} \\frac{2^k (n-2)^{n-k}}{n^n}, \\quad n = 2,3, \\ldots$\n\nThen, $e^2 \\lim_{n \\to \\infty} (1 - a_n)$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "laws-clt",
+  "tagged_by": "claude"
+ },
+ "q55": {
+  "stem": "Let $E_{1}, E_{2}, E_{3}$ and $E_{4}$ be four independent events such that $P(E_{1}) = \\frac{1}{2}$, $P(E_{2}) = \\frac{1}{3}$, $P(E_{3}) = \\frac{1}{4}$ and $P(E_{4}) = \\frac{1}{5}$. Let p be the probability that at most two events among $E_{1}, E_{2}, E_{3}$ and $E_{4}$ occur. Then, 240 p is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "independence",
+  "tagged_by": "claude"
+ },
+ "q56": {
+  "stem": "Let the random vector $(X, Y)$ have the joint probability mass function\n\n$f(x, y) = \\begin{cases} \\binom{10}{x} \\binom{5}{y} \\left( \\frac{1}{4} \\right)^{x-y+5} \\left( \\frac{3}{4} \\right)^{y-x+10}, & x = 0,1, \\ldots,10; y = 0,1, \\ldots,5 \\\\ 0, & \\text{otherwise} \\end{cases}$\n\nLet $Z = Y - X + 10$. If $\\alpha = E(Z)$ and $\\beta = \\text{Var}(Z)$, then $8\\alpha + 48\\beta$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "multinomial-bivariate-normal",
+  "tagged_by": "claude"
+ },
+ "q57": {
+  "stem": "Let $S = \\left\\{(x, y) \\in \\mathbb{R}^2 : 0 \\leq x \\leq \\pi, \\min\\{\\sin x, \\cos x\\} \\leq y \\leq \\max\\{\\sin x, \\cos x\\}\\right\\}$.\nIf $\\alpha$ is the area of S, then the value of $2\\sqrt{2}\\alpha$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q58": {
+  "stem": "The number of real roots of the polynomial\n$f(x) = x^{11} - 13x + 5$\nis _____.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q59": {
+  "stem": "Let $\\alpha = \\lim_{n \\to \\infty} \\left(1 + n \\sin \\frac{3}{n^2}\\right)^{2n}$. Then, $\\ln \\alpha$ is equal to ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q60": {
+  "stem": "Let $\\phi: (-1, 1) \\to \\mathbb{R}$ be defined by\n$\\phi(x) = \\int_{x^7}^{x^4} \\frac{1}{1 + t^3} dt$.\n$\\phi(x) = \\int_{x^7}^{x^4} \\frac{1}{1 + t^3} dt$.\n$\\phi(x) = \\lim_{x \\to 0} \\frac{\\phi(x)}{e^2 x^4 - 1}$, then 42 $\\alpha$ is equal to",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q45": {
+  "stem": "Let $f_0$ and $f_1$ be the probability mass functions given by\n\n| $x$ | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| $f_0(x)$ | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 |\n| $f_1(x)$ | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 |\n\nConsider the problem of testing the null hypothesis $H_0: X \\sim f_0$ against $H_1: X \\sim f_1$ based on a single sample $X$. If $\\alpha$ and $\\beta$, respectively, denote the size and power of the test with critical region $\\{x \\in \\mathbb{R} : x > 3\\}$, then $10(\\alpha + \\beta)$ is equal to _____.",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "mp-ump-neyman-pearson",
+  "tagged_by": "claude"
+ }
+}

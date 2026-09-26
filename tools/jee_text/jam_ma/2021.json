@@ -1,0 +1,758 @@
+{
+ "q01": {
+  "stem": "Let $0 < \\alpha < 1$ be a real number. The number of differentiable functions $y: [0,1] \\to [0,\\infty)$, having continuous derivative on $[0,1]$ and satisfying\n$y'(t) = (y(t))^{\\alpha}, \\; t \\in [0,1],$\n$y(0) = 0,$\n\n{fig1}",
+  "options": [
+   "exactly one.",
+   "exactly two.",
+   "finite but more than two.",
+   "infinite."
+  ],
+  "figs": [
+   [
+    335,
+    96,
+    626,
+    167
+   ]
+  ],
+  "boxes_checked": true,
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q02": {
+  "stem": "Let $P: \\mathbb{R} \\to \\mathbb{R}$ be a continuous function such that $P(x) > 0$ for all $x \\in \\mathbb{R}$. Let $y$ be a twice differentiable function on $\\mathbb{R}$ satisfying $y''(x) + P(x)y'(x) - y(x) = 0$ for all $x \\in \\mathbb{R}$. Suppose that there exist two real numbers $a, b$ ($a < b$) such that $y(a) = y(b) = 0$. Then",
+  "options": [
+   "$y(x) = 0$ for all $x \\in [a, b]$.",
+   "$y(x) > 0$ for all $x \\in (a, b)$.",
+   "$y(x) < 0$ for all $x \\in (a, b)$.",
+   "$y(x)$ changes sign on $(a, b)$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q03": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a continuous function satisfying $f(x) = f(x+1)$ for all $x \\in \\mathbb{R}$. Then",
+  "options": [
+   "$f$ is not necessarily bounded above.",
+   "there exists a unique $x_0 \\in \\mathbb{R}$ such that $f(x_0 + \\pi) = f(x_0)$.",
+   "there is no $x_0 \\in \\mathbb{R}$ such that $f(x_0 + \\pi) = f(x_0)$.",
+   "there exist infinitely many $x_0 \\in \\mathbb{R}$ such that $f(x_0 + \\pi) = f(x_0)$.\n\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q04": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a continuous function such that for all $x \\in \\mathbb{R}$,\n$\\int_{0}^{1} f(xt) \\, dt = 0.$ (*)\nThen",
+  "options": [
+   "f must be identically 0 on the whole of $\\mathbb{R}$.",
+   "there is an f satisfying (*) that is identically 0 on (0,1) but not identically 0 on the whole of $\\mathbb{R}$.",
+   "there is an f satisfying (*) that takes both positive and negative values.",
+   "there is an f satisfying (*) that is 0 at infinitely many points, but is not identically zero."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q05": {
+  "stem": "Let $p$ and $t$ be positive real numbers. Let $D_{t}$ be the closed disc of radius $t$ centered at $(0,0)$, i.e., $D_{t}=\\{(x,y)\\in\\mathbb{R}^{2}:x^{2}+y^{2}\\leq t^{2}\\}$. Define\n\n$I(p,t)=\\iint_{D_{t}}\\frac{dxdy}{(p^{2}+x^{2}+y^{2})^{p}}$.\n\nThen $\\lim_{t\\to\\infty}I(p,t)$ is finite",
+  "options": [
+   "only if $p>1$.",
+   "only if $p=1$.",
+   "only if $p<1$.",
+   "for no value of $p$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q06": {
+  "stem": "How many elements of the group $Z_{50}$ have order 10?",
+  "options": [
+   "10",
+   "4",
+   "5",
+   "8\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "cyclic-abelian-groups",
+  "tagged_by": "claude"
+ },
+ "q07": {
+  "stem": "For every $n \\in \\mathbb{N}$, let $f_n : \\mathbb{R} \\to \\mathbb{R}$ be a function. From the given choices, pick the statement that is the negation of\n“For every $x \\in \\mathbb{R}$ and for every real number $\\epsilon > 0$, there exists an integer N > 0 such that $\\sum_{i=1}^{p} |f_{N+i}(x)| < \\epsilon$ for every integer p > 0.”",
+  "options": [
+   "For every $x \\in R$ and for every real number $\\epsilon > 0$, there does not exist any integer N > such that $\\sum_{i=1}^{p} |f_{N+i}(x)| < \\epsilon$ for every integer p > 0.",
+   "For every $x \\in R$ and for every real number $\\epsilon > 0$, there exists an integer N > 0 such that $\\sum_{i=1}^{p} |f_{N+i}(x)| \\geq \\epsilon$ for some integer p > 0.",
+   "There exists $x \\in R$ and there exists a real number $\\epsilon > 0$ such that for every integer N > 0, there exists an integer p > 0 for which the inequality $\\sum_{i=1}^{p} |f_{N+i}(x)| \\geq \\epsilon$ holds.",
+   "There exists $x \\in R$ and there exists a real number $\\epsilon > 0$ such that for every integer N > 0 and for every integer p > 0 the inequality $\\sum_{i=1}^{p} |f_{N+i}(x)| > \\epsilon$ holds."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q08": {
+  "stem": "Which one of the following subsets of $\\mathbb{R}$ has a non-empty interior?",
+  "options": [
+   "The set of all irrational numbers in $\\mathbb{R}$.",
+   "The set $\\{a \\in \\mathbb{R} : \\sin(a) = 1\\}$.",
+   "The set $\\{b \\in \\mathbb{R} : x^2 + bx + 1 = 0$ has distinct roots\\}.",
+   "The set of all rational numbers in $\\mathbb{R}$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q09": {
+  "stem": "For an integer $k \\geq 0$, let $P_k$ denote the vector space of all real polynomials in one variable of degree less than or equal to k. Define a linear transformation $T: P_2 \\longrightarrow P_3$ by\n\n$Tf(x) = f''(x) + xf(x)$.\n\nWhich one of the following polynomials is not in the range of $T$?",
+  "options": [
+   "$x + x^2$",
+   "$x^2 + x^3 + 2$",
+   "$x + x^3 + 2$",
+   "$x + 1$\n\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q10": {
+  "stem": "Let $n > 1$ be an integer. Consider the following two statements for an arbitrary $n \\times n$ matrix $A$ with complex entries.\n\nI. If $A^k = I_n$ for some integer $k \\geq 1$, then all the eigenvalues of $A$ are $k^{\\text{th}}$ roots of unity.\n\nII. If, for some integer $k \\geq 1$, all the eigenvalues of $A$ are $k^{\\text{th}}$ roots of unity, then $A^k = I_n$.\n\nThen",
+  "options": [
+   "both I and II are TRUE.",
+   "I is TRUE but II is FALSE.",
+   "I is FALSE but II is TRUE.",
+   "neither I nor II is TRUE."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q11": {
+  "stem": "Let $M_n(\\mathbb{R})$ be the real vector space of all $n \\times n$ matrices with real entries, $n \\geq 2$.\nLet $A \\in M_n(\\mathbb{R})$. Consider the subspace $W$ of $M_n(\\mathbb{R})$ spanned by $\\{I_n, A, A^2, \\ldots\\}$. Then the dimension of $W$ over $\\mathbb{R}$ is necessarily",
+  "options": [
+   "$\\infty$.",
+   "$n^2$.",
+   "$n$.",
+   "at most $n$"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "basis-dimension",
+  "tagged_by": "claude"
+ },
+ "q12": {
+  "stem": "Let $y$ be the solution of\n$(1+x)y''(x)+y'(x)-\\frac{1}{1+x}y(x)=0,\\ x\\in(1,\\infty)$\n\n$y(0)=1,\\ y'(0)=0.$\nThen",
+  "options": [
+   "$y$ is bounded on $(0,\\infty)$.",
+   "$y$ is bounded on $(-1,0]$.",
+   "$y(x)\\geq2$ on $(-1,\\infty)$.",
+   "$y$ attains its minimum at $x=0$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q13": {
+  "stem": "Consider the surface $S = \\{(x, y, xy) \\in \\mathbb{R}^3 : x^2 + y^2 \\leq 1\\}$. Let $\\overrightarrow{F} = y\\overrightarrow{i} + x\\overrightarrow{j} + k$. If $\\hat{n}$ is the continuous unit normal field to the surface $S$ with positive $z$-component, then\n$\\iint_{S} \\overrightarrow{F} \\cdot \\hat{n} \\, dS$\nequals",
+  "options": [
+   "$\\frac{\\pi}{4}$.",
+   "$\\frac{\\pi}{2}$.",
+   "$\\pi$.",
+   "$2\\pi$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q14": {
+  "stem": "Consider the following statements.\nI. The group (Q, +) has no proper subgroup of finite index.\nII. The group (C $\\{0\\}, \\cdot$) has no proper subgroup of finite index.\nWhich one of the following statements is true?",
+  "options": [
+   "Both I and II are TRUE.",
+   "I is TRUE but II is FALSE.",
+   "II is TRUE but I is FALSE.",
+   "Neither I nor II is TRUE.\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q15": {
+  "stem": "Let $f: \\mathbb{N} \\to \\mathbb{N}$ be a bijective map such that\n$\\sum_{n=1}^{\\infty} \\frac{f(n)}{n^{2}} < +\\infty.$\nThe number of such bijective maps is",
+  "options": [
+   "exactly one.",
+   "zero.",
+   "finite but more than one.",
+   "infinite."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q16": {
+  "stem": "Define\n\n$S = \\lim_{n \\to \\infty}\\left(1 - \\dfrac{1}{2^2}\\right)\\left(1 - \\dfrac{1}{3^2}\\right)\\cdots\\left(1 - \\dfrac{1}{n^2}\\right).$\n\nThen",
+  "options": [
+   "$S = 1/2$.",
+   "$S = 1/4$.",
+   "$S = 1$.",
+   "$S = 3/4$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q17": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be an infinitely differentiable function such that for all $a, b \\in \\mathbb{R}$ with $a < b$,\n\n$\\frac{f(b) - f(a)}{b - a} = f'(\\frac{a + b}{2})$.\n\nThen",
+  "options": [
+   "$f$ must be a polynomial of degree less than or equal to 2.",
+   "$f$ must be a polynomial of degree greater than 2.",
+   "$f$ is not a polynomial.",
+   "$f$ must be a linear polynomial.\n\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q18": {
+  "stem": "Consider the function\n\n$f(x) = \\begin{cases} \n1 & \\text{if } x \\in (\\mathbb{R} \\setminus \\mathbb{Q}) \\cup \\{0\\}, \\\\\n1 - \\frac{1}{p} & \\text{if } x = \\frac{n}{p}, n \\in \\mathbb{Z} \\setminus \\{0\\}, p \\in \\mathbb{N} \\text{ and } \\gcd(n, p) = 1.\n\\end{cases}$\n\nThen",
+  "options": [
+   "all $x \\in \\mathbb{Q} \\setminus \\{0\\}$ are strict local minima for $f$.",
+   "$f$ is continuous at all $x \\in \\mathbb{Q}$.",
+   "$f$ is not continuous at all $x \\in \\mathbb{R} \\setminus \\mathbb{Q}$.",
+   "$f$ is not continuous at $x = 0$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q19": {
+  "stem": "Consider the family of curves $x^{2} - y^{2} = ky$ with parameter $k \\in \\mathbb{R}$. The equation of the orthogonal trajectory to this family passing through (1, 1) is given by",
+  "options": [
+   "$x^{3} + 3xy^{2} = 4$.",
+   "$x^{2} + 2xy$",
+   "$y^{2} + 2x^{2}y = 3$.",
+   "$x^{3} + 2xy^{2} = 3$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q20": {
+  "stem": "Which one of the following statements is true?",
+  "options": [
+   "Exactly half of the elements in any even order subgroup of $S_{5}$ must be even permutations.",
+   "Any abelian subgroup of $S_{5}$ is trivial.",
+   "There exists a cyclic subgroup of $S_{5}$ of order 6.",
+   "There exists a normal subgroup of $S_{5}$ of index 7."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q21": {
+  "stem": "Let $f:[0,1]\\to[0,\\infty)$ be a continuous function such that\n\n$(f(t))^2 < 1 + 2\\int_0^t f(s)ds$, for all $t\\in[0,1]$.\n\nThen",
+  "options": [
+   "$f(t) < 1 + t$ for all $t\\in[0,1]$.",
+   "$f(t) > 1 + t$ for all $t\\in[0,1]$.",
+   "$f(t) = 1 + t$ for all $t\\in[0,1]$.",
+   "$f(t) < 1 + \\frac{t}{2}$ for all $t\\in[0,1]$.\n\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q22": {
+  "stem": "Let $A$ be an $n \\times n$ invertible matrix and $C$ be an $n \\times n$ nilpotent matrix. If $X = \\begin{pmatrix} X_{11} & X_{12} \\\\ X_{21} & X_{22} \\end{pmatrix}$ is a $2n \\times 2n$ matrix (each $X_{ij}$ being $n \\times n$) that commutes with the $2n \\times 2n$ matrix $B$ $\\begin{pmatrix} A & 0 \\\\ 0 & C \\end{pmatrix}$, then",
+  "options": [
+   "$X_{11}$ and $X_{22}$ are necessarily zero matrices.",
+   "$X_{12}$ and $X_{21}$ are necessarily zero matrices.",
+   "$X_{11}$ and $X_{21}$ are necessarily zero matrices.",
+   "$X_{12}$ and $X_{22}$ are necessarily zero matrices."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "rank-nullity-inverse",
+  "tagged_by": "claude"
+ },
+ "q23": {
+  "stem": "Let $D \\subseteq \\mathbb{R}^2$ be defined by $D = \\mathbb{R}^2 \\setminus \\{(x,0) : x \\in \\mathbb{R}\\}$. Consider the function $f: D \\to \\mathbb{R}$ defined by\n$f(x, y) = x \\sin \\frac{1}{y}$\nThen",
+  "options": [
+   "f is a discontinuous function on D.",
+   "f is a continuous function on D and cannot be extended continuously to any point outside D.",
+   "f is a continuous function on D and can be extended continuously to $D \\cup \\{(0,0)\\}$.",
+   "f is a continuous function on D and can be extended continuously to the whole of $\\mathbb{R}^2$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "limit-continuity-mv",
+  "tagged_by": "claude"
+ },
+ "q24": {
+  "stem": "Which one of the following statements is true?",
+  "options": [
+   "(Z, +) is isomorphic to (R, +).",
+   "(Z, +) is isomorphic to (Q, +).",
+   "(Q/Z, +) is isomorphic to (Q/2Z, +).",
+   "(Q/Z, +) is isomorphic to (Q, +).\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "cyclic-abelian-groups",
+  "tagged_by": "claude"
+ },
+ "q25": {
+  "stem": "Let $y$ be a twice differentiable function on $\\mathbb{R}$ satisfying\n$y''(x) = 2 + e^{-|x|},\\quad x \\in \\mathbb{R},\\quad y(0) = -1,\\quad y'(0) = 0.$\nThen",
+  "options": [
+   "$y = 0$ has exactly one root.",
+   "$y = 0$ has exactly two roots.",
+   "$y = 0$ has more than two roots.",
+   "there exists an $x_0 \\in \\mathbb{R}$ such that $y(x_0) \\geq y(x)$ for all $x \\in \\mathbb{R}$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q26": {
+  "stem": "Let $f:[0,1]\\to[0,1]$ be a non-constant continuous function such that $f\\circ f=f$. Define $E_{f}=\\{x\\in[0,1]:f(x)=x\\}$\nThen",
+  "options": [
+   "$E_{f}$ is neither open nor closed.",
+   "$E_{f}$ is an interval.",
+   "$E_{f}$ is empty.",
+   "$E_{f}$ need not be an interval."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q27": {
+  "stem": "Let g be an element of $S_{7}$ such that g commutes with the element (2, 6, 4, 3). The number of such g is",
+  "options": [
+   "6.",
+   "4.",
+   "24.",
+   "48."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "permutation-groups",
+  "tagged_by": "claude"
+ },
+ "q28": {
+  "stem": "Let $G$ be a finite abelian group of odd order. Consider the following two statements:\n\nI. The map $f: G \\to G$ defined by $f(g) = g^2$ is a group isomorphism.\n\nII. The product $\\prod_{g\\in G} g = e$.",
+  "options": [
+   "Both I and II are TRUE.",
+   "I is TRUE but II is FALSE.",
+   "II is TRUE but I is FALSE.",
+   "Neither I nor II is TRUE.\n\nMA 9/17"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "cyclic-abelian-groups",
+  "tagged_by": "claude"
+ },
+ "q29": {
+  "stem": "Let $n \\geq 2$ be an integer. Let $A : \\mathbb{C}^{n} \\longrightarrow \\mathbb{C}^{n}$ be the linear transformation defined by $A(z_{1}, z_{2}, \\ldots, z_{n}) = (z_{n}, z_{1}, z_{2}, \\ldots, z_{n-1})$.\nWhich one of the following statements is true for every $n \\geq 2?$",
+  "options": [
+   "A is nilpotent.",
+   "All eigenvalues of A are of modulus 1.",
+   "Every eigenvalue of A is either 0 or 1.",
+   "A is singular."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q30": {
+  "stem": "Consider the two series\n\nI. $\\sum_{n=1}^{\\infty}\\frac{1}{n^{1+(1/n)}}$ and II. $\\sum_{n=1}^{\\infty}\\frac{1}{n^{2-n^{1}/n}}$\n\nWhich one of the following holds?\n\n{fig1}",
+  "options": [
+   "Both I and II converge.",
+   "Both I and II diverge.",
+   "I converges and II diverges.",
+   "I diverges and II converges.\n"
+  ],
+  "figs": [
+   [
+    291,
+    46,
+    675,
+    138
+   ]
+  ],
+  "boxes_checked": true,
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q31": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a function with the property that for every $y \\in \\mathbb{R}$, the value of the expression $\\sup_{x \\in \\mathbb{R}} [xy - f(x)]$\n\nis finite. Define $g(y) = \\sup_{x \\in \\mathbb{R}} [xy - f(x)]$ for $y \\in \\mathbb{R}$. Then",
+  "options": [
+   "$g$ is even if $f$ is even.",
+   "$f$ must satisfy $\\lim |x| \\to \\infty$ $f(x) + \\infty$.",
+   "$g$ is odd if $f$ is even.",
+   "$f$ must satisfy $\\lim |x| \\to \\infty$ $f(x) = -\\infty$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q32": {
+  "stem": "Consider the equation\n$x^{2021} + x^{2020} + \\cdots + x - 1 = 0$.\n\nThen",
+  "options": [
+   "all real roots are positive.",
+   "exactly one real root is positive.",
+   "exactly one real root is negative.",
+   "no real root is positive."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q33": {
+  "stem": "Let $D = \\mathbb{R}^2 \\setminus \\{(0,0)\\}$. Consider the two functions $u, v : D \\to \\mathbb{R}$ defined by\n$u(x, y) = x^2 - y^2$ and $v(x, y) = xy$.\n\nConsider the gradients $\\nabla u$ and $\\nabla v$ of the functions $u$ and $v$, respectively. Then",
+  "options": [
+   "$\\nabla u$ and $\\nabla v$ are parallel at each point $(x, y)$ of $D$.",
+   "$\\nabla u$ and $\\nabla v$ are perpendicular at each point $(x, y)$ of $D$.",
+   "$\\nabla u$ and $\\nabla v$ do not exist at some points $(x, y)$ of $D$.",
+   "$\\nabla u$ and $\\nabla v$ at each point $(x, y)$ of $D$ span $\\mathbb{R}^2$.\n\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q34": {
+  "stem": "Consider the two functions $f(x, y) = x + y$ and $g(x, y) = xy - 16$ defined on $R^{2}$. Then",
+  "options": [
+   "the function f has no global extreme value subject to the condition g = 0.",
+   "the function f attains global extreme values at $(4, 4)$ and $(-4, -4)$ subject to the condition g = 0.",
+   "the function g has no global extreme value subject to the condition f = 0.",
+   "the function g has a global extreme value at $(0, 0)$ subject to the condition f = 0."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "extrema-mv",
+  "tagged_by": "claude"
+ },
+ "q35": {
+  "stem": "Let $f : (a, b) \\to \\mathbb{R}$ be a differentiable function on $(a, b)$. Which of the following statements is/are true?",
+  "options": [
+   "$f' > 0$ in $(a, b)$ implies that f is increasing in $(a, b)$",
+   "f is increasing in $(a, b)$ implies that $f' > 0$ in $(a, b)$.",
+   "If $f'(x_0) > 0$ for some $x_0 \\in (a, b)$, then there exists a $\\delta$ such that $f(x) > f(x_0)$ for all $x \\in (x_0, x_0 + \\delta)$.",
+   "If $f'(x_0) > 0$ for some $x_0 \\in (a, b)$, then f is increasing in a neighbourhood of $x_0$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "differentiation-mvt",
+  "tagged_by": "claude"
+ },
+ "q36": {
+  "stem": "Let G be a finite group of order 28. Assume that G contains a subgroup of order 7. Which of the following statements is/are true?",
+  "options": [
+   "G contains a unique subgroup of order 7.",
+   "G contains a normal subgroup of order 7.",
+   "G contains no normal subgroup of order 7.",
+   "G contains at least two subgroups of order 7."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "subgroups-lagrange",
+  "tagged_by": "claude"
+ },
+ "q37": {
+  "stem": "Which of the following subsets of $\\mathbb{R}$ is/are connected?",
+  "options": [
+   "The set $\\{x \\in \\mathbb{R} : x \\text{ is irrational}\\}$.",
+   "The set $\\{x \\in \\mathbb{R} : x^3 - 1 \\geq 0\\}$.",
+   "The set $\\{x \\in \\mathbb{R} : x^3 + x + 1 \\geq 0\\}$.",
+   "The set $\\{x \\in \\mathbb{R} : x^3 - 2x + 1 \\geq 0\\}$.\n\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q38": {
+  "stem": "Consider the four functions from $\\mathbb{R}$ to $\\mathbb{R}$:\n\n$f_1(x) = x^4 + 3x^3 + 7x + 1$, $f_2(x) = x^3 + 3x^2 + 4x$, $f_3(x) = \\arctan(x)$\n\nand\n\n$f_4(x) = \\begin{cases} x & \\text{if } x \\notin \\mathbb{Z}, \\\\ 0 & \\text{if } x \\in \\mathbb{Z}. \\end{cases}$\n\nWhich of the following subsets of $\\mathbb{R}$ are open?",
+  "options": [
+   "The range of $f_1$.",
+   "The range of $f_2$.",
+   "The range of $f_3$.",
+   "The range of $f_4$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q39": {
+  "stem": "Let $V$ be a finite dimensional vector space and $T : V \\to V$ be a linear transformation. Let $\\mathcal{R}(T)$ denote the range of $T$ and $\\mathcal{N}(T)$ denote the null space $\\{v \\in V : Tv = 0\\}$ of $T$. If $\\mathrm{rank}(T) = \\mathrm{rank}(T^2)$, then which of the following is/are necessarily true?",
+  "options": [
+   "$\\mathcal{N}(T)=\\mathcal{N}(T^2)$.",
+   "$\\mathcal{R}(T)=\\mathcal{R}(T^2)$.",
+   "$\\mathcal{N}(T)\\cap\\mathcal{R}(T)=\\{0\\}$.",
+   "$\\mathcal{N}(T)=\\{0\\}$."
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ },
+ "q40": {
+  "stem": "Let m > 1 and n > 1 be integers. Let A be an $m \\times n$ matrix such that for some $m \\times 1$ matrix $b_1$, the equation $Ax = b_1$ has infinitely many solutions. Let $b_2$ denote an $m \\times 1$ matrix different from $b_1$. Then $Ax = b_2$ has",
+  "options": [
+   "infinitely many solutions for some $b_{2}$.",
+   "a unique solution for some $b_{2}$.",
+   "no solution for some $b_{2}$.",
+   "finitely many solutions for some $b_{2}$.\n"
+  ],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "linear-systems",
+  "tagged_by": "claude"
+ },
+ "q41": {
+  "stem": "The number of cycles of length 4 in $S_{6}$ is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "permutation-groups",
+  "tagged_by": "claude"
+ },
+ "q42": {
+  "stem": "The value of\n\n$\\lim_{n \\to \\infty} \\left(3^n + 5^n + 7^n\\right)^{\\frac{1}{n}}$\n\nis ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q43": {
+  "stem": "Let $B = \\{(x, y, z) \\in \\mathbb{R}^3 : x^2 + y^2 + z^2 \\leq 1\\}$ and define $u(x, y, z) = \\sin((1 - x^2 - y^2 - z^2)^2)$ for $(x, y, z) \\in B$. Then the value of\n\n$\\iiint_B \\left( \\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} + \\frac{\\partial^2 u}{\\partial z^2} \\right) dx dy dz$\n\nis ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-multivariable-functions",
+  "subtopic": "partial-total-derivatives",
+  "tagged_by": "claude"
+ },
+ "q44": {
+  "stem": "Consider the subset $S = \\{(x, y) : x^2 + y^2 > 0\\}$ of $\\mathbb{R}^2$. Let\n\n\n$$\nP(x, y) = \\frac{y}{x^2 + y^2} \\text{ and } Q(x, y) = -\\frac{x}{x^2 + y^2}\n\\text{ for } (x, y) \\in S. \\text{ If } C \\text{ denotes the unit circle traversed in the counter-clockwise direction, then the value of }\n\\frac{1}{\\pi} \\int_C (Pdx + Qdy)\n\\text{ is } \\_\\_\\_\\_\\_\\_ .\n$$",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q45": {
+  "stem": "Consider the set $A = \\{a \\in \\mathbb{R} : x^2 = a(a+1)(a+2)$ has a real root\\}. The number of connected components of $A$ is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q46": {
+  "stem": "Let V be the real vector space of all continuous functions $f: [0,2] \\rightarrow R$ such that the restriction of f to the interval $[0,1]$ is a polynomial of degree less than or equal to 2, the restriction of f to the interval $[1,2]$ is a polynomial of degree less than or equal to 3 and $f(0) = 0$. Then the dimension of V is equal to ___.\nMA 14 / 17",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "basis-dimension",
+  "tagged_by": "claude"
+ },
+ "q47": {
+  "stem": "The number of group homomorphisms from the group $\\mathbb{Z}_4$ to the group $S_3$ is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "homomorphisms",
+  "tagged_by": "claude"
+ },
+ "q48": {
+  "stem": "Let $y : \\left( \\frac{9}{10}, 3 \\right) \\to \\mathbb{R}$ be a differentiable function satisfying\n$(x - 2y)\\frac{dy}{dx} + (2x + y) = 0,\\ x \\in \\left(\\frac{9}{10}, 3\\right),$ and $y(1) = 1$.\nThen $y(2)$ equals ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "first-order-odes",
+  "tagged_by": "claude"
+ },
+ "q49": {
+  "stem": "Let $\\vec{F} = (y + 1)e^y \\cos(x)\\hat{i} + (y + 2)e^y \\sin(x)\\hat{j}$ be a vector field in $\\mathbb{R}^2$ and C be continuously differentiable path with the starting point $(0, 1)$ and the end point $(\\frac{\\pi}{2}, 0)$. Then\n\n$\\int_C \\vec{F} \\cdot d\\vec{r}$\n\nequals ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q50": {
+  "stem": "The value of\n\n$\\frac{\\pi}{2} \\lim_{n \\to \\infty} \\cos\\left(\\frac{\\pi}{4}\\right) \\cos\\left(\\frac{\\pi}{8}\\right)\\cdots \\cos\\left(\\frac{\\pi}{2^{n+1}}\\right)$\n\nis ___.\n\n",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q51": {
+  "stem": "The number of elements of order two in the group $S_{4}$ is equal to ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-groups",
+  "subtopic": "permutation-groups",
+  "tagged_by": "claude"
+ },
+ "q52": {
+  "stem": "The least possible value of k, accurate up to two decimal places, for which the following problem\n$y''(t) + 2y'(t) + ky(t) = 0, t \\in \\mathbb{R}$,\n$y(0) = 0, y(1) = 0, y(1/2) = 1$,\nhas a solution is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-differential-equations",
+  "subtopic": "second-order-odes",
+  "tagged_by": "claude"
+ },
+ "q53": {
+  "stem": "Consider those continuous functions $f: \\mathbb{R} \\to \\mathbb{R}$ that have the property that given any $x \\in \\mathbb{R}$, $f(x) \\in \\mathbb{Q}$ if and only if $f(x+1) \\in \\mathbb{R}$ (Q.\n\nThe number of such functions is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "limit-continuity",
+  "tagged_by": "claude"
+ },
+ "q54": {
+  "stem": "The largest positive number $a$ such that\n$\\int_{0}^{5} f(x)dx + \\int_{0}^{3} f^{-1}(x)dx \\geq a$\nfor every strictly increasing surjective continuous function $f:[0,\\infty)\\to[0,\\infty)$ is ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q55": {
+  "stem": "Define the sequence\n\n$s_n = \\left\\{ \\begin{array}{ll} \\frac{1}{2^n} \\sum_{j=0}^{n-2} 2^{2j} & \\text{if } n > 0 \\text{ is even}, \\\\ \\frac{1}{2^n} \\sum_{j=0}^{n-1} 2^{2j} & \\text{if } n > 0 \\text{ is odd}. \\end{array} \\right.$\n\nDefine $\\sigma_m = \\frac{1}{m} \\sum_{n=1}^{m} s_n$. The number of limit points of the sequence $\\{\\sigma_m\\}$ is ___.\n\n",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-sequences-series",
+  "subtopic": "sequences-convergence",
+  "tagged_by": "claude"
+ },
+ "q56": {
+  "stem": "The determinant of the matrix\n$\\begin{pmatrix}\n2021 & 2020 & 2020 & 2020 \\\\\n2021 & 2021 & 2020 & 2020 \\\\\n2021 & 2021 & 2021 & 2020 \\\\\n2021 & 2021 & 2021 & 2021\n\\end{pmatrix}$\nis ___.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "rank-nullity-inverse",
+  "tagged_by": "claude"
+ },
+ "q57": {
+  "stem": "The value of\n\n$\\displaystyle\\lim_{n \\to \\infty} \\int_0^1 e^{x^2} \\sin(nx)\\, dx$\n\nis _____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-real-functions",
+  "subtopic": "riemann-integration",
+  "tagged_by": "claude"
+ },
+ "q58": {
+  "stem": "Let $S$ be the surface defined by\n\n$\\{(x,y,z) \\in \\mathbb{R}^3 : z = 1 - x^2 - y^2,\\ z \\ge 0\\}.$\n\nLet $\\vec{F} = -y\\,\\hat{i} + (x-1)\\,\\hat{j} + z^2\\,\\hat{k}$ and $\\hat{n}$ be the continuous unit normal field to the surface $S$ with positive $z$-component. Then the value of\n\n$\\dfrac{1}{\\pi} \\displaystyle\\iint_S (\\nabla \\times \\vec{F}) \\cdot \\hat{n}\\, dS$\n\nis _____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-integral-calculus",
+  "subtopic": "double-triple-integrals",
+  "tagged_by": "claude"
+ },
+ "q59": {
+  "stem": "Let $A = \\begin{pmatrix} 2 & -1 & 3 \\\\ 2 & -1 & 3 \\\\ 3 & 2 & -1 \\end{pmatrix}$. Then the largest eigenvalue of $A$ is _____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-matrices",
+  "subtopic": "eigenvalues-vectors",
+  "tagged_by": "claude"
+ },
+ "q60": {
+  "stem": "Let $A = \\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & -1 & 0 \\\\ 0 & 0 & 0 & -1 \\end{pmatrix}$. Consider the linear map $T_A$ from the real vector space $M_4(\\mathbb{R})$ to itself defined by $T_A(X) = AX - XA$, for all $X \\in M_4(\\mathbb{R})$. The dimension of the range of $T_A$ is _____.",
+  "options": [],
+  "figs": [],
+  "subject": "math",
+  "chapter": "jama-vector-spaces",
+  "subtopic": "linear-transformations",
+  "tagged_by": "claude"
+ }
+}

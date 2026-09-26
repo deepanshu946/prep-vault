@@ -1,0 +1,750 @@
+{
+ "q01": {
+  "stem": "Let $\\{a_n\\}_{n\\geq1}$ be a sequence of real numbers such that $a_1=2$ and, for $n\\geq1$,\n$$a_{n+1}=\\frac{2a_n+1}{a_n+1}.$$\n\nThen",
+  "options": [
+   "$1.5\\leq a_n\\leq2$, for all natural number $n\\geq1$",
+   "there exists a natural number $n\\geq1$ such that $a_n>2$",
+   "there exists a natural number $n\\geq1$ such that $a_n<1.5$",
+   "there exists a natural number $n\\geq1$ such that $a_n=\\frac{1+\\sqrt{5}}{2}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q02": {
+  "stem": "The value of\n$\\lim_{n \\to \\infty} \\left(1 + \\frac{2}{n}\\right)^{n^2} e^{-2n}$\n\nis",
+  "options": [
+   "$e^{-2}$",
+   "$e^{-1}$",
+   "$e$",
+   "$e^2$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q03": {
+  "stem": "Let $\\{a_n\\}_{n\\geq1}$ and $\\{b_n\\}_{n\\geq1}$ be two convergent sequences of real numbers. For $n\\geq1$, define $u_n=\\max\\{a_n,b_n\\}$ and $v_n=\\min\\{a_n,b_n\\}$. Then",
+  "options": [
+   "neither $\\{u_n\\}_{n\\geq1}$ nor $\\{v_n\\}_{n\\geq1}$ converges",
+   "$\\{u_n\\}_{n\\geq1}$ converges but $\\{v_n\\}_{n\\geq1}$ does not converge",
+   "$\\{u_n\\}_{n\\geq1}$ does not converge but $\\{v_n\\}_{n\\geq1}$ converges",
+   "both $\\{u_n\\}_{n\\geq1}$ and $\\{v_n\\}_{n\\geq1}$ converge"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q04": {
+  "stem": "Let $M=\\begin{bmatrix}\\frac{1}{4}&\\frac{3}{4}\\\\ \\frac{3}{5}&\\frac{2}{5}\\end{bmatrix}$. If I is the 2 $\\times$ 2 identity matrix and 0 is the 2 $\\times$ 2 zero matrix, then",
+  "options": [
+   "$20M^{2}-13M+7I=0$",
+   "$20M^{2}-13M-7I=0$",
+   "$20M^{2}+13M+7I=0$",
+   "$20M^{2}+13M-7I=0$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q05": {
+  "stem": "Let X be a random variable with the probability density function\n$f(x) = \\begin{cases} \\frac{\\alpha^p}{\\Gamma(p)} e^{-\\alpha x} x^{p-1}, & x \\geq 0, \\alpha > 0, p > 0, \\\\ 0, & \\text{otherwise}.\\end{cases}$\nIf $E(X) = 20$ and $Var(X) = 10$, then $(\\alpha, p)$ is",
+  "options": [
+   "(2,20)",
+   "(2,40)",
+   "(4,20)",
+   "(4,40)"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "continuous-distributions",
+  "tagged_by": "claude"
+ },
+ "q06": {
+  "stem": "Let $X$ be a random variable with the distribution function\n\n$F(x) = \\begin{cases} 0, & x < 0, \\\\ \\dfrac{1}{4} + \\dfrac{4x - x^2}{8}, & 0 \\leq x < 2, \\\\ 1, & x \\geq 2. \\end{cases}$\n\nThen\n\n$P(X = 0) + P(X = 1.5) + P(X = 2) + P(X \\geq 1)$\n\nequals",
+  "options": [
+   "$\\dfrac{3}{8}$",
+   "$\\dfrac{5}{8}$",
+   "$\\dfrac{7}{8}$",
+   "1"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "random-variables-cdf",
+  "tagged_by": "claude"
+ },
+ "q07": {
+  "stem": "Let $X_{1}, X_{2}$ and $X_{3}$ be i.i.d. $U(0,1)$ random variables. Then $E\\left(\\frac{X_{1}+X_{2}}{X_{1}+X_{2}+X_{3}}\\right)$ equals",
+  "options": [
+   "$\\frac{1}{3}$",
+   "$\\frac{1}{2}$",
+   "$\\frac{2}{3}$",
+   "$\\frac{3}{4}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "transformations-expectation",
+  "tagged_by": "claude"
+ },
+ "q08": {
+  "stem": "Let $x_{1}=0, x_{2}=1, x_{3}=2, x_{4}=3$ and $x_{5}=0$ be the observed values of a random sample of size 5 from a discrete distribution with the probability mass function\n\n$f(x;\\theta)=P(X=x)=\\left\\{\\begin{aligned}&\\frac{\\theta}{3},&x=0,\\\\&\\frac{2\\theta}{3},&x=1,\\\\&\\frac{1-\\theta}{2},&x=2,3,\\end{aligned}\\right.$\n\nwhere $\\theta\\in[0,1]$ is the unknown parameter. Then the maximum likelihood estimate of $\\theta$ is",
+  "options": [
+   "$\\frac{2}{5}$",
+   "$\\frac{3}{5}$",
+   "$\\frac{5}{7}$",
+   "$\\frac{5}{9}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q09": {
+  "stem": "Consider four coins labelled as 1, 2, 3 and 4. Suppose that the probability of obtaining a ‘head’ in a single toss of the $i^{th}$ coin is $\\frac{i}{4}$, i = 1, 2, 3, 4. A coin is chosen uniformly at random and flipped. Given that the flip resulted in a ‘head’, the conditional probability that the coin was labelled either 1 or 2 equals",
+  "options": [
+   "$\\frac{1}{10}$",
+   "$\\frac{2}{10}$",
+   "$\\frac{3}{10}$",
+   "$\\frac{4}{10}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "conditional-bayes",
+  "tagged_by": "claude"
+ },
+ "q10": {
+  "stem": "Consider the linear regression model $y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i$; $i = 1, 2, \\ldots, n$, where $\\epsilon_i$’s are i.i.d. standard normal random variables. Given that\n$\\frac{1}{n}\\sum_{i=1}^{n}x_i = 3.2$, $\\frac{1}{n}\\sum_{i=1}^{n}y_i = 4.2$, $\\frac{1}{n}\\sum_{j=1}^{n}\\left(x_j - \\frac{1}{n}\\sum_{i=1}^{n}x_i\\right)^2 = 1.5$ and\n$\\frac{1}{n}\\sum_{j=1}^{n}\\left(x_j - \\frac{1}{n}\\sum_{i=1}^{n}x_i\\right)\\left(y_j - \\frac{1}{n}\\sum_{i=1}^{n}y_i\\right) = 1.7$,\nthe maximum likelihood estimates of $\\beta_0$ and $\\beta_1$, respectively, are\n\n{fig1}",
+  "options": [
+   "$\\frac{17}{15}$ and $\\frac{32}{75}$",
+   "$\\frac{32}{75}$ and $\\frac{17}{15}$",
+   "$\\frac{17}{15}$ and $\\frac{43}{75}$",
+   "$\\frac{43}{75}$ and $\\frac{17}{15}$"
+  ],
+  "figs": [
+   [
+    167,
+    70,
+    778,
+    242
+   ]
+  ],
+  "boxes_checked": true,
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "least-squares-regression",
+  "tagged_by": "claude"
+ },
+ "q11": {
+  "stem": "Let $f: [-1, 1] \\to \\mathbb{R}$ be defined by $f(x) = \\frac{x^{2} + [\\sin\\pi x]}{1+|x|}$, where $[y]$ denotes the greatest integer less than or equal to y. Then",
+  "options": [
+   "f is continuous at $-\\frac{1}{2}$, 0, 1",
+   "f is discontinuous at -1, 0, $\\frac{1}{2}$",
+   "f is discontinuous at $-1, -\\frac{1}{2}$, 0, $\\frac{1}{2}$",
+   "f is continuous everywhere except at 0"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q12": {
+  "stem": "Let $f, g : \\mathbb{R} \\to \\mathbb{R}$ be defined by $f(x) = x^{2} - \\frac{\\cos x}{2}$ and $g(x) = \\frac{x \\sin x}{2}$. Then",
+  "options": [
+   "$f(x) = g(x)$ for more than two values of $x$",
+   "$f(x) \\neq g(x)$, for all $x$ in $\\mathbb{R}$",
+   "$f(x) = g(x)$ for exactly one value of $x$",
+   "$f(x) = g(x)$ for exactly two values of $x$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q13": {
+  "stem": "Consider the domain $D = \\{(x,y) \\in \\mathbb{R}^2: x \\leq y\\}$ and the function $h: D \\to \\mathbb{R}$ defined by $h\\big((x,y)\\big) = (x - 2)^4 + (y - 1)^4$, $(x,y) \\in D$.\n\nThen the minimum value of $h$ on $D$ equals",
+  "options": [
+   "$\\frac{1}{2}$",
+   "$\\frac{1}{4}$",
+   "$\\frac{1}{8}$",
+   "$\\frac{1}{16}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "two-variables",
+  "tagged_by": "claude"
+ },
+ "q14": {
+  "stem": "Let $M = [X \\quad Y \\quad Z]$ be an orthogonal matrix with $X, Y, Z \\in \\mathbb{R}^3$ as its column vectors. Then\n\n$Q = X X^T + Y Y^T$",
+  "options": [
+   "is a skew-symmetric matrix",
+   "is the $3 \\times 3$ identity matrix",
+   "satisfies $Q^2 = Q$",
+   "satisfies $QZ = Z$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "matrix-algebra",
+  "tagged_by": "claude"
+ },
+ "q15": {
+  "stem": "Let $f:[0,3]\\to\\mathbb{R}$ be defined by\n\n$f(x)=\\begin{cases}0,&0\\leq x<1,\\\\e^{x^2}-e,&1\\leq x<2\\\\e^{x^2}+1,&2\\leq x\\leq3.\\end{cases}$\n\nNow, define $F:[0,3]\\to\\mathbb{R}$ by\n\n$F(0)=0$ and $F(x)=\\int_{0}^{x}f(t)dt$, for $0<x\\leq3$.\n\nThen",
+  "options": [
+   "$F$ is differentiable at $x=1$ and $F'(1)=0$",
+   "$F$ is differentiable at $x=2$ and $F'(2)=0$",
+   "$F$ is not differentiable at $x=1$",
+   "$F$ is differentiable at $x=2$ and $F'(2)=1$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q16": {
+  "stem": "If x, y and z are real numbers such that 4x + 2y + z = 31 and 2x + 4y - z = 19, then the value of 9x + 7y + z",
+  "options": [
+   "cannot be computed from the given information",
+   "equals $\\frac{281}{3}$",
+   "equals $\\frac{182}{3}$",
+   "equals $\\frac{218}{3}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "rank-linear-systems",
+  "tagged_by": "claude"
+ },
+ "q17": {
+  "stem": "Let $M = \\begin{bmatrix} 1 & -1 & 1 \\\\ 1 & -1 & -1 \\end{bmatrix}$. If\n\n$V = \\left\\{ (x, y, 0) \\in \\mathbb{R}^3: M \\begin{bmatrix} x \\\\ y \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}\\right\\}$ and $W = \\left\\{ (x, y, z) \\in \\mathbb{R}^3: M \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}\\right\\}$,\n\nthen",
+  "options": [
+   "the dimension of $V$ equals 2",
+   "the dimension of $W$ equals 2",
+   "the dimension of $V$ equals 1",
+   "$V \\cap W = \\{(0,0,0)\\}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "vector-spaces",
+  "tagged_by": "claude"
+ },
+ "q18": {
+  "stem": "Let M be a $3 \\times 3$ non-zero, skew-symmetric real matrix. If I is the $3 \\times 3$ identity matrix, then",
+  "options": [
+   "M is invertible",
+   "the matrix $I + M$ is invertible",
+   "there exists a non-zero real number $\\alpha$ such that $\\alpha I + M$ is not invertible",
+   "all the eigenvalues of M are real"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "matrix-algebra",
+  "tagged_by": "claude"
+ },
+ "q19": {
+  "stem": "Let $X$ be a random variable with the moment generating function\n\n$M_X(t) = \\frac{6}{\\pi^2} \\sum_{n \\geq 1} \\frac{e^{t^2 / 2n}}{n^2},\\, t \\in \\mathbb{R}$.\n\nThen $P(X \\in \\mathbb{Q})$, where $\\mathbb{Q}$ is the set of rational numbers, equals",
+  "options": [
+   "0",
+   "$\\frac{1}{4}$",
+   "$\\frac{1}{2}$",
+   "$\\frac{3}{4}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q20": {
+  "stem": "Let $X$ be a discrete random variable with the moment generating function\n\n$$M_{X}(t) = \\frac{(1 + 3\\,e^{t})^2(3 + e^t)^3}{1024},\\, t \\in \\mathbb{R}.$$\n\nThen",
+  "options": [
+   "$E(X) = \\frac{9}{4}$",
+   "$Var(X) = \\frac{15}{32}$",
+   "$P(X \\geq 1) = \\frac{27}{1024}$",
+   "$P(X = 5) = \\frac{3}{1024}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q21": {
+  "stem": "Let $\\{X_n\\}_{n\\geq1}$ be a sequence of independent random variables with $X_n$ having the probability density function as\n\n$f_n(x) = \\begin{cases} \\dfrac{1}{2^{n/2}} \\Gamma\\left(\\dfrac{n}{2}\\right) & e^{-\\frac{x}{2}} \\ x^{\\left(\\frac{n}{2}-1\\right)}, & x > 0, \\\\ 0, & \\text{otherwise}.\\end{cases}$\n\nThen\n\n$\\lim_{n\\to\\infty} \\left[P\\left(X_n > \\dfrac{3}{4}n\\right) + P\\left(X_n > n + 2\\sqrt{2n}\\right)\\right]$\n\nequals",
+  "options": [
+   "$1 + \\Phi(2)$",
+   "$1 - \\Phi(2)$",
+   "$\\Phi(2)$",
+   "$2 - \\Phi(2)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-limit-theorems",
+  "subtopic": "modes-of-convergence",
+  "tagged_by": "claude"
+ },
+ "q22": {
+  "stem": "Let X be a Poisson random variable with mean $\\frac{1}{2}$. Then $E((X + 1)!$ equals",
+  "options": [
+   "$2 e^{-\\frac{1}{2}}$",
+   "$4 e^{-\\frac{1}{2}}$",
+   "$4 e^{-1}$",
+   "$2 e^{-1}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "discrete-distributions",
+  "tagged_by": "claude"
+ },
+ "q23": {
+  "stem": "Let X be a standard normal random variable. Then $P(X^{3}-2X^{2}-X+2>0)$ equals",
+  "options": [
+   "$2\\Phi(1) - 1$",
+   "$1 - \\Phi(2)$",
+   "$2\\Phi(1) - \\Phi(2)$",
+   "$\\Phi(2) - \\Phi(1)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "transformations",
+  "tagged_by": "claude"
+ },
+ "q24": {
+  "stem": "Let $X$ and $Y$ have the joint probability density function\n\n$f(x,y) = \\begin{cases} 2, & 0 \\leq x \\leq y \\leq 1, \\\\ 0, & \\text{otherwise.} \\end{cases}$\n\nLet $a = E(Y|X = \\frac{1}{2})$ and $b = Var(Y|X = \\frac{1}{2})$. Then $(a,b)$ is",
+  "options": [
+   "$\\left(\\frac{3}{4}, \\frac{7}{12}\\right)$",
+   "$\\left(\\frac{1}{4}, \\frac{1}{48}\\right)$",
+   "$\\left(\\frac{1}{4}, \\frac{7}{12}\\right)$",
+   "$\\left(\\frac{3}{4}, \\frac{1}{48}\\right)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q25": {
+  "stem": "Let X and Y have the joint probability mass function\n\n$P(X = m, Y = n) = \\begin{cases} \\frac{m + n}{21}, & m = 1,2,3; n = 1,2, \\\\ 0, & \\text{otherwise.} \\end{cases}$\n\nThen $P(X = 2|Y = 2)$ equals",
+  "options": [
+   "$\\frac{1}{3}$",
+   "$\\frac{2}{3}$",
+   "$\\frac{1}{2}$",
+   "$\\frac{1}{4}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q26": {
+  "stem": "Let X and Y be two independent standard normal random variables. Then the probability density function of $Z = \\frac{|X|}{|Y|}$ is",
+  "options": [
+   "$f(z) = \\begin{cases} \\frac{\\sqrt{1/2}}{\\sqrt{\\pi}} & e^{-\\frac{z}{2}} \\quad z^{-\\frac{1}{2}}, \\\\ 0, & \\text{otherwise} \\end{cases}$",
+   "$f(z) = \\begin{cases} \\frac{2}{\\sqrt{2\\pi}} e^{-z^2/2}, & z > 0, \\\\ 0, & \\text{otherwise} \\end{cases}$",
+   "$f(z) = \\begin{cases} e^{-z}, & z > 0, \\\\ 0, & \\text{otherwise} \\end{cases}$",
+   "$f(z) = \\begin{cases} \\frac{2}{\\pi} \\frac{1}{(1+z^2)}, & z > 0, \\\\ 0, & \\text{otherwise} \\end{cases}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "transformations-expectation",
+  "tagged_by": "claude"
+ },
+ "q27": {
+  "stem": "Let X and Y have the joint probability density function\n$f(x,y)=\\begin{cases}e^{-y}, & 0<x<y<\\infty, \\\\ 0, & \\text{otherwise}.\\end{cases}$\nThen the correlation coefficient between X and Y equals",
+  "options": [
+   "$\\frac{1}{3}$",
+   "$\\frac{1}{\\sqrt{3}}$",
+   "$\\frac{1}{\\sqrt{2}}$",
+   "$\\frac{2}{\\sqrt{3}}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q28": {
+  "stem": "Let $x_{1} = -2$, $x_{2} = 1$ and $x_{3} = -1$ be the observed values of a random sample of size three from a discrete distribution with the probability mass function\n\n$f(x; \\theta) = P(X = x) = \\begin{cases} \\frac{1}{2\\theta + 1}, & x \\in \\left\\{ - \\theta, - \\theta + 1, \\ldots, 0, \\ldots, \\theta \\right\\}, \\\\ 0, & \\text{otherwise}, \\end{cases}$\n\nwhere $\\theta \\in \\Theta = \\{1, 2, \\ldots\\}$ is the unknown parameter. Then the method of moment estimate of $\\theta$ is",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q29": {
+  "stem": "Let X be a random sample from a discrete distribution with the probability mass function\n$f(x;\\theta)=P(X=x)=\\begin{cases}\\frac{1}{\\theta},&x=1,2,\\ldots,\\theta,\\\\0,&\\text{otherwise},\\end{cases}$\nwhere $\\theta \\in \\Theta = \\{20,40\\}$ is the unknown parameter. Consider testing\n$H_{0}:\\theta = 40$ against $H_{1}:\\theta = 20$\nat a level of significance $\\alpha = 0.1$. Then the uniformly most powerful test rejects $H_{0}$ if and only if",
+  "options": [
+   "$X \\leq 4$",
+   "X > 4",
+   "$X \\geq 3$",
+   "X < 3"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q30": {
+  "stem": "Let $X_1$ and $X_2$ be a random sample of size 2 from a discrete distribution with the probability mass function\n\n$f(x; \\theta) = P(X = x) = \\begin{cases} \\theta, & x = 0, \\\\ 1 - \\theta, & x = 1, \\end{cases}$\n\nwhere $\\theta \\in \\Theta = \\{0.2, 0.4\\}$ is the unknown parameter. For testing $H_0: \\theta = 0.2$ against $H_1: \\theta = 0.4$, consider a test with the critical region\n\n$C = \\{(x_1, x_2) \\in \\{0, 1\\} \\times \\{0, 1\\} : x_1 + x_2 < 2\\}$.\n\nLet $\\alpha$ and $\\beta$ denote the probability of Type I error and power of the test, respectively. Then $(\\alpha, \\beta)$ is",
+  "options": [
+   "$(0.36, 0.74)$",
+   "$(0.64, 0.36)$",
+   "$(0.05, 0.64)$",
+   "$(0.36, 0.64)$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "errors-power",
+  "tagged_by": "claude"
+ },
+ "q31": {
+  "stem": "Let $\\{a_n\\}_{n\\geq1}$ be a sequence of real numbers such that\n\n$a_n = \\sum_{k=n+1}^{2n} \\frac{1}{k}$, n $\\geq 1$.\n\nThen which of the following statement(s) is (are) true?",
+  "options": [
+   "$\\{a_n\\}_{n\\geq1}$ is an increasing sequence",
+   "$\\{a_n\\}_{n\\geq1}$ is bounded below",
+   "$\\{a_n\\}_{n\\geq1}$ is bounded above",
+   "$\\{a_n\\}_{n\\geq1}$ is a convergent sequence"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q32": {
+  "stem": "Let $\\sum_{n\\geq1} a_n$ be a convergent series of positive real numbers. Then which of the following statement(s) is (are) true?",
+  "options": [
+   "$\\sum_{n\\geq1}(a_n)^2$ is always convergent",
+   "$\\sum_{n\\geq1} \\sqrt{a_n}$ is always convergent",
+   "$\\sum_{n\\geq1} \\frac{\\sqrt{a_n}}{n}$ is always convergent",
+   "$\\sum_{n\\geq1} \\frac{\\sqrt{a_n}}{n^{1/4}}$ is always convergent"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "series-tests",
+  "tagged_by": "claude"
+ },
+ "q33": {
+  "stem": "Let $\\{a_n\\}_{n\\geq1}$ be a sequence of real numbers such that $a_1=3$ and, for $n\\geq1$, $a_{n+1}=\\frac{a_n^2-2\\,a_n+4}{2}$.\n\nThen which of the following statement(s) is (are) true?",
+  "options": [
+   "$\\{a_n\\}_{n\\geq1}$ is a monotone sequence",
+   "$\\{a_n\\}_{n\\geq1}$ is a bounded sequence",
+   "$\\{a_n\\}_{n\\geq1}$ does not have finite limit, as $n\\to\\infty$",
+   "$\\lim_{n\\to\\infty}a_n=2$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q34": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be defined by\n\n$f(x) = \\begin{cases} x^4(2 + \\sin\\frac{1}{x}), & x \\ne 0, \\\\ 0, & x = 0. \\end{cases}$\n\nThen which of the following statement(s) is (are) true?",
+  "options": [
+   "$f$ attains its minimum at 0",
+   "$f$ is monotone",
+   "$f$ is differentiable at 0",
+   "$f(x) > 2x^4 + x^3$, for all $x > 0$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q35": {
+  "stem": "Let P be a probability function that assigns the same weight to each of the points of the sample space $\\Omega = \\{1,2,3,4\\}$. Consider the events $E = \\{1,2\\}, F = \\{1,3\\}$ and $G = \\{3,4\\}$. Then which of the following statement(s) is (are) true?",
+  "options": [
+   "E and F are independent",
+   "E and G are independent",
+   "F and G are independent",
+   "E, F and G are independent"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "events-axioms",
+  "tagged_by": "claude"
+ },
+ "q36": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n, n \\geq 5$, be a random sample from a distribution with the probability density function\n$f(x;\\theta)=\\begin{cases}e^{-(x-\\theta)},&x\\geq\\theta,\\\\0,&\\text{otherwise},\\end{cases}$\nwhere $\\theta \\in \\mathbb{R}$ is the unknown parameter. Then which of the following statement(s) is (are) true?",
+  "options": [
+   "A 95% confidence interval of $\\theta$ has to be of finite length",
+   "$(\\min\\{X_{1},X_{2},\\ldots,X_{n}\\}+\\frac{1}{n}\\ln(0.05), \\min\\{X_{1},X_{2},\\ldots,X_{n}\\})$ is a 95% confidence interval of $\\theta$",
+   "A 95% confidence interval of $\\theta$ can be of length 1",
+   "A 95% confidence interval of $\\theta$ can be of length 2"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q37": {
+  "stem": "Let $X_{1}, X_{2}, \\ldots, X_{n}$ be a random sample from $U(0, \\theta)$, where $\\theta > 0$ is the unknown parameter. Let $X_{(n)} = \\max\\{X_{1}, X_{2}, \\ldots, X_{n}\\}$. Then which of the following is (are) consistent estimator(s) of $\\theta^{3}$?",
+  "options": [
+   "$8X_{n}^{3}$",
+   "$X_{(n)}^{3}$",
+   "$\\left(\\frac{2}{n}\\sum_{i=5}^{n}X_{i}\\right)^{3}$",
+   "$\\frac{nX_{(n)}^{3}+1}{n+1}$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q38": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be a random sample from a distribution with the probability density function $f(x; \\theta) = \\begin{cases} c(\\theta) & e^{-(x-\\theta)}, \\\\ 0, & \\text{otherwise}, \\end{cases}$ $x \\geq 2\\theta$,\nwhere $\\theta \\in \\mathbb{R}$ is the unknown parameter. Then which of the following statement(s) is (are) true?",
+  "options": [
+   "The maximum likelihood estimator of $\\theta$ is $\\frac{\\min\\{X_1, X_2, \\ldots, X_n\\}}{2}$",
+   "$c(\\theta) = 1$, for all $\\theta \\in \\mathbb{R}$",
+   "The maximum likelihood estimator of $\\theta$ is $\\min\\{X_1, X_2, \\ldots, X_n\\}$",
+   "The maximum likelihood estimator of $\\theta$ does not exist"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q39": {
+  "stem": "Let $X_{1}, X_{2}, \\ldots, X_{n}$ be a random sample from a distribution with the probability density function\n$f(x;\\theta)=\\left\\{\\begin{aligned}&\\theta^{2}x e^{-\\theta x},&x>0,\\\\ &0,&otherwise,\\end{aligned}\\right.$\nwhere $\\theta > 0$ is the unknown parameter. If $Y = \\sum_{i=1}^{n} X_{i}$, then which of the following statement(s) is (are) true?",
+  "options": [
+   "Y is a complete sufficient statistic for $\\theta$",
+   "$\\frac{2n}{Y}$ is the uniformly minimum variance unbiased estimator of $\\theta$",
+   "$\\frac{2n-1}{Y}$ is the uniformly minimum variance unbiased estimator of $\\theta$",
+   "$\\frac{2n+1}{Y}$ is the uniformly minimum variance unbiased estimator of $\\theta$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q40": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be a random sample from $U(\\theta, \\theta + 1)$, where $\\theta \\in \\mathbb{R}$ is the unknown parameter.\n\nLet $U = \\max\\{X_1, X_2, \\ldots, X_n\\}$ and $V = \\min\\{X_1, X_2, \\ldots, X_n\\}$. Then which of the following statement(s) is (are) true?",
+  "options": [
+   "$U$ is a consistent estimator of $\\theta$",
+   "$V$ is a consistent estimator of $\\theta$",
+   "$2U - V - 2$ is a consistent estimator of $\\theta$",
+   "$2V - U + 1$ is a consistent estimator of $\\theta$"
+  ],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q41": {
+  "stem": "Let $\\{a_n\\}_{n\\geq1}$ be a sequence of real numbers such that\n$a_n = \\frac{1 + 3 + 5 + \\cdots + (2n-1)}{n!}, \\quad n \\geq 1.$\nThen $\\sum_{n\\geq1} a_n$ converges to ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-sequences-series",
+  "subtopic": "sequences-limits",
+  "tagged_by": "claude"
+ },
+ "q42": {
+  "stem": "Let\n$S=\\left\\{(x,y)\\in\\mathbb{R}^{2}\\colon x,y\\geq0,\\quad\\sqrt{4-(x-2)^{2}}\\leq y\\leq\\sqrt{9-(x-3)^{2}}\\right\\}.$\nThen the area of S equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q43": {
+  "stem": "Let $S = \\{(x, y) \\in \\mathbb{R}^2: |x| + |y| \\leq 1\\}$. Then the area of $S$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q44": {
+  "stem": "Let\n\n$J = \\frac{1}{\\pi} \\int_{0}^{1} t^{-\\frac{1}{2}} (1 - t)^{\\frac{3}{2}} dt.$\n\nThen the value of $J$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "improper-beta-gamma",
+  "tagged_by": "claude"
+ },
+ "q45": {
+  "stem": "A fair die is rolled three times independently. Given that 6 appeared at least once, the conditional probability that 6 appeared exactly twice equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "conditional-bayes",
+  "tagged_by": "claude"
+ },
+ "q46": {
+  "stem": "Let X and Y be two positive integer valued random variables with the joint probability mass function\n\n$P(X = m, Y = n) = \\begin{cases} g(m)h(n), & m, n \\geq 1, \\\\ 0, & \\text{otherwise}, \\end{cases}$\n\nwhere $g(m) = \\left(\\frac{1}{2}\\right)^{m-1}$, $m \\geq 1$ and $h(n) = \\left(\\frac{1}{3}\\right)^n$, $n \\geq 1$. Then $E(XY)$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "joint-marginal-conditional",
+  "tagged_by": "claude"
+ },
+ "q47": {
+  "stem": "Let $E, F$ and $G$ be three events such that\n$P(E \\cap F \\cap G) = 0.1, P(G|F) = 0.3$ and $P(E|F \\cap G) = P(E|F)$.\nThen $P(G|E \\cap F)$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "conditional-bayes",
+  "tagged_by": "claude"
+ },
+ "q48": {
+  "stem": "Let $A_{1}, A_{2}$ and $A_{3}$ be three events such that\n$P(A_{i})=\\frac{1}{3}, i=1,2,3; P(A_{i} \\cap A_{j})=\\frac{1}{6}, 1 \\leq i \\neq j \\leq 3$ and $P(A_{1} \\cap A_{2} \\cap A_{3})=\\frac{1}{6}$.\nThen the probability that none of the events $A_{1}, A_{2}, A_{3}$ occur equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-probability",
+  "subtopic": "events-axioms",
+  "tagged_by": "claude"
+ },
+ "q49": {
+  "stem": "Let $X_1, X_2, \\ldots, X_n$ be a random sample from the distribution with the probability density function $f(x) = \\frac{1}{4} e^{-|x-4|} + \\frac{1}{4} e^{-|x-6|}$, $x \\in \\mathbb{R}$.\n\nThen $\\frac{1}{n} \\sum_{i=1}^{n} X_i$ converges in probability to ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "unbiased-sufficiency",
+  "tagged_by": "claude"
+ },
+ "q50": {
+  "stem": "Let $x_1 = 1.1$, $x_2 = 2.2$ and $x_3 = 3.3$ be the observed values of a random sample of size three from a distribution with the probability density function\n\n$f(x; \\theta) = \\begin{cases} \\frac{1}{\\theta} e^{-x/\\theta}, & x > 0, \\\\ 0, & \\text{otherwise}, \\end{cases}$\n\nwhere $\\theta \\in \\Theta = \\{1, 2, \\ldots\\}$ is the unknown parameter. Then the maximum likelihood estimate of $\\theta$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-estimation",
+  "subtopic": "estimation-methods",
+  "tagged_by": "claude"
+ },
+ "q51": {
+  "stem": "Let $f\\colon \\mathbb{R} \\to \\mathbb{R}$ be a differentiable function such that $f'$ is continuous on $\\mathbb{R}$ with $f'(3) = 18$. Define\n$g_n(x) = n \\left( f\\left( x + \\frac{5}{n} \\right) - f\\left( x - \\frac{2}{n} \\right) \\right)$.\nThen $\\lim_{n \\to \\infty} g_n(3)$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q52": {
+  "stem": "Let $M = \\sum_{i=1}^{4} X_{i} X_{i}^{T}$, where\n$X_{1}^{T} = [1 \\quad -1 \\quad 1 \\quad 0]$, $X_{2}^{T} = [1 \\quad 1 \\quad 0 \\quad 1]$, $X_{3}^{T} = [1 \\quad 3 \\quad 1 \\quad 0]$ and $X_{4}^{T} = [1 \\quad 1 \\quad 1 \\quad 0]$.\nThen the rank of M equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-matrices",
+  "subtopic": "eigen-cayley-hamilton",
+  "tagged_by": "claude"
+ },
+ "q53": {
+  "stem": "Let $f: \\mathbb{R} \\to \\mathbb{R}$ be a differentiable function with $\\lim_{x \\to \\infty} f(x) = \\infty$ and $\\lim_{x \\to \\infty} f'(x) = 2$. Then\n\n$\\lim_{x \\to \\infty} \\left(1 + \\frac{f(x)}{x^2}\\right)^x$\n\nequals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-differential-calculus",
+  "subtopic": "one-variable",
+  "tagged_by": "claude"
+ },
+ "q54": {
+  "stem": "The value of\n$\\int_{0}^{\\frac{\\pi}{2}}\\left(\\int_{0}^{x}e^{\\sin y}\\sin x\\,dy\\right)\\,dx$\nequals_____",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-integral-calculus",
+  "subtopic": "multiple-integrals-applications",
+  "tagged_by": "claude"
+ },
+ "q55": {
+  "stem": "Let X be a random variable with the probability density function\n\n$f(x) = \\begin{cases} \n4x^k, & 0 < x < 1, \\\\\nx - \\frac{x^2}{2}, & 1 \\leq x < 2, \\\\\n0, & \\text{otherwise},\n\\end{cases}$\n\nwhere k is a positive integer. Then $P\\left(\\frac{1}{2} < X < \\frac{3}{2}\\right)$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "continuous-distributions",
+  "tagged_by": "claude"
+ },
+ "q56": {
+  "stem": "Let X and Y be two discrete random variables with the joint moment generating function\n$M_{X,Y}(t_1,t_2)=\\left(\\frac{1}{3}\\,e^{t_1}+\\frac{2}{3}\\right)^2\\left(\\frac{2}{3}\\,e^{t_2}+\\frac{1}{3}\\right)^3,t_1,t_2\\in\\mathbb{R}.$\nThen $P(2X+3Y>1)$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-multivariate-distributions",
+  "subtopic": "covariance-mgf",
+  "tagged_by": "claude"
+ },
+ "q57": {
+  "stem": "Let $X_{1}, X_{2}, X_{3}$ and $X_{4}$ be i.i.d. discrete random variables with the probability mass function\n$P(X_{1}=n)=\\begin{cases}\\frac{3^{n-1}}{4^n},&n=1,2,\\ldots,\\\\0,&\\text{otherwise}.\\end{cases}$\nThen $P(X_{1}+X_{2}+X_{3}+X_{4}=6)$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "discrete-distributions",
+  "tagged_by": "claude"
+ },
+ "q58": {
+  "stem": "Let X be a random variable with the probability mass function\n$P(X = n) = \\begin{cases} \\frac{1}{10}, & n = 1,2,\\cdots,10, \\\\ 0, & \\text{otherwise.} \\end{cases}$\nThen $E(\\max\\{X,5\\})$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "expectation-mgf",
+  "tagged_by": "claude"
+ },
+ "q59": {
+  "stem": "Let X be a sample observation from $U(\\theta, \\theta^2)$ distribution, where $\\theta \\in \\Theta = \\{2,3\\}$ is the unknown parameter. For testing\n$H_0: \\theta = 2$ against $H_1: \\theta = 3$,\nlet $\\alpha$ and $\\beta$ be the size and power, respectively, of the test that rejects $H_0$ if and only if $X \\geq 3.5$.\nThen $\\alpha + \\beta$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-hypothesis-testing",
+  "subtopic": "mp-ump-neyman-pearson",
+  "tagged_by": "claude"
+ },
+ "q60": {
+  "stem": "A fair die is rolled four times independently. For i = 1, 2, 3, 4, define\n$Y_i = \\begin{cases} 1, & \\text{if } 6 \\text{ appears in the } i^{th} \\text{ throw,}\\\\ 0, & \\text{otherwise.} \\end{cases}$\nThen $P(\\max\\{Y_1, Y_2, Y_3, Y_4\\} = 1)$ equals ___",
+  "options": [],
+  "figs": [],
+  "subject": "stat",
+  "chapter": "jams-univariate-distributions",
+  "subtopic": "discrete-distributions",
+  "tagged_by": "claude"
+ }
+}

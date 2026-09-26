@@ -8,8 +8,8 @@
   "duration_min": 180,
   "total_marks": 100,
   "option_labels": "ABCD",
-  "practice": false,
-  "draft": true,
+  "practice": true,
+  "draft": false,
   "source_url": "https://jam2026.iitb.ac.in/files/PH2021.pdf",
   "key_url": "http://web.archive.org/web/20220628071057id_/https://jam.iisc.ac.in/uploads/userfiles/files/KEYPH2021_17M.pdf",
   "license": "Official question paper and answer key (JAM 2021), reproduced for education",
@@ -43,879 +43,917 @@
    "number": 1,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-calculus-vectors",
+   "subtopic": "differentials",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q1](img/jam_ph/2021/q01.png)",
+   "stem": "The function $e^{\\cos x}$ is Taylor expanded about $x = 0$. The coefficient of $x^{2}$ is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$-\\frac{1}{2}$",
+    "$-\\frac{e}{2}$",
+    "$\\frac{e}{2}$",
+    "Zero"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q01.png"
   },
   {
    "id": "jam_ph-2021-q02",
    "number": 2,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-matrices-complex",
+   "subtopic": "matrices-determinants",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q2](img/jam_ph/2021/q02.png)",
+   "stem": "Let M be a $2\\times2$ matrix. Its trace is 6 and its determinant has value 8. Its eigenvalues are",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "2 and 4",
+    "3 and 3",
+    "2 and 6",
+    "-2 and -3"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q02.png"
   },
   {
    "id": "jam_ph-2021-q03",
    "number": 3,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-central-force-gravitation",
+   "subtopic": "kepler",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q3](img/jam_ph/2021/q03.png)",
+   "stem": "A planet is in a highly eccentric orbit about a star. The distance of its closest approach is 300 times smaller than its farthest distance from the star. If the corresponding speeds are $v_c$ and $v_f$, then $\\frac{v_c}{v_f}$ is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1}{300}$",
+    "$\\frac{1}{\\sqrt{300}}$",
+    "$\\sqrt{300}$",
+    "300"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q03.png"
   },
   {
    "id": "jam_ph-2021-q04",
    "number": 4,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-fluids",
+   "subtopic": "euler-bernoulli",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q4](img/jam_ph/2021/q04.png)",
+   "stem": "An object of density $\\rho$ is floating in a liquid with 75% of its volume submerged. The density of the liquid is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{4}{3}\\rho$",
+    "$\\frac{3}{2}\\rho$",
+    "$\\frac{8}{5}\\rho$",
+    "$2\\rho$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q04.png"
   },
   {
    "id": "jam_ph-2021-q05",
    "number": 5,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-wave-optics",
+   "subtopic": "interference",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q5](img/jam_ph/2021/q05.png)",
+   "stem": "An experiment with a Michelson interferometer is performed in vacuum using a laser of wavelength 610 nm. One of the beams of the interferometer passes through a small glass cavity 1.3 cm long. After the cavity is completely filled with a medium of refractive index n, 472 dark fringes are counted to move past a reference line. Given that the speed of light is $3 \\times 10^{8}$ m/s, the value of n is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "1.01",
+    "1.04",
+    "1.06",
+    "1.10"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q05.png"
   },
   {
    "id": "jam_ph-2021-q06",
    "number": 6,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-solid-state",
+   "subtopic": "semiconductors-fermi",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q6](img/jam_ph/2021/q06.png)",
+   "stem": "For a semiconductor material, the conventional flat band energy diagram is shown in the figure. The variables Y, X, respectively, are\n\n![Figure 1](img/jam_ph/2021/q06-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Energy, Momentum",
+    "Energy, Distance",
+    "Distance, Energy",
+    "Momentum, Energy"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q06.png"
   },
   {
    "id": "jam_ph-2021-q07",
    "number": 7,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-analog-electronics",
+   "subtopic": "opamp",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q7](img/jam_ph/2021/q07.png)",
+   "stem": "For the given circuit, $V_{D}$ is the threshold voltage of the diode. The graph that best depicts the variation of $V_{o}$ with $V_{i}$ is\n\n![Figure 1](img/jam_ph/2021/q07-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "![Figure 2](img/jam_ph/2021/q07-f2.png)",
+    "![Figure 3](img/jam_ph/2021/q07-f3.png)",
+    "![Figure 4](img/jam_ph/2021/q07-f4.png)",
+    "![Figure 5](img/jam_ph/2021/q07-f5.png)"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q07.png"
   },
   {
    "id": "jam_ph-2021-q08",
    "number": 8,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-wave-optics",
+   "subtopic": "diffraction",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q8](img/jam_ph/2021/q08.png)",
+   "stem": "Arrange the following telescopes, where D is the telescope diameter and $\\lambda$ is the wavelength in order of decreasing resolving power:\nI. D = 100 m, $\\lambda = 21$ cm\nII. D = 2 m, $\\lambda = 500$ nm\nIII. D = 1 m, $\\lambda = 100$ nm\nIV. D = 2 m, $\\lambda = 10$ mm",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "III, II, IV, I",
+    "II, III, I, IV",
+    "IV, III, II, I",
+    "III, II, I, IV"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q08.png"
   },
   {
    "id": "jam_ph-2021-q09",
    "number": 9,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-solid-state",
+   "subtopic": "crystal-structure",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q9](img/jam_ph/2021/q09.png)",
+   "stem": "Metallic lithium has bcc crystal structure. Each unit cell is a cube of side a. The number of atoms per unit volume is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1}{a^{3}}$",
+    "$\\frac{2}{\\sqrt{2}a^{3}}$",
+    "$\\frac{2}{a^{3}}$",
+    "$\\frac{4}{a^{3}}$"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q09.png"
   },
   {
    "id": "jam_ph-2021-q10",
    "number": 10,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-rigid-body",
+   "subtopic": "moment-of-inertia",
    "type": "mcq",
    "marks": 1,
-   "stem": "![Q10](img/jam_ph/2021/q10.png)",
+   "stem": "The moment of inertia of a solid sphere (radius R and mass M) about the axis which is at a distance of $\\frac{R}{2}$ from the center is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{3}{20} MR^{2}$",
+    "$\\frac{1}{2} MR^{2}$",
+    "$\\frac{13}{20} MR^{2}$",
+    "$\\frac{9}{10} MR^{2}$"
    ],
    "answer": 2,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q10.png"
   },
   {
    "id": "jam_ph-2021-q11",
    "number": 11,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-calculus-vectors",
+   "subtopic": "multiple-integrals",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q11](img/jam_ph/2021/q11.png)",
+   "stem": "Let $(x,y)$ denote the coordinates in a rectangular Cartesian coordinate system $C$. Let $(x',y')$ denote the coordinates in another coordinate system $C'$, defined by $x'=2x+3y$ $y'=-3x+4y$\nThe area element in $C',$ is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1}{17}dx'dy'$",
+    "$12dx'dy'$",
+    "$dx'dy'$",
+    "$x'dx'dy'$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q11.png"
   },
   {
    "id": "jam_ph-2021-q12",
    "number": 12,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-relativity",
+   "subtopic": "postulates-lorentz",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q12](img/jam_ph/2021/q12.png)",
+   "stem": "Three events, $E_{1}(ct=0,x=0)$, $E_{2}(ct=0,x=L)$ and $E_{3}(ct=0,x=-L)$ occur, as observed in an inertial frame S. Frame $S'$ is moving with a speed v along the positive x-direction with respect to S. In $S'$, let $t_{1}^{\\prime}, t_{2}^{\\prime}, t_{3}^{\\prime}$ be the respective times at which $E_{1}, E_{2}$, and $E_{3}$ occurred. Then,",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$t_{2}^{\\prime}<t_{1}^{\\prime}<t_{3}^{\\prime}$",
+    "$t_{1}^{\\prime}=t_{2}^{\\prime}=t_{3}^{\\prime}$",
+    "$t_{3}^{\\prime}<t_{1}^{\\prime}<t_{2}^{\\prime}$",
+    "$t_{3}^{\\prime}<t_{2}^{\\prime}<t_{1}^{\\prime}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q12.png"
   },
   {
    "id": "jam_ph-2021-q13",
    "number": 13,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-odes-fourier",
+   "subtopic": "first-order-odes",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q13](img/jam_ph/2021/q13.png)",
+   "stem": "The solution $y(x)$ of the differential equation $y\\frac{dy}{dx} + 3x = 0$, $y(1) = 0$, is described by",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "an ellipse",
+    "a circle",
+    "a parabola",
+    "a straight line"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q13.png"
   },
   {
    "id": "jam_ph-2021-q14",
    "number": 14,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-geometrical-optics",
+   "subtopic": "fermat",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q14](img/jam_ph/2021/q14.png)",
+   "stem": "In the figure below, point A is the object and point B is the image formed by the lens. Let $l_{1}, l_{2}$ and $l_{3}$ denote the optical path lengths of the three rays 1, 2 and 3, respectively. Identify the correct statement.\n\n![Figure 1](img/jam_ph/2021/q14-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$l_{1}=l_{2}=l_{3}$",
+    "$l_{1}>l_{2}<l_{3}$",
+    "$l_{1}=l_{3}<l_{2}$",
+    "$l_{1}=l_{3}>l_{2}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q14.png"
   },
   {
    "id": "jam_ph-2021-q15",
    "number": 15,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-newtonian-mechanics",
+   "subtopic": "rotating-frames",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q15](img/jam_ph/2021/q15.png)",
+   "stem": "A particle, initially at the origin in an inertial frame $S$, has a constant velocity $V\\hat{i}$. Frame $S'$ is rotating about the $z$-axis with angular velocity $\\omega$ (anticlockwise). The coordinate axes of $S'$ coincide with those of $S$ at $t = 0$. The velocity of the particle $\\left(V_{x}^{\\prime}, V_{y}^{\\prime}\\right)$ in the $S'$ frame, at $t = \\frac{\\pi}{2\\omega}$ is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\left(-\\frac{V\\pi}{2},-V\\right)$",
+    "$(-V,-V)$",
+    "$\\left(\\frac{V\\pi}{2},-V\\right)$",
+    "$\\left(\\frac{3V\\pi}{2},-V\\right)$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q15.png"
   },
   {
    "id": "jam_ph-2021-q16",
    "number": 16,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-digital-electronics",
+   "subtopic": "logic-gates",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q16](img/jam_ph/2021/q16.png)",
+   "stem": "For the given circuit, the output Y is\n\n![Figure 1](img/jam_ph/2021/q16-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "0",
+    "1",
+    "A",
+    "$\\overline{A}$"
    ],
    "answer": 3,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q16.png"
   },
   {
    "id": "jam_ph-2021-q17",
    "number": 17,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-electrostatics",
+   "subtopic": "coulomb-gauss",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q17](img/jam_ph/2021/q17.png)",
+   "stem": "The total charge contained within the cube (see figure), in which the electric field is given by $\\vec{E} = K(4x^{2}\\hat{i} + 3y\\hat{j})$, where $\\epsilon_{0}$ is the permittivity of free space, is\n\n![Figure 1](img/jam_ph/2021/q17-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$7K\\epsilon_{0}$",
+    "$5K\\epsilon_{0}$",
+    "$3K\\epsilon_{0}$",
+    "Zero"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q17.png"
   },
   {
    "id": "jam_ph-2021-q18",
    "number": 18,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-electrostatics",
+   "subtopic": "potential-laplace",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q18](img/jam_ph/2021/q18.png)",
+   "stem": "Four charges are placed very close to each other, as shown. The separation between the two charges on the y-axis is a. The separation between the two charges on the x-axis is also a. The leading order (non-vanishing) form of the electrostatic potential, at point P, at a distance r from the origin (r >> a), is\n\n![Figure 1](img/jam_ph/2021/q18-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{1}{4\\pi\\varepsilon_{0}}\\frac{qa}{2r^{2}}(\\sqrt{3}-1)$",
+    "$\\frac{1}{4\\pi\\varepsilon_{0}}\\frac{2qa}{r^{2}}$",
+    "$\\frac{1}{4\\pi\\varepsilon_{0}}\\frac{qa}{r^{2}}(\\sqrt{5}-1)$",
+    "$\\frac{1}{4\\pi\\varepsilon_{0}}\\frac{qa}{r^{2}}(1-\\sqrt{3})$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q18.png"
   },
   {
    "id": "jam_ph-2021-q19",
    "number": 19,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-nuclear-physics",
+   "subtopic": "radioactivity",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q19](img/jam_ph/2021/q19.png)",
+   "stem": "At $t=0$, $N_{0}$ number of a radioactive nuclei $A$ start decaying into $B$ with a decay constant $\\lambda_{a}$. The daughter nuclei $B$ decay into nuclei $C$ with a decay constant $\\lambda_{b}$. Then, the number of nuclei $B$ at small time $t$ (to the leading order) is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\lambda_{a}N_{0}t$",
+    "$(\\lambda_{a}-\\lambda_{b})N_{0}t$",
+    "$(\\lambda_{a}+\\lambda_{b})N_{0}t$",
+    "$\\lambda_{b}N_{0}t$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q19.png"
   },
   {
    "id": "jam_ph-2021-q20",
    "number": 20,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-magnetism-induction",
+   "subtopic": "lorentz-force",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q20](img/jam_ph/2021/q20.png)",
+   "stem": "The electric field of an electromagnetic wave has the form $\\vec{E} = E_{0} \\cos(\\omega t - kz)\\hat{i}$. At t=0, a test particle of charge q is at z=0, and has velocity $\\vec{v} = 0.5c\\hat{k}$, where c is the speed of light. The total instantaneous force on the particle is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{qE_{0}}{2}\\hat{i}$",
+    "$\\frac{qE_{0}}{\\sqrt{2}}(\\hat{i}+\\hat{j})$",
+    "$\\frac{qE_{0}}{2}(\\hat{i}-\\hat{k})$",
+    "Zero"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q20.png"
   },
   {
    "id": "jam_ph-2021-q21",
    "number": 21,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-kinetic-theory",
+   "subtopic": "velocity-distribution",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q21](img/jam_ph/2021/q21.png)",
+   "stem": "The rms velocity of molecules of oxygen gas is given by v at some temperature T. The molecules of another gas have the same rms velocity at temperature $\\frac{T}{16}$. The second gas is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Hydrogen",
+    "Helium",
+    "Nitrogen",
+    "Neon"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q21.png"
   },
   {
    "id": "jam_ph-2021-q22",
    "number": 22,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-thermodynamics",
+   "subtopic": "laws-thermo",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q22](img/jam_ph/2021/q22.png)",
+   "stem": "A system undergoes a thermodynamic transformation from state $S_{1}$ to state $S_{2}$ via two different paths 1 and 2. The heat absorbed and work done along path 1 are 50 J and 30 J, respectively. If the heat absorbed along path 2 is 30 J, the work done along path 2 is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Zero",
+    "10 J",
+    "20 J",
+    "30 J"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q22.png"
   },
   {
    "id": "jam_ph-2021-q23",
    "number": 23,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-wave-optics",
+   "subtopic": "interference",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q23](img/jam_ph/2021/q23.png)",
+   "stem": "The condition for maxima in the interference of two waves\n$Ae^{i\\left(\\frac{k_0}{2}(\\sqrt{3}x+y)-\\omega t\\right)}$ and $Ae^{i\\left(\\frac{k_0}{\\sqrt{2}}(x+y)-\\omega t\\right)}$ is given in terms of the wavelength $\\lambda$ and m, an integer, by",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$(\\sqrt{3}-\\sqrt{2})x+(1-\\sqrt{2})y=2m\\lambda$",
+    "$(\\sqrt{3}+\\sqrt{2})x+(1-\\sqrt{2})y=2m\\lambda$",
+    "$(\\sqrt{3}-\\sqrt{2})x-(1-\\sqrt{2})y=m\\lambda$",
+    "$(\\sqrt{3}-\\sqrt{2})x+(1-\\sqrt{2})y=(2m+1)\\lambda$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q23.png"
   },
   {
    "id": "jam_ph-2021-q24",
    "number": 24,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-semiconductor-devices",
+   "subtopic": "pn-diode",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q24](img/jam_ph/2021/q24.png)",
+   "stem": "A semiconductor pn junction at thermal equilibrium has the space charge density $\\rho(x)$ profile as shown in the figure. The figure that best depicts the variation of the electric field E with x is (W denotes the width of the depletion layer)\n\n![Figure 1](img/jam_ph/2021/q24-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "![Figure 2](img/jam_ph/2021/q24-f2.png)",
+    "![Figure 3](img/jam_ph/2021/q24-f3.png)",
+    "![Figure 4](img/jam_ph/2021/q24-f4.png)",
+    "![Figure 5](img/jam_ph/2021/q24-f5.png)"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q24.png"
   },
   {
    "id": "jam_ph-2021-q25",
    "number": 25,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-particle-systems",
+   "subtopic": "collisions",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q25](img/jam_ph/2021/q25.png)",
+   "stem": "A mass $m$ is connected to a massless spring of spring constant $k$, which is fixed to a wall. Another mass $2m$, having kinetic energy $E$, collides collinearly with the mass $m$ completely inelastically (see figure). The entire set up is placed on a frictionless floor. The maximum compression of the spring is\n\n![Figure 1](img/jam_ph/2021/q25-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\sqrt{\\frac{4E}{3k}}$",
+    "$\\sqrt{\\frac{E}{3k}}$",
+    "$\\sqrt{\\frac{E}{5k}}$",
+    "$\\sqrt{\\frac{E}{7k}}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q25.png"
   },
   {
    "id": "jam_ph-2021-q26",
    "number": 26,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-wave-optics",
+   "subtopic": "polarization",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q26](img/jam_ph/2021/q26.png)",
+   "stem": "A linearly polarized light falls on a quarter wave plate and the emerging light is found to be elliptically polarized. The angle between the fast axis of the quarter wave plate and the plane of polarization of the incident light, can be",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$30^{\\circ}$",
+    "$45^{\\circ}$",
+    "$90^{\\circ}$",
+    "$180^{\\circ}$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q26.png"
   },
   {
    "id": "jam_ph-2021-q27",
    "number": 27,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-maxwell-em-waves",
+   "subtopic": "displacement-maxwell",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q27](img/jam_ph/2021/q27.png)",
+   "stem": "The expression for the magnetic field that induces the electric field $\\vec{E} = K(yz\\hat{i} + 3z\\hat{j} + 4y\\hat{k})\\cos(\\omega t)$ is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$-\\frac{K}{\\omega}(\\hat{i} + y\\hat{j} - z\\hat{k})\\sin(\\omega t)$",
+    "$-\\frac{K}{\\omega}(\\hat{i} + y\\hat{j} + z\\hat{k})\\sin(\\omega t)$",
+    "$-\\frac{K}{\\omega}(\\hat{i} - y\\hat{j} + z\\hat{k})\\sin(\\omega t)$",
+    "$-\\frac{K}{\\omega}(\\hat{i} + y\\hat{j} + z\\hat{k})\\sin(\\omega t)$"
    ],
    "answer": 0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q27.png"
   },
   {
    "id": "jam_ph-2021-q28",
    "number": 28,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-odes-fourier",
+   "subtopic": "fourier-series",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q28](img/jam_ph/2021/q28.png)",
+   "stem": "In the Fourier series expansion of two functions $f_{1}(t)=4t^{2}+3$ and $f_{2}(t)=6t^{3}+7t$ in the interval $-\\frac{T}{2}$ to $+\\frac{T}{2}$, the Fourier coefficients $a_{n}$ and $b_{n}$ ($a_{n}$ and $b_{n}$ are coefficients of $\\cos(n\\omega t)$ and $\\sin(n\\omega t)$, respectively) satisfy",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$a_{n}=0$ and $b_{n}\\neq0$ for $f_{1}(t)$; $a_{n}\\neq0$ and $b_{n}=0$ for $f_{2}(t)$",
+    "$a_{n} \\neq 0$ and $b_{n} = 0$ for $f_{1}(t)$; $a_{n} = 0$ and $b_{n} \\neq 0$ for $f_{2}(t)$",
+    "$a_{n} \\neq 0$ and $b_{n} \\neq 0$ for $f_{1}(t)$; $a_{n} = 0$ and $b_{n} \\neq 0$ for $f_{2}(t)$",
+    "$a_{n} = 0$ and $b_{n} \\neq 0$ for $f_{1}(t)$; $a_{n} \\neq 0$ and $b_{n} \\neq 0$ for $f_{2}(t)$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q28.png"
   },
   {
    "id": "jam_ph-2021-q29",
    "number": 29,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-rigid-body",
+   "subtopic": "moment-of-inertia",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q29](img/jam_ph/2021/q29.png)",
+   "stem": "A thin circular disc lying in the xy-plane has a surface mass density $\\sigma$, given by\n$\\sigma(r) = \\begin{cases} \\sigma_0 \\left(1 - \\frac{r^2}{R^2}\\right) & \\text{if } r \\leq R \\\\ 0 & \\text{if } r > R \\end{cases}$\nwhere $r$ is the distance from its center. Its moment of inertia about the z-axis, passing through its center is",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{\\sigma_0 R^4}{4}$",
+    "$\\frac{\\pi \\sigma_0 R^4}{6}$",
+    "$\\sigma_0 R^4$",
+    "$2 \\pi \\sigma_0 R^4$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q29.png"
   },
   {
    "id": "jam_ph-2021-q30",
    "number": 30,
    "section": "A",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-newtonian-mechanics",
+   "subtopic": "coordinate-systems",
    "type": "mcq",
    "marks": 2,
-   "stem": "![Q30](img/jam_ph/2021/q30.png)",
+   "stem": "The radial component of acceleration in plane polar coordinates is given by",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\frac{d^2r}{dt^2}$",
+    "$\\frac{d^2r}{dt^2} - r\\left(\\frac{d\\theta}{dt}\\right)^2$",
+    "$\\frac{d^2r}{dt^2} + r\\left(\\frac{d\\theta}{dt}\\right)^2$",
+    "$2\\frac{dr}{dt}\\frac{d\\theta}{dt} + r\\frac{d^2\\theta}{dt^2}$"
    ],
    "answer": 1,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q30.png"
   },
   {
    "id": "jam_ph-2021-q31",
    "number": 31,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-thermodynamics",
+   "subtopic": "laws-thermo",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q31](img/jam_ph/2021/q31.png)",
+   "stem": "A gaseous system, enclosed in an adiabatic container, is in equilibrium at pressure $P_{1}$ and volume $V_{1}$. Work is done on the system in a quasi-static manner due to which the pressure and volume change to $P_{2}$ and $V_{2}$, respectively, in the final equilibrium state. At every instant, the pressure and volume obey the condition $PV^{\\gamma} = C$, where $\\gamma = \\frac{C_P}{C_V}$ and C is a constant. If the work done is zero, then identify the correct statement(s).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$P_{2}V_{2} = P_{1}V_{1}$",
+    "$P_{2}V_{2} = \\gamma P_{1}V_{1}$",
+    "$P_{2}V_{2} = (\\gamma + 1)P_{1}V_{1}$",
+    "$P_{2}V_{2} = (\\gamma - 1)P_{1}V_{1}$"
    ],
    "answer": [
     0
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q31.png"
   },
   {
    "id": "jam_ph-2021-q32",
    "number": 32,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-thermodynamics",
+   "subtopic": "laws-thermo",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q32](img/jam_ph/2021/q32.png)",
+   "stem": "An isolated ideal gas is kept at a pressure $P_1$ and volume $V_1$. The gas undergoes free expansion and attains a pressure $P_2$ and volume $V_2$. Identify the correct statement(s) $\\left(\\gamma = \\frac{c_P}{c_V}\\right)$.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "This is an adiabatic process",
+    "$P_1V_1 = P_2V_2$",
+    "$P_1V_1^\\gamma = P_2V_2^\\gamma$",
+    "This is an isobaric process"
    ],
    "answer": [
     0,
     1
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q32.png"
   },
   {
    "id": "jam_ph-2021-q33",
    "number": 33,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-wave-optics",
+   "subtopic": "polarization",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q33](img/jam_ph/2021/q33.png)",
+   "stem": "A beam of light traveling horizontally consists of an unpolarized component with intensity $I_0$ and a polarized component with intensity $I_p$. The plane of polarization is oriented at angle $\\theta$ with respect to the vertical. The figure shows the total intensity $I_{total}$ after the light passes through a polarizer as a function of the angle $\\alpha$, that the axis of the polarizer makes with respect to the vertical. Identify the correct statement(s).\n\n![Figure 1](img/jam_ph/2021/q33-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\theta = 125^\\circ$",
+    "$I_p = 5\\ W/m^2$",
+    "$I_0 = 17.5\\ W/m^2$",
+    "$I_0 = 10\\ W/m^2$; $I_p = 20\\ W/m^2$"
    ],
    "answer": [
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q33.png"
   },
   {
    "id": "jam_ph-2021-q34",
    "number": 34,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-oscillations",
+   "subtopic": "damped-forced",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q34](img/jam_ph/2021/q34.png)",
+   "stem": "Consider the following differential equation that describes the oscillations of a physical system:\n\n$\\alpha \\frac{d^2 y}{dt^2} + \\beta \\frac{dy}{dt} + \\gamma y = 0$\n\nIf $\\alpha$ and $\\beta$ are held fixed, and $\\gamma$ is increased, then,",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "the frequency of oscillations increases",
+    "the oscillations decay faster",
+    "the frequency of oscillations decreases",
+    "the oscillations decay slower"
    ],
    "answer": [
     0
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q34.png"
   },
   {
    "id": "jam_ph-2021-q35",
    "number": 35,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-analog-electronics",
+   "subtopic": "opamp",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q35](img/jam_ph/2021/q35.png)",
+   "stem": "For the given circuit, identify the correct statement(s).\n\n![Figure 1](img/jam_ph/2021/q35-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$I_0 = 1\\ mA$",
+    "$V_0 = 3\\ V$",
+    "If $R_L$ is doubled, $I_0$ will change to 0.5 mA",
+    "If $R_L$ is doubled, $V_0$ will change to 6 V"
    ],
    "answer": [
     0,
     1,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q35.png"
   },
   {
    "id": "jam_ph-2021-q36",
    "number": 36,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-thermodynamics",
+   "subtopic": "second-law-entropy",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q36](img/jam_ph/2021/q36.png)",
+   "stem": "A Carnot engine operates between two temperatures, $T_{L} = 100 \\, \\text{K}$ and $T_{H} = 150 \\, \\text{K}$. Each cycle of the engine lasts for 0.5 seconds during which the power delivered is 500 J/second. Let $Q_{H}$ be the corresponding heat absorbed by the engine and $Q_{L}$ be the heat lost. Identify the correct statement(s).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$Q_{H} = 750 \\, J$",
+    "$\\frac{Q_{H}}{Q_{L}} \\leq \\frac{2}{3}$",
+    "The change in entropy of the engine and the hot bath in a cycle is 5 J/K",
+    "The change in entropy of the engine in 0.5 seconds is zero"
    ],
    "answer": [
     0,
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q36.png"
   },
   {
    "id": "jam_ph-2021-q37",
    "number": 37,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-calculus-vectors",
+   "subtopic": "vector-algebra-calculus",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q37](img/jam_ph/2021/q37.png)",
+   "stem": "A time independent conservative force $\\vec{F}$ has the form, $\\vec{F} = 3y\\hat{i} + f(x, y)\\hat{j}$. Its magnitude at $x = y = 0$ is 8. The allowed form(s) of $f(x, y)$ is(are)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$3x + 8$",
+    "$2x + 8(y-1)^{2}$",
+    "$3x + 8e^{-y^{2}}$",
+    "$2x + 8\\cos y$"
    ],
    "answer": [
     0,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q37.png"
   },
   {
    "id": "jam_ph-2021-q38",
    "number": 38,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-geometrical-optics",
+   "subtopic": "fermat",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q38](img/jam_ph/2021/q38.png)",
+   "stem": "The figure shows the cross-section of a hollow cylindrical tank, 2.2 m in diameter, which is half filled with water (refractive index of 1.33). The space above the water is filled with a gas of unknown refractive index. A small laser moves along the bottom surface and aims at light beam towards the center (see figure). When the laser moves a distance of S = 1.09 m or beyond from the lowest point in the water, no light enters the gas. Identify the correct statement(s) (speed of light is $3 \\times 10^8$ m/s).\n\n![Figure 1](img/jam_ph/2021/q38-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "The refractive index of the gas is 1.05",
+    "The time taken for the light beam to travel from the laser to the rim of the tank when S < 1.09 m is 8.9 ns",
+    "The time taken for the light beam to travel from the laser to the rim of the tank when S > 1.09 m is 9.7 ns",
+    "The critical angle for the water-gas interface is $56.77^\\circ$"
    ],
    "answer": [
     1,
     2,
     3
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q38.png"
   },
   {
    "id": "jam_ph-2021-q39",
    "number": 39,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-nuclear-physics",
+   "subtopic": "nucleus-binding-energy",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q39](img/jam_ph/2021/q39.png)",
+   "stem": "Identify the correct statement(s) regarding nuclei",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "The uncertainty in the momentum of a proton in a nucleus is roughly $10^{5}$ times the uncertainty in the momentum of the electron in the ground state of Hydrogen atom",
+    "The volume of a nucleus grows linearly with the number of nucleons in it",
+    "The energy of $\\gamma$ rays due to de-excitation of a nucleus can be of the order of MeV.",
+    "$^{56}$Fe is the most stable nucleus"
    ],
    "answer": [
     0,
@@ -930,76 +968,80 @@
      2,
      3
     ]
-   ]
+   ],
+   "scan": "img/jam_ph/2021/q39.png"
   },
   {
    "id": "jam_ph-2021-q40",
    "number": 40,
    "section": "B",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-quantum-mechanics",
+   "subtopic": "expectation-values",
    "type": "msq",
    "marks": 2,
-   "stem": "![Q40](img/jam_ph/2021/q40.png)",
+   "stem": "A particle of mass $m$ is in an infinite square well potential of length $L$. It is in a superposed state of the first two energy eigenstates, as given by $\\psi(x)=\\frac{1}{\\sqrt{3}}\\psi_{n=1}(x)+\\sqrt{\\frac{2}{3}}\\psi_{n=2}(x)$\n\nIdentify the correct statement(s). $h$ is Planck's constant.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "$\\langle p \\rangle = 0$",
+    "$\\Delta p = \\frac{\\sqrt{3}h}{2L}$",
+    "$\\langle E \\rangle = \\frac{3h^{2}}{8mL^{2}}$",
+    "$\\Delta x = 0$\n"
    ],
    "answer": [
     0,
     1,
     2
    ],
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q40.png"
   },
   {
    "id": "jam_ph-2021-q41",
    "number": 41,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-matrices-complex",
+   "subtopic": "complex-numbers",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q41](img/jam_ph/2021/q41.png)",
+   "stem": "One of the roots of the equation, $z^{6}-3z^{4}-16=0$ is given by $z_{1}=2$. The value of the product of the other five roots is ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": -8.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q41.png"
   },
   {
    "id": "jam_ph-2021-q42",
    "number": 42,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-semiconductor-devices",
+   "subtopic": "zener",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q42](img/jam_ph/2021/q42.png)",
+   "stem": "The following Zener diode voltage regulator circuit is used to obtain 20 V regulated output at load resistance $R_{L}$ from a 35 V dc power supply. Zener diodes are rated at 5W and 10V. The value of the resistance $R$ is _____ $\\Omega$.\n\n![Figure 1](img/jam_ph/2021/q42-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 30.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q42.png"
   },
   {
    "id": "jam_ph-2021-q43",
    "number": 43,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-magnetism-induction",
+   "subtopic": "inductance",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q43](img/jam_ph/2021/q43.png)",
+   "stem": "A small conducting square loop of side $l$ is placed inside a concentric large conducting square loop of side $L$ ($L \\gg l$). The value of mutual inductance of the system is expressed as $\\frac{n\\mu_{0} l^{2}}{\\pi L}$. The value of $n$ is ___ (Round off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1007,34 +1049,36 @@
     "min": 2.8,
     "max": 2.85
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q43.png"
   },
   {
    "id": "jam_ph-2021-q44",
    "number": 44,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-kinetic-theory",
+   "subtopic": "mean-free-path",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q44](img/jam_ph/2021/q44.png)",
+   "stem": "Consider $N_{1}$ number of ideal gas particles enclosed in a volume $V_{1}$. If the volume is changed to $V_{2}$ and the number of particles is reduced by half, the mean free path becomes four times of its initial value. The ratio $\\frac{V_{1}}{V_{2}}$ is ___ (Round off to one decimal place).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 0.5,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q44.png"
   },
   {
    "id": "jam_ph-2021-q45",
    "number": 45,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-relativity",
+   "subtopic": "velocity-mass-energy",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q45](img/jam_ph/2021/q45.png)",
+   "stem": "A particle is moving with a velocity $0.8c\\hat{j}$ (c is the speed of light) in an inertial frame $S_1$. Frame $S_2$ is moving with a velocity $0.8c\\hat{i}$ with respect to $S_1$. Let $E_1$ and $E_2$ be the respective energies of the particle in the two frames. Then, $\\frac{E_2}{E_1}$ is ___ (Round off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1042,34 +1086,36 @@
     "min": 1.64,
     "max": 1.68
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q45.png"
   },
   {
    "id": "jam_ph-2021-q46",
    "number": 46,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-solid-state",
+   "subtopic": "semiconductors-fermi",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q46](img/jam_ph/2021/q46.png)",
+   "stem": "At some temperature T, two metals A and B, have Fermi energies $\\epsilon_{A}$ and $\\epsilon_{B}$, respectively. The free electron density of A is 64 times that of B. The ratio $\\frac{\\epsilon_{A}}{\\epsilon_{B}}$ is ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 16.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q46.png"
   },
   {
    "id": "jam_ph-2021-q47",
    "number": 47,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-solid-state",
+   "subtopic": "crystal-structure",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q47](img/jam_ph/2021/q47.png)",
+   "stem": "A crystal has monoclinic structure, with lattice parameters, a = 5.14 Å, b = 5.20 Å, c = 5.30 Å and angle β = 99°. It undergoes a phase transition to tetragonal structure with lattice parameters, a = 5.09 Å and c = 5.27 Å. The fractional change in the volume $\\left|\\frac{\\Delta V}{V}\\right|$ of the crystal due to this transition is ___ (Round off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1077,18 +1123,19 @@
     "min": 0.02,
     "max": 0.03
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q47.png"
   },
   {
    "id": "jam_ph-2021-q48",
    "number": 48,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-geometrical-optics",
+   "subtopic": "fermat",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q48](img/jam_ph/2021/q48.png)",
+   "stem": "A laser beam shines along a block of transparent material of length 2.5 m. Part of the beam goes to the detector $D_{1}$ while the other part travels through the block and then hits the detector $D_{2}$. The time delay between the arrivals of the two light beams is inferred to be 6.25 ns. The speed of light $c = 3 \\times 10^{8} \\, \\text{m/s}$. The refractive index of the block is ___ (Round off to two decimal places).\n\n![Figure 1](img/jam_ph/2021/q48-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1096,18 +1143,19 @@
     "min": 1.73,
     "max": 1.77
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q48.png"
   },
   {
    "id": "jam_ph-2021-q49",
    "number": 49,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-quantum-origins",
+   "subtopic": "blackbody-photoelectric",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q49](img/jam_ph/2021/q49.png)",
+   "stem": "An ideal blackbody at temperature T, emits radiation of energy density u. The corresponding value for a material at temperature $\\frac{T}{2}$ is $\\frac{u}{256}$. Its emissivity is _____ (Round off to three decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1115,18 +1163,19 @@
     "min": 0.06,
     "max": 0.065
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q49.png"
   },
   {
    "id": "jam_ph-2021-q50",
    "number": 50,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-newtonian-mechanics",
+   "subtopic": "newtons-laws",
    "type": "nat",
    "marks": 1,
-   "stem": "![Q50](img/jam_ph/2021/q50.png)",
+   "stem": "A particle with positive charge $10^{-3}$ C and mass 0.2 kg is thrown upwards from the ground at an angle $45^{\\circ}$ with the horizontal with a speed of 5 m/s. The projectile moves through a horizontal electric field of 10 V/m, which is in the same direction as the horizontal component of the initial velocity of the particle. The acceleration due to gravity is $10 \\frac{m}{s^2}$. The range is ___ m. (Round off to three decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1134,18 +1183,19 @@
     "min": 2.51,
     "max": 2.515
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q50.png"
   },
   {
    "id": "jam_ph-2021-q51",
    "number": 51,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-geometrical-optics",
+   "subtopic": "image-formation",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q51](img/jam_ph/2021/q51.png)",
+   "stem": "Consider a hemispherical glass lens (refractive index is 1.5) having radius of curvature R = 12 cm for the curved surface. An incoming ray, parallel to the optical axis, is incident on the curved surface at a height h = 1 cm above the optical axis, as shown in the figure. The distance d (from the flat surface of the lens) at which the ray crosses the optical axis is _____ cm (Round off to two decimal places).\n\n![Figure 1](img/jam_ph/2021/q51-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1153,34 +1203,36 @@
     "min": 15.81,
     "max": 16.01
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q51.png"
   },
   {
    "id": "jam_ph-2021-q52",
    "number": 52,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-quantum-mechanics",
+   "subtopic": "pauli-exclusion",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q52](img/jam_ph/2021/q52.png)",
+   "stem": "Twenty non-interacting spin $\\frac{1}{2}$ particles are trapped in a three-dimensional simple harmonic oscillator potential of frequency $\\omega$. The ground state energy of the system, in units of $\\hbar\\omega$, is ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 60.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q52.png"
   },
   {
    "id": "jam_ph-2021-q53",
    "number": 53,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-wave-optics",
+   "subtopic": "interference",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q53](img/jam_ph/2021/q53.png)",
+   "stem": "A thin film of alcohol is spread over a surface. When light from a tunable source is incident normally, the intensity of reflected light at the detector is maximum for $\\lambda = 640$ nm and minimum for $\\lambda = 512$ nm. Taking the refractive index of alcohol to be 1.36 for both the given wavelengths, the minimum thickness of the film would be ___ nm (Round off to two decimal places).",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1188,34 +1240,36 @@
     "min": 470.56,
     "max": 470.62
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q53.png"
   },
   {
    "id": "jam_ph-2021-q54",
    "number": 54,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-digital-electronics",
+   "subtopic": "boolean-de-morgan",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q54](img/jam_ph/2021/q54.png)",
+   "stem": "For the Boolean expression $Y = ABC + \\overline{A}\\overline{B}C + \\overline{A}B\\overline{C} + A\\overline{B}\\overline{C}$, the number of combinations for which the output Y = 1 is ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 4.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q54.png"
   },
   {
    "id": "jam_ph-2021-q55",
    "number": 55,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-circuits",
+   "subtopic": "dc-circuits",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q55](img/jam_ph/2021/q55.png)",
+   "stem": "An RC circuit is connected to two dc power supplies, as shown in the figure. With switch S open, the capacitor is fully charged. S is then closed at time t = 0. The voltage across the capacitor at t = 2.4 milliseconds is ___ V (Round off to one decimal place).\n\n![Figure 1](img/jam_ph/2021/q55-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1223,66 +1277,70 @@
     "min": 18.5,
     "max": 19.0
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q55.png"
   },
   {
    "id": "jam_ph-2021-q56",
    "number": 56,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-magnetism-induction",
+   "subtopic": "biot-savart-ampere",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q56](img/jam_ph/2021/q56.png)",
+   "stem": "A current $I$ is uniformly distributed across a long straight nonmagnetic wire ($\\mu_{r}=1$) of circular cross-section with radius $a$. Two points $P$ and $Q$ are at distances $\\frac{a}{3}$ and $9a$ respectively, from the axis of the wire. The ratio of the magnetic fields at points $P$ and $Q$ is ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 3.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q56.png"
   },
   {
    "id": "jam_ph-2021-q57",
    "number": 57,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-particle-systems",
+   "subtopic": "collisions",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q57](img/jam_ph/2021/q57.png)",
+   "stem": "A particle $A$ of mass $m$ is moving with a velocity $v\\hat{i}$, and collides elastically with a particle $B$, of mass $2m$. $B$ is initially at rest. After collision, $A$ moves with a velocity $v_{A}\\hat{j}$. If $v_{B}$ is the final speed of $B$, then $v_{A}^{2} = kv_{B}^{2}$. The value of $k$ is _____.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 1.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q57.png"
   },
   {
    "id": "jam_ph-2021-q58",
    "number": 58,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-solid-state",
+   "subtopic": "xray-bragg",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q58](img/jam_ph/2021/q58.png)",
+   "stem": "In an X-ray diffraction experiment with Cu crystals having lattice parameter 3.61 Å, X-rays of wavelength of 0.090 nm are incident on the family of planes {1 1 0}. The highest order present in the diffraction pattern is ___.",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
    "answer": 2.0,
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q58.png"
   },
   {
    "id": "jam_ph-2021-q59",
    "number": 59,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-maxwell-em-waves",
+   "subtopic": "displacement-maxwell",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q59](img/jam_ph/2021/q59.png)",
+   "stem": "A parallel plate capacitor having plate area of 50 cm² and separation of 0.1 mm is completely filled with a dielectric (dielectric constant K = 10). The capacitor is connected to a 10 kΩ resistance and an alternating voltage $v = 10 \\sin(100\\pi t)$, as shown in the figure. The switch S is initially open and then closed at t = 0. The ratio of the displacement current in the capacitor, to the current in the resistance, at time $t = \\frac{2}{\\pi}$ seconds is ___ (Round off to three decimal places).\n\n![Figure 1](img/jam_ph/2021/q59-f1.png)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1290,18 +1348,19 @@
     "min": 0.005,
     "max": 0.01
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q59.png"
   },
   {
    "id": "jam_ph-2021-q60",
    "number": 60,
    "section": "C",
    "subject": "phy",
-   "chapter": "jam-unsorted",
-   "subtopic": "all",
+   "chapter": "jamph-quantum-origins",
+   "subtopic": "compton-xrays",
    "type": "nat",
    "marks": 2,
-   "stem": "![Q60](img/jam_ph/2021/q60.png)",
+   "stem": "The wavelength of characteristic $K_{\\alpha}$ X-ray photons from Mo (atomic number 42) is _____ Å. (Round off to one decimal place).\n(speed of light is $3 \\times 10^{8}$ m/s; Rydberg constant $R = 1.09 \\times 10^{7}$/m)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
@@ -1309,7 +1368,8 @@
     "min": 0.6,
     "max": 0.8
    },
-   "verified": true
+   "verified": true,
+   "scan": "img/jam_ph/2021/q60.png"
   }
  ]
 }
