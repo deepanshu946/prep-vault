@@ -190,6 +190,8 @@ def paddle_entry(raw, labels="1234"):
     """Raw PaddleOCR-VL text -> {"stem", "options"} in the site's format ($..$ math). Not passed through repair(): that one turns \\n into newlines."""
     raw, _ = cut_loops(raw)  # a picture the reader kept repeating (older reads may still contain it)
     raw = strip_watermark(raw)
+    if re.search(r"\\hat\{[jk]\}", raw):  # the reader takes the unit vector i-hat for t-hat; a "t-hat" next to j-hat/k-hat is i-hat
+        raw = re.sub(r"\\hat\{t\}", r"\\hat{i}", raw)
     raw, _ = drop_tables(raw)  # table rows are not kept as text: the reviewer draws a figure box around the table
     stem, opts = split_options(fix_math(raw), labels)
     stem = re.sub(r"^\s*Q\s*\.?\s*\d+(?:\s*[.:)]|(?=\s))\s*", "", stem)  # the image's own "Q39." / "Q.7" label

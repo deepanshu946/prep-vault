@@ -96,6 +96,9 @@ def prep(paper_id):
             flags.append("the reader repeated itself over a figure: text cut there, check the rest against the image")
         if drop_tables(raw[k]["raw"])[1]:
             flags.append("table in the image: not kept as text, draw a figure box around it")
+        flat = [re.sub(r"\s+", "", o) for o in e["options"] if o.strip()]
+        if len(flat) != len(set(flat)):
+            flags.append("two options were read identically: an overbar, hat or subscript may be lost, check the image")
         empty = [i + 1 for i, o in enumerate(e["options"]) if not o.strip()]
         if empty:
             flags.append(f"empty option(s) {empty}: picture options?")
