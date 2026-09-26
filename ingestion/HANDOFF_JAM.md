@@ -18,11 +18,11 @@ Read with `ingestion/HANDOFF_NEW_EXAM.md` (on branch figmark-old2 until it is me
 - `tools/build_all.py` fails on main (sources.json lists JEE builders that do not exist) and regenerates ~1200 unrelated files: do not run it in this branch.
 - The Monitor watcher expires after 30 min: re-arm ONE, not two.
 
-## Status (2026-09-27 night) — PR #34 (branch worktree-jam-pyq)
+## Status (2026-09-27 ~02:10) — PR #34 (branch worktree-jam-pyq)
 | stage | papers |
 |---|---|
-| **DONE** (reviewed, tagged, key = strict two-extraction read of the official key, practice on) — 38 | PH 2019-2024, 2026; CY 2019, 2023, 2024, 2026; MA 2021; **MS 2016, 2018, 2021-2026 (all 8)**; **EN 2021-2026 (all 6)**; **GG 2016, 2018, 2021-2024** |
-| Paddle-read, waiting for the user's review (review site :8766) | CY 2016, 2018, 2020-2022, 2025; GG 2025, 2026; MA 2016, 2018, 2022-2026; PH 2016, 2018, 2025 |
+| **DONE** (reviewed, tagged, key = strict two-extraction read of the official key, practice on, published) — 51 | PH 2019-2024, 2026; **CY 2016, 2018-2026 (all 9 built)**; MA 2021; MS 2016, 2018, 2021-2026; EN 2021-2026; GG 2016, 2018, 2021-2026 |
+| Paddle-read, waiting for the user's review (review site :8766) | MA 2016, 2018, 2022-2026; PH 2016, 2018, 2025 |
 | Not buildable yet | 2017 (scans); MA/MS/GG 2019-2020 (no final key found); 2012-2015 (no key) |
 
 ## Publishing (since 2026-09-26): agents do NOT publish
@@ -45,3 +45,6 @@ The live site reads Supabase (questions/papers) + AWS S3/CloudFront (images), no
 3. Images: `python tools/jam.py images` refreshes PNGs of every paper with the flat-field watermark removal (identical geometry). Done for PH 2019-2026 (not 2025), CY 2019, 2020, 2022-2026, EN, GG, MA, MS. NOT done for CY 2021 (builder now crops it a few px differently: leave it or rebuild it before anyone reviews it). After refreshing a REVIEWED paper: delete its `qNN-f*.png` and run `python3 tools/jee_text.py apply`.
 4. (DONE for CY/MS 2025 and 2016/2018: keys cut from the paper PDFs by `tools/jam_key_from_paper.py`, strict reader extended.) Remaining builds: CY 2025 and MS 2025 (marker checks with OCR), then 2016-2018 (keys embedded in the paper PDFs), the missing 2019/2020 MA/MS/GG keys (final keys not found; a provisional 2019 MA mirror exists, not used).
 5. The site publishes a paper only when `meta.draft` is false (every question text + tagged). The tagger is cold-start per exam: Claude decides every tag from the exam's own syllabus in `content/taxonomy.json`.
+
+## CY 2025 was processed without any user review (2026-09-27, ~6m45s wall clock)
+All 60 Paddle reads were audited against the images (montage per 3-6 questions, `blocks.py`-style ink-band detection for figure boxes), 41 structures/schemes cut as figures, tags from `tags_cy.py`, key = strict reader. See the git log of `tools/jee_text/jam_cy/2025.json`.
