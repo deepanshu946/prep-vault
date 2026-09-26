@@ -166,12 +166,37 @@ def split_options(raw, labels="1234"):
     return t, []
 
 
+_WM = (r"(?:JAM\s*20\d\d|IIT\s*(?:BOMBAY|MADRAS|DELHI|KANPUR|KHARAGPUR|ROORKEE|GUWAHATI)|IISc|Organi[sz]ing\s+Institute|Indian\s+Institute\s+of\s+Technology(?:\s+\w+)?"
+       r"|Joint\s+Admission\s+Test\s+for\s+Masters)")
+_WM_TAIL = re.compile(rf"[ \t]*{_WM}(?:[ \t]+{_WM})*[ \t]*$", re.I | re.M)
+
+
+_WM_WORD = r"(?:Joint|Admission|Test|test|for|Masters|Organi[sz]ing|Institute|Indian|of|Technology|Guwahati|Bombay|BOMBAY|Madras|Delhi|Kanpur|Kharagpur|Roorkee|IIT|IISc|JAM|20\d\d)"
+_WM_LINE = re.compile(rf"^[ \t]*(?:{_WM_WORD}\b[ \t]*)+$", re.M)
+_WM_BLANK = re.compile(r"\\underline\{\\text\{[^}]*(?:Organi[sz]ing|Institute|Admission|JAM)[^}]*\}\}")
+
+
+def strip_watermark(text):
+    """The page watermark of IIT JAM papers ("JAM 2026", "IIT BOMBAY", "Joint Admission test for Masters", ...) is read as text: at the end of a line, on its own
+    line(s), or inside an answer blank. Drop it (a blank stays a blank)."""
+    text = re.split(r"^[ \t]*Joint[ \t]+Admission\b", text, maxsplit=1, flags=re.M | re.I)[0]  # "Joint Admission test for Master(s) JAM 2023" (repeated) runs to the end of the read: all watermark
+    text = _WM_BLANK.sub("_____", text)
+    text = _WM_TAIL.sub("", text)
+    text = _WM_LINE.sub(lambda m: "" if re.search(r"Joint|Admission|Masters|Organi|Guwahati|IIT|IISc|JAM|Institute|Technology", m[0]) else m[0], text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
 def paddle_entry(raw, labels="1234"):
     """Raw PaddleOCR-VL text -> {"stem", "options"} in the site's format ($..$ math). Not passed through repair(): that one turns \\n into newlines."""
     raw, _ = cut_loops(raw)  # a picture the reader kept repeating (older reads may still contain it)
+    raw = strip_watermark(raw)
+    if re.search(r"\\hat\{[jk]\}", raw):  # the reader takes the unit vector i-hat for t-hat; a "t-hat" next to j-hat/k-hat is i-hat
+        raw = re.sub(r"\\hat\{t\}", r"\\hat{i}", raw)
     raw, _ = drop_tables(raw)  # table rows are not kept as text: the reviewer draws a figure box around the table
     stem, opts = split_options(fix_math(raw), labels)
     stem = re.sub(r"^\s*Q\s*\.?\s*\d+(?:\s*[.:)]|(?=\s))\s*", "", stem)  # the image's own "Q39." / "Q.7" label
+    flat = lambda t: re.sub(r"\s+", " ", t)
+    opts = [o[:flat(o).find(flat(stem)[:40])].strip() if len(flat(stem)) > 30 and flat(stem)[:40] in flat(o) else o for o in opts]  # an option that repeats the stem (the reader read the next line twice)
     return {"stem": stem, "options": opts}
 
 

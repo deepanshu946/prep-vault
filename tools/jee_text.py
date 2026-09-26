@@ -27,7 +27,12 @@ REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
 TEXT = REPO / "tools/jee_text"
 TAX = json.loads((CONTENT / "taxonomy.json").read_text())
-TREE = {s["id"]: {c["id"]: set(c["subtopics"]) for c in s["chapters"] if c["id"] != "jee-unsorted"} for s in TAX["subjects"]}
+TREE = {s["id"]: {c["id"]: set(c["subtopics"]) for c in s["chapters"] if not c["id"].endswith("-unsorted")} for s in TAX["subjects"]}
+
+
+def unsorted(exam):
+    """Placeholder chapter of questions that have text but no tag yet."""
+    return "jam-unsorted" if exam.startswith("jam_") else "jee-unsorted"
 FIG = re.compile(r"\{fig(\d+)\}")
 _P = REPO / "tools/jee_transcribe/figs_pending.json"
 PENDING = set(json.loads(_P.read_text())["papers"]) if _P.exists() else set()
@@ -74,8 +79,27 @@ def write_png(path, rows, width):
                            + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
 
 
-def crop(img, box, dest):
-    """Crop box (clamped, padded) and trim white margins."""
+NEUTRAL_WM = set()  # ponytail: per-paper grey-watermark whitening (IIT Madras 2024) is superseded by tools/flatfield.py; kept as an option
+
+
+COLOR_WM = set()  # ponytail: whitening every saturated pixel removes the red/yellow IIT Guwahati 2023 bands but also breaks figure lines that cross them (tested on PH 2023): left empty
+
+
+def dewatermark(rows, neutral=False, color=False):
+    """IIT JAM page watermarks are pale and TINTED (lavender, cyan): whiten pale tinted pixels. Dark ink and neutral greys (light fills in diagrams) stay."""
+    out = []
+    for r in rows:
+        b = bytearray(r)
+        for i in range(0, len(b) - 2, 3):
+            lo, hi = min(b[i:i + 3]), max(b[i:i + 3])
+            if (lo >= 185 and hi - lo >= 10) or (neutral and hi == lo and 205 <= lo <= 235) or (color and hi - lo >= 30):
+                b[i] = b[i + 1] = b[i + 2] = 255
+        out.append(bytes(b))
+    return out
+
+
+def crop(img, box, dest, clean=False, neutral=False, color=False):
+    """Crop box (clamped, padded) and trim white margins. clean: whiten the pale tinted page watermark (IIT JAM)."""
     w, h, rows = img
     x0, y0, x1, y1 = max(0, box[0] - PAD), max(0, box[1] - PAD), min(w, box[2] + PAD), min(h, box[3] + PAD)
     ink = lambda r, a, b: any(v < 200 for v in r[a * 3:b * 3])
@@ -85,7 +109,8 @@ def crop(img, box, dest):
     if not ys or not xs:
         raise SystemExit(f"{dest}: empty figure box {box}")
     a, b = max(x0, xs[0] - PAD), min(x1, xs[-1] + 1 + PAD)
-    write_png(dest, [r[a * 3:b * 3] for r in part[max(0, ys[0] - PAD):ys[-1] + 1 + PAD]], b - a)
+    out = [r[a * 3:b * 3] for r in part[max(0, ys[0] - PAD):ys[-1] + 1 + PAD]]
+    write_png(dest, dewatermark(out, neutral, color) if clean else out, b - a)
 
 
 # ---------------------------------------------------------------- helpers
@@ -228,7 +253,7 @@ def apply(verbose=True):
                     rel = f"img/{exam}/{paper}/{k}-f{i}.png"
                     if not (CONTENT / rel).exists():
                         img = img or read_png(CONTENT / scan)
-                        crop(img, box, CONTENT / rel)
+                        crop(img, box, CONTENT / rel, clean=exam.startswith("jam_"), neutral=(exam, paper) in NEUTRAL_WM, color=(exam, paper) in COLOR_WM)
                     paths.append(rel)
             except SystemExit as err:  # a bad figure box: keep this question as its image until the box is fixed
                 print(f"jee_text: {exam}/{paper} {k}: {err}; left as image")
@@ -250,12 +275,14 @@ def apply(verbose=True):
             if e.get("chapter") is not None:
                 q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
             else:  # untagged text: mock-only until tagged
-                q["chapter"], q["subtopic"] = "jee-unsorted", "all"
+                q["chapter"], q["subtopic"] = unsorted(exam), "all"
             q["scan"] = scan
             done += 1
         live = [q for q in doc["questions"] if not q.get("retired")]
         # practice mode needs every question to have text AND a chapter (untagged text stays mock-only)
-        doc["meta"]["practice"] = done == len(live) and all(q.get("chapter") != "jee-unsorted" for q in live)
+        doc["meta"]["practice"] = done == len(live) and all(q.get("chapter") != unsorted(exam) for q in live)
+        if exam.startswith("jam_"):  # a JAM paper is published only when every question is reviewed text and tagged
+            doc["meta"]["draft"] = not doc["meta"]["practice"]
         path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
         if verbose:
             print(f"jee_text: {exam}/{paper}: {done}/{len(live)} questions with text{' (practice on)' if doc['meta']['practice'] else ''}")

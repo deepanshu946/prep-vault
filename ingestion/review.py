@@ -24,8 +24,8 @@ FIGWORDS = re.compile(r"\b(figure|fig\.|diagram|graph|circuit|shown|arrangement|
 
 
 def labels_of(exam):
-    """Option labels printed in the question images: JEE Main (1)-(4), JEE Advanced (A)-(D)."""
-    return "ABCD" if exam == "jee_adv" else "1234"
+    """Option labels printed in the question images: JEE Main (1)-(4), JEE Advanced and IIT JAM (A)-(D)."""
+    return "ABCD" if exam == "jee_adv" or exam.startswith("jam_") else "1234"
 
 
 def locked(fn):
@@ -96,6 +96,9 @@ def prep(paper_id):
             flags.append("the reader repeated itself over a figure: text cut there, check the rest against the image")
         if drop_tables(raw[k]["raw"])[1]:
             flags.append("table in the image: not kept as text, draw a figure box around it")
+        flat = [re.sub(r"\s+", "", o) for o in e["options"] if o.strip()]
+        if len(flat) != len(set(flat)):
+            flags.append("two options were read identically: an overbar, hat or subscript may be lost, check the image")
         empty = [i + 1 for i, o in enumerate(e["options"]) if not o.strip()]
         if empty:
             flags.append(f"empty option(s) {empty}: picture options?")
@@ -104,7 +107,7 @@ def prep(paper_id):
             (f"answer {ans['min']} to {ans['max']}" if isinstance(ans, dict) else f"answer {ans}")
         results[k] = {"panels": [
             {"title": "How it will look on the website (final text, after the \\( \\) → $ $ fix)", "kind": "html", "body": card(rendered[k], labels)},
-            {"title": f"Answer on the site ({'official final key' if exam == 'jee_adv' else 'MathonGo key'}): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
+            {"title": f"Answer on the site ({'official final key' if exam == 'jee_adv' or exam.startswith('jam_') else 'MathonGo key'}): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
             {"title": f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
             "flags": flags, "meta": {"type": q["type"], "options": n, "figwords": bool(FIGWORDS.search(e["stem"]))}}
     (d / "results.json").write_text(json.dumps(results, ensure_ascii=False))

@@ -22,8 +22,9 @@ REPO = R.REPO
 J = R.J
 SUBJ = {"phy": "Physics", "chem": "Chemistry", "math": "Mathematics"}
 TAX = J.TAX
-CHS = {e: {s["id"]: {c["id"]: (c["name"], c["subtopics"]) for c in s["chapters"] if e in c.get("exams", []) and c["id"] != "jee-unsorted"} for s in TAX["subjects"]}
-       for e in ("jee_main", "jee_adv")}  # JEE Advanced adds states-of-matter and surface-chemistry
+CHS = {e: {s["id"]: {c["id"]: (c["name"], c["subtopics"]) for c in s["chapters"] if e in c.get("exams", []) and not c["id"].endswith("-unsorted")} for s in TAX["subjects"]}
+       for e in TAX["exams"]}  # JEE Advanced adds states-of-matter and surface-chemistry
+MIN_GOLD = 300  # an exam with less tagged data of its own is never auto-tagged (cold start): Claude decides everything, those decisions become its gold
 AUTO_MARGIN = 1.15  # calibrated leave-one-paper-out: 96 % precision on the auto-tagged half
 QUEUE = R.REVIEW / "tag_queue.jsonl"
 
@@ -34,9 +35,9 @@ def text_of(e):
 
 def gold(exam="jee_main"):
     """Tagged tools/jee_text entries a person or Claude tagged (not the automatic ones): [[text, subject, chapter, subtopic]].
-    JEE Advanced learns from the Main gold too; Main papers keep learning from Main only."""
+    Each exam learns from its own gold only (JEE Advanced also from JEE Main: same syllabus family)."""
     out = []
-    for f in sorted(f for x in (["jee_main", "jee_adv"] if exam == "jee_adv" else ["jee_main"]) for f in (J.TEXT / x).glob("*.json")):
+    for f in sorted(f for x in (["jee_main", "jee_adv"] if exam == "jee_adv" else [exam]) for f in (J.TEXT / x).glob("*.json")):
         for k, e in json.loads(f.read_text()).items():
             if e.get("chapter") and e.get("tagged_by") != "auto":
                 out.append([text_of(e), e["subject"], e["chapter"], e["subtopic"]])
@@ -70,11 +71,12 @@ def tag(paper_id):
     if not todo:
         return {"auto": 0, "queued": 0}
     CH = CHS[exam]
+    cold = len(gold(exam)) < MIN_GOLD
     pred = predict(todo, paper_id, exam)
     auto, queued = {}, []
     for k, subj, text in todo:
         p = pred[k]
-        if p["margin"] >= AUTO_MARGIN and valid(subj, p["chapter"], p["subtopic"], exam):
+        if not cold and p["margin"] >= AUTO_MARGIN and valid(subj, p["chapter"], p["subtopic"], exam):
             auto[k] = {"subject": subj, "chapter": p["chapter"], "subtopic": p["subtopic"], "tagged_by": "auto"}
         else:
             queued.append({"paper": paper_id, "key": k, "subject": subj, "guess": [p["chapter"], p["subtopic"]], "margin": round(p["margin"], 2), "top": [c for c, _ in p["top"]],
