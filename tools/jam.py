@@ -1,0 +1,141 @@
+"""IIT JAM paper -> content/pyq/<exam>/<year>.json + one cropped PNG per question (pattern of tools/jee_main.py).
+
+Sources: sources/jam/<SUBJ>/<SUBJ><year>.pdf (official paper) + <SUBJ><year>_key.pdf (official key; see sources/jam/README.md).
+A JAM paper is 60 questions: Q1-30 MCQ (A), Q31-40 MSQ (B), Q41-60 NAT (C); 1 mark for Q1-10 and Q41-50, else 2.
+Every paper is ONE subject, printed in the page header; it is checked on the pages and stored on each question.
+Usage: python3 tools/jam.py jam_ph 2026        (run with the .venv python: PyMuPDF reads the key, poppler the pages)
+"""
+import json, re, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from jee_main import PT, _run, content_bottom, crop_rows, pdf_words, render_pages, write_png  # noqa: E402
+from jam_key import jam_type, read_key  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+SRC = REPO / "sources/jam"
+CONTENT = REPO / "content"
+# exam id -> (paper code, subject id, name printed in the page header, name)
+EXAMS = {"jam_ph": ("PH", "phy", "Physics", "IIT JAM Physics (PH)"), "jam_cy": ("CY", "chem", "Chemistry", "IIT JAM Chemistry (CY)"),
+         "jam_ma": ("MA", "math", "Mathematics", "IIT JAM Mathematics (MA)"), "jam_ms": ("MS", "math", "Mathematical Statistics", "IIT JAM Mathematical Statistics (MS)"),
+         "jam_gg": ("GG", "geo", "Geology", "IIT JAM Geology (GG)"), "jam_en": ("EN", "econ", "Economics", "IIT JAM Economics (EN)")}
+MARKS = lambda n: 1 if n <= 10 or 41 <= n <= 50 else 2
+SECTION = lambda n: "A" if n <= 30 else "B" if n <= 40 else "C"
+PAD = 10  # points above a question marker that belong to its table row
+
+
+def paper_key(code, year):
+    f = SRC / code / f"{code}{year}_key.pdf"
+    if not f.exists():  # ponytail: 2016-2018 keys sit in the last pages of the paper PDF; extract them when those years are built
+        raise SystemExit(f"{code} {year}: no key file {f} (see sources/jam/README.md for the gaps)")
+    keys, alts, _ = read_key(f)  # raises unless two independent readers agree on all 60 (tools/jam_key.py)
+    return keys, alts
+
+
+def find_markers(words, size):
+    """[(page, n, y_top_pt)] of every 'Q.n' at the table's left margin, plus 'Section X:' banner rows [(page, y)] (they end the question above)."""
+    cand = [(w[0], int(re.fullmatch(r"Q\.?(\d+)\.?", w[5])[1]), w[2], w[1]) for w in words if re.fullmatch(r"Q\.?\d+\.?", w[5]) and 15 < w[1] < 130]
+    mode_x = max(set(round(c[3]) for c in cand), key=lambda x: sum(1 for c in cand if abs(c[3] - x) < 4))
+    marks = sorted((c for c in cand if abs(c[3] - mode_x) < 4), key=lambda m: (m[0], m[2]))
+    by_page = {}
+    for w in words:
+        by_page.setdefault(w[0], []).append(w)
+    banners = []
+    for p, ws in by_page.items():
+        ws.sort(key=lambda w: (round(w[2]), w[1]))
+        for a, b in zip(ws, ws[1:]):
+            if a[5].lower() == "section" and abs(a[1] - mode_x) < 15 and re.fullmatch(r"[ABC]:?", b[5]) and abs(a[2] - b[2]) < 3:
+                banners.append((p, a[2]))
+    return marks, banners, mode_x
+
+
+def build(exam, year):
+    code, subj, subj_name, title = EXAMS[exam]
+    pdf = SRC / code / f"{code}{year}.pdf"
+    words, size = pdf_words(pdf)
+    if not words:
+        raise SystemExit(f"{pdf}: no text layer (image-only paper: markers need OCR)")
+    keys, alts = paper_key(code, year)
+    marks, banners, mode_x = find_markers(words, size)
+    nums = [m[1] for m in marks]
+    if nums != list(range(1, 61)) or sorted(keys) != nums:
+        raise SystemExit(f"{exam} {year}: question markers {nums[:3]}..{nums[-3:]} ({len(nums)}) do not match key ({len(keys)})")
+    # ---- subject evidence: the page header (top 50pt of every page) names the paper's subject
+    head_pages = {p for p in size if any(w[0] == p and w[4] < 50 and w[5].lower() in subj_name.lower().replace("-", " ").split() for w in words)}
+    header_ok = len(head_pages) >= 0.9 * len(size)
+    # ---- printed marks banners ("Q.11 - Q.30 Carry TWO marks each") vs the fixed JAM structure
+    text = " ".join(w[5] for w in words)
+    printed = {(int(a), int(b)): (1 if m.upper() == "ONE" else 2) for a, b, m in re.findall(r"Q\.\s*(\d+)\s*[–-]\s*Q\.\s*(\d+)\s*Carry\s+(ONE|TWO)", text, re.I)}
+    bad = [(r, m) for r, m in printed.items() if any(MARKS(n) != m for n in range(r[0], r[1] + 1))]
+    ev = {"paper_header_names_subject": header_ok, "header_pages": f"{len(head_pages)}/{len(size)}", "printed_mark_banners": {f"{a}-{b}": m for (a, b), m in sorted(printed.items())},
+          "banners_disagree_with_structure": bad, "markers": len(marks), "keys": len(keys)}
+    if not header_ok or bad or not printed:
+        raise SystemExit(f"{exam} {year}: subject/marks not verified: {ev}")
+    # ---- crops
+    head = max(w[4] for w in words if w[4] < 50)
+    foot = min(w[2] for w in words if w[2] > size[1][1] - 60)
+    top_px, limit_px = int((head + 3) * PT), int((foot - 2) * PT)
+    x0, x1 = int((mode_x - 8) * PT), int((size[1][0] - mode_x + 8) * PT)
+    last_page = marks[-1][0]
+    with tempfile.TemporaryDirectory() as tmp:
+        pages = render_pages(pdf, range(1, last_page + 1), tmp)
+    bottom = {p: content_bottom(pages[p], top_px, limit_px) for p in pages}
+    ends = [(w[0], w[2]) for w, w2 in zip(words, words[1:]) if w[5] == "END" and w2[5] == "OF" and w2[0] == w[0] and abs(w2[2] - w[2]) < 3]  # "END OF THE QUESTION PAPER"
+    stops = sorted([(m[0], m[2], "q") for m in marks] + [(p, y, "s") for p, y in banners + ends])  # question starts and section banners in page order
+    imgdir = CONTENT / "img" / exam / str(year)
+    for old in imgdir.glob("q*.png") if imgdir.exists() else []:
+        old.unlink()
+    out = []
+    for i, (pg, n, y) in enumerate([(m[0], m[1], m[2]) for m in marks]):
+        nxt = next((s for s in stops if (s[0], s[1]) > (pg, y)), None)
+        y0 = int((y - PAD) * PT)
+        if nxt is None:
+            segs = [(pg, y0, bottom[pg])]
+        elif nxt[0] == pg:
+            segs = [(pg, y0, int((nxt[1] - PAD) * PT))]
+        else:
+            segs = [(pg, y0, bottom[pg])] + [(mid, top_px, bottom[mid]) for mid in range(pg + 1, nxt[0])]
+            if nxt[1] - head > 30:  # the next stop is well below the header: this question continues on that page
+                segs.append((nxt[0], top_px, int((nxt[1] - PAD) * PT)))
+        rows = [r for p, a, b in segs for r in crop_rows(pages[p], a, b, x0, x1)]
+        kb = write_png(imgdir / f"q{n:02d}.png", rows, x1 - x0)
+        if kb > 200_000:
+            raise SystemExit(f"{exam} {year} q{n}: image {kb // 1000} KB (limit 200 KB)")
+        typ = jam_type(n)
+        # completeness: the words inside the crop hold the marker once and, for MCQ/MSQ, each of (A)..(D) exactly once
+        inq = [w[5] for w in words if any(w[0] == p and a <= w[2] * PT and w[4] * PT <= b + PAD * PT for p, a, b in segs)]
+        opts = [inq.count(f"({c})") for c in "ABCD"]
+        others = [t for t in inq if re.fullmatch(r"Q\.?\d+\.?", t) and t.strip("Q.") != str(n)]
+        if not any(re.fullmatch(r"Q\.?%d\.?" % n, t) for t in inq) or others or (typ != "nat" and opts != [1, 1, 1, 1]):
+            raise SystemExit(f"{exam} {year} q{n}: crop incomplete or mixed (markers {others}, options {opts})")
+        q = {"id": f"{exam}-{year}-q{n:02d}", "number": n, "section": SECTION(n), "subject": subj, "chapter": "jam-unsorted", "subtopic": "all", "type": typ,
+             "marks": MARKS(n), "stem": f"![Q{n}](img/{exam}/{year}/q{n:02d}.png)", "images": [], "reviewed": False, "verification": "official_key"}
+        if typ != "nat":
+            q["options"] = ["", "", "", ""]
+        ans = keys[n]
+        if ans == "MTA":
+            q["answer"], q["dropped"], q["flag"] = None, True, "Marks to all (question dropped by the exam body)."
+        else:
+            q["answer"], q["verified"] = ans, True
+        if n in alts:
+            q["alt_answers"] = alts[n]
+        out.append(q)
+    meta = {"source": f"{title} {year}", "exam": exam, "year": year, "paper": str(year), "label": str(year), "duration_min": 180, "total_marks": 100, "option_labels": "ABCD",
+            "practice": False, "source_url": f"https://jam2026.iitb.ac.in/files/{code}{year}.pdf" if year < 2026 else f"https://jam2026.iitb.ac.in/files/{code}_QP.pdf",
+            "key_url": next((json.loads(l)["url"] for l in open(SRC / "manifest.jsonl") if json.loads(l)["file"] == f"{code}/{code}{year}_key.pdf"), None),
+            "license": f"Official question paper and answer key (JAM {year}), reproduced for education",
+            "sections": [{"id": "A", "name": "Section A · MCQ", "type": "mcq"}, {"id": "B", "name": "Section B · MSQ", "type": "msq"}, {"id": "C", "name": "Section C · NAT", "type": "nat"}],
+            "negative_fraction": {"mcq": 1 / 3, "msq": 0, "nat": 0}, "msq_scoring": "all-or-nothing"}
+    path = CONTENT / "pyq" / exam / f"{year}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"meta": meta, "questions": out}, indent=1, ensure_ascii=False))
+    ev_path = REPO / "reports" / f"{exam}_subjects.json"
+    d = json.loads(ev_path.read_text()) if ev_path.exists() else {}
+    d[str(year)] = {"status": "ok", "subject": subj, **ev}
+    ev_path.parent.mkdir(exist_ok=True)
+    ev_path.write_text(json.dumps(dict(sorted(d.items())), indent=1, ensure_ascii=False) + "\n")
+    return path, ev
+
+
+if __name__ == "__main__":
+    path, ev = build(sys.argv[1], int(sys.argv[2]))
+    print(path, json.dumps(ev))
