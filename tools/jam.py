@@ -16,7 +16,7 @@ SRC = REPO / "sources/jam"
 CONTENT = REPO / "content"
 # exam id -> (paper code, subject id, name printed in the page header, name)
 EXAMS = {"jam_ph": ("PH", "phy", "Physics", "IIT JAM Physics (PH)"), "jam_cy": ("CY", "chem", "Chemistry", "IIT JAM Chemistry (CY)"),
-         "jam_ma": ("MA", "math", "Mathematics", "IIT JAM Mathematics (MA)"), "jam_ms": ("MS", "math", "Mathematical Statistics", "IIT JAM Mathematical Statistics (MS)"),
+         "jam_ma": ("MA", "math", "Mathematics", "IIT JAM Mathematics (MA)"), "jam_ms": ("MS", "stat", "Mathematical Statistics", "IIT JAM Mathematical Statistics (MS)"),
          "jam_gg": ("GG", "geo", "Geology", "IIT JAM Geology (GG)"), "jam_en": ("EN", "econ", "Economics", "IIT JAM Economics (EN)")}
 MARKS = lambda n: 1 if n <= 10 or 41 <= n <= 50 else 2
 SECTION = lambda n: "A" if n <= 30 else "B" if n <= 40 else "C"
