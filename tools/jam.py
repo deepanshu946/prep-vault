@@ -37,10 +37,12 @@ def find_markers(words, size):
     mode_x = max(set(round(c[3]) for c in cand), key=lambda x: sum(1 for c in cand if abs(c[3] - x) < 4))
     # the questions are a strict 1..60 sequence in reading order: take, for each n, the first marker after the previous one, at the margin if there is one
     # (some pages shift the margin by a few points, a stray "Q30" in the preamble must not count), else any 'Q.n' in the left part of the page
+    carry = [(w[0], w[2]) for w in words if w[5].lower() == "carry"]  # "Q.1 - Q.10 Carry ONE mark each": a Q.n on that line is a banner, not a question
+    cand = [c for c in cand if not any(p == c[0] and abs(y - c[2]) < 3 for p, y in carry)]
     marks, prev = [], (0, 0.0)
     for n in range(1, 61):
         after = [c for c in cand if c[1] == n and (c[0], c[2]) > prev]
-        pick = sorted((c for c in after if abs(c[3] - mode_x) < 10), key=lambda m: (m[0], m[2])) or sorted(after, key=lambda m: (m[0], m[2]))
+        pick = sorted((c for c in after if abs(c[3] - mode_x) <= 12), key=lambda m: (m[0], m[2])) or sorted(after, key=lambda m: (m[0], m[2]))
         if pick:
             marks.append(pick[0])
             prev = (pick[0][0], pick[0][2])
@@ -77,8 +79,13 @@ def build(exam, year):
     nums = [m[1] for m in marks]
     if nums != list(range(1, 61)) or sorted(keys) != nums:
         raise SystemExit(f"{exam} {year}: question markers {nums[:3]}..{nums[-3:]} ({len(nums)}) do not match key ({len(keys)})")
-    # ---- subject evidence: the page header (top 50pt of every page) names the paper's subject
-    head_pages = {p for p in size if any(w[0] == p and w[4] < 50 and w[5].lower() in subj_name.lower().replace("-", " ").split() for w in words)}
+    # ---- subject evidence: the running page header names the paper's subject
+    seen = {}
+    for w in words:
+        if w[4] < 0.15 * size[1][1]:
+            seen.setdefault((round(w[1]), round(w[2]), w[5]), set()).add(w[0])
+    header = [k for k, pgs in seen.items() if len(pgs) >= 0.8 * len(size)]  # running header: same text at the same position on nearly every page
+    head_pages = {p for p in size if any(k[2].lower() in subj_name.lower().replace("-", " ").split() and p in seen[k] for k in header)}
     header_ok = len(head_pages) >= 0.9 * len(size)
     # ---- printed marks banners ("Q.11 - Q.30 Carry TWO marks each") vs the fixed JAM structure
     text = " ".join(w[5] for w in words)
@@ -89,8 +96,9 @@ def build(exam, year):
     if not header_ok or bad or not printed:
         raise SystemExit(f"{exam} {year}: subject/marks not verified: {ev}")
     # ---- crops
-    head = max(w[4] for w in words if w[4] < 50)
-    foot = min(w[2] for w in words if w[2] > size[1][1] - 60)
+    header_ys = {k[1] for k in header}
+    head = max((w[4] for w in words if w[4] < 0.15 * size[1][1] and any(abs(w[2] - y) < 4 for y in header_ys)), default=0)  # the whole header line (page numbers differ per page)
+    foot = min((w[2] for w in words if w[2] > size[1][1] - 60), default=size[1][1] - 30)
     top_px, limit_px = int((head + 3) * PT), int((foot - 2) * PT)
     x0, x1 = int((mode_x - 8) * PT), int((size[1][0] - mode_x + 8) * PT)
     last_page = marks[-1][0]

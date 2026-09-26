@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import jam
 
-PAPERS = {"jam_ph": [2019, 2020, 2021, 2022, 2023, 2024, 2026]}  # grows as papers are verified (see sources/jam/README.md)
+PAPERS = {"jam_ph": [2019, 2020, 2021, 2022, 2023, 2024, 2026], "jam_cy": [2019, 2020, 2021, 2022, 2023, 2024, 2026]}  # grows as papers are verified (see sources/jam/README.md)
 
 
 def register(exam, year):
