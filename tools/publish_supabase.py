@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Publish content/ to the serving stores: questions+papers -> Supabase Postgres, content/img -> Cloudflare R2.
+"""Publish content/ to the serving stores: questions+papers -> Supabase Postgres, content/img -> AWS S3 (served through CloudFront).
 
 Git stays the source of truth; run after tools/build_all.py (and `npm run content` in web/ for --dry-run/--verify).
   python3 tools/publish_supabase.py --dry-run   build rows offline and check them against web/public/content/chapters (no network)
   python3 tools/publish_supabase.py --db        upsert papers+questions, then delete rows from older publishes
-  python3 tools/publish_supabase.py --images    upload missing/changed content/img/** to R2 (needs `pip install boto3`)
+  python3 tools/publish_supabase.py --images    upload missing/changed content/img/** to S3 (needs boto3: python3 -m venv .venv && .venv/bin/pip install boto3)
   python3 tools/publish_supabase.py --verify    read every chapter/paper back from Supabase and compare with the built shards
 No flag = --db --images. Config: env vars or repo-root .env.publish (git-ignored):
   SUPABASE_URL, SUPABASE_SERVICE_KEY (write), SUPABASE_ANON_KEY (optional, --verify uses it to test the public path)
-  R2_ENDPOINT (https://<account>.r2.cloudflarestorage.com), R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
+  S3_BUCKET, S3_REGION (default ap-south-1), S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY (an IAM user limited to this bucket)
 """
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -188,7 +188,7 @@ def verify_db():
     sys.exit(1 if bad else 0)
 
 
-# ---- R2 ----
+# ---- S3 ----
 TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".gif": "image/gif"}
 
 
@@ -198,8 +198,9 @@ def publish_images(dry=False):
     if dry:
         return
     import boto3  # ponytail: only needed here; pip install boto3
-    endpoint, kid, secret, bucket = need("R2_ENDPOINT", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET")
-    s3 = boto3.client("s3", endpoint_url=endpoint, aws_access_key_id=kid, aws_secret_access_key=secret, region_name="auto")
+    bucket, kid, secret = need("S3_BUCKET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY")
+    # keys passed explicitly so an ambient ~/.aws profile can never be used by accident
+    s3 = boto3.client("s3", region_name=os.environ.get("S3_REGION") or "ap-south-1", aws_access_key_id=kid, aws_secret_access_key=secret)
     have = {o["Key"]: o["Size"] for pg in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="img/") for o in pg.get("Contents", [])}
 
     def put(p):
