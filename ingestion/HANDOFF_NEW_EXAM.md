@@ -113,6 +113,8 @@ The JEE tagger learns from tagged JEE questions and knows only JEE chapters. Ano
 
 ## 8. Gotchas that already cost time
 - `python3 tools/jee_text.py` **with no argument runs `apply`** (regenerates content from `tools/jee_text`, no backup). Uncommitted content edits are overwritten; commit or stash first.
+- **Finalize on an already-finalized paper rebuilds every approved entry and DROPS its tags** (the user finalizes again after reviewing more questions of a partly done paper). Keep your tag decisions in a file per batch and re-apply them with `review tags` after each re-Finalize; `review tag` re-queues the rest.
+- Several chats may share `data/review`, the GPU and `rejects.jsonl`/`tag_queue.jsonl` (e.g. a JAM chat next to the JEE chat): check `pgrep -fl ingestion` before starting a GPU job, and only touch your own exam's papers/rejects.
 - `apply` never re-cuts an existing crop: delete stale `qNN-f*.png` after changing boxes. Boxes are pixel coordinates of the original question image.
 - Figure questions of papers listed in `tools/jee_transcribe/figs_pending.json` are held as images unless their boxes are `boxes_checked` (drawn on the review site).
 - The review page autosaves the whole state; two writers overwrite each other. Restart the server after editing `tools/figmark.py`/`ingestion/*`.
