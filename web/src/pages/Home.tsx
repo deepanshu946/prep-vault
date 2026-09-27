@@ -85,8 +85,19 @@ function NewHome({ data, index, setTargets }: { data: NonNullable<ReturnType<typ
   const focusExam = [...picked, ...Object.keys(tax.exams)].find(hasContent)
   const [catalogCount, setCatalogCount] = useState<number | null>(null)
   useEffect(() => { loadExamsCatalog().then((c) => setCatalogCount(c.exams.length)) }, [])
-  // picked once per mount (not per render) so it doesn't reshuffle on every re-render, only on a fresh visit
-  const [sample] = useState(() => SAMPLES[Math.floor(Math.random() * SAMPLES.length)])
+  // rotates on its own every few seconds — never repeats the one just shown
+  const [sample, setSample] = useState(() => SAMPLES[Math.floor(Math.random() * SAMPLES.length)])
+  useEffect(() => {
+    const t = setInterval(() => {
+      setSample((cur) => {
+        if (SAMPLES.length < 2) return cur
+        let next = cur
+        while (next === cur) next = SAMPLES[Math.floor(Math.random() * SAMPLES.length)]
+        return next
+      })
+    }, 3500)
+    return () => clearInterval(t)
+  }, [])
 
   const freeMocks = focusExam
     ? [...freeMockFiles(index.papers, focusExam)].map((f) => index.papers.find((p) => p.file === f)).filter((p): p is PaperEntry => !!p)
@@ -107,7 +118,7 @@ function NewHome({ data, index, setTargets }: { data: NonNullable<ReturnType<typ
           </div>
           <p className="hero-note">Answers checked against the official key and an independent re-solve. Every question credits its source.</p>
         </div>
-        <figure className="specimen" aria-label="Sample question">
+        <figure className="specimen" aria-label="Sample question" key={sample.tag + sample.stem}>
           <figcaption><span>{sample.tag}</span><span>{sample.meta}</span></figcaption>
           <p>{sample.stem}</p>
           {sample.options ? (

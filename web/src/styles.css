@@ -494,7 +494,8 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 .login-hero p{opacity:1;color:var(--muted)}
 .login-hero .stats{font-size:13px;color:var(--ink)}
 .login-hero .exams{font-size:13px}
-.specimen{margin:0;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:14px 16px;max-width:520px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.specimen{margin:0;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:14px 16px;width:100%;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);animation:specimenFade .4s ease}
+@keyframes specimenFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .specimen figcaption{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--faint)}
 .specimen p{font:16px/1.5 var(--serif);color:var(--ink)}
 .specimen .ans{font:13.5px/1.45 var(--ui);color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
