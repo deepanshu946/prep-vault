@@ -28,7 +28,7 @@ Free question bank + timed PYQ mocks for **TIFR JGEEBILS (`tifr`), GATE XL (`gat
    - `write_paper(..., bank_tags="auto")` writes to `content/bank/` and derives `exam_tags` from the chapter's exams.
    - Solve **every** question yourself while writing solutions. Mismatch with the key → corrections.json (clearly wrong key) or a `flag` (uncertain).
 5. Register the source in `content/sources.json` (kind, exam/year, `paper_url`, `key_url`, licence, builder, files, status).
-6. Run `python3 tools/build_all.py`: runs all builders, then corrections, reviews and blind checks, then validation, then the review queue. It must exit 0.
+6. Run `python3 tools/build_all.py`: runs all builders, then corrections, reviews and blind checks, then validation, then the review queue. It must exit 0. **The live site reads Supabase + S3/CloudFront, not these files: the user publishes with `tools/publish_supabase.py` (see `/CLAUDE.md`); content agents stop at build + commit + PR.**
 7. Run `python3 tools/check_transcription.py` (extend its PDF list) and eye-check every question it lists against the page image.
 8. Commit **only your content files** (`content/`, `tools/papers/`, `sources/`, `tools/verification/`) and push to `origin main` (private repo github.com/deepanshu946/prep-vault).
 
