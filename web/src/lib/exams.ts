@@ -7,7 +7,8 @@ export interface ExamsCatalogIndex { categories: string[]; exams: ExamCatalogEnt
 
 export interface ExamPatternPaper {
   name: string; duration_min?: number | null; total_questions?: number | null; total_marks?: number | null
-  question_types?: string[]; marking?: { correct?: number | null; wrong?: number | null; unattempted?: number | null; notes?: string | null }
+  // correct/wrong are numbers for simple exams, free-form text for others (GATE's "1 or 2", "-1/3 (1-mark MCQ)...")
+  question_types?: string[]; marking?: { correct?: number | string | null; wrong?: number | string | null; unattempted?: number | string | null; notes?: string | null }
   sections?: { name: string; questions?: number | null; marks?: number | null; notes?: string | null }[]
 }
 export interface ExamInfo {

@@ -244,6 +244,8 @@ label.lbl{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
 .verdict.zero{color:var(--muted)}.verdict.zero .mk{background:var(--surface-2)}
 .solbtn{margin-left:auto}
 .sol{margin:0 16px 14px;border-radius:7px;background:var(--bg);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.sol.sol-locked{border-style:dashed;border-color:var(--accent);background:var(--accent-soft);align-items:flex-start}
+.sol.sol-locked p{font-size:14px;color:var(--ink)}
 .sol h4{font-size:13px;font-weight:600;color:var(--muted)}
 .sol p{font-family:var(--serif);font-size:15.5px}
 .sol table{border-collapse:collapse;font-size:13.5px;min-width:340px}
@@ -504,6 +506,15 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 .login-form h3{font-family:var(--serif)}
 .specimen .dna{word-break:normal;white-space:nowrap}
 @media (max-width:600px){.specimen .dna{white-space:normal;word-break:break-all}}
+.specimen .opts{display:flex;flex-direction:column;gap:7px;margin:2px 0}
+.specimen .opt{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1.5px solid var(--line);border-radius:7px;font:15px/1.4 var(--serif)}
+.specimen .opt b{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font:600 12px var(--ui);flex:none;color:var(--muted)}
+.specimen .opt.correct{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.specimen .opt.correct b{background:var(--ok);border-color:var(--ok);color:#fff}
+.specimen-sol{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:5px}
+.specimen-sol b{font:600 11px var(--ui);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.specimen-sol p{font:14px/1.55 var(--ui);color:var(--muted)}
+.specimen-badge{font-size:12px;font-weight:600;color:var(--accent-2);display:flex;align-items:center;gap:5px}
 .empty-dash{display:flex;flex-direction:column;gap:12px;max-width:640px;padding:24px}
 .empty-dash h3{font:600 20px var(--serif)}
 .empty-dash p{color:var(--muted)}
@@ -796,14 +807,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .tree2 summary::-webkit-details-marker{display:none}
 .tree2 .units{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px 12px}
 .tree2 .units span{font-size:12.5px;padding:5px 10px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
-.tl>div{display:grid;grid-template-columns:100px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px}
+.tl>div{display:flex;flex-direction:column;gap:3px;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px}
 .tl>div:first-child{border-top:0}
-.tl .dt{font-family:var(--mono);color:var(--accent-2);font-weight:600}
+.tl .dt{font-family:var(--mono);color:var(--accent-2);font-weight:600;font-size:12.5px;word-break:break-word}
 .eligrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;font-size:13.5px}
 .eligrid dt{color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
 .eligrid dd{margin:0}
 .side-card{position:sticky;top:16px}
-.src-list{font-size:12px;color:var(--faint);line-height:1.8;word-break:break-all}
+.src-list{font-size:12px;color:var(--faint);line-height:1.8;overflow-wrap:anywhere}
 
 /* ---------- exam unlock (buy) page ---------- */
 .back-link{font-size:13.5px;color:var(--muted);display:inline-block;margin-bottom:4px}

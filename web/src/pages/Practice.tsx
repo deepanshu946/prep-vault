@@ -391,7 +391,11 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
                   response={resp} onResponse={setResp} onCheck={check}
                   bookmarked={bms.has(open.id)}
                   onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: sourceTag(open), at: Date.now() })}
-                  onReport={(reason, text) => report({ qid: open.id, reason, text })} />
+                  onReport={(reason, text) => report({ qid: open.id, reason, text })}
+                  solutionLocked={examsOf(open).some((e) => owned.includes(e)) ? undefined : (() => {
+                    const ex = unlockExamFor(open, exam ?? undefined) ?? ''
+                    return { exam: ex, examName: shortName(index.taxonomy, ex) }
+                  })()} />
               ) : (
                 <LockedTeaser exam={unlockExamFor(open, exam ?? undefined) ?? ''} examName={shortName(index.taxonomy, unlockExamFor(open, exam ?? undefined) ?? '')} />
               )}

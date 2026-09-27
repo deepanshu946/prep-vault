@@ -31,6 +31,10 @@ export function ExamsCatalog() {
     (active === 'All' || e.category === active) &&
     (!q || e.name.toLowerCase().includes(q.toLowerCase()) || e.category.toLowerCase().includes(q.toLowerCase())) &&
     (!onlyPractice || hasPractice(index, e.id)))
+    // practice-available exams first, info-only after (stable sort keeps each group's original order)
+    .map((e) => ({ e, live: hasPractice(index, e.id) }))
+    .sort((a, b) => Number(b.live) - Number(a.live))
+    .map(({ e }) => e)
 
   return (
     <div className="grid" style={{ gap: 18 }}>
@@ -120,10 +124,12 @@ export function ExamDetail() {
         {info.frequency && <div><div className="l">Frequency</div><div className="v">{info.frequency}</div></div>}
         {info.mode && <div><div className="l">Mode</div><div className="v">{info.mode}</div></div>}
         {info.approx_applicants && <div><div className="l">Applicants</div><div className="v">{info.approx_applicants}</div></div>}
+        {info.seats_or_vacancies && <div><div className="l">Seats</div><div className="v">{info.seats_or_vacancies}</div></div>}
+        {info.languages?.length && <div><div className="l">Languages</div><div className="v">{info.languages.length > 2 ? `${info.languages.slice(0, 2).join(', ')} +${info.languages.length - 2}` : info.languages.join(', ')}</div></div>}
       </div>
 
       <div className="detail-grid">
-        <div>
+        <div className="grid" style={{ gap: 28 }}>
           {live && latest ? (
             <div className="dsec">
               <h2>Pattern &amp; marking</h2>
@@ -136,7 +142,8 @@ export function ExamDetail() {
                       const n = s.negative?.length ? s.negative.map((x) => (x ? `−${fmtMarks(x)}` : '0')).join(' or ') : neg(s.marks ?? [], latest.negative_fraction[s.type])
                       return (
                         <tr key={s.id}>
-                          <td>{s.name}</td><td>{s.type.toUpperCase()}{s.partial ? ' · partial' : ''}</td>
+                          {/* GATE XL-style sections have no single type (choose-one-of-N optional sections) — never assume it's set */}
+                          <td>{s.name}</td><td>{s.type ? s.type.toUpperCase() : s.optional ? 'Optional' : '—'}{s.partial ? ' · partial' : ''}</td>
                           <td>{s.count}{s.attempt_limit ? ` (attempt ${s.attempt_limit})` : ''}</td>
                           <td>{(s.marks ?? []).join(' or ')}</td>
                           <td className={n === '0' ? 'zero' : 'neg'}>{n}</td>
@@ -164,8 +171,10 @@ export function ExamDetail() {
                       </table>
                     </div>
                   ) : null}
-                  {p.marking && (p.marking.correct || p.marking.wrong) ? (
-                    <p className="fine" style={{ marginTop: 6 }}>+{p.marking.correct ?? 0} correct, {p.marking.wrong ? `−${Math.abs(p.marking.wrong)}` : '0'} wrong{p.marking.notes ? ` · ${p.marking.notes}` : ''}</p>
+                  {p.marking && (p.marking.correct != null || p.marking.wrong != null) ? (
+                    // marking.correct/wrong are numbers for simple exams but free-form strings for many others
+                    // (e.g. GATE's "1 or 2" / "-1/3 (1-mark MCQ), -2/3 (2-mark MCQ)") — never assume they're numeric
+                    <p className="fine" style={{ marginTop: 6 }}>+{p.marking.correct ?? 0} correct, {p.marking.wrong ?? '0'} wrong{p.marking.notes ? ` · ${p.marking.notes}` : ''}</p>
                   ) : null}
                 </div>
               ))}
@@ -196,7 +205,7 @@ export function ExamDetail() {
             <div className="dsec">
               <h2>Timeline{info.timeline.cycle ? ` · ${info.timeline.cycle} cycle` : ''}</h2>
               <div className="tl">
-                {info.timeline.events.filter((e) => e.date).map((e) => <div key={e.event}><span className="dt">{e.date}</span><span>{e.event}</span></div>)}
+                {info.timeline.events.filter((e) => e.date).map((e) => <div key={e.event}><span>{e.event}</span><span className="dt">{e.date}</span></div>)}
               </div>
               {info.timeline.typical_months && <p className="fine" style={{ marginTop: 8 }}>{info.timeline.typical_months}</p>}
             </div>
@@ -219,6 +228,7 @@ export function ExamDetail() {
                   {info.eligibility?.education && <div><dt>Education</dt><dd>{info.eligibility.education}</dd></div>}
                   {info.eligibility?.age && <div><dt>Age limit</dt><dd>{info.eligibility.age}</dd></div>}
                   {info.eligibility?.attempts && <div><dt>Attempts</dt><dd>{info.eligibility.attempts}</dd></div>}
+                  {info.eligibility?.nationality && <div><dt>Nationality</dt><dd>{info.eligibility.nationality}</dd></div>}
                   {info.application_fee && <div><dt>Fee</dt><dd>{info.application_fee}</dd></div>}
                 </dl>
               </>
@@ -235,10 +245,19 @@ export function ExamDetail() {
                 <p className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>{info.selection_process}</p>
               </>
             )}
+            {info.cutoff_notes && (
+              <>
+                <h4 style={{ fontSize: 14, margin: '18px 0 10px' }}>Cutoff</h4>
+                <p className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>{info.cutoff_notes}</p>
+              </>
+            )}
             {info.sources?.length ? (
               <>
                 <h4 style={{ fontSize: 14, margin: '18px 0 8px' }}>Sources</h4>
-                <div className="src-list">{info.sources.slice(0, 3).join(' · ')}{info.last_verified ? <><br />last verified {info.last_verified}</> : null}</div>
+                <div className="src-list">
+                  {info.sources.slice(0, 3).map((s) => <div key={s}>{s.replace(/^https?:\/\//, '')}</div>)}
+                  {info.last_verified && <div style={{ marginTop: 4 }}>last verified {info.last_verified}</div>}
+                </div>
               </>
             ) : null}
           </div>
@@ -289,7 +308,7 @@ export function ExamUnlock() {
           <tbody>
             <tr><td>Past papers as timed mocks</td><td className="muted">{Math.min(freeFiles.size, FREE_MOCKS_PER_EXAM)} paper{freeFiles.size === 1 ? '' : 's'}</td><td><b>All {papers.length} paper{papers.length === 1 ? '' : 's'}</b></td></tr>
             <tr><td>Chapter-wise practice</td><td className="muted">~{freeQCount.toLocaleString()} questions</td><td><b>Full bank · {qCount.toLocaleString()} questions</b></td></tr>
-            <tr><td>Worked solutions</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Detailed step-by-step solutions</td><td className="muted">—</td><td><b>Every question</b></td></tr>
             <tr><td>Progress dashboard</td><td className="muted">Basic</td><td><b>Full, per chapter</b></td></tr>
           </tbody>
         </table>

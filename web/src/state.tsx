@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { backend, type Backend } from './lib/data'
+import { backend, migrateGuestData, type Backend } from './lib/data'
 import { loadIndex } from './lib/content'
 import { foldStats } from './lib/stats'
 import type { Attempt, Bookmark, ContentIndex, MockSession, User, UserData } from './lib/types'
@@ -47,6 +47,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setUser(u); setData(null)
         if (u) {
           try {
+            await migrateGuestData(b, u.uid)
             const d = await b.load(u.uid)
             if (!d.profile.name || d.profile.name === 'Student') d.profile.name = u.name
             setData(d)

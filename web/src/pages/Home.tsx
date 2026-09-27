@@ -10,11 +10,59 @@ import type { PaperEntry } from '../lib/types'
 
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening' }
 
-const SAMPLE = {
-  tag: 'JAM BT 2026 · Q.43', kind: 'NAT · 1 mark',
-  stem: 'The nucleotide sequence of one strand is GCTGTAACGATAGCACGC. The GC content (in %) of the double-stranded DNA is ______.',
-  answer: '55.56', note: '10 of 18 bases are G or C, and the complementary strand has the same count.',
-}
+/** A rotating showcase of real-feeling questions across exams we actually cover, one shown at random per
+ * visit — the point is to advertise the depth of solution we write for every question, not just this one. */
+interface Sample { tag: string; meta: string; stem: string; options?: string[]; correct?: number; answer?: string; solution: string }
+const SAMPLES: Sample[] = [
+  { tag: 'JEE Main · Physics', meta: 'MCQ · 4 marks',
+    stem: 'A ball is thrown vertically upward with initial speed 20 m/s. Taking g = 10 m/s², the maximum height reached is:',
+    options: ['10 m', '20 m', '30 m', '40 m'], correct: 1,
+    solution: 'At maximum height the velocity is zero. Using v² = u² − 2gh with v = 0: h = u²/2g = 20²/(2×10) = 400/20 = 20 m.' },
+  { tag: 'JEE Main · Chemistry', meta: 'MCQ · 4 marks',
+    stem: 'The number of moles of oxygen atoms in 9 g of water (molar mass 18 g/mol) is:',
+    options: ['0.25', '0.5', '1', '2'], correct: 1,
+    solution: '9 g ÷ 18 g/mol = 0.5 mol of H₂O. Each H₂O molecule has exactly one oxygen atom, so moles of O atoms = 0.5 × 1 = 0.5.' },
+  { tag: 'JEE Advanced · Physics', meta: 'MCQ · 3 marks',
+    stem: 'A simple pendulum of length 1 m is taken to a place where g = π² m/s². Its time period is closest to:',
+    options: ['1 s', '2 s', '4 s', '0.5 s'], correct: 1,
+    solution: 'T = 2π√(L/g). Substituting L = 1 m and g = π² m/s²: T = 2π√(1/π²) = 2π/π = 2 s.' },
+  { tag: 'IIT JAM Physics', meta: 'MCQ · 2 marks',
+    stem: "The dimensional formula of Planck's constant (h) matches that of:",
+    options: ['Energy', 'Power', 'Angular momentum', 'Force'], correct: 2,
+    solution: 'h has SI units J·s = kg m² s⁻¹. Angular momentum (mvr) has the same units, kg m² s⁻¹, so the two share a dimensional formula.' },
+  { tag: 'IIT JAM Chemistry', meta: 'MCQ · 2 marks',
+    stem: 'Among Na, Mg, Al and Si, which has the highest first ionisation energy?',
+    options: ['Na', 'Mg', 'Al', 'Si'], correct: 3,
+    solution: 'Ionisation energy rises across period 3 with a dip at Al (its lone 3p electron is easier to remove than Mg’s filled 3s²). Among these four, Si has the highest at ≈786 kJ/mol.' },
+  { tag: 'IIT JAM Biotechnology', meta: 'NAT · 1 mark',
+    stem: 'The nucleotide sequence of one strand is GCTGTAACGATAGCACGC. The GC content (in %) of the double-stranded DNA is ______.',
+    answer: '55.56',
+    solution: '10 of the 18 bases in this strand are G or C (55.56%). The complementary strand is base-paired A↔T and G↔C, so it has the identical GC content — the duplex average is also 55.56%.' },
+  { tag: 'IIT JAM Mathematics', meta: 'MCQ · 1 mark',
+    stem: 'The value of lim(x→0) sin(3x)/x is:',
+    options: ['1', '3', '0', '∞'], correct: 1,
+    solution: 'Using the standard limit lim(x→0) sin(kx)/x = k with k = 3, the limit evaluates to 3.' },
+  { tag: 'IIT JAM Mathematical Statistics', meta: 'MCQ · 1 mark',
+    stem: 'For one roll of a fair six-sided die, the expected value is:',
+    options: ['3', '3.5', '4', '4.5'], correct: 1,
+    solution: 'E[X] = (1+2+3+4+5+6)/6 = 21/6 = 3.5, the average of the six equally likely outcomes.' },
+  { tag: 'IIT JAM Geology', meta: 'MCQ · 1 mark',
+    stem: 'Which mineral is the primary commercial ore of aluminium?',
+    options: ['Hematite', 'Bauxite', 'Galena', 'Magnetite'], correct: 1,
+    solution: 'Bauxite — a mixture of aluminium hydroxide minerals (gibbsite, boehmite, diaspore) — is refined via the Bayer process into alumina, the main industrial source of aluminium.' },
+  { tag: 'IIT JAM Economics', meta: 'MCQ · 2 marks',
+    stem: 'If the price elasticity of demand for a good is 2, a 5% rise in price causes approximately what fall in quantity demanded?',
+    options: ['2%', '5%', '10%', '20%'], correct: 2,
+    solution: 'Elasticity = %ΔQ / %ΔP, so %ΔQ = elasticity × %ΔP = 2 × 5% = 10% fall in quantity demanded.' },
+  { tag: 'TIFR GS Biology', meta: 'NAT · 2 marks',
+    stem: 'In a dihybrid cross Aa Bb × Aa Bb with independent assortment, the fraction of offspring showing both recessive phenotypes (aabb) is ______.',
+    answer: '1/16',
+    solution: 'Each gene independently gives a 1/4 chance of the aa or bb genotype in a monohybrid Aa×Aa cross. With independent assortment, P(aabb) = 1/4 × 1/4 = 1/16.' },
+  { tag: 'GAT-B', meta: 'MCQ · 1 mark',
+    stem: 'Which of the following is NOT a nitrogenous base found in DNA?',
+    options: ['Adenine', 'Uracil', 'Cytosine', 'Guanine'], correct: 1,
+    solution: 'DNA uses adenine, thymine, cytosine and guanine. Uracil takes thymine’s place in RNA instead, so it is not a DNA base.' },
+]
 
 export function Home() {
   const { data, index, setTargets } = useApp()
@@ -28,13 +76,17 @@ export function Home() {
 function NewHome({ data, index, setTargets }: { data: NonNullable<ReturnType<typeof useApp>['data']>; index: NonNullable<ReturnType<typeof useApp>['index']>; setTargets: (t: string[]) => void }) {
   const tax = index.taxonomy
   const picked = data.profile.targets
-  const toggle = (e: string) => setTargets(picked.includes(e) ? picked.filter((x) => x !== e) : [...picked, e])
+  // Single-select here: this picker drives "free right now for X" below, so picking a new exam replaces the
+  // old pick instead of adding to it (multi-select target lists are a returning-user thing, see ReturningHome).
+  const toggle = (e: string) => setTargets(picked.length === 1 && picked[0] === e ? [] : [e])
   const hasContent = (e: string) => index.papers.some((p) => p.exam === e) || Object.values(index.counts[e] ?? {}).some((c) => c.n > 0)
   // prefer a picked exam that actually has content to preview; fall back to any exam that does, so the free-preview
   // section never shows an empty "unlock" card for an exam with nothing built yet
   const focusExam = [...picked, ...Object.keys(tax.exams)].find(hasContent)
   const [catalogCount, setCatalogCount] = useState<number | null>(null)
   useEffect(() => { loadExamsCatalog().then((c) => setCatalogCount(c.exams.length)) }, [])
+  // picked once per mount (not per render) so it doesn't reshuffle on every re-render, only on a fresh visit
+  const [sample] = useState(() => SAMPLES[Math.floor(Math.random() * SAMPLES.length)])
 
   const freeMocks = focusExam
     ? [...freeMockFiles(index.papers, focusExam)].map((f) => index.papers.find((p) => p.file === f)).filter((p): p is PaperEntry => !!p)
@@ -56,9 +108,20 @@ function NewHome({ data, index, setTargets }: { data: NonNullable<ReturnType<typ
           <p className="hero-note">Answers checked against the official key and an independent re-solve. Every question credits its source.</p>
         </div>
         <figure className="specimen" aria-label="Sample question">
-          <figcaption><span>{SAMPLE.tag}</span><span>{SAMPLE.kind}</span></figcaption>
-          <p>{SAMPLE.stem}</p>
-          <p className="ans"><b>{SAMPLE.answer}</b> <span>{SAMPLE.note}</span></p>
+          <figcaption><span>{sample.tag}</span><span>{sample.meta}</span></figcaption>
+          <p>{sample.stem}</p>
+          {sample.options ? (
+            <div className="opts">
+              {sample.options.map((o, i) => <div key={o} className={`opt ${i === sample.correct ? 'correct' : ''}`}><b>{String.fromCharCode(65 + i)}</b><span>{o}</span></div>)}
+            </div>
+          ) : (
+            <p className="ans"><b>{sample.answer}</b></p>
+          )}
+          <div className="specimen-sol">
+            <b>Solution</b>
+            <p>{sample.solution}</p>
+          </div>
+          <span className="specimen-badge">✓ Every question ships with a solution like this</span>
         </figure>
       </div>
 

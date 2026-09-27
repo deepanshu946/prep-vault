@@ -13,7 +13,7 @@ import type { PaperEntry, Question } from './types'
 /** Oldest N past-paper mocks per exam are free to attempt in full. */
 export const FREE_MOCKS_PER_EXAM = 2
 /** First K questions of each chapter (in load order) are free per exam, pyq or bank alike. */
-export const FREE_QUESTIONS_PER_CHAPTER = 5
+export const FREE_QUESTIONS_PER_CHAPTER = 2
 /** ponytail: placeholder price, same for every exam — replace with a real per-exam price once pricing is decided. */
 export const UNLOCK_PRICE_INR = 499
 

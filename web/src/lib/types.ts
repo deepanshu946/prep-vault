@@ -3,7 +3,8 @@ export type NatKey = number | { min: number; max: number }
 export type Key = number | number[] | NatKey | null
 
 /** `group` puts sections under one top-level tab (JEE: the subject). `negative`/`partial` are derived from the questions by the index builder. */
-export interface Section { id: string; name: string; type: QType; group?: string; attempt_limit?: number; count?: number; marks?: number[]; negative?: number[]; partial?: boolean }
+/** `optional`: a choose-one-of-N section (e.g. GATE XL's XL-Q/R/S/T/U) — these sections have no single `type`. */
+export interface Section { id: string; name: string; type: QType; group?: string; attempt_limit?: number; count?: number; marks?: number[]; negative?: number[]; partial?: boolean; optional?: boolean }
 export type NegFrac = Partial<Record<QType, number>>
 
 export interface Meta {
