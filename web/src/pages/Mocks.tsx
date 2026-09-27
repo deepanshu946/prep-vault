@@ -67,15 +67,23 @@ export function Mocks() {
               <span>{tax.exams[e]} <span className="h-sub">{list.length} papers{negText ? ` · ${negText}` : ''}</span></span>
               <Link to={`/exams/${e}`}>Exam page →</Link>
             </div>
-            {/* exams with many papers per year (JEE shifts) get a heading per year */}
-            {[...new Set(list.map((p) => p.year))].map((y) => (
-              <div key={y} className="grid" style={{ gap: 8 }}>
-                {list.some((p) => p.label) && <h4 className="yr-head">{y}<span className="fine"> · {list.filter((p) => p.year === y).length} papers</span></h4>}
-                <div className="mock-grid">
-                  {list.filter((p) => p.year === y).map((p) => <MockCard key={p.file} p={p} />)}
+            {/* exams with many papers per year (JEE shifts) get a heading per year and their own grid row so
+                same-year shifts cluster together; one-paper-per-year exams share a single grid so every
+                year's card wraps neatly side by side instead of one card per row */}
+            {list.some((p) => p.label) ? (
+              [...new Set(list.map((p) => p.year))].map((y) => (
+                <div key={y} className="grid" style={{ gap: 8 }}>
+                  <h4 className="yr-head">{y}<span className="fine"> · {list.filter((p) => p.year === y).length} papers</span></h4>
+                  <div className="mock-grid">
+                    {list.filter((p) => p.year === y).map((p) => <MockCard key={p.file} p={p} />)}
+                  </div>
                 </div>
+              ))
+            ) : (
+              <div className="mock-grid">
+                {list.map((p) => <MockCard key={p.file} p={p} />)}
               </div>
-            ))}
+            )}
           </section>
         )
       })}
