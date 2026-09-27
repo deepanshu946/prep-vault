@@ -54,7 +54,7 @@ def build_rows(build_id):
             for q in doc.get("questions") or []:
                 assert q["id"] not in seen, f"duplicate question id {q['id']} ({file})"
                 seen.add(q["id"])
-                live = not q.get("dropped") and not q.get("retired") and meta.get("practice") is not False
+                live = not q.get("dropped") and not q.get("retired")  # every live question gets a chapter shard, tagged or not (matches build-content.mjs)
                 questions.append({"id": q["id"], "file": file, "seq": len(questions), "subject": q["subject"], "chapter": q["chapter"],
                                   "exams": [meta["exam"]] if meta.get("exam") else q.get("exam_tags") or [],  # same rule as examsOf() in content.ts
                                   "live": live, "doc": norm({**q, "file": file}), "build": build_id})

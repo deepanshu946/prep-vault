@@ -41,8 +41,9 @@ for (const kind of ['pyq', 'bank']) {
     const live = qs.filter((q) => !q.dropped && !q.retired)
     const chapters = [...new Set(live.map((q) => `${q.subject}/${q.chapter}`))]
     const group = kind === 'pyq' ? 'pyq' : file.split('/')[1]
-    // practice:false papers (not chapter-tagged yet, e.g. JEE shifts) are mocks only: no chapter shards or syllabus counts
-    for (const q of meta.practice === false ? [] : live) {
+    // every live question gets a chapter shard, tagged or not: untagged JEE questions land in that subject's
+    // "<exam>-unsorted" bucket (a real, visible Practice chapter) until the paper is reviewed and gets a real tag
+    for (const q of live) {
       const sh = (shards[`${q.subject}/${q.chapter}`] ??= { metas: {}, questions: [] })
       sh.metas[file] = meta
       sh.questions.push({ ...q, file })
