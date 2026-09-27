@@ -32,7 +32,11 @@ TREE = {s["id"]: {c["id"]: set(c["subtopics"]) for c in s["chapters"] if not c["
 
 def unsorted(exam):
     """Placeholder chapter of questions that have text but no tag yet."""
-    return "jam-unsorted" if exam.startswith("jam_") else "jee-unsorted"
+    if exam.startswith("jam_"):
+        return "jam-unsorted"
+    if exam in ("jee_main", "jee_adv"):
+        return "jee-unsorted"
+    return f"{exam}-unsorted"  # one exam, one placeholder chapter (e.g. gate_cs -> gate_cs-unsorted)
 FIG = re.compile(r"\{fig(\d+)\}")
 _P = REPO / "tools/jee_transcribe/figs_pending.json"
 PENDING = set(json.loads(_P.read_text())["papers"]) if _P.exists() else set()
@@ -152,7 +156,8 @@ def check_entry(q, e):
         for line in s.splitlines():
             if line.lstrip().startswith("|") and any("|" in m for m in re.findall(r"\$\$?(.+?)\$\$?", line)):
                 errs.append("'|' inside math in a table row (breaks the table): use \\lvert ... \\rvert")
-    if any(re.search(r"</?[a-zA-Z][^>]*>", s) for s in [e.get("stem", "")] + list(e.get("options") or [])):
+    no_code = lambda s: re.sub(r"```[\s\S]*?```|`[^`\n]*`", "", s)  # fenced/inline code renders literally: a stray '<' there is not HTML
+    if any(re.search(r"</?[a-zA-Z][^>]*>", no_code(s)) for s in [e.get("stem", "")] + list(e.get("options") or [])):
         errs.append("raw HTML tag (the site's markdown renderer does not render HTML)")
     text = " ".join([e.get("stem", "")] + list(e.get("options") or [])).lower()
     if not e.get("figs") and "\\xrightarrow" not in text and re.search(r"\b(figure|fig\.|diagram|(graph|plot) (shown|given|below|above)|(shown|given) (graph|plot)|circuit shown|following (circuit|graph|figure|diagram|arrangement|set ?up))\b", re.sub(r"significant figures?|ellingham diagram|interference figures?|triangular diagram", "", text)):

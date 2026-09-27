@@ -24,8 +24,8 @@ FIGWORDS = re.compile(r"\b(figure|fig\.|diagram|graph|circuit|shown|arrangement|
 
 
 def labels_of(exam):
-    """Option labels printed in the question images: JEE Main (1)-(4), JEE Advanced and IIT JAM (A)-(D)."""
-    return "ABCD" if exam == "jee_adv" or exam.startswith("jam_") else "1234"
+    """Option labels printed in the question images: JEE Main (1)-(4), JEE Advanced/IIT JAM/GATE (A)-(D)."""
+    return "ABCD" if exam == "jee_adv" or exam.startswith(("jam_", "gate_")) else "1234"
 
 
 def locked(fn):

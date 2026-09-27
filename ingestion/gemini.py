@@ -90,7 +90,7 @@ def read(model, items, key):
     return out, usage
 
 
-STYLE = [(r"\\math(?:rm|bf|it|sf)\{([^{}]*)\}", r"\1"), (r"\\mathbb\{([^{}]*)\}", r"\1"), (r"\\text\{\s*([A-Za-z]{1,2})\s*\}", r"\1"),
+STYLE = [(r"\\math(?:rm|bf|it|sf)\{([^{}]*)\}", r"{\1}"), (r"\\mathbb\{([^{}]*)\}", r"{\1}"), (r"\\text\{\s*([A-Za-z]{1,2})\s*\}", r"{\1}"),
          (r"\\operatorname\{([^{}]*)\}", r"\1"), (r"\\(?:dots|ldots|cdots)\.?", "..."), (r"\\epsilon", r"\\varepsilon"),
          (r"\{\}\^\{(\d+)\}", r"{\1}"), (r"\\[,;!]|\\quad|\\ ", " ")]
 
