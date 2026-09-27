@@ -37,15 +37,26 @@ def read_key(pdf):
     return rows
 
 
-def parse_answer(typ, raw):
+def _one_answer(typ, raw):
     if typ == "MCQ":
         return LETTERS.index(raw.strip())
     if typ == "MSQ":
-        return sorted(LETTERS.index(x.strip()) for x in raw.split(";"))
+        return sorted(LETTERS.index(x.strip()) for x in re.split(r"[;,]", raw) if x.strip())
     if typ == "NAT":
-        lo, hi = (float(x) for x in raw.split(" to "))
+        bounds = [float(x) for x in raw.split(" to ")]
+        lo, hi = (bounds[0], bounds[0]) if len(bounds) == 1 else bounds
         return lo if lo == hi else {"min": lo, "max": hi}
     raise ValueError(f"unknown question type {typ!r}")
+
+
+def parse_answer(typ, raw):
+    """{"answer", "alt_answers", "dropped"}. MTA ('marks to all') = a dropped/bonus question, no valid key.
+    Some years' keys give more than one accepted answer as "X or Y" (typically after a post-challenge fix)."""
+    if raw.strip().upper().rstrip("*") == "MTA":
+        return {"answer": None, "alt_answers": [], "dropped": True}
+    parts = [p.strip() for p in re.split(r"\s+or\s+", raw, flags=re.I)]
+    answers = [_one_answer(typ, p) for p in parts]
+    return {"answer": answers[0], "alt_answers": answers[1:], "dropped": False}
 
 
 # ---------------------------------------------------------------- question markers + section-header guards
@@ -55,7 +66,15 @@ def find_markers(words):
     def same_line(pg, y):
         return [w[5] for w in words if w[0] == pg and abs(w[2] - y) < 2]
     cand = [(w[0], int(w[5][2:]), w[2], w[1]) for w in words if re.fullmatch(r"Q\.\d+", w[5])]
-    clean = [c for c in cand if not any(t == "Carry" or "–" in t for t in same_line(c[0], c[2]))]
+    # a stray "Q. 4" (space before the number) tokenizes as two words: merge "Q." + an adjacent bare number
+    by_page = {}
+    for w in words:
+        by_page.setdefault(w[0], []).append(w)
+    for pg, pw in by_page.items():
+        for i, w in enumerate(pw):
+            if w[5] == "Q." and i + 1 < len(pw) and re.fullmatch(r"\d+", pw[i + 1][5]) and abs(pw[i + 1][1] - w[3]) < 15 and abs(pw[i + 1][2] - w[2]) < 2:
+                cand.append((pg, int(pw[i + 1][5]), w[2], w[1]))
+    clean = [c for c in cand if not any(t.lower() == "carry" for t in same_line(c[0], c[2]))]
     clean.sort(key=lambda m: (m[0], m[2]))
     nums = [c[1] for c in clean]
     if nums != list(range(1, len(nums) + 1)):
@@ -68,7 +87,7 @@ def header_ys(words):
     never be swallowed into the previous question's crop when they land on the same page."""
     out = {}
     for w in words:
-        if w[5] == "Carry":
+        if w[5].lower() == "carry":
             out.setdefault(w[0], []).append(w[2])
     return out
 
@@ -136,10 +155,16 @@ def build_paper(exam, subject, paper_slug, label, year, qp_pdf, key_pdf, meta_ex
         is_ga = r["section"].upper() == "GA"
         subj = "apt" if is_ga else subject
         chapter = f"gate_{subject}-unsorted"  # same placeholder id under both apt and the core subject (matches jee-unsorted's pattern)
+        ans = parse_answer(r["type"], r["raw"])
         q = {"id": f"{exam}-{paper_slug}-q{n:02d}", "number": n, "section": r["section"], "subject": subj,
              "chapter": chapter, "subtopic": "all", "type": typ, "marks": r["marks"],
              "stem": f"![Q{n}](img/{exam}/{paper_slug}/q{n:02d}.png)", "images": [], "reviewed": False,
-             "verification": "official_key", "answer": parse_answer(r["type"], r["raw"])}
+             "verification": "official_key", "answer": ans["answer"]}
+        if ans["alt_answers"]:
+            q["alt_answers"] = ans["alt_answers"]
+        if ans["dropped"]:
+            q["dropped"] = True
+            q["flag"] = f"Key marked MTA (marks to all): {r['raw']!r}"
         if typ in ("mcq", "msq"):
             q["options"] = ["", "", "", ""]
         out.append(q)
@@ -170,9 +195,12 @@ if __name__ == "__main__":
         assert m, "key row regex did not match a real key line"
         n, session, typ, section, raw, marks = m.groups()
         assert (n, session, typ, section, marks) == ("19", "3", "MSQ", "CS-1", "1")
-        assert parse_answer("MCQ", "B") == 1
-        assert parse_answer("MSQ", "A;C;D") == [0, 2, 3]
-        assert parse_answer("NAT", "3 to 3") == 3.0
-        assert parse_answer("NAT", "0.10 to 0.20") == {"min": 0.10, "max": 0.20}
+        assert parse_answer("MCQ", "B") == {"answer": 1, "alt_answers": [], "dropped": False}
+        assert parse_answer("MSQ", "A;C;D") == {"answer": [0, 2, 3], "alt_answers": [], "dropped": False}
+        assert parse_answer("MSQ", "A,C,D") == {"answer": [0, 2, 3], "alt_answers": [], "dropped": False}
+        assert parse_answer("NAT", "3 to 3") == {"answer": 3.0, "alt_answers": [], "dropped": False}
+        assert parse_answer("NAT", "0.10 to 0.20") == {"answer": {"min": 0.10, "max": 0.20}, "alt_answers": [], "dropped": False}
+        assert parse_answer("MCQ", "MTA") == {"answer": None, "alt_answers": [], "dropped": True}
+        assert parse_answer("MSQ", "A, C, D or C, D") == {"answer": [0, 2, 3], "alt_answers": [[2, 3]], "dropped": False}
         print("gate_paper.py demo: ok")
     demo()
