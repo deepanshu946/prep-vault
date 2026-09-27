@@ -6,8 +6,8 @@
 - New content reaches the site only through `tools/publish_supabase.py` (`--dry-run`, `--db`, `--images`, `--verify`; see `supabase/README.md`). It needs `.env.publish` (git-ignored secrets).
 - **Extraction/content agents: do not publish.** Build, commit, open the PR, and tell the user to publish. Only run the publisher when the user explicitly asks, never print or commit anything from `.env.publish`, and never use the Supabase secret key or AWS keys anywhere else.
 - A new exam needs `meta.exam` on every paper (bank items need `exam_tags`): that becomes `questions.exams`, which the future per-exam paywall keys on. Image references in stems stay `img/...` relative paths; upload them with `--images`.
-- Not paywall-safe yet: everything published is publicly readable, answers included. Do not publish paid-only content until the paywall (RLS on `questions.exams`, protected images) exists.
+- Not paywall-safe yet: everything published is publicly readable, answers included. Do not publish paid-only content until the paywall (RLS on `questions.exams`, protected images) exists. The UI/UX paywall *skin* (PR #42) is merged and live — entitlements, the free-preview rule, and every locked-content surface already work — but nothing server-side enforces it yet; see `supabase/PAYWALL_HANDOFF.md` before starting that work.
 - If Supabase mode ever misbehaves, unset `VITE_CONTENT_SOURCE` in the Cloudflare build variables and rebuild: the site falls back to static files.
 
 ## Also read
-`tools/CONTENT_GUIDE.md` (extraction rules), `ingestion/HANDOFF.md` and `ingestion/HANDOFF_NEW_EXAM.md` (JEE-style image to text pipeline), `supabase/README.md` (publish/setup).
+`tools/CONTENT_GUIDE.md` (extraction rules), `ingestion/HANDOFF.md` and `ingestion/HANDOFF_NEW_EXAM.md` (JEE-style image to text pipeline), `supabase/README.md` (publish/setup), `supabase/PAYWALL_HANDOFF.md` (paywall backend enforcement — what's already built on the frontend, what's left).
