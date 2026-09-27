@@ -1,8 +1,9 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { Md } from './Md'
 import { I } from './ui'
 import { evaluate, fmtMarks, isAttempted, keyText, labelsOf, marksOf, negOf, signed } from '../lib/scoring'
-import { licenseBadge } from '../lib/content'
+import { kindOf, licenseBadge } from '../lib/content'
 import type { Question as Q, Response } from '../lib/types'
 
 /** NTA-style on-screen numeric keypad (JEE mocks: the answer box is filled from here, not the keyboard). */
@@ -38,9 +39,12 @@ export interface QuestionProps {
   bookmarked?: boolean
   onBookmark?: () => void
   onReport?: (reason: string, text: string) => Promise<void>
+  /** practice, free-preview question (unlocked by quota, not owned): the written solution is a paid perk —
+   * correctness feedback (verdict, correct-option highlight) still shows, only the explanation is upsold. */
+  solutionLocked?: { exam: string; examName: string }
 }
 
-export function Question({ q, label, mode, response, onResponse, onCheck, crumbs, marked, locked, bookmarked, onBookmark, onReport }: QuestionProps) {
+export function Question({ q, label, mode, response, onResponse, onCheck, crumbs, marked, locked, bookmarked, onBookmark, onReport, solutionLocked }: QuestionProps) {
   const [checked, setChecked] = useState(false)
   const [sol, setSol] = useState(mode === 'review')
   const [report, setReport] = useState<'closed' | 'open' | 'sent'>('closed')
@@ -152,10 +156,18 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
             <button className={`btn ${done ? '' : 'ghost'} sm solbtn`} onClick={() => setSol(!sol)} aria-expanded={sol}>{sol ? 'Hide' : 'Show'} solution</button>
           </div>
           {sol && (
-            <div className="sol">
-              <div className="row between"><h4>Solution</h4><span className="pill ok">Answer: {keyText(q)}</span></div>
-              {q.solution ? <Md>{q.solution}</Md> : <p className="muted">No written solution yet.</p>}
-            </div>
+            solutionLocked ? (
+              <div className="sol sol-locked">
+                <h4>Solution</h4>
+                <p>🔒 Unlock {solutionLocked.examName} to see the detailed step-by-step solution for every question.</p>
+                <Link className="btn primary sm" to={`/exams/${solutionLocked.exam}/unlock`}>Unlock {solutionLocked.examName} →</Link>
+              </div>
+            ) : (
+              <div className="sol">
+                <div className="row between"><h4>Solution</h4><span className="pill ok">Answer: {keyText(q)}</span></div>
+                {q.solution ? <Md>{q.solution}</Md> : <p className="muted">No written solution yet.</p>}
+              </div>
+            )
           )}
           {report !== 'closed' && onReport && (
             <div className="report">
@@ -174,10 +186,12 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
             </div>
           )}
           <div className="q-foot">
-            <span className="credit">{I.src}
-              {(q.source_url ?? q.meta?.source_url)?.startsWith('http') ? <a href={q.source_url ?? q.meta?.source_url} target="_blank" rel="noreferrer">{q.source_label ?? q.meta?.source}</a> : <span>{q.source_label ?? q.meta?.source}</span>}
-              <span className="lic" title={q.meta?.license}>{licenseBadge(q.meta?.license)}</span>
-            </span>
+            {kindOf(q) === 'pyq' && (
+              <span className="credit">{I.src}
+                {(q.source_url ?? q.meta?.source_url)?.startsWith('http') ? <a href={q.source_url ?? q.meta?.source_url} target="_blank" rel="noreferrer">{q.source_label ?? q.meta?.source}</a> : <span>{q.source_label ?? q.meta?.source}</span>}
+                <span className="lic" title={q.meta?.license}>{licenseBadge(q.meta?.license)}</span>
+              </span>
+            )}
             {onReport && <button className="linkbtn" onClick={() => setReport('open')}>Report an error</button>}
           </div>
         </>

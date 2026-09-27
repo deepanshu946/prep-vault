@@ -54,7 +54,7 @@ export function Results() {
           <div className="eyebrow">{s.title} · submitted {new Date(s.submittedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</div>
           <div className="bigscore" style={{ marginTop: 8 }}>{total.score.toFixed(2)}<small> / {total.max}</small></div>
           <div className="fine" style={{ marginTop: 6 }}>{fmtDur(used)} of {fmtDur((doc.meta.duration_min ?? 0) * 60000)} used · attempt #{nth}{total.dropped ? ` · ${total.dropped} dropped question${total.dropped > 1 ? 's' : ''} not scored` : ''}</div>
-          <div className="row" style={{ marginTop: 10 }}><Link className="btn sm" to={mockPath(s)}>Retake</Link><Link className="btn ghost sm" to={`/exam/${s.exam}`}>Exam page</Link></div>
+          <div className="row" style={{ marginTop: 10 }}><Link className="btn sm" to={mockPath(s)}>Retake</Link><Link className="btn ghost sm" to={`/exams/${s.exam}`}>Exam page</Link></div>
         </div>
         <div className="ledger">
           <div><div className="v pos">+{total.earned.toFixed(2)}</div><div className="l">marks earned ({total.correct} correct)</div></div>

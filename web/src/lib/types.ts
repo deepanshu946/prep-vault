@@ -3,7 +3,8 @@ export type NatKey = number | { min: number; max: number }
 export type Key = number | number[] | NatKey | null
 
 /** `group` puts sections under one top-level tab (JEE: the subject). `negative`/`partial` are derived from the questions by the index builder. */
-export interface Section { id: string; name: string; type: QType; group?: string; attempt_limit?: number; count?: number; marks?: number[]; negative?: number[]; partial?: boolean }
+/** `optional`: a choose-one-of-N section (e.g. GATE XL's XL-Q/R/S/T/U) — these sections have no single `type`. */
+export interface Section { id: string; name: string; type: QType; group?: string; attempt_limit?: number; count?: number; marks?: number[]; negative?: number[]; partial?: boolean; optional?: boolean }
 export type NegFrac = Partial<Record<QType, number>>
 
 export interface Meta {
@@ -79,7 +80,8 @@ export interface MockSession {
   answers: Record<string, Response>; marked: string[]; visited: string[]; timeMs: Record<string, number>; cur: number
   submittedAt?: number; result?: MockResult
 }
-export interface Profile { name: string; targets: string[] }
+/** Exams the user has paid for (dummy purchase for now; same field a real payment webhook will write). */
+export interface Profile { name: string; targets: string[]; entitlements: string[] }
 /** Running totals kept on users/{uid}: per "subject/chapter/subtopic" counts, plus every day (YYYY-MM-DD) with an attempt. */
 export interface Stats { sub: Record<string, { n: number; correct: number; ms: number }>; days: string[] }
 export interface UserData { profile: Profile; stats: Stats; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }

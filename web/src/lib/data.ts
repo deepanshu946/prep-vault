@@ -29,7 +29,7 @@ const config = {
   storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET, messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID, appId: env.VITE_FIREBASE_APP_ID,
 }
 const emptyStats = (): Stats => ({ sub: {}, days: [] })
-const emptyData = (name: string): UserData => ({ profile: { name, targets: [] }, stats: emptyStats(), attempts: [], bookmarks: [], mocks: [] })
+const emptyData = (name: string): UserData => ({ profile: { name, targets: [], entitlements: [] }, stats: emptyStats(), attempts: [], bookmarks: [], mocks: [] })
 
 // One attempt = one string "qid|ok|ms|at|mode|file|subject/chapter/subtopic|exam,exam" (Firestore can't nest arrays).
 // ponytail: a month doc holds ~9k of these before Firestore's 1 MB limit; split months into parts if anyone gets close.
@@ -76,7 +76,7 @@ export function makeBuffer<T>(flush: (items: T[]) => Promise<void>, max = 10, ms
 const clean = <T,>(o: T): T => JSON.parse(JSON.stringify(o))
 
 // ---------------- local mode ----------------
-function localBackend(): Backend {
+export function localBackend(): Backend {
   const user: User = { uid: 'local', name: 'Local user', local: true }
   // qb:{uid} = {profile, stats, bookmarks, mocks}; qb:{uid}:m:{YYYY-MM} = encoded attempts of that month
   type Doc = Omit<UserData, 'attempts'>
@@ -176,6 +176,38 @@ async function firebaseBackend(): Promise<Backend> {
     saveMock: (uid, m) => F.setDoc(F.doc(col(uid, 'mocks'), m.id), clean(m)),
     async report(uid, r) { await F.addDoc(F.collection(db, 'reports'), { ...r, uid, at: Date.now() }) },
   }
+}
+
+const MERGED_KEY = (uid: string) => `qb:merged:${uid}`
+/**
+ * One-time migration: a guest who practised, bookmarked or bought an exam before creating a real account
+ * must not lose it. Called the first time a real Firebase sign-in loads (see state.tsx); a no-op after
+ * the first successful run for that account, and a no-op if this browser never had any guest data.
+ * `setGuest(false)` only clears the guest flag and reloads — it never touches this browser's `qb:local*`
+ * data on its own, so without this the guest's progress would just sit there, orphaned, forever.
+ */
+export async function migrateGuestData(b: Backend, uid: string): Promise<void> {
+  if (b.mode !== 'firebase') return
+  try { if (localStorage.getItem(MERGED_KEY(uid))) return } catch { return }
+  let guest: UserData
+  try { guest = await localBackend().load('local') } catch { return }
+  const hasGuestData = guest.attempts.length || guest.bookmarks.length || guest.mocks.length || guest.profile.targets.length || guest.profile.entitlements.length
+  if (!hasGuestData) { try { localStorage.setItem(MERGED_KEY(uid), '1') } catch {}; return }
+  const existing = await b.load(uid)
+  await b.saveProfile(uid, {
+    name: existing.profile.name,
+    targets: [...new Set([...existing.profile.targets, ...guest.profile.targets])],
+    entitlements: [...new Set([...existing.profile.entitlements, ...guest.profile.entitlements])],
+  })
+  if (guest.attempts.length) await b.addAttempts(uid, guest.attempts)
+  for (const bm of guest.bookmarks) await b.setBookmark(uid, bm, true)
+  for (const m of guest.mocks) await b.saveMock(uid, m)
+  try {
+    localStorage.setItem(MERGED_KEY(uid), '1')
+    // clear so a different guest session in this browser later doesn't inherit this account's old data
+    localStorage.removeItem('qb:local')
+    for (const k of Object.keys(localStorage)) if (k.startsWith('qb:local:m:')) localStorage.removeItem(k)
+  } catch { /* private mode: merge already committed server-side, only the local cleanup is skipped */ }
 }
 
 /** Guest mode: local mode (this browser only) even when Firebase is configured. Switching reloads the app. */

@@ -1,10 +1,11 @@
-import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useNavigate } from 'react-router'
-import { AppProvider, useApp } from './state'
+import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useNavigate, useParams } from 'react-router'
+import { AppProvider, useApp, useOwnedExams } from './state'
 import { Loading, Logo, shortName } from './components/ui'
-import { firebaseConfigured, setGuest } from './lib/data'
+import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { Login } from './pages/Login'
 import { Home } from './pages/Home'
-import { Exam, Mocks } from './pages/Exam'
+import { Mocks } from './pages/Mocks'
+import { ExamDetail, ExamUnlock, ExamsCatalog } from './pages/Exams'
 import { Practice, PracticeExam, PracticeIndex, PracticeKind } from './pages/Practice'
 import { Mock } from './pages/Mock'
 import { Results } from './pages/Results'
@@ -25,7 +26,10 @@ export function App() {
             <Route path="/mock/:exam/:paper" element={<Mock />} />
             <Route element={<Shell />}>
               <Route index element={<Home />} />
-              <Route path="/exam/:id" element={<Exam />} />
+              <Route path="/exams" element={<ExamsCatalog />} />
+              <Route path="/exams/:id" element={<ExamDetail />} />
+              <Route path="/exams/:id/unlock" element={<ExamUnlock />} />
+              <Route path="/exam/:id" element={<OldExamRedirect />} />
               <Route path="/practice" element={<PracticeIndex />} />
               <Route path="/practice/:exam" element={<PracticeExam />} />
               <Route path="/practice/:exam/pyq" element={<PracticeKind kind="pyq" />} />
@@ -46,10 +50,20 @@ export function App() {
   )
 }
 
+/** Old /exam/:id links (bookmarks, external references) land on the new merged exam page. */
+function OldExamRedirect() {
+  const { id = '' } = useParams()
+  return <Navigate to={`/exams/${id}`} replace />
+}
+
+/** Nobody sees a forced login page: a logged-out visitor (Firebase configured, no session, not already
+ * guest) is silently dropped into guest mode so Home can show them the free-preview experience right away.
+ * `setGuest(true)` reloads once; every visit after that resolves `user` immediately. */
 function Gate() {
   const { user, data, index, error } = useApp()
+  useEffect(() => { if (user === null && !isGuest) setGuest(true) }, [user])
   if (error) return <div className="app-body"><p className="err">{error}</p></div>
-  if (user === null) return <Navigate to="/login" replace />
+  if (user === null) return <Loading />
   if (!user || !data || !index) return <Loading />
   return <Outlet />
 }
@@ -121,6 +135,28 @@ function AccountMenu() {
   )
 }
 
+/** Which exams the viewer has bought, shown next to the avatar. Nothing to show for a free-preview visitor. */
+function PlanBadge() {
+  const owned = useOwnedExams()
+  const { index } = useApp()
+  if (!owned.length) return null
+  return <span className="plan-badge" title="Unlocked exams"><span className="dot" /><span>{owned.map((e) => shortName(index?.taxonomy, e)).join(' · ')}</span></span>
+}
+
+/** No separate login page: a guest sees Log in / Sign up free right in the header; a real account gets the avatar menu. */
+function AccountArea() {
+  const { user } = useApp()
+  if (user?.local && firebaseConfigured) {
+    return (
+      <div className="row" style={{ gap: 8, flexWrap: 'nowrap' }}>
+        <Link className="btn sm" to="/login">Log in</Link>
+        <Link className="btn primary sm" to="/login?mode=signup">Sign up free</Link>
+      </div>
+    )
+  }
+  return <AccountMenu />
+}
+
 function Shell() {
   const { user } = useApp()
   return (
@@ -132,11 +168,13 @@ function Shell() {
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/practice">Practice</NavLink>
             <NavLink to="/mocks">Mock tests</NavLink>
+            <NavLink to="/exams">Exams</NavLink>
             <NavLink to="/dashboard">Dashboard</NavLink>
           </nav>
           <div className="app-top-act">
             <ThemeButton />
-            <AccountMenu />
+            <PlanBadge />
+            <AccountArea />
           </div>
         </div>
       </header>
@@ -165,9 +203,10 @@ function SiteFooter() {
           <Link to="/mocks">PYQ mock tests</Link>
           <Link to="/dashboard">Your progress</Link>
         </nav>
-        <nav aria-label="Exams">
-          <h3>Exams</h3>
-          {Object.keys(tax?.exams ?? {}).map((e) => <Link key={e} to={`/exam/${e}`}>{tax ? shortName(tax, e) : e}</Link>)}
+        <nav aria-label="Popular exams">
+          <h3>Popular exams</h3>
+          {Object.keys(tax?.exams ?? {}).slice(0, 5).map((e) => <Link key={e} to={`/exams/${e}`}>{tax ? shortName(tax, e) : e}</Link>)}
+          <Link to="/exams" className="foot-more">Browse all exams →</Link>
         </nav>
         <div className="foot-note">
           <h3>Content</h3>
