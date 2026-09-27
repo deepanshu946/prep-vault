@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { Md } from './Md'
 import { I } from './ui'
 import { evaluate, fmtMarks, isAttempted, keyText, labelsOf, marksOf, negOf, signed } from '../lib/scoring'
-import { licenseBadge } from '../lib/content'
+import { kindOf, licenseBadge } from '../lib/content'
 import type { Question as Q, Response } from '../lib/types'
 
 /** NTA-style on-screen numeric keypad (JEE mocks: the answer box is filled from here, not the keyboard). */
@@ -186,10 +186,12 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
             </div>
           )}
           <div className="q-foot">
-            <span className="credit">{I.src}
-              {(q.source_url ?? q.meta?.source_url)?.startsWith('http') ? <a href={q.source_url ?? q.meta?.source_url} target="_blank" rel="noreferrer">{q.source_label ?? q.meta?.source}</a> : <span>{q.source_label ?? q.meta?.source}</span>}
-              <span className="lic" title={q.meta?.license}>{licenseBadge(q.meta?.license)}</span>
-            </span>
+            {kindOf(q) === 'pyq' && (
+              <span className="credit">{I.src}
+                {(q.source_url ?? q.meta?.source_url)?.startsWith('http') ? <a href={q.source_url ?? q.meta?.source_url} target="_blank" rel="noreferrer">{q.source_label ?? q.meta?.source}</a> : <span>{q.source_label ?? q.meta?.source}</span>}
+                <span className="lic" title={q.meta?.license}>{licenseBadge(q.meta?.license)}</span>
+              </span>
+            )}
             {onReport && <button className="linkbtn" onClick={() => setReport('open')}>Report an error</button>}
           </div>
         </>
