@@ -90,7 +90,7 @@ def read(model, items, key):
     return out, usage
 
 
-STYLE = [(r"\\math(?:rm|bf|it|sf)\{([^{}]*)\}", r"\1"), (r"\\mathbb\{([^{}]*)\}", r"\1"), (r"\\text\{\s*([A-Za-z]{1,2})\s*\}", r"\1"),
+STYLE = [(r"\\math(?:rm|bf|it|sf)\{([^{}]*)\}", r"{\1}"), (r"\\mathbb\{([^{}]*)\}", r"{\1}"), (r"\\text\{\s*([A-Za-z]{1,2})\s*\}", r"{\1}"),
          (r"\\operatorname\{([^{}]*)\}", r"\1"), (r"\\(?:dots|ldots|cdots)\.?", "..."), (r"\\epsilon", r"\\varepsilon"),
          (r"\{\}\^\{(\d+)\}", r"{\1}"), (r"\\[,;!]|\\quad|\\ ", " ")]
 
@@ -174,6 +174,17 @@ _WM_TAIL = re.compile(rf"[ \t]*{_WM}(?:[ \t]+{_WM})*[ \t]*$", re.I | re.M)
 _WM_WORD = r"(?:Joint|Admission|Test|test|for|Masters|Organi[sz]ing|Institute|Indian|of|Technology|Guwahati|Bombay|BOMBAY|Madras|Delhi|Kanpur|Kharagpur|Roorkee|IIT|IISc|JAM|20\d\d)"
 _WM_LINE = re.compile(rf"^[ \t]*(?:{_WM_WORD}\b[ \t]*)+$", re.M)
 _WM_BLANK = re.compile(r"\\underline\{\\text\{[^}]*(?:Organi[sz]ing|Institute|Admission|JAM)[^}]*\}\}")
+# GATE's page footer ("Page 7 of 41 / GATE / Graduate Aptitude Test in Engineering / Organised by <institute>",
+# sometimes plus the next page's own running title) sits close enough to a question's own crop boundary on
+# some organizing institutes' page layouts that it gets swept into the image and read as real text. The
+# institute name itself is often badly OCR-garbled ("Khaigour", "Italian Institute" for "Indian"), so this
+# matches by density of footer vocabulary in the trailing paragraph rather than its exact wording.
+_GATE_FOOTER_WORD = re.compile(r"\bPage\s+\d+\s+of\s+\d+\b|\bGATE\b|\bAptitude Test in Engineering\b|\bOrgani[sz]ed?\s+by\b|\bInstitute[s]?\s+of\s+Technology\b", re.I)
+
+
+def _looks_like_gate_footer(para):
+    words = para.split()
+    return 0 < len(words) <= 16 and len(_GATE_FOOTER_WORD.findall(para)) >= max(1, len(words) // 6)
 
 
 def strip_watermark(text):
@@ -183,6 +194,18 @@ def strip_watermark(text):
     text = _WM_BLANK.sub("_____", text)
     text = _WM_TAIL.sub("", text)
     text = _WM_LINE.sub(lambda m: "" if re.search(r"Joint|Admission|Masters|Organi|Guwahati|IIT|IISc|JAM|Institute|Technology", m[0]) else m[0], text)
+    # the footer can land as its own paragraph(s) (blank-line separated) or glued onto the last real line by a
+    # single newline; strip trailing short, footer-word-dense lines/paragraphs either way, one at a time, and
+    # never touch anything long enough to plausibly be real question content
+    lines = text.split("\n")
+    while lines:
+        while lines and not lines[-1].strip():  # a line an earlier substitution already blanked out in place
+            lines.pop()
+        if len(lines) > 1 and _looks_like_gate_footer(lines[-1]):
+            lines.pop()
+        else:
+            break
+    text = "\n".join(lines)
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
