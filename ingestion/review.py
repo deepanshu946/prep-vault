@@ -215,7 +215,8 @@ def finalize(paper_id):
             if errs:
                 problems[k] = errs
             else:
-                entries[k] = e
+                keep = {x: entries[k][x] for x in ("subject", "chapter", "subtopic", "tagged_by") if k in entries and entries[k].get(x)}  # a re-Finalize (e.g. to see another question's error) must not drop an already-tagged question's tag
+                entries[k] = {**keep, **e}
                 written.append(k)
     for k, errs in _store(exam, paper, entries, written).items():
         problems[k] = errs
