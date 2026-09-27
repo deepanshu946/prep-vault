@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
-import { useApp } from '../state'
+import { useApp, useOwnedExams } from '../state'
 import { Question } from '../components/Question'
 import { activeMock, lastResult, Loading } from '../components/ui'
 import { examsOf, loadFile, paperTitle } from '../lib/content'
 import { fmtMarks, isAttempted, marksOf, negOf, scorePaper } from '../lib/scoring'
 import { clock } from '../lib/stats'
+import { isMockUnlocked } from '../lib/paywall'
 import type { ContentFile, MockSession, Question as Q, Response } from '../lib/types'
 
 type PB = 'nv' | 'na' | 'an' | 'mr' | 'am'
@@ -28,6 +29,7 @@ function ruleOf(qs: Q[]) {
 export function Mock() {
   const { exam, paper: paperKey } = useParams()
   const { index, data, user, saveMock, addAttempts } = useApp()
+  const owned = useOwnedExams()
   const nav = useNavigate()
   const paper = index?.papers.find((p) => p.exam === exam && (p.paper ?? String(p.year)) === paperKey)
   const [doc, setDoc] = useState<ContentFile | null>(null)
@@ -77,6 +79,11 @@ export function Mock() {
 
   if (!index || !data) return <Loading />
   if (!paper) return <Navigate to="/mocks" replace />
+  // Defensive: MockCard never links here for a locked paper, but a direct/old URL could still land on one.
+  // Once legitimately started/finished, a paper stays reachable even if the free-mock set later shifts (e.g. an
+  // older paper gets backfilled) — nobody should lose access to a mock they already attempted.
+  const alreadyAttempted = data.mocks.some((m) => m.file === paper.file)
+  if (!alreadyAttempted && !isMockUnlocked(index.papers, paper.exam, paper.file, owned)) return <Navigate to={`/exams/${paper.exam}/unlock`} replace />
   if (err) return <div className="app-body err">{err}</div>
   if (!doc) return <Loading what="Loading paper" />
   const meta = doc.meta, secs = meta.sections?.length ? meta.sections : [{ id: '', name: 'All questions', type: 'mcq' as const }]
@@ -121,7 +128,7 @@ export function Mock() {
               })}</tbody>
             </table></div>
             <label className="agree"><input type="checkbox" checked={read} onChange={(e) => setRead(e.target.checked)} /> I have read and understood the instructions.</label>
-            <div className="row"><button className="btn primary" onClick={start} disabled={!read}>Start test</button><Link className="btn ghost" to={`/exam/${paper.exam}`}>Exam page</Link>
+            <div className="row"><button className="btn primary" onClick={start} disabled={!read}>Start test</button><Link className="btn ghost" to={`/exams/${paper.exam}`}>Exam page</Link>
               {last && <Link className="btn ghost" to={`/result/${last.id}`}>Last result</Link>}</div>
           </div>
         </div>
@@ -145,7 +152,7 @@ export function Mock() {
             <li>Answers save automatically. "Answered &amp; marked" questions are evaluated; marked without an answer are not.</li>
             <li>Dropped questions are shown but not scored.</li>
           </ul>
-          <div className="row"><button className="btn primary" onClick={start}>Start mock</button><Link className="btn ghost" to={`/exam/${paper.exam}`}>Exam page</Link>
+          <div className="row"><button className="btn primary" onClick={start}>Start mock</button><Link className="btn ghost" to={`/exams/${paper.exam}`}>Exam page</Link>
             {last && <Link className="btn ghost" to={`/result/${last.id}`}>Last result</Link>}</div>
         </div>
       </div>
@@ -253,7 +260,7 @@ export function Mock() {
               <button className="btn primary" onClick={() => go(s.cur + 1)} disabled={s.cur === qs.length - 1}>Save &amp; next</button>
             </div>
           </div>
-          <Link className="fine" to={`/exam/${paper.exam}`}>Leave (answers are saved, the clock keeps running)</Link>
+          <Link className="fine" to={`/exams/${paper.exam}`}>Leave (answers are saved, the clock keeps running)</Link>
         </div>
         {palette}
       </div>

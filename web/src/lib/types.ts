@@ -79,7 +79,8 @@ export interface MockSession {
   answers: Record<string, Response>; marked: string[]; visited: string[]; timeMs: Record<string, number>; cur: number
   submittedAt?: number; result?: MockResult
 }
-export interface Profile { name: string; targets: string[] }
+/** Exams the user has paid for (dummy purchase for now; same field a real payment webhook will write). */
+export interface Profile { name: string; targets: string[]; entitlements: string[] }
 /** Running totals kept on users/{uid}: per "subject/chapter/subtopic" counts, plus every day (YYYY-MM-DD) with an attempt. */
 export interface Stats { sub: Record<string, { n: number; correct: number; ms: number }>; days: string[] }
 export interface UserData { profile: Profile; stats: Stats; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }

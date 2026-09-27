@@ -7,6 +7,9 @@ import type { Attempt, Bookmark, ContentIndex, MockSession, User, UserData } fro
 interface App {
   be: Backend | null; user: User | null | undefined; data: UserData | null; index: ContentIndex | null; error: string
   setTargets(t: string[]): void
+  /** Dummy purchase for now: grants the exam and persists exactly like any other profile field. A real payment
+   * webhook will call the same `saveProfile` path once it exists — nothing downstream needs to change. */
+  buyExam(exam: string): void
   addAttempts(list: Attempt[]): void
   toggleBookmark(b: Bookmark): void
   /** Updates state now; persists at most every 20 s with Firebase (flush=true writes now: start, section change, submit). */
@@ -64,6 +67,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const profile = { ...data.profile, targets }
       setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
     },
+    buyExam(exam) {
+      if (!data) return
+      const entitlements = [...new Set([...(data.profile.entitlements ?? []), exam])]
+      const profile = { ...data.profile, entitlements }
+      setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
+    },
     addAttempts(list) {
       setData((d) => d && { ...d, stats: foldStats(d.stats, list), attempts: [...d.attempts, ...list] }); persist(be?.addAttempts(uid, list))
     },
@@ -89,4 +98,10 @@ export function useTargets() {
   const { data, index } = useApp()
   const t = data?.profile.targets ?? []
   return t.length ? t : Object.keys(index?.taxonomy.exams ?? {})
+}
+
+/** Exams the user has bought (full access). Empty for a brand new user — everyone starts on the free preview. */
+export function useOwnedExams() {
+  const { data } = useApp()
+  return data?.profile.entitlements ?? []
 }

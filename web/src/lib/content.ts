@@ -15,7 +15,8 @@ const cached = <T,>(key: string, load: () => Promise<T>): Promise<T> => {
   }
   return cache.get(key)!
 }
-const get = <T,>(path: string): Promise<T> => cached(path, () => fetch(`/content/${path}`).then((r) => {
+/** Fetches and caches a static file under /content (exam catalog, index, chapter shards — never Supabase). */
+export const get = <T,>(path: string): Promise<T> => cached(path, () => fetch(`/content/${path}`).then((r) => {
   if (!r.ok) throw new Error(`Could not load ${path} (${r.status})`)
   return r.json()
 }))

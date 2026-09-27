@@ -31,7 +31,29 @@ export const Logo = () => (
 
 export const Loading = ({ what = 'Loading' }: { what?: string }) => <div className="app-body muted">{what}…</div>
 
-export const SHORT: Record<string, string> = { tifr: 'TIFR', gate_xl: 'GATE XL', jam_bt: 'JAM BT', jam_ph: 'JAM PH', jam_cy: 'JAM CY', jam_ma: 'JAM MA', jam_ms: 'JAM MS', jam_gg: 'JAM GG', jam_en: 'JAM EN', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Advanced' }
+/** A locked question: a blurred silhouette instead of the real content, with a CTA to that exam's unlock page.
+ * Shown only as a fallback (the default open question when nothing in the list is unlocked, or a deep link to a
+ * locked question) — clicking a locked row in a list navigates straight to the unlock page instead. */
+export function LockedTeaser({ exam, examName }: { exam: string; examName: string }) {
+  return (
+    <div className="q locked-teaser">
+      <div className="lt-blur" aria-hidden="true">
+        <div className="lt-line" style={{ width: '92%' }} /><div className="lt-line" style={{ width: '78%' }} />
+        <div className="lt-line" style={{ width: '85%' }} /><div className="lt-line" style={{ width: '60%' }} />
+      </div>
+      <div className="lt-cta">
+        <span className="lt-lock" aria-hidden="true">🔒</span>
+        <p>Unlock {examName} to see this question and everything else.</p>
+        <Link className="btn primary" to={`/exams/${exam}/unlock`}>Unlock {examName} →</Link>
+      </div>
+    </div>
+  )
+}
+
+export const SHORT: Record<string, string> = {
+  tifr: 'TIFR', gate_xl: 'GATE XL', jam_bt: 'JAM BT', jam_ph: 'JAM PH', jam_cy: 'JAM CY', jam_ma: 'JAM MA', jam_ms: 'JAM MS', jam_gg: 'JAM GG', jam_en: 'JAM EN', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Advanced',
+  gate_cs: 'GATE CS', gate_ec: 'GATE EC', gate_ce: 'GATE CE', gate_da: 'GATE DA', gate_ee: 'GATE EE', gate_me: 'GATE ME',
+}
 /** Short exam label; new exams get theirs from taxonomy.exam_syllabus[exam].short. */
 export const shortName = (tax: Taxonomy | undefined, e: string) => tax?.exam_syllabus?.[e]?.short ?? SHORT[e] ?? e
 

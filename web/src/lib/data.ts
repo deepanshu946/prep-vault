@@ -29,7 +29,7 @@ const config = {
   storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET, messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID, appId: env.VITE_FIREBASE_APP_ID,
 }
 const emptyStats = (): Stats => ({ sub: {}, days: [] })
-const emptyData = (name: string): UserData => ({ profile: { name, targets: [] }, stats: emptyStats(), attempts: [], bookmarks: [], mocks: [] })
+const emptyData = (name: string): UserData => ({ profile: { name, targets: [], entitlements: [] }, stats: emptyStats(), attempts: [], bookmarks: [], mocks: [] })
 
 // One attempt = one string "qid|ok|ms|at|mode|file|subject/chapter/subtopic|exam,exam" (Firestore can't nest arrays).
 // ponytail: a month doc holds ~9k of these before Firestore's 1 MB limit; split months into parts if anyone gets close.

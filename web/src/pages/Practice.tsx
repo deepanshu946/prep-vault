@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useParams, useSearchParams } from 'react-router'
-import { useApp, useTargets } from '../state'
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
+import { useApp, useOwnedExams, useTargets } from '../state'
 import { Question } from '../components/Question'
 import { Md } from '../components/Md'
-import { Bar, SyllabusTree, examSections, shortName } from '../components/ui'
+import { Bar, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
 import { chapterOf, examsOf, kindOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, latestByQ, pct } from '../lib/stats'
+import { freeQuestionIds, isQuestionUnlocked, unlockExamFor } from '../lib/paywall'
 import type { Kind, Question as Q, Response } from '../lib/types'
 
 /** /practice: pick one of your exams. Each exam has its own sections (see PracticeExam). */
@@ -71,10 +72,18 @@ function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
 export function PracticeExam() {
   const { exam = '' } = useParams()
   const { index, data } = useApp()
+  const loc = useLocation()
+  const [justUnlocked, setJustUnlocked] = useState<string | null>((loc.state as { justUnlocked?: string } | null)?.justUnlocked ?? null)
   if (!index || !data) return null
   if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
   return (
     <div className="grid" style={{ gap: 16 }}>
+      {justUnlocked && (
+        <div className="paysuccess">
+          <span>✓ Payment successful — {justUnlocked} is fully unlocked. Every past paper and the complete chapter bank are now open.</span>
+          <button onClick={() => setJustUnlocked(null)} aria-label="Dismiss">×</button>
+        </div>
+      )}
       <ExamHead exam={exam} />
       <div className="grid g-2">
         {(Object.keys(KINDS) as Kind[]).map((k) => {
@@ -213,6 +222,16 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const scope = exam ? [exam] : targets
   const inScope = useMemo(() => (qs ?? []).filter((q) => examsOf(q).some((e) => scope.includes(e)) && (!kind || kindOf(q) === kind)), [qs, scope.join(), kind])
   const latest = useMemo(() => latestByQ(data?.attempts ?? []), [data?.attempts])
+  const owned = useOwnedExams()
+  const nav = useNavigate()
+  // Free preview is computed per exam over what's actually shown in this view (respects the pyq/bank kind filter),
+  // so it adapts automatically as chapters/exams gain content — no backend flag needed for Phase 1.
+  const freeIdsByExam = useMemo(() => {
+    const m = new Map<string, Set<string>>()
+    for (const e of new Set(inScope.flatMap(examsOf))) m.set(e, freeQuestionIds(inScope, e))
+    return m
+  }, [inScope])
+  const isUnlocked = (q: Q) => isQuestionUnlocked(q, owned, freeIdsByExam)
   const bms = new Set(data?.bookmarks.map((b) => b.qid))
   const f = { ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), src: csv(sp.get('src')), verified: sp.get('verified') === '1', q: sp.get('q') }
   const chKey = (q: Q) => `${q.subject}/${q.chapter}`
@@ -236,7 +255,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     return (!f.ch.length || f.ch.includes(chKey(q))) && (!f.sub.length || f.sub.includes(subKey(q))) && (!f.type.length || f.type.includes(q.type)) && (!f.src.length || f.src.includes(groupOf(q))) && (!f.verified || !!q.verified) &&
       (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)))
   })
-  const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list[0]
+  const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list.find(isUnlocked) ?? list[0]
   const sw = useStopwatch(open?.id ?? '')   // declared here: needs `open`, and must stay above the early returns
   // Esc leaves focus mode, F enters/leaves it (ignored while typing in a field)
   useEffect(() => {
@@ -342,12 +361,16 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           {qs && !list.length && <p className="muted pad">No questions match these filters{inScope.length ? '' : ' for your target exams'}.</p>}
           {list.map((q) => {
             const st = latest.get(q.id)
+            const unlocked = isUnlocked(q)
+            const go = () => unlocked ? set('q', q.id) : nav(`/exams/${unlockExamFor(q, exam ?? undefined)}/unlock`)
             return (
-              <button key={q.id} className={`qrow ${open?.id === q.id ? 'cur' : ''}`} onClick={() => set('q', q.id)}>
-                <span className={`sdot ${st ? (st.ok ? 'ok' : 'bad') : 'new'}`} aria-label={st ? (st.ok ? 'correct' : 'wrong') : 'unsolved'}>{st ? (st.ok ? '✓' : '✗') : ''}</span>
+              <button key={q.id} className={`qrow ${open?.id === q.id ? 'cur' : ''}${unlocked ? '' : ' locked'}`} onClick={go}>
+                {unlocked
+                  ? <span className={`sdot ${st ? (st.ok ? 'ok' : 'bad') : 'new'}`} aria-label={st ? (st.ok ? 'correct' : 'wrong') : 'unsolved'}>{st ? (st.ok ? '✓' : '✗') : ''}</span>
+                  : <span className="sdot lock" aria-label="locked">🔒</span>}
                 <span>
                   <Md inline className="stem">{stemPreview(q.stem)}</Md>
-                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span><span>{sourceTag(q)}</span>{q.number ? <span>· Q.{q.number}</span> : null}{q.corrected ? <span className="qflag fixed">· answer corrected</span> : q.flag && !q.dropped ? <span className="qflag">· under review</span> : null}{bms.has(q.id) && <span>· bookmarked</span>}</span>
+                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span><span>{sourceTag(q)}</span>{q.number ? <span>· Q.{q.number}</span> : null}{!unlocked ? <span className="qflag">· locked</span> : q.corrected ? <span className="qflag fixed">· answer corrected</span> : q.flag && !q.dropped ? <span className="qflag">· under review</span> : null}{bms.has(q.id) && <span>· bookmarked</span>}</span>
                 </span>
               </button>
             )
@@ -362,12 +385,16 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
                   <button className="ibtn" onClick={() => setFocus(true)} aria-label="Focus mode" title="Focus mode — question and list only (F)">{ICON.expand}</button>
                 </div>
               )}
-              <Question key={open.id} q={open} mode="practice" label={open.number ? `Q.${open.number}` : `#${idx + 1}`}
-                crumbs={`${sourceTag(open)} · ${chOf(open)?.subj?.name} › ${chOf(open)?.ch.name} › ${chOf(open)?.ch.subtopics[open.subtopic] ?? open.subtopic}`}
-                response={resp} onResponse={setResp} onCheck={check}
-                bookmarked={bms.has(open.id)}
-                onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: sourceTag(open), at: Date.now() })}
-                onReport={(reason, text) => report({ qid: open.id, reason, text })} />
+              {isUnlocked(open) ? (
+                <Question key={open.id} q={open} mode="practice" label={open.number ? `Q.${open.number}` : `#${idx + 1}`}
+                  crumbs={`${sourceTag(open)} · ${chOf(open)?.subj?.name} › ${chOf(open)?.ch.name} › ${chOf(open)?.ch.subtopics[open.subtopic] ?? open.subtopic}`}
+                  response={resp} onResponse={setResp} onCheck={check}
+                  bookmarked={bms.has(open.id)}
+                  onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: sourceTag(open), at: Date.now() })}
+                  onReport={(reason, text) => report({ qid: open.id, reason, text })} />
+              ) : (
+                <LockedTeaser exam={unlockExamFor(open, exam ?? undefined) ?? ''} examName={shortName(index.taxonomy, unlockExamFor(open, exam ?? undefined) ?? '')} />
+              )}
               <div className="row between">
                 <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}</span>
                 {next && <button className="btn" onClick={() => set('q', next.id)}>Next question →</button>}

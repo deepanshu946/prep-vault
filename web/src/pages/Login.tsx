@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Link, Navigate } from 'react-router'
+import { Link, Navigate, useSearchParams } from 'react-router'
 import { useApp } from '../state'
 import { firebaseConfigured, setGuest } from '../lib/data'
 import { Logo } from '../components/ui'
@@ -17,8 +17,9 @@ const msg = (e: any) => {
 }
 
 export function Login() {
-  const { be, user, index } = useApp()
-  const [up, setUp] = useState(false)
+  const { be, user } = useApp()
+  const [sp] = useSearchParams()
+  const [up, setUp] = useState(sp.get('mode') === 'signup')
   const [name, setName] = useState(''), [email, setEmail] = useState(''), [pw, setPw] = useState('')
   const [err, setErr] = useState(''), [note, setNote] = useState(''), [busy, setBusy] = useState(false), [show, setShow] = useState(false)
   if (user && !user.local) return <Navigate to="/" replace />
@@ -26,29 +27,11 @@ export function Login() {
   const run = (f: () => Promise<void>) => { setErr(''); setNote(''); setBusy(true); f().catch((e) => setErr(msg(e))).finally(() => setBusy(false)) }
   const submit = (e: FormEvent) => { e.preventDefault(); run(() => (up ? be!.signUpEmail(name, email, pw) : be!.signInEmail(email, pw))) }
   const mode = (signUp: boolean) => { setUp(signUp); setErr(''); setNote('') }
-  const qCount = index ? index.papers.reduce((s, p) => s + p.count, 0) + index.bank.reduce((s, b) => s + b.count, 0) : null
 
   return (
-    <div className="login">
-      <section className="login-hero">
-        <span className="brand"><Logo /><span className="brand-name">Prep Vault</span></span>
-        <h2>Every past paper, timed and answer-keyed, for competitive exams.</h2>
-        <p>Chapter-wise practice with written solutions, and full-length PYQ mocks that follow each exam's real marking scheme, negative marks included.</p>
-        <figure className="specimen" aria-label="Sample question">
-          <figcaption><span>JAM BT 2026 · Q.43</span><span>NAT · 1 mark</span></figcaption>
-          <p>The nucleotide sequence of one strand is <span className="dna">GCTGTAACGATAGCACGC</span>. The GC content (in %) of the double-stranded DNA is ______.</p>
-          <p className="ans"><b>55.56</b> <span>10 of 18 bases are G or C, and the complementary strand has the same count.</span></p>
-        </figure>
-        <ul className="trust">
-          <li>Answers checked against the official key and an independent re-solve</li>
-          <li>Every question credits its exam, year and source</li>
-          <li>Free, no ads — progress syncs across your devices</li>
-        </ul>
-        <p className="stats mono">{index ? `${qCount!.toLocaleString()} questions · ${index.papers.length} past papers · ${Object.keys(index.taxonomy.exams).length} exams` : ' '}</p>
-        <p className="exams">{Object.values(index?.taxonomy.exams ?? {}).join(' · ')}</p>
-      </section>
-
+    <div className="login login-solo">
       <div className="login-side">
+        <span className="brand" style={{ marginBottom: 18 }}><Logo /><span className="brand-name">Prep Vault</span></span>
         <form className="login-form" onSubmit={submit}>
           {local && (firebaseConfigured
             ? <div className="warnbox"><b>Guest mode.</b> Progress stays in this browser. <button type="button" className="linkbtn" style={{ color: 'var(--accent)', margin: 0 }} onClick={() => setGuest(false)}>Sign in instead</button> · <Link to="/">Continue as guest →</Link></div>
