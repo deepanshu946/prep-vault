@@ -1,6 +1,14 @@
 # Exam catalog: start here (extraction hand-off)
 
-58 exams, one JSON per exam (`<id>.json`), fields in `SCHEMA.md`, list in `index.json`. **Information only: no questions/PYQs have been extracted for the new exams yet.**
+63 exams, one JSON per exam (`<id>.json`), fields in `SCHEMA.md`, list in `index.json`. **Information only: no questions/PYQs have been extracted for the new exams yet.**
+
+GATE has 30 papers/subjects in total; only the 6 by far highest-registration ones (CS, EC, CE, DA, EE, ME - all
+2,59,922 down to 76,823 candidates in GATE 2026) were catalogued and put on the site's nav, by user decision
+2026-09-27. The other 24 (XE, XH, XL, AR, GG among them - which also have a materially different pattern: multi-section,
+optional-section choice, no single 65Q/100-mark template) were explicitly discarded, not just deferred. GATE XL was
+already live before this (separate, pre-existing work). `gate_cs`/`gate_ec`/`gate_ce`/`gate_da`/`gate_ee`/`gate_me`
+are also wired into `content/taxonomy.json`'s `exams` map so they already show in the site's nav/footer/Home picker
+with an empty "no papers yet" state - PYQ extraction (Stage E onward, `ingestion/HANDOFF_NEW_EXAM.md`) is the next phase.
 
 ## How to use (for the agent who extracts questions)
 1. Read `tools/CONTENT_GUIDE.md` (rules, pipeline, gotchas) and the exam's `<id>.json`.
@@ -27,7 +35,12 @@
 | Engineering | `wbjee` | WBJEE |  | A | public PDFs (official) + mirrors | Pen & paper (OMR) | https://wbjeeb.nic.in |
 | Engineering | `kcet` | KCET |  | A | public (official) + mirrors | Pen & paper (OMR) | https://cetonline.karnataka.gov.in/kea |
 | Engineering | `comedk` | COMEDK UGET |  | C | sample papers (verify) | CBT | https://www.comedk.org |
-| Engineering | `gate_cse` | GATE Computer Science (CS) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
+| Engineering | `gate_cs` | GATE Computer Science and IT (CS) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
+| Engineering | `gate_ec` | GATE Electronics & Communication (EC) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
+| Engineering | `gate_ce` | GATE Civil Engineering (CE) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
+| Engineering | `gate_da` | GATE Data Science & AI (DA) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
+| Engineering | `gate_ee` | GATE Electrical Engineering (EE) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
+| Engineering | `gate_me` | GATE Mechanical Engineering (ME) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
 | Medical | `neet_ug` | NEET UG |  | A | public PDFs (official) + coaching mirrors | Pen & paper (OMR) | https://neet.nta.nic.in |
 | Medical | `neet_pg` | NEET PG |  | C | not released | CBT (single shift) | https://natboard.edu.in |
 | Medical | `ini_cet` | INI-CET |  | C | not released | CBT | https://www.aiimsexams.ac.in |
