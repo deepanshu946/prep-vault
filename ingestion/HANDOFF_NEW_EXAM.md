@@ -110,6 +110,15 @@ The JEE tagger learns from tagged JEE questions and knows only JEE chapters. Ano
 - Push explicitly: `git push -u origin <branch>:<branch>` (a new branch created from `origin/main` tracks main by default - never plain `git push`). Open/refresh a **draft** PR. The user merges; Cloudflare Pages deploys main.
 - Backup: `ingestion/review_state/` holds a snapshot of the irreplaceable, git-ignored `data/review` parts (Paddle reads `paddle.json`, review `marks.json`, rejects/tag queues): refresh it before risky operations (reboots, machine changes).
 - Keep `ingestion/HANDOFF.md` (status table + what is next) and memory notes current; end each session with: what was done, where it lives (path/branch/PR), the next command.
+- **Publishing to the live store (separate step, after merge, not the agent's job to run):** git (`content/*.json`) is
+  the source of truth, but the deployed site can read content from Supabase Postgres (questions/papers) + AWS S3 behind
+  CloudFront (images) instead of the static JSON, via `tools/publish_supabase.py` (`--dry-run`/`--db`/`--images`/`--verify`;
+  full setup in `supabase/README.md`). Flow once the PR is merged: `tools/build_all.py` -> `npm run content` (in `web/`)
+  -> `publish_supabase.py` (db then images) -> `--verify`. Draft papers (`meta.draft`) are skipped, same as the static
+  build. **Agents build the exam and open the PR; they do not run the publish step themselves** - tell the user to run
+  it after merging. Needs `.env.publish` (git-ignored secrets); never print its values or edit it for the user. Not
+  paywall-safe yet: the anon key can read every row including answers, and images are public via CloudFront - flag this
+  if a new exam is meant to be paid.
 
 ## 8. Gotchas that already cost time
 - `python3 tools/jee_text.py` **with no argument runs `apply`** (regenerates content from `tools/jee_text`, no backup). Uncommitted content edits are overwritten; commit or stash first.
@@ -125,3 +134,4 @@ The JEE tagger learns from tagged JEE questions and knows only JEE chapters. Ano
 
 ## 9. Definition of done for an exam
 Every in-scope paper: PDFs + keys inventoried; one PNG per question with a verified subject and official answer; Paddle-read; reviewed by the user; rejects transcribed; every question text + tagged (chapter/subtopic of that exam's own syllabus, of its own subject); `python3 tools/build_all.py` exits 0; papers practice-ready; committed and pushed on a branch with a draft PR; held papers listed with the reason; handoff/memory updated.
+That's the agent's finish line. Getting the merged content live on Supabase/S3 (section 7) is a separate step the user runs after merging - not part of "done" for the agent.
