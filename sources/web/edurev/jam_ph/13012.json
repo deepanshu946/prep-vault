@@ -1,0 +1,249 @@
+{
+ "url": "https://edurev.in/test/13012",
+ "title": "Linear Algebra MCQ Level - 1",
+ "course": "Physics Exam › Physics Tests › Topic wise Tests for IIT JAM Physics › Linear Algebra MCQ Level - 1 - Physics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Let A be an m × n matrix with row rank = r = column rank. The dimension of the space of solutions of the system of linear equations AX = 0 is:",
+   "options": [
+    "n − r",
+    "n + r",
+    "r",
+    "min(m, n) − r"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By the Rank-Nullity Theorem, for a matrix A of order m × n (which represents a linear transformation from Rⁿ to Rᵐ):\nRank(A) + Nullity(A) = n\nHere, Nullity(A) is the dimension of the null space, which is exactly the space of solutions of the homogeneous system of linear equations AX = 0.\nGiven that Rank(A) = r.\nTherefore, the dimension of the solution space = Nullity(A) = n − r."
+  },
+  {
+   "n": 2,
+   "stem": "What would be the dimension for the general solution of the homogeneous system.\n x_1 + 2x_2 – 3x_3 + 2x_4 – 4x_5 = 0\n 2x_1 + 4x_2 – 5x_3 + x_4 – 6x_5 = 0\n 5x_1 + 10x_2 – 13x_3 + 4x_4 – 16x_5 = 0",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider the coefficient matrix,\n\n\n \nThe system in echelon form has three free variables,  x_3, x_4, x_5\nhence dim = 3\nThe correct answer is: 3"
+  },
+  {
+   "n": 3,
+   "stem": "If A = [[cos α, −sin α], [sin α, cos α]], then A⁻¹ is equal to:",
+   "options": [
+    "[[sin α, cos α], [−cos α, sin α]]",
+    "[[cos α, sin α], [−sin α, cos α]]",
+    "[[−cos α, sin α], [sin α, −cos α]]",
+    "[[−sin α, cos α], [cos α, −sin α]]"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the matrix:\nA = [[cos α, −sin α], [sin α, cos α]]\nTo find the inverse of A (A⁻¹), we first calculate the determinant of A (|A|):\n|A| = (cos α)(cos α) − (−sin α)(sin α)\n|A| = cos² α + sin² α = 1\nNext, we find the adjugate matrix, adj(A), which for a 2 × 2 matrix [[a, b], [c, d]] is [[d, −b], [−c, a]]:\nadj(A) = [[cos α, sin α], [−sin α, cos α]]\nNow, the inverse is given by A⁻¹ = (1 / |A|) × adj(A):\nA⁻¹ = (1 / 1) × [[cos α, sin α], [−sin α, cos α]]\nA⁻¹ = [[cos α, sin α], [−sin α, cos α]]"
+  },
+  {
+   "n": 4,
+   "stem": "A matrix M has eigen values 1 and 4 with corresponding eigen vectors (1, –1)^T  and  (2, 1)^T, respectively. Then M  is :",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9ca24092-3e94-4048-8770-125a4ac5c8ef_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/89e07c58-d151-4471-8866-5178e46d14c5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/84afc5ff-2e0b-49b1-b3b0-a282d292c91d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f77b253b-9fa3-4722-aef8-cb7b9ccf6a6b_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/9ca24092-3e94-4048-8770-125a4ac5c8ef_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/89e07c58-d151-4471-8866-5178e46d14c5_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/84afc5ff-2e0b-49b1-b3b0-a282d292c91d_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f77b253b-9fa3-4722-aef8-cb7b9ccf6a6b_lg.jpg"
+    ]
+   ],
+   "explanation": "We know that if λ is an eigenvalue of M, then X is the corresponding eigen vector then,\n\na_12 – a_22 = –1       ...(2)\n\n2a_21 + a_22 = 4         ...(4)\nSolving (1), (2), (3), (4), we get\na_11 = 3, a_12 = 2, a_21 = 1, a_22 = 2\n\nThe correct answer is:"
+  },
+  {
+   "n": 5,
+   "stem": "If A is a square matrix such that the rank of A is 5 and the nullity of A is 3, then the order of A is:",
+   "options": [
+    "5",
+    "8",
+    "3",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The rank of a matrix is the dimension of its column space (or row space), and the nullity is the dimension of its null space.\nBy the Rank-Nullity Theorem for a square matrix A of order n × n:\nRank(A) + Nullity(A) = n\nGiven:\nRank(A) = 5\nNullity(A) = 3\nTherefore, the order of the matrix (n) will be:\nn = 5 + 3 = 8"
+  },
+  {
+   "n": 6,
+   "stem": "The three equations,\n –2x + y + z = a\n x – 2y + z = b\n x + y – 2z = c\n will have no solution, unless :",
+   "options": [
+    "a + b + c = 0",
+    "The given system will always be inconsistent",
+    "a^2 + b^2 + c^2 = 0",
+    "a(b + c) = 0"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Hence, the system won't contain any solution unless a + b + c becomes 0.\nThe correct answer is: a + b + c = 0"
+  },
+  {
+   "n": 7,
+   "stem": "Solving  will give,",
+   "options": [
+    "(0 0 0)^T",
+    "(–1 2 1)^T",
+    "(1 2 1)^T",
+    "Solution doesn't exist"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7ff582cf-ef5f-4912-87af-50bab12e5c43_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7ff582cf-ef5f-4912-87af-50bab12e5c43_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider the coefficient matrix, say  A, i.e.\n\n= 1(6 + 1) + 1(3+2) + 1(1 – 4)\n= 9 ≠ 0\nHence, rank  A = 3 = Number of unknowns.\n∴ There will be only one solution of the given matrix equation and that is\nx = y = z = 0.\nThe correct answer is: (0 0 0)^T"
+  },
+  {
+   "n": 8,
+   "stem": "The matrix A is given by A = [[1, 4], [−2, 9], [−3, −8]]. The transpose of this matrix is:",
+   "options": [
+    "[[1, −2, −3], [4, 9, −8]]",
+    "[[1, 4], [−2, 9]]",
+    "[[1, 4], [−2, 9], [−3, 8]]",
+    "[[−1, 2, 3], [−4, −9, 8]]"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given matrix A is of order 3 × 2:\nA = [[1, 4], [−2, 9], [−3, −8]]\nThe transpose of a matrix is obtained by interchanging its rows and columns. Therefore, the transpose matrix Aᵀ will be of order 2 × 3.\nRow 1 of A becomes Column 1 of Aᵀ.\nRow 2 of A becomes Column 2 of Aᵀ.\nRow 3 of A becomes Column 3 of Aᵀ.\nAᵀ = [[1, −2, −3], [4, 9, −8]]"
+  },
+  {
+   "n": 9,
+   "stem": "Find the values of x, y, z and w from the below condition.",
+   "options": [
+    "x = 1, y = 2, z = 3, w = 1",
+    "x = 1, y = 3, z = 4, w = 0",
+    "x = 2, y = 3, z = 8, w = 1",
+    "x = 1, y = 2, z = 4, w = 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/c41e4f16-620b-4a80-8d1a-f13a93e0361c_lg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/c41e4f16-620b-4a80-8d1a-f13a93e0361c_lg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "5z = 10 + 5 => 5z = 15 => z = 3 \n5x = 2 + z => 5x = 5 => x = 1 \n5y = 3 + 7 => 5y = 10 => y = 2 \n5w = 2 + 2 + w => 4w = 4 => w = 1."
+  },
+  {
+   "n": 10,
+   "stem": "Let P be a matrix of order m × n and Q be a matrix of order n × p, where n ≠ p. If rank(P) = n and rank(Q) = p, then rank(PQ) is:",
+   "options": [
+    "n",
+    "p",
+    "n + p",
+    "min(m, p)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For two matrices P (of order m × n) and Q (of order n × p), the rank of their product PQ satisfies the following properties:\n1. The rank of the product cannot exceed the rank of either matrix:\nRank(PQ) ≤ min(Rank(P), Rank(Q))\n2. By Sylvester's rank inequality:\nRank(PQ) ≥ Rank(P) + Rank(Q) − n\nGiven that Rank(P) = n and Rank(Q) = p, we can substitute these values into the inequalities.\nFrom the first property:\nRank(PQ) ≤ min(n, p)\nSince Q is an n × p matrix with rank p, it must be that p ≤ n. Therefore, min(n, p) = p. This gives:\nRank(PQ) ≤ p ... (Equation 1)\nFrom Sylvester's rank inequality:\nRank(PQ) ≥ n + p − n\nRank(PQ) ≥ p ... (Equation 2)\nCombining Equation 1 and Equation 2, we get:\nRank(PQ) = p"
+  }
+ ]
+}
