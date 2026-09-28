@@ -66,6 +66,14 @@ export async function loadChapter(subject: string, chapter: string): Promise<Que
   return doc.questions
 }
 
+/** One question by id (admin reports page). Static shards can't look up by id, so outside Supabase mode this is null. */
+export async function loadQuestion(id: string): Promise<Question | null> {
+  if (!SB) return null
+  const q = (await rows<{ doc: Question }>(`questions?select=doc&id=eq.${eq(id)}&order=seq`))[0]?.doc
+  if (q?.file) q.meta = (await metas())[q.file]
+  return q ?? null
+}
+
 /** "img/x.png" (content-relative) -> "/content/img/x.png", or the R2 base URL in supabase mode. */
 export const contentUrl = (u: string) => (/^img\//.test(u) ? `${SB && IMG ? IMG : '/content'}/${u}` : u)
 
