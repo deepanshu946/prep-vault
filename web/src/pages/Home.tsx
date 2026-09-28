@@ -67,8 +67,8 @@ const SAMPLES: Sample[] = [
 export function Home() {
   const { data, index, setTargets } = useApp()
   if (!data || !index) return null
-  const isNew = data.attempts.length === 0 && data.mocks.length === 0
-  return isNew ? <NewHome data={data} index={index} setTargets={setTargets} /> : <ReturningHome />
+  const hasBought = data.profile.entitlements.length > 0
+  return hasBought ? <ReturningHome /> : <NewHome data={data} index={index} setTargets={setTargets} />
 }
 
 // ============================== new / unentitled visitor ==============================

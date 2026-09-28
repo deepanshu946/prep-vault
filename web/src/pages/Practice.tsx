@@ -44,7 +44,7 @@ const KINDS: Record<Kind, { name: string; short: string; blurb: string; go: stri
   pyq: { name: 'Previous year papers', short: 'PYQ', go: 'Practise PYQs',
     blurb: 'Real questions from past official papers, grouped by the exam syllabus. Attempt a whole paper as a timed mock from Mocks.' },
   bank: { name: 'Question bank', short: 'Question bank', go: 'Practise the question bank',
-    blurb: 'Extra practice questions from mock tests and question sets. None are from past papers, and each links to where it came from.' },
+    blurb: 'Extra practice questions from mock tests and question sets. None are from past papers.' },
 }
 const inKind = (a: { file: string }, k: Kind) => (a.file.startsWith('pyq/') ? 'pyq' : 'bank') === k
 
@@ -233,7 +233,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   }, [inScope])
   const isUnlocked = (q: Q) => isQuestionUnlocked(q, owned, freeIdsByExam)
   const bms = new Set(data?.bookmarks.map((b) => b.qid))
-  const f = { ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), src: csv(sp.get('src')), verified: sp.get('verified') === '1', q: sp.get('q') }
+  const f = { ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), verified: sp.get('verified') === '1', q: sp.get('q') }
   const chKey = (q: Q) => `${q.subject}/${q.chapter}`
   // subtopic ids repeat across chapters, so in a section they are qualified by chapter
   const subKey = (q: Q) => (multi ? `${q.chapter}.${q.subtopic}` : q.subtopic)
@@ -243,16 +243,15 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     setSp(n, { replace: true })
   }
   // empty list = everything selected
-  const toggleIn = (k: 'ch' | 'sub' | 'type' | 'src', v: string, all: string[] = []) => {
+  const toggleIn = (k: 'ch' | 'sub' | 'type', v: string, all: string[] = []) => {
     const cur = f[k].length ? f[k] : all
     const nxt = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]
     set(k, all.length && nxt.length === all.length ? null : nxt)
   }
-  const groupOf = (q: Q) => q.file!.startsWith('pyq/') ? 'pyq' : q.file!.split('/')[1]
 
   const list = inScope.filter((q) => {
     const st = latest.get(q.id)
-    return (!f.ch.length || f.ch.includes(chKey(q))) && (!f.sub.length || f.sub.includes(subKey(q))) && (!f.type.length || f.type.includes(q.type)) && (!f.src.length || f.src.includes(groupOf(q))) && (!f.verified || !!q.verified) &&
+    return (!f.ch.length || f.ch.includes(chKey(q))) && (!f.sub.length || f.sub.includes(subKey(q))) && (!f.type.length || f.type.includes(q.type)) && (!f.verified || !!q.verified) &&
       (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)))
   })
   const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list.find(isUnlocked) ?? list[0]
@@ -288,8 +287,6 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const solved = inScope.filter((q) => latest.has(q.id))
   const a = acc(solved.map((q) => latest.get(q.id)!))
   const count = (pred: (q: Q) => boolean) => inScope.filter(pred).length
-  const groups = [...new Set(inScope.map(groupOf))]
-  const groupName = (g: string) => g === 'pyq' ? 'Official papers (PYQ)' : index.bank.find((b) => b.group === g)?.name?.split(/[(,·]/)[0].trim() ?? g
   const idx = open ? list.findIndex((q) => q.id === open.id) : -1
   const next = list[idx + 1]
 
@@ -351,9 +348,6 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           <div><h5>Answer key</h5><div className="cks">
             <label><input type="checkbox" checked={f.verified} onChange={() => set('verified', f.verified ? null : '1')} /> Verified only <small>{count((q) => !!q.verified)}</small></label>
           </div></div>
-          {groups.length > 1 && <div><h5>Source</h5><div className="cks">
-            {groups.map((g) => <label key={g}><input type="checkbox" checked={!f.src.length || f.src.includes(g)} onChange={() => toggleIn('src', g, groups)} /> {groupName(g)} <small>{count((q) => groupOf(q) === g)}</small></label>)}
-          </div></div>}
         </div>
         <div className="card qlist">
           {err && <p className="err pad">{err}</p>}
@@ -370,7 +364,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
                   : <span className="sdot lock" aria-label="locked">🔒</span>}
                 <span>
                   <Md inline className="stem">{stemPreview(q.stem)}</Md>
-                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span><span>{sourceTag(q)}</span>{q.number ? <span>· Q.{q.number}</span> : null}{!unlocked ? <span className="qflag">· locked</span> : q.corrected ? <span className="qflag fixed">· answer corrected</span> : q.flag && !q.dropped ? <span className="qflag">· under review</span> : null}{bms.has(q.id) && <span>· bookmarked</span>}</span>
+                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span>{kindOf(q) === 'pyq' && <span>{sourceTag(q)}</span>}{q.number ? <span>· Q.{q.number}</span> : null}{!unlocked ? <span className="qflag">· locked</span> : q.corrected ? <span className="qflag fixed">· answer corrected</span> : q.flag && !q.dropped ? <span className="qflag">· under review</span> : null}{bms.has(q.id) && <span>· bookmarked</span>}</span>
                 </span>
               </button>
             )
@@ -387,10 +381,10 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               )}
               {isUnlocked(open) ? (
                 <Question key={open.id} q={open} mode="practice" label={open.number ? `Q.${open.number}` : `#${idx + 1}`}
-                  crumbs={`${sourceTag(open)} · ${chOf(open)?.subj?.name} › ${chOf(open)?.ch.name} › ${chOf(open)?.ch.subtopics[open.subtopic] ?? open.subtopic}`}
+                  crumbs={`${kindOf(open) === 'pyq' ? `${sourceTag(open)} · ` : ''}${chOf(open)?.subj?.name} › ${chOf(open)?.ch.name} › ${chOf(open)?.ch.subtopics[open.subtopic] ?? open.subtopic}`}
                   response={resp} onResponse={setResp} onCheck={check}
                   bookmarked={bms.has(open.id)}
-                  onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: sourceTag(open), at: Date.now() })}
+                  onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: kindOf(open) === 'pyq' ? sourceTag(open) : (chOf(open)?.ch.name ?? 'Bank'), at: Date.now() })}
                   onReport={(reason, text) => report({ qid: open.id, reason, text })}
                   solutionLocked={examsOf(open).some((e) => owned.includes(e)) ? undefined : (() => {
                     const ex = unlockExamFor(open, exam ?? undefined) ?? ''
