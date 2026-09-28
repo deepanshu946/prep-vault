@@ -99,7 +99,8 @@ def entries(site, exam):
     for k, q in candidates(site, exam):
         if isinstance(q["key"], list) and not q["key"]:
             continue
-        if not 2 <= len(q["options"]) <= 5 or (not isinstance(q["key"], list) and not expl_ok(q)):
+        is_nat = not q["options"]
+        if not is_nat and (not 2 <= len(q["options"]) <= 5 or (not isinstance(q["key"], list) and not expl_ok(q))):
             continue
         if q["images"]:  # figure question: needs its downloaded images
             li = local_imgs(site, q)
@@ -162,8 +163,9 @@ def write(site, exam):
             continue
         sub, c, tt = t.split("/")
         f, n = k.split("#")
+        typ = "nat" if not q["options"] else ("msq" if isinstance(q["key"], list) else "mcq")
         d = {"id": f"{site}-{exam}-{f}-q{int(n):02d}", "subject": sub, "chapter": c, "subtopic": tt, "exam_tags": [exam],
-             "type": "msq" if isinstance(q["key"], list) else "mcq",
+             "type": typ,
              "stem": q["stem"], "options": q["options"], "answer": q["key"], "solution": sol, "images": q["images"], "reviewed": False,
              "source_url": q["url"], "source_label": f"{SITES[site]} · {q['title']}"}
         if auto:
