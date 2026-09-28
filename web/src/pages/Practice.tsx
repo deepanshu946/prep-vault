@@ -121,6 +121,9 @@ export function PracticeKind({ kind }: { kind: Kind }) {
   )
 }
 
+/** Rows rendered per page in the question list; each row parses markdown+KaTeX, so long lists (chapters/sections can
+ * run into the thousands) render this many at a time instead of freezing the tab on navigation. "Load more" grows it. */
+const PAGE_SIZE = 100
 const STATUS = ['all', 'unsolved', 'wrong', 'bookmarked'] as const
 const TYPES = ['mcq', 'msq', 'nat'] as const
 const csv = (s: string | null) => (s ? s.split(',').filter(Boolean) : [])
@@ -197,6 +200,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const [resp, setResp] = useState<Response>(null)
   const [showFilters, setShowFilters] = useState(false)
   const [focus, setFocus] = useState(false)
+  const [visible, setVisible] = useState(PAGE_SIZE)
   const pane = useRef<HTMLDivElement>(null)
   const sec = index && section ? examSections(index.taxonomy, sectionExam).find((x) => x.id === section) : undefined
   const chs = useMemo(() => {
@@ -254,6 +258,10 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     return (!f.ch.length || f.ch.includes(chKey(q))) && (!f.sub.length || f.sub.includes(subKey(q))) && (!f.type.length || f.type.includes(q.type)) && (!f.verified || !!q.verified) &&
       (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)))
   })
+  // reset how many rows are rendered whenever the scope or filters change, so a new list always starts on page one
+  const filterKey = `${scopeKey}|${exam ?? ''}|${kind ?? ''}|${f.ch.join()}|${f.sub.join()}|${f.status}|${f.type.join()}|${f.verified}`
+  useEffect(() => { setVisible(PAGE_SIZE) }, [filterKey])
+  const shown = list.slice(0, visible)
   const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list.find(isUnlocked) ?? list[0]
   const sw = useStopwatch(open?.id ?? '')   // declared here: needs `open`, and must stay above the early returns
   // Esc leaves focus mode, F enters/leaves it (ignored while typing in a field)
@@ -289,6 +297,12 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const count = (pred: (q: Q) => boolean) => inScope.filter(pred).length
   const idx = open ? list.findIndex((q) => q.id === open.id) : -1
   const next = list[idx + 1]
+  // stepping past the loaded page with "Next question" grows it so the list scrolls into view instead of going blank
+  const goNext = () => {
+    if (!next) return
+    set('q', next.id)
+    setVisible((v) => (idx + 2 > v ? Math.ceil((idx + 2) / PAGE_SIZE) * PAGE_SIZE : v))
+  }
 
   const check = () => {
     if (!open) return
@@ -304,7 +318,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           <span className="mono muted fb-count">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''} · {solved.length}/{inScope.length} solved</span>
           <span className="fb-act">
             {open && <TimerChip sw={sw} />}
-            {next && <button className="btn sm" onClick={() => set('q', next.id)}>Next →</button>}
+            {next && <button className="btn sm" onClick={goNext}>Next →</button>}
             <button className="ibtn" onClick={() => setFocus(false)} aria-label="Leave focus mode" title="Leave focus mode (Esc)">{ICON.shrink}</button>
           </span>
         </div>
@@ -353,7 +367,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           {err && <p className="err pad">{err}</p>}
           {!qs && !err && <p className="muted pad">Loading questions…</p>}
           {qs && !list.length && <p className="muted pad">No questions match these filters{inScope.length ? '' : ' for your target exams'}.</p>}
-          {list.map((q) => {
+          {shown.map((q) => {
             const st = latest.get(q.id)
             const unlocked = isUnlocked(q)
             const go = () => unlocked ? set('q', q.id) : nav(`/exams/${unlockExamFor(q, exam ?? undefined)}/unlock`)
@@ -369,6 +383,15 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               </button>
             )
           })}
+          {list.length > shown.length && (
+            <div className="qlist-more">
+              <div className="qlist-more-info">
+                <span className="mono muted">{shown.length} of {list.length}</span>
+                <Bar v={(100 * shown.length) / list.length} />
+              </div>
+              <button className="btn sm" onClick={() => setVisible((v) => v + PAGE_SIZE)}>Load 100 more</button>
+            </div>
+          )}
         </div>
         <div className="pv" ref={pane}>
           {open && (
@@ -395,7 +418,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               )}
               <div className="row between">
                 <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}</span>
-                {next && <button className="btn" onClick={() => set('q', next.id)}>Next question →</button>}
+                {next && <button className="btn" onClick={goNext}>Next question →</button>}
               </div>
             </div>
           )}
