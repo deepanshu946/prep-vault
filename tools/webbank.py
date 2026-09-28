@@ -127,8 +127,10 @@ def entries(site, exam):
             allowed = {c for c in allowed_all if c.startswith("bio/")}
         for rx, chs in RESTRICT:
             if re.search(rx, q["title"]) and "Mock Test" not in q["title"]:
-                allowed, prior = allowed_all & set(chs), chs[0]
-                break
+                inter = allowed_all & set(chs)
+                if inter:  # a title match that names another exam's chapters doesn't apply here; keep scanning
+                    allowed, prior = inter, chs[0] if chs[0] in inter else next(iter(inter))
+                    break
         t = autotag(q["stem"], " ".join(q["options"]), allowed or allowed_all, prior)
         if t and t in SUBS:
             out.append((site, k, q, t))
