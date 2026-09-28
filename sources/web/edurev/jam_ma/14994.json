@@ -1,0 +1,552 @@
+{
+ "url": "https://edurev.in/test/14994",
+ "title": "Differential Equations - 1",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Differential Equations - 1 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Let k be real constant. The solution of the differential equations  satisfies the relation",
+   "options": [
+    "y - z = ke^3x",
+    "y + z = ke^-x",
+    "3y + z = ke^3x",
+    "3y + z = ke^-3x"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/b85a1494-f778-46dc-a10a-2dec08d4c5e1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/b85a1494-f778-46dc-a10a-2dec08d4c5e1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "we have dy/dx = 2y + z and ...(i)\ndz/dx = 3y  ...(ii)\nfrom 3 (i) l (ii), we get \n\nimplies \non integrating, we get\n\nimplies ln(3y + z) = 3x + c\nSo, 3y + z = ke^3x"
+  },
+  {
+   "n": 2,
+   "stem": "Find the General Solution of the given differential equation.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a2c5b846-efd8-42be-9fd5-1b1b308cc6e7_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/13957ec3-22b2-4469-a725-ee6483a98e01_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/40f95c8d-fa62-4da4-976e-d69a7985d733_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6f1fd524-ec61-4431-b7d8-ec31059f4856_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/986c8609-2ea0-4e82-88d8-b792f91d1874_lg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a2c5b846-efd8-42be-9fd5-1b1b308cc6e7_lg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/13957ec3-22b2-4469-a725-ee6483a98e01_lg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/40f95c8d-fa62-4da4-976e-d69a7985d733_lg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6f1fd524-ec61-4431-b7d8-ec31059f4856_lg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/986c8609-2ea0-4e82-88d8-b792f91d1874_lg"
+    ]
+   ],
+   "explanation": "This special case where D has a co-efficient is solved using Legendre’s method. \nLet log⁡(8x + 7) = z \nThen, e^z = 8x + 7\n\nSubstituting this in the equation, \n8Dy + 2y = x \ny(8D + 2) = x \nThus the auxiliary equation is 8D + 2 = 0 \nThus, D = -1 / 4\n\n\n(Solving by substituting powers of e^z)\n\nThe General solution is C.F + P.I ="
+  },
+  {
+   "n": 3,
+   "stem": "The differential equation 2ydx - (3y - 2x)dy = 0",
+   "options": [
+    "exact and homogeneous but not linear",
+    "homogeneous and linear but not exact",
+    "exact and linear but not homogeneous",
+    "exact, homogeneous and linear"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option D is correct.\nM(x,y) = 2y and N(x,y) = 2x - 3y.\nCompute the partial derivatives: ∂M/∂y = 2 and ∂N/∂x = 2. Since these are equal, the differential form is exact.\nBoth M and N are homogeneous of degree 1 (each term scales linearly with a common factor), so the equation is homogeneous.\nRearrange to express dx/dy: dx/dy = (3y - 2x)/(2y) = 3/2 - x/y. This can be written as dx/dy + (1/y)·x = 3/2, which is a first-order linear equation in the dependent variable x with independent variable y.\nTherefore the equation is exact, homogeneous, and also linear when viewed as an ODE for x(y); hence option D is correct."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the differential equation 2 cos (y^2)dx - xy sin (y^2)dy = 0",
+   "options": [
+    "e^x is an integrating factor",
+    "e^-x is an integrating factor",
+    "3x is an integrating factor",
+    "x^3 is an integrating factor"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2(cos(y²)) dx - xy sin(y²) dy  \n∂M/∂y = -2 sin(y²) ⋅ (2y)  \n       = -4y sin(y²)  \n∂N/∂x = -y sin(y²)  \n(∂M/∂y - ∂N/∂x) / N = (+3y sin(y²)) / (+x y sin(y²)) = 3/x  \n∴ If I = e^(∫(3/x) dx) = x³."
+  },
+  {
+   "n": 5,
+   "stem": "If the general solutions of a differential equation are (y + c)^2 = cx, where c is an arbitrary constant, then the order and degree of differential equation is",
+   "options": [
+    "1, 2",
+    "2, 1",
+    "1, 3",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There will only one constant in the first-order differential equation. Differentiating the given equation.\n\n \nPutting the value of c in Eq. (1) and simplifying we will get a first-order and second-degree equation. Hence, (A) is the correct answer."
+  },
+  {
+   "n": 6,
+   "stem": "An integration factor of  is",
+   "options": [
+    "xe^3x",
+    "3xe^x",
+    "xe^x",
+    "x^3e^x"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/55389a15-81d7-4cdb-988c-3db66f31df3d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/55389a15-81d7-4cdb-988c-3db66f31df3d_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "we have"
+  },
+  {
+   "n": 7,
+   "stem": "The general solution of \n (Here c_1 and c_2 are arbitrary constants.)",
+   "options": [
+    "(c_1 + c_2x )e^3x",
+    "(c_1 + c_2 In x)x^3",
+    "(c_1 + c_2x )x^2",
+    "(c_1 + c_2 In x)e^x2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a07f5a4-a2e9-4ffb-b2ae-4dace9472f8b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a07f5a4-a2e9-4ffb-b2ae-4dace9472f8b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let z = log x, Then\n\nThe differential equation changes to\n\nimplies\n\nSo,"
+  },
+  {
+   "n": 8,
+   "stem": "Solution of the differential equation",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/dcdca399-46b9-4d32-8937-ef79d90f99c6_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e1b8955c-40d8-4091-8e1a-49ced5f4e1d3_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/253a9452-06c3-4611-9626-0947ef540247_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/0ff597a2-f73b-4502-b062-e664bbda214d_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f7fd5dae-2a73-4bc8-965d-62f7819f5e5e_lg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/dcdca399-46b9-4d32-8937-ef79d90f99c6_lg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e1b8955c-40d8-4091-8e1a-49ced5f4e1d3_lg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/253a9452-06c3-4611-9626-0947ef540247_lg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/0ff597a2-f73b-4502-b062-e664bbda214d_lg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f7fd5dae-2a73-4bc8-965d-62f7819f5e5e_lg"
+    ]
+   ],
+   "explanation": "=> x^2 ln⁡x dy - xy dy=xy dx – y^2 ln⁡y dx …….dividing by x^2 y^2 then\n\n\non integrating we get\n\nwhere c is a constant of integration."
+  },
+  {
+   "n": 9,
+   "stem": "Let y_1(x) and y_2(x) be linearly independent solutions of the differential equation y'' + P(x)y' + Q(x)y = 0, where P(x) and Q(x) are continuous functions on an interval I. Then y_3(x) = ay_1(x) + by_2(x) and y_4(x) = cy_1(x) + dy_2(x) are linearly independent solutions of the given differential equation if",
+   "options": [
+    "ad = bc",
+    "ac = bd",
+    "ad ≠ bc",
+    "ac ≠ bd"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the linear homogeneous differential equation:\ny'' + P(x)y' + Q(x)y = 0\nWe are given that y_1(x) and y_2(x) are linearly independent solutions.\nLet y_3(x) = ay_1(x) + by_2(x) and y_4(x) = cy_1(x) + dy_2(x).\ny_3(x) and y_4(x) will be linearly dependent if one is a constant multiple of the other, i.e., y_3(x) = k y_4(x) for some constant k.\nay_1(x) + by_2(x) = k[cy_1(x) + dy_2(x)]\n(a - kc)y_1(x) + (b - kd)y_2(x) = 0\nSince y_1(x) and y_2(x) are linearly independent, the coefficients of y_1 and y_2 must be zero:\na - kc = 0 ⇒ k = a/c\nb - kd = 0 ⇒ k = b/d\nEquating the values of k, we get:\na/c = b/d ⇒ ad = bc\nThus, y_3(x) and y_4(x) are linearly dependent if ad = bc.\nConsequently, they will be linearly independent if ad ≠ bc.\n\nAlternative Method (Wronskian):\nTwo solutions are independent if their Wronskian is non-zero.\nW(y_3, y_4) = y_3y_4' - y_3'y_4\n= (ay_1 + by_2)(cy_1' + dy_2') - (ay_1' + by_2')(cy_1 + dy_2)\n= ac y_1y_1' + ad y_1y_2' + bc y_2y_1' + bd y_2y_2' - ac y_1'y_1 - ad y_1'y_2 - bc y_2'y_1 - bd y_2'y_2\n= ad(y_1y_2' - y_1'y_2) - bc(y_1y_2' - y_1'y_2)\n= (ad - bc) W(y_1, y_2)\nSince y_1 and y_2 are independent, W(y_1, y_2) ≠ 0.\nFor y_3 and y_4 to be independent, W(y_3, y_4) ≠ 0, which requires ad - bc ≠ 0, or ad ≠ bc."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the differential equations, satisfying y(0) = 0,  where  This initial value problem",
+   "options": [
+    "has a continuous solution which is not differentiable at x = 0",
+    "has a continuous solution which is differentiable at x = 0",
+    "has a continuous solution which is differentiable on R",
+    "does not have a continuous solution on R."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0ead4fa3-d56d-4637-a6b9-1e1e274d1059_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5b29ce67-267e-42ea-bf56-35af919b0898_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0ead4fa3-d56d-4637-a6b9-1e1e274d1059_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5b29ce67-267e-42ea-bf56-35af919b0898_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "we have \nor, \nThus, \nimplies y = x^2 + c for x ≤ 0,\nbut y(0) = 0 implies c = 0\nSo,"
+  },
+  {
+   "n": 11,
+   "stem": "The particular integral of the differential equation \n y\" + y' + 3y = 5 cos(2x + 3) is",
+   "options": [
+    "2 cos(2x + 3) - sin (2x + 3)",
+    "2 sin (2x + 3) + cos(2x + 3)",
+    "sin (2x + 3) - 2 cos (2x + 3)",
+    "2 sin (2x + 3) - cos (2x + 3)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "we have (D^2 + D + 3)y = 5 cos(2x + 3)\nSo,"
+  },
+  {
+   "n": 12,
+   "stem": "The general solution of differential equation\n 4x^2y\" - 8xy' + 9y = 0 is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fa403574-8b4f-4ddf-ba81-843c15e9f8d4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/aa411d0e-ef32-42bf-8bb0-b96131c73dee_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8d319a43-907a-4cad-b47b-93d184429b03_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d9808fe6-3986-4a5c-a487-e42ba9ae9e93_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fa403574-8b4f-4ddf-ba81-843c15e9f8d4_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/aa411d0e-ef32-42bf-8bb0-b96131c73dee_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8d319a43-907a-4cad-b47b-93d184429b03_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d9808fe6-3986-4a5c-a487-e42ba9ae9e93_lg.jpg"
+    ]
+   ],
+   "explanation": "Let z = log x, Then \n\nSo, The differential equation becomes\n\nSo,"
+  },
+  {
+   "n": 13,
+   "stem": "What is the order of the non-homogeneous partial differential equation,",
+   "options": [
+    "Order-3",
+    "Order-0",
+    "Order-1",
+    "Order-2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/35af622e-6f05-4321-bd43-02213db70dca_lg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/35af622e-6f05-4321-bd43-02213db70dca_lg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The order of an equation is defined as the highest order derivative present in the equation and hence from the equation,it is clear that it of 2^nd order."
+  },
+  {
+   "n": 14,
+   "stem": "If g(x, y)dx + (x + y )dy = 0 is an exact differential equation and if g(x, 0) = x^2, then the general solution of the differential equation is",
+   "options": [
+    "2x^3 + 2xy + y^2 = c",
+    "2x^3 + 6xy + 3y^2 = c",
+    "2x + 2xy + y^2 = c",
+    "x^2 + 2xy + y^2 = c"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "A general solution of the differential equation",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/933f3e4f-a28f-459f-87b8-6c91d5f13f47_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/726d399d-8e3d-43a7-8a28-4d35b64fe62f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9e00ab45-af66-480f-8925-12c0d3c00d51_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c18d19b9-4df8-47fd-a020-ef3335d7c7e7_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ef7d999f-cb49-4a3a-866c-0a940c6fa34d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/933f3e4f-a28f-459f-87b8-6c91d5f13f47_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/726d399d-8e3d-43a7-8a28-4d35b64fe62f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/9e00ab45-af66-480f-8925-12c0d3c00d51_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c18d19b9-4df8-47fd-a020-ef3335d7c7e7_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ef7d999f-cb49-4a3a-866c-0a940c6fa34d_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 16,
+   "stem": "Consider the differential equation dy/dx - y = -y² with the initial condition y(0) > 0. Then lim_x→∞ y(x) is equal to",
+   "options": [
+    "-1",
+    "0",
+    "1",
+    "∞"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given differential equation is:\ndy/dx - y = -y²\ndy/dx = y - y²\nRearranging the terms to separate the variables:\ndy / (y - y²) = dx\ndy / [y(1 - y)] = dx\nUsing partial fractions for the left side:\n[(1/y) + 1/(1 - y)] dy = dx\nIntegrating both sides:\n∫ (1/y) dy + ∫ [1/(1 - y)] dy = ∫ dx\nln|y| - ln|1 - y| = x + C\nln|y / (1 - y)| = x + C\ny / (1 - y) = ±e^x + C\nLet ±e^C = k. Then y / (1 - y) = k e^x\ny = k e^x - y k e^x\ny(1 + k e^x) = k e^x\ny(x) = (k e^x) / (1 + k e^x) = 1 / (1 + (1/k)e^-x)\nWe are given that y(0) > 0, which determines the constant k (k > 0 or k < -1, either way 1/k is a finite constant).\nWe need to find the limit of y(x) as x → ∞:\nlim_x→∞ y(x) = lim_x→∞ [1 / (1 + (1/k)e^-x)]\nSince e^-x → 0 as x → ∞, the denominator approaches 1 + 0 = 1.\nTherefore, lim_x→∞ y(x) = 1 / 1 = 1."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the differential equation dy/dx = ay - by², where a, b > 0 and y(0) = y_0 > 0. As x → +∞, the solution y(x) tends to",
+   "options": [
+    "0",
+    "a/b",
+    "b/a",
+    "y_0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given differential equation is:\ndy/dx = ay - by²\nThis is a Bernoulli equation. Divide the entire equation by y² (since y(0) > 0, y is not identically zero):\ny&supmin;² (dy/dx) - a y&supmin;¹ = -b\nLet z = y&supmin;¹. Differentiating both sides with respect to x:\ndz/dx = -y&supmin;² (dy/dx)\nSubstituting this back into the equation:\n-dz/dx - az = -b\ndz/dx + az = b\nThis is a linear differential equation of the form dz/dx + Pz = Q, where P = a and Q = b.\nThe integrating factor (I.F.) is:\nI.F. = e^∫ a dx = e^ax\nMultiplying the equation by the integrating factor, the solution is given by:\nz ⋅ e^ax = ∫ b ⋅ e^ax dx + C\nz ⋅ e^ax = (b/a) e^ax + C\nz = b/a + C e^-ax\nSubstitute back z = 1/y:\n1/y = b/a + C e^-ax\ny(x) = 1 / (b/a + C e^-ax)\nWe are given y(0) = y₀ > 0, which can be used to find C, but it is not necessary for evaluating the limit as x → +∞.\nSince a > 0, as x → +∞, the term e^-ax approaches 0.\nTherefore, 1/y → b/a + 0 = b/a.\nHence, y(x) → a/b as x → +∞."
+  },
+  {
+   "n": 18,
+   "stem": "Orthogonal trajectories of the family of curves (x - 1)^2 + y^2 + 2ax = 0 are the solution of the differential equation",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/b6294634-2571-47d3-9ada-1071e0cd4bfe_lg.jpg?w=800&amp;dpr=1.3",
+    "https://cn.edurev.in/ApplicationImages/Temp/09e21ce1-bdfd-4fb1-864e-6209a9b5f4e1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/29a3ff15-c271-4ba2-87ea-d4b139613f8c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3d33f317-ab33-4c30-962f-10a1619b7abd_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/b6294634-2571-47d3-9ada-1071e0cd4bfe_lg.jpg?w=800&amp;dpr=1.3"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/09e21ce1-bdfd-4fb1-864e-6209a9b5f4e1_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/29a3ff15-c271-4ba2-87ea-d4b139613f8c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3d33f317-ab33-4c30-962f-10a1619b7abd_lg.jpg"
+    ]
+   ],
+   "explanation": "Differentiating (x - 1)^2 + y^2 + 2ax = 0 with respect to x gives\n2(x - 1) + 2y(dy/dx) + 2a = 0.\nFrom the family equation, 2ax = -[(x - 1)^2 + y^2], so\na = -((x - 1)^2 + y^2)/(2x).\nSubstituting a into the differentiated equation and simplifying yields\nx^2 - y^2 - 1 + 2xy(dy/dx) = 0.\nFor orthogonal trajectories, replace the slope of the given family, dy/dx, by the negative reciprocal of the slope of the orthogonal curves. Let dy/dx denote the derivative for the orthogonal trajectories; then substitute dy/dx_of_family = -1/(dy/dx).\nReplacing and solving for dy/dx gives\ndy/dx = 2xy / (x^2 - y^2 - 1).\nThus the differential equation of the orthogonal trajectories is dy/dx = 2xy / (x^2 - y^2 - 1), which corresponds to option A."
+  },
+  {
+   "n": 19,
+   "stem": "The solution of differential equation  represents the family of",
+   "options": [
+    "straight lines",
+    "circles",
+    "parabolas",
+    "ellipses"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/147b1875-2194-49b8-adb2-c8a872277e35_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/147b1875-2194-49b8-adb2-c8a872277e35_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given equation, \nDividing both sides by 2x, we get \nThere is a linear differential equation of the form: \n\nThe integrating factor is found by:\n\nMultiply both sides of the equation by the integrating factor:\n\n\nThe solution  represents a family of parabolas. This is because the equation has the form of a quadratic curve (which describes a parabola). \nTherefore, the answer is c) parabolas"
+  },
+  {
+   "n": 20,
+   "stem": "Let  then sum of degree and order of given ordinary differential equation is",
+   "options": [
+    "3",
+    "2",
+    "none",
+    "1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2d81a25c-46fc-4ded-a058-ab193f618915_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2d81a25c-46fc-4ded-a058-ab193f618915_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, \nTaking the natural logarithm of both sides to eliminate the exponential term:\n\nThe order of a differential equation is the highest derivative present in the equation.\nHere, the highest derivative is y′′y''y′′ (second derivative), so the order of the equation is 2.\nThe degree of a differential equation is the exponent of the highest derivative, provided that the equation is polynomial in the derivatives.\nIn this case, the equation llny=y′+y′′ is not polynomial in y′ and y′′ due to the presence of the logarithmic function. Therefore, the degree is 1.\nThe order is 2, and the degree is 1.\nThus, the sum of the degree and order is 2+1=3\n(a) is the correct answer."
+  }
+ ]
+}

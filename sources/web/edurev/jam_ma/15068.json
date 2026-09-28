@@ -1,0 +1,469 @@
+{
+ "url": "https://edurev.in/test/15068",
+ "title": "Test: Group Theory -  6",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Group Theory -  6 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If the order of elements a, a^-1 ∈ G are m and n respectively, then",
+   "options": [
+    "m = n",
+    "m ≠ n",
+    "m = n = 0",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "understanding Element Order:\nThe order of an element a in G is the smallest positive integer m such that a^m = e.\nSimilarly, the order of a^-1 is the smallest positive integer n such that (a^-1)^n = e.\n\nKey Relationship:\nIf a^m = e, then taking the inverse of both sides gives (a^-1)^m = e. Thus, n divides m.\nSimilarly, since a = (a^-1)^-1, the order of a divides n.\nFrom these two, m = n.\n\nExamples to Verify:\nIn additive groups (e.g., Z_5) or multiplicative groups (e.g., symmetric group S_3), the order of an element and its inverse are always equal.\nFor instance, in S_3, a 3-cycle and its inverse both have order 3; a transposition (self-inverse) has order 2.\n\nConclusion:\nThe order of a and a^-1 must be equal in any group G. Option C is invalid because orders are positive integers (never 0)."
+  },
+  {
+   "n": 2,
+   "stem": "If G is a finite group, then for every a ∈ G, the order o f a is",
+   "options": [
+    "finite",
+    "infinite",
+    "zero",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a finite group G, the order (number of elements) of G is finite. By Lagrange's Theorem, the order of any element a in G (the smallest positive integer n such that a^n = e, where e is the identity) must divide the order of G. Since G is finite, every element a in G must have a finite order.\nConclusion:\nAll elements in a finite group have finite orders. The correct answer is A."
+  },
+  {
+   "n": 3,
+   "stem": "A one-one mapping of a finite group onto itself is",
+   "options": [
+    "isomorphism",
+    "homomorphism",
+    "automorphism",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A one-to-one (injective) mapping of a finite group onto itself is called an automorphism.\nAutomorphism: An automorphism is a bijective (both one-to-one and onto) homomorphism from a group to itself. Since the mapping is one-to-one and onto, it satisfies the definition of an automorphism.\n\nIsomorphism: An isomorphism is a bijective homomorphism between two groups, but in this case, we are dealing with a group mapping onto itself, so \"automorphism\" is the more specific term.\n\nHomomorphism: A homomorphism is a function between two groups that preserves the group operation, but it doesn't have to be bijective. Since we are specifically talking about a bijective mapping, the term \"automorphism\" is more appropriate.\n\nThus, the correct answer is:\nC: automorphism."
+  },
+  {
+   "n": 4,
+   "stem": "In the additive group G of integers, the order of inverse element a^-1,  a ∈ G is",
+   "options": [
+    "zero",
+    "one",
+    "infinity",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/c10fb148-009a-45e5-8496-40fa0a60c4f5_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/c10fb148-009a-45e5-8496-40fa0a60c4f5_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the additive group of integers G = (Z, +), the inverse element of an integer a is -a, since adding a and -a gives the identity element 0, i.e., a + (-a) = 0.\nOrder of an element in a group\nThe order of an element a in a group is the smallest positive integer n such that n * a = 0.\nIn the additive group of integers Z, no integer other than 0 has a finite order because for any nonzero integer a, n * a = 0 does not happen for any finite n.\nSince the inverse of any element a in Z is -a, and the operation is addition, the inverse element -a also has infinite order (because no nonzero integer can add up to zero except for zero itself).\nThus, the correct answer is:\nC: infinity."
+  },
+  {
+   "n": 5,
+   "stem": "Let R be the ring of all 2 × 2 matrices with integer entries. Which of the following subsets of R is an integral domain?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/c6b8f8eb-45a2-418c-86e4-52634c36d1be_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c621a674-d3b9-4ccf-841d-e9f061e816d0_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ec5158f6-ba4c-4ae0-ad26-b8bcc998bade_lg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3673d9c0-d3fe-4382-97dd-a762004a3b51_lg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c6b8f8eb-45a2-418c-86e4-52634c36d1be_lg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c621a674-d3b9-4ccf-841d-e9f061e816d0_lg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ec5158f6-ba4c-4ae0-ad26-b8bcc998bade_lg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3673d9c0-d3fe-4382-97dd-a762004a3b51_lg"
+    ]
+   ],
+   "explanation": "⇒ AB = BA ∀ A, B ∈ R\n⇒ R1 is commutative if AB = 0\n⇒ A = 0 or B = 0\n⇒ R1 has no zero divisors"
+  },
+  {
+   "n": 6,
+   "stem": "If G is a group, for a ∈ G, N (a) is the normalizer of a, then  x ∈ N(a)",
+   "options": [
+    "xa = ax",
+    "xa = e",
+    "ax = e",
+    "xa ≠ ax"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ab1348b3-d008-488f-be60-cecb9929fe52_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ab1348b3-d008-488f-be60-cecb9929fe52_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The normalizer of an element a in a group G, denoted as N(a), is the set of elements x in G such that xax⁻¹ = a. This means that x conjugates a to itself.\nIn other words, if x belongs to the normalizer N(a), the relationship that holds is:\nx * a = a * x\nThis is the condition for x being in the normalizer of a, because conjugation by x does not change a.\nThus, the correct answer is:\nA: xa = ax."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following is an even permutation",
+   "options": [
+    "f = ( 12) (1 3) (1 4) (2 5)",
+    "g = (1 2 3 4 5) (1 2 3) (4 5)",
+    "h = ( 1 2 3) (1 2 )",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(1 2 3)(1 2)= (1 3) odd permutation\n(1 2 3 4 5)(1 2 3)(4 5)=(4 1 3 2)= (4 2)(4 3)(4 1) odd permutation\n(1 2)(1 3)(1 4)(2 5)= even permutation.\ncorrect option should (1 2)(1 3)(1 4)(2 5)"
+  },
+  {
+   "n": 8,
+   "stem": "The product of even permutation is",
+   "options": [
+    "even permutation",
+    "odd permutation",
+    "neither even nor odd",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The product of even permutation is even permutation \neg : 4 * 6 = 24"
+  },
+  {
+   "n": 9,
+   "stem": "If H ⊂ K are two subgroups of G and if [G : H] = 8 and [G : K] = 4, then [K : H] is",
+   "options": [
+    "2",
+    "3",
+    "5",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 10,
+   "stem": "Let H = Z_2 x Z_6 and K = Z_2 x Z_4, then",
+   "options": [
+    "H is isomorphic to K, since both are cyclic.",
+    "H is isomorphic to K since 2 divides 6 and gcd(3,4) = 1",
+    "H is not isomorphic to K, since there is no homomorphism from H to K.",
+    "H is not isomorphic to K, since K is cyclic where as H is not."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct answer is C. H is not isomorphic to K, since there is no homomorphism from H to K."
+  },
+  {
+   "n": 11,
+   "stem": "Let G be a group of order 49, then",
+   "options": [
+    "G is abelian",
+    "G is non cyclic",
+    "G is non abelian",
+    "centre of G has order 7"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since wk that every group of order p^2 is abelian,\nwhere p is a prime integer.\n∴ Group of order p^2 is abelian also.\n∴ Group of order 7^2\n i.e. 49 is abelian and cyclic."
+  },
+  {
+   "n": 12,
+   "stem": "Which one is true?",
+   "options": [
+    "Every quotient group of a group is abelian and its converse is also true.",
+    "Every quotient group of a group is abelian but its converse is not true",
+    "Every quotient group of an abelian group is abelian and its converse is also true.",
+    "Every quotient group of an abelian group is abelian but the converse is not true."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct statement is:\nD: Every quotient group of an abelian group is abelian but the converse is not true.\nExplanation\nEvery quotient group of an abelian group is abelian: This is true. If the original group G is abelian, then any normal subgroup N of G will also make the quotient group G/N abelian. This is because the operation in G/N is induced by the operation in G, and if G is abelian, the commutative property carries over to the quotient group.\n\nThe converse is not true: This means that even though a quotient group is abelian, the original group may not necessarily be abelian. For example, the group S3 (the symmetric group on 3 elements) is non-abelian, but its quotient by a normal subgroup (like the alternating group A3) is abelian.\n\nThus, the statement D correctly captures both parts of the truth: every quotient group of an abelian group is abelian, but not every abelian quotient group implies the original group is abelian."
+  },
+  {
+   "n": 13,
+   "stem": "If G is a group and H is a subgroup of index 2 in G then choose the correct statement.",
+   "options": [
+    "H is a normal subgroup of G",
+    "H is not a normal subgroup of G",
+    "H is a subgroup of G",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If H is a subgroup of G and the index of H in G is 2 (i.e., [G : H] = 2), then there are exactly two cosets of H in G: the identity coset H itself, and one other coset, which we can denote as gH for some g ∈ G.\n\nA subgroup of index 2 is always normal in the group. This is because the left cosets and right cosets of H in G must coincide. In other words, for any g ∈ G, the cosets gH and Hg must be the same. This property is what defines a normal subgroup.\n\nTherefore, if the index of H in G is 2, H is always a normal subgroup of G.\nThus, the correct answer is:\nA: H is a normal subgroup of G."
+  },
+  {
+   "n": 14,
+   "stem": "which of the following is a semi group having such that only identity element  has its inverse",
+   "options": [
+    "(Z +)",
+    "(N, +)",
+    "(R, +)",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "A cyclic group can be generated by a/an ________ element.",
+   "options": [
+    "singular",
+    "non-singular",
+    "inverse",
+    "multiplicative"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A singular element can generate a cyclic group. Every element of a cyclic group is a power of some specific element which is known as a generator ‘g’."
+  },
+  {
+   "n": 16,
+   "stem": "{1, i, -i, -1} is __________",
+   "options": [
+    "semigroup",
+    "subgroup",
+    "cyclic group",
+    "abelian group"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The set of complex numbers {1, i, -i, -1} under multiplication operation is a cyclic group. Two generators i and -i will covers all the elements of this group. Hence, it is a cyclic group."
+  },
+  {
+   "n": 17,
+   "stem": "If H and K are subgroups of G, then",
+   "options": [
+    "HK is a subgroup but H ∩ K may not be a subgroup.",
+    "H  ∩ K is a subgroup but HK may not be a subgroup.",
+    "Either (a) or (b).",
+    "None of the above."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "H ∩ K is a subgroup: The intersection of two subgroups H and K is always a subgroup. This is because the intersection of two subgroups is closed under the group operation (if x, y ∈ H ∩ K, then x * y is also in both H and K), contains the identity element (since both subgroups contain the identity), and includes the inverse of each element (if x ∈ H ∩ K, then x⁻¹ ∈ H ∩ K).\n\nHK may not be a subgroup: The product of two subgroups H and K, denoted HK, is not necessarily a subgroup. For HK to be a subgroup, it needs to be closed under the group operation. In general, HK is only a subgroup if H and K are normal subgroups of G. If H and K are not normal subgroups, HK may fail to be closed under the group operation, meaning HK may not form a subgroup.\n\nThus, the correct answer is:\nB: H ∩ K is a subgroup but HK may not be a subgroup."
+  },
+  {
+   "n": 18,
+   "stem": "Let (Z +) denote the groups of all integers under addition, then the number of all automorphism of (Z, +) is",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Structure of (Z, +):\nThe group Z under addition is an infinite cyclic group generated by 1 (or -1).\n\nAutomorphisms of Cyclic Groups:\nFor a cyclic group G, an automorphism is uniquely determined by its action on a generator.\nIn Z, the generators are 1 and -1.\n\nPossible Automorphisms:\nIdentity Automorphism: Maps 1 → 1. This induces φ(n) = n for all n in Z.\nNegation Automorphism: Maps 1 → -1. This induces φ(n) = -n for all n in Z.\n\nNo Other Automorphisms Exist:\nSuppose φ(1) = m. For φ to be surjective, m must generate Z. The only generators of Z are ±1.\nIf φ(1) ≠ ±1, the image φ(Z) would be a proper subgroup (e.g., 2Z), violating surjectivity.\n\nConclusion:\nThere are exactly 2 automorphisms of Z: the identity and negation maps.\n\nFinal Answer:\nB: 2"
+  },
+  {
+   "n": 19,
+   "stem": "If N_1 and N_2 are the normal subgroups of G, then G/N_1 = G/N_2 if and only if",
+   "options": [
+    "N_1 ⊂ N_2",
+    "N_2 ⊂ N_1",
+    "N_1 = N_2",
+    "N_1,N_2 ⊂ N_1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If N1 and N2 are normal subgroups of G, then the quotient groups G/N1 and G/N2 are well-defined. The condition G/N1 = G/N2 means that the coset structure of G modulo N1 is the same as the coset structure of G modulo N2.\nFor the quotient groups to be equal, the normal subgroups N1 and N2 must be the same. Here's why:\nIf G/N1 = G/N2, then the set of cosets of N1 in G is identical to the set of cosets of N2 in G. This implies that N1 and N2 must be the same normal subgroup because cosets are determined by the normal subgroup.\n\nIf N1 and N2 are distinct normal subgroups, their quotient groups G/N1 and G/N2 will not be identical, because their coset structures would differ.\n\nThus, the condition G/N1 = G/N2 holds if and only if N1 = N2.\nTherefore, the correct answer is:\nC: N1 = N2."
+  },
+  {
+   "n": 20,
+   "stem": "Let G be a finite group of order 200, then the number of subgroup of G of order 25 is",
+   "options": [
+    "1",
+    "2",
+    "5",
+    "10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Group Order and Sylow Subgroups:\nGiven |G| = 200 = 2^3 x  5^2, we seek the number of subgroups of order 25 = 5^2. These are Sylow 5-subgroups.\n\nSylow's Third Theorem:\nThe number of Sylow 5-subgroups, n_5, must satisfy:\nn_5 divides ( |G| / 5^2 ) = 200 / 25 = 8,\nn_5 ≡ 1 mod 5.\n\nPossible Values for n_5:\nDivisors of 8: 1, 2, 4, 8.\nValues congruent to 1 mod 5: Only 1.\n\nConclusion:\nn_5 = 1, meaning there is exactly one Sylow 5-subgroup of order 25.\nThis subgroup is unique and normal in G.\n\nFinal Answer:\nA"
+  }
+ ]
+}

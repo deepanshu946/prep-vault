@@ -18,7 +18,8 @@ def get(url):
 
 def main(course_url):
     html = get(course_url)
-    topics = sorted(set(re.findall(r'(/[a-z0-9-]+-exam/topic-wise-tests-for-[a-z0-9-]+/topic/[a-z0-9-]+)', html)))
+    topics = sorted(set(re.findall(r'(/[a-z0-9-]+-exam/[a-z0-9-]+/topic/[a-z0-9-]+)', html))
+                     | set(re.findall(r'(/chapter/\d+_[A-Za-z0-9-]+)', html, re.I)))
     ids = set(re.findall(r'/test/(\d+)', html))
     print(f"# {len(topics)} topic pages", file=sys.stderr)
     for i, t in enumerate(topics):

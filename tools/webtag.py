@@ -336,6 +336,31 @@ phy/jamph-analog-electronics/opamp|op.amp|operational amplifier|inverting amplif
 phy/jamph-digital-electronics/number-systems|binary number|number system|hexadecimal|octal|1.?s complement|2.?s complement
 phy/jamph-digital-electronics/boolean-de-morgan|boolean algebra|de morgan|k.map|karnaugh
 phy/jamph-digital-electronics/logic-gates|logic gate|nand|nor|xor|xnor|truth table|and gate|or gate|not gate
+math/jama-sequences-series/sequences-convergence|sequence|bounded sequence|monotone sequence|cauchy sequence|bolzano.weierstrass|convergent sequence|divergent sequence|limit of a sequence|subsequence
+math/jama-sequences-series/series-tests|comparison test|ratio test|root test|absolute convergence|conditionally convergent|alternating series|leibniz|d.alembert|cauchy.s test for series
+math/jama-sequences-series/power-series|power series|radius of convergence|interval of convergence|term.wise differentiation|term.wise integration|taylor series expansion
+math/jama-real-functions/limit-continuity|continuity of a function|intermediate value|limit of a function|removable discontinuity|uniformly continuous|epsilon.delta
+math/jama-real-functions/differentiation-mvt|rolle.?s theorem|mean value theorem|l.?hospital|l.?h.pital|differentiability|derivative of a function
+math/jama-real-functions/taylor-extrema|taylor.?s theorem|maclaurin series|local maxima|local minima|global maxima|point of inflection|critical point
+math/jama-real-functions/riemann-integration|riemann integra|fundamental theorem of calculus|riemann sum|integrability|upper sum|lower sum
+math/jama-multivariable-functions/limit-continuity-mv|limit of a function of two variables|continuity of.*variables|multivariable limit
+math/jama-multivariable-functions/partial-total-derivatives|partial derivative|total derivative|mixed partial|chain rule.*variables|jacobian
+math/jama-multivariable-functions/extrema-mv|saddle point|maxima and minima of.*variables|lagrange multiplier|hessian
+math/jama-integral-calculus/double-triple-integrals|double integral|triple integral|change of order of integration|iterated integral
+math/jama-integral-calculus/areas-volumes|surface area.*integral|volume.*double integral|volume.*triple integral
+math/jama-differential-equations/first-order-odes|bernoulli equation|exact differential equation|integrating factor|homogeneous differential equation|separation of variables|orthogonal trajector|first.order (ordinary )?differential
+math/jama-differential-equations/second-order-odes|second.order (linear )?differential|constant coefficient|variation of parameters|cauchy.euler equation|auxiliary equation|complementary function
+math/jama-basic-algebra/permutations-combinations|permutation|combination|factorial|arrangement|selection of|npr|ncr|circular permutation
+math/jama-basic-algebra/binomial-theorem|binomial theorem|binomial expansion|binomial coefficient|pascal.?s triangle|general term.*expansion
+math/jama-matrices/linear-systems|system of linear equations|consistent system|homogeneous system|gaussian elimination|row echelon
+math/jama-matrices/rank-nullity-inverse|rank of a matrix|nullity|rank.nullity theorem|inverse of a matrix|determinant of|adjoint|cofactor|singular matrix|invertible matrix
+math/jama-matrices/eigenvalues-vectors|eigenvalue|eigenvector|characteristic polynomial|characteristic equation|diagonalizable|spectral
+math/jama-vector-spaces/basis-dimension|linear independence|linearly independent|basis of a vector space|dimension of a vector space|spanning set|subspace
+math/jama-vector-spaces/linear-transformations|linear transformation|matrix representation of|range space|null space|kernel of a linear|rank.nullity theorem for linear
+math/jama-groups/cyclic-abelian-groups|cyclic group|abelian group|non.abelian group|order of a group|order of an element|generator of a group
+math/jama-groups/permutation-groups|permutation group|symmetric group|cycle notation|transposition|alternating group|s_n\b
+math/jama-groups/subgroups-lagrange|subgroup|normal subgroup|quotient group|lagrange.?s theorem|coset|index of a subgroup
+math/jama-groups/homomorphisms|homomorphism|isomorphism|kernel of a homomorphism|automorphism|first isomorphism theorem
 """
 def _rx(pats):
     """Word-start boundary for every keyword; whole-word for short ones (<=4 chars) so 'cre', 'ras', 'line' don't hit inside words."""

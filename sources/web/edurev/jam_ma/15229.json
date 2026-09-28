@@ -1,0 +1,483 @@
+{
+ "url": "https://edurev.in/test/15229",
+ "title": "Test: Linear Algebra - 10",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Linear Algebra - 10 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Let {v_1, v_2, ........,v_16} be an ordered basis for V= C^16. If T is a linear transformation on V defined by T(v) = v_i+1 for 1 ≤ i ≤ 15 and T(v_16) = -(v_1 + v_2 + ... + v_16) Then,",
+   "options": [
+    "T is singular with rational eigen values",
+    "T is singular but has no rational eigen values",
+    "T is regular (invertible) with rational eigen values",
+    "T is regular but has no rational eigen values"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let B = {v_1, v_2, ........,v_16} be an ordered basis for V= C^16.\nIf T is a linear transformation on V defined by T(v) = v_i+1 for 1 ≤ i ≤ 15 and T(v_16) = -(v_1 + v_2 + .......+ v_16).\nThus, the matrix of T relative to the ordered basis B = {v_1, v_2, ........,v_16} is\n\nThen Rank [T_B]= 16\nHence, T is invertible and it has rational eigen values."
+  },
+  {
+   "n": 2,
+   "stem": "Let T : R^3 --> R^3 be a linear transformation defined by T(x, y, z) =(x + y - z, x + y + z, y - z)\n Then, the matrix of the linear transformation T with respect to the ordered basis B = {(0,1,0), (0,0,1), (1,0, 0)| of R^3 is",
+   "options": [
+    "",
+    "",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0ee5d242-bdae-44b9-bea4-17358129de44_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/72730617-e711-49a8-ac38-bdcf3b0f5280_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/cd587b64-de6c-450c-bfbc-bc74926bb830_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/0ee5d242-bdae-44b9-bea4-17358129de44_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/72730617-e711-49a8-ac38-bdcf3b0f5280_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/cd587b64-de6c-450c-bfbc-bc74926bb830_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "Let T : R^3 ---> R^3 be a linear transformation defined by\nT(x,y,z) = (x + y - z , x + y + z, y - z)\nWe need to find the matrix of T with respect to the ordered basis B = {(0, 1,0), (0,0, 1), (1, 0,0)} of R^3.\nNow\nT(0,1,0) = (1,1,1)\n= 1(0, 1, 0) + 1(0, 0, 1) + 1(0, 0, 0)\nT(0, 0, 1) = (-1, 1, -1)\n= 1(0, 1, 0 ) - 1(0, 0 , 1) - 1( 1, 0 , 0)\nT(1, 0, 0) =(1,1,0)\n= 1(0,1,0) + 0(0,0,1) + 1(1,0,0)\nTherefore, the matrix of T with respect to the ordered basis\nB = {(0, 1, 0), (0, 0, 1), (1, 0, 0)} is"
+  },
+  {
+   "n": 3,
+   "stem": "Let T : R^4 --> R^4 be the linear map satisfying\n T{e_1) =e_2, T(e_2) = e_3, T(e_3) = 0, T(e_4) = e_3,\n where {e_1 e_2, e_3 e_4} is the standard basis of R^4. Then,",
+   "options": [
+    "T is idempotent*",
+    "T is invertible",
+    "Rank T= 3",
+    "T is nilpotent"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a linear map\nT : R^4 --> R^4 satisfying\nT(e_1) = e_2, T(e_2) = e_3, T(e_3) - 0, T(e_4) = e_3\nWhere {e_1 e_2, e_3, e_4} is the standard basis of R^4.\nNow, let (x,y,z,t) t ∈ R^4.\nThen (x,y,z,t) = [xe_1 + ye_2 + ze_3 + te_4]\nTaking the image under linear transformation T, we get\nT(x, y, z, t) = T[xe_1 + ye_2 + ze_3 + te_4] Using the linearity of T, we get\nT(x, y, z, t) = xT(e_1) + yT(e_2) + zT(e_3) + tT(e_4)\nSubstituting the value of T(e_1), T(e_2), T(e_3) and T(e_4),\nwe get\nT(x, y, z, t) = xe_2 + ye_3 + z • 0 + t • e_3\nor equivalently\nT(x, y, z,t) = (0 ,x ,y + t,0)\nLet (x, y, z, t) ∈ ker T.\nThen T(x, y, z, t) = (0, 0, 0, 0)\nUsing the definition of linear transformation T, we get\n(0, x , y + t, 0) = (0, 0, 0, 0)\nComparing the components, we get\nx =0, y + t = 0, z is arbitrary.\nTherefore, ker T = {(0, y, z, -y ) : yz ∈ R}.\nHence,dim ker T = 2.\nUsing rank nullity theorem\nRank T = 4 - dim ker T\n= 4 - 2 = 2.\nNow T^2(x,y,z,t) = T[T(x, y, z, t)]\n= T(0, x , y + t, 0) = (0, 0, x, 0)\nand T^3(x, y, z, t) = T[T^2(x, y, z, t)]\n= T(0,0,x,0)\n= (0,0, 0 ,0 )\nHence, T is nilpotent linear transformation of index 3."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the basis {u_1 u_2, u_3} of R^3, where u_1 = (1, 0, 0), u_2 = (1,1,0) , u_3 = (1,1,1) . Let {f_1, f_2, f_3} be the dual basis of {u_1, u_2, u_3} and f be a linear functional defined by f(a,b,c) = a + b + c, (a, b, c) ∈ R^3. If f = a_1f_1 + a_2f_2 + a_3f_3 then (α_1, α_2, α_3) is",
+   "options": [
+    "(1,2, 3)",
+    "(1,3, 2)",
+    "(2 ,3 ,1)",
+    "(3,2,1)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let {u_1, u_2, u_3) = {(1, 0, 0), (1, 1, 0), (1,1, 1)}\nbe the basis o f R^3 and {f_1, f_ 2, f_3} be the dual basis of {u_1, u_2, u_3} a n d f is a linear functional defined by f(a,b,c) = a + b + c for all (a, b, c) ∈ R^3.\nAlso given that\n\nSince {f_1 + f_2 + f_3} is dual basis of { u_1 + u_2 + u_3}.\nTherefore,\nf_1(u_1) = 1, f_1(u_2) = 0, f_1(u_3) = 0 \nf_2(u_1) = 0 , f_3(u_2) = l , f_2(u_3) = 0\nf_3(u_1) = 0 , f_3(u_2) = 0 , f_3(u_3) = 1\nLet(a,b,c) = xu_1 +yu_2 + zu_3\nSubstituting th e values of u_1, u_2 and u_3, we get\n(a, b, c) = x( 1 ,0 , 0) + y (1,1, 0 ) + z (l, 1 ,1 ) = ( x + y + z , y + z ,z)\nComparing the components of the coordinates, we get\na = x + y + z, b = y + z, c = z\nSolving for x, y, z, we get\nx = a - b , y = b - c , z = c\n\n                    = z = c.\nHence, {a - b , b - c , c} is the dual basis o f {u_1,u_2, u_3).\nNow since we are given that\n\nwe get, \nor equivalently or equivalently \nC om paring th e coefficients o f a, b, c, we get\n\nSolving for α_1, α_2, α_3 ,we get\nα_1=1 α_2 =2_     α_3 =3_"
+  },
+  {
+   "n": 5,
+   "stem": "For a matrix [M] = , the transpose of the matrix is equal to the inverse of the matrix [M]' = |M| 1 The value of x is",
+   "options": [
+    "-4/5",
+    "-3/5",
+    "3/5",
+    "4/5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/62ece133-0c57-47a7-8162-f3bf94fc33f9_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/62ece133-0c57-47a7-8162-f3bf94fc33f9_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "The diagonal elements of Skew-Hermitian matrix are",
+   "options": [
+    "pure real numbers or zero",
+    "pure imaginary or zero",
+    "complex numbers",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "The matrix is a",
+   "options": [
+    "Hermitain matrix",
+    "skew-Hermitian matrix",
+    "symmetric matrix",
+    "skew-symmetric matrix"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7094e913-679d-4ba9-90af-d07a5f9afe77_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7094e913-679d-4ba9-90af-d07a5f9afe77_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct Answer :- b\nExplanation : Given a matrix is equal to its conjugate transpose hence it is hermitian. also, it is skew also because the transpose of a given matrix is equal to negative of the given matrix.\nHence it is a skew-Hermitian matrix"
+  },
+  {
+   "n": 8,
+   "stem": "If A is a non-zero column vector (n x 1), then the rank of matrix ,AA^' is",
+   "options": [
+    "zero",
+    "1",
+    "-1",
+    "n"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "If P and Q are non-singular matrices, then for matrix M, which of the following is correct?",
+   "options": [
+    "Rank (PMQ) > Rank M",
+    "Rank (PMQ) = Rank M",
+    "Rank (PMQ) < Rank M",
+    "Rank (PMQ) = Rank M + Rank (PQ)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "Rank of singular matrix of order 4 can be at most",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "If the rank of an n x n matrix A is (n - 1), then the system of equations Ax= b has",
+   "options": [
+    "(n - 1) parameter family of solutions",
+    "one parameter family of solutions",
+    "no solution",
+    "a unique solution"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "Let M be a m x n ( m < n) matrix with rank m, then",
+   "options": [
+    "for every b in R^m, Mx = b has unique solution",
+    "for every b in R^m, Mx = b has a solution but it is not unique",
+    "there exists b ∈ R^m for which Mx = b has no solution",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 13,
+   "stem": "Let M = then the rank of M is equal to",
+   "options": [
+    "3",
+    "4",
+    "2",
+    "1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/96aede1a-5ea6-43d6-b298-be37f424d2dd_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/96aede1a-5ea6-43d6-b298-be37f424d2dd_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 14,
+   "stem": "Let A be a matrix of order m x n and R is non-singular matrix of order n, then",
+   "options": [
+    "rank (RA) ≠ rank (A)",
+    "rank (RA) ≥ rank (A)",
+    "rank (RA) ≤ rank (A)",
+    "rank (RA) = rank (A)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 15,
+   "stem": "Let A be a square matrix of order n, then nullity of A is",
+   "options": [
+    "n - rank A",
+    "rank A - n",
+    "n + rank A",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 16,
+   "stem": "A is a 3 x 4 real matrix and AX = b is an inconsistent system of equations. The highest possible rank of A is",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "The system of linear equations 4x + 2y =7, 2x + y = 6 has",
+   "options": [
+    "a unique solution",
+    "no solution",
+    "an infinite number of solutions",
+    "exactly two distinct solutions"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 18,
+   "stem": "If x + 2y - 2u = 0, 2x - y - u = 0, x + 2z - u = 0, 4x -y + 3 z - u= 0 is a system of equations, then it is",
+   "options": [
+    "consistent with trivial solution",
+    "consistent without trivial solution",
+    "inconsistent with trivial solution",
+    "inconsistent without trivial solution"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 19,
+   "stem": "Let T : P_3[0 ,1] --> P_2[0 , 1] be defined by (T_p) (x) = P\"(x) + P'(x). Then the matrix representation of T with respect to the basis {1, x, x^2, x^3} and {1, x, x^2} of P_3[0, 1] and P_2[0, 1], respectively is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a9c73e17-cc5a-471b-a0f5-82455f4974cd_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/fae53499-3b99-445c-b281-c078a282a3cf_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3f109537-6bc9-4509-95c7-aa33a2ec5781_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/a72f7071-f945-4d45-8f2d-59c5c42cefae_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/a9c73e17-cc5a-471b-a0f5-82455f4974cd_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fae53499-3b99-445c-b281-c078a282a3cf_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3f109537-6bc9-4509-95c7-aa33a2ec5781_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/a72f7071-f945-4d45-8f2d-59c5c42cefae_lg.jpg"
+    ]
+   ],
+   "explanation": "Let T : P_3[0, 1] --> P_2[0,1] be a linear transformation defined by (T_p) (x) = p\"(x) + p'(x ). We need to find the matrix of T with respect to the basis { l , x , x^2, x^3} and {1, x, x^2} of P_3[0, 1] and P_2[0, 1] respectively.\nNow,\n\nand \nTherefore, the matrix of T with respect to the basis {1, x, x^2, x^3} and { 1,x,x^2} of P_3[0, 1] and P_2[0, 1] respectively is"
+  },
+  {
+   "n": 20,
+   "stem": "Let T : R^4 —> R^4 be defined by\n T(x, y , z, w) = (x + y + 5w, x + 2 y + w, - y - z + 2w, 5x + y+ 2z).\n Then dimension of the eigen space of T is",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given th at a linear transform ation T : R^4 —> R^4 defined by\nT(x, y, z, w) = x + y + 5w, x + 2y + w, w - z + 2w, 5x + y + 2z)\nLet B = {(1, 0, 0, 0), (0, 1, 0, 0), (0, 0 , 1 , 0), (0, 0, 0 ,1 ) } be standard basis of R^4. Then\nT(l, 0 ,0 ,0 ) = (1,1, 0,5) = 1( 1, 0, 0, 0) + 1(0, 1, 0, 0) + 0(0, 0, 1, 0) + 5(0, 0, 0, 1)\n\nT(0, 1 ,0 ,0 ) = ( 1 ,2 ,0 , 1)\n= 1( 1, 0, 0, 0) + 2(0 , 1, 0, 0) + 0(0,\n0, 1, 0) + 1(0, 0, 0, 1)\n\nT(0, 0, 1, 0) = (0, 0, - 1 , 2 )\n= 0 (1 ,0 , 0, 0) + 0 ( 0 , 1 ,0 , 0 ) - l (0, 0, 1, 0) + 2(0, 0, 0, 1)\nT(0, 0, 1) = (5, 1, 2, 0) = 5(1, 0,0 ,0 )+ 1 (0 , 1,0,0)+ 2 (0, 0, 1, 0) + 0(0,0,0,1)\nTherefore, the matrix of linear transformation T with respect to the basis B is which is a\nsymmetric matrix and hence diagonalisable.\nHence, dimension of eigen space is 4"
+  }
+ ]
+}

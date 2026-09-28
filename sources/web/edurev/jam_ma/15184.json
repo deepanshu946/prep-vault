@@ -1,0 +1,512 @@
+{
+ "url": "https://edurev.in/test/15184",
+ "title": "Test: Linear Algebra - 6",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Linear Algebra - 6 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Find the value of k for which the following simultaneous equations\n x + y + z = 3; x + 2y + 3z = 4; x + 4y + kz = 6 will not have a unique solution.",
+   "options": [
+    "0",
+    "5",
+    "6",
+    "7"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the value of k for which the following simultaneous equations\nx + y + z= 3\nx + 2y + 3z = 4\nx + 4y + kz = 6\nwill not have a unique solution. This system of equation may be written as,\n\nReduce this system of equation to echelon form using the operations\n\"R_2 → R_2 - R_1\" and R_3 → R_3 -  R_1.\nThese operations yield -\n\nand also, R_3 → R_3 - 3R_2 gives,\n\nalso this system of equation has not unique solution if,\nk-7 = 0\nk = 7"
+  },
+  {
+   "n": 2,
+   "stem": "Solution for the system defined by the set of equations 4y + 3z = 8; 2x - z = 2 and 3x + 2y = 5 is",
+   "options": [
+    "x = 0; y = 1; z = 4/3",
+    "x = 0; y = 1/2; z = 2",
+    "x = 1 ;y= 1/2; z = 2",
+    "not exist"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to determine the solution for the system of equation\n4y+3z= 8\n2x - z = 2\n3x + 2y= 5\nThis system of equation may be written in matrix form as,\n\nReduce this system of equation to echelon form using the operations\n\"R_2 ⇔ R_1\". This operations yields\n\nand also applying \"R_3 → 2R_3 - 3R_1\" which yields\n\nagain, \"R_1→ R_3 - R_2 \" we get\n\nHere the coefficient matrix \nand augmented matrix is given by \nSince, the rank of coefficient matrix ≠ the rank of augmented matrix.\nTherefore, the solution does not exist."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the system of simultaneous equation\n x + 2y + z = 6;\n 2x+y + 2z = 6;\n x+y + z = 5\n This system has",
+   "options": [
+    "unique solution",
+    "infinite number of solution",
+    "no solution",
+    "exactly two solution"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equation\n\nThis system of equation can be written in augmented matrix as,\n\nApplying the operations \"R_2 → R_2 - 2R_1\" and \"R_3 → R_3 - R_1\" these operations yields:\n\nalso applying R_3 → 3R_3 - R_2, which yields -\n\nSince the rank of coefficient matrix ≠ the rank of augmented matrix.\nTherefore, the given system of equations has no solution."
+  },
+  {
+   "n": 4,
+   "stem": "A_2x2 matrix which satisfy A^2 - A = 0, then",
+   "options": [
+    "A is either  or",
+    "There are infinite such matrix",
+    "There is no such matrix",
+    "must be diagonal"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f5c90510-88da-4830-b90a-5a5dc9ae57a5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f987a8ac-347d-4f02-95fd-7ef7503bce5e_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f5c90510-88da-4830-b90a-5a5dc9ae57a5_lg.jpg",
+     "https://cn.edurev.in/ApplicationImages/Temp/f987a8ac-347d-4f02-95fd-7ef7503bce5e_lg.jpg"
+    ],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that A be any 2 x 2 matrix which satisfy A^2 - A = 0\nThe characteristic equation of the given matrix is\n\nThere exists distinct eigen values.\nHence, A must be diagonalizable."
+  },
+  {
+   "n": 5,
+   "stem": "A is any n x n matrix with entries equal to 1 then",
+   "options": [
+    "multiplicity of 0 is n - 1",
+    "multiplicity of 0 is 1",
+    "multiplicity of 0 is n",
+    "multiplicity of 0 is"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that A is any n x n with entries equal to 1. Suppose, if A is 2 x 2 matrix with entries equal to 1, that is,\n\nmultiplicity of 0 is 1.\nFor 3 x 3 matrix with entries equal to 1,\ni.e.,\n \nmultiplicity of 0 is 2.\nBy continuing this process, for n x n matrix with entries equal to 1, that is,\nA = \nmultiplicity of 0 is (n - 1)."
+  },
+  {
+   "n": 6,
+   "stem": "​Consider the system x + y + z = 0; x - y - z = 0, then the system of equations have",
+   "options": [
+    "no solution",
+    "infinite solution",
+    "unique solution",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equation,\nx + y + z = 0\nx - y - z = 0\nThis system of equations has rank 2 and 3 unknowns,\nthat is, rank < no. of unknown\nHence, this system of equation has infinitly many solution."
+  },
+  {
+   "n": 7,
+   "stem": "If the linear transformation T : R^2 → R^3 is such that T(1, 0) = (2,3,1) and T(1,1) = (3, 0,2), then",
+   "options": [
+    "T(x, y) = (x +y, 2x + y, 3x - 3y)",
+    "T(x, y) = (2x + y, 3x - 3y, x +y)",
+    "T(x, y) = (2x - y, 3x + 3y, x - y)",
+    "T(x, y) = (x - y, 2x - y , 3x + 3y)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a linear transformation T : R^3→ R^3 defined by\nT(1, 0) = (2, 3,1)\nand T(l, 1) = (3, 0, 2)\nWe need to find the image of (x, y) under linear transformation T.\nLet there exist scalars α and β such that\n(x,y) = α(1,0) + β(1, 1) \nor equivalently (x, y)= (α + β, β)\nComparing the components on both sides, we get\nx = α + β and y = β\nSolving for α and β, we get\nα = x - y and β = y\nTherefore,(x, y)= (x - y) (1, 0) + y(1, 1) Taking the image under linear transformation T. we get\n\nimplies T(x, y) = (2x + y, 3x - 3y, x+y)."
+  },
+  {
+   "n": 8,
+   "stem": "The unique linear transformation T : R^2 → R^2 such that T(1,2) = (2,3) and T(0, 1) = (1,4). Then, the rule for T is.",
+   "options": [
+    "T(x, y) = (y, - 5x + 4y)",
+    "T(x,y) = (-5x + 4y,y)",
+    "T(x, y) = (x, -5x + 4y)",
+    "T(x, y) = (- 4x + 5y, y)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the linear transformation T : R^2 → R^2 such that\nT(1, 2) = (2,3) and T(0, 1) = (1, 4).\nLet (x, y) ∈ R^2 and α, β are scalars such that\n(x,y) = α(1 , 2) + β(0 ,1)\n(x,y) = (α , 2α + β)\nOn comparing the Camponents of coordinates, we get\nα = x and y^2 = 2α + β\nSolving for α and β, we get\nα = x and β = y - 2x\nTherefore,(x, y) = x (1, 2) + (y - 2x) (0, 1)\nTaking the image under linear  transformation T, we get\nT(x, y) = T[x(1, 2 ) + (y - 2x) (0,1)]\nUsing the property of linearity, we get\nT(x, y) = xT(1, 2) + (y - 2x) T(0, 1)\nSubstituting the value of T(1, 2) and T(0, 1), we get\nT(x, y) = x(2, 3) + (y - 2x) (1, 4)\n           = (2x, 3x) + (y - 2x, 4y - 8x)\n           = (y, 4y-5x)"
+  },
+  {
+   "n": 9,
+   "stem": "For a linear transformation T : R^10 → R^6, the kernal has dimension 5. Then, the dimension of the range of T is",
+   "options": [
+    "5",
+    "6",
+    "4",
+    "2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given a linear transformation T : R^10 → R^6 and ker T has dimension 5. We need to find the dimension of range T.\nusing rank nullity theorem, we get dim range T = dim R^10 - dim ker T.\n= 10 - 5 = 5\nTherefore, the dim of range T is 5."
+  },
+  {
+   "n": 10,
+   "stem": "Transformation\n (x, y, z) → (x + y, y + z) : R^3 → R^2 is",
+   "options": [
+    "linear and has zero kernel",
+    "linear and has a proper subspace as kernel",
+    "neither linear nor one-one",
+    "neither linear nor onto"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a linear transformation T : R^3 → R^2 defined by T(x, y, z) = (x + y, y + z)\nHere, we need to check its linearity and also need to find ker T.\nLet (x_1, y_1, z_1) and (x_2, y_2, z_2) be any two vector of R^3, Then\nT[(x_1, y_1, z_1) + (x_2, y_2, z_2)]\n\nAgain let α be a scalar number then,\nT[α(x,y, z)]\nHence, T is a linear.\nLet (x, y, z) ∈ ker T, then T(x, y, z) = (0,0)\nusing the definition of ker T, we get\n(x+y,y + z) = (0, 0)\nImplies x + y - 0 and\n            y + z = 0\nImplies x = - y and y = - z\nTherefore, ker T = {(x, -x, x ) : x e R}\nTherefore, dim ker T = 1\nHence, ker T is a proper subspace of R^3"
+  },
+  {
+   "n": 11,
+   "stem": "Let P_2[x] be the vector space of all polynomials over R of degree less than or equal to 2. Let D be the differential operator on P_2[x]. Then, matrix of D relative td the basis [x^2, 1, x] is equal to",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/b25ad436-dd44-4980-b3bd-3ddef6dace58_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ac916d2f-3860-4ac1-b3e8-e6bcf816c4c5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2b2129fc-5fde-44f2-a409-bf408da1a7d7_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3792d932-8689-46d7-943d-322016885fe1_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/b25ad436-dd44-4980-b3bd-3ddef6dace58_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ac916d2f-3860-4ac1-b3e8-e6bcf816c4c5_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2b2129fc-5fde-44f2-a409-bf408da1a7d7_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3792d932-8689-46d7-943d-322016885fe1_lg.jpg"
+    ]
+   ],
+   "explanation": "Let P_2(x) be the vector space of all polynomials over R of degree less than or equal to 2 and D be the differential operator defined on P_2[x].\nWe need to find the matrix of D related to the basis {x^3, 1, x} Now\n\nTherefore, the matrix of D related to the basis {x^2, 1, x} is"
+  },
+  {
+   "n": 12,
+   "stem": "If T : V^2(R) → V_3(R) defined as T(a, b) = (a + b , a-b ,b) is a linear transformation, Then nullity of T is",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a linear transformation T: V_2(R) → V_3(R) defined by\nT(a, b) = (a + b , a - b, b).\nWe need to find the nullity of linear transformation T.\nLet (a, b) ∈ ker T, Then\nT(a,b)= (0,0,0)\nNow using the definition of linear transformation, we get\n(a + b, a - b , b) = (0, 0, 0)\nComparing the components of the co-ordinates, we get\na + b = 0, a - b = 0 , b = 0\nSolving for a, b, we get\na = 0,6 = 0\nTherefore,ker T = {(0, 0)}\nThus, dim (ker T) = 0, that is nullity of linear transformation T is zero."
+  },
+  {
+   "n": 13,
+   "stem": "The transition matrix P from the standard ordered basis to the ordered basis {(1, 1), (-1,0)} is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7c17a71a-2cbc-458a-938f-2785ec485879_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/dcad6945-e01e-45ea-9771-8f78f48d6e99_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6cccffd3-df8e-4f73-bf9c-98662a2f9858_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/44ce2e6c-8eb7-4d0d-8af8-994e62851fd4_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/7c17a71a-2cbc-458a-938f-2785ec485879_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/dcad6945-e01e-45ea-9771-8f78f48d6e99_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6cccffd3-df8e-4f73-bf9c-98662a2f9858_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/44ce2e6c-8eb7-4d0d-8af8-994e62851fd4_lg.jpg"
+    ]
+   ],
+   "explanation": "We need to find the transition matrix P from the standard ordered basis to the ordered basis {(1, 1), (-1, 0)}.\nWe know that two standard ordered basis for R^2 is {(1, 0), (0, 1)}.\nTherefore, Let there exists scalars α and β such that\n(1 ,0 )= α (1, 1) + β (-1,0 )\nor equivalently (1,0) = (α - β, α )\nComparing the components of the coordinates, we get α - β = 1, α = 0 Solving for α and β, we get α = 0, β = 1 Therefore, (1, 0) = 0(1, 1) - 1(-1, 0) Again let there be scalars a and P such that\n(0 ,1) = α(l, 1) + β ( - l , 0) equivalently(0, 1) = (α - β, α)\nComparing the components of the coordinates, we get α - β = 0, α = 1 Solving for α and β we get\nα = 1, β = 1.\nTherefore, (0, 1) = 1(1,1) + 1(-1, 0)\nBy using (1,0) = 0(1, 1) - 1(-1, 0)\nand (0,1) = 1(1, 1) + 1 (- 1 ,0 )\nThe transition matrix is"
+  },
+  {
+   "n": 14,
+   "stem": "Let F be any field and let T be a linear operator on F^2 defined by T(a, b) = (a + b, a), then T^-1(a, b) is equal to:",
+   "options": [
+    "(b ,a -b)",
+    "(a - b ,b)",
+    "(a, a + b)",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let F be any field and let T be a linear operator on F^2 defined by\nT(a, b) = (a + b, a)\nWe need to find T^-1(a, b).\nLet (a, b) ∈ ker T.\nThen T(a, b) = (0, 0)\nUsing the definition of linear transformation, we get\n(a + b, a) = (0, 0)\nComparing the components of the coordinates, we get\na + b = 0, a = 0\nSolving for α and β, we get a = 0, b = 0.\nTherefore,ker T = {(0,0)}\nHence, T is one-one. Since T is a linear transformation on finite dimensional vector space F^2. Therefore, T is onto. Hence, T is invertible linear transformation.\nLet (x,y) be the image of (a,b) under T^-1.\nThen (x, y) = T^-1(a, b) or equivalently T(x, y) = (a, b)\nUsing the definition of linear transformation,\nwe get (x+y,y)= (a,b)\nComparing the components of the coordinates, we get\nx + y = a and y = b\nSolving for x and y, we get x= a - b , y = b.\nTherefore,T^-1(a, b) = (a - b, b)"
+  },
+  {
+   "n": 15,
+   "stem": "A linear transformation T : R^2 → R^2 such that T(3, 1) = (2, -4) and T(1, 1) = (0,2). Then, T(7, 8) is",
+   "options": [
+    "(-1,19)",
+    "(3,-1)",
+    "(2,-3)",
+    "(-3,2)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a linear transformation T : R^2 → R^2\nsuch that T(3, l ) = (2,- 4).\nand T(1,1) = (0, 2)\nWe need to find T(7, 8).\nLet there exist scalar α and β such that (7, 8)\n= α (3,1) + β(1,1)\nor equivalently (7,8) = (3α + β, α + β)\nOn comparing the components of coordinates, we get\n3α + β = 7 and α + β = 8\nSolving for α and β, we get\n\nTherefore,\nNow taking the image under linear transformation T, we get\n\nSubstituting the values of T(3, 1) and T(1, 1), we get\n\n               = (-1,2) + (0,17) = (-1,19)\nThus, the image of (7,8) under the linear transformation T is (-1, 19)."
+  },
+  {
+   "n": 16,
+   "stem": "A is any matrix which satisfy A^3 - A^2 + A - I = 0 and A_3x3, then A^4 is",
+   "options": [
+    "A = 0",
+    "A = I",
+    "There is no such matrix",
+    "A^3 + A^2 - A"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that, A be any 3 x 3 matrix which satisfy\nA^3- A^2 + A - I = 0\nand we need to find A^4.\nA^3- A^2+ A - I = 0\nor A^3 = A^ 2 - A + I \nor A^4 = A^3 - A^2 + A"
+  },
+  {
+   "n": 17,
+   "stem": "The eigen values of the matrix  are",
+   "options": [
+    "1, 4",
+    "-1, 2",
+    "0, 5",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6efabfdc-912e-43cf-9cb8-9f81a3944011_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6efabfdc-912e-43cf-9cb8-9f81a3944011_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the eigen values of the matrix A =  \nThe characteristics equation of the given matrix A,\n|A - λI |= 0\nor \nor (4 - λ) (1 - λ) - 4 = 0\nor λ^2 - 5λ = 0\n=> λ(λ-5) = 0\n=> λ = 0,5\nThe eigen values of the given matrix is 0 and 5."
+  },
+  {
+   "n": 18,
+   "stem": "Which one of the following is an eigen vector of the matrix",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9d888fd6-9f53-43ea-a221-4853ffd04469_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/a44dad9d-ab97-45d0-9270-0ff0a0906b49_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ce5e8800-4257-4c3b-a705-028bb8168ccc_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8095c22c-f133-4c43-b5e0-5c805337c494_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/acb91065-88d1-409a-aad4-c0ef92740817_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9d888fd6-9f53-43ea-a221-4853ffd04469_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/a44dad9d-ab97-45d0-9270-0ff0a0906b49_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ce5e8800-4257-4c3b-a705-028bb8168ccc_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8095c22c-f133-4c43-b5e0-5c805337c494_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/acb91065-88d1-409a-aad4-c0ef92740817_lg.jpg"
+    ]
+   ],
+   "explanation": "We need to find the eigen vector of the matrix\n\nThe characteristic equation of the given matrix is,\n\n\nPut λ = 5 in equation | A - λI | X = 0 that is,\n\nor \n5z =0\n-3z +1 = 0\n3z - 4f = 0\nz = 0, t = 0\nand also let x = k_1, y = k_2\nHence, the eigen vector corresponding to the eigen value λ= 5 is_,\n\nLet k_1 = 1, and k_2 = -2, then"
+  },
+  {
+   "n": 19,
+   "stem": "The eigen vectors o f the matrix  are written in the form  and .  What is a + b ?",
+   "options": [
+    "0",
+    "1/2",
+    "1",
+    "2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5b9eb7c0-09e6-4c9b-b3f9-1b658843094c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d4711dec-3352-4ce2-a533-4b286dde1bf8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/93952b66-624a-4870-9e3d-51f3babfc1b1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5b9eb7c0-09e6-4c9b-b3f9-1b658843094c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d4711dec-3352-4ce2-a533-4b286dde1bf8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/93952b66-624a-4870-9e3d-51f3babfc1b1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the eigen vectors o f the matrix  are and . We need to find the value o f a + b. The characteristic equation o f the given matrix is, |A - λI| = 0\n\nor (1 - λ)(2 - λ) = 0 or \nλ = 1,2\nPut λ = 1 in the equation [ A- λI ] X= 0\n\nor a = 0 and also put X = 2 in the equation [A - λI] X= 0\nor \nor 1+2b = 0\nor b = 1/2\nNow, a + b = 0 + 1/2\na + b = 1/2"
+  },
+  {
+   "n": 20,
+   "stem": "An eigen vector o f A =  is",
+   "options": [
+    "[-111]^T",
+    "[121]^T",
+    "[1 - 1 2]^T",
+    "[21-1]^T"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fd111a7e-344d-4ed5-a054-5c96404cdf5d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fd111a7e-344d-4ed5-a054-5c96404cdf5d_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the eigen vector of the matrix A\n= \nThe characteristic equation of the given matrix is, |A - λI| = 0\nor  = 0\nor (1 - λ) (2 - λ,) (3 - λ) = 0\nλ = 1,2,3\nSuppose, X be the eigen vector corresponding to the eigen value λ = 3.\nHence,  (A - λI) X = 0\nor \nor -2x + y = 0\n-y + 2z = 0\nLet x = k\nHence y = 2k and z = k\nNow, the eigen vector is,"
+  }
+ ]
+}

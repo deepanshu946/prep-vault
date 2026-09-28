@@ -1,0 +1,612 @@
+{
+ "url": "https://edurev.in/test/15033",
+ "title": "Vector Calculus - 1",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Vector Calculus - 1 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For a scalar function (x, y, z) = x^2 + 3y^2 + 2z^2, the directional derivative at the point P( 1, 2, -1) is the direction of a vector  is",
+   "options": [
+    "-18",
+    "-3√6",
+    "3√6",
+    "18"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/43d1f612-800d-4b6d-b214-a1c3be611a0c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1c425d45-5028-432a-9cbc-5ae67a8668e1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/43d1f612-800d-4b6d-b214-a1c3be611a0c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1c425d45-5028-432a-9cbc-5ae67a8668e1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option: B\nThe gradient of the scalar function is ∇φ = (∂φ/∂x, ∂φ/∂y, ∂φ/∂z) = (2x, 6y, 4z).\nEvaluating at the point P(1, 2, -1) gives ∇φ(P) = (2, 12, -4).\nThe given direction vector is a = (1, -1, 2). Its magnitude is √6, so the unit vector in that direction is u = (1/√6, -1/√6, 2/√6).\nThe directional derivative equals ∇φ·u. Compute the dot product: (2)(1) + (12)(-1) + (-4)(2) = -18. Dividing by √6 gives -18/√6 which simplifies to -3√6.\nTherefore the directional derivative equals -3√6, so option B is correct."
+  },
+  {
+   "n": 2,
+   "stem": "Using the divergence theorem, evaluate ∬_S ∇(x² + y² + z²) · dS, where S is any closed surface enclosing volume V.",
+   "options": [
+    "V",
+    "3V",
+    "4V",
+    "6V"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By the Divergence Theorem, for any vector field F and a closed surface S enclosing a volume V:\n∬_S F · dS = ∭_V (∇ · F) dV\nHere, the vector field is F = ∇(x² + y² + z²).\nFirst, we find F by computing the gradient:\nF = (î ∂/∂x + ĵ ∂/∂y + k̂ ∂/∂z)(x² + y² + z²)\n= 2xî + 2yĵ + 2zk̂\nNext, we find the divergence of F:\n∇ · F = (î ∂/∂x + ĵ ∂/∂y + k̂ ∂/∂z) · (2xî + 2yĵ + 2zk̂)\n= ∂(2x)/∂x + ∂(2y)/∂y + ∂(2z)/∂z\n= 2 + 2 + 2 = 6\nNow, applying the Divergence Theorem:\n∬_S ∇(x² + y² + z²) · dS = ∭_V (6) dV\n= 6 ∭_V dV\n= 6V"
+  },
+  {
+   "n": 3,
+   "stem": "Find the value of",
+   "options": [
+    "1",
+    "zero",
+    "3",
+    "-1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2714a18c-bdad-4057-95bf-a9498a9377d4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5882241e-96ed-4c8d-a1b2-707d5a3fe808_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9c1871f3-8404-4c89-ac12-34d45eb51b99_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2714a18c-bdad-4057-95bf-a9498a9377d4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5882241e-96ed-4c8d-a1b2-707d5a3fe808_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9c1871f3-8404-4c89-ac12-34d45eb51b99_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So, from vector identity"
+  },
+  {
+   "n": 4,
+   "stem": "If F = xz²î - 2y²z²ĵ + xy³zk̂, then the value of div F at the point (1, 1, -1) will be:",
+   "options": [
+    "2",
+    "-4",
+    "4",
+    "-2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given vector field is:\nF = xz²î - 2y²z²ĵ + xy³zk̂\nThe divergence of F is given by:\ndiv F = ∇ · F\n= (î ∂/∂x + ĵ ∂/∂y + k̂ ∂/∂z) · (xz²î - 2y²z²ĵ + xy³zk̂)\n= ∂(xz²)/∂x + ∂(-2y²z²)/∂y + ∂(xy³z)/∂z\n= z² - 4yz² + xy³\nNow, we substitute the coordinates of the point (1, 1, -1):\nx = 1, y = 1, z = -1\ndiv F at (1, 1, -1) = (-1)² - 4(1)(-1)² + (1)(1)³\n= 1 - 4(1)(1) + 1\n= 1 - 4 + 1\n= -2"
+  },
+  {
+   "n": 5,
+   "stem": "Apply Stoke’s theorem, the value of  where C is the boundary of the triangle with vertices (2, 0, 0), (0, 3, 0) and (0, 0, 6) is",
+   "options": [
+    "12",
+    "21",
+    "11",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1ba7b728-4785-453e-a547-f8d9d369ca27_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1ba7b728-4785-453e-a547-f8d9d369ca27_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Taking projection on three planes, we note that the surface S consists of three triangles, Δ OAB in XT- plane, Δ OBC in TZ-plane and Δ OAC in XZ-plane. Using two point formula, the equation of the line AB, BC, CA are respectively 3x + 2y = 6 , 2y + z = 6 , 3x + z = 6\n\n\n\n\nSo, by Stake’s theorem"
+  },
+  {
+   "n": 6,
+   "stem": "The line integral   from the origin to the point P( 1,1,1) is",
+   "options": [
+    "1",
+    "zero",
+    "-1",
+    "cannot be determined without specifying the path"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5f96c27f-4920-4c92-b9c7-55206f1d1221_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/82d4b415-76b9-465d-ac57-94f3f6b78913_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5f96c27f-4920-4c92-b9c7-55206f1d1221_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/82d4b415-76b9-465d-ac57-94f3f6b78913_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So, potential function of\n\nSo, line integral of the vector from point (0, 0, 0) to (1, 1, 1) is"
+  },
+  {
+   "n": 7,
+   "stem": "If  are to arbitrary vectors with magnitudes a and b respectively,  will be equal to",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9bf6ed64-603a-4854-8f67-7595cdc8d9ea_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1667fb5a-7f27-4798-bf01-7b2f05a612ce_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4e6c34e7-2576-4521-8d96-d48a9cc35d70_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2be204cd-688f-433c-bdb5-d5dc81deb4a9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ff9f843f-4e5c-4d24-be72-a9a852f0c1c8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f3d240bc-df02-43b0-8474-d14b7e276d17_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9bf6ed64-603a-4854-8f67-7595cdc8d9ea_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1667fb5a-7f27-4798-bf01-7b2f05a612ce_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4e6c34e7-2576-4521-8d96-d48a9cc35d70_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2be204cd-688f-433c-bdb5-d5dc81deb4a9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ff9f843f-4e5c-4d24-be72-a9a852f0c1c8_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f3d240bc-df02-43b0-8474-d14b7e276d17_lg.jpg"
+    ]
+   ],
+   "explanation": "Cross checking from option (a),\n\n\nwhich is correct answer."
+  },
+  {
+   "n": 8,
+   "stem": "Divergence of the three-dimensional radial vector field  is",
+   "options": [
+    "3",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/471d8ea1-dc09-499b-9e6a-b0dd9619ab52_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8271b911-9e39-4e72-aa57-36d0455471d8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/95b1cbb1-96b5-44d3-a63c-f9ccf7e8f71e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/cb337af3-fc42-4a97-826e-412b176aadc7_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/471d8ea1-dc09-499b-9e6a-b0dd9619ab52_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8271b911-9e39-4e72-aa57-36d0455471d8_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/95b1cbb1-96b5-44d3-a63c-f9ccf7e8f71e_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/cb337af3-fc42-4a97-826e-412b176aadc7_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following identities holds true for any non-zero, twice-differentiable vector field a?",
+   "options": [
+    "∇ · a = 0",
+    "∇ × a = 0",
+    "∇ · (∇ × a) = 0",
+    "∇ × (∇ × a) = 0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the vector field be a = a₁î + a₂ĵ + a₃k̂.\nThe curl of a is given by:\n∇ × a = î(∂a₃/∂y - ∂a₂/∂z) + ĵ(∂a₁/∂z - ∂a₃/∂x) + k̂(∂a₂/∂x - ∂a₁/∂y)\nNow, we find the divergence of the curl of a:\n∇ · (∇ × a) = (î ∂/∂x + ĵ ∂/∂y + k̂ ∂/∂z) · [î(∂a₃/∂y - ∂a₂/∂z) + ĵ(∂a₁/∂z - ∂a₃/∂x) + k̂(∂a₂/∂x - ∂a₁/∂y)]\n= ∂/∂x(∂a₃/∂y - ∂a₂/∂z) + ∂/∂y(∂a₁/∂z - ∂a₃/∂x) + ∂/∂z(∂a₂/∂x - ∂a₁/∂y)\n= ∂²a₃/∂x∂y - ∂²a₂/∂x∂z + ∂²a₁/∂y∂z - ∂²a₃/∂y∂x + ∂²a₂/∂z∂x - ∂²a₁/∂z∂y\nAssuming the second partial derivatives are continuous, the mixed partial derivatives are equal (e.g., ∂²a₃/∂x∂y = ∂²a₃/∂y∂x). Grouping the terms gives:\n= (∂²a₃/∂x∂y - ∂²a₃/∂y∂x) + (∂²a₁/∂y∂z - ∂²a₁/∂z∂y) + (∂²a₂/∂z∂x - ∂²a₂/∂x∂z)\n= 0 + 0 + 0\n= 0\nTherefore, for any twice-differentiable vector field a, the identity ∇ · (∇ × a) = 0 holds true. (The divergence of a curl is always zero)."
+  },
+  {
+   "n": 10,
+   "stem": "A vector normal to  is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/186f6dd3-f264-49fa-8f3c-ae56b583d3aa_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/441033ff-4be3-4c88-893e-d7c42a5e3c8a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4511e864-e19f-46e1-a33c-479ba91d8e45_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ab8ac4be-aaec-4b7b-9536-cd12fa3ebdba_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8f254df0-9904-4b99-a8dd-a770e44fd359_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/186f6dd3-f264-49fa-8f3c-ae56b583d3aa_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/441033ff-4be3-4c88-893e-d7c42a5e3c8a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4511e864-e19f-46e1-a33c-479ba91d8e45_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ab8ac4be-aaec-4b7b-9536-cd12fa3ebdba_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8f254df0-9904-4b99-a8dd-a770e44fd359_lg.jpg"
+    ]
+   ],
+   "explanation": "We take,\n\n\n= 1 - 2 + 1 = 0 \nSo, B is normal to A.\nThe cross-vector product of the vector always equals the vector. Perpendicular is the line and that will make the angle of 900with one another line. Therefore, when two given vectors are perpendicular then their cross product is not zero but the dot product is zero."
+  },
+  {
+   "n": 11,
+   "stem": "If   and curve C is the arc of the curve y = x^3 from (0, 0 ) to (2, 8), then the value of",
+   "options": [
+    "824",
+    "824/21",
+    "21/824",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5021a47e-aacf-4bcd-a58d-735105d6ffda_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e90d00b2-804e-45ed-bfae-bad115f0f587_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5021a47e-aacf-4bcd-a58d-735105d6ffda_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e90d00b2-804e-45ed-bfae-bad115f0f587_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct Answer :- b\nExplanation : Since, C is the curve y = ^3from (0, 0) to (2, 8) \nSo, let x = t ⇒ y = t^3\nIf r is the position vector of any point on C, then\nr(t) = xi + yj = ti +t^3j\ndr/dt = i + 3t^2j \nF = (t^2 - t^6)i + t^4j\nAt (0, 0) ⇒ t = x = 0 and at (2, 8) ⇒ t = 2 \n∫F.dr = ∫C(F.dr/dt)dt\n∫(0 to 2) [(t^2 - t^6)i + t^4j] . (i + 3t^2j)dt\n∫(0 to 2) [(t^2 - 2t^6)dt]\n= 824/21"
+  },
+  {
+   "n": 12,
+   "stem": "The value of  by Stoke’s theorem, where   and C is the boundary of the triangle with vertices at ( 0 ,0 , 0 ) , ( 1 , 0 , 0 ) and ( 1 ,1 , 0 ) is",
+   "options": [
+    "1/2",
+    "1/3",
+    "1/4",
+    "1/5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/35a725a6-bf07-4d9e-8be3-0f171f372c9a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/10a18959-8b9c-455b-9f53-7ddd2936456b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/674a0a62-cc91-4ffc-a08a-d43d0935f065_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/35a725a6-bf07-4d9e-8be3-0f171f372c9a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/10a18959-8b9c-455b-9f53-7ddd2936456b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/674a0a62-cc91-4ffc-a08a-d43d0935f065_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have, curl \n\nAlso we note that z coordinate of each vertex of the triangle is zero.\nor The triangle lies in the xy-plane. So, \nSo, curl \nIn the figure, we have only considered the xy-plane. So, by Stoke’s Theorem"
+  },
+  {
+   "n": 13,
+   "stem": "If  is the reciprocal system to the vectors   then the value of   is",
+   "options": [
+    "Zero",
+    "1",
+    "3",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a596ff02-fd66-4558-ab45-4b1fe3f92a04_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/78be77c2-f103-41a1-9ee3-cd41bf23fba6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e832358d-1558-448c-b0ea-307625607413_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a596ff02-fd66-4558-ab45-4b1fe3f92a04_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/78be77c2-f103-41a1-9ee3-cd41bf23fba6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e832358d-1558-448c-b0ea-307625607413_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since, \n\nTherefore,"
+  },
+  {
+   "n": 14,
+   "stem": "The scalar triple product [abc] is equal to:",
+   "options": [
+    "a · (b × c)",
+    "a · (c × b)",
+    "b · (a × c)",
+    "c · (b × a)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The scalar triple product of three vectors a, b, and c is defined as the dot product of one vector with the cross product of the other two.\nBy definition, the scalar triple product is written as:\n[a b c] = a · (b × c)\nIt also satisfies the cyclic property, meaning:\n[a b c] = a · (b × c) = b · (c × a) = c · (a × b)\nComparing this with the given options, the correct expression is a · (b × c)."
+  },
+  {
+   "n": 15,
+   "stem": "R is a closed planar region as shown by the shaded area in the figure below. Its boundary C consists of the circles C_1 and C_2.\n \n If  are all continuous everywhere in R, Green’s theorem states that\n \n \n Which one of the following alternatives correctly depicts the direction of integration along C?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d6a3781d-f196-4123-8fdd-9f1d792be1d4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/736c7dc9-d3b0-4e59-a076-379e3c3b8e4f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/062121b6-f118-4575-994d-be461e836c93_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6e4465ce-4e41-4740-834f-725acc2a5324_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1198c26e-a1fc-41f9-a1ac-d58461d9aad2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ae750fda-2371-4de7-987c-0bf65fd564c4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7fcef7fc-a69c-4a94-bacb-aa5338bc6a1d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/812a263f-7374-4682-84e0-2dc130568467_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d6a3781d-f196-4123-8fdd-9f1d792be1d4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/736c7dc9-d3b0-4e59-a076-379e3c3b8e4f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/062121b6-f118-4575-994d-be461e836c93_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6e4465ce-4e41-4740-834f-725acc2a5324_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1198c26e-a1fc-41f9-a1ac-d58461d9aad2_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ae750fda-2371-4de7-987c-0bf65fd564c4_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/7fcef7fc-a69c-4a94-bacb-aa5338bc6a1d_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/812a263f-7374-4682-84e0-2dc130568467_lg.jpg"
+    ]
+   ],
+   "explanation": "The region R is bounded by two closed circles C_1 and C_2, so it is doubly connected. To apply it in Green’s theorem, we need to convert it into simply connected region. For it, we apply cut AD and consider the region R having simple closed curve ABCADEFDA in the anticlockwise direction. So, the directions shown in figure, (c) is correct option."
+  },
+  {
+   "n": 16,
+   "stem": "The value of  is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/20cba186-7e9a-40ac-b819-a7eca9056366_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/a180a3e9-be18-4e01-aab8-8ac617b4744f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/da2a2b43-3276-4b94-9e64-bc81a0a87d63_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d729127e-a632-4cbb-99b4-716d8f837e71_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d9a9f6f9-7238-4567-a273-4f1a0a929569_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/20cba186-7e9a-40ac-b819-a7eca9056366_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/a180a3e9-be18-4e01-aab8-8ac617b4744f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/da2a2b43-3276-4b94-9e64-bc81a0a87d63_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d729127e-a632-4cbb-99b4-716d8f837e71_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d9a9f6f9-7238-4567-a273-4f1a0a929569_lg.jpg"
+    ]
+   ],
+   "explanation": "Since, \nPutting"
+  },
+  {
+   "n": 17,
+   "stem": "The vector field  are unit vectors) is",
+   "options": [
+    "divergence-free but not irrotational",
+    "irrotational but not divergence-free",
+    "divergence-free and irrotational",
+    "neither divergence-free nor irrotational"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9545daad-009a-4b8f-a305-031925b56d19_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9545daad-009a-4b8f-a305-031925b56d19_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, \nNow, for divergence\n\n\nHence, vector field is divergence-free.\nNow, for irrotational"
+  },
+  {
+   "n": 18,
+   "stem": "Use Gauss’s divergence theorem to find  where  and S is the closed surface in the first octant bounded by y^2 + z^2 = 9 and x = 2.",
+   "options": [
+    "108",
+    "810",
+    "-180",
+    "180"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a4b5ecf8-4555-44cf-af97-7b208e179b2e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/0974f154-f6ff-4a6d-b269-2ef1bd43e1a5_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a4b5ecf8-4555-44cf-af97-7b208e179b2e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/0974f154-f6ff-4a6d-b269-2ef1bd43e1a5_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let V be the volume enclosed by the closed surface S, i.e., the volume in the first octant bounded by the cylinder y^2 I z^2 = 9 and the planes x = 0, x = 2. Then by Gauss’s divergence theorem, we have"
+  },
+  {
+   "n": 19,
+   "stem": "For the scalar field  magnitude of the gradient at the point (1, 3) is",
+   "options": [
+    "",
+    "",
+    "√5",
+    "9/2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9c876fe1-e0fa-428a-95e4-51e91dcc8577_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/55067564-ea76-4a44-a348-bf65c0f16499_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5842bc9d-ea9f-4fc5-8b48-59d8e6291209_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9c876fe1-e0fa-428a-95e4-51e91dcc8577_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/55067564-ea76-4a44-a348-bf65c0f16499_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/5842bc9d-ea9f-4fc5-8b48-59d8e6291209_lg.jpg"
+    ],
+    [],
+    []
+   ],
+   "explanation": "Since, \nSo, \nAt (1, 3),\n\nSo,"
+  },
+  {
+   "n": 20,
+   "stem": "is equal to",
+   "options": [
+    "zero",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6077acf2-1f48-49a6-b7a7-ff105f6717df_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/113df96a-79c1-4234-b035-c674eea7a09c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f2855595-d895-40b9-b9e3-d60a9a4bb6ad_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/baeb324a-3966-4aa9-a5c3-0bcfb7168ad0_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6077acf2-1f48-49a6-b7a7-ff105f6717df_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/113df96a-79c1-4234-b035-c674eea7a09c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f2855595-d895-40b9-b9e3-d60a9a4bb6ad_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/baeb324a-3966-4aa9-a5c3-0bcfb7168ad0_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  }
+ ]
+}

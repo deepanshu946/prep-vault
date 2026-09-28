@@ -1,0 +1,461 @@
+{
+ "url": "https://edurev.in/test/15056",
+ "title": "Test: Group Theory -  3",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Group Theory -  3 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If N is a set of natural numbers, then under binary operation  a · b = a + b, (N, ·) is",
+   "options": [
+    "quasi-group",
+    "semi-group",
+    "monoid",
+    "group"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 2,
+   "stem": "The number of generators in cyclic group of order 10 are",
+   "options": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of generators in a cyclic group of order 10 can be determined by identifying the elements that can generate the entire group through their powers.\nA cyclic group of order 10 has elements represented as integers modulo 10: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.\nTo be a generator, an element must be relatively prime to 10. This means the greatest common divisor (GCD) of the element and 10 must be 1.\nThe integers that meet this criterion are: 1 (GCD(1, 10) = 1)\n3 (GCD(3, 10) = 1)\n7 (GCD(7, 10) = 1)\n9 (GCD(9, 10) = 1)\n\nThus, the generators of the cyclic group of order 10 are 1, 3, 7, and 9.\nIn conclusion, there are four generators for a cyclic group of order 10."
+  },
+  {
+   "n": 3,
+   "stem": "The set of all positive rational numbers forms an abelian group under the composition defined by",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/911d6512-d1dd-4c06-a771-8f41d345a057_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/efc42c59-5722-447f-984a-950b8b1a5a07_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/064a33db-a022-484c-9841-bb0811321108_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d8940c08-df17-4d6a-8efd-0d11047926d5_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/911d6512-d1dd-4c06-a771-8f41d345a057_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/efc42c59-5722-447f-984a-950b8b1a5a07_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/064a33db-a022-484c-9841-bb0811321108_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d8940c08-df17-4d6a-8efd-0d11047926d5_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Set (1,2,3,4} is a finite abelian group of order... under multiplication modulo ... as composition.",
+   "options": [
+    "3,4",
+    "4, 5",
+    "1 , 2",
+    "2 , 3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The set {1, 2, 3, 4} forms a finite abelian group under multiplication modulo 5. Each element has an inverse in the set: - 1^-1 ≡ 1 mod 5 - 2^-1 ≡ 3 mod 5 (since 2×3=6≡1) - 3^-1 ≡ 2 mod 5 - 4^-1 ≡ 4 mod 5 (since 4×4=16≡1). Thus, the order is 4 and modulus 5."
+  },
+  {
+   "n": 5,
+   "stem": "Let G be a group of order 7 and φ(x) = x^4, x ∈ G. Then φ is",
+   "options": [
+    "not one-one",
+    "not onto",
+    "not a homomorphism",
+    "one-one, onto and a homomorphism"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option D is correct: one-one, onto and a homomorphism.\nSince 7 is prime, G is cyclic; let g be a generator so every element of G is of the form g^k for some integer k.\nFor such an element, φ(g^k) = (g^k)^4 = g^4k.\nTo check homomorphism on generators: φ(g^kg^l) = φ(g^k+l) = g^4(k+l) = g^4kg^4l = φ(g^k)φ(g^l), so φ is a homomorphism (the group is abelian because it is cyclic).\nThe kernel is {g^k : g^4k = e}, so g^4k = e implies 7 divides 4k. Since gcd(4,7) = 1, this forces 7 to divide k, hence the only solution is k ≡ 0 (mod 7). Thus ker φ = {e}, so φ is injective.\nBecause G is finite, an injective homomorphism is also surjective. Therefore φ is bijective and is an automorphism of G. Hence φ is one-one, onto and a homomorphism."
+  },
+  {
+   "n": 6,
+   "stem": "HK is a sub-group of G iff",
+   "options": [
+    "HK = KH",
+    "HK ⊂ KH",
+    "HK ⊃ KH",
+    "HK ≠ KH"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For HK to be a subgroup, every element must belong to both HK and KH, implying equality."
+  },
+  {
+   "n": 7,
+   "stem": "Check the correct statement.",
+   "options": [
+    "Every subgroup of a cyclic group is cyclic.",
+    "If G is an infinite cyclic group, then G has exactly two generators and G is isomorphic to the additive group of integers.",
+    "Every finite group of composite order possesses proper subgroups.",
+    "All of the above."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement A is true because every subgroup of a cyclic group is cyclic. Statement B is correct as an infinite cyclic group has exactly two generators and is isomorphic to the integers under addition. Statement C holds because any finite group with composite order has proper subgroups. Therefore, all statements are correct, making D the right answer."
+  },
+  {
+   "n": 8,
+   "stem": "If a, b ∈ G, a group, then b is conjugate to a, if there exist c ∈ G, such that",
+   "options": [
+    "b = c^-1ac",
+    "a = cb",
+    "b = ac^-1",
+    "b = cc^-1a"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "- Conjugation Definition: In a group \\( G \\), element \\( b \\) is conjugate to \\( a \\) if there exists an element \\( c \\) in \\( G \\) such that \\( b = c^{-1}ac \\).\n- Option 1 Analysis: \n - \\( b = c^{-1}ac \\) directly matches the conjugation definition.\n - It correctly shows how \\( b \\) is obtained by conjugating \\( a \\) with \\( c \\).\n- Conclusion: Therefore, Option 1 is the correct expression for \\( b \\) being conjugate to \\( a \\)."
+  },
+  {
+   "n": 9,
+   "stem": "If H_1 and H_2 are two subgroups of G, then following is also a subgroups of G",
+   "options": [
+    "H_1∩H_2",
+    "H_1∪ H_2",
+    "H_1H_2",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Intersection H₁ ∩ H₂: Always a subgroup. It contains elements common to both H₁ and H₂, satisfying closure and inverses.\nUnion H₁ ∪ H₂: Not necessarily a subgroup unless one is contained in the other.\nProduct H₁H₂: Not always a subgroup unless specific conditions are met.\nNone of these: Incorrect since the intersection is always a subgroup."
+  },
+  {
+   "n": 10,
+   "stem": "If (G, *) is a group and for all a, b ∈ G, b^-1 * a^-1* b * a = e, then G is",
+   "options": [
+    "abelian group",
+    "non group",
+    "ring",
+    "field"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the condition b^-1a^-1ba = e for all a, b in G, we recognize this as the commutator of a and b being the identity. This implies that ab = ba for all a, b ∈ G, meaning G is an abelian group."
+  },
+  {
+   "n": 11,
+   "stem": "Number of elements of the cyclic group of order 6 can be used as generators of the group are",
+   "options": [
+    "= 3",
+    "= 5",
+    "= 2",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here, 6 = 2 x 3"
+  },
+  {
+   "n": 12,
+   "stem": "The multiplicative group {1, -1} is a subgroup of the multiplicative group",
+   "options": [
+    "{1, i, -i}",
+    "{1,-1, i, -i}",
+    "{1,0, -1, -i}",
+    "{-1, i, -i}"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine which group contains {1, -1} as a subgroup, we analyze each option:- Option A: {1, i, -i}. This set is not closed under multiplication (e.g., i^2 = -1, which isn't in the set), so it's not a group. - Option B: {1, -1, i, -i}. This set satisfies all group properties: - Identity: 1 is present. - Inverses: Each element has its inverse within the set. - Closure: All products remain within the set. Thus, it's a valid multiplicative group.- Option C: {1, 0, -1, -i}. The presence of 0 disqualifies it as a multiplicative group because 0 lacks an inverse.- Option D: {-1, i, -i}. It lacks the identity element (1), so it's not a group.Only Option B forms a valid multiplicative group and contains {1, -1} as a subgroup."
+  },
+  {
+   "n": 13,
+   "stem": "A set G with a binary composition denoted multiplicative is a group, if",
+   "options": [
+    "the composition is associative",
+    "for every pair o f elements a, b ∈ G, the equation ax = b and ya = b have solution in G",
+    "Both (a) and (b)",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "c) Both (a) and (b)\nExplanation:\n(a) The composition being associative is a necessary condition for a set with a binary operation to be a group. This means that for any three elements a, b, and c in the group, (a * b) * c = a * (b * c).\n\n(b) For a set to be a group, it must also have the property that for every pair of elements a, b ∈ G, the equations ax = b and ya = b must have solutions within the set G. This condition ensures that every element has both a left and right inverse, making the group structure valid."
+  },
+  {
+   "n": 14,
+   "stem": "In the additive group of integers, the order of every elements a ≠  0 is",
+   "options": [
+    "infinity",
+    "one",
+    "zero",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is:\n1. infinity\nIn the additive group of integers, the order of an element aaa (where a≠0 ) refers to the smallest positive integer nnn such that n⋅a=0 However, for any non-zero integer aaa, there is no positive integer nnn that satisfies this equation because adding aaa to itself any number of times will never result in 0. Therefore, the order of any non-zero element in this group is infinite."
+  },
+  {
+   "n": 15,
+   "stem": "Let Z be a set of integers, then under ordinary multiplication (Z, ·) is",
+   "options": [
+    "monoid",
+    "semi-group",
+    "quasi-group",
+    "group"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The set of integers Z under ordinary multiplication satisfies the properties of a monoid. Here's why:1. Closure: For any two integers a and b, their product a·b is also an integer.2. Associativity: For all a, b, c in Z, (a·b)·c = a·(b·c).3. Identity Element: The integer 1 serves as the multiplicative identity since a·1 = a for any integer a.While every element does not have a multiplicative inverse in Z, the presence of an identity element and associativity make (Z, ·) a monoid rather than just a semi-group."
+  },
+  {
+   "n": 16,
+   "stem": "Set of all n, nth roots of unity from a finite abelian group of order n with respect to",
+   "options": [
+    "addition",
+    "subtraction",
+    "multiplication",
+    "division"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The set of all nth roots of unity from a finite abelian group of order n can be understood in the context of different operations.\nAddition: In this operation, the roots combine to form new elements, but they do not maintain the properties of the roots of unity.\nSubtraction: Similar to addition, subtracting roots does not preserve the unity characteristic.\nMultiplication: This is the key operation. When you multiply the nth roots of unity, you obtain another nth root of unity, preserving the structure of the group.\nDivision: While division can be performed, it does not yield a consistent result that maintains the property of being a root of unity.\nThe multiplication of these roots is significant because it allows us to remain within the set of nth roots of unity, whereas addition and subtraction do not. Therefore, the most appropriate operation to consider with respect to the nth roots of unity is multiplication."
+  },
+  {
+   "n": 17,
+   "stem": "The generators of a group G = {a, a^2, a^3, a^4, a^5, a^6 = e) are",
+   "options": [
+    "a^2 and a^4",
+    "a and a^5",
+    "a^3 and a^5",
+    "a^2 and a^3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "we have o(G) = 6 and prime to 6 are 1 and 5"
+  },
+  {
+   "n": 18,
+   "stem": "If G is a group such that a2 = e, for all a ∈ G, then G is",
+   "options": [
+    "abelian group",
+    "non-abelian group",
+    "ring",
+    "field"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given that G is a group where every element satisfies a^2 = e, we know each element is its own inverse, i.e., a = a^-1. To check if G is abelian, consider any two elements a and b in G: (ab)^2 = abab = e. Multiplying both sides on the left by a and then by b, we get: a^-1b^-1 = ba. Since each element is its own inverse (a^-1 = a), this simplifies to: ab = ba. Thus, G is abelian."
+  },
+  {
+   "n": 19,
+   "stem": "The value of k for which kx + 3y - k + 3 = 0 and 12x + ky = k have infinite solution is:",
+   "options": [
+    "-6",
+    "0",
+    "6",
+    "1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 20,
+   "stem": "If G is a group, then for all a, b ∈ G",
+   "options": [
+    "(ab) ^-1 = a^-1b-^1",
+    "(ab) ^-1 = (b^-1a^-1)",
+    "(ab) ^-1 = ab",
+    "(ab) ^-1 = ba"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In group theory, the inverse of the product of two elements a and b is given by reversing the order of multiplication and taking the inverses individually. Therefore, (ab)^-1 = b^-1a^-1."
+  }
+ ]
+}

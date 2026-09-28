@@ -1,0 +1,489 @@
+{
+ "url": "https://edurev.in/test/15057",
+ "title": "Test: Group Theory -  4",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Group Theory -  4 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If H is a subgroup of finite group G and order of H and G are respectively, m and n, then",
+   "options": [
+    "m | n",
+    "n | m",
+    "_",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d5e1461e-4065-4524-a5e2-e7d3f822bca0_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d5e1461e-4065-4524-a5e2-e7d3f822bca0_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "Understanding the Problem:\nWe are given that H is a subgroup of a finite group G, with |H| = m and |G| = n. We need to determine the relationship between m and n.\n\nApplying Lagrange's Theorem:\nLagrange's Theorem states:\nIf H is a subgroup of a finite group G, then the order of H divides the order of G.\nSymbolically, m | n (i.e., m divides n).\n\nAnalyzing the Options:\n\nOption A (m | n): Matches Lagrange's Theorem.\nOption B (n | m): Incorrect, as the order of the group cannot divide the order of its subgroup unless m = n, which is not guaranteed.\nOption C: No valid claim provided.\nOption D: Incorrect because Lagrange's Theorem confirms m | n.\nConclusion: The correct answer is A."
+  },
+  {
+   "n": 2,
+   "stem": "Set of rational number of the form m/2^n (.m, n integers) is a group under",
+   "options": [
+    "addition",
+    "subtraction",
+    "multiplication",
+    "division"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Closure:\nFor m/2ⁿ, k/2ⁿ ∈ S, their sum is:\nm/2ⁿ + k/2ⁿ = (m · 2ᶫ + k · 2ⁿ) / 2ⁿ⁺ˡ,\nwhich retains the form integer/2ⁿ⁺ˡ. Thus, S is closed under addition.\n\nAssociativity:\nAddition is associative in Q, so it holds in S.\n\nIdentity Element:\nThe identity element is 0 = 0/2ⁿ, which belongs to S.\n\nInverses:\nFor any m/2ⁿ ∈ S, its inverse is -m/2ⁿ, which is also in S.\n\nConclusion:\nThe set satisfies all group axioms under addition."
+  },
+  {
+   "n": 3,
+   "stem": "A necessary and sufficient condition for a non-empty subset H o f a finite group G to be a subgroup is that",
+   "options": [
+    "a ∈ H, b ∉ H which implies a, b ∈ H",
+    "a ∈ H, b ∈ H ⇒ (a + b) ∈ H",
+    "a, b ∈ H ⇒ ab^-1 ∈ H",
+    "a ∈ H, h ∈ H ⇒ (a - h) ∈ H"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "H is a non-empty complex of a group G. The necessary and sufficient condition for H to be a subgroup of G is: a, b ∈ H ⇒ ab^-^1 ∈ H, where b^-^1 is the inverse of b in G."
+  },
+  {
+   "n": 4,
+   "stem": "If G is a finite group and order of group is m, then a ∈ G",
+   "options": [
+    "a^m = e, an identity",
+    "a^m ≠ e",
+    "a^m = a",
+    "a^m = a^-1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/30a87410-643c-4470-b804-f9632276629f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/30a87410-643c-4470-b804-f9632276629f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Lagrange's Theorem:\nIn a finite group G of order m, the order (period) of any element a ∈ G divides m. Let k be the order of a, so k | m.\nThis implies m = k · n for some integer n.\n\nCompute aᵐ:\nSince aᵏ = e (by definition of order k),\n\nVerify Options:\nOption A (aᵐ = e): Correct, as proven above.\nOption B (aᵐ ≠ e): Incorrect, contradicts Lagrange's Theorem.\nOption C (aᵐ = a): Implies aᵐ⁻¹ = e, which is not guaranteed.\nOption D (aᵐ = a⁻¹): Implies aᵐ⁺¹ = e, also not guaranteed."
+  },
+  {
+   "n": 5,
+   "stem": "Check the correct statement",
+   "options": [
+    "the identity of a subgroup is the same as that of the group.",
+    "the inverse of any element of a subgroup is the same as the inverse o f the sam e regarded as an elem ent o f the group.",
+    "the order of any element of a subgroup is the same as the order of the element regarded as a member of the group.",
+    "All of the above."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement A:\nClaim: The identity of a subgroup is the same as that of the group.\nVerification: By definition, a subgroup H of a group G must share the same identity element e. This is required for closure under the group operation and inverses.\nConclusion: Correct\n\nStatement B:\nClaim: The inverse of any element in the subgroup is the same as its inverse in the group.\nVerification: In a subgroup H, for any h ∈ H, the inverse h⁻¹ must satisfy h · h⁻¹ = e. Since H inherits the group operation from G, the inverse in H is identical to the inverse in G.\nConclusion: Correct \n\nStatement C:\nClaim: The order of an element in the subgroup matches its order in the group.\nVerification: The order of an element h is the smallest positive integer n such that hⁿ = e. This property depends only on the element and the group operation, which are unchanged in the subgroup.\nConclusion: Correct \n\nStatement D (All of the above):\nSince A, B, and C are all valid, D is the correct choice"
+  },
+  {
+   "n": 6,
+   "stem": "In a group G, we have ab = a or ba = a then",
+   "options": [
+    "a = e",
+    "a^2 = e",
+    "b = e",
+    "b^2 - e"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a group G, if ab = a or ba = a, then:\nStep-by-Step Explanation:\nStart with ab = a.\n\nMultiply both sides on the left by a⁻¹:\nSimilarly, for ba = a, multiply on the right by a⁻¹.\n\nIn both cases, b = e (the identity element).\n\nAnswer:\nNote: The conclusion b = e holds regardless of the specific element a. The other options are invalid because the given equations do not constrain a or b²."
+  },
+  {
+   "n": 7,
+   "stem": "If n is the order of element a of group G, then a^m = e, an identity element if",
+   "options": [
+    "m | n",
+    "n | m",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fd802fc8-0748-43f4-a7bb-616245108a1b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2fce15e5-7fa7-4fd4-881e-5dacfbeac890_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fd802fc8-0748-43f4-a7bb-616245108a1b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2fce15e5-7fa7-4fd4-881e-5dacfbeac890_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "Given, a x a = b in G, then x is equal to",
+   "options": [
+    "a^-1b",
+    "a^-1b^-1",
+    "a^-1b^-1c^-1",
+    "a^-1ba^-1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the equation in a group G:\naxa = b\nMultiply both sides on the left by a⁻¹:\na⁻¹(axa) = a⁻¹b ⟹ (a⁻¹a)xa = exa = xa = a⁻¹b.\n\nMultiply both sides on the right by a⁻¹:\nxa · a⁻¹ = a⁻¹b · a⁻¹ ⟹ x(aa⁻¹) = xe = x = a⁻¹ba⁻¹."
+  },
+  {
+   "n": 9,
+   "stem": "If H, K are two subgroups of a group G, then H K is a subgroup of G, iff",
+   "options": [
+    "HK = 1",
+    "HK = KH",
+    "HK = H^-1 K^-1",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Understanding the Product Set HK:\nThe product HK = {hk | h in H, k in K}. For HK to be a subgroup of G, it must satisfy closure under the group operation and inverses.\n\nNecessity of HK = KH:\nClosure: If HK = KH, for any h_1k_1, h_2k_2 in HK, the product h_1k_1h_2k_2 can be rewritten as h_1(h_2')k_1k_2, ensuring closure.\nInverses: The inverse of hk in HK is k⁻¹h⁻¹. If HK = KH, then k⁻¹h⁻¹ is in HK, so inverses are in HK.\n\nSufficiency of HK = KH:\nIf HK is a subgroup, then (hk)⁻¹ = k⁻¹h⁻¹ is in HK. This implies HK is a subset of KH. Similarly, closure under products ensures HK is a subset of KH. Thus, HK = KH.\n\nAnalysis of Options:\nA: HK = 1:\nIncorrect. This would require H and K to be trivial, which is not general.\nB: HK = KH:\nCorrect. This is the necessary and sufficient condition for HK to be a subgroup.\nC: HK = H⁻¹K⁻¹:\nIrrelevant. H⁻¹ = H and K⁻¹ = K for subgroups, so this reduces to HK = HK, which is always true but does not address the subgroup condition.\nD: None of these:\nIncorrect because B is valid."
+  },
+  {
+   "n": 10,
+   "stem": "The set M of square matrices ( of same order) with respect to matrix multiplication is",
+   "options": [
+    "quasi-group",
+    "group",
+    "monoid",
+    "semi-group"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The set M of square matrices (of same order) with respect to matrix multiplication is a monoid.\n\nA monoid is a set equipped with an associative binary operation and an identity element. In the case of square matrices, the binary operation is matrix multiplication, which is associative. The identity element is the identity matrix, a square matrix with ones on the diagonal and zeros elsewhere.\n\nIt is not a group because not every matrix has an inverse (a matrix that, when multiplied by the original matrix, yields the identity matrix).\n\nIt is not a quasi-group because although every element has a left and right inverse, these inverses are not necessarily the same.\n\nIt is a semi-group because it is a set with an associative binary operation, but this term is less specific than monoid since it doesn't specify the existence of an identity element.\n\nSo, the most specific and correct answer is monoid."
+  },
+  {
+   "n": 11,
+   "stem": "In the group G={0,1,2,3,4,5} under addition modulo 6, (2+3^−1+4)^−1=",
+   "options": [
+    "one",
+    "two",
+    "five",
+    "three"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "G is a group under addition modulo 6\n0 is the identity\nFor a,b∈G\nIf a+b=0, then a−1 = b\nNow, 3+3=0 ⟹ 3−1 = 3 ..... (i)\nAlso, 9+3=12=0 ⟹ 9−1 = 3 ....... (ii)\nConsider, (2+3^−1+4)^−1 \n= (2+3+4)^−1\n= 9^−1\n= 3\nHence, (2+3^−1+4)^−1=3"
+  },
+  {
+   "n": 12,
+   "stem": "Order of the permutation  is",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/25a25ba4-eca6-4e06-ad22-8298eacbbaad_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/25a25ba4-eca6-4e06-ad22-8298eacbbaad_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "Every finite group G is isomorphic to a permutation group; this statement is",
+   "options": [
+    "Cayley’s theorem",
+    "Lagrange’s theorem",
+    "Liouville’s theorem",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Identify Key Terms:\nThe question refers to a theorem stating that every finite group G is isomorphic to a permutation group.\n\nAnalyze the Options:\nLagrange’s Theorem (B): Concerns subgroup orders dividing the group order. Irrelevant here.\n\nLiouville’s Theorem (C): Pertains to complex analysis, unrelated to group theory.\n\nCayley’s Theorem (A): States that every group G is isomorphic to a subgroup of the symmetric group Sn​ (permutation group).\n\nNone of these (D): Incorrect because Cayley’s Theorem directly matches the statement.\n\n\nConclusion:\nCayley’s Theorem confirms the given statement."
+  },
+  {
+   "n": 14,
+   "stem": "The number of elements of S_5 (the symmetric group on 5 letters) which are their own inverses equals",
+   "options": [
+    "26",
+    "10",
+    "11",
+    "25"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Le S_5 = {a_1, a_2, a_3, a_4, a_5} be a symmetric group  of order 5. the elements of S_5 which are their own inverses are of the type (a_1, a_2)  or (a_1, a_2) (a_2, a_4).\nThe number of elements of the type (a_1, a_2) are\n\nThe number of elements of the type (a_3, a_4) are\n\nSo the total number of elements which are their own inverses is equal to 25.\npointed that 25 elements of order 2 make 26 self-inverse elements, because the identity is also self-inverse."
+  },
+  {
+   "n": 15,
+   "stem": "If a, b ∈ G, a group of order m, then order of ab and ba are",
+   "options": [
+    "same",
+    "equal to m",
+    "unequal",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Order of an Element:\nThe order of an element g in a group G is the smallest positive integer n such that gⁿ = e, where e is the identity.\n\nRelationship Between ab and ba:\nObserve that ab and ba are conjugate elements. Specifically, ba = a⁻¹(ab)a, so ba is conjugate to ab.\nKey Property: Conjugate elements have the same order.\n\nProof Using Powers:\nSuppose (ab)ⁿ = e. Then:\n(ba)ⁿ = b(ab)ⁿ⁻¹a = b · e · a = ba (if n = 1).\nFor general n, use induction or note that (ba)ⁿ = a⁻¹(ab)ⁿa. If (ab)ⁿ = e, then (ba)ⁿ = a⁻¹ea = e.\nSimilarly, if (ba)ⁿ = e, then (ab)ⁿ = e.\nThus, the smallest n satisfying (ab)ⁿ = e equals the smallest n for (ba)ⁿ = e.\n\nExamples in Non-Abelian Groups:\nIn S₃, let a = (1 2 3) and b = (1 2). Then ab = (1 3) (order 2) and ba = (2 3) (order 2).\nAnother example: a = (1 2), b = (2 3). Then ab = (1 2 3) (order 3) and ba = (1 3 2) (order 3).\n\nConclusion:\nThe order of ab and ba are always the same in any group G."
+  },
+  {
+   "n": 16,
+   "stem": "The set of all non-singular square matrices of same order with respect to matrix multiplication is",
+   "options": [
+    "quasi-group",
+    "monoid",
+    "group",
+    "abelian group"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Identify the Algebraic Structure:\nThe set in question is all non-singular (invertible) square matrices of the same order under matrix multiplication.\n\nNon-singular matrices have multiplicative inverses by definition.\n\n\nCheck Group Axioms:\nClosure: The product of two invertible matrices is invertible.\n\nAssociativity: Matrix multiplication is associative.\n\nIdentity Element: The identity matrix II serves as the multiplicative identity.\n\nInverses: Every non-singular matrix has an inverse.\n\nSince all group axioms are satisfied, the set forms a group.\n\nEliminate Incorrect Options:\nA (Quasi-group): A group is a quasi-group, but this is not the most specific answer.\n\nB (Monoid): A monoid lacks inverses for all elements; here, inverses exist.\n\nD (Abelian Group): Matrix multiplication is not commutative in general, so the group is non-abelian.\n\n\nHence option C is correct"
+  },
+  {
+   "n": 17,
+   "stem": "Two permutation f and g of degree n are said to be equal, if we have",
+   "options": [
+    "f(a) + g (a) = 1, for all a ∈ S",
+    "f(a) - g (a) = 1, for all  a ∈ S",
+    "f(a) = g (a),  a ∈ S",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/09d6e005-9daf-45bb-831f-6549d9da1d27_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8788211d-bdb0-416f-91f4-a1211e23d81f_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/09d6e005-9daf-45bb-831f-6549d9da1d27_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8788211d-bdb0-416f-91f4-a1211e23d81f_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "Permutations are bijective functions that rearrange elements of a set S. Two functions are equal if they produce the same output for every input in S.\nAnalysis of Options:\nA: f(a) + g(a) = 1 for all a in S\nThis implies arithmetic operations on permutations, which are not part of their definition. Irrelevant for equality. False.\nB: f(a) - g(a) = 1 for all a in S\nSimilar to A, subtraction of permutations is undefined in the context of equality. False.\nC: f(a) = g(a) for all a in S\nMatches the standard definition of equality for functions: identical mappings for all inputs. True.\nD: None of these\nInvalid since C is correct.\nConclusion:\nTwo permutations are equal if they map every element a in S to the same position. The correct answer is: C."
+  },
+  {
+   "n": 18,
+   "stem": "If  and are two multiplicative inverse of non-zero elements a ∈ F, a field, than",
+   "options": [
+    "",
+    "",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1636294b-3aa4-4b44-b3c3-4ebc0f636b5b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/56e4cb69-270c-4c07-8c52-e65b8a00db74_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b4d721e6-c629-4cc6-8587-e7e678712610_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8cd29e93-4286-4dec-94f3-443248391c9b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ba4e83bf-102e-481e-bbad-e2a177f67ff8_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1636294b-3aa4-4b44-b3c3-4ebc0f636b5b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/56e4cb69-270c-4c07-8c52-e65b8a00db74_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/b4d721e6-c629-4cc6-8587-e7e678712610_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8cd29e93-4286-4dec-94f3-443248391c9b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ba4e83bf-102e-481e-bbad-e2a177f67ff8_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 19,
+   "stem": "If G is a finite group of order n, a ∈ G and order of a is m 7M, if G is cylic, then",
+   "options": [
+    "m = n",
+    "m > n",
+    "m < n",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a finite cyclic group G, the order of the group G is n, and every element a in G has an order m. If G is cyclic, there exists an element g in G (called a generator) such that every other element in G can be written as powers of g.\nThe order of a cyclic group is the same as the order of the generator. So if G is cyclic and has order n, then the generator g must have order n.\nFor any element a in G, if a = g^k, the order of a (denoted m) is such that a^m = e, where e is the identity element of G. In a cyclic group, the order of any element divides the order of the group. Therefore, the order m of any element a must be a divisor of n.\nFor a to generate the whole group G, the order of a must be equal to the order of the group n. Hence, m = n when a is a generator.\nThus, in a cyclic group, the order m of any element a is equal to the order of the group n when the element generates the entire group. Therefore, the answer is A: m = n."
+  },
+  {
+   "n": 20,
+   "stem": "If a is an element of order n of group G and p is prime to n, then order of a^p is",
+   "options": [
+    "Equal to n",
+    "Less than n",
+    "Greater than n",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

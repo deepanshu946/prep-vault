@@ -1,0 +1,462 @@
+{
+ "url": "https://edurev.in/test/15072",
+ "title": "Test: Group Theory -  7",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Group Theory -  7 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If H is a subgroup of G, then number of left cosets of H in G and number of right cosets of H in G are",
+   "options": [
+    "equal",
+    "not equal",
+    "Either (a) or (b)",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Yes, the number of left cosets and the number of right cosets of a subgroup H in a group G are always equal.\nAnswer: Yes.\nSolution: To understand why, let's define the left cosets and right cosets:\nLeft Cosets: The left cosets of H in G are of the form gH = {gh | h ∈ H} for each g ∈ G.\n\nRight Cosets: The right cosets of H in G are of the form Hg = {hh' | h' ∈ H} for each g ∈ G.\n\nBoth the left cosets and right cosets form a partition of the group G. Each coset corresponds to a distinct equivalence class of elements of G, where two elements g₁ and g₂ are equivalent if and only if g₁H = g₂H (for left cosets) or Hg₁ = Hg₂ (for right cosets)."
+  },
+  {
+   "n": 2,
+   "stem": "If F is homomorphism of a group G into a group G' with kernal K, then",
+   "options": [
+    "K is a complex of G",
+    "K is a subgroup of G but not a normal subgroup of G",
+    "K is a normal subgroup of G.",
+    "None of the above."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If F is a homomorphism of a group G into a group G' with kernel K, then the following properties hold:\nKernel Definition:\nThe kernel of the homomorphism F, denoted as ker(F), is the set of all elements in G that are mapped to the identity element in G'.\nIn mathematical terms:\nker(F) = {g in G | F(g) = e'},\nwhere e' is the identity element of G'.\n\nNormal Subgroup:\nThe kernel K = ker(F) is a normal subgroup of G. This means that for all elements g, h in G:\ngKg⁻¹ = K.\nIn other words, conjugating any element of the kernel by any element of G results in an element still within the kernel.\n\nFirst Isomorphism Theorem:\nThe image of F, denoted by F(G), is isomorphic to the quotient group G / ker(F).\nThat is, G / ker(F) ≅ F(G).\nThis theorem provides a key relationship between the structure of G, its kernel, and its image under the homomorphism.\n\nInjectivity:\nThe homomorphism F is injective (one-to-one) if and only if ker(F) = {e}, where e is the identity element of G.\nThis means that if the kernel is trivial (contains only the identity element), the homomorphism is injective.\n\nHomomorphism Property:\nFor all elements a, b in G:\nF(ab) = F(a)F(b).\nThis means the homomorphism preserves the group operation.\n\nConclusion:\nK is always a normal subgroup of G.\nHence option C is correct"
+  },
+  {
+   "n": 3,
+   "stem": "If G is a finite group and II is a normal subgroup of G, then  is",
+   "options": [
+    "",
+    "",
+    "o(G) · o(H)",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a026d973-3278-4aaa-9733-f49550bf0e2a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/87795aea-1f69-4776-a807-e9434b022495_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/20d66169-cb23-4eae-9e26-926823ebdcea_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a026d973-3278-4aaa-9733-f49550bf0e2a_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/87795aea-1f69-4776-a807-e9434b022495_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/20d66169-cb23-4eae-9e26-926823ebdcea_lg.jpg"
+    ],
+    [],
+    []
+   ],
+   "explanation": "In the given problem, G is a finite group, and H is a normal subgroup of G.\nThe order of a quotient group G/H is given by:\no(G/H) = o(G) / o(H)\nwhere o(G) is the order (number of elements) of the group G, and o(H) is the order of the normal subgroup H.\nSince G/H is the quotient group formed by the cosets of H in G, its order is the number of such cosets. Therefore, the order of G/H is the ratio of the order of G to the order of H.\nThus, o(G/H) = o(G) / o(H)."
+  },
+  {
+   "n": 4,
+   "stem": "Let G be a group of order 15. Then the number of sylow subgroup of G of order 3 is",
+   "options": [
+    "0",
+    "1",
+    "3",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let G be a group of order 15. By the Sylow theorems, the number of Sylow p-subgroups is denoted by n_p, where p is a prime divisor of the order of the group.\nWe are given that |G| = 15 = 3 × 5, so we have two prime divisors: 3 and 5.\nFor Sylow 3-subgroups: The number of Sylow 3-subgroups, n_3, satisfies two conditions from the Sylow theorems:\nn_3 ≡ 1 (mod 3), i.e.,n_3 must be congruent to 1 modulo 3.\nn_3 divides 5 (because the index of a Sylow 3-subgroup is 5, and the order of G is 15).\nThe divisors of 5 are 1 and 5. We need to check which of these satisfy the condition n_3 ≡ 1 (mod 3):\nFor n_3 = 1, we have 1 ≡ 1 (mod 3), which satisfies the condition.\nFor n_3 = 5, we have 5 ≡ 2 (mod 3), which does not satisfy the condition.\nHence, n_3 = 1.\n\nSo, the number of Sylow 3-subgroups of G is 1."
+  },
+  {
+   "n": 5,
+   "stem": "f = (1 2 3) (1 2) is",
+   "options": [
+    "odd permutation",
+    "even permutation",
+    "Both (a) and (b)",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine whether the permutation f=(1 2 3)(1 2)f = (1\\ 2\\ 3)(1\\ 2) is odd or even, we need to analyze the permutation in terms of its cycle structure and the number of transpositions it can be decomposed into.\nStep 1: Analyze the permutationsThe permutation (1 2 3)(1\\ 2\\ 3) is a 3-cycle. A 3-cycle can be written as two transpositions, so it is an odd permutation.\n(1 2 3)=(1 3)(1 2)(1\\ 2\\ 3) = (1\\ 3)(1\\ 2)Hence, the permutation (1 2 3)(1\\ 2\\ 3) is odd.\n\nThe permutation (1 2)(1\\ 2) is a simple transposition, which is an odd permutation.\n\nStep 2: Combine the permutationsThe permutation f=(1 2 3)(1 2)f = (1\\ 2\\ 3)(1\\ 2) is the composition of two odd permutations:\nThe composition of two odd permutations results in an even permutation.\nConclusion:The permutation ff is an even permutation.\nThe correct answer is: b) even permutation."
+  },
+  {
+   "n": 6,
+   "stem": "In the group (Z, +) the subgroup generated by 2 and 7 is",
+   "options": [
+    "14Z",
+    "5Z",
+    "9Z",
+    "Z"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Indeed, for integers m,n (not both zero),\n⟨m,n⟩ = gcd(m,n)Z\nIn this case, that means that\n⟨2,7⟩ = gcd(2,7)Z\n= 1Z\n= Z"
+  },
+  {
+   "n": 7,
+   "stem": "Choose the correct answer. If H is a normal subgroup of G and K is a normal subgroup of H, then",
+   "options": [
+    "K is a normal subgroup of G",
+    "K is not a normal subgroup of G",
+    "K is a subgroup of G.",
+    "K is a subgroup of G"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let G = A_4, H = {(1 2)(3 4),(1 3)(2 4),(1 4)(2 3), e},\nK = {e, (1 2) (3 4)} \nThen H is normal in G and K is normal in H. But K is not normal in G"
+  },
+  {
+   "n": 8,
+   "stem": "Let G and H be two groups. The groups G x H and H x G are isomorphic",
+   "options": [
+    "if G and H are isomorphic.",
+    "only if one of them is cyclic.",
+    "only if one of them is abelian.",
+    "for any G and any H.only"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "The number of generators in group ({1,2,3,4,5,6} x_7) are",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 10,
+   "stem": "Let l be the additive group of integers. Let H =  {3x/x ⊂ l} normal subgroup of l, the elements of l/H are",
+   "options": [
+    "{H,H + 1, H + 2}",
+    "{H+ 1, H + 2, H+ 3, H}",
+    "{H, H + 1, H + 3}",
+    "{H, H + 1, H + 4}"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here is the extracted text without using LaTeX or KaTeX:\nStep 1: Understanding the group Z and the subgroup H\nZ is the set of all integers under addition.\nH = {3x | x in Z} is the set of all integer multiples of 3. This is a subgroup of Z because:The identity element (0) is in H.\nH is closed under addition (if 3a is in H and 3b is in H, then 3a + 3b = 3(a + b) is in H).\nEvery element in H has an additive inverse in H.\n\nThus, H is a normal subgroup of Z, since Z is an abelian group, and all subgroups of abelian groups are normal.\nStep 2: Quotient group Z/H\nThe quotient group Z/H consists of cosets of the form x + H, where x is in Z. Two elements z1, z2 in Z belong to the same coset if their difference is an element of H, i.e., z1 - z2 is in H.\nFor example:\n0 + H = H = {3x | x in Z} is the coset containing all multiples of 3.\n1 + H contains all integers of the form 1 + 3x, where x is in Z.\n2 + H contains all integers of the form 2 + 3x, where x is in Z.\nStep 3: Structure of Z/H\nSince every integer x in Z is congruent to one of 0, 1, 2 modulo 3, the cosets of H in Z are exactly H, 1 + H, and 2 + H.\nTherefore, the quotient group Z/H has three distinct cosets:\nH = {3x | x in Z}\n1 + H = {1 + 3x | x in Z}\n2 + H = {2 + 3x | x in Z}"
+  },
+  {
+   "n": 11,
+   "stem": "If H and K are two subgroups of G of order 6 and 8, then order of HK is 16 if",
+   "options": [
+    "order of H ∩ K is 3",
+    "order of If ∩ K is 4",
+    "order of H ∩ K is 5",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "we have o(HK) = \nImplies \nImplies o(H ∩ K) = 3"
+  },
+  {
+   "n": 12,
+   "stem": "If G is a group of order 10 then G have a subgroup of order",
+   "options": [
+    "2",
+    "3",
+    "5",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By the Lagrange’s theorem, the order of subgroup divides the order of group. We claim that all elements of G cannot be of order 2. Suppose it so.\nLet a,b ∈ G be two different element of order 2. Let H = < a >, K = < b > be the cyclic groups generated by a and b, then\no(H) = 2, o(K) = 2\nSince all the elements of group G are of order 2, it must be abelian.\n∴ HK= KH ⇒ HK is subgroup of G And so\n\nBy Lagrange’s theorem, o(HK) would divide o(G).Which is not true hence our assumption is not correct.\nAgain, since G is finite, o(a) I o(G) for all a ∈ G\n⇒ there exist at least one element a ∈ G such that  o(a) = 5 or 10.\nIf o(a) = 5, then H = < a > is subgroup of order 5.\nIf o(a) = 10, then H = < a2 > is a subgroup of order 5."
+  },
+  {
+   "n": 13,
+   "stem": "The order o f the element  in Z_4 x Z_6 is",
+   "options": [
+    "2",
+    "6",
+    "4",
+    "12"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1e9596bb-dab2-42d2-890c-75840c732494_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1e9596bb-dab2-42d2-890c-75840c732494_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The order of the element (2̅, 2̅) in Z₄ × Z₆ is determined by finding the least common multiple (LCM) of the orders of 2̅ in Z₄ and Z₆:\nOrder in Z₄:\nThe order of 2̅ in Z₄ is the smallest n such that n · 2 ≡ 0 (mod 4).\n2 · 2 = 4 ≡ 0 (mod 4) ⇒ Order = 2.\n\nOrder in Z₆:\nThe order of 2̅ in Z₆ is the smallest n such that n · 2 ≡ 0 (mod 6).\n3 · 2 = 6 ≡ 0 (mod 6) ⇒ Order = 3.\n\nLCM of 2 and 3:\nLCM(2, 3) = 6.\n\nThus, the order of (2̅, 2̅) is 6, corresponding to option B."
+  },
+  {
+   "n": 14,
+   "stem": "A homomorphism from a simple group is",
+   "options": [
+    "trivial but not one to one",
+    "non-trivial but one to one",
+    "either trivial or one to one",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A simple group is a nontrivial group whose only normal subgroups are the trivial group and the group itself. For a homomorphism from a simple group G to another group H, the kernel of the homomorphism must be a normal subgroup of G. Since G is simple, the kernel can only be either the trivial subgroup or the entire group G.\nIf the kernel is the entire group G, the homomorphism is trivial, mapping every element of G to the identity element in H.\nIf the kernel is the trivial subgroup, the homomorphism is injective (one-to-one) because the trivial kernel implies no two distinct elements in G are mapped to the same element in H.\nThus, any homomorphism from a simple group must either be trivial or injective. Therefore, the correct answer is: C."
+  },
+  {
+   "n": 15,
+   "stem": "Let the set Z/ nZ denote the ring of integers modulo n under addition and multiplication modulo n then, Z/ 9Z is not a subring of Z/12Z because",
+   "options": [
+    "9 does not divide 12",
+    "gcd(9, 12) = 3 ≠ 1",
+    "12 is not a power of 3",
+    "Z/9Z is not a subset of Z/12Z"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option A:\n9 does not divide 12.\nIf 9  divided 12.. In the case of rings, even if n divides m, the operations would still be modulo m, which is different from modulo n. So even then, unless there's a specific embedding, it's not clear.\nFor example, if you take m = 6 and n = 3. Then Z/3Z is not a subring of Z/6Z because the operations are different. For instance, in Z/3Z, 1 + 1 = 2, but in Z/6Z, it's also 2. Wait, but multiplication: 2*2=4 in Z/6Z, but in Z/3Z, 2*2=1. So multiplication isn't preserved. So even if n divides m, it's not a subring. Therefore, maybe the key reason is that Z/9Z is not a subset because the elements are different equivalence classes.\nOption B:\nThe gcd being 3 relates to the Chinese Remainder Theorem or ring isomorphisms, but it does not directly address why Z/9Z cannot be a subring of Z/12Z.\nOption C:\nThis is irrelevant. The structure of Z/nZZ/nZ as a ring does not depend on nn being a power of another number.\n\nOption D :\nZ/9Z is not a subset of Z/12Z.\nWell, Z/9Z has elements {0,1,2,...,8} modulo 9, and Z/12Z has {0,1,2,...,11} modulo 12.\nAre the elements of Z/9Z actually elements of Z/12Z? Let's see.\nNo,  Because in Z/9Z, the elements are equivalence classes modulo 9, while in Z/12Z, they are modulo 12. So even though the numbers 0-8 are present in both, their equivalence classes are different."
+  },
+  {
+   "n": 16,
+   "stem": "If a and a^2 are both generators of a cycle group of order n, then",
+   "options": [
+    "n must be odd",
+    "n must be even",
+    "n must be prime",
+    "n must be a prime"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a cyclic group of order n, an element a^k is a generator if and only if gcd(k, n) = 1. Given that both a (corresponding to k = 1) and a^2 (corresponding to k = 2) are generators, we must have:\ngcd(1, n) = 1 (always true).\ngcd(2, n) = 1.\nFor gcd(2, n) = 1, n must be odd (if n were even, gcd(2, n) = 2 ≠ 1, so a^2 would not generate the entire group).\nAnswer:\nA: n must be odd\nExplanation:\nIf n is even, a^2 has order (n / gcd(2, n)) = n / 2 < n, so a^2 cannot generate the group.\nIf n is odd, gcd(2, n) = 1, ensuring a^2 is a generator.\nPrimality of n is not required (e.g., n = 9, which is odd and composite, satisfies the condition)."
+  },
+  {
+   "n": 17,
+   "stem": "Let G be a cyclic group of order 6, Then, the number of element g ∈ G such that G = (g) is",
+   "options": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step-by-Step Explanation:\nUnderstanding the Problem:\nWe need to find the number of elements g in a cyclic group G of order 6 such that G = ⟨g⟩. These elements are called generators of the group.\n\nKey Property of Cyclic Groups:\nIn a cyclic group of order n, the number of generators is given by Euler's totient function φ(n), which counts integers between 1 and n that are coprime to n.\n\nCalculating φ(6):\nThe divisors of 6 are 1, 2, 3, 6.\nNumbers coprime to 6 (i.e., with gcd = 1): 1 and 5.\nThus, φ(6) = 2.\n\nGenerators of G:\nIf G = {e, a, a^2, a^3, a^4, a^5}, the generators are elements a^k where gcd(k, 6) = 1:\ngcd(1, 6) = 1 → a^1 = a.\ngcd(5, 6) = 1 → a^5.\nHence, there are 2 generators.\n\nAnswer:\nD: 2"
+  },
+  {
+   "n": 18,
+   "stem": "Let S be a set and P(S) be the power set of S. Then {P(S), U} is not a group because",
+   "options": [
+    "P(S) is not closed wrt U.",
+    "U is not associative.",
+    "inverse does not exist.",
+    "the identity element does not exist."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine why the structure {P(S), ∪} is not a group, we verify the group axioms:\nClosure:\nFor any A, B ⊆ S, A ∪ B is also a subset of S. Thus, P(S) is closed under ∪.\n→ A is incorrect.\n\nAssociativity:\nThe union operation ∪ is associative: (A ∪ B) ∪ C = A ∪ (B ∪ C) for all A, B, C ⊆ S.\n→ B is incorrect.\n\nInverses:\nFor {P(S), ∪} to be a group, every subset A ⊆ S must have an inverse B ⊆ S such that:\nA ∪ B = ∅.\nHowever, if A ≠ ∅, no such B exists because A ∪ B must contain all elements of A. The only subset with an inverse is ∅ (itself).\nInverses fail for non-empty subsets.\nC is correct.\n\nIdentity Element:\nThe empty set ∅ acts as the identity element because A ∪ ∅ = A for all A ⊆ S.\n→ D is incorrect."
+  },
+  {
+   "n": 19,
+   "stem": "Let G be a group of order 30. Let A and B be normal subgroup of order 2 and 5, respectively. Then the order o f the group G / AB is",
+   "options": [
+    "10",
+    "3",
+    "2",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "we have o(AB) = \nImplies \n= 30/10 = 3"
+  },
+  {
+   "n": 20,
+   "stem": "Number of homomorphisms from Z_8​ to Z_12​.",
+   "options": [
+    "5",
+    "6",
+    "4",
+    "7"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A homomorphism is determined by φ(1) = a ∈ Z₁₂, where 8a ≡ 0 mod 12. Solutions: a = 0, 3, 6, 9.\nThus, 4 homomorphisms."
+  }
+ ]
+}

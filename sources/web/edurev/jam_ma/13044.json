@@ -1,0 +1,528 @@
+{
+ "url": "https://edurev.in/test/13044",
+ "title": "Test: Linear Algebra - 2",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Linear Algebra - 2 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A set of linear equations is given in the form Ax = b, where A is a 2 × 4 matrix with real number entries and b ≠ 0. Will it be possible to solve for x and obtain a unique solution by multiplying both left and right sides of the equation by A^T (the super script T denotes the transpose) and inverting the matrix A^T A?",
+   "options": [
+    "Yes, it is always possible to get a unique solution for any 2 × 4 matrix A.",
+    "No, it is not possible to get a unique solution for any 2 × 4 matrix A.",
+    "Yes, can obtain a unique solution provided the matrix A^T A is well conditioned",
+    "Yes, can obtain a unique solution provided the matrix A is well conditioned."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "AX = B\nWhere A is 2 × 4 matrices and b ≠ 0\nThe order of A^T is 4 × 2\nThe order of A^TA is 4 × 4\nRank of (A) ≤ min (2, 4) = 2\nRank of (A^T) ≤ min (2, 4) = 2\nRank (A^TA) ≤ min (2, 2) = 2\nAs the matrix A^TA is of order 4 × 4, to have a unique solution the rank of A^TA should be 4.\nTherefore, the unique solution of this equation is not possible."
+  },
+  {
+   "n": 2,
+   "stem": "Consdierthe subspace W = {(x_1, x_2,.... ,x_10) x_n = x_n-1 + x_n - 2 for 3 < n < 10) of the vector space  the dimension of W is",
+   "options": [
+    "2",
+    "9",
+    "3",
+    "10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a66c51b6-3032-437e-b179-1d73d76fc1e0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ca210d91-52ae-472a-8975-dbfcfbad28bb_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a66c51b6-3032-437e-b179-1d73d76fc1e0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ca210d91-52ae-472a-8975-dbfcfbad28bb_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 3,
+   "stem": "Which one of the following is a subspace of the vector space",
+   "options": [
+    "{(x, y, z) : x + 2y = 0,2x + 3z = 0}",
+    "{(x,y,z) : 2x + 3y + 4z - 3 = 0, z = 0}",
+    "{(x, y, z)  : x >,y > 0)",
+    "{(x, y ,z) : x - 1 = 0,y = 0)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/258ad6dd-2221-4194-b6f9-73955285b2b6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/dc2ec39e-03b8-4408-8407-c9e62c5664ed_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c4779480-72dd-4e0c-a55b-1bb120b11c7b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1560d4d9-8c1b-4da7-89ea-92ed8b8db439_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6adffb38-7c6f-4006-ae7e-b0130bd53383_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/258ad6dd-2221-4194-b6f9-73955285b2b6_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/dc2ec39e-03b8-4408-8407-c9e62c5664ed_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c4779480-72dd-4e0c-a55b-1bb120b11c7b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1560d4d9-8c1b-4da7-89ea-92ed8b8db439_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6adffb38-7c6f-4006-ae7e-b0130bd53383_lg.jpg"
+    ]
+   ],
+   "explanation": "Option A is correct.\nElements of this set satisfy two homogeneous linear relations, so solve them to find the general element. From the first relation we get x = -2y.\nFrom the second relation we get z = 4y/3.\nTherefore any vector in the set can be written as y(-2, 1, 4/3). Thus the set equals span{(-2, 1, 4/3)}, a one-dimensional linear subspace of the ambient space.\nIt contains the origin (take y = 0) and is closed under addition and scalar multiplication, so it is a subspace. Hence the correct option is A."
+  },
+  {
+   "n": 4,
+   "stem": "If A and B are 3 × 3 real matrices such that rank (AB) = 1, then rank (BA) cannot be",
+   "options": [
+    "3",
+    "0",
+    "2",
+    "1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here A & B a re 3 × 2 real matrices such that rank (AB) = 1 \nSo, |AB| = 0 ⇒ |A| |B| = 0 (∴ |AB| = |A| |B|)\n⇒ either |A| or |B| should be zero \nSo, |BA| = |B||A| = 0 \n⇒ BA is singular \nHence rank (BA) cannot be 3. (Because BA is 3 × 3 matrix)"
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following sets of functions from is a vector space over",
+   "options": [
+    "Only S3",
+    "Only S2",
+    "S1 and S3 but not S2",
+    "All three are vector spaces"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/acf9a854-1552-4247-9dcb-931984e68e51_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2c790d7d-9689-4e52-8ca7-959d0a57cd1c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/25c68ad1-ca6e-41d3-9feb-fa2a232c33e6_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/acf9a854-1552-4247-9dcb-931984e68e51_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2c790d7d-9689-4e52-8ca7-959d0a57cd1c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/25c68ad1-ca6e-41d3-9feb-fa2a232c33e6_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Only S3 is a vector space; correct option: A.\nFor S1, every function satisfies lim_x→3 f(x) = 3. The zero function has limit 0, so it does not belong to S1. Also, if f and g have limits 3 then lim_x→3(f+g)=6, which is not 3. Hence S1 is not closed under addition and does not contain the zero function; it is not a subspace.\nFor S2, every function satisfies lim_x→3 g(x) = 1. The zero function is not in S2 because its limit is 0, not 1. Also sums of two such functions have limit 2, not 1. Therefore S2 is not a subspace.\nFor S3, each function has a finite limit at x→3. If f and g have finite limits L_1 and L_2, then lim_x→3(f+g)=L_1+L_2 (finite) and for any scalar a, lim_x→3(a·f)=a·L_1 (finite). The zero function (limit 0) lies in S3. Thus S3 is closed under addition and scalar multiplication and contains the zero function, so it is a vector subspace.\nTherefore the only set among S1, S2, S3 that is a vector space is S3."
+  },
+  {
+   "n": 6,
+   "stem": "Let T : R^3 → R^3 be the linear transformation define by T(x, y, z) = (x + y, y+ z, z + x) for all (x, y, z) ∈ 3. Then",
+   "options": [
+    "rank (T) = 0, nullity (T) = 3",
+    "rank (T) = 2, nullity (T) = 1",
+    "rank (T) = 3, nullity (T) = 0",
+    "rank (T) = 1, nullity (T) = 2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let T : R^2 → R^3 be the L.T. defined as \nT (x, y, z) = (x + y, y + z, z + x) ∀ (x, y, z) ∈ R^3 \nN (T ) = {( x, y, z)|T ( x, y, z) = 0} \n= {(x, y, z)|x + y = 0,y + z = 0, z + x = 0} \n= {(0, 0, 0)| x, y, z ∈R} \n⇒ dim N (T) = 0 \nRank (N) + Nullity T = dim R^3 = 3 \nRank (T) + 0 = 3 ⇒ Rank of T = 3"
+  },
+  {
+   "n": 7,
+   "stem": "If the matrixthe A\n is",
+   "options": [
+    "Skew-Hermitian",
+    "Hermitian",
+    "Unitary",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7332720b-3ca3-4422-b820-7d5645cd2a7c_lg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7332720b-3ca3-4422-b820-7d5645cd2a7c_lg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option: A (Skew-Hermitian).\nA^* denotes the conjugate transpose of A.\nFor A = [[0, 1+i], [-1+i, 0]], its complex conjugate is [[0, 1-i], [-1-i, 0]].\nTaking transpose gives A^* = [[0, -1-i], [1-i, 0]].\nNow compute -A = [[0, -1-i], [1-i, 0]].\nSince A^* = -A, the matrix A is skew-Hermitian.\nTo check unitary, compute A^2:\nA^2 = [[0, 1+i], [-1+i, 0]]·[[0, 1+i], [-1+i, 0]] = [[(1+i)(-1+i), 0], [0, (-1+i)(1+i)]] = [[-2, 0], [0, -2]] = -2I.\nTherefore A^*A = (-A)A = -A^2 = 2I, which is not equal to I, so A is not unitary.\nHence the correct classification is Skew-Hermitian (option A)."
+  },
+  {
+   "n": 8,
+   "stem": "Let V be a 3 dimensional vector space over the field  of 3 elements. The number of distinct 1 dimensional subspaces of V is",
+   "options": [
+    "13",
+    "26",
+    "9",
+    "15"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/86002dd1-4a1f-4382-b0ec-b338b692915c_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/86002dd1-4a1f-4382-b0ec-b338b692915c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "Let M = {(a_1,a_2,a_3): a_i ∈ (1,2,3,4); a_1 + a_2 + a_3 = 6} then the number of elements in M is",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "The dimension of the vector space of all symmetric matrices A = (a_ij) of order n x n (n > 2) with real entries, a_ii = 0 and trace zero is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4c3caa00-f471-4990-8136-bbe5a419f5a0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/316d4754-9123-4111-ba31-461295929b7a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/352196b3-23e2-4fd2-89f5-c00e0e21160c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/aed7a572-075e-4c9e-9247-e7c3e8823b9e_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4c3caa00-f471-4990-8136-bbe5a419f5a0_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/316d4754-9123-4111-ba31-461295929b7a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/352196b3-23e2-4fd2-89f5-c00e0e21160c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/aed7a572-075e-4c9e-9247-e7c3e8823b9e_lg.jpg"
+    ]
+   ],
+   "explanation": "The dimension of the space of n×n symmetric matrices with diagonal equal to zero is . Now, in your case the diagonal is not zero but the sum of its elements is zero, that means that you have n−1 elements which can vary. SO you get as expected."
+  },
+  {
+   "n": 11,
+   "stem": "Let n be a positive integer and let H_n be the space of all n x n matrices A = (a_ij) with entries in satisfying a_ij = a_rs whenever i + j = r + s (i, j, r, s = 1, 2,..., n) then the dimention of H_n, as a vector space over",
+   "options": [
+    "n^2",
+    "n^2 - n + 1",
+    "2n + 1",
+    "2n - 1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/671e5ae9-b1ee-4c9e-a21f-6f6e94d4f3c8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c83ae7a9-5183-4d58-8b49-6a5f80aed7c8_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/671e5ae9-b1ee-4c9e-a21f-6f6e94d4f3c8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c83ae7a9-5183-4d58-8b49-6a5f80aed7c8_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "The dimension of the vector space of all symmetric matrices of order n x n (n > 2) with real entries and trace equal to zero is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/42b3aff8-5749-4cb9-9a40-f34fd422568a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/677a84d1-64bf-4676-926a-8e4e5ff0ceba_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/be55e0f1-8897-4380-9ac5-54a70de1c547_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/0b11b704-94de-422d-807b-3fb29006cf2d_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/42b3aff8-5749-4cb9-9a40-f34fd422568a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/677a84d1-64bf-4676-926a-8e4e5ff0ceba_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/be55e0f1-8897-4380-9ac5-54a70de1c547_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/0b11b704-94de-422d-807b-3fb29006cf2d_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 13,
+   "stem": "Let {X,Y,Z) be a basis of R^3 Consider the following statements P and Q\n P : {X + Y,Y + Z, X - Z) is a basis of R^3\n Q : {X + Y + Z,X + 2Y - Z, X - 3Z} is a basis of R^3\n Which of the above statements hold true?",
+   "options": [
+    "only P",
+    "only Q",
+    "both P and Q",
+    "neither P nor Q"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For a set of vectors to be a basis of R^3, they must be linearly independent.\nStatement P: Vectors {X+Y, Y+Z, X-Z} are not guaranteed to be linearly independent. Linear combinations might lead to dependence.\nStatement Q: Vectors {X+Y+Z, X+2Y-Z, X-3Z} can be shown to be linearly independent using row reduction or determinant methods.\nThus, only Q forms a basis of R^3.\nCorrect answer: B."
+  },
+  {
+   "n": 14,
+   "stem": "Let V be a vector space and W be a subspace of V then",
+   "options": [
+    "u + v = v + u, ∀ u, v ϵ W",
+    "ku ϵ W, ∀ u ϵ W, k is scaler",
+    "m(nu) = (mn)u, ∀ u ϵ W, m & n are scaler.",
+    "All of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "Suppose A is a real n × n matrix of rank r. Let V be the vector space of all real n × n matrices X such that AX = 0. What is the dimension of V?",
+   "options": [
+    "r",
+    "nr",
+    "n^2r",
+    "n^2 - nr"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 16,
+   "stem": "Consider the subspace W = {[a_ij] : a_ij = 0, if i is even) of all 10 x 10 matrices(real) then the dimension of W is",
+   "options": [
+    "25",
+    "50",
+    "75",
+    "100"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "If V_1 and V_2 are 3-dimensional subspaces of a 4-dimensional vector space V, then the smallest possible dimension of V_1 ∩ V_2 is _______.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 18,
+   "stem": "Then the dim V is",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f75f25a2-a7be-484c-8cf1-3c96abdc0869_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f75f25a2-a7be-484c-8cf1-3c96abdc0869_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 19,
+   "stem": "and let V = {(x, y, z) : |A| = 0}.Then the dimension of V equals",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/759efa1a-67bf-4316-b31e-b256d6cb27f1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/dad5ccce-179d-4f38-b52a-eeba44d7215e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/759efa1a-67bf-4316-b31e-b256d6cb27f1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/dad5ccce-179d-4f38-b52a-eeba44d7215e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 20,
+   "stem": "A basis of V = {(x, y, z, w) ∈ R^4: x + y - z = 0, y + z + w = 0, 2x + y - 3z = 0)",
+   "options": [
+    "{(1,1, -1,0), (0,1,1,1), (2,1, -3,1)}",
+    "{(1, -1, 0, 1)}",
+    "{(1, 0,1, -1)}",
+    "{(2, -1,1,0) , (1, -1, 0,1)}"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find a basis for V, solve the system of equations: x + y - z = 0, y + z + w = 0, and 2x + y - 3z = 0.\n\nExpress x, y, z, and w in terms of free variables. Choose z and w as free variables.\n\nFrom x + y = z, y = z + w, and 2x + y = 3z, derive the relations: x = z - w, y = z + w, z = z, w = w.\n\nThus, a vector in V is (z - w, z + w, z, w) = z(1, 1, 1, 0) + w(-1, 1, 0, 1).\n\nThe basis is {(1, 1, 1, 0), (-1, 1, 0, 1)}, which corresponds to option D: {(2, -1, 1, 0), (1, -1, 0, 1)} after scaling."
+  }
+ ]
+}

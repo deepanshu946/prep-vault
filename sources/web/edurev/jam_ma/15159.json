@@ -1,0 +1,533 @@
+{
+ "url": "https://edurev.in/test/15159",
+ "title": "Test: Linear Algebra - 1",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Linear Algebra - 1 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Define T(v) = Av, where A = . Then T(v):",
+   "options": [
+    "reflects v about the x_2-axis",
+    "reflects v about the x_1-axis",
+    "rotates v clockwise π/2 radians about the origin",
+    "rotates v counterclockwise x/2 radians about the origin"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a1b139df-bbdb-4de1-ac1a-58ab2a52de8c_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a1b139df-bbdb-4de1-ac1a-58ab2a52de8c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that \nT(v) = Av\nwhere A = \nWe need to define T(v)\nLet v = ,  then T(v) = Av = \nWhich reflects v about the x_2-axis."
+  },
+  {
+   "n": 2,
+   "stem": "If the linear transformation T(v) = Av rotates the vectors (-1, 0) and (0, 1) by π radians clockwise, then:",
+   "options": [
+    "A = [[-1, 0], [0, -1]]",
+    "A = [[-1, 0], [-1, 0]]",
+    "A = [[0, -1], [-1, 0]]",
+    "A = [[0, -1], [0, -1]]"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given a linear transformation T(v) = Av that rotates vectors by π radians clockwise.\nThe standard matrix A for a clockwise rotation by an angle θ in 2D space is given by:\nA = [[cos θ, sin θ], [-sin θ, cos θ]]\nFor a rotation of π radians (θ = π):\ncos π = -1\nsin π = 0\nSubstituting these values into the matrix, we get:\nA = [[-1, 0], [0, -1]]\nWe can verify this geometrically. Rotating by π radians (180°) in either direction simply reverses the direction of any vector, mapping (x, y) to (-x, -y). Thus, applying this matrix to (-1, 0) yields (1, 0), and applying it to (0, 1) yields (0, -1)."
+  },
+  {
+   "n": 3,
+   "stem": "If the linear transformation T(v) = Av rotates the vectors v_1 = (-1, 0) and v_2 = (0, 1) clockwise π radians, the resulting vectors are:",
+   "options": [
+    "T(v_1) = (1, 0) and T(v_2) = (0, -1)",
+    "T(v_1) = (-1,0 )and T(v_2) = (0, 1)",
+    "T(v,) = (0, 1)and T(v_2) = (1,0)",
+    "T(v_1) = (0, -1) and T(v_2) = (-1,0)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are give that the linear transformation T(v) = Av rotates the vectors v_1 = (-1,0) and v_2 = (0,1) clockwise π radians. We need to find the image of v_1 = (-1, 0) and v_2 = (0,1) under T\nWe know that if a vector (a, b) is rotated through an angle α under linear transformation T, then\nHere v_1 = (-1, 0) and a = π\nTherefore,v_2 = (0,1)\n\n= (1,0)\nand T(v_2) = T(0, 1)\n\n= (0,-1)"
+  },
+  {
+   "n": 4,
+   "stem": "If the linear transformation T(v) = Av rotates the vectors v_1 = (-1, 0) and v_2 = (0, 1) clockwise π/2 radians, the resulting vectors are:",
+   "options": [
+    "",
+    "",
+    "",
+    "_"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/80d7d88f-5cbd-4b7f-afa9-819943384ac8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3745bbc1-0f38-4156-ae3f-2f4457c1e01d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4ba5f3cd-fc75-436e-bdaa-e21b88bd6187_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/500d8c1c-fa04-4ea8-aa09-7eec1abc036c_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/80d7d88f-5cbd-4b7f-afa9-819943384ac8_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3745bbc1-0f38-4156-ae3f-2f4457c1e01d_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4ba5f3cd-fc75-436e-bdaa-e21b88bd6187_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/500d8c1c-fa04-4ea8-aa09-7eec1abc036c_lg.jpg"
+    ]
+   ],
+   "explanation": "We are given that the linear transformation T(v) = Av rotates the vector v_1 = (-1, 0) and v_2 = (0,1) clockwise π/2radians.\nWe know that if a vector (a, b) is rotated through an angle a clockwise direction under linear transformation T.Then\n\nHere, v_1 = (-1 , 0) and a = π/2 radians\nTherefore, T(v_1) = T(-1, 0)\n =  = (0,1)\nTherefore, T(-1, 0) = (0,1)\nSimilarly, for v_2 = (0, 1) and α = π/2,\nand T(v_2) = T(0 ,1)\n\n= (1,0)\nTherefore, T(0,1) = (1 ,0 )."
+  },
+  {
+   "n": 5,
+   "stem": "If the linear transformation T(v) = Av rotates the vectors (-1, 0) and (0, 1) clockwise π/2 radians then:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7ab01073-8ff3-45e6-bfe9-cf7b446e45ad_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/94a1533e-1fc3-454e-9d9a-a717a0b76823_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/085470b0-c1ff-4ec3-b290-b6b93721b7d9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1afd7707-e29b-437a-91bd-171029cb8f0c_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/7ab01073-8ff3-45e6-bfe9-cf7b446e45ad_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/94a1533e-1fc3-454e-9d9a-a717a0b76823_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/085470b0-c1ff-4ec3-b290-b6b93721b7d9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1afd7707-e29b-437a-91bd-171029cb8f0c_lg.jpg"
+    ]
+   ],
+   "explanation": "We are given that the linear transformation T(v) = Av rotates the vectors (-1, 0) and (0, 1) clockwise π/2 radians. We need to find the matrix A.\nWe know that if a vector (a, b) is rotated through an angle a clockwise under T. Then\n\nHere, (a, b) = (-1, 0)  and a = π/2\nTherefore, T (-1, 0)\n\n= (0, 1) = 0(-1, 0) + 1(0, 1)\nand (a, b) = (0,1), α = π/2\n\n= (1, 0) = - 1(-1, 0) + 0(0, 1)\nTherefore, the matrix of T is A ="
+  },
+  {
+   "n": 6,
+   "stem": "If A = satisfies the matrix equation A^2 - kA + 2I = 0, then what is the value of k?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e701e76c-6c30-43ea-a546-993131608790_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e701e76c-6c30-43ea-a546-993131608790_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the value o f k where the matrix\nA = satisfies the equations A^2 - kA + 2I = 0.\nBut A = \nSo, \nPutting these values in the equation\nA^2 - kA + 2I= 0, we get\nor \nor 1 - 3k + 2 = 0 => k = 1"
+  },
+  {
+   "n": 7,
+   "stem": "Under which one of the following condition does the system of equations have a unique solution?",
+   "options": [
+    "For all a ∈ R",
+    "a = 8",
+    "For all a ∈ Z",
+    "a ≠ 8"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ec3f8531-b7ba-4a58-b9d3-26b560f9594c_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ec3f8531-b7ba-4a58-b9d3-26b560f9594c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equations \n\nReduce this system of equations to echelon form, using the operations \"R_2 ----> + R_2 - 2R_1\" and R_3 ---> R_3 - R_1.\nThese operations yields:\n\nAlso we have, this system has a unique solution so a - 8 ≠ 0\nor a ≠ 8"
+  },
+  {
+   "n": 8,
+   "stem": "What is the determinant of the following matrix?",
+   "options": [
+    "n^2 + n + 1",
+    "",
+    "1/n!",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d89012ef-81ff-40a1-9e22-6d12d7b4bfc3_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/39ba70af-c007-4983-b4e7-9744d3e13d9a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/fe0f2f13-1690-4fcc-a763-80df0feb0fa3_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d89012ef-81ff-40a1-9e22-6d12d7b4bfc3_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/39ba70af-c007-4983-b4e7-9744d3e13d9a_lg.jpg"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fe0f2f13-1690-4fcc-a763-80df0feb0fa3_lg.jpg"
+    ]
+   ],
+   "explanation": "We need to find the determinant of the given matrix,\n\ndeterminant of A = \nor det (A) = \ndet (A) = 1/n!"
+  },
+  {
+   "n": 9,
+   "stem": "If the system of equations \n x - 2y - 3z = 1, (p + 2)z = 3, (2p + 1)y + z = 2 is inconsistent, then what is the value of P?",
+   "options": [
+    "-2",
+    "-1/2",
+    "0",
+    "2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equations,\nx - 2y - 3z = l, (p + 2)z =3, (2p + l) y + z = 2 is inconsistent. Then we need to find the value of p.\nThe augmented matrix of this system of equations is,\n\nThe solution of this matrix is inconsistent if\np + 2 = 0\nor p = -2"
+  },
+  {
+   "n": 10,
+   "stem": "If x, y, z are in AP with common difference d and the rank of the matrix is 2, then the value of d and k are",
+   "options": [
+    "d = x/2; k is an arbitrary number",
+    "d an arbitrary number; k = 7",
+    "d = k; k = 5",
+    "d = x/2; k = 6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/dd4e9828-0301-40cb-958b-4200218e4fda_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/dd4e9828-0301-40cb-958b-4200218e4fda_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that x, y, z are in A.P. with common difference d i. e.,\nor \nand the rank of is z.\nWe need to find the values of d and k. The given matrix can be written as,\n\nApplying R_2 -> R_2, R_1 and R_3 --> R_3 -R_2\n\nApplying, R_3 ---> R_3 - R_2,"
+  },
+  {
+   "n": 11,
+   "stem": "The linear transformation T(x, y) = can be written as:",
+   "options": [
+    "T(x, y) = (x, y)",
+    "T(x, y) = (y, x)",
+    "T(x, y) = (x, -y)",
+    "T(x, y) = (-y, ~x)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4d6d828b-728e-4750-9641-fdd12c017c18_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4d6d828b-728e-4750-9641-fdd12c017c18_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have\n\nor equivalently\nT(x,y) = (x,y)"
+  },
+  {
+   "n": 12,
+   "stem": "The linear transformation T(x, y) = (x + 2y, x - 2y), can be written as a matrix transformation T(x, y)  where:",
+   "options": [
+    "",
+    "",
+    "",
+    "It can’t be written in matrix form"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4c00cc1f-1a55-4981-aff3-826ce79aaf26_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/991466b8-c4aa-4bbe-a3f3-a4c15e970ed0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f59800bc-a96d-4d33-818f-66adfc0894b7_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f47ac4d7-803b-43c4-960d-ecb801ec342b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4c00cc1f-1a55-4981-aff3-826ce79aaf26_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/991466b8-c4aa-4bbe-a3f3-a4c15e970ed0_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f59800bc-a96d-4d33-818f-66adfc0894b7_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f47ac4d7-803b-43c4-960d-ecb801ec342b_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "We are given that a linear transformation defined by\nT(x, y) = (x + 2y, x - 2y)\nLet B ={(1, 0), (0, 1)} be a standard basis then\nT(1,0) = (1,1) = 1 (1 ,0)+ 1(0,1)\nT(0, 1) = (2 ,-2) = 2(1,0) - 2(0 ,1)\nTherefore, the matrix of T with respect to the basis B is"
+  },
+  {
+   "n": 13,
+   "stem": "Is the transformation T(x, y, z) = (x, y, 0) linear?",
+   "options": [
+    "No, it is not linear because all z components map to 0",
+    "No, it is not linear because it does not satisfy the scalar multiplication property,",
+    "No, it is not linear because it does not satisfy the vector addition property.",
+    "Yes, it is linear"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a transformation defined by\nT(x,y,z) = (x,y, 0)\nLet α and β be scalars and (x_1, y_1, z_1) and (x_2, y_2, z_2) be two vectors. Then \nT[α(x_1, y_1, z_1) + β(x_1, y_2, z_2)]\nor equivalently\n\nHence, T is linear."
+  },
+  {
+   "n": 14,
+   "stem": "What is the range of T(v) = Av where A = ?",
+   "options": [
+    "All of R^3",
+    "A plane in R^2",
+    "A line in R^2",
+    "All of R^2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/02b4c24b-2040-4712-b1c3-38e86fa47971_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/02b4c24b-2040-4712-b1c3-38e86fa47971_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "is option D : All of R^2"
+  },
+  {
+   "n": 15,
+   "stem": "Suppose T_1: V → U and T_2: U → W are two linear transformations. Then:",
+   "options": [
+    "Rank (T_2 ∘ T_1) ≥ Rank T_2",
+    "Rank (T_2 ∘ T_1) ≤ Rank T_1",
+    "Rank (T_2 ∘ T_1) ≥ Rank T_1",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option B is correct: Rank(T_2 ∘ T_1) ≤ Rank T_1.\nWrite Im(T) for the image (range) of a linear map and rank(T) = dim(Im(T)).\nLet A = Im(T_1), which is a subspace of U. Then Im(T_2 ∘ T_1) = T_2(A).\nSince T_2(A) is the image of the restriction of T_2 to the subspace A, its dimension satisfies dim(T_2(A)) ≤ dim(A). Therefore rank(T_2 ∘ T_1) ≤ rank(T_1).\nAlso, because Im(T_2 ∘ T_1) ⊆ Im(T_2), we have rank(T_2 ∘ T_1) ≤ rank(T_2). Combining these gives rank(T_2 ∘ T_1) ≤ min(rank(T_1), rank(T_2)), which confirms option B is true."
+  },
+  {
+   "n": 16,
+   "stem": "Which one of the following is true?",
+   "options": [
+    "dim Hom(R³, R⁴) = 12",
+    "dim Hom(R⁴, R³) = 7",
+    "dim Hom(R³, R⁴) = 7",
+    "None of these."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the dimension of Hom(R³, R&sup4;).\nThe notation Hom(U, V) represents the vector space of all linear transformations from a vector space U to a vector space V.\nIf U and V are finite-dimensional vector spaces, then the dimension of Hom(U, V) is the product of their dimensions:\ndim Hom(U, V) = dim(U) × dim(V)\nHere, U = R³ and V = R&sup4;.\nSince dim(R³) = 3 and dim(R&sup4;) = 4, we have:\ndim Hom(R³, R&sup4;) = 3 × 4 = 12"
+  },
+  {
+   "n": 17,
+   "stem": "If C is a non-singular matrix and B  then",
+   "options": [
+    "B^2 = 1",
+    "B^2 = 0",
+    "B^3 = 1",
+    "B^3 = 0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7029f7eb-52be-4dde-9ffb-8b582a42ff05_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7029f7eb-52be-4dde-9ffb-8b582a42ff05_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that C is a non-singular matrix and\nB = or B is similar to The eigen values of  are all zeroes. \nHence, B^k = 0\nFor       k = 3\n            B^3 = 0"
+  },
+  {
+   "n": 18,
+   "stem": "If X = ,  the rank of X^TX, where X^T denotes the transpose of X, is",
+   "options": [
+    "0",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6f5dc5bf-ca76-4261-a34f-584621caeb6b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6f5dc5bf-ca76-4261-a34f-584621caeb6b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the matrix\nX=\n \nWe need to find the rank of X^TX. The transpose of X,\nX^T=\n \nNow, \n           \nRank (X^TX) = 3"
+  },
+  {
+   "n": 19,
+   "stem": "The system of equation kx +y + z = 1,x + ky + z = k and x + y + kz = k^3 does not have a solution, if k is equal to",
+   "options": [
+    "0",
+    "1",
+    "-1",
+    "-2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equation\n\ndoes not have a solution. We need to find the value of k. The given linear system of equation can be written as,\n\nThis system of equation has no. solution if rank (A) # rank (aug A) the augmented matrix is,\n\nThis augmented matrix has no. solutions if k = -2."
+  },
+  {
+   "n": 20,
+   "stem": "We are given that the system of equation\n  has",
+   "options": [
+    "no solutions",
+    "only one solution (0, 0, 0, 0)",
+    "infinite number of solutions",
+    "only two solution (0,0,0,0) and (3/5, 1, 4/ 5, 1)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d341adec-a02c-464e-b894-a7f3cb57e56b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d341adec-a02c-464e-b894-a7f3cb57e56b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equation\n\nIt may be written as\n\nHere, the rank of the given coefficient matrix ≤ 3 and number of unknowns are four.\nHence, rank < no. of unknowns this system of equations has infinitely many solutions."
+  }
+ ]
+}
