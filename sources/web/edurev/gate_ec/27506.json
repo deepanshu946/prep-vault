@@ -1,0 +1,235 @@
+{
+ "url": "https://edurev.in/test/27506",
+ "title": "Test: Single Sideband (SSB) Modulation",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Single Sideband (SSB) Modulation - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The power contained in single sideband in amplitude modulation is",
+   "options": [
+    "",
+    "2m^2 P_c",
+    "",
+    "4m^2 P_c"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e7a12c37-1fbd-4ad0-96b6-36395174cdab_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6ca90e69-818b-4e35-ba20-2cfd83e90284_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e7a12c37-1fbd-4ad0-96b6-36395174cdab_lg.jpg"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6ca90e69-818b-4e35-ba20-2cfd83e90284_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "Concept: \nThe total transmitted power for an AM system is given by:\n\nP_c = Carrier Power\nm = Modulation Index\nAnalysis:\nThe above expression can be expanded to get:\n\nThe total power is the sum of the carrier power and the sideband power, i.e.\n\nIn conventional AM transmission, the power is equally distributed between the two sidebands, i.e.\n\n∴ The power contained in a single sideband in amplitude modulation is"
+  },
+  {
+   "n": 2,
+   "stem": "How much percentage power will be saved when the carrier and one of the sidebands are suppressed in an AM wave modulated to a depth of 50%?",
+   "options": [
+    "83.3%",
+    "94.4%",
+    "47.2%",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nTotal power in AM (P_T)= P_C ( 1 + μ^2/2 ) = PC + PCμ2/2\nwhere;\nP_C → Carrier power \nμ → modulation index\nPower of single sideband = ( P_Cμ^2/2)/2 =  P_Cμ^2/4\nCalculation:\nGiven \nμ = 50% = 0.5\nAfter suppressing carrier and a single sideband :\nP_T = (P_C + P_Cμ^2/2) - (P_C + P_Cμ^2/4) = P_Cμ^2/4\nPercentage of power will be saved :\n= [(P_C + P_Cμ^2/2 )- P_Cμ^2/4 ]/P_C ( 1 + μ^2/2 ) × 100\n= (1 + μ^2/4)/( 1 + μ^2/2 ) × 100\n= (1 + (0.5)^2/4)/( 1 + (0.5)^2/2 ) × 100\n= 94.44 %"
+  },
+  {
+   "n": 3,
+   "stem": "Pilot carrier in SSB modulation is used for",
+   "options": [
+    "To provide better noise immunity",
+    "Low power consumption",
+    "Frequency stability",
+    "Reduction of the carrier frequency"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In single-sideband (SSB) modulation only the upper sideband or the lower sideband is transmitted (the carrier is suppressed).\n\nThe major problem with the detection techniques in SSB is to have a coherent source at the receiver.\nIf the frequency error becomes a function of time then it becomes difficult to recover the original signal.\nSince demodulation is hard in SSB signals, a low power carrier wave is transmitted with the SSB, which is called PILOT CARRIER.\n This can be received and amplified at the receiving end to demodulate the SSB signal."
+  },
+  {
+   "n": 4,
+   "stem": "In the phase shift SSB method to get upper side band",
+   "options": [
+    "make two LSBs 180° out of phase",
+    "make two LSBs in phase",
+    "reduce the effect of noise pulses",
+    "limit the noise bandwidth"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nSSB (Single Side Band) modulation is a technique that allows only one sideband to pass saving bandwidth and power both. Practically it is very difficult to pass only a single sideband.\nAnalysis:\nEx: If we consider a single-tone modulating signal as x(t) = cos ωmt, the SSB modulated wave with only the upper sideband will be represented as:\ncos ((ω_c + ω_m)t) = cos ω_c.cos ω_mt – sin ω_c.sin ω_mt\nand with lower sideband only will be represented as:\ncos (ω_c - ω_m)t = cos ω_ct .cos ω_mt + sin ω_ct. sin ω_mt\nwhere sin ω_mt is the Hilbert transform of the original message signal x(t) = cos ω_mt\nConclusion:\nGeneralizing this for any signal m(t), we can say that the SSB modulated signal with only upper sideband will be:\nm(t) cos ω_ct – m̂(t) sin ω_ct,\nSimilarly, we can say that the SSB modulated signal with only lower sideband will be:\nm(t) cos ω_ct + m̂(t) sin ω_ct,\nwhere m̂(t) is the Hilbert transform of m(t).\nSSB/SC is generated using a balanced modulator circuit as shown:\n\nWhere π/2 phase shifter gives the Hilbert transform of the incoming signal."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following modulation scheme is most bandwidth efficient?",
+   "options": [
+    "AM",
+    "FM",
+    "PM",
+    "SSB-SC"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The bandwidth of different modulation schemes are as shown:\nAM → 2f_m\nSSB-SC → f_m\nFor angle modulated schemes (FM and PM)\n= 2(β + 1) f_m\nf_m = message signal bandwidth\nSo, for SSB-SC, the bandwidth requirement is minimal."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following circuits could NOT be used as demodulator of SSB?",
+   "options": [
+    "Weaver Demodulator",
+    "Phase Shift Method",
+    "Phase discriminator",
+    "Filter Method"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Phase Discrimination is used for the demodulation of Frequency Modulate signals.\n\nAdditional Information\nThe following methods are used for the demodulation of Single Side Band (SSB) signals.The Filter Method\nThe Phasing Shift Method\nThe Weaver Demodulator\nFourier based Demodulation.\n\nThe following methods are used for the demodulation of Frequency Modulated (FM) signals.​Frequency discrimination method\nPhase discrimination method.\n\n​Hence, phase discriminator is used as demodulator of SSB"
+  },
+  {
+   "n": 7,
+   "stem": "Direction: Two statements are given. Based on the given information, choose the correct answer.\n Statement-I: For the same message signal, the pre-detection SNR is double in the case of conventional practical AM modulation, than that in the case of SSB.\n Statement-II: The AM signal bandwidth is double as compared to SSB signal bandwidth.",
+   "options": [
+    "Statement I and Statement II are correct and Statement II is the correct explanation of Statement I.",
+    "Statement I and Statement II are correct but Statement II is not the correct explanation of Statement I",
+    "Statement I is correct, Statement II is false",
+    "Statement I is false, Statement II is correct"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let, the channel is practical having finite attenuation of 'A' dB, and the single-sided noise power spectral density is given as 'N' W/Hz\n\nLet the message signal spectrum is given as:\n\nIn the case of AM:-\nB.W = 2f_m kHz (twice of message signal bandwidth)\n\nIn the case of SSB:-\nB.W = f_m kHz (same as message signal bandwidth)\n\n∴ SNR in the case of S.S.B is double that in the case of AM.\nStatement-I is incorrect and Statement-II is correct."
+  },
+  {
+   "n": 8,
+   "stem": "What should be the bandwidth figure of signal to noise ratio for SSB?",
+   "options": [
+    "0.5 kHz",
+    "9 kHz",
+    "3 kHz",
+    "6 kHz"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nSSB (Single Side Band) modulation is a technique that allows only one sideband to pass saving bandwidth and power both.\nPractically it is very difficult to pass only a single sideband.\nEx: If we consider a single-tone modulating signal as x(t) = cos ωmt, the SSB modulated wave with only the upper sideband will be represented as:\ncos ((ω_c + ω_m)t) = cos ω_c.cos ω_mt – sin ω_c.sin ω_mt\nand with lower sideband only will be represented as:\ncos (ω_c - ω_m)t = cos ω_ct .cos ω_mt + sin ω_ct. sin ω_mt\nwhere sin ω_mt is the Hilbert transform of the original message signal x(t) = cos ω_mt\nGeneralizing this for any signal m(t), we can say that the SSB modulated signal with only upper sideband will be:\nm(t) cos ω_ct – m̂(t) sin ω_ct,\nSimilarly, we can say that the SSB modulated signal with only lower sideband will be:\nm(t) cos ω_ct + m̂(t) sin ω_ct\nwhere m̂(t) is the Hilbert transform of m(t).\nThe generalized AM expression is represented as:\ns(t) = A_c [1 + μ_a m_n (t)] cos ω_ct\nThe RF bandwidth of an SSB-AM signal is also 3 kHz."
+  },
+  {
+   "n": 9,
+   "stem": "The signal m(t) = cos(ω_mt) is SSB (single side-band) modulated with a carrier cos(ω_ct) to get s(t). The signal obtained by passing s(t) through an ideal envelope detector is",
+   "options": [
+    "1",
+    "sin(ω_mt)",
+    "cos(ω_mt) + sin(ω_mt)",
+    "cos(ω_mt)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given:\nMessage signal: m(t)=cos(ω_m​t)\nCarrier: cos⁡(ω_ct)\nSSB modulation is used to generate s(t)\nThen s(t) is passed through an ideal envelope detector\nWe are to find the output of the envelope detector\nStep 1: SSB Modulation BasicsFor a message m(t)=cos⁡(ω_mt), its Single Sideband (SSB) modulation with carrier frequency ω_c​ yields one of:\nUpper Sideband (USB):\n\n\nLower Sideband (LSB):\n\nSo in either case, SSB yields a single cosine at shifted frequency, and there's no carrier component.\nStep 2: Envelope DetectorAn envelope detector works correctly only when there is a carrier present and the modulation is AM (amplitude modulation). However, SSB does not have a carrier, so the envelope detector will not recover the original signal properly.\nInstead, the output of an envelope detector on a pure sinusoid like cos⁡((ω_c ± ω_m)t is simply:\nEnvelope = constant = 1\nBecause the envelope of a cosine wave with constant amplitude is just a flat line at 1."
+  },
+  {
+   "n": 10,
+   "stem": "The modulation technique that takes the lowest bandwidth among the given",
+   "options": [
+    "AM",
+    "FM",
+    "DSB-SC",
+    "SSB-SC"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The modulation technique that takes the lowest bandwidth is SSB-SC\nSingle Side Band (SSB SC):\n1) SSB SC is a form of amplitude modulation where only a single sideband is transmitted and 1 sideband and carrier are suppressed.\n2) The advantage of SSB is bandwidth and power-saving over both conventional AM and DSB SC, i.e. DSB SC has a more power consumption than SSB SC.\n3) The Bandwidth requirement is only f_m, ∴ It needs half the bandwidth than the DSB-SC transmission.\nComparison:"
+  }
+ ]
+}

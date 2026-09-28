@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/27486",
+ "title": "Test: Differential Amplifiers",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Differential Amplifiers - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For an amplifier, which parameter is calculated with V_s = 0?",
+   "options": [
+    "R_i",
+    "R_o",
+    "A_i",
+    "A_v"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nV_T & I_T method:\nDeactivate all the independent sources and do not disturb the dependent sources.\nRth = V_T / I_T\nDeactivate source:\nvoltage source →  short circuit  i.e V = 0\ncurrent  source → open  circuit  i.e I = 0\nAnalysis:\nWhile calculating Ro in the amplifier we apply V_T  & I_T method at the output.\nApply V_T  & I_T method to calculate R_0\nR0 = V_T / I_T While deactivating sources \nR0 is calculated when V_0 is short circuit i.e  V_s = 0."
+  },
+  {
+   "n": 2,
+   "stem": "When voltage gain Av is greater than 1, the voltage gain in dB is ______.",
+   "options": [
+    "zero",
+    "one",
+    "negative",
+    "positive"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nVoltage gain (A_v): Voltage gain (A_v) is given as \n\nAv in dB is given as\nAvdB = 20 log(A_v)\nAnalysis:\nAV dB = 20 log(A_v) \nWe know that for x >1, log(x) is always positive \nTherefore A_v >1, log(A_v) is always positive \nFor  A_v > 1\nAvdB is positive"
+  },
+  {
+   "n": 3,
+   "stem": "A signal that is applied with equal strength to both inputs of a differential amplifier or an operational amplifier",
+   "options": [
+    "common mode signal",
+    "common emitter circuit",
+    "common ratio signal",
+    "none of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nCommon mode signal:\nA common-mode signal is one that drives both inputs of a differential amplifier equally\nThe common-mode signal is interference, static and other kinds of undesirable pickup etc\nApplication:\nThe transistors in the differential amplifier are chosen to be closely matched\nIf both the transistors were matched in all respects then the balanced output would be theoretically zero\nThis is the important characteristic of a differential amplifier\nIt discriminates against common-mode input signals i.e. it refuses to amplify the common-mode signals"
+  },
+  {
+   "n": 4,
+   "stem": "The negative feedback _______ input impedance of an amplifier.",
+   "options": [
+    "Decreases",
+    "Increases",
+    "Has no effect on",
+    "Destroys"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Negative feedback reduces the gain of the system by a factor of (1 + Aβ).\nThus, because of feedback configuration, voltage gain will be decreased by a factor (1 + Aβ).\nVoltage series type feedback tells us that the input of the system is series connected with the feedback loop and series connection corresponds to increased impedance.\nTherefore the input impedance will be increased by a factor (1 + Aβ)."
+  },
+  {
+   "n": 5,
+   "stem": "Effect of cascading several amplifier stages is to",
+   "options": [
+    "reduce the overall gain",
+    "reduce the overall frequency response",
+    "increase the overall gain and reduce the frequency response",
+    "decrease the overall gain and increase the frequency response"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Multistage amplifier:\nIn practical applications, the output of a single-stage amplifier is usually insufficient, though it is a voltage or power amplifier .hence they are replaced by multi-stage amplifiers.\nIn multi-stage amplifiers, the output of the first stage is coupled to the input of the next stage using a coupling device.\nThese coupling devices usually be a capacitor or a transformer, this process of joining two amplifier stages using a coupling device is called cascading\nNow the overall gain is equal to the product of individual gains and hence the gain increases.\nThe frequency and bandwidth gets reduced."
+  },
+  {
+   "n": 6,
+   "stem": "An amplifier has a gain of 20 without feedback. If 10% of the output voltage is fed back by means of a resistance negative feedback circuit, the overall gain would be:",
+   "options": [
+    "16.55",
+    "19.80",
+    "10.85",
+    "6.67"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nFor the negative feedback amplifier, the closed-loop gain is given by:\n\nFor the positive feedback amplifier, the closed-loop gain is given by:\n\nWhere AOL is the open-loop gain\nβ is the gain of the feedback\nCalculation:\nThe gain of feedback (β) = 10/100 = 0.1\nGain without feedback = 20\nGain with negative feedback:\n\n\n⇒ 6.67\nGain with feedback = 6.67"
+  },
+  {
+   "n": 7,
+   "stem": "In a common emitter amplifier the unbypassed emitter resistance provides:",
+   "options": [
+    "Voltage shunt feedback",
+    "Current series feedback",
+    "Negative voltage feedback",
+    "Positive current feedback"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "CE amplifier with unbypassed emitter resistance:\n\nPerformance parameters:\nLower voltage gain which provides better bias stabilization.\nIt works as a current series feedback network.\nInput impedance increases.\nProvide linear (undistorted) operation for larger input signals."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following characteristics is NOT desirable for the DC amplifier?",
+   "options": [
+    "Low common mode rejection ratio",
+    "High input impedance",
+    "Good thermal and long term stability",
+    "Balanced differential inputs"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An op-amp has the following characteristics:\nInput impedance (Differential or Common-mode) = very high (ideally infinity)\nOutput impedance (open loop) = very low (Ideally zero)\nVoltage gain = very high (ideally infinity)\nCommon-mode voltage gain = very low (ideally zero), i.e. Vout = 0 (ideally), when both the inputs are at the same voltage, i.e. (zero \"offset voltage\")\nOutput can change instantaneously (Infinite Slew Rate)\nThe purpose of bias current is to achieve the ideal behavior in op-amp which is high CMRR, high differential gain, and high input impedance"
+  },
+  {
+   "n": 9,
+   "stem": "In the figure shown below, what is the expected power level at the input to the receiver?",
+   "options": [
+    "20 dBm",
+    "30 dBm",
+    "40 dBm",
+    "50 dBm"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9210d13c-f4dc-4f19-befe-45cb5f71e513_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9210d13c-f4dc-4f19-befe-45cb5f71e513_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nExpected power level = Input power – Losses + Total Gain\nNote: In dB, the gains are simply added.\nTo convert dBm to dBW and vice-versa:\nP(dBm) = P(dBW) + 30\nCalculation:\nGiven:\nInput Power = -10 dBm\n- 10 = P + 30\nInput power = -40 dBW\nNet losses = – 2 – 3 – 5 = –10 dBW\nNet Gain = 20 + 30 = 50 dBW\nExpected power level  will be:\n= –40 – (2) + 30 – (3) + 20 – 5 = 0 dBW\nP(dBm) = 0 + 30 \n∴ 30 dBm will be the correct answer."
+  },
+  {
+   "n": 10,
+   "stem": "In an ideal CC amplifier circuit, output voltage is_______ its input voltage.",
+   "options": [
+    "less than",
+    "greater than",
+    "the same as",
+    "independent of"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nIdeal common collector (CC) amplifier: cc amplifier is also known as \n(1) unity gain amplifier (AV≈ 1)\n(2) voltage follower\n(3) voltage-Buffer\n(4) Impedance matching\nAnalysis:\nIn an ideal cc amplifier voltage gain is 1\n\nV_o = V_i"
+  }
+ ]
+}

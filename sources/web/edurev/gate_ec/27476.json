@@ -1,0 +1,236 @@
+{
+ "url": "https://edurev.in/test/27476",
+ "title": "Test: Miller Effect Capacitance",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Miller Effect Capacitance - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In Miller’s theorem, what is the constant K?",
+   "options": [
+    "Total voltage gain",
+    "Internal voltage gain",
+    "Internal current gain",
+    "Internal power gain"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The constant K = V_2/V_1, which is the internal voltage gain of the network.\nThus resistance R_M = R/1-K\nR_N = R/1-K^-1."
+  },
+  {
+   "n": 2,
+   "stem": "Find net voltage gain, given h_fe = 50 and h_ie = 1kΩ.",
+   "options": [
+    "27.68",
+    "-22",
+    "30.55",
+    "-27.68"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-low-frequency-miller-effect-capacitance-q3.png"
+   ],
+   "stem_imgs": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-low-frequency-miller-effect-capacitance-q3.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Apply millers theorem to resistance between input and output.\nAt input, R_M = 100k/1-K = R_I\nOutput, R_N = 100k/1-K^-1 ≈ 100k\nInternal voltage gain , K = -h_feR_L’/h_ie\nK = – 50xR_c||100k/1k = – 50x4x100/104 = – 192\nR_I = 100k/1+192 = 0.51kΩ\nR_I’ = R_I||h_ie = 0.51k||1k = 0.51×1/1.51 = 0.337kΩ\nNet voltage gain = K.R_I’/R_S+R_I’ = – 192 x 0.337/2k + 0.337k = -27.68."
+  },
+  {
+   "n": 3,
+   "stem": "Consider an RC coupled amplifier at low frequency. Internal voltage gain is -120. Find the voltage gain magnitude, when given that collector resistance = 1kΩ, load = 9kΩ, collector capacitance is 0. is 0.1μF, and input frequency is 20Hz.",
+   "options": [
+    "120",
+    "12",
+    "15",
+    "-12"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A_V = -120\nf_L = 1/2πC_C(R_C + R_L) = 1/2π x 0.001 = 1000/2π = 159.15Hz\nA_V’ = 120/8.02 ≈ 15."
+  },
+  {
+   "n": 4,
+   "stem": "Given collector resistance = 2kΩ, load resistance = 5kΩ, collector capacitance = 1μF, emitter capacitance = 20μF, collector current = 2mA, source resistance = 2kΩ. If the effect of blocking capacitor is ignored, find the applicable cut-off frequency.",
+   "options": [
+    "22.73 Hz",
+    "612 Hz",
+    "673Hz",
+    "317 Hz"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "R_C = 2kΩ, R_L = 5kΩ, C_C = 1μF, C_B = 10μF, C_E = 20μF, R_S = 2 kΩ\nh_ie = 1kΩ, I_C = 2mA\nf_L1 = 1/2πC_C(R_C+R_L) = 22.73 Hz\nf_L2 = g_m/2πC_E = I_C/2πC_EV_T = 612 Hz\nSince f_L2 > 4f_L1, hence f_L2 is the correct answer."
+  },
+  {
+   "n": 5,
+   "stem": "What is the phase shift in RC coupled CE amplifier at lower 3dB frequency?",
+   "options": [
+    "180°",
+    "225°",
+    "270°",
+    "100°"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total phase shift = 180°+ tan^-1(f_L/f)\nAt 3dB frequency f_L/f = 1\nTotal phase shift = 180° + 45° = 225°."
+  },
+  {
+   "n": 6,
+   "stem": "When applying miller’s theorem to resistors, resistance R1 is for node 1 and R2 for node 2. If R1>R2, then for same circuit, then for capacitance for which the theorem is applied, which will be larger, C1 or C2?",
+   "options": [
+    "C1",
+    "C2",
+    "Both are equal",
+    "Insufficient data"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given R1 > R2\nR/1-K > R/1-K-1, and so 1-K-1 > 1-K\nThus K2>1, K>1, K<-1 (correct)\nThus, C1 = C(1-K) and C2 = C(1-K-1)\nHence C1>C2."
+  },
+  {
+   "n": 7,
+   "stem": "Given that capacitance w.r.t the input node is 2pF and output node is 4pF, find capacitance between input and output node.",
+   "options": [
+    "0.67 pF",
+    "1.34pF",
+    "0.44pF",
+    "2.2pF"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "C1 = C(1 - K), C2 = C(1 - K^-1)\nC1 = 2pF\nC2 = 4pF\nC1/C2 = 1/2 = 1-K/1-K-1\nK = -2\nC1 = C(1 + 2) = 3C\nC = C1/3 = 2/3pF = 0.67 pF."
+  },
+  {
+   "n": 8,
+   "stem": "Find the 3-dB frequency given that the gain of RC coupled amplifier is 150, the low frequency voltage gain is 100 and the input frequency is 50Hz.",
+   "options": [
+    "50.8 Hz",
+    "55.9 Hz",
+    "60Hz",
+    "100Hz"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A_VM = 150\nA_VL = 100\nf = 50Hz\n1 + f^2/2500 = 1.5^2\nf^2 = 2500*1.25 = 3125\nf = 55.90 Hz."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the circuit shown.\n \n h_fe = 50, h_ie = 1000Ω. Find magnitude of voltage gain at input frequency 10Hz.",
+   "options": [
+    "100",
+    "133",
+    "166",
+    "220"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-low-frequency-miller-effect-capacitance-q8.png"
+   ],
+   "stem_imgs": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-low-frequency-miller-effect-capacitance-q8.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Net load = 10k||10k = 5kΩ = R_L’\nA_VM = -h_feR_L’/h_ie = -50 × 5/1 = -250\nf_L = 1/2πC_C(R_C+R_L) = 15.9 Hz\nA_VL = 133."
+  },
+  {
+   "n": 10,
+   "stem": "Consider that the phase shift of an RC coupled CE amplifier is 260°. Find the low frequency gain when the voltage gain of the transistor is -150.",
+   "options": [
+    "100",
+    "26",
+    "40",
+    "55"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "180° + tan^-1(f_L/f) = 260°\nf_L/f = tan(80) = 5.67\nA = 20.3 + 5.672 = 26.05."
+  }
+ ]
+}

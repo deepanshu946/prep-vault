@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27478",
+ "title": "Test: Multistage Amplifier",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Multistage Amplifier - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The frequency response of transformer coupling is ________",
+   "options": [
+    "Good",
+    "Very Good",
+    "Excellent",
+    "Poor"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The transformer coupling has a poor frequency response. The gain varies considerably with frequency. The gain is constant only over small range of frequencies. Thus transformer coupling introduces frequency distortion; due to which its frequency response is poor."
+  },
+  {
+   "n": 2,
+   "stem": "Why is RC coupling confined to low power applications?",
+   "options": [
+    "Due to large value of coupling capacitor",
+    "Low efficiency",
+    "Large number of components",
+    "Due to is frequency response"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "RC coupled amplifiers have low voltage and power gain. It is because the low resistance presented by the input of each stage to the preceding stage decreases the effective load resistance and hence the gain. Thus its efficiency is reduced."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following is an advantage of RC coupling scheme?",
+   "options": [
+    "Good impedance matching",
+    "Economy",
+    "High efficiency",
+    "Frequency response"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It uses the resistor and capacitor which are not expensive so the cost is low. But it has poor impedance matching because its output impedance is several times larger than the device; at its terminal end. It is unsuitable for low frequency application."
+  },
+  {
+   "n": 4,
+   "stem": "If a three stage amplifier has individual stage gains of 10db, 6db and 15db; then the total gain in db is ______",
+   "options": [
+    "600db",
+    "24db",
+    "14db",
+    "31db"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The overall gain of a multistage amplifier is given as the product of the gain of the individual stages.\nGain (A) = A_1 x  A_2  x A_3 …… x  A_n\nAlternately, if the gain of each stage is given in db\nThe overall gain of the amplifier is the sum of gain of each stage\nGain in db = A_1 + A_2 + A_3 (db)\n= 10 + 6 + 15 = 31db."
+  },
+  {
+   "n": 5,
+   "stem": "Which transformer is used for impedance matching in transistor coupled amplifier?",
+   "options": [
+    "step-up",
+    "step-down",
+    "same turn ratio",
+    "different turn ratio"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Usually the impedance of an output device is a few ohms whereas output impedance of the transistor is several 100 ohms. In order to match the impedance a step down transformer of proper turn’s ratio is used. The impedance of secondary of the transformer is made equal to the load impedance and primary impedance equal to the output impedance of the transistor."
+  },
+  {
+   "n": 6,
+   "stem": "The total gain of a multistage amplifier is less than the product of the gains of individual stages due to ___________",
+   "options": [
+    "Power loss in the coupling device",
+    "Loading effect of the next stage",
+    "The use of many transistors",
+    "The use of many capacitors"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The output of first amplifier stage is the input to next stage. In this way overall voltage gain can be increased, when number of amplifier stage is used in succession, it is called a multistage amplifier. The load of first amplifier is the input resistance of the second amplifier. Thus overall gain is reduced."
+  },
+  {
+   "n": 7,
+   "stem": "What is the purpose of RC or transformer coupling?",
+   "options": [
+    "To block a.c.",
+    "To separate bias of one stage from another",
+    "Increase thermal stability",
+    "Increase Efficiency"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In RC or transformer coupling, a capacitor / transformer is used as coupling device which connects output of first stage with input of second stage. Its function is to pass the a.c signal and blocks d.c. bias voltage."
+  },
+  {
+   "n": 8,
+   "stem": "A radio receiver has how many stages of amplification?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "More than one"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A multistage amplifier circuit affects the high input impedance of a common source stage combined with the input to output isolation of a common gate stage. A radio receiver has more than one stage of amplification because it is required to restore the characteristics of a radio signal over various channels."
+  },
+  {
+   "n": 9,
+   "stem": "The voltage gain is practically expressed in _______",
+   "options": [
+    "db",
+    "volts",
+    "as a number",
+    "ampere"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Db scale is logarithmic. Voltage gain increases exponentially with frequency so using a linear scale means that we need to work with large values of gain, corresponding to small values of frequency."
+  },
+  {
+   "n": 10,
+   "stem": "For extremely low frequencies, RC coupling is not used because of ___________",
+   "options": [
+    "There is considerable power loss",
+    "There is a hum in the output",
+    "Electrical size of the coupling capacitor",
+    "Low efficiency"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "X_c = the electrical size of coupling capacitor\nRelation of X_c with the signal frequency (f):\nX_c = 1 \\X_c is inversely proportional to f.\nAt low frequencies, Xc becomes very large; output reactance of capacitor increases.\nThe voltage across load resistance also reduces because some voltage drop takes place across X_c.\nThus output voltage reduces. Therefore gain is very low."
+  }
+ ]
+}

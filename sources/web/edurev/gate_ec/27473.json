@@ -1,0 +1,366 @@
+{
+ "url": "https://edurev.in/test/27473",
+ "title": "Test: MOSFET Amplifier with CD Configuration",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: MOSFET Amplifier with CD Configuration - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If channel length modulation is present, what is the voltage gain?",
+   "options": [
+    "r_o1 / {(1/g_m1 || r_o2) + r_o1}",
+    "r_o2 / (1/g_m1 + r_o1)",
+    "r_o2 / (1/g_m1 + 3r_o2)",
+    "r_o2 / (2/g_m1 + r_o2)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4b34fa13-026f-4cb7-a8ab-a65263ade5c5_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4b34fa13-026f-4cb7-a8ab-a65263ade5c5_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "M_2 behaves as a Source follower i.e. it is being used in a C.D. configuration. M_1 provides a output resistance of r_o1 but M_2 provides an impedance of (1/g_m2||r_o2). Thus, from the voltage gain of a follower stage, we conclude the overall voltage gain is r_o1 / {(1/g_m1 || r_o2) + r_o1}."
+  },
+  {
+   "n": 2,
+   "stem": "If channel length modulation is present, what is the voltage gain?",
+   "options": [
+    "ro1 / {(1/gm1 || ro2) + ro1}",
+    "(1/g_m1 || r_o1) / (1/g_m2 + r_o1)",
+    "1/g_m1 / (1/g_m2 + 1/g_m1)",
+    "1/g_m1 / {1/g_m2 + (1/g_m1 || r_o1)}"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-mosfet-amplifier-cd-configuration-1-q1.png"
+   ],
+   "stem_imgs": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-mosfet-amplifier-cd-configuration-1-q1.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "M2 behaves as a Source follower i.e. it is being used in a C.D. configuration. M1 provides a output resistance of ro1 but M2 provides an impedance of (1/gm2||ro2). Thus, from the voltage gain of a follower stage, we conclude the overall voltage gain is ro1 / {(1/gm1 || ro2) + ro1}."
+  },
+  {
+   "n": 3,
+   "stem": "The output impedance of the follower is _______",
+   "options": [
+    "Low",
+    "Very low",
+    "Depends on it’s transconductance and low",
+    "High"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The output impedance of the follower is a function of the transconductance. But it’s also a function of the channel length modulation. But the resistance offered due to channel length modulation is much greater than the inverse of the transconductance. It can be concluded that the output of the follower depends on the transconductance and it’s low."
+  },
+  {
+   "n": 4,
+   "stem": "Assume µ_nC_ox = 100 µA/V^2 and supply current is 5mA, what should be the aspect ratio so that a 50 Ω load can be used to give a voltage gain of .25 in C.D. configuration?",
+   "options": [
+    "32.6",
+    "50",
+    "40",
+    "41"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The voltage gain is given by R_L/(1/g_m + R_L) where R_L is the 50 Ω load. Now, we see that if the voltage gain is .25, gm is 1/175. Now, gm is  where (W/L) is the aspect ratio, Id is the drain current. We have all the values and the aspect ratio becomes 32.6."
+  },
+  {
+   "n": 5,
+   "stem": "If g is the transconductance and r is the resistance due to channel length modulation – what is the total voltage gain if only M_1 has channel length modulation?",
+   "options": [
+    "R / ((1/g || r) + R) * g *R * R / (1/g + R)",
+    "R / ((1/g || r) + R) * g *R * R * g",
+    "R / ((1/g || r)) * g *R * R / (1/g + R)",
+    "R / ((1/g) + R) * g *R * R / (1/g + R)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7011655c-78ee-4bc8-ba03-6194cb25a753_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7011655c-78ee-4bc8-ba03-6194cb25a753_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a cascade of a follower stage follower by a CS stage which precedes another follower stage. The gain due to each stage gets multiplied until we reach the output. For the first stage, the gain is R/ ((1/g || r)+ R) since M_1 has channel length modulation. The second stage has a gain of g * R while the final stage has a gain of R/ (1/g + R). After multiplying the gains, we get R/ ((1/g || r )+ R) * g *R * R/ (1/g + R)."
+  },
+  {
+   "n": 6,
+   "stem": "If channel length modulation is present, what is the impedance looking into node X?",
+   "options": [
+    "(1/g_m2 || r_o2 || 1/g_m1)",
+    "(1/g_m2 || 1/g_m1 || r_o1)",
+    "(1/g_m2 || r_o2 || 12/g_m1 || r_o1)",
+    "(1/g_m2 || r_o2 || 1/g_m1 || r_o1)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/99202ef2-c270-4fd7-b831-7c2f591f26ef_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/99202ef2-c270-4fd7-b831-7c2f591f26ef_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The source of M_1 and M_2 are connected at node X. The impedance looking into the source of a MOSFET is (1/gm || ro). If we look at node X, M_1 and M_2 are connected from Node X to ground. Hence, they are parallel to each other and the overall impedance becomes (1/g_m2 || r_o2 || 1/g_m1 || r_o1)."
+  },
+  {
+   "n": 7,
+   "stem": "The follower stage provides _____ input impedance.",
+   "options": [
+    "low",
+    "equal",
+    "very high",
+    "very low"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The input to the follower stage is applied to the gate of the MOSFET. The gate of the MOSFET is made of SiO_2, which is a dielectric and provides very high impedance to the input."
+  },
+  {
+   "n": 8,
+   "stem": "The follower stage is mostly used as a ____________",
+   "options": [
+    "Current source",
+    "Buffer stage",
+    "Amplifier",
+    "Switch"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The C.D. configuration offers high input impedance to the input signal and low output impedance while sensing the output signal. Thus, it is used as a buffer stage."
+  },
+  {
+   "n": 9,
+   "stem": "If maximum power is transferred to the load R1, the transconductance is .02 and channel length modulation is neglected, what should be the value of the load?",
+   "options": [
+    "50 Ω",
+    "32 Ω",
+    "16 Ω",
+    "10 Ω"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4dc2b880-70f6-4d00-bec6-d36e1f6fdde2_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4dc2b880-70f6-4d00-bec6-d36e1f6fdde2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since the transconductance is .02, it’s inverse is 50. From the general expression of voltage gain of a source follower, we conclude that the load should be 50 Ω since the inverse of the transconductance is the impedance looking into the source of the MOSFET. For maximum power transfer, we have to match both the impedance."
+  },
+  {
+   "n": 10,
+   "stem": "If g is the transconductance and r is the resistance due to channel length modulation – what is the total voltage gain if both M_2 and M_3 has channel length modulation?",
+   "options": [
+    "R/ ((1/g || r) + R) * g * (R || r) * R * g",
+    "R/ ((1/g + R) * g * (R || r) * R/ ((1/g || r) + R)",
+    "R/ ((1/g || r)) * g *R * R/ ((1/g || r) + R)",
+    "R/ ((1/g) + R) * g *R * R *2g"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/47f8dc24-fbca-4611-bbb1-fc728c307d0b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/47f8dc24-fbca-4611-bbb1-fc728c307d0b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a cascade of a follower stage follower by a CS stage which precedes another follower stage. The gain due to each stage gets multiplied until we reach the output. For the first stage, the gain is R / ((1/g+ R). The second stage has a gain of g * (R || r) while the final stage has a gain of R/ ((1/g || r) + R)- the effect of r is simply due to channel length modulation. After multiplying the gains, we get R/ ((1/g + R) * g * (R || r) * R/ ((1/g || r) + R)."
+  },
+  {
+   "n": 11,
+   "stem": "Neglecting Channel Length Modulation, if the transconductance of the MOSFET increases, the gain of the follower stage will _________",
+   "options": [
+    "decreases",
+    "increases",
+    "doesn’t get affected",
+    "doubles"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The gain of the follower stage is given by R_s/(1/g_m + R_s). Hence, we readily conclude that if the transconductance (g_m) increases, the gain will increase."
+  },
+  {
+   "n": 12,
+   "stem": "Neglecting Channel Length Modulation, if the transconductance increases, the input impedance of a follower stage ___________",
+   "options": [
+    "Remans the same",
+    "Increases",
+    "Decreases",
+    "Doubles"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The input impedance is extremely high for a follower stage because the input is applied to the gate of the MOSFET. The SiO_2 layer is the primary reason for such a high impedance value."
+  },
+  {
+   "n": 13,
+   "stem": "If g is the transconductance and r is the resistance due to channel length modulation – what is the total voltage gain if both M_1 and M_3 has channel length modulation?",
+   "options": [
+    "R / ((1/g || r) + R) * g * R * R / ((1/gm || r))",
+    "R / ((1/g + 4R) * g * R / ((1/g || r) + 3R)",
+    "R / ((1/g || r)) * g *R * R / ((1/g || r) + 2R)",
+    "R / ((1/g) * R * R * g * 4g"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/34393476-6db4-4f76-90f4-8c84e980fc91_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/34393476-6db4-4f76-90f4-8c84e980fc91_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a cascade of a follower stage follower by a CS stage which precedes another follower stage. The gain due to each stage gets multiplied until we reach the output. For the first stage, the gain is R/ ((1/g || r) + R). The second stage has a gain of g * R while the final stage has a gain of R/ ((1/g || r) + R). The presence of r is due to channel length modulation. After multiplying the gains, we get R/ ((1/g || r) + R) * g * R * R / ((1/gm || r))."
+  },
+  {
+   "n": 14,
+   "stem": "Neglecting Channel Length Modulation, if the aspect ratio of the MOSFET increases, the gain of the follower stage will _________",
+   "options": [
+    "increase",
+    "decrease",
+    "increases proportionately",
+    "doesn’t get affected"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The square root of the aspect ratio is directly proportional to the transconductance of the MOSFET. If it increases, the transconductance increases and hence according to the expression of the voltage gain of a follower stage gain increases."
+  },
+  {
+   "n": 15,
+   "stem": "Neglecting Channel Length Modulation, if the transconductance of a MOSFET increases, the output impedance of the follower stage can _________",
+   "options": [
+    "increase",
+    "decrease",
+    "increase linearly",
+    "decrease non-linearly"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The output impedance of a follower stage is (1/g_m || R_d). If the transconductance increases, the output impedance will decrease, as can be seen from the formulae."
+  }
+ ]
+}

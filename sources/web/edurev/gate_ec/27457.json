@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27457",
+ "title": "Test: MOSFET - 2",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: MOSFET - 2 - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "An N-channel JFET has I_DSS = 1 mA and V_P = -8V. Its maximum transconductance is ________",
+   "options": [
+    "4S",
+    "0.00025 S",
+    "0.2 S",
+    "0.001 S"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The drain current in saturation for a JFET is given by:\n\nI_DSS = Saturation Drain Current\nV_p = Pinch Off Voltage\nThe transconductance (g_m) is defined as the change in I_D with respect to a change in the gate to source voltage (V_GS), i.e.\n\nTaking the differentiation of Equation (1), we get:\n\nThe maximum value of g_m occurs when V_GS = 0\n\nCalculation:\nGiven:\nI_DSS = 1 mA, Vp = -8V\nWe can write:\nMaximum transconductance"
+  },
+  {
+   "n": 2,
+   "stem": "The (I_d - V_gs) characteristics of a MOSFET in the saturation region is:",
+   "options": [
+    "exponential",
+    "quadratic",
+    "logarithmic",
+    "hyperbolic"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The current equations for the MOSFET in different regions are shown below:\nWhen the V_gs < V_t\nNMOS operates in the cutoff region and current I_D = 0\nWhen V_gs > V_t and V_ds < V_gs - V_t \nNMOS operates in the linear region\nThe current is defined as:\n\nNMOS operates in the saturation region\nThe current is defined as:\n\nHence, we can see that in the saturation region the relation between I_d and V_gs is quadratic.\nAnalysis:"
+  },
+  {
+   "n": 3,
+   "stem": "For n-channel depletion JFET, the highest trans-conductance gain for a small signal is at",
+   "options": [
+    "V_GS = 0 V",
+    "V_GS = V_p",
+    "V_GS = |V_p|",
+    "V_GS = -V_p"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The current equation for a depletion type JFET is given by:\n\nI_DSS = Saturation Current of the JFET\nV_GS = Gate to source voltage applied\nV_P = Pinch off voltage at which I_D = I_DSS, which is also the voltage at which the channel ceases to exist. It is also denoted by V_GS(off).\nThe transconductance (gm) is defined as the change in ID with respect to a change in the gate to source voltage (V_GS), i.e.\n\nTaking the differentiation of Equation (1), we get:\n\nThe maximum value of gm occurs when V_gs = 0\n\ng_m0 is the maximum transconductance at V_GS = 0\nThe characteristic graph for a change in V_GS is as shown:"
+  },
+  {
+   "n": 4,
+   "stem": "The drain current in MOSFET is varied by:",
+   "options": [
+    "gate-to-source voltage",
+    "gate current",
+    "source voltage",
+    "source-drain voltage"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The drain current in MOSFET in saturation is given by:\n\nObservation:\nFrom the equation, we can observe that the MOSFET’s drain current depends on:\n1) Device parameters W/L\n2) Gate to Source Voltage V_GS\nTo realize this physically, as the Gate to source voltage is increased, the channel becomes deeper, hence there is more area through which electrons can move."
+  },
+  {
+   "n": 5,
+   "stem": "In which of the following cases, MOSFET is helpful?\n (I) Switch for LED\n (II) Switch with hysteresis\n (III) Switching Solenoid",
+   "options": [
+    "I & II",
+    "II & III",
+    "I & III",
+    "I, II & III"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "MOSFET (Metal Oxide Semiconductor Field Effect Transistor):\nMOSFET transistor is a semiconductor device that is used for amplifying and switching electronic signals in electronic devices.\nMOSFET is of two types:\n1. Enhancement MOSFET:\nIn this kind of MOSFET, there is no predefined channel. The channel is constructed using the gate to source applied voltage.\nThe more is the voltage on the gate, the better the device can conduct.\n2. Depletion mode MOSFET:\nIn this type of MOSFET, the channel (between drain and source) is predefined and the MOSFET conducts without any application of the gate voltage.\nAs the voltage on the gate is either positive or negative,  the channel conductivity decreases.\nDepletion MOSFET can work in both depletion and enhancement mode.\n\nMOSFET can be used in multiple ways such as:\nMOSFET as a switch for LED.\nMOSFET as a switch for Arduino.\nMOSFET switch for ac load.\nMOSFET switch for dc motor.\nMOSFET switch for negative voltage.\nMOSFET as a switch with a microcontroller.\nMOSFET switch with hysteresis.\nMOSFET as switch diode and active resistor.\nMOSFET as a switch equation.\nMOSFET switch for airsoft.\nMOSFET as switch gate resistor.\nMOSFET as a switching solenoid.\nMOSFET switch using an optocoupler."
+  },
+  {
+   "n": 6,
+   "stem": "The effective channel length of MOSFET in saturation decreases with increase in",
+   "options": [
+    "Gate voltage",
+    "Drain voltage",
+    "Source voltage",
+    "Body voltage"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Ideal enhancement MOSFET is a MOSFET which saturates when V_DS ≥ V_GS - V_T and allows a constant current to flow across it even after a further increase in V_DS.\nBut for a non-ideal MOSFET (i.e. MOSFET in which channel length modulation effect is significant), a change in V_DS beyond V_GS - V_T, will result in a further increase in current beyond saturation. This effect is known as channel length modulation.\nThis is explained with the help of the following diagram:\n\nAlso, the output characteristics will be as shown:\n\nnow is no longer infinite."
+  },
+  {
+   "n": 7,
+   "stem": "A CMOS amplifier when compared to an N–channel MOSFET, has the advantage of",
+   "options": [
+    "Higher cut–off frequency",
+    "Higher voltage gain",
+    "Higher current gain",
+    "Lower drain current from the power supply, thereby less dissipation"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Complementary Metal-oxide-semiconductor (CMOS) uses complementary & symmetrical pair of P-type & n-type MOSFETS.\n\nThe two important characteristics of CMOS devices are high noise immunity and low power dissipation.\nCMOS devices dissipate less power than NMOS devices because the CMOS dissipates power only when switching (“dynamic power), whereas N channel MOSFET dissipates power whenever the transistor is on because there is a current path from V_dd to V_ss.\nIn a CMOS, only one MOSFET is switched on at a time. Thus, there is no path from voltage source to ground so that a current can flow. Current flows in a MOSFET only during switching.\nThus, compared to N-channel MOSFET has the advantage of lower drain current from the power supply, thereby causing less power dissipation."
+  },
+  {
+   "n": 8,
+   "stem": "The O in a MOSFET stands for _______ layer which provides _______ to the device.",
+   "options": [
+    "Oxide, high input impedance",
+    "Other, higher base transportation factor",
+    "Oxythermal, thermal statibility",
+    "Oxide, low input impedance"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The O in a MOSFET stands for Oxide layer which provides high input impedance to the device.\nMOSFET:\nA Metal Oxide Semiconductor Field Effect Transistor (MOSFET) has 4 terminals Gate, Drain, Source, and Substrate (Body) terminal. But in many practical circuits MOSFET is used by connecting three terminals Gate, Drain, and Source while connecting the Substrate (Body) terminal to the source.\n\ndrain, source, the gate is the terminal for MOSFET."
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following power electronics devices can carry DC current in both directions?",
+   "options": [
+    "SCR",
+    "GTO",
+    "Diode",
+    "MOSFET"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "MOSFET:\nMOSFET can carry DC current in both directions.\nThe MOSFET channel itself can conduct current in either direction.\nAnd in addition, it has this built-in body diode that can conduct a negative current.\nDue to the itegral body diode, most discrete MOSFETs cannot block in the reverse direction, but the channel will conduct in either direction when the gate is biased \"ON\".\nSo the MOSFET by itself can be a current bidirectional two-quadrant switch.\n\nThe body diode of practical MOSFETs may not be a very good diode.\nSo if we have a slow body diode we might not want to let it conduct and have to switch it off because of its slow switching time.\nThus we have to put an external diode in series with a MOSFET that only lets the current flow in the positive direction.\nAnd then put in externally an antiparallel diode to get a current bidirectional switch."
+  },
+  {
+   "n": 10,
+   "stem": "Power MOSFETs (MOSFETs) are classified as which type of power electronics device?",
+   "options": [
+    "Latching control",
+    "Power controlled",
+    "Voltage controlled",
+    "Current controlled"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

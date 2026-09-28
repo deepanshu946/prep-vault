@@ -15,7 +15,7 @@ LABEL = {"jam_bt": r"JAM\s*Biotech|IIT JAM Biotechnology", "gate_xl": r"GATE Lif
          "jam_ph": r"IIT\s*JAM\s*Physics\b", "jam_cy": r"IIT\s*JAM\s*Chemistry\b",
          "jam_ma": r"IIT\s*JAM\s*Math(?:ematics|s)\b(?!\s*al)", "jam_ms": r"IIT\s*JAM\s*Mathematical\s*Statistics|JAM\s*MS\b",
          "jam_gg": r"IIT\s*JAM\s*Geology\b", "jam_en": r"IIT\s*JAM\s*Economics\b",
-         "gate_cs": r"GATE\s*(Computer Science|CS\b|CSE\b)", "gate_ec": r"GATE\s*(Electronics|EC\b)",
+         "gate_cs": r"GATE\s*(Computer Science|CS\b|CSE\b)", "gate_ec": r"Electronics\s*(and|&)\s*Communication\s*Engineering|\bECE\b|Engineering Mathematics",
          "jee_main": r"JEE\s*Main\b", "jee_adv": r"JEE\s*Advanced\b"}
 
 

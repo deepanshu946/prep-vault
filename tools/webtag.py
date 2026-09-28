@@ -412,6 +412,44 @@ cs/computer-networks/addressing-routing|ip address|subnet|routing protocol|routi
 cs/computer-networks/transport-protocols|tcp\b|udp\b|transport layer|congestion control|flow control|three.way handshake|sliding window
 cs/computer-networks/application-protocols|http\b|ftp\b|smtp\b|dns\b|application layer protocol|email protocol
 cs/computer-networks/network-security|encryption|cryptography|digital signature|firewall|network security|public key|private key|ssl\b|tls\b
+ec/engineering-mathematics/linear-algebra|matrix|matrices|determinant|eigenvalue|eigenvector|rank of a matrix|linear system|vector space
+ec/engineering-mathematics/calculus|limit|continuity|differentiation|integration|maxima|minima|partial derivative|taylor series
+ec/engineering-mathematics/differential-equations|differential equation|integrating factor|homogeneous equation|initial value problem|laplace transform.*differential
+ec/engineering-mathematics/complex-analysis|complex number|cauchy.riemann|contour integral|residue theorem|analytic function|laurent series|pole and zero|conformal map
+ec/engineering-mathematics/probability-statistics|probability|random variable|expectation|variance|distribution|conditional probability|bayes theorem|standard deviation
+ec/networks/circuit-analysis|kirchhoff|node analysis|mesh analysis|thevenin|norton|superposition theorem|circuit element|resistor|inductor|capacitor|star delta
+ec/networks/transient-response|transient response|time constant|rc circuit|rl circuit|rlc circuit|step response|initial condition.*circuit
+ec/networks/two-port-networks|two.port network|z.parameter|y.parameter|h.parameter|abcd parameter|hybrid parameter|image impedance
+ec/signals-systems/continuous-time|continuous.time signal|continuous time system|impulse response|convolution integral|lti system
+ec/signals-systems/discrete-time|discrete.time signal|discrete time system|difference equation|z.transform|sampling of.*signal
+ec/signals-systems/fourier-laplace-z|fourier transform|fourier series|laplace transform|z.transform|region of convergence
+ec/signals-systems/sampling|sampling theorem|nyquist rate|aliasing|sampling frequency|quantization
+ec/electronic-devices/semiconductor-physics|semiconductor|fermi level|carrier concentration|drift current|diffusion current|mobility of.*carrier|intrinsic semiconductor|extrinsic semiconductor
+ec/electronic-devices/diodes|p.n junction diode|diode characteristic|zener diode|forward bias|reverse bias|rectifier diode|depletion region
+ec/electronic-devices/bjt|bipolar junction transistor|\bbjt\b|common emitter|common base|common collector|early effect|transistor characteristic
+ec/electronic-devices/mosfet|mosfet|threshold voltage|nmos|pmos|cmos|channel length modulation|saturation region.*mosfet
+ec/analog-circuits/diode-circuits|clipper|clamper|diode circuit|rectifier circuit|voltage regulator using diode
+ec/analog-circuits/amplifiers|amplifier|voltage gain|common source amplifier|single stage amplifier|multi.stage amplifier|biasing.*transistor
+ec/analog-circuits/opamp|op.amp|operational amplifier|inverting amplifier|non.inverting amplifier|virtual ground|slew rate|differential amplifier
+ec/analog-circuits/oscillators-feedback|oscillator|feedback amplifier|barkhausen criterion|colpitts|hartley|wien bridge|negative feedback|positive feedback
+ec/digital-circuits/boolean-algebra-ec|boolean algebra|logic gate|k.map|karnaugh|de morgan|truth table|nand gate|nor gate
+ec/digital-circuits/combinational-circuits-ec|multiplexer|demultiplexer|encoder|decoder|adder circuit|combinational circuit
+ec/digital-circuits/sequential-circuits-ec|flip.flop|latch|counter|shift register|sequential circuit|state diagram
+ec/digital-circuits/adc-dac|analog to digital|digital to analog|adc\b|dac\b|successive approximation|sample and hold
+ec/control-systems/transfer-function|transfer function|block diagram|signal flow graph|mason.?s gain formula
+ec/control-systems/time-response|time domain response|step response|impulse response.*control|settling time|rise time|peak overshoot
+ec/control-systems/stability|routh.hurwitz|stability criterion|characteristic equation|bibo stability|marginally stable
+ec/control-systems/root-locus-bode|root locus|bode plot|gain margin|phase margin|nyquist plot|nyquist criterion
+ec/control-systems/state-space|state space|state variable|state transition matrix|controllability|observability
+ec/communications/analog-modulation|amplitude modulation|frequency modulation|phase modulation|am\b|fm\b|modulation index|demodulation
+ec/communications/digital-modulation|digital modulation|ask\b|psk\b|fsk\b|qam\b|constellation diagram|bit error rate
+ec/communications/information-theory|information theory|entropy|channel capacity|shannon.?s theorem|source coding|huffman coding.*information
+ec/communications/noise|noise figure|signal to noise ratio|thermal noise|white noise|noise power spectral density
+ec/electromagnetics/electrostatics|electric field|electric potential|gauss.?s law|electric flux|coulomb.?s law
+ec/electromagnetics/magnetostatics|magnetic field|biot.savart|ampere.?s law|magnetic flux density
+ec/electromagnetics/maxwells-equations|maxwell.?s equation|electromagnetic wave|wave propagation|poynting vector|displacement current
+ec/electromagnetics/transmission-lines|transmission line|characteristic impedance|standing wave ratio|vswr\b|smith chart|reflection coefficient
+ec/electromagnetics/waveguides|waveguide|antenna|radiation pattern|gain of an antenna|cutoff frequency.*waveguide
 """
 def _rx(pats):
     """Word-start boundary for every keyword; whole-word for short ones (<=4 chars) so 'cre', 'ras', 'line' don't hit inside words."""

@@ -1,0 +1,460 @@
+{
+ "url": "https://edurev.in/test/5307",
+ "title": "Test: Microprocessors - 2",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Microprocessors - 2 - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If the memory chip size is 256 x 1 bits, the no. of chips required to make up 1 K (1024) bytes of memory are ____",
+   "options": [
+    "32",
+    "33",
+    "25",
+    "36"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Therefore required number of chips"
+  },
+  {
+   "n": 2,
+   "stem": "The memory map of a 4 K(4096) byte memory chip begins at the location 2000 H. What will be the last address location on the chip.",
+   "options": [
+    "3000 H",
+    "3 FFFH",
+    "2 FFF",
+    "4000 H"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Address of last memory location can always be find using this formula last location’s address\n= Initial address + Hexadecimal equivalent of memory size - (0001 )_H"
+  },
+  {
+   "n": 3,
+   "stem": "Q.\n In the given figure address range of memory chip will be",
+   "options": [
+    "(0000)_H to (OOFF)_H",
+    "(1000)_H to (10FF)_H",
+    "(2000)_H to (20FF)_H",
+    "(3000)_H to (30FF)_H"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/35e75c44-6d6c-4276-867f-8b3922daac29_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/35e75c44-6d6c-4276-867f-8b3922daac29_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 4,
+   "stem": "Q.\n If in the previous question if input to NAND gate is given directly without using NOT gate then what will be the address range.",
+   "options": [
+    "(0000)_H to (00FF)_H",
+    "(1000)_H to (10FF)_H",
+    "(FF00)_H to (FFFF)_H",
+    "(00FF)_H to (01FF)_H"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d6caa409-335d-486c-89db-80be6ac34775_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d6caa409-335d-486c-89db-80be6ac34775_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 5,
+   "stem": "MOV B, M\n the addressing mode and number of T-states required for execution of above instruction is",
+   "options": [
+    "Direct, 4T-states",
+    "Indirect, 4T-states",
+    "Indirect, 7T-states",
+    "Register, 7T-states"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a indirect addressing mode because the address of the data which is to be transferred to register B is given by register pair HL.\nIt’s execution involves 2 machine cycles opcode fetch cycle and memory read cycle and total 7-T states."
+  },
+  {
+   "n": 6,
+   "stem": "Status of flags after execution of SUB A",
+   "options": [
+    "S = 0, Z = 0, CY = 1",
+    "S = 0, Z = 1, P = 1",
+    "S = 1, Z = 1, CY = 0",
+    "S = 1, Z = 0, CY = 0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "SUB A when this instruction is executed content of A is subtracted from content of A so content of accumulator after execution of this instruction is\nSo"
+  },
+  {
+   "n": 7,
+   "stem": "3000 : MVI D, 30H\n 3002 : MVI E, 01H\n 3004    : LDAX D\n 3005    : CPI 40H\n 3007 : HLT\n When above instructions (program) is executed what will be content of A and status of flag CY and Z.",
+   "options": [
+    "A = (F0)_H, CY = 0, Z = 0",
+    "A = (F0)_H, CY = 1, Z= 0",
+    "A = (30)_H, CY = 1, Z = 0",
+    "A = (30)_H, CY = 0, Z = 0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "therefore, CY = 1,Z = 0 and in compare instruction content of accumulator remains unchanged. Therefore content of A = (30)H.\nSo, correct option is (c)."
+  },
+  {
+   "n": 8,
+   "stem": "Mathematical function performed by the following instructions:\n MVI A, 07H\n RLC\n MOV B,\n A RLC\n RLC\n ADD B",
+   "options": [
+    "Multiplication of content of A by 8",
+    "Multiplication of content of A by 10",
+    "Division of content of A by 8",
+    "Multiplication of content of B by 10"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Initial content of A = (07)_H = (7)_10. So this set of instructions multiply the content of A by 10."
+  },
+  {
+   "n": 9,
+   "stem": "What will be content of accumulator after execution of following instructions. Also what will be sign and carry flag.\n MVI A, 79H\n ANI A,\n FOH\n RRC\n RRC\n RRC\n RRC",
+   "options": [
+    "(07)H, CY = 0, S = 0",
+    "(07)H, CY = 0 , S = 1",
+    "(07)H, CY = 1, S = 0",
+    "(07H, CY = 1, S = 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Before execution first RRC,"
+  },
+  {
+   "n": 10,
+   "stem": "In which case RLC and RAL will give the same result",
+   "options": [
+    "when bit D_7 and CY flag are different",
+    "when bit D_0 and CY flag are same",
+    "when bit D_7 and D_0 are same",
+    "when bit D_7 and CY flag are same"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In both cases D_7 becomes carry flag, but in case of RAL carry before execution of this instruction goes to D_0 while in case of RLC, D_7 goes to D_0. So when D_7 and CY will be same then D_0 in both cases will be same and result will be same."
+  },
+  {
+   "n": 11,
+   "stem": "Specify the accumulator content and flag status (S, Z, CY) as the following instructions are executed.\n XRA A\n MVI B, 4AH\n SUI 4FH\n ANAB\n HLT",
+   "options": [
+    "(FF)_H, 0, 0, 1",
+    "(FF)_H, 0, 1, 0",
+    "(00)_H, 0, 0, 1",
+    "(00)_H,0, 1, 0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "20FC : MVIB,\n 20H 20FE : MVI C, FFH\n 2100 : LDAXB\n ADD C\n JC display\n MOV A, C\n OUT 01H\n HLT\n display : OUT 01H",
+   "options": [
+    "(FF)H",
+    "(FE)H",
+    "(FD)H",
+    "(FC)H"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Now LDXA B → load the accumulator by the content at memory location pointed by BC register pair.\ni.e. loaded by content at memory location\nBC = 20FFH\n\nCarry flag is set because carry is generated at MSB of the addition. Now conditional jump instruction JC display will be satisfied (condition is true) so control goes to display.\nTherefore, output at port 01H = (FE)_H."
+  },
+  {
+   "n": 13,
+   "stem": "MVI A, 17H\n LOOP:ORA A\n RRC\n JNC  LOOP\n How many times the loop will be executed in above program,",
+   "options": [
+    "∞",
+    "3 times",
+    "4 times",
+    "1 time"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "the conditional jump JNC LOOP will transfer the control to LOOP if condition is true i.e. carry CY = 0. But there CY = 1 so condition is false so it comes out of loop. So loop will be executed only once."
+  },
+  {
+   "n": 14,
+   "stem": "LXI SP, 209FH\n MVI C, OOH\n PUSH B P\n OPPSW\n RET\n Q.\n The function of above subroutine is",
+   "options": [
+    "To reset the content of accumulator",
+    "To reset all the flags",
+    "To reset content of B",
+    "To set the content of accumulator"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So function of above subroutine is to reset all the flags."
+  },
+  {
+   "n": 15,
+   "stem": "LXI SP, 209FH\n MVI C, OOH\n PUSH B P\n OPPSW\n RET\n Q.\n What will be the stack pointer after the execution of given subroutine in previous question?",
+   "options": [
+    "209DH",
+    "209FH",
+    "209EH",
+    "209BH"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since push instruction decreamented the stack pointer by 2. While POP operation increamented the stack pointer by 2.\nSince there are one PUSH and one POP so overall effect is cancelled and content of SP remains unchanged.\nSP = 209F"
+  },
+  {
+   "n": 16,
+   "stem": "Call location of TRAP the nonmaskable interrupt is",
+   "options": [
+    "003CH",
+    "0034H",
+    "0024H",
+    "002CH"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For finding call location we treat it as RST 4.5.\nSo, call location = Hexadecimal equivalent of 8 x4.5\n= (36)_10 = (0024)H"
+  },
+  {
+   "n": 17,
+   "stem": "Given:\n MVI A, OEH\n SIM\n In above subroutine which one of the following interrupt is enabled?",
+   "options": [
+    "RST 7.5",
+    "RST 6.5",
+    "RST 5.5",
+    "TRAP"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "SIM instruction interprets the accumulator content as"
+  },
+  {
+   "n": 18,
+   "stem": "Initially the memory is given as above.\n LX I SP, 30FAH\n POP D\n LHLD 30FCH\n SPHL\n LDAXD\n MOVC, A\n INXD\n LDAXD\n MOV B, A\n HLT\n After the execution of following program which of the following is true.",
+   "options": [
+    "Only HL and SP have equal content",
+    "HL, SP, BC all have equal content",
+    "None of them have equal content",
+    "Only SP and BC has equal content"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6cf2023f-a5cf-4f95-96ed-0efc8dd34f4d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6cf2023f-a5cf-4f95-96ed-0efc8dd34f4d_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "LDAX D → load accumualtor indirect by the content at memory location pointed by DE pair."
+  },
+  {
+   "n": 19,
+   "stem": "LX I B,2384H\n LOOP:    DCX B    Clock frequency\n MOV A, C               is 2 MHz.\n ORAB\n JNZ LOOP\n The delay provided by above set of instructions, neglecting delay due to LXI instruction is    _____________msec",
+   "options": [
+    "201",
+    "109",
+    "501",
+    "105"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The loop includes four instructions DCX, MOV, ORA, and JNZ takes 24 clocks (6 + 4 + 4 + 10) for execution. The loop is repeated 2384H times. Which is converted to decimal as\n\nit will be executed 2383H times completely and 1 time partially as condition becomes false f = 2 MHz."
+  },
+  {
+   "n": 20,
+   "stem": "Identify the contents of the memory location XX65H and the status of the flags S, Z, CY when the instruction INR M is executed.\n LX I H,XX65H\n MVI M, FFH\n INR M\n HLT",
+   "options": [
+    "(FF)_H,0, 1,0",
+    "(00)_HH,0, 1,0",
+    "(00)_H, 0, 1 may be zero or 1",
+    "(00)_H, 1, 0, 1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "LXI H, XX65H → HL = XX65H MVI M, FFH\nMemory location pointed by HL pair will be loaded by the immediate data that is data at\n\nINR M    data at memory location pointed by HL pair is increamented by 1 so it becomes"
+  }
+ ]
+}

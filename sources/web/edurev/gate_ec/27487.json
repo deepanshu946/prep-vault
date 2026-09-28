@@ -1,0 +1,236 @@
+{
+ "url": "https://edurev.in/test/27487",
+ "title": "Test: Effects of Feedback",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Effects of Feedback - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Return ratio for a circuit is 220. What is the amount of feedback, correct up to 2 decimal places?",
+   "options": [
+    "2.34 dB",
+    "– 46.84 dB",
+    "– 46.88 dB",
+    "46.88 dB"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Return ratio is Aβ, where β=feedback factor, and A=open loop gain.\nAmount of feedback is A_F/A = 1 + Aβ\nIn decibels, amount of feedback = -20log_10(1+Aβ) = -20log_10(221) = -46.88 decibels."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the given diagram. Loop gain is 19. Consider closed loop gain is 50. Find the output without any feedback when input is 5.",
+   "options": [
+    "1000",
+    "500",
+    "5000",
+    "50000"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-effects-feedback-q3.png"
+   ],
+   "stem_imgs": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-effects-feedback-q3.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Feedback factor, β = 10.\nA_F = A/(1 + Aβ) = 50\nA = 20 x 50 = 1000\nOutput is thus 5000."
+  },
+  {
+   "n": 3,
+   "stem": "Find the relative change in gain with negative feedback given that return ratio is 24, and feedback factor is 3, when the change in open loop gain is 2.",
+   "options": [
+    "1",
+    "1.6",
+    "0.1",
+    "0.01"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A_F = A/(1+Aβ)\nAβ = 24\nA = 8\nRelative change in gain = dA_F/A_F = dA/A(1+Aβ)\ndA_F/A_F = 2/8 x 25 = 0.01."
+  },
+  {
+   "n": 4,
+   "stem": "Relative change of gain of feedback amplifier is 0.05. Also, loop gain is 9. Find desensitivity?",
+   "options": [
+    "50",
+    "10",
+    "20",
+    "1/9"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can simply use the ratio of 0.1 to find the answer.\nLoop gain Aβ = 9\n1+Aβ = 10\nDesensitivity = 1/S = 1 + Aβ = 10."
+  },
+  {
+   "n": 5,
+   "stem": "Circuit P has desensitivity 20, circuit Q has sensitivity 0.1 and circuit R has desensitivity 40. Which of the following is more stable in gain?",
+   "options": [
+    "Circuit P",
+    "Circuit Q",
+    "Circuit R",
+    "All circuits are equally stable in gain"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Greater desensitivity indicates better stability in gain. More desensitivity means gain becomes smaller, but stable.\nFor circuit Q, desensitivity = 1/S = 10\nCircuit R has higher desensitivity, hence most stable."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the total harmonic distortion of a closed loop system is 5%. Distortion without feedback is 10%. Calculate the sensitivity of closed loop system.",
+   "options": [
+    "0.5",
+    "0.2",
+    "0.6",
+    "0.1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "D_HF = D_H/1 + Aβ\n1 + Aβ = D_H/D_HF = 10/5 = 2\nSensitivity = 1/2 = 0.5."
+  },
+  {
+   "n": 7,
+   "stem": "For the system shown gain with feedback is 200. Find feedback factor.",
+   "options": [
+    "0.41",
+    "5",
+    "0.0041",
+    "It can be any real number"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-effects-feedback-q10.png"
+   ],
+   "stem_imgs": [
+    "https://www.sanfoundry.com/wp-content/uploads/2019/08/analog-circuits-questions-answers-effects-feedback-q10.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A_F = A/1 + Aβ\nA = A_1 x A_2 = 1200\nThus 1 + Aβ = 1200/200 = 6\nAβ = 5\nβ = 5/A = 0.0041."
+  },
+  {
+   "n": 8,
+   "stem": "Benefits of feedback:",
+   "options": [
+    "Performance of system is greater.",
+    "Need for system much larger path gain and system instability.",
+    "Controlled variable accurately follows the desired value",
+    "Affected by parameter variations"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Closed loop system is the system with the feedback and this can be positive or negative feedback and having feedback have less dependence on parameter variation."
+  },
+  {
+   "n": 9,
+   "stem": "Feedback control systems are:",
+   "options": [
+    "Insensitive to both forward and feedback path parameter changes",
+    "Less sensitive to feedback path parameter changes than to forward path parameter changes",
+    "Less sensitive to forward path parameter changes that to feedback path parameter changes",
+    "Equally sensitive to forward feedback path parameter changes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Feedback control system can be positive and negative but positive feedback systems less widely used as the positive feedback systems are more sensitive to parameter variations but negative feedback are less sensitive to change in G than change in H."
+  },
+  {
+   "n": 10,
+   "stem": "Feedback can cause a system that is originally stable to become___________",
+   "options": [
+    "Stable",
+    "Unstable",
+    "Conditionally stable",
+    "Either more stable or unstable"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Feedback can either make a system stable if not stable previously or may be it can cause instability as it reduces the gain of the system and hence the system can become stable if unstable or vice versa."
+  }
+ ]
+}

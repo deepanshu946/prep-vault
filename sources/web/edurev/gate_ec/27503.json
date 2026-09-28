@@ -1,0 +1,242 @@
+{
+ "url": "https://edurev.in/test/27503",
+ "title": "Test: Pulse Amplitude Modulation (PAM)",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Pulse Amplitude Modulation (PAM) - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following systems is analog?",
+   "options": [
+    "PCM",
+    "DM",
+    "DPCM",
+    "PAM"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Analog modulation is a process in which analog low-frequency baseband signals (like an audio or TV signal) are transmitted over a larger distance without getting faded away, by superimposing over a higher frequency carrier signal such as a radio frequency band.\nDifferent modulation techniques are explained with the help of the following block diagram:\n\nIf the amplitude of a pulse or duration of a pulse is varied according to the instantaneous values of the baseband modulating signal, then such a technique is called as Pulse Amplitude Modulation (PAM)."
+  },
+  {
+   "n": 2,
+   "stem": "A PAM signal can be detected by using",
+   "options": [
+    "An ADC",
+    "An integrator",
+    "A band pass filter",
+    "A high pass filter"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A PAM signal is demodulated using an integrator. Signals having same width but different amplitudes produce different values at the output of an integrator."
+  },
+  {
+   "n": 3,
+   "stem": "Which filter is used to detect the PAM signal?",
+   "options": [
+    "Low Filter",
+    "High Pass Filter",
+    "Bandpass filter",
+    "All-Band Pass Filter"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "PAM (Pulse Amplitude Modulation):\nIt is a technique in which the amplitude of each pulse is controlled by the instantaneous amplitude of the modulation signal.\n It is a modulation system in which the signal is sampled at regular intervals and each sample is made proportional to the amplitude of the signal at the instant of sampling.\n\nThe demodulation of the PAM signals is done by using a Low-pass filter as shown:"
+  },
+  {
+   "n": 4,
+   "stem": "A speech signal is sampled a rate of 20% above the Nyquist rate. The signal has a bandwidth of 10 kHz. The sample is quantized into 1024 levels and then transmitted through 8-level PAM over an AWGN baseband channel. The bandwidth required for transmission is ______",
+   "options": [
+    "80 kHz",
+    "44 kHz",
+    "40 kHz",
+    "34 kHz"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\n\nWhere,\nRb = nf_s\nn = no. of bits\nM = no. of levels of PAM\nCalculation:\nfm = 10 kHz\nNyquist sampling rate = 2f­_m = 20 kHz.\nThe signal is sampled at 20% above Nyquist rate:\n∴ fs = (1.2 × 20) = 24 kHz.\nNo. of Quantization levels\n= 1024\nNo. of bits required = log_2 (1024)\n= log_2 2^10 = 10 bits.\n\n\n\n= 80 kHz."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following Pulse time Modulation does not exist in practice?",
+   "options": [
+    "PWM",
+    "PAM",
+    "PPM",
+    "PFM"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "PFM does not exist in practice\nAdditional Information\nPWM\nThe amplitude and position of pulses are constant in modulated signal (PWM), but the width (or duration) of pulses varies proportionally with the amplitude of an analog useful signal.\nThe carrier signal is produced by a clock.\n\n \nPPM\nThe amplitude and width of pulses are constant in a modulated signal (PPM), but the direction of pulses varies proportionally with the amplitude of analogical useful signal.\n\nPAM\nThe width and location of pulses in a modulated signal (PAM) are constant, while the amplitude of pulses varies proportionally with the amplitude of an analogical useful signal."
+  },
+  {
+   "n": 6,
+   "stem": "Study the given input signal and match the columns.",
+   "options": [
+    "1 - c, 2 - b, 3 - a",
+    "1 - a, 2 - c, 3 - b",
+    "1 - b, 2 - a, 3 - c",
+    "1 - c, 2 - a, 3 - b"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/126a70ed-0415-45de-9171-97a248262433_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f244f575-27a9-4e0f-a25a-4a2b0b655cb7_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/126a70ed-0415-45de-9171-97a248262433_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f244f575-27a9-4e0f-a25a-4a2b0b655cb7_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "PFM does not exist in practice\nAdditional Information\nPWM\nThe amplitude and position of pulses are constant in modulated signal (PWM), but the width (or duration) of pulses varies proportionally with the amplitude of an analog useful signal.\nThe carrier signal is produced by a clock.\n\n \nPPM\nThe amplitude and width of pulses are constant in a modulated signal (PPM), but the direction of pulses varies proportionally with the amplitude of analogical useful signal.\n\nPAM\nThe width and location of pulses in a modulated signal (PAM) are constant, while the amplitude of pulses varies proportionally with the amplitude of an analogical useful signal.\n\nHence from the above option (d) is correct"
+  },
+  {
+   "n": 7,
+   "stem": "A PAM source generates four symbols 3 V, 1 V, -1 V and -3 V with probability of p(3) = p(-3) = 0.2 and p(1) = p(-1) = 0.3 respectively. The variance for the source will be",
+   "options": [
+    "4.2 V",
+    "3.2 V",
+    "3.6 V",
+    "4.6 V"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nFor discrete random variable x:\nMean = E[x] = ∑I xi p (xi)\nMean square value (MSQ) = E[x^2] = ∑_I x_i^2 p (x_i)\nVariance (σ^2) = E[x^2] – {E(x)}^2\nStandard deviation (σ) = \nCalculation:\nGiven data: for the given PAM source\n\nMean = E[x] = ∑i xi p (xi)\n= (-3)(0.2) + (-1)(0.3) + (1)(0.3) + (3)(0.2)\n= 0\nMSQ = E[x^2] = ∑I x_i^2 p (x_i)\n= (-3)^2(0.2) + (-1)^2(0.3) + (1)^2(0.3) + (3)^2(0.2) V\n= 4.2 V\nVariance = E[x^2] – {E[x]}^2\n= 4.2 – 0\n= 4.2 V"
+  },
+  {
+   "n": 8,
+   "stem": "Consider a baseband binary PAM receiver shown below. The additive channel noise n(t) is white with power spectral density S_N(f) = N_0/2 = 10^-20 W/Hz. The low-pass filter is ideal with unity gain and cutoff frequency 1 MHz. Let Y_t, represent the random variable y(t_1)\n Yt = Ns if transmitted bit bk = 0\n YK = a + N_k if transmitted bit bk = 1\n where N_k represents the noise sample value. The noise sample has a probability density function, PN (n) = 0.5αe (This has mean zero and variance 2/α^2), Assume transmitted bits lo be equiprobable and threshold z is set to a/^2 = 10^-6 V\n \n ‘The probability of bit error is",
+   "options": [
+    "0.5 × e^-3.5",
+    "0.5 × e^-5",
+    "0.5 × e^-7",
+    "0.5 × e^-10"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f2acbb66-357e-47a1-ab2f-d6947b8f75ea_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f2acbb66-357e-47a1-ab2f-d6947b8f75ea_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nConsider the block diagram as shown below to represent the noise which is treated as error:\n\nThe received signal is:\nr(t) = S_i(t) + n(t)\nThe output of the filter is:\nz(t) = ai(t) + n0(t)\nai(t): Signal component\nn0(t): Noise component\nThe probability of error is represented in terms of the Q function:\n\nPe = Q[x]\nWhen the pdf's are not having an equal width then the probability of error will not be the same for both symbols. In this case, the Bit error rate is calculated.\nBER = P(1) × Pe_1 + P(0) × Pe_0 \nP(1): Probability when 1 is transmitted\nP(0): Probability when 0 transmitted\nPe0: Probability of error when 0 transmitted\nPe1: Probability of error when 1 transmitted.\nCalculation:\nThe system is defined as shown:\n\nThe given mean is 0 and variance is 2/α^2 \nV[X] = E[X^2] - (E[X])^2 \n2/α^2 = E[X^2]\nThe area under the curve is:\n\nE[X^2] = 10^-20 × 2 × 10^6 \n2/α^2 = 10^-14 × 2\nα^2 = 10^14 \nα = 10^7 \nGiven Y_t, represent the random variable y(t_1)\nY_t = N_s if transmitted bit b_k = 0\nY_K = a + N_k if transmitted bit b_k = 1 and threshold z is set to a/2 = 10^-6 V\nP(0) = P(1) = 1/2\nP_e = P(1) × Pe_1 + P(0) × Pe_0 \nPe_1 calculation\nWe know that when the output signal is less than the threshold it is considered as 0 and there is an error when 1 is transmitted.\nY_k < z ⇒ error\na + N_k < 10^-6 \nN_k < -10^-6 \n\n\nPe_0 calculation\nWe know that when the output signal is more than the threshold it is considered as 1 and there is an error when 0 is transmitted.\nY_k > z ⇒ error\nN_s > 10^-6 \nN_s > -10^-6 \n\nThe probability of error is:"
+  },
+  {
+   "n": 9,
+   "stem": "Consider a baseband binary PAM receiver shown below. The additive channel noise n(t) is white with power spectral density S_N(f) = N_0/2 = 10^-20 W/Hz. The low-pass filter is ideal with unity gain and cutoff frequency 1 MHz. Let Y_t, represent the random variable y(t_1)\n Yt = Ns if transmitted bit bk = 0\n YK = a + N_k if transmitted bit bk = 1\n where N_k represents the noise sample value. The noise sample has a probability density function, PN (n) = 0.5αe (This has mean zero and variance 2/α^2), Assume transmitted bits lo be equiprobable and threshold z is set to a/^2 = 10^-6 V\n \n Q. The value of the parameter α (in V-1) is",
+   "options": [
+    "10^10",
+    "10^7",
+    "1.414 × 10^-10",
+    "2 × 10^20"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ae98de24-a224-4e05-ad61-aa2c0eabce08_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ae98de24-a224-4e05-ad61-aa2c0eabce08_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nThe statistical averages Mean and Variance are called as 'first order moment' and 'second-order moment' respectively.\nVariance represents the total power of the random signal.\n\n\nTotal power can be determined as the area of the curve.\nWhen the input is passed through a system the output is shown by:\n\nS_N(f): Input noise PSD\nS_N0(f): Output noise PSD\nH(f): system response\nCalculation:\nThe system is defined as shown:\n\nThe given mean is 0 and variance is 2/α^2 \nV[X] = E[X^2] - (E[X])^2 \n2/α^2 = E[X^2]\nThe area under the curve is:\nE[X^2] = 10^-20 × 2 × 10^6 \n2/α^2 = 10^-14 × 2\nα^2 = 10^14 \nα = 10^7"
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following is NOT an advantage of Pulse Duration Modulation (PDM) recording?",
+   "options": [
+    "It has a less complex electronic circuitry and therefore the reliability of such system is high.",
+    "It has the ability to simultaneously record information from a large number of channels.",
+    "It has high S/N ratio",
+    "It has high accuracy due to the fact that it can be self-calibrated."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nPulse Width Modulation (PWM):\nAs mentioned PWM is short form of Pulse Width Modulation in which width of pulse is proportional to amplitude of the modulating signal.\n\nFollowing are the benefits or advantages of PWM:\nNoise interference is less or minimum.\nThe system is moderate in complexity to implement.\nIt has moderate power efficiency among all three types.\nIt supports higher power handling capability.\nIt has high accuracy due to the fact that it can be self-calibrated.\nIt has high S/N ratio.\nIt has the ability to simultaneously record information from a large number of channels.\n \nFollowing are the disadvantages of PWM:\nInstantaneous power of transmitter varies.\nThe system requires semiconductor devices with low turn-ON and turn-OFF times. Hence they are very expensive.\nHigh switching losses due to higher PWM frequency.\n \nFrom the given statements, 'It has a less complex electronic circuitry and therefore the reliability of such system is high' is NOT an advantage of Pulse Duration Modulation (PDM) recording."
+  }
+ ]
+}

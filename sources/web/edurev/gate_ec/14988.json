@@ -1,0 +1,242 @@
+{
+ "url": "https://edurev.in/test/14988",
+ "title": "Test: Pulse Modulation",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Pulse Modulation - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The Nyquist rate for a continuous-time signal (x) is\n x(t) = 6cos50πt + 20sin300πt - 10cos100πt",
+   "options": [
+    "300 Hz",
+    "150 Hz",
+    "100 Hz",
+    "50 Hz"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given,\n\nAlso,\n\nComparing equations (I) and (II), we have:\n\nThus, the highest frequency component of the given message signal will be\n\n∴ Nyquist rate = 2f_max = 2 x 150 = 300 Hz"
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following pulse modulation systems is analog?",
+   "options": [
+    "PCM",
+    "Differential PCM",
+    "PWM",
+    "Delta modulation"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "PAM, PWM and PPM are examples of analog pulse modulation techniques while PCM is a digital pulse modulation."
+  },
+  {
+   "n": 3,
+   "stem": "The Nyquist interval for the signal",
+   "options": [
+    "0.1 ms",
+    "0.2 ms",
+    "0.3 ms",
+    "0.4 ms"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/52bfd5d3-ad84-4488-8e5c-5fa7e1f1df11_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/52bfd5d3-ad84-4488-8e5c-5fa7e1f1df11_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given signal is \n\n\nHence, the maximum frequency present in x(t) is f_1= 2500 Hz\n∴ Nyquist rate is given as\nf_s = 2f_m\n(where, f_m = Maximum frequency present in the signal)\nHere, f_m = f_1 = 2500 Hz\n∴ Nyquist rate is\n\nNyquist interval is given as"
+  },
+  {
+   "n": 4,
+   "stem": "A telephone signal with cut-off frequency of 4 kHz is digitized into 8 bit PCM, sampled at Nyquist rate. The quantization S/N ratio is",
+   "options": [
+    "45.2 dB",
+    "46.6 dB",
+    "49.8 dB",
+    "51.5 dB"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 5,
+   "stem": "A sine wave of frequency f_m and amplitude A_m is applied to a delta modulator having step size Δ. The slope overload distortion will not occur if",
+   "options": [
+    "",
+    "",
+    "both (a) and (b)",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/419cfb57-bdf5-4d9d-b0c8-a5115d41788f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/07556803-9fba-4ec0-b121-ac470b7d9966_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c388befa-bb94-4587-be83-134fb8387d9a_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/419cfb57-bdf5-4d9d-b0c8-a5115d41788f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/07556803-9fba-4ec0-b121-ac470b7d9966_lg.jpg"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c388befa-bb94-4587-be83-134fb8387d9a_lg.jpg"
+    ]
+   ],
+   "explanation": "Let, x(t) = A_m sin (2πf_mt)\nThe slope of x(t) will be maximum when derivative of x(t) w.r.t. 't' will be maximum.\nMaximum slope = Δ/T_s\nHence, for slope overload distortion not to occur,\n\n\n\nHence, slope overload distortion doesn’t occur if"
+  },
+  {
+   "n": 6,
+   "stem": "The output signal to noise ratio (SNR) of a 10-bit PCM was found to be 30 dB. The desired SNR is 42 dB. It was decided to increase the SNR to the desired value by increasing the number of quantization levels. The percentage increase in the transmission bandwidth required for this SNR is",
+   "options": [
+    "20%",
+    "15%",
+    "10%",
+    "5%"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, SNR = 30 dB, n = 10,\nDesired value of SNR = 42 dB\nWith the increase in n by 1 bit, the value of SNR increases by 6 dB. Therefore, to increase the value of SNR by 12 dB, it is necessary to increase n by 2,\n∴ n = 10 + 2 = 12\nNow, BW of PCM system = 1/2 nf_s\nTherefore, BW with n = 10 is\n\nand BW for n = 12 is"
+  },
+  {
+   "n": 7,
+   "stem": "The biggest disadvantages of PCM is",
+   "options": [
+    "its inability to handle analog signals.",
+    "the high error rate which its quantizing noise introduces.",
+    "its incompatibility with TDM.",
+    "the large bandwidths that are required for it."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 8,
+   "stem": "The bandwidth of TV video plus audio signal is 4.5 MHz. If this signal is converted into PCM bit stream with 1024 quantization levels and the signal is sampled at the rate 20% above Nyquist rate, then the number of bits/sec of the resulting signal is",
+   "options": [
+    "196 M bits/sec",
+    "108 M bits/sec",
+    "88 M bits/sec",
+    "216 M bits/sec"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given,\n\nNow, quantization level, q = 2^n\n(n = No. of bits/sec)\n∴ 2^n = 1024 = 2^10 \nor, n = 10"
+  },
+  {
+   "n": 9,
+   "stem": "Assertion (A) : PCM has much better noise immunity as compared to PAM, PWM and PPM systems.\n Reason (R) : PCM does not contain any information in the width or the position of the pulses.",
+   "options": [
+    "Both A and R are true and R is the correct explanation of A.",
+    "Both A and R are true but R is not the correct explanation of A.",
+    "A is true but R is false.",
+    "A is false but R is true."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In practice, the transmitted pulses usually have slightly sloping sides (edges). As the noise is superimposed on them, the width and the position of the regenerated pulses is changed. This distorts the information contents in the PWM and PPM signals. Since PCM does not contain any information in the width or the position of the pulses, therefore PCM has much better noise immunity as compared to PAM, PWM and PPM systems. Hence, both assertion and reason are true and reason is the correct explanation of assertion."
+  },
+  {
+   "n": 10,
+   "stem": "Assertion (A) : The signaling rate and transmission channel bandwidth is quite large for delta modulation compared to PCM.\n Reason (R) : There is no analog to digital converter required in delta modulation unlike PCM.",
+   "options": [
+    "Both A and R are true and R is the correct explanation of A.",
+    "Both A and R are true but R is not the correct explanation of A.",
+    "A is true but R is false.",
+    "A is false but R is true."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since, the delta modulation transmits only one bit for one sample, therefore the signaling rate and transmission channel bandwidth is quite small for delta modulation compared to PCM, Hence, assertion is a false statement.\nThe transmission and receiver implementation is very simple for delta modulation since there is no A/D converter required in delta modulation unlike PCM. Hence, reason is a true statement."
+  }
+ ]
+}

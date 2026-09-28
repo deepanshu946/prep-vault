@@ -1,0 +1,240 @@
+{
+ "url": "https://edurev.in/test/14972",
+ "title": "Test: Theory of Random Variable & Noise",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Theory of Random Variable & Noise - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A certain random variable has the CDF (cumulative distribution function) given by:\n \n Which of the following options is/are not correct?",
+   "options": [
+    "P(x ≤ 5) = 0.25",
+    "K = 0.01",
+    "P(5 < x ≤ 7) = 0.30",
+    "both (a) and (b)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/13a7904b-c4f1-412a-aad0-18c09351232e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/13a7904b-c4f1-412a-aad0-18c09351232e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since \nNow, \n\nAlso,\n\n\nHence, option (c) is not correct."
+  },
+  {
+   "n": 2,
+   "stem": "A radio receiver with 10 kHz bandwidth has a noise figure of 30 dB. The equivalent noise power at the input is (take k = 1.38 × 10⁻²³ J/K and assume room temperature of 300 K):",
+   "options": [
+    "2.22 × 10⁻¹⁴ W",
+    "5.65 × 10⁻¹² W",
+    "1.68 × 10⁻¹² W",
+    "4.14 × 10⁻¹⁴ W"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\nBandwidth, B = 10 kHz = 10 × 10³ Hz\nNoise Figure, NF = 30 dB\nBoltzmann constant, k = 1.38 × 10⁻²³ J/K\nTemperature, T = 300 K\nThe Noise Factor (F) is related to the Noise Figure (NF) by:\nNF (in dB) = 10 log₁₀(F)\n30 = 10 log₁₀(F) ⇒ F = 10³ = 1000\nThe total equivalent noise power referred to the input is given by:\nP_ni = FkTB\nSubstituting the given values:\nP_ni = 1000 × (1.38 × 10⁻²³) × 300 × (10 × 10³)\nP_ni = 4.14 × 10⁻¹⁴ W\nHence, the correct option is (D)."
+  },
+  {
+   "n": 3,
+   "stem": "The probability density function of a random variable is given by\n \n The value of constant K is",
+   "options": [
+    "(b - a)",
+    "1/(b - a)",
+    "(a - b)",
+    "1/(a - b)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9b5bbb82-e52c-46c6-ad48-cf24b651b299_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9b5bbb82-e52c-46c6-ad48-cf24b651b299_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since the area under the probability density function is equal to 1, therefore.\n\nor, \nor,"
+  },
+  {
+   "n": 4,
+   "stem": "Consider the following statements associated with different types of noise occurring in nature:\n 1. The flicker noise occurs at high operating frequencies (few MHz).\n 2. Shot noise is produced due to random variations in the arrival of electrons at the output electrode of an amplifying device.\n 3. The thermal noise is proportional to temperature and the value of the resistance and is independent of bandwidth.\n 4. Noise can also be represented by fictitious temperature called noise temperature.\n Which of the statements given above is/are not correct?",
+   "options": [
+    "1 and 4",
+    "2 only",
+    "1 and 3",
+    "3 only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The flicker noise occurs at low operating frequencies (few KHz). Hence, statement-1 is not correct.\nThe thermal noise voltage is given by, \nHence, it is proportional to temperature, bandwidth and the value of resistance. Thus, statement-3 is not correct.\nStatements 1 and 4 are correct."
+  },
+  {
+   "n": 5,
+   "stem": "Over a certain binary communication channel (BCC), symbol ‘O' is transmitted with a probability of 0.4 and symbol ‘1’ is transmitted with a probability of 0.6. The probability of error when '1' is transmitted is 10^-4 and that when a ‘0' is transmitted is 10^-6.\n What is the probability of error in the channel?",
+   "options": [
+    "0.604 x 10^-4",
+    "0.302 x 10^-4",
+    "0.106 x 10^-4",
+    "0.204 x 10^-4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "BCC with different probabilities:\n\nAccording to question,\n\nHere,  P(Y_0/X_0) =  Probability of error when ‘1 ’ is transmitted\nP(Y_1/X_0) = Probability of error when ‘0 ’ is transmitted\n∴ Probability of error in channel\n\nor, P(E) = 0.604 x 10^-4"
+  },
+  {
+   "n": 6,
+   "stem": "Thermal noise is also known as",
+   "options": [
+    "shot noise",
+    "johnson noise",
+    "flicker noise",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The electronic components generate thermal, shot noise. The thermal noise is also called Johnson noise."
+  },
+  {
+   "n": 7,
+   "stem": "The joint PDF of the.random variable x and y is given by,\n \n where, a and b are constants. The value of C is",
+   "options": [
+    "a/b",
+    "1",
+    "ab",
+    "b/a"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5e1bf551-58b6-4ba2-9ba1-9a5647ed504d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5e1bf551-58b6-4ba2-9ba1-9a5647ed504d_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The joint CDF (cumulative distribution function ) is\n which will be equal to 1 because the probability of  covers all the possible values of random variables X and Y.\n∴ \nAccording to the definition of CDF, we have\n\nSubstituting the value of PDF, we have:\n\nor, \nor, \nor, \nor,"
+  },
+  {
+   "n": 8,
+   "stem": "Assertion (A): if the random process x(t) changes very rapidly with time, the autocorrelation function will decrease rapidly to zero.\n Reason (R): The autocorrelation function R_x(τ) is a measure of interdependence of two random variables obtained by observing the random process x(t) at time τ seconds apart.",
+   "options": [
+    "Both A and R are true and R is the correct explanation of A.",
+    "Both A and R are true but R is not the correct explanation of A,",
+    "A is true but R is false.",
+    "A is false but R is true."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From above figure we can conclude that both assertion and reason are true and reason is the correct explanation of assertion."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the following statements associated with conditional probability density function (PDF):\n 1. The conditional PDF is basically a probability, density function (PDF).\n 2. The conditional PDF is a non-negative function.\n 3. The area under a conditional PDF is always equal to 1,\n 4. The conditional density functions reduce to the marginal density functions.\n Which of the statements given above are correct?",
+   "options": [
+    "1,3 and 4",
+    "1, 2, and 3",
+    "2,3, and 4",
+    "1,2, 3 and 4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "• The conditional PDF is basically a PDF Since i.e. the conditional PDF is a non ­negative function.\nHence, statements 1 and 2 are correct.\n th e area under a conditional PDF is always equal to 1. Hence, statement-3 is also correct.\n• If the random variables x and y are statistically independent, then \nThis means that the conditional density functions reduce to the marginal density functions. Hence, statement-4 is also correct."
+  },
+  {
+   "n": 10,
+   "stem": "The distribution function of random variable is",
+   "options": [
+    "P(X less than x)",
+    "P(X greater than or equal to x)",
+    "P(X less than or equal to x)",
+    "P(X greater than x)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The distribution function of a random variable is the probability that the value taken by the random variable is less than or equal to the real number x."
+  }
+ ]
+}

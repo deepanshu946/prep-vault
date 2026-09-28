@@ -1,0 +1,244 @@
+{
+ "url": "https://edurev.in/test/27474",
+ "title": "Test: Zener Diodes",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Zener Diodes - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For the Zener diode network shown in figure, determine the value of VL?",
+   "options": [
+    "16 V",
+    "6 V",
+    "10 V",
+    "26 V"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2ad192bc-676b-4a27-922c-cca75597efdd_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2ad192bc-676b-4a27-922c-cca75597efdd_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nA Zener diode is a silicon semiconductor device that permits current to flow in either a forward or reverse direction. The diode consists of a special, heavily doped p-n junction, designed to conduct in the reverse direction when a certain specified voltage is reached.\nVoltage Vz: The Zener voltage refers to the reverse breakdown voltage.\nCurrent Iz (max.): Maximum current at the rated Zener voltage Vz.\nCurrent Iz (min.): Minimum current required for the diode to break down.\nCalculation:\nGiven;\nVz = 10 V\nOpen circuit the Zener diode to calculate the voltage appearing across the diode.\n\nV_x = 16 × 4.2/(4.2+1) = 12.92 V\nAs, V_x > V_z → Zener diode will be in the breakdown region.\nV_L = V_Z = 10 V"
+  },
+  {
+   "n": 2,
+   "stem": "Zener breakdown occurs when reverse bias of voltage is approximately",
+   "options": [
+    "2 - 4 V",
+    "0.1 - 2 V",
+    "4 - 6 V",
+    "10 V"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Zener diodes:\nZener diodes are a special kind of diode, which permits current to flow not only in the forward direction but also allow current to flow in the reverse direction when the reverse voltage is above a certain value, due to the Zener and avalanche effect.\nThe Zener effect is a type of electrical breakdown that occurs in a reverse-biased p - n diode when the electric field due to high reverse bias voltage 4 - 6 V(near 5 V) enables tunneling of electrons from the valence to the conduction band of a semiconductor, leading to a large number of free minority carriers which suddenly increase the reverse current.\nAt even higher reverse voltages (> 8 V) the Zener diode minority carriers accelerated by reverse voltage collide with the stationary atoms and break covalent bonds freeing electrons for conduction. This effect that drastically increases current is called avalanche breakdown."
+  },
+  {
+   "n": 3,
+   "stem": "The 6 V zener diode shown in the figure has zero zener resistance and a knee current of 5 mA. The minimum value of R, so that the voltage across it does not fall below 6 V, is",
+   "options": [
+    "80 Ω",
+    "50 Ω",
+    "1.2 kΩ",
+    "Zero"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/68dd7913-5da0-4bc9-8610-0ea4ff9d9a12_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/68dd7913-5da0-4bc9-8610-0ea4ff9d9a12_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The minimum current flowing through the Zener diode is known as the Zener knee current.\n\nGiven, V_Z = 6V \nI_Z = 5 mA = 0.005 A\nApplying KVL at node A:\n\n\nR = 80 Ω"
+  },
+  {
+   "n": 4,
+   "stem": "Zener diode is used as the main component in dc power supply for",
+   "options": [
+    "Filteration",
+    "Conversion from AC to DC",
+    "Rectification",
+    "Voltage regulation"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Zener diode is a PN junction diode that operates in the reverse biased condition.\nDuring the reverse biased condition, if the voltage across the Zener diode is greater than the breakdown voltage, then the Zener diode conducts.\nThis breakdown voltage is known as the Zener breakdown voltage.\nThe Zener diode is used as the main component in the dc power supply for voltage regulation."
+  },
+  {
+   "n": 5,
+   "stem": "Find the output voltage of the given network if E_in = 6 V and the Zener breakdown voltage of the Zener diode is 10 V.",
+   "options": [
+    "4 V",
+    "0 V",
+    "10 V",
+    "6 V"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/50a82712-dd5b-4e2f-8ca4-f01167bbe035_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/50a82712-dd5b-4e2f-8ca4-f01167bbe035_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The working of the Zener diode is explained in the below figures.\n\nCalculation:\nGiven,\nZener voltage Vz = 10 V\nEin = 6 V ⇒ Ein < Vz\nHence zener will be reverse biased and get open-circuited.\nOutput voltage E0 = 0 V"
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following devices is used in voltage regulators and voltage limiters as a fixed reference voltage in the network?",
+   "options": [
+    "PIN diode",
+    "Varactor diode",
+    "Zener diode",
+    "Tunnel diode"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Zener diode operates just like the normal diode when in the forward-bias mode, and has a turn-on voltage of between 0.3 and 0.7 V. However when connected in the reverse mode, which is usual in most of its applications, a small leakage current may flow and the voltage across it is kept constant.\nV - I characteristic of Zener diode\n\nZener as a Voltage Limiter:\n\nA resistor, R1 is connected in series with the Zener diode to limit the amount of current flowing through the diode and the input voltage Vin (Which must be greater than the Zener voltage) is connected across as shown in the image, and the output voltage Vout is taken across the Zener diode with Vout = Vz (Zener Voltage).\nThey are used as Voltage limiter and voltage regulator.\nVaractor Diode is a type of diode whose internal capacitance varies with respect to the reverse voltage.\nIt is used in frequency modulation for FM transmitters and phase-locked loops.\nTunnel diode is a type of semiconductor diode that has effectively \"negative resistance\" due to the quantum mechanical effect called tunneling. They areused in oscillator circuits, and in FM receivers.\nPIN diode is a diode where an intrinsic layer of high resistivity is sandwiched between the P and N-region of semiconductor material. They are used in attenuators, fast switches, photodetectors"
+  },
+  {
+   "n": 7,
+   "stem": "The 6 V Zener diode shown in the figure has zero Zener resistance and a knee current of 5 mA. The minimum value of R so that the voltage across it does not fall below 6 V is",
+   "options": [
+    "1.2 kΩ",
+    "80 Ω",
+    "50 Ω",
+    "0 Ω"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3ae18c12-5030-4cb5-8ebb-3b02946744f2_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3ae18c12-5030-4cb5-8ebb-3b02946744f2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As R decreases current through it will increase.\nCurrent supplied by 10V source is I=(10-6) / 50\nI=80 mA\nThe maximum current through R is 80 - 5 = 75 mA\nSo Minimum\nR = 80 Ω"
+  },
+  {
+   "n": 8,
+   "stem": "The breakdown voltage in a Zener diode",
+   "options": [
+    "is almost constant",
+    "is very small",
+    "may destroy the diode",
+    "decreases with increase in current"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Zener diode: A Semiconductor Diode blocks current in the reverse direction, but will suffer from premature breakdown or damage if the reverse voltage applied across becomes too high.\nZener diode is called Voltage regulator diode because it maintains a constant voltage across its terminals called Zener voltage once the breakdown happens."
+  },
+  {
+   "n": 9,
+   "stem": "Zener diode works under which region of V - I characteristics of the semiconductor diode?",
+   "options": [
+    "Forward biasing",
+    "No biasing",
+    "Zero external voltage",
+    "Reverse biasing"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Zener Diode: \nZener diodes are normal PN junction diodes operating in reverse-biased conditions.\nThe working of the Zener diode is similar to a PN junction diode in forward biased condition, but the uniqueness lies in the fact that it can also conduct when it is connected in reverse bias above its threshold/breakdown voltage.\nIt is operated in a breakdown region.\nA Zener diode is used as a voltage regulator in reverse biased mode.\nThe breakdown voltage in the Zener diode when connected in the reverse-biased is called Zener voltage.\nThis Zener voltage so steady and constant, it has huge applications in circuits, most importantly, voltage regulation.\nFrom the above explanation, we can see that the Zener diode is fabricated by heavily doped p-side and lightly doped n-side, which help it in operating in reverse bias.\nSymbol: Zener diodes\n\nV-I characteristics of Zener diode:"
+  },
+  {
+   "n": 10,
+   "stem": "Which among the following act as a switch in switching regulator?",
+   "options": [
+    "Resistor",
+    "Inductor",
+    "Transistors",
+    "Relays"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A transistor is connected as a power switch and is operated in the saturated mode.\nThus, the pulse generator output alternatively turns the switch ON and OFF in the switching regulators."
+  }
+ ]
+}

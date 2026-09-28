@@ -1,0 +1,194 @@
+{
+ "url": "https://edurev.in/test/11811",
+ "title": "Test: Electronic Devices - 4",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Electronic Devices - 4 - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For a single stage BJT common base amplifier.",
+   "options": [
+    "Current gain, as well as voltage gain, can be greater than unity",
+    "Current gain can be greater than unity but voltage gain is always less than unity",
+    "Voltage gain can be greater than unity but current gain is always less than unity",
+    "Current gain, as well as voltage gain, is always less than unity"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "∴ Voltage gain can be greater than unity but current gain is always less than unity."
+  },
+  {
+   "n": 2,
+   "stem": "A bipolar transistor has an emitter current of 1 mA. The emitter injection efficiency is 0.99, base transit factor is 0.995 and depletion region recombination factor of 0.998. The base current flowing through the transistor is _____μA.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The common emitter current gain is given by:\nα = γ ∗ β ∗ δ\n= 0.99 × 0.995 × 0.998 = 0.983\nCollector current\nI_c = αI_E = 0.983 mA\nBase current\nI_B = I_E – I_C\n= 17 μA"
+  },
+  {
+   "n": 3,
+   "stem": "In a Bi-polar junction transistor the base width is 0.54 μm and base diffusion constant is D_B = 25 cm^2/sec. The Base transit time time is ________ × 10^-10 sec",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The Base transit time\n\n⇒ 0.5832 × 10^-10"
+  },
+  {
+   "n": 4,
+   "stem": "Find the value of bias resistor (in kΩ) if quiescent collector current and voltage value are 4.6 mA and 2.2 V. The transistor has DC gain 110, V_BE = 0.7 V and V_CC = 4.5 V.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c9af5d42-19af-4fa7-aba2-3b6800c2516c_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c9af5d42-19af-4fa7-aba2-3b6800c2516c_lg.png"
+   ],
+   "opt_imgs": [],
+   "explanation": "Applying KVL in collector to emitter loop\nV_CC = R_LI_C + V_CE\n\n \nNow applying KVL in collector to base loop\nI_BR_B + V_BE = V_CC"
+  },
+  {
+   "n": 5,
+   "stem": "Consider two pnp bipolar junction transistors. For the first transistor when emitter to collector voltage is 5 V, V_EB is 0.85 V and emitter current is 10 A. (The β for this transistor is 15). Second BJT conducts with a collector current of 1 mA and V_EB = 0.70. The ratio of emitter-base junction area of the first transistor to the second transistor is ______.\n (Assume KT = 26 mV)",
+   "options": [
+    "3.2",
+    "15",
+    "6.3",
+    "29.3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given: V_EC = 5V^-, this means pnp transistor is operating in the active node"
+  },
+  {
+   "n": 6,
+   "stem": "The leakage current of a transistor with usual notation are I_CEO = 410 μA, I_CBO = 5 μA, and I_B = 30μA. Calculate the I_C ________mA",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "I_CEO = 410 μA, I_CBO = 5 μA, I_B = 30 μA\nI_C­ = βI_B + (1 + β) I_CBO\nI_CEO = (1 + β) I_CBO\n410 = (1 + β)5\nβ = 81\nI_C = 81 × 30 + 82 × 5\nI_C = 2.84 mA"
+  },
+  {
+   "n": 7,
+   "stem": "For what value of current gain β , the given transistor will be in saturation\n (Assume V_in = 5V, V_BE(SAT) = 0.8 V , V_CE(SAT) = 0.2V)",
+   "options": [
+    "40",
+    "50",
+    "35",
+    "38"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_287d0ee7-cf88-487d-9172-56d94a96f2be_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_287d0ee7-cf88-487d-9172-56d94a96f2be_lg.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Apply kVL in base emitter loop\n\nat saturation V_BE(sat) = 0.8\nsubstituting the value of V_BE\nI_B = 0.0525 mA\nApply Kvl , Form the collector to emitter\n5 × 10^3 × I_C + V_CE = 12 V\n\n= 2.36 mA\nAt the edge of saturation\n\nHence for β value greater than 45 the transistor will be in saturation"
+  },
+  {
+   "n": 8,
+   "stem": "An npn bipolar transistor having uniform doping of N_E = 10^18 cm^-3 N_B = 10^16 cm^-3 and N_C = 6 × 10^15 cm^-3 is operating in the inverse-active mode with V_BE = -2V and V_BC = 0.6 V. The geometry of transistor is shown\n \n The minority carrier concentration at x = x_B is _____ × 10^14 cm^-3\n (Assume n_i  = 1.5 × 10^10/cm^3, V_t ­= 25 mV)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a36f4fca-52e5-440b-b49f-ca2281b2da2c_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a36f4fca-52e5-440b-b49f-ca2281b2da2c_lg.png"
+   ],
+   "opt_imgs": [],
+   "explanation": "= 5.96 × 10^14 cm^-3"
+  },
+  {
+   "n": 9,
+   "stem": "The common emitter forward current gain of the transistor shown is β = 100\n The transistor is operating in",
+   "options": [
+    "Saturation region",
+    "Cut-off region",
+    "Reverse active region",
+    "Forward active region"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4971b545-19aa-423f-aa9b-b7cde0d12e1b_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4971b545-19aa-423f-aa9b-b7cde0d12e1b_lg.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Assume Transistor in Active region\n20 – 2 (I_B + I_C) – 0.7 – 250 I_B – 10 = 0\n20 – 2 × 101 I_B – 0.7 – 250 I_B – 10 = 0\n10 – 452 I_B – 0.7 = 0\n\n20 – 2 (I_B + I_C) - V_EC – 2I_C = 0\n20 – 202 I_B - V_EC = 0\n\nV_EC = 11.68 V\nV_CB = V_CE + V_EB = -V_EC + V_EB = - 11.68 + .7\nV_CB = -10.98\n∴ Collector base junction is Reverse Biased\n∴ Transistor is operating in forward active region\n\nSecond Method\nAssume transistor in saturation region\nI_B min ≤ I_B\ni) V_EB (sat) = 0.8 V\nii) V_EC (sat) = 0.2 V\n\nI_C ≠ βI_B ----- Because it is valid only active region\n20 – 2 (I_B + I_C) – 0.8 - 250 I_B – 10 = 0\n20 – 2 I_B – 2I_C – 0.8 – 250 I_B – 10 = 0\n10 – 252 I_B – 2I_C – 0.8 = 0\n252 I_B + 2I_C = 9.2      -------- (1)\n20 – 2 (I_B + I_C) – V_EC(sat) – 2I_C = 0\n20 – 2I_B – 2I_C – 0.2 – 2I_C = 19.8      -------- (2)\nBy solving equation (1) and (2)\nI_B = 0.00278 mA\nI_C = 4.95 mA\n\n∴ I_B(min) > I_B\n∴ Transistor is operating in forward active region"
+  },
+  {
+   "n": 10,
+   "stem": "In a silicon PNP transistor the mobility of charge carries is μ_4 = 1300 cm^2/V-s and μ_p = 450 cm^2/V-s and carrier life time τ_p = 0.10 μs. The most appropriate base width for effective transistor function is (Take T = 300° k)",
+   "options": [
+    "1.08 mm",
+    "0.9 mm",
+    "0.536 mm",
+    "None of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given μ_n = 1300 cm^2/V-s and μ_p = 450 cm^2/V-s\nD_p = 450 × 0.0259\n= 11.655 cm^2/s\nBase diffusion length  = 1.08 mm\nFor injected holes from emitter to reach the collector they should not be recombined in base. Hence the base width should be very less compared to base diffusion length.\nW ≪ L_P\nIn all options the base width is significant compared to base diffusion length."
+  }
+ ]
+}

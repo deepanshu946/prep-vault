@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27475",
+ "title": "Test: Effect of Various Capacitors on Frequency Response",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Effect of Various Capacitors on Frequency Response - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "During high frequency applications of a B.J.T., which parasitic capacitors arise between the base and the emitter?",
+   "options": [
+    "C_je and C_b",
+    "C_cs",
+    "C_b",
+    "C_cs and C_b"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are two capacitors that arise between bases and emitter. One is C_je due to depletion region associated between base and emitter. C_b is another capacitor which arises due to the accumulation of electrons in the base which further results into the concentration gradient within the base of the transistor."
+  },
+  {
+   "n": 2,
+   "stem": "During high frequency applications of a B.J.T, which parasitic capacitors arise between the collector and the base?",
+   "options": [
+    "C_je and C_b",
+    "C_cs",
+    "C_π",
+    "C_µ"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Only one capacitor up between the base and the collector. This is due to the depletion region present between the base and the collector region."
+  },
+  {
+   "n": 3,
+   "stem": "Which parasitic capacitors do not affect the frequency response of the C.E. stage, of the B.J.T.?",
+   "options": [
+    "C_je and C_b",
+    "C_cs and C_µ",
+    "C_b and C_µ",
+    "No parasitic capacitor gets deactivated"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "While observing the frequency response of a C.E. stage, we find that all the parasitic capacitances of the B.J.T. end up slowing the speed of the B.J.T. The frequency response of this stage is affected by all the parasitic capacitors."
+  },
+  {
+   "n": 4,
+   "stem": "Which parasitic capacitors don’t affect the frequency response of the C.C. stage of the B.J.T.?",
+   "options": [
+    "C_cs",
+    "C_cs and C_b",
+    "C_b",
+    "C_cs and C_µ"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the follower stage, the load is present at the emitter. The parasitic capacitors present between the collector and the substrate i.e. C_µ gets deactivated. This is observed from the small signal analysis where both the terminals of this capacitor get shorted to A.C. ground."
+  },
+  {
+   "n": 5,
+   "stem": "If the total capacitance between the base and the emitter increases by a factor of 2, the transit frequency __________",
+   "options": [
+    "reduces by 2",
+    "increases by 2",
+    "reduces by 4",
+    "increases by 4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The transit frequency is almost inversely proportional to the total capacitance between the base and the emitter of the B.J.T. Hence, the transit frequency will approximately reduce by 2 and the correct option becomes reduces by 2."
+  },
+  {
+   "n": 6,
+   "stem": "Which effect plays a critical role in producing changes in the frequency response of the B.J.T.?",
+   "options": [
+    "Thevenin’s effect",
+    "Miller effect",
+    "Tellegen’s effect",
+    "Norton’s effect"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The miller effect results in a change in the capacitance seen between the base and the collector. This is why it affects the frequency response of the B.J.T. deeply by changing the poles and affecting the high frequency voltage gain stage."
+  },
+  {
+   "n": 7,
+   "stem": "If a C.E. stage with early effect has a load R_l and transconductance g_m, what is the factor by which the capacitance between the base and the collector at the output side, gets multiplied?",
+   "options": [
+    "1 + 2/g_m*(R_l || ro)",
+    "1 – 1/g_m*(R_l || ro)",
+    "1 + 1/g_m*(R_l || ro)",
+    "1 – 2/g_m*(R_l || ro)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If the early effect is considered, the low frequency response of the C.E. stage becomes g_m*(R_l || ro). Thereby, miller approximation shows that the capacitance between the base and the collector, looking from the output side, will be increased by a factor of 1 + 1/g_m*(R_l || ro). Hence the correct option is 1 + 1/ g_m*(R_l || ro)."
+  },
+  {
+   "n": 8,
+   "stem": "For a high frequency response of a simple C.E. stage with a transconductance of g_m, what is C_out?",
+   "options": [
+    "C_cs – C_µ*(2 + 1/g_m*R_2)",
+    "C_cs + C_µ*(1 + 2/g_m*R_2)",
+    "C_cs – C_µ*(1 + 1/g_m*R_2)",
+    "C_cs + C_µ*(1 + 1/g_m*R_2)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have a capacitor from the collector to substrate, C_cs, which comes in parallel to the miller approximation of the capacitance from base to collector. The miller approximation defines the latter as C_µ*(1 + 1/g_m*R_2). Since capacitors gets added, when in parallel, the correct option is C_cs + C_µ*(1+ 1/g_m*R_2)."
+  },
+  {
+   "n": 9,
+   "stem": "Which parasitic capacitors don’t affect the frequency response of the C.B. stage of the B.J.T.?",
+   "options": [
+    "None of the parasitic capacitances",
+    "All the parasitic capacitances",
+    "Some of the coupling capacitors",
+    "C_cs and C_b"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "All the parasitic capacitors of a B.J.T. affect the C.B. stage. None of the parasitic capacitors gets deactivated and they end up behaving as a pole during the frequency response of the C.B. stage."
+  },
+  {
+   "n": 10,
+   "stem": "If the transconductance of the B.J.T increases, the transit frequency ______",
+   "options": [
+    "Increases",
+    "Decreases",
+    "Doesn’t get affected",
+    "Doubles"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The transit frequency is directly proportional to the transconductance of the B.J.T. Hence, the correct option is increases. Since it hasn’t been mentioned that whether the transconductance has been doubled or not, we cannot conclude the option “doubles” as an answer."
+  }
+ ]
+}

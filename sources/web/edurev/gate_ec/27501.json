@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27501",
+ "title": "Test: SSBSC (Single Sideband Suppressed Carrier) Transmission",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: SSBSC (Single Sideband Suppressed Carrier) Transmission - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following modulation scheme is most bandwidth efficient?",
+   "options": [
+    "AM",
+    "FM",
+    "PM",
+    "SSB-SC"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The bandwidth of different modulation schemes are as shown:\nAM → 2f_m\nSSB-SC → f_m\nFor angle modulated schemes (FM and PM)\n= 2(β + 1) f_m\nf_m = message signal bandwidth\nSo, for SSB-SC, the bandwidth requirement is minimal."
+  },
+  {
+   "n": 2,
+   "stem": "Direction: Two statements are given. Based on the given information, choose the correct answer.\n Statement-I: For the same message signal, the pre-detection SNR is double in the case of conventional practical AM modulation, than that in the case of SSB.\n Statement-II: The AM signal bandwidth is double as compared to SSB signal bandwidth.",
+   "options": [
+    "Statement I and Statement II are correct and Statement II is the correct explanation of Statement I.",
+    "Statement I and Statement II are correct but Statement II is not the correct explanation of Statement I",
+    "Statement I is correct, Statement II is false",
+    "Statement I is false, Statement II is correct"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let, the channel is practical having finite attenuation of 'A' dB, and the single-sided noise power spectral density is given as 'N' W/Hz\n\nLet the message signal spectrum is given as:\n\nIn the case of AM:-\nB.W = 2f_m kHz (twice of message signal bandwidth)\n\nIn the case of SSB:-\nB.W = f_m kHz (same as message signal bandwidth)\n\n∴ SNR in the case of S.S.B is double that in the case of AM.\nStatement-I is incorrect and Statement-II is correct."
+  },
+  {
+   "n": 3,
+   "stem": "The signal m(t) = cos(ω_mt) is SSB (single side-band) modulated with a carrier cos(ω_ct) to get s(t). The signal obtained by passing s(t) through an ideal envelope detector is",
+   "options": [
+    "cos(ω_mt)",
+    "sin(ω_mt)",
+    "cos(ω_mt) + sin(ω_mt)",
+    "1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1) General equation of SSB modulated wave:\n\n2) Output of envelope detector to signal\nAcos ω_ct → A\nApplication:\nEquation of SSB modulated signal\n\nthe output of envelope detector = ½\nThe output of the envelope detector is a constant voltage signal\nHence option (d) which represents a constant voltage is correct."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following analog modulation scheme requires the minimum transmitted power and minimum channel bandwidth?",
+   "options": [
+    "VSB",
+    "DSB-SC",
+    "SSB",
+    "AM"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The frequency spectrum of all the given modulation schemes is as shown:\n\n\n\nTotal power = Carrier power + Sideband power\nIn SSB, we have one sideband only hence the power is less than DSB and VSB.\nIn VSB, we have one sideband and some part of the other sideband and hence power is more than SSB and less than DSB."
+  },
+  {
+   "n": 5,
+   "stem": "What should be the bandwidth figure of signal to noise ratio for SSB?",
+   "options": [
+    "0.5 kHz",
+    "9 kHz",
+    "3 kHz",
+    "6 kHz"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nSSB (Single Side Band) modulation is a technique that allows only one sideband to pass saving bandwidth and power both.\nPractically it is very difficult to pass only a single sideband.\nEx: If we consider a single-tone modulating signal as x(t) = cos ωmt, the SSB modulated wave with only the upper sideband will be represented as:\ncos ((ω_c + ω_m)t) = cos ω_c.cos ω_mt – sin ω_c.sin ω_mt and with lower sideband only will be represented as: cos (ω_c - ω_m)t = cos ω_ct .cos ω_mt + sin ω_ct. sin ω_mt\nwhere sin ω_mt is the Hilbert transform of the original message signal x(t) = cos ω_mt\nGeneralizing this for any signal m(t), we can say that the SSB modulated signal with only upper sideband will be:\n\nSimilarly, we can say that the SSB modulated signal with only lower sideband will be:\n\nwhere m̂(t) is the Hilbert transform of m(t).\nThe generalized AM expression is represented as:\ns(t) = A_c [1 + μ_a m_n (t)] cos ω_ct\nThe RF bandwidth of an SSB-AM signal is also 3 kHz."
+  },
+  {
+   "n": 6,
+   "stem": "What is the percentage of power saved when an 80% modulated wave is transmitted over SSB-SC which was initially transmitted over AM?",
+   "options": [
+    "0.8568",
+    "0.8666",
+    "0.8788",
+    "0.8988"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nPower of a transmitted AM wave is given as:\n\nPower in the carrier = P_c\nPower in both the sidebands is given by:\n\nSince the power is distributed equally to the left and to the right side of the sideband, the power in one of the sidebands is given by:\n\nAnalysis:\nIn SSB-SC, the carrier and one of the sidebands are suppressed, and when the carrier and 1 of the sideband are suppressed, the amount of power saving will be:\n\nThe percentage of power saved will be calculated as:\n\nGiven μ = 0.80, the amount of power saving will be"
+  },
+  {
+   "n": 7,
+   "stem": "The modulation technique that takes the lowest bandwidth among the given",
+   "options": [
+    "AM",
+    "FM",
+    "DSB-SC",
+    "SSB-SC"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The modulation technique that takes the lowest bandwidth is SSB-SC\nSingle Side Band (SSB SC):\nSSB SC is a form of amplitude modulation where only a single sideband is transmitted and 1 sideband and carrier are suppressed.\nThe advantage of SSB is bandwidth and power-saving over both conventional AM and DSB SC, i.e. DSB SC has a more power consumption than SSB SC.\nThe Bandwidth requirement is only fm, ∴ It needs half the bandwidth than the DSB-SC transmission.\nComparison:"
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following is NOT one of the types of amplitude modulation?",
+   "options": [
+    "Vestigial sideband",
+    "Single-sideband with carrier",
+    "Single-sideband suppressed carrier",
+    "Double-sideband suppressed carrier"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Vestigial Sideband:\nVSB (vestigial sideband) transmission transmits one sideband fully and the other sideband partially thus, reducing the bandwidth requirement.\nVestigial Sideband Modulation (VSB) is used for video modulation in TV transmission. \nThe spectrum of a vestigial sideband is as shown:\n\nSingle Side Band (SSB SC)\nSSB SC is a form of amplitude modulation where only a single sideband is transmitted and 1 sideband and carrier are suppressed.\nIn advantage of SSB is bandwidth saving and power saving over both conventional AM and DSB SC.\n\nDouble Side Band (DSB SC):\nDSB -SC is a form of Amplitude modulation where only the sidebands are transmitted and carrier is suppressed.\nThe advantage is 66% power saving compared to conventional AM."
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following circuits could NOT be used as demodulator of SSB?",
+   "options": [
+    "Weaver Demodulator",
+    "Phase Shift Method",
+    "Phase discriminator",
+    "Filter Method"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Phase Discrimination is used for the demodulation of Frequency Modulate signals."
+  },
+  {
+   "n": 10,
+   "stem": "How much percentage power will be saved when the carrier and one of the sidebands are suppressed in an AM wave modulated to a depth of 50% ?",
+   "options": [
+    "83.3%",
+    "94.4%",
+    "47.2%",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nTotal power in AM (P_T)= P_C( 1 + μ^2/2 ) = P_C + P_Cμ^2/2\nwhere;\nP_C → Carrier power \nμ → modulation index\nPower of single sideband = ( P_Cμ^2/2)/2 =  P_Cμ^2/4\nCalculation:\nGiven \nμ = 50% = 0.5\nAfter suppressing carrier and a single sideband :\n\nPercentage of power will be saved :"
+  }
+ ]
+}

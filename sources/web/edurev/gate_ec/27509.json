@@ -1,0 +1,236 @@
+{
+ "url": "https://edurev.in/test/27509",
+ "title": "Test: Double Sideband Suppressed Carrier (DSB-SC) Modulation",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Double Sideband Suppressed Carrier (DSB-SC) Modulation - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the power transmitted (in W) by a DSB-SC signal when the carrier wave power is 80 W and modulation index is 0.4?",
+   "options": [
+    "6.4",
+    "9.8",
+    "12.6",
+    "16.2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nThe total transmitted power for an AM system is given by:\n\nP_c = Carrier Power\nμ = Modulation Index\nSince the given modulation is DSB-SC, the carrier is suppressed. \n∴ The transmitted power will be:\n\nCalculation: \nGiven\nμ = 0.4\nPc = 80 W"
+  },
+  {
+   "n": 2,
+   "stem": "An AM broadcast station is found to be transmitting modulating frequencies up to 5 kHz and the station is allowed to transmit on a frequency of 950 kHz, then what will be the bandwidth (in kHz) allotted to the station?",
+   "options": [
+    "5",
+    "10",
+    "20",
+    "25"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nStandard expression for AM expression for a message signal AmCosωmt is\nS(t) = A_C(1 + μCosω_mt )cos ω_ct\nWhere;\nω_m → Modulating frequency (rad/sec) = 2πf_m\nBandwidth = 2f_m\nCalculation:\nGiven;\nModulating frequency (f_m) = 5 KHz\nBandwidth = 2f_m = (2 × 5) = 10 KHz"
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following equation represents the full-carrier AM (DSB-full carrier)?",
+   "options": [
+    "v(t) = (E_c × E_m) × sin(ω_mt) × sin(ω_ct)",
+    "v(t) = (E_c + E_m) × sin(ω_mt) + sin(ω_ct)",
+    "v(t) = (E_c + E_m) × sin(ω_ct)",
+    "v(t) = (E_c + E_m sin(ω_mt)) × sin(ω_ct)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nThe expression of the full-carrier AM (DSB-full-carrier) = (E_c + m(t)) × sin(ωct) \n​E_c is peak amplitude of the carrier signal i.e  E_csin(ωct).\nω_c is the frequency of the carrier signal in rad/sec.\nm(t) is modulating or the message signal.\nCalculation:\nGiven, m(t) = E_msin(ωmt) , where E_m is the peak amplitude of the messege signal and ω_m is the frequency of the message signal in rad/sec.\n.Equation for full-carrier AM signal:   \nv(t) =  (E_c + m(t)) × sin(ωct) \n⇒ v(t) =  (E_c + E_msin (ω_mt) ) × sin(ωct) \nHence, the equation of the full-carrier AM (DSB-full carrier) is v(t) = (E_c + E_m sin(ω_mt)) × sin(ω_ct)."
+  },
+  {
+   "n": 4,
+   "stem": "What will be the upper sideband and lower sideband frequencies for amplitude modulation of a 5-kHz signal with 40-kHz carrier frequency?",
+   "options": [
+    "42.5 kHz and 37.5 kHz, respectively",
+    "45 kHz and 35 kHz, respectively",
+    "50 kHz and 30 kHz, respectively",
+    "25 kHz and 15 kHz, respectively"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nAn amplitude modulation spectrum is represented as:\n\nf_c = Carrier Frequency\nf_m = Signal frequency\nf_c + f_m = Upper Sideband\nf_c - f_m = Lower Sideband\nAnalysis:\nGiven f_c = 40 kHz and f_m = 5 kHz\nThe upper and lower sidebands after Amplitude modulation will be:\nUpper Sideband = fc + fm = 40 + 5 kHz = 45 kHz\nLower Sideband = fc - fm = 40 - 5 kHz = 35 kHz"
+  },
+  {
+   "n": 5,
+   "stem": "A type of amplitude modulation in which carrier is suppressed is called",
+   "options": [
+    "Unbalanced Modulation",
+    "Frequency Modulation",
+    "Balanced Modulation",
+    "Exponential Modulation"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a balanced modulator, 2 AM-modulators are connected in a way that the resultant signal does not contain the carrier spectrum, i.e. to generate a Double Side-band suppressed carrier (DSB-SC).\nAnalysis:\nThe circuit diagram of a balanced modulator is as shown:\n\n\nThe resultant DSB signal is the difference of the two, i.e.\n\nThe frequency spectrum of the DSB-SC signal:\nThe standard DSB-SC equation is given as:\n\nAssuming a single tone message signal as:\n\nThe DSB-SC signal can be written as:\n\n\n∴ The output of balanced modulator contains the modulation frequency, LSB and USB."
+  },
+  {
+   "n": 6,
+   "stem": "The ring modulator is generally used for generating",
+   "options": [
+    "SSB/SC signal",
+    "ISI Signal",
+    "wideband signal",
+    "DSB /SC signal"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The ring modulator and balanced modulator is generally used for the modulation of DSB SC signal.\n\nSSB/SC is generated using a balanced modulator"
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following requires the least bandwidth?",
+   "options": [
+    "DSB SC",
+    "DSB",
+    "VSB",
+    "SSB"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "DSB -SC:\n1) It is a form of Amplitude modulation where only the sidebands are transmitted and the carrier is suppressed.\n2) The advantage is 66% power saving compared to conventional AM.\n3) The Bandwidth requirement is of 2f_m, with f_m being the maximum frequency component of the message signal.\n4) It is used for transmitting stereo information.\nSingle Side Band (SSB SC):\n1) SSB SC is a form of amplitude modulation where only a single sideband is transmitted and 1 sideband and carrier are suppressed.\n2) The advantage of SSB is bandwidth and power-saving over both conventional AM and DSB SC, i.e. DSB SC has more power consumption than SSB SC.\n3) The Bandwidth requirement is only fm, ∴ It needs half the bandwidth than the DSB-SC transmission.\nComparison:"
+  },
+  {
+   "n": 8,
+   "stem": "For the modulated signal x(t) = m(t) cos (2πf_ct), the message signal m(t) = 4 cos (1000πt) and the carrier frequency f_c is 1 MHz. The signal x(t) is passed through a demodulator, as shown in the figure below. The output y(t) of the demodulator is",
+   "options": [
+    "cos(460πt)",
+    "cos(920πt)",
+    "cos(1000πt)",
+    "cos(540πt)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d33f561c-448f-4386-b53d-2675dede148e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d33f561c-448f-4386-b53d-2675dede148e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept: Low pass filter allow the low frequency components ( up to Bandwidth of filter) to pass through it.\nCalculation:\nx(t) = m(t) cos (2πf_ct)\nm(t) = 4 cos (1000 πt)\nThe output of the multiplier(s(t)) will be:\ns(t) = x(t) cos (2π(f_c + 40)t)\ns(t) = m(t) cos (2πf_ct) cos (2π(f_c + 40)t)\n\ns(t) = 2 cos (100 πt)⋅cos (2π 40t) + 2 cos (1000 πt) cos (2π(2f_c + 40)t\nAgain using the same trigonometric identify, the above equation can be written as:\ns(t) = cos (1000πt – 80πt) + cos (1000πt + 80πt) + cos (1000πt – 2π(2f_c + 40)t) + cos (1000πt + 2π (2f_c + 40)t)\ns(t) = cos (920πt) + cos (1080πt) + cos (1000πt – 2π (2f_c - 40)t + cos(1000πt + 2π (2f_c + 40)t)\nThe frequency specimen of s(t) can be drawn as:\n\nThe output of the low pass filter will contain frequencies of 460 Hz only as shown:\n\n∴ y(t) = cos (920 πt)"
+  },
+  {
+   "n": 9,
+   "stem": "A DSB-SC signal is generated using the carrier signal cos (ω_ct + θ) and modulating signal m(t). What is the envelope detector output of this DSB-SC signal?",
+   "options": [
+    "m(t) cos θ",
+    "|m(t)|",
+    "m(t) tan θ",
+    "m(t) sin θ"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "s_1(t) = A_c [1 + k_am(t) ] cosω_ct\ns_2(t) = A_c [1 - k_am(t) ] cosω_ct\ns(t) =  Ac [1 + kam(t) ] cosωct -  Ac [ 1 - kam(t) ] cosωct\n= 2 A_c k_a m(t) cosωct\ns(t) ∝ m(t) cosωct\nHence, Envelope of s(t) = |m(t)|"
+  },
+  {
+   "n": 10,
+   "stem": "In this circuit, V_out is:",
+   "options": [
+    "Upper Sideband (ω_L + ω_m)",
+    "Lower Sideband (ω_L - ω_m)",
+    "Both Upper and Lower Sideband (ω_L ± ω_m)",
+    "None of above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3c593dfc-c13c-44f0-9557-d4a9f5550c17_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3c593dfc-c13c-44f0-9557-d4a9f5550c17_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nA single sideband (SSB) AM Signal is represented as\n\nm̂(t) → represent Hilbert transform of message signal\n(-) → sign represent USB\n(+) → sign represent LSB\nHilbert transform:\nIt is a specific Linear operator that takes a function u(t) of a real variable and produces another function of real variable H(u)(t)\n→ It imparts a phase shift of ± 90° (π/2 radians) to every frequency component of a function.\n\nExplanation:\nFrom the given Block diagram.\nI_1 = (Am sin ω_mt)(Ac cos ω_ct)\nI_2 = (Am cos ω_mt)(Ac cos ω_ct)\nV_out = I_1 + I_3\nFrom I_1  \n\n\nOption (A) correct choice.\nShort trick:\nObserve the V_out in block diagram i.e. V_out = I_1 + I_3\nBut in I_3 there is –π/2 phase change so the SSB becomes in the Form of\nS(t) = m(t) cos ω_ct – m̂(t) sin ω_ct\nAnd (-) sign represent USB only.\nSo the student can tick the correct answer."
+  }
+ ]
+}
