@@ -1,0 +1,547 @@
+{
+ "url": "https://edurev.in/test/3323",
+ "title": "Test: Propositional & First Order Logic- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Propositional & First Order Logic- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the logical translation of the following statement?\n \"None of my friends are perfect.\"",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ca6192c1-cd10-4a6a-a31f-e126e57c7206_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2c70c0a9-69e4-4338-b901-69f27970ee2c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3c56d45c-9701-467c-a8c4-0d2a95f6afae_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ddc8ab9-6d2f-428c-b64d-5572cb7e03b9_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ca6192c1-cd10-4a6a-a31f-e126e57c7206_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2c70c0a9-69e4-4338-b901-69f27970ee2c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3c56d45c-9701-467c-a8c4-0d2a95f6afae_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5ddc8ab9-6d2f-428c-b64d-5572cb7e03b9_lg.PNG"
+    ]
+   ],
+   "explanation": "F(x) ==> x is my friend\nP(x) ==> x is perfect\nD is the correct answer.\nA. There exist some friends which are not perfect\nB. There are some people who are not my friend and are perfect\nC. There exist some people who are not my friend and are not perfect.\nD. There doesn't exist any person who is my friend and perfect"
+  },
+  {
+   "n": 2,
+   "stem": "Let # be a binary operator defined as X # Y = X′ + Y′ where X and Y are Boolean variables. Consider the following two statements.\n S1: (P # Q) # R = P # (Q # R)\n S2: Q # R = R # Q\n Which of the following is/are true for the Boolean variables P, Q and R?",
+   "options": [
+    "Only S1 is True",
+    "Both S1 and S2 are True",
+    "Only S2 is True",
+    "Neither S1 nor S2 are True"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S2 is true, as X' + Y' = Y' + X'\nS1 is false.\nLet P = 1, Q = 1, R = 0, we get different results\n(P # Q) # R = (P' + Q')' + R' = (0 + 0)' + 1 = 1 + 1 = 1\nP # (Q # R) = P' + (Q' + R')' = 0 + (0 + 1)' = 0 + 0 = 0"
+  },
+  {
+   "n": 3,
+   "stem": "What is the correct translation of the following statement into mathematical logic?\n “Some real numbers are rational”",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_033edd34-5a22-4a46-96f4-6bae86529c94_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_033edd34-5a22-4a46-96f4-6bae86529c94_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A) \"There exist some numbers which are either real OR rational\"\n(B) \"All real numbers are rational\"\n(C) \"There exist some numbers which are both real AND rational\"\n(D) \"There exist some numbers for which rational implies real\" (See Propositional Logic for details)\nClearly answer C is correct among all"
+  },
+  {
+   "n": 4,
+   "stem": "Which one of the following options is CORRECT given three positive integers x, y and z, and a predicate?\n P(x) = ¬(x=1)∧∀y(∃z(x=y*z)⇒(y=x)∨(y=1))",
+   "options": [
+    "P(x) being true means that x is a prime number",
+    "P(x) being true means that x is a number other than 1",
+    "P(x) is always true irrespective of the value of x",
+    "P(x) being true means that x has exactly two factors other than 1 and x"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So the predicate is evaluated asP(x) = (¬(x=1))∧(∀y(∃z(x=y*z)⇒((y=x)∨(y=1))) P(x) being true means x ≠ 1 and For all y if there exists a z such that x = y*z then y must be x (i.e. z=1) or y must be 1 (i.e. z=x) It means that x have only two factors first is 1 and second is x itself. This predicate defines the prime number."
+  },
+  {
+   "n": 5,
+   "stem": "Suppose the predicate F(x, y, t) is used to represent the statement that person x can fool person y at time t. which one of the statements below expresses best the meaning of the formula ∀x∃y∃t(¬F(x, y, t))?",
+   "options": [
+    "Everyone can fool some person at some time",
+    "No one can fool everyone all the time",
+    "Everyone cannot fool some person all the time",
+    "No one can fool some person at some time"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "∀ x ∃ y ∃ t(¬ F(x,y,t)) => ∀ x ¬(∀ y ∀ t F(x,y,t))"
+  },
+  {
+   "n": 6,
+   "stem": "Which one of the following is the most appropriate logical formula to represent the statement? \"Gold and silver ornaments are precious\". The following notations are used: G(x): x is a gold ornament S(x): x is a silver ornament P(x): x is precious",
+   "options": [
+    "∀x(P(x)→(G(x)∧S(x)))",
+    "∀x((G(x)∧S(x))→P(x))",
+    "∃x((G(x)∧S(x))→P(x)",
+    "∀x((G(x)∨S(x))→P(x))"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "=> This statement can be expressed as => For all X, x can be either gold or silver then the ornament X is precious => For all X, (G(X) v S(x)) => P(X)."
+  },
+  {
+   "n": 7,
+   "stem": "In propositional logic P ↔ Q is equivalent to (Where ~ denotes NOT):",
+   "options": [
+    "~( P ∨ Q ) ∧ ~ ( Q ∨ P )",
+    "( ~P ∨ Q ) ∧ (~ Q ∨ P )",
+    "( P ∨ Q ) ∧ ( Q ∨ P )",
+    "~( P ∨ Q ) → ~ ( Q ∨ P )"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P ↔ Q = (P → Q) ∧ (Q → P)\nP ↔ Q = (~P ∨ Q) ∧ (~Q v P)\nSo, option (B) is correct."
+  },
+  {
+   "n": 8,
+   "stem": "Q. Which of the above two are equivalent?",
+   "options": [
+    "I and III",
+    "I and IV",
+    "II and III",
+    "II and IV"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_23a87c47-f1dc-4c67-9be8-fe126493abcc_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_23a87c47-f1dc-4c67-9be8-fe126493abcc_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to negation property of universal qualifier and existential quantifier"
+  },
+  {
+   "n": 9,
+   "stem": "Let fsa and pda be two predicates such that fsa(x) means x is a finite state automaton, and pda(y) means that y is a pushdown automaton. Let equivalent be another predicate such that equivalent (a, b) means a and b are equivalent. Which of the following first order logic statements represents the following: Each finite state automaton has an equivalent pushdown automaton.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d9882c1e-254f-4ab4-9bb7-df599c7ea973_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_aee6b417-01af-4003-a0e7-dfbe3a585d74_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0b4d3000-b128-4273-812c-69e9b59ceb46_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_682f1f75-ecbd-4804-a6a3-9e90170f184f_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d9882c1e-254f-4ab4-9bb7-df599c7ea973_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_aee6b417-01af-4003-a0e7-dfbe3a585d74_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0b4d3000-b128-4273-812c-69e9b59ceb46_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_682f1f75-ecbd-4804-a6a3-9e90170f184f_lg.PNG"
+    ]
+   ],
+   "explanation": "Considering each option : \n(A) If everything is a FSA, then there exists an equivalent PDA for everything. \n(B) It is not the case that for all y if there exist a FSA then it has an equivalent PDA. \n(C) Everything is a FSA and has an equivalent PDA. \n(D) Everything is a PDA and has exist an equivalent FSA. \nThus, option (A) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 10,
+   "stem": "P and Q are two propositions. Which of the following logical expressions are equivalent?",
+   "options": [
+    "Only I and II",
+    "Only I, II and III",
+    "Only I, II and IV",
+    "All of I, II, III and IV"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e22c2ef1-b407-4b7e-ae3a-0ac1492bd397_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e22c2ef1-b407-4b7e-ae3a-0ac1492bd397_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I and II are same by Demorgan's law The IIIrd can be simplified to I."
+  },
+  {
+   "n": 11,
+   "stem": "Let Graph(x) be a predicate which denotes that x is a graph. Let Connected(x) be a predicate which denotes that x is connected. Which of the following first order logic sentences DOES NOT represent the statement: “Not every graph is connected”?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a9db916-a3cc-4eaf-98e8-81b9237aea89_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0ec2c251-cfa9-4430-9eda-7b3fa7733622_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ae7fe42d-2e7f-4c38-9bc6-fc64453a399d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8ce894c9-38db-46d2-abec-85b26d1f49ab_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9a9db916-a3cc-4eaf-98e8-81b9237aea89_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0ec2c251-cfa9-4430-9eda-7b3fa7733622_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ae7fe42d-2e7f-4c38-9bc6-fc64453a399d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8ce894c9-38db-46d2-abec-85b26d1f49ab_lg.PNG"
+    ]
+   ],
+   "explanation": "Option A and option C are same G(x)-->C(x) can also be written as ~G(x) or C(x), and they are the correct representation. Option C says :There exists a graph and graph is not connected ,which is equivalent to given sentence. Option D: Every x which is graph is not connected. Option D is correct choice"
+  },
+  {
+   "n": 12,
+   "stem": "Which of the following is TRUE about formulae in Conjunctive Normal Form?",
+   "options": [
+    "For any formula, there is a truth assignment for which at least half the clauses evaluate to true.",
+    "For any formula, there is a truth assignment for which all the clauses evaluate to true",
+    "There is a formula such that for each truth assignment, at most one-fourth of the clauses evaluate to true.",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can easily prove that for any formula, there is a truth assignment for which at least half the clauses evaluate to true . Proof : Consider an arbitrary truth assignment. For each of its clause ‘j’ , introduce a random variable. X_j = 1 if clause ‘j’ is satisfied X_j = 0 otherwise Then, X = summation of (j * X_j) is the number of satisfied clauses. Given any clause ’c’ , it is unsatisfied only if all of its ‘k’ constituent literals evaluates to false as they are joined by OR operator. Now, because each literal within a clause has a 1/2 chance of evaluating to true independently of any of the truth value of any of the other literals, the probability that they are all false is (1 / 2)^k . Thus, the probability that ‘c’ is satisfied = 1 − (1 / 2)^k So, E(X_j) = 1 * (1 / 2)^k = (1 / 2)^k Therefore, E(X_j) >= 1/2 Summation on both sides to get E(X). Therefore, we have E(X) = summation of (j * X_j) >= m/2 where ‘m’ is the number of clauses. E(X) represents expected number of satisfied clauses. Thus, there must exist an assignment that satisfies at least half of the clauses. Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 13,
+   "stem": "The following propositional statement is (P → (Q v R)) → ((P ^ Q) → R)",
+   "options": [
+    "valid",
+    "satisfiable but not valid",
+    "a contradiction",
+    "none of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A formula is satisfiable if there is atleast one assignment for which it is true. Clearly this formula is satisfiable as there are 7 assignments for which it is true.\nA formula is valid if it is true for all assignments, which is not the case here.\nThus, option (B) is correct."
+  },
+  {
+   "n": 14,
+   "stem": "Which one of the following Boolean expressions is NOT a tautology?",
+   "options": [
+    "",
+    "",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/028b3655-4563-49e4-aa54-a2554f189e08_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4742d1dd-8591-446d-8bf0-325ee74823c6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/fc626c8c-fc4d-424b-9a1c-e4f2f9244b06_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/028b3655-4563-49e4-aa54-a2554f189e08_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4742d1dd-8591-446d-8bf0-325ee74823c6_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fc626c8c-fc4d-424b-9a1c-e4f2f9244b06_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "(A) a -> b means if ‘a’ is true then ‘b’ is also true. Now, ‘b’ is true. Therefore, ‘c’ is also true. => Using transitivity rule , a -> c \n(B) a <-> c is true if both ‘a’ and ‘c’ have same values. Let ‘a’, ‘b’ and c’ be false. Expression 'a and b' is false and expression 'not b' is true. RHS of the given equation should be true. But it evaluates to be false. Therefore, contradiction is there. \nOption (B) is not a tautology. \n(C) Let ‘a’ and ‘c’ be false. ’b’ be true a and b and c is false c or a is false \n(D) Let ‘b’ be true. b -> a means if ‘b’ is true then ‘a’ is also true. Therefore, ‘a’ and ‘b’ both evaluates to be true. \nThus, option (B) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 15,
+   "stem": "The CORRECT formula for the sentence, “not all rainy days are cold” is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7e2d30dd-660b-4375-aab4-7d401fbf1245_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5a86d7e1-706e-4149-9146-ce8fbbeb7eda_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e20f6e2e-2218-471d-b937-bbba3bf7ae19_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9d8aa772-c38e-480f-87a1-885f2776f6ba_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7e2d30dd-660b-4375-aab4-7d401fbf1245_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5a86d7e1-706e-4149-9146-ce8fbbeb7eda_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e20f6e2e-2218-471d-b937-bbba3bf7ae19_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9d8aa772-c38e-480f-87a1-885f2776f6ba_lg.PNG"
+    ]
+   ],
+   "explanation": "(A) Note that (p ∧ ~q) ≡ ~(p -> q). So it means rainy day to cold implication is false for all days. Which means non-rainy days are cold. (B) For all days, if day is not rainy, then it is cold [Non-Rainy days are cold] (C) There exist some days for which not rainy implies cold. [Some non-rainy days are cold] (D) Note that (p ∧ ~q) ≡ ~(p -> q). So it means rainy day to cold implication is false for some days. Which means not all rainy days are cold."
+  },
+  {
+   "n": 16,
+   "stem": "Which one of the first order predicate calculus statements given below correctly express the following English statement?\n Tigers and lions attack if they are hungry or threatened.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0f30a0b7-25f8-4749-9617-8ede44f90c45_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d9ad7031-47dd-4c9d-85bc-5991299cdd33_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/05bb1da4-4bdd-4779-b772-3c5dfe552d69_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/46678a23-38e4-4c47-94ce-80ee11d5b5ab_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8230335a-0192-427a-b84f-acf2d081424d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f9575cf5-7341-4dda-a295-71ca2bfeb52a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3cdfbec7-55ca-4af9-b1cb-ee937b98a659_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2c021285-5501-4bab-973a-3c4dba98e940_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/0f30a0b7-25f8-4749-9617-8ede44f90c45_lg.jpg",
+     "https://cn.edurev.in/ApplicationImages/Temp/d9ad7031-47dd-4c9d-85bc-5991299cdd33_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/05bb1da4-4bdd-4779-b772-3c5dfe552d69_lg.jpg",
+     "https://cn.edurev.in/ApplicationImages/Temp/46678a23-38e4-4c47-94ce-80ee11d5b5ab_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8230335a-0192-427a-b84f-acf2d081424d_lg.jpg",
+     "https://cn.edurev.in/ApplicationImages/Temp/f9575cf5-7341-4dda-a295-71ca2bfeb52a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3cdfbec7-55ca-4af9-b1cb-ee937b98a659_lg.jpg",
+     "https://cn.edurev.in/ApplicationImages/Temp/2c021285-5501-4bab-973a-3c4dba98e940_lg.jpg"
+    ]
+   ],
+   "explanation": "The statement \"Tigers and lions attack if they are hungry or threatened\" means that if an animal is either tiger or lion, then if it is hungry or threatened, it will attack. So option (D) is correct. Don't get confused by \"and\" between tigers and lions in the statement. This \"and\" doesn't mean that we will write \"tiger(x) ∧ lion(x) \", because that would have meant that an animal is both tiger and lion, which is not what we want."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the following propositional statements:\nP1 : ((A ∧ B) → C)) ≡ ((A → C) ∧ (B → C))\nP2 : ((A ∨ B) → C)) ≡ ((A → C) ∨ (B → C))\nwhich one of the following is true?",
+   "options": [
+    "P1 is a tautology, but not P2",
+    "P2 is a tautology, but not P1",
+    "P1 and P2 are both tautologies",
+    "Both P1 and P2 are not tautologies"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option D is correct.\nFor P1, the right-hand side (A → C) ∧ (B → C) is equivalent to (¬A ∨ C) ∧ (¬B ∨ C), which simplifies to ¬(A ∨ B) ∨ C. This is exactly (A ∨ B) → C.\nThus P1 asserts (A ∧ B) → C ≡ (A ∨ B) → C, which need not hold. For a counterexample take A = true, B = false, C = false. Then (A ∧ B) → C is true while (A ∨ B) → C is false. Hence P1 is not a tautology.\nFor P2, the right-hand side (A → C) ∨ (B → C) is equivalent to (¬A ∨ C) ∨ (¬B ∨ C) = ¬(A ∧ B) ∨ C, i.e. (A ∧ B) → C.\nThus P2 asserts (A ∨ B) → C ≡ (A ∧ B) → C, which also need not hold. Using the same assignment A = true, B = false, C = false, the left side (A ∨ B) → C is false while the right side (A ∧ B) → C is true. Hence P2 is not a tautology.\nSince neither P1 nor P2 is always true, both are not tautologies. Therefore the correct answer is Option D."
+  },
+  {
+   "n": 18,
+   "stem": "A logical binary relation □ ,is defined as follows\n \n  \n Q. Let ~ be the unary negation (NOT) operator, with higher precedence than □. Which one of the following is equivalent to A∧B ?",
+   "options": [
+    "(~A □ B)",
+    "~(A □ ~B)",
+    "~(~A □ ~B)",
+    "~(~A □ B)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ab6cb26f-3642-4ac9-8e11-cd2315766a5e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ab6cb26f-3642-4ac9-8e11-cd2315766a5e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option D is correct; A ∧ B is equivalent to ~(~A □ B).\nFrom the given truth table, the binary operator satisfies the Boolean identity X □ Y = X ∨ ~Y for arbitrary propositions X and Y.\nCompute (~A □ B): using the identity this equals ~A ∨ ~B, which by De Morgan's law is ~(A ∧ B).\nNegating that gives ~(~A □ B) = ~(~(A ∧ B)) = A ∧ B. Hence option D simplifies to A ∧ B."
+  },
+  {
+   "n": 19,
+   "stem": "Let P, Q and R be three atomic prepositional assertions. Let X denote (P v Q) → R and Y denote (P → R) v (Q → R). Which one of the following is a tautology?",
+   "options": [
+    "X ≡ Y",
+    "X → Y",
+    "Y → X",
+    "¬ Y → X"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer : [ B ]\nX = (P ⋁ Q) → R\n= ~(P ⋁ Q) ⋁ R\n= (~P ⋀ ~Q) ⋁ R\n= (~P ⋁ R) ⋀ (~Q ⋁ R)\n= (P → R) ⋀ (Q → R)\nX → Y is true as (A ⋀ B) → (A ⋁ B) is always TRUE but reverse implication is not always true."
+  },
+  {
+   "n": 20,
+   "stem": "What is the first order predicate calculus statement equivalent to the following?\n Every teacher is liked by some student",
+   "options": [
+    "∀(x)[teacher(x)→∃(y)[student(y)→likes(y,x)]]",
+    "∀(x)[teacher(x)→∃(y)[student(y)∧likes(y,x)]]",
+    "∃(y)∀(x)[teacher(x)→[student(y)∧likes(y,x)]]",
+    "∀(x)[teacher(x)∧∃(y)[student(y)→likes(y,x)]]"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  }
+ ]
+}

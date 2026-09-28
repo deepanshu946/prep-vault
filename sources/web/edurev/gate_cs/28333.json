@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/28333",
+ "title": "Test: Database Management System - 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Database Management System - 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following set should be associated with weak entity set for weak entity to be meaningful?",
+   "options": [
+    "Neighbour set",
+    "Strong entity set",
+    "Owner set",
+    "Identifying set"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Every weak entity must be linked to an identifying entity; in other words, the existence of the weak entity set is contingent on the presence of the identifying entity set. The weak entity set that the identifying entity set identifies is said to be owned by the identifying entity set. Owner entity set is another name for it."
+  },
+  {
+   "n": 2,
+   "stem": "Procedural language among the following is __________",
+   "options": [
+    "Domain relational calculus",
+    "Tuple relational calculus",
+    "Relational algebra",
+    "Query language"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Non-Procedural Languages are Domain relational calculus and Tuple relational calculus. Relational algebra is a procedural language that takes input in the form of relation and output generated is also a relation."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following normal forms is specifically concerned with the elimination of independent multi-valued dependencies in a relation?",
+   "options": [
+    "Fourth Normal Form (4NF)",
+    "Second Normal Form (2NF)",
+    "Fifth Normal Form (5NF)",
+    "Third Normal Form (3NF)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A relation is in Fourth Normal Form (4NF) if and only if, for every one of its non-trivial multivalued dependencies X →→ Y, X is a superkey.\nBy definition, 4NF is specifically introduced to eliminate independent multi-valued dependencies that cause data redundancy, which are not addressed by BCNF or lower normal forms."
+  },
+  {
+   "n": 4,
+   "stem": "_______ indicates the maximum number of entities that can be involved in a relationship.",
+   "options": [
+    "Greater Entity Count",
+    "Minimum cardinality",
+    "Maximum cardinality",
+    "ERD"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The term cardinality refers to the uniqueness of data values included in a single column (attribute) of a table in SQL (Structured Query Language)."
+  },
+  {
+   "n": 5,
+   "stem": "Consider the following SQL query executed on a relation instructor(ID, name, dept_name, salary):\nSELECT dept_name, ID, AVG(salary) FROM instructor GROUP BY dept_name;\nWhy is the given query erroneous?",
+   "options": [
+    "The attribute ID is present in the SELECT clause but is neither passed to an aggregate function nor included in the GROUP BY clause.",
+    "The GROUP BY clause is not permitted in queries that use aggregate functions like AVG().",
+    "The aggregate function AVG(salary) must also be included in the GROUP BY clause.",
+    "The attribute dept_name cannot be used in the SELECT clause along with an aggregate function."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In SQL, when using the GROUP BY clause, any attribute present in the SELECT clause must either be included in the GROUP BY clause or be enclosed within an aggregate function (such as AVG(), SUM(), COUNT(), etc.).\nIn the given query, the attribute ID is included in the SELECT clause but is neither aggregated nor present in the GROUP BY clause, making the query erroneous."
+  },
+  {
+   "n": 6,
+   "stem": "After groups have been established, SQL applies predicates in the ___________ clause, allowing aggregate functions to be used.",
+   "options": [
+    "Where",
+    "With",
+    "Group by",
+    "Having"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is:\n4. Having\nExplanation:\nThe 'HAVING' clause is used in SQL to apply conditions (predicates) to groups after they have been created with the 'GROUP BY' clause. Unlike the 'WHERE' clause, which filters rows before grouping, the 'HAVING' clause filters groups based on aggregate functions (such as 'SUM', 'COUNT', 'AVG', etc.)."
+  },
+  {
+   "n": 7,
+   "stem": "In a relational database, what is the primary purpose of a foreign key?",
+   "options": [
+    "To establish a relationship between two tables and enforce referential integrity.",
+    "To enforce domain constraints on a specific column within a table.",
+    "To uniquely identify each tuple within a single relation.",
+    "To automatically create a primary index and improve query performance."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The primary purpose of a foreign key in a relational database is to establish a link or relationship between two tables and to enforce referential integrity.\nIt ensures that the value in the foreign key column either matches a value in the primary key column of the referenced table or is null. This prevents invalid data from being inserted and ensures consistency between related tables."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following is correct according to the technology deployed by DBMS?",
+   "options": [
+    "Pointers are used to maintain transactional integrity and consistency",
+    "Cursors are used to maintain transactional integrity and consistency",
+    "Locks are used to maintain transactional integrity and consistency",
+    "Triggers are used to maintain transactional integrity and consistency"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pointers are used to access data with great speed and accuracy. Consistency is maintained using locks."
+  },
+  {
+   "n": 9,
+   "stem": "What is the function of the following command?\n Delete from r where P;",
+   "options": [
+    "Clears entries from relation",
+    "Deletes relation",
+    "Deletes particular tuple from relation",
+    "All of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the command the P gives condition to delete a particular tuple."
+  },
+  {
+   "n": 10,
+   "stem": "In an Entity-Relationship (ER) model, how is a composite attribute typically represented when mapped to a relational database schema?",
+   "options": [
+    "By creating a separate new table for the composite attribute.",
+    "By including its simple component attributes as individual columns in the table.",
+    "By storing the composite attribute as a multi-valued array in a single column.",
+    "By using a foreign key constraint referencing another entity."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When an Entity-Relationship (ER) model is mapped to a relational database schema, a composite attribute is typically flattened. This means that the composite attribute itself is not mapped directly as a single column.\nInstead, its simple, indivisible component attributes are included as individual columns in the corresponding table.\nFor example, a composite attribute Address (consisting of Street, City, and State) would be represented as separate columns: Street, City, and State in the resulting table."
+  },
+  {
+   "n": 11,
+   "stem": "Which of the following is the subset of SQL commands used to manipulate Oracle Structures, including tables?",
+   "options": [
+    "Data Described Language",
+    "Data Retrieval Language",
+    "Data Manipulation Language",
+    "Data Definition Language"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "DDLs are used to define schema and table characters and consist of commands that help in modifying. DML performs the change in the values of the relation."
+  },
+  {
+   "n": 12,
+   "stem": "Which of the following is generally used for performing tasks like creating the structure of the relations, deleting relation?",
+   "options": [
+    "DML(Data Manipulation Language)",
+    "Query",
+    "Relational Schema",
+    "DDL(Data Definition Language)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The term \"DDL\" stands for Data Definition Language, used to perform all other essential tasks such as deleting relation and related schemas in defining the structure relation."
+  },
+  {
+   "n": 13,
+   "stem": "Consider a database with two relations: instructor(ID, name, dept_name, salary) and teaches(ID, course_id, sec_id, semester, year). Which of the following SQL queries is logically equivalent to the query given below?\nSELECT name, course_id FROM instructor, teaches WHERE instructor.ID = teaches.ID;",
+   "options": [
+    "SELECT name, course_id FROM teaches, instructor WHERE instructor.ID = teaches.course_id;",
+    "SELECT name, course_id FROM instructor NATURAL JOIN teaches;",
+    "SELECT name, course_id FROM instructor JOIN teaches ON name = course_id;",
+    "SELECT course_id FROM instructor CROSS JOIN teaches;"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The original query performs an inner join (equi-join) between the instructor and teaches tables using the condition instructor.ID = teaches.ID.\nA NATURAL JOIN automatically joins two tables based on all columns that have the identical name in both tables. By examining the schema, the only common attribute between the instructor and teaches relations is ID.\nTherefore, the query SELECT name, course_id FROM instructor NATURAL JOIN teaches; implicitly performs the join on instructor.ID = teaches.ID, making it logically equivalent to the given query."
+  },
+  {
+   "n": 14,
+   "stem": "What do you mean by one to many relationships?",
+   "options": [
+    "One class may have one teacher",
+    "One teacher can have many classes",
+    "Many classes may have many teachers",
+    "Many teachers may have many classes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A one-to-many relationship is a type of association between two entities where one entity can be related to multiple instances of another entity. Here's an example to clarify:\nOne teacher can have many classes."
+  },
+  {
+   "n": 15,
+   "stem": "In the following Query, which of the following can be placed in the Query's blank portion to display the salary from highest to lowest amount, and sorting the employs name alphabetically?\n SELECT *  \n FROM instructor  \n ORDER BY salary ____, name ___;",
+   "options": [
+    "Ascending, Descending",
+    "Asc, Desc",
+    "Desc, Asc",
+    "All of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To sort the salary from highest to lowest amount and display the employee's name alphabetically, one can use the \"Desc and Asc\" in the above-given Query."
+  }
+ ]
+}

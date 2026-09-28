@@ -1,0 +1,761 @@
+{
+ "url": "https://edurev.in/test/3351",
+ "title": "Test: Context-Free Grammars & Push-Down Automata ",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Context-Free Grammars & Push-Down Automata  - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the following languages.\n \n Q. Which one of the following statements is FALSE?",
+   "options": [
+    "L2 is context-free.",
+    "L1 intersection L2 is context-free.",
+    "Complement of L2 is recursive.",
+    "Complement of L1 is context-free but not regular."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ab2526fb-b28b-4100-847d-583e0b83686d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ab2526fb-b28b-4100-847d-583e0b83686d_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(D) is false. L1 is regular, so its complement would also be regular. L1 is a regular language of the form 0^* 1^* 0^*. L2 on the other hand is a CFL as it can be derived from the following CFG L2 = {0^p 1^q 0^r | p,q,r>0   And p notEqualTo r} S -> AC|CA C -> 0C0|B A -> 0A|0 B -> 1B|epsilon If coming up with a CFG for L2 is difficult, one can intuitively see that by reducing it to a simpler problem. L2 is very similar to a known CFL L3 = {a^m b^l | m notEqualTo n}\n(A) L2 is context free, which is true [CORRECT]\n(B) L1 intersection L2 is context free, which is again true because L1 is a regular language and L2 is a CFL. RL union CFL is always a CFL. Hence [CORRECT]\n(C) Complement of L2 is recursive, which is true due to the fact that complement of a CFL is CSL for sure (Context sensitive language), which in turn (CSL) is a subset of recursive languages. Hence [CORRECT]\n(D) Complement of L1 is context free but not regular, which is false due to closure laws of regular languages. Complement of a RL is always a RL. Hence [INCORRECT]"
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following pairs have DIFFERENT expressive power?",
+   "options": [
+    "Deterministic finite automata(DFA) and Non-deterministic finite automata(NFA)",
+    "Deterministic push down automata(DPDA)and Non-deterministic push down automata(NPDA)",
+    "Deterministic single-tape Turing machine and Non-deterministic single-tape Turing machine",
+    "Deterministic single-tape Turing machine and Non-deterministic single-tape Turing machine"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "NDPDA can handle languages or grammars with ambiguity, but DPDA cannot handle languages with ambiguity and any context-free grammar."
+  },
+  {
+   "n": 3,
+   "stem": "Let P be a regular language and Q be context-free language such that  (For example, let P be the language represented by the regular expression p*q* and Q be {p^nq^n|}). Then which of the following is ALWAYS regular?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b548210b-aa5d-4056-9150-fa7373df9238_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1d55f508-1369-4765-a015-8620714a4a00_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d8b186d9-2143-4f9b-a0ff-ab574e35bab5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3ae40ffd-bed9-4838-8123-e02472377244_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9e51e5f7-a11c-49c9-8e69-53bc79f467f2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_38e71ad0-03ae-4e37-8ae6-3aebf567d748_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b548210b-aa5d-4056-9150-fa7373df9238_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1d55f508-1369-4765-a015-8620714a4a00_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d8b186d9-2143-4f9b-a0ff-ab574e35bab5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3ae40ffd-bed9-4838-8123-e02472377244_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9e51e5f7-a11c-49c9-8e69-53bc79f467f2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_38e71ad0-03ae-4e37-8ae6-3aebf567d748_lg.PNG"
+    ]
+   ],
+   "explanation": "1. P ∩ Q would be Q, due to the given fact that Q ⊆ P, hence context free but not regular.\n2. P − Q = P ∩ Q might not even be a context free language, due to the closure properties of context free languages.\n3. Σ∗ − P is equivalently complement of P, hence regular. Refer to closure laws of regular languages.\n4. Σ∗ − Q is equivalently complement of Q, hence it might not even be a context free language."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the language L1,L2,L3 as given below.\n \n Which of the following statements is NOT TRUE?",
+   "options": [
+    "Push Down Automata (PDA) can be used to recognize L1 and L2",
+    "L1 is a regular language",
+    "All the three languages are context free",
+    "Turing machine can be used to recognize all the three languages"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3944be03-7a17-4953-a713-fc992645ec76_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3944be03-7a17-4953-a713-fc992645ec76_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L1 is regular. Its DFA is given as\n\nL2 is not regular, can be proved using pumping lemma (refer to Ullman). But L2 is CFL.\nS → AB\nA → 0A|ε\nB → 1B|ε\nL3 is not CFL, can be proved using pumping lemma (refer to Ullman). But L3 is Recursive.\n\nEvery regular language is also a CFL. So PDA can be used to recognized L1 and L2. As a CFL and Regular language is algo a Recursive language. Hence, Turing machine can be used to recognise L1, L2 and L3. L2 is not regular, can be proved using pumping lemma (refer to Ullman). But L2 is CFL.\nS → AB\nA → 0A|ε\nB → 1B|ε\nL3 is not CFL, can be proved using pumping lemma (refer to Ullman). But L3 is Recursive. Every regular language is also a CFL. So PDA can be used to recognised L1 and L2. As a CFL and Regular language is algo a Recursive language. Hence, turing machine can be used to recognise L1, L2 and L3."
+  },
+  {
+   "n": 5,
+   "stem": "Consider the languages L1 = {0^i1^j | i != j}. L2 = {0^i1^j | i = j}. L3 = {0^i1^j | i = 2j+1}. L4 = {0^i1^j | i != 2j}.",
+   "options": [
+    "Only L2 is context free",
+    "Only L2 and L3 are context free",
+    "Only L1 and L2 are context free",
+    "All are context free"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "All these languages have valid CFGs that can derive them. Hence, all of them are CFLs. Intuitively, (A) & (B) are well known CFLs and CFGs for (C) & (D) could be made by little modifications in A & B’s CFGs."
+  },
+  {
+   "n": 6,
+   "stem": "S -> aSa|bSb|a|b; The language generated by the above grammar over the alphabet {a,b} is the set of",
+   "options": [
+    "All palindromes",
+    "All odd length palindromes.",
+    "Strings that begin and end with the same symbol",
+    "All even length palindromes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The possible palindrome generated by above grammar can be of odd length only as there is no rule for S -> [Tex]epsilon[/Tex] For example generated palindromes are aba, aaa, bab, ababa, aaaaa, .."
+  },
+  {
+   "n": 7,
+   "stem": "Let L = L1 ∩ L2, where L1 and L2 are languages as defined below:\n L1 = {a^mb^mca^nb^n | m, n >= 0} L2 = {a^ib^jc^k | i, j, k >= 0}\n Then L is",
+   "options": [
+    "Not recursive",
+    "Regular",
+    "Context free but not regular",
+    "Recursively enumerable but not context free."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The language L1 accept strings {c, abc, abcab, aabbcab, aabbcaabb, …} and L2 accept strings {a, b, c, ab, abc, aabc, aabbc, … }. Intersection of these two languages is L1 cap L2 = {a^{k}b^{k}c | k >= 0} which is context free, but not regular."
+  },
+  {
+   "n": 8,
+   "stem": "The language L= {0^i21^i | i≥0 } over the alphabet {0,1, 2} is:",
+   "options": [
+    "not recursive",
+    "is recursive and is a deterministic CFL.",
+    "is a regular language.",
+    "is not a deterministic CFL but a CFL."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us first design a deterministic pushdown automata for the given language.\nFor each occurrence of ‘0’ , we PUSH X in the stack.\nWhen ‘2’ appears, no stack operation is performed. But, state of the automata is changed.\nFor each occurrence of ‘1’ , we POP X from the stack.\nIf at the end Z_0 is on the stack top then input string is accepted\nWe also design a Turing machine for the given language.\nWhen ‘0’ appears in the input string , we replace it with X .Then, traverse to the rightmost corner and replace ‘1’ with Y.\nWe go back to the leftmost ‘0’ and repeat the above process.\nWhile traversing rightwards from the beginning of the input string, if after X, ‘2’ appears and after ‘2’, Y appears then we reach the HALT state. Thus, the given language is recursive. Every recursive language is a CFL. Thus, option (B) is the answer. Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the CFG with {S,A,B) as the non-terminal alphabet, {a,b) as the terminal alphabet, S as the start symbol and the following set of production rules\n \n Q. Which of the following strings is generated by the grammar?",
+   "options": [
+    "aaaabb",
+    "aabbbb",
+    "aabbab",
+    "abbbba"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f1985815-23ba-4fb0-8436-65bf8f3bf8be_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f1985815-23ba-4fb0-8436-65bf8f3bf8be_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given below production rules.\n\nWe can derive aabbab using below sequence"
+  },
+  {
+   "n": 10,
+   "stem": "For the correct answer strings to above question, how many derivation trees are there?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When it asks about the no of derivations tree, we should consider either left most derivation(LMD) or right most derivations(RMD), but not both. Here two left most derivations are possible for the correct string of the previous question \"aabbab\" from the given grammar. LMD-1 S -> aB [Using S --> aB] -> aaBB [Using B --> aBB] -> aabB [Using B --> b] -> aabbS [Using B --> bS] -> aabbaB [Using S --> aB] -> aabbab [Using B --> b] LMD-2 S -> aB [Using S --> aB] -> aaBB [Using B --> aBB] -> aabSB [Using B --> bS] -> aabbAB [Using S --> bA] -> aabbaB [Using A --> a] -> aabbab [Using B --> b] The Derivation tress are shown below :"
+  },
+  {
+   "n": 11,
+   "stem": "Here, w^r is the reverse of the string w. Which of these languages are deterministic Context-free languages?",
+   "options": [
+    "None of the languages",
+    "Only L1",
+    "Only L1 and L2",
+    "All the three languages"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fe2c0e57-08df-49e1-a4ff-fa6c6c777818_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fe2c0e57-08df-49e1-a4ff-fa6c6c777818_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Language L1: We can find out end point and start point First we will push the entire 0’s to the stack and whenever 1 comes we will pop out 0 if pop and push operation are equal then PDA will accept the string otherwise reject.\nLanguage L2: is a deterministic context free language because we can find out the end of the word w which is word c and we can also find start of its reverse (after word c). So we can push the entire alphabets unit we encounter word c and afterwards pop only if the top of the stack matches the current alphabet and if not matches then reject."
+  },
+  {
+   "n": 12,
+   "stem": "",
+   "options": [
+    "L1 only",
+    "L3 Only",
+    "L1 and L2",
+    "L2 and L3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ff55805d-f3dc-4cf5-88e5-0e89702bc3b4_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ff55805d-f3dc-4cf5-88e5-0e89702bc3b4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A PDA can be built only for L1. It is not possible to build PDA for L2 and L3."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following statements about the context free grammar\n G = {S → SS, S → ab, S → ba, S → Ε}\n I. G is ambiguous\n II. G produces all strings with equal number of a’s and b’s\n III. G can be accepted by a deterministic PDA.\n \n Q. Which combination below expresses all the true statements about G?",
+   "options": [
+    "I only",
+    "I and III only",
+    "II and III only",
+    "I, II and III"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement I: G is ambiguous because, as shown in the image below there can be two decision tree for string S = ababab [TRUE]\n\nStatement II: G produces all strings with equal number of a’s and b’s [FALSE] string 'aabb' cannot be produced by G\nStatement III: G can be accepted by a deterministic PDA [TRUE] Assume there is a PDA which pushes if top of the stack is $ (bottom most alphabet of the stack) and pops otherwise. A string is rejected while popping if the current letter and top of the stack are same. This PDA can derive G. Hence, correct answer should be (B) I and III only Reference: Ambiguity in Context free Grammar and Context free Languages"
+  },
+  {
+   "n": 14,
+   "stem": "Which one of the following grammars generates the language L = {a^ib^j | i ≠ j}",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a7c3da61-3cca-4182-bfd1-e3ed22cbd543_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e286e5f5-f2cd-415c-8772-23e75f5529f5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_39f9ca79-33b2-416c-bfd6-0dd8693aa0f4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1f8ae7c1-7e24-4846-a7e2-3cea34d57de8_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a7c3da61-3cca-4182-bfd1-e3ed22cbd543_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e286e5f5-f2cd-415c-8772-23e75f5529f5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_39f9ca79-33b2-416c-bfd6-0dd8693aa0f4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1f8ae7c1-7e24-4846-a7e2-3cea34d57de8_lg.PNG"
+    ]
+   ],
+   "explanation": "Language L contains the strings : {abb, aab, abbb, aabbb, aaabb, aa, bb, .......}, i.e, all a's appear before b's in a string, and \"number of a's\" is not equal to \"number of b's\", So i ≠ j.\nHere Grammar A, B & C also generate the string \"ab\", where i = j, and many more strings with i = j, hence these grammars do not generate the language L, because for a string that belongs to language L, exponent i should not be equal to exponent  j.\nGrammar D : This Grammar never generates a string with equal no of a's and b's, i.e. i=j. Hence this grammar generates the language L. Hence Option D."
+  },
+  {
+   "n": 15,
+   "stem": "In the correct grammar of above question, what is the length of the derivation (number of steps starring from S) to generate the string a^lb^m with l ≠ m?",
+   "options": [
+    "max(l,m) + 2",
+    "l + m + 2",
+    "l + m + 3",
+    "max(l, m) + 3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct grammar of the last question was (D), which is:\n\nNow, the most optimal and intuitive way to generate a string of the form a^lb^m would be to first use \"C -> aCb|epsilon\" production rule to get as many a and b as we can, which would be min(l,m). To get the rest of the string, we could just use latter two production rules accordingly. Formally deriving the string of the general format a^lb^m from the above grammar -\n\nFrom above set of derivation steps we can count the total steps as follows:\n \nHence, answer should be (A): max(l,m) + 2"
+  },
+  {
+   "n": 16,
+   "stem": "Consider the languages:\n L1 = {a^nb^nc^m | n, m > 0} L2 = {a^nb^mc^m | n, m > 0}\n Q. Which one of the following statements is FALSE?",
+   "options": [
+    "L1 ∩ L2 is a context-free language",
+    "L1 U L2 is a context-free language",
+    "L1 and L2 are context-free language",
+    "L1 ∩ L2 is a context sensitive language"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L1 and L2 are context free languages. See this for closure properties."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the languages:\n L1 = {ww^R |w ∈ {0, 1}*}\n L2 = {w#w^R | w ∈ {0, 1}*}, where # is a special symbol\n L3 = {ww | w ∈ (0, 1}*)\n Q. Which one of the following is TRUE?",
+   "options": [
+    "L1 is a deterministic CFL",
+    "L2 is a deterministic CFL",
+    "L3 is a CFL, but not a deterministic CFL",
+    "L3 is a deterministic CFL"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L1: {ww^R | w belongs {0,1}*} This is a CFL but not a DCFL. It can be derived from the following grammar S -> aSa | bSb | epsilon But it can't be derived from any deterministic pushdown automaton, because there is no way to figure out where a word w ends and its reverse starts. L2: {w#w^R | w belongs {0,1}*} This is a CFL, due to the same reason as described above. This is a deterministic CFL because we have a marker to help us find out the end of the word w and start of its reverse. Thus a PDA where all the alphabets are pushed until we get # and afterwards pop only if the top of the stack matches the current alphabet and reject otherwise - will derive L2. L3: {ww | w belongs {0,1}*} This is not even a CFL. Above claim could be proved using pumping lemma - Consider a string z of the form (0^n 1^n 0^n 1^n). Assuming L3 is a CFL, and z obviously satisfies L3 - thus z should also satisfy pumping lemma. We will take n such that n = p, where p is the pumping length of L3, hence forcing our string to be of length greater than pumping length. Now, according to pumping lemma, there must exist u,v,w,x,y such that z = uvwxy, |vwx| <= p, |vx| > 0 and u{v^i}x{y^i}z belongs L3 for all i>=0. There doesn't exist any such configuration of u,v,w,x,y such that u{v^0}x{y^0}z belongs L3. Hence z doesn't satisfy pumping lemma. Hence L3 is not a CFL. Considering all the above conclusions, only correct option comes out to be (B) L2 is a deterministic CFL."
+  },
+  {
+   "n": 18,
+   "stem": "The language {a^m b^n C^m+n | m, n ≥ 1} is",
+   "options": [
+    "regular",
+    "context-free but not regular",
+    "context sensitive but not context free",
+    "type-0 but not context sensitive"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We construct a PDA for the given language. \nPUSH Z_0 in the stack initially. PUSH X in the stack for each occurrence of ‘a’ . PUSH Y in the stack for each occurrence of ‘b’. POP X and Y from the stack for each occurrence of ‘c’. \nIf after popping all X and Y from the stack , no input element is left in the string and we get Z_0 on the top of the stack then the string is accepted. \n \nThus, option (B) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 19,
+   "stem": "If the strings of a language L can be effectively enumerated in lexicographic (i.e., alphabetic) order, which of the following statements is true ?",
+   "options": [
+    "L is necessarily finite",
+    "L is regular but not necessarily finite",
+    "L is context free but not necessarily regular",
+    "L is recursive but not necessarily context free"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The strings of a language L can be effectively enumerated means a Turing machine exists for language L which will enumerate all valid strings of the language. \nIf the string is in lexicographic order then TM will accept the string and halt in the final state. But, if the string is not lexicographic order then TM will reject the string and halt in non-final state. \nThus, L is recursive language. \nWe can not construct PDA for language L. So, the given language is not context free. \n \nThus, option (D) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 20,
+   "stem": "Let G = ({S}, {a, b} R, S) be a context free grammar where the rule set R is S → a S b | SS | ε Which of the following statements is true?",
+   "options": [
+    "G is not ambiguous",
+    "There exist x, y, ∈ L (G) such that xy ∉ L(G)",
+    "There is a deterministic pushdown automaton that accepts L(G)",
+    "We can find a deterministic finite state automaton that accepts L(G)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An ambiguous grammar can be converted to unambiguous one.\nHere we can get grammar in partial GNF form as S -> ab | abS | aSb | aSbS\nWe can convert this into GNF too but no need for PDA reasoning so, above grammar is not a ambiguous thus a definite PDA possible\nTrick for this is but just deriving 3-4 strings from grammar, we can easily understand its (a^nb^n)* above expression a^nb^n is in CFL thus closure of DCFG is a DCFG i.e., you can get L = {ε, ab, abab, aabb, aabbab, abaabb, ababab,......}\nPDA will push \"a\" until \"b\" is read, start popping \"a\" for the \"b\" read.\nIf \"a\" is read again from the tape then push only when stack is empty else terminate.\nRepeat this until string is read. Remember fastest way to get answer is by elimination other options."
+  },
+  {
+   "n": 21,
+   "stem": "The language accepted by a Pushdown Automation in which the stack is limited to 10 items is best described as",
+   "options": [
+    "Context Free",
+    "Regular",
+    "Deterministic Context Free",
+    "Recursive"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pushdown automata is used for context free languages, i.e., languages in which the length of elements is unrestricted and length of one element is related to other. To resolve this problem, we use a stack with no restrictions on length. \n \nBut in the given case, length of stack is restricted. Thus, this pushdown automata can only accept languages which can also be accepted by finite state automata and a finite state automata accepts only regular languages. \n \nThus, B is the correct choice. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 22,
+   "stem": "Which of the following statements is true?",
+   "options": [
+    "If a language is context free it can always be accepted by a deterministic push-down automaton",
+    "The union of two context free languages is context free",
+    "The intersection of two context free languages is context free",
+    "The complement of a context free language is context free"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 23,
+   "stem": "Consider the NPDA 〈Q = {q0, q1, q2}, Σ = {0, 1}, Γ = {0, 1, ⊥}, δ, q0, ⊥, F = {q2}〉, where (as per usual convention) Q is the set of states, Σ is the input alphabet, Γ is stack alphabet, δ is the state transition function, q0 is the initial state, ⊥ is the initial stack symbol, and F is the set of accepting states, The state transition is as follows: \n \n  \n Q. Which one of the following sequences must follow the string 101100 so that the overall string is accepted by the automaton?",
+   "options": [
+    "10110",
+    "10010",
+    "01010",
+    "01001"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dd40bc77-0253-404f-a8ba-72511a1049dc_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dd40bc77-0253-404f-a8ba-72511a1049dc_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In q0 state for '1', a '1' is pushed and for a '0' a '0' is pushed. In q1 state, for a '0' a '1' is popped and for a '1' a '0' is popped. So, the given PDA is accepting all strings of of the form x0x'r or x1x'r or xx'r, where x'r is the reverse of the 1's complement of x. The given string 101100 has 6 letters and we are given 5 letter strings. So, x0 is done, with x = 10110. So, x'r = (01001)r = 10010. Hence option B is correct."
+  },
+  {
+   "n": 24,
+   "stem": "Which of the following languages are context-free?\n L1 = {a^mb^na^nb^m ⎪ m, n ≥ 1}\n L2 = {a^mb^na^mb^n ⎪ m, n ≥ 1}\n L3 = {a^mb^n ⎪ m = 2n + 1}",
+   "options": [
+    "L1 and L2 only",
+    "L1 and L3 only",
+    "L2 and L3 only",
+    "L3 only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can build a push down automata for L1 and L3, but can not build push down automata for L@. Note that a PDA can uses a stack. L1 and L3 can be identified using a single stack, but L2 can't be."
+  },
+  {
+   "n": 25,
+   "stem": "Which one of the following statements is FALSE?",
+   "options": [
+    "There exist context-free languages such that all the context-free grammars generating them are ambiguous",
+    "An unambiguous context free grammar always has a unique parse tree for each string of the language generated by it.",
+    "Both deterministic and non-deterministic pushdown automata always accept the same set of languages",
+    "A finite set of string from one alphabet is always a regular language."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A) For real-world programming languages, the reference CFG is often ambiguous, due to issues such as the dangling else problem. //Wikipedia\nB) A string is ambiguous if it has two distinct parse trees;The grammar is unambiguous,if a string has distinct parse trees.\nC) Deterministic pushdown automata can recognize all deterministic context-free languages while nondeterministic ones can recognize all context-free languages\nTherefore it's FALSE\nD)Properties of Regular Language:\nThe set of regular languages over an alphabet ∑ is closed under operations union, concatenation and Kleene star.\nFinite languages are regular\nSo Answer is C"
+  },
+  {
+   "n": 26,
+   "stem": "If we use internal data forwarding to speed up the performance of a CPU (R1, R2 and R3 are registers and M[100] is a memory reference), then the sequence of operations.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6ae9e728-cf3e-4ace-904b-66b29e662c8f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_05311ab9-bd7e-4535-99b0-11c70a7363b9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c3a7027f-cb2c-4a7e-b9d9-984c3998eda7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c58a75d6-b47e-4d12-8aa3-db3d791917ac_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4fd1c97e-cefd-43c0-b9f1-7fc6e36d6cd5_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6ae9e728-cf3e-4ace-904b-66b29e662c8f_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_05311ab9-bd7e-4535-99b0-11c70a7363b9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c3a7027f-cb2c-4a7e-b9d9-984c3998eda7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c58a75d6-b47e-4d12-8aa3-db3d791917ac_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4fd1c97e-cefd-43c0-b9f1-7fc6e36d6cd5_lg.PNG"
+    ]
+   ],
+   "explanation": "• Data Forwarding : In figure(2),ADD and SUB instructions have data dependency due to R1 registers,2nd and 3rd instructions read the register R1 value at ID stage but 1st instruction updates the value of R1 after WB stage .So 2nd SUB instruction is stalled for next two cycles to get updated value of R1 register.\n• Internal data forwarding is a mechanism to reduces the stalls due to data dependency, it uses hardware technique to forward the result of interstage buffer register (IBR) to next instruction's buffer register. As soon as result is available after ALU operation (in 1st instruction), result is transferred as input to ALU unit, then updated value of R1 gets available after ALU operation (otherwise it is available after WB satge),so no stalls are there.\n• The ALU result from the EX/MEM register is always fed back to the ALU input latches. If the forwarding hardware detects that the previous ALU operation has written the register corresponding to the source for the current ALU operation, con- trol logic selects the forwarded result as the ALU input rather than the value read from the register file.\n• As given in Ques, It is straight from question,register R1 value is copied(or better say loaded) to memory location M[100] then M[100]'s value is stored to registers R2 and R3 .Options A,B and C are wrong since they do not produce same result as desired.\n\n• Let's suppose register R1,R2,R3 and memory reference M[100] have initial values 10,20,30 and 40 respectively then after the execution of sequence of operation,registers R2,R3 and memory references M[100] have values 10,10 and 10 respectively.\n• In option A ,after the execution of operations,registers R2,R3 and memory references M[100] have values 20,10 and 20 respectively. In option B, registers R2 , R3 and memory references M[100] have values 10,10 and 40 respectively and option C ,reg- isters R2,R3 and memory references M[100] have values 20,20 and 10 respectively . But option D produces ,all registers and memory reference have value same value 10 as desired , so option (D) is correct only."
+  },
+  {
+   "n": 27,
+   "stem": "Consider the following context-free grammars:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ee190911-ce8c-4e79-8141-5fdc5d943bd0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ccfdc76f-c459-4e67-963c-c704f2d59d4a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_47fbc2ef-1cb8-45ec-95af-a0a2a02c976f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_727ee5d3-5f59-4e41-9ad2-a478b43f7310_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8028c53f-e92a-4974-b924-e5bfa447d4ca_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ee190911-ce8c-4e79-8141-5fdc5d943bd0_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ccfdc76f-c459-4e67-963c-c704f2d59d4a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_47fbc2ef-1cb8-45ec-95af-a0a2a02c976f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_727ee5d3-5f59-4e41-9ad2-a478b43f7310_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8028c53f-e92a-4974-b924-e5bfa447d4ca_lg.PNG"
+    ]
+   ],
+   "explanation": "In G1, there will be atleast 1 b becase S->B and B->b. But no of A’s can be 0 as well and no of A and B are independent. In G2, either we can take S->aA or S->bB. So it must have atleast 1 a or 1 b. So option D is correct."
+  },
+  {
+   "n": 28,
+   "stem": "Consider the pushdown automaton (PDA) below which runs over the input alphabet (a, b, c). It has the stack alphabet {Z_0, X} where Z_0 is the bottom-of-stack marker. The set of states of the PDA is (s, t, u, f} where s is the start state and f is the final state. The PDA accepts by final state. The transitions of the PDA given below are depicted in a standard manner. For example, the transition (s, b, X) → (t, XZ_0) means that if the PDA is in state s and the symbol on the top of the stack is X, then it can read b from the input and move to state t after popping the top of stack and pushing the symbols Z_0 and X (in that order) on the stack.",
+   "options": [
+    "{a^lb^mc^n | l = m = n}",
+    "{a^lb^mc^n | l = m}",
+    "{a^lb^mc^n | 2l = m+n}",
+    "{a^lb^mc^n | m=n}"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b2ee5e6-2657-4787-b155-cea7a3c70d0e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b2ee5e6-2657-4787-b155-cea7a3c70d0e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 29,
+   "stem": "Consider the following languages. \n \n L_1 = {a^i b^j c^k | i = j, k ≥ 1} \n L_1 = {a^i b^j | j = 2i, i ≥ 0} \n Q. Which of the following is true?",
+   "options": [
+    "L_1 is not a CFL but L_2 is",
+    "L_1 ∩ L_2 = ∅ and L_1 is non-regular",
+    "L_1 ∪ L_2 is not a CFL but L_2 is",
+    "There is a 4-state PDA that accepts L_1, but there is no DPDA that accepts L_2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A: Both L_1 and L_2 are CFL \nB: L_1 ∩ L_2 = ∅ is true \nL_1is not regular => true \n=> B is true \nC: L_1 ∪ L_2 is not a CFL nut L_2 is CFL is closed under Union \n=> False \nD: Both L_1 and L_2 accepted by DPDA"
+  },
+  {
+   "n": 30,
+   "stem": "Consider a CFG with the following productions. S → AA | B A → 0A | A0 | 1 B → 0B00 | 1 S is the start symbol, A and B are non-terminals and 0 and 1 are the terminals. The language generated by this grammar is",
+   "options": [
+    "{0^n 10^2n | n ≥ 1}",
+    "{0^i 10^j 10^k | i, j, k ≥ 0} ∪ {0^n 10^2n | n ≥ l}",
+    "{0^i 10^j | i, j ≥ 0} ∪ {0^n 10^2n | n ≥ l}",
+    "The set of all strings over {0, 1} containing at least two 0's",
+    "None of the above"
+   ],
+   "site_answer": [
+    4
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A− > 0A|A0|1 This production rule individually produces a CFL of the form {0^i 10^j |i, j ≥ 0} B− > 0B00|1 This production rule individually produces a CFL of the form {0^n10^2n |n ≥ 0} S− > AA|B This production rule concatenates A’s CFL with itself and unions it with B’s CFL. Hence, CFL accepted by the given CFG will be {0^n10^2n|n ≥ 0} ∪ {0^i 10^j 10^k |i, j, k ≥ 0} According to our derivation, as none of the given CFL matches to our derived CFL, correct option should be (E) None of the above."
+  }
+ ]
+}

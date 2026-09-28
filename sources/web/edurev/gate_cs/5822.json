@@ -1,0 +1,458 @@
+{
+ "url": "https://edurev.in/test/5822",
+ "title": "Test: Runtime Environment",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Runtime Environment - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "where ‘op’ is one of ‘+’, ‘*’ and ‘ ’ (exponentiation) can be evaluated on a CPU with single register without  storing the value of (a * b) if",
+   "options": [
+    "‘op’ is ‘+’ or ‘*’",
+    "‘op’ is ‘ ’ or ‘*’",
+    "‘op’ is ‘ ’ or ‘+’",
+    "not possible to evaluate without storing"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d1903cf5-34dc-4874-bb90-046c8bbd7156_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d1903cf5-34dc-4874-bb90-046c8bbd7156_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "↑ has higer precedence than {*,+,-,/}\nSo, if op = ↑ implies, we need to evaluate the right hand side of ↑ first and then do the lhs part, which would definately require us to store the value of lhs \nbut if its a '+' or '*' , we dont need to store the values evaluated, and on the go can do the operation directly on one register."
+  },
+  {
+   "n": 2,
+   "stem": "The program below uses six temporary variables a,b,c,d,e,f.\n \n Assuming that all operations take their operands from registers, what is the minimum number of registers needed to execute this program without spilling?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_08909f50-89e3-4779-9e83-89bf18a550c0_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_08909f50-89e3-4779-9e83-89bf18a550c0_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here in these types of compiler questions, idea is \"map/assign multiple temporaries to one registers.\"\nhere a, b, and c all are having 3 different values so i need atleast 3 registers r1, r2 and r3. a is mapped to r1, b to r2 and c to r3\nd = a + b, after this line if u notice 'a' is never present on right hand side, so i can map (register of a which is r1 ) d to r1. e = c + d, after this line 'd' is never present on rhs, so i can map (register of d which is r1 ) e to r1.\nat this time mapping is\nr1 --- e\nr2 --- b\nr3 --- c\n(at this moment i have registers for e, b and c. if i introduce new variable then i may need different register) now at this point if u see\nf = c + e \nb = c + e\nthese two are essentially doing same thing, after these two line 'b' and 'f' are same so i can skip computing 'f'. and whereever f is present i will replace it with 'b'. (bcoz neither of 'f' and 'b' are changing after these two lines, so value of these will be 'c+e' forever)\n(seems like i introduced one more variable f, and register is needed for that, but actually i did not really introduce 'f'. i am skipping computation of 'f') now at second last line \"d = 5 + e\" here i introduced 'd', i can map it to any of the register r1 or r3, bcoz after this line neither of 'e' or 'c' is required. (value of 'b' is required bcoz i need to return 'd+f', and 'f' is essentially equal to 'b')\nfinally code becomes\nr1 = 1\nr2 = 10\nr3 = 20\nr1 = r1 + r2\nr1 = r3 + r1\n(skipping 'f' computation) \nr2 = r3 + r1\nr2 = r3 + r1\nr1 = r2 + r2\nr3 = 5 + r1\nreturn r3 + r2\nTherefore minimum 3 registers needed."
+  },
+  {
+   "n": 3,
+   "stem": "Consider evaluating the following expression tree on a machine with load-store architecture in which memory can be accessed only through load and store instructions. The variables  a,b,c,d and e are initially stored in memory. The binary operators used in this expression tree can be evaluated by the machine only when operands are in registers. The instructions produce result only in a register. If no intermediate results can be stored in memory, what is the minimum number of registers needed to evaluate this expression?",
+   "options": [
+    "2",
+    "9",
+    "5",
+    "3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3f73501c-d0c6-417b-9b94-14545df85ce5_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3f73501c-d0c6-417b-9b94-14545df85ce5_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given is Load Store Architecture, that means we can access memory using Load and Store Instructions.\nKey Idea:- Pick new register only when it is required.\nWe want to add c and d, and initially both are in memory, therefore copy these into registers.\n\n(here no compensation can be done, we need two registers)\n\n(at this point R1 is holding c+d and R2 is holding d, i.e.  \nNow, e comes into picture and my question is, Can i make use of R1 or R2 to store e ?\nI can not use R1 to store e as its value will be needed later but I can use R2.\n\nDoing this all gives, final value of right sub-tree is stored in R1, and R2 stores e.\nNow, coming to left subtree, to perform \"a-b\" we need to copy both variables in registers.\nWe can copy one of the variable in R2, but we can not obviously copy in R1 as value of R1 will be required later.\nLoad R2, a\nLoad R3, b (here comes extra register, and we can not avoid using it.)\nCurrent mapping is  and R1 contains final value of Right subtree.\n\nHence 3"
+  },
+  {
+   "n": 4,
+   "stem": "Consider the expression   Let X be the minimum number of registers required by an optimal code generation (without any register spill) algorithm for a load/store architecture, in which (i) only load and store instructions can have memory operands a n d (ii) arithmetic instructions can have only register or immediate operands. The value of X is _____________ .",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_395d4d1a-fc73-47f9-b747-f6a2c879b6d3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_395d4d1a-fc73-47f9-b747-f6a2c879b6d3_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": ""
+  },
+  {
+   "n": 5,
+   "stem": "In programming languages like C, C++, Python . . . the memory used by a program is typically separated into two parts, the stack and the heap.\n Consider the following statements:\n 1. A stack is efficient for managing nested function calls.\n 2. Stack space is limited while heap space is not.\n 3. The stack cannot be used for persistent data structures.",
+   "options": [
+    "1 and 2 are true but 3 is false.",
+    "1 and 3 are true but 2 is false.",
+    "2 and 3 are true but 1 is false.",
+    "All three statements are true."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Because Size of heap and stack both are limited. There is nothing which is unlimited. Yes but Size of stack and Size of heap is constant. It means that If there is total size available is 10, and If i used 7 block for stack then i can only use 3 block for heap but not more than that. i.e Size of stack and size of heap are inversely proportional. I mean that if size of stack increases then size of heap decreases, and vice versa."
+  },
+  {
+   "n": 6,
+   "stem": "A part of the system software which under all circumstances must reside in the main memory is:",
+   "options": [
+    "text editor",
+    "assembler",
+    "linker",
+    "loader",
+    "none of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The loader is a program that loads the object program from the secondary memory into the main memory for execution of the program. The loader resides in main memory."
+  },
+  {
+   "n": 7,
+   "stem": "A linker is given object modules for a set of programs that were compiled separately. What information need to be included in an object module?",
+   "options": [
+    "Object code",
+    "Relocation bits",
+    "Names and locations of all external symbols defined in the object module",
+    "Absolute addresses of internal symbols"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(c) is the answer. For linker to link external symbols (for example in C, to link an extern variable in one module to a global variable in another module), it must know the location of all external symbols. In C external symbols includes all global variables and function names. \n(a) is trivially there is an object module. (b) must be there if we need to have relocation capability."
+  },
+  {
+   "n": 8,
+   "stem": "A language L   allows declaration of arrays whose sizes are not known during compilation. It is required to make efficient use of memory. Which one of the following is true?",
+   "options": [
+    "A compiler using static memory allocation can be written for L",
+    "A compiler cannot be written for ; an interpreter must be used",
+    "A compiler using dynamic memory allocation can be written for L",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If a language L allows declaration of arrays whose sizes are not known during compilation time. It is required to use efficient use of memory.\nSo a compiler using dynamic memory allocation can be written for L.\nAn array is a collection of data items, all of the same type, accessed using a common name.\nC dynamic memory allocation refers to performing manual memory management for dynamic memory allocation in the C programming language via a group of functions in the C standard library, namely malloc, realloc, calloc and free."
+  },
+  {
+   "n": 9,
+   "stem": "In a resident – OS computer, which of the following systems must reside in the main memory under all situations?",
+   "options": [
+    "Assembler",
+    "Linker",
+    "Loader",
+    "Compiler"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In many operating systems the loader is permanently resident in memory, although some operating systems that support virtual memory may allow the loader to be located in a region of memory that is pageable."
+  },
+  {
+   "n": 10,
+   "stem": "Faster access to non-local variables is achieved using an array of pointers to activation records called a",
+   "options": [
+    "stack",
+    "heap",
+    "display",
+    "activation tree"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "properties of displays    \n1>    Use a pointer array to store the activation records along the static chain.\n2>    Fast access for non-local but may be complicated to maintain.\n3>    Calling a subprogram in the same level – simply replace and restore.\n4>    Calling a subprogram in the higher level – add an entry and may need to save the old pointers.\n5>    Calling a subprogram in the lower level – shrink the pointer and restore it when the subprogram returns."
+  },
+  {
+   "n": 11,
+   "stem": "A linker reads four modules whose lengths are 200,800,600,and 500 words, respectively. If they are loaded in that order, what are the relocation constants?",
+   "options": [
+    "0,200,500,600",
+    "0,200,1000,1600",
+    "200,500,600,800",
+    "200,700,1300,2100"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "first module loaded starting at address 0. Size is 200. hence it will occup first 200 address last address being 199. Second module will be present from 200 and so on."
+  },
+  {
+   "n": 12,
+   "stem": "The process of assigning load addresses to the various parts of the program and adjusting the code and the data in the program to reflect the assigned addresses is called",
+   "options": [
+    "Assembly",
+    "parsing",
+    "Relocation",
+    "Symbol resolution"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Relocation is the process of assigning load addresses to position-dependent code of a program and adjusting the code and data in the program to reflect the assigned addresses.\nHence Option C is Ans\nSymbol resolution  is the process of searching files and libraries to replace symbolic references or names of libraries with actual usable addresses in memory before running a program."
+  },
+  {
+   "n": 13,
+   "stem": "Which one of the following is NOT performed during compilation?",
+   "options": [
+    "Dynamic memory allocation",
+    "Type checking",
+    "Symbol table management",
+    "Inline expansion"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Dynamic means- at runtime. Dynamic memory allocation happens during the execution time and hence (A) is the answer."
+  },
+  {
+   "n": 14,
+   "stem": "Consider the following intermediate program in three address code\n p = a - b\n q = p * c\n p = u * v\n q = p + q\n Which one of the following corresponds to a static single assignment form of the above code?",
+   "options": [
+    "p1 = a - b\n q1 = p1 * c\n p1 = u * v\n q1 = p1 + q1",
+    "p3 = a - b\n q4 = p3 * c\n p4 = u * v\n q5 = p4 + q4",
+    "p1 = a - b\n q1 = p2 * c\n p3 = u * v\n q2 = p4 + q3",
+    "p1 = a - b\n q1 = p * c\n p2 = u * v\n q2 = p + q"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "",
+   "options": [
+    "1 3 2",
+    "2 2 3",
+    "2 3 1",
+    "syntax error"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c616bed1-eaa5-4396-9e69-8efa8e1a8d4a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_30ecc1a2-20c8-439c-a8ed-f60b90878b84_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7c20a9a8-518c-440f-86ba-6ae54c793bf1_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c616bed1-eaa5-4396-9e69-8efa8e1a8d4a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_30ecc1a2-20c8-439c-a8ed-f60b90878b84_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7c20a9a8-518c-440f-86ba-6ae54c793bf1_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "aab could be derived as follows by the bottom up parser:\nS->aA prints 1\nA->aSb prints 3\nA->aab  prints 2\nNow since bottom up parser will work in reverse of right most derivation, so it will print in bottom up fashion i.e., 231 which is option C.\nNote that this could also be visualized easily by drawing the derivation tree."
+  },
+  {
+   "n": 16,
+   "stem": "A shift reduce parser carries out the actions specified within braces immediately after reducing with the corresponding rule of grammar\n \n What is the translation of xxxxyzz using the syntax directed translation scheme described by the above rules?",
+   "options": [
+    "2 3 1 3 1",
+    "1 1 2 3 3",
+    "1 1 2 3 1",
+    "3 3 2 1 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3e1d1622-d3b7-479d-bc2b-da4385fdcca3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3e1d1622-d3b7-479d-bc2b-da4385fdcca3_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Making a tree and performing post order traversal will yield answer as A.\nS-->x x W (Pf'1')\nW-->S z (Pf'3')\nS-->x x W (Pf'1')\nW-->S z (Pf'3')\nS-->y (Pf'2')."
+  },
+  {
+   "n": 17,
+   "stem": "In a bottom-up evaluation of a syntax directed definition, inherited attributes can",
+   "options": [
+    "always be evaluated",
+    "be evaluated only if the definition is L-attributed",
+    "be evaluated only if the definition has synthesized attributes",
+    "never be evaluated"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A Syntax Directed Definition (SDD) is called S Attributed if it has only synthesized attributes.\nL-Attributed Definitions contain both synthesized and inherited attributes but do not need to build a dependency graph to evaluate them."
+  },
+  {
+   "n": 18,
+   "stem": "Which one of the following is TRUE at any valid state in shift-reduce parsing?",
+   "options": [
+    "Viable prefixes appear only at the bottom of the stack and not inside",
+    "Viable prefixes appear only at the top of the stack and not inside",
+    "The stack contains only a set of viable prefixes",
+    "The stack never contains viable prefixes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A handle is actually the one which is always on the top of the stack. A viable prefix(prefix of the Right-hand side of a production or productions), is actually a prefix of the handle and so can never extend past the right end of the handle(i.e. the top of the stack).\nThe structure of the stack can be considered as a set of viable prefixes -"
+  },
+  {
+   "n": 19,
+   "stem": "Consider the grammar rule E → E1 – E2 for arithmetic expressions. The code generated is targeted to a CPU having a single user register. The subtraction operation requires the first operand to be in the register. If E1 and E2 do not have any common sub expression, in order to get the shortest possible code",
+   "options": [
+    "E1 should be evaluated first",
+    "E2 should be evaluated first",
+    "Evaluation of E1 and E2 should necessarily be interleaved",
+    "Order of evaluation of E1 and E2 is of no consequence"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "E2 should be evaluated first\nAfter evaluating E2 first and then E1, we will have E1 in the register and thus we can simply do SUB operation with E2 which will be in memory (as we have only a single register). If we do E1 first and then E2, we must move E2 to memory and E1 back to register before doing SUB, which will increase the code size."
+  },
+  {
+   "n": 20,
+   "stem": "Consider the following code segment.\n x = u - t;\n y = x * v;\n x = y + w;\n y = t - z;\n y = x * y;\n The minimum number of total variables required to convert the above code segment to static single assignment form is __________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "x(temp3) = u(temp1) - t(temp2);\ny(temp5) = x * v(temp4);\nx(temp7) = y + w(temp6);\ny(temp9) = t - z(temp8);\ny(temp10) = x * y;"
+  }
+ ]
+}

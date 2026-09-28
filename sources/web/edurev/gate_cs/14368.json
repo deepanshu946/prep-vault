@@ -1,0 +1,240 @@
+{
+ "url": "https://edurev.in/test/14368",
+ "title": "Test: Introduction, Process, Threads & CPU Scheduling- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Introduction, Process, Threads & CPU Scheduling- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following is an example of a SPOOLED device?",
+   "options": [
+    "The terminal used to enter the input data for a program being executed.",
+    "The secondary memory device in a virtual memory system.",
+    "A line printer used to print the output of a number of jobs.",
+    "A keyboard used to enter command-line instructions."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - A line printer used to print the output of a number of jobs.\n\nSpooling means storing input or output data in a buffer on secondary storage so that devices operating at different speeds can work without making the CPU wait.\nA line printer typically prints sequentially and relatively slowly; spooling allows many jobs to be queued on disk and sent to the printer one after another, improving overall efficiency.\nA terminal and a keyboard are interactive input devices used for immediate data entry and are not spooled in the same way; the secondary memory used for virtual memory serves as storage for paging/swapping, not as a spooled peripheral device.\n\n\nTherefore, a line printer is an example of a spooled device."
+  },
+  {
+   "n": 2,
+   "stem": "Concurrent processes are processes that",
+   "options": [
+    "Do not overlap in time",
+    "Overlap in time",
+    "Are executed by a processor at the same time",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concurrent processes are processes that share the CPU and memory. They do overlap in time while execution. At a time CPU entertain only one process but it can switch to other without completing it as a whole."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following are real-time systems?\n 1. An on-line railway reservation system ,\n 2. A process control system\n 3. Aircraft control system\n 4. Payroll processing system",
+   "options": [
+    "1 and 2",
+    "3 and 4",
+    "2 and 3",
+    "1,2, 3 and 4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Real-time system are very fast and quick respondents systems. Response time of such systems is very low, to the tune of 10 ms or 100 ms or even less.\nSuch systems are used where real-life scenario are being implemented like missile system, aircraft system extra.\nIn process control system, the time quantum in reality is very less (to give a feel of multiprocessing so real time system is needed."
+  },
+  {
+   "n": 4,
+   "stem": "In a time-sharing operating system, when the time slot given to a process is completed, the process goes from the RUNNING state to the",
+   "options": [
+    "BLOCKED state",
+    "READY state",
+    "SUSPENDED state",
+    "TERMINATED state"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In time-sharing operating system (example in Round-Robin), whenever the time slot given to a process expires, it goes back to READY state and if it requests for same I/O operation, then it goes to BLOCKED state."
+  },
+  {
+   "n": 5,
+   "stem": "Consider an operating system that implements user-level threads using a many-to-one threading model. If one user-level thread issues a blocking system call, what is the effect on the other user-level threads belonging to the same process?",
+   "options": [
+    "They continue executing since thread scheduling is handled entirely in user space.",
+    "The entire process blocks because the underlying kernel thread is blocked.",
+    "They are placed in the ready queue and the thread library schedules another thread.",
+    "They are automatically mapped to a new kernel thread by the operating system."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - The entire process blocks because the underlying kernel thread is blocked.\n\nIn the many-to-one mapping multiple user-level threads are associated with a single kernel thread.\n\nThe kernel schedules and manages only that single kernel thread; it has no knowledge of the individual user-level threads inside the process.\n\nWhen a thread performs a blocking system call, the kernel blocks the associated kernel thread, and because all user threads run on that same kernel thread, none of them can be scheduled on the CPU.\n\nTherefore, as stated above, the effect is that the entire process blocks until the kernel thread becomes runnable again. \n\nBy contrast, models that give each user thread its own kernel context (for example, a one-to-one model) allow other threads to continue when one thread blocks."
+  },
+  {
+   "n": 6,
+   "stem": "In a multiprogramming environment:",
+   "options": [
+    "The processor executes more than one process at a time.",
+    "The programs are developed by more than one person.",
+    "More than one process resides in the memory.",
+    "A single user can execute many programs at the same time."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Multiprogramming environment means processor is executing multiple processes simultaneously by continuously switching between one-another.\nTherefore, multiple processes should reside in memory. However, processor can't executes more than one process at a time."
+  },
+  {
+   "n": 7,
+   "stem": "Suppose that a process is in ‘BLOCKED’ state waiting for some I/O service. When the service is completed, it goes to the",
+   "options": [
+    "RUNNING state",
+    "READY state",
+    "SUSPENDED state",
+    "TERMINATED state"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When process in blocked state waiting for some I/O services, whenever the services is completed it goes in the ready queue of the ready state."
+  },
+  {
+   "n": 8,
+   "stem": "Consider a set of 5 processes whose arrival time, CPU time needed and the priority are given below:\n \n Note: Smaller the number, higher the priority.\n If the CPU scheduling policy is FCFS, the average waiting time will be",
+   "options": [
+    "12.8 ms",
+    "8 ms",
+    "16 ms",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2c55c616-b899-4614-a618-3ac5f50728ab_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2c55c616-b899-4614-a618-3ac5f50728ab_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to FCFS process solve are p1 p2 p3 p4 p5 so  \nFor p1 waiting time = 0 process time = 10 then \nFor p2 waiting time = (process time of p1-arrival time of p2) = 10 - 0 = 10 then \nFor p3 waiting time = (pr. time of (p1+p2) - arrival time of p3) = (10 + 5) - 2 = 13 and \nSame for p4 waiting time = 18 - 5 = 13 \nSame for p5 waiting time = 38 - 10 = 28 \nSo total average waiting time = (0 + 10 + 13 + 13 + 28) / 5\n= 12.8\nHence option A."
+  },
+  {
+   "n": 9,
+   "stem": "Consider a set of 5 processes whose arrival time, CPU time needed and the priority are given below:\n \n Note: Smaller the number, higher the priority.\n If the CPU scheduling policy is SJF, the average waiting time (without pre-emption) will be",
+   "options": [
+    "12.8 ms",
+    "6.8 ms",
+    "17 ms",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/eb6ac707-eca2-4992-9c45-8e4698878a06_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/eb6ac707-eca2-4992-9c45-8e4698878a06_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P1: Starts at 8, finishes at 18. Waiting Time = 8 - 0 = 8\nP2: Starts at 0, finishes at 5. Waiting Time = 0 - 0 = 0\nP3: Starts at 5, finishes at 8. Waiting Time = 5 - 2 = 3\nP4: Starts at 20, finishes at 40. Waiting Time = 20 - 5 = 15\nP5: Starts at 18, finishes at 20. Waiting Time = 18 - 10 = 8\nTotal Waiting Time = 8 (P1) + 0 (P2) + 3 (P3) + 15 (P4) + 8 (P5) = 34\nNumber of Processes = 5\nAverage Waiting Time = Total Waiting Time / Number of Processes = 34 / 5 = 6.8\nThe average waiting time is 6.8 ms."
+  },
+  {
+   "n": 10,
+   "stem": "Consider a set of 5 processes whose arrival time, CPU time needed and the priority are given below:\n \n Note: Smaller the number, higher the priority.\n If the CPU scheduling policy is SJF with preemption, the average waiting time will be",
+   "options": [
+    "8 ms",
+    "14 ms",
+    "5.6 ms",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bcc40fb5-a2b8-41d3-b1a4-5b1a573048d6_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bcc40fb5-a2b8-41d3-b1a4-5b1a573048d6_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

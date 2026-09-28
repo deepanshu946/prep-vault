@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/14353",
+ "title": "Test: Arrays, Stack, Queues & Linked List- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Arrays, Stack, Queues & Linked List- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The information about an array that is used in a program wiil be stored in",
+   "options": [
+    "Symbol table",
+    "Activation record",
+    "System table",
+    "Dope vector"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A dope vector is a data structure used to hold information about a data objects eg. an array, especially layout of array’s memory. It contain information such as rank of an array, type of elements of array etc."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following expressions accesses the (i, j)^th entry of a (m x n) matrix stored in column major form?",
+   "options": [
+    "n x (i - 1) + j",
+    "m x (j - 1) + i",
+    "m x (n - j) + j",
+    "n x (m - i) + j"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(i, j) entries in column major order of size (m x n). \nAssume starting address is 1 so, m x (j - 1) + i"
+  },
+  {
+   "n": 3,
+   "stem": "Sparse matrices have",
+   "options": [
+    "Many zero entries",
+    "Many non-zero entries",
+    "Higher dimension",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Sparse matrices are those matrices in which most of the elements are zero.\nIn contrast, if most of the elements are non-zero then the matrix is considered DENSE."
+  },
+  {
+   "n": 4,
+   "stem": "The postfix equivalent of the prefix * + ab - cd is",
+   "options": [
+    "ab + cd - *",
+    "ab cd + - *",
+    "ab + cd * -",
+    "ab + - cd *"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The tree whose preorder traversal yields * + AB - CD, is given in figure. Write the postorder traversal of the tree. That is the postfix form.\n\nPostorder traversal = AB + CD-*"
+  },
+  {
+   "n": 5,
+   "stem": "Stacks cannot be used to",
+   "options": [
+    "Evaluate an arithmetic expression in postfix form.",
+    "Implement recursion.",
+    "Convert a given arithmetic expression in infix form to its equivalent postfix form.",
+    "Allocate resources (like CPU) by the operating system."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Stacks are used to evaluate postfix expressions, to store data in case of recursion and to convert infix forms to postfix forms.\nHowever, resource allocation can’t be done using stack. Scheduling algorithms are used for allocation of CPU time"
+  },
+  {
+   "n": 6,
+   "stem": "The postfix expression for the infix expression: A + B * (C + D) / F + D * E is:",
+   "options": [
+    "AB+CD+*F/D+E*",
+    "ABCD+*F/+DE*+",
+    "A*B+CD-F*DE++",
+    "ABCD+*F/DE*++"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To convert the infix expression A + B * (C + D) / F + D * E to postfix, we follow the order of operator precedence and associativity.\nPrecedence rules:\nParentheses () have the highest precedence.\nMultiplication * and Division / have the next highest precedence and are evaluated from left to right (left-associative).\nAddition + and Subtraction - have the lowest precedence and are also evaluated from left to right (left-associative).\nStep-by-step conversion:\nFirst, evaluate the expression inside the parentheses (C + D):\nPostfix: C D +\nExpression becomes: A + B * (C D +) / F + D * E\nNext, evaluate the * and / operators from left to right.\nFirst multiplication B * (C D +):\nPostfix: B C D + *\nExpression becomes: A + (B C D + *) / F + D * E\nNow, the division (B C D + *) / F:\nPostfix: B C D + * F /\nExpression becomes: A + (B C D + * F /) + D * E\nEvaluate the remaining multiplication D * E:\nPostfix: D E *\nExpression becomes: A + (B C D + * F /) + (D E *)\nFinally, evaluate the + operators from left to right.\nFirst addition A + (B C D + * F /):\nPostfix: A B C D + * F / +\nExpression becomes: (A B C D + * F / +) + (D E *)\nSecond addition (A B C D + * F / +) + (D E *):\nFinal Postfix: A B C D + * F / + D E * +\nThis matches option B."
+  },
+  {
+   "n": 7,
+   "stem": "In a circularly linked list organization, insertion of a record involves the modification of",
+   "options": [
+    "No pointer",
+    "1 pointer",
+    "2 pointers",
+    "3 pointers"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For insertion/deletion of a record in circularly linked list involves 2 pointer.\nBut for reverse the linked list, it involves 3 pointer."
+  },
+  {
+   "n": 8,
+   "stem": "Stack is useful for implementing",
+   "options": [
+    "Recursion",
+    "Breadth first search",
+    "Depth first search",
+    "Both (a) and (c)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Stack is used for implementing recursion and depth first search.\nFor breadth first search, queue is used."
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following is useful in implementing quick sort?",
+   "options": [
+    "Stack",
+    "Set",
+    "List",
+    "Queue"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A Stack is useful in implementing quick sort.\nQuick sort is a divide-and-conquer algorithm that is typically implemented using recursion. During recursion, the system automatically uses the call stack to store the local variables, boundaries, and execution context of each recursive call.\nIf quick sort is implemented iteratively (without recursion), an explicit Stack data structure must be used to keep track of the boundaries (start and end indices) of the subarrays that still need to be sorted. Therefore, the stack is the fundamental data structure underlying the quick sort algorithm."
+  },
+  {
+   "n": 10,
+   "stem": "The process of accessing data stored in a tape is similar to manipulating data on a:",
+   "options": [
+    "Stack",
+    "Queue",
+    "List",
+    "Heap"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The process of accessing data stored on a magnetic tape is similar to manipulating data on a Queue.\nA magnetic tape is a sequential access storage medium. Data must be read or written in a continuous, linear order. This behavior strongly resembles a Queue data structure, which operates on the First-In-First-Out (FIFO) principle, where the first element stored is the first element accessed or removed."
+  },
+  {
+   "n": 11,
+   "stem": "Linked lists are not suitable for implementing",
+   "options": [
+    "insertion sort",
+    "Binary search",
+    "Radix sort .",
+    "Polynomial manipulation"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In case of using link list, one cannot randomly access the data or only serial data access is there. But, in case of binary search one needs to jump randomly either to first half or other half, which is not possible with linked list."
+  },
+  {
+   "n": 12,
+   "stem": "The following sequence of operations is performed on a stack,\n PUSH(10), PUSH (20), POP, PUSH (10), PUSH (20), POP, POP, POP, PUSH(20), POP \n The sequence of values popped out is",
+   "options": [
+    "10, 10, 20, 10, 20",
+    "20, 20, 10, 10, 20",
+    "10, 20, 20, 10, 20",
+    "20, 20, 10, 20, 10"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "Which of the following operations is performed more efficiently by double linked list than by linear linked list?",
+   "options": [
+    "Searching an unsorted list for a given item.",
+    "Deleting nodes whose location is given",
+    "Inserting a node after the node with a given location.",
+    "Traversing the list to process each node."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Doubly linked lists have a few advantages over linear linked lists when it comes to certain operations. Specifically, the following operation is performed more efficiently by a doubly linked list than by a linear linked list\nDeleting a node given a pointer to the node.\nIn a linear linked list, deleting a node requires traversing the list to find the node to be deleted and its predecessor. Once these nodes have been found, the predecessor's next pointer is updated to skip over the node to be deleted. This operation takes O(n) time in the worst case, where n is the number of nodes in the list."
+  },
+  {
+   "n": 14,
+   "stem": "The smallest element of an array’s index is called its",
+   "options": [
+    "Lower bound",
+    "Upper bound",
+    "Range",
+    "Extraction"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Smallest element of an array’s index is called its LOWER BOUND and largest array index is called its UPPER bound."
+  },
+  {
+   "n": 15,
+   "stem": "The post fix form A + (B* C) is",
+   "options": [
+    "ABC + *",
+    "ABC* +",
+    "AB + C*",
+    "AB* C +"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

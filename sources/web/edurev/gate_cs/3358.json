@@ -1,0 +1,485 @@
+{
+ "url": "https://edurev.in/test/3358",
+ "title": "Test: Transactions & Concurrency Control- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Transactions & Concurrency Control- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the following transactions with data items P and Q initialized to zero:\n \n Any non-serial interleaving of T1 and T2 for concurrent execution leads to",
+   "options": [
+    "A serializable schedule",
+    "A schedule that is not conflict serializable",
+    "A conflict serializable schedule",
+    "A schedule for which a precedence graph cannot be drawn"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6cbdf636-195c-499b-8c46-a1b859f04185_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6cbdf636-195c-499b-8c46-a1b859f04185_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following concurrency control protocols ensure both conflict serialzability and freedom from deadlock?\n I. 2-phase locking\n II. Time-stamp ordering",
+   "options": [
+    "I only",
+    "II only",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2 Phase Locking (2PL) is a concurrency control method that guarantees serializability. The protocol utilizes locks, applied by a transaction to data, which may block (interpreted as signals to stop) other transactions from accessing the same data during the transaction’s life. 2PL may be lead to deadlocks that result from the mutual blocking of two or more transactions. See the following situation, neither T3 nor T4 can make progress.\n\nTimestamp-based concurrency control algorithm is a non-lock concurrency control method. In Timestamp based method, deadlock cannot occur as no transaction ever waits."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following schedule for transactions T1, T2 and T3:\n \n Q. Which one of the schedules below is the correct serialization of the above?",
+   "options": [
+    "T1->>T3->>T2",
+    "T2->>T1->>T3",
+    "T2->>T3->>T1",
+    "T3->>T1->>T2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_015a4e79-ade8-4b5c-a001-19df856de25f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_015a4e79-ade8-4b5c-a001-19df856de25f_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "T1 can complete before T2 and T3 as there is no conflict between Write(X) of T1 and the operations in T2 and T3 which occur before Write(X) of T1 in the above diagram.\nT3 should can complete before T2 as the Read(Y) of T3 doesn’t conflict with Read(Y) of T2. Similarly, Write(X) of T3 doesn’t conflict with Read(Y) and Write(Y) operations of T2.\nAnother way to solve this question is to create a dependency graph and topologically sort the dependency graph. After topologically sorting, we can see the sequence T1, T3, T2."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the following four schedules due to three transactions (indicated by the subscript) using read and write on a data item x, denoted by r(x) and w(x) respectively. Which one of them is conflict serializable.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0fa8e7d4-b38b-487b-a9c0-50905d237441_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f51dda52-da32-4b54-aa56-7231368821fa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_222d2cf9-d73c-4045-92d2-ac250b5da8e2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e90d636f-79a1-4b5a-bb1c-9ad5fafd67e5_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0fa8e7d4-b38b-487b-a9c0-50905d237441_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f51dda52-da32-4b54-aa56-7231368821fa_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_222d2cf9-d73c-4045-92d2-ac250b5da8e2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e90d636f-79a1-4b5a-bb1c-9ad5fafd67e5_lg.PNG"
+    ]
+   ],
+   "explanation": "CONCEPT\nA schedule is called conflict serializable if it can be transformed into a serial schedule by swapping non-conflicting operations.\nFor a schedule to be conflict serializable, there should be no cycle present in its precedence graph.\nEXPLANATION: \nOption_1 – Not conflict serializable"
+  },
+  {
+   "n": 5,
+   "stem": "Consider the following schedule S of transactions T1, T2, T3, T4:\n \n \n Q. Which one of the following statements is CORRECT?",
+   "options": [
+    "S is conflict-serializable but not recoverab le",
+    "S is not conflict-serializable but is recoverable",
+    "S is both conflict-serializable and recoverable",
+    "S is neither conflict-serializable nor is it recoverable"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_12790e01-ba2d-48ad-b088-7abb44b7890c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_12790e01-ba2d-48ad-b088-7abb44b7890c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To check for conflict-serializable, we need to make a precedence graph, if the graph contains a cycle, then it's not conflict serializable, else it is. Here, for the precedence graph there will be only two directed edges, one from T2 -> T3 (Read- Write Conflict), and another from T2 -> T1(Read- Write Conflict), hence no cycle, so the schedule is conflict serializable. Now to check for Recoverable, we need to check for a dirty-read operation(Write by Transaction Ti, followed by Read by Transaction Tj but before Ti commits) between any pair of operations. If no dirty-read then recoverable schedule, if a dirty read is there then we need to check for commit operations. Here no dirty read operation (as T3 and T1 commits before T4 reads the Write(X) of T3 and T1 , and T2 commits before T4 reads the Write(Y) of T2). Therefore the schedule is recoverable. Hence, Option C."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the transactions T1, T2, and T3 and the schedules S1 and S2 given below.\n \n Q. Which one of the following statements about the schedules is TRUE?",
+   "options": [
+    "Only S1 is conflict-serializable.",
+    "Only S2 is conflict-serializable.",
+    "Both S1 and S2 are conflict-serializable.",
+    "Neither S1 nor S2 is conflict-serializable."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_afefcfed-1f17-402f-b794-53b41dbe2f96_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_afefcfed-1f17-402f-b794-53b41dbe2f96_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For conflict serializability of a schedule(which gives same effect as a serial schedule) we should check for conflict operations, which are Read-Write, Write-Read and Write-Write between each pair of transactions, and based on those conflicts we make a precedence graph, if the graph contains a cycle, it's not a conflict serializable schedule. To make a precedence graph: if Read(X) in Ti followed by Write(X) in Tj (hence a conflict ), then we draw an edge from Ti to Tj (Ti -> Tj) If we make a precedence graph for S1 and S2 , we would get directed edges for S1 as T2->T1, T2->T3, T3->T1, and for S2 as T2->T1, T2->T3, T3->T1, T1->T2. In S1 there is no cycle, but S2 has a cycle. Hence only S1 is conflict serializable. Note : The serial order for S1 is T2 -> T3 -> T1."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following log sequence of two transactions on a bank account, with initial balance 12000, that transfer 2000 to a mortgage payment and then apply a 5% interest.\n 1. T1 start\n 2. T1 B old=12000 new=10000\n 3. T1 M old=0 new=2000\n 4. T1 commit\n 5. T2 start\n 6. T2 B old=10000 new=10500\n 7. T2 commit\n Q. Suppose the database system cra shes just before log record 7 is written. When the system is restarted, which one statement is true of the recovery procedure?",
+   "options": [
+    "We must redo log record 6 to set B to 10500",
+    "We must undo log record 6 to set B to 10000 and then redo log records 2 and 3.",
+    "We need not redo log records 2 and 3 because transaction T1 has committed.",
+    "We can apply redo and undo operations in arbitrary order because they are idempotent"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We must undo log record 6 to set B to 10000 and then redo log records 2 and 3 bcoz system fail before commit operation. So we need to undone active transactions(T2) and redo committed transactions (T1) Note:Here we are not using checkpoints. Checkpoint : Checkpoint is a mechanism where all the previous logs are removed from the system and stored permanently in a storage disk. Checkpoint declares a point before which the DBMS was in consistent state, and all the transactions were committed. Recovery: When a system with concurrent transactions crashes and recovers, it behaves in the following manner − =>The recovery system reads the logs backwards from the end to the last checkpoint. =>It maintains two lists, an undo-list and a redo-list. =>If the recovery system sees a log with and or just , it puts the transaction in the redo-list. =>If the recovery system sees a log with but no commit or abort log found, it puts the transaction in undo-list. All the transactions in the undo-list are then undone and their logs are removed. All the transactions in the redo-list and their previous logs are removed and then redone before saving their logs. So Answer is B redo log records 2 and 3 and undo log record 6"
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following scenarios may lead to an irrecoverable error in a database system ?",
+   "options": [
+    "A transaction writes a data item after it is read by an uncommitted transaction",
+    "A transaction reads a data item after it is read by an uncommitted transaction",
+    "A transaction reads a data item after it is written by a committed transaction",
+    "A transaction reads a data item after it is written by an uncommitted transaction"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option C is a normal operation. Option B is also fine as no write operation is involved. Option A can be recovered, but option D can't be. See this for an example."
+  },
+  {
+   "n": 9,
+   "stem": "Consider three data items D1, D2 and D3 and the following execution schedule of transactions T1, T2 and T3. In the diagram, R(D) and W(D) denote the actions reading and writing the data item D respectively.\n \n \n Q.  Which of the following statements is correct?",
+   "options": [
+    "The schedule is serializable as T2; T3; T1",
+    "The schedule is serializable as T2; T1; T3",
+    "The schedule is serializable as T3; T2; T1",
+    "The schedule is not serializable"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a058a0ee-5b30-44c4-9d34-4b657677a8be_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a058a0ee-5b30-44c4-9d34-4b657677a8be_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "T1 and T2 have conflicting operations between them forming a cycle in the precedence graph. R(D2) of T2, and W(D2) of T1 (Read-Write Conflict) R(D1) of T1, and W(D1) of T2 (Read-Write Conflict) Hence in the precedence graph of the schedule there would be a cycle between T1 and T2 vertices. Therefore not a serializable schedule."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following transaction involving two bank accounts x and y.\n read(x); x := x – 50; write(x); read(y); y := y + 50; write(y)\n The constraint that the sum of the accounts x and y should remain constant is that of",
+   "options": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consistency in database systems refers to the requirement that any given database transaction must only change affected data in allowed ways, that is sum of x and y must not change."
+  },
+  {
+   "n": 11,
+   "stem": "Consider a simple checkpointing protocol and the following set of operations in the log.\n (start, T4); (write, T4, y, 2, 3); (start, T1); (commit, T4); (write, T1, z, 5, 7);\n (checkpoint);\n (start, T2); (write, T2, x, 1, 9); (commit, T2); (start, T3); (write, T3, z, 7, 2);\n  \n Q. If a crash happens now and the system tries to recover using both undo and redo operations, what are the contents of the undo list and the redo list",
+   "options": [
+    "Undo: T3, T1; Redo: T2",
+    "Undo: T3, T1; Redo: T2, T4",
+    "Undo: none; Redo: T2, T4, T3; T1",
+    "Undo: T3, T1, T4; Redo: T2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since T1 and T3 are not committed yet, they must be undone. The transaction T2 must be redone because it is after the latest checkpoint."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following partial Schedule S involving two transactions T1 and T2. Only the read and the write operations have been shown. The read operation on data item P is denoted by read(P) and the write operation on data item P is denoted by write(P).\n \n \n Q. Suppose that the transaction T1 fails immediately after time instance 9. Which one of the following statements is correct?",
+   "options": [
+    "T2 must be aborted and then both T1 and T2 must be re-started to ensure transaction atomicity",
+    "Schedule S is non-recoverable and cannot ensure transaction atomicity",
+    "Only T2 must be aborted and then re-started to ensure transaction atomicity",
+    "Schedule S is recoverable and can ensure atomicity and nothing else needs to be done"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_42763ac0-af59-462e-8508-b3fcb6aff3ed_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_42763ac0-af59-462e-8508-b3fcb6aff3ed_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "if transaction fails, atomicity requires effect of transaction to be undone. Durability states that once transaction commits, its change cannot be undone (without running another, compensating, transaction). Recoverable schedule: A schedules exactly where, for every set of transaction Ti and Tj. If Tj reads a data items previously written by Ti, then the commit operation of Ti precedes the commit operation of Tj. Aborting involves undoing the operations and redoing them since by the time stamp it is aborted.\nOption (A): T2 must be aborted and then both T1 and T2 must be re-started to ensure transaction atomicity. It is incorrect because it says abort transaction T2 and then redo all the operations. But there is no gaurantee that it will succeed this time as again T1 may be fail.\nOption(B): Schedule S is non-recoverable and cannot ensure transaction atomicity. Correct, it is by definition an irrecoverable schedule so now even if we start to undo the actions one by one(after t1 fails) in order to ensure transaction atomicity. Still we cannot undo a commited transaction. hence this schedule is irrecoverable by definition and also not atomic since it leaves the database in an inconsistent state. Simply dirty read so nonrecoverable.\nOption (C): Only T2 must be aborted and then re-started to ensure transaction atomicity. It is incorrect because it says abort only transaction T2 and then redo all the T2 operations. But this is dirty read problem as it is reading the data item A which is written by T1 and T1 is not committed. Again it will be the dirty read problem. So incorrect.\nOption (D): Schedule S is recoverable and can ensure transaction atomicity and nothing else needs to be done. Incorrect, it is clearly saying that schedule s is recoverable but it is irrecoverable because T2 read the data item A which is written by T1 and T1 failed and rollback, at the rollback T1 start undo all operations and modified the value of A with previous value but T2 is already committed so T2 can't change the read value of A which was earlier taken from T1."
+  },
+  {
+   "n": 13,
+   "stem": "Which level of locking provides the highest degree of concurrency in a relational data base?",
+   "options": [
+    "Page",
+    "Table",
+    "Row",
+    "Page, table and row level locking allow the same degree of concurrency"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Page level locking locks whole page i.e all rows therefore highly restrictive\nTable locking is mainly used for concurrency control with DDL operations\nA row share table lock is the least restrictive, and has the highest degree of concurrency for a table.It indicates the transaction has locked rows in the table and intends to update them.\nTherefore Row level provides highest level of concurrency.Hence Answer is C"
+  },
+  {
+   "n": 14,
+   "stem": "Which one of the following is NOT a part of the ACID properties of database transactions?",
+   "options": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Deadlock-freedom"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "D refers to Durability."
+  },
+  {
+   "n": 15,
+   "stem": "Consider the following two phase locking protocol. Suppose a transaction T accesses (for read or write operations), a certain set of objects {O1,...,Ok}. This is done in the following manner:\n Step 1. T acquires exclusive locks to O1, . . . , Ok in increasing order of their addresses.\n Step 2. The required operations are performed. \n Step 3. All locks are released. This protocol will",
+   "options": [
+    "guarantee serializability and deadlock-freedom",
+    "guarantee neither serializability nor deadlock-freedom",
+    "guarantee serializability but not deadlock-freedom",
+    "guarantee deadlock-freedom but not serializability"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The above scenario is Conservative 2PL(or Static 2PL). In Conservative 2PL protocol, a transaction has to lock all the items it access before the transaction begins execution. It is used to avoid deadlocks. Also, 2PL is  conflict serializable, therefore it guarantees serializability. Therefore option A Advantages of Conservative 2PL :\nNo possibility of deadlock.\nEnsure serializability.\nDrawbacks of Conservative 2PL :\nLess throughput and resource utilisation because it holds the resources before the transaction begins execution.\nStarvation is possible since no restriction on unlock operation.\n2pl is a deadlock free protocol but it is difficult to use in practice."
+  },
+  {
+   "n": 16,
+   "stem": "Suppose a database schedule S involves transactions T1, ....Tn. Construct the precedence graph of S with vertices representing the transactions and edges representing the conflicts. If S is serializable, which one of the following orderings of the vertices of the precedence graph is guaranteed to yield a serial schedule?",
+   "options": [
+    "Topological order",
+    "Depth-first order",
+    "Breadth-first order",
+    "Ascending order of transaction indices"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Cycle in precedence graph tells that schedule is not conflict serializable. DFS and BFS traversal of graph are possible even if graph contains cycle. And hence DFS and BFS are also possible for non serializable graphs. But Topological sort of any cyclic graph is not possible. Thus topological sort guarantees graph to be serializable. Option D is not valid because in a transaction with more indices might have to come before lower one. Also two non- conflicting schedule can occur simultaneously."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the following database schedule with two transactions, T1 and T2.\n S = r2(X); r1(X); r2(Y); w1(X); r1(Y); w2(X); a1; a2;\n where ri(Z) denotes a read operation by transaction Ti on a variable Z, wi(Z) denotes a write operation by Ti on a variable Z and ai denotes an abort by transaction Ti . Which one of the following statements about the above schedule is TRUE?",
+   "options": [
+    "S is non-recoverable",
+    "S is recoverable, but has a cascading abort",
+    "S does not have a cascading abort",
+    "S is strict"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As we can see in figure,\nT2 overwrites a value that T1 writes\nT1 aborts: its “remembered” values are restored.\nCascading Abort could have arised if - > Abort of T1 required abort of T2 but as T2 is already aborted , its not a cascade abort. Therefore, Option C\nOption A - is not true because the given schedule is recoverable Option B - is not true as it is recoverable and avoid cascading aborts; Option D - is not true because T2 is also doing abort operation after T1 does, so NOT strict."
+  },
+  {
+   "n": 18,
+   "stem": "Consider the following three schedules of transactions T1, T2 and T3. [Notation: In the following NYO represents the action Y (R for read, W for write) performed by transac­tion N on object O.]\n (S1) 2RA 2WA 3RC 2WB 3WA 3WC 1RA 1RB 1WA 1WB\n (S2) 3RC 2RA 2WA 2WB 3WA 1RA 1RB 1WA 1WB 3WC\n (S3) 2RA 3RC 3WA 2WA 2WB 3WC 1RA 1RB 1WA 1WB\n \n Q. Which of the following statements is TRUE?",
+   "options": [
+    "S1, S2 and S3 are all conflict equivalent to each other",
+    "No two of S1, S2 and S3 are conflict equivalent to each other",
+    "S2 is conflict equivalent to S3, but not to S1",
+    "S1 is conflict equivalent to S2, but not to S3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "All the conflicting pairs like (3WA, 1WA) are in the same order in both S1 and S2."
+  },
+  {
+   "n": 19,
+   "stem": "Which of the following statement is/are incorrect? \n A: A schedule following strict two phase locking protocol is conflict serializable as well as recoverable.\n B: Checkpoint in schedules are inserted to ensure recoverability.",
+   "options": [
+    "Only 1",
+    "Only 2",
+    "Both 1 and 2",
+    "None"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Basic two phase locking protocol ensures only conflict serializability and strict two phase locking protocol ensures recoverability as well. So statement A is correct. Checkpoints are inserted to minimize the task of undo-redo in recoverability. So, statement B is not correct. Hence correct option B is correct choice."
+  },
+  {
+   "n": 20,
+   "stem": "Which of the following concurrency control protocols ensure both conflict serializability and freedom from deadlock?\nI. 2-phase locking\nII. Time-stamp ordering",
+   "options": [
+    "I only",
+    "II only",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: B\n2-phase locking enforces a serial order by acquiring and releasing locks in phases, which guarantees conflict serializability. However, because transactions may wait for locks held by others, deadlocks can occur; thus it is not guaranteed to be deadlock-free.\nTime-stamp ordering assigns each transaction a unique timestamp and enforces an execution order based on these timestamps. Operations that would violate the timestamp order are rejected or result in transaction abort, so transactions do not wait for each other and cycles of waiting (deadlocks) cannot form. Therefore it ensures both serializability and freedom from deadlock.\nHence only Time-stamp ordering satisfies both required properties; select option B."
+  }
+ ]
+}

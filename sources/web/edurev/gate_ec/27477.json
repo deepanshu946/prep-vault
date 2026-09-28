@@ -1,0 +1,399 @@
+{
+ "url": "https://edurev.in/test/27477",
+ "title": "Test: MOSFET Amplifier with CS Configuration",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: MOSFET Amplifier with CS Configuration - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Neglecting Channel Length Modulation, what is the voltage gain from the gate to the drain of M_1?",
+   "options": [
+    "g_m * R_1",
+    "g_m * 2R_1",
+    "g_m * R_1 || R_O",
+    "3g_m * R_1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4316d4c7-40aa-487c-bbc6-5acb97ab8f3c_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4316d4c7-40aa-487c-bbc6-5acb97ab8f3c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We construct the rπ model and find that the voltage gain from the gate to the drain of the MOSFET is g_m * R_1. Since Channel Length Modulation is neglected, the voltage gain won’t be g_m * R_1 || R_O."
+  },
+  {
+   "n": 2,
+   "stem": "In the following C.S. stage shown below, what is the input impedance (ideally) if channel length modulation is neglected?",
+   "options": [
+    "Infinite",
+    "Very high",
+    "Very low",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7f21ae49-e246-4e2b-8213-7fe004b03c04_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7f21ae49-e246-4e2b-8213-7fe004b03c04_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Ideally, the input impedance while looking into the gate of the MOSFET is infinite. This is because of the SiO_2 layer which behaves as an insulator."
+  },
+  {
+   "n": 3,
+   "stem": "In the following C.S. stage shown below, what is the output impedance if λ > 0?",
+   "options": [
+    "r_o",
+    "0",
+    "R_1",
+    "R_1 || r_o"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/869ce22f-0a1b-49d0-8362-a51eabc0af54_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/869ce22f-0a1b-49d0-8362-a51eabc0af54_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the output impedance, we perform a small signal analysis with the help of our r_π model. After placing every voltage source (V_cc and V_1) to ground, we connect a simple voltage source at the drain node. Thereafter, the ratio of applied voltage to input current gives us the impedance looking into the drain which is ro. But this voltage will be applied in parallel to R_1. Hence the total output impedance is R_1 || r_o."
+  },
+  {
+   "n": 4,
+   "stem": "In the following C.S. stage shown below, what is the voltage gain from the gate to the drain of M_1 if λ > 0?",
+   "options": [
+    "g_m * r_o",
+    "g_m * 2R_1",
+    "g_m * R_1||r_o",
+    "g_m * R_1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is easily observable by performing a small signal analysis at the output of the C.S. stage. We need to turn off all voltage sources, Vcc mainly, and give a small input at the gate. Thereby, the voltage gain becomes g_m * R_1||r_o. The presence of early effect reduces the gain a bit and deviates M1 from its ideal characteristics."
+  },
+  {
+   "n": 5,
+   "stem": "What is the overall input resistance of the CS stage shown below?",
+   "options": [
+    "R_3",
+    "R_3 || R_1",
+    "2 * R_3",
+    "Infinite"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/295afd7b-e178-43f9-a849-551918270eb8_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/295afd7b-e178-43f9-a849-551918270eb8_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By performing a simple small signal analysis, we find that the input resistance is simply R_3. The impedance is not infinite since we have a resistor between the gate and the input voltage."
+  },
+  {
+   "n": 6,
+   "stem": "If the transconductance of M_1 is 5S, voltage gain for the following degenerated CS stage is _____",
+   "options": [
+    "2.45",
+    "1.25",
+    "1.45",
+    "2.25"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/da01f3c6-0006-4e73-ad5f-e954bd6cd52d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/da01f3c6-0006-4e73-ad5f-e954bd6cd52d_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The voltage gain for a degenerated CS stage is  Hence, after putting the values, we get 5/4 and hence the answer becomes 1.25. R_d is the total resistance connected to the drain of the M_1 while R_s is the total resistance connected to the source of the M_1."
+  },
+  {
+   "n": 7,
+   "stem": "If both the MOSFET’s are identical and have channel length modulation, what is the output impedance at node S?",
+   "options": [
+    "R_1 || r_o1 || r_o2",
+    "R_1 + (r_o1 || r_o2)",
+    "R_1 + (r_o1 + r_o2)",
+    "R_1 || (r_o1 + r_o2)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6d19704b-621f-48a3-b043-c71923e3de1b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6d19704b-621f-48a3-b043-c71923e3de1b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we perform a small signal analysis at node S, we will find that three resistors are connected from node S to ground. They are R_1, and the resistances appearing between source and drain of the MOSFET’s due to channel length modulation ie r_o1 and r_o2. Hence, the output resistance is R_1 || r_o1 || r_o2."
+  },
+  {
+   "n": 8,
+   "stem": "If Channel Length Modulation is present and gm is the transconductance of M_1, what happens to the output resistance of for a fixed V_2 in the following circuit?",
+   "options": [
+    "(1 + (g_m * r_o)) * R_s + r_o",
+    "(1 + (g_m * r_o)) * r_o + Rs",
+    "(r_o + 2) * R_s",
+    "(1 + (g_m * r_o)) * R_s"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9cc8fe69-c67f-4a5a-b4a1-895909ce05ba_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9cc8fe69-c67f-4a5a-b4a1-895909ce05ba_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By performing a small signal analysis of the following circuit, we find that the output impedance of the circuit is simply (1 + (g_m * r_o)) * R_s + r_o. For doing this analysis, we have to short V_1 and V_2 to ground. Thereafter, we place a voltage source at the input node and measure current. The impedance measured will be the output impedance which is (1 + (g_m * r_o)) * R_s + r_o."
+  },
+  {
+   "n": 9,
+   "stem": "In the following C.S. stage shown below, what is the transconductance?",
+   "options": [
+    "",
+    "3µ_nC_ox*(W/L)(V_1-V_th)",
+    "µ_nC_ox*(W/L)(V_1-V_th)",
+    "2µ_nC_ox*(W/L)(V_1-V_th)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7fe206ba-1cc9-4090-9e37-50cf509449e5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/38d5ef5d-9a11-4839-bc27-bb821395ad53_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7fe206ba-1cc9-4090-9e37-50cf509449e5_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/38d5ef5d-9a11-4839-bc27-bb821395ad53_lg.jpg"
+    ],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The transconductance is the ratio of a small change in the output current due to a small change in the input voltage. By differentiating the equation relating the current to the input voltage of a MOSFET with respect to the input voltage, we’ll get"
+  },
+  {
+   "n": 10,
+   "stem": "In the following C.S. stage shown below, what is the input impedance if λ > 0?",
+   "options": [
+    "Infinite",
+    "0",
+    "Very low",
+    "r_o"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The input impedance of the C.S. stage, i.e. the impedance looking into the gate of M_1 is always infinite. Hence, in presence of early effect, the input impedance remains infinite."
+  },
+  {
+   "n": 11,
+   "stem": "In the following C.S. stage shown below, what is the output impedance, if channel length modulation is neglected?",
+   "options": [
+    "2r_o",
+    "5",
+    "R1",
+    "0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a9e7fab6-3091-4148-b48b-6b51ca397a39_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a9e7fab6-3091-4148-b48b-6b51ca397a39_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If the early effect is neglected, r_o –> ∞ and hence, the output impedance is only R_1. This is inferred by performing the small signal analysis at the output node or the drain of the M_1."
+  },
+  {
+   "n": 12,
+   "stem": "If the output voltage is sensed at the collector, which of the following option perfectly describes the stage shown below?",
+   "options": [
+    "A degenerated C.S. stage",
+    "A C.S. stage",
+    "A shunted C.S. stage",
+    "An open C.S. stage"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1ddd2b55-259e-4969-8319-03f4118aaee1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1ddd2b55-259e-4969-8319-03f4118aaee1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The above shown stage is a degenerated CS stage. This stage is called so because the current source connected at the source of M_1 reduces the total gain of the CS stage. The current source provides a finite output impedance which is connected the source. Thereby, the overall gain decreases."
+  },
+  {
+   "n": 13,
+   "stem": "If the output impedance of the current source is R_i, what is the output impedance of the CS stage shown below, if channel length modulation is neglected?",
+   "options": [
+    "(1 + g_m * (R_1 || R_2)) * R_i + (R_1 || R_2)",
+    "{R_1 * (R_2 + r_o)} || R_i",
+    "R_1 || R_2",
+    "0"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/313e1232-b86f-49c6-9709-d20b48b6217e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/313e1232-b86f-49c6-9709-d20b48b6217e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We calculate the output impedance by shorting the two voltage sources to ground. Thereafter, as we apply a simple step input at the output node, i.e. the collector node, we’ll find that the total impedance at connected to the drain of M1 is nothing but (1 + gm * (R_1 || R_2)) * R_i + (R_1 || R_2) where gm is the transconductance of M_1, R_1 || R_2 is the total resistance connected at the drain and R_i is the total resistance connected at the source. The output impedance would’ve been R_1 || R_2 if the current source was absent."
+  },
+  {
+   "n": 14,
+   "stem": "If both the MOSFET’s are identical, what is the voltage gain from V_1 to node S?",
+   "options": [
+    "V_cc – 2R_1 * µ_n C_ox * (W/L) * (V_1 - V_th)^2",
+    "",
+    "V_cc – R_1 * µ_n C_ox (W/L) * (V_1 - V_th)^2",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2045e561-12bc-40d1-93f8-b7e2477b76e2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c545389c-8483-4af5-a591-305edbea6c6e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/176f2616-66bd-40fb-97d4-cdfd56addec2_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2045e561-12bc-40d1-93f8-b7e2477b76e2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c545389c-8483-4af5-a591-305edbea6c6e_lg.jpg"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/176f2616-66bd-40fb-97d4-cdfd56addec2_lg.jpg"
+    ]
+   ],
+   "explanation": "Since M_1 and M_2 receive the same bias voltage V_1, the current generated by both the MOSFET’s are same i.e.  Both the currents enter node S and hence the voltage at node S is C_ox (W/L) * (V_1 - V_th)^2."
+  },
+  {
+   "n": 15,
+   "stem": "If the internal resistance of the current source is finite, what will happen to the voltage gain. for the following C.S. stage, if K is doubled?",
+   "options": [
+    "The voltage gain reduces by 1/2",
+    "The voltage gain remains the same",
+    "The voltage gain increases",
+    "The voltage gain decreases"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9cc8fe69-c67f-4a5a-b4a1-895909ce05ba_lg.jpg?w=1080&amp;dpr=1.0"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9cc8fe69-c67f-4a5a-b4a1-895909ce05ba_lg.jpg?w=1080&amp;dpr=1.0"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The dependent current source has a variable resistance. If K doubles, the magnitude of current provided by the current source doubles, and thus, the total resistance connected to the source of M_1 reduces by 2. By using the expression of voltage gain, , we find that a decrease in Rs leads to an increase in the voltage gain."
+  }
+ ]
+}

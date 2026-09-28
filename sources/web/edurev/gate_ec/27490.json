@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27490",
+ "title": "Test: 555 Timer",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: 555 Timer - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The output of the IC 555 is ______ when the reset pin is connected to low voltage.",
+   "options": [
+    "zero",
+    "high",
+    "normal",
+    "tri-state"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nPin diagram of 555 timer IC\n\nPin 1 - Ground \nThis pin is connected to the ground of the circuit \nPin 2 - Trigger\nThe trigger pin is used to feed the trigger input to the 555 IC is set up as a monostable multivibrator. This pin is an inverting input of a comparator and is responsible for the transition of flip-flops from set to reset. The output of the timer depends on the amplitude of the external trigger pulse applied to this pin.\nPin 3 - Output\nThe output of the timer is present at pin 3. load can be connected at the output. \n​Pin 4 - Reset pin\nWhenever the timer IC is to be reset, a negative pulse (low voltage) is applied to reset the pin, the output is reset (Zero) irrespective of the input condition. (Option 1 is correct).\nPin 5 - Control voltage \nThis pin provides access to the internal voltage divider (2/3 Vcc by default) By applying a voltage to this pin the timing characteristics can be changed.\nPin 6 - Threshold\nwhen the voltage at this pin is greater than the voltage at CONTROL (2⁄3 VCC except when CONTROL is driven by an external signal), then the OUTPUT high state timing interval ends, causing the OUTPUT to go to the low state.\nPin 7 - Discharge\nThis pin can be used to discharge the capacitor between intervals, in phase with the output.\nPin 8 - Vcc\nThe positive supply voltage is usually between 3 and 15 depending on the variation."
+  },
+  {
+   "n": 2,
+   "stem": "The 555 timer can be used in which of the following configurations?",
+   "options": [
+    "astable, monostable",
+    "monostable, bistable",
+    "astable, toggled",
+    "bistable, tristable"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "555 timer has 2 modes \n1. Monostable multivibrator\nThe applications of monostable multivibrator include:\nPulse width Modulator\nLinear Ramp generator\nfrequency divider\npulse stretcher\n \n2. Astable multivibrator\nSquare Wave Generator\nvoltage-controlled oscillator\nFSK generator\nfree running oscillator"
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following statements regarding 555 timer:\n 1. It operates on -5 V to +18 V supply voltage in both free running and one-shot modes.\n 2. It has a high current output and it can source or sink 500 mA.\n 3. The output can drive TTL and has a temperature stability of 80 parts per million (ppm) per degree celsius change in temperature or equivalently 0.008 %/°C.\n Which of the above statements are not correct?",
+   "options": [
+    "1 and 2 only",
+    "1 and 3 only",
+    "1, 2 and 3",
+    "2 and 3 only"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "555 Timer IC:\nThe 555 timer chip is extremely robust and stable 8-pin device.\nIt can be operated either as a very accurate Monostable, Bistable or Astable Multivibrator to produce a variety of applications such as one-shot or delay timers, pulse generation, LED and lamp flashers, alarms and tone generation, logic clocks, frequency division, power supplies and converters etc.\nPin Diagram:\n\nCharacteristics of 555 timer IC:\nTypical operating voltage is +5V, can withstand a maximum of +18V.\nThe source/sink current of the output pin is 200mA.\nConsumes up to 3mA when operating at +5V.\nTrigger Voltage is 1.67 when operating at +5V.\nOperating Temperature is 70 degree Celsius.\nAvailable in 8-pin PDIP, SOIC, and VSSOP packages."
+  },
+  {
+   "n": 4,
+   "stem": "For trigger voltage less than 1/3 Vcc, the output of IC 555 is:",
+   "options": [
+    "-1",
+    "infinite",
+    "low",
+    "high"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A low voltage (less than 1/3 the supply voltage) applied for short time to the trigger input that cause output go high.\nThe output will remain high until a high voltage is applied to the threshold input.\nIn output low state the voltage will be close to 0 V."
+  },
+  {
+   "n": 5,
+   "stem": "In a multivibrator, both the output states are quasi stable. The output varies from state to state and the circuit acts like a free running square wave oscillator. The type of multivibrator is",
+   "options": [
+    "monostable",
+    "single process",
+    "bistable",
+    "astable"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Astable Multivibrator:\nAn Astable multivibrator is such a circuit that it automatically switches between the two states continuously without the application of any external pulse for its operation, i.e. it is unstable in any state.\nAs this produces a continuous square wave output, it is called a free-running multivibrator.\nA Monostable multivibrator has a stable state and a quasi-stable state. This has a trigger input to one transistor. So, one transistor changes its state automatically, while the other one needs a trigger input to change its state.\nA Bistable multivibrator has both the two states stable. It requires two trigger pulses to be applied to change the states. Until the trigger input is given, this multivibrator cannot change its state."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following are the basic elements in a 555 timer IC?\n (a) Two comparators\n (b) A flip-flop\n (c) A discharge transistor\n (d) A resistive voltage divider",
+   "options": [
+    "(a), (b) and (d)",
+    "only (a), (b) and (c)",
+    "only (b), (c) and (d)",
+    "only (a), (b), (c) and (d)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The 555 timer is one of the most popular IC used in timing circuits.\nIt is an integrated circuit used in a variety of timer, pulse generation, and oscillator applications.\nThe Pin configuration of IC-555 is as shown:\n\nPin 5 of 555 Timer is the control pin. \nThis makes the oscillator cycle more consistent.\nThis pin can also be used to change the internal voltage reference to allow modifying the oscillator frequency or duty cycle.\nThe single 555 Timer chip in its basic form is a Bipolar 8-pin mini DIP device.\nIt consists of 25 transistors, 2 diodes, 16 registers to form two comparators, a flip-flop, and high current output.\nPin 7 is called a Discharge pin which is connected directly to the collector of an internal NPN transistor which is used to “discharge” the timing capacitor to the ground when the output at pin 3 switches low.\nThe 555 Timer’s name is derived as there are three 5 kΩ resistors connected internally producing a voltage divider network between the supply voltage at pin 8 and ground at pin 1."
+  },
+  {
+   "n": 7,
+   "stem": "What is the most popular IC used in timing circuits?",
+   "options": [
+    "741",
+    "317",
+    "340",
+    "555"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "555 timer is one of the most popular IC used in timing circuits.\nIt is an integrated circuit used in a variety of timer, pulse generation, and oscillator applications.\nThe Pin configuration of IC-555 is as shown:\n\nPin 5 of 555 Timer is the control pin. \nThis makes the oscillator cycle more consistent.\nThis pin can also be used to change the internal voltage reference to allow modifying the oscillator frequency or duty cycle.\nIt has three operating modes:\nAstable Mode: In this mode, the 555 IC can be used as an oscillator, pulse generator, logic clocks, etc.\nMonostable mode: In this mode, the 555 functions as a ‘one-shot’ pulse generator and finds use in frequency divider, timers, pulse detection, touch switches.\nBistable mode: In this mode, the 555 IC can be operated as a flip-flop, latches."
+  },
+  {
+   "n": 8,
+   "stem": "The control terminal (pin5) of 555 timer IC is normally connected to ground through a capacitor (∼ 0.01μF). This is to",
+   "options": [
+    "protect the IC from inadvertent application of high voltage",
+    "prevent false triggering by noise coupled onto the pin",
+    "convert the trigger input to sharp pulse by differentiation",
+    "suppress any negative triggering pulse"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Control pin of 555 Timer:\nThe control pin on the 555 timers is normally connected to the ground through a capacitor (∼ 0.01μF because the noise from the supply line can ride through this simple divider adding small capacitor filters out high-frequency noise that can cause the comparison point to vary slightly\n\nPin 5 of 555 Timer is the control pin. \nThis makes the oscillator cycle more consistent.\nThis pin can also be used to change the internal voltage reference to allow modifying the oscillator frequency or duty cycle.\nIC 555 has three operating modes namely:\nBistable mode or Schmitt Trigger\nMonostable Mode: In this mode, the 555 functions as a pulse generator.\nAstable(Free running) Mode: In this mode, the 555 operates as an oscillator."
+  },
+  {
+   "n": 9,
+   "stem": "A multivibrator is a circuit which generates",
+   "options": [
+    "Square wave",
+    "Sine wave",
+    "Triangular wave",
+    "Sawtooth wave"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A multivibrator using a 555 timer:\nAn astable multivibrator is also called a Square wave generator or Free running oscillator.\nIt generates a square wave output.\nThe schematic diagram of the Astable multivibrator using a 555 timer is shown below.\n\nThe output waveform:\n\nHence, The output waveform of a multivibrator is a Square wave."
+  },
+  {
+   "n": 10,
+   "stem": "The most popular IC used in timing circuit is",
+   "options": [
+    "555",
+    "741",
+    "LM317",
+    "7400"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "555 timer:\nThe 555 timer IC is an integrated circuit used in a variety of timer, pulse generation, and oscillator applications.\nIt has three operating modes\nAstable mode: In this mode, the 555 IC can be used as an oscillator, pulse generator, logic clocks, etc.\nMonostable mode: In this mode, the 555 functions as a ‘one-shot’ pulse generator and finds uses in frequency divider, timers, pulse detection, touch switches.\nBistable mode: In this mode, the 555 IC can be operated as a flip-flop, latches.555 timer IC with the\nof pins is shown below:"
+  }
+ ]
+}

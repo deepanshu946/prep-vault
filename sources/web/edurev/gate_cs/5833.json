@@ -1,0 +1,502 @@
+{
+ "url": "https://edurev.in/test/5833",
+ "title": "Test: Probability- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Probability- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Suppose a fair six-sided die is rolled once. If the value on the die is 1, 2, or 3, the die is rolled a second time. What is the probability that the sum total of values that turn up is at least 6?",
+   "options": [
+    "10/21",
+    "5/12",
+    "2/3",
+    "1/6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here our sample space consists of 3 + 3 * 6 = 21 events- (4), (5), (6), (1,1), (1,2) ... (3,6).\nFavorable cases = (6), (1,5), (1,6), (2, 4), (2, 5), (2, 6), (3, 3), (3,4), (3,5), (3,6)\nRequired Probability = No. of favorable cases/Total cases = 10/21\nBut this is wrong way of doing. Because due to 2 tosses for some and 1 for some, individual probabilities are not the same. i.e., while (6) has 1/6 probability of occurrence, (1,5) has only 1/36 probability. So, our required probability \n= 1/6 + (9 * 1/36) = 5/12"
+  },
+  {
+   "n": 2,
+   "stem": "Box P has 2 red balls and 3 blue balls and box Q has 3 red balls and 1 blue ball. A ball is selected as follows:\n (i) select a box\n (ii) choose a ball from the selected box such that each ball in the box is equally likely to be chosen. The probabilities of selecting boxes P and Q are 1/3 and 2/3 respectively. Given that a ball selected in the above process is a red ball, the probability that it came from the box P is:",
+   "options": [
+    "4/19",
+    "5/19",
+    "2/9",
+    "19/30"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The probability of selecting a red ball  = (1/3) * (2/5) + (2/3) * (3/4) = 2/15 + 1/2 \n = 19/30 \nProbability of selecting a red ball from box P = (1/3) * (2/5) = 2/15 \nGiven that a ball selected in the above process is a red ball, the probability that it came from the box P is = (2/15) / (19/30) = 4/19"
+  },
+  {
+   "n": 3,
+   "stem": "10% of all email you receive is spam. Your spam filter is 90% reliable: that is, 90% of the mails it marks as spam are indeed spam and 90% of spam mails are correctly labelled as spam. If you see a mail marked spam by your filter, what is the probability that it really is spam?",
+   "options": [
+    "10%",
+    "50%",
+    "70%",
+    "90%"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "10% email are spam, i.e. 90% email are not spam 90% of mail marked as spam is spam, 10% mail marked as spam are not spam By Bayes theorem the probability that a mail marked spam is really a spam"
+  },
+  {
+   "n": 4,
+   "stem": "When a coin is tossed, the probability of getting a Head is . Let  be the random variable denoting the number of tosses till the first Head appears, including the toss where the Head appears. Assuming that successive tosses are independent, the expected value of N is",
+   "options": [
+    "1/p",
+    "1/(1 - p)",
+    "1/p^2",
+    "1/(1 - p^2)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_23a0a98a-ff77-48f0-a3f7-508178f8eaa1_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_23a0a98a-ff77-48f0-a3f7-508178f8eaa1_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "multiply both side with  and subtract:"
+  },
+  {
+   "n": 5,
+   "stem": "For each element in a set of size 2n, an unbiased coin is tossed. The 2n coin tosses are independent. An element is chosen if the corresponding coin toss was a head. The probability that exactly n elements are chosen is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e026ccad-11d2-4b75-a511-0fa988a58390_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fd263a77-f8e1-492b-bfeb-bb9f7444f339_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f446ae20-bc5c-4059-b4da-65dbeb9cfd7c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e00e5ea0-785f-43bb-88a8-a1c1f73763d7_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e026ccad-11d2-4b75-a511-0fa988a58390_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fd263a77-f8e1-492b-bfeb-bb9f7444f339_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f446ae20-bc5c-4059-b4da-65dbeb9cfd7c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e00e5ea0-785f-43bb-88a8-a1c1f73763d7_lg.PNG"
+    ]
+   ],
+   "explanation": "ways of getting n heads out of 2n tries = ^2nC_n\nprobability of getting exactly n heads and n tails = (1/2^n)(1/2^n) number of ways = ^2nC_n/4^n"
+  },
+  {
+   "n": 6,
+   "stem": "Suppose three coins are lying on a table, two of them with heads facing up and one with tails facing up. One coin is chosen at random and flipped. What is the probability that after the flip the majority of the coins(i.e., at least two of them) will have heads facing up?",
+   "options": [
+    "1/3",
+    "1/8",
+    "1/4",
+    "",
+    "2/3"
+   ],
+   "site_answer": [
+    4
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7f8439e6-9cdb-46da-99d2-acf08bd6006e_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7f8439e6-9cdb-46da-99d2-acf08bd6006e_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "table has 3 coins with H,H,T facing up.\nnow, probability of chosing any coin is 1/3 , as we can chose any of three coins.\nCase A: 1st coin :  either H or T can come.\nso, HHT THT possible.only HHT is favourable.\nwhich gives (1/3)*(1/2)= 1/6\nCase B: 2nd coin :  either H or T can come.\nso, HHT HTT possible.only HHT is favourable.\nwhich gives (1/3)*(1/2)= 1/6\ncase C: 3rd coin : Table already contains two H's so, whatever comes is favourable.\nwhich gives (1/3)*1 = 1/3\nsumming up total gives 1/6 + 1/6 + 1/3 = 2/3"
+  },
+  {
+   "n": 7,
+   "stem": "A random bit string of length n is constructed by tossing a fair coin n times and setting a bit to 0 or 1 depending on outcomes head and tail, respectively. The probability that two such randomly generated strings are not identical is:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_31e9c714-5b08-4c33-aa47-a2700bd4b449_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_aee9f3c2-57f9-466d-b544-69969a882887_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6fdc14e4-918f-4a1c-bd14-154610164bb5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3898cd10-274e-450e-8b02-0eb5208d0b4d_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_31e9c714-5b08-4c33-aa47-a2700bd4b449_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_aee9f3c2-57f9-466d-b544-69969a882887_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_6fdc14e4-918f-4a1c-bd14-154610164bb5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3898cd10-274e-450e-8b02-0eb5208d0b4d_lg.PNG"
+    ]
+   ],
+   "explanation": "suppose there are k places within n bit string where mismatch has occoured probability of this occouring is ^nC_k(prob. of mismatch)k(prob. of match)^(n - k) = ^nC_k(1/2)^k(1/2)^(n-k) = ^nC_k(1/2)^n\nk can range from 1 to n hence required probability sum(^nC_k(1/2)^n) where k ranges from 1 to n\nhence (1/2^n)(2^n - 1)\nAlternatively Probability of matching at given place 1/2\nthere are n places hence probability of matching 1/(2^n)\nhence probability of mismatch 1 - 1/(2n)"
+  },
+  {
+   "n": 8,
+   "stem": "Karan tells truth with probability 1/3 and lies with probability 2/3. Independently, Arjun tells truth with probability 3/4 and lies with probability 1/4. Both watch a cricket match. Arjun tells you that India won, Karan tells you that India lost. What probability will you assign to India's win?",
+   "options": [
+    "1/2",
+    "2/3",
+    "3/4",
+    "5/6",
+    "6/7"
+   ],
+   "site_answer": [
+    4
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Probability of India win =1/2\nProbability of India lost=1/2\nIf really India wins, then Karan lies i.e.=2/3 and Arjun tells truth=3/4\nNow prob. of Karan lies  and Arjun tells truth=2/3 * 3/4=1/2\nNow prob. of Arjun lies  and Karan tells truth=1/4 * 1/3=1/12\nso, by Bayes theorem"
+  },
+  {
+   "n": 9,
+   "stem": "Suppose that a shop has an equal number of LED bulbs of two different types. The probability of an LED bulb lasting more than  hours given that it is of Type 0.7 is , and given that it is of Type 2 is 0.4. The probability that an LED bulb chosen uniformly at random lasts more than 100 hours is _________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Suppose that a shop has an equal number of LED bulbs of two different types.  ==> Therefore\nProbability of Taking Type 1 Bulb => 0.5\nProbability of Taking Type 2 Bulb => 0.5\nThe probability of an LED bulb lasting more than 100 hours given that it is of Type 1 is 0.7, and given that it is of Type 2 is 0.4.\nProb(100+ | Type1) => 0.7\nProb(100+| Type2) => 0.4\nProb(100+) => Prob(100+ | Type1) * Prob(Type1) + Prob(100+ | Type2) * Prob(Type2)              \n= 0.7 * .5 + .4 * .5\n= 0.55\nSIMPLY-\nTYPE-1 bulbs ===>let total =10 then 7 are going for 100 years\nTYPE-2 bulbs====>let total=10 then 4 are going for 100 years\nTOTAL==>20 out of which 11 are going for 100 years ..THEREFORE probability=11/20=.55"
+  },
+  {
+   "n": 10,
+   "stem": "P and Q are considering to apply for a job. The probability that P applies for the job is 1/4, the probability that P applies for the job given that Q applies for the job is 1/2., and the probability that Q applies for the job given that P applies for the job is 1/3. Then the probability that P does not apply for the job given that Q does not apply for this job is",
+   "options": [
+    "4/5",
+    "5/6",
+    "7/8",
+    "11/12"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let,\nP = P applies for the job\nQ = Q applies for the job"
+  },
+  {
+   "n": 11,
+   "stem": "Let A and B be any two arbitrary events, then, which one of the following is true?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cbe62375-012a-45da-b53d-ba7501e612e0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_23399c1d-4b51-4959-ab26-00c99276b228_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_33425dee-a760-40d8-9a1c-b47d7d5b2b91_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7d9f0a7f-7097-40b0-81b6-bc35bf0adace_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cbe62375-012a-45da-b53d-ba7501e612e0_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_23399c1d-4b51-4959-ab26-00c99276b228_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_33425dee-a760-40d8-9a1c-b47d7d5b2b91_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7d9f0a7f-7097-40b0-81b6-bc35bf0adace_lg.PNG"
+    ]
+   ],
+   "explanation": "(a) is true only if events are independent.\n(b) is true only if events are mutually exclusive i.e.\n(c) is false everywhere\n(d) is always true as  P(A U B) = P(A) + P(B) — P(A ∩ B)"
+  },
+  {
+   "n": 12,
+   "stem": "Each of the nine words in the sentence  \" The quick brown fox jumps over the lazy dog\"  is written on a separate piece of paper. These nine pieces of paper are kept in a box. One of the pieces is drawn at random from the box. The length of the word drawn is _____________. (The answer should be rounded to one decimal place.)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Each of the nine words have equal probability. So, expected length"
+  },
+  {
+   "n": 13,
+   "stem": "An examination paper has 150 multiple choice questions of one mark each, with each question having four choices. Each incorrect answer fetches -0.25 marks. Suppose 1000 students choose all their answers randomly with uniform probability.The sum total of the expected marks obtained by all these students is",
+   "options": [
+    "0",
+    "2550",
+    "7525",
+    "9375"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Probability of choosing the correct option = 1/4\nProbability of choosing a wrong option = 1/3\nSo, expected mark for a question for a student \nExpected mark for a student for 150 questions  \nSo, sum total of the expected marks obtained by all 1000 students"
+  },
+  {
+   "n": 14,
+   "stem": "Assume that you are flipping a fair coin, i.e. probability of heads or tails is equal. Then the expected number of coin flips required to obtain two consecutive heads for the first time is.",
+   "options": [
+    "4",
+    "3",
+    "6",
+    "10",
+    "5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the expected number of coin flips be . The case analysis goes as follows:\na. If the first flip is a tails, then we have wasted one flip. The probability of this event is 1/2 and the total number of flips required is X + 1.\nb. If the first flip is a heads and second flip is a tails, then we have wasted two flips. The probability of this event is 1/4 and the total number of flips required is X + 2 as the same scenario as beginning is there even after 2 tosses.\nc. If the first flip is a heads and second flip is also heads, then we are done. The probability of this event is 1/4 and the total number of flips required is 2.\n\nThus, the expected number of coin flips for getting two consecutive heads is 6."
+  },
+  {
+   "n": 15,
+   "stem": "A bag contains  balls of the following colors: 8 red, 4 blue, 2 green, 1 black, and 1 white. Anisha picks a ball randomly from the bag, and messages Babu its color using a string of zeros and ones. She replaces the ball in the bag, and repeats this experiment, many times. What is the minimum expected length of the message she has to convey to Babu per experiment?",
+   "options": [
+    "3/2",
+    "log 5",
+    "15/8",
+    "31/16",
+    "2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "using static huffman compression you can encode the more common colours in fewer bits than the rare colours, that being the case on can expect that common colours will usually be chosen.\neg:\nred    1\nblue   01\ngreen  001\nwhite  0001\nblack  0000\non average from 16 draws there will be\n8 reds   = 8 bits\n4 blues  = 8 bits\n2 greens = 6 bits\n1 white  = 4 bits\n1 black  = 4 bits\nfor a total of 30/16 = 15/8 bits on average"
+  },
+  {
+   "n": 16,
+   "stem": "A fair die is tossed two times. the probability that 2nd toss results in value greater than first toss is ?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "total outcomes = 36\nexpected outcomes={(1,2),(1,3),(1,4),(1,5),(1,6),(2,3),(2,4),(2,5),(2,6),(3,4),(3,5),(3,6),(4,5),(4,6),(5,6)}=15\nhence Probability=15/36=5/12\n= 0.41666"
+  },
+  {
+   "n": 17,
+   "stem": "If a random variable X has a Poisson distribution with mean 5, then the expectation E[(X+2)^2] equals ___.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "In Poisson distribution :\nMean  =  Variance  as  n is large and p is small\nAnd we know :\n\n\n\nHence 54 should be the right answer.."
+  },
+  {
+   "n": 18,
+   "stem": "In a multi-user operating system on an average, 20 requests are made to use a particular resource per hour. The arrival of requests follows a Poisson distribution. The probability that either one, three or five requests are made in 45 minutes is given by :",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_53ea9d9a-c4f8-4912-a67c-b4067f04590b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_14b5e958-4412-460b-8787-59694dd31301_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fcd051e4-c346-47ba-98e9-8db82cc5be5b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5461d4de-0aa0-437f-b6fb-7c97fbffe56c_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_53ea9d9a-c4f8-4912-a67c-b4067f04590b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_14b5e958-4412-460b-8787-59694dd31301_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fcd051e4-c346-47ba-98e9-8db82cc5be5b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5461d4de-0aa0-437f-b6fb-7c97fbffe56c_lg.PNG"
+    ]
+   ],
+   "explanation": "20 request in 1 hour.. so we can expect 15 request in 45 minutes...\nSo, lemda = 15.. (expected value)\npoission distribution formula: f(x, lemda) = p(X = x) = (lemda ^ x * e ^ - lemda)  / x!\nTherefore p(one request) + p(3 request) + p(5 request)\n= p(1; 15) + p(3; 15) + p(5; 15)\n= 6.9 * 10^3 * e ^ -15..\n= 6.9*10^3*e^-15 = 6.9*10^3*e^5*e^-20 = 1.02*10^6*e^-20..  Ans is (B)"
+  },
+  {
+   "n": 19,
+   "stem": "Suppose p is the number of cars per minute passing through a certain road junction between 5 PM and 6 PM, and p has a Poisson distribution with mean 3. What is the probability of observing fewer than 3 cars during any given minute in this interval?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8fffbfbd-1be8-4703-89e4-8da5f8a65197_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8d72b4e7-4e79-47ee-a7eb-9ebd2e7a7907_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_14e8e997-5152-4003-9efa-bc038855f7fc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4a636cb0-7567-4513-b8dc-e0f4c8e43a85_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8fffbfbd-1be8-4703-89e4-8da5f8a65197_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8d72b4e7-4e79-47ee-a7eb-9ebd2e7a7907_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_14e8e997-5152-4003-9efa-bc038855f7fc_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4a636cb0-7567-4513-b8dc-e0f4c8e43a85_lg.PNG"
+    ]
+   ],
+   "explanation": "Poisson Probability Density Function (with mean \nWe have to sum the probability density function for  (thus finding the cumulative mass function)"
+  },
+  {
+   "n": 20,
+   "stem": "Suppose X is distributed as Poisson with mean λ. Then E(1/(X + 1)) is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cb7fe829-e1bf-486b-8d54-afb93c66f712_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_85f76069-8155-4df4-ad30-424484e43d10_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bbecf408-557b-4733-9bb9-0fd9e9b6c6e6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_52c1a64e-ce9a-44aa-9161-7739bb0b9d69_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cb7fe829-e1bf-486b-8d54-afb93c66f712_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_85f76069-8155-4df4-ad30-424484e43d10_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_bbecf408-557b-4733-9bb9-0fd9e9b6c6e6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_52c1a64e-ce9a-44aa-9161-7739bb0b9d69_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  }
+ ]
+}

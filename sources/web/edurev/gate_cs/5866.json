@@ -1,0 +1,465 @@
+{
+ "url": "https://edurev.in/test/5866",
+ "title": "Test: Time Complexity- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Time Complexity- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the following segment of C-code:\n int j, n;\n j = 1;\n while (j <= n)    \n j = j * 2;",
+   "options": [
+    "[log_2 n] + 1",
+    "n",
+    "[log_2 n]",
+    "[log_2 n] + 2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "may be we have to count those comparisons which results in the execution of loop.\nAnswer should be Ceil(log_2n) + 1\nEDIT: but answer could be: floor(log_2n) + 2"
+  },
+  {
+   "n": 2,
+   "stem": "In the following C function, let n ≥ m\n int gcd(n,m) {\n if (n%m == 0) return m;    \n n = n%m;\n return gcd(m,n);\n }\n How many recursive calls are made by this function?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5fdc67b4-94f5-4dba-9d39-363dec56ad07_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b20136a0-8121-4dfd-956d-e1d8cf668d11_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_811ff723-d8b0-41d7-b3ad-9685dc64603d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0858dd07-a340-4932-8252-7852614c3d6e_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5fdc67b4-94f5-4dba-9d39-363dec56ad07_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b20136a0-8121-4dfd-956d-e1d8cf668d11_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_811ff723-d8b0-41d7-b3ad-9685dc64603d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0858dd07-a340-4932-8252-7852614c3d6e_lg.PNG"
+    ]
+   ],
+   "explanation": "Worst case will arise when both n and m are consecutive Fibonacci numbers.\n\nand n^th Fibonacci number is 1.618^n  where 1.618 is the Golden ratio. \nSo, to find gcd(n,m), number of recursive calls will be θ(logn)"
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following C program segment:\n \n \n Let T(n) denote number of times the for loop is executed by the program on input . Which of the following is TRUE?",
+   "options": [
+    "",
+    "",
+    "",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c77e767b-1663-4ef1-a1c4-04c4f386605f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8deabb11-68c7-4b52-802b-862800707ad2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ae303c13-d7b1-4044-b72b-48483063588d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_12af472c-c901-4c3b-a2c7-335705f9895a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5aff7b1d-7378-42ba-927b-81877398a25b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c77e767b-1663-4ef1-a1c4-04c4f386605f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8deabb11-68c7-4b52-802b-862800707ad2_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ae303c13-d7b1-4044-b72b-48483063588d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_12af472c-c901-4c3b-a2c7-335705f9895a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5aff7b1d-7378-42ba-927b-81877398a25b_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "Worst Case :  \nBest Case : When n is an even number body of for loop is executed only 1 time (due to \"return 0\" inside if) which is  irrespective of"
+  },
+  {
+   "n": 4,
+   "stem": "Exponentiation is a heavily used operation in public key cryptography. Which of the following options is the tightest upper bound on the number of multiplications required to compute",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_76a926e9-2ba6-43a8-95e6-47c10e835e01_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ad23abfc-bfa4-46cc-8f75-6d59624ae261_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e0c340f2-fe20-42dd-a76b-1cc9d6a90264_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ee53a6fc-53d4-4cea-95ab-2369adb8add4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_08be9e31-8c71-4563-baec-c1c7c255a1b4_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_76a926e9-2ba6-43a8-95e6-47c10e835e01_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ad23abfc-bfa4-46cc-8f75-6d59624ae261_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e0c340f2-fe20-42dd-a76b-1cc9d6a90264_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ee53a6fc-53d4-4cea-95ab-2369adb8add4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_08be9e31-8c71-4563-baec-c1c7c255a1b4_lg.PNG"
+    ]
+   ],
+   "explanation": "We need to divide\nn recursively and compute like following:\n  In this, we need to calculate b^n/2 only once.\n\n.\n.\nRecurrence relation:"
+  },
+  {
+   "n": 5,
+   "stem": "Let P_1,P_2,..... P_n points in the xy-plane such that no three of them are collinear. For every pair of points P_i and P_j, Let L_ij be the line passing through them. Let L_ab  be the line with the steepest gradient among all n(n-1)/2 lines. The time complexity of the best algorithm for finding  P_a and P_b is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c79b0ddb-7df4-4dae-892c-b00d46d67e25_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fc4d219e-5693-4474-a189-3e450db5e4fc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c1135cc0-8379-4cbf-b829-a34ef6634f94_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ee2b82aa-7737-4dd0-a534-886e704dd1fc_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c79b0ddb-7df4-4dae-892c-b00d46d67e25_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fc4d219e-5693-4474-a189-3e450db5e4fc_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c1135cc0-8379-4cbf-b829-a34ef6634f94_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ee2b82aa-7737-4dd0-a534-886e704dd1fc_lg.PNG"
+    ]
+   ],
+   "explanation": "Gradient = y_2-y_1/x_2-x_1\nFor gradient to be maximum x_2-x_1 should be minimum. So, sort the points (in θ(nlogn) time) according to x coordinate and find the minimum difference between them (in θ(n) time).\nBest complexity: θ(nlogn + n) which leads to B."
+  },
+  {
+   "n": 6,
+   "stem": "The minimum number of comparisons required to determine if an integer appears more than n/2 times in a sorted array of n integers is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_af802472-a16f-4d86-b5d6-6c484cebd4c3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_80750219-de12-4b34-83fa-0fa3cdc29d39_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_985da84d-2284-46c2-a8b1-caf2275c4d6e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_55fb8a47-6fe8-46b0-8bdb-802ef91a2c8d_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_af802472-a16f-4d86-b5d6-6c484cebd4c3_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_80750219-de12-4b34-83fa-0fa3cdc29d39_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_985da84d-2284-46c2-a8b1-caf2275c4d6e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_55fb8a47-6fe8-46b0-8bdb-802ef91a2c8d_lg.PNG"
+    ]
+   ],
+   "explanation": "whenever there exists an element which is present in the array : more than n/2 times, then definitely it will be present at the middle index position; in addition to that it will also be present at anyone of the neighbourhood indices namely i - 1 and i + 1 \nNo matter how we push that stream of More than n/2 times of elements of same value around the Sorted Array, it is bound to be present at the middle index + atleast anyone of its neighbourhood once we got the element which should have occurred more that n/2 times.we count its total occurrences in O(logn) time. \nTo check whether a given number is repeated n/2 times in the array can be done in O(log n) time.\nAlgo\n1. find the first occurrence (index i) of x(given number) in the array which can be done in O(log n) time (a variant of binary search).\n2. check if A[i] == A[n/2+i]\nreturn true\n3. else return false"
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following pseudo code. What is the total number of multiplications to be performed?\n D = 2\n for i = 1 to n do\n for j = i to n do\n for k = j + 1 to n do            \n D = D * 3",
+   "options": [
+    "Half of the product of the 3 consecutive integers.",
+    "One-third of the product of the 3 consecutive integers.",
+    "One-sixth of the product of the 3 consecutive integers.",
+    "None of the above."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of multiplications"
+  },
+  {
+   "n": 8,
+   "stem": "An algorithm performs   (log N)^1/2   find operations , N insert operations, (log N)^1/2 delete operations, and (log N)^1/2 decreasekey operations on a set of data items with keys drawn from a linearly ordered set . For a delete operation, a pointer is provided to the record that must be deleted . For the decrease-key operation, a pointer is provided to the record that has its key decreased. Which one of the following data structures is the most suited for the algorithm to use, if the goal is to achieve the best total asymptotic complexity considering all the operations?",
+   "options": [
+    "Unsorted array",
+    "Min - heap",
+    "Sorted array",
+    "Sorted doubly linked list"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The operations given can be performed in any order. So, for Min-heap we cannot do the usual BuildHeap method.\nDelete in unsorted array is O(1) as we can just swap the deleted element with the last element in the array and delete the last element.\nFor sorted-doubly linked-list we cannot do binary search as this would require another array to maintain the pointers to the\nnodes."
+  },
+  {
+   "n": 9,
+   "stem": "Two main measures for the efficiency of an algorithm are",
+   "options": [
+    "Processor and memory",
+    "Complexity and capacity",
+    "Time and space",
+    "Data and space"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "Match the algorithms with their time complexities:",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_204abfad-020b-4827-8734-368728521880_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_47c33e9b-7fb4-4152-9b4e-1d32f77c03fe_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_204abfad-020b-4827-8734-368728521880_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_47c33e9b-7fb4-4152-9b4e-1d32f77c03fe_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to the recurrrence relation\nT(n) = 2 T( n-1 ) +1\nTower of hanoi we get it is Ɵ(2^n)\nnow heap sort worst case Ɵ(n log n)\nBinary Search given n numbers n sorted numbers Ɵ(log n)\nAddition of two nxn matrices Ɵ (n^2)\nso C is correct answer here"
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following C function\n int fun(int n) {\n int I, j;\n for(i=1; i<=n; i++) {\n for (j=1; j<n; j+=i) {            \n printf(“%d %d”, I, j);\n }\n }\n }\n Time complexity of fun in terms of θ notation is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_912b273e-4e66-45d6-a0a4-7d98ffd20079_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d9e1d032-ae3d-490c-a1fc-27335255f322_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c481688e-6e7b-4148-9c00-e7ba8f9d94f2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_64abc917-2a1f-4e40-b5b7-702bd1473586_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_912b273e-4e66-45d6-a0a4-7d98ffd20079_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d9e1d032-ae3d-490c-a1fc-27335255f322_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c481688e-6e7b-4148-9c00-e7ba8f9d94f2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_64abc917-2a1f-4e40-b5b7-702bd1473586_lg.PNG"
+    ]
+   ],
+   "explanation": "inner for loop is dependent on i, so for each i we have to check no of times inner loop operating..\nit ll be something like"
+  },
+  {
+   "n": 12,
+   "stem": "It takes O(n) time to find the median in a list of n elements, which are not necessarily in sorted order while it takes only  O(1) time to find the median in a list of n sorted elements. How much time does it take to find the median of 2n elements. which are given as two lists of  sorted elements each?",
+   "options": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1229a013-fcea-40c9-a9d1-313b63ae23c8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3191c6aa-0e3d-4cfe-a492-74669f3e52fb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b4ee6e2c-26e8-4c19-842e-ef3295c6bf55_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d8169a45-6456-4afb-abca-31485a584ed0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4d93fdc7-9f06-461d-b25d-89e57eb019d6_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1229a013-fcea-40c9-a9d1-313b63ae23c8_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3191c6aa-0e3d-4cfe-a492-74669f3e52fb_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b4ee6e2c-26e8-4c19-842e-ef3295c6bf55_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d8169a45-6456-4afb-abca-31485a584ed0_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4d93fdc7-9f06-461d-b25d-89e57eb019d6_lg.PNG"
+    ]
+   ],
+   "explanation": "1) Calculate the medians m1 and m2 of the input arrays ar1[]\nand ar2[] respectively.\n2) If m1 and m2 both are equal.\nreturn m1 (or m2)\n3) If m1 is greater than m2, then median is present in one\nof the below two subarrays.\na) From first element of ar1 to m1 (ar1[0 to n/2])\nb) From m2 to last element of ar2 (ar2[n/2 to n-1])\n4) If m2 is greater than m1, then median is present in one\nof the below two subarrays.\na) From m1 to last element of ar1 (ar1[n/2 to n-1])\nb) From first element of ar2 to m2 (ar2[0 to n/2])\n5) Repeat the above process until size of both the subarrays\nbecomes 2.\n6) If size of the two arrays is 2 then\nthe median.\nMedian = (max(ar1[0], ar2[0]) + min(ar1[1], ar2[1]))/2\nTime complexity O(logn)"
+  },
+  {
+   "n": 13,
+   "stem": "Which of the following statements is TRUE for all sufficiently large n?",
+   "options": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_25789bed-1955-4985-b27c-de8c3d2764a2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_20917cc5-6e0d-451e-a836-03743640cf9f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a36de765-ca3d-49a7-a8f2-263320a7e4cb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4b836de7-5c73-442b-8997-0e1545fc9a95_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_62cb1f89-08b6-464c-bb64-276839fc07b0_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_25789bed-1955-4985-b27c-de8c3d2764a2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_20917cc5-6e0d-451e-a836-03743640cf9f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a36de765-ca3d-49a7-a8f2-263320a7e4cb_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4b836de7-5c73-442b-8997-0e1545fc9a95_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_62cb1f89-08b6-464c-bb64-276839fc07b0_lg.PNG"
+    ]
+   ],
+   "explanation": "Let us take log for each function.\n\nHere, If we consider logn as a term (which is common in all 3), first 1 is a log function, second one is sqrt function and third one is linear function of logn . Order of growth of these functions are well known and log is the slowest growing followed by sqrt and then linear. So, option A is the correct answer here. \nPS: After taking log is we arrive at functions distinguished by some constant terms only, then we can not conclude the order of grpwth of the original functions using the log function. Examples are"
+  },
+  {
+   "n": 14,
+   "stem": "Consider the following code fragment in the C programming language when run on a non-negative integer n.\n int f (int n)\n {\n if (n==0 || n==1)\n return 1;\n else\n return f (n - 1) + f(n - 2);\n }\n Assuming a typical implementation of the language, what is the running time of this algorithm and how does it compare to the optimal running time for this problem?",
+   "options": [
+    "This algorithm runs in polynomial time in n but the optimal running time is exponential in n.",
+    "This algorithm runs in exponential time in n and the optimal running time is exponential in n.",
+    "This algorithm runs in exponential time in n  but the optimal running time is polynomial in n.",
+    "This algorithm runs in polynomial time in n and the optimal running time is polynomial in n.",
+    "The algorithm does not terminate."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "it is fibanacci series generation. it takes exponential time if we won't use dynamic programming.\nif we use dynamic programming then it takes O(n)"
+  },
+  {
+   "n": 15,
+   "stem": "Two alternative packages A and B are available for processing a database having 10^k records. Package A requires  0.0001n^2 time units and package  B requires  10nlog_10ntime units to process n records. What is the smallest value of k for which package B will be preferred over A?",
+   "options": [
+    "12",
+    "10",
+    "6",
+    "5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Trying the values, 5 doesn't satisfy this but 6 satisfies."
+  }
+ ]
+}

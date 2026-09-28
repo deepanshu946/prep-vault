@@ -1,0 +1,212 @@
+{
+ "url": "https://edurev.in/test/27502",
+ "title": "Test: Phase Modulation",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Phase Modulation - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following phase modulation applications is INCORRECT?",
+   "options": [
+    "It is an integral element of many digital transmission coding schemes that support an ample range of wireless technologies such as GSM and Wi-Fi.",
+    "This is very useful in radio waves transmission.",
+    "It is used in digital synthesizers for transferring signals.",
+    "It is also used in satellite television network"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A digital synthesizer is a synthesizer that uses digital signal processing (DSP) techniques to make musical sounds. \nPhase modulation is widely used for transmitting radio waves and is an integral element of many digital transmission coding schemes that support an ample range of wireless technologies such as GSM and Wi-Fi. \nIt is also used in satellite television. \nPhase modulation is used in digital synthesizers for generating waveform and signal and not for transferring signals. (option 3 is incorrect)\nPhase modulation is very useful in radio waves transmission."
+  },
+  {
+   "n": 2,
+   "stem": "In the phase modulated signal, the deviation of frequency is ________.",
+   "options": [
+    "constant",
+    "proportional to both amplitude and frequency",
+    "proportional to frequency",
+    "square of amplitude"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The frequency deviation in a phase-modulated carrier is proportional to the amplitude and frequency of the modulating signal.\nDerivation:\nA general expression for a phase-modulated wave is:\nx_PM (t) = A cos [2πf_ct + k_pm(t)]\nThe instantaneous angle is given as:\nϕi(t) = 2πf_ct + k_p m(t)\nThe instantaneous frequency (in Hz) will be obtained as:\n\nFrequency deviation is given by:\n\nFor a single tone modulation:\nm(t) = A_m sin ω_mt\nThe frequency deviation becomes:"
+  },
+  {
+   "n": 3,
+   "stem": "v = A sin (ω_ct + m sin ω_mt) is the expression for",
+   "options": [
+    "Amplitude modulated signal",
+    "Frequency modulated signal",
+    "Phase modulated signal",
+    "Carrier signal used for modulation"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Analysis:\nLet the carries signal S_c(t) = A_c sin ω_ct\nThe message signal m(t) = A_m sin ω_m t\nSo, the expression of FM is:\n\nIf m: modulation index then:\n\nS_fm(t) = A_c sin [ω_ct – m cos ω_m t]\nSo hence given expression is not FM signal.\nNow,\nThe expression of PM is:\nS_pm(t) = A_c sin (ω_ct + k_p m(t)]\n= A_c sin (ω_c t + k_p A_m sin ω_m t)\nIf m is the modulation index, then:\nS_pm(t) = A_c sin (ω_c t + m sin ω_m t)      \n∴ m = k_p A_m\nHence given expression is of PM signal."
+  },
+  {
+   "n": 4,
+   "stem": "Phase modulation is generally not used for transmission because",
+   "options": [
+    "It needs higher power",
+    "It needs large Antenna Sizes",
+    "It is complex for decoding",
+    "It does not carry much information"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Phase modulation (PM) is a modulation pattern that encodes information as variations in the instantaneous phase of a carrier wave\nPhase modulation is widely used for transmitting radio waves and is an integral part of many digital transmission coding schemes that underlie a wide range of technologies like Wi-Fi, GSM and satellite television\nPhase Modulation is generally not used for transmission because it is complex for decoding"
+  },
+  {
+   "n": 5,
+   "stem": "In which of the following, the phase of the carrier wave changes in accordance with the intensity of light.",
+   "options": [
+    "AM",
+    "PM",
+    "FM",
+    "PAM"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A wave has 3 parameters Amplitude, Phase, and Frequency. Thus there are 3 types of modulation techniques.\nAmplitude Modulation: The amplitude of the carrier is varied according to the amplitude of the message signal or the intensity of light.\nFrequency Modulation: The frequency of the carrier is varied according to the amplitude of the message signal or the intensity of light.\nPhase Modulation: The Phase of the carrier is varied according to the amplitude of the message signal or the intensity of light."
+  },
+  {
+   "n": 6,
+   "stem": "An angle modulated signal with carrier frequency ω_c = 2π × 10^6 rad/s given by ϕ_m(t) = cos(ω_ct + 5 sin (1000πt) + 10 sin (2000πt)). The maximum deviation of the frequency in the angle modulated signal from that of the carrier is ___________ kHz.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Given:\nThe angle modulated signal is given by\nϕ_m(t) = cos(ω_ct + 5 sin (1000πt) + 10 sin (2000πt))\ninstantaneous frequency\n\nWhere ϕt is the phase of angle modulated signal.\n\nIn the above expression\nf_c is the carrier frequency and additional term is the deviation (2500 cos 1000πt + 10, 000 cos cos 2000 πt)\nf_d = 2500 cos 1000πt + 10, 000 cos cos 2000 πt\n(f_D)_max = max (2500 cos 1000πt + 10, 000 cos cos 2000 πt)\n(f_D)_max = (2500 + 10, 000)Hz = 12.5 kHz"
+  },
+  {
+   "n": 7,
+   "stem": "A phase modulated signal can be obtained from frequency modulator by passing the modulating signal through a",
+   "options": [
+    "Differentiator",
+    "Integrator",
+    "High pass filter",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The output of FM modulator is of form\n\nAfter passing the modulating signal through the differentiator we give  as the input to the frequency modulator, i.e.\n\nThe expression of the output signal will be:\n\nThe differentiation of the integral will simply give the original signal.\nWe get a phase modulated signal which is of the form:"
+  },
+  {
+   "n": 8,
+   "stem": "In phase modulated signal, the frequency deviation is proportional to",
+   "options": [
+    "Frequency only",
+    "Amplitude only",
+    "Both (1) and (2)",
+    "none of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The frequency deviation in a phase-modulated carrier is proportional to the amplitude and frequency of the modulating signal both.\nDerivation:\nA general expression for a phase-modulated wave is:\nx_PM (t) = A cos [2πf_ct + k_pm(t)]\nThe instantaneous angle is given as:\nϕi(t) = 2πf_ct + k_p m(t)\nThe instantaneous frequency (in Hz) will be obtained as:\n\nFrequency deviation is given by:\n\nFor a single tone modulation:\nm(t) = A_m sin ω_mt\nThe frequency deviation becomes:"
+  },
+  {
+   "n": 9,
+   "stem": "A message signal m(t) = A_m sin (2πf_mt) is used to modulate the phase of a carrier A_c cos (2πf_ct) to get the modulated signal y(t) = A_c cos (2πf_ct + m(t)). The bandwidth of y(t)",
+   "options": [
+    "depends on A_m but not on f_m",
+    "depends on f_m but not on A_m",
+    "depends on both A_m and f_m",
+    "does not depends on A_m or f_m"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nIf m(t) is the message single & c(t) = A_c cos(ω_ct) is the Carrier signal, then the General expression for a Phase modulated signal is:\nS_PM(t) = A_c cos[ω_ct + k_pm(t)]\nWhere k_p = Phase Sensitivity (rad/Volts)\nAnalysis:\nSPM(t) = A_ccos[ω_ct + kpm(t)] = A_c cos(θ_i)\nInstantaneous Phase θ_i(t) = ω_c(t) + k_pm(t)\nInstantaneous frequency ωi(t) = \n\nPhase deviation Δϕ = kp m(t)\nFrequency deviation Δω = \nDeviation ratio \nAccording to Carson formula, the Bandwidth of a phase-modulated signal is:\nBW = 2(β + 1) ω_m = 2(k_pA_m + 1)ω_m\nHence the Bandwidth depends on both A_m & ω_m\nSo, Option (3) is Correct."
+  },
+  {
+   "n": 10,
+   "stem": "The baseband signal m(t) shown in the figure is phase-modulated to generate the PM signal φ(t) = cos(2πf_ct + km(t)). The time t on the x-axis in the figure is in milliseconds. If the carrier frequency f_c = 50 kHz and k = 10π, then the ratio of the minimum instantaneous frequency (in kHz) to the maximum instantaneous frequency (in kHz) is __________ (rounded off to 2 decimal places).",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1151a09c-32e4-4dd1-87da-3d674a081747_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1151a09c-32e4-4dd1-87da-3d674a081747_lg.jpg"
+   ],
+   "opt_imgs": [],
+   "explanation": "Concept:\nThe instantaneous angular frequency will be obtained by differentiating the instantaneous phase as:   if θ (t) = 2π f_ct + k m(t)\nCalculation:\nGiven Φ(t) = cos (2π f_ct + km(t))\nf_c = 50 kHz\nK = 10 π\n\nPhase of the modulated signal is given by:\nθ (t) = 2π f_ct + k m(t)\nThe instantaneous angular frequency will be obtained by differentiating the instantaneous phase as:\n\nis the slope of the message signal:\nmaximum positive slope (between 0 ≤ t ≤ 1) is 2\nMaximum negative slope (between +1 < t < 3) is:\n= -2/2 = -1\nf_i max = 50 + 5(2) = 60 kHz\nf_i min = 50 – 5(1) = 45 kHz"
+  }
+ ]
+}

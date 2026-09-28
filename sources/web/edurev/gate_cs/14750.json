@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/14750",
+ "title": "Test: Network Layer & Transport Layer- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Network Layer & Transport Layer- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which protocol use link state routing?",
+   "options": [
+    "BGP",
+    "OSPF",
+    "RIP",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Routing information protoco! uses distance vector protocol while open shortest path first is a link state routing."
+  },
+  {
+   "n": 2,
+   "stem": "Which protocol use distance vector routing?",
+   "options": [
+    "OSPF",
+    "BGP",
+    "RIP",
+    "PPP"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Routing information protocol uses a distance vector protocol."
+  },
+  {
+   "n": 3,
+   "stem": "Brouter",
+   "options": [
+    "Is a type of bridge",
+    "Works at all the layers Of OS I model",
+    "Is able to bridge those protocols that are not routable",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Brouter is a device, which is combination of functionality of bridge and router. So, it works till network layer and is able to bridge those protocol that are not routable."
+  },
+  {
+   "n": 4,
+   "stem": "Who can send ICMP error-reporting messages?",
+   "options": [
+    "Routers",
+    "Destination hosts",
+    "Source host",
+    "Both (a) and (b)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both router and destination host can send ICMP error-reporting message to inform the source host about any failure or error occurred in packet."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following is false?",
+   "options": [
+    "Bridges operate at the MAC layer",
+    "Routers filter out unnecessary network traffic and remove it from network segments",
+    "Routers cannot act as bridges",
+    "Routers are often said to implement firewall"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Routers can act as bridges we can use routers to bridge devices to our wireless network."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following is incorrect regarding the Internet Control Message Protocol (ICMP)?",
+   "options": [
+    "When something unexpected occurs in routers those events are reported by the ICMP.",
+    "ICMP is also used to test the connectivity.",
+    "ICMP and BOOTP protocols are equivalent in their usage.",
+    "Each ICMP message type is encapsulated in a IP packet."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "ICMP is error reporting protocol used when something unexpected occurs in routers, used to test connectivity while BOOTP is IP protocol network to automatically assigned an IP address to network devices from a configuration server."
+  },
+  {
+   "n": 7,
+   "stem": "The parameter which gives the probability of the transport layer itself spontaneously terminating a connection due to internal problems is called",
+   "options": [
+    "Protection",
+    "Resilience",
+    "Option negotiation",
+    "Transfer failure"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Resilence is a probability of transport layer to terminate a connection due to internal problems."
+  },
+  {
+   "n": 8,
+   "stem": "To prevent silly window syndrome created by a sender that is sending data at a very slow rate _______ can be used.",
+   "options": [
+    "Clark’s solution",
+    "Nagle’s algorithm",
+    "Both (a) and (b)",
+    "Delayed acknowledgment"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Nagle's algo is used to prevent silly window syndrome created by a sender that send data at a very slow rate."
+  },
+  {
+   "n": 9,
+   "stem": "The division of a message into segments, is a function of the",
+   "options": [
+    "Physical",
+    "Data link",
+    "Transport",
+    "Network"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Message comes from application layer divide into segments at transport layer"
+  },
+  {
+   "n": 10,
+   "stem": "A Go-Back-N ARQ uses a window of size 15. How many bits are needed to define the sequence number?",
+   "options": [
+    "15",
+    "4",
+    "16",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Formula:\nWindow size (Go Back N) = 2^n-1\nWhere n is bits needed\nSo, 15 = 2^n-1\n16 = 2^n\nSo,   n = 4"
+  },
+  {
+   "n": 11,
+   "stem": "In ______ , data are sent or processed at a very inefficient rate, such as 1 byte at a time.",
+   "options": [
+    "Nagle’s syndrome",
+    "Silly window syndrome",
+    "Sliding window syndrome",
+    "Delayed acknowledgment"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Silly window syndrome problem can degrade TCP performance. This problem occurs when data are passed to the sending TCP entity in large blocks, but interactive application on the receiving side reads data T byte at a time."
+  },
+  {
+   "n": 12,
+   "stem": "An ACK number of 1000 in TCP always means that",
+   "options": [
+    "999 bytes have been successfully received",
+    "1000 bytes have been successfully received",
+    "1001 bytes have been successfully received",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since sequence number of byte in any segment in TCP start from any number, so we cannot tell how many bytes successively received, on ACK number 1000."
+  },
+  {
+   "n": 13,
+   "stem": "A TCP message consisting of 2100 bytes is passed to IP for delivery across two networks. The first network can carry a maximum payload of 1200 bytes per frame and the second network can carry a maximum payload of 400 bytes per frame, excluding network overhead. Assume that IP overhead per packet is 20 bytes. What is the total IP overhead in the second network for this transmission?",
+   "options": [
+    "40 bytes",
+    "80 bytes",
+    "120 bytes",
+    "160 bytes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the question they have directly given the payload so 2100 will be divided into 1200 and 904 (900 is not a multiple of 8 so we have to pad 4 bits in order to make it a multiple of 8).\nNow in second network payload is 400 B.\nSo 1200 bytes packet will be divided in 400,400, 400 with each having 20 B header, and 900 will be divided into 400,400 and 104 (4 bits padded) each having 20 B header.\nSo total overhead is 20 x 6 = 120 B."
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following type of ICMP messages need to be encapsulated into an IP datagram?",
+   "options": [
+    "Time exceeded",
+    "Multicasting",
+    "Echo reply",
+    "All of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Time exceeded; echo reply and multicasting ICMP messages needs to be encapsulated into if data gram to the sender side."
+  },
+  {
+   "n": 15,
+   "stem": "Which protocol is exterior routing?",
+   "options": [
+    "BGP",
+    "OSPF",
+    "RIP",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Border Gateway protocol (BGP) is the current exterior gateway routing protocol (EGP)."
+  }
+ ]
+}

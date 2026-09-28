@@ -1,0 +1,506 @@
+{
+ "url": "https://edurev.in/test/5872",
+ "title": "Test: Array & Linked List",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Array & Linked List - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a compact single dimensional array representation for lower triangular matrices (i.e all the elements above the diagonal are zero) of size n X n, non-zero elements, (i.e elements of lower triangle) of each row are stored one after another, starting from the first row, the index of the (i,j)^th  element of the lower triangular matrix in this new representation is:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a6a2ed7c-8970-4a0d-9d10-cbf81b8016d3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_693ef455-2119-478c-8258-de8ab4af95da_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_581ba04b-18dc-4c7f-b0e5-de0857e1ad33_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_aefb7887-809d-46a3-b359-d339fc583aa2_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a6a2ed7c-8970-4a0d-9d10-cbf81b8016d3_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_693ef455-2119-478c-8258-de8ab4af95da_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_581ba04b-18dc-4c7f-b0e5-de0857e1ad33_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_aefb7887-809d-46a3-b359-d339fc583aa2_lg.PNG"
+    ]
+   ],
+   "explanation": "j+(sum of natural number till i-1) because if you form a lower triangular matrix it contains elements in rows 1,2,3,...\nSo C is the correct answer.\nPS: Though not mentioned in question, from options it is clear that array index starts from 1 and not 0."
+  },
+  {
+   "n": 2,
+   "stem": "Let A be a two dimensional array declared as follows:\n A: array [1 …. 10] [1 ….. 15] of integer;\n Assuming that each integer takes one memory location, the array is stored in row-major order and the first element of the array is stored at location 100, what is the address of the element",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a031b4b3-8a2a-4502-a0df-8160c30e02cb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_baf5ecb6-e317-464e-b487-418ed4ec0088_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1ecf061d-8674-4cd4-8ffe-8450c86f9746_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f716f24a-2b05-4170-b6d5-3ddfe82b69b5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3f4bc964-afff-48fa-84a6-58c2dd2876f8_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a031b4b3-8a2a-4502-a0df-8160c30e02cb_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_baf5ecb6-e317-464e-b487-418ed4ec0088_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1ecf061d-8674-4cd4-8ffe-8450c86f9746_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f716f24a-2b05-4170-b6d5-3ddfe82b69b5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3f4bc964-afff-48fa-84a6-58c2dd2876f8_lg.PNG"
+    ]
+   ],
+   "explanation": "A [ LB_1..............UB_1,LB_2.................UB_2 ]\nBA = Base address.\nC = size of each element.\nRow major order.\nLoc(a[i][j]) = BA + [ (i-LB_1) (UB_2 - LB_2 + 1) + (j - LB_2) ] * C.\nColumn Major order\nLoc(a[i][j]) = BA + [ (j-LB_2) (UB_1 - LB_1 + 1) + (i - LB_1) ] * C.\nsubstituting the values. answer is A."
+  },
+  {
+   "n": 3,
+   "stem": "An n * n array ν is defined as follows : \n   \n The sum of the elements of the array v is",
+   "options": [
+    "0",
+    "n-1",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dac7aca3-fe27-4bfa-9c7d-41ab2c2f4dd6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ec509f97-d137-471d-b9d8-b5483973045f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f9813c0c-a6ce-4c4f-9acd-6d09048d1492_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dac7aca3-fe27-4bfa-9c7d-41ab2c2f4dd6_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ec509f97-d137-471d-b9d8-b5483973045f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f9813c0c-a6ce-4c4f-9acd-6d09048d1492_lg.PNG"
+    ]
+   ],
+   "explanation": "The sum of the i^th row and i^th column is 0 as shown below. Since, the numbers of rows = no. of columns, the total sum will be 0."
+  },
+  {
+   "n": 4,
+   "stem": "A program P reads in 500 integers in the range [0, 100] representing the scores of 500 students. It then prints the frequency of each score above 50. What would be the best way for P to store the frequencies?",
+   "options": [
+    "An array of 50 numbers",
+    "An array of 100 numbers",
+    "An array of 500 numbers",
+    "A dynamically allocated array of 550 numbers"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "as we our area of interest is only the 50 numbers so take An array of 50 numbers where A[0] corresponds to 51...A[49]\ncorresponds to 100 then after reading an input just increment the counter in correct position as said above"
+  },
+  {
+   "n": 5,
+   "stem": "The procedure given below is required to find and replace certain characters inside an input character string supplied in array A. The characters to be replaced are supplied in array oldc, while their respective replacement characters are supplied in array newc. Array A has a fixed length of five characters, while arrays oldc and newc contain three characters each.\n However, the procedure is flawed.\n void find_and_replace (char *A, char *oldc, char *newc) {\n for (int i=0; i<5; i++)\n for (int j=0; j<3; j++)\n if (A[i] == oldc[j])\n  A[i] = newc[j];\n }\n The procedure is tested with the following four test cases.\n (1) oldc = “abc”, newc = “dab”    \n (2) oldc = “cde”, newc = “bcd”\n (3) oldc = “bca”, newc = “cda”    \n (4) oldc = “abc”, newc = “bac”\n The tester now tests the program on all input strings of length five consisting of characters ‘a’, ‘b’, ‘c’, ‘d’ and ‘e’ with duplicates allowed. If the tester carries out this testing with the four test cases given above, how many test cases will be able to capture the flaw?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here when the element of array A and oldc match , we replace that array element of A with array element of newc . For every element of A array update occurs maximum one time.\nSimilarly for (2) array element of A has updated with array element of newc less than or equal to one time,\n\nNow, for (3) when i=0 , value of A match with oldc[2] i.e.'a' , and replace with newc[2] i.e. also 'a'. So, no changes\nwhen i=1 value of array A[1]='b'\nmatch with oldc[0]='b' and replace with newc[0]='c'.\nNow, A[1]='c' which equal with next element of oldc[1]='c'.\nSo, replace again with newc[1]='d'.\nNow, we can say here in array A[1] value replace with newc[0] value , and that newc[0] value replace with next newc[1]\nvalue.\n\nSimilarly for (4) here 2 times replacement for A[0] with element newc[0] and newc[1]\nUpdating of newc value with another newc value is calling flaw here\nSo Ans B"
+  },
+  {
+   "n": 6,
+   "stem": "The procedure given below is required to find and replace certain characters inside an input character string supplied in array A. The characters to be replaced are supplied in array oldc, while their respective replacement characters are supplied in array newc. Array A has a fixed length of five characters, while arrays oldc and newc contain three characters each.\n However, the procedure is flawed.\n void find_and_replace (char *A, char *oldc, char *newc) {    \n for (int i=0; i<5; i++)        \n for (int j=0; j<3; j++)            \n if (A[i] == oldc[j])              \n  A[i] = newc[j];\n }\n The procedure is tested with the following four test cases.\n (1) oldc = “abc”, newc = “dab”    \n (2) oldc = “cde”, newc = “bcd”\n (3) oldc = “bca”, newc = “cda”    \n (4) oldc = “abc”, newc = “bac”\n If array A is made to hold the string “abcde”, which of the above four test cases will be successful in exposing the flaw in this procedure?",
+   "options": [
+    "None",
+    "2 only",
+    "3 and 4 only",
+    "4 only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here when the element of array A and oldc match , we replace that array element of A with array element of newc . For every element of A array update occurs maximum one time.\nSimilarly for (2) array element of A has updated with array element of newc less than or equal to one time,\n\nNow, for (3) when i=0 , value of A match with oldc[2] i.e.'a' , and replace with newc[2] i.e. also 'a'. So, no changes\nwhen i=1 value of array A[1]='b'\nmatch with oldc[0]='b' and replace with newc[0]='c'.\nNow, A[1]='c' which equal with next element of oldc[1]='c'.\nSo, replace again with newc[1]='d'.\nNow, we can say here in array A[1] value replace with newc[0] value , and that newc[0] value replace with next newc[1] value.\n\nSimilarly for (4) here 2 times replacement for A[0] with element newc[0] and newc[1]\nUpdating of newc value with another newc value is calling flaw here"
+  },
+  {
+   "n": 7,
+   "stem": "Consider the C function given below. Assume that the array list A contains n (> 0) elements, sorted in ascending order.\n int ProcessArray(int *listA, int x, int n)\n {\n int i, j, k;\n  i = 0;     j = n-1;\n do {\n  k = (i+j)/2;\n if (x <= listA[k]) j = k-1;\n if (listA[k] <= x) i = k+1;\n }\n while (i <= j);\n if (listA[k] == x) return(k);\n else return -1;\n }\n Which one of the following statements about the function Process Array is CORRECT?",
+   "options": [
+    "It will run into an infinite loop when x is not in list A.",
+    "It is an implementation of binary search.",
+    "It will always find the maximum element in list A.",
+    "It will return −1 even when x is present in list A."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By the logic of the algorithm it is clear that it is an attempted implementation of Binary Search. So option C is clearly eliminated. Let us now check for options A and D. A good way to do this is to create small dummy examples (arrays) and implement the algorithm as it is. One may make any array of choice. Running iterations of the algorithm would indicate that the loop exits when the x is not present. So option A is wrong. Also, when x is present, the correct index is indeed returned. D is also wrong. Correct answer is B. It is a correct implementation of Binary Search."
+  },
+  {
+   "n": 8,
+   "stem": "A Young tableau is a 2D array of integers increasing from left to right and from top to bottom. Any unfilled entries are marked with ∞, and hence there cannot be any entry to the right of, or below a ∞. The following Young tableau consists of unique entries.\n \n When an element is removed from a Young tableau, other elements should be moved into its place so that the resulting table is still a Young tableau (unfilled entries may be filled with a ∞). The minimum number of entries (other than 1) to be shifted, to remove 1 from the given Young tableau is _____.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b5d0a00e-ed4a-41d6-9292-56d0f34bbc2f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b5d0a00e-ed4a-41d6-9292-56d0f34bbc2f_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "1.We first need to shift 2 in place of 1 keeping 5 AND 14 intact as it isn't mentioned in the question that the entire row\nelements move.\n2. 4 is shifted up,next to 2(keeping 12 and infinity intact in column 2).\n3. Now in second row 6 is shifted left.\n4.18 shifts up to the second row\n5. And finally 25 is shifted left to the third column.\nSo this takes 5 moves and still maintains the tableau property. Also infinity is placed to the right of 25 and below 23(unfilled entries to be filled with ∞). The final table would look as follows."
+  },
+  {
+   "n": 9,
+   "stem": "Consider an array A [1......n]. It consists of a permutation of numbers 1....n. Now compute another array B [1.....n] as follows:",
+   "options": [
+    "B will be a sorted array.",
+    "B is a permutation of array A.",
+    "Doing the same transformation twice will not give the same array.",
+    "B is not a permutation of array A."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e328ae9a-c8f6-4484-b8a3-e146532b17d1_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e328ae9a-c8f6-4484-b8a3-e146532b17d1_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "B is a permutation of array A\nInfact, B gives the reverse index of all the elements of array A. Since the array A contains numbers [1..n] mapped to the locations [1...n] and A is a permutation of the numbers [1...n], the array B will also be a permutation of the numbers [1...n]. For example:\n. \nTo see that option c is incorrect, let array C be the array attained from doing the same transformation twice, that is, \n\n\nWe can see that C = A, which makes option c incorrect."
+  },
+  {
+   "n": 10,
+   "stem": "In a circular linked list oraganisation, insertion of a record involves modification of",
+   "options": [
+    "One pointer.",
+    "Two pointers.",
+    "Multiple pointers.",
+    "No pointer."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "suppose we have to insert node p after node q then\np->next=q->next\nq->next=p\nso two pointers\nb)"
+  },
+  {
+   "n": 11,
+   "stem": "Linked lists are not suitable data structures for which one of the following problems?",
+   "options": [
+    "Insertion sort",
+    "Binary search",
+    "Radix sort",
+    "Polynomial manipulation"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "LInked list are suitable for\nInsertion sort:->>No need to swap here just find appropriate place and join the link\nPolynomial manipulation:->> Linked List is natural soln for polynomial manipulation .http://iiith.vlab.co.in/?\nsub=21&brch=46&sim=490&cnt=697\nRadix sort:->here we are putting digits according to same position(unit,tens) into buckets;\nwhich can be effectively handle by linked list.\nNot Suitable for\nBinary search:-> Bcz finding mid element itself takes O(n) time.\nSo Option B is ans."
+  },
+  {
+   "n": 12,
+   "stem": "Which of the following statements is true?\n I. As the number of entries in a hash table increases, the number of collisions increases.\n II. Recursive programs are efficient\n III. The worst case complexity for Quicksort is O (n^2)\n IV. Binary search using a linear linked list is efficient",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_784dd2fc-fb93-4fed-8e00-ab5817c4f4ba_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_784dd2fc-fb93-4fed-8e00-ab5817c4f4ba_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Binary search using linked list is not efficient as it will not give O(logn), because we will not be able to find the mid in constant time. Finding mid in linked list takes O(n) time.\nRecursive programs are not efficient because they take a lot of space, Recursive methods will often throw\nStack Overflow  Exception while processing big sets. moreover it has its own advantages too."
+  },
+  {
+   "n": 13,
+   "stem": "The concatenation of two lists is to be performed on O (1) time. Which of the following implementations of a list should be used?",
+   "options": [
+    "Singly linked list",
+    "Doubly linked list",
+    "Circular doubly linked list",
+    "Array implementation of list"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A) & B) Here it is not possble to do it in O(1) , unless we have pointer to end of one list. As we have not given that pointer, A & B are not option.\nD) It is not possible to do here in O(1), because we will need to allocate memory for bigger array to hold both list & Copy it.\nC) It is possible in O(1) as we can break list at any location & connect it anywhere. We don't need to traverse to end of anything here !"
+  },
+  {
+   "n": 14,
+   "stem": "In the worst case, the number of comparisons needed to search a single linked list of length n for a given element is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d5480b79-d37a-4582-8ea8-4c386fbbdec4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_711897f5-8e58-4ff9-85fd-936db0db80fe_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a2fea0fe-9967-4cc6-8b54-b31ac5dbdd09_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2db13b58-ee14-4c4c-a2a0-7cdf0ea24d32_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d5480b79-d37a-4582-8ea8-4c386fbbdec4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_711897f5-8e58-4ff9-85fd-936db0db80fe_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a2fea0fe-9967-4cc6-8b54-b31ac5dbdd09_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2db13b58-ee14-4c4c-a2a0-7cdf0ea24d32_lg.PNG"
+    ]
+   ],
+   "explanation": "A & C is not correct as we can not do binary search in Linked list.\nB seems like average case, be we are asked for worst case.\nWorst case is we do not find the element in list. We might end up searching entire list & comparing with each element. So\nanswer -> D. n"
+  },
+  {
+   "n": 15,
+   "stem": "Consider the function f defined below.\n  struct item {\n int data;\n struct item * next;\n };\n int f(struct item *p) {\n  return ((p == NULL) || (p->next == NULL)|| \n ((p->data <= p ->next -> data) &&\n f(p->next)));\n }\n For a given linked list p, the function  f returns 1 if and only if",
+   "options": [
+    "the list is empty or has exactly one element",
+    "the elements in the list are sorted in non-decreasing order of data value",
+    "the elements in the list are sorted in non-increasing order of data value",
+    "not all elements in the list have the same data value"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It returns 1 if and only if the linked list is sorted in non-decreasing order- B option.\nIt returns 1 if the list is empty or has just 1 element also, but if and only if makes A option false."
+  },
+  {
+   "n": 16,
+   "stem": "A circularly linked list is used to represent a Queue. A single variable p is used to access the Queue. To which node should point such that both the operations enqueue and dequeue can be performed in constant time?",
+   "options": [
+    "rear node",
+    "front node",
+    "not possible with a single pointer",
+    "node next to front"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_85a8e0b3-aa74-478d-9850-cf716b40bb1d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_85a8e0b3-aa74-478d-9850-cf716b40bb1d_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The pointer points to the Rear node.\nEnQueue: Insert newNode after Rear, and make Rear point to the newly inserted node:\n//struct node *newNode;\nnewNode->next = rear->next;\nrear->next = newNode;\nrear=newNode;\nDeQueue: Delete the Front node, and make the second node the front node.\n//rear->next points to the front node.\n//front->next points to the second node.\nstruct node* front;\nfront = rear->next;\nrear->next = front->next;\nfree(front);"
+  },
+  {
+   "n": 17,
+   "stem": "Suppose each set is represented as a linked list with elements in arbitrary order. Which of the operations among  Union, intersection,membership,cardinality will be the slowest?",
+   "options": [
+    "Union only",
+    "intersection membership",
+    "membership, cardinality",
+    "Union, intersection"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "membership is linear search  \ncardinality is linear -  \nfor union we need to ensure no duplicate elements should be present    for each element we need to check if\nthat element exists in other set for intersection also for every element in set1 we need to scan set2"
+  },
+  {
+   "n": 18,
+   "stem": "Let P be a singly linked list. Let Q be the pointer to an intermediate node x in the list. What is the worst-case time complexity of the best-known algorithm to delete the node x from the list?",
+   "options": [
+    "O(n)",
+    "O(log^2 n)",
+    "O(log n)",
+    "O(1)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given a pointer Q to an intermediate node x in a singly linked list. Since x is an intermediate node, we are guaranteed that it is not the last node, meaning a valid next node exists.\nTo delete this node in O(1) time, we can use the following approach rather than traversing the list from the head to find the previous node:\nCopy the data from the next node (x → next) into the current node x.\nUpdate the next pointer of x to bypass the next node and point to x → next → next.\nDelete (free) the next node.\nAlgorithm:\nstruct node *temp = Q → next;\nQ → data = temp → data;\nQ → next = temp → next;\nfree(temp);\nThis process requires only a constant number of operations. Hence, the worst-case time complexity is O(1)."
+  },
+  {
+   "n": 19,
+   "stem": "The following C function takes a singly-linked list of integers as a parameter and rearranges the elements of the list. The list is represented as pointer to a structure. The function is called with the list containing the integers 1, 2, 3, 4, 5, 6, 7 in the given order. What will be the contents of the list after the function completes execution?\n struct node {int value; struct node *next;};\n void rearrange (struct node *list) {\n struct node *p, *q;\n int temp;\n if (!list || !list->next) return;\n p = list; q = list->next;\n while (q) {\n temp = p->value;\n p->value = q->value;\n q->value = temp;\n p = q->next;\n q = p ? p->next : 0;\n }\n }",
+   "options": [
+    "1, 2, 3, 4, 5, 6, 7",
+    "2, 1, 4, 3, 6, 5, 7",
+    "1, 3, 2, 5, 4, 7, 6",
+    "2, 3, 4, 5, 6, 7, 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: B\nInitially p points to the first node and q points to the second node; the loop executes while q is non-NULL.\nEach loop iteration performs three actions: it swaps the values at p and q, then advances p to q->next, and sets q to p ? p->next : 0.\nThus the algorithm swaps values in successive pairs: (node1,node2), (node3,node4), (node5,node6). A final single node with no partner (node7) remains unchanged.\nApplying this to 1, 2, 3, 4, 5, 6, 7 produces after pairwise swaps the list 2, 1, 4, 3, 6, 5, 7."
+  },
+  {
+   "n": 20,
+   "stem": "Consider the following C function that takes a singly-linked list of integers as a parameter.\nstruct node {\n    int data;\n    struct node *next;\n};\n\nvoid fun(struct node *start) {\n    if (start == NULL) return;\n    printf(\"%d \", start->data);\n    if (start->next != NULL)\n        fun(start->next->next);\n    printf(\"%d \", start->data);\n}\nThe function is called with a list containing the integers 1, 2, 3, 4, 5, 6, 7 in the given order. What will be the output produced by the function execution?",
+   "options": [
+    "1 2 3 4 5 6 7 7 6 5 4 3 2 1",
+    "1 3 5 7 7 5 3 1",
+    "1 3 5 7 5 3 1",
+    "2 4 6 6 4 2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us trace the recursive function fun() with the linked list 1 → 2 → 3 → 4 → 5 → 6 → 7 → NULL.\nThe function works as follows:\nIt first prints the data of the current node.\nIf the next node is not NULL, it makes a recursive call to start → next → next (i.e., skipping one node).\nAfter the recursive call returns, it prints the data of the current node again.\nExecution Trace:\nfun(1): Prints 1. Since 1 → next (node 2) is not NULL, it calls fun(3).\nfun(3): Prints 3. Since 3 → next (node 4) is not NULL, it calls fun(5).\nfun(5): Prints 5. Since 5 → next (node 6) is not NULL, it calls fun(7).\nfun(7): Prints 7. Here, 7 → next is NULL. The condition (start → next != NULL) fails, so no further recursive call is made. The function proceeds to print 7 again and returns.\nControl returns to fun(5), which then prints 5 and returns.\nControl returns to fun(3), which then prints 3 and returns.\nControl returns to fun(1), which then prints 1 and returns.\nCombining all the printed values in the order they were outputted, we get: 1 3 5 7 7 5 3 1."
+  }
+ ]
+}

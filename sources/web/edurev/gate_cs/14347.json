@@ -1,0 +1,236 @@
+{
+ "url": "https://edurev.in/test/14347",
+ "title": "Test: Graphs & Hashing- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Graphs & Hashing- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The average search time of hashing, with linear probing will be less if the load factor",
+   "options": [
+    "Is far less than one",
+    "Equals one",
+    "Is far greater than one",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Load factor is the ratio of number of records that are currently present and total number of records that can be present. If the load factor is less, free space will be more. This means probability of collision is less. So, the search time will be less."
+  },
+  {
+   "n": 2,
+   "stem": "A hash table can store a maximum of 10 records. Currently there are records in locations 1, 3, 4, 7, 8, 9, 10. The probability of a new record going into location 2, with a has function resolving collisions by linear probing is",
+   "options": [
+    "0.6",
+    "0.1",
+    "0.2",
+    "0.5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If the new record hashes onto one of the six locations 7, 8, 9, 10, 1 or 2, the location 2 will receive the new record. The probability is 6/10 (as 10 is the total possible number of locations)."
+  },
+  {
+   "n": 3,
+   "stem": "Consider a hashing function that resolves collision by quadratic probing. Assume the address space is indexed from 1 to 8. Which of the following locations will never be probed if a collision occurs at position 4?",
+   "options": [
+    "4",
+    "5",
+    "8",
+    "2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "You can verify that the 1^st, 3^rd, 5^th, 7^th...probes check at location 5.\nThe 2nd, 6^th, 10^th...probes check at location 8. The 4^th, 8^th, 12^th...probes check at location 4. The rest of the address space, will never be probed."
+  },
+  {
+   "n": 4,
+   "stem": "A has table has space for 100 records. What is the probability of collision before the table is 10% full?",
+   "options": [
+    "0.45",
+    "0,5",
+    "0.3",
+    "0.34 (approximately)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If there is only one record, then the probability of a collision will be 1/100. if 2, then 2/100 etc. If 9 then 9/100. So, the required probability is 1 + 2 + 3 ... 9/100 = 0.45."
+  },
+  {
+   "n": 5,
+   "stem": "A hash function randomly distributes records one by one in a space that can hold x number of records. The probability that the m^th record is the first record to result in collision is",
+   "options": [
+    "(x - 1) (x - 2)...(X - (m - 2)) (m - 1) / X^m-1",
+    "(x - 1) (x - 2)...(X - (m - 1)) (m - 1) / X^m-1",
+    "(x - 1) (x - 2)...(X - (m - 2)) (m - 1) / X^m",
+    "(x - 1) (x - 2)...(X - (m - 2)) (m - 1) / X^m+1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Probability for the first record not colliding is x/x.\nProbability for the second record not colliding is x - 1/x. (This is because one place is already occupied. So favorable number of cases is x-1).\nProbability for the third record not colliding is x - 2/x.\nProbability for the (m - 1)^th record not colliding is x - (m - 2)/x.\nNow the next (m^th) record is resulting in a collision. Out of the x places, it should hash to one of the (m - 1) places already, filled. So probability is (m - 1)/x.\nThe required probability is (x/x) (x - 1/x) (x - 2/x) ...(x - (m - 2)/x) (m - 1/x)"
+  },
+  {
+   "n": 6,
+   "stem": "In the given binary tree, using array (the array starts from index 1), you can store the node 4 at location,",
+   "options": [
+    "6^th",
+    "4^th",
+    "5^th",
+    "3^rd"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9402d238-993d-49f4-b5a2-a319bb988369_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9402d238-993d-49f4-b5a2-a319bb988369_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since, 4 is the left child of 3 and 3 have index value 3. So, 4 has index value 2 x [index value of parent 3]\n= 2 x 3 = 6"
+  },
+  {
+   "n": 7,
+   "stem": "A binary tree in which every non-leaf node has non-empty left and right subtrees is called a strictly binary tree. Such a tree with 10 leaf nodes",
+   "options": [
+    "Cannot have more than 19 nodes",
+    "Has exactly 19 nodes",
+    "Has exactly 17 nodes",
+    "Cannot have more than 17 nodes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "10 leaf nodes, where i = internal node and l = leaf node\n\nSo number of nodes in strict binary tree will be:\nNodes = n + (n - 1), n = leaf, (n - 1) internal\n= (2n - 1)\nSo = 10 + (10 - 1)\n= 10 + 9 \n= 19"
+  },
+  {
+   "n": 8,
+   "stem": "The eccentricity of node labeled 5 in the graph in",
+   "options": [
+    "6",
+    "7",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a4774cc0-6e94-496c-a445-68ba13d54c38_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a4774cc0-6e94-496c-a445-68ba13d54c38_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Eccentricity of a given node is the maximum of minimum path from other nodes to the given node.\nCost of minimum path from 1 to 5 is 7 Cost of minimum path from 2 to 5 is 6 Cost of minimum path from 3 to 5 is 4 Cost of minimum path from 4 to 5 is 7 Since the maximum is 7, eccentricity of node 5 is 7."
+  },
+  {
+   "n": 9,
+   "stem": "The center of the graph in above questions is the node labeled",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Find eccentricity of all nodes.\nEccentricity of node 1 is ∞\nEccentricity of node 2 is 6\nEccentricity of node 3 is 8\nEccentricity of node 4 is 5\nEccentricity of node 5 is 7\nCenter of a graph is the node with minimum eccentricity."
+  },
+  {
+   "n": 10,
+   "stem": "In which of the following cases, linked list implementations of sparse matrices consumes the same memory space as the conventional way of storing the entire array?\n (Assume all data-types need the same amount of storage.)",
+   "options": [
+    "5 x 6 matrix with 9 non-zero entries",
+    "5 x 6 matrix with 8 non-zero entries",
+    "6 x 5 matrix with 8 non-zero entries",
+    "6 x 5 matrix with 9 non-zero entries"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Conventional way needs a storage of m x n.\nIn the case of linked list implementation of sparse matrices, storage needed will be m + 3 x (the number of non-zero entries).\nOnly in case (c), both the methods need the same storage of 30."
+  }
+ ]
+}

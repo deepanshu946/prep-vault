@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/28363",
+ "title": "Test: Theory of Computation - 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Theory of Computation - 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The minimum number of states required to recognize an octal number divisible by 3 are/is",
+   "options": [
+    "1",
+    "3",
+    "5",
+    "7"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to the question, minimum of 3 states are required to recognize an octal number divisible by 3."
+  },
+  {
+   "n": 2,
+   "stem": "If an Infinite language is passed to Machine M, the subsidiary which gives a finite solution to the infinite input tape is ______________",
+   "options": [
+    "Compiler",
+    "Interpreter",
+    "Loader and Linkers",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A Compiler is used to give a finite solution to an infinite phenomenon. An example of an infinite phenomenon is Language C, etc."
+  },
+  {
+   "n": 3,
+   "stem": "Given: ∑= {a, b}\n L= {xϵ∑*|x is a string combination}\n ∑4 represents which among the following?",
+   "options": [
+    "{aa, ab, ba, bb}",
+    "{aaaa, abab, ε, abaa, aabb}",
+    "{aaa, aab, aba, bbb}",
+    "All of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "∑* represents any combination of the given set while ∑x represents the set of combinations with length x where x ϵ I."
+  },
+  {
+   "n": 4,
+   "stem": "Moore Machine is an application of:",
+   "options": [
+    "Finite automata without input",
+    "Finite automata with output",
+    "Non Finite automata with output",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Finite automaton with output is categorized din two parts: Moore M/C and Mealy M/C."
+  },
+  {
+   "n": 5,
+   "stem": "For a give Moore Machine, Given Input=’101010’, thus the output would be of length:",
+   "options": [
+    "|Input|+1",
+    "|Input|",
+    "|Input-1|",
+    "Cannot be predicted"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Initial state, from which the operations begin is also initialized with a value."
+  },
+  {
+   "n": 6,
+   "stem": "The output alphabet can be represented as:",
+   "options": [
+    "δ",
+    "∆",
+    "∑",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The tuple definition of Moore and mealy machine comprises one new member i.e. output alphabet as these are finite machines with output."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following is a correct statement?",
+   "options": [
+    "Moore machine has no accepting states",
+    "Mealy machine has accepting states",
+    "We can convert Mealy to Moore but not vice versa",
+    "All of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement a and b is correct while c is false. Finite machines with output have no accepting states and can be converted within each other."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the given are correct?",
+   "options": [
+    "Moore machine has 6-tuples",
+    "Mealy machine has 6-tuples",
+    "Both Mealy and Moore has 6-tuples",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Finite Automaton with Output has a common definition for both the categories."
+  },
+  {
+   "n": 9,
+   "stem": "The ratio of number of input to the number of output in a mealy machine can be given as:",
+   "options": [
+    "1",
+    "n: n+1",
+    "n+1: n",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of output here follows the transitions in place of states as in Moore machine."
+  },
+  {
+   "n": 10,
+   "stem": "The major difference between Mealy and Moore machine is about:",
+   "options": [
+    "Output Variations",
+    "Input Variations",
+    "All of the mentioned",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Mealy and Moore machine vary over how the outputs depends on prior one (transitions) and on the latter one(states)."
+  },
+  {
+   "n": 11,
+   "stem": "Which of the following not an example Bounded Information?",
+   "options": [
+    "fan switch outputs {on, off}",
+    "electricity meter reading",
+    "colour of the traffic light at the moment",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Bounded information refers to one whose output is limited and it cannot be said what were the recorded outputs previously until memorized."
+  },
+  {
+   "n": 12,
+   "stem": "A DFA cannot be represented in the following format",
+   "options": [
+    "Transition graph",
+    "Transition Table",
+    "C code",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A DFA can be represented in the following formats: Transition Graph, Transition Table, Transition tree/forest/Any programming Language."
+  },
+  {
+   "n": 13,
+   "stem": "When are 2 finite states equivalent?",
+   "options": [
+    "Same number of transitions",
+    "Same number of states",
+    "Same number of states as well as transitions",
+    "Both are final states"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Two states are said to be equivalent if and only if they have same number of states as well as transitions."
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following is not an example of finite state machine system?",
+   "options": [
+    "Control Mechanism of an elevator",
+    "Combinational Locks",
+    "Traffic Lights",
+    "Digital Watches"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Proper and sequential combination of events leads the machines to work in hand which includes The elevator, Combinational Locks, Traffic Lights, vending machine, etc. Other applications of Finite machine state system are Communication Protocol Design, Artificial Intelligence Research, A Turnstile, etc."
+  },
+  {
+   "n": 15,
+   "stem": "The complement of a language will only be defined when and only when the __________ over the language is defined.",
+   "options": [
+    "String",
+    "Word",
+    "Alphabet",
+    "Grammar"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is not possible to define the complement of a language without defining the input alphabets. Example: A language which does not consist of substring ‘ab’ while the complement would be the language which does contain a substring ‘ab’."
+  }
+ ]
+}

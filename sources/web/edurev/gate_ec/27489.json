@@ -1,0 +1,386 @@
+{
+ "url": "https://edurev.in/test/27489",
+ "title": "Test: MOSFET Amplifier with CG Configuration",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: MOSFET Amplifier with CG Configuration - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In the following circuit, what is the voltage at the source of the M_1?",
+   "options": [
+    "V_in * R_s / (R_s + 1/_gm)",
+    "V_in * R_s / (R_s + g_m)",
+    "V_in * R_s / (R_s – 1/g_m)",
+    "V_in * R_s / (R_s + 2/g_m)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/78ec76fa-d356-4879-864a-851fa96c132f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/78ec76fa-d356-4879-864a-851fa96c132f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The impedance looking into the source of M_1 is 1/g_m. V_in experiences a potential divider before entering the source of M_1. The voltage drop across R_s is typically the voltage at the source and hence, it is equal to V_in * R_s / (R_s + 1/g_m)."
+  },
+  {
+   "n": 2,
+   "stem": "If Channel Length modulation is neglected, what is the voltage gain from the source to the drain for the CG stage shown below?",
+   "options": [
+    "g_m * R_d * {2R_s / (R_s + 1/g_m)}",
+    "g_m * R_d * {R_s / (R_s + 2/g_m)}",
+    "g_m * R_d * {2R_s / (R_s – 1/g_m)}",
+    "g_m * R_d * {R_s / (R_s + 1/g_m)}"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2ed581d8-61a8-4323-8368-7f6363c76b2e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2ed581d8-61a8-4323-8368-7f6363c76b2e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The voltage gain from the source of M_1 to the drain of M_1 can be found out from a small signal analysis and it’ll turn out to be g_m * R_d. But the input voltage is a result of the potential divider between R_s and 1/g_m. Hence, the overall voltage gain is g_m * R_d * {R_s/ (R_s + 1/g_m)}."
+  },
+  {
+   "n": 3,
+   "stem": "If channel length modulation is neglected, what is the voltage gain for the following circuit from source to drain?",
+   "options": [
+    "g_m * R_d",
+    "g_m * r_o",
+    "g_m * (r_o || R_d)",
+    "-g_m * R_d"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5e4d84c8-cb62-4f3d-81d0-36abf1a144d1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5e4d84c8-cb62-4f3d-81d0-36abf1a144d1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In absence of channel length modulation, r_o = 0. The gain is simply gm * R_d. It should be noted that the CG stage doesn’t invert and hence the voltage gain is not -g_m * R_d."
+  },
+  {
+   "n": 4,
+   "stem": "If channel length modulation is neglected, what is the voltage gain for the following CG stage?",
+   "options": [
+    "R_d/(1/g_m – R_s)",
+    "R_d/(3/g_m + R_s)",
+    "R_d/(1/g_m + R_s)",
+    "R_d/(2/g_m + R_s)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0997be92-3b7d-4cca-9571-2524a5c6b5c2_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0997be92-3b7d-4cca-9571-2524a5c6b5c2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The above circuit is quite similar to the CS stage with degeneration. But the CG stage doesn’t invert and after performing a small signal analysis, the voltage gain comes out to be R_d/(1/g_m + R_s)."
+  },
+  {
+   "n": 5,
+   "stem": "The current gain of a simple CG stage is approximate _______",
+   "options": [
+    "Infinity",
+    "unity",
+    "twice",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The input to a CS stage is at the source of M_1. This current simply flows into the channel and flows out of M_1. Approximately, we can say that the overall current gain is unity since the gain contributes very low current."
+  },
+  {
+   "n": 6,
+   "stem": "If channel length modulation is neglected, what is the voltage gain of the following circuit?",
+   "options": [
+    "– {g_m1 * R_d * g_m2 * R_d1}",
+    "g_m1 * R_d * g_m2 * 2R_d1",
+    "– {g_m1 * R_d * 2g_m2 * R_d1}",
+    "g_m1 * 2R_d * g_m2 * R_d1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6512f587-49f0-45f0-837c-02ebb4be5a49_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6512f587-49f0-45f0-837c-02ebb4be5a49_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a cascade of a CG stage preceding a CS stage. For the CG stage, the voltage gain is g_m * R_d. But after this stage, the signal gets amplified by the CS stage with a factor of –(g_m2* R_d1). Hence, the overall voltage gain is the product of both the factors ie –(g_m1 * R_d * g_m2 * R_d1). Note that since channel length modulation is absent, r_o is not present in the expression of gain."
+  },
+  {
+   "n": 7,
+   "stem": "If channel length modulation is neglected, what is the voltage gain for the following circuit?",
+   "options": [
+    "– {g_m1 * R_d * R_d / (1/g_m2 + R_s)}",
+    "– (g_m1 * 2R_d * R_d / R_s)",
+    "– {g_m1 * R_d * R_d / (1/g_m2 + R_s)}",
+    "– {g_m1 * R_d * R_d / (1/g_m2 + 2R_s)}"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a cascade of a CG stage preceding a CS stage. For the CG stage, the voltage gain is g_m * R_d. But after this stage, the signal gets amplified by a degenerated CS stage with a factor of -Rd / (1/g_m2 + R_s). Hence, the overall voltage gain is the product of both the factors i.e. – {g_m1 * R_d * R_d / (1/g_m2 + R_s)}. Note that the input impedance looking into M_2 is infinite ad hence the voltage gain of the C.G. stage remains unaffected by the C.S. stage (for low frequency operations only)."
+  },
+  {
+   "n": 8,
+   "stem": "If channel length modulation is neglected, what is the voltage gain of the following circuit?",
+   "options": [
+    "g_m2/g_m1",
+    "– {g_m2 * R_d * g_m1 * R_1}",
+    "R_d/g_m2",
+    "0"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/abab3a51-6c65-4aed-8e7d-36cb29db269d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/abab3a51-6c65-4aed-8e7d-36cb29db269d_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The impedance looking into the source of M_1 is 1/g_m1. Hence, the product of this times the transconductance of M_2 will be the overall voltage gain i.e. g_m2/g_m1. Note that the gain is function of only the intrinsic parameters of the MOSFET and independent of other parameters."
+  },
+  {
+   "n": 9,
+   "stem": "What is the input impedance of the following CG stage?",
+   "options": [
+    "1/g_m",
+    "2* R_s || 1/g_m",
+    "R_s || 1/g_m",
+    "R_s || 2/g_m"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/08f4cce0-a160-4132-bcd4-fe4507009502_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/08f4cce0-a160-4132-bcd4-fe4507009502_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The input impedance can be calculated by performing a small signal analysis at the input node. We need to set V_g and V_dd to 0V and apply a small input voltage at the source. Now, the impedance looking into the source is 1/g_m and R_s is parallel to this impedance. Hence, the total input impedance is R_s || 1/gm."
+  },
+  {
+   "n": 10,
+   "stem": "What is the input impedance for the following circuit?",
+   "options": [
+    "r_o",
+    "1/g_m",
+    "R_d || r_o",
+    "Infinite"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/438d9ab0-ea0f-4e6b-b510-e3175de87397_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/438d9ab0-ea0f-4e6b-b510-e3175de87397_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The input to the CG stage is placed at the source of M_1. The impedance looking into the node of M_1 is simply 1/g_m. Hence, the input impedance is 1/g_m. R_d || r_o is the output impedance if channel length modulation is present."
+  },
+  {
+   "n": 11,
+   "stem": "If channel length modulation is present, what is the output impedance of the following circuit?",
+   "options": [
+    "R_d",
+    "R_d || r_o",
+    "r_o",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ddf52372-dc93-4ea6-8b8c-0db200b61a02_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ddf52372-dc93-4ea6-8b8c-0db200b61a02_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In presence of channel length modulation, r_o appears to be in parallel to R_d. Hence, the total output impedance becomes R_d || r_o. In the absence of channel length modulation, the output impedance is R_d only."
+  },
+  {
+   "n": 12,
+   "stem": "If channel length modulation is present. what is the overall output impedance of the following CG stage?",
+   "options": [
+    "R_d || {R_s*(1+g_m * r_o) + r_o}",
+    "R_d || {R_s*(1+g_m * r_o) + 2r_o}",
+    "R_d || {R_s*(1+g_m * r_o) – r_o}",
+    "R_d || {R_s*(2+g_m * r_o) + r_o}"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/57ce6107-053e-4294-83fb-c87f367b6e38_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/57ce6107-053e-4294-83fb-c87f367b6e38_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The impedance looking into the drain of M_1 would be similar to that of a CS stage with source degeneration. That implies the impedance is R_s*(1+g_m * r_o) + r_o. But this impedance is parallel to R_d. Hence, the overall output impedance becomes R_d || {R_s*(1+g_m* r_o) + r_o}."
+  },
+  {
+   "n": 13,
+   "stem": "The voltage gain of a simple CG stage is greater than that of a follower.",
+   "options": [
+    "True",
+    "False",
+    "Can not be determined",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The voltage gain of a follower is always less than that of a CG stage. This can be proven by a small signal analysis that the voltage gain for a follower is R_s/(1/g_m + R_s) while that of the CG stage is g_m * R_d. Hence the above statement is true."
+  },
+  {
+   "n": 14,
+   "stem": "If channel length modulation is present, what is the voltage gain of the following circuit?",
+   "options": [
+    "g_m1 * (R_d || r_o1) * g_m2 * R_d1",
+    "– {g_m1 * R_d * g_m2 * 2(R_d1 || r_o2)}",
+    "– {g_m1 * (R_d || r_o1) * g_m2 * (R_d1 || r_o2)}",
+    "g_m1 * 2R_d * g_m2 * R_d1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/17410933-c930-4cdd-ae59-bfa92f20ac26_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/17410933-c930-4cdd-ae59-bfa92f20ac26_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a cascade of a CG stage preceding a CS stage. For the CG stage, the voltage gain is g_m * (R_d || r_o1). But after this stage, the signal gets amplified by the CS stage with a factor of – {g_m2 * (R_d1 || r_o2)}. Hence, the overall voltage gain is the product of both the factors i.e. – {g_m1 * (R_d || r_o1) * g_m2 * (R_d1 || r_o2)}. Note that the input impedance looking into M_2 is infinite ad hence the voltage gain of the CG stage is typically unaffected by the CS stage (for low frequency operations only)."
+  },
+  {
+   "n": 15,
+   "stem": "If channel length modulation is neglected, what is the overall voltage gain of the following circuit?",
+   "options": [
+    "– {g_m1 * (R_d || 1/g_m2) * (R_d1/ (1/g_m2 + R_d))}",
+    "– {g_m1 * (R_d || 1/g_m2) * g_m2 * 2R_d1}",
+    "– {g_m1 * R_d * g_m2 * R_d1}",
+    "– {g_m1 * 1/g_m2 * g_m2 * R_d1}"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e440d508-3acf-4898-99b9-d8bab40c8db0_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e440d508-3acf-4898-99b9-d8bab40c8db0_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a cascade of CS stage preceding a CG stage. The voltage gain of the first stage is – (g_m1 * R_d || 1/g_m2). This is because the drain of M_1 is connected to the source of M_2 and the impedance looking into the source of M_2 is 1/g_m2. Now, the source of the CG stage is connected to R_d and hence the voltage gain due to this stage is affected by source degeneration and the voltage gain is R_d1/ (1/g_m2 + R_d). The overall voltage gain is – {g_m1 * (R_d || 1/g_m2) * (R_d1/ (1/g_m2 + R_d))}."
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "url": "https://edurev.in/test/14701",
+ "title": "Test: Functional Dependencies & Normalization- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Functional Dependencies & Normalization- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A functional dependency of the form X → Y is trivial if",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2ba065c5-41c8-4c90-8cd8-aec7a13796ef_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/23ad1907-a9ba-4c01-8448-5ca47784406d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/941d02e6-85ac-45e1-801f-f4ea97a57136_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/012d415c-0a95-4c7f-ae2d-ddc13b6c45cc_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2ba065c5-41c8-4c90-8cd8-aec7a13796ef_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/23ad1907-a9ba-4c01-8448-5ca47784406d_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/941d02e6-85ac-45e1-801f-f4ea97a57136_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/012d415c-0a95-4c7f-ae2d-ddc13b6c45cc_lg.jpg"
+    ]
+   ],
+   "explanation": "A trivial functional dependency is a database dependency that occurs when describing a functional dependency of an attribute or of a collection of attributes that includes the original attribute.\nSo, Option c is correct answer."
+  },
+  {
+   "n": 2,
+   "stem": "In an entity relationship, y is the dominant entity and x is a subordinate entity. Which of the following is/are incorrect?",
+   "options": [
+    "Operationally , if y is deleted, so is x",
+    "x is existence dependent on y",
+    "Operationally x is deleted, so is y",
+    "Operationally, x is deleted, y remains the same"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1. y is dominant entity.\n2. x is subordinate entity..\nSince, y is dominant entity. So does not depend on any other and x is subordinate. So x is existence dependent on y and deletion of x does not effect y, So, x is detected, so y is incorrect."
+  },
+  {
+   "n": 3,
+   "stem": "Relations produced from an E-R model will always be in",
+   "options": [
+    "First normal form",
+    "Second normal form",
+    "Third normal form",
+    "Fourth normal form"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Relations produced from E-R model generally in 1-NF form."
+  },
+  {
+   "n": 4,
+   "stem": "Let R be a relation schema. Which of the following statements about the relation R are correct?\nR will necessarily have a composite candidate key if R is in BCNF but not in 4NF.\nIf R is in 3NF and every candidate key of R is simple, then R is in BCNF.\nIf R is in BCNF and R has at least one simple candidate key, then R is in 4NF.\nIf R is in 3NF and every candidate key of R is simple, then R is in 5NF.",
+   "options": [
+    "1 and 4 only",
+    "2 and 3 only",
+    "1, 2 and 3 only",
+    "1, 2, 3 and 4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us analyze each statement based on the definitions of Normal Forms:\nStatement 1 is correct. A relation is in Boyce-Codd Normal Form (BCNF) if every determinant is a superkey. It is in Fourth Normal Form (4NF) if for every non-trivial Multivalued Dependency (MVD) X →→ Y, X is a superkey. If R is in BCNF but not in 4NF, it must contain a non-trivial MVD X →→ Y where X is not a superkey. If R had a simple (single-attribute) candidate key, any such MVD would force a Functional Dependency (FD) X → Y violating BCNF. Thus, a relation in BCNF but not in 4NF cannot have any simple candidate keys; all its candidate keys must necessarily be composite.\nStatement 2 is correct. A relation is in 3NF if for every non-trivial FD X → A, either X is a superkey or A is a prime attribute. If R is not in BCNF, there exists an FD X → A where X is not a superkey. Since R is in 3NF, A must be prime. If all candidate keys are simple, any prime attribute constitutes a candidate key by itself, meaning A is a candidate key. This would imply A → X, making X a superkey (since A determines all attributes), which contradicts the assumption. Hence, R must be in BCNF.\nStatement 3 is correct. As proved in Statement 1, a relation in BCNF with at least one simple candidate key cannot have non-trivial MVDs that violate 4NF. Therefore, it is guaranteed to be in 4NF.\nStatement 4 is correct. This follows from a standard relational database theorem (originally by Date and Fagin): If a relation is in 3NF and all its candidate keys are simple, it is not only in BCNF and 4NF, but it is also in 5NF (Projection-Join Normal Form). Such a relation cannot have any non-trivial Join Dependencies (JDs) that are not implied by its candidate keys.\nSince all four statements are correct, the right choice is Option D."
+  },
+  {
+   "n": 5,
+   "stem": "Consider the relation:\n Employee (Emp-No, Emp-name, salary, project- no, due-date)\n (Assuming an 1-1 relationship between project and employees)\n Project-no is functionally dependent on",
+   "options": [
+    "Emp-name",
+    "Emp-no",
+    "Due -date",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The relation EMPLOYEE has one to one relation b/w project and employee i.e. each employee has being assigned a project and each project is associated with only one employee, hence project- number is functionally dependent on Emp-no."
+  },
+  {
+   "n": 6,
+   "stem": "Let R ( a, b, c) and S (d, e, f) be two relations in which d is the foreign key of S that refers to the primary key of R. Consider the following four operations.\n 1. Insert into R\n 2. Insert into S\n 3. Delete from R\n 4. Delete from S\n Which of the following is true about the referential integrity constraint about?",
+   "options": [
+    "None of them can cause any violation",
+    "All of them can cause violation",
+    "Operations (1) and (4) can cause violation",
+    "Operations (2) and (3) can cause violation"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "R (a, b, d, c) and S (e,f)\n1. Insertion into R does not create any violation,\n2. Insertion into S create violation.\n3. Deletion in S does not create any violation.\n4. Deletion in R can create violation."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following set of functional dependencies on the scheme (A, B, C).\n A —> BC, B —> C, A —> B ,A B —> C\n The canonical cover for this set is",
+   "options": [
+    "A → B and B → C",
+    "A → BC and AB → C",
+    "A → BC and A → B",
+    "A → BC and B → C"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the given FDs,\n\n1) Convert elements on LHS as singleton\n\n           Thus, A -> BC can be written as A-> B and A->C\n\n2) Remove composite attributes from LHS\n\n           Here, AB -> C can be written as A -> C, because we have an FD {A -> B}.\n\n3) Remove redundant attributes\n\n        We have FD = {A -> B, A -> C , B -> C}\n\n       this is a transitive depenency A -> B -> C. After remove redundancy, we get A->B, B->C.\n\nOption A is the required answer"
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following statement is false?",
+   "options": [
+    "Any relation can be decomposed into a number of relations that are in third normal form, such decomposition is lossless and preserves the dependencies.",
+    "Any relation can be decomposed losslessly into relations in BCNF and decomposition into BCNF always preserve dependency.",
+    "The decomposition approach using the BCNF may produce inter-relational join constraints.",
+    "A decomposition of relation, into BCNF is not unique."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "BCNF relation may or may not preserve dependency also any relation cannot be necessarily decomposed into BCNF relation,"
+  },
+  {
+   "n": 9,
+   "stem": "Given the relation R(A, B, C, D) with functional dependencies F = {A → B, A → C, A → D}, and the decomposition into relations R1(A, B, D) with functional dependencies F1 = {A → B, A → D} and R2(B, C) with functional dependencies F2 = {}, determine if the decomposition is dependency-preserving.",
+   "options": [
+    "This is not dependency-preserving relation.",
+    "This is dependency-preserving relation.",
+    "This is partially dependency preserving relation.",
+    "This is non-dccomposable relation with full dependency preserving."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Clearly we can see that B is the common attribute and B is not candidate key of any of the decomposed relations. Hence, dependency is not preserved."
+  },
+  {
+   "n": 10,
+   "stem": "R = (A, B, C, D, E, F)\n R_1 - (A, B)\n R_2 = (C,D,E)\n R_3 = (A, C, F)\n F= {A→B; C → DE ; AC → F;}\n ​Does the above FD’s has lossless join property?",
+   "options": [
+    "Yes",
+    "No",
+    "Data insufficient",
+    "Cannot be determine"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "R = {A, B, C, D, E, F}\nF = {A → B , C → DE, AC → F)\nR_1 = ( A B )\nR_2 =.{C,D,E}\nR_3 = {A, C, F}\n\n\nConvert b to a in 3^rd row convert b to a in 3^rd row. Since 3^rd row contains all ‘a’s hence the relation has lossless join property."
+  },
+  {
+   "n": 11,
+   "stem": "Which of the following lists represents the non-trivial Multivalued Dependencies (MVDs) satisfied by a relation R(A, B, C) that has the following tuples: (a₁, b₁, c₁), (a₁, b₁, c₂), (a₂, b₁, c₁), (a₂, b₁, c₃)?",
+   "options": [
+    "A →→ B, A →→ C",
+    "C →→ A, C →→ B",
+    "A →→ B, A →→ C, C →→ A, C →→ B",
+    "B →→ A, B →→ C, A →→ B, A →→ C"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the non-trivial Multivalued Dependencies (MVDs) of the form X →→ Y, we must check if swapping the Y values between any two tuples with the same X values results in tuples that are also present in the relation.\nCheck A →→ B (and A →→ C):\nFor A = a₁, the tuples are (a₁, b₁, c₁) and (a₁, b₁, c₂).\nSwapping their B values (b₁ and b₁) yields the exact same tuples, which are present in R.\nFor A = a₂, the tuples are (a₂, b₁, c₁) and (a₂, b₁, c₃).\nSwapping their B values yields the exact same tuples, which are in R.\nThus, A →→ B (and by complementation, A →→ C) holds.\nCheck B →→ A (and B →→ C):\nFor B = b₁, all four tuples share this value. Let's take (a₁, b₁, c₂) and (a₂, b₁, c₃).\nIf B →→ A holds, swapping their A values should produce (a₂, b₁, c₂) and (a₁, b₁, c₃).\nNeither of these resulting tuples is present in R. Thus, B →→ A does NOT hold.\nCheck C →→ A (and C →→ B):\nFor C = c₁, the tuples are (a₁, b₁, c₁) and (a₂, b₁, c₁).\nSwapping their A values (a₁ and a₂) yields (a₂, b₁, c₁) and (a₁, b₁, c₁), which are the exact same tuples and are present in R.\nFor C = c₂ and C = c₃, there is only one tuple each, so the condition holds trivially.\nThus, C →→ A (and by complementation, C →→ B) holds.\nTherefore, the non-trivial MVDs satisfied by R are A →→ B, A →→ C, C →→ A, C →→ B."
+  },
+  {
+   "n": 12,
+   "stem": "From the following instance of a relation schema R(A, B, C), we can conclude that:",
+   "options": [
+    "A functionally determines B and B functionally determines C.",
+    "A functionally determines B and C",
+    "A functionally determines B and B does not functionally determine C.",
+    "A does not functionally determine C."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/46b001b9-d664-4b45-a24f-a088f63085ba_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/46b001b9-d664-4b45-a24f-a088f63085ba_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Generally Normalization is done on the schema itself. From the relational instance given,we may strike out FD s that do not hold. e.g.B does not functionally determine C(This is true). But we cannot say that A functionally determines B for the entire relation itself. This is because that, A->B holds for this instance, but in future there might be some tuples added to the instance that may violate A->B. So overall on the relation we cannot conclude that A->B, from the relational instance which is just a subset of an entire relation."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following relation schema R and the set of functional dependencies F:\nR(A, B, C, D, E)\nF = { A → BC, CD → E, B → D, E → A }\nThe candidate keys for R are ___________.",
+   "options": [
+    "A, E, BC",
+    "A, E, CD",
+    "A, E, BC, CD",
+    "A, E, AB, CD"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the relation schema R(A, B, C, D, E) and the set of functional dependencies:\nF = { A → BC, CD → E, B → D, E → A }\nTo find the candidate keys, we determine the attribute closures:\nA⁺ = {A, B, C, D, E} (using A → BC, then B → D, and CD → E). Since A⁺ contains all attributes, A is a candidate key.\nE⁺ = {A, B, C, D, E} (using E → A, and since A⁺ gives all attributes). Thus, E is a candidate key.\nNow, let's check composite keys that can determine A or E:\nTo determine E, we need C and D. Let's check the closure of CD:\n(CD)⁺ = {C, D, E, A, B} (using CD → E, E → A, A → BC). Thus, CD is a candidate key.\nTo determine D (which is part of CD), we can use B. Let's replace D with B in CD, giving BC. Let's check its closure:\n(BC)⁺ = {B, C, D, E, A} (using B → D, then CD → E, E → A). Thus, BC is a candidate key.\nChecking other combinations does not yield any new minimal superkeys (e.g., B⁺ = {B, D}, C⁺ = {C}).\nTherefore, the candidate keys for R are A, E, BC, and CD."
+  },
+  {
+   "n": 14,
+   "stem": "A given relation is known to be in third normal form (3NF). Select the statement which can be inferred from this.",
+   "options": [
+    "All attributes contribute to the primary key.",
+    "Every non-prime attribute determines the primary key.",
+    "Every non-prime attribute is non-transitively dependent on the primary key.",
+    "Every determinant is a candidate key."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By definition, a relation schema is in Third Normal Form (3NF) if, for every non-trivial functional dependency X → A, either:\nX is a superkey, or\nA is a prime attribute (part of some candidate key).\nThis definition strictly implies that no non-prime attribute can be transitively dependent on the primary key. If a non-prime attribute A was transitively dependent on a primary key PK, there would exist a non-key attribute (or set) X such that PK → X and X → A. Since X is not a superkey and A is non-prime, the dependency X → A would directly violate the 3NF conditions.\nThus, we can reliably infer that in a 3NF relation, every non-prime attribute is non-transitively dependent on the primary key."
+  },
+  {
+   "n": 15,
+   "stem": "A relation Empdtl is defined with attribute empcode (unique), name, street, city, state and pincode. For any pincode, there is only one city and state. Also, for any given street, city and state, there is just one pincode. in normalization terms, Empdtl is a relation in",
+   "options": [
+    "2 NF and hence also in 1NF",
+    "1 NF Only",
+    "3 NF and hence also in 2 NF and 1NF",
+    "BCNF and hence also in 3 NF, 2 NF an 1 NF"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1) Pin code →  city, state\n2) Street, city, state →  pin code\nThe candidate keys of relation is empcode as it uniquely identifies the relation.\nHence, it is in 2NF and therefore, also in 1NF."
+  }
+ ]
+}

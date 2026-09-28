@@ -1,0 +1,485 @@
+{
+ "url": "https://edurev.in/test/3332",
+ "title": "Test: Binary Search Trees- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Binary Search Trees- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A Binary Search Tree (BST) stores values in the range 37 to 573. Consider the following sequence of keys.\n I. 81, 537, 102, 439, 285, 376, 305\n II. 52, 97, 121, 195, 242, 381, 472\n III. 142, 248, 520, 386, 345, 270, 307\n IV. 550, 149, 507, 395, 463, 402, 270\n Q. Suppose the BST has been unsuccessfully searched for key 273. Which all of the above sequences list nodes in the order in which we could have encountered them in the search?",
+   "options": [
+    "III only",
+    "I and III only",
+    "III and IV only",
+    "II and III only"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Key to be searched 273:\nI) 81, 537, 102, 439, 285, 376, 305 is not correct\nWe cannot go to 376 from 285 as 273 is smaller than 285.\nII) 52, 97, 121, 195, 242, 381, 472 is not correct.\nWe cannot go to 472 from 381 as 273 is smaller than 381.\nIII) 142, 248, 520, 386, 345, 270, 307 is correct\n\n550, 149, 507, 395, 463, 402, 270 is not correct. We cannot go to 463 from 395 in search of 273"
+  },
+  {
+   "n": 2,
+   "stem": "A Binary Search Tree (BST) stores values in the range 37 to 573. Consider the following sequence of keys. \n I. 81, 537, 102, 439, 285, 376, 305 \n II. 52, 97, 121, 195, 242, 381, 472 \n III. 142, 248, 520, 386, 345, 270, 307 \n IV. 550, 149, 507, 395, 463, 402, 270 \n \n Q. Which of the following statements is TRUE?",
+   "options": [
+    "I, II and IV are inorder sequences of three different BSTs",
+    "I is a preorder sequence of some BST with 439 as the root",
+    "II is an inorder sequence of some BST where 121 is the root and 52 is a leaf",
+    "IV is a postorder sequence of some BST with 149 as the root"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A: I and IV are not in ascending order \nB: If 439 is root, It should be 1st element in preorder \nD: IV is a postorder sequence of some BST with 149 as the root, => False"
+  },
+  {
+   "n": 3,
+   "stem": "How many distinct BSTs can be constructed with 3 distinct keys?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "9"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "^2nC_n/(n+1) = ^6C_3/4 = 5"
+  },
+  {
+   "n": 4,
+   "stem": "What is the worst case possible height of Red-Black tree? Assume base of Log as 2 in all options",
+   "options": [
+    "2Log(n+1)",
+    "1.44 Logn",
+    "4Logn",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "Is the following statement valid? A Red-Black Tree which is also a perfect Binary Tree can have all black nodes",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    []
+   ],
+   "explanation": "A perfect BST with all black nodes doesn't violate any of the Red-Black tree properties."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following operations are used by Red-Black trees to maintain balance during insertion/deletion?\n a) Recoloring of nodes\n b) Rotation (Left and Right)",
+   "options": [
+    "Only a",
+    "Only b",
+    "Both a and b",
+    "Neither a nor b"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both recoloring and rotation operations are used during insertion and deletion."
+  },
+  {
+   "n": 7,
+   "stem": "A program takes as input a balanced binary search tree with n leaf nodes and computes the value of a function g(x) for each node x. If the cost of computing g(x) is min{no. of leaf-nodes in left-subtree of x, no. of leaf-nodes in right-subtree of x} then the worst-case time complexity of the program is",
+   "options": [
+    "Θ(n)",
+    "Θ(nLogn)",
+    "Θ(n^2)",
+    "Θ(n^2log n)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The recurrence relation for the recursive function is T(N) = 2 * T(N/2) + n/2\nWhere N is the total no. of nodes in the tree.\nT(N) = 2 * (2*T(N/2) + n/2) + n/2\n= 4 * T(N/2) + 3(n/2)\nSolve this till T(1) i.e. till we reach the root.\nT(N) = c * T(N / 2^i) + (2*i - 1) * (n/2)\nWhere i = lg(N)\n= lg((2n - 1) / 2)\nO(c * T(N / 2^i) + (2*i - 1) * (n/2)) reduces to\nO((2*i - 1) * (n/2))\nO((2*( lg((2n - 1) / 2)) - 1) * (n/2)) ...sub the value of i.\nO(n * ln(n))"
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following is TRUE?",
+   "options": [
+    "The cost of searching an AVL tree is θ (log n) but that of a binary search tree is O(n)",
+    "The cost of searching an AVL tree is θ (log n) but that of a complete binary tree is θ (n log n)",
+    "The cost of searching a binary search tree is O (log n ) but that of an AVL tree is θ(n)",
+    "The cost of searching an AVL tree is θ (n log n) but that of a binary search tree is O(n)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "AVL tree is a balanced tree.\nAVL tree's time complexity of searching = θ(logn) \nBut a binary search tree, may be skewed tree, so in worst case BST searching time = θ(n)"
+  },
+  {
+   "n": 9,
+   "stem": "Given two Balanced binary search trees, B1 having n elements and B2 having m elements, what is the time complexity of the best known algorithm to merge these trees to form another balanced binary tree containing m+n elements ?",
+   "options": [
+    "O(m+n)",
+    "O(mlogn)",
+    "O(nlogm)",
+    "O(m^2 + n^2)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "O(m+n) as we can first perform inorder on both the trees and store them in two separate arrays. Now we have two sorted sequences and we can merge them in O(m+n) using standard merge algorithm and on the final sorted array we can use the binary search to create the tree using Recursion. Recursively adding middle element at the root and repeating the same process for left and right subarrays."
+  },
+  {
+   "n": 10,
+   "stem": "The worst case running time to search for an element in a balanced in a binary search tree with n2^n elements is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4d142bd5-dbe0-42d7-814b-0d4d6ea60774_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c68b6d5a-9394-431b-836e-d6a94c3432ac_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e6d9afff-ae20-4f2e-a14c-8ffe65dd6758_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4f2c10a3-60d4-4b8b-8627-1784ffb24fa1_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4d142bd5-dbe0-42d7-814b-0d4d6ea60774_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c68b6d5a-9394-431b-836e-d6a94c3432ac_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e6d9afff-ae20-4f2e-a14c-8ffe65dd6758_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4f2c10a3-60d4-4b8b-8627-1784ffb24fa1_lg.PNG"
+    ]
+   ],
+   "explanation": "Time taken to search an element is where h is the height of Binary Search Tree (BST). The growth of height of a balanced BST is logerthimic in terms of number of nodes. So the worst case time to search an element would be which is Which is] which can be written as."
+  },
+  {
+   "n": 11,
+   "stem": "What is the maximum height of any AVL-tree with 7 nodes? Assume that the height of a tree with a single node is 0.",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "AVL trees are binary trees with the following restrictions. 1) the height difference of the children is at most 1. 2) both children are AVL trees Following is the most unbalanced AVL tree that we can get with 7 nodes"
+  },
+  {
+   "n": 12,
+   "stem": "What is the worst case possible height of AVL tree?",
+   "options": [
+    "2Logn \n Assume base of log is 2",
+    "1.44log n \n Assume base of log is 2",
+    "Depends upon implementation",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/994d7c0a-5951-4ade-90e1-9d1976dd3265_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/994d7c0a-5951-4ade-90e1-9d1976dd3265_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 13,
+   "stem": "Which of the following is AVL Tree?",
+   "options": [
+    "Only A",
+    "A and C",
+    "A, B and C",
+    "Only B"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b78d7cba-e808-4be0-b904-289fce1e9482_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b78d7cba-e808-4be0-b904-289fce1e9482_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A Binary Search Tree is AVL if balance factor of every node is either -1 or 0 or 1. Balance factor of a node X is [(height of X->left) - (height of X->right)]. In Tree B, the node with value 50 has balance factor 2. That is why B is not an AVL tree."
+  },
+  {
+   "n": 14,
+   "stem": "Consider the following AVL tree.\n \n  \n Q. Which of the following is updated AVL tree after insertion of 70",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5b2d5c84-c0be-46d4-91e9-41d7302c7d99_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_95f2ff7a-bdf8-498c-8c67-4ca0cba9cc71_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fc43d31f-d71c-480c-a2cb-b5b1c3938484_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c2aa4e9f-7149-4fe5-969e-8dce0939067a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0395a030-1062-4222-bd57-0006d9886a00_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5b2d5c84-c0be-46d4-91e9-41d7302c7d99_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_95f2ff7a-bdf8-498c-8c67-4ca0cba9cc71_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fc43d31f-d71c-480c-a2cb-b5b1c3938484_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c2aa4e9f-7149-4fe5-969e-8dce0939067a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0395a030-1062-4222-bd57-0006d9886a00_lg.PNG"
+    ]
+   ],
+   "explanation": "Refer following for steps used in AVL insertion. AVL Tree | Set 1 (Insertion)\nAfter insertion of 70, tree becomes following\n\nWe start from 50 and travel up. We keep travelling up till we find an unbalanced node. In above case, we reach the node 60 and see 60 got unbalanced after insertion and this is Right Left Case. So we need to apply two rotations"
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following is a self-adjusting or self-balancing Binary Search Tree",
+   "options": [
+    "Splay Tree",
+    "AVL Tree",
+    "Red Black Tree",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "See Splay Tree, AVL Tree and Red Black Tree"
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following left-rotate and right-rotate functions commonly used in self-adjusting BSTs\n \n Q. \n Which of the following is tightest upper bound for left-rotate and right-rotate operations.",
+   "options": [
+    "O(1)",
+    "O(Logn)",
+    "O(LogLogn)",
+    "O(n)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ee0c1b35-0d66-4d67-81da-e1bab41e4b56_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ee0c1b35-0d66-4d67-81da-e1bab41e4b56_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The rotation operations (left and right rotate) take constant time as only few pointers are being changed there. Following are C implementations of left-rotate and right-rotate 1"
+  },
+  {
+   "n": 17,
+   "stem": "Which of the following is true",
+   "options": [
+    "The AVL trees are more balanced compared to Red Black Trees, but they may cause more rotations during insertion and deletion.",
+    "Heights of AVL and Red-Black trees are generally same, but AVL Trees may cause more rotations during insertion and deletion.",
+    "Red Black trees are more balanced compared to AVL Trees, but may cause more rotations during insertion and deletion.",
+    "Heights of AVL and Red-Black trees are generally same, but Red Black rees may cause more rotations during insertion and deletion."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Red Black Tree with n nodes has height <= 2Log2(n+1) AVL Tree with n nodes has height less than Log_φ(√5(n+2)) - 2. Therefore, the AVL trees are more balanced compared to Red Black Trees, but they may cause more rotations during insertion and deletion. So if your application involves many frequent insertions and deletions, then Red Black trees should be preferred. And if the insertions and deletions are less frequent and search is more frequent operation, then AVL tree should be preferred over Red Black Tree."
+  },
+  {
+   "n": 18,
+   "stem": "Which of the following is true about Red Black Trees?",
+   "options": [
+    "The path from the root to the furthest leaf is no more than twice as long as the path from the root to the nearest leaf",
+    "At least one children of every black node is red",
+    "Root may be red",
+    "A leaf node may be red"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 19,
+   "stem": "Which of the following is true about AVL and Red Black Trees?",
+   "options": [
+    "In AVL tree insert() operation, we first traverse from root to newly inserted node and then from newly inserted node to root. While in Red Black tree insert(), we only traverse once from root to newly inserted node.",
+    "In both AVL and Red Black insert operations, we traverse only once from root to newly inserted node,",
+    "In both AVL and Red Black insert operations, we traverse twiceL first traverse root to newly inserted node and then from newly inserted node to root.",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Refer Red Black Tree Insertion and AVL Tree Insertion"
+  },
+  {
+   "n": 20,
+   "stem": "The number of edges from the root to the node is called __________ of the tree.",
+   "options": [
+    "Height",
+    "Depth",
+    "Length",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  }
+ ]
+}

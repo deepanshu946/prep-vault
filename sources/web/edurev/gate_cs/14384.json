@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/14384",
+ "title": "Test: Lexical Analysis- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Lexical Analysis- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In analyzing the compilation of PL/I program, the term “Machine independent optimization” is associated with:",
+   "options": [
+    "Recognition of basic syntactic construction through reductions.",
+    "Recognition of basic elements and creation of uniform symbols.",
+    "Creation of more optimal matrix.",
+    "Use of macro processor to produce more optimal assembly code."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The code optimization phase [i.e. machine independent optimization] attempts to improve the intermediate code, so that faster-running machine code will result.\nHence, it is associated with the creation of more optimal matrix."
+  },
+  {
+   "n": 2,
+   "stem": "In a two pass assembler pseudo code EQU is to be evaluated during",
+   "options": [
+    "Pass 1",
+    "Pass 2",
+    "Not evaluated by the assembler",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In 2-pass assembler during pass-1 pseudo code EQU is to be evaluated."
+  },
+  {
+   "n": 3,
+   "stem": "Pick the functions which are completely performed in pass 1",
+   "options": [
+    "Updating the location counter",
+    "Processing of EQU pseudo op",
+    "Processing of DS pseudo op",
+    "lil of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Operation performed during pass-1 in 2-pass compiler:\n1. Processing the DB pseudo-op.\n2. Updating the location counter.\n3. Processing of EQU pseudo-op.\n4. Processing of DS pseudo-op."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the following issues:\n 1. Simplify the phases.\n 2. Compiler efficiency is improved.\n 3. Compiler works faster.\n 4. Compiler portability is enhanced.\n Which is/are true in context of lexical analysis?",
+   "options": [
+    "1,2 and 3",
+    "1,3 and 4",
+    "1,2 and 4",
+    "All of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Lexical analysis consists of the phases that\n(i) Simplify the subsequent phases by the help of tokens instead of arbitrary elements.\n(ii) Since interrelated elements are converted to stream of tokens hence compiler efficiency is improved as no arbitrary storage or value is to be checked independently.\n(iii) Computer portability is enhanced."
+  },
+  {
+   "n": 5,
+   "stem": "Consider line number 3 of the following C-program.\n int main ()  { /* Line 1 */ \n int i, n; /* Line 2 */\n fro (i = 0, i < n, /+ + ); /* Line 3 */\n }\n Identify the compiler’s response about this line while creating the object - module",
+   "options": [
+    "No compilation error",
+    "Only a lexical error",
+    "Only syntactic errors",
+    "Both lexical and syntactic errors"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Error is underlined function fro()\nWhich is a syntactical error rather than lexical."
+  },
+  {
+   "n": 6,
+   "stem": "Hash tables can contribute to an efficient average case solution for",
+   "options": [
+    "Counting distinct values",
+    "Dynamic dictionary",
+    "Range search",
+    "Symbol table lookup"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Hash table can contribute to an efficient average case solution for symbol table look up problem"
+  },
+  {
+   "n": 7,
+   "stem": "In analyzing the compilation of PL/I program the description “resolving symbolic address (lables) and generating machine language” is associated with _______.",
+   "options": [
+    "Assembly and output",
+    "Codegeneration",
+    "Storage assignment",
+    "Syntax analysis"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The final phase of the compiler is the generation of target code, consisting of relocatable machine code or assembly code. Intermediate instruction are each translated into a sequence of machine instructions that perform the same task. A crucial aspect is the assignment of variables to registers."
+  },
+  {
+   "n": 8,
+   "stem": "In analyzing the compilation of PL/I program the description “creation of more optimal matrix” is associated with",
+   "options": [
+    "Assembly and Output",
+    "Code Generation",
+    "Machine Independent Optimization",
+    "Syntax Analysis"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In analysing the compilation of PL/I program the description \"creation of more optimal matrix” is associated with machine independent optimization."
+  },
+  {
+   "n": 9,
+   "stem": "In analyzing the compilation of PL/I program, the term “lexical analysis” is associated with",
+   "options": [
+    "Recognition of basic syntactic constructs through reductions.",
+    "Recognition of basic elements and creation of uniform symbols.",
+    "Creation of more optimal matrix.",
+    "Use of macro processor to produce more optimal assembly code."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The main task of lexical analyser is to read the input characters and producers as output  sequence of tokens that the parser uses for syntax analysis."
+  },
+  {
+   "n": 10,
+   "stem": "The translator is best described as",
+   "options": [
+    "Application software",
+    "A system software",
+    "A hardware component",
+    "All of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Translator is a system software. Generally, it comes with the operating system."
+  },
+  {
+   "n": 11,
+   "stem": "Resolution is externally defined symbols is performed by",
+   "options": [
+    "Linker",
+    "Loader",
+    "Compiler",
+    "Assembler"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Resolution is generally done during linking. Hence, linker does this"
+  },
+  {
+   "n": 12,
+   "stem": "A simple two-pass assembler does which of the following in the first pass?\n 1. It allocates space for the literals.\n 2. It computes the total length of the program.\n 3. It builds the symbol table for the symbols and their values.\n 4. It generates code for all the load and stores register instruction.",
+   "options": [
+    "1 only",
+    "1 and 2",
+    "1, 2 and 3",
+    "4 only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Simple two-pass assembler:\n1. Allocates space for the literals.\n2. Computers the total length of program (syntax analysis).\n3. Builds the symbol table for the symbols and their values."
+  },
+  {
+   "n": 13,
+   "stem": "A compiler is",
+   "options": [
+    "A program that places programs into memory and prepares them for execution.",
+    "A program that automates the translation of assembly language into machine language.",
+    "Program that accepts a program written in a high level language and produces an object program.",
+    "A program that appears to execute a source program as if it were machine language."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A compiler is a software program that accepts a program written in a high level language and generate object code."
+  },
+  {
+   "n": 14,
+   "stem": "A loader is",
+   "options": [
+    "A program that place programs into memory and prepares them for execution.",
+    "A program that automates the translations of assembly language into machine language.",
+    "A program that accepts a program written in a high level language and produces an object program.",
+    "A program that appears to execute a source program as if it were machine language."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A loader is a program that place programs into memory and prepare them for execution."
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following are language processors?",
+   "options": [
+    "Assembler",
+    "compilers",
+    "Interpreters",
+    "All of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are three types of language processors:\nAssembler\nInterpreter\nCompiler"
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28334",
+ "title": "Test: DHCP (Dynamic Host Configuration Protocol)",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: DHCP (Dynamic Host Configuration Protocol) - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "DHCP is used for ________",
+   "options": [
+    "IPv6",
+    "IPv4",
+    "Both IPv6 and IPv4",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "DHCP is used for both IPv4 and IPv6 addressing. With DHCP you get to let the hosts know about the change dynamically, and hosts update their info themselves."
+  },
+  {
+   "n": 2,
+   "stem": "IP assigned for a client by DHCP server is",
+   "options": [
+    "for a limited period",
+    "for an unlimited period",
+    "not time dependent",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The IP address offered to a client is only for a limited period of time. There is actually a certain amount of time that the client can use and keep this IP address."
+  },
+  {
+   "n": 3,
+   "stem": "The DHCP server can provide the _______ of the IP addresses.",
+   "options": [
+    "dynamic allocation",
+    "automatic allocation",
+    "static allocation",
+    "all of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When a host acquires multiple offers of IP addresses from different DHCP servers, the host will broadcast a dhcp request identifying the server whose offer has been accepted."
+  },
+  {
+   "n": 4,
+   "stem": "After obtaining the IP address, to prevent the IP conflict the client may use _________",
+   "options": [
+    "internet relay chat",
+    "broader gateway protocol",
+    "address resolution protocol",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "ARP abbreviation for address resolution protocol is used for mapping IP addresses to MAC addresses that are present in the local network."
+  },
+  {
+   "n": 5,
+   "stem": "If DHCP snooping is configured on a LAN switch, then clients having specific ______ can access the network.",
+   "options": [
+    "MAC address",
+    "IP address",
+    "Both MAC address and IP address",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The DHCP snooping is done to prevent unauthorized IP addresses being offered by unauthorized servers. This features allows only specific mac addresses and IP addresses to access the network."
+  },
+  {
+   "n": 6,
+   "stem": "DHCP (dynamic host configuration protocol) provides __________ to the client.",
+   "options": [
+    "IP address",
+    "MAC address",
+    "Url",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We use DHCP to allow the hosts to acquire their ip addresses dynamically which is better than visiting each and every host on the network and configure all of this information manually."
+  },
+  {
+   "n": 7,
+   "stem": "The DHCP server _________",
+   "options": [
+    "maintains a database of available IP addresses",
+    "maintains the information about client configuration parameters",
+    "grants a IP address when receives a request from a client",
+    "all of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Whenever a DHCP server gets a request from a client it responds with a DHCP offer containing IP address being offered, network mask offered, the amount of time that the client can use and keep it, the ip address of the DHCP server making this offer."
+  },
+  {
+   "n": 8,
+   "stem": "DHCP uses UDP port _________ for sending data to the server.",
+   "options": [
+    "66",
+    "67",
+    "68",
+    "69"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "67 is the UDP port number that is used as the destination port of a server. Whereas UDP port number 68 is used by the client."
+  },
+  {
+   "n": 9,
+   "stem": "DHCP client and servers on the same subnet communicate via _________",
+   "options": [
+    "UDP broadcast",
+    "UDP unicast",
+    "TCP broadcast",
+    "TCP unicast"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "DHCP actually employs a connectionless service, which is provided by UDP, since TCP is connection oriented. It is implemented with two UDP port numbers 67 and 68 for its operations."
+  },
+  {
+   "n": 10,
+   "stem": "What is DHCP snooping?",
+   "options": [
+    "techniques applied to ensure the security of an existing DHCP infrastructure",
+    "encryption of the DHCP server requests",
+    "algorithm for DHCP",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "DHCP snooping is a security feature that is used in OS of a network in the layer 2. This technology prevents unauthorized DHCP servers offering IP addresses to DHCP clients."
+  }
+ ]
+}

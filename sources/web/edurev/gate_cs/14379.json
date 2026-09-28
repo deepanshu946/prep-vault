@@ -1,0 +1,342 @@
+{
+ "url": "https://edurev.in/test/14379",
+ "title": "Test: Introduction, Process, Threads & CPU Scheduling- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Introduction, Process, Threads & CPU Scheduling- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The only state transition that is initiated by the user process itself is",
+   "options": [
+    "Block",
+    "Dispatch",
+    "Wakeup",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The only state transition that is initiated by user process itself is block."
+  },
+  {
+   "n": 2,
+   "stem": "Pre-emptive scheduling is the strategy of temporarily suspending a running process:",
+   "options": [
+    "Before its CPU burst completes",
+    "To allow starving processes to run",
+    "When it requests I/O",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pre-emptive scheduling allows the operating system to interrupt a currently running process and allocate the CPU to another process before the current process finishes its CPU burst.\nThis typically occurs when a process's time quantum (time slice) expires, or when a higher-priority process arrives in the ready queue. A process requesting I/O voluntarily relinquishes the CPU, which happens in both preemptive and non-preemptive scheduling, so option C is incorrect."
+  },
+  {
+   "n": 3,
+   "stem": "In Round Robin CPU scheduling, as the time quantum is increased, the average turn around time",
+   "options": [
+    "Increases",
+    "Decreases",
+    "Remains constant",
+    "Varies irregularly"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Round Robin CPU scheduling technique will become insignificance if the time slice is very small or very large. When it is large it acts as FIFO which does not have a fixed determination over the turn around time. If processes with small burst arrived earlier turn around time will be less else it will be more."
+  },
+  {
+   "n": 4,
+   "stem": "Suppose that a process spends a fraction p of its time in I/O wait state. With n processes in memory at once, the probability that all n processes are waiting for I/O is",
+   "options": [
+    "1/p",
+    "1/p^n",
+    "1 - p^n",
+    "p^n"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Considering that a process spends a fraction p of its time in I/O wait state. As n processes are there is memory at once, then Probability that all n processes are waiting for I/O = p x p x p x ... p (n times) = p^n\nNote: Moreover, the CPU utilization is given by the formula CPU utilization = 1 - p^n."
+  },
+  {
+   "n": 5,
+   "stem": "In a multi-user operating system, 20 requests are made to use a particular resource per hour, on an average. The probability that no requests are made in 45 minutes is",
+   "options": [
+    "e^-15",
+    "e^-5",
+    "1 - e^-5",
+    "1 - e^-10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The arrival pattern is a Poission distribution."
+  },
+  {
+   "n": 6,
+   "stem": "In which of the following CPU scheduling algorithms is a running process never preempted forcefully by the scheduler?\n\n1. Round-Robin\n\n2. Shortest Job First (non-preemptive)\n\n3. Shortest Remaining Time First\n\n4. First-Come-First-Served",
+   "options": [
+    "4 only",
+    "1 and 3",
+    "2 and 3",
+    "2 and 4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - 2 and 4\n\nA scheduler is preemptive if it can forcibly remove the CPU from a running process; it is non-preemptive if a running process continues on the CPU until it terminates or blocks.\n\nRound-Robin uses a fixed time quantum and forcibly switches processes when the quantum expires; therefore it is preemptive.\n\nShortest Job First (non-preemptive) selects the process with the shortest burst time and, in its non-preemptive form, allows that process to run to completion without forced interruption; therefore it is non-preemptive.\n\nShortest Remaining Time First compares remaining execution times and will interrupt the running process if a newly arrived process has a shorter remaining time; therefore it is preemptive.\n\nFirst-Come-First-Served assigns the CPU in arrival order and does not interrupt a running process once it starts; therefore it is non-preemptive.\n\nBecause only 2 and 4 are non-preemptive, the correct choice is Option D - 2 and 4."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following is the most suitable scheduling scheme in a real-time operating system?",
+   "options": [
+    "Round-robin",
+    "First-come-first-served",
+    "Pre-emptive scheduling",
+    "Random scheduling"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In preemptive scheduling the process with higher priority is executed first and then next higher process with least priority is executed after the higher priority processes are executed, if occured simultaneously. This is the ideal technique to be used in real time O.S. in which critical or higher priority processes are to be entertained first."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following scheduling algorithms gives minimum average waiting time?",
+   "options": [
+    "FCFS",
+    "SJF",
+    "Round-robin",
+    "Priority"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "SJF will gives minimum average waiting time. SJF ensures that all smaller processes will finish first. So, less processes will be waiting since more smaller processes will end up in less number of time. Use processes waiting means less waiting time overall which will decrease the average waiting time."
+  },
+  {
+   "n": 9,
+   "stem": "A process executes the following code: \n \n The total number of child processes created is",
+   "options": [
+    "n",
+    "2^n - 1",
+    "2^n",
+    "2^n +1 - 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/acda1826-55ea-41b9-ab44-892a4262a617_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/acda1826-55ea-41b9-ab44-892a4262a617_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A fork () call creates the child processes for the following loop creates 2^n - 1 child processes, excluding the parent process. And including parent it is 2^n."
+  },
+  {
+   "n": 10,
+   "stem": "While designing an operating system, one must understand the characteristics of kernel-level and user-level threading. Which of the following statements is/are TRUE?\n\nI. User-level threads are generally more efficient to create, manage, and context-switch than kernel-level threads because they do not require mode switches to the kernel.\n\nII. In a purely user-level threading model (Many-to-One), if one thread executes a blocking I/O system call, the kernel can schedule another thread from the same process to run.",
+   "options": [
+    "I only",
+    "II only",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - I only\n\nUser-level threads are managed entirely in user space by a thread library; their creation, scheduling and context switches are performed without invoking the kernel.\n\nBecause these operations avoid a mode switch to the kernel and the associated system-call overhead, user-level threads are generally faster to create, manage and context-switch than kernel-level threads.\n\nKernel-level threads are created and scheduled by the operating system; operations on them require the kernel to run scheduling code, which adds overhead compared with user-space management.\n\nIn the Many-to-One (purely user-level) model many user threads are mapped to a single kernel thread; if one user thread issues a blocking I/O system call, the entire process (and thus all its user threads) is blocked because the kernel is unaware of the other user threads.\n\nTherefore statement I is true and statement II is false, so Option A is correct."
+  },
+  {
+   "n": 11,
+   "stem": "Which of the following should be allowed only in Kernel mode?\n 1. Changing mapping from virtual to physical address.\n 2. Mask and unmask interrupts\n 3. Disabling all interrups \n 4. Reading status of processor\n 5. Reading time of day",
+   "options": [
+    "1,2 and 3",
+    "1,2,4 and 5",
+    "2, 3 and 5",
+    "All of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Only critical services must resides in the kernel. All services mentioned except reading status of processors and reading time of the day are critical."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following statements with respect to user-level threads and Kernel-supported threads\n (i) Context switching is faster with Kernel- supported threads.\n (ii) For user-level threads, a system call can block the entire process.\n (iii) Kernel-supported threads can be scheduled independently.\n (iv) User-level threads are transparent to the Kernel.\n Which of the above statements are true?",
+   "options": [
+    "(ii), (iii), (iv) only",
+    "(ii) and (iii) only",
+    "(i) and (iii) only",
+    "(i) and (ii) only"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(i) is false. Context switching between user-level threads is generally faster because it is done entirely in user space and does not require a switch to kernel mode or invocation of the kernel scheduler.\n(ii) is true. If a user-level thread makes a blocking system call, the kernel sees the whole process as a single schedulable entity and the blocking call can cause the entire process (and thus all its user-level threads) to block.\n(iii) is true. Kernel-supported threads are visible to the kernel and can be scheduled independently by the kernel scheduler.\n(iv) is true. The kernel is unaware of the presence of multiple user-level threads inside a process, so user-level threads are transparent to the Kernel.\nTherefore, statements (ii), (iii) and (iv) are correct and option (A) is the right choice."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following statements about user level threads and kernel level threads. Which one of the following statements is FALSE?",
+   "options": [
+    "Context switch time is longer for kernel level threads than for user level threads",
+    "User level threads do not need any hardware support",
+    "Related kernel level thread can be scheduled on different processors in a multiprocessor system",
+    "Blocking one kernel level thread blocks all related threads"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "User level threads are not recognised by operating system, hence do not need any hardware support. Since, user level threads are not recognised by operating system, no separate PCB (Process Control Block) information is to stored. Hence, context switching is faster.  \nSince, Kernel level threads are like separate processes. So, blocking one thread will not block other threads."
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following scheduling algorithms favour CPU-bound processes?\nRound-robin\nFirst-come-first-served\nMultilevel feedback queues",
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 only",
+    "1 and 3 only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1. Round-robin (RR): This algorithm uses time slices (quanta). It prevents CPU-bound processes from monopolizing the CPU by preempting them, which allows I/O-bound processes to execute frequently.\n2. First-come-first-served (FCFS): FCFS is a non-preemptive algorithm. If a CPU-bound process gets the CPU, it will hold it for its entire (long) CPU burst. I/O-bound processes, which only require short CPU bursts, will have to wait for a long time. Thus, FCFS heavily favours CPU-bound processes (often leading to the convoy effect).\n3. Multilevel feedback queues (MLFQ): In this algorithm, processes that consume their full time quantum (typically CPU-bound processes) are demoted to lower-priority queues. I/O-bound processes, which relinquish the CPU before their quantum expires, remain in higher-priority queues. Thus, MLFQ favours I/O-bound processes.\nTherefore, only FCFS favours CPU-bound processes."
+  },
+  {
+   "n": 15,
+   "stem": "Consider a system that contains CPU-bound processes and I/O-bound processes. Which of the following is a sufficient condition for the ready queue to become empty?",
+   "options": [
+    "If all processes are CPU-bound",
+    "If all processes are I/O-bound",
+    "If half of the processes are CPU-bound and half are I/O-bound",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If all processes in the system are I/O-bound, they perform very little computation (short CPU bursts) and spend the majority of their time waiting for I/O operations to complete.\nWhen a process requests I/O, it leaves the running state and goes into the blocked (waiting) state. Because all processes are I/O-bound, they will frequently request I/O. Under this condition, it is highly probable that all processes will be waiting for their respective I/O operations simultaneously. When this happens, there will be no processes in the ready queue, making it empty."
+  }
+ ]
+}

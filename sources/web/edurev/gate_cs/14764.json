@@ -1,0 +1,355 @@
+{
+ "url": "https://edurev.in/test/14764",
+ "title": "Test: Lexical Analysis- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Lexical Analysis- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a two-pass assembler, the pseudo-operation EQU is evaluated during:",
+   "options": [
+    "Pass 1",
+    "Pass 2",
+    "Not evaluated by the assembler",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a two-pass assembler, the EQU (Equate) pseudo-operation is completely evaluated during Pass 1.\nThe primary purpose of Pass 1 is to determine addresses and build the symbol table. The EQU directive explicitly associates a symbol with a specific value. By evaluating it in Pass 1, the assembler places the symbol and its corresponding value into the symbol table immediately. This ensures that any subsequent instructions referencing this symbol can be successfully translated during Pass 2. Since EQU does not generate any object code, its processing is fully completed in the first pass."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following functions are completely performed during Pass 1 of a two-pass assembler?",
+   "options": [
+    "Updating the location counter",
+    "Processing of the EQU pseudo-operation",
+    "Processing of the DS pseudo-operation",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a two-pass assembler, Pass 1 is responsible for assigning addresses to statements and building the symbol table. The operations listed are completed as follows:\nUpdating the location counter: This is a core function of Pass 1, used to sequentially assign memory addresses to each instruction and data block.\nProcessing of the EQU pseudo-operation: Evaluated entirely in Pass 1 to assign values to symbols and add them to the symbol table. It produces no object code in Pass 2.\nProcessing of the DS (Define Storage) pseudo-operation: Evaluated in Pass 1 by simply incrementing the location counter to reserve memory space. It does not generate object code in Pass 2.\nSince all these functions are resolved as part of the Pass 1 process to establish addresses and definitions, All of the above is the correct choice."
+  },
+  {
+   "n": 3,
+   "stem": "in a context-free grammar",
+   "options": [
+    "∈ can’t be the right hand side of any production.",
+    "Terminal symbols can’t be present in the left hand side of any production.",
+    "The number of grammar symbols in the left hand side is not greater than that of in the right hand side.",
+    "All of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The context free grammar is represented as\nS → X\nwhere S∈ V(Single symbol non-terminal)\nD → (V ∪ T ) * (Any number of terminal and nonterminals)"
+  },
+  {
+   "n": 4,
+   "stem": "If two finite state machines M and N are isomorphic, then:",
+   "options": [
+    "M can be transformed to N merely by relabeling its states",
+    "M can be transformed to N merely by relabeling its edges",
+    "M can be transformed to N merely by relabeling its states and edges",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Two finite state machines (FSMs) M and N are considered isomorphic if there exists a one-to-one and onto (bijective) mapping between their state sets that preserves the start state, the final states, and all transitions.\nBecause the fundamental structure of the transitions and the input alphabet remain exactly identical, M can be structurally transformed into N merely by relabeling its states according to this bijective mapping. The edges (which represent the input alphabet) do not change. Therefore, the transformation is achieved merely by relabeling the states."
+  },
+  {
+   "n": 5,
+   "stem": "In an incompletely specified automata",
+   "options": [
+    "No edge should be labeled epsilon.",
+    "From any given state, there can’t be any token leading to two different states.",
+    "Some states have no transition on some tokens.",
+    "Start state may not be there."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In incomplete automata some states have no transition on some tokens."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following issues:\n 1. Simplify the phases.\n 2. Compiler efficiency is improved.\n 3. Compiler works faster.\n 4. Compiler portability is enhanced.\n Which is/are true in context of lexical analysis?",
+   "options": [
+    "1,2 and 3",
+    "1,3 and 4",
+    "1,2 and 4",
+    "All of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Lexical analysis consists of the phases that\n(i) Simplify the subsequent phases by the help of tokens instead of arbitrary elements.\n(ii) Since interrelated elements are converted to stream of tokens hence compiler efficiency is improved as no arbitrary storage or value is to be checked independently.\n(iii) Computer portability is enhanced."
+  },
+  {
+   "n": 7,
+   "stem": "If G is a grammar with productions\n S → SaS | aSb | bSa | SS | ∈\n Where S is the start variable. Then which one of the following strings in not generated by G?",
+   "options": [
+    "abbaa",
+    "aaab",
+    "abab",
+    "babba"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Grammar Production: S → SaS | aSb | bSa | SS | ∈\nOption 1: String: abab\nS → aSb\nS → abSab \nS → ab∈ab\nS → abab\nSo, abab can be generated by the given grammar.\nOption 2: String: aaab\nS → SS\nS → SaSS \nS → SaSaSS \nS → aaaSbS \nS → aaa∈bS \nS → aaa∈b∈ \nS → aaab\nOption 3: String:  abbaa\nS → SS\nS → aSbS \nS → a∈bS \nS → abbSa  \nS → abbSaSa \nS → abb∈aSa\nS → abba∈a\nS → abbaa  \nAll three abab, aaab and abbaa are generated by the given grammar.\nOnly babba can’t be generated."
+  },
+  {
+   "n": 8,
+   "stem": "Given two DFA’s M_1, and M_2. They are equivalent if",
+   "options": [
+    "M_1, and M_2 has the same number of states",
+    "M_1 and M_2 has the same number of final states",
+    "M_1, and M_2 accepts the same language, i.e. L(M_1 ) = L(M_2)",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given two DFA’s M_1 and M_2. They are equivalent if the language generated by them is same i,e, L(M_1) = L(M_2)"
+  },
+  {
+   "n": 9,
+   "stem": "For the string aabbaa give the derivation tree using grammar:\n G = {{S, A}, {a, b}, {S → aAS, S→ a, A → SbA, A→  SS, A → ba}, S}",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/baa98d7d-add3-4ed8-b98f-99037538abcf_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b865c832-0941-4a25-83e4-cbac96eed48b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/59ce9691-6257-40ed-a8df-80fb26bcbff9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/27500ec7-05b2-49a3-85b0-22e95263a9e6_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/baa98d7d-add3-4ed8-b98f-99037538abcf_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/b865c832-0941-4a25-83e4-cbac96eed48b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/59ce9691-6257-40ed-a8df-80fb26bcbff9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/27500ec7-05b2-49a3-85b0-22e95263a9e6_lg.jpg"
+    ]
+   ],
+   "explanation": "S → aAS, S→ a, A → SbA, A→  SS, A → ba}, S\nInput: aabbaa"
+  },
+  {
+   "n": 10,
+   "stem": "Consider a program P that consists of two source modules M_1 and M_2 contained in two different files. If M_1 contains a reference to a function defined in M_2 the reference will be resolved at",
+   "options": [
+    "Edit-time",
+    "Compile-time",
+    "Link-time",
+    "Load-time"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Modules may be compiled separately and all linking between references is made at link time."
+  },
+  {
+   "n": 11,
+   "stem": "Consider line number 3 of the following C-program.\n int main ()  { /* Line 1 */ \n int i, n; /* Line 2 */\n fro (i = 0, i < n, /+ + ); /* Line 3 */\n }\n Identify the compiler’s response about this line while creating the object - module",
+   "options": [
+    "No compilation error",
+    "Only a lexical error",
+    "Only syntactic errors",
+    "Both lexical and syntactic errors"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Error is underlined function fro()\nWhich is a syntactical error rather than lexical."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following grammars:\nG_1:\nS → 0A | ε\nA → 1S\nG_2:\nS → AS | ε\nA → XY\nX → 0\nY → 1\nWhich of the following statements is not true?",
+   "options": [
+    "G_2 is ambiguous",
+    "G_1 corresponds to a regular language",
+    "G_1 corresponds to a language that can be recognized with an LR parser",
+    "G_2 is not in Chomsky normal form"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine which statement is not true, let us evaluate each option systematically:\nOption B: Grammar G_1 has the productions S → 0A | ε and A → 1S. Substituting A into S gives S → 01S | ε. This is a right-linear grammar that generates the regular language (01)*. Thus, statement B is true.\nOption C: Since G_1 generates a regular language, the language is also a Deterministic Context-Free Language (DCFL). All DCFLs can be successfully recognized by an LR parser. Thus, statement C is true.\nOption D: In standard Chomsky Normal Form (CNF), if the empty string is in the language, the start symbol S may derive ε, but S must not appear on the right-hand side of any production. In G_2, we have S → AS, meaning S appears on the right-hand side while the grammar also contains S → ε. Therefore, G_2 is not in valid CNF. Thus, statement D is true.\nOption A: Grammar G_2 produces strings via S → AS | ε. This purely right-recursive production forces a single, unique derivation structure for any sequence of As. Furthermore, A → XY → 01 is uniquely derived. Because every valid string in (01)* has exactly one valid parse tree, G_2 is unambiguous. Therefore, the statement \"G_2 is ambiguous\" is false.\nSince option A is the only false statement, it is the correct answer."
+  },
+  {
+   "n": 13,
+   "stem": "Hash tables can contribute to an efficient average case solution for",
+   "options": [
+    "Counting distinct values",
+    "Dynamic dictionary",
+    "Range search",
+    "Symbol table lookup"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Hash table can contribute to an efficient average case solution for symbol table look up problem"
+  },
+  {
+   "n": 14,
+   "stem": "Consider the grammar:\n \n Which of the following sentence can be derived by this grammar?",
+   "options": [
+    "abc",
+    "aab",
+    "abcc",
+    "abbc"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/b83db60d-d28e-45db-835d-e2887bce14d3_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/b83db60d-d28e-45db-835d-e2887bce14d3_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S — ABc — abc"
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following is not a regular grammars?",
+   "options": [
+    "S →∈, A→ aS| b",
+    "A→ abB |aB",
+    "A→ Ba | Bab",
+    "A → aB | a, B → Ab | b"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Mixup notation of left linear and right linear grammar is not allowed in regular grammar."
+  }
+ ]
+}

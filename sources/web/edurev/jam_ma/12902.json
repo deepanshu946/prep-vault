@@ -1,0 +1,573 @@
+{
+ "url": "https://edurev.in/test/12902",
+ "title": "IIT JAM Mathematics Practice Test-  7",
+ "course": "Mathematics Exam › Mathematics Tests › IIT JAM Mathematics Mock Test Series › IIT JAM Mathematics Practice Test-  7 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which one of the following is a group?",
+   "options": [
+    "(N, *) where a * b = a for all a, b ∈ N",
+    "(Z, *) where a + b = a - b for all a, b ∈ Z",
+    "(Q, *) where a * b = ab/2 for all a, b ∈ Q",
+    "(R, *) where a + b = a + b + 1 for all a, b ∈ R"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(N, *) where \nclosure property a* b = a ∈ N\nAssociativity (a * b) * c = a * c = a\na * (b * c) = a * b = a\na * (b * c) = a * b = a\nidentity\na * e = a\na = a\n⇒ there does not exist identity\n⇒ (N, *) is not a group.\n(B) (Z, *) where a * b = a - b for all a, b ∈Z (Z, *) is a group if all four properties of the group are satisfied. These properties are\n(1) Closure property : If a, b ∈ Z, then a * b = a - b∈Z => closure property is satisfied\n(2) Associativity => If a, b, c ∈ Z, then (a * b) * c = (a - b) * c = a - b - c ...(i)\nand a*(b*c) = a * ( b - c ) = a - ( b - c ) = a - b + c ...(ii)\nHence by Eqs. (i) and (ii) (a * b) * c≠a*(b*c)\nHence the property of associativity is not satisfied.\n=> (Z, *) is not a group.\n(C) (Q, *) where  for all a, b ∈ Q. This is not a group since inverse of element 0 ∈ Q does not exist.\nFor; identity => let identity is e, then a * e = a, let a ≠ o .\n\n⇒ if a ≠ 0 then e = 2, Thus if a = 0 then e cannot be 2\n⇒ inverse of a = 0 does not exist. Hence it is not a group\n(D) (R, *) w here a * b = a + b + 1 ,a , b ∈ R This is a g roup with identity given as a *\ne = a + e +1 = a\n⇒ a + e + 1 = a\n⇒ e + 1 = a - a\n⇒ e + 1 =0\n⇒ e = - 1\nSince - 1 ∈ Q, so e ∈ Q, So (R, *) is a group with identity - 1 ."
+  },
+  {
+   "n": 2,
+   "stem": "If G be an one empty set\n (1) a(bc) = (ab)c for all a, b, c ∈ G\n (2) For any a, b ∈ G, the equations ax = b and ya = b have solutions in G. \n then",
+   "options": [
+    "<G, •> is not group",
+    "<G. •> is a group",
+    "<G,•> is a sub group",
+    "<G, •> is not a sub group."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let (1) and (2) hold. To show G is a group, we need prove existence of identity and\nLet a ∈ G be any element inverse.\nBy (2) the equations ax = a\nya = a\nhave solutions in G.\nLet x = e and y = f be the solutions.\n\n ae = a\nfa = a\nLet now b e G be any element then again by (2) some x, y in G s.t.,\nax = b\nya = b.\nNow ax = b ⇒ f.(a.x) = f.b\n⇒ (f.a).x = f.b\n⇒ a.x = f.b\n⇒ b = f.b\nAgain y.a = h\n⇒ (y.a).e = b.e\n⇒y.(a.e) = b.e\n⇒ y.a = be\n⇒ b = be\nthus we have b = fb ... (i)\nb = be ... (ii)\nfor any b ∈ G\nPutting b = e in (i) and b = f in (ii) we get\ne = fe\nf = fe\n⇒ e = f.\nHence ae = a = fa = ea\ni.e., e ∈ G, s.t., ae = ea = a\n⇒ e is identity.\nAgain, for any a ∈ G, and (the identity) e ∈ G, the equations ax = e and ya = e have solutions.\nLet the solutions be x = a_1, and y = a_2\nthen aa_1 = e,\na_2a = e\nNow a_1_ = ea_1 = (a_2a)a_1 = a_2(aa_1) = a_2e = a_2.\nHence aa_1 = e = a_1a for any a ∈ G\ni.e., for any a ∈ G, some a_1 ∈ G satisfying the above relations ⇒ a has an inverse. Thus each element has inverse and, by definition, G forms a group."
+  },
+  {
+   "n": 3,
+   "stem": "Number of generators of group Z_16",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "16"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since Z_16 = {0, 1 , 2 ..... . 15}\nThe numbers 1, 3, 5, 7, 9, 11, 13,15 are the elements of Z_16 that are relatively prime to 16. Each of these elements generates Z_16.\nSo no. of generators = 8"
+  },
+  {
+   "n": 4,
+   "stem": "If p is a prime number and G is non-abelian group of order p3, then the centre of G has",
+   "options": [
+    "Exactly p - 1 elements",
+    "Exactly p elements",
+    "Exactly p^3 element",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Centre of G is \nSince 0(G) = p^3, p is a prime number \n\nBut Z is a subgroup of G => 0 ( Z ) / 0 ( G ) i.e. 0 ( Z ) \ndivides 0(G) ⇒ 0 (Z) / p^3\n⇒ 0 ( Z ) = p or p^2 or p^3.\nIf 0 (Z) = p^3 = 0 (G) ⇒ Z = G => is abelian co ntradiction.\nIf 0 ( G ) = p^2 ⇒ 0(G /E ) \n\ni.e ., G/Z is a group of prime order 'p' and so is cyclic ⇒ G is \nobelian ⇒ contradiction  ⇒ O(Z) ≠ p^2 hence O(Z) = p]"
+  },
+  {
+   "n": 5,
+   "stem": "If each of the following statements is true, then P ⇒ ~q, q ⇒ r, ~r",
+   "options": [
+    "p is false",
+    "p is true",
+    "q is true",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since ∼r is true, therefore, r is false. Also, q ⇒ r is true, therefore, q is false. (Therefore, a true statement cannot imply a false one) Also, p ⇒ q is true, therefore, p must be false."
+  },
+  {
+   "n": 6,
+   "stem": "Let S_n be the symmetry group of n letters and assume that it abelian. Then.",
+   "options": [
+    "n = 1 or n = 2",
+    "n is a prime greater than 2",
+    "n is an even number greater than 2",
+    "n is an odd number greater than 2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Group of symmetries S_2n = { ....... r^3, r^2, r, e, f, fr, fr^2 ......}\nthis group of symmetric is non-abelian for n ≥ 3 so if S_n be the symmetry group and it is abelian then n = 1 or n = 2."
+  },
+  {
+   "n": 7,
+   "stem": "Let G be an infinite cyclic group and H is its subgroup. Which one of the following is correct ?",
+   "options": [
+    "H is not necessarily cyclic.",
+    "H is finite.",
+    "H is infinite.",
+    "H is not necessarily abelian."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Cyclic group - A group G is said to be cyclic, if, for some a ∈ G, every element x ∈ G is of the form a^n, where n is some integers. The element a is called a generator of G.\nThere may be more than one generators of a cyclic group. If G is a cyclic group generated by a, then we shall write G = {a} or G = (a). The elements of G will be of the form \n..., a^-3, a^-2, a^-1, a° = e, a, a^2, a^3, ...\nSome properties \n(i) Every cyclic group is an abelian group. \n(ii) Every subgroup of a cyclic group is cyclic. \n(iii) Every proper subgroup of an infinite cyclic group is infinite.\nHence by property III, if H is a subgroup of an infinite cyclic group, then H is a also infinite."
+  },
+  {
+   "n": 8,
+   "stem": "If H and K are finite subgroups of a group G then",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/99450dc6-4b6d-405e-b85f-26237a315c5b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/346bffb5-93b4-4601-8f1b-dfaf30732f08_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/12670227-b465-45e3-9994-2fb70fa2d075_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/66cd455c-1223-444b-847b-19f08ce9d3d1_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/99450dc6-4b6d-405e-b85f-26237a315c5b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/346bffb5-93b4-4601-8f1b-dfaf30732f08_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/12670227-b465-45e3-9994-2fb70fa2d075_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/66cd455c-1223-444b-847b-19f08ce9d3d1_lg.jpg"
+    ]
+   ],
+   "explanation": "Let D = H ∩ n K then D is a subgroup of K and as in the proof of Lagrange’s theorem.  a decomposition of K into disjoint right cosets of D in K and\n\nand also\n\nAgain  and since  \nThus  \nnow no two of  Hk_1, Hk_2,....., Hk_t can be equal as if Hk_i = Hk_j for i, j\nthen \n\nwhich is not true\nHence \n\n\nwhich proves the result"
+  },
+  {
+   "n": 9,
+   "stem": "If n is the order of element a of group G then a^m = e, an identity element iff -",
+   "options": [
+    "m | n",
+    "n | m",
+    "m * n",
+    "n * m"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By Lagranges theorem the order of every subgroup of a finite group is a divisor of the group.So n|m."
+  },
+  {
+   "n": 10,
+   "stem": "A group (G, *) has 10 elements. The minimum number of elements of G, which are their own inverse is",
+   "options": [
+    "2",
+    "1",
+    "9",
+    "0"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "(i) Every subgroup of a cyclic group is also cyclic.\n (ii) Every proper subgroup of an infinite cyclic group is infinite.",
+   "options": [
+    "(i) & (ii) True",
+    "(i) True & (ii) False",
+    "(i) False & (ii) True",
+    "(i) & (ii) False"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A non empty subset H of a group G is said to be a subgroup of G. If under the operation defined on G. H itself forms a group. According to result on sub-group\n(i) Every subgroup of a cyclic group is also cyclic.\n(ii) Every proper subgroup of an infinite cyclic group is infinite.\nBoth are true."
+  },
+  {
+   "n": 12,
+   "stem": "(i) Every Quotient group of an abelian group is abelian\n (ii) Every Quotient group of a cyclic group is not cyclic.",
+   "options": [
+    "(i) & (ii) True",
+    "(i) True only",
+    "(ii) True only",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(i) true only since every quotient group of a cyclic group is cyclic."
+  },
+  {
+   "n": 13,
+   "stem": "Let T = { z ∈ c : | z | = 1} then (T, x) is a group which o f the following are not subgroup of (T, x)",
+   "options": [
+    "({1, -1, i, -i}, x)",
+    "({1.-1}. X)",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/b215c4e0-a02a-42b5-a5f8-35da6b58284a_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/b215c4e0-a02a-42b5-a5f8-35da6b58284a_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "If T = {z ∈ s c : | z | = 1} then (T, x) is said to be a circle group All though the circle group has infinite order it has many finite subgroups as the complex numbers satisfying the equation z^n = 1 are called the nth root of unity. They are"
+  },
+  {
+   "n": 14,
+   "stem": "(1) Every group of prime order is not simple.\n (2) A subgroup H of a group G is normal, iff",
+   "options": [
+    "1 is true only",
+    "2 is true only",
+    "Both 1 and 2 are true",
+    "None of these is true"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d5d8cea4-6fb5-47d3-8067-cd9fd5da3568_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d5d8cea4-6fb5-47d3-8067-cd9fd5da3568_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since prime order group have no proper subgroup as well as simple group have no proper subgroup so (1) is false."
+  },
+  {
+   "n": 15,
+   "stem": "Let G be the group of non zero real numbers under multiplication\n (1) {x ∈ G | x = 1 or x is irrational}\n (2) {x ∈ G | x ≥ 1}",
+   "options": [
+    "Both (1) and (2). Subgroup of G",
+    "only (1) is subgroup of G",
+    "only (2) is subgroup of G",
+    "Neither (1) nor (2) is subgroup of G"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let G be the group of nonzero real numbers under multiplication,\nH = {x ∈ G | x = 1 or x is irrational} and\nK ={x ∈ G | x ≥ 1}then H is not a subgroup of G since \nAlso, K is not a subgroup since"
+  },
+  {
+   "n": 16,
+   "stem": "Which one of the following statements is true?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "We know that every cycle is permutation but every permutation is not a cycle and it is also true that S_n is not cyclic for all n and every permutation s ∈ S_n can be written as product of (n -1) transposition."
+  },
+  {
+   "n": 17,
+   "stem": "Which of the following is correct?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Every subgroup of an abelian group is normal as for every x ∈ G and h ∈ H\n\nEvery subgroup of cyclic group is normal and intersection of two normal subgroups is normal subgroup again.\nIf N is a normal subgroup of G and H is any subgroup of G then NH is a subgroup of G but NH is necessarily not normal."
+  },
+  {
+   "n": 18,
+   "stem": "If H and K are subgroup of a group G, then which of the following is FALSE ?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "If H, K be two subgroups of a group G then union of subgroups is not necessarily a group of G.\nBut intersection of subgroups is a subgroup of G but H ∩ K may not be a subgroup of H. HK is subgroup of G when HK = KH. By Lagrange's theorem we can say that order of H and K are divisors of order of G."
+  },
+  {
+   "n": 19,
+   "stem": "Which of the following is TRUE ?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "(A), (B), (C) are correct statements. If two cosets aH and bH are equal then aH and bH are identical."
+  },
+  {
+   "n": 20,
+   "stem": "Let G be the set of all 2 x 2 matrices where ad ≠ 0 under matrix multiplication and  where a, b, c, d are real number, then which of the following statements is/are correct?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d3d0a3d4-6f52-4f18-a66c-dbfd4ec53239_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1bd0a499-bf24-4e5b-84aa-3a46a4a8e0c7_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d3d0a3d4-6f52-4f18-a66c-dbfd4ec53239_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1bd0a499-bf24-4e5b-84aa-3a46a4a8e0c7_lg.jpg"
+   ],
+   "opt_imgs": [],
+   "explanation": "In the given set G of all 2 x 2 matrices \nwhere ad ≠ 0 under matrix multiplication and   Where a, b, d are real numbers, the N will be a subgroup of G and according to the definition of normal subgroup. A subgroup H of a group G is said to be a normal subgroup of G if for every x ∈ G and for every h ∈ H, xHx^-1 ∈ H, so here, N is a subgroup of G and N will be normal in G."
+  },
+  {
+   "n": 21,
+   "stem": "Let s = (1 3 5 7 11) (2 4 6) ∈ S_11 then find the smallest positive integer n, such that s^n = s^37.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Hence smallest positive integer is n = 7"
+  },
+  {
+   "n": 22,
+   "stem": "Let G be a group of 35 elements. Then the largest possible size of a subgroup of G other than G itself is ______.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Group G has 35 elements, i.e. its order is 35\nSo, possible subgroup sizes can be 1, 5, 7, 35.\nThus the largest possible size of subgroup other than G itself (proper subgroup) is 7."
+  },
+  {
+   "n": 23,
+   "stem": "Consider the system of equations x + y + z = 1, 2x + 3y + 2z = 1, 2x + 3y + (a^2 - 1)z = a + 1 then",
+   "options": [
+    "System has a unique solution for |a| = √3",
+    "System is inconsistence for |a| = √3",
+    "System is inconsistence for a = 4",
+    "System is inconsistence for a = 3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given system of linear equations:\nx + y + z = 1 ….(1)\n2x + 3y + 2z = 1 ….(2)\n2x + 3y + (a^2 - 1)z = a + 1 …..(3)\nConsider a^2 - 1  = 2\nthen LHS of (2) and (3) are same but RHS are not.\nHence a^2 = 3 => |a| = √3\nFor |a| = √3, system is inconsistence.\nSo option (b) is correct."
+  },
+  {
+   "n": 24,
+   "stem": "___________ is the order of {3} in the multiplicative group of integers modulo 5.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The identity of the multiplicative group of integers modulo 5 is {1}. \nHere\n{3}._5{3} = 4 * {1} [•, 3.3 0 4 (mod 5)]\n∴ {3}._5{3}._5{3} = {4}._5{3} = {2} * {1} [∵, 4.3^0 2 (mod 5)]\n∴{3}._5{3}._5{3}._5{3} = {2}._5{3} = {1} [∵, 2.3^0 (mod 5)]\nHence, the order of {3} is 4."
+  },
+  {
+   "n": 25,
+   "stem": "{0, 1, 2, 3, 4, 5} is a group under addition modulo 6, then the order of 1 is ___________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "(1)^6 = 1 + 1 + 1 + 1 + 1 +1 = 6 (mod 6) = 0\n∴ Older of 1 is 6."
+  },
+  {
+   "n": 26,
+   "stem": "The number of generators of a cyclic group of order 12 is ________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 27,
+   "stem": "The total number of proper subgroups of the group (Z, +) of integers ________.",
+   "options": [
+    "0",
+    "1",
+    "∞",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of proper subgroups of the group (Z, +) of integers is ∞"
+  },
+  {
+   "n": 28,
+   "stem": "Total number of non abelian groups of order 2^3 . 3^4. 5 is __________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Partitions of 3 are three namely \n3 = 3,2 + 1, 1 +1 +1.\nPartition of 4 are five namely \n4 = 4, 3 + 1, 2 + 2, 2 + 1 +1, 1 +1 +1 +1. \nPartition of 1 is only one 1 = 1 \nThus there are (I) non isomorphic abelian group of order 2. \n(II) five non isomorphic abelian group of order 3^4. and \n(III) One abelian group of order 5.\nHence total number of non abelian group of order\n2^3. 3^4. 5 = 3 x 5 x 1 = 1 \n=15"
+  },
+  {
+   "n": 29,
+   "stem": "Find the order of the permutation .",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/841128f7-8fee-41d8-b5ce-a24278fdd4cb_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/841128f7-8fee-41d8-b5ce-a24278fdd4cb_lg.jpg"
+   ],
+   "opt_imgs": [],
+   "explanation": "Because 0(1245) = 4 and o(36) = 2"
+  },
+  {
+   "n": 30,
+   "stem": "Find total no. of subgroups of",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1d8a3321-555b-4620-96c5-df83b8e8120d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1d8a3321-555b-4620-96c5-df83b8e8120d_lg.jpg"
+   ],
+   "opt_imgs": [],
+   "explanation": "We know that all the subgroup of quotient group\n\nwhere H_1,H_2..........H_m are subgroup of \nHere ’ then its subgroups are \n\ntwo proper subgroups, two improper."
+  }
+ ]
+}

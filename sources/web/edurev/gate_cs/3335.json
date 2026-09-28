@@ -1,0 +1,474 @@
+{
+ "url": "https://edurev.in/test/3335",
+ "title": "Test: Binary Heaps",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Binary Heaps - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the time complexity of Build Heap operation. Build Heap is used to build a max(or min) binary heap from a given array. Build Heap is used in Heap Sort as a first step for sorting.",
+   "options": [
+    "O(nLogn)",
+    "O(n^2)",
+    "O(Logn)",
+    "O(n)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Following is algorithm for building a Heap of an input array A.\nBUILD-HEAP(A)\n         heapsize := size(A);\n         for i := floor(heapsize/2) downto 1\n              do HEAPIFY(A, i);\n         end for\nEND\nAlthough the worst case complexity looks like O(nLogn), upper bound of time complexity is O(n)."
+  },
+  {
+   "n": 2,
+   "stem": "Suppose we are sorting an array of eight integers using heapsort, and we have just finished some heapify (either maxheapify or minheapify) operations. The array now looks like this: 16 14 15 10 12 27 28 How many heapify operations have been performed on root of heap?",
+   "options": [
+    "1",
+    "2",
+    "3 or 4",
+    "5 or 6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In Heapsort, we first build a heap, then we do following operations till the heap size becomes 1. a) Swap the root with last element b) Call heapify for root c) reduce the heap size by 1. In this question, it is given that heapify has been called few times and we see that last two elements in given array are the 2 maximum elements in array. So situation is clear, it is maxheapify whic has been called 2 times."
+  },
+  {
+   "n": 3,
+   "stem": "A max-heap is a heap where the value of each parent is greater than or equal to the values of its children. Which of the following is a max-heap? (GATE CS 2011)",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_277889b4-f01f-44f1-8a45-e8bf108d44d9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1789c2d9-6600-4ee2-9029-2e5627bb59dc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_baa1ed7b-afba-464c-a3d4-bfff55b87bc6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b6086399-00fd-428b-9ca5-acd505dd7e50_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_277889b4-f01f-44f1-8a45-e8bf108d44d9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1789c2d9-6600-4ee2-9029-2e5627bb59dc_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_baa1ed7b-afba-464c-a3d4-bfff55b87bc6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b6086399-00fd-428b-9ca5-acd505dd7e50_lg.PNG"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "A 3-ary max heap is like a binary max heap, but instead of 2 children, nodes have 3 children. A 3-ary heap can be represented by an array as follows: The root is stored in the first location, a[0], nodes in the next level, from left to right, is stored from a[1] to a[3]. The nodes from the second level of the tree from left to right are stored from a[4] location onward. An item x can be inserted into a 3-ary heap containing n items by placing x in the location a[n] and pushing it up the tree to satisfy the heap property. Which one of the following is a valid sequence of elements in an array representing 3-ary max heap?",
+   "options": [
+    "1, 3, 5, 6, 8, 9",
+    "9, 6, 3, 1, 8, 5",
+    "9, 3, 6, 8, 5, 1",
+    "9, 5, 6, 8, 3, 1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Following 3-ary Max Heap can be constructed from sequence given option (D)"
+  },
+  {
+   "n": 5,
+   "stem": "Suppose the elements 7, 2, 10 and 4 are inserted, in that order, into the valid 3- ary max heap found in the above question, Which one of the following is the sequence of items in the array representing the resultant heap?",
+   "options": [
+    "10, 7, 9, 8, 3, 1, 5, 2, 6, 4",
+    "10, 9, 8, 7, 6, 5, 4, 3, 2, 1",
+    "10, 9, 4, 5, 7, 6, 8, 2, 1, 3",
+    "10, 8, 6, 9, 7, 2, 3, 4, 1, 5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "After insertion of 7\n\nAfter insertion of 2\n\nAfter insertion of 10\n\nAfter insertion of 4"
+  },
+  {
+   "n": 6,
+   "stem": "Consider a binary max-heap implemented using an array. Which one of the following array represents a binary max-heap?",
+   "options": [
+    "25,12,16,13,10,8,14",
+    "25,14,12,13,10,8,16",
+    "25,14,16,13,10,8,12",
+    "none"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A tree is max-heap if data at every node in the tree is greater than or equal to it’s children’ s data. In array representation of heap tree, a node at index i has its left child at index 2i + 1 and right child at index 2i + 2."
+  },
+  {
+   "n": 7,
+   "stem": "What is the content of the array after two delete operations on the correct answer to the previous question?",
+   "options": [
+    "14,13,12,10,8",
+    "14,12,13,8,10",
+    "14,13,8,12,10",
+    "14,13,12,8,10"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For Heap trees, deletion of a node includes following two operations. 1) Replace the root with last element on the last level. 2) Starting from root, heapify the complete tree from top to bottom.. Let us delete the two nodes one by one: 1) Deletion of 25: Replace 25 with 12\n\n13 10 8\nSince heap property is violated for root (16 is greater than 12), make 16 as root of the tree.\n\n2) Deletion of 16: Replace 16 with 8\n\nHeapify from root to bottom."
+  },
+  {
+   "n": 8,
+   "stem": "We have a binary heap on n elements and wish to insert n more elements (not necessarily one after another) into this heap. The total time required for this is",
+   "options": [
+    "Θ(logn)",
+    "Θ(n)",
+    "Θ(nlogn)",
+    "Θ(n^2)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can reduce the problem to Build Heap for 2n elements. Time taken for build heap is O(n)"
+  },
+  {
+   "n": 9,
+   "stem": "In a min-heap with n elements with the smallest element at the root, the 7th smallest element can be found in time.\n The question was not clear in original GATE exam. For clarity, assume that there are no duplicates in Min-Heap and accessing heap elements below root is allowed.",
+   "options": [
+    "θ (n log n)",
+    "θ (n)",
+    "θ (log n)",
+    "θ (1)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The 7th smallest element must be in first 7 levels. Total number of nodes in any Binary Heap in first 7 levels is at most 1 + 2 + 4 + 8 + 16 + 32 + 64 which is a constant. Therefore we can always find 7th smallest element in time. If Min-Heap is allowed to have duplicates, then time complexity becomes Θ(Log n). Also, if Min-Heap doesn't allow directly accessing elements below root and supports only extract-min() operation, then also time complexity becomes Θ(Log n)."
+  },
+  {
+   "n": 10,
+   "stem": "In a binary max heap containing n numbers, the smallest element can be found in time",
+   "options": [
+    "0(n)",
+    "O(logn)",
+    "0(loglogn)",
+    "0(1)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a max heap, the smallest element is always present at a leaf node. So we need to check for all leaf nodes for the minimum value. Worst case complexity will be O(n)"
+  },
+  {
+   "n": 11,
+   "stem": "The elements 32, 15, 20, 30, 12, 25, 16 are inserted one by one in the given order into a Max Heap. The resultant Max Heap is.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f60f565d-2556-4c7f-be48-3603ee16fb96_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_324e40c2-b079-4288-bd03-6d4a0ec97c60_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d2d12834-3cba-41db-94bd-8f6505de4812_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9f773644-b741-48c6-a572-4e15c986df8d_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f60f565d-2556-4c7f-be48-3603ee16fb96_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_324e40c2-b079-4288-bd03-6d4a0ec97c60_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d2d12834-3cba-41db-94bd-8f6505de4812_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9f773644-b741-48c6-a572-4e15c986df8d_lg.PNG"
+    ]
+   ],
+   "explanation": "32, 15, 20, 30, 12, 25, 16\nAfter insertion of 32, 15 and 20\n\nAfter insertion of 30\n\nMax Heap property is violated, so 30 is swapped with 15\n\nAfter insertion of 12\n\nAfter insertion of 25\n\nMax Heap property is violated, so 25 is swapped with 20\n\nAfter insertion of 16"
+  },
+  {
+   "n": 12,
+   "stem": "Given two max heaps of size n each, what is the minimum possible time complexity to make a one max-heap of size from elements of two max heaps?",
+   "options": [
+    "O(nLogn)",
+    "O(nLogLogn)",
+    "O(n)",
+    "none"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can build a heap of 2n elements in O(n) time. Following are the steps. Create an array of size 2n and copy elements of both heaps to this array. Call build heap for the array of size 2n. Build heap operation takes O(n) time."
+  },
+  {
+   "n": 13,
+   "stem": "A priority queue is implemented as a Max-Heap. Initially, it has 5 elements. The level-order traversal of the heap is: 10, 8, 5, 3, 2. Two new elements 1 and 7 are inserted into the heap in that order. The level-order traversal of the heap after the insertion of the elements is:",
+   "options": [
+    "10, 8, 7, 3, 2, 1, 5",
+    "10, 8, 7, 2, 3, 1, 5",
+    "10, 8, 7, 1, 2, 3, 5",
+    "10, 8, 7, 5, 3, 2, 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Initially heap has 10, 8, 5, 3, 2\n\nAfter insertion of 1\n\nNo need to heapify as 5 is greater than 1.\nAfter insertion of 7\n\nHeapify 5 as 7 is greater than 5\nNo need to heapify any further as 10 is greater than 7"
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following Binary Min Heap operation has the highest time complexity?",
+   "options": [
+    "Inserting an item under the assumption that the heap has capacity to accommodate one more item",
+    "Merging with another heap under the assumption that the heap has capacity to accommodate items of other heap",
+    "Deleting an item from heap D",
+    "Decreasing value of a key"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The merge operation takes O(n) time, all other operations given in question take O(Logn) time. The Binomial and Fibonacci Heaps do merge in better time complexity."
+  },
+  {
+   "n": 15,
+   "stem": "Consider any array representation of an n element binary heap where the elements are stored from index 1 to index n of the array. For the element stored at index i of the array (i <= n), the index of the parent is",
+   "options": [
+    "i - 1",
+    "floor(i/2)",
+    "(i+1)/2",
+    "none"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Binary heaps can be represented using arrays: storing elements in an array and using their relative positions within the array to represent child-parent relationships. For the binary heap element stored at index i of the array, Parent Node will be at index: floor(i/2) Left Child will be at index: 2i Right child will be at index: 2*i + 1"
+  },
+  {
+   "n": 16,
+   "stem": "Consider a max heap, represented by the array: 40, 30, 20, 10, 15, 16, 17, 8, 4. Now consider that a value 35 is inserted into this heap. After insertion, the new heap is",
+   "options": [
+    "40, 30, 20, 10, 15, 16, 17, 8, 4, 35",
+    "40, 35, 20, 10, 30, 16, 17, 8, 4, 15",
+    "40, 30, 20, 10, 35, 16, 17, 8, 4, 15",
+    "40, 35, 20, 10, 15, 16, 17, 8, 4, 30"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The array 40, 30, 20, 10, 15, 16, 17, 8, 4 represents following heap\n\nAfter insertion of 35, we get\n\nAfter swapping 35 with 15 and swapping 35 again with 30, we get"
+  },
+  {
+   "n": 17,
+   "stem": "Consider the following array of elements. 〈89, 19, 50, 17, 12, 15, 2, 5, 7, 11, 6, 9, 100〉. The minimum number of interchanges needed to convert it into a max-heap is",
+   "options": [
+    "4",
+    "5",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "〈89, 19, 50, 17, 12, 15, 2, 5, 7, 11, 6, 9, 100〉\n\nMinimum number of swaps required to convert above tree to Max heap is 3. Below are 3 swap operations.\nSwap 100 with 15\nSwap 100 with 50\nSwap 100 with 89"
+  },
+  {
+   "n": 18,
+   "stem": "An operator delete(i) for a binary heap data structure is to be designed to delete the item in the i-th node. Assume that the heap is implemented in an array and i refers to the i-th index of the array. If the heap tree has depth d (number of edges on the path from the root to the farthest leaf), then what is the time complexity to re-fix the heap efficiently after the removal of the element?",
+   "options": [
+    "O(1)",
+    "O(d) but not O(1)",
+    "O(2^d) but not O(d)",
+    "O(d2^d) but not O(2^d)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For this question, we have to slightly tweak the delete_min() operation of the heap data structure to implement the delete(i) operation. The idea is to empty the spot in the array at the index i (the position at which element is to be deleted) and replace it with the last leaf in the heap (remember heap is implemented as complete binary tree so you know the location of the last leaf), decrement the heap size and now starting from the current position i (position that held the item we deleted), shift it up in case newly replaced item is greater than the parent of old item  (considering max-heap).  If it’s not greater than the parent, then percolate it down by comparing with the child’s value. The newly added item can percolate up/down a maximum of d times which is the depth of the heap data structure. Thus we can say that complexity of delete(i) would be O(d) but not O(1)."
+  },
+  {
+   "n": 19,
+   "stem": "A complete binary min-heap is made by including each integer in [1, 1023] exactly once. The depth of a node in the heap is the length of the path from the root of the heap to that node. Thus, the root is at depth 0. The maximum depth at which integer 9 can appear is _____________",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "here node with integer 1 has to be at root only. Now for maximum depth of the tree the following arrangement can be taken. Take root as level 1. make node 2 at level 2 as a child node of node 1. make node 3 at level 3 as the child node of node 2. .. .. and so on for nodes 4,5,6,7 .. make node 8 at level 8 as the child node of node 7. make node 9 at level 9 as the child node of node 8. Putting other nodes properly, this arrangement of the the complete binary tree will follow the property of min heap. So total levels are 9. node 9 is at level 9 and depth of node 9 is 8 from the root."
+  },
+  {
+   "n": 20,
+   "stem": "Which of the following sequences of array elements forms a heap?",
+   "options": [
+    "{23, 17, 14, 6, 13, 10, 1, 12, 7, 5}",
+    "{23, 17, 14, 6, 13, 10, 1, 5, 7, 12}",
+    "{23, 17, 14, 7, 13, 10, 1, 5, 6, 12}",
+    "{23, 17, 14, 7, 13, 10, 1, 12, 5, 7}"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When they are asking for heap, by default it's max heap. Basic Requirement: Array representation of binary tree Starting from basics lets first understand heap trees We have 2 types of heap – Min heap and Max heap In Min heap the parent is always smaller than its children and in Max heap parent is always greater than its children.\n\n\nLooking at the options we can tell that which tree is Max heap tree. Now consider each option one by one and draw a tree\n\n\n\n\nFrom options it is clear that only option C satisfies the Max heap tree property."
+  }
+ ]
+}

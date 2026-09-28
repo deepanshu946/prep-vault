@@ -1,0 +1,502 @@
+{
+ "url": "https://edurev.in/test/13042",
+ "title": "Linear Transform MCQ - 5",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Linear Transform MCQ - 5 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For the matrix  , which of ihe following is not correct?",
+   "options": [
+    "A is non singular",
+    "A is not diagonalizable",
+    "(1, 1) is an eigen vector.",
+    "It has an eigenspace of dimension 2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0d29a00d-ffb1-4606-a1ab-53a761f49ef1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0d29a00d-ffb1-4606-a1ab-53a761f49ef1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step-by-Step EvaluationStatement a): A is non singularCorrect. A matrix is non-singular if its determinant is not zero.\nCalculate the Determinant of A:det(A) = (5)(3) - (-1)(1) = 15 + 1 = 16\nSince det(A) = 16 ≠ 0, matrix A is non-singular.\n\n\nStatement b): A is not diagonalizableCorrect. To determine diagonalizability, we need to find the eigenvalues and their corresponding eigenspaces.\nFind the Eigenvalues of A:The characteristic equation is given by det(A - λI) = 0:\ndet([5-λ, -1; 1, 3-λ]) = (5-λ)(3-λ) - (-1)(1) = (15 - 5λ - 3λ + λ²) + 1 = λ² - 8λ + 16 = 0\nSolving λ² - 8λ + 16 = 0:\nλ = [8 ± √(64 - 64)] / 2 = [8 ± 0] / 2 = 4\nThus, the only eigenvalue is λ = 4 with algebraic multiplicity 2.\n\nDetermine the Geometric Multiplicity:Solve (A - 4I)v = 0:\nA - 4I = [1, -1; 1, -1]\nThe system reduces to:\nx - y = 0\nx - y = 0\nThis yields only one linearly independent eigenvector, indicating geometric multiplicity 1.\nSince geometric multiplicity (1) < algebraic multiplicity (2), matrix A is not diagonalizable.\n\n\nStatement c): (1, 1) is an eigenvector.Correct. From the eigenvalue analysis, eigenvectors satisfy x = y.\nVerification:Let v = [1; 1]. Then, Av = [5*(-1)*1 + (-1)*1; 1*1 + 3*1] = [5*1 -1*1; 1*1 + 3*1] = [4; 4] = 4*[1; 1]\nThus, v is an eigenvector corresponding to λ = 4.\n\n\nStatement d): It has an eigenspace of dimension 2.Incorrect. From the eigenvalue analysis, the eigenspace corresponding to λ = 4 has geometric multiplicity 1.\nExplanation:An eigenspace of dimension 2 would require two linearly independent eigenvectors for the eigenvalue λ = 4. However, as shown earlier, there is only one eigenvector satisfying (A - 4I)v = 0.\nTherefore, the eigenspace has dimension 1, not 2.\n\n\nConclusionBased on the evaluation:\nStatements a), b), and c) are correct.\nStatement d) is not correct."
+  },
+  {
+   "n": 2,
+   "stem": "If the characteristic polynomial of A is given by Δ(λ) = λ^3 - λ^2 + 2λ+ 28. Then trace of A and determinant of A are respectively",
+   "options": [
+    "1 and 28",
+    "- 1 and 28",
+    "1 and - 28",
+    "- 1 and - 28"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "",
+   "options": [
+    "A is diagonalizable but not A^2",
+    "A^2 is diagonalizable but not A",
+    "Both A and A^2 are diagonalizable",
+    "Neither A nor A^2 is diagonalizable"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6950d8a2-ba54-4d36-83a1-8ecd0387916b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6950d8a2-ba54-4d36-83a1-8ecd0387916b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the matrix",
+   "options": [
+    "A has no real eigenvalue",
+    "all real eigenvalues of A arc positive",
+    "all real eigenvalues of A are negative",
+    "A has both positive and negative real eigenvalues"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/84524c10-5d88-4aa9-a814-26c6ccfa1c08_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/84524c10-5d88-4aa9-a814-26c6ccfa1c08_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "The eigenvalues of a 3 x 3 real matrix A are 1, 2 and - 3. Then",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/cb62aec3-6567-4047-8f27-aa673d84d8cc_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/461e747b-e024-4784-bb1e-e7e74f4d2ed6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9983c49c-cb16-4624-ac68-37e92c806ec4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7ced3c9b-ef52-412a-aa94-ce1aff023c93_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/cb62aec3-6567-4047-8f27-aa673d84d8cc_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/461e747b-e024-4784-bb1e-e7e74f4d2ed6_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/9983c49c-cb16-4624-ac68-37e92c806ec4_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/7ced3c9b-ef52-412a-aa94-ce1aff023c93_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "Let A be a matrix with complex enteries. If A is hermitian as well as unitary and α is an eigen values of A then",
+   "options": [
+    "α can be any real number",
+    "α = 1 or - 1",
+    "α can be any complex number of absolute value 1",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "All the diagonal elements of a skew symmetric matrix is",
+   "options": [
+    "Pure imaginary",
+    "Real",
+    "None of these",
+    "Zero"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By the definition, if is skew symmetric matrix, then\nA^T = –A\na_ii = –a_ii for diagonal elements\n2a_ii = 0 => a_ii = 0"
+  },
+  {
+   "n": 8,
+   "stem": "Let P and Q be square matrices such that PQ = I the identity matrix, then zero is an eigenvalue of",
+   "options": [
+    "P and not Q",
+    "Q but not P",
+    "Both P and Q",
+    "Neither P nor Q"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "If A is 3 x 3 matrix that satisfies A^3 = A, then",
+   "options": [
+    "A is diagonalizable",
+    "A cannot be diagonalized",
+    "A is invertible",
+    "the characteristic polynomial of A is different from its minimal polynomial."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "Let M be a skew symmetric orthogonal real Matrix. Then only possible eigenvalues are",
+   "options": [
+    "- 1, 1",
+    "- i, i",
+    "0",
+    "1, i"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "The minimal polynomial of",
+   "options": [
+    "(x - 1)^2(x - 2)",
+    "(x - 1) (x - 2)^2",
+    "(x - 1)(x - 2)",
+    "(x - 1)2(x - 2)^2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d28235e9-c137-419a-810c-9e952063b55f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d28235e9-c137-419a-810c-9e952063b55f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "",
+   "options": [
+    "3",
+    "1",
+    "-1",
+    "0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ac5bbc3c-e15c-4f55-8685-c8301a40b870_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ac5bbc3c-e15c-4f55-8685-c8301a40b870_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "Let A be a 3 x 3 real matrix such that A^2 = -I_3 where I_3 is the 3 x 3 identity matrix then a matrix A is",
+   "options": [
+    "diagonalizable",
+    "Orthogonal",
+    "does not exist",
+    "symmetric"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 14,
+   "stem": "",
+   "options": [
+    "25/32",
+    "-25/32",
+    "32/25",
+    "-32/25"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/163ee152-35a7-42c1-a4dd-9221448bc0ce_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/163ee152-35a7-42c1-a4dd-9221448bc0ce_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "If A and B are symmetric matrices of the same order, then (AB′ – BA′) is a",
+   "options": [
+    "Skew symmetric matrix",
+    "Null matrix",
+    "More than one of the above",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 16,
+   "stem": "If M is a 3 x 3 real matrix that satisfies M^3 = M then\n (I) M is invertible\n (II) Eigenvalues of M are distinct\n (III) M is singular\n Select the correct code",
+   "options": [
+    "(I) and (II)",
+    "(II) and (III)",
+    "Only (I)",
+    "all are wrong"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "For a 3 x 3 real matrix. Let C(A) denotes the set of the real characteristic roots of A. Suppose C(B) = C(B^-1) fora non singular matrix B with no repeated eigenvalues then",
+   "options": [
+    "either 1 or - 1 must be an eigenvalue of B",
+    "I = B^2",
+    "1 and - 1 are the only possible real eigenvalues of B.",
+    "- 1 must be an eigenvalues of B"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 18,
+   "stem": "The eigenvalues of a 3 x 3 real matrix P are 1, - 2, 3, then",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1f42caf4-fcbc-445e-be29-9a7be523def9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8ec03f00-0360-47ba-98d1-67c6c73e6ff4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/80f80baf-f38d-499f-bcac-fd37e041f8ae_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1979698a-6d32-40da-8b0b-4b0428e0d332_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1f42caf4-fcbc-445e-be29-9a7be523def9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8ec03f00-0360-47ba-98d1-67c6c73e6ff4_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/80f80baf-f38d-499f-bcac-fd37e041f8ae_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1979698a-6d32-40da-8b0b-4b0428e0d332_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 19,
+   "stem": "If A and B are square matrices of different order C_x(A) and c_x(B) are characteristic polynomials of A and B respectively and it is given that C_x(B) is minimal polynomial of A as well then",
+   "options": [
+    "A is invertible implies B is invertible but B may be invertible even, if A is not so",
+    "B is invertible implies A is invertible but A may be invertible even, if B is not so",
+    "A and B are invertible together or fail together to be so",
+    "No such relation is necessary"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 20,
+   "stem": "Let U be a 3 X 3 complex Hermitian matrix which is unitary. Then the distinct eigenvalues of U are",
+   "options": [
+    "± i",
+    "1 ± i",
+    "+ 1",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/779df49f-3f9c-4dac-97d4-87a94c22fadd_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/779df49f-3f9c-4dac-97d4-87a94c22fadd_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  }
+ ]
+}

@@ -1,0 +1,536 @@
+{
+ "url": "https://edurev.in/test/15214",
+ "title": "Test: Linear Algebra - 8",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Linear Algebra - 8 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the linear transformation T : R^7----> R^7 defined by T (x_1, x_2,......, x_6, x_7) = (x_7, x_6,..........,x_2,x_1)\n Q. Which of the following statements is true.",
+   "options": [
+    "The determinant of T is different from 1",
+    "There is no basis of R^7 with respect to which T is diagonalisable",
+    "T^7 = I",
+    "The smallest n such that T^n = I is even"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a linear transformation T : R^7 —> R^7 defined by\n\nLet\nbe an ordered basis of R^7\nthen\nSo, the matrix corresponding to linear transformation T with respect to basis B is\n\nImplies T_B = I_7x7\nNow = 1\nThus, determinant of T is 1.\nNow,\nT(x_1, x_2, . . . , x_6, x_7) = (x_7, x_6, . . . , x_2, x_1)\nTherefore, ,T(x_1, x_2, . . . , x_6, x_7)= T(T(x_1, x_2, . . . , x_6, x_7)) = T(x_7, x_6, . . . , x_2, x_1)\n= (x_1, x_2, . . . , x_6, x_7)\nImplies that T^2 = 1\nHence, the smallest n such that T^n = I is 2 which is an even number.\nAlso ,T^3(x_1, x_2, . . . , x_6, x_7)\n     = T^2(T(x_1, x_2, . . . , x_6, x_7)\n     = (x_7, x_6, . . . , x_2, x_1)\n     = T(x_1, x_2, . . . , x_6, x_7)\nImplies that T^3 = T\nImplies T^6 = (T^3)^2 = T^2 = I Therefore,T^7(x_1, x_2, . . . , x_6, x_7)\n= T^6(x_7, x_6, . . . , x_2, x_1) = T(x_1, x_2, . . . , x_6, x_7)\nImplies T^7 = T ≠ I"
+  },
+  {
+   "n": 2,
+   "stem": "Let x, y be linearly independent vectors in R^2. Suppose T : R^2 ----> R^2 be a linear transformation such that T(y) = αx and T(x) = 0 then with respect to some basis in R^2, T is of the form",
+   "options": [
+    ", a>0",
+    ", a,b> 0 and a ≠ b",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fccb3750-986d-448d-b955-578a96e89c6a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/a7c9d63a-03f1-4436-a63d-940df0cb79ac_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/99dae215-a95b-4942-b2b3-1e82576178e1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e36b3137-6ec7-435e-a6a9-4f52c6bb3ff8_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fccb3750-986d-448d-b955-578a96e89c6a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/a7c9d63a-03f1-4436-a63d-940df0cb79ac_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/99dae215-a95b-4942-b2b3-1e82576178e1_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e36b3137-6ec7-435e-a6a9-4f52c6bb3ff8_lg.jpg"
+    ]
+   ],
+   "explanation": "We are given here that T is a linear transformation from R^2 ---> R^2 such that T(y) = αc and T(x) = 0, where x and y are linearly independent in R^2.\nTherefore,\nT(T(y)) = T(αx) = αT(x) = α . 0 = 0\nImplies T^2(y) = 0\nHence,T is a Nilpotent linear transformation of index 2.\nThus T="
+  },
+  {
+   "n": 3,
+   "stem": "The characteristic polynomial of 3 x 3 matrix A  |λI - A| = λ^3 + 3λ^2 + 4λ - 3\n Let x - trace (A) and y = |A|, the determinant of A.\n Then,",
+   "options": [
+    "x/y = 3/4",
+    "x/y = 4/3",
+    "x = y = -3",
+    "x = 3 and y = -3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the characteristic polynomial o f 3 x 3 matrix, A is\nλ^3 + 3λ^2 + 4λ - 3 = 0\nand x = trace (A)\n       y = det(A)\nThe general characteristic polynomial of 3 x 3 matrix is given by,\nλ^3 - trace (A) λ^2 + λ + |A| = 0\nComparing this equation by the given equation, we get\ntrace = -3 \nor x = -3\nand |A| = -3\nor y = -3\nHence, x = y = -3"
+  },
+  {
+   "n": 4,
+   "stem": "The characteristic vector of the matrix corresponding to characteristic root 1 is",
+   "options": [
+    "(- 1 , 1)",
+    "(3 ,1)",
+    "(-3 ,1)",
+    "(1 , - 3)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/84c16920-5ca7-4737-91eb-b2ca3c7ee1df_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/84c16920-5ca7-4737-91eb-b2ca3c7ee1df_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the characteristic vector of the matrix corresponding to the characteristic root 1.\nPut λ = 1 in the equation (A - λl)X = 0\n\nor x_1 + 3x_2 = 0\nLet x_2 = k\nthen x_1 = - 3k\nThe eigen vector corresponding the eigen value λ = 1 is,\n=  or"
+  },
+  {
+   "n": 5,
+   "stem": "A system o f linear equations x + 2 y - z = l l , 3 x + y - 2 z = 10, x - 3y = 5 has",
+   "options": [
+    "no solution",
+    "exactly one solution",
+    "exactly 3 solutions",
+    "infinitely many solution"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equation\nx + 2y - z =11\n3 x + y - 2z = 10\nx - 3 y = 5\nThe given system of equation can be written in the augmented matrix as,\n\nApplying the operations \"R^2 ---> R^2 - 3R_1\" and R_3 —> R_3 - R_1 these operations yield\n\nand also \"R_3 ---> R_3 - R_2 \", which gives,\n\nHere, rank of (A) ≠ rank of aug (A).\nHence, the given system of equation has no solution."
+  },
+  {
+   "n": 6,
+   "stem": "The minimal polynomial of the 3 x 3 real matrix  is",
+   "options": [
+    "(x-a)(x-b)",
+    "(x-a)^2 (x-b)",
+    "(x-a)^2 (x-b)^2",
+    "(x-a)(x-b)^2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/acea7a50-7b8b-40df-a878-efd78ddc8c4f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/acea7a50-7b8b-40df-a878-efd78ddc8c4f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the minimal polynomial of the 3 x 3 real matrix\nA = \nFirst we need to find the characteristic polynomial of the given matrix, that is\nch_A(x) = |xI - A| = (x - a) (x - a) (x - b)\nFurther, the minimal polynomial of the given matrix \n= l.c.m. of (x - a), (x - a), (x - b)\nor m_A (x) =(x - a) (x - b)"
+  },
+  {
+   "n": 7,
+   "stem": "The number of onto linear transformation from R^3 to R^4 is",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the number of onto linear transformation from R^3 to R^4.\nSince dim R^4 = 4 > 3 = dim R^3. Therefore, there is no onto linear transformation from R^3 to R^4.\nSuppose T : U ---> V be an onto linear transformation.\nThen dim V ≤ dim U"
+  },
+  {
+   "n": 8,
+   "stem": "Which one of the following is a linear transformation?",
+   "options": [
+    "T : R^2 ---> R^2 defined by T(x, y) = (xy, x)",
+    "T : R^2 ---> R^3 defined by T(x, y) = (x + 3, 2y, x+y)",
+    "T : R^3 ---> R^2^ defined by T(x, y, z) = (Ix| , y + z)",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let (1,2) and (3,4) be two vectors of R^2.\nThen T[(1, 2) + (3,4)] = T(4, 6)]\n= (4 x 6, 4) = (24, 6)\nand T(l, 2) = (1 x 2,1) = (2, 1)\nT(3, 4) = (3 x 4,.3) = (12, 3) Thus,T(l, 2) +  T(3, 4) = (2, 1) + (12, 3) = (14, 4)\nTherefore, T[(1, 2) + (3 ,4)] ≠ T(1 ,2) + T(3,4)\nHence, T is non linear.\nTo show that a given map T is a linear transformation we must show that\n T(αx + βy) = αT(x) + βT(y)\nwhere x,y are vectors and a, P are scalars while to show that the given map is non-linear conveniently we try to find a related contrast example."
+  },
+  {
+   "n": 9,
+   "stem": "Suppose T_1 : V —> U and T_2 : U ---> W be a linear transformations then",
+   "options": [
+    "Rank T_20T_1 ≥ Rank T_2",
+    "Rank T_20T_1 ≤ Rank T_2",
+    "RankT_20T_1 ≥ Rank T1",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since T_1(V)  we also have T_2(T_1(V)) T_2(U) and\nso, dim (T_2(T_1(V))) - dim (T_2(U)) then Rank T_2oT_2 = dim ((T_2oT_1) (v)) = dim [T_2 (T_1(V))]\n≤ dim T_2(U)\n= Rank T_2"
+  },
+  {
+   "n": 10,
+   "stem": "Let V be the vector space of polynomial functions of degree three or less. Let the ordered basis for V consisting of the functions of the four functions x^j : j = 0, 1, 2, 3 and let D be the differentiation operator. Then the matrix of D in the above ordered basis is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f440ea2b-f4df-4162-a7df-ee857790a28f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/af11c8ac-41aa-4419-b6f2-7bbad496659f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/199ee1ab-3bc3-4133-9c5d-e2cb3e90060c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ea02b6aa-dccc-4ebe-b256-4fc784475964_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f440ea2b-f4df-4162-a7df-ee857790a28f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/af11c8ac-41aa-4419-b6f2-7bbad496659f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/199ee1ab-3bc3-4133-9c5d-e2cb3e90060c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ea02b6aa-dccc-4ebe-b256-4fc784475964_lg.jpg"
+    ]
+   ],
+   "explanation": "Let V be the vector space of polynomial functions of degree three or less. Let the ordered basis for V consisting of the functions\nx^j : j = 0 ,1 ,2 , 3\nand let D be the differentiation operator. We need to find the matrix of differentiation operator D in the basis x^j, j = 0,1, 2, 3, that is {1, x, x^2, x^3}.\nTherefore, D(1) = d/dx(1) = 0 \n= 0.1 + 0.x + 0.x^2 + 0.x^3\nD(x) = d/dx (x) = 1 = 1.1 + 0 . x + 0 .x^2 + 0.x^3 ax\nD(x^2) =d/dx(x^2) = 2x = 0.1 + 2.x + 0.x^2 + 0.x^3 ax\nD(x^3) = d/dx (x^3) = 3x^2 = 0.1 + 0.x + 3.x^2 + 0.x^4\nThus, the matrix of differentiation operator is"
+  },
+  {
+   "n": 11,
+   "stem": "Let T : R^2 ---> R^2 be a linear transformation defined by\n T(x, y) = (x - y , 2x + y)\n Then T^-1 is",
+   "options": [
+    "",
+    "",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8d476b51-1a1d-42cf-ab69-7d6a35685074_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/66613262-0344-4d24-a00d-b8504a750950_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6792cf68-2136-4f28-99d7-4a502a54bf51_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8d476b51-1a1d-42cf-ab69-7d6a35685074_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/66613262-0344-4d24-a00d-b8504a750950_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6792cf68-2136-4f28-99d7-4a502a54bf51_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "We are given that a linear transformation T : R^2 -> R^2 defined by T(x, y) = (x - y, 2x + y)\nWe need to find T^-1\nNow, let (x, y) € ker T\nthen T(x, y) = (0, 0)\nUsing the definition of linear transformation, we get\n( x - y , 2x+y) = (0, 0)\nComparing the components of the co-ordinates, we get\nx - y = 0, 2x+ y = 0\nImplies, x = 0 and y = 0\nTherefore, ker T = {(0,0)}\nHence, T is one-one.\nSince T is a linear transformation from R^2 to R^2 but R^2 is a two dimensional (finite dimensional) vector space.\nHence, T is onto and therefore, T^-1 must exist.\nLet (x,y) be the image of (a, b) under T^-1. Therefore, \nT^-1(a, b) = (x,y)\nImplies, T(x, y) = (a, b)\nUsing the definition of linear transformation, we get\n(x - y, 2x + y) = (a, b)\nComparing the components of the co-ordinates, we get\nx - y = a and 2x + y = b\nSolving for x and y we get,\n and \nHence, T^-1(a, b) = \nThat is T^-1(x, y) ="
+  },
+  {
+   "n": 12,
+   "stem": "Let A =  , then the eigen values of A are",
+   "options": [
+    "2, 1 and 0",
+    "2, (1 + i) and (1 - i)",
+    "2, -1 and -1",
+    "1, -1 and 0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/764e4ba4-4261-4e31-8098-1901b685c122_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/764e4ba4-4261-4e31-8098-1901b685c122_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the matrix\nλ\nWe need to find the eigen values of A. The characteristic equations o f the given matrix is, | A - λI | = 0\nor \n\nSince, λ = 2 satisfies this equation. Therefore, λ = 2 is one of the root of the given matrix,\n(λ - 2) (λ^2 + 2λ + 1) = 0 \nor λ = 2, (λ + 1)^2 = 0\nλ = - 1 , - 1"
+  },
+  {
+   "n": 13,
+   "stem": "Let A = be such that A has real eigen values, then",
+   "options": [
+    "θ = nπ for some integer n",
+    "θ = 2nπ + π/2 for some integer n",
+    "there is no restriction on θ",
+    "θ = 2nπ + π/4 for some integer n"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e60c5ae4-f829-4832-8eea-49da039f2948_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e60c5ae4-f829-4832-8eea-49da039f2948_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a matrix A =  has real eigen values. The characteristic equation of the given matrix is,\n|A - λI| = 0\n(cos θ - λ)^2 + sin^2θ =0\nor cos^2θ + λ^2 - 2λcosθ + sin^2θ =0\nor λ^2 - 2λcosθ + 1 = 0\nor λ = cos θ ± i sin θ\nSince, the given matrix has real eigen values, then\nsinθ = 0\nor θ = nπ for some integer n."
+  },
+  {
+   "n": 14,
+   "stem": "Let A =  be an n x n matrix such that a_ij = 3,and j. Then the nullity of A is",
+   "options": [
+    "n - 1",
+    "n - 3",
+    "n",
+    "0"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bb576bfc-849f-4d7d-bc61-086e1366322e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c40bed04-b59a-4a53-9fda-d1abc3749cce_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bb576bfc-849f-4d7d-bc61-086e1366322e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c40bed04-b59a-4a53-9fda-d1abc3749cce_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the n x n matrix A = [a_ij] such that a_ij = 3and _j.\nThen , we need to find the nullity o f the given matrix.\nLet the matrix,\n\nReduce the matrix to echelon form using the operations \"R_2 --> R_2 - R_1 \", \"R_3 ---> R_3 - R_1 \" .......\n\"R_n --> R_n - R_1\".\nThese operations yield--\n\nHere, rank (A) =1. By Sylwester’s law,\ndim (A) =rank (A) + nullity (A)\nor n = 1 + nullity (A)\nor nullity(A) = n - 1"
+  },
+  {
+   "n": 15,
+   "stem": "The system of simultaneous linear equations\n x + y + z = 0\n x - y - z = 0 has",
+   "options": [
+    "no solution in R^3",
+    "a unique solution in R^3",
+    "infinitely many solution in R^3",
+    "more than 2 but finitely many solutions in R^3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of simultaneous linear equations,\nx + y + z = 0\nx - y - z = 0\nThe coefficient matrix is given by,\n\nrank of coefficient matrix = 2. Here, the rank of matrix < no. of unknowns therefore, the system of equation has infinitely many solution in R^3."
+  },
+  {
+   "n": 16,
+   "stem": "Minimal polynomial m(x) of A_nxn each of whose element is 1, is",
+   "options": [
+    "x - 1",
+    "x^2 + x",
+    "x^2 + nx",
+    "x^2 - nx"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the minimal polynomial m(x) of A_n x n, each of whose element is 1.\nLet\n \nor\n \nor A^2 - nA = 0\nHence m_A(x) = x^2 - nx"
+  },
+  {
+   "n": 17,
+   "stem": "Let T : R^3 --> R^3 be defined by T(x_1, x_2, x_3) = (x_1 + x_2, x_2 + x_3, x_3 + x_1) Then T^-1 is",
+   "options": [
+    "",
+    "",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a6985b58-2a67-441f-8de3-f5b1dd727212_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/38659c36-1518-4144-9dbb-adfd01ca654f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3fd449e8-0e5e-4404-9b57-cf29abc8c1c5_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/a6985b58-2a67-441f-8de3-f5b1dd727212_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/38659c36-1518-4144-9dbb-adfd01ca654f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3fd449e8-0e5e-4404-9b57-cf29abc8c1c5_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "We are given that a linear transformation T :R^3 --> R^3 defined by\nT(x_1, x_2, x_3) = (x_1 + x_2, x_2 + x_3, x_3 + x_4)\nWe need  to find T^-1\nLet (x, y, z) ∈ ker T\nthen T(x, y, z) =(0, 0, 0)\nUsing the definition of linear transformation, we get \n(x_1 + x_2, x_2 + x_3, x_3 + x_4) = (0, 0, 0)\nComparing the components of the coordinates, we get\nx_1 + x_2 = 0\nx_2 + x_3 = 0\nx_3 + x_1 = 0\nImplies, x_1 = 0, x_2 = 0 and x_3 = 0\nTherefore, ker T = {(0,0,0)} , hence, T is one-one.\nSince T is a linear transformation from R^3 to R^3 but R^3 is a three dimensional (finite dimensional) vector space.\nHence, T is onto and therefore, T^-1 must exist.\nLet (x, y, z) be the image of (a,b,c) under T^-1,\nTherefore T^-1(a ,b ,c ) = (x,y,z) Implies, T{x, y, z) = (a, b , c ) Using the definition of linear transformation, we get\n(x + y , y + z ,z + x) = (a , b, c) Comparing the components of the co-ordinates, we get\nx + y = a\ny + z = b\nz + x - c\nSolving for x, y and z, we get \n\n\nand \nHence,T^-1(a, b, c)\n\nThat is \nT^-1(x,y,z) = Hence,T^-1(x_1, x_2, x_3)"
+  },
+  {
+   "n": 18,
+   "stem": "Let T be a linear operator on R^3 defined by\n T(1, 0,0) = (1,2,1)\n T(0, 1,0) = (3, 1,5)\n T(0,0,1) = (3,-4, 7)\n Then",
+   "options": [
+    "T is invertible and T^-1(x, y, z)",
+    "T is not invertible",
+    "T^-1(x,y,z) =",
+    "T is invertible and T^-1(x,y,z) ="
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/698336a0-9dc9-405e-9674-1f260e98204f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/00fd6363-dacd-49ff-8878-83407468e569_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/aea99b89-ef95-4136-8104-44020b046017_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/698336a0-9dc9-405e-9674-1f260e98204f_lg.jpg"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/00fd6363-dacd-49ff-8878-83407468e569_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/aea99b89-ef95-4136-8104-44020b046017_lg.jpg"
+    ]
+   ],
+   "explanation": "Let T be a linear operator on R^3 defined by\nT(1,0, 0) = (1, 2, 1)\nT(0, 1, 0) = (3, 1, 5)\nT(0,0, 1) = ( 3,- 4 , 7)\nWe need to find the image of (x, y, z) under T.\nLet there exist scalars α, β and γ such that\n(x,y, z) = α(l, 0, 0) + β(0, 1, 0) + γ(0, 0, 1)\nor equivalently (x, y, z) =(α, β, y) Implies a = x, p = y andy = z Therefore,(x, y, z) = x ( l , 0, 0) + γ( 0, 1, 0) + z (0, 0, 1)\nTaking the image under linear transformation T, we get\nT(x, y, z) =xT’( l , 0, 0) + y T ( 0, 1 , 0 ) + zT(0, 0, 1) = x ( l , 2 , 1 ) + y ( 3 , 1, 5) + z(3, - 4 , 7)\n=(x + 3y + 3z, 2x + y — 4z, x + 5y + Iz)\nNow let (x, y, z) ∈ ker T\nThen T(x, y, z) = (0, 0, 0)\nUsing the definition of linear transformation, we get\n(x + 3y + 3z, 2x + y - 4z, x + 5y + 7z) = (0, 0, 0) Comparing the components of the co-ordinates, we get\nx + 3y + 3z = 0\n2x + y - 4z = 0\nx + 5y + 7z = 0\nNow solving for x, y, z, we get \nTherefore, ker T = \nHence,dim (ker T) = 1\nTherefore, T is not one-one and hence T is not invertible."
+  },
+  {
+   "n": 19,
+   "stem": "Let F be a field and T be a linear operator on F^2 defined by T(x_1, x_2) = (x_1 + x_2, x_1). Then T^-1(x_1, x_2) is",
+   "options": [
+    "(x_2, x_1 - x_2)",
+    "(x_1, x_1 - x_2)",
+    "(x_1 - x_2, x_2)",
+    "(x_1 - x_2, x_1)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let F be a field and T be a linear operator on F^2 defined by\nT(x_1, x_2) = (x_1+x_2, x_1)\nWe need to find T^-1.\nLet (x_1,x_2) ∈ ker T.\nThen T(x_1, x_2) = (0,0)\nUsing definition of T, we get\n(x_1 + x_2, x_1) = (0, 0)\nImplies, x_1 + x_2 = 0 and x_1,= 0.\nSolving for x_1 and x_2,\nwe get x_1 = 0 and x_2 = 0.\nHence, ker T = { 0 } and hence, T is one-one.\nSince F^2 is a two dimensional vector space and T is a linear operator on F^2.\nHence, T is onto.\nTherefore, T^-1 exist.\nLet (a, b) be the image of (x_1, x_2) under T^-1.\nThen T^-1(x_1,x_2) = (a, b)\nImplies, T(a, b) = (x_1, x_2)\nUsing the definition of linear transformation T, we get\n(a + b, a) = (x_1, x_2)\nComparing the component of the coordinates, we get\na + b = x_1, a = x_2\nSolving for a and b, we get a = x_2,\nb = x_1 - x_2\nTherefore,T^-1(x_1,  x_2) = (x_2, x_1 - x_2)"
+  },
+  {
+   "n": 20,
+   "stem": "Let T :R^3---> R^3: be a linear transformation defined by T(x, y, z) = (2x, 2x - 5y, 2y + z). Then T^-1 is",
+   "options": [
+    "",
+    "",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/42d14d89-e4ae-4e3e-8ee6-c00529e12059_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/12834d2a-258a-4ff8-8f86-d6f16f817eb8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/bce3ebf3-9ac5-4371-8f0c-9d34e2d95982_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/42d14d89-e4ae-4e3e-8ee6-c00529e12059_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/12834d2a-258a-4ff8-8f86-d6f16f817eb8_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/bce3ebf3-9ac5-4371-8f0c-9d34e2d95982_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "Let T be a linear transformation defined by T(x, y, z) = (2x, 2x -5y,2y + z)\nWe need to find T^-1\nLet (x, y, z) ∈ ker T,\nThen T(x,y,z) = (0,0,0)\nUsing definition of T, we get\n(2x, 2x - 5y, 2y + z) - (0, 0, 0) Implies, 2x = 0, 2x- 5y = 0 and 2y + z = 0\nSolving for x, y and z, we get\nx = 0, y = 0 and z =0\nHence, ker T = {(0, 0, 0)}\nand thus T is one-one.\nSince R^3 is a three dimensional (finite dimensional) vector space and T is a linear transformation from R^3 to R^3.\nHence, T is onto.\nTherefore, T^-1 exist.\nLet (a, b, c) be the image of (x, y, z) under T^-1 then T^-1(x, y, z) = (a, b, c) Implies, T(a, b, c) = (x,y, z)\nUsing the definition of linear transformation T,\nwe get\n(2a, 2a - 5b, 2b + c) = (x, y, z) Comparing the components of the co-ordinates,\nwe get 2a= x ,2a-5b = y and 2b + c = z\nSolving for a, b and c we get,\n\nTherefore"
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "url": "https://edurev.in/test/14366",
+ "title": "Test: Relational Algebra, Tuple Calculus & SQL- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Relational Algebra, Tuple Calculus & SQL- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The relational algebra expression equivalent to the tuple relational calculus expression {t | t ∈ r ∧ (t[A] = 10 ∨ t[B] = 20)} is:",
+   "options": [
+    "σ_A=10 ∧ B=20(r)",
+    "σ_A=10(r) ∪ σ_B=20(r)",
+    "σ_A=10(r) ∩ σ_B=20(r)",
+    "σ_A=10(r) - σ_B=20(r)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given tuple relational calculus expression is: {t | t ∈ r ∧ (t[A] = 10 ∨ t[B] = 20)}\nThis query selects all tuples t from the relation r where either the attribute A has a value of 10 OR the attribute B has a value of 20.\nIn relational algebra, the selection condition can be written directly as σ_A=10 ∨ B=20(r).\nUsing the properties of the selection operator, a selection with an OR (∨) condition can be split into the union of two separate selections:\nσ_A=10 ∨ B=20(r) = σ_A=10(r) ∪ σ_B=20(r)\nTherefore, Option (b) is the correct equivalent relational algebra expression."
+  },
+  {
+   "n": 2,
+   "stem": "A relation (from the relational database model) consists of a set of tuples, which implies that",
+   "options": [
+    "Relational model supports multi-valued attributes whose values can be represented in sets.",
+    "For any two tuples, the values associated with all of their attributes may be the same.",
+    "For any two tuples, the value associated with one or more of their attributes must differ.",
+    "All tuples in a particular relation may have different attributes."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following statements is correct with respect to entity integrity?",
+   "options": [
+    "Entity integrity constraints specify that primary key values can be composite. .",
+    "Entity, integrity constraints are specified on individual relations.",
+    "Entity integrity constraints are specified between weak entities.",
+    "When entity integrity rules are enforced, a tuple in one relation that refers to another relation must refer to an existing tuple."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to entity integrity primary key of relation should not contain null values."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following operations is not part of the five basic set operations in relational algebra?",
+   "options": [
+    "Union",
+    "Division",
+    "Cartesian Product",
+    "Set Difference"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Five primitive operators of Codd’s algebra are the selection, the projection the Cartesian product, the set union and the set difference."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following relational algebra operations is NOT a commutative operation?",
+   "options": [
+    "Natural Join",
+    "Intersection",
+    "Union",
+    "Set Difference"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Set Difference is not a commutative operation.\nFor any two relations R and S, the set difference R - S returns the tuples that are present in R but not in S. Conversely, S - R returns the tuples that are present in S but not in R.\nTherefore, in general, R - S ≠ S - R.\nOn the other hand, Union (R ∪ S = S ∪ R), Intersection (R ∩ S = S ∩ R), and Natural Join (R ⋈ S = S ⋈ R) are all commutative operations.\nHence, Option (d) is correct."
+  },
+  {
+   "n": 6,
+   "stem": "Consider a banking database with the following relation having three attributes: loans(br_name, loan_no, amount). Find the appropriate tuple relational calculus query for the statement below: \"Find the loan number for each loan of an amount greater than 20000\"",
+   "options": [
+    "{t | t ∈ loans ∧ t[amount] > 20000}",
+    "{t | ∃ s ∈ loans (t[loan_no] = s[loan_no] ∧ s[amount] > 20000)}",
+    "{t | ∀ s ∈ loans (t[loan_no] = s[loan_no] ∧ s[amount] > 20000)}",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The relation schema is given as loans(br_name, loan_no, amount).\nWe need to find the tuple relational calculus (TRC) query for: \"Find the loan number for each loan of an amount greater than 20000.\"\nIn TRC, the query format is {t | P(t)}, where t is the resulting tuple and P(t) is the condition it must satisfy. Since we only want the loan number, the output tuple t will have only one attribute (loan_no).\nWe need to assert that there exists some tuple s in the loans relation such that its loan number matches our output tuple t's loan number, and its amount is strictly greater than 20000. This is expressed using the existential quantifier (∃).\nThis translates to:\n{t | ∃ s ∈ loans (t[loan_no] = s[loan_no] ∧ s[amount] > 20000)}\nLet us evaluate the options:\nOption A: {t | t ∈ loans ∧ t[amount] > 20000} returns the entire tuple t (including branch name and amount), not just the loan number.\nOption B: {t | ∃ s ∈ loans (t[loan_no] = s[loan_no] ∧ s[amount] > 20000)} correctly returns only the loan_no for the matching tuples.\nOption C: Uses the universal quantifier (∀) instead of the existential quantifier (∃), which changes the meaning completely.\nTherefore, Option (b) is the correct TRC query."
+  },
+  {
+   "n": 7,
+   "stem": "Let R(a, b, c) and S(d, e, f) be two relations in which d is the foreign key of S that refers to the primary key of R. Consider the following four operations R and S\n 1. Insert into R\n 2. Insert into S\n 3. Delete from R\n 4. Delete from S\n Which of the following is true about the referential integrity constraint above?",
+   "options": [
+    "None of 1, 2, 3 or 4 can cause its violation",
+    "All of 1, 2, 3 and 4 can cause its violation",
+    "Both 1 and 4 can cause its violation",
+    "Both 2 and 3 can cause its violation"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Referential integrity constraint: In relational model, two relation are related to each other over the basis of attributes, Every value of referencing attribute must be null or be available in the referenced attribute.\n\nHere d is the foreign key of S that refers to the primary key of R.\n1. Insert into R will not cause any violation.\n2. Insert into S may cause violation because for each entry in ‘S ’ it must be. in ‘R ’ .\n3. Delete from R may cause violation because for the deleted entry in R there may be referenced entry in the reIation S.\n4. Delete from S will not cause any violation. \nHence (d) is the correct option."
+  },
+  {
+   "n": 8,
+   "stem": "Let r and s be two relations over the relation schemes R and S respectively, and let A be an attribute in R. Then the relational algebra expression   is always equal to",
+   "options": [
+    "σ_A = a (r)",
+    "r",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0642119f-da3b-4308-978e-37859c11dca3_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/456c6716-96f8-4286-a315-3ed8b3949112_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0642119f-da3b-4308-978e-37859c11dca3_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/456c6716-96f8-4286-a315-3ed8b3949112_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "The relational algebra expression:\n\nHence (c) is the required option."
+  },
+  {
+   "n": 9,
+   "stem": "In the context of query cost estimation, the join selectivity (or join selectivity factor) of two relations R and S is defined as the:",
+   "options": [
+    "Size of the join result divided by the size of the Cartesian product of R and S.",
+    "Size of the join result divided by the sum of the sizes of R and S.",
+    "Size of the join result divided by the size of the smaller relation.",
+    "Size of the join result divided by the size of the larger relation."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In query processing and cost estimation, the join selectivity (or join selectivity factor) of two relations R and S is a measure of how many tuples from the Cartesian product of R and S satisfy the join condition.\nIt is defined mathematically as the ratio of the number of tuples in the join result to the total number of possible tuple combinations (which is the size of the Cartesian product):\nJoin Selectivity = |R ⋈ S| / (|R| × |S|)\nWhere:\n|R ⋈ S| is the size of the join result.\n|R| × |S| is the size of the Cartesian product of R and S.\nThis factor is crucial for a query optimizer to estimate the size of intermediate results and choose the most efficient query execution plan.\nTherefore, Option (a) is the correct definition."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following relational algebra equivalence rules is WRONG in general?",
+   "options": [
+    "π_L1 ∪ L2(E1 ⋈_θ E2) = π_L1(E1) ⋈_θ π_L2(E2)",
+    "σ_P(E1 - E2) = σ_P(E1) - E2",
+    "σ_θ1 ∧ θ2(E) = σ_θ1(σ_θ2(E))",
+    "E1 ⋈_θ E2 = E2 ⋈_θ E1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us evaluate the given equivalence rules to determine which one is WRONG in general:\nOption A: π_L1 ∪ L2(E1 ⋈_θ E2) = π_L1(E1) ⋈_θ π_L2(E2)\nThis rule is WRONG in general. Pushing the projection operation inside the join is only valid if the projection lists (L1 and L2) retain all the attributes that are required to evaluate the join condition (θ). If the attributes involved in the condition θ are projected out by π_L1 or π_L2, the join on the right-hand side cannot be performed. Therefore, this equivalence does not hold universally.\nOption B: σ_P(E1 - E2) = σ_P(E1) - E2\nThis is a valid equivalence. Selecting tuples from a set difference that satisfy condition P is equivalent to first selecting tuples from E1 that satisfy P, and then removing any tuples that are also present in E2.\nOption C: σ_θ1 ∧ θ2(E) = σ_θ1(σ_θ2(E))\nThis is a valid equivalence, known as the cascade of selections. Applying a compound condition with AND is the same as applying the conditions sequentially.\nOption D: E1 ⋈_θ E2 = E2 ⋈_θ E1\nThis is a valid equivalence. The theta join (and natural join) is commutative. The set of matching tuple pairs will be the same, though the column order might technically differ (relational algebra treats the result as equivalent).\nSince Option A represents an invalid equivalence rule in the general case, it is the correct answer."
+  }
+ ]
+}

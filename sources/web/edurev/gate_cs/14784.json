@@ -1,0 +1,288 @@
+{
+ "url": "https://edurev.in/test/14784",
+ "title": "Test: Floating Point Number- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Floating Point Number- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For interval arithmetic best rounding technique use is ________.",
+   "options": [
+    "Rounding to plus and minus infinity",
+    "Rounding to zero",
+    "Rounding to nearest",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Rounding to plus and minus infinity are useful in implementing a technique known as interval arithmetic. Interval arithmetic provides an efficient method for monitoring and controlling errors in floating point computations by producing two values for each result. The two values correspond to the lower and upper endpoints of an interval that contains the true result. The width of the interval, which is the difference between the upper and lower endpoints, indicates the accuracy of the result of the endpoints of an interval are not representable then the interval endpoints are rounded down and up respectively."
+  },
+  {
+   "n": 2,
+   "stem": "When multiplicand Y is multiplied by multiplier X = x_n-1x_n-2 ... x_0 using bit- pair recording in Booth’s algorithm, partial products are generated according to the following table:\n \n Q. The partial products for rows 5 and 8 are",
+   "options": [
+    "2Y and Y",
+    "-2Y and 2Y",
+    "-2Y and 0",
+    "0 and Y"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a014c15-e476-4a98-ac49-f5da7c681ff3_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a014c15-e476-4a98-ac49-f5da7c681ff3_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following floating point format:\n \n Mantissa is a pure fraction is sign-magnitude form.\n Q. The decimal number 0.239 x 2^13 has the following hexadecimal representation without normalization and rounding off",
+   "options": [
+    "0D 24",
+    "0D 4D",
+    "4D 0D",
+    "4D 3D"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bb24dd67-ed9f-4ce3-88ac-dceb3829497e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bb24dd67-ed9f-4ce3-88ac-dceb3829497e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The decimal number is 0.239 x 2^13\nWe have to find hexadecimal representation without normalization.\nBiased exponent = 13 + 64 = 77\nRepresenting 77 in binary\n(77)_10 = (1001101)_2 \nRepresenting mantissa in binary\n(0.239)_10 = 0.00111101000101 \nFloating point representation is as follows:"
+  },
+  {
+   "n": 4,
+   "stem": "Consider the following floating point format:\n \n Mantissa is a pure fraction is sign-magnitude form.\n Q. The normalized representation for the above format is specified as follows. The mantissa has an implicit 1 preceding the binary (radix) point. Assume that only 0’s are padded in while shifting a field. The normalized representation of the above number (0.239 x 2^13) is",
+   "options": [
+    "0A 20",
+    "11 34",
+    "4D D0",
+    "4A E8"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bb24dd67-ed9f-4ce3-88ac-dceb3829497e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bb24dd67-ed9f-4ce3-88ac-dceb3829497e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The decimal number is 0.239 x 2^13\nWe have to find hexadecimal representation with normalization.\nBinary representation of 0.239 is 0.00111101000101 \n∴ N is (0.00111101000101) x 2^13\nAfter normalization we have 1.11101000101 x 2^10\nThen, biased exponent - 10 + 64 = 74 Representating biased exponent 74 in binary (74)_10 = (1001010)_2\n• Floating point representation of number is as follows-:"
+  },
+  {
+   "n": 5,
+   "stem": "The addition of 4-bit, two’s complement, binary numbers 1101 and 0100 results in",
+   "options": [
+    "0001 and an overflow",
+    "1001 and no overflow",
+    "0001 and no overflow",
+    "1001 and an overflow"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "No overflow"
+  },
+  {
+   "n": 6,
+   "stem": "(C012.25)_H -(10111001110.101)_B =",
+   "options": [
+    "(135103.412)_o",
+    "(564411.412)_o",
+    "(564411.205)_o",
+    "(135103.205)_o"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Binary subtraction is like decimal subtraction:\n0 - 0 = 0, 1 - 1 = 0, 1 - 0 = 1,\n0 - 1 = 1 with 1 borrow."
+  },
+  {
+   "n": 7,
+   "stem": "The following bit pattern represents a floating point number in IEEE 754 single precision format:\n \n The value of the number in decimal form is",
+   "options": [
+    "- 10",
+    "- 13",
+    "- 26",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e4b90e46-c871-4bdc-8d2b-2202b3bc68d5_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e4b90e46-c871-4bdc-8d2b-2202b3bc68d5_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Sign bit is 1 implies number is negative. Exponent bits: 10000011 Exponent is added with 127 bias in IEEE single precision format.\nSo, Actual exponent\n= 10000011 - 127 \n= 131 - 127 = 4\nMantissa bits: 101000000000000000000000\nIn IEEE format, an implied 1 is before mantissa.\nHence the Number is -1.101*2^4\n= - (11010)_2 = - 26"
+  },
+  {
+   "n": 8,
+   "stem": "In the IEEE floating point representation the hexadecimal value 0x00000000 corresponds to",
+   "options": [
+    "The normalized value 2^-127",
+    "The normalized value 2^-126",
+    "The normalized value +0",
+    "The special value +0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An exponent of 0 together with a fraction of 0 with positive sign represents +0 which is a special value."
+  },
+  {
+   "n": 9,
+   "stem": "The two numbers given below are multiplied using the Booth’s algorithm.\n Multiplicand: 0101101011101110\n Multiplier: 0111011110111101\n Q. How many additions/Subtractions are required for the multiplication of the above two numbers?",
+   "options": [
+    "6",
+    "8",
+    "10",
+    "12"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Apply Booth’s algorithm:\n\n4 additions and 4 substractions total 8 operations."
+  },
+  {
+   "n": 10,
+   "stem": "P is a 16-bit signed integer. The 2’s complement representation of P is (F87B)_16. The 2's complement representation of 8*P is",
+   "options": [
+    "(C3D8)_16",
+    "(187B)_16",
+    "(F878)_16",
+    "(987B)_16"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2’s complement of P is given as (F87B)_16\n2’s complement of 8 x P = 2^3 x (F87B)_16"
+  },
+  {
+   "n": 11,
+   "stem": "The smallest integer that can be represent by and 8-bit number in 2’s complement form is",
+   "options": [
+    "- 256",
+    "- 128",
+    "- 127",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Range of 2’s complement no is\n(-2^n-1 to 2^n-1 - 1)\nSo minimum no represents by 8 bit is\n- 2^8 - 1 = - 128\nmaximum no represented by 8 bit is\n2^8 - 1 - 1 = 127"
+  },
+  {
+   "n": 12,
+   "stem": "The n-bit fixed-point representation of an unsigned real number X uses f bits for the fraction part. Let i = n - f. The range of decimal values for X in this representation is",
+   "options": [
+    "2^-f to 2^i",
+    "2^-f to (2^i - 2^-f)",
+    "0 to 2^i",
+    "0 to (2^i - 2^-f)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let n = 5 bit\nf = 2 bit\nSo i = 5 - 2 = 3 bit\nMin value : 000.00\n⇒ 0\nMax value : 111.11\n⇒ 7.75 \n[2^i - 2^-f]\n⇒ [2^3 - 2^-2]\n⇒ 8 - 0.25 = 7.75"
+  }
+ ]
+}

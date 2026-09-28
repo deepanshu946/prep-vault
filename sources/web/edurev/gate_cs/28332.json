@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28332",
+ "title": "Test: Database Management System - 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Database Management System - 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Relation R(A, B, C, D, E) has the following Functional Dependencies (FDs):\nA → BC\nCD → E\nB → D\nE → A\nWhat is the highest normal form satisfied by the relation R?",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - 3NF\n\nCompute A+: from A→BC obtain B and C; from B→D obtain D; with C and D use CD→E to obtain E. Thus A+ = {A,B,C,D,E}.\n\nCompute E+: from E→A obtain A, then as above obtain B, C, D, so E+ = {A,B,C,D,E}.\n\nCompute CD+: from CD→E obtain E; then E→A gives A, and subsequently A→BC and B→D give all attributes, so CD+ = {A,B,C,D,E}.\n\nTherefore the candidate keys are A, E and CD.\n\nAttributes appearing in some candidate key are prime attributes: A, E, C and D. The only non-prime attribute is B.\n\n2NF check: partial dependency is dependency of a non-prime attribute on a proper subset of a candidate key. The only composite key is CD, and there is no FD with C alone or D alone determining the non-prime attribute, so the relation is in 2NF.\n\n3NF condition: for every FD X→Y, either X is a superkey or every attribute of Y is prime.\n\nCheck A→BC: A is a candidate key (hence a superkey), so this FD satisfies 3NF.\n\nCheck CD→E: CD is a candidate key, so this FD satisfies 3NF.\n\nCheck B→D: B is not a superkey, but the right-hand attribute D is a prime attribute; therefore this FD also satisfies the 3NF requirement.\n\nCheck E→A: E is a candidate key, so this FD satisfies 3NF.\n\nBCNF requires every FD to have the left side be a superkey. The FD B→D violates this because B is not a superkey; hence the relation is not in BCNF.\n\nTherefore the highest normal form satisfied is 3NF."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the following schedule S of transactions T1, T2, and T3:\nS: r1(X); r2(Z); r1(Z); r3(X); r3(Y); w1(X); w3(Y); r2(Y); w2(Z); w2(Y)\nWhich of the following statements is true regarding the conflict serializability of schedule S?",
+   "options": [
+    "S is conflict serializable and equivalent to the serial schedule T3 → T1 → T2",
+    "S is conflict serializable and equivalent to the serial schedule T1 → T3 → T2",
+    "S is conflict serializable and equivalent to the serial schedule T3 → T2 → T1",
+    "S is not conflict serializable"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - S is conflict serializable and equivalent to the serial schedule T3 → T1 → T2\n\nConstruct the precedence (conflict) graph: place a directed edge from Ti to Tj when an operation of Ti that appears earlier in the schedule conflicts on the same data item with an operation of Tj.\n\nFor data item X, the conflicting read/write operations produce the edge T3 → T1.\n\nFor data item Y, the write/read and write/write conflicts produce the edge T3 → T2.\n\nFor data item Z, the read/write conflict produces the edge T1 → T2.\n\nThe precedence graph therefore contains edges T3 → T1, T1 → T2 and T3 → T2; this graph is acyclic, so the schedule is conflict-serializable.\n\nA topological ordering that respects these edges is T3 → T1 → T2, hence the schedule is conflict-equivalent to the serial schedule T3 → T1 → T2."
+  },
+  {
+   "n": 3,
+   "stem": "Consider a relational table R(A, B) where A is the primary key. Which of the following relational algebra expressions computes the A value of the tuple(s) with the maximum B value?",
+   "options": [
+    "π_A(R) - π_R.A(R ⋈_R.B < S.B ρ_S(R))",
+    "π_A(R) - π_R.A(R ⋈_R.B ≤ S.B ρ_S(R))",
+    "π_R.A(R ⋈_R.B > S.B ρ_S(R))",
+    "π_R.A(R ⋈_R.B = S.B ρ_S(R))"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - π_A(R) - π_R.A(R ⋈_R.B < S.B ρ_S(R))\n\nπ_A(R) returns the set of all distinct A values present in the relation.\n\nThe expression R ⋈_R.B < S.B ρ_S(R) pairs each tuple of the first copy of the relation with those tuples of the renamed copy that have a strictly larger B value; thus it identifies tuples that have some other tuple with a greater B.\n\nπ_R.A(R ⋈_R.B < S.B ρ_S(R)) projects the A values of those tuples that do have another tuple with a larger B.\n\nThe set difference π_A(R) - π_R.A(R ⋈_R.B < S.B ρ_S(R)) therefore removes all A values that correspond to tuples having some greater B, leaving exactly the A value(s) whose B is not less than any other - i.e., the maximum B holders.\n\nUsing ≤ in the join condition would remove tuples due to self-pairing (each tuple pairs with itself), so that variant does not yield the tuples with maximum B.\n\nHence the given expression in Option A correctly produces the A value(s) with the maximum B."
+  },
+  {
+   "n": 4,
+   "stem": "Consider a B+ tree of order n (the maximum number of children per internal node). The size of a search key is 12 bytes, the size of a block pointer is 8 bytes, and the size of a record pointer is 10 bytes. The block size is 1024 bytes. What is the maximum number of keys that can be stored in an internal node of the B+ tree?",
+   "options": [
+    "50",
+    "51",
+    "52",
+    "42"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 50\n\nLet n be the maximum number of children an internal node can have; then it contains n child pointers and n - 1 keys.\n\nThe total space used by an internal node is the sum of space for child pointers and for keys, so:\n\n8n + 12(n - 1) ≤ 1024\n\n20n - 12 ≤ 1024\n\n20n ≤ 1036\n\nThus n ≤ 51.8, so the largest integer value is n = 51.\n\nThe maximum number of keys is n - 1 = 50, which matches the chosen option."
+  },
+  {
+   "n": 5,
+   "stem": "An Entity-Relationship (ER) diagram contains two entities E1 and E2. E1 has a primary key attribute A1 and a simple attribute A2. E2 has a primary key attribute B1 and a simple attribute B2. There is a 1:N (one-to-many) relationship R from E1 to E2 (meaning each E2 entity is related to at most one E1 entity). Furthermore, E2 has a multi-valued attribute B3. What is the minimum number of relational tables required to represent this ER diagram?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 3\n\nCreate a relation for E1 with attributes A1 and A2, where A1 is the primary key. Example schema: E1(A1, A2).\n\nCreate a relation for E2 with attributes B1 and B2, where B1 is the primary key. Because the relationship is 1:N from E1 to E2, include a foreign key column storing A1 in E2 to link each many-side tuple to the one-side tuple. Example schema: E2(B1, B2, A1_fk).\n\nSince B3 is a multi-valued attribute of E2, represent it with a separate relation that holds each value of B3 together with the owner B1. Example schema: E2_B3(B1, B3) with a composite primary key (B1, B3) and B1 as a foreign key referencing E2(B1).\n\nThus the minimum number of relational tables required is 3: E1, E2, and the separate E2_B3 table for the multi-valued attribute."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following transaction schedules is recoverable but NOT cascade-less? (c denotes the commit operation)",
+   "options": [
+    "r1(X); w1(X); r2(X); w2(X); c2; c1",
+    "r1(X); w1(X); r2(X); w2(X); c1; c2",
+    "r1(X); w1(X); c1; r2(X); w2(X); c2",
+    "r1(X); r2(X); w1(X); w2(X); c1; c2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - r1(X); w1(X); r2(X); w2(X); c1; c2\n\nA schedule is recoverable if whenever a transaction Tj reads a value written by Ti, then Ti commits before Tj commits.\n\nIn the chosen schedule T2 reads the value written by T1, i.e. there is a w1(X) → r2(X) dependency.\n\nBecause c1 occurs before c2, the condition for recoverable is satisfied: the writer commits before the reader commits.\n\nA schedule is cascade-less (avoids cascading aborts) only if transactions read only values written by already committed transactions; a read of an uncommitted write violates this.\n\nHere T2 reads the value written by T1 before T1 has committed (the read occurs prior to c1), so the schedule is not cascade-less.\n\nTherefore the schedule is recoverable but not cascade-less, so Option B is correct."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the schema marks(student_id, course_id, marks). Which of the following SQL queries correctly finds the student_id of those students who have scored more than the average marks of their respective courses?",
+   "options": [
+    "SELECT M1.student_id FROM marks M1 WHERE M1.marks > (SELECT AVG(M2.marks) FROM marks M2 WHERE M1.course_id = M2.course_id);",
+    "SELECT M1.student_id FROM marks M1 WHERE M1.marks > (SELECT AVG(M2.marks) FROM marks M2);",
+    "SELECT M1.student_id FROM marks M1 GROUP BY M1.course_id HAVING M1.marks > AVG(M1.marks);",
+    "SELECT M1.student_id FROM marks M1, marks M2 WHERE M1.course_id = M2.course_id AND M1.marks > AVG(M2.marks);"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - SELECT M1.student_id FROM marks M1 WHERE M1.marks > (SELECT AVG(M2.marks) FROM marks M2 WHERE M1.course_id = M2.course_id);\n\nThis query uses a correlated subquery: the inner query contains the predicate M1.course_id = M2.course_id, so the inner AVG(M2.marks) is computed for the specific course of the current outer row.\n\nThe outer expression compares the outer row's M1.marks with that per-course average, so the comparison is made per course for each student row.\n\nOption B is incorrect because its subquery AVG(M2.marks) has no correlation; it yields a single overall average across all courses, not an average per course.\n\nOption C is incorrect because after GROUP BY M1.course_id the column M1.marks is neither aggregated nor grouped; referencing a non-aggregated column in the HAVING clause in this way is not valid SQL for the intended comparison.\n\nOption D is incorrect because it attempts to use an aggregate AVG(M2.marks) directly in the WHERE clause of a non-aggregated join; aggregates cannot be used in WHERE without proper grouping or a separate subquery.\n\nTherefore, Option A is the correct and syntactically proper way to compare each row's marks to the average marks computed for its corresponding course."
+  },
+  {
+   "n": 8,
+   "stem": "Let R(A, B, C, D) be a relation schema with the following functional dependencies:\nA → B\nB → C\nC → A\nA → D\nHow many candidate keys does this relation have?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - 3\n\nFrom the functional dependencies, A → B, B → C and C → A imply that A, B and C mutually determine each other.\n\nCompute A^+: starting with A, A → B gives B, then B → C gives C, and A → D gives D; thus A^+ = {A, B, C, D}.\n\nCompute B^+: B → C gives C, C → A gives A, and A → D gives D; thus B^+ = {A, B, C, D}.\n\nCompute C^+: C → A gives A, then A → B and A → D give B and D; thus C^+ = {A, B, C, D}.\n\nCompute D^+ = {D}, since there is no functional dependency with D on the left.\n\nTherefore the minimal keys are A, B and C, so the number of candidate keys is 3."
+  },
+  {
+   "n": 9,
+   "stem": "Consider a data file consisting of 16384 records. Each record is 32 bytes long and contains a search key field of size 6 bytes. The file is sorted on a non-key field. We wish to build a dense secondary index on the key field. A block size is 1024 bytes, and a record pointer is 10 bytes long. Assuming no spanning of index records across blocks, what is the minimum number of blocks required for the dense index?",
+   "options": [
+    "256",
+    "512",
+    "128",
+    "1024"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 256\n\nThere are 16384 records.\n\nEach index entry contains the key (6 bytes) and a record pointer (10 bytes), so the index entry size = 6 + 10 = 16 bytes.\n\nWith a block size = 1024 bytes, each block can hold 1024 ÷ 16 = 64 index entries (no spanning allowed).\n\nThe number of blocks required = 16384 ÷ 64 = 256.\n\nHence the minimum number of blocks required for the dense index is 256."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following statements is TRUE about the Two-Phase Locking (2PL) protocol in database transaction management?",
+   "options": [
+    "Basic 2PL ensures serializability and prevents deadlocks.",
+    "Basic 2PL ensures serializability but may suffer from deadlocks.",
+    "Strict 2PL ensures serializability and prevents deadlocks.",
+    "Conservative (Static) 2PL ensures serializability but does not prevent deadlocks."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - Basic 2PL ensures serializability but may suffer from deadlocks.\n\nUnder Two-Phase Locking (2PL), each transaction has a growing phase (it may acquire locks but not release any) followed by a shrinking phase (it may release locks but not acquire any). This locking discipline guarantees conflict serializability, so schedules produced under 2PL are serializable.\n\nBasic 2PL enforces the two-phase rule but does not require holding locks until commit; therefore it can lead to a deadlock when transactions wait for locks held by each other (for example, T1 holds X and waits for Y while T2 holds Y and waits for X).\n\nStrict 2PL additionally requires that a transaction hold its exclusive locks until the transaction commits or aborts; this prevents cascading aborts and preserves serializability, but it does not by itself prevent deadlocks.\n\nConservative (Static) 2PL requires a transaction to acquire all the locks it will need before it begins execution; because no further locks are requested during execution, this approach prevents deadlocks but typically reduces concurrency.\n\nHence, the statement given in the selected option is correct: Basic 2PL ensures serializability but may suffer from deadlocks."
+  }
+ ]
+}

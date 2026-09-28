@@ -1,0 +1,336 @@
+{
+ "url": "https://edurev.in/test/14753",
+ "title": "Test: Deadlock- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Deadlock- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "An operating system contains 3 user processes each requiring 2 units of resource R. The minimum number of units of R such that no deadlock will ever occur is",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Dead lock occurs when each of the 3 user processes hold one resource and make simultaneous demand for another. If there are 4 resources one of the 3 user processes will get the fourth instance of the resource and release one or both of the resource it is currently holding after using."
+  },
+  {
+   "n": 2,
+   "stem": "With a single resource, deadlock occurs",
+   "options": [
+    "If there are more than two processes competing for that resource.",
+    "If there are only two processes competing for that resource.",
+    "If there is a single process competing for that resource.",
+    "None of these."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Deadlock will never occur for a single resource."
+  },
+  {
+   "n": 3,
+   "stem": "A computer system has 6 tape drives, with 'n' processes competing for them. Each process may need 3 tape drives. The maximum value of ‘n’ for which the system is guaranteed to be deadlock free is",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2 process can never lead to deadlock as the peak time demand of 6 (3 + 3) tape drives can be satisfied. But 3 processes can lead to a deadlock if each hold 2 drives and then demand one more."
+  },
+  {
+   "n": 4,
+   "stem": "Consider a system having 'm' resources of the same type. These resources are shared by 3 processes A, B, C, which have peak time demands of 3, 4, 6 respectively. The minimum value of ‘m’ that ensures that deadlock will never occur is",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Data:\nMaximum resource requirement of Process A = 3\nMaximum resource requirement of Process B = 4\nMaximum resource requirement of Process C = 6\nConcepts:\nDeadlock can occur If any process gets available resource < demanded resource\nMax resource for process A to be in deadlock = needed - 1 = 3 - 1 = 2\nMax resource for process B to be in deadlock = needed - 1 = 4 - 1 = 3\nMax resource for process C to be in deadlock = needed - 1 = 6 - 1 = 5\nIf one resource is added, any of the n processes can take it a finish its execution leaving behind the allocated resource and hence the system will be deadlock free.\nCalculation:\nThe minimum value of m that ensures that deadlock will never occur = (2 + 3 + 5) + 1 = 11\n∴ m = 11"
+  },
+  {
+   "n": 5,
+   "stem": "A system has 3 processes sharing 4 resources. If each process needs a maximum of 2 units then, deadlock",
+   "options": [
+    "Can never occur",
+    "May occur",
+    "Has to occur",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "At least one process will be holding 2 resources in case of a simultaneous demand from, all the processes. That process will release the 2 resources, thereby avoiding any possible deadlock."
+  },
+  {
+   "n": 6,
+   "stem": "'m' processes share 'n' resources of the same type. The maximum need of each process does not exceed 'n' and the sum all their maximum needs is always less than m + n. In this set up deadlock",
+   "options": [
+    "Has to occur",
+    "May occur",
+    "Can never occur",
+    "None of the these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Assume m = 5 and n = 10\nThat means, 5 processes are sharing 10 resources and worst case will be if everyone is demanding equal number of cases.\nSo, for deadlock to be there every process must be holding 2 resources and seeking 1 more resource. This will make total demand to 15, which is nothing but 10 + 5 (m + n).\nHowever, as given maximum demand is always less than (m + n), so we can say there will never be a deadlock."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the resource allocation graph in figure\n \n ​This system is in a deadlock state. This remark is",
+   "options": [
+    "True",
+    "False",
+    "Impossible to determine",
+    "Unpredictable"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f0cafc64-d019-48bc-bc5b-62f84087f817_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f0cafc64-d019-48bc-bc5b-62f84087f817_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 8,
+   "stem": "Consider:\n P = { P_1, P_2,P_3}\n R = {R_1, R_2, R_3, R_4}\n One instance of resource type R_1 two instances of resource type R_2, one instances of resource type R_3 and three instances of resource type R_4. The situation is P_1 is holding one instance of R_2 and waiting for an instance R_1, P_2 is holding an instance of R_1 one instance of R_2 and waiting for an instance of R_3 and P_3 is holding an instance of R_3.",
+   "options": [
+    "Deadlock will not occur",
+    "Deadlock will occur",
+    "All the instances of R_4 are held by the processes",
+    "All the instances of R_2 are not allotted"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Dead lock can not occure since first P_3 will complete then P_2 then P_1 will complete."
+  },
+  {
+   "n": 9,
+   "stem": "Match List-I with List-II select the correct answer using the codes given below the lists:\n List-I\n A. Inconsistency\n B. Deadlock resolution\n C. Deadlock avoidance\n D. Transit\n List-II\n 1. Requires the recognition of unsafe states.\n 2. A message received by P_j from P_i that is not shown as sent by P_i \n 3. A message sent by P_i to P_j (mij) that does not belong to the set of messages received by P_j\n 4. Always requires the abortion of one of more executing processes.",
+   "options": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6a160797-e826-492c-b2fd-866bfc46824b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6a160797-e826-492c-b2fd-866bfc46824b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Inconsistency: message received by P_j from P_i that is not shown as sent by P_i. Deadlock resolution: always require the abortion of one or more processes. Deadlock avoidance: requires the recognition of unsafe state.\nTransit: message sent by P_i to P_j that does not belong to the set of messages received by P_j."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following system state:\n \n Total resources are 11. The system will be in a safe state if",
+   "options": [
+    "Process P1 is allocated one additional resource.",
+    "Process P2 is allocated two additional resources.",
+    "Process P3 is allocated three additional resources.",
+    "Process P2 is allocated one additional resource."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e1bb6f6a-d883-4627-8162-8edb360ab5a0_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e1bb6f6a-d883-4627-8162-8edb360ab5a0_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If three additional resources are allocated to P3, its need becomes zero. This action allows the system to:\n\nReceive seven resources back from P3.\nUse these resources to allocate to either P1 or P2.\nThis ensures the system remains in a safe state."
+  },
+  {
+   "n": 11,
+   "stem": "The time complexity of Banker’s algorithm to avoid deadlock having n processes and m resources is",
+   "options": [
+    "O( m x n )",
+    "O(m + n)",
+    "O( m^2P x n )",
+    "O( n^2 x m )"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The time complexity of the banker’s algorithm as a function of number n of processes and m of resources is O(n^2xm)."
+  },
+  {
+   "n": 12,
+   "stem": "Consider a sytem with five processes P_0 through P_4 and three resource types A, B, C. Resource type A has 10 instances, resource type B has 5 instances, and resource type C has 7 instances. Suppose that, at time to, the following snapshot of the system has been taken:\n \n Which of the following is the safe sequence for the above system?",
+   "options": [
+    "<P_0, P_2, P_3, P_1, P_4>",
+    "<P_1, P_2, P_4, P_0, P_3>",
+    "<P_1, P_3, P_4, P_2, P_0>",
+    "We can not find a safe sequence"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fb4db649-94b0-40ff-8908-bd800f2b1b9f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fb4db649-94b0-40ff-8908-bd800f2b1b9f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "<P_1, P_3, P_4, P_2, P_0> is the safe sequence."
+  },
+  {
+   "n": 13,
+   "stem": "Consider a system with three resources, tape drive, printer and disk drive. Each one of them are assigned a unique number:\n R_1 = F(Printer) = 12\n R_2 = F (Tape Drive) = 1\n R_3 = F(Disk Drive) = 4\n Which of the following access patterns necessarily avoids deadlock?",
+   "options": [
+    "R_1, R_3, R_2",
+    "R_2, R_3, R_1",
+    "R_1, R_2, R_3",
+    "R_3, R_2, R_1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To avoid deadlock, we must request the devices in ascending order of enumeration. This ensures that circular wait does not hold. The correct sequence is 1, 4, 12, i.e. R_2, R_3, R_1."
+  },
+  {
+   "n": 14,
+   "stem": "​Which of the following is true?",
+   "options": [
+    "Deadlock occurs in both the cases",
+    "Deadlock occurs in (i) but not in (ii)",
+    "Deadlock occurs in (ii) but not in (i)",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/13b2b71a-8841-4041-a701-1b0a58ad85c2_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/13b2b71a-8841-4041-a701-1b0a58ad85c2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In (a) the processes P_1, P_2 and P_3 are in deadlock state. P_2 waiting on P_3. Which is held by P_3. P_1 is waiting on ft, which is held by P_2. While P_3 in waiting on R_2 which is held by P_1 and P_2. \nIn (b) we can observe that P_4 can release instance o f R_2, which can be allocated to either P_1 or P_3, breaking the cycle. Deadlock does not occur in (b)."
+  }
+ ]
+}

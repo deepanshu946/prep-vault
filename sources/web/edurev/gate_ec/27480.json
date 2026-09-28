@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/27480",
+ "title": "Test: Operations Amplifier",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Operations Amplifier - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the use of the compensation capacitor in op-amp?",
+   "options": [
+    "Improves the amplification of op-amp",
+    "Decreases the slew rate of op-amp",
+    "Increases the bandwidth of op-amp",
+    "Op-amp acts as all pass filter"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Compensation capacitor in the internal structure of op-amp to improve its frequency response, increasing its stability. It also decreases the slew rate of the op-amp."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following option is correct according to the below statements?\n A: Voltage gain of op-amp decreases at high frequencies\n B: Its internal structure uses a capacitor",
+   "options": [
+    "Both A and B are correct, and B is the correct reason for A",
+    "Both A and B are correct, but B is not the correct reason for A",
+    "A is correct and B is incorrect",
+    "A is incorrect and B is correct"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The internal structure of an op-amp uses a compensation capacitor for stability purpose. It provides dominant pole compensation; thereby the op-amp remains stable. However, the op-amp gain remains constant at low frequencies but decreases at high frequencies due to a compensation capacitor."
+  },
+  {
+   "n": 3,
+   "stem": "Given that CMRR is 100dB. Input common-mode voltage is 12 V. Differential voltage gain is 4000. Calculate output common-mode voltage.",
+   "options": [
+    "48V",
+    "0.48V",
+    "20V",
+    "11V"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "CMRR = 20 log(AD/ACM) = 20 log(4000×12/V_ocm) = 100\nLog(48000/V_OCM) = 5\n48000/V_OCM = 105\nV_OCM = 0.48V."
+  },
+  {
+   "n": 4,
+   "stem": "A practical op-amp has a bandwidth of only 10 Hz. Gain is 10^6, and the required bandwidth is 100 kHz. How much feedback is required?",
+   "options": [
+    "0.99% negative feedback",
+    "0.99% positive feedback",
+    "1% negative feedback",
+    "1% positive feedback"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "B2 = B1(1+βA) = 10(1+β10^6) = 100k\n1 + β10^6 = 10k\nβ = 9.999×10^-3\nIn percentage, feedback β = 0.99% negative feedback."
+  },
+  {
+   "n": 5,
+   "stem": "In the given block diagram of an op-amp. What are A, B, C and D?",
+   "options": [
+    "A = Dual input and balanced output differential amplifier, B = Dual input and unbalanced output differential amplifier, C = Level shifter, D = Power amplifier",
+    "A = Dual input and balanced output differential amplifier, B = Dual input and balanced output differential amplifier, C = Dual input and unbalanced output differential amplifier, D = Normal amplifier",
+    "A = Dual input and unbalanced output differential amplifier, B = Dual input and balanced output differential amplifier, C = Voltage regulator, D = Power amplifier",
+    "A = Normal amplifier, B = Dual input and unbalanced output differential amplifier, C = Level shifter, D = Dual input and balanced output differential amplifier"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e15159af-0d3d-4228-8a74-39fa8eddeefa_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e15159af-0d3d-4228-8a74-39fa8eddeefa_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct block diagram is"
+  },
+  {
+   "n": 6,
+   "stem": "Till what frequency do we get amplification from IC 741?",
+   "options": [
+    "Unity gain bandwidth",
+    "3-dB frequency",
+    "Infinity",
+    "UGB + fOL"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The 3dB frequency is the cut-off frequency, where the gain is 1√2 of the maximum. The gain is only constant for infinite frequency, that is, has infinite bandwidth if the op-amp is ideal, which practically doesn’t exist. The UGB is the point at which the gain of op-amp reaches 1."
+  },
+  {
+   "n": 7,
+   "stem": "The unity gain bandwidth for an op-amp having open loop gain 2×106 is 10 Mhz. Calculate the AC gain of op-amp at an input of 2000 Hz.",
+   "options": [
+    "2000",
+    "5000",
+    "10000",
+    "12.5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "UGB = A_OLf_OL\nf_OL = 10M/2×10^6 = 5Hz\nThe AC gain |A| = \n|A| = 2×10^6/400 = 5000."
+  },
+  {
+   "n": 8,
+   "stem": "Given that for an op-amp the gain is 103, the slew rate is 1.5V/μsec. Input is 5×10-3sinωt, calculate maximum frequency to prevent distortion.",
+   "options": [
+    "47.7 kHz",
+    "0.3 MHz",
+    "477 Hz",
+    "3 kHz"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "dV_OUT(max)/dT =< Slew rate\nA.Vmω =< 1.5 V/μsec\n10^3.5.10^-3.ω = < 1.5×10^6\nω=<0.3×10^6\nFrequency f = 0.0477×10^6Hz."
+  },
+  {
+   "n": 9,
+   "stem": "In an ideal op-amp, which is not true?",
+   "options": [
+    "Open loop voltage gain is infinite",
+    "Input resistance is infinite",
+    "Slew rate is infinite",
+    "CMRR is zero"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For an ideal op-amp, the open loop voltage gain is infinite. The output resistance is 0 and the input resistance is infinite. Op-amp has zero input current, zero offset voltage, infinite bandwidth, infinite CMRR and infinite slew rate."
+  },
+  {
+   "n": 10,
+   "stem": "Which of these is incorrect for an operational amplifier?",
+   "options": [
+    "It has a high voltage gain",
+    "It is a direct coupled amplifier",
+    "It is only useful for amplifying AC signals",
+    "It was originally designed to perform mathematical operations"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Operational amplifier is a high voltage gain, direct coupled amplifier which can be used to perform mathematical operations on analog signals. It can be used to amplify both DC and AC signals."
+  }
+ ]
+}

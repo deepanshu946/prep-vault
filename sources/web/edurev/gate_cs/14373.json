@@ -1,0 +1,252 @@
+{
+ "url": "https://edurev.in/test/14373",
+ "title": "Test: Boolean Algebra & Logic Gates- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Boolean Algebra & Logic Gates- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following boolean algebra statements represent distributive law?",
+   "options": [
+    "(A + B) + C = A + ( B + C)",
+    "A . (B + C) = (A . B) + (A . C)",
+    "A . (B . C) = (A . B) . C",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the Boolean expression F = (X + Y)(X' + Z)(Y + Z). Which of the following is the simplified sum-of-products (SOP) form of F?",
+   "options": [
+    "X Y + X' Z",
+    "X Z' + X' Y",
+    "X Z + X' Y",
+    "X' Y' + X Z"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the Boolean expression in Product-of-Sums (POS) form:\nF = (X + Y)(X' + Z)(Y + Z)\nWe can simplify this using the Consensus Theorem.\nStep 1: Apply Consensus Theorem for POS\nThe theorem states that (A + B)(A' + C)(B + C) = (A + B)(A' + C).\nIn our expression, matching A = X, B = Y, and C = Z, the term (Y + Z) is the consensus term and can be eliminated:\nF = (X + Y)(X' + Z)\nStep 2: Expand into Sum-of-Products (SOP)\nMultiply the terms to convert to SOP form:\nF = X·X' + X·Z + Y·X' + Y·Z\nSince X·X' = 0 (Complementarity Law):\nF = 0 + XZ + X'Y + YZ\nF = XZ + X'Y + YZ\nStep 3: Apply Consensus Theorem for SOP\nThe theorem states that AB + A'C + BC = AB + A'C.\nHere, matching A = X, B = Z, and C = Y, the term YZ is the consensus term of XZ and X'Y, and can thus be eliminated:\nF = XZ + X'Y\nTherefore, the simplified SOP form is X Z + X' Y."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following logic expression is incorrect?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1f512713-5e95-42db-8d55-1051bd6521b9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/785a57f0-eb79-4fec-9597-46e14567519e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/99e938ac-bac7-4fbe-aa31-4d6be42559ac_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c33c094d-dec0-4299-8913-88cb08722016_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1f512713-5e95-42db-8d55-1051bd6521b9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/785a57f0-eb79-4fec-9597-46e14567519e_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/99e938ac-bac7-4fbe-aa31-4d6be42559ac_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c33c094d-dec0-4299-8913-88cb08722016_lg.jpg"
+    ]
+   ],
+   "explanation": "The expression:\n\nHence, (b) is the correct option."
+  },
+  {
+   "n": 4,
+   "stem": "The output Z of a logic circuit is given by the Boolean expression Z = X ⊕ Y ⊕ (X + Y). Which of the following standard logic gates is equivalent to this circuit?",
+   "options": [
+    "OR gate",
+    "AND gate",
+    "NAND gate",
+    "NOR gate"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the equivalent logic gate, we need to simplify the given Boolean expression:\nZ = X ⊕ Y ⊕ (X + Y)\nWe can use the algebraic relationship between the OR, AND, and XOR operations:\nX + Y = X ⊕ Y ⊕ XY\nSubstitute this equivalence into the expression for Z:\nZ = X ⊕ Y ⊕ (X ⊕ Y ⊕ XY)\nUsing the associative property of XOR and the property that any variable XORed with itself is 0 (A ⊕ A = 0):\nZ = (X ⊕ Y ⊕ X ⊕ Y) ⊕ XY\nZ = 0 ⊕ XY\nSince 0 ⊕ A = A:\nZ = XY\nThe expression Z = XY represents the logical AND operation.\nIn an AND gate, the output Z is the logical AND of the two inputs X and Y. The value of Z is given by:\nZ = X · Y\nWhere:\nX and Y can each be either 0 or 1.\nThe output Z will be 1 only if both X and Y are 1.\nIf either X or Y (or both) are 0, then the output Z will be 0."
+  },
+  {
+   "n": 5,
+   "stem": "What logic gate is represented by the circuit shown below:",
+   "options": [
+    "NAND",
+    "NOR",
+    "AND",
+    "EQUIVALENCE"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9996f19e-3471-41f0-a49f-ef81b6cb0974_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9996f19e-3471-41f0-a49f-ef81b6cb0974_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "The boolean expression A + BC equals",
+   "options": [
+    "",
+    "(A + B ) ( A + C )",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/558716a3-f4ae-4e18-ab7c-4a5a3a407c42_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c7da69f4-d438-4d1a-9812-ee358d6977e7_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/558716a3-f4ae-4e18-ab7c-4a5a3a407c42_lg.jpg"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c7da69f4-d438-4d1a-9812-ee358d6977e7_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "A + BC represents the distributive law which can be expanded as A + BC = (A + B) . (A + C)"
+  },
+  {
+   "n": 7,
+   "stem": "A positive AND gate is also a negative",
+   "options": [
+    "NAND gate",
+    "OR gate",
+    "AND gate",
+    "NOR gate"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "A gate in which all inputs must be low to get a high output is called a/an",
+   "options": [
+    "Inverter",
+    "NOR gate",
+    "AND gate .",
+    "NAND gate"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "Logic 1 in +ve logic system is represented by",
+   "options": [
+    "Zero level",
+    "Lower voltage level",
+    "Higher voltage level",
+    "Negative voltage"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "An AND circuit",
+   "options": [
+    "Is a memory CKT",
+    "Gives an output when all input signals are present simultaneously",
+    "is a -ve OR gate",
+    "is a linear CKT"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct Answer is B."
+  }
+ ]
+}

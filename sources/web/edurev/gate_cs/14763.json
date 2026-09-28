@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/14763",
+ "title": "Test: File System & Device Management- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: File System & Device Management- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Determine the number of page faults when references to pages occur in the order -1, 2,4, 5, 2,1,2, 4. Assume that the main memory can accommodate 3 pages and the main memory already has the pages 1 and 2, with page 1 having been brought earlier than page 2. (Assume LRU algorithm is used)",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1, 2, 4, 5, 2, 1 , 2 , 4\nSince 1 and 2 are already in the memory which can accomodate 3 pages"
+  },
+  {
+   "n": 2,
+   "stem": "Working set (t, k) at an instant of time t, is the set of",
+   "options": [
+    "k future references that the operating system will make.",
+    "Future references that the operating system will make in the next k time units.",
+    "k references with high frequency.",
+    "Pages that have been referenced in the last k time units."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct Answer :- d\nExplanation : Working set (t, k) at an instant of time t, is the k set of pages that have been referenced in the last t time units."
+  },
+  {
+   "n": 3,
+   "stem": "Disk scheduling involves deciding",
+   "options": [
+    "Which disk should be accessed next",
+    "The order in which disk access requests must be serviced",
+    "The physical location where files should be accessed in the disk",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Disk scheduling manages the disk access and order of request to be fulfilled. It does not have the bounds in determining the physical location, where actually the files are stored."
+  },
+  {
+   "n": 4,
+   "stem": "In which of the following directory systems, is it possible to have multiple complete paths for a file, starting from the root directory?",
+   "options": [
+    "Single level directory",
+    "Two level directory",
+    "Three structured directory",
+    "Acyclic graph directory"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In Acyclic Graph directory file can be accessed using different paths from the same root directory this can be done with the helps of soft links."
+  },
+  {
+   "n": 5,
+   "stem": "A process refers to 5 pages, A, B, C, D and E in the order - A, B, C, D, A, B, E, A, B, C, D, E. If the page replacement algorithm is FIFO, the number of pages which transfer with an empty internal store of 3 frames is",
+   "options": [
+    "8",
+    "10",
+    "9",
+    "7"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The first 3 reference A, B, C fills the internal storage with A, B,C in 3 page transfers. Now the next reference D results in a page fault. So page A is downloaded and D takes its place after a page transfer. So, the internal store has D, Fand C. The next reference is A - results in a page fault. So, a page transfer takes place and swaps B and A. Continuing this way, we find totally 9 page transfers are necessary."
+  },
+  {
+   "n": 6,
+   "stem": "Disk requests come to a disk driver for cylinders in the order 10,22,20,2,40,6 and 38, at a time when the disk drive is reading from cylinder 20. The seek time is 6 ms per cylinder. The total seek time, if the disk arm scheduling algorithm is first-come-first-served is",
+   "options": [
+    "360 ms",
+    "850 ms",
+    "900 ms",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The disk drive has to traverse totally 146 cylinders (verify). So, seek time is 6 x 146 = 876 ms."
+  },
+  {
+   "n": 7,
+   "stem": "Disk requests come to a disk driver for cylinders in the order 10, 22, 20, 2, 40, 6 and 38 at a given time when the given disk drive is reading from cylinder 20. The seek time is 6ms per cylinder.\n If the scheduling algorithm is the closest cylinder next, then the total seek time will be",
+   "options": [
+    "360 ms",
+    "876 ms",
+    "850 ms",
+    "900 ms"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total seek time:\n[2 + 12 + 4 + 4 + 36 + 2] x 6 msec = 360 msec"
+  },
+  {
+   "n": 8,
+   "stem": "A certain moving arm disk storage with one head has following specifications:\n Number of tracks/recording surface = 200\n Disk rotation speed = 2400 rpm\n Track storage capacity = 62500 bits\n The average latency time (assume that the head can move from one track to another only by traversing the entire track) is",
+   "options": [
+    "2.5 s",
+    "2.9 s",
+    "3.1 s",
+    "3.6 s"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To cover 2400 x 62500 bits, 60 s are needed. Average latency time is the time needed to traverse 100 tracks i.e. 100 x 62500 bits, which is 2.5 s."
+  },
+  {
+   "n": 9,
+   "stem": "The address sequence generated by tracing a particular program executing in a pure demand paging system with 100 records per page, with 1 free main memory frame is recorded as follows. What is the number of page faults?\n 0100, 0200, 0430, 0499, 0510, 0530, 0560, 0120, 0220, 0240, 0260, 0320, 0370",
+   "options": [
+    "13",
+    "8",
+    "7",
+    "10"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When it tries to access 0100, it results in a page fault as the memory is empty right now. So, it loads the second page (which has the addresses 100 - 199). Trying to access 200 will result in a page fault, as it is not in memory right now. So the third page with the addresses from 200 to 299 will replace the second page in memory. Trying to access 430 will result in another page fault. Proceeding this way, we find trying to access the addresses 0510,0120,0220 and 0320 will all result in page faults. So, altogether 7 page faults."
+  },
+  {
+   "n": 10,
+   "stem": "A memory page containing a heavily used variable that was initialized very early and is in constant use is removed, when the page replacement algorithm used is",
+   "options": [
+    "LRU",
+    "FIFO",
+    "LFU",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since the page is used heavily then it can not be removed if LFU used, since it is in constant used, hence it can’t be removed if LRU is used. Using FIFO only it can be removed effectively."
+  },
+  {
+   "n": 11,
+   "stem": "There are five virtual pages, numbered from 0 to 4. The page are referenced in the following order\n 0 1 2 3 0 1 4 0 1 2 3 4\n If FIFO page replacement algorithm is used then find:\n 1. Number of page replacement faults that occur if 3 page frames are present.\n 2. Number of page faults that occur if 4 page frames are present.",
+   "options": [
+    "10,9",
+    "9,10",
+    "9, 8",
+    "10,11"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If 3 page frames are used\n\nPage hit : 0, 1, 4.\n∴ Number of page fault = 9\nIf 4 pages frames are used\n\nPage faults ; 0, 1, 2, 3, 4, 0, 1,2, 3, 4 Page hit : 0, 1\n∴ Number of page faults = 10"
+  },
+  {
+   "n": 12,
+   "stem": "Given references to the following pages by a program\n 0, 9, 0, 1,8, 1,8, 7, 8, 7, 1,2, 8, 2, 7, 8, 2, 3, 8,3 How many page faults will occur if the program has been three page frames available to it and uses an optimal replacement?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Page sequence 0, 9, 0, 1,8, 1,8, 7, 8, 7, 1,2, 3, 2, 7, 8, 2, 3, 8, 3 \nGiven 3 page frames are available and optimal replacement policy."
+  },
+  {
+   "n": 13,
+   "stem": "A virtual memory system uses First In First Out (FIFO) page replacement policy and allocates a fixed number of frames to a process. Consider the following statements:\n P : Increasing the number of page frames allocated to a process sometimes increases the page fault rate.\n Q : Some program do not exhibit locality of reference.Which one of the following is TRUE?",
+   "options": [
+    "Both P and Q are true, and Q is the reason for P",
+    "Both P and Q are true, Q is not the reason for P",
+    "P is false, but Q is true",
+    "Both P and Q are false"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "FIFO suffers from BELADY’s anomaly, in which sometimes page faults increase with increase in page frames. Hence, true.\nLocality of reference depends on demand of process to access consecutive data and hence locality of reference may not always be satisfied. Hence, true"
+  },
+  {
+   "n": 14,
+   "stem": "On a disk with 1000 cylinders, numbers 0 to 999, compute the number of tracks the disk arm must move to satisfy all the requests in the disk queue. Assume the last request serviced was at tracks 345 and the head is moving towards track 0. The queue in FIFO order contains requests for the following tracks. 123, 874, 692, 475, 105, 376. Perform the computation using C-SCAN scheduling algorithm. What is the total distance?",
+   "options": [
+    "1219",
+    "1009",
+    "1967",
+    "1507"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "∴ Total distance covered by the head\n= (345 -123) + (123 -105) + (105 - 0) + (999 - 0) \n+ (999-874) + (874-692) + (692-475) + (475 -376)\n= 222 + 18 + 105 + 999 + 125 + 182 + 217 + 99 \n= 1967"
+  },
+  {
+   "n": 15,
+   "stem": "If no frames are free, _____ page transfer(s) is/are required.",
+   "options": [
+    "One",
+    "two",
+    "three",
+    "four"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "- When no frames are free in a paging system, a page replacement must occur.\n- The existing page in a frame must be swapped out to make room for the new page.\n- This process involves two transfers:\n- One to write the existing page to disk (if it's modified, also known as \"dirty\").\n- Another to read the new page into the frame.\n- Hence, two page transfers are required, making the correct answer B."
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "url": "https://edurev.in/test/27504",
+ "title": "Test: Frequency Modulation",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Frequency Modulation - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "An FM signal is given as;\n \n Where m(t) is shown in the figure given below.\n \n It is given that carrier frequency (f_c) is 1000kHz. Then calculate the value of instantaneous frequency (f_i) at t = 1.5 sec and the peak frequency deviation (δf) of the above FM signal.",
+   "options": [
+    "f_i =998.407 MHz , δf = 5000\\π Hz",
+    "f_i =99.8407 kHz , δf = 5\\π kHz",
+    "f_i = 0.998407 MHz , δf = 5\\π kHz",
+    "f_i = 998.407 kHz , δf = 50\\π kHz"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/577dc03b-3ce1-438d-a849-1bbc1558f4f9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7c666d28-ab74-4783-881d-f21992ff776c_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/577dc03b-3ce1-438d-a849-1bbc1558f4f9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7c666d28-ab74-4783-881d-f21992ff776c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nStandard expression of FM signal \n\nInstantaneous frequency (f_i in Hz)\n\nWhere\n\nFrom the standard expression\n\nPeak frequency deviation: \nCalculation:\nGiven;\n\nat, t = 1.5 sec ; m(t) = -10\n\n\nPeak frequency deviation:\n|m(t)|_max = 10"
+  },
+  {
+   "n": 2,
+   "stem": "A phase modulated wave can be generated from frequency modulator by connecting a ___________ before the modulator and a frequency modulated wave can be generated from phase modulator by connecting a __________ before the modulator.",
+   "options": [
+    "Differentiator, integrator",
+    "differentiator, high-pass filter",
+    "integrator, low-pass filter",
+    "integrator, differentiator"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The output of FM modulator is of form\n\nAfter passing the modulating signal through the differentiator we give  as the input to the frequency modulator, i.e.\n\nThe expression of the output signal will be:\n\nThe differentiation of the integral will simply give the original signal.\nWe get a phase modulated signal which is of the form:"
+  },
+  {
+   "n": 3,
+   "stem": "Frequency modulated signal with single tone modulation has a frequency deviation of 20 kHz and bandwidth of 60 kHz. The frequency of the modulating signal will be -",
+   "options": [
+    "5 kHz",
+    "10 kHz",
+    "20 kHz",
+    "30 kHz"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nAs per Carson’s rule, the bandwidth of a frequency modulated signal is defined as:\nB.W. = 2 (Δf + f_m)\nΔ f = Frequency deviation of the modulated wave\nfm = frequency of the modulating signal\nCalculation:\nGiven B.W. = 60 kHz and Δ f = 20 kHz\n60k = 2 (20k + f_m)\n30k = 20k + f_m\nf_m = 10 kHz"
+  },
+  {
+   "n": 4,
+   "stem": "Which is true in a frequency modulated system ?",
+   "options": [
+    "Variation of carrier amplitude does not affect quality of reception",
+    "Amplitude of carrier is varied according to modulating signal",
+    "The transmission does not require line of sight between transmitter and reciever",
+    "Receiver uses diode detector"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Frequency Modulation:\nFrequency Modulation is a modulation in which the frequency of the carrier wave is altered according to the instantaneous amplitude of the modulating signal, keeping phase and amplitude constant.\nSo, the variation in carrier amplitude and carrier phase does not affect the signal in the receiving end.\nLine of sight (LoS) is a type of propagation that can transmit and receive data only where transmit and receive stations are in view of each other without any sort of an obstacle between them. Eg: FM radio, microwave, and satellite transmission.\nFrequency Modulation works on the Line of sight propagation.\nTypes of FM detection:\nSlope detection\nPhase-locked loop detection\nFoster Seeley detection\nRatio detector\nQuadrature detectors."
+  },
+  {
+   "n": 5,
+   "stem": "Foster Seeley discriminator uses a",
+   "options": [
+    "Single tuned circuit",
+    "Double tuned circuit with primary and secondary tuned to the different frequency",
+    "Double tuned circuit with primary and secondary tuned to the same frequency",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Foster Seeley discriminator:\nDiscriminator circuits can generate electrical output directly proportional to the frequency deviation from the unmodulated RF carrier frequency.\nThe simplest circuit could be a balanced slope detector.\nIt makes use of two resonant circuits; one off-tuned to one side of unmodulated RF carrier frequency and the other off-tuned to the other side of it.\n\nAnother class of FM detectors known as Quadrature detectors uses a combination of two Quadrature signals.\nThe Most commonly used FM detectors namely the foster-Seeley FM discriminator and the ratio detector operates on the principle of quadrature.\nFoster Seeley discriminator is used in the demodulation of FM signal and it uses a double-tuned circuit with primary and secondary tuned to the same frequency."
+  },
+  {
+   "n": 6,
+   "stem": "In a frequency modulation system, maximum frequency deviation allowed is 1000 and modulating frequency is 1 kHz. Determine modulation index β.",
+   "options": [
+    "2",
+    "2000",
+    "1",
+    "1000"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nIn FM (Frequency Modulation), the modulation index is defined as the ratio of frequency deviation to the modulating frequency.\nMathematically, this is defined as:\n\nm_f = Modulation index\nΔf = Frequency deviation\nf_m = Modulating frequency\nCalculation:\nGiven Δf = 1000 Hz = 1 kHz\nf_m = 1 kHz"
+  },
+  {
+   "n": 7,
+   "stem": "The four basic elements in a PLL are loop filter, loop amplifier, VCO and",
+   "options": [
+    "Up converter",
+    "Down converter",
+    "Phase detector",
+    "Frequency multiplier"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A phase-locked loop is a control system that generates an output signal whose phase is related to the phase of an input signal.\nThe circuit can track an input frequency or it can generate a frequency that is a multiple of the input frequency.\nThe basic elements of a PLL circuit are phase comparator/detector, a loop filter, voltage controlled oscillator (VCO).\nThe figure shows a schematic of a phase-locked loop:"
+  },
+  {
+   "n": 8,
+   "stem": "Determine the bandwidth required for an FM signal having frequency 2 kHz and maximum deviation 10 kHz.",
+   "options": [
+    "16 kHz",
+    "32 kHz",
+    "24 kHz",
+    "8 kHz"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nAccording to Carson rule signal, BW is given as:\nB.W = (β + 1) 2fm\n∵ β = Δf/f_m\nB.W. = 2[Δf + f_m]          \nIf multiple frequencies are available in modulating signal then,\nB.W. = 2(β + 1) f_max \nCalculation:\nGiven: \nΔf = 10 kHz\nf_m = 2 kHz\nB.W. = 2[Δf + fm]   \nB.W. = 2(10 + 2)\nBW = 24 kHz\nHence option (3) is the correct answer."
+  },
+  {
+   "n": 9,
+   "stem": "In frequency modulation",
+   "options": [
+    "Frequency of the carrier remains constant",
+    "Carrier frequency varies in accordance with the modulating signal amplitude",
+    "Carrier frequency varies in accordance with the modulated signal frequency",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A wave has 3 parameters Amplitude, Phase, and Frequency. Thus there are 3 types of modulation techniques.\nAmplitude Modulation: The amplitude of the carrier is varied according to the message signal.\nFrequency Modulation: The frequency of the carrier is varied according to the message signal.\nPhase Modulation: The Phase of the carrier is varied according to the message signal."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the FM signal x_c(t) = 10 cos(2π × 10^8t + 0.5 sin(10^4 πt)). The bandwidth of x_c(t) is approximately",
+   "options": [
+    "2 kHz",
+    "100 MHz",
+    "15 kHz",
+    "6 kHz"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Bandwidth of an FM signal is approximated by Carlson’s rule and is given by\nB.W. = 2(Δf + f_m).\nWhere Δf = maximum frequency deviation from the carrier frequency and f_m = message signal frequency.\nCalculation:\nGiven, S_FM(t) = 10 cos (2π × 10^8 t + 0.5 sin (10^4πt))\nThe instantaneous frequency is given by:\n\n⇒ Maximum instantaneous frequency\n\nMaximum frequency deviation\n\nSo, Approximate bandwidth according to Carson’s rule\n⇒ 2(Δf + f_m) = 2(2.5 + 5) = 2 (7.5 K) = 15 K"
+  }
+ ]
+}

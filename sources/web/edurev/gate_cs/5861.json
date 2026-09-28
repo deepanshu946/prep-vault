@@ -1,0 +1,233 @@
+{
+ "url": "https://edurev.in/test/5861",
+ "title": "Test: Error Detection & Encoding",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Error Detection & Encoding - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In the 4B/5B encoding scheme, every 4 bits of data are encoded in a 5-bit codeword. It is required that the codewords haveat most 1 leading and at most 1 trailing zero. How many such codewords are possible?",
+   "options": [
+    "14",
+    "16",
+    "18",
+    "20"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is (C)\nIt says we have 5 bit codeword such that \"it can't have two consecutive zeros in first and second bit\" and\nalso\" can't have two consecutive zeros in last two bits.\nCode word with first two bits zero = 0|0|x|x|x| =8\nCode word with last two bits zero = |x|x|x|0|0| =8\nCode word with first and last two bits zero = 0|0|x|0|0| =2\nCode word with first OR last two bits zero = 8+8-2=14\nTherefore possible codewords =32-14 =18"
+  },
+  {
+   "n": 2,
+   "stem": "For a Hamming code protecting 4 data bits, which pair gives parity bits for single-error correction and minimum distance for detecting 3 errors?",
+   "options": [
+    "2 parity bits; distance 3",
+    "3 parity bits; distance 3",
+    "3 parity bits; distance 4",
+    "4 parity bits; distance 5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "In a communication network, a packet of length L bits takes link L_1with a probability of P1 or link L_2 with a probability of P_2. Link L_1 and L_2 have bit error probability of b_1 and b_2 respectively. The probability that the packet will be received without error via either L_1 or L_2 is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_eac45720-764d-4cbc-a290-2123679b9b6c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e9e65f46-3841-4548-b072-28a8629427c2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b756adc0-41dc-49af-a275-893c4c82fa75_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_70c5e035-b9ca-4a26-ad67-035d6be65b79_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_eac45720-764d-4cbc-a290-2123679b9b6c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e9e65f46-3841-4548-b072-28a8629427c2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b756adc0-41dc-49af-a275-893c4c82fa75_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_70c5e035-b9ca-4a26-ad67-035d6be65b79_lg.PNG"
+    ]
+   ],
+   "explanation": "Probability of choosing link L_1\n= P_1\nProbability for no bit error (for any single bit) = 1 - b_1\nSimilarly for link L_2\nProbability of no bit error = (1 - b_2)\nPacket can go either through link L_1 or  L_2 they are mutually exclusive events (means one event happens other won't be\nhappening and so we can simply add their respective probabilities for the favorable case).\nProbability packet will be received without any error = Probability of L_1 being chosen and no error in any of the L bits +\nProbability of  L_2 being chosen and no error in any of the L bits\n\nHence answer is option A .\nWhy option D is not correct choice here ?\nOption D here is giving the probability of a frame being arrived with at least one bit correctly - i.., all the bits are not\nerrors."
+  },
+  {
+   "n": 4,
+   "stem": "An error correcting code has the following code words: 00000000, 00001111, 01010101, 10101010, 11110000. What is themaximum number of bit errors that can be corrected?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: B\nFor correction: Floor of [(Hamming Distance - 1)/2] = Floor of [1.5] = 1 bit error.\nFor detection: Hamming Distance - 1 = 3 bit error."
+  },
+  {
+   "n": 5,
+   "stem": "Data transmitted on a link uses the following 2D parity scheme for error detection:\n Each sequence of 28 bits is arranged in a 4x7 matrix (rows r_0 through r_3, and columns d_7 through d_1 ) and is padded witha column d_0 and row r_4 of parity bits computed using the Even parity scheme. Each bit of column d_0 (respectively, row r_4 ) gives the parity of the corresponding row (respectively, column). These 40 bits are transmitted over the data link.\n \n The table shows data received by a receiver and has corrupted bits. What is the mini mum possible value of ?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bb6379f7-2411-4f3a-b919-348c08b754e0_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bb6379f7-2411-4f3a-b919-348c08b754e0_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here we need t o change minmum 3 bits, so by doing it correct we get correct parity column wise and row wise (Correction\nmarked by dark number).\nC is answer"
+  },
+  {
+   "n": 6,
+   "stem": "Let G(x) be the generator polynomial used for CRC checking. What is the condition that should be satisfied by G(x) to detect odd number of bits in error?",
+   "options": [
+    "G(x) contains more than two terms",
+    "G(x) does not divide 1+x k , for any k not exceeding the frame length",
+    "1+x is a factor of G(x)",
+    "G(x) has an odd number of terms."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let me first explain building blocks to this problem. Before answering this, we should know the relationship between Sent\ncodeword, Received codeword, CRC generator and error polynomial.\nlet's take an example:\nSent codeword = 10010 (=x^4+x)\nReceived codeword = 10110 (error at 2nd bit ) (=x^4+x^2+x)\nGATE Overflow September 2017 161 of 740\nNow, i can write Sent codeword = Received codeword + error (10010 = 10110 + 00100, here we do modulo 2\narithmetic i.e 1+1 =0 without carry )\nin polynomial also we can see x^4+x = x^4+x^2+x+x^2 = x^4+2x^2+x = x^4+x (here multiplier with 2 means 0 bcoz it\ncoressopnds to binary modulo 2 arithmetic which is 1+1 = 0 (not 2) )\nor\nWe can also write Received codeword = Sent codeword + error (Check it using same mrthod as above)\nSent codeword C(x), Received codeword R(x) and error E(x).\nNow we have R(x) = C(x) + E(x). and let CRC polynomial be G(x). G(x) always divides C(x), and if there is an error then\nG(x) should not divide R(x). Lets check -\nR(x) mod G(x) =(C(x) + E(x)) mod G(x) (for simplicity i am writing mod as division )\n \nIf G(x) divides E(x) also this would mean G(x) divides R(x). We know that, If G(x) does not properly divide R(x) then there\nis an error but we are never sure if there is error or not when G(x) divides R(X).\nAs we saw, G(x) divides R(x) or not totally depends on G(x) divides E(x) or not. whole strength of G(x) lies if it does not\ndivide any possible E(x).\nLets see again E(x). if there is an error in 3rd and 4th bit from left (LSb is 0th bit ) then E(X) = x4+x3.( it does not matter\nerror is from toggling 1 to 0 or 0 to 1) Check with above example.\nNow come to question. it says G(x) should detect odd number of bits in error?. If number of bits are odd then terms in E(x)\nwould be odd.\nfor instance if 1st, 2nd and 5th bit got corrupted then E(x) = x^5+x^2+x.\nIt is clear that if any function f(x) has a factor of x-k, then at x=k, f(x) would be zero. I.e.f(x) = 0 at x=k.\nWe want to detect odd number of bits that means received message R(x) contains an odd number of inverted bits, then\nE(x) must contain an odd number of terms with coefficients equal to 1.\nAs a result, E(1) must equal to 1 (remeber 1+1 = 0, 1+1+1 = 1. Any Odd number of times sum of one's is = 1). E(1) is not zero, this means x+1 is not a factor of E(x).\nNow I want G(x) not to be a factor of E(x), So that G(x) wont divide E(x) and i would happily detect odd number of bits.\nSo, if we make sure that G(1) = 0, we can conclude that G(x) does not divide any E(x) corresponding to an odd number of error bits. In this case, a CRC based on G(x) will detect any odd number of errors.\nAs long as 1+x is a factor of G(x), G(x) can never divide E(x). Because we know E(x) dont have factor of 1+x .\nOption C."
+  },
+  {
+   "n": 7,
+   "stem": "A layer-4 firewall (a device that can look at all protocol headers up to the transport layer) CANNOT",
+   "options": [
+    "block entire HTTP traffic during 9:00PM and 5:00AM",
+    "block all ICMP traffic",
+    "stop incoming traffic from specific IP address but allow outgoing traffic to the same IP address",
+    "block TCP traffic from a specific user on a multi-user system during 9:00PM to 5:00AM"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is (D).\n(A) It is POSSIBLE to block \"entire\" HTTP traffic by blocking all the traffic on port number 80 Since here we DON'T need to check anything that is application layer specific. We only need to block port no 80 for\nrequired time span.\n(B) & (C) are fairly possible to achieve.\n(D) However (D) is not possible to achieve although the service uses TCP at transport layer. But see the question. We dont need to block entire TCP traffic so we cant block any specific PORT number. Also it is given\nthat IT IS MULTI- USER System and so many user may be using same port for communication. Therefore blocking that port would block all the users WHILE we want a specific user. So how to do that. To do so we\nneed Application layer specific information of the user like user_id type of things which cant be checked as it is 4-layer firewall.\nSo it is not possible to allow other users and block some specific at the same time using a 4-layer firewall (unless they all be using different port numbers which we actually cant predict)."
+  },
+  {
+   "n": 8,
+   "stem": "Following 7 bit single error correcting hamming coded message is received.\n \n Determine if the message is correct (assuming that at most 1 bit could be corrupted). If the message contains an error find the bit which is erroneous and gives correct message.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d303fa59-1d8d-4ff1-a2c3-0890dba16640_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d303fa59-1d8d-4ff1-a2c3-0890dba16640_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "There is error in This message. Error is in bit 6.\nHow to calculate it ? First of all reverse given input to get it in correct position from 1 to 7.\n0110001\nBit 1, Bit 2 & Bit 4 are partity bits.\nCalculating position of error =>\nc3 c2 c1\n1 1 0\nHere c1 = bit4⊕bit5⊕bit6⊕bit7=0⊕0⊕0⊕1=1 (Taking Even parity )\nc2 = bit2⊕bit3⊕bit6⊕bit7=1⊕1⊕0⊕1=1\nc3 = bit1⊕bit3⊕bit5⊕bit7=0⊕1⊕0⊕1=0\nHamming%287,4%29\nWhen you correct bit 6 .\nYou get message as 0110011.\nIF you calculate C1,c2,c3 all will be 0 now !"
+  },
+  {
+   "n": 9,
+   "stem": "A message is made up entirely of characters from the set x = {P,Q,R,S,T} . The table of probabilities for each of the  characters is shown below:\n \n    Total                       1.00\n If a message of 100 characters over X is encoded using Huffman coding, then the expected length of the encoded message\n in bits is ______.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c542fdcf-9ba0-4d5b-9bb4-c9bd5a911a9d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c542fdcf-9ba0-4d5b-9bb4-c9bd5a911a9d_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": ""
+  },
+  {
+   "n": 10,
+   "stem": "What is the distance of the following code 000000, 010101, 000111, 011001, 111111?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Distance (also called min-distance) of a block code is the minimum number of positions in which any two distinct codes\ndiffer. Here, min-distance occurs for the codes 2 and 3 and they differ only in 2 positions. So, d = 2."
+  }
+ ]
+}

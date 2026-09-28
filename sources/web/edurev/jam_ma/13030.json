@@ -1,0 +1,882 @@
+{
+ "url": "https://edurev.in/test/13030",
+ "title": "Linear Transform MCQ - 1",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Linear Transform MCQ - 1 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Let T : R^2 → R^2 be a linear transformation such that T((1, 2)) = (2, 3) and T((0, 1)) = (1, 4).Then T((5, -4)) is",
+   "options": [
+    "(-4, -41)",
+    "(-1, 6)",
+    "(-6, 1)",
+    "(1, -6)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, T((1, 2)) = (2, 3) and\nT((0, 1)) = (1, 4)\nAs T is the linear transformation\n⇒ T(av_1 + bv_2) = a T(v_1) + b T(v_2)."
+  },
+  {
+   "n": 2,
+   "stem": "Let V and W be vector spaces over be a map. Then T is a linear transformation iff",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6a397f76-a684-4026-aedd-2edd914d03e2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1d652fc8-429a-4b0a-ad11-210d7312cc9e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/65067d72-96e1-4ea6-8baa-fc3a3c23ab31_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/54b73749-012b-459a-a12c-a46e6997c405_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e7f756a3-aeb9-453a-94ff-bf8a54b9b0a1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6a397f76-a684-4026-aedd-2edd914d03e2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1d652fc8-429a-4b0a-ad11-210d7312cc9e_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/65067d72-96e1-4ea6-8baa-fc3a3c23ab31_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/54b73749-012b-459a-a12c-a46e6997c405_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e7f756a3-aeb9-453a-94ff-bf8a54b9b0a1_lg.jpg"
+    ]
+   ],
+   "explanation": "Option C is correct.\nIf T is linear then for all scalars α, β and vectors x, y we have T(αx + βy) = αT(x) + βT(y), so the condition in option C holds.\nConversely, assume T(αx + βy) = αT(x) + βT(y) for all α, β, x, y. Putting α = 1 yields T(x + y) = T(x) + T(y), so additivity holds.\nNow put y = 0 in the assumed identity to get T(αx) = αT(x) + T(0). From the case α = 1 and y = 0 we obtain T(0) = 0. Hence T(αx) = αT(x) for all scalars α, so homogeneity holds.\nSince both additivity and homogeneity hold, T is a linear transformation. Thus the single condition in option C is equivalent to the usual two conditions and characterises linearity."
+  },
+  {
+   "n": 3,
+   "stem": "is a linear transformation T(1,0) = (2,3,l) and T(1,1) = (3,0,2) then which one of the following statement is correct?",
+   "options": [
+    "T(x,y) = (x + y, 2x + y, 3x - 3y)",
+    "T(x,y) = (2x + y, 3x - 3y, x + y)",
+    "T (x , y) = (2x - y, 3x + 3y, x - y)",
+    "T (x , y) = (x - y,2x - y . 3x + 3y)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f027d1a7-da02-4a81-a9b6-21fc90eaa097_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f027d1a7-da02-4a81-a9b6-21fc90eaa097_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Let T:R^2 -> R^2 be the transformation T(x_1,x_2) = (x_1,0). The null space (or kernel) N(T) of T is",
+   "options": [
+    "(x_1,0) : x_1 is real",
+    "1",
+    "(0,1)",
+    "(0,x_2) : x_2 is real"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The null space of a linear transformation consists of all vectors that are mapped to the zero vector. For T(x_1, x_2) = (x_1, 0), we need: T(x_1, x_2) = (0, 0). This gives: - x_1 = 0 - The second component is always zero regardless of x_2. Thus, the null space includes all vectors where x_1 = 0 and x_2 is any real number. Therefore, the kernel is: N(T) = {(0, x_2) | x_2 ∈ ℝ}. The correct answer is option D."
+  },
+  {
+   "n": 5,
+   "stem": "defined by differentiation and integration",
+   "options": [
+    "D is linear where T is not linear",
+    "D is not linear while T is linear",
+    "D and T both are not linear",
+    "D and T both are linear"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/88cc68f2-4e4c-4af5-b855-19e274fe8e7f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ed97ffdb-8572-412c-8e0f-386190e74186_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/88cc68f2-4e4c-4af5-b855-19e274fe8e7f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ed97ffdb-8572-412c-8e0f-386190e74186_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following is not linear?",
+   "options": [
+    "such that (x, y) = (2x - y, x)",
+    "such that (x,y, z) = (z,x + y)",
+    "such that (x) = (2x, 3x)",
+    "such that (x ,y ,z) = (x + 1 ,y + z)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5c1005da-7446-4220-bb75-3993292d6acc_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/46359a88-bf9c-4833-b92c-921be6ca9bb0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1b4645ea-74f9-4a11-9907-1c30b3cece75_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4796d0af-1a72-4748-ac3a-480447356285_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3849c1f0-38bb-47f5-a9dc-df34bf20a060_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ea79f6c0-487d-40fc-991f-d3d42be1d2a1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1e77c796-2430-41a4-8fc5-56a64b08de36_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/80bcb7f6-cea3-4e6d-a4e9-4f464bd562b5_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/5c1005da-7446-4220-bb75-3993292d6acc_lg.jpg",
+     "https://cn.edurev.in/ApplicationImages/Temp/46359a88-bf9c-4833-b92c-921be6ca9bb0_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1b4645ea-74f9-4a11-9907-1c30b3cece75_lg.jpg",
+     "https://cn.edurev.in/ApplicationImages/Temp/4796d0af-1a72-4748-ac3a-480447356285_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3849c1f0-38bb-47f5-a9dc-df34bf20a060_lg.jpg",
+     "https://cn.edurev.in/ApplicationImages/Temp/ea79f6c0-487d-40fc-991f-d3d42be1d2a1_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1e77c796-2430-41a4-8fc5-56a64b08de36_lg.jpg",
+     "https://cn.edurev.in/ApplicationImages/Temp/80bcb7f6-cea3-4e6d-a4e9-4f464bd562b5_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "be the vector space of all complex numbers over complex field be defined by T(z) =",
+   "options": [
+    "T is linear",
+    "T is not linear but a well defined map",
+    "T is not well defined",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/cb5245cf-c0d7-4607-8bea-ab2b0f57df18_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8507ff63-c544-453c-b1a8-8478c11c82a2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b67af059-60b6-482e-a02b-ed21ff2f89c9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b1728ac9-6b90-487b-ac9c-e603ec3c87b0_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/cb5245cf-c0d7-4607-8bea-ab2b0f57df18_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8507ff63-c544-453c-b1a8-8478c11c82a2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b67af059-60b6-482e-a02b-ed21ff2f89c9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b1728ac9-6b90-487b-ac9c-e603ec3c87b0_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 8,
+   "stem": "Given then find a + b.",
+   "options": [
+    "6 / 20",
+    "7 / 20",
+    "8 / 20",
+    "5 / 20"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/44acde6a-93e1-4417-9bcf-ebc9a0754f3c_lg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/44acde6a-93e1-4417-9bcf-ebc9a0754f3c_lg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A^A-1 = I = \nTherefore, a = 1 / 60 and b = 1 / 3 and a + b = 7 / 20."
+  },
+  {
+   "n": 9,
+   "stem": "Let T:  R^3 → R^3 be a linear transformation and I be the identify transformation of  R3. If there is a scalar C and a non-zero vector x ∈ R^3 such that T(x) = Cx, then rank (T – CI)",
+   "options": [
+    "cannot be 0",
+    "cannot be 2",
+    "cannot be 3",
+    "cannot be 1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By rank-nullity is theorem, \ndim(T) = Rank(T) + Nullity (T) \nHere dim(T) = 3 Now, (T – CI)x = T(x) – (T(x) = cx – cx \n= 0\n(I is identity transformation) \n⇒ Nullity of T – CI cannot be zero \n⇒ Hence, Rank of T – CI cannot be 3."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following Linear Transformations is not correct for the given matrix?",
+   "options": [
+    "x_1 = 1y_1 + 2y_2 - 3y_3",
+    "x_2 = -1y_1 + 1y_3",
+    "x_1 = 1y_1 - 3y_2 - 3y_3",
+    "x_3 = 2y_1 + y_2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/18b18934-b218-466d-b70b-d5ceca991bd8_lg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/18b18934-b218-466d-b70b-d5ceca991bd8_lg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the given question,\n\nThus, x_1 = 1y_1 - 2y_2 - 3y_3\nx_2 = -1y_1 + 1y_3\nx_3 = 2y_1 + y_2."
+  },
+  {
+   "n": 11,
+   "stem": "Find the inverse Fourier transform of X(ω) = (6 + 4jω) / ((jω)² + 6jω + 8).",
+   "options": [
+    "e^-2t u(t) - 5e^-4t u(t)",
+    "e^-2t u(t) + 5e^-4t u(t)",
+    "-e^-2t u(t) + 5e^-4t u(t)",
+    "-e^-2t u(t) - 5e^-4t u(t)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the function in the frequency domain:\nX(ω) = (6 + 4jω) / ((jω)² + 6jω + 8)\nFirst, let us factor the denominator. Let s = jω for simplicity:\ns² + 6s + 8 = (s + 2)(s + 4)\nNow, we can use partial fraction decomposition for X(s):\n(4s + 6) / ((s + 2)(s + 4)) = A / (s + 2) + B / (s + 4)\nMultiply both sides by (s + 2)(s + 4):\n4s + 6 = A(s + 4) + B(s + 2)\nTo find A, let s = -2:\n4(-2) + 6 = A(-2 + 4) ⇒ -2 = 2A ⇒ A = -1\nTo find B, let s = -4:\n4(-4) + 6 = B(-4 + 2) ⇒ -10 = -2B ⇒ B = 5\nSubstituting A and B back, we get:\nX(ω) = -1 / (jω + 2) + 5 / (jω + 4)\nWe know the standard inverse Fourier transform pair:\nF⁻¹ { 1 / (a + jω) } = e^-at u(t)\nApplying this standard result to each term:\nx(t) = -e^-2t u(t) + 5e^-4t u(t)"
+  },
+  {
+   "n": 12,
+   "stem": "Consider the basis S = {v_1, v_2, v_3} for where v_1 = (1,1,1) and v_2 = (1,1,0), v_3 = (1,0,0) and let  be a linear transformation such that T(v_1) = (1,0), T (v_2) = (2, -1), T (v_3) = (4, 3). Then T (2, - 3, 5) is",
+   "options": [
+    "(- 1, 5)",
+    "(3,4)",
+    "(0,0)",
+    "(9,23)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a3ea1f0-7ce0-4907-a3f5-649ed40671d0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2140c6e2-25f4-4113-843b-558658eca712_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a3ea1f0-7ce0-4907-a3f5-649ed40671d0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2140c6e2-25f4-4113-843b-558658eca712_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 13,
+   "stem": "Which of the following is NOT a linear differential equation?",
+   "options": [
+    "dy/dx + y = x²",
+    "x² d²y/dx² + x dy/dx + y = 0",
+    "dy/dx + y² = x",
+    "d³y/dx³ + x y = e^x"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A differential equation is said to be linear if it satisfies the following conditions:\nThe dependent variable (here, y) and all its derivatives appear only in the first degree (i.e., their power is 1).\nThere are no products of the dependent variable and its derivatives (e.g., y(dy/dx) is not allowed).\nNo transcendental functions of the dependent variable exist (like sin(y), e^y, etc.).\nLet's evaluate the given options:\nOption A: dy/dx + y = x². Linear, as y and dy/dx are of the first degree.\nOption B: x² d²y/dx² + x dy/dx + y = 0. Linear, since the coefficients depend only on x, and y and its derivatives are of the first degree.\nOption C: dy/dx + y² = x. Non-linear, because the dependent variable y is squared (y²), violating the first-degree condition.\nOption D: d³y/dx³ + x y = e^x. Linear, as y and its third derivative are of the first degree.\nTherefore, the equation in Option C is NOT a linear differential equation."
+  },
+  {
+   "n": 14,
+   "stem": "Consider the following  such that T(2,2) = (8, - 6), T (5, 5) = (3, - 2) Then",
+   "options": [
+    "T is linear map and is unique",
+    "T is linear map and they are infinite in number",
+    "T is linear map and they are finitely many in number",
+    "T can not be linear"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a330cce4-e6a3-49f9-ac34-519c546b25b3_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a330cce4-e6a3-49f9-ac34-519c546b25b3_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 15,
+   "stem": "Let T be linear transformation on  into itself such that T(1,0) = (1,2) and T (1, 1) = (0, 2) .Then T(a, b) is equal to",
+   "options": [
+    "(a, 2b)",
+    "(2a, b)",
+    "(a - b, 2a)",
+    "(a - b, 2b)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9edb6819-ec5b-492d-9997-26f58d2667ee_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9edb6819-ec5b-492d-9997-26f58d2667ee_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find T(a, b), we can express (a, b) as a linear combination of (1,0) and (1,1) using the given information.\n\n- Expressing (a, b) as a linear combination: (a, b) = a(1,0) + b(0,1) = a(1,0) + b(1,1) - b(1,0)\n- Using the given values: T(a, b) = aT(1, 0) + bT(1, 1) - bT(1, 0)\n- Substituting the given values for T(1, 0) and T(1, 1): T(a, b) = a(1, 2) + b(0, 2) - b(1, 2)\n- Simplifying the expression: T(a, b) = (a, 2a) - (b, 2b) = (a - b, 2a)\nTherefore, the correct answer is C: (a - b, 2a)."
+  },
+  {
+   "n": 16,
+   "stem": "Which of the following mapping   is not a linear mapping?",
+   "options": [
+    "(x_1, x_2) → (x_2, x_1)",
+    "(x_1, x_2) → (x_1 + x_2, x_2)",
+    "(x_1, x_2) → (x_1 + 1, x_2)",
+    "(x_1, x_2) → (0,0)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8d1983fc-7edb-455a-9490-b9a77525a527_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8d1983fc-7edb-455a-9490-b9a77525a527_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "If is given by T (x, y, z) = (x - y, y + 3z, x + 2y). Then T^-1 is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ed39be26-624c-4768-9a8a-7d714580cf43_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6598518a-731b-487d-b69d-b438c1ee376a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1b12cabc-2d15-4ea1-a70d-396362898df2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2dd03478-7a74-4da7-ac53-108a10c8121f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/a84bc422-5f4b-4ae5-8cb8-4c3254214a76_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ed39be26-624c-4768-9a8a-7d714580cf43_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6598518a-731b-487d-b69d-b438c1ee376a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1b12cabc-2d15-4ea1-a70d-396362898df2_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2dd03478-7a74-4da7-ac53-108a10c8121f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/a84bc422-5f4b-4ae5-8cb8-4c3254214a76_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 18,
+   "stem": "Find the sum of the Eigen values of the matrix",
+   "options": [
+    "8",
+    "7",
+    "9",
+    "10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f92c0a63-6219-4703-8a76-1aaf35eec7f2_lg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f92c0a63-6219-4703-8a76-1aaf35eec7f2_lg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to the property of the Eigen values, the sum of the Eigen values of a matrix is its trace that is the sum of the elements of the principal diagonal.\nTherefore, the sum of the Eigen values = 3 + 4 + 1 = 8."
+  },
+  {
+   "n": 19,
+   "stem": "Let T: R² → R² be a linear transformation defined by T(x, y) = (3x + y, 2x - y). What is the determinant of the matrix associated with T?",
+   "options": [
+    "-5",
+    "-1",
+    "5",
+    "1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the determinant of the linear transformation T: R² → R² defined by T(x, y) = (3x + y, 2x - y), we first need to determine its standard matrix representation.\nLet us find the images of the standard basis vectors e_1 = (1, 0) and e_2 = (0, 1) under T:\nT(1, 0) = (3(1) + 0, 2(1) - 0) = (3, 2)\nT(0, 1) = (3(0) + 1, 2(0) - 1) = (1, -1)\nThe matrix A associated with the transformation T has these image vectors as its columns:\nA = \n[3   1]\n[2   -1]\nThe determinant of this 2×2 matrix is calculated as:\nDet(A) = (3 × -1) - (1 × 2)\nDet(A) = -3 - 2 = -5\nThus, the determinant of the matrix associated with T is -5."
+  },
+  {
+   "n": 20,
+   "stem": "where T be the reflection of the points through the line y = -x then the matrix of T with respect to standard basis is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/091f0be8-4d34-430e-ae9d-fb02c068b321_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2dfe60b8-7f50-4a80-b9e4-f430a149d69e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8323a46d-ccbb-4e81-a4f9-1d4782651e2b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/fbe7f906-6e70-4373-837d-255ab53ed92c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7187f61a-e26d-478e-8441-88f2673cdc35_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/091f0be8-4d34-430e-ae9d-fb02c068b321_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2dfe60b8-7f50-4a80-b9e4-f430a149d69e_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8323a46d-ccbb-4e81-a4f9-1d4782651e2b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fbe7f906-6e70-4373-837d-255ab53ed92c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/7187f61a-e26d-478e-8441-88f2673cdc35_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 21,
+   "stem": "Consider the two linear mapsT_1 and T_2 on V_3 defined as T_1(x_1, x_2, x_3) = (0, x_2, x_3) and T_2(x_1, x_2, x_3) = (x_1, 0,0)",
+   "options": [
+    "T is idempotent but T_2 is not idempotent",
+    "T_2 is idempotent but T_1 is not idempotent",
+    "Both T_1 and T_2 are idempotent",
+    "Neither T_1 norT_2 are idempotent."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both T_1 and T_2 satisfy the condition:\n T^2 = T\nThis property makes them idempotent."
+  },
+  {
+   "n": 22,
+   "stem": "Let T be a linear transformation on the vector space defined by T(a, b) = (a, 0) the matrix of T relative to the ordered basis {(1,0), (0,1)} of is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/df7f3944-0339-48ab-8619-ee36d34bb06f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5548718a-6765-44db-8b35-a2dc3d982274_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/28b5fb17-9ea7-4dae-b787-e2823db37849_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f409189f-f5f1-4092-a4e5-a0df7ccb985a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/bccc2ca1-e12b-4af9-9944-1c2f41be421f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/fe01f5a4-a8ea-4e0b-80d9-2ea55609611f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/df7f3944-0339-48ab-8619-ee36d34bb06f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5548718a-6765-44db-8b35-a2dc3d982274_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/28b5fb17-9ea7-4dae-b787-e2823db37849_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f409189f-f5f1-4092-a4e5-a0df7ccb985a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/bccc2ca1-e12b-4af9-9944-1c2f41be421f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fe01f5a4-a8ea-4e0b-80d9-2ea55609611f_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 23,
+   "stem": "Let A be an n × n matrix such that the set of all its nonzero eigenvalues has exactly r elements. Which of the following statements is true?",
+   "options": [
+    "rank A ≥ r",
+    "A^2​ has r distinct nonzero eigenvalues",
+    "If r = 0, then rank A < n - 1",
+    "rank A ≤ r"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Calculation: \nLet A be an n × n matrix such that the set of all its nonzero eigenvalues has exactly r elements.\nlet E = { a_1 , a_2 , . . . . .  a_r} \nfor each non zero eigen values there is at least one eigen vector .\nfor r non zero distinct eigenvector .\nrange space is at least r .\nHence option 3 is correct .\nOption (1): \nLet A = \n then eigenvalues are 0, 0 ⇒ r = 0\nrank(A) = 1 = 2 - 1 ≮ 2 - 1\nOption (2) is false\nRank(A) = 1 ≮ r = 0\nOption (1) is false\nOption (4):\nA has r non-zero eigenvalues\n⇒ A^2 has r non-zero eigenvalues\nBut if A has r distinct eigenvalues does not imply A^2 has r distinct eigenvalues.\nLet A =\n \nthen eigenvalues of A are i, -1\nbut A^2 has eigenvalues -1, -1 which are not distinct.\nOption (4) is false."
+  },
+  {
+   "n": 24,
+   "stem": "Let be the polynomial space with basis {1, x, x^2} then matrix representation of",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/816aae2a-8721-4ba7-a4ed-0cdaa38622be_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1a4cb465-0604-46d6-804a-a0bfdb385c9b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d3f12d60-2e32-413d-83e2-5c13f5b02048_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/723ab618-369f-47eb-8946-da17954bd787_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8ecc175f-39e2-431a-9d57-d018805a9130_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c0237c17-44a4-4d8c-87f3-8e2274de7928_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/816aae2a-8721-4ba7-a4ed-0cdaa38622be_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1a4cb465-0604-46d6-804a-a0bfdb385c9b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d3f12d60-2e32-413d-83e2-5c13f5b02048_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/723ab618-369f-47eb-8946-da17954bd787_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8ecc175f-39e2-431a-9d57-d018805a9130_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c0237c17-44a4-4d8c-87f3-8e2274de7928_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 25,
+   "stem": "Find the Fourier transform of f(x) defined as f(x) = 1 for |x| < a, and f(x) = 0 otherwise.",
+   "options": [
+    "2a sin(ap) / p",
+    "4 sin(ap) / p",
+    "2 sin(ap) / p",
+    "sin(ap) / p"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Fourier transform of a function f(x) is given by the integral:\nF(p) = ∫_-∞^∞ f(x) e^ipx dx\nGiven the piecewise function:\nf(x) = 1 for -a < x < a\nf(x) = 0 otherwise\nWe can substitute this into the integral. Since f(x) is 0 outside the interval (-a, a), the limits of integration become -a to a:\nF(p) = ∫_-a^a (1) e^ipx dx\nEvaluating the integral:\nF(p) = [ e^ipx / (ip) ]_-a^a\nSubstitute the upper and lower limits:\nF(p) = (e^iap - e^-iap) / (ip)\nUsing Euler's formula for sine, we know that sin(θ) = (e^iθ - e^-iθ) / (2i). Therefore:\ne^iap - e^-iap = 2i sin(ap)\nSubstituting this back into our expression for F(p):\nF(p) = 2i sin(ap) / (ip)\nF(p) = 2 sin(ap) / p\nThus, the Fourier transform is 2 sin(ap) / p."
+  },
+  {
+   "n": 26,
+   "stem": "Let T: P_3[0,1] →P_2[0,1]  be defined by T(p(x)) = p\"(x) + p'(x). Then the matrix representation of T with respect to basis {1, x, x^2, x^3} and {1, x, x^2} of P_3[0,1] and P_2[0,1] respectively is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d507bc84-169a-41a3-a72f-091dc4ab2bb9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d8af4145-f17b-4dbd-8ffc-d317009f7ec9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/bce91c2f-d0ab-4ee1-8d8c-444f1c07dba1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/afc4bed7-c2ab-4258-9034-434ebf08a1db_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d507bc84-169a-41a3-a72f-091dc4ab2bb9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d8af4145-f17b-4dbd-8ffc-d317009f7ec9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/bce91c2f-d0ab-4ee1-8d8c-444f1c07dba1_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/afc4bed7-c2ab-4258-9034-434ebf08a1db_lg.jpg"
+    ]
+   ],
+   "explanation": "We are given a linear transformation T: P_3[0,1] → P_2[0,1] defined by T(p(x)) = p''(x) + p'(x).\n\nTo find the matrix representation of T with respect to the bases {1, x, x^2, x^3} for P_3[0,1] and {1, x, x^2} for P_2[0,1], we apply T to each basis element of P_3[0,1].\n\nFor 1, T(1) = 0 + 0 = 0.\n\nFor x, T(x) = 0 + 1 = 1.\n\nFor x^2, T(x^2) = 2 + 2x = 2 + 2x.\n\nFor x^3, T(x^3) = 6x + 3x^2 = 6x + 3x^2.\n\nExpress these results in the basis {1, x, x^2}:\nT(1) = 0 → (0, 0, 0)\n\nT(x) = 1 → (1, 0, 0)\n\nT(x^2) = 2 + 2x → (2, 2, 0)\n\nT(x^3) = 6x + 3x^2 → (0, 6, 3)\n\n\n \n\nThese vectors form the columns of the matrix representation:\nMatrix:\n0   1   2   0\n\n0   0   2   6\n\n0   0   0   3\n\n\n \n\n\n \n\nThe correct answer is B."
+  },
+  {
+   "n": 27,
+   "stem": "For the standard basis {(1,0,0), (0,1,0), (0,0,1)} of is a linear transformation T from has the matrix representation Then the image of (2,1,2) under T is",
+   "options": [
+    "(11,0,-1)",
+    "(3,3,3)",
+    "(7,3,-5)",
+    "(7,3, -1)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9de69520-8b12-44fb-b93b-1109260310c1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9168f299-070a-4d5b-87f4-be9713090f25_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3b9c982a-c9c1-4239-8c84-14c6e5594f83_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9de69520-8b12-44fb-b93b-1109260310c1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9168f299-070a-4d5b-87f4-be9713090f25_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3b9c982a-c9c1-4239-8c84-14c6e5594f83_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 28,
+   "stem": "Let us consider a 3×3 matrix A with Eigen values of λ_1, λ_2, λ_3 and the Eigen values of A^-1 are?",
+   "options": [
+    "λ_1, λ_2, λ_3",
+    "1 / λ_1, 1 / λ_2, 1 / λ_3",
+    "-λ_1, -λ_2, -λ_3",
+    "λ1, 0, 0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to the property of the Eigen values, if is the Eigen value of A, then 1 / λ is the Eigen value of A^-1. So the Eigen values of A^-1 are 1 / λ_1, 1 / λ_2, 1 / λ_3."
+  },
+  {
+   "n": 29,
+   "stem": "Let  be the map given by  If the matrix of T relative to the standard basis β = γ = {1, x, x^2, x^3} is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/236328d7-568e-4cf4-a47d-7fcf7b2a10c2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/06ac393f-d9a5-4387-8bf4-d455b13013f8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5aaf76d0-f995-41de-85b0-6f21d3b0cbfe_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c0a30788-6dd8-4c01-a2cb-f92b5055c4ed_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/03bbdfc2-abb8-420c-9b20-c5797bc2ebf1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/982943e1-556d-4d06-8062-764c3592006b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8bb95448-8bc7-48b4-915b-77da61c540ad_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/236328d7-568e-4cf4-a47d-7fcf7b2a10c2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/06ac393f-d9a5-4387-8bf4-d455b13013f8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5aaf76d0-f995-41de-85b0-6f21d3b0cbfe_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c0a30788-6dd8-4c01-a2cb-f92b5055c4ed_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/03bbdfc2-abb8-420c-9b20-c5797bc2ebf1_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/982943e1-556d-4d06-8062-764c3592006b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8bb95448-8bc7-48b4-915b-77da61c540ad_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 30,
+   "stem": "A linear transformation T rotates each vector in clockwise through 90°. The matrix T relative to standard ordered basis",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/490c3212-107a-4018-91fb-fbb92427a2e4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/a76da52f-03a7-4f6c-a81c-7656a0888046_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1eb1b2c0-8527-41cc-ad0d-672dc901d264_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e11b3fa1-2013-49ab-ad38-d40ee7296299_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/24a5d820-e018-455e-b140-0417d83552b9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/756de419-aaf7-42c8-9c66-67bfb77dcbfb_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/490c3212-107a-4018-91fb-fbb92427a2e4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/a76da52f-03a7-4f6c-a81c-7656a0888046_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1eb1b2c0-8527-41cc-ad0d-672dc901d264_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e11b3fa1-2013-49ab-ad38-d40ee7296299_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/24a5d820-e018-455e-b140-0417d83552b9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/756de419-aaf7-42c8-9c66-67bfb77dcbfb_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  }
+ ]
+}

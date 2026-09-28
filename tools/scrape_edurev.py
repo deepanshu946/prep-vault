@@ -13,9 +13,9 @@ OUT = Path(__file__).resolve().parent.parent / "sources/web/edurev"
 LABEL = {"jam_bt": r"JAM\s*Biotech|IIT JAM Biotechnology", "gate_xl": r"GATE Life Science|GATE XL", "gatb": r"GAT[- ]?B\b",
          "tifr": r"TIFR|JGEEBILS", "gate_bt": r"GATE Biotechnology",
          "jam_ph": r"IIT\s*JAM\s*Physics\b", "jam_cy": r"IIT\s*JAM\s*Chemistry\b",
-         "jam_ma": r"IIT\s*JAM\s*Mathematics\b", "jam_ms": r"IIT\s*JAM\s*Mathematical\s*Statistics|JAM\s*MS\b",
+         "jam_ma": r"IIT\s*JAM\s*Math(?:ematics|s)\b(?!\s*al)", "jam_ms": r"IIT\s*JAM\s*Mathematical\s*Statistics|JAM\s*MS\b",
          "jam_gg": r"IIT\s*JAM\s*Geology\b", "jam_en": r"IIT\s*JAM\s*Economics\b",
-         "gate_cs": r"GATE\s*(Computer Science|CS\b|CSE\b)", "gate_ec": r"GATE\s*(Electronics|EC\b)",
+         "gate_cs": r"GATE\s*(Computer Science|CS\b|CSE\b)", "gate_ec": r"Electronics\s*(and|&)\s*Communication\s*Engineering|\bECE\b|Engineering Mathematics",
          "jee_main": r"JEE\s*Main\b", "jee_adv": r"JEE\s*Advanced\b"}
 
 
@@ -60,8 +60,10 @@ def scrape(tid):
 
 
 if __name__ == "__main__":
-    exam, ids = sys.argv[1], []
+    exam, ids, trust = sys.argv[1], [], "--trust" in sys.argv
     for a in sys.argv[2:]:
+        if a == "--trust":
+            continue
         a = re.search(r"test/(\d+)", a)[1] if "/" in a else a
         lo, _, hi = a.partition("-")
         ids += range(int(lo), int(hi or lo) + 1)
@@ -72,7 +74,9 @@ if __name__ == "__main__":
             print(tid, "error", e); continue
         if not d:
             print(tid, "no quiz"); continue
-        ok = re.search(LABEL[exam], d["title"] + " " + d["course"], re.I)
+        # --trust: id list came from tools/edurev_discover.py run against this exam's own course page,
+        # so the course page itself is the exam label even when the test's own breadcrumb omits it
+        ok = trust or re.search(LABEL[exam], d["title"] + " " + d["course"], re.I)
         print(tid, "KEEP" if ok else "skip", len(d["questions"]), "|", d["title"], "|", d["course"][-90:])
         if ok:
             p = OUT / exam / f"{tid}.json"

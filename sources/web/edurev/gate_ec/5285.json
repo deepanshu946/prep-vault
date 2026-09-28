@@ -1,0 +1,429 @@
+{
+ "url": "https://edurev.in/test/5285",
+ "title": "Test: Control System - 1",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Control System - 1 - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Determine C/R for the system given in figure below. Then put G_3 = G_1 G_2 H_2. Now the new\n transfer function will be:",
+   "options": [
+    "",
+    "",
+    "G_1G_3",
+    "G_1G_2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5661b232-a910-4ef5-9aa6-a8601922594e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0fb140ef-ef8a-4abb-8293-d67fb17429f7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_444efadf-ac9d-4d57-a828-e04759bcb2da_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5661b232-a910-4ef5-9aa6-a8601922594e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0fb140ef-ef8a-4abb-8293-d67fb17429f7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_444efadf-ac9d-4d57-a828-e04759bcb2da_lg.PNG"
+    ],
+    [],
+    []
+   ],
+   "explanation": "∴"
+  },
+  {
+   "n": 2,
+   "stem": "The signal-flow graph shown in figure below has:",
+   "options": [
+    "three forward paths and two non-touching loops",
+    "three forward paths and three loops",
+    "two forward paths and two non-touching loops",
+    "two forward paths and three loops"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a95aa8b6-1e4d-42b7-8b72-ca5629f3810f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a95aa8b6-1e4d-42b7-8b72-ca5629f3810f_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Forward paths are:\n\nLoops are:"
+  },
+  {
+   "n": 3,
+   "stem": "The unit impulse response of a system is h(t) = e^-2t, _t 0_.\n For this system, the steady-state value of the output for unit step input is equal to",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "and\n∴"
+  },
+  {
+   "n": 4,
+   "stem": "A control system has input r(t) and output c(t). If the input is first passed through a block whose transfer function is e^-2s and then applied to the system, the modified output will be",
+   "options": [
+    "c(t - 2) u(t - 2)",
+    "c(t - 2) u(t)",
+    "c(t) u(t - 2)",
+    "None"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option A is correct.\nIn the Laplace domain, a pure time delay of 2 s is represented by multiplication with e^-2s.\nIf the original output for input R(s) is C(s), passing the input through the delay block gives modified input R(s)e^-2s, so the new output is C'(s)=C(s)e^-2s.\nUsing the time-shifting property of the inverse Laplace transform, L^-1{F(s)e^-as} = f(t-a)u(t-a), with a = 2, we get c'(t)=c(t-2)u(t-2).\nTherefore the modified output is c(t - 2) u(t - 2), which matches option A."
+  },
+  {
+   "n": 5,
+   "stem": "The open-loop transfer function of a feedback control system is given by G(s) \n Find the range of the values of T for stability.",
+   "options": [
+    "T > 2",
+    "T < 2",
+    "T < 2.5",
+    "None"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5463e7c6-8198-4bd1-8c64-f6a420ead239_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5463e7c6-8198-4bd1-8c64-f6a420ead239_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The characteristic equation of the system is\n \ns^2 + s(2 — T) + 1 = 0\nRouth's array becomes:\n\nThe system will be stable if\n∴"
+  },
+  {
+   "n": 6,
+   "stem": "If the open-loop transfer function of a feedback system is given by\n G(s) H(s) = , then the controid of the asymptotes will be",
+   "options": [
+    "-1, 0",
+    "1, 0",
+    "0, -1",
+    "0, 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f3aaa363-5091-4393-8de0-33e91449d2b2_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f3aaa363-5091-4393-8de0-33e91449d2b2_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: A.\nPoles: the poles are at s = 0, s = -2, and s = -1 ± 2j. There are no finite zeros, so P = 4 and Z = 0.\nCentroid formula: centroid = (sum of poles - sum of zeros) / (P - Z).\nSum of poles = 0 + (-2) + (-1 + 2j) + (-1 - 2j) = -4. Sum of zeros = 0.\nTherefore centroid = (-4 - 0) / 4 = -1. In coordinate form the centroid is (-1, 0).\nHence the correct option is A ( -1, 0 )."
+  },
+  {
+   "n": 7,
+   "stem": "For the block diagram shown in figure below, the limiting value of k for stability of the inner loop is found to be X < k < Y. The overall system will be stable if and only if",
+   "options": [
+    "4X<k<4Y",
+    "2X<k<2Y",
+    "X < k < Y",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c609fd12-409b-4e0c-8246-b5d5b8cbf257_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e81efb15-394d-4d35-80e9-7184c959b0cc_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c609fd12-409b-4e0c-8246-b5d5b8cbf257_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e81efb15-394d-4d35-80e9-7184c959b0cc_lg.PNG"
+    ]
+   ],
+   "explanation": "For inner loop:\n\n let\nFor outer loop:"
+  },
+  {
+   "n": 8,
+   "stem": "The closed loop transfer function of a control system has the following poles and zeros\n Poles                                                       Zeros\n P_1 =    0.5                                                          Z_1 = –7\n P_2 = –1.0                                                          Z_2 = 9\n P_3 = –5\n P_4 = —10\n The closed loop response can be closely approximated by considering which of the following?",
+   "options": [
+    "P_3 and P_4",
+    "P_3 and Z_1",
+    "P_1 and P_2",
+    "P_4 and Z_2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Because of concept of dominant pole. Here P_1 and P_2 are dominant pole and P_3 and P_4 are\ninsignificant poles."
+  },
+  {
+   "n": 9,
+   "stem": "Match List-I (Type of compensator) with List-II (Polar plot) and select the correct answer using the code given below the lists:\n List-I   \n                                                  \n \n 1.Phase lead                                   \n 2. Phase lag                                    \n 3. Lead-lag                                       \n  \n     A B C\n (a)123\n (b) 132\n (c) 213\n (d) 231",
+   "options": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e96b64c6-56ee-4c36-b6d0-5c02269ff1d9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3582d291-a4b7-492e-a66b-d6230a8ba1b9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_639511a5-2989-4220-a3ad-34d0d5aa905c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e96b64c6-56ee-4c36-b6d0-5c02269ff1d9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3582d291-a4b7-492e-a66b-d6230a8ba1b9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_639511a5-2989-4220-a3ad-34d0d5aa905c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "For the given network, the maximum phase lead _4m of V_o with respect to V_1 is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/cce3c7a2-d2cb-44b2-9b5a-0a0490a24e5c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7f77a9c2-05cb-4197-9abd-2aa41602752b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0e0660f3-4fd9-49f5-a74a-905fd94af8b6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_03641089-4ce2-4ab5-9a75-c7717b167d6b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_38893c77-81fc-4802-9bc1-f4b2a12ce936_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/cce3c7a2-d2cb-44b2-9b5a-0a0490a24e5c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7f77a9c2-05cb-4197-9abd-2aa41602752b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0e0660f3-4fd9-49f5-a74a-905fd94af8b6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_03641089-4ce2-4ab5-9a75-c7717b167d6b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_38893c77-81fc-4802-9bc1-f4b2a12ce936_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 11,
+   "stem": "In the Bode-plot of a unity feedback control system, the value of phase of G(j@) at the gain\n cross-over frequency is —125°. The phase margin of the system is",
+   "options": [
+    "—125°",
+    "—55°",
+    "55°",
+    "125°"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "φ at ωg C = —125°\nPhase-margin (PM) = 180°+ φ\n= 180°— 125°\n= 55°"
+  },
+  {
+   "n": 12,
+   "stem": "The Nyquist plot for the function is\n \n The condition for stability is given by",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_56b36d76-3188-4a46-a649-b9e36403a7d8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_91fe283b-05df-4753-92fd-e2512eeec5fe_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b9ae9248-82a1-415f-831c-bd09ed35e6fd_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_71a3aa11-86a8-4eec-9639-929a440bd08d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_65a3ccdf-563e-4592-9784-1e4d070f103b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_96e4e4e9-e8a8-40f1-af3e-700895097c38_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_56b36d76-3188-4a46-a649-b9e36403a7d8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_91fe283b-05df-4753-92fd-e2512eeec5fe_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b9ae9248-82a1-415f-831c-bd09ed35e6fd_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_71a3aa11-86a8-4eec-9639-929a440bd08d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_65a3ccdf-563e-4592-9784-1e4d070f103b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_96e4e4e9-e8a8-40f1-af3e-700895097c38_lg.PNG"
+    ]
+   ],
+   "explanation": "Option A is correct.\nFor the open-loop transfer function G(s)H(s) = k / [s(1 + T_1s)(1 + T_2s)], substitute s = jω to get the frequency response.\nThe imaginary part of G(jω) is zero when the real part of the factor (1 + jωT_1)(1 + jωT_2) equals zero. This gives\n1 - ω² T_1 T_2 = 0 ⇒ ω = 1 / √(T_1 T_2).\nAt this frequency the Nyquist plot crosses the real axis. Evaluating the real part at this ω gives\nRe{G(jω)} = - k T_1 T_2 / (T_1 + T_2).\nClosed-loop stability requires that the Nyquist plot does not encircle the point -1. The critical check is the real-axis crossing: encirclement occurs if the crossing is to the left of -1, i.e. if\n- k T_1 T_2 / (T_1 + T_2) < -1,\nwhich is equivalent to k T_1 T_2 / (T_1 + T_2) > 1.\nTherefore, for stability (no encirclement) we require\nk T_1 T_2 / (T_1 + T_2) < 1.\nHence the correct condition is given by Option A."
+  },
+  {
+   "n": 13,
+   "stem": "The open-loop transfer function of unity feedback system is G(s) =  . Thes (s + 2) (s + 10)range of k for which closed-loop system is stable.",
+   "options": [
+    "k < 240",
+    "k > 240",
+    "k < 340",
+    "k > 340"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b7c94214-90b8-45e1-b3f4-1208b8e85e46_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b7c94214-90b8-45e1-b3f4-1208b8e85e46_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is type-1 and order —3 system so the Nyquist plot is\n\n\n\n\nFor stability:"
+  },
+  {
+   "n": 14,
+   "stem": "The Bode plot for minimum phase transfer function is:",
+   "options": [
+    "",
+    "",
+    "",
+    "None"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_79f377ad-a71d-45b7-a588-e904df46dbb4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_348e22c0-61f8-4751-a268-392208c6cf56_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b577361d-c9c4-4770-971c-2e5ca5df0842_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_79f377ad-a71d-45b7-a588-e904df46dbb4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_348e22c0-61f8-4751-a268-392208c6cf56_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b577361d-c9c4-4770-971c-2e5ca5df0842_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "(a)\nIn option (a) Bode plot represents - Minimum phase transfer function\nIn option (b) Bode plot represents - Non-minimum phase transfer function\nIn option (c) Bode plot represents - All pass transfer function"
+  },
+  {
+   "n": 15,
+   "stem": "For the system shown below the state-space equation is X = A x + B u. The matrix A is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0941bbf0-3e62-47f9-a710-97b0093f9249_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_893c53c4-a28b-4a08-8cba-892a27c2fd7f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0d033cfd-be83-4a8a-bbf0-78df03623b28_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a9cbc8b9-9d4d-4cd1-abba-37d0e6b42311_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2ae0ca49-fe06-4b08-8156-43f5f9882de5_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0941bbf0-3e62-47f9-a710-97b0093f9249_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_893c53c4-a28b-4a08-8cba-892a27c2fd7f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0d033cfd-be83-4a8a-bbf0-78df03623b28_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a9cbc8b9-9d4d-4cd1-abba-37d0e6b42311_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2ae0ca49-fe06-4b08-8156-43f5f9882de5_lg.PNG"
+    ]
+   ],
+   "explanation": "From the SFG"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "url": "https://edurev.in/test/14398",
+ "title": "Test: Secondary Memory & DMA- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Secondary Memory & DMA- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "During DMA transfer, DMA controller takes over the buses to manage the transfer",
+   "options": [
+    "Directly from CPU to memory",
+    "Directly from memory to CPU",
+    "Indirectly between the I/O device and memory",
+    "Directly between the I/O device and memory"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "During DMA transfer, DMA controller takes over the busses to manage the transfer directly from I/O devices to memory or vice-versa."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following data transfer mode takes relatively more time?",
+   "options": [
+    "DMA",
+    "Interrupt initiated I/O",
+    "Programmed I/O",
+    "isolated I/O"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Programmed I/O data transfer mode takes relatively more time than DMA and interrupt initiated I/O."
+  },
+  {
+   "n": 3,
+   "stem": "The CPU initializes the DMA by sending ______ .",
+   "options": [
+    "The starting address of the memory blocks where data is available or where data is to be stored.",
+    "The word count.",
+    "Control for mode and start the transfer.",
+    "All of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The CPU initializes the DMA by sending:\nThe starting address of the memory blocks where data are available (for read) or where data are to be stored. (For write)\nThe word count, which is the number of words in the memory.\nControl to specify the mode of transfer such as read or write."
+  },
+  {
+   "n": 4,
+   "stem": "Assembler directives represents_______ .\n 1. Machine instruction to be included in the object program.\n 2. The allocation of storage for constants or program variable.",
+   "options": [
+    "Only 1",
+    "Only 2",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Assembler directives neither represents machine instructions to be included in the object program nor indicate the allocation of storage for constants or program variables.\nInstead, these statements direct the assembler to take certain actions during the process of assembling a program. They are used to indicate certain things regarding how assembly of the input program is to be performed."
+  },
+  {
+   "n": 5,
+   "stem": "Daisy Chained and Independent Request bus arbitration requires______respectively. (Where N stands for number of Bus Master Devices in the Configuration)",
+   "options": [
+    "3 and 7 signal lines",
+    "3 and 2^N signal lines",
+    "2N and 2N signal lines",
+    "3 and 2N signal lines"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Daisy chained arbitration scheme requires 3 lines irrespective of the number of devices, A pair of REQ/GRANT lines are required in the case of independent request type arbitration and so for N devices 2N lines"
+  },
+  {
+   "n": 6,
+   "stem": "Select the correct option for communication between computer buses with memory and I/O.",
+   "options": [
+    "Use two separate buses, one for memory and the other for I/O.",
+    "Use one common bus for memory and I/O but have separate control lines for each.",
+    "Use one common bus for memory and I/O with common control lines.",
+    "All of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For communication between can:\n1. Contain one common bus for memory and I/O with common control lines.\n2. Contain two separate buses, one for memory and other for I/O.\n3. Contain one common bus for memory and I/O but have separate control line for each."
+  },
+  {
+   "n": 7,
+   "stem": "A processor that communicates with remote terminals over telephone and other communication media in a serial fashion is called _______ .",
+   "options": [
+    "I/O processor",
+    "DMA controller",
+    "Data communication processor",
+    "USART"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Data communication processor is the processor that communicate with remote terminals over telephone and other communication media in a serial fashion."
+  }
+ ]
+}

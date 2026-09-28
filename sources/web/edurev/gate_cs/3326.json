@@ -1,0 +1,720 @@
+{
+ "url": "https://edurev.in/test/3326",
+ "title": "Test: Sets- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Sets- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The following is the incomplete operation table a 4-element group.\n \n Q. \n The last row of the table is",
+   "options": [
+    "c a e b",
+    "c b a e",
+    "c b e a",
+    "c e a b"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e7efb3f6-4f7f-4a71-bcc0-df9d9538d7fb_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e7efb3f6-4f7f-4a71-bcc0-df9d9538d7fb_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is given that the given set of 4 elements is group. The element 'e' is clearly identity as the row corresponding to it has all values same as the other operand. Also, since a*c is e, c*a should also be e which is only the case in option D"
+  },
+  {
+   "n": 2,
+   "stem": "The inclusion of which of the following sets into\n S = {{1, 2}, {1, 2, 3}, {1, 3, 5}, (1, 2, 4), (1, 2, 3, 4, 5}}\n is necessary and sufficient to make S a complete lattice under the partial order defined by set containment ?",
+   "options": [
+    "{1}",
+    "{1}, {2, 3}",
+    "{1}, {1, 3}",
+    "{1}, {1, 3}, (1, 2, 3, 4}, {1, 2, 3, 5)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A partially ordered set L is called a complete lattice if every subset M of L has a least upper bound called as supremum and a greatest lower bound called as infimum.\nWe are given a set containment relation.\nSo, supremum element is union of all the subset and infimum element is intersection of all the subset.\nSet S is not complete lattice because although it has a supremum for every subset, but some subsets have no infimum. We take subset {{1,3,5},{1,2,4}}.Intersection of these sets is {1}, which is not present in S. So we have to add set {1} in S to make it a complete lattice\nThus, option (A) is correct. Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 3,
+   "stem": "How many graphs on n labeled vertices exist which have at least (n^2 - 3n)/2 edges ?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1ff6817e-f89a-463d-8f3d-62db0b3f7392_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f7956aee-4ec5-43cf-bbfb-46214738e2e8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_79548eba-245a-4be7-8652-9c7255b2ae49_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8be2123e-411c-41e3-8f00-62dada9c220a_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1ff6817e-f89a-463d-8f3d-62db0b3f7392_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f7956aee-4ec5-43cf-bbfb-46214738e2e8_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_79548eba-245a-4be7-8652-9c7255b2ae49_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8be2123e-411c-41e3-8f00-62dada9c220a_lg.PNG"
+    ]
+   ],
+   "explanation": "Let there be total number of edges of a graph to be formed be e and total number of vertices be n.\nSo the total number of ways a graph can be formed having exactly e edges and v vertices is given by the total number of ways we can select e edges among v edges\ni. e.\nC (v, e)\nNow, here e = (n^2 – 3n)/2 and v = n(n-1)/2 (maximum number of edges in a simple graph).\nSo to select a edge we can do that in C (v, (n^2 – 3n)/2) ways.\nSince minimum no. of edges to be selected for a graph are (n^2 – 3n)/2.\nSo total number of graphs possible will be :\nC(v, e) + C(v, e+1) + C(v, e+2) +…………...+ C(v, v).\nC(v, v-e) + C(v, v-(e+1)) + C(v, v-(e+2)) +…………...+ C(v, v-v).\nSince v - e = n(n-1)/2 - (n^2 – 3n)/2 = n\nTherefore\nC(v, n) + C(v, n-1) + C(v, n-2) +…………...+ C(v, 0).\nSolving this we will get"
+  },
+  {
+   "n": 4,
+   "stem": "Consider the set ∑* of all strings over the alphabet ∑ = {0, 1}. ∑* with the concatenation operator for strings",
+   "options": [
+    "does not form a group",
+    "forms a non-commutative group",
+    "does not have a right identity element",
+    "forms a group if the empty string is removed from ∑*"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "Let (5, ≤) be a partial order with two minimal elements a and b, and a maximum element c.\n Let P : S → {True, False} be a predicate defined on S.\n Suppose that P(a) = True, P(b) = False and P(x) ⇒ P(y) for all x, y ∈ S satisfying x ≤ y, where ⇒ stands for logical implication.\n  \n Q. Which of the following statements CANNOT be true ?",
+   "options": [
+    "P(x) = True for all x ∈ S such that x ≠ b",
+    "P(x) = False for all x ∈ S such that x ≠ a and x ≠ c",
+    "P(x) = False for all x ∈ S such that b ≤ x and x ≠ c",
+    "P(x) = False for all x ∈ S such that a ≤ x and b ≤ x"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "'a' and 'b' are given as minimal elements. No other element in S is of lower order than either a or b. 'c' is given as maximum element. So, c is of higher order than any other element in S. \nP(a) = True means all elements 'x' which have an edge from element 'a' have to be true. Since there is an edge from 'a', we have to satisfy formula P(a) => P(x), which can only be done by setting P(x) = True. \nElements which have an edge from b can be anything because formula P(b) => P(x) is satisfied as P(b) = False. \n(A) This statement is true because making all elements true trivially satisfy formula P(x) => P(y). \n(B) This statement is true if all elements are connected from b then all elements can be false. \n(C) This statement is true because b<=x ensures x!=a and for all other elements P(x) can be false without violating the given implication. \n(D) This statement is false. Since, P(a) = true , for all 'x' such that a<=x, P(x) must be true. We do have at least one such 'x', which is 'c' as it is the maximum element. \n \nThus, option (D) is the answer. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 6,
+   "stem": "Let f : A → B be an injective (one-to-one) function.\n Define g : 2^A → 2^B as :\n g(C) = {f(x) | x ∈ C}, for all subsets C of A.\n Define h : 2^B → 2^A as :\n h(D) = {x | x ∈ A, f(x) ∈ D}, for all subsets D of B.\n Q. \n Which of the following statements is always true ?",
+   "options": [
+    "g(h(D)) ⊆ D",
+    "g(h(D)) ⊇ D",
+    "g(h(D)) ∩ D = ф",
+    "g(h(D)) ∩ (B - D) ≠ ф"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "Let ∑ = (a, b, c, d, e) be an alphabet. We define an encoding scheme as follows : g(a) = 3, g(b) = 5, g(c) = 7, g(d) = 9, g(e) = 11. \n Let p_i denote the i-th prime number (p_1=2)\n For a non-empty string s=a_1…a_n, where each a_i ∈ ∑ define \n For a non-empty sequence (s_j, ........ s_n) of string from  ∑^+ defines \n Q.  \n Which of the following numbers is the encoding h of a non-empty sequence of strings ?",
+   "options": [
+    "2^7 3^7 5^7",
+    "2^8 3^8 5^8",
+    "2^9 3^9 5^9",
+    "2^10 5^10 7^10"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/53c81eef-a2eb-4961-b800-507cc23bb810_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/77da55e4-2339-4485-acbf-f97f56e85a40_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/53c81eef-a2eb-4961-b800-507cc23bb810_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/77da55e4-2339-4485-acbf-f97f56e85a40_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since, the answer is a product of three prime numbers 2, 3 and 5. So, we have three non-empty sequence of strings : \"a\", \"a\" and \"a\". \nf(s) = 2^x for some x Since, 7 and 9 are not multiple of 2. So, options (A) and (C) are eliminated. \nf(a) = 2^3 = 8 h = 2^8 3^85^8 \n \nThus, option (B) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following is true?",
+   "options": [
+    "The set of all rational negative numbers forms a group under multiplication.",
+    "The set of all non-singular matrices forms a group under multiplication.",
+    "The set of all matrices forms a group under multiplication.",
+    "Both (2) and (3) are true."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A group is a set of elements such that any two elements of the group combine to form a third element of the same group. Also, a group must satisfy certain properties: Closure Property - Any two elements of the set when operated open by an operator form a third element that must also be in the set. Associative Property - For an expression with three or more operands having the same operator between them, the order of operation does not matter as long as the sequence of operands are not changed. For example, (a + b) + c = a + (b + c). Identity element Property - Each set must have an identity element, which is an element of the set such that when operated upon with another element of the set, it gives the element itself. For example, a + 0 = a. Here, 0 is the identity element. Invertibility Property - For each element of the set, inverse should exist.   Now, for the given statements, we have A is incorrect as it does not satisfies closure property. If we take two negative numbers and multiply them, we get a positive number which is not in the set. B is correct. The matrices in the set must be non - singular, i.e., their determinant should not be zero, for the inverse to exist (Invertibility Property). C is incorrect as the inverse of a singular (determinant = 0) matrix does not exist (Invertibility Property violated). Thus, B is the correct option. Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 9,
+   "stem": "The binary relation S = ф (empty set) on set A = {1, 2, 3} is :",
+   "options": [
+    "Neither reflexive nor symmetric",
+    "Symmetric and reflexive",
+    "Transitive and reflexive",
+    "Transitive and symmetric"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Reflexive : A relation is reflexive if every element of set is paired with itself. Here none of the element of A is paired with themselves, so S is not reflexive.\nSymmetric : This property says that if there is a pair (a, b) in S, then there must be a pair (b, a) in S. Since there is no pair here in S, this is trivially true, so S is symmetric.\nTransitive : This says that if there are pairs (a, b) and (b, c) in S, then there must be pair (a,c) in S. Again, this condition is trivially true, so S is transitive. Thus, option (D) is correct. Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following relations\n R1(a,b) iff (a+b) is even over the set of integers\n R2(a,b) iff (a+b) is odd over the set of integers\n R3(a,b) iff a.b > 0 over the set of non-zero rational numbers\n R4(a,b) iff |a - b| <= 2 over the set of natural numbers\n  \n Q. Which of the following statements is correct?",
+   "options": [
+    "R1 and R2 are equivalence relations, R3 and R4 are not",
+    "R1 and R3 are equivalence relations, R2 and R4 are not",
+    "R1 and R4 are equivalence relations, R2 and R3 are not",
+    "R1, R2, R3 and R4 are all equivalence relations"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So basically, we have to tell whether these relations are equivalence or not.\nR1(a,b)\nReflexive : Yes, because (a+a) is even.\nSymmetrix : Yes, (a+b) is even ⟹ (b+a) is even.\nTransitive : Yes, because (a+b) is even and (b+c) is even ⟹ (a+c) is even.\nSo R1 is equivalence relation.\n2. R2(a,b)\nReflexive : No, because (a+a) is even.\nSo R2 is not equivalence relation.\n3. R3(a,b)\nReflexive : Yes, because a.a > 0.\nSymmetrix : Yes, a.b > 0 ⟹ b.a > 0.\nTransitive : Yes, because a.b > 0 and b.c > 0 ⟹ a.c > 0.\nSo R3 is equivalence relation.\n4. R4(a,b)\nReflexive : Yes, because |a-a| ≤ 2.\nSymmetrix : Yes, |a-b| ≤ 2 ⟹ |b-a| ≤ 2.\nTransitive : No, because |a-b| ≤ 2 and |b-c| ≤ 2 ⇏ (a-c) is even.\nSo R4 is not equivalence relation."
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following statements:\n S1: There exists infinite sets A, B, C such that A ∩ (B ∪ C) is finite.\n S2: There exists two irrational numbers x and y such that (x+y) is rational.\n  \n Q. Which of the following is true about S1 and S2?",
+   "options": [
+    "Only S1 is correct",
+    "Only S2 is correct",
+    "Both S1 and S2 are correct",
+    "None of S1 and S2 is correct"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S1: A ∩ (B ∪ C) Here S1 is finite where A, B, C are infinite We’ll prove this by taking an example. Let A = {Set of all even numbers} = {2, 4, 6, 8, 10...} Let B = {Set of all odd numbers} = {1, 3, 5, 7...........} Let C = {Set of all prime numbers} = {2, 3, 5, 7, 11, 13......} B U C = {1, 2, 3, 5, 7, 9, 11, 13......} A ∩ (B ∪ C) Will be equals to: {2} which is finite. I.e. using A, B, C as infinite sets the statement S1 is finite. So, statement S1 is correct. S2: There exists two irrational numbers x, y such that (x+y) is rational To prove this statement as correct, we take an example. Let X = 2-Sqrt (3), Y = 2+Sqrt (3) => X, Y are irrational X+Y = 2+Sqrt (3) + 2-Sqrt (3) = 2+2 = 4 So, statement S2 is also correct. Answer is Option C Both Statements S1, S2 are correct."
+  },
+  {
+   "n": 12,
+   "stem": "A relation R is defined on the set of integers as xRy if f(x + y) is even. Which of the following state­ments is true?",
+   "options": [
+    "R is not an equivalence relation",
+    "R is an equivalence relation having 1 equivalence class",
+    "R is an equivalence relation having 2 equivalence classes",
+    "R is an equivalence relation having 3 equivalence classes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are 2 2 equivalence classes. 1) All odd integers. (Reflexive as sum of two even is even, Symmetric and Transitive as + operation is Symmetric and Transitive) 2) All Even Integers. (Reflexive as sum of two odd is even, Symmetric and Transitive as + operation is Symmetric and Transitive)"
+  },
+  {
+   "n": 13,
+   "stem": "Let P(S) denotes the power set of set S. Which of the following is always true?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e8d14e34-eb61-4c08-acfb-51edd280455a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9c34000e-9072-46e4-b6b5-d309a95c1047_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_acdacde7-9a8d-4a30-95b5-a5a8523b3b51_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1adfa28a-b245-48f2-bf3c-53cf4396b5ba_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e8d14e34-eb61-4c08-acfb-51edd280455a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9c34000e-9072-46e4-b6b5-d309a95c1047_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_acdacde7-9a8d-4a30-95b5-a5a8523b3b51_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1adfa28a-b245-48f2-bf3c-53cf4396b5ba_lg.PNG"
+    ]
+   ],
+   "explanation": "Ex:  let a set ‘s’ be, s={1,2} Power-set(s)=P(s)={{},{1},{2},{1,2}} Note: ‘{}’ denotes empty or NULL set or φ. In general, if a set ‘s’ contains ‘n’ elements,  power-set will contain 2^n elements, that denotes set of all subset of ‘s’. Solution: Option (a): P(P(S))=P(S) If, S={1} P(S)={ φ, {1}} P(P(S))={ φ,{ φ},{1},{ φ, {1}}} NOTE: LHS is set of set of subsets of ‘S’ and RHS is set of subsets of ‘S’. So, we can conclude this option is false. Option (b): P(P(S)) ∩P(S)={ φ}. If, S={1} P(S)={ φ, {1}} P(P(S))={ φ,{ φ},{1},{ φ, {1}}} P(P(S)) ∩P(S)= { φ}=RHS So, we can conclude this option is TRUE. Option (a): P(S) ∩S=P(S) If, S={1} P(S)={ φ, {1}} P(S) ∩S= φ NOTE: We can’t find anything common in set of elements (S) and set of sets(P(S)). So, we can conclude this option is false. Option (a): S ∉ P(S) If, S={1} P(S)={ φ, {1}} Clearly, S is subset of P(S). NOTE: By definition only, its clear that power-set is set of all subset that will contain S also. So, we can conclude this option is false."
+  },
+  {
+   "n": 14,
+   "stem": "The binary operator ≠ is defined by the following truth table \n \n  \n Q.  Which one of the following is true about the binary operator ≠?",
+   "options": [
+    "Both commutative and associative",
+    "Commutative but not associative",
+    "Not commutative but associative",
+    "Neither commutative nor associative"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_430a4a13-57f7-4075-8753-bf8745b87590_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_430a4a13-57f7-4075-8753-bf8745b87590_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The operation is basically XOR which is both commutative and associative."
+  },
+  {
+   "n": 15,
+   "stem": "Suppose L = {p, q, r, s, t} is a lattice represented by the following Hasse diagram:\n \n  \n For any x, y ∈ L, not necessarily distinct, x ∨ y and x ∧ y are join and meet of x, y respectively. Let L^3 = {(x,y,z): x, y, z ∈ L} be the set of all ordered triplets of the elements of L. Let pr be the probability that an element (x,y,z) ∈ L^3 chosen equiprobably satisfies x ∨ (y ∧ z) = (x ∨ y) ∧ (x ∨ z). Then",
+   "options": [
+    "Pr = 0",
+    "Pr = 1",
+    "0 < Pr ≤ 1/5",
+    "1/5 < Pr < 1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_75c8877a-4d0c-478c-a125-c0479e24403b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_75c8877a-4d0c-478c-a125-c0479e24403b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of triplets in L^3 = Number of ways in which we can choose 3 elements from 5 with repetition = 5 * 5 * 5 = 125.\nNow, when we take x = t, then the given condition for L is satisfied for any y and z. Here, y and z can be taken in 5 * 5 = 25 ways.\nTake x = r, y = p, z = p. Here also, the given condition is satisfied. So, pr > 25 / 125 > 1/5.\nFor x = q, y = r, z = s, the given condition is not satisfied as q ⋁ (r ⋀ s) = q ⋁ p = q, while (q ⋁ r) ⋀ (q ⋁ s) = t ⋀ t = t.\nSo, pr ≠ 1.\nHence D choice."
+  },
+  {
+   "n": 16,
+   "stem": "Let R be the relation on the set of positive integers such that aRb if and only if a and b are distinct and have a common divisor other than 1. Which one of the following statements about R is True?",
+   "options": [
+    "R is symmetric and reflexive but not transitive",
+    "R is reflexive but not symmetric and not transitive",
+    "R is transitive but not reflexive and not symmetric",
+    "R is symmetric but not reflexive and not transitive"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "R cannot be reflexive as 'a' and 'b' have to be distinct in aRb. R is symmetric if a and b have a common divisor, then b and a also have. R is not transitive as aRb and bRc doesn't mean aRc. For example 3 and 15 have common divisor, 15 and 5 have common divisor, but 3 and 5 don't have."
+  },
+  {
+   "n": 17,
+   "stem": "The cardinality of the power set of {0, 1, 2 . . ., 10} is _________.",
+   "options": [
+    "1024",
+    "1023",
+    "2048",
+    "2043"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The power set has 2^n elements. For n = 11, size of power set is 2048."
+  },
+  {
+   "n": 18,
+   "stem": "Consider two relations R1(A, B) with the tuples (1, 5), (3, 7) and R1(A, C) = (1, 7), (4, 9). Assume that R(A,B,C) is the full natural outer join of R1 and R2. Consider the following tuples of the form (A,B,C)\n a = (1, 5, null),\n b = (1, null, 7),\n c = (3, null, 9),\n d = (4, 7, null),\n e = (1, 5, 7),\n f = (3, 7, null),\n g = (4, null, 9).\n  \n Q. Which one of the following statements is correct?",
+   "options": [
+    "R contains a, b, e, f, g but not c, d",
+    "R contains a, b, c, d, e, f, g",
+    "R contains e, f, g but not a, b",
+    "R contains e but not f, g"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So the full outer join contains e = (1, 5, 7), f = (3, 7, null), g = (4, null, 9)."
+  },
+  {
+   "n": 19,
+   "stem": "The number of onto functions (surjective functions) from set X = {1, 2, 3, 4} to set Y = {a, b, c} is ________________",
+   "options": [
+    "36",
+    "64",
+    "81",
+    "72"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A function f from X to Y is called onto if for all 'y' in Y there is an 'x' in X such that f(x) = y.          In onto functions, all elements in Y are used. Source: http://www.regentsprep.org/regents/math/algtrig/atp5/OntoFunctions.htm Every Surjective or Onto function sends two elements of {1, 2, 3, 4} to the same element of {a, b, c}. There are ^4C_2 = 6 such pairs of elements. The pairs are {1, 2}, {1, 3}, {1, 4}, {2, 3}, {2, 4}, {3, 4}. For a given pair {i, j} ⊂ {1, 2, 3, 4}, there are 3! sujective functions such that f(i) = f(j). Hence there are total 6 * 6 = 36 surjective functions."
+  },
+  {
+   "n": 20,
+   "stem": "Let X and Y denote the sets containing 2 and 20 distinct objects respectively and F denote the set of all possible functions defined from X and Y. Let f be randomly chosen from F. The probability of f being one-to-one is _________",
+   "options": [
+    "0.95",
+    "0.80",
+    "0.75",
+    "0.70"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "X has 2 elements Y has 20 elements Number of functions from X to Y is 20*20 [Every element can take any of the 20 values] Number of one to one functions from X to Y is 20*19 [Every element takes a different value] So probability of a function being one to one = (20*19) / (20*20) = 380 / 400 = 0.95"
+  },
+  {
+   "n": 21,
+   "stem": "Let R be a relation on the set of ordered pairs of positive integers such that ((p, q), (r, s)) ∈ R if and only if p–s = q–r. Which one of the following is true about R?",
+   "options": [
+    "Both reflexive and symmetric",
+    "Reflexive but not symmetric",
+    "Not reflexive but symmetric",
+    "Neither reflexive nor symmetric"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "((p, q), (r, s)) ∈ R if and only if p–s = q–r (p, q) is not related to (p, q) as p-q is not same as q-p.\nThe relation is symmetric because if p–s = q–r, then s-q = s-p."
+  },
+  {
+   "n": 22,
+   "stem": "Let A be a set with n elements. Let C be a collection of distinct subsets of A such that for any two subsets S_1 and S_2 in C, either S_1 ⊂ S_2 or S_2⊂ S_1. What is the maximum cardinality of C?",
+   "options": [
+    "n",
+    "n + 1",
+    "2n-1 + 1",
+    "n!"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As i already mentioned, even if there is small scope of getting solution by substitution method, Just go for it...!! Here let n=2 A = {1, 2} All subsets formed by A are: - {}, {1}, {2}, {1,2}. C is a collection of distinct subsets such that for any S1, S2 either S1⊂S2 or S2⊂S1. So for C, {} null set can be included always since it null. set is a subset of every set. We can choose one from either {1} or {2}, {1,2} can be included to maximise the cardinality. So, here 1) If {1} is chosen then C = {}, {1}, {1,2} here every set is subset of other. 2) If {2} is chosen then C = {}, {2}, {1,2} here also every set is subset of other. So, answer should be 2 but it incluedes empty set also therefore the maximum cardinality of C is 3."
+  },
+  {
+   "n": 23,
+   "stem": "Let R_1 be a relation from A = {1, 3, 5, 7} to B = {2, 4, 6, 8} and R_2 be another relation from B to C = {1, 2, 3, 4} as defined below:\n An element x in A is related to an element y in B (under R_1) if x + y is divisible by 3.\n An element x in B is related to an element y in C (under R_2) if x + y is even but not divisible by 3.\n  \n Q. Which is the composite relation R_1R_2 from A to C?",
+   "options": [
+    "R1R2 = {(1, 2), (1, 4), (3, 3), (5, 4), (7, 3)}",
+    "R1R2 = {(1, 2), (1, 3), (3, 2), (5, 2), (7, 3)}",
+    "R1R2 = {(1, 2), (3, 2), (3, 4), (5, 4), (7, 2)}",
+    "R1R2 = {(3, 2), (3, 4), (5, 1), (5, 3), (7, 1)}"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "R1 is a relation from A = {1, 3, 5, 7} to B = {2, 4, 6, 8} . Under R1, an element x in A is related to an element y in B if x + y is divisible by 3. \nThus, R1 = {(1, 2), (1, 8), (3, 6), (5, 4), (7, 2), (7, 8)} \nR2 is a relation from B = {2, 4, 6, 8} to C = {1, 2, 3, 4} Under R2, an element y in B is related to an element z in C if y + z is even but not divisible by 3. \nThus, R2 = {(2, 2), (4, 4), (6, 2), (6, 4), (8, 2)} \n\nThus, R1R2 = {(1, 2), (3, 2), (3, 4), (5, 4), (7, 2)} \n \nThus, option (C) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 24,
+   "stem": "Let f be a function from a set A to a set B, g a function from B to C, and h a function from A to C, such that h(a) = g(f(a)) for all a ∈ A. Which of the following statements is always true for all such functions f and g?",
+   "options": [
+    "g is onto => h is onto",
+    "h is onto => f is onto",
+    "h is onto => g is onto",
+    "h is onto => f and g are ont"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 25,
+   "stem": "A function . defined on the set of positive integers . satisfies the following properties : \n  f(n)=f(n/2)   if n is even\n f(n)=f(n+5) if n is odd\n Let  be the set of distinct values that f takes. The maximum possible size of R is ______________ .",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/dbb7c63a-480e-436d-bda5-9ade7d4b8553_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6cdfdd7f-96d7-47bf-b4ab-242bcca6442f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/42c9c933-bd7d-4ca6-a24b-ec11a3689d93_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/dbb7c63a-480e-436d-bda5-9ade7d4b8553_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6cdfdd7f-96d7-47bf-b4ab-242bcca6442f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/42c9c933-bd7d-4ca6-a24b-ec11a3689d93_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us assume: f(1) = x. Then,\nf(2) = f(2/2) = f(1) = x\nf(3) = f(3+5) = f(8) = f(8/2) = f(4/2) = f(2/1) = f(1) = x\nSimilarly, f(4) = x f(5) = f(5+5) = f(10/2) = f(5) = y.\nSo it will have two values. All multiples of 5 will have value y and others will have value x. It will have 2 different values."
+  },
+  {
+   "n": 26,
+   "stem": "A binary relation R on N x N is defined as follows:\n (a, b) R (c, d) if a <= c or b <= d.\n Consider the following propositions:\n P: R is reflexive\n Q: R is transitive\n  \n Q. \n Which one of the following statements is TRUE?",
+   "options": [
+    "Both P and Q are true.",
+    "P is true and Q is false.",
+    "P is false and Q is true.",
+    "Both P and Q are false."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "THEORY: REFLEXTIVE RELATION:   A relation ‘R’ on a set ‘A’ is said to be reflexive if, (xRx) for every x£A. Ex. If A= {1,2} And R, and P be a relation on AxA, defined as, R= {(2,2),(1,1)} => R is reflexive as it contains all pair of type (xRx). P= {(1,1)} => P is not reflexive relation on A, as it doesn’t contain (2,2).   TRANSITIVE RELATION: A relation ‘R’ on set ‘A’ is said to be transitive if (xRy) and (yRz), then (xRz) for every x,y,z £A. Ex: if A= {1,2} Let R be a relation on AxA, defined as, R= {(1,1),(1,2),(2,1)} => R is transitive.  SOLUTION: Given, (a, b) R (c, d) if a <= c or b <= d i.Check for reflexivity: if an element of set be (a,b) then, (a,b)R(a,b) should hold true. Here, a<=a or b<=b. So, (a,b)R(a,b) holds true. Hence, ‘R’ is reflexive. ii. Check for transitivity:  if elements of set be (2,3),(3,1) and(1,1) Then, (2,3)R(3,1) as 2<=3 And (3,1)R(1,1) as 1<=1 But (2,3)R(1,1) doesn’t hold true as 2>=1 and 3>=1. Hence, R is reflexive but not transitive."
+  },
+  {
+   "n": 27,
+   "stem": "For the set N of natural numbers and a binary operation f : N x N → N, an element z ∊ N is called an identity for f, if f (a, z) = a = f(z, a), for all a ∊ N. Which of the following binary operations have an identity?\n f (x, y) = x + y - 3\n f (x, y) = max(x, y)\n f (x, y) = x^y",
+   "options": [
+    "I and II only",
+    "II and III only",
+    "I and III only",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I f(x,y) = x+y-3 = x= y+x-3  =>  y=3 Here identity elements is 3 II f(x,y) = max(x,y)=x=max(y,x)  => y=1 Here identity elements is 1 (III f(x,y) =x^y is not same as f(y,x) = y^x. So no identity element."
+  },
+  {
+   "n": 28,
+   "stem": "Given a boolean function f (x_1, x_2, ..., x_n), which of the following equations is NOT true",
+   "options": [
+    "f (x_1, x_2, ..., x_n) = x_1'f(x_1, x_2, ..., x_n) + x1f(x_1, x_2, ..., x_n)",
+    "f (x_1, x_2, ..., x_n) = x_2f(x_1, x_2, …, x_n) + x_2'f(x_1, x_2, …,x_n)",
+    "f (x_1, x_2, ..., x_n) = x_n'f(x_1, x_2, …, 0) + x_nf(x_1, x_2, …,1)",
+    "f (x_1, x_2, ..., x_n) = f(0, x_2, …, x_n) + f(1, x_2, .., x_n)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option A: f (x_1, x_2, …, x_n) = x_1’f(x_1, x_2, …, x_n) + x_1f(x_1, x_2, …, x_n) Case 1: taking x_1=0 RHS = 1.f(x_1, x_2, …, x_n) + 0.f(x_1, x_2, …, x_n) RHS =f(x_1, x_2, …, x_n). Case 2: taking x1=1 RHS = 0.f(x_1, x_2, …, x_n) + 1.f(x_1, x_2, …, x_n) RHS =f(x_1, x_2, …, x_n). In both cases RHS=LHS, so, (A) is true Option B: f (x_1, x_2, …, x_n) = x_2f(x_1, x_2, …, x_n) + x_2’f(x1, x_2, …, x_n) Case 1: taking x_2=0 RHS= 0.f(x_1, x_2, …, x_n) + 1.f(x_1, x_2…,x_n) RHS =f(x_1, x_2, …, x_n).Case 2: taking x_2=1 RHS = 1.f(x_1, x_2, …, x_n) + 0.f(x_1, x_2, …, x_n) RHS =f(x_1, x_2, …, x_n). In both cases RHS=LHS, so, (B) is true. Option C: f (x_1, x_2, …, x_n) = x_n’f(x_1, x_2, …, 0) + x_nf(x_1, x_2, …,1) Case 1: taking x_n=0 RHS= 1.f(x_1, x_2, …, 0) + 0.f(x_1, x_2, …, 1) RHS =f(x_1, x_2, …, 0) Case 2: taking x_n=1 RHS = 0.f(x_1, x_2, …, 0) + 1.f(x_1, x_2, …, 1) RHS =f(x_1, x_2, …, 1)In both cases RHS=LHS, so, (C) is true. Option D: f (x_1, x_2, …, x_n) = f(0, x_2, …, x_n) + f(1, x_2, .., x_n) Here, no way to equate LHS and RHS so ‘NOT true’. NO term depends on value of ‘x1’."
+  },
+  {
+   "n": 29,
+   "stem": "Consider the following first order logic formula in which R is a binary relation symbol. ∀x∀y (R(x, y)  => R(y, x)) The formula is",
+   "options": [
+    "satisfiable and valid",
+    "satisfiable and so is its negation",
+    "unsatisfiable but its negation is valid",
+    "satisfiable but its negation is unsatisfiable"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "VxVy R(x,y) => R(y,x) The above given relation is symmetry But, we have both symmetric relastions possible and also possibility of anti symmetric relation  But neither of always holds for all possibilites of sets. => Both are satisfiable but not valid This solution is contributed by Anil Saikrishna Devarasetty. One more solution : We are given a logical formula. So, to be valid it must be a symmetric relation. Hence, Option A is incorrect. Since, it is a logical formula => it is along with it's negation is satisfiable. Hence, option B is correct."
+  },
+  {
+   "n": 30,
+   "stem": "Let P, Q and R be sets let Δ denote the symmetric difference operator defined as PΔQ = (P U Q) - (P ∩ Q). Using Venn diagrams, determine which of the following is/are TRUE? PΔ (Q ∩ R) = (P Δ Q) ∩ (P Δ R) P ∩ (Q ∩ R) = (P ∩ Q) Δ (P Δ R)",
+   "options": [
+    "I only",
+    "II only",
+    "Neither I nor II",
+    "Both I and II"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

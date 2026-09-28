@@ -1,0 +1,456 @@
+{
+ "url": "https://edurev.in/test/3343",
+ "title": "Test: Process- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Process- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which one of the following is FALSE?",
+   "options": [
+    "User level threads are not scheduled by the kernel.",
+    "When a user level thread is blocked, all other threads of its process are blocked.",
+    "Context switching between user level threads is faster than context switching between kernel level threads.",
+    "Kernel level threads cannot share the code segment."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 2,
+   "stem": "Consider the following C program:\n\n#include <stdio.h>\n#include <unistd.h>\n\nint main() {\n fork();\n fork() && fork() || fork();\n fork();\n return 0;\n}\nAssume that all fork() system calls are successful. The total number of child processes created by the execution of this program is ________.",
+   "options": [
+    "19",
+    "31",
+    "20",
+    "15"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 19\n\nStart with a single original process: 1.\n\nAfter the first fork(), the number of processes doubles to 2.\n\nIn the complex expression, the first fork() is executed by each of the 2 processes, producing one new process per existing process and bringing the total to 4.\n\nOf these 4 processes, exactly 2 have the first fork's return value nonzero (true) and therefore evaluate the second fork() because of the short-circuit behaviour of &&. Each of those 2 processes forks, adding 2 more processes and raising the total to 6.\n\nThe processes for which the && result is false (the other 4 processes) evaluate the fork() on the right side of ||; those 4 processes each fork, adding 4 more processes and bringing the total to 10.\n\nThe final unconditional fork() executes in each of the 10 processes, doubling the count to 20 total processes.\n\nThe number of child processes created is the total processes minus the original process: 20 - 1 = 19."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the procedure below for the Producer-Consumer problem which uses semaphores:\n \n  \n Q. Which one of the following is TRUE?",
+   "options": [
+    "The producer will be able to add an item to the buffer, but the consumer can never consume it.",
+    "The consumer will remove no more than one item from the buffer.",
+    "Deadlock occurs if the consumer succeeds in acquiring semaphore s when the buffer is empty.",
+    "The starting value for the semaphore n must be 1 and not 0 for deadlock-free operation."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dcb192ed-ee5d-45e9-bf0f-fa507041800c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dcb192ed-ee5d-45e9-bf0f-fa507041800c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Initially, there is no element in the buffer. \n► Semaphore s = 1 and semaphore n = 0. \nWe assume that initially control goes to the consumer when buffer is empty. \nsemWait(s) decrements the value of semaphore ‘s’ . Now, s = 0 and semWait(n) decrements the value of semaphore ‘n’. Since, the value of semaphore ‘n’ becomes less than 0 , the control stucks in while loop of function semWait() and a deadlock arises. \n \nThus, deadlock occurs if the consumer succeeds in acquiring semaphore s when the buffer is empty."
+  },
+  {
+   "n": 4,
+   "stem": "The atomic fetch-and-set x, y instruction unconditionally sets the memory location x to 1 and fetches the old value of x n y without allowing any intervening access to the memory location x. consider the following implementation of P and V functions on a binary semaphore S.\n void P (binary_semaphore *s)\n {\n         unsigned y;\n         unsigned *x = &(s->value);\n         do\n         {\n                 fetch-and-set x, y;\n         }\n         while (y);\n }\n void V (binary_semaphore *s)\n {\n         S->value = 0;\n }\n  \n Q. Which one of the following is true?",
+   "options": [
+    "The implementation may not work if context switching is disabled in P.",
+    "Instead of using fetch- and –set, a pair of normal load/store can be used.",
+    "The implementation of V is wrong.",
+    "The code does not implement a binary semaphore."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us talk about the operation P(). It stores the value of s in x, then it fetches the old value of x, stores it in y and sets x as 1. The while loop of a process will continue forever if some other process doesn’t execute V() and sets the value of s as 0. If context switching is disabled in P, the while loop will run forever as no other process will be able to execute V()."
+  },
+  {
+   "n": 5,
+   "stem": "Barrier is a synchronization construct where a set of processes synchronizes globally i.e. each process in the set arrives at the barrier and waits for all others to arrive and then all processes leave the barrier. Let the number of processes in the set be three and S be a binary semaphore with the usual P and V functions. Consider the following C implementation of a barrier with line numbers shown on left.\n void barrier (void) {\n 1: P(S);\n 2: process_arrived++;\n 3. V(S);\n 4: while (process_arrived !=3);\n 5: P(S);\n 6: process_left++;\n 7: if (process_left==3) {\n 8: process_arrived = 0;\n 9: process_left = 0;\n 10: }\n 11: V(S);\n }\n  \n Q. The variables process_arrived and process_left are shared among all processes and are initialized to zero. In a concurrent program all the three processes call the barrier function when they need to synchronize globally. The above implementation of barrier is incorrect. Which one of the following is true?",
+   "options": [
+    "The barrier implementation is wrong due to the use of binary semaphore S.",
+    "The barrier implementation may lead to a deadlock if two barrier in invocations are used in immediate succession.",
+    "Lines 6 to 10 need not be inside a critical section.",
+    "The barrier implementation is correct if there are only two processes instead of three."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is possible that process_arrived becomes greater than 3. It will not be possible for process arrived to become 3 again, hence deadlock."
+  },
+  {
+   "n": 6,
+   "stem": "Barrier is a synchronization construct where a set of processes synchronizes globally i.e. each process in the set arrives at the barrier and waits for all others to arrive and then all processes leave the barrier. Let the number of processes in the set be three and S be a binary semaphore with the usual P and V functions. Consider the following C implementation of a barrier with line numbers shown on left.\n void barrier (void) {\n 1:   P(S);\n 2:   process_arrived++;\n 3.   V(S);\n 4:   while (process_arrived !=3);\n 5:   P(S);\n 6:   process_left++;\n 7:   if (process_left==3) {\n 8:      process_arrived = 0;\n 9:      process_left = 0;\n 10:  }\n 11:  V(S);\n }\n  \n Q. The variables process_arrived and process_left are shared among all processes and are initialized to zero. In a concurrent program all the three processes call the barrier function when they need to synchronize globally. Which one of the following rectifies the problem in the implementation?",
+   "options": [
+    "Lines 6 to 10 are simply replaced by process_arrived--.",
+    "At the beginning of the barrier the first process to enter the barrier waits until process_arrived becomes zero before proceeding to execute P(S).",
+    "Context switch is disabled at the beginning of the barrier and re-enabled at the end.",
+    "The variable process_left is made private instead of shared."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step ‘2’ should not be executed when the process enters the barrier second time till other two processes have not completed their 7th step. This is to prevent variable process_arrived becoming greater than 3. \nSo, when variable process_arrived becomes zero and variable process_left also becomes zero then the problem of deadlock will be resolved. \nThus, at the beginning of the barrier the first process to enter the barrier waits until process_arrived becomes zero before proceeding to execute P(S). \n \nThus, option (B) is correct."
+  },
+  {
+   "n": 7,
+   "stem": "Consider two processes P1 and P2 accessing the shared variables X and Y protected by two binary semaphores SX and SY respectively, both initialized to 1. P and V denote the usual semaphone operators, where P decrements the semaphore value, and V increments the semaphore value. The pseudo-code of P1 and P2 is as follows : P1 :\n While true do {\n      L1 : ................\n      L2 : ................\n      X = X + 1;\n      Y = Y - 1;\n      V(SX);\n      V(SY);\n }\n P2 :\n While true do {\n L3 : ................\n L4 : ................\n Y = Y + 1;\n X = Y - 1;\n V(SY);\n V(SX);\n }\n  \n Q. In order to avoid deadlock, the correct operators at L1, L2, L3 and L4 are respectively",
+   "options": [
+    "P(SY), P(SX); P(SX), P(SY)",
+    "P(SX), P(SY); P(SY), P(SX)",
+    "P(SX), P(SX); P(SY), P(SY)",
+    "P(SX), P(SY); P(SX), P(SY)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option A: In line L1 (p(Sy)) i.e. process p1 wants lock on Sy that is held by process p2 and line L3 (p(Sx)) p2 wants lock on Sx which held by p1. So here circular and wait condition exist means deadlock.\nOption B: In line L1 (p(Sx)) i.e. process p1 wants lock on Sx that is held by process p2 and line L3 (p(Sy)) p2 wants lock on Sx which held by p1. So here circular and wait condition exist means deadlock.\nOption C: In line L1 (p(Sx)) i.e. process p1 wants lock on Sx and line L3 (p(Sy)) p2 wants lock on Sx . But Sx and Sy can’t be released by its processes p1 and p2."
+  },
+  {
+   "n": 8,
+   "stem": "Suppose we want to synchronize two concurrent processes P and Q using binary semaphores S and T. The code for the processes P and Q is shown below.\n Process P:\n while (1) {\n W:\n     print '0';\n     print '0';\n X:\n }\n Process Q:\n while (1) {\n Y:\n      print '1';\n      print '1';\n Z:\n }\n  \n Q. Synchronization statements can be inserted only at points W, X, Y and Z. Which of the following will always lead to an output staring with '001100110011' ?",
+   "options": [
+    "P(S) at W, V(S) at X, P(T) at Y, V(T) at Z, S and T initially 1.",
+    "P(S) at W, V(T) at X, P(T) at Y, V(S) at Z, S initially 1, and T initially 0.",
+    "P(S) at W, V(T) at X, P(T) at Y, V(S) at Z, S and T initially 1.",
+    "P(S) at W, V(S) at X, P(T) at Y, V(T) at Z, S initially 1, and T initially 0."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P(S) means wait on semaphore ‘S’ and V(S) means signal on semaphore ‘S’. [sourcecode] Wait(S) { while (i <= 0) --S;} Signal(S) { S++; } [/sourcecode] Initially, we assume S = 1 and T = 0 to support mutual exclusion in process P and Q. Since S = 1, only process P will be executed and wait(S) will decrement the value of S. Therefore, S = 0. At the same instant, in process Q, value of T = 0. Therefore, in process Q, control will be stuck in while loop till the time process P prints 00 and increments the value of T by calling the function V(T). While the control is in process Q, semaphore S = 0 and process P would be stuck in while loop and would not execute till the time process Q prints 11 and makes the value of S = 1 by calling the function V(S). This whole process will repeat to give the output 00 11 00 11 .\nThus, B is the correct choice."
+  },
+  {
+   "n": 9,
+   "stem": "Suppose we want to synchronize two concurrent processes P and Q using binary semaphores S and T. The code for the processes P and Q is shown below.\n Process P:\n while (1) {\n W:\n     print '0';\n     print '0';\n X:\n }\n Process Q:\n while (1) {\n Y:\n      print '1';\n      print '1';\n Z:\n }\n  \n Q. Synchronization statements can be inserted only at points W, X, Y and Z Which of the following will ensure that the output string never contains a substring of the form 01n0 or 10n1 where n is odd?",
+   "options": [
+    "P(S) at W, V(S) at X, P(T) at Y, V(T) at Z, S and T initially 1.",
+    "P(S) at W, V(T) at X, P(T) at Y, V(S) at Z, S and T initially 1.",
+    "P(S) at W, V(S) at X, P(S) at Y, V(S) at Z, S initially 1.",
+    "V(S) at W, V(T) at X, P(S) at Y, P(T) at Z, S and T initially 1."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P(S) means wait on semaphore ’S’ and V(S) means signal on semaphore ‘S’. The definition of these functions are : \nWait(S) {\n       while (i <= 0) ;\n       S-- ;\n}\nSignal(S) {\n       S++ ;\n}\n \nInitially S = 1 and T = 0 to support mutual exclusion in process ‘P’ and ‘Q’. \nSince, S = 1 , process ‘P’ will be executed and function Wait(S) will decrement the value of ‘S’. So, S = 0 now. \nSimultaneously, in process ‘Q’ , T = 0 . Therefore, in process ‘Q’ control will be stuck in while loop till the time process ‘P’ prints ‘00’ and increments the value of ‘T’ by calling function V(T). \nWhile the control is in process ‘Q’, S = 0 and process ‘P’ will be stuck in while loop. Process ‘P’ will not execute till the time process ‘Q’ prints ‘11’ and makes S = 1 by calling function V(S). \n \nThus, process 'P' and 'Q' will keep on repeating to give the output ‘00110011 …… ‘ ."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following need not necessarily be saved on a context switch between processes?",
+   "options": [
+    "General purpose registers",
+    "Translation look aside buffer",
+    "Program counter",
+    "All of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a process context switch, the state of the first process must be saved somehow, so that, when the scheduler gets back to the execution of the first process, it can restore this state and continue. \nThe state of the process includes all the registers that the process may be using, especially the program counter, plus any other operating system specific data that may be necessary. \nA Translation lookaside buffer (TLB) is a CPU cache that memory management hardware uses to improve virtual address translation speed. A TLB has a fixed number of slots that contain page table entries, which map virtual addresses to physical addresses. On a context switch, some TLB entries can become invalid, since the virtual-to-physical mapping is different. The simplest strategy to deal with this is to completely flush the TLB."
+  },
+  {
+   "n": 11,
+   "stem": "The following two functions P1 and P2 that share a variable B with an initial value of 2 execute concurrently.\n P1()\n {\n      C = B – 1;\n      B = 2*C;\n }\n P2()\n {\n     D = 2 * B;\n     B = D - 1;\n }\n The number of distinct values that B can possibly take after the execution is",
+   "options": [
+    "3",
+    "2",
+    "5",
+    "4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are following ways that concurrent processes can follow.\n\n\n\n\n\nThere are 3 different possible values of B: 2, 3 and 4."
+  },
+  {
+   "n": 12,
+   "stem": "The semaphore variables full, empty and mutex are initialized to 0, n and 1, respectively. Process P_1 repeatedly adds one item at a time to a buffer of size n, and process P_2 repeatedly removes one item at a time from the same buffer using the programs given below. In the programs, K, L, M and N are unspecified statements.\n  P1\n while (1) {     K; P(mutex); Add an item to the buffer; V(mutex);     L; } P2 while (1) {    M; P(mutex); Remove an item from the buffer; V(mutex);     N; } The statements K, L, M and N are respectively",
+   "options": [
+    "P(full), V(empty), P(full), V(empty)",
+    "P(full), V(empty), P(empty), V(full)",
+    "P(empty), V(full), P(empty), V(full)",
+    "P(empty), V(full), P(full), V(empty)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Process P1 is the producer and process P2 is the consumer. \nSemaphore ‘full’ is initialized to '0'. This means there is no item in the buffer. Semaphore ‘empty’ is initialized to 'n'. This means there is space for n items in the buffer. \nIn process P1, wait on semaphore 'empty' signifies that if there is no space in buffer then P1 can not produce more items. Signal on semaphore 'full' is to signify that one item has been added to the buffer. \nIn process P2, wait on semaphore 'full' signifies that if the buffer is empty then consumer can’t not consume any item. Signal on semaphore 'empty' increments a space in the buffer after consumption of an item. \n \nThus, option (D) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 13,
+   "stem": "A process waiting to be assigned to a processor is considered to be in ___ state.",
+   "options": [
+    "waiting",
+    "ready",
+    "terminated",
+    "running"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Whenever a process executes, it goes through several phases or states. These states have their functions.\nNew – in this state, process is being created\nRunning – instructions are being executed\nWaiting:  the process is waiting for some event to occur such as i/o completion\nReady – The process is waiting to be assigned to a processor\nTerminated – The process has finished execution."
+  },
+  {
+   "n": 14,
+   "stem": "Consider the following two-process synchronization solution.\n \n The shared variable turn is initialized to zero. Which one of the following is TRUE?",
+   "options": [
+    "This is a correct two-process synchronization solution.",
+    "This solution violates mutual exclusion requirement.",
+    "This solution violates progress requirement.",
+    "This solution violates bounded wait requirement."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6cc097ba-07d2-4ae7-9584-e4e5ab00167c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6cc097ba-07d2-4ae7-9584-e4e5ab00167c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It satisfies the mutual excluision : Process P0 and P1 could not have successfully executed their while statements at the same time as value of ‘turn’ can either be 0 or 1 but can’t be both at the same time. Lets say, when process P0 executing its while statements with the condition “turn == 1”, So this condition will persist as long as process P1 is executing its critical section. And when P1 comes out from its critical section it changes the value of ‘turn’ to 0 in exit section and because of that time P0 comes out from the its while loop and enters into its critical section. Therefore only one process is able to execute its critical section at a time.\nIts also satisfies bounded waiting : It is limit on number of times that other process is allowed to enter its critical section after a process has made a request to enter its critical section and before that request is granted. Lets say, P0 wishes to enter into its critical section, it will definitely get a chance to enter into its critical section after at most one entry made by p1 as after executing its critical section it will set ‘turn’ to 0 (zero). And vice-versa (strict alteration).\nProgess is not satisfied : Because of strict alternation no process can stop other process from entering into its critical section."
+  },
+  {
+   "n": 15,
+   "stem": "A _________ process is moved to the ready state when its time allocation expires.",
+   "options": [
+    "Blocked",
+    "New",
+    "Running",
+    "Suspended"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When a process executes, it passes through different states. These stages may differ in different operating systems, and the names of these states are also not standardized.\nIn general, a process can have one of the following five states at a time.\n\n1.Start\nThis is the initial state when a process is first started/created.\n2. Ready\nThe process is waiting to be assigned to a processor. Ready processes are waiting to have the processor allocated to them by the operating system so that they can run. Process may come into this state after Start state or while running it by but interrupted by the scheduler to assign CPU to some other process.\n3. Running\nOnce the process has been assigned to a processor by the OS scheduler, the process state is set to running and the processor executes its instructions.\nA running process is moved to the ready state when its time allocation expires (quantum time).\nA running process is moved to the terminated state when its execution completed.\n4. Waiting\nProcess moves into the waiting state if it needs to wait for a resource, such as waiting for user input, or waiting for a file to become available.\n5. Terminated or Exit\nOnce the process finishes its execution, or it is terminated by the operating system, it is moved to the terminated state where it waits to be removed from main memory."
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following statements about process state transitions for a system using preemptive scheduling.\n I. A running process can move to ready state.\n II. A ready process can move to running state.\n III. A blocked process can move to running state.\n IV. A blocked process can move to ready state.\n Which of the above statements are TRUE?",
+   "options": [
+    "I, II, and III only",
+    "II and III only",
+    "I, II, and IV only",
+    "I, II, III, and IV"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A process state diagram for a pre-emptive scheduling is:\n\nStatement I: TRUE\nA process can move from running state to ready state on interrupt or when priority expires, that is, when it is pre-empted.\nStatement II: TRUE\nA ready process moves to running process when it is dispatched.\nStatement III: FALSE\nA blocked process that is in waiting state can never move directly to running state. It must go to ready queue first.\nStatement IV: TRUE.\nA blocked or waiting process can move to ready state."
+  },
+  {
+   "n": 17,
+   "stem": "Which of the following DMA transfer modes and interrupt handling mechanisms will enable the highest I/O band-width?",
+   "options": [
+    "Transparent DMA and Polling interrupts",
+    "Cycle-stealing and Vectored interrupts",
+    "Block transfer and Vectored interrupts",
+    "Block transfer and Polling interrupts"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "CPU  get highest bandwidth in transparent DMA and polling. but it asked for I/O bandwidth not cpu bandwidth so option (A) is wrong.\nIn case of Cycle stealing, in each cycle time device send data then wait again after few CPU cycle it sends to memory . So option (B) is wrong.\nIn case of Polling CPU takes the initiative so I/O bandwidth can not be high so option (D) is wrong .\nConsider Block transfer, in each single block device send data so bandwidth ( means the amount of data ) must be high.\nThis makes option (C) correct."
+  },
+  {
+   "n": 18,
+   "stem": "Time taken to switch between user and kernel models is _______ the time taken to switch between two processes.",
+   "options": [
+    "More than",
+    "Independent of",
+    "Less than",
+    "Equal to"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Switching from kernel to user mode is a very fast operation, OS has to just change single bit at hardware level.\nSwitching from one process to another process is time consuming process, first we have to move to kernel mode then we have to save PCB and some registers.\nTime taken to switch between user and kernel models is less than the time taken to switch between two processes, so option 3 is the correct answer."
+  },
+  {
+   "n": 19,
+   "stem": "In the working-set strategy, which of the following is done by the operating system to prevent thrashing?\n It initiates another process if there are enough extra frames.\n It selects a process to suspend if the sum of the sizes of the working-sets exceeds the total number of available frames.",
+   "options": [
+    "I only",
+    "II only",
+    "Neither I nor II",
+    "Both I and II"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to concept of thrashing,\nI is true because to prevent thrashing we must provide processes with as many frames as they really need \"right now\".If there are enough extra frames, another process can be initiated.\nII is true because The total demand, D, is the sum of the sizes of the working sets for all processes. If D exceeds the total number of available frames, then at least one process is thrashing, because there are not enough frames available to satisfy its minimum working set. If D is significantly less than the currently available frames, then additional processes can be launched."
+  },
+  {
+   "n": 20,
+   "stem": "With respect to operating systems, which of the following is NOT a valid process state?",
+   "options": [
+    "Ready",
+    "Waiting",
+    "Running",
+    "Starving"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Process States:\nEach process goes through different states in its life cycle,\n\nNew (Create) – In this step, the process is about to be created but not yet created, it is the program that is present in secondary memory. \nReady – New -> Ready to run. After the creation of a process, the process enters the ready state. i.e. the process is loaded into the main memory\nRun – The process is chosen by CPU for execution and the instructions within the process are executed by any one of the available CPU cores.\nBlocked or wait – Whenever the process requests access to I/O or needs input from the user or needs access to a critical region it enters the blocked or wait state.\nTerminated or completed – Process is killed as well as PCB is deleted.\nHence the correct answer is Starving."
+  }
+ ]
+}

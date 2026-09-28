@@ -1,0 +1,496 @@
+{
+ "url": "https://edurev.in/test/5868",
+ "title": "Test: Recurrence & Searching- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Recurrence & Searching- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the following recurrence:\n \n Which one of the following is true?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_13f35e85-d8d2-4a0a-8186-832f17ddd60e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b1ed229f-11ec-4b86-9bfc-682fab498407_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_58581ed4-1a63-4793-b40c-11d30eb82596_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_991d0c43-ba3e-4c8f-844b-3a56c763be53_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_17f25289-05b8-4ab9-acf4-b0d5fa6e070f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_13f35e85-d8d2-4a0a-8186-832f17ddd60e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b1ed229f-11ec-4b86-9bfc-682fab498407_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_58581ed4-1a63-4793-b40c-11d30eb82596_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_991d0c43-ba3e-4c8f-844b-3a56c763be53_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_17f25289-05b8-4ab9-acf4-b0d5fa6e070f_lg.PNG"
+    ]
+   ],
+   "explanation": "( Putting 2so that we can take log. one more step of recurrence can't change the complexcity"
+  },
+  {
+   "n": 2,
+   "stem": "Let X^n denote the number of binary strings of length n that contain no consecutive 0s.\n Which of the following recurrences does X^n satisfy?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3d01080a-1db5-4dd9-93ea-70c0cfdd5564_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e680b57f-1413-47bd-ba19-8a960f02762a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c6ebf72a-a3c8-4cb1-892e-24799a5b7f03_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1e7a347d-a6ee-41f0-8037-74270426d431_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3d01080a-1db5-4dd9-93ea-70c0cfdd5564_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e680b57f-1413-47bd-ba19-8a960f02762a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c6ebf72a-a3c8-4cb1-892e-24799a5b7f03_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1e7a347d-a6ee-41f0-8037-74270426d431_lg.PNG"
+    ]
+   ],
+   "explanation": "0 1 -2\n01 10 11 -3\n010 011 101 110 111 -5\n0101 0110 0111 1010 1011 1101 1110 1111 -8\nSo, x_n = x_n-1 + x_n-2 (For all the strings ending in 1, we get two new strings and for all strings ending in 0, we get a new string. So, the new set of strings for n+1, will have exactly n strings ending in 1)\nx_5 = 8+5 = 13"
+  },
+  {
+   "n": 3,
+   "stem": "Let X_n denote the number of binary strings of length n that contain no consecutive 0s.\n x_5 = 8+5 = 13",
+   "options": [
+    "5",
+    "7",
+    "16",
+    "None of above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of binary strings of length n that contain no consecutive 0s, following will be the required recurrence relation:\nT(n) = T(n-1) + T(n-2) n>2\nbase condition T(1) = 2 and T(2) = 3\nT(1) =2 There will be 2 strings of length 1, i.e 0 & 1\nT(2) =3 There will be 3 strings of length 2, i.e. 01,10,11\nT(3) = T(1) + T(2) = 2+3 = 5\nT(4) = T(3) + T(2) = 5 + 3 = 8\nT(5) = T(4) +T(3) = 8 + 5 = 13"
+  },
+  {
+   "n": 4,
+   "stem": "When n = 2^2k for some  k ≥ 0, the recurrence relation \n \n evaluates to :",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_65d547b5-451b-48ac-b0ec-e2654805cd1a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_27e34ad3-bd3c-429f-a48a-057e5211540c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c4293ac5-a115-4256-9587-33e49848d507_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b1b33941-d8a5-43be-a1c7-a4aa910d547e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_46d7d3ce-e682-40fa-8d8c-a718f854f8c3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_65d547b5-451b-48ac-b0ec-e2654805cd1a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_27e34ad3-bd3c-429f-a48a-057e5211540c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c4293ac5-a115-4256-9587-33e49848d507_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b1b33941-d8a5-43be-a1c7-a4aa910d547e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_46d7d3ce-e682-40fa-8d8c-a718f854f8c3_lg.PNG"
+    ]
+   ],
+   "explanation": "If we use Master theorem we get option B. But one must know that Matser theorem is used to find the asymptotic bound and not an EXACT value. And in the question here it explicitly says \"evaluates to\"."
+  },
+  {
+   "n": 5,
+   "stem": "The running time of an algorithm is represented by the following recurrence relation:\n \n Which one of the following represents the time complexity of the algorithm?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f87985ca-0812-4527-a4cc-8496cbb1a2ed_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ba700ccf-c2c5-4e0e-b89a-2ad145642214_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0f42402e-42b8-4d31-bf90-ae4b14c63ae9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e9f74d0c-05dd-46c5-a6e0-7b0e2a887ce6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cf51dffc-9f95-4d93-9dd7-8af507585599_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f87985ca-0812-4527-a4cc-8496cbb1a2ed_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ba700ccf-c2c5-4e0e-b89a-2ad145642214_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0f42402e-42b8-4d31-bf90-ae4b14c63ae9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e9f74d0c-05dd-46c5-a6e0-7b0e2a887ce6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cf51dffc-9f95-4d93-9dd7-8af507585599_lg.PNG"
+    ]
+   ],
+   "explanation": "To, check Master theorem case 3, we need C>0\n\nSo using case three of master theorem"
+  },
+  {
+   "n": 6,
+   "stem": "The recurrence relation capturing the optimal execution time of the Towers of Hanoi  problem with n discs is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_da5bee77-be3d-44d7-ae2f-ddc96d35b2f5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9efd8b2f-2c76-4787-8baf-1e9967afa615_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7cc43897-ce0f-4a96-b320-015cdfcdbf91_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4f9b2411-e314-45a8-81e6-41b9f87b6de6_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_da5bee77-be3d-44d7-ae2f-ddc96d35b2f5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9efd8b2f-2c76-4787-8baf-1e9967afa615_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7cc43897-ce0f-4a96-b320-015cdfcdbf91_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4f9b2411-e314-45a8-81e6-41b9f87b6de6_lg.PNG"
+    ]
+   ],
+   "explanation": "Recurrence relation for Towers of Hanoi is\nT(1) = 1\nT(n) = 2 T( n-1 ) +1\nSo Answer should be (D)"
+  },
+  {
+   "n": 7,
+   "stem": "Which one of the following correctly determines the solution of the recurrence relation with T(1) =1?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_214b3991-23f6-4b36-8a82-f01ae9393078_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fd73f72b-e872-4c81-9eaf-34429e6b6772_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c68001c8-5f82-4da6-97dd-81705e8e7357_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7a636804-f994-409e-8712-f7680b3e939e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e3cebd72-5888-4be0-9ae8-41a1d6a348f0_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_214b3991-23f6-4b36-8a82-f01ae9393078_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fd73f72b-e872-4c81-9eaf-34429e6b6772_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c68001c8-5f82-4da6-97dd-81705e8e7357_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7a636804-f994-409e-8712-f7680b3e939e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e3cebd72-5888-4be0-9ae8-41a1d6a348f0_lg.PNG"
+    ]
+   ],
+   "explanation": "we can take any ε from 0-1 for example 0.5 which gives  whose proof\nis given here: http://math.stackexchange.com/questions/145739/prove-that-logn-o-sqrtn"
+  },
+  {
+   "n": 8,
+   "stem": "Let a_n represent the number of bit strings of length n containing two consecutive 1s. What is the recurrence relation for a_n ?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_28ef3074-239c-42a7-b589-17bc82046385_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_efd959eb-9d28-4f87-a26b-abe69255f156_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_45e230d0-1027-4cec-ad1d-c134110f4990_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_aebbbbfb-f181-4169-ad8e-e80f576218db_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_28ef3074-239c-42a7-b589-17bc82046385_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_efd959eb-9d28-4f87-a26b-abe69255f156_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_45e230d0-1027-4cec-ad1d-c134110f4990_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_aebbbbfb-f181-4169-ad8e-e80f576218db_lg.PNG"
+    ]
+   ],
+   "explanation": "Counting the number of bit strings NOT containing two consecutive 1's. (It is easy to derive a recurrence relation for the NOT case as shown below.)\n0 1\n00 01 10 - 3 (append both 0 and 1 to any string ending in 0, and append 0 to any string ending in 1)\n000 001 010 100 101 - 5 (all strings ending in 0 give two strings and those ending in 1 give 1 string)\n0000 0001 0010 0100 0101 1000 1001 1010 - 8\n....\na_n' = a_n-1' + a_n-2' (where an denote the number of bit strings of length n containing two consecutive 1s)\n2^n - a_n = (2^n-1 - a_n-1) + (2^n-2 - a_n-2)\na_n = 2^n-2(4 - 2 - 1) + a_n-1 + a_n-2\na_n = a_n-1 + a_n-2 + 2^n-2"
+  },
+  {
+   "n": 9,
+   "stem": "Consider the following recursive C function.\n void get(int n)\n {\n if (n<1) return;\n get (n-1);\n get (n-3);    \n printf(\"%d\", n);\n }\n If get(6) function is being called in main() then how many times will the get() function be invoked before returning to the main()?",
+   "options": [
+    "15",
+    "25",
+    "35",
+    "45"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "T(n) = T(n-1) + T(n-3) + 2, here T(n) denotes the number of times a recursive call is made for input n. 2 denotes the two direct recursive calls.\nT(n<=0) = 0\nT(1) = 2\nT(2) = 4\nT(3) = 6\nT(4) = 10\nT(5) = 16\nT(6) = 24\nSo, answer is 24 + 1 call from main = 25."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the recurrence function\n \n Then T(n) in terms of θ notation is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_634f0627-e4b7-4e2b-a989-5ebfa41971f6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bd886978-2afb-4901-933b-abdd5bcb5f64_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a5f1de0-6e7e-43c2-9485-69c81c095007_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7195a6fc-0cb8-4c1f-9b21-56ebdb00a8f4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ff673721-84c3-4eaa-b23a-c32556f6a9d2_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_634f0627-e4b7-4e2b-a989-5ebfa41971f6_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_bd886978-2afb-4901-933b-abdd5bcb5f64_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9a5f1de0-6e7e-43c2-9485-69c81c095007_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7195a6fc-0cb8-4c1f-9b21-56ebdb00a8f4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ff673721-84c3-4eaa-b23a-c32556f6a9d2_lg.PNG"
+    ]
+   ],
+   "explanation": "Using case 1 of master method ,"
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following recurrence relation:\n \n Which of the following statements is TRUE?",
+   "options": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2ae5342d-861a-48fe-9f24-e5f6656dbcc2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e00e6537-49a6-4603-aaa9-c8d343a39a00_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/dc0f5b83-1a2a-4026-8d1c-574609360834_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/dd8c13b1-c57d-40ec-9d58-2d8ec19734a4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4a86afc6-10de-4981-a977-66fd624111c5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/375e92b1-f0cb-435b-8b64-e67cd9e87d40_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2ae5342d-861a-48fe-9f24-e5f6656dbcc2_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e00e6537-49a6-4603-aaa9-c8d343a39a00_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/dc0f5b83-1a2a-4026-8d1c-574609360834_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/dd8c13b1-c57d-40ec-9d58-2d8ec19734a4_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4a86afc6-10de-4981-a977-66fd624111c5_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/375e92b1-f0cb-435b-8b64-e67cd9e87d40_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "The average number of key comparisons required for a successful search for sequential search on n items is",
+   "options": [
+    "",
+    "",
+    "",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_39fff3f2-5b42-4f3f-9caa-eda0984de08d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1385bdd9-f6c3-410c-b679-66eb3316a2e7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_631ca273-a03e-45c5-93ba-a9850bf75047_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_39fff3f2-5b42-4f3f-9caa-eda0984de08d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1385bdd9-f6c3-410c-b679-66eb3316a2e7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_631ca273-a03e-45c5-93ba-a9850bf75047_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "Expected number of comparisons \n= 1x Probability of first element be x + 2 x Probability of second element be x + .... +n x Probability of last element be x."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following C program that attempts to locate an element x in an array Y[ ] using binary search. The program is erroneous.\n f (int Y[10] , int x) {\n int u, j, k;    \n i= 0; j = 9;\n do {        \n k = (i+ j) / 2;\n if( Y[k] < x) i = k; else j = k;\n } while (Y[k] != x) && (i < j)) ;\n if(Y[k] == x) printf(\" x is in the array \") ;\n else printf(\" x is not in the array \") ;\n }\n On which of the following contents of Y and x does the program fail?",
+   "options": [
+    "Y is [1 2 3 4 5 6 7 8 9 10] and x < 10",
+    "Y is [1 3 5 7 9 11 13 15 17 19] and x < 1",
+    "Y is [2 2 2 2 2 2 2 2 2 2] and x > 2",
+    "Y is [2 4 6 8 10 12 14 16 18 20] and 2 < x < 20 and x is even"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "when it is option C the control will continue to iterate as i=8 and j=9;\nagain and again i will be assigned k which itself equals 8 as 8+9/2 being stored in an integer type variable, will evaluate to 8\nFor option A, with X=9 , k will take the following values:\n4\n6\n7\n8 - y[8] = 9, x found\nFor option D, with X = 10, k will take the following values: \n4, y[4] = 10, x found"
+  },
+  {
+   "n": 14,
+   "stem": "Consider the following C program that attempts to locate an element x in an array Y[ ] using binary search. The program is erroneous. \n f (int Y[10] , int x) {\n int u, j, k;    \n i= 0; j = 9;\n do {\n   k = (i+ j) / 2;\n if( Y[k] < x) i = k;else j = k;\n } while (Y[k] != x) && (i < j)) ;\n if(Y[k] == x) printf(\" x is in the array \") ;\n else printf(\" x is not in the array \") ;\n }\n The correction needed in the program to make it work properly is",
+   "options": [
+    "Change line 6 to: if (Y[k] < x) i = k + 1; else j = k-1;",
+    "Change line 6 to: if (Y[k] < x) i = k - 1; else j = k +1;",
+    "Change line 6 to: if (Y[k] < x) i = k; else j = k;",
+    "Change line 7 to: } while ((Y[k] == x) && (i < j)) ;"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "if( Y[k] < x) then i = k + 1;\nif given element that we are searching is greater then searching will be continued upper half of array\notherwise j = k - 1;\nlower half.\nTake few case in consideration i.e.\n1. all elements are same\n2. increasing order with no repeatation\n3. increasing order with repeatation."
+  },
+  {
+   "n": 15,
+   "stem": "Suppose you are given an array A with 2n numbers.\n The numbers in odd positions are sorted in ascending order, that is,  \n The numbers in even positions are sorted in descending order, that is,  \n What is the method you would recommend for determining if a given number is in the array?",
+   "options": [
+    "Sort the array using quick-sort and then use binary search.",
+    "Merge the sorted lists and perform binary search.",
+    "Perform a single binary search on the entire array.",
+    "Perform separate binary searches on the odd positions and the even positions.",
+    "Search sequentially from the end of the array."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ca921757-0864-457a-b07b-9a5356bd4a36_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d192c67e-3eb5-4c42-9c22-e72db6fb4d94_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ca921757-0864-457a-b07b-9a5356bd4a36_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d192c67e-3eb5-4c42-9c22-e72db6fb4d94_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can simply use clever indexing to binary search the element in the odd positions, and in the even positions separately.\nThis will take O(logn) time andO(1) space in the worst case.\nA: Sorting using Quicksort will take O(n^2) time.\nB: Merging will take O(n) time and O(n) space.\nC: Binary search only works on a sorted array.\nE: Sequential search will take O(n) time."
+  }
+ ]
+}

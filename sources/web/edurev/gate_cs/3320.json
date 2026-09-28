@@ -1,0 +1,758 @@
+{
+ "url": "https://edurev.in/test/3320",
+ "title": "Practice Test: Computer Science Engineering (CSE) - 3",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Practice Test: Computer Science Engineering (CSE) - 3 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "​The simplified SOP (Sum of Product) form of the Boolean expression",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9f985932-bea0-480e-b386-e9268a6a578a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c80968e8-fff4-469d-b60e-b3f18710e146_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_740518b0-552c-44dd-b693-830e233ff46b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_849bb573-f5ce-44ef-bd7d-a430f5f699f8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_092d693c-c0c3-4a5b-9bad-9a4901dffbce_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9f985932-bea0-480e-b386-e9268a6a578a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c80968e8-fff4-469d-b60e-b3f18710e146_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_740518b0-552c-44dd-b693-830e233ff46b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_849bb573-f5ce-44ef-bd7d-a430f5f699f8_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_092d693c-c0c3-4a5b-9bad-9a4901dffbce_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 2,
+   "stem": "Which one of the following circuits is NOT equivalent to a 2-input XNOR (exclusive NOR) gate?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d5038490-56b8-4b03-9c2f-9b6ed3959f5a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_65b35e50-2972-43b4-ab62-8f33e9031854_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8549f9f7-07d8-47e0-ae2f-6241d74ca92a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8dc75914-7166-4a77-b112-1dba068c656b_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d5038490-56b8-4b03-9c2f-9b6ed3959f5a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_65b35e50-2972-43b4-ab62-8f33e9031854_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8549f9f7-07d8-47e0-ae2f-6241d74ca92a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8dc75914-7166-4a77-b112-1dba068c656b_lg.PNG"
+    ]
+   ],
+   "explanation": "All options except option ‘D’ gives EX-NOR gates"
+  },
+  {
+   "n": 3,
+   "stem": "The minimum number of D flip-flops needed to design a mod-258 counter is",
+   "options": [
+    "9",
+    "8",
+    "512",
+    "258"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2^n ≥ 258 ⇒ n = 9"
+  },
+  {
+   "n": 4,
+   "stem": "A thread is usually defined as a 'light weight process' because an operating system (OS) maintains smaller data structures for a thread than for a process. In relation to this, which of the following is TRUE?",
+   "options": [
+    "On a per-thread basis, the OS maintains only CPU register state",
+    "The OS does not maintain a separate stack for each thread",
+    "On a per-thread basis, the OS does not maintain virtual memory state",
+    "On a per-thread basis, the OS maintains only scheduling and accounting information"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A thread is commonly referred to as a 'lightweight process' because creating and managing a thread requires less overhead than a traditional process. Threads belonging to the same process share the same virtual address space, global data, open files, and other OS resources.\nHowever, each thread must execute independently. Therefore, the operating system maintains thread-specific data, including:\nCPU register state: To save the execution context when switching between threads.\nA separate stack: To keep track of local variables and function calls for that specific thread.\nScheduling and accounting information: For thread priority, CPU time, and thread management (Thread Control Block).\nSince the virtual memory address space is shared among all threads within a process, the OS does not maintain a separate virtual memory state on a per-thread basis. Thus, Option (C) is the correct statement."
+  },
+  {
+   "n": 5,
+   "stem": "K4 and Q3 are graphs with the following structures\n \n  \n Q. Which one of the following statements is TRUE in relation to these graphs?",
+   "options": [
+    "K4 is planar while Q3 is not",
+    "Both K4 and Q3 are planar",
+    "Q3 is planar while K4 is not",
+    "Neither K4 not Q3 is planar"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0d14c5c3-46ad-48db-8fe7-bdb446116fc3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0d14c5c3-46ad-48db-8fe7-bdb446116fc3_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 6,
+   "stem": "If the difference between the expectation of the square of random variable and the square of the expectation of the random variable is denoted by R then",
+   "options": [
+    "R = 0",
+    "R<0",
+    "R ≥ 0",
+    "R>0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9bfe558a-fe57-4930-a924-678c1ec8b88b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9bfe558a-fe57-4930-a924-678c1ec8b88b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9bfe558a-fe57-4930-a924-678c1ec8b88b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9bfe558a-fe57-4930-a924-678c1ec8b88b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "The lexical analysis for a modern computer language such as Java needs the power of which one of the following machine models in a necessary and sufficient sense?",
+   "options": [
+    "Finite state automata",
+    "Deterministic pushdown automata",
+    "Non-Deterministic pushdown automata",
+    "Turing machine"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Lexical Analysis is implemented by finite automata"
+  },
+  {
+   "n": 8,
+   "stem": "Let the page fault service time be 10ms in a computer with average memory access time being 20ns. If one page fault is generated for every 106 memory accesses, what is the effective access time for the memory?",
+   "options": [
+    "21ns",
+    "30ns",
+    "23ns",
+    "35ns"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "Consider a hypothetical processor with an instruction of type LW R1, 20(R2), which during execution reads a 32-bit word from memory and stores it in a 32-bit register R1. The effective address of the memory location is obtained by the addition of constant 20 and the contents of register R2. Which of the following best reflects the addressing mode implemented by this instruction for the operand in memory?",
+   "options": [
+    "Immediate Addressing",
+    "Register Addressing",
+    "Register Indirect Scaled Addressing",
+    "Base Indexed Addressing"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here 20 will act as base and content of R2 will be index"
+  },
+  {
+   "n": 10,
+   "stem": "What does the following fragment of C-program print?",
+   "options": [
+    "GATE2011",
+    "E2011",
+    "2011",
+    "011"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5678ad4d-36fe-4f36-ad4a-00d9a524ab15_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5678ad4d-36fe-4f36-ad4a-00d9a524ab15_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "A max-heap is a heap where the value of each parent is greater than or equal to the value of its children. Which of the following is a max-heap?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0c1ca09f-4c82-4f56-b7cd-a42bf3bc919d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_849d0b37-eda1-4f7e-be64-9a2b21be954c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0ac4e455-7f4c-4415-a94e-4dd415c03fcb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a4eabcc7-cca3-41b2-b22a-e514ed467d7c_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0c1ca09f-4c82-4f56-b7cd-a42bf3bc919d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_849d0b37-eda1-4f7e-be64-9a2b21be954c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0ac4e455-7f4c-4415-a94e-4dd415c03fcb_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a4eabcc7-cca3-41b2-b22a-e514ed467d7c_lg.PNG"
+    ]
+   ],
+   "explanation": "Heap is a complete binary tree"
+  },
+  {
+   "n": 12,
+   "stem": "An algorithm to find the length of the longest monotonically increasing sequence of numbers in an array is given below.\n Let Li denote the length of the longest monotonically increasing sequence starting at index i in the array\n Initialize L_n-1 =1\n For all i such that 0 ≤ i ≤ n − 2\n \n Finally the length of the longest monotonically increasing sequence is Max \n  \n Q. Which of the following statements is TRUE?",
+   "options": [
+    "The algorithm uses dynamic programming paradigm",
+    "The algorithm has a linear complexity and uses branch and bound paradigm",
+    "The algorithm has a non-linear polynomial complexity and uses branch and bound paradigm",
+    "The algorithm uses divide and conquer paradigm"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_87d92495-f06e-4aa8-9ce3-0c93c2374254_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ad3b065-fbfb-4282-b4ba-634f72b98eaa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4b5adc8b-c893-4e29-a9b1-f828a5b46116_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_87d92495-f06e-4aa8-9ce3-0c93c2374254_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ad3b065-fbfb-4282-b4ba-634f72b98eaa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4b5adc8b-c893-4e29-a9b1-f828a5b46116_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 13,
+   "stem": "Let P be a regular language and Q be a context free language such that Q ⊆ P. (For example, let P be the language represented by the regular expression p*q* and Q be {p^nq^n | n ∈ N}).\n  \n Q. Then which of the following is ALWAYS regular?",
+   "options": [
+    "P ∩ Q",
+    "P − Q",
+    "∑ * − P",
+    "∑ * − Q"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Σ* − P is the complement of P so it is always regular,\nsince regular languages are closed under complementation"
+  },
+  {
+   "n": 14,
+   "stem": "In a compiler, keywords of a language are recognized during",
+   "options": [
+    "parsing of the program",
+    "the code generation",
+    "the lexical analysis of the program",
+    "dataflow analysis"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Any identifier is also a token so it is recognized in lexical Analysis"
+  },
+  {
+   "n": 15,
+   "stem": "A layer-4 firewall (a device that can look at all protocol headers up to the transport layer) CANNOT",
+   "options": [
+    "block entire HTTP traffic during 9:00 PM and 5:00 AM",
+    "block all ICMP traffic",
+    "stop incoming traffic from a specific IP address but allow outgoing traffic to the same IP address",
+    "block TCP traffic from a specific user on a multi-user system during 9:00 PM and 5:00 AM"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A layer-4 firewall can filter using network- and transport-layer information such as IP addresses, protocol numbers, and TCP/UDP ports. It can therefore block HTTP traffic by port and time policy, block ICMP, or filter traffic from a specified IP address. However, it cannot identify which individual user on a multi-user host generated a TCP connection because user identity is not present in layer-4 headers. Therefore, Option 4 is correct."
+  },
+  {
+   "n": 16,
+   "stem": "If two fair coins are flipped and at least one of the outcomes is known to be a head, what is the probability that both outcomes are heads?",
+   "options": [
+    "1/3",
+    "1/4",
+    "1/2",
+    "2/3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Sample space = {HH, HT, TH}\nRequired probability = 1/3"
+  },
+  {
+   "n": 17,
+   "stem": "Consider different activities related to email.\n m1: Send an email from a mail client to a mail server\n m2: Download an email from mailbox server to a mail client\n m3: Checking email in a web browser\n  \n Q. Which is the application level protocol used in each activity?",
+   "options": [
+    "m1:HTTP m2:SMTP m3:POP",
+    "m1:SMTP m2:FTP m3:HTTP",
+    "m1: SMTP m2: POP m3: HTTP",
+    "m1: POP m2: SMTP m3:IMAP"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Sending an email will be done through user agent and message transfer agent by SMTP, downloading an email from mail box is done through POP, checking email in a web browser is done through HTTP"
+  },
+  {
+   "n": 18,
+   "stem": "A company needs to develop a strategy for software product development for which it has a choice of two programming languages L1 and L2. The number of lines of code (LOC) developed using L2 is estimated to be twice the LOC developed with L1. the product will have to be maintained for five years. Various parameters for the company are given in the table below.\n \n  \n Q. Total cost of the project includes cost of development and maintenance. What is the LOC for L1 for which the cost of the project using L1 is equal to the cost of the project using L2?",
+   "options": [
+    "4000",
+    "5000",
+    "4333",
+    "4667"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d3eae02d-962d-46f0-bdf1-d7157a4e9cca_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d3eae02d-962d-46f0-bdf1-d7157a4e9cca_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 19,
+   "stem": "Let the time taken to switch between user and kernel modes of execution be t1 while the time taken to switch between two processes be t2. Which of the following is TRUE?",
+   "options": [
+    "t_1 > t_2",
+    "t_1 = t_2",
+    "t_1 < t_2",
+    "Nothing can be said about the relation between t_1 and t_2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Process switching also involves mode changing."
+  },
+  {
+   "n": 20,
+   "stem": "A company needs to develop digital signal processing software for one of its newest inventions. The software is expected to have 40000 lines of code. The company needs to determine the effort in person-months needed to develop this software using the basic COCOMO model. The multiplicative factor for this model is given as 2.8 for the software development on embedded systems, while the exponentiation factor is given as 1.20. What is the estimated effort in personmonths?",
+   "options": [
+    "234.25",
+    "932.50",
+    "287.80",
+    "122.40"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 21,
+   "stem": "Which of the following pairs have DIFFERENT expressive power?",
+   "options": [
+    "Deterministic finite automata (DFA) and Non-deterministic finite automata (NFA)",
+    "Deterministic push down automata (DPDA) and Non-deterministic push down automata (NPDA)",
+    "Deterministic single-tape Turing machine and Non-deterministic single tape Turing machine",
+    "Single-tape Turing machine and multi-tape Turing machine"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "NPDA is more powerful than DPDA.\nHence answer is (B)"
+  },
+  {
+   "n": 22,
+   "stem": "HTML (Hyper Text Markup Language) has language elements which permit certain actions other than describing the structure of the web document. Which one of the following actions is NOT supported by pure HTML (without any server or client side scripting) pages?",
+   "options": [
+    "Embed web objects from different sites into the same page",
+    "Refresh the page automatically after a specified interval",
+    "Automatically redirect to another page upon download",
+    "Display the client time as part of the page"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 23,
+   "stem": "Which of the following is NOT desired in a good Software Requirement Specifications (SRS) document?",
+   "options": [
+    "Functional Requirements",
+    "Non Functional Requirements",
+    "Goals of Implementation",
+    "Algorithms for Software Implementation"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 24,
+   "stem": "A computer handles several interrupt sources of which the following are relevant for this question:\nInterrupt from CPU temperature sensor\nInterrupt from Mouse\nInterrupt from Keyboard\nInterrupt from Hard Disk\nWhich one of these interrupt sources will be handled at the HIGHEST priority?",
+   "options": [
+    "Interrupt from Hard Disk",
+    "Interrupt from Mouse",
+    "Interrupt from Keyboard",
+    "Interrupt from CPU temperature sensor"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Interrupts in a computer system are prioritized based on how critical they are to the functioning and safety of the system.\nLet us analyze the given interrupt sources:\nInterrupt from CPU temperature sensor: This is a critical hardware interrupt (often a Non-Maskable Interrupt or NMI). If the CPU overheats, it can cause immediate physical damage to the hardware. The system must act instantly (e.g., shut down or throttle down the processor) to prevent hardware failure, hence demanding the absolute highest priority.\nInterrupt from Hard Disk, Mouse, and Keyboard: These are standard device I/O interrupts. While important for user interaction and data processing, a slight delay in handling them will not cause catastrophic physical damage. These are standard maskable interrupts managed by the normal interrupt controller priorities.\nTherefore, the CPU temperature sensor interrupt is treated with the highest priority to ensure hardware safety."
+  },
+  {
+   "n": 25,
+   "stem": "Consider a relational table with a single record for each registered student with the following attributes.\n 1. Registration_Number: Unique registration number for each registered student\n 2. UID: Unique Identity number, unique at the national level for each citizen\n 3. BankAccount_Number: Unique account number at the bank. A student can have multiple accounts or joint accounts. This attributes stores the primary account number\n 4. Name: Name of the Student\n 5. Hostel_Room: Room number of the hostel\n  \n Q. Which of the following options is INCORRECT?",
+   "options": [
+    "BankAccount_Number is a candidate key",
+    "Registration_Number can be a primary key",
+    "UID is a candidate key if all students are from the same country",
+    "If S is a superkey such that S ∩ UID is NULL then S ∪ UID is also a superkey"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In case two students hold joint account then BankAccount_Num will not uniquely determine other attributes."
+  },
+  {
+   "n": 26,
+   "stem": "Which of the given options provides the increasing order of asymptotic complexityoffunctions f_1,f_2,f_3 and f_4?",
+   "options": [
+    "f_3, f_2, f_4,f_1",
+    "f_3, f_2, f_1,f_4",
+    "f_2, f_3, f_1,f_4",
+    "f_2, f_3, f_4,f_1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b944f1e-6006-4d28-9dfc-164a75536689_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b944f1e-6006-4d28-9dfc-164a75536689_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 27,
+   "stem": "Four matrices M_1, M_2, M_3 and M_4 are dimensions p × q, q × r, r × s and s × t respectively can be multiplied in several ways with different number of total scalar multiplications. For example When multiplied as  the total number of scalar multiplications is pqr+rst+prt. When multiplied as  the total number of scalar multiplications is pqr+prs+pst.\n  \n Q. If p=10, q=100, r=20, s=5 and t=80, then the minimum number of scalar multiplications needed is",
+   "options": [
+    "248000",
+    "44000",
+    "19000",
+    "25000"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0afc45dc-93c1-4612-8c5e-1180214fb386_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7b641a22-9c2f-487f-9f23-57abbf5d2199_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0afc45dc-93c1-4612-8c5e-1180214fb386_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7b641a22-9c2f-487f-9f23-57abbf5d2199_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 28,
+   "stem": "Consider a relational table r with sufficient number of records, having attributes A1, A2,…, An and let 1 ≤ p ≤ n. Two queries Q1 and Q2 are given below.\n \n  \n Q. The database can be configured to do ordered indexing on Ap or hashing on Ap.\n Which of the following statements is TRUE?",
+   "options": [
+    "Ordered indexing will always outperform hashing for both queries",
+    "Hashing will always outperform ordered indexing for both queries",
+    "Hashing will outperform ordered indexing on Q1, but not on Q2",
+    "Hashing will outperform ordered indexing on Q2, but not on Q1."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ef4019e5-13ac-44d1-8455-7e0a68f9d058_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ef4019e5-13ac-44d1-8455-7e0a68f9d058_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 29,
+   "stem": "Consider the matrix as given below.\n \n  \n Q. Which one of the following provides the CORRECT values of eigenvalues of the matrix?",
+   "options": [
+    "1,4,3",
+    "3,7,3",
+    "7,3,2",
+    "1,2,3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_591b3896-d35c-4c7e-b0f0-5c5288d49edc_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_591b3896-d35c-4c7e-b0f0-5c5288d49edc_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given matrix is upper triangular matrix and its diagonal elements are its eigen values = 1, 4, 3"
+  },
+  {
+   "n": 30,
+   "stem": "Consider an instruction pipeline with four stages (S1, S2, S3 and S4) each with combinational circuit only. The pipeline registers are required between each stage and at the end of the last stage. Delays for the stages and for the pipeline registers are as given in the figure.\n  \n \n  \n Q. What is the approximate speed up of the pipeline in steady state under ideal conditions when compared to the corresponding non-pipeline implementation?",
+   "options": [
+    "4.0",
+    "2.5",
+    "1.1",
+    "3.0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_78860d37-b17e-4d1c-a278-7e03333fdfcb_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_78860d37-b17e-4d1c-a278-7e03333fdfcb_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

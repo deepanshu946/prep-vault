@@ -1,0 +1,870 @@
+{
+ "url": "https://edurev.in/test/5840",
+ "title": "Test: Boolean Operations ",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Boolean Operations  - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider a carry look-ahead adder for adding two n-bit integers, built using gates of fan-in at most two. The time to perform addition using this adder is:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_548eac55-4dd3-4c55-8c2a-efe598148498_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_281d27c1-086b-4642-83d5-dd42933d5226_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3feca63d-9cf5-4906-951a-4fbfb65ce836_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f71bb347-2b2a-468e-a7e5-f66e9837a830_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_548eac55-4dd3-4c55-8c2a-efe598148498_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_281d27c1-086b-4642-83d5-dd42933d5226_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3feca63d-9cf5-4906-951a-4fbfb65ce836_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f71bb347-2b2a-468e-a7e5-f66e9837a830_lg.PNG"
+    ]
+   ],
+   "explanation": "Look-ahead carry generator gives output in constant time if the fan in = number of inputs.  \nFor example, it will take  O(1) to calculate   , if the OR gate with 5 inputs is present.\nIf we have 8 inputs, and OR gate with 2 inputs, to build an OR gate with 8 inputs, we will need 4 gates in level-1, 2 in level-2 and 1 in level-3. Hence 3 gate delays, for each level.\nSimilarly, an n-input gate constructed with 2-input gates, the total delay will be O(log n).\nHence answer is option B."
+  },
+  {
+   "n": 2,
+   "stem": "Consider an eight-bit ripple-carry adder for computing the sum of A and B, where A and B are integers represented in 's complement form. If the decimal value of A is one, the decimal value of B that leads to the longest latency for the sum to stabilize is ___________",
+   "options": [
+    "-1",
+    "2",
+    "1",
+    "-2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "in case of -1  we get bit sequence 11111111 adding this we get a carry upto carry flag,so largest time to ripple !"
+  },
+  {
+   "n": 3,
+   "stem": "An N-bit carry lookahead adder, where N is a multiple of 4, employs ICs 74181 (4 bit ALU) and 74182 ( 4 bit carry lookahead generator).\n The minimum addition time using the best architecture for this adder is",
+   "options": [
+    "proportional to N",
+    "proportional to log N",
+    "a constant",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For N = 64 bits\nSuppose you want to build a 64 bit adder then you need 16 4-bit ALU and 16 4-bit carry generator, at this point there will be 16 carries that will ripple through these 16 ALU modules, to speed up the adder we need to get rid of these 16 rippling carries, now we can again use 4 4-bit carry generator to generate these 16 carries, now we have only 4 carries to ripple through, again we can use the same trick to minimize the rippling of these 4 carries, we can use an additional 4-bit carry generator which will generate these carry and we are done :) there will be no more propagation of carry among the ALU modules.\nSo the we have used 3 level of 4-bit carry generator, and the time taken to add 64 bits will be proportional to 3 which is log_464.\nSo in general to add N-bits it takes Log_4N time."
+  },
+  {
+   "n": 4,
+   "stem": "The number of full and half-adders required to add 16-bit numbers is:",
+   "options": [
+    "8 half-adders, 8 full-adders",
+    "1 half-adder, 15 full-adders",
+    "16 half-adders, 0 full-adders",
+    "4 half-adders, 12 full-adders"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For LSB addition we do not need a full adder for addition of subsequent bits we need full adders since carry from previous addition has to be fed into the addition operation"
+  },
+  {
+   "n": 5,
+   "stem": "A 4-bit carry look ahead adder, which adds two 4-bit numbers, is designed using AND, OR, NOT, NAND, NOR gates only.Assuming that all the inputs are available in both complemented and uncomplemented forms and the delay of each gate is one time unit, what is the overall propagation delay of the adder? Assume that the carry network has been implemented using two-level AND-OR logic.",
+   "options": [
+    "4 time units",
+    "6 time units",
+    "10 time units",
+    "12 time units"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It would take 6 time units.\n\n\nXOR can be implemented in 2 levels; level-1 ANDs and Level-2 OR. Hence it would take 2 time units to calculate  P_i and S_i \nThe 4-bit addition will be calculated in 3 stages\n\n\nLevel-2 we get the carries by computing the disjunction (OR).\n3. (2 time units) Finally we compute the Sum in 2 time units, as its an XOR operation.\nHence the total is 2 + 2 + 2 = 6 time units."
+  },
+  {
+   "n": 6,
+   "stem": "The maximum gate delay for any output to appear in an array multiplier for multiplying two n-bit numbers is:",
+   "options": [
+    "O(n²)",
+    "O(n)",
+    "O(log n)",
+    "O(1)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An array multiplier for multiplying two n-bit numbers generates n partial products using n² AND gates. The generation of all partial products happens in parallel and takes O(1) time.\nThese partial products are then added using an array of full adders. In a standard array multiplier, the adders are arranged in a carry-save structure. Sums and carries are passed diagonally to the next row, which avoids a full ripple-carry propagation at each intermediate row.\nThe critical (longest) delay path consists of two parts:\nVertical propagation down through the (n-1) rows of full adders, taking O(n) time.\nHorizontal propagation across the final row's ripple-carry adder to compute the final sum, which takes O(n) time.\nTherefore, the maximum gate delay for any output to appear is proportional to (n-1) + (n-1), giving a total delay of O(n)."
+  },
+  {
+   "n": 7,
+   "stem": "Consider an array multiplier for multiplying two n bit numbers. If each gate in the circuit has a unit delay, the total delay of the multiplier is:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5bf08418-29cf-4f1a-aae2-d840bd503975_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f8cd7f0e-375f-4092-a3eb-99abf2099935_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cafdad75-2136-4c70-98c2-ea6bd1f60183_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ce0d1284-e5be-4792-9040-f81bce9558b6_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5bf08418-29cf-4f1a-aae2-d840bd503975_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f8cd7f0e-375f-4092-a3eb-99abf2099935_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cafdad75-2136-4c70-98c2-ea6bd1f60183_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ce0d1284-e5be-4792-9040-f81bce9558b6_lg.PNG"
+    ]
+   ],
+   "explanation": "Take A = A1 A2 A3 A4\nB =   B1 B2 B3 B4 \nNow to multiply these two numbers.  \n1 and gate require b1 multiply with a1 a2 a3 a4. \n1 and gate require b2 multiply with a1 a2 a3 a4. \n1 and gate require b3 multiply with a1 a2 a3 a4.\n1 and gate require b4 multiply with a1 a2 a3 a4.  \n Now 3 or gate require.\nTotal 7 gates are required for 4 bit take n bit u find 2n-1.\nSo time complexity will be = ϴ(n)"
+  },
+  {
+   "n": 8,
+   "stem": "are Boolean variables,  operator.\n Which one of the following must always be TRUE?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_964e340f-122d-4a22-9daf-ada6b10702b0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fd22c257-ad1c-47ee-9cfc-d5bc8594a99f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0874afc3-ebe0-40bc-a882-fd7e2ab3b245_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bffd9df4-9d73-4420-908f-35a7f8fb22c8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_124b8504-d5cf-4c98-8308-976b999a796e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9fbd64c2-b8ca-4ae7-85d1-bcf5953981bb_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_964e340f-122d-4a22-9daf-ada6b10702b0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fd22c257-ad1c-47ee-9cfc-d5bc8594a99f_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0874afc3-ebe0-40bc-a882-fd7e2ab3b245_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_bffd9df4-9d73-4420-908f-35a7f8fb22c8_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_124b8504-d5cf-4c98-8308-976b999a796e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9fbd64c2-b8ca-4ae7-85d1-bcf5953981bb_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "The total number of Boolean functions which can be realised with four variables is:",
+   "options": [
+    "4",
+    "17",
+    "256",
+    "65,536"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A Boolean function of 4 variables is a function from a set 2^4 = 16 of elements (all combinations of 4 variables) to a set of 2  elements. So, number of such functions will be 2^16 = 65,536"
+  },
+  {
+   "n": 10,
+   "stem": "The simultaneous equations on the Boolean variables x, y, z and w,\n \n have the following solution for x, y, z and w, respectively:",
+   "options": [
+    "0 1 0 0",
+    "1 1 0 1",
+    "1 0 1 1",
+    "1 0 0 0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f4443024-93eb-4bfd-936e-23c2fbd50cf3_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f4443024-93eb-4bfd-936e-23c2fbd50cf3_lg.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement 1 :  x + y + z = 1\nTill now, all the options are possible.\nStatement 2 : x y = 0\nSince LHS ≠ 0, B is not possible.\nStatement 3 : x z + w = 1\nSince LHS ≠ 1, A and D are not possible.\nStatement 4 : x y + z’ w’ = 0\nThus, C is the correct option."
+  },
+  {
+   "n": 11,
+   "stem": "Consider the Boolean operator # with the following properties :",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c481d6b8-2ae4-418c-bd19-e00f5337d467_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8638bb64-c93b-436d-8232-852a2b64257e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e15d231a-4fe9-4a1a-82da-65cda1dc85d5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d6de5720-c87e-4581-a2cb-b2c8fc84d10d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_16a1fa54-6779-4170-8671-3284b2c76864_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c481d6b8-2ae4-418c-bd19-e00f5337d467_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8638bb64-c93b-436d-8232-852a2b64257e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e15d231a-4fe9-4a1a-82da-65cda1dc85d5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d6de5720-c87e-4581-a2cb-b2c8fc84d10d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_16a1fa54-6779-4170-8671-3284b2c76864_lg.PNG"
+    ]
+   ],
+   "explanation": "These are properties of XOR function."
+  },
+  {
+   "n": 12,
+   "stem": "Simplify Y = AB’ + (A’ + B)C",
+   "options": [
+    "AB' + C",
+    "AB' + A'C + BC",
+    "A’B + AC’",
+    "AB + A"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The expression Y = AB' + (A' + B)C can be simplified using Boolean algebra rules. First, distribute C across the terms in the parentheses: Y = AB' + (A' + B)C = AB' + A'C + BC. This expression AB' + A'C + BC represents the fully simplified form according to Boolean algebra."
+  },
+  {
+   "n": 13,
+   "stem": "Find values of Boolean variables A,B,C which satisfy the following equations:\n A+ B = 1\n AC = BC\n A + C = 1\n AB = 0",
+   "options": [
+    "1,0,0",
+    "0,1,0",
+    "0,0,1",
+    "0,1,1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From A + B = 1 and AB = 0\nWe get either of A,b is 1 and another is 0.\nNow AC = BC ,here C has to be 0 (because A,b  has different values)\nC = 0\nNow A + C = 1\nSo, A = 1 and Ab = 0, So,  B = 0\nSo we get\nA = 1, B = 0 , C = 0\nThese are the values."
+  },
+  {
+   "n": 14,
+   "stem": "Complement of the expression A’B + CD’ is:",
+   "options": [
+    "(A’ + B)(C’ + D)",
+    "(A + B’)(C’ + D)",
+    "(A’ + B)(C’ + D)",
+    "(A + B’)(C + D’)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A’B + CD’)’ = (A’B)'(CD’)’ = (A” + B’)(C’ + D”) = (A + B’)(C’ + D)."
+  },
+  {
+   "n": 15,
+   "stem": "In boolean algebra, the OR operation is performed by which properties?",
+   "options": [
+    "Associative properties",
+    "Commutative properties",
+    "Distributive properties",
+    "All of the Mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The expression for Associative property is given by A+(B+C) = (A+B)+C & A*(B*C) = (A*B)*C.\nThe expression for Commutative property is given by A+B = B+A & A*B = B*A.\nThe expression for Distributive property is given by A+BC=(A+B)(A+C) & A(B+C) = AB+AC."
+  },
+  {
+   "n": 16,
+   "stem": "Simplified expression for function",
+   "options": [
+    "",
+    "xyz",
+    "",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3b3220ae-16be-4846-9514-8329ce18d9cd_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_070e14c3-5b18-4ad7-8ef5-3f3bc9a86a45_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_650f4265-33e9-4719-8f9b-72e951b46723_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0bea232f-377e-4bf3-8287-ac71b940070d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3b3220ae-16be-4846-9514-8329ce18d9cd_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_070e14c3-5b18-4ad7-8ef5-3f3bc9a86a45_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_650f4265-33e9-4719-8f9b-72e951b46723_lg.PNG"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0bea232f-377e-4bf3-8287-ac71b940070d_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 17,
+   "stem": "A Boolean function",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_07967b10-95f7-40ac-86df-3c54d7019636_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a4a00e8c-60df-4d9b-9a14-8b6265741d4d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ea729b89-5802-4c82-936f-f2c89ef22650_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1c1074aa-e4f8-4879-9254-e3dcb16c958c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bfa6252c-9092-459b-9e61-e430c9d85340_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_07967b10-95f7-40ac-86df-3c54d7019636_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a4a00e8c-60df-4d9b-9a14-8b6265741d4d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ea729b89-5802-4c82-936f-f2c89ef22650_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1c1074aa-e4f8-4879-9254-e3dcb16c958c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_bfa6252c-9092-459b-9e61-e430c9d85340_lg.PNG"
+    ]
+   ],
+   "explanation": "x'y' + x'y = x'(y+y') = x'\nx' + xy = x' + y"
+  },
+  {
+   "n": 18,
+   "stem": "The function AB’C + A’BC + ABC’ + A’B’C +  AB’C’ is equivalent to",
+   "options": [
+    "AC’ + AB + A’C",
+    "AB’ + AC’ + A’C",
+    "A’B + AC’ + AB’",
+    "A’B + AC + AB’"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So, the equivalent expression will be A'C + AC' + AB'"
+  },
+  {
+   "n": 19,
+   "stem": "Which of the following expressions is equivalent to",
+   "options": [
+    "",
+    "",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0f8e4104-021d-4658-a9d8-9d75b9020a94_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fe01e886-18be-4e7a-b815-268d51dda1d8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b16d0223-3f31-435f-adc3-1d8989d31116_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_85961269-98b0-4ca2-8aad-62b6be100cae_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0f8e4104-021d-4658-a9d8-9d75b9020a94_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fe01e886-18be-4e7a-b815-268d51dda1d8_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b16d0223-3f31-435f-adc3-1d8989d31116_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_85961269-98b0-4ca2-8aad-62b6be100cae_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 20,
+   "stem": "Define the connective\n \n  Consider the following expressions \n \n Which of the following is TRUE?",
+   "options": [
+    "Only P and Q are valid.",
+    "Only Q and R are valid.",
+    "Only P and R are valid.",
+    "All P, Q, R are valid."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_27941968-857e-427a-836d-99a97c2a3861_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8a0f2d2e-13d1-43d0-bbc6-e06a1c3005f8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ae3b220f-aa19-4393-9635-8d7bd76e26a5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_eb7dc631-d9c9-461d-b4e6-ba884490963b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ec15710-6269-4a17-bd70-37b544933178_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_27941968-857e-427a-836d-99a97c2a3861_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8a0f2d2e-13d1-43d0-bbc6-e06a1c3005f8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ae3b220f-aa19-4393-9635-8d7bd76e26a5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_eb7dc631-d9c9-461d-b4e6-ba884490963b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ec15710-6269-4a17-bd70-37b544933178_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P:\nY * Z = Y * (X*Y)\n= Y * (XY + X'Y')\n= Y (XY + X'Y') + Y' (XY + X'Y')'\n= XY + Y' ((X' + Y') (X+ Y))\n= XY + Y' (X'Y + XY')\n= XY + XY'\n= X(Y + Y')\n= X\nSo, P is valid.\nQ: \nX * Z = X * (X*Y)\n= X * (XY + X'Y')\n= X (XY + X'Y') + X' (XY + X'Y')'\n= XY + X' ((X' + Y') (X+ Y))\n= XY + X' (X'Y + XY')\n= XY + X'Y\n= Y(X + X')\n= Y\nSo, Q is also valid.\nR:\nX * Y * Z = (X * Y) * (X * Y)\n= (XY + X'Y') * (XY + X'Y')\n= (XY + X'Y') (XY + X'Y') + (XY + X'Y')' (XY + X'Y')'\n= (XY + X'Y') + (XY + X'Y')' (Since, AA = A)  = 1 (Since A + A' = 1)\nSo, R is also valid. \nHence, D choice."
+  },
+  {
+   "n": 21,
+   "stem": "If P,Q,R are Boolean variables, then",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1a3d743a-3e45-4061-a2c6-775409313fbd_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5aa42bfd-1d7c-437a-8ed8-78861df9e553_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1ab3445c-ea34-4795-bc09-adc76f5862b4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ab354394-976f-48a3-a40f-72c07432c388_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_eda2d790-8aed-43e0-b8da-fa1e487e4cc9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1a3d743a-3e45-4061-a2c6-775409313fbd_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5aa42bfd-1d7c-437a-8ed8-78861df9e553_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1ab3445c-ea34-4795-bc09-adc76f5862b4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ab354394-976f-48a3-a40f-72c07432c388_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_eda2d790-8aed-43e0-b8da-fa1e487e4cc9_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 22,
+   "stem": "In Boolean algebra, which of the following properties does the OR operation satisfy?",
+   "options": [
+    "Associative property",
+    "Commutative property",
+    "Idempotent property",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The OR operation in Boolean algebra satisfies the following properties:\nAssociative property: A + (B + C) = (A + B) + C\nCommutative property: A + B = B + A\nIdempotent property: A + A = A\nSince it satisfies all of these properties, All of the above is the correct choice."
+  },
+  {
+   "n": 23,
+   "stem": "Which one of the following expressions does NOT represent exclusive NOR of x and y?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1856cf1c-bd92-4180-8499-f1e76c6773c4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7570761f-2e94-4034-846b-729fd7fd363f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4b717db1-cca7-4d62-bff6-5f3fd6cecf22_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3314b04b-6281-49f8-a37f-9b755a4320c8_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1856cf1c-bd92-4180-8499-f1e76c6773c4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7570761f-2e94-4034-846b-729fd7fd363f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4b717db1-cca7-4d62-bff6-5f3fd6cecf22_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3314b04b-6281-49f8-a37f-9b755a4320c8_lg.PNG"
+    ]
+   ],
+   "explanation": "A: means both are either true OR both are false. then it will be true = ExNOR\nB & C: Whenever any one of the literal is complemented then ExOR can be turned to ExNOR and complement sign on the literal can be removed. So these two also represents ExNOR operation of x and y.\nHence, the correct answer is option D it is the ExOR operation b/w the two."
+  },
+  {
+   "n": 24,
+   "stem": "denote the exclusive OR (XOR) operation. Let '1' and '0' denote the binary constants. Consider the following Boolean expression for F over two variables P and Q:\n The equivalent expression for  is\n \n The equivalent expression for F is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_def6a658-8479-4b39-a700-d342e0075a78_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_688c1f76-7ff2-465c-8e63-06cc7d356b2a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_625674f6-d98a-4914-8d66-03c1a81ac74b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_69d95553-d9fa-42dd-9f12-75994f5f1d30_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fbb2db28-b65b-4601-8d32-35fcfc3af31e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f04c6efe-3864-4ba9-aa0c-58822c397b4d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_def6a658-8479-4b39-a700-d342e0075a78_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_688c1f76-7ff2-465c-8e63-06cc7d356b2a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_625674f6-d98a-4914-8d66-03c1a81ac74b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_69d95553-d9fa-42dd-9f12-75994f5f1d30_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fbb2db28-b65b-4601-8d32-35fcfc3af31e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f04c6efe-3864-4ba9-aa0c-58822c397b4d_lg.PNG"
+    ]
+   ],
+   "explanation": "XOR is associative and commutative. Also,"
+  },
+  {
+   "n": 25,
+   "stem": "If are Boolean variables, then which one of the following is INCORRECT?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_55ae877a-cd33-45b5-be5c-2b9d24626db6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6f5436ad-6b63-427f-9142-2b5ca6f34bd0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ab836d33-629a-463d-91fd-eee62939f48e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_24dc23f2-353a-40c9-9340-0bc870b347f0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6271494f-87e6-4411-a8e4-f9ae8a176fcb_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_55ae877a-cd33-45b5-be5c-2b9d24626db6_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_6f5436ad-6b63-427f-9142-2b5ca6f34bd0_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ab836d33-629a-463d-91fd-eee62939f48e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_24dc23f2-353a-40c9-9340-0bc870b347f0_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_6271494f-87e6-4411-a8e4-f9ae8a176fcb_lg.PNG"
+    ]
+   ],
+   "explanation": "Option C (wx'(y+xz')+w'.x')y = (wx'y+wx'xz'+w'x')y  =\nxx' = 0.\nSo\nWx'y+w'x'y = x'y(w+w') = x'y"
+  },
+  {
+   "n": 26,
+   "stem": "Which of the following Boolean operations is commutative but not associative?",
+   "options": [
+    "AND",
+    "OR",
+    "EX-OR",
+    "NAND"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine which operation is commutative but not associative, let us evaluate the properties of the given logic gates:\n1. Commutative Property: A logic operation * is commutative if A * B = B * A. The standard logic gates AND, OR, EX-OR, EX-NOR, NAND, and NOR all satisfy the commutative property.\n2. Associative Property: A logic operation * is associative if A * (B * C) = (A * B) * C.\nAND, OR, EX-OR, and EX-NOR are associative.\nNAND and NOR are not associative.\nFor example, taking the NAND operation (denoted by ↑):\nA ↑ (B ↑ C) = ~(A · ~(B · C)) = ~A + B · C\n(A ↑ B) ↑ C = ~(~(A · B) · C) = A · B + ~C\nSince (~A + B · C) ≠ (A · B + ~C), NAND is not associative.\nTherefore, NAND is commutative but not associative."
+  },
+  {
+   "n": 27,
+   "stem": "Which of the following expressions is not equivalent",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b4de3e4-cc45-4514-8893-b5625e9aa91b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7aa5237a-1924-4bb5-b7cc-9f72f03111e5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_96a5544e-8fcc-4bb6-bc1e-402d34d3ba6b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fbe00f76-a5cf-4bc5-af50-6fbd8605d0ee_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b4b07a1d-53d4-45d1-977c-bb5e9d97d0c7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b4de3e4-cc45-4514-8893-b5625e9aa91b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7aa5237a-1924-4bb5-b7cc-9f72f03111e5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_96a5544e-8fcc-4bb6-bc1e-402d34d3ba6b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fbe00f76-a5cf-4bc5-af50-6fbd8605d0ee_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b4b07a1d-53d4-45d1-977c-bb5e9d97d0c7_lg.PNG"
+    ]
+   ],
+   "explanation": "x OR 1 = 1 and so x NOR 1 = 0."
+  },
+  {
+   "n": 28,
+   "stem": "When multiplicand Y is multiplied by multiplierusing bit-pair recoding in Booth's algorithm, partial products are generated according to the following table.\n \n The partial products for rows 5 and 8 are",
+   "options": [
+    "2Y and Y",
+    "-2Y and 2Y",
+    "-2Y and 0",
+    "0 and Y"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7fa6f3d2-9ea6-4bc6-8d5b-0993fddc75e6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bd4dde83-cae6-4a79-9e3b-7d75e8672388_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7fa6f3d2-9ea6-4bc6-8d5b-0993fddc75e6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bd4dde83-cae6-4a79-9e3b-7d75e8672388_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Partial product is calculated by using bit pair recording in booths algorithm, which is improvement technique used in booths algorithm. Here we consider 3 bits at a time for getting the partial product. This eliminates the worst case behaviour of normal Booth's algorithm.\n\"100\" corresponds to -2M and \"111\" corresponds to 0 -2 X(i+1) + x (i) + X(i-1)"
+  },
+  {
+   "n": 29,
+   "stem": "Booth’s algorithm for integer multiplication gives worst performance when the multiplier pattern is",
+   "options": [
+    "101010 ….. 1010",
+    "100000 ….. 0001",
+    "111111 ….. 1111",
+    "011111 ….. 1110"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The worst case of an implementation using Booth’s algorithm is when pairs of 01s or 10s occur very frequently in the multiplier."
+  },
+  {
+   "n": 30,
+   "stem": "Booth's coding in 8 bits for the decimal number -57 is",
+   "options": [
+    "0-100+1000",
+    "0-100+100-1",
+    "0-1+100-10+1",
+    "00-10+100-1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are 2 ways for answering This questions.\nWay 1 -> Convert 57 to Binary & Get 2's complement. It is \"11000111\" & Attach one extra 0 to right of it\n110001110\nTo calculate booth code subtract right digit from left digit in every consecutive 2 digits.\nSo 11-> 0 , 10 -> +1, .. finally 10 -> +1"
+  }
+ ]
+}

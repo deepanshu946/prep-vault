@@ -1,0 +1,218 @@
+{
+ "url": "https://edurev.in/test/14346",
+ "title": "Test: Sorting Techniques- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Sorting Techniques- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The way a card game player arranges his cards as he picks them up one by one, is an example of",
+   "options": [
+    "Bubble sort",
+    "Selection sort",
+    "Insertion sort",
+    "Merge sort"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is done only by insertion sort because in insertion sort we compare the one card to another all inserted card."
+  },
+  {
+   "n": 2,
+   "stem": "You want to check whether a given set of items is sorted. Which of the following sorting methods will be the most efficient if it is already is sorted order?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "if we want to check if given input is sort or not then one pass of bubble sort and n pass of insertion sort with each has work of O(1) are best i.e.take O(n) time."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following sorting methods will be the best if number of swappings done, is the only measure of efficiency?",
+   "options": [
+    "Bubble sort",
+    "Insertion sort",
+    "Selection sort",
+    "Quicksort"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If number of swapping is the measure of efficiency of algorithm the selection sort is best since it cannot take swap more than O(n)."
+  },
+  {
+   "n": 4,
+   "stem": "You are asked to sort 15 randomly generated numbers. You should prefer",
+   "options": [
+    "Bubble sort",
+    "Selection sort",
+    "Insertion sort",
+    "Heap sort"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In-order traversal of a Binary Search Tree lists the nodes in ascending order."
+  },
+  {
+   "n": 5,
+   "stem": "As part of the maintenance work, you are entrusted with the work of rearranging the library books in a shelf in proper order, at the end of each day. The ideal choice will be",
+   "options": [
+    "Bubble sort",
+    "Insertion sort",
+    "Selection sort",
+    "Heap sort"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Rearranging the library books in a shelf in proper order is same as arranging cards. So insertion sort should be preferred."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following algorithms exhibits the unnatural behaviour that, minimum number of comparisons are needed if the list to be sorted is in the reverse order and maximum number of comparisons are needed if they are already in sorted order?",
+   "options": [
+    "Heap sort",
+    "Radix sort",
+    "Binary insertion sort",
+    "There can’t be any such sorting method"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Binary insertion sort take minimum comparison if the list to be sorted is in reverse order and maximum number of comparison if they already in sorted order."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following sorting methods sorts a given set of items that is already in sorted order or in reverse sorted order with equal speed?",
+   "options": [
+    "Heap sort",
+    "Quick sort",
+    "Insertion sort",
+    "Selection sor"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Quick sort has two worst cases, when input is in either ascending or descending order, it takes same time O(n^2)."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following algorithm design technique is used in the quick sort algorithm?",
+   "options": [
+    "Dynamic programming",
+    "Backtracking",
+    "Divide and conquer",
+    "Greedy method"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Quick sort algorithm uses divide and conquer technique. It divides the data set every time on pivot element and keep on sorting each data set recursively."
+  },
+  {
+   "n": 9,
+   "stem": "A binary search tree contains the values 1, 2, 3, 4, 5, 6, 7 and 8. The tree is traversed in preorder and the values are printed out. Which of the following sequences is a valid output?",
+   "options": [
+    "5 3 1 2 4 7 8 6",
+    "5 3 1 2 6 4 9 7",
+    "5 3 2 4 1 6 7 8",
+    "5 3 1 2 4 7 6 8"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Preorder is root, left, right.\nSo, option (b) can’t be a valid output. Since, 5 being the root and [312] a left sub-tree and [6487] being a right sub tree. But, 4 < 5, so not possible.\nIn option (a), considering 5 as root, [786] becomes the right sub tree. Further, 7 being the root 6 can’t be apart of right sub-tree.\nSimilarly, we can shown (c) can’t be a valid output.\nSo, (d) can be the only possible valid output."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following also called \"diminishing interment sort\"?",
+   "options": [
+    "Quick sort",
+    "Heap sort",
+    "Merge sort",
+    "Shell sort"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The shell sort sometimes called the “diminishing increment sort\" improves on the insertion sort by breaking the original list into a number of smaller sub list each of which is sorted using an insertion sort."
+  }
+ ]
+}

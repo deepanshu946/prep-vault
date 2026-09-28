@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28354",
+ "title": "Test: Programming & Data Structures - 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Programming & Data Structures - 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In the worst case, the number of comparisons needed to search a singly linked list of length n for a given element is",
+   "options": [
+    "log 2 n",
+    "n/2",
+    "log 2 n – 1",
+    "n"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the worst case, the element to be searched has to be compared with all elements of linked list."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is FALSE about B/B+ tree",
+   "options": [
+    "B/B+ trees grow upward while Binary Search Trees grow downward.",
+    "Time complexity of search operation in B/B+ tree is better than Red Black Trees in general.",
+    "Number of child pointers in a B/B+ tree node is always equals to number of keys in it plus one.",
+    "A B/B+ tree is defined by a term minimum degree. And minimum degree depends on hard disk block size, key and address sizes."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Asymptotic time complexity of both is of order logn."
+  },
+  {
+   "n": 3,
+   "stem": "Let A be a square matrix of size n x n. Consider the following program. What is the expected output?\n C = 100\n for i = 1 to n do\n     for j = 1 to n do\n     {\n         Temp = A[i][j] + C\n         A[i][j] = A[j][i]\n         A[j][i] = Temp - C\n     } \n for i = 1 to n do\n     for j = 1 to n do\n         Output(A[i][j]);",
+   "options": [
+    "The matrix A itself",
+    "Transpose of matrix A",
+    "Adding 100 to the upper diagonal elements and subtracting 100 from diagonal elements of A",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we take look at the inner statements of first loops, we can notice that the statements swap A[i][j] and A[j][i] for all i and j. Since the loop runs for all elements, every element A[l][m] would be swapped twice, once for i = l and j = m and then for i = m and j = l. Swapping twice means the matrix doesn’t change."
+  },
+  {
+   "n": 4,
+   "stem": "The order of an internal node in a B+ tree index is the maximum number of children it can have. Suppose that a child pointer takes 6 bytes, the search field value takes 14 bytes, and the block size is 512 bytes. What is the order of the internal node?",
+   "options": [
+    "24",
+    "25",
+    "26",
+    "27"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Key size = 14 bytes (given)\nChild pointer = 6 bytes (given)\nWe assume the order of B+ tree to be ‘n’.\nBlock size = (n – 1) * key size + n * child pointer\n512 >= (n – 1) * 14 + n * 6\n512 >= 14 * n – 14 + 6 * n\nn = (512 + 14) / 20\nn = 526 / 20\nn = 26.3\nn = 26\nThus, option (C) is correct."
+  },
+  {
+   "n": 5,
+   "stem": "Given a hash table T with 25 slots that stores 2000 elements, the load factor α for T is __________",
+   "options": [
+    "80",
+    "0.0125",
+    "8000",
+    "1.25"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "load factor = (no. of elements) / (no. of table slots) = 2000/25 = 80"
+  },
+  {
+   "n": 6,
+   "stem": "Let P be a singly linked list. Let Q be the pointer to an intermediate node x in the list. What is the worst-case time complexity of the best known algorithm to delete the node x from the list?",
+   "options": [
+    "O(n)",
+    "O(n log n)",
+    "O(log n)",
+    "O(1)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To delete an intermediate node x from a singly linked list given only a pointer Q to it (and no head pointer), we cannot traverse the list from the beginning to find the previous node.\nHowever, since x is an intermediate node, it is guaranteed to have a next node. We can logically delete it in O(1) time using the following algorithm:\nCopy the data of the next node into node x (pointed to by Q).\nStore the pointer to the next node in a temporary variable.\nUpdate the next pointer of x to skip the next node and point to the node after it.\nDeallocate the temporary node (which was originally the next node).\nThis approach effectively removes the next node while preserving its data in the current node. Since this process involves only a constant number of operations (pointer assignments and data copying), the worst-case time complexity is O(1)."
+  },
+  {
+   "n": 7,
+   "stem": "An advantage of chained hash table (external hashing) over the open addressing scheme is",
+   "options": [
+    "Worst case complexity of search operations is less",
+    "Space used is less",
+    "Deletion is easier",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In Open Addressing scheme sometimes though element is present we can't delete it if empty bucket comes in between while searching for that element. External hashing scheme is free from this limitations. Hence, Option c is correct answer."
+  },
+  {
+   "n": 8,
+   "stem": "Consider an empty hash table of size 7, with hash function h(k) = k mod 7. The following sequence of keys is inserted: 50, 700, 76, 85, 92, 73, 101. Collisions are resolved using linear probing. What is the index at which the key 73 is inserted? (Table indices are from 0 to 6).",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given a hash table of size 7 and a hash function h(k) = k mod 7, we insert the sequence of keys using linear probing to resolve collisions.\nInitially, all indices from 0 to 6 are empty.\nInsert 50: h(50) = 50 mod 7 = 1. Index 1 is empty. Table[1] = 50.\nInsert 700: h(700) = 700 mod 7 = 0. Index 0 is empty. Table[0] = 700.\nInsert 76: h(76) = 76 mod 7 = 6. Index 6 is empty. Table[6] = 76.\nInsert 85: h(85) = 85 mod 7 = 1. Index 1 is occupied by 50. Linear probing checks the next index: (1 + 1) mod 7 = 2. Index 2 is empty. Table[2] = 85.\nInsert 92: h(92) = 92 mod 7 = 1. Index 1 is occupied. Linear probing checks index 2 (occupied), then index 3. Index 3 is empty. Table[3] = 92.\nInsert 73: h(73) = 73 mod 7 = 3. Index 3 is occupied by 92. Linear probing checks the next index: (3 + 1) mod 7 = 4. Index 4 is empty. Table[4] = 73.\nThus, the key 73 is inserted at index 4."
+  },
+  {
+   "n": 9,
+   "stem": "The five items: A, B, C, D, and E are pushed in a stack, one after other starting from A. The stack is popped four items and each element is inserted in a queue. The two elements are deleted from the queue and pushed back on the stack. Now one item is popped from the stack. The popped item is",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When five items: A, B, C, D, and E are pushed in a stack: Order of stack becomes: A, B, C, D, and E (A at the bottom and E at the top.) stack is popped four items and each element is inserted in a queue: Order of queue: B, C, D, E (B at rear and E at the front) Order of stack after pop operations = A Two elements deleted from the queue and pushed back on the stack: New order of stack = A, E, D(A at the bottom, D at the top) As D is on the top so when pop operation occurs D will be popped out.\nSo, correct option is (D)."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following correctly declares an array?",
+   "options": [
+    "int geeks[20];",
+    "int geeks;",
+    "geeks{20};",
+    "array geeks[20];"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option A is correct. Int is the data type used,geeks is the name of the array and [20] is the size of the array."
+  }
+ ]
+}

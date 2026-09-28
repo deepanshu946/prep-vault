@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/7013",
+ "title": "Test: Reference Models - 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Reference Models - 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Match the following OSI layers with their primary functions:\nGroup 1:\nP. Transport Layer\nQ. Network Layer\nR. Data Link Layer\nS. Presentation Layer\nGroup 2:\n1. Routing and logical addressing\n2. Framing and error control over a single link\n3. Dialog control and synchronization\n4. Process-to-process delivery and end-to-end reliability\n5. Data encryption, compression, and translation",
+   "options": [
+    "P-4, Q-1, R-2, S-5",
+    "P-4, Q-1, R-2, S-3",
+    "P-5, Q-1, R-2, S-3",
+    "P-1, Q-4, R-2, S-5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - P-4, Q-1, R-2, S-5\n\nThe Transport Layer provides process-to-process delivery and end-to-end reliability, ensuring data is delivered between applications on different hosts; this corresponds to 4.\n\nThe Network Layer is responsible for routing and logical addressing, selecting paths for packets to travel across interconnected networks; this corresponds to 1.\n\nThe Data Link Layer handles framing and error control over a single link, providing reliable transfer between directly connected nodes; this corresponds to 2.\n\nThe Presentation Layer performs data encryption, compression and translation of data formats for the application, so it corresponds to 5. The function of dialog control and synchronization is provided by the Session Layer, not the Presentation Layer."
+  },
+  {
+   "n": 2,
+   "stem": "An application layer message of 2000 bytes is passed to the Transport layer, which adds a 20-byte TCP header. This segment is then passed to the Network layer, which adds a 20-byte IPv4 header and sends the datagrams over a link with a Maximum Transmission Unit (MTU) of 1500 bytes. Assume no other options are used in the IP or TCP headers. What is the size of the payload (in bytes) carried in the last IP fragment?",
+   "options": [
+    "1480",
+    "560",
+    "520",
+    "540"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - 540\n\nThe 2000-byte application message plus the 20-byte TCP header gives an IP payload of 2020 bytes.\n\nThe link MTU is 1500 bytes; after subtracting the 20-byte IPv4 header the maximum data per IP fragment is 1480 bytes.\n\nAll fragments except the last must have data lengths that are a multiple of 8 bytes. Here 1480 is divisible by 8 (1480 ÷ 8 = 185), so a full fragment carries 1480 bytes.\n\nRemaining data after one full fragment is 2020 - 1480 = 540 bytes.\n\nThe last IP fragment therefore carries the remaining payload of 540 bytes, which is allowed for the final fragment."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following network devices: Repeater, Hub, Switch, Bridge, Router, and Gateway. Which of the following correctly maps the highest OSI layer at which these devices primarily operate?",
+   "options": [
+    "Hub: Physical Layer; Repeater, Switch: Data Link Layer; Bridge, Router: Network Layer; Gateway: Transport Layer",
+    "Repeater, Hub: Physical Layer; Switch, Bridge: Data Link Layer; Router: Transport Layer; Gateway: Application Layer",
+    "Repeater, Hub, Bridge: Physical Layer; Switch: Data Link Layer; Router: Network Layer; Gateway: Application Layer",
+    "Repeater, Hub: Physical Layer; Switch, Bridge: Data Link Layer; Router: Network Layer; Gateway: Application Layer"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - Repeater, Hub: Physical Layer; Switch, Bridge: Data Link Layer; Router: Network Layer; Gateway: Application Layer\n\nRepeater and Hub operate at the Physical Layer (Layer 1); they regenerate or retransmit raw electrical/optical signals and work with bits without inspecting frame or packet addresses.\n\nSwitch and Bridge operate at the Data Link Layer (Layer 2); they forward frames based on MAC addresses, connecting and segmenting LANs (a switch is essentially a multiport bridge).\n\nRouter operates at the Network Layer (Layer 3); it forwards packets between different networks using IP addresses and routing tables.\n\nGateway typically operates at the Application Layer (Layer 7) when it performs protocol translation or application-level conversion between different systems; this places its highest functional layer at the application level.\n\nEach device in the chosen option matches these standard OSI-layer roles, so Option D is the correct mapping."
+  },
+  {
+   "n": 4,
+   "stem": "Consider a point-to-point link of 50 km length, with a signal propagation speed of 2 × 10⁸ m/s. The link bandwidth is 10 Mbps. A file of size 5 MB (where 1 MB = 10⁶ Bytes) is to be transmitted. The transmission time and the propagation delay for the entire file are, respectively:",
+   "options": [
+    "4 seconds and 2.5 ms",
+    "0.5 seconds and 0.25 ms",
+    "4 seconds and 0.25 ms",
+    "0.5 seconds and 2.5 ms"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - 4 seconds and 0.25 ms\n\nUse the transmission time formula: t_tx = size (bits) ÷ bandwidth (bits/s).\n\n5 MB = 5 × 10^6 Bytes = 5 × 10^6 × 8 = 40 × 10^6 bits.\n\n10 Mbps = 10 × 10^6 bits/s.\n\nt_tx = (40 × 10^6) ÷ (10 × 10^6) = 4 seconds.\n\nUse the propagation delay formula: t_prop = distance ÷ propagation speed.\n\n50 km = 50,000 m.\n\nPropagation speed = 2 × 10^8 m/s.\n\nt_prop = 50,000 ÷ (2 × 10^8) = 0.00025 s = 0.25 ms.\n\nTherefore the transmission time is 4 seconds and the propagation delay is 0.25 ms, matching Option C."
+  },
+  {
+   "n": 5,
+   "stem": "A bit string 0111101111101111110 is to be transmitted at the data link layer. The protocol uses the bit stuffing rule of inserting a '0' after every five consecutive '1's in the data. The transmitted bit string (excluding the flag sequence) will be:",
+   "options": [
+    "0111101111100111110010",
+    "01111011111011111010",
+    "0111101111101111100",
+    "011110111110011111010"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - 011110111110011111010\n\nThe bit-stuffing rule used is to insert a 0 immediately after every run of five consecutive 1s.\n\nScan the transmitted string 011110111110011111010 for runs of consecutive 1s. There are runs of exactly five 1s at positions 7-11 and 14-18, each followed by a 0 which is the stuffed bit.\n\nRemoving each 0 that immediately follows a run of five 1s restores the original data; since the shown transmitted string contains the required stuffed zeros after both five-1 runs, it is a valid result of the bit-stuffing rule.\n\nTherefore the transmitted bit string is 011110111110011111010, so Option D is correct."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following statements regarding the Transport Layer protocols TCP and UDP:\nI. TCP provides a reliable, connection-oriented service with flow and congestion control.\nII. UDP provides a connectionless service but includes flow control to prevent receiver buffer overflow.\nIII. Both TCP and UDP use port numbers for process-to-process delivery.\nIV. The UDP header is of variable length, while the TCP header is fixed at 20 bytes.\nWhich of the statements is/are CORRECT?",
+   "options": [
+    "I and III only",
+    "I, II, and III only",
+    "III and IV only",
+    "I, III, and IV only"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - I and III only\n\nStatement I is correct. TCP is a connection-oriented protocol that provides reliable data transfer by establishing a connection before sending data and using acknowledgements and retransmissions; it also implements flow control and congestion control.\n\nStatement II is incorrect. UDP is connectionless and offers a best-effort datagram service; it does not provide flow control or built-in mechanisms to prevent receiver buffer overflow.\n\nStatement III is correct. Both TCP and UDP use port numbers to achieve process-to-process delivery of data on a host.\n\nStatement IV is incorrect. The UDP header is of fixed length (8 bytes), while the TCP header has a minimum of 20 bytes and is variable in length because of optional fields.\n\nTherefore, only statements I and III are correct, which matches Option A."
+  },
+  {
+   "n": 7,
+   "stem": "A subnet has been assigned a routing prefix of 192.168.1.0/24. The network administrator wants to divide this subnet into 4 equal-sized subnets. What will be the subnet mask for the newly created subnets in dotted-decimal notation?",
+   "options": [
+    "255.255.255.224",
+    "255.255.255.192",
+    "255.255.255.128",
+    "255.255.255.240"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 255.255.255.192\n\nDividing into four equal subnets requires 2 additional subnet bits because 4 = 2^2.\n\nAdding those 2 bits to the original prefix gives a new prefix length of /26.\n\nThe dotted-decimal subnet mask for /26 is 255.255.255.192.\n\nThe number of usable host addresses per subnet is 2^(32-26) - 2 = 2^6 - 2 = 62.\n\nThe block size in the last octet is 256 - 192 = 64, so subnets occur at increments of 64 in the last octet."
+  },
+  {
+   "n": 8,
+   "stem": "In the TCP/IP protocol suite, the transport layer protocols (such as TCP and UDP) include a pseudo-header in their checksum calculations to detect errors. Which of the following fields are included in this IPv4 pseudo-header?",
+   "options": [
+    "Source MAC Address, Destination MAC Address, Protocol, and Transport Layer Length",
+    "Source IP Address, Destination IP Address, Time To Live (TTL), and Header Checksum",
+    "Source IP Address, Destination IP Address, Protocol, and Transport Layer Length",
+    "Source Port, Destination Port, Sequence Number, and Acknowledgment Number"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - Source IP Address, Destination IP Address, Protocol, and Transport Layer Length\n\nThe pseudo-header is a set of IP-layer fields included in the TCP and UDP checksum calculation so that the checksum also protects important information from the IP layer; the pseudo-header itself is not transmitted as part of the TCP/UDP segment.\n\nThe IPv4 pseudo-header contains the following fields: Source IP Address (32 bits), Destination IP Address (32 bits), a zero byte (8 bits) for padding, the Protocol field (8 bits), and the Transport Layer Length (16 bits) which is the length of the TCP or UDP header plus data.\n\nIncluding the Source IP Address and Destination IP Address helps detect delivery to the wrong host, the Protocol value ensures the checksum is tied to the correct upper-layer protocol, and the Transport Layer Length helps detect truncated or padded segments.\n\nThe pseudo-header does not include link-layer addresses such as MAC addresses, nor IP header-only fields like TTL or the IP Header Checksum, and it does not include transport header fields such as Source Port, Destination Port, Sequence Number, or Acknowledgment Number.\n\nTherefore, the listed fields in the first line above correctly match the contents of the IPv4 pseudo-header used for TCP/UDP checksum calculation."
+  },
+  {
+   "n": 9,
+   "stem": "In a local area network, Host A wishes to send an IP datagram to Host B on the same network. Host A knows the IP address of Host B but not its MAC address, so Host A broadcasts an ARP Request. Which of the following statements is/are TRUE regarding the ARP protocol in this scenario?\nI. The destination MAC address in the Ethernet frame of the ARP Request is a broadcast address.\nII. The destination MAC address in the Ethernet frame of the ARP Reply is a broadcast address.\nIII. The ARP Reply contains the MAC address of Host B in its payload.",
+   "options": [
+    "I and III only",
+    "I and II only",
+    "II and III only",
+    "I, II, and III"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - I and III only\n\nStatement I is true. In an ARP request, the Ethernet frame's destination MAC is the broadcast address ff:ff:ff:ff:ff:ff, so all hosts on the local link receive the request.\n\nStatement II is false. An ARP reply is sent as a unicast Ethernet frame whose destination MAC is the hardware address of the original requester, not the broadcast address.\n\nStatement III is true. The ARP reply payload includes the replying host's sender hardware address (MAC), which the requester uses to map the known IP to that MAC.\n\nTherefore, I and III are correct and II is incorrect, so Option A is the correct choice."
+  },
+  {
+   "n": 10,
+   "stem": "A sender uses the Stop-and-Wait ARQ protocol to transmit data over a link with a bandwidth of 1 Mbps and a one-way propagation delay of 20 ms. If the data frames are of size 1000 bytes and the ACK frames are of negligible size, what is the link utilization (efficiency)?",
+   "options": [
+    "33.33%",
+    "16.67%",
+    "8.33%",
+    "20.00%"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 16.67%\n\nFrame size = 1000 bytes = 8000 bits; Bandwidth = 1 Mbps.\n\nTransmission time = frame size / bandwidth = 8000 bits / 1,000,000 bps = 0.008 s = 8 ms.\n\nOne-way propagation delay = 20 ms, so round-trip propagation delay = 40 ms.\n\nUtilization U = t_transmission / (t_transmission + round-trip propagation) (ACK transmission time negligible).\n\nU = 8 ms / (8 ms + 40 ms) = 8/48 = 1/6 ≈ 0.1667.\n\nTherefore, link utilization ≈ 16.67%."
+  }
+ ]
+}

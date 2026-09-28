@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28365",
+ "title": "Test: Algorithms",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Algorithms - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following standard algorithms is not Dynamic Programming based.",
+   "options": [
+    "Bellman–Ford Algorithm for single source shortest path",
+    "Floyd Warshall Algorithm for all pairs shortest paths",
+    "0-1 Knapsack problem",
+    "Prim’s Minimum Spanning Tree"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Prim’s Minimum Spanning Tree is a Greedy Algorithm. All other are dynamic programming based."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is not O(n^2)?",
+   "options": [
+    "(15^10) * n + 12099",
+    "n^1.98",
+    "n^3 / (sqrt(n))",
+    "(2^20) * n"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The order of growth of option c is n^2.5 which is higher than n^2."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following C program\n int main() \n { \n    int x, y, m, n; \n    scanf (\"%d %d\", &x, &y); \n    /* x > 0 and y > 0 */\n    m = x; n = y; \n    while (m != n) \n    { \n       if(m>n) \n          m = m - n; \n       else\n          n = n - m; \n    } \n    printf(\"%d\", n); \n }\n What does the program compute?",
+   "options": [
+    "x + y using repeated subtraction",
+    "x mod y using repeated subtraction",
+    "the greatest common divisor of x and y",
+    "the least common multiple of x and y"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is an implementation of Euclid’s algorithm to find GCD"
+  },
+  {
+   "n": 4,
+   "stem": "What is the time complexity of Floyd–Warshall algorithm to calculate all pair shortest path in a graph with n vertices?",
+   "options": [
+    "O(n^2logn)",
+    "θ(n^2logn)",
+    "θ(n^4)",
+    "θ(n^3)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Floyd–Warshall algorithm uses three nested loops to calculate all pair shortest path. So, time complexity is θ(n^3)."
+  },
+  {
+   "n": 5,
+   "stem": "Consider two strings A = “qpqrr” and B = “pqprqrp”. Let x be the length of the longest common subsequence (not necessarily contiguous) between A and B and let y be the number of such longest common subsequences between A and B. Then x + 10y = ___.",
+   "options": [
+    "33",
+    "23",
+    "43",
+    "34"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "//The LCS is of length 4. There are 3 LCS of length 4 “qprr”, “pqrr” and qpqr\nA subsequence is a sequence that can be derived from another sequence by selecting zero or more elements from it, without changing the order of the remaining elements.\nSubsequence need not be contiguous.\nSince the length of given strings A = “qpqrr” and B = “pqprqrp” are very small, we don’t need to build a 5×7 matrix and solve it using dynamic programming.\nRather we can solve it manually just by brute force.\nWe will first check whether there exist a subsequence  of length 5 since min_length(A,B) = 5.\nSince there is no subsequence , we will now check for length 4. “qprr”, “pqrr” and “qpqr” are common in both strings.\nX = 4 and Y = 3\nX + 10Y = 34"
+  },
+  {
+   "n": 6,
+   "stem": "Let SHAM_3 be the problem of finding a Hamiltonian cycle in a graph G = (V,E) with V divisible by 3 and DHAM_3 be the problem of determining if a Hamiltonian cycle exists in such graphs. Which one of the following is true?",
+   "options": [
+    "Both DHAM_3 and SHAM_3 are NP-hard",
+    "SHAM_3 is NP-hard, but DHAM_3 is not",
+    "DHAM_3 is NP-hard, but SHAM_3 is not",
+    "Neither DHAM_3 nor SHAM_3 is NP-hard"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The problem of finding whether there exist a Hamiltonian Cycle or not is NP Hard and NP Complete Both.\nFinding a Hamiltonian cycle in a graph G = (V,E) with V divisible by 3 is also NP Hard."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following two problems of graph.\n 1. Given a graph, find if the graph has a cycle that visits every vertex exactly once except the first visited vertex which must be visited again to complete the cycle.\n 2. Given a graph, find if the graph has a cycle that visits every edge exactly once.\n Which of the following is true about above two problems.",
+   "options": [
+    "Problem 1 belongs NP Complete set and 2 belongs to P",
+    "Problem 1 belongs to P set and 2 belongs to NP Complete set",
+    "Both problems belong to P set",
+    "Both problems belong to NP complete set"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Problem 1 is Hamiltonian Cycle problem which is a famous NP Complete problem.\nProblem 2 is Euler Circuit problem which is solvable in Polynomial time."
+  },
+  {
+   "n": 8,
+   "stem": "If we use Radix Sort to sort n integers in the range (n^k/2,n^k], for some k>0 which is independent of n, the time taken would be?",
+   "options": [
+    "Θ(n)",
+    "Θ(kn)",
+    "Θ(nlogn)",
+    "Θ(n^2)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Radix sort time complexity = O(wn)\nfor n keys of word size= w\n=>w = log(n^k)\nO(wn)=O(klogn.n)\n=> kO(nlogn)"
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following is not a backtracking algorithm?",
+   "options": [
+    "Knight tour problem",
+    "N queen problem",
+    "Tower of hanoi",
+    "M coloring problem"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Knight tour problem, N Queen problem and M coloring problem involve backtracking. Tower of hanoi uses simple recursion."
+  },
+  {
+   "n": 10,
+   "stem": "A system wherein items are added from one and removed from the other end.",
+   "options": [
+    "Stack",
+    "Queue",
+    "Linked List",
+    "Array"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a queue, the items are inserted from the rear end and deleted from the front end."
+  }
+ ]
+}

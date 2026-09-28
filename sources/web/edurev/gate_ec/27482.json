@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27482",
+ "title": "Test: Push-Pull Class B Amplifier",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Push-Pull Class B Amplifier - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of these is not true for a class B amplifier?",
+   "options": [
+    "It has zero DC bias",
+    "They have an efficiency less than that of class A amplifiers",
+    "The quiescent power dissipation is zero",
+    "The conduction angle is only 180°"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The class B amplifier has zero DC bias as the transistors are biased at cut-off only. Each transistor conducts when the input is greater than the base-emitter voltage. The conduction angle is only 180° for this amplifier. They have higher efficiency than class A amplifiers."
+  },
+  {
+   "n": 2,
+   "stem": "How do we obtain sinusoidal output out of a class B amplifier?",
+   "options": [
+    "By using non-sinusoidal inputs",
+    "By utilizing two transistors",
+    "By biasing it in the active region",
+    "By adding a capacitor to the output"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To obtain sinusoidal output from a class B amplifier, two transistors must be used. Such a circuit is a class B push-pull amplifier, used in unturned power amplifiers and audio frequency power amplifiers."
+  },
+  {
+   "n": 3,
+   "stem": "The efficiency of a class B push-pull amplifier is",
+   "options": [
+    "95 – 100%",
+    "60 – 65%",
+    "75 – 80%",
+    "90 – 95%"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Class B push-pull amplifier employs two identical transistors with input signals applied to two stages that are 180° apart from each other. The transistor to be operated in class B mode is kept at the cut off bias and current in this state will be equal to zero. The maximum efficiency of the class B amplifier is 78.5%.\n\nDerivation:\nThe input and output waveforms during the class B operation."
+  },
+  {
+   "n": 4,
+   "stem": "Read statements and select the correct option below.\n A: A push-pull amplifier decreases harmonic distortion\n B: Output has half-wave symmetry",
+   "options": [
+    "A and B are both correct and B is the correct reason for A",
+    "A is correct and B is incorrect",
+    "Both A and B are correct but B is not the correct reason for A",
+    "Both A and B are incorrect"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A push-pull amplifier reduced harmonic distortion as it cancels even harmonic frequencies. Net current in load I = K(I1 - I2)\nDue to this, even harmonics cancel out and decrease harmonic distortion. Thus output has half-wave symmetry."
+  },
+  {
+   "n": 5,
+   "stem": "Which of these is incorrect for complementary symmetry push-pull amplifiers?",
+   "options": [
+    "During positive cycle NPN transistor conducts",
+    "It is easier to fabricate on IC",
+    "Size of the transformer required reduces",
+    "Efficiency and figure of merit are same as transformer coupled push-pull amplifier"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The complementary symmetry push-pull amplifier uses one NPN and one PNP transistor to conduct in positive and negative cycles respectively. It does not affect efficiency or figure of merit, but since no transformer is being used, it is easier to fabricate on ICs."
+  },
+  {
+   "n": 6,
+   "stem": "What is the output of a class B amplifier for sinusoidal input?",
+   "options": [
+    "Sinusoidal amplifier",
+    "Half-sinusoidal",
+    "Sinusoidal with higher frequency",
+    "Square wave"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If Q-point is in cut-off, then IC varies only in the positive direction, for saturation, it varies in the negative direction. So the output of Class B amplifier is half sinusoidal. There is no effect in the shape or the frequency of the wave."
+  },
+  {
+   "n": 7,
+   "stem": "In a class B amplifier, it is found that DC power is 25W, find the ac power.",
+   "options": [
+    "10 W",
+    "62.5 W",
+    "25 W",
+    "50 W"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For a class B amplifier, figure of merit = 0.4 = dc power/ac power\nThus AC power = DC power/0.4 = 25/0.4 = 62.5 W."
+  },
+  {
+   "n": 8,
+   "stem": "What is the disadvantage of a class B push-pull amplifier?",
+   "options": [
+    "The efficiency reduces",
+    "The figure of merit increases",
+    "The cross-over distortion occurs",
+    "The Q-power dissipation is very large"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A class B amplifier helps increase efficiency, and the figure of merit reduces. The q power dissipation reduces and cross over distortion increases. Due to two transistors, when one transistor turns off the other does not begin conduction immediately, hence output current is zero for a short interval."
+  },
+  {
+   "n": 9,
+   "stem": "Why does no DC current flow in the primary winding of the output transformer of class B push-pull amplifier?",
+   "options": [
+    "Because DC currents from both transistors flow in opposite directions",
+    "Because the net impedance is very high to allow flow of current",
+    "The winding only allows AC current to flow",
+    "Current only flows in secondary winding due to the presence of load at that side"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The net DC current in the primary winding of the output transformer is zero because DC collector currents of both transistors being used flow in opposite directions and hence transformer saturation doesn’t occur."
+  },
+  {
+   "n": 10,
+   "stem": "Which is the main disadvantage of class B amplifiers?",
+   "options": [
+    "Expensive",
+    "Less efficient",
+    "More power dissipation",
+    "More heat dissipation"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since class B amplifier uses a balanced centre-tapped transformer in its design, making it expensive to construct."
+  }
+ ]
+}

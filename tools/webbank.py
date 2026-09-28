@@ -1,60 +1,53 @@
 """Bulk web question bank: sources/web/<site>/<exam>/*.json (scrapers) -> content/bank/web_<site>/<exam>.json.
 
 select(exam) picks up to TARGET questions across all sites: text-only (figure items skipped), key present, key consistent with the
-site's own explanation, not a PYQ, not a duplicate, tagged to the exam's syllabus by tools/webtag.py (auto_tag=true, subtopic best
-effort), chapter-balanced. Hand-curated picks (tools/papers/bank_edurev_jam_bt.py: P) keep their tags and our own solutions.
-Each site builder calls write(site, exam). Usage: python3 tools/papers/bank_web_<site>_<exam>.py
+site's own explanation, not a PYQ, not a duplicate, tagged to the exam's syllabus by tools/ingest/tag.py's Tagger (auto_tag=true,
+subtopic best effort), chapter-balanced. Hand-curated picks (tools/papers/bank_edurev_jam_bt.py: P) keep their tags and our own
+solutions. Each site builder calls write(site, exam). Usage: python3 tools/papers/bank_web_<site>_<exam>.py
+
+Tagging is two-stage, both local and free of per-question LLM/API cost:
+  1. tools/ingest/tag.py's zero-shot Tagger (keyword rules + TF-IDF against the taxonomy's own subtopic text) scores
+     every candidate - no exam-specific title regex needed, generic phrasing scores against a chapter's profile even
+     with no exact keyword hit. Its confident output seeds "gold" examples for stage 2.
+  2. tools/embed_tag.py's embedding classifier (ingestion/tag_worker.py: MiniLM + kNN + softmax, calibrated ~96%
+     precision at margin >= EMBED_MARGIN in the JEE pipeline this reuses) re-scores everything, including items
+     stage 1 missed entirely. Only its margin-gated output is trusted for the final tag.
+An OFF_SYLLABUS per-exam title-exclusion list drops questions from source tests that are not about this exam's
+syllabus at all (e.g. a generic "Probability and Statistics" test under an "IIT JAM Math" course, when the exam's
+own syllabus has no probability chapter) - a content classifier restricted to this exam's chapters will always
+pick its least-bad available chapter for such a question, confidently, even when none actually apply; title-level
+exclusion is the only signal that catches that.
+This replaced an earlier title-regex ("RESTRICT") approach that (a) required hand-written per-exam patterns that
+silently missed real-cased text without re.I, and (b) let one exam's rule shadow another exam's rule in the same
+shared list.
 """
 import json, math, re, runpy, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
-from webtag import tag as autotag  # noqa: E402
+sys.path.insert(0, str(REPO / "tools" / "ingest"))
+from tag import Tagger  # noqa: E402
+from embed_tag import classify as embed_classify  # noqa: E402
 from weblib import SITES, candidates, gset  # noqa: E402
 
 TARGET = {"jam_bt": 5000, "gate_xl": 5000, "tifr": 5000, "jam_ph": 5000, "jam_cy": 5000, "jam_ma": 5000,
           "jam_ms": 5000, "jam_gg": 5000, "jam_en": 5000, "gate_cs": 5000, "gate_ec": 5000, "gatb": 5000,
           "jee_main": 5000, "jee_adv": 5000}  # no cap: take everything usable
 FIG = re.compile(r"\b(figure|diagram|graph|pedigree|picture|image|shown below|as shown|the above|table (below|given)|in the table|following (structure|scheme|curve|plot|table|reaction)|plot)\b", re.I)
-RESTRICT = [
-            # IIT JAM Physics (EduRev "Topic wise Tests for IIT JAM Physics" -> jamph-* chapters, per-question source topic)
-            (r"Newton|Friction Force", ["phy/jamph-newtonian-mechanics"]), (r"Circular Motion", ["phy/jamph-newtonian-mechanics"]),
-            (r"Central Force", ["phy/jamph-central-force-gravitation"]), (r"Centre Of Mass|Center Of Mass", ["phy/jamph-particle-systems"]),
-            (r"Rigid Body", ["phy/jamph-rigid-body"]), (r"Fluid Dynamics", ["phy/jamph-fluids"]),
-            (r"Work,? Power And Energy|Work And Energy(?! In Electro)", ["phy/jamph-particle-systems"]),
-            (r"Simple Harmonic", ["phy/jamph-oscillations"]), (r"^(?!.*Electromagnetic).*\bWaves\b", ["phy/jamph-waves"]),
-            (r"Vector Calculus", ["phy/jamph-calculus-vectors"]), (r"Differential Calculus|Partial Derivatives", ["phy/jamph-calculus-vectors"]),
-            (r"Integral Calculus", ["phy/jamph-calculus-vectors"]), (r"Differential Equation", ["phy/jamph-odes-fourier"]),
-            (r"Linear Algebra", ["phy/jamph-matrices-complex"]), (r"Complex Number", ["phy/jamph-matrices-complex"]),
-            (r"Work And Energy In Electro", ["phy/jamph-electrostatics"]), (r"Polari[sz]ation Of Dielectric", ["phy/jamph-electrostatics"]),
-            (r"Electric Charge|Electric Field|Electric Flux|Gauss Law|Electrostatics|Capacitance", ["phy/jamph-electrostatics"]),
-            (r"Current Electricity", ["phy/jamph-circuits"]), (r"Alternating Current", ["phy/jamph-circuits"]),
-            (r"Magnetic Effect|Magnetostatics", ["phy/jamph-magnetism-induction"]), (r"Electromagnetic Induction|Faraday", ["phy/jamph-magnetism-induction"]),
-            (r"Maxwell.?s Equation|Propagation Of E?M Wave", ["phy/jamph-maxwell-em-waves"]),
-            (r"Kinetic Theory", ["phy/jamph-kinetic-theory"]),
-            (r"First Law Of T[eh]ermodynamic", ["phy/jamph-thermodynamics"]), (r"Second Law Of T[eh]ermodynamic", ["phy/jamph-thermodynamics"]),
-            (r"Maxwell.?s Relation|Thermodynamic Potential", ["phy/jamph-thermodynamics"]),
-            (r"Statistical Physics", ["phy/jamph-statistical-physics"]), (r"Special Theory Of Relativity", ["phy/jamph-relativity"]),
-            (r"Origin Of Quantum", ["phy/jamph-quantum-origins"]), (r"Postulates Of Quantum|Application Of Schrodinger|Quantum Mechanics In Three", ["phy/jamph-quantum-mechanics"]),
-            (r"Nuclear Physics", ["phy/jamph-nuclear-physics"]), (r"Crystals", ["phy/jamph-solid-state"]),
-            (r"Semiconductor Diode", ["phy/jamph-semiconductor-devices"]), (r"Bipolar Junction Transistor", ["phy/jamph-semiconductor-devices"]),
-            (r"OP.?AMP|Op.?amp", ["phy/jamph-analog-electronics"]), (r"Digital Electronics|Logic Gates", ["phy/jamph-digital-electronics"]),
-            (r"Diffraction", ["phy/jamph-wave-optics"]), (r"Interference", ["phy/jamph-wave-optics"]),
-            (r"Polari[sz]ation(?! Of Dielectric)", ["phy/jamph-wave-optics"]),
-            (r"Ecology|Animal Behav", ["bio/ecology"]), (r"Genetics", ["bio/genetics"]), (r"Molecular Biology", ["bio/molecular-biology"]),
-            (r"Animal Physiology", ["bio/animal-physiology", "bio/cell-signalling"]), (r"Mathematics", ["math/algebra", "math/matrices", "math/trig-geometry", "math/calculus", "math/probability-statistics"]),
-            (r"Organic Chem", ["chem/organic-basics", "chem/organic-compounds"]), (r"Physical Chem", ["chem/atomic-structure", "chem/bonding", "chem/equilibrium", "chem/thermodynamics", "chem/kinetics", "chem/electrochemistry", "chem/photochemistry"]),
-            (r"Inorganic", ["chem/inorganic", "chem/bonding", "chem/atomic-structure"]), (r"Physics", ["phy/mechanics", "phy/thermal", "phy/electromagnetism", "phy/optics", "phy/modern-physics"]),
-            (r"Biotech .*Techniques|Techniques", ["bio/techniques", "bio/rdna", "bio/bioinformatics", "bio/plant-biotech", "bio/animal-biotech"]), (r"Cell Biology", ["bio/cell-biology", "bio/cell-signalling"]),
-            (r"Microbiology MCQ", ["bio/microbiology", "bio/immunology"]), (r"Development", ["bio/developmental-biology"]), (r"Plant Physiology", ["bio/plant-biology"]),
-            (r"Carbohydrates|Lipids|Nucleic Acids", ["bio/biomolecules"]), (r"Bioenergetics", ["bio/enzymes-bioenergetics"]), (r"Metabolism MCQ", ["bio/metabolism"])]
+EMBED_MARGIN = 0.1  # low bar (not the 1.15 96%-precision JEE calibration): prioritize volume over strictness per user direction
+OFF_SYLLABUS = {  # source-test title patterns that are NOT this exam's syllabus at all, per exam - exclusion only
+    "jam_ma": [r"Trigonometric", r"Dimensional Geometry", r"Probability and Statistics", r"Vector Calculus"],
+}
+_TAGGERS = {}
+
+
+def tagger(exam):
+    if exam not in _TAGGERS:
+        _TAGGERS[exam] = Tagger(exam)
+    return _TAGGERS[exam]
 TAX = json.loads((REPO / "content/taxonomy.json").read_text())
 SUBS = {f"{s['id']}/{c['id']}/{t}" for s in TAX["subjects"] for c in s["chapters"] for t in c["subtopics"]}
-
-
-def syllabus(exam):
-    return {c for sec in TAX["exam_syllabus"][exam]["sections"] for c in sec["chapters"]}
 
 
 def expl_ok(q):
@@ -95,8 +88,12 @@ def local_imgs(site, q):
 
 
 def entries(site, exam):
-    allowed_all, out = syllabus(exam), []
+    """Quality-filtered candidates for one site, untagged (tagging happens once in bulk in select())."""
+    off = OFF_SYLLABUS.get(exam, [])
+    out = []
     for k, q in candidates(site, exam):
+        if off and any(re.search(rx, q["title"], re.I) for rx in off):
+            continue
         if isinstance(q["key"], list) and not q["key"]:
             continue
         is_nat = not q["options"]
@@ -109,17 +106,16 @@ def entries(site, exam):
             q = dict(q, images=li[0], options=li[1])
         elif not all(o.strip() for o in q["options"]) or len(q["stem"]) < 20 or FIG.search(q["stem"]):
             continue
-        allowed, prior = allowed_all, None
-        if site == "ebc":  # the EasyBiologyClass mocks we use are all biology
-            allowed = {c for c in allowed_all if c.startswith("bio/")}
-        for rx, chs in RESTRICT:
-            if re.search(rx, q["title"]) and "Mock Test" not in q["title"]:
-                allowed, prior = allowed_all & set(chs), chs[0]
-                break
-        t = autotag(q["stem"], " ".join(q["options"]), allowed or allowed_all, prior)
-        if t and t in SUBS:
-            out.append((site, k, q, t))
+        out.append((site, k, q))
     return out
+
+
+def _default_subject(exam):
+    """The exam's one dominant subject (all current single-subject JAM/GATE exams have exactly one
+    non-'apt' subject); multi-subject exams (jee_main, tifr, jam_bt, gate_xl, gatb, jee_adv) need
+    per-item subject inference instead - not yet wired up, add when reached."""
+    subs = {c.split("/")[0] for sec in TAX["exam_syllabus"][exam]["sections"] for c in sec["chapters"]} - {"apt"}
+    return next(iter(subs)) if len(subs) == 1 else None
 
 
 def select(exam):
@@ -127,19 +123,38 @@ def select(exam):
     for site, fn in (("edurev", "bank_edurev_jam_bt.py"),):
         if exam == "jam_bt":
             curated = runpy.run_path(str(REPO / "tools/papers" / fn), run_name="curated")["P"]
-    pool, seen = [], []
-    from weblib import raw
+    pool = []
     sites = [s for s in SITES if (REPO / "sources/web" / s / exam).exists()]
     for site in sites:
         pool += entries(site, exam)
-    pool.sort(key=lambda e: (e[1] not in curated or e[0] != "edurev",))  # curated first, stable otherwise
-    chosen, per, cap = [], {}, 10 ** 9
+
+    # bulk tag: embedding classifier (margin-gated) first, zero-shot Tagger fills anything it skips/misses
+    zs = tagger(exam)
+    default_subject = _default_subject(exam)
+    subject_of = lambda site: "bio" if site == "ebc" else default_subject
+    items = [(f"{site}#{k}", subject_of(site), q["stem"] + "\n" + "\n".join(q["options"] or []))
+             for site, k, q in pool]
+    embedded = embed_classify(exam, items) if all(s for _, s, _ in items) else {}
+    tagged = []
+    for site, k, q in pool:
+        key = f"{site}#{k}"
+        subject = subject_of(site)
+        e = embedded.get(key)
+        if e and e.get("chapter") and e.get("margin", 0) >= EMBED_MARGIN:
+            t = _full_tag(subject, e["chapter"], e["subtopic"])
+        else:
+            t = zs.tag(q["stem"], q["options"], subject=subject).tag
+        if t and t in SUBS:
+            tagged.append((site, k, q, t))
+
+    tagged.sort(key=lambda e: (e[1] not in curated or e[0] != "edurev",))  # curated first, stable otherwise
+    chosen, per, cap, seen = [], {}, 10 ** 9, []
     by_key, rank = {}, {}
-    for e in pool:  # interleave sites/chapters: rank within (chapter, site)
+    for e in tagged:  # interleave sites/chapters: rank within (chapter, site)
         ch = e[3].rsplit("/", 1)[0]
         rank[e[:2]] = by_key.setdefault((ch, e[0]), 0)
         by_key[(ch, e[0])] += 1
-    order = sorted(pool, key=lambda e: (not (e[0] == "edurev" and e[1] in curated), rank[e[:2]]))
+    order = sorted(tagged, key=lambda e: (not (e[0] == "edurev" and e[1] in curated), rank[e[:2]]))
     for site, k, q, t in order:
         cur = site == "edurev" and k in curated
         if cur:
@@ -154,6 +169,12 @@ def select(exam):
         per[ch] = per.get(ch, 0) + 1
         chosen.append((site, k, q, t, curated[k][2] if cur else clean(q.get("explanation", "")), not cur))
     return chosen
+
+
+def _full_tag(subject, chapter, subtopic):
+    """subject + bare chapter id (as tag_worker.py returns it) + subtopic -> full 'subject/chapter/subtopic'."""
+    t = f"{subject}/{chapter}/{subtopic}"
+    return t if t in SUBS else None
 
 
 def write(site, exam):
@@ -176,7 +197,7 @@ def write(site, exam):
     out.write_text(json.dumps({"meta": {
         "kind": "web_bank", "source": f"{SITES[site]} practice sets", "source_url": qs[0]["source_url"] if qs else "",
         "license": f"Questions from {SITES[site]} pages listed for this exam (per-question source_url); answer key and explanation as published there, checked for consistency; excludes PYQs",
-        "notes": "auto_tag: chapter/subtopic assigned by keyword rules (tools/webtag.py), best effort."}, "questions": qs}, indent=1, ensure_ascii=False))
+        "notes": "auto_tag: chapter/subtopic assigned by tools/ingest/tag.py's Tagger (keyword rules + TF-IDF), best effort."}, "questions": qs}, indent=1, ensure_ascii=False))
     print(out.relative_to(REPO), len(qs))
     return qs
 

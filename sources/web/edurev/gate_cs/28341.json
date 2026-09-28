@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28341",
+ "title": "Test: Programming in C",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Programming in C - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the following C program:\n\n\n#include <stdio.h>\nint main() {\n int a = 1, b = 2, c = 3;\n if (a > b && ++a > 0 || ++b > 0) {\n c++;\n }\n printf(\"%d %d %d\", a, b, c);\n return 0;\n}\n\nWhat will be the output?",
+   "options": [
+    "2 3 4",
+    "1 3 4",
+    "2 2 4",
+    "1 2 3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 1 3 4\n\nInitially, a = 1, b = 2, c = 3.\n\nIn C, the && operator has higher precedence than ||, and both operators use short-circuit evaluation; evaluation proceeds left to right.\n\nEvaluate a > b: with a = 1 and b = 2, the result is false.\n\nBecause the left operand of && is false, the right operand (the pre-increment of a) is not evaluated; therefore a remains 1.\n\nThe left side of || is false, so the right operand is evaluated; the pre-increment ++b makes b = 3, and the comparison becomes true.\n\nSince the overall condition is true, the statement inside the if executes and the post-increment c++ makes c = 4.\n\nTherefore the final printed values are 1 3 4."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is true about return type of functions in C?",
+   "options": [
+    "Functions can return any type",
+    "Functions can return any type except array and functions",
+    "Functions can return any type except array, functions and union",
+    "Functions can return any type except array, functions, function pointer and union"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In C, functions can return any type except arrays and functions. We can get around this limitation by returning pointer to array or pointer to function."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following C declaration\n struct { \n     short s[5];\n     union { \n          float y; \n          long z; \n     }u; \n } t;\n Assume that objects of the type short, float and long occupy 2 bytes, 4 bytes and 8 bytes, respectively. The memory requirement for variable t, ignoring alignment considerations, is",
+   "options": [
+    "22 bytes",
+    "14 bytes",
+    "18 bytes",
+    "10 bytes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Short array s[5] will take 10 bytes as size of short is 2 bytes.\nWhen we declare a union, memory allocated for the union is equal to memory needed for the largest member of it, and all members share this same memory space. Since u is a union, memory allocated to u will be max of float y(4 bytes) and long z(8 bytes). So, total size will be 18 bytes (10 + 8)."
+  },
+  {
+   "n": 4,
+   "stem": "#include <stdio.h>\n int main()\n {\n     int i = 3;\n     printf(\"%d\", (++i)++);\n     return 0;\n }\n What is the output of the above program?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "Compile-time error"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In C, prefix and postfix operators need l-value to perform operation and return r-value. The expression (++i)++ when executed increments the value of variable i(i is a l-value) and returns r-value. The compiler generates the error(l-value required) when it tries to post-incremeny the value of a r-value."
+  },
+  {
+   "n": 5,
+   "stem": "Consider the following C program:\n#include <stdio.h>\nint f(int *p, int n) {\n if (n <= 1) return 0;\n int max = f(p + 1, n - 1);\n if (p[0] > max) return p[0];\n else return max;\n}\nint main() {\n int arr[] = {5, 14, 10, 23, 17, 28};\n printf(\"%d\", f(arr, 6));\n return 0;\n}\nWhat will be the output?",
+   "options": [
+    "28",
+    "23",
+    "17",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option B is correct; the program prints 23.\nThe function has the base case n <= 1, which returns 0.\nEach recursive call is f(p + 1, n - 1), so recursion advances the pointer and reduces the remaining length until the base case returns 0.\nWhen the calls unwind, the first comparison after the base case occurs for the element 17; it is compared with max = 0, so 17 is returned.\nThe next frame compares 23 with the current max = 17; since 23 > 17, it returns 23. All earlier elements (10, 14, 5) are less than 23, so 23 propagates to the original caller.\nHence the final printed value is 23, i.e., Option B."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following C program:\n\n\n#include <stdio.h>\n#define SQR(x) x * x\nint main() {\n int a = 3, b = 4;\n int res = 64 / SQR(a + b);\n printf(\"%d\", res);\n return 0;\n}\n\nWhat will be the output?",
+   "options": [
+    "1",
+    "37",
+    "19",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 37\n\nThe macro call expands without added parentheses to the expression 64 / a + b * a + b.\n\nIn C, multiplication and division have the same precedence and are evaluated left-to-right.\n\nEvaluate left-to-right: 64 / a = 21 (integer division of 64 by 3).\n\nNext, b * a = 12 (that is, 4 * 3).\n\nNow add: 21 + 12 + 4 = 37.\n\nTherefore the program prints 37, so Option B is correct."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following is not a storage class specifier in C?",
+   "options": [
+    "auto",
+    "register",
+    "static",
+    "volatile"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "volatile is not a storage class specifier. volatile and const are type qualifiers."
+  },
+  {
+   "n": 8,
+   "stem": "In C, parameters are always",
+   "options": [
+    "Passed by value",
+    "Passed by reference",
+    "Non-pointer variables are passed by value and pointers are passed by reference",
+    "Passed by value result"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In C, function parameters are always passed by value. Pass-by-reference is simulated in C by explicitly passing pointer values."
+  },
+  {
+   "n": 9,
+   "stem": "#include <stdio.h>\n #if X == 3\n     #define Y 3\n #else\n     #define Y 5\n #endif\n \n int main()\n {\n     printf(\"%d\", Y);\n     return 0;\n }\n What is the output of the above program?",
+   "options": [
+    "3",
+    "5",
+    "3 or 5 depending on value of X",
+    "Compile time error"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The output of the given program depends on the value of X.\nHowever, in the given code, the value of X is not explicitly defined, so its value is undefined. If X is not defined or if its value is not explicitly set before the preprocessing phase, it is considered as 0 by default.\nSince X is not defined, the #if X == 3 directive evaluates to false, and therefore, the else part of the #if directive is used, setting Y to 5.\nSo, the output of the program will be:"
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following C program:\n\n\n#include <stdio.h>\nint main() {\n int a[] = {10, 20, 30, 40, 50};\n int *p[] = {a, a+1, a+2, a+3, a+4};\n int **ptr = p;\n \n ptr++;\n printf(\"%d %d \", (int)(ptr - p), **ptr);\n \n *ptr++;\n printf(\"%d %d\", (int)(ptr - p), **ptr);\n \n return 0;\n}\n\nWhat will be the output?",
+   "options": [
+    "1 20 2 30",
+    "1 20 1 30",
+    "1 20 2 20",
+    "1 20 1 20"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 1 20 2 30\n\nAfter the first ptr++, ptr points to the second element of p, so the pointer difference ptr - p is 1, and dereferencing twice (ptr) yields 20.\nThe expression *ptr++ is parsed as *(ptr++) because postfix ++ has higher precedence than unary *. This increments ptr to the next element but the dereferenced value is not used; after this statement ptr points to the third element of p.\n\nNow ptr - p is 2 and ptr is 30, so the second printed pair is 2 30. Therefore the combined output is 1 20 2 30."
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "url": "https://edurev.in/test/14397",
+ "title": "Test: Code Generation & Optimization- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Code Generation & Optimization- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A non relocatable program is one which",
+   "options": [
+    "Cannot be made to execute in any area of storage other than the one designated for it at the time of its coding or translation.",
+    "Consists of a program and relevant information for its relocation.",
+    "Can itself perform the relocation of its address sensitive portions.",
+    "All of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The phases of compiler\n1. Lexical\n2. Syntax\n3. Semantic\n4. Intermediate code generation, are all machine dependent phases and are not relocatable.\nThe together make pass-1 of the compiler. This program hence can not be made to execute in any area of storage other than the one designated for it at the time of its coding or translation."
+  },
+  {
+   "n": 2,
+   "stem": "A self relocating program is one which",
+   "options": [
+    "Cannot be made to execute in any area of storage other than the one designated for it at the time of its coding or translation.",
+    "Consists of a program and relevant information for its relocation.",
+    "Can itself perform the relocation of its address- sensitive portions.",
+    "All of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The self relocating program is one which can itself perform the relocation of its address sensitive portion. Code-optimization and target code generation comes under the pass-2 of the compiler and is machine independent."
+  },
+  {
+   "n": 3,
+   "stem": "Generation of intermediate code based on an abstract machine model is useful in compilers because",
+   "options": [
+    "It makes implementation of lexical analysis and syntax analysis easier.",
+    "Syntax-directed translations can be written for intermediate code generation.",
+    "It enhances the portability of the front end of the compiler.",
+    "It is not possible to generate code for real machines directly from high level language programs."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option C is correct.\nAbstract machine model provides a machine-independent representation so the front end can generate a single intermediate code that is not tied to any real machine.\nThis improves portability because the same front end can be paired with different back ends (target code generators) for different machines without changing the front end.\nAlthough syntax-directed translations can be used to produce intermediate code, that statement (Option B) is a general fact about implementation technique and does not specifically capture the benefit of using an abstract machine model for portability, which is the key point here.\nOption A is incorrect because lexical and syntax analysis are performed before intermediate code generation; choosing an abstract machine model does not make these analyses easier.\nOption D is incorrect because it is possible to generate code directly for real machines; using an intermediate representation is a design choice to improve modularity and portability, not because direct generation is impossible.\nTherefore, Option C best answers the question."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the adjacent binary tree:\n \n $ denotes exponentiation. If the tree is traversed in preorder, which, if any, of the expressions below is formed?",
+   "options": [
+    "+ X* yz$ + xy*z",
+    "*yz + x$ + xy*z",
+    "$ + *xyz* + xyz",
+    "$ + x*yz* + xyz"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5d0ef7a0-fc65-46a0-8f9a-292fb5e6908a_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5d0ef7a0-fc65-46a0-8f9a-292fb5e6908a_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The preorder expansion can be represented as \n\n$ + x*yz* + xyz"
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following cannot be used as an intermediate code form?",
+   "options": [
+    "Post fix notation",
+    "Three address codes",
+    "Syntax trees",
+    "Quadruples"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Quadruples is not the intermediate code form."
+  },
+  {
+   "n": 6,
+   "stem": "A basic block can be analyzed by",
+   "options": [
+    "DAG",
+    "A flow graph",
+    "A graph with cycles",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Properties of a basic block are as follows:\nThe flow of control can only enter the basic block through the first instruction in the block.\nNo numps in the middle of the block.\nControl leaves the block without halting/branching.\nThe basic blocks become the nodes of a flow graph, whose edges indicate which blocks can follows which other blocks."
+  },
+  {
+   "n": 7,
+   "stem": "The graph that shows the basic blocks and their successor relationship is called",
+   "options": [
+    "DAG",
+    "Flow graph",
+    "Control graph",
+    "Hamiltonian graph"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The graph that shows the basic blocks and their successor relationship is called control graph."
+  },
+  {
+   "n": 8,
+   "stem": "Consider the following C code segment: \n \n Which one of the following is false?",
+   "options": [
+    "The code contains loop invariant computation",
+    "There is scope of common sub-expression elimination in this code",
+    "There is scope strength reduction in this code",
+    "There is scope of dead code elimination in this code"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4ecc7a40-dc92-4b23-9c63-af4febfdf473_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4ecc7a40-dc92-4b23-9c63-af4febfdf473_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(a) i%2 is inner loop invariant, it can be moved before inner loop.\n(b) 4*j is common sub-expression-appeared in two statements.\n(c) 4*j can be reduced to j<<2 by strength reduction.\n(d) There is no dead code in given code segment. So there is no scope of dead code elimination in this code.\nHence only option (d) is FALSE."
+  },
+  {
+   "n": 9,
+   "stem": "Some code optimizations are carried out on the intermediate code because",
+   "options": [
+    "They enhance the portability of the compiler to other target processors.",
+    "Program analysis is more accurate on intermediate code than on machine code.",
+    "The information from data flow analysis cannot otherwise be used for optimization.",
+    "The information from the front end cannot otherwise be used for optimization."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Some code optimizations are carried out on the intermediate code because program analysis is more accurate on intermediate code than on machine code."
+  },
+  {
+   "n": 10,
+   "stem": "Which languages necessarily need heap allocation in the runtime environment?",
+   "options": [
+    "Those that support recursion .",
+    "Those that use dynamic scoping",
+    "Those that allow dynamic data structure",
+    "Those that use global variables"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Runtime environment means we deal with dynamic memory allocation and Heap is a dynamic data structure.\nSo it is clear that those languages that allow dynamic data structure necessarily need heap allocation in the runtime environment."
+  }
+ ]
+}

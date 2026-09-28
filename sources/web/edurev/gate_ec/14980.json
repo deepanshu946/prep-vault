@@ -1,0 +1,241 @@
+{
+ "url": "https://edurev.in/test/14980",
+ "title": "Test: Amplitude Modulation",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Amplitude Modulation - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The carrier amplitude after AM varies between 4 volts and 1 volt. The depth of modulation is",
+   "options": [
+    "72%",
+    "55%",
+    "60%",
+    "80%"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We know that,\nModulation index;\n\nGiven, V_max = 4 volt and V_min  = 1 volt\n∴"
+  },
+  {
+   "n": 2,
+   "stem": "A sinusoidal carrier has an amplitude of 10 V and frequency 30 kHz. It is amplitude modulated by a sinusoidal voltage of amplitude 3 V and frequency 1 kHz. The spectrum of AM wave will be represented as",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/296c01b4-7e24-49aa-8df1-d8199e19dbec_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c01384f6-43d0-4ce2-a98d-2745472184cf_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4cd351af-5ec7-41a0-9ac3-8e588b115525_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/92551a54-bbe8-4832-b31b-3db4ac7c38a9_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/296c01b4-7e24-49aa-8df1-d8199e19dbec_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c01384f6-43d0-4ce2-a98d-2745472184cf_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4cd351af-5ec7-41a0-9ac3-8e588b115525_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/92551a54-bbe8-4832-b31b-3db4ac7c38a9_lg.jpg"
+    ]
+   ],
+   "explanation": "Correct option: ALet Vc = 10 V, Vm = 3 V, fc = 30 kHz, fm = 1 kHz.\nModulation index is ma = Vm / Vc = 3 / 10 = 0.3.\nFor single-tone AM, the time-domain expansion gives the carrier term and two sideband terms: Vc cos ωc t + (Vc·ma / 2) cos(ωc + ωm)t + (Vc·ma / 2) cos(ωc - ωm)t. From this, the carrier spectral line has amplitude Vc and each sideband has amplitude (Vc·ma) / 2.\nSideband frequencies are f_USB = fc + fm = 31 kHz and f_LSB = fc - fm = 29 kHz.\nSideband amplitude = (Vc·ma) / 2 = (10 × 0.3) / 2 = 1.5 V. Carrier amplitude = 10 V.\nHence the spectrum has a carrier of 10 V at 30 kHz and sidebands of 1.5 V at 29 kHz and 31 kHz, which matches option A."
+  },
+  {
+   "n": 3,
+   "stem": "Assertion (A): The principle of envelope detection of an AM signal is based on multiplying the incoming signal with the locally generated synchronous carrier and pass the product through a LPF.\n Reason (R): An envelope detector produces an output signal that follows the envelope of the input AM signal exactly.",
+   "options": [
+    "Both A and R are true and R is the correct explanation of A.",
+    "Both A and R are true but R is not the correct explanation of A.",
+    "A is true but R is false.",
+    "A is false but R is true,"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The principle of envelope detection of an AM signal is based on rectifying the incoming signal and passing it through a LPF. Hence, assertion is false. Assertion is the principle of synchronous detection."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the following statements associated with the synchronous detection method for detection/demodulation of AM signals:\n 1. The circuit complexity is very less.\n 2. It introduces frequency and phase errors only.\n 3. it does not require any locally generated synchronous carrier.\n 4. It can be used for DSB-SC, SSB and VSB but not for DSB-FC.\n Which of the statements given above is/are correct?",
+   "options": [
+    "1, 3 and 4",
+    "2 and 4 only",
+    "1, 2 and 3",
+    "3 and 4 only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "• The circuit complexity of synchronous detection is very high. Hence, statement-1 is not correct.\n• Statement-2 is correct.\n• Synchronous detection require a locally generated synchronous carrier. Hence, statement-3 is not correct.\n• Statement-4 is correct because synchronous detection is used for DSB-SC, SSB and VSB while envelope detection is used for DSB-FC only."
+  },
+  {
+   "n": 5,
+   "stem": "Assertion (A): in amplitude modulation, the higher percentage of modulation is preferred.\n Reason (R): The modulation index of more than 100% can be achieved without compromising the envelope distortion.\n (a) Both A and R are true and R is the correct explanation of A.\n (b) Both A and R are true but R is not the correct explanation of A.\n (c) A is true but R is false.\n (d) A is false but R is true.",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In amplitude modulation, the higher percentage of modulation is preferred because the higher value of percentage of modulation results into a strong and more intelligible received signal which is less likely to get contaminated or lost in the noise. A modulation index of more than 100% results into over modulation which introduces envelope distortion. Hence, assertion is true but reason is false."
+  },
+  {
+   "n": 6,
+   "stem": "The types of distortions which can occur in the envelope detector output is/are",
+   "options": [
+    "only diagonal clipping.",
+    "only negative peak clipping.",
+    "both diagonal clipping and negative peak clipping.",
+    "neither diagonal clipping nor negative peak clipping."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Diagonal Clipping\nThis type of distortion occurs when the RC time constant of the load circuit is too long. Due to this, the RC circuit cannot follow the fast changes in the modulating envelop.\nNegative Peak Clipping\nThis distortion occurs due to a fact that the modulation index on the output side of the detector is higher than that on its input side .\nHence, at higher depth of modulation of the transmitted signal, the overmodulation may takes place at the output of the detector .\nThe negative peak clipping will take place as a result of this overmodulation."
+  },
+  {
+   "n": 7,
+   "stem": "A 400 Watts carrier is modulated to a depth of 75 percent. Assuming the modulating signal to a sinusoidal one, the total power in the amplitude-modulated wave is",
+   "options": [
+    "625 Watt",
+    "426.8 Watt",
+    "634.3 Watt",
+    "512.5 Watt"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given,\nP_c = 400 Watt, m_a = 0.75\nThe total power in the amplitude modulated wave is:"
+  },
+  {
+   "n": 8,
+   "stem": "The modulation index of the low level emitter modulator is 0.7, voltage gain without modulating signal is A_Q = 100, carrier frequency f_c = 1 MHz. The amplitude of carrier is 10 mV. If the modulating frequency is 1 kHz, the range of voltage gain is",
+   "options": [
+    "40 to 150",
+    "30 to 150",
+    "40 to 170",
+    "30 to 170"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have:\n\nor, \nand,\n\nHence, the range of A = 30 to 170"
+  },
+  {
+   "n": 9,
+   "stem": "The antenna current of an AM transmitter is 8 A if only the carrier is sent, but it increases to 8.93 A if the carrier is modulated by a single sinusoidal wave. What is the antenna current when the percent of modulation is 80%?",
+   "options": [
+    "9.2 A",
+    "8.6 A",
+    "6.6 A",
+    "7.0 A"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, I_c = 8 a, m_a = 0.8\nWe know that, antenna current is"
+  },
+  {
+   "n": 10,
+   "stem": "The antenna current of an AM transmitter is 10 A when it is modulated to depth of 30% by an audio signal. It increases to 11 A when another signal modulates the carrier signal. The modulation index due to second signal is",
+   "options": [
+    "62%",
+    "66%",
+    "67%",
+    "64%"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given,\n\nWe know that, the overall modulation index is:\n\nor, \nNow, \nor, \n\nAfter modulating with the second signal, we have"
+  }
+ ]
+}

@@ -1,0 +1,464 @@
+{
+ "url": "https://edurev.in/test/3337",
+ "title": "Test: Sorting- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Sorting- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The number of elements that can be sorted in  time using heap sort is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9b8145e8-03cf-4b69-ab5d-ca0760204c0d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5d1bc8d6-78a7-42fd-82bb-cf916bb83ca0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_38bb63ca-eae4-4cda-b839-1531ead384f2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7bd945bc-d16c-4464-9537-ee9293d868ef_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3fee5e16-7cee-4e44-a9fa-042f98a2a5c2_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9b8145e8-03cf-4b69-ab5d-ca0760204c0d_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5d1bc8d6-78a7-42fd-82bb-cf916bb83ca0_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_38bb63ca-eae4-4cda-b839-1531ead384f2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7bd945bc-d16c-4464-9537-ee9293d868ef_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3fee5e16-7cee-4e44-a9fa-042f98a2a5c2_lg.PNG"
+    ]
+   ],
+   "explanation": "Time complexity of Heap Sort is for m input elements. For m = , the value of will be  which is"
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is true about merge sort?",
+   "options": [
+    "Merge Sort works better than quick sort if data is accessed from slow sequential memory.",
+    "Merge Sort is stable sort by nature",
+    "Merge sort outperforms heap sort in most of the practical situations.",
+    "All of the above."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "Given an array where numbers are in range from 1 to n^6, which sorting algorithm can be used to sort these number in linear time?",
+   "options": [
+    "Not possible to sort in linear time",
+    "Radix Sort",
+    "Counting Sort",
+    "Quick Sort"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "See Radix Sort for explanation."
+  },
+  {
+   "n": 4,
+   "stem": "In quick sort, for sorting n elements, the (n/4)th smallest element is selected as pivot using an O(n) time algorithm. What is the worst case time complexity of the quick sort?",
+   "options": [
+    "^θ(n)",
+    "^θ(nLogn)",
+    "^θ(n^2)",
+    "^θ(n^2 log n)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer(B) The recursion expression becomes: T(n) = T(n/4) + T(3n/4) + cn After solving the above recursion, we get heta(nLogn)."
+  },
+  {
+   "n": 5,
+   "stem": "Consider the Quicksort algorithm. Suppose there is a procedure for finding a pivot element which splits the list into two sub-lists each of which contains at least one-fifth of the elements. Let T(n) be the number of comparisons required to sort n elements. Then",
+   "options": [
+    "T(n) <= 2T(n/5) + n",
+    "T(n) <= T(n/5) + T(4n/5) + n",
+    "T(n) <= 2T(4n/5) + n",
+    "T(n) <= 2T(n/2) + n"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the case where n/5 elements are in one subset, T(n/5) comparisons are needed for the first subset with n/5 elements, T(4n/5) is for the rest 4n/5 elements, and n is for finding the pivot. If there are more than n/5 elements in one set then other set will have less than 4n/5 elements and time complexity will be less than T(n/5) + T(4n/5) + n because recursion tree will be more balanced."
+  },
+  {
+   "n": 6,
+   "stem": "Let P be a QuickSort Program to sort numbers in ascending order using the first element as pivot. Let t1 and t2 be the number of comparisons made by P for the inputs {1, 2, 3, 4, 5} and {4, 1, 5, 3, 2} respectively. Which one of the following holds?",
+   "options": [
+    "t1 = 5",
+    "t1 < t2",
+    "t1 > t2",
+    "t1 = t2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When first element or last element is chosen as pivot, Quick Sort's worst case occurs for the sorted arrays. In every step of quick sort, numbers are divided as per the following recurrence. T(n) = T(n-1) + O(n)"
+  },
+  {
+   "n": 7,
+   "stem": "You have an array of n elements. Suppose you implement quicksort by always choosing the central element of the array as the pivot. Then the tightest upper bound for the worst case performance is",
+   "options": [
+    "O(n^2)",
+    "O(nLogn)",
+    "Theta(nLogn)",
+    "O(n^3)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The central element may always be an extreme element, therefore time complexity in worst case becomes O(n^2)"
+  },
+  {
+   "n": 8,
+   "stem": "In a permutation a1.....an of n distinct integers, an inversion is a pair (ai, aj) such that i < j and ai > aj. What would be the worst case time complexity of the Insertion Sort algorithm, if the inputs are restricted to permutations of 1.....n with at most n inversions?",
+   "options": [
+    "Θ (n^2)",
+    "Θ (n log n)",
+    "Θ (n^1.5)",
+    "Θ (n)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Insertion sort runs in Θ(n + f(n)) time, where f(n) denotes the number of inversion initially present in the array being sorted."
+  },
+  {
+   "n": 9,
+   "stem": "Randomized quicksort is an extension of quicksort where the pivot is chosen randomly. What is the worst case complexity of sorting n numbers using randomized quicksort?",
+   "options": [
+    "O(n)",
+    "O(n Log n)",
+    "O(n^2)",
+    "O(n!)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Randomized quicksort has expected time complexity as O(nLogn), but worst case time complexity remains same. In worst case the randomized function can pick the index of corner element every time."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following changes to typical QuickSort improves its performance on average and are generally done in practice.\n 1) Randomly picking up to make worst case less likely to occur.\n 2) Calling insertion sort for small sized arrays to reduce recursive calls.\n 3) QuickSort is tail recursive, so tail call optimizations can be done.\n 4) A linear time median searching algorithm is used to pick the median, so that the worst case time reduces to O(nLogn)",
+   "options": [
+    "1 and 2",
+    "2, 3, and 4",
+    "1, 2 and 3",
+    "1, 3 and 4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The 4th optimization is generally not used, it reduces the worst case time complexity to O(nLogn), but the hidden constants are very high."
+  },
+  {
+   "n": 11,
+   "stem": "Which one of the following is the recurrence equation for the worst case time complexity of the Quicksort algorithm for sorting n(≥ 2) numbers? In the recurrence equations given in the options below, c is a constant.",
+   "options": [
+    "T(n) = 2T (n/2) + cn",
+    "T(n) = T(n – 1) + T(0) + cn",
+    "T(n) = 2T (n – 2) + cn",
+    "T(n) = T(n/2) + cn"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In worst case, the chosen pivot is always placed at a corner position and recursive call is made for following. a) for subarray on left of pivot which is of size n-1 in worst case. b) for subarray on right of pivot which is of size 0 in worst case."
+  },
+  {
+   "n": 12,
+   "stem": "Assume that a mergesort algorithm in the worst case takes 30 seconds for an input of size 64. Which of the following most closely approximates the maximum input size of a problem that can be solved in 6 minutes?",
+   "options": [
+    "256",
+    "512",
+    "1024",
+    "2048"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Time complexity of merge sort is Θ(nLogn)\nc*64Log64 is 30\nc*64*6 is 30\nc is 5/64\nFor time 6 minutes\n5/64*nLogn = 6*60\nnLogn = 72*64 = 512 * 9\nn = 512."
+  },
+  {
+   "n": 13,
+   "stem": "The worst case running times of Insertion sort, Merge sort and Quick sort, respectively, are:",
+   "options": [
+    "Θ(n log n), Θ(n log n) and Θ(n^2)",
+    "Θ(n^2), Θ(n^2) and Θ(n Log n)",
+    "Θ(n^2), Θ(n log n) and Θ(n log n)",
+    "Θ(n^2), Θ(n log n) and Θ(n^2)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Insertion Sort takes Θ(n^2) in worst case as we need to run two loops. The outer loop is needed to one by one pick an element to be inserted at right position. Inner loop is used for two things, to find position of the element to be inserted and moving all sorted greater elements one position ahead. Therefore the worst case recursive formula is T(n) = T(n-1) + Θ(n).\nMerge Sort takes Θ(n Log n) time in all cases. We always divide array in two halves, sort the two halves and merge them. The recursive formula is T(n) = 2T(n/2) + Θ(n).\nQuickSort takes Θ(n^2) in worst case. In QuickSort, we take an element as pivot and partition the array around it. In worst case, the picked element is always a corner element and recursive formula becomes T(n) = T(n-1) + Θ(n). An example scenario when worst case happens is, arrays is sorted and our code always picks a corner element as pivot."
+  },
+  {
+   "n": 14,
+   "stem": "Assume that the algorithms considered here sort the input sequences in ascending order. If the input is already in ascending order, which of the following are TRUE?\n I. Quicksort runs in Θ(n^2) time\n II. Bubblesort runs in Θ(n^2) time\n III. Mergesort runs in Θ(n) time\n IV. Insertion sort runs in Θ(n) time",
+   "options": [
+    "I and II only",
+    "I and III only",
+    "II and IV only",
+    "I and IV only"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I. Given an array in ascending order, Recurrence relation for total number of comparisons for quicksort will be T(n) = T(n-1)+O(n) //partition algo will take O(n) comparisons in any case. = O(n^2)\nII. Bubble Sort runs in Θ(n^2) time If an array is in ascending order, we could make a small modification in Bubble Sort Inner for loop which is responsible for bubbling the kth largest element to the end in kth iteration. Whenever there is no swap after the completion of inner for loop of bubble sort in any iteration, we can declare that array is sorted in case of Bubble Sort taking O(n) time in Best Case.\nIII. Merge Sort runs in Θ(n) time Merge Sort relies on Divide and Conquer paradigm to sort an array and there is no such worst or best case input for merge sort. For any sequence, Time complexity will be given by following recurrence relation, T(n) = 2T(n/2) + Θ(n) // In-Place Merge algorithm will take Θ(n) due to copying an entire array. = Θ(nlogn)\nIV. Insertion sort runs in Θ(n) time Whenever a new element which will be greater than all the elements of the intermediate sorted sub-array ( because given array is sorted) is added, there won't be any swap but a single comparison. In n-1 passes we will be having 0 swaps and n-1 comparisons. Total time complexity = O(n) // N-1 Comparisons\n/// For an array already sorted in ascending order, Quicksort has a complexity Θ(n^2) [Worst Case] Bubblesort has a complexity Θ(n) [Best Case] Mergesort has a complexity Θ(n log n) [Any Case] Insertsort has a complexity Θ(n) [Best Case]"
+  },
+  {
+   "n": 15,
+   "stem": "Assume that we use Bubble Sort to sort n distinct elements in ascending order. When does the best case of Bubble Sort occur?",
+   "options": [
+    "When elements are sorted in ascending order",
+    "When elements are sorted in descending order",
+    "When elements are not sorted by any order",
+    "There is no best case for Bubble Sort. It always takes O(n*n) time"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 16,
+   "stem": "If we use Radix Sort to sort n integers in the range (n^k/2,n^k], for some k>0 which is independent of n, the time taken would be?",
+   "options": [
+    "Θ(n)",
+    "Θ(kn)",
+    "Θ(nlogn)",
+    "Θ(n^2)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Radix sort time complexity = O(wn)\nfor n keys of word size= w \n=>w = log(n^k) \nO(wn)=O(klogn.n) \n=> kO(nlogn)"
+  },
+  {
+   "n": 17,
+   "stem": "Consider an array of elements arr[5]= {5,4,3,2,1} , what are the steps of insertions done while doing insertion sort in the array.",
+   "options": [
+    "4 5 3 2 1 3 4 5 2 1 2 3 4 5 1 1 2 3 4 5",
+    "5 4 3 1 2 5 4 1 2 3 5 1 2 3 4 1 2 3 4 5",
+    "4 3 2 1 5 3 2 1 5 4 2 1 5 4 3 1 5 4 3 2",
+    "4 5 3 2 1 2 3 4 5 1 3 4 5 2 1 1 2 3 4 5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the insertion sort , just imagine that the first element is already sorted and all the right side Elements are unsorted, we need to insert all elements one by one from left to right in the sorted Array. Sorted : 5\nunsorted : 4 3 2 1 Insert all elements less than 5 on the left (Considering 5 as the key ) Now key value is 4 and array will look like this Sorted : 45 unsorted : 3 2 1 Similarly for all the cases the key will always be the newly inserted value and all the values will be compared to that key and inserted in to proper position"
+  },
+  {
+   "n": 18,
+   "stem": "Which is the correct order of the following algorithms with respect to their time Complexity in the best case?",
+   "options": [
+    "Merge sort > Quick sort >Insertion sort > selection sort",
+    "insertion sort < Quick sort < Merge sort < selection sort",
+    "Merge sort > selection sort > quick sort > insertion sort",
+    "Merge sort > Quick sort > selection sort > insertion sort"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In best case,\nQuick sort: O (nlogn)\nMerge sort: O (nlogn)\nInsertion sort: O (n)\nSelection sort: O (n^2)"
+  },
+  {
+   "n": 19,
+   "stem": "Which of the following statements is correct with respect to insertion sort?\n *Online - can sort a list at runtime\n *Stable - doesn't change the relative order of elements with equal keys.",
+   "options": [
+    "Insertion sort is stable, online but not suited well for large number of elements.",
+    "Insertion sort is unstable and online",
+    "Insertion sort is online and can be applied to more than 100 elements",
+    "Insertion sort is stable & online and can be applied to more than 100 elements"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Time taken by algorithm is good for small number of elements, but increases quadratically for large number of elements."
+  },
+  {
+   "n": 20,
+   "stem": "Consider the array A[] = {5,4,9,1,3}. Apply insertion sort to the array. If the cost associated with each sort (each insertion/pass) is 25 rupees, what is the total cost when the element 1 reaches the first position of the array?",
+   "options": [
+    "50",
+    "25",
+    "75",
+    "100"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option C is correct: ₹75.\nInsertion sort processes the array one element at a time (one insertion per pass). To move the element 1 (originally at index 3) to the first position, the algorithm performs the insertion passes for indices 1, 2 and 3 - a total of 3 insertions/passes.\nEach insertion/pass costs ₹25. Therefore the total cost up to the point when 1 reaches the first position is 3 × ₹25 = ₹75."
+  }
+ ]
+}

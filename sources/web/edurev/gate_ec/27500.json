@@ -1,0 +1,234 @@
+{
+ "url": "https://edurev.in/test/27500",
+ "title": "Test: VSBSC (Vestigial Sideband Suppressed Carrier)",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: VSBSC (Vestigial Sideband Suppressed Carrier) - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "VSB modulation is termed as ___________.",
+   "options": [
+    "Vestigial sideband",
+    "Vertical sideband",
+    "Single side-band",
+    "Variable sideband"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "VSB (vestigial sideband) transmission transmits one sideband fully and the other sideband partially thus, reducing the bandwidth requirement.\nThe spectrum of a vestigial sideband is as shown:\n\nVestigial Sideband Modulation (VSB) is used for video modulation in TV transmission due to the following reasons :\nVideo signal exhibits a large bandwidth and significant low-frequency content which suggests the use of VSB.  \nVSB (vestigial sideband) transmission transmits one sideband fully and the other sideband partially thus, reducing the bandwidth requirement.\nThe circuitry for demodulation in the receiver should be simple and therefore cheap. VSB demodulation uses simple envelope detection."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following statements are correct w.r.t. the vestigial sideband modulation?\n(i) As compared to SSB-SC, the bandwidth of the vestigial sideband becomes larger.\n(ii) The filter required needs to have a sharp cut-off.\n(iii) The transmitted vestige of the undesired sideband compensates for the loss of the wanted sideband.\n(iv) Vestigial sideband is used in TV for transmission of the picture and sound signals.\nChoose the correct answer from the code given below:",
+   "options": [
+    "(i) and (ii) are correct",
+    "(i) and (iv) are correct",
+    "(i) and (iii) are correct",
+    "(iii) and (iv) are correct"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "C - (i) and (iii) are correct.\n(i) SSB (single-sideband) transmits only one sideband and therefore its bandwidth equals the message bandwidth B. Vestigial sideband (VSB) transmits one full sideband plus a small portion (vestige) of the other sideband, so its total bandwidth is slightly larger than SSB but smaller than double-sideband. Hence statement (i) is true.\n(ii) One advantage of VSB over SSB is that it relaxes the filter steepness requirement. SSB needs a very sharp cutoff to isolate one sideband completely; VSB intentionally allows a vestige, so the filter need not have an extremely sharp cut-off. Therefore statement (ii) is false.\n(iii) The transmitted vestige is a small part of the suppressed sideband included to preserve low-frequency components of the baseband and to simplify demodulation without severe distortion. This vestige effectively compensates for information that would be lost near the carrier if only a perfect single sideband were used. Thus statement (iii) is true.\n(iv) VSB is widely used for the video (picture) carrier in analog TV because video signals have large bandwidth and significant low-frequency content. The sound in analog broadcast TV is typically transmitted on a separate FM audio carrier, not by the VSB video channel. Therefore statement (iv) as written (claiming both picture and sound) is false.\nCombining the above, the correct pair is (i) and (iii), so the answer is C."
+  },
+  {
+   "n": 3,
+   "stem": "A VSB transmitter that transmits 25% of the other sideband along with the wanted sideband radiates 0.625 kW when the modulation percentage is 60%. If we want to transmit the same message by an AM transmitter then the carrier power (in kW) required is",
+   "options": [
+    "6.56 kW",
+    "5.56 kW",
+    "4.56 kW",
+    "7.56 kW"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nVSB modulation is the process where a part of a signal called vestige is modulated along with one of the sidebands.\nA VSB signal is plotted as shown in the following figure:\n\nA guard band is a very small frequency width used to avoid interference.\nThe mathematical representation of the VSB wave is:\n\nV_m, q = Quardature component of V_m.\nf_c = Carrier frequency\nPower relation in VSB wave:\n\nF = represents a fraction\nK = modulation index\n\nCalculation:\nGiven that:\nP_VSB = 0.625, K = 60% = 0.6, F = 25% = 0.25\nPC = ?\nThen:\n\nOption (2) correct."
+  },
+  {
+   "n": 4,
+   "stem": "Vestigial sideband is most commonly used in-",
+   "options": [
+    "microwave transmission",
+    "Television transmission",
+    "Radio transmission",
+    "Telephony",
+    "All of the options"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "VSB (vestigial sideband) transmission transmits one sideband fully and the other sideband partially thus, reducing the bandwidth requirement.\nVestigial Sideband Modulation (VSB) is used for video modulation in TV transmission due to the following reasons:\nVideo signal exhibits a large bandwidth and significant low-frequency content which suggests the use of VSB.  \nVSB (vestigial sideband) transmission transmits one sideband fully and the other sideband partially thus, reducing the bandwidth requirement.\nThe circuitry for demodulation in the receiver should be simple and therefore cheap. VSB demodulation uses simple envelope detection.\n \nThe spectrum of a vestigial sideband is as shown:"
+  },
+  {
+   "n": 5,
+   "stem": "The frequency response H(ω) of a VSB filter is shown below.\n \n Find the VSB signal XVSB(t) when m(t) = a_1 cos ω_1t + a_2 cos ω_2t",
+   "options": [
+    "(a_1/8) cos (ω_c - ω_1)t + (2a_1/8) cos (ω_c + ω_1)t + a_2 cos (ω_c + ω_2)t",
+    "(a_1/8) cos (ω_c - ω_1)t + (3a_1/8) cos (ω_c + ω_1)t + (a_2/2) cos (ω_c + ω_2)t",
+    "(a_1/8) cos (ω_c - ω_2)t + (3a_1/8) cos (ω_c - ω_1)t",
+    "(a_1/4) cos (ω_c - ω_2t) + (2a_1/8) cos (ω_c + ω_1t + (a_2/4) cos (ω_c + ω_2)t"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9bb5a4c3-b852-4d0d-a962-a5b3cba1a4cb_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9bb5a4c3-b852-4d0d-a962-a5b3cba1a4cb_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nVSB (vestigial sideband) transmission transmits one sideband fully and the other sideband partially thus, reducing the bandwidth requirement.\nThe spectrum of a vestigial sideband is as shown:\n\nAnalysis:\nxDSB(t) = m(t) cos ω_ct\n= [a_1 cos ω_1t + a_2 cos ω_2t] cos ω_ct\n= a_1 cos ω_1t cos ω_ct + a_2 cos ω_2t cos ω_ct\n= a_1/2 [cos (ω_c - ω_1)t + cos (ω_c + ω_1)t] + a_2/2 [cos (ω_c - ω_2)t + cos (ω_c - ω_2)t\nso, these are the sinusoids that passes through H(ω) and are having gains\n0.25, 0.75, 0, 1\n∴ xDSB(t) = (a1/8) cos(ω_c - ω_1)t + (3a_1/8) cos(ω_c + ω_1)t + 0 + (a_2/2) cos(ω_c + ω_2)t"
+  },
+  {
+   "n": 6,
+   "stem": "Modulation system used for video modulation in TV transmission is",
+   "options": [
+    "DSB",
+    "VSB",
+    "SSB",
+    "SSBBC"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In TV Transmission the use of FM is made for Audio transmission and AM for Video transmission.\nVestigial Sideband modulation (VSB) is used for video modulation in TV transmission due to the following reasons :\nVideo signal exhibits a large bandwidth and significant low-frequency content which suggests the use of VSB.  \nVSB (vestigial side band) transmission transmits one side band fully and the other side band partially thus, reducing the bandwidth requirement.\nThe circuitry for demodulation in the receiver should be simple and therefore cheap. VSB demodulation uses a simple envelope detection."
+  },
+  {
+   "n": 7,
+   "stem": "When bandwidth is the major consideration a narrow and wide band FM can be approximated to?",
+   "options": [
+    "DSB-SC",
+    "SSB",
+    "VSB",
+    "AM"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For narrow and wide bands frequency modulation, modulation index is respectively smaller and greater than 1. When bandwidth is considered it can be approximated to AM."
+  },
+  {
+   "n": 8,
+   "stem": "In television transmission, the type of modulation used for video is",
+   "options": [
+    "DSB",
+    "SSB",
+    "VSB",
+    "FM"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In TV Transmission the use of FM is made for Audio transmission and AM for Video transmission.\nVestigial Sideband Modulation (VSB) is used for video modulation in TV transmission due to the following reasons :\nVideo signal exhibits a large bandwidth and significant low-frequency content which suggests the use of VSB.  \nVSB (vestigial sideband) transmission transmits one sideband fully and the other sideband partially thus, reducing the bandwidth requirement.\nThe circuitry for demodulation in the receiver should be simple and therefore cheap. VSB demodulation uses simple envelope detection.\nThe spectrum of a vestigial sideband is as shown:"
+  },
+  {
+   "n": 9,
+   "stem": "Which modulation is used in microwave band?",
+   "options": [
+    "Amplitude Modulation",
+    "Pulse Modulation",
+    "Frequency Modulation",
+    "Phase Modulation"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In pulse modulation, message signal in the form of pulses are varied with respect to width, amplitude or position. It is mostly used for radio navigation, microwave band and for many others."
+  },
+  {
+   "n": 10,
+   "stem": "Signal to quantization noise ratio in PCM system depends on _________",
+   "options": [
+    "sampling rate",
+    "signal bandwidth",
+    "number of quantization levels",
+    "nature of carrier wave"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pulse code modulation (PCM) is a digital form of communication. For demodulation of PCM, it is necessary to convert it into PAM. Quantization noise occurs in PCM only. Signal to quantization noise ratio depends on the number of quantization levels."
+  }
+ ]
+}

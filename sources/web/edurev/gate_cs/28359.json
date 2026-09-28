@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28359",
+ "title": "Test: Digital Logic - 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Digital Logic - 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A Boolean function f(A, B, C, D) = ∏ M(1, 2, 4, 7, 8, 11, 13, 14) is to be implemented using an 8-to-1 multiplexer with A, B, C as the select lines S_2, S_1, S_0 respectively. What should be the inputs I_0 to I_7 in terms of D?",
+   "options": [
+    "D', D, D, D', D, D', D', D",
+    "D, D', D', D, D', D, D, D'",
+    "D', D, D', D, D', D, D', D",
+    "D, D, D', D', D, D, D', D'"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Convert maxterms to minterms\nThe given Boolean function is in Product of Maxterms form:\nf(A, B, C, D) = ∏ M(1, 2, 4, 7, 8, 11, 13, 14)\nSince the total number of maxterms + minterms = 16 (for 4 variables), the minterms will be the missing terms:\nf(A, B, C, D) = ∑ m(0, 3, 5, 6, 9, 10, 12, 15)\nStep 2: Determine Multiplexer Inputs\nAn 8-to-1 multiplexer has 3 select lines (S₂, S₁, S₀) which are connected to A, B, C respectively. The input data lines are I₀ to I₇. Each input Iᵢ corresponds to two minterms based on the state of the fourth variable D.\nFor I₀ (A=0, B=0, C=0): Minterms 0 and 1. Only m0 is present. Thus, output is 1 when D=0 and 0 when D=1. So, I₀ = D'.\nFor I₁ (A=0, B=0, C=1): Minterms 2 and 3. Only m3 is present. Output is 1 when D=1. So, I₁ = D.\nFor I₂ (A=0, B=1, C=0): Minterms 4 and 5. Only m5 is present. Output is 1 when D=1. So, I₂ = D.\nFor I₃ (A=0, B=1, C=1): Minterms 6 and 7. Only m6 is present. Output is 1 when D=0. So, I₃ = D'.\nFor I₄ (A=1, B=0, C=0): Minterms 8 and 9. Only m9 is present. Output is 1 when D=1. So, I₄ = D.\nFor I₅ (A=1, B=0, C=1): Minterms 10 and 11. Only m10 is present. Output is 1 when D=0. So, I₅ = D'.\nFor I₆ (A=1, B=1, C=0): Minterms 12 and 13. Only m12 is present. Output is 1 when D=0. So, I₆ = D'.\nFor I₇ (A=1, B=1, C=1): Minterms 14 and 15. Only m15 is present. Output is 1 when D=1. So, I₇ = D.\nConclusion:\nThe inputs I₀ to I₇ are D', D, D, D', D, D', D', D."
+  },
+  {
+   "n": 2,
+   "stem": "What is the number of 1s in the binary representation of the decimal expression 3 × 4096 + 9 × 256 + 7 × 16 + 5?",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Simplify the given decimal expression\nThe expression is: 3 × 4096 + 9 × 256 + 7 × 16 + 5\nWe can recognize that these multipliers are powers of 16:\n4096 = 16³\n256 = 16²\n16 = 16¹\n5 = 5 × 16⁰\nSo, the expression can be written directly in hexadecimal as (3975)₁₆.\nStep 2: Convert Hexadecimal to Binary\nConvert each hexadecimal digit into its 4-bit binary equivalent:\n3 → 0011\n9 → 1001\n7 → 0111\n5 → 0101\nThe full binary representation is: 0011 1001 0111 0101\nStep 3: Count the number of 1s\nNumber of 1s in 0011 = 2\nNumber of 1s in 1001 = 2\nNumber of 1s in 0111 = 3\nNumber of 1s in 0101 = 2\nTotal number of 1s = 2 + 2 + 3 + 2 = 9."
+  },
+  {
+   "n": 3,
+   "stem": "Consider a synchronous sequential circuit with two D flip-flops A and B, and one input X. The D-input equations are D_A = A ⊕ X ⊕ B and D_B = (A ⊕ B)'. The initial state is AB = 00. If the input sequence X = 1, 0, 1, 1 is applied (from left to right, one per clock cycle), what is the state AB after the 4th clock pulse?",
+   "options": [
+    "00",
+    "01",
+    "10",
+    "11"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Understand the state transition equations\nThe flip-flop inputs determine the next state of the circuit:\nD_A = A ⊕ X ⊕ B\nD_B = (A ⊕ B)'\nThe initial state is A = 0, B = 0. The input sequence is X = 1, 0, 1, 1.\nStep 2: Trace the transitions for each clock pulse\nClock 1: Current state A=0, B=0, Input X=1\nD_A = 0 ⊕ 1 ⊕ 0 = 1\nD_B = (0 ⊕ 0)' = 1\nNext state: A=1, B=1\nClock 2: Current state A=1, B=1, Input X=0\nD_A = 1 ⊕ 0 ⊕ 1 = 0\nD_B = (1 ⊕ 1)' = 1\nNext state: A=0, B=1\nClock 3: Current state A=0, B=1, Input X=1\nD_A = 0 ⊕ 1 ⊕ 1 = 0\nD_B = (0 ⊕ 1)' = 0\nNext state: A=0, B=0\nClock 4: Current state A=0, B=0, Input X=1\nD_A = 0 ⊕ 1 ⊕ 0 = 1\nD_B = (0 ⊕ 0)' = 1\nNext state: A=1, B=1\nConclusion:\nAfter the 4th clock pulse, the state AB is 11."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the Boolean function F(A, B, C, D) = ∑ m(0, 1, 2, 5, 7, 8, 9, 10, 13, 15). How many essential prime implicants does this function have?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Plot the minterms on a Karnaugh Map (K-Map)\nThe function is F(A, B, C, D) = ∑ m(0, 1, 2, 5, 7, 8, 9, 10, 13, 15).\nPlacing 1s in the corresponding cells of a 4-variable K-Map:\nRow AB=00: m0=1, m1=1, m2=1, m3=0\nRow AB=01: m4=0, m5=1, m6=0, m7=1\nRow AB=11: m12=0, m13=1, m14=0, m15=1\nRow AB=10: m8=1, m9=1, m10=1, m11=0\nStep 2: Identify the Prime Implicants (PIs)\nBy grouping the 1s, we get the following largest possible groups of size 4:\nCorners (m0, m2, m8, m10) → Expression: B'D'\nMiddle column (m1, m5, m9, m13) → Expression: C'D\nBottom/top right quadrant (m5, m7, m13, m15) → Expression: BD\nTop left 2x2 (m0, m1, m8, m9) → Expression: B'C'\nStep 3: Find Essential Prime Implicants (EPIs)\nAn EPI is a prime implicant that covers at least one minterm which is not covered by any other PI.\nMinterms m2 and m10 are covered ONLY by the corner group (B'D'). Therefore, B'D' is an EPI.\nMinterms m7 and m15 are covered ONLY by the group (BD). Therefore, BD is an EPI.\nThe remaining 1s (m1, m5, m8, m9, m13) can be covered by multiple overlapping PIs (C'D and B'C'). None of these PIs contain a unique minterm, so they are not essential.\nConclusion:\nThere are exactly 2 essential prime implicants."
+  },
+  {
+   "n": 5,
+   "stem": "D flip flop can be made from a J-K flip flop by making",
+   "options": [
+    "J = K",
+    "J = K = 1",
+    "J = 0, K = 1",
+    "J = K̅"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "D flip flop:\nD flip flop has only one input terminal. The output of the D flip flop will be the same as the input. Hence, it is used in delay circuits.\nThe circuit is as shown below.\nLogic symbol:\n\nTruth table:\n\nCharacteristic equation: Q_n+1 = D\nThe D flip flop may be obtained from an S-R flip flop by just putting one inverter between the S and R as shown in the figure below.\nS = R̅\n\nThe D flip flop may be obtained from a J-K flip flop by just putting one inverter between the J and K as shown in the figure below.\nK = J̅\n\nT flip flop:\nT flip flop has only one input terminal. The output of the T flip flop will be toggled when the input is high on every new clock pulse. The output will be the same as the previous state when the input is low.\nThe circuit is as shown below.\nLogic symbol:\n\nTruth table:\n\nCharacteristic equation: Q_n+1 = TQ̅­_n + T̅Q_n\nThe T flip flop may be obtained from a J-K flip flop by making both the inputs are the same i.e. J = K."
+  },
+  {
+   "n": 6,
+   "stem": "Let X and Y be the 8-bit 2's complement representations of the decimal numbers −79 and −52 respectively. The sum Z = X + Y is computed using 8-bit 2's complement arithmetic. What is the hexadecimal representation of the result Z (ignoring carry out of the MSB), and does an arithmetic overflow occur?",
+   "options": [
+    "7D, Overflow occurs",
+    "7D, No overflow occurs",
+    "83, Overflow occurs",
+    "83, No overflow occurs"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Find the 8-bit 2's complement representation of −79\n+79 in binary: 01001111\n1's complement: 10110000\n2's complement (add 1): 10110001 = X (Hex: B1)\nStep 2: Find the 8-bit 2's complement representation of −52\n+52 in binary: 00110100\n1's complement: 11001011\n2's complement (add 1): 11001100 = Y (Hex: CC)\nStep 3: Perform Binary Addition\nAdd X and Y:\n  10110001\n+ 11001100\n------------\n1 01111101\n------------\nIgnoring the carry out of the MSB (the 9th bit), the 8-bit result is 01111101.\nConvert 01111101 to hexadecimal: 0111 = 7, 1101 = D. Thus, Z = 7D.\nStep 4: Check for Arithmetic Overflow\nAn overflow occurs in 2's complement arithmetic if the addition of two numbers with the same sign produces a result with the opposite sign.\nHere, X is negative (MSB = 1) and Y is negative (MSB = 1), but the result Z is positive (MSB = 0).\nAlternatively, the true sum is −79 + (−52) = −131, which falls outside the valid 8-bit signed range of [−128, +127].\nTherefore, an overflow occurs."
+  },
+  {
+   "n": 7,
+   "stem": "What is the minimum number of states required in a Moore state machine to detect the overlapping sequence '101' in an input bit stream?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Understand Moore Machine Requirements\nA Moore machine's output depends only on its current state. To detect the sequence '101' (with overlapping allowed), we need states to represent the progress made in matching the sequence.\nStep 2: Define the states\nWe can define the following states based on the longest matching prefix of '101' seen so far:\nS₀ (Initial State): Reset state, no matching sequence yet. Output = 0.\nS₁ (Seen '1'): The last input was '1'. Output = 0.\nS₂ (Seen '10'): The last two inputs were '10'. Output = 0.\nS₃ (Seen '101'): The last three inputs were '101'. Output = 1.\nStep 3: Define the transitions\nLet's check the transitions for each state upon receiving inputs 0 and 1:\nFrom S₀: Input 1 → go to S₁; Input 0 → stay in S₀.\nFrom S₁: Input 1 → stay in S₁ (suffix '1' matches prefix); Input 0 → go to S₂.\nFrom S₂: Input 1 → go to S₃ (completes '101'); Input 0 → go to S₀.\nFrom S₃: Input 1 → go to S₁ (overlapping sequence: the last '1' can start a new sequence); Input 0 → go to S₂ (the last two bits '10' can start a new sequence).\nConclusion:\nSince each state has a distinct role and unique output/transition behavior, none of them can be combined. Thus, a minimum of 4 states is required."
+  },
+  {
+   "n": 8,
+   "stem": "What is the 2's complement of 0011 0101 1001 1100?",
+   "options": [
+    "1100 1010 1100 1011",
+    "1100 1010 0110 0011",
+    "1100 1010 0110 0100",
+    "1100 1010 1111 1111"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\n1's complement of Binary: 1's complement of a Binary number is defined by the value obtained by inverting all the bit, i.e, 0 as 1 and 1 as 0.\n∴ 1's complement of 1100 0110 = 0011 1001\n2's complement of Binary: It is the sum of 1's complement of Binary number and 1 to the least significant bit (LSB).\n∴ 2's complement = 1's complement + 1 (LSB)\nCalculation:\nGiven Binary Number,\n0011 0101 1001 1100\n1's complement = 1100 1010 0110 0011\n2's complement = 1's complement + 1 (LSB)"
+  },
+  {
+   "n": 9,
+   "stem": "The IEEE 754 single precision floating point representation of a number is C1480000 in hexadecimal. What is the decimal value of the number?",
+   "options": [
+    "−12.5",
+    "−25.0",
+    "−6.25",
+    "−10.5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Convert Hexadecimal to Binary\nThe given IEEE 754 single precision hexadecimal representation is C1480000.\nC1480000 = 1100 0001 0100 1000 0000 0000 0000 0000\nStep 2: Extract Sign, Exponent, and Mantissa\nThe 32-bit floating-point format is divided into 1 sign bit, 8 exponent bits, and 23 mantissa bits:\nSign bit (S): 1 (The number is negative)\nBiased Exponent (E): 10000010₂ = 130₁₀\nMantissa (M): 10010000000000000000000\nStep 3: Calculate Actual Exponent and Fraction\nActual exponent = E − 127 = 130 − 127 = 3.\nIncluding the implicit leading 1 for normalized numbers, the significand is 1.M = 1.1001₂\nStep 4: Compute the Decimal Value\nValue = (−1)^S × (1.M) × 2^Exponent\nValue = −1.1001₂ × 2³\nMultiplying by 2³ shifts the binary point three places to the right:\nValue = −1100.1₂\nConvert the binary number to decimal:\n1100₂ = (1 × 8) + (1 × 4) = 12\n0.1₂ = 1 × 2⁻¹ = 0.5\nTotal decimal value = −12.5."
+  },
+  {
+   "n": 10,
+   "stem": "An 8-bit Johnson counter is initialized with the state 00000000. What will be the state of the counter (from MSB to LSB) after 11 clock pulses? Assume the shift is to the right, and the inverted LSB is fed back to the MSB.",
+   "options": [
+    "11111000",
+    "00111111",
+    "00011111",
+    "11100000"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Understand the operation of a Right-Shift Johnson Counter\nIn an N-bit right-shift Johnson counter, bits are shifted to the right at each clock pulse (from MSB towards LSB). The inverse of the LSB from the previous state is fed back into the MSB.\nStep 2: Trace the counter states\nInitial state: 00000000\nFor each pulse, New MSB = (Old LSB)'. Let's trace the sequence:\nPulse 1: LSB=0 → (LSB)'=1. Shift right → 10000000\nPulse 2: LSB=0 → (LSB)'=1. Shift right → 11000000\nPulse 3: LSB=0 → (LSB)'=1. Shift right → 11100000\nPulse 4: LSB=0 → (LSB)'=1. Shift right → 11110000\nPulse 5: LSB=0 → (LSB)'=1. Shift right → 11111000\nPulse 6: LSB=0 → (LSB)'=1. Shift right → 11111100\nPulse 7: LSB=0 → (LSB)'=1. Shift right → 11111110\nPulse 8: LSB=0 → (LSB)'=1. Shift right → 11111111\nNow, the LSB is 1. The inverse will be 0.\nPulse 9: LSB=1 → (LSB)'=0. Shift right → 01111111\nPulse 10: LSB=1 → (LSB)'=0. Shift right → 00111111\nPulse 11: LSB=1 → (LSB)'=0. Shift right → 00011111\nConclusion:\nAfter 11 clock pulses, the state of the counter is 00011111."
+  }
+ ]
+}

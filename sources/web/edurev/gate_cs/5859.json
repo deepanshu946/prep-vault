@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/5859",
+ "title": "Test: Communication & Congestion Control",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Communication & Congestion Control - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a sliding window protocol, the sender's window size is N and the receiver's window size is 1. If the protocol is Go-Back-N, what is the relationship between the sequence number space (S) and the sender window size (N) to avoid the ambiguity of duplicate acknowledgments?",
+   "options": [
+    "S ≥ N + 1",
+    "S ≥ 2N",
+    "S ≥ N",
+    "S ≤ N − 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the Go-Back-N (GBN) ARQ protocol, the receiver window size is always 1. To distinguish between new frames and retransmitted frames (in case of ACK loss), the available sequence numbers (S) must be greater than the sender's window size ( N ).\nThe condition is: Available Sequence Numbers ≥ Sender Window Size + 1 .\nTherefore, S ≥ N + 1 ."
+  },
+  {
+   "n": 2,
+   "stem": "A network uses CSMA/CD protocol with a bandwidth of 10 Mbps. The maximum propagation delay on the channel is 25 μs. What is the minimum size of the frame required to ensure proper collision detection?",
+   "options": [
+    "250 bits",
+    "250 bytes",
+    "500 bits",
+    "500 bytes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For CSMA/CD to work correctly, the transmission time (T_t) must be at least twice the propagation delay (T_p) so the sender is still transmitting when the collision signal arrives back.Condition:\nT_t ​≥ 2 × T_p​\nLet Frame size be L . L/Bandwidth ≥ 2 × 25μs\nL/(10 × 10^6) ≥ 50 × 10^−6\nL ≥ 50 × 10^−6 × 10 × 10^6 L ≥ 500 bits."
+  },
+  {
+   "n": 3,
+   "stem": "An organization is granted the block 16.0.0.0/8. The administrator wants to create 500 fixed-length subnets. What is the optimal subnet mask to accommodate this requirement while maximizing the number of hosts per subnet?",
+   "options": [
+    "255.255.0.0",
+    "255.255.128.0",
+    "255.192.0.0",
+    "255.255.224.0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need 500 subnets.We must borrow bits from the host part such that 2^x ≥ 500.\n2^8=256 (not enough)\n2^9=512 (enough)\nSo we need to borrow 9 bits for the subnet ID.The default mask for /8 is 255.0.0.0.\nNew mask adds 9 bits: 11111111.11111111.10000000.00000000\nIn decimal: 255.255.128.0."
+  },
+  {
+   "n": 4,
+   "stem": "Consider a TCP connection where the available bandwidth is 1 Gbps. The TCP sequence number field is 32 bits long. Approximately how long will it take for the sequence numbers to wrap around (be reused)?",
+   "options": [
+    "17 seconds",
+    "34 seconds",
+    "34 minutes",
+    "17 minutes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of unique bytes that can be numbered with 32 bits = 2^32 bytes ≈ 4.29 GB.\nBandwidth = 1 Gbps = 10^9 bits per second = 10^9/8 bytes per second = 125 MBps.\nWrap Around Time = (Total Data) / (Data Rate)Time = 2^32/(125 x 10^6) Time ≈ (4.29 x 10^9)/(0.125 x 10^9) ≈ 34.35 seconds."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following HTTP methods is NOT idempotent?",
+   "options": [
+    "GET",
+    "PUT",
+    "POST",
+    "DELETE"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An idempotent method means that multiple identical requests have the same effect as a single request.\nGET: Retrieving data multiple times doesn't change the server state (Idempotent).\nPUT: Uploading the same file to the same location multiple times results in the same file being there (Idempotent).\nDELETE: Deleting a resource; once deleted, subsequent deletes effectively do nothing (Idempotent).\nPOST: Submitting data (like a form) multiple times creates multiple entries or transactions (NOT Idempotent)."
+  },
+  {
+   "n": 6,
+   "stem": "Let us consider a statistical time division multiplexing of packets. The number of sources is 10. In a time unit, a source transmits a packet of 1000 bits. The number of sources sending data for the first 20 time units is 6, 9, 3, 7, 2, 2, 2, 3, 4, 6,1, 10, 7, 5, 8, 3, 6, 2, 9, 5 respectively. The output capacity of multiplexer is 5000 bits per time unit. Then the average number of back logged of packets per time unit during the given period is",
+   "options": [
+    "5",
+    "4.45",
+    "3.45",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is B\nHere we can spent at max 5 packets per Time unit 5000 /1000.\nSo Whatever which is not sent is backlog.\nSo First Time Unit => 6 ,\nBacklog in First time unit => 6-5 => 1 This one gets added to next Time units load\nSecond time unit => 9 + 1 (One from Previous Time Unit)\nBacklog in Second time Unit = 10-5 => 5 (This one gets added to next Time Units load.)\nTotal Backlog this way = 1+5+3+5+2+0+0+0+0+1+0+5+7+7+10+8+9+6+10+10=89\nAvg Backlog=89/20=4.45\nThe average number of backlogged of packets per time unit during the given period is 4.45 , (Option B) ."
+  },
+  {
+   "n": 7,
+   "stem": "On a TCP connection, current congestion window size is Congestion Window = 4 KB. The window size advertised by the receiver is Advertise Window = 6 KB. The last byte sent by the sender is Last Byte Sent = 10240 and the last byte acknowledged by the receiver is Last Byte Acked = 8192. The current window size at the sender is",
+   "options": [
+    "2048 bytes",
+    "4096 bytes",
+    "6144 bytes",
+    "8192 bytes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Ans should be (B)\nCurrent Sender window = min (Congestion Window, Advertised Window)= min(4KB, 6KB)= 4KB"
+  },
+  {
+   "n": 8,
+   "stem": "In the slow start phase of the TCP congestion algorithm, the size of the congestion window",
+   "options": [
+    "does not increase",
+    "increase linearly",
+    "increases quadratically",
+    "increases exponentially"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "increase is exponential in the Slow Start Phase.\nanswer = option D"
+  },
+  {
+   "n": 9,
+   "stem": "Consider an instance of TCP’s Additive Increase Multiplicative Decrease (AIMD) algorithm where the window size at the startof the slow start phase is 2 MSS and the threshold at the start of the first transmission is 8 MSS. Assume that a time out occurs during the fifth transmission. Find the congestion window size at the end of the tenth transmission.",
+   "options": [
+    "8 MSS",
+    "14 MSS",
+    "7 MSS",
+    "12 MSS"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Answer is correct , but method of solving is wrong .\nAt\nt=1, =>2mss\nt=2, =>4mss\nt=3, =>8mss\nt=4, =>9mss (after threshold additive increase)\nt=5, =>10mss (fails)\nThreshold will be reduced by n/2 i.e. 10/2 = 5.\nt=6, =>2mss\nt=7 =>4mss\nt=8, =>5mss\nt=9, =>6mss\nt=10, =>7mss.\nSo at the end of 10th transmission congestion window size will be 8 mss."
+  },
+  {
+   "n": 10,
+   "stem": "Let the size of congestion window of a TCP connection be 32 KB when a timeout occurs. The round trip time of the connection is 100 msec and the maximum segment size used is 2 KB. The time taken (in msec) by the TCP connection to get back to 32 KB congestion window is _________.",
+   "options": [
+    "900 msec",
+    "1000 msec",
+    "1100 msec",
+    "1200 msec"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  }
+ ]
+}

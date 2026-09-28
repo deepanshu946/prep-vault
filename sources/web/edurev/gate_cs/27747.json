@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27747",
+ "title": "Linear Search & Binary Search",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Linear Search & Binary Search - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the space complexity of the following binary search algorithm?\n int BinSearch(int a[], int n, int data)\n {\n int low = 0;\n int high = n-1;\n while (low <= high)\n {\n mid = low + (high-low)/2;\n if(a[mid] == data)\n return mid;\n else if(a[mid] < data)\n low = mid + 1;\n else\n high = mid - 1;\n }\n return -1;\n }",
+   "options": [
+    "O(n)",
+    "O(n^2)",
+    "O(log n)",
+    "O(1)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Binary search is also called a half-interval search. It compares the required value with a middle element.\nGenerally, space complexity is the extra space that we are needed in the algorithm.\nIn a binary search, we have just a comparison between the array element and data element to be searched.\nSince no extra space is needed: Space complexity: O(1)\nImportant Points:\nIn space complexity, an array that contains the original data is not included because it is already given and we have not added any extra space apart from that.\nThe time complexity of binary search: O(log n)"
+  },
+  {
+   "n": 2,
+   "stem": "Choose true statement :\n (I) Binary search is faster than linear search.\n (II) Binary search may not be applied on all the input lists on which linear search can be applied.",
+   "options": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is option C.\nConcept:\nStatement 1: Binary search is faster than linear search.\nTrue, Unless the array size is tiny, binary search is faster than linear search. However, sorting the array is required before doing a binary search. In contrast to binary search, there exist specialized data structures created for quick searching, such as hash tables.\nStatement 2:Binary search may not be applied on all the input lists on which linear search can be applied.\nTrue, Binary search is applied only on the sorted list it can not apply to an unsorted list. Whereas linear search is applicable for all types of lists. It means the sorted or unsorted type of lists.\nHence the correct answer is Both I and II."
+  },
+  {
+   "n": 3,
+   "stem": "For which of the following tasks, stack is not suitable data structure?\n (a) Binary search in an array\n (b) Breadth first search\n (c) Implementing function calls\n (d) Process scheduling",
+   "options": [
+    "(b) and (d)",
+    "(b) and (c)",
+    "(a) and (c)",
+    "(c) and (d)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept :\nStack is a data structure in which elements can be inserted and deleted only from one end i.e. top of the stack. It follows the LIFO property i.e. last in first out.\nExplanation:\n(a) Binary search in an array\nBinary search in an array can be performed with the help of stack.  Binary search works on the divide and conquer approach and finds the middle element and then perform the search in the left side if element is smaller than the middle element otherwise search proceed in the right of middle element.\n(b) Breadth first search\nBreadth first search is graph traversal algorithm. It uses queue data structure to traverse the graph or the tree. It is also used to find the connected components in a graph.\n(c) Implementing function calls\nFunction calls are implemented using the stack data structure. As, when a function call arrives then the state or the data currently operated on is stored on the stack where it is resumed after the execution of function call.\n(d) Process scheduling\nProcess scheduling is implemented using the queue data structure . Ready queue is maintained for the processes which are ready for the execution."
+  },
+  {
+   "n": 4,
+   "stem": "The minimum number of comparisons for a particular record among 32 sorted records through binary search method will be:",
+   "options": [
+    "16",
+    "5",
+    "8",
+    "2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nBinary search: Binary search follows the divide and conquer approach. To search for an element, first find the middle element, if a match found, then return the location. Otherwise, if the element is less than the middle element search will proceed in the left half, else the search will proceed into the right half.\nExplanation:\nRecurrence relation for binary search :\nT(n) = T(n/2) + 1\nTime Complexity of this algorithm: O(log2n)\nHere, we have to apply the binary search on 32 elements. So, it will take log232 = 5 comparisons to search for the element."
+  },
+  {
+   "n": 5,
+   "stem": "What is the worst-case number of arithmetic operations performed by recursive binary search on a sorted array of size n?",
+   "options": [
+    "θ(n)",
+    "θ(√n)",
+    "θ(log_2(n))",
+    "θ(n^2)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is option 3:\nKey Points\nBinary search has the Worst-case and avg case time complexity O(log2n) and best case O(1) in an array. So, it is can also be written as θ(log2n) and θ (1).\nNo of arithmetic operations will be θ (logn) in the worst case as every comparison needs 2 operations + and / by 2."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following array A, and the searching element is X. How many comparisons are required to search an element X in array A.\n A[ ]= {25, 45, 87, 21, 18, 49, 13, 115, 83, 65}\n X = 83",
+   "options": [
+    "7",
+    "8",
+    "10",
+    "9"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is option C.\nConcept:\nLinear search is a sequential searching strategy in which we start at one end of the list and examine each member until we find the target element. It is the most basic search algorithm.\nThe given data is,\nA[ ]= {25, 45, 87, 21, 18, 49, 13, 115, 83, 65}\nX = 83\nExplanation:\nCompare element 25 with 83.\nHence the search is not successful and continues the program.\nCompare element 45 with 83.\nHence the search is not successful and continues the program.\nCompare element 87 with 83.\nHence the search is not successful and continues the program.\nCompare element 21 with 83.\nHence the search is not successful and continues the program.\nCompare element 18 with 83.\nHence the search is not successful and continues the program.\nCompare element 49 with 83.\nHence the search is not successful and continues the program.\nCompare element 13 with 83.\nHence the search is not successful and continues the program.\nCompare element 115 with 83.\nHence the search is not successful and continues the program.\nCompare element 83 with 83.\nHence the search is successful and exits the program.\nTotal comparsions are=9.\nHence the correct answer is 9."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following is/are true about the search in an array data structure with N element?\n I. linear search is also called random search\n II. At worst case, the number of comparisons needed in linear search is N",
+   "options": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If an element is a search in an array data structure in a sequence, then it is linear search or sometimes also called sequential search\nThe worst-case in searching arises: If the element is not found or the element to search is the last element; The worst-case number of comparisons is N. Bacause in linear search the search is performed in a sequence from first to last element."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following is/are true about the search in an array data structure with N element?\n I. linear search is also called random search\n II. At worst case, the number of comparisons needed in linear search is N",
+   "options": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If an element is a search in an array data structure in a sequence, then it is linear search or sometimes also called sequential search\nThe worst-case in searching arises: If the element is not found or the element to search is the last element; The worst-case number of comparisons is N. Bacause in linear search the search is performed in a sequence from first to last element."
+  },
+  {
+   "n": 9,
+   "stem": "In binary search, the key to be searched is compared with the element in the __________ of a sorted list.",
+   "options": [
+    "End",
+    "Front",
+    "Middle",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nThe binary search algorithm is used to find a specific element in a sorted array. The target value is compared to the array's middle element in a binary search.\nKey Points\nSequential search is substantially less efficient than binary search. The elements must, however, be presorted before using the binary search method.\nIt works by dividing the area of the list that could contain the item in half until the number of possible sites is reduced to just one.\nBinary search is an efficient algorithm and is better than linear search in terms of time complexity.\nBecause it splits the array into two half as part of the process, it's called binary. A binary search will initially compare the item in the middle of the array to the search terms.\n​​​​​​​"
+  },
+  {
+   "n": 10,
+   "stem": "Consider an array A of size n, where n is large. You need to search for an element X. Which of the following statements is TRUE regarding the efficiency of using linear search vs. binary search in this scenario?",
+   "options": [
+    "Linear search is always faster than binary search for all values of n.",
+    "Binary search is faster than linear search in all cases, regardless of whether the array is sorted.",
+    "Linear search is preferable for an unsorted array, while binary search is preferable only if the array is sorted.",
+    "Linear and binary search have the same time complexity for searching an element in an unsorted array."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Linear Search: Works for both sorted and unsorted arrays with O(n) time complexity in the worst case.\nBinary Search: Requires a sorted array and has O(log n) time complexity, making it much faster for large values of n.\nSorting an unsorted array before using binary search takes O(n log n) time, making linear search preferable when the array is not sorted.\nSince binary search cannot be applied directly to unsorted data, linear search is better for unsorted arrays, and binary search is better for sorted arrays.\nThus, Option C is correct."
+  }
+ ]
+}

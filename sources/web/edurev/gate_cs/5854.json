@@ -1,0 +1,408 @@
+{
+ "url": "https://edurev.in/test/5854",
+ "title": "Test: Number Representations- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Number Representations- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The\n 16  -bit\n 2` s complement representation of an integer is\n 1111  1111 1111    0101 ; its decimal representation is ______________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "for 2's complement  1 111 1111 1111 0101 →2′scomplement→2′scomplement  1 000 0000 0000 1011\n1st bit is same not involved in 2's complement same with 1's complement. since msb bit for sign.\nTake one's complement and add 1 we get 11, and as it is negative number we get answer as -11"
+  },
+  {
+   "n": 2,
+   "stem": "Let X be the number of distinct 16-bit integers in 2`s complement representation. Let Y be the number of distinct -bit integers in sign magnitude representation Then X - Y is______.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "For N bits, Distinct values represented in 2's complement is -2^n-1 to 2^n-1 -1\nDistinct values represented in Signed Magnitude is -(2^n-1 -1) to 2^n-1 -1\nDifference is 1."
+  },
+  {
+   "n": 3,
+   "stem": "Define the value of r in the following:",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c4d27112-71d8-4f77-ad56-2b14713599b2_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c4d27112-71d8-4f77-ad56-2b14713599b2_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "4r+1=40+9\n4r=48\nr=12"
+  },
+  {
+   "n": 4,
+   "stem": "Consider the number given by the decimal expression:\n \n The number of 1’s in the unsigned binary representation of the number is ______",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9c5fefa7-8731-4fff-8bf7-9f1d7fe373f6_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9c5fefa7-8731-4fff-8bf7-9f1d7fe373f6_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "Hex representation of given no. is (9753)_16\nIts binary representation is (1001 0111 0101 0011)_2 The no. of 1's is 9"
+  },
+  {
+   "n": 5,
+   "stem": "Convert the following numbers in the given bases into their equivalents in the desired bases:\n (110.101)_2 = (x)10",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "a. 1 * 2^2 + 1 * 2^1 + 0 * 2^0 + 1 * 2^-1 + 0 * 2^-2 + 1 * 2^-3 = 6.625"
+  },
+  {
+   "n": 6,
+   "stem": "The number of 1's in the binary representation of (3*4096 + 15*256 + 5*16 + 3) are:",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I suggest following approach , here we can clearly see that numbers are getting multiplied by powers of 16. So this is nothing but Hexadecimal number in disguise."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following floating-point number representation.\n \n The exponent is in 2’s complement representation and mantissa is in the sign magnitude representation. The range of the magnitude of the normalized numbers in this representation is",
+   "options": [
+    "0 to 1",
+    "0.5 to 1",
+    "2^-23 to 0.5",
+    "0.5 to (1-2^-23)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_51e0fb22-a3fc-4f58-8a86-a9c9d7d0f124_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_51e0fb22-a3fc-4f58-8a86-a9c9d7d0f124_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here, we are asked \"magnitude\" - so we just need to consider the mantissa bits.\nAlso, we are told \"normalized representation\"- so most significant bit of mantissa is always 1 (this is different from IEEE 754 normalized representation where this 1 is omitted in representation, but here it seems to be added on the right of decimal point as seen from options).\nSo, the maximum value of mantissa will be 23 1's where a decimal point is assumed before first 1. So, this value will be 1- 2^-23.\nDue to the 1 in normalized representation, the smallest positive number will be 1 followed by 23 0's which will be 2^-1 = 0.5\nGiven that mantissa is sign magnitude representation so 1 bit for sign and remaining 23 bits for mantissa and  we have to find the range of mantissa in normalized form ....\nso smallest will be = .100.....0(normalize form) which is 2^(-1) = .5\nand for largest will be .111....1 which is 1-2^(-23) .\nso range will be .5 to (1-2^(-23))"
+  },
+  {
+   "n": 8,
+   "stem": "The value of the radix r is:",
+   "options": [
+    "10",
+    "8",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d752c930-73d5-40a9-9364-1621b6cdc631_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d752c930-73d5-40a9-9364-1621b6cdc631_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2r^2 + 2r + 4 = r^2 + 6r+ 9\nr^2 - 4r -5 = 0\nr^2 -5r +r - 5 = 0\n(r-5)(r+1)=0\nr can not be -1\nso r = 5 is correct answer"
+  },
+  {
+   "n": 9,
+   "stem": "The octal representation of an integer is (342)_8. If this were to be treated as an eight-bit integer in an 8085 based computer, its decimal equivalent is",
+   "options": [
+    "226",
+    "-98",
+    "76",
+    "-30"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we treat this as an 8 bit integer, the first bit becomes sign bit and since it is \"1\", number is negative. Computer uses 2's complement representation for negative numbers and hence the decimal equivalent will be"
+  },
+  {
+   "n": 10,
+   "stem": "Suppose the domain set of an attribute consists of signed four digit numbers. What is the percentage of reduction in storage space of this attribute if it is stored as an integer rather than in character form?",
+   "options": [
+    "80%",
+    "20%",
+    "60%",
+    "40%"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I assume byte addressable memory- nothing smaller than a byte can be used.\nWe have four digits. So, to represent signed 4 digit numbers we need 5 bytes- 4 for four digits and 1 for the sign (like -7354). So, required memory = 5 bytes\nNow, if we use integer, the largest number needed to represent is 9999 and this requires 2 bytes of memory for signed representation.\nSo, memory savings while using integer is"
+  },
+  {
+   "n": 11,
+   "stem": "Zero has two representations in",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Sign Magnitude\n+0 = 0000\n-0 = 1000\n1's complement\n+0 = 0000\n-0 = 1111"
+  },
+  {
+   "n": 12,
+   "stem": "The number 43 in 2's complement representation is",
+   "options": [
+    "01010101",
+    "11010101",
+    "00101011",
+    "10101011"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2's complement representation is not same as 2's complement of a number. In 2's complement representation positive integers are represented in its normal binary form while negative numbers are represented in its 2's complement form. So (c) is correct here."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the values of A = 2.0 x 10^30, B = -2.0 x 10^30 , C = 1.0, and the sequence \n \n executed on a computer where floating point numbers are represented with 32 bits. The values for X and Y will be",
+   "options": [
+    "X = 1.0, Y = 1.0",
+    "X = 1.0, Y = 0.0",
+    "X = 0.0, Y = 1.0",
+    "X = 0.0, Y = 0.0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f42b942e-61f9-484d-8500-f591e47039c9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f42b942e-61f9-484d-8500-f591e47039c9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given 32 bits representation. So, the maximum precision can be 32 bits (In 32-bit IEEE representation, maximum precision is 24 bits but we take best case here). This means approximately 10 digits.\nA = 2.0 * 10^30, C = 1.0\nSo, A + C should make the 31^st digit to 1, which is surely outside the precision level of A (it is 31^st digit and not 31^st bit).\nSo, this addition will just return the value of A which will be assigned to Y. So, Y + B will return 0.0 while X + C will return 1.0. \nB choice."
+  },
+  {
+   "n": 14,
+   "stem": "The 2's complement representation of (-539)_10 in hexadecimal is",
+   "options": [
+    "ABE",
+    "DBC",
+    "DE5​",
+    "9E7"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "539 = 512 + 16 + 8 + 2 + 1 = 2^9 + 2^4 + 2^3 + 2^1 + 2^0\n = (1000011011)_2\nNow all answers have 12 bits, so we add two 0's at beginning = (001000011011)_2\nTo convert to 2's complement invert all bits till the rightmost 1, which will be (110111100101)_2\n= (1101 1110 0101)_2\n= (DE5)_16"
+  },
+  {
+   "n": 15,
+   "stem": "The decimal value 0.25",
+   "options": [
+    "s equivalent to the binary value 0.1",
+    "is equivalent to the binary value 0.01",
+    "is equivalent to the binary value 0.00111...",
+    "cannot be represented precisely in binary"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1st Multiplication Iteration Multiply 0.25 by 2\n0.25 x 2 = 0.50(Product)         Fractional part=0.50  \nCarry=0    (MSB)\n2nd Multiplication Iteration\nMultiply 0.50 by 2\n0.50 x 2 = 1.00(Product)         Fractional part = 1.00\nCarry = 1(LSB)   \nThe fractional part in the 2nd iteration becomes zero and hence we stop the multiplication iteration.\nCarry from the 1st multiplication iteration becomes MSB and  carry from 2nd iteration becomes LSB\nSo the Result is 0.01"
+  },
+  {
+   "n": 16,
+   "stem": "The 2's complement representation of the decimal value -15 is",
+   "options": [
+    "1111",
+    "11111",
+    "111111",
+    "10001"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "is the correct ans.In 2's complement representation, positive numbers are represented in simple binary form and negative numbers are represented in its 2's complement form. So, for -15, we have to complement its binary value -01111 and add a 1 to it, which gives 10001. Option D."
+  },
+  {
+   "n": 17,
+   "stem": "Sign extension is a step in",
+   "options": [
+    "floating point multiplication",
+    "signed 16 bit integer addition",
+    "arithmetic left shift",
+    "converting a signed integer from one size to another"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "is the answer. Sign extension (filling the upper bits using the sign bit) is needed while increasing the number of bits for representing a number. For positive numbers, 0 is extended and for negative numbers 1 is extended."
+  },
+  {
+   "n": 18,
+   "stem": "In 2's complement addition, overflow",
+   "options": [
+    "is flagged whenever there is carry from sign bit addition",
+    "cannot occur when a positive value is added to a negative value",
+    "is flagged when the carries from sign bit and previous bit match",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "is the answer. When a positive value and negative value are added overflow never happens."
+  },
+  {
+   "n": 19,
+   "stem": "Assuming all numbers are in 2’s complement representation, which of the following numbers is divisible by 11111011?",
+   "options": [
+    "11100111",
+    "11100100",
+    "11010111",
+    "11011011"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "MSB of 2's compliment number has a weight of - 2^(n-1).\n(Trick: (from reversing sign extension) just skip all leading 1's from MSB expect but 1, and then calculate the value as normal signed binary rep. ) so by calculating, we get the given number is -5 in decimal. and options are \na. -25\nb. -28\nc. -41\nd. -37\nTherefore it is clear that - 25 is divisible by - 5. so we can say that (a.) is correct."
+  },
+  {
+   "n": 20,
+   "stem": "If 73_x (in base-x number system) is equal to 54_y (in base y-number system), the possible values of x and y are",
+   "options": [
+    "8, 16",
+    "10, 12",
+    "9, 13",
+    "8, 11"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "x * 7 + 3 = 5 * y + 4 => 7x = 5y + 1. Only option satisfying this is D."
+  }
+ ]
+}

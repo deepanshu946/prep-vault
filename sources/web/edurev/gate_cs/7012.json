@@ -1,0 +1,250 @@
+{
+ "url": "https://edurev.in/test/7012",
+ "title": "Test: Reference Models - 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Reference Models - 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "An application generates a message of length 2000 bytes. It is sent over a network using the TCP/IP model. The transport layer uses TCP with a 20-byte header, the network layer uses IPv4 with a 20-byte header, and the data link layer uses Ethernet with a 14-byte header and a 4-byte Frame Check Sequence (FCS). If the Maximum Transmission Unit (MTU) of the underlying network is 1500 bytes (which includes the IPv4 header), how many bytes in total will be transmitted over the physical link for this message?",
+   "options": [
+    "2116",
+    "2076",
+    "2136",
+    "2146"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct answer: Option A - 2116 bytes\nSince the MTU = 1500 bytes includes the IPv4 header, the maximum IP payload is 1500 - 20 = 1480 bytes.\nThis IP payload carries the TCP header and application data, so the maximum TCP data per IP packet is 1480 - 20 = 1460 bytes.\nNumber of TCP segments required = ceil(2000 ÷ 1460) = 2.\nFirst packet: IP packet size = 1500 bytes. Ethernet overhead = 14 + 4 = 18 bytes. First frame on the physical link = 1500 + 18 = 1518 bytes.\nSecond packet: remaining TCP data = 2000 - 1460 = 540 bytes.\nIP payload for second packet (TCP header + data) = 540 + 20 = 560 bytes.\nSecond IP packet size (IP header + payload) = 20 + 560 = 580 bytes.\nSecond frame on the link = 580 + 18 = 598 bytes.\nTotal bytes transmitted over the physical link = 1518 + 598 = 2116 bytes."
+  },
+  {
+   "n": 2,
+   "stem": "Match the following protocols to their respective layers in the TCP/IP model:\nList I:\nP. DNS\nQ. ICMP\nR. UDP\nS. HDLC\nList II:\n1. Application layer\n2. Transport layer\n3. Network layer\n4. Data link layer",
+   "options": [
+    "P-1, Q-3, R-2, S-4",
+    "P-1, Q-4, R-2, S-3",
+    "P-2, Q-3, R-1, S-4",
+    "P-1, Q-2, R-3, S-4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option: A\nDNS operates at the application layer because it provides name-resolution services used directly by applications.\nICMP is used for network diagnostics and error reporting and works alongside IP; therefore it belongs to the network layer.\nUDP provides a connectionless, process-to-process service using ports and checksums and is a transport layer protocol.\nHDLC is a bit-oriented protocol responsible for framing and link control over a physical medium; these functions place it in the data link layer.\nHence the correct matching is P-1, Q-3, R-2, S-4, which corresponds to option A."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following statements about the OSI and TCP/IP reference models is/are correct?\n\nI. The OSI model explicitly distinguishes between services, interfaces, and protocols.\nII. The original TCP/IP model incorporates both connection-oriented and connectionless services in the network layer.\nIII. In the TCP/IP model, the functionalities of the OSI session and presentation layers are absorbed into the application layer.",
+   "options": [
+    "I and III only",
+    "I and II only",
+    "II and III only",
+    "I, II, and III"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - I and III only\n\nStatement I is correct because the OSI model was designed to separate the concepts of services (what a layer offers to the layer above), interfaces (how a layer is accessed), and protocols (the rules for communication between peer entities), making those distinctions explicit in its layered architecture.\n\nStatement II is incorrect because the Internet layer of the TCP/IP model (implemented by IP) provides a connectionless packet delivery service; connection-oriented behaviour in the TCP/IP suite is provided by the Transport layer (for example, TCP), not by the network/Internet layer.\n\nStatement III is correct because the functions attributed to the OSI session and presentation layers are not separate layers in the TCP/IP model; those responsibilities are handled within the application layer or by application protocols.\n\nSince Statements I and III are true and Statement II is false, the correct choice is Option A."
+  },
+  {
+   "n": 4,
+   "stem": "Consider an HTTP client retrieving a single web page containing 3 embedded images. The client and server communicate over a single TCP connection with persistent HTTP/1.1 (without pipelining). Let RTT be the round-trip time between the client and the server. Assuming zero transmission time and server processing time, what is the total time taken to completely receive the base HTML page and all 3 images from the time the client initiates the TCP connection?",
+   "options": [
+    "4 RTT",
+    "5 RTT",
+    "6 RTT",
+    "8 RTT"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 5 RTT\n\nEstablishing the single TCP connection requires the TCP three-way handshake, which takes 1 RTT.\n\nSending the HTTP request for the base HTML and receiving its response over the established connection requires one round trip, i.e., 1 RTT.\n\nBecause the connection is persistent but HTTP/1.1 without pipelining is used, requests for the embedded resources cannot be pipelined on the same connection; each image request and its response therefore takes 1 RTT and must be done sequentially on that connection.\n\nThere are three images, so the three image requests together take 3 RTT.\n\nAdding the times: 1 RTT (TCP handshake) + 1 RTT (HTML) + 3 RTT (three images) = 5 RTT. Hence the total time is 5 RTT."
+  },
+  {
+   "n": 5,
+   "stem": "Consider a TCP Reno connection with a maximum segment size (MSS) of 1000 bytes. The current congestion window (cwnd) size is 8000 bytes and the slow start threshold (ssthresh) is 16000 bytes. If 3 consecutive duplicate acknowledgments are received, what will be the new values of ssthresh and cwnd?",
+   "options": [
+    "ssthresh = 4000 bytes, cwnd = 7000 bytes",
+    "ssthresh = 4000 bytes, cwnd = 4000 bytes",
+    "ssthresh = 8000 bytes, cwnd = 4000 bytes",
+    "ssthresh = 4000 bytes, cwnd = 1000 bytes"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - ssthresh = 4000 bytes, cwnd = 7000 bytes\n\nOn receiving three duplicate acknowledgements TCP Reno performs fast retransmit and enters fast recovery, where the slow start threshold is reduced to half the current congestion window.\n\nssthresh = cwnd / 2 = 8000 / 2 = 4000 bytes\n\nDuring fast recovery TCP sets the congestion window to the reduced threshold plus 3 × MSS to account for the three duplicate ACKs already received.\n\ncwnd = ssthresh + 3 × MSS = 4000 + 3 × 1000 = 7000 bytes\n\nThus the updated values are ssthresh = 4000 bytes and cwnd = 7000 bytes, matching the stated option."
+  },
+  {
+   "n": 6,
+   "stem": "A network uses a subnet mask of 255.255.255.224. If the subnet address is 192.168.1.64, which of the following is a valid host IP address within this subnet?",
+   "options": [
+    "192.168.1.63",
+    "192.168.1.95",
+    "192.168.1.80",
+    "192.168.1.96"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option C - 192.168.1.80 is a valid host address.\nWith subnet mask 255.255.255.224 (prefix /27), the block size in the last octet is 256 - 224 = 32.\nNetwork addresses occur at multiples of 32 in the last octet: 0, 32, 64, 96, ...\nFor the network starting at 192.168.1.64, the broadcast address is 192.168.1.95 (broadcast = network + 32 - 1).\nUsable host addresses run from 192.168.1.65 to 192.168.1.94 (i.e., network + 1 through broadcast - 1).\n192.168.1.80 falls inside this usable range, so it can be assigned to a host.\n192.168.1.63 is the broadcast of the previous subnet and is not usable for a host.\n192.168.1.95 is the broadcast address of the given subnet and is not usable for a host.\n192.168.1.96 is the network address of the next subnet and is not usable for a host.\nTherefore, the correct choice is Option C."
+  },
+  {
+   "n": 7,
+   "stem": "Consider a bit-oriented framing protocol that uses bit stuffing to ensure transparency. The flag sequence is 01111110. The payload data to be sent is 01111101111110. What will be the transmitted bit string (excluding the start and end flags)?",
+   "options": [
+    "0111110011111010",
+    "011111011111010",
+    "011111001111110",
+    "011111011111100"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 0111110011111010\n\nBit stuffing rule: after every sequence of five consecutive 1s the transmitter inserts a single 0 to prevent confusion with the flag pattern.\n\nScanning the data left to right, the first run of five consecutive 1s is followed by a 0; a 0 is inserted immediately after the five 1s, so the original single 0 becomes two zeros in succession.\n\nThe later run contains six consecutive 1s; after the first five of these a 0 is inserted, then the sixth 1 is transmitted, followed by the original trailing 0.\n\nPutting all parts together produces the final transmitted (stuffed) bit string 0111110011111010, which is Option A."
+  },
+  {
+   "n": 8,
+   "stem": "A 10 Mbps Ethernet network uses CSMA/CD. The propagation speed of signals in the transmission medium is 2 × 10⁸ m/s. If the minimum frame size is 512 bits, what is the maximum length of the cable between two stations to ensure that collisions can be correctly detected?",
+   "options": [
+    "2560 meters",
+    "5120 meters",
+    "10240 meters",
+    "1280 meters"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 5120 meters\n\nFor correct collision detection under CSMA/CD, the frame transmission time must be at least the round-trip propagation delay.\n\nt_tx = frame size ÷ data rate\n\nt_tx = 512 bits ÷ 10 Mbps = 512 ÷ (10 × 10^6) s\n\nt_tx = 51.2 × 10^-6 s = 51.2 μs\n\nMaximum one-way propagation time = t_tx ÷ 2 = 25.6 × 10^-6 s\n\nDistance = propagation speed × one-way time\n\nDistance = 2 × 10^8 m/s × 25.6 × 10^-6 s = 5120 meters\n\nTherefore the maximum cable length is 5120 meters, which matches Option B."
+  },
+  {
+   "n": 9,
+   "stem": "In a network utilizing the distance vector routing protocol, routing loops can occur. Which of the following mechanisms is NOT used to prevent or mitigate the count-to-infinity problem?",
+   "options": [
+    "Split horizon",
+    "Route poisoning",
+    "Hold-down timers",
+    "Link-state advertisements"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - Link-state advertisements\n\nSplit horizon avoids telling a neighbour about a route that was learned from that neighbour, which helps stop routing information from immediately reversing direction and forming a loop.\n\nRoute poisoning marks a failed route with an infinite metric (for example, 16 in RIP) so neighbours recognise it as unreachable instead of slowly incrementing its metric.\n\nHold-down timers suppress acceptance of inferior or suspect updates for a period of time, preventing transient or incorrect information from causing rapid metric increases.\n\nLink-state advertisements are the mechanism used by link-state protocols to distribute topology information so each router can build a complete view of the network; they are not a mitigation technique used within vector-based protocols to prevent the count-to-infinity problem. In other words, LSAs belong to a different routing approach rather than being a loop-avoidance feature of vector protocols."
+  },
+  {
+   "n": 10,
+   "stem": "Consider an asymmetric key cryptography system where Alice wants to send a confidential message to Bob, while also ensuring that Bob can verify the message actually came from Alice. Let E(M, K) denote the encryption of message M using key K. PU_X and PR_X denote the public and private keys of entity X, respectively. Which of the following operations should Alice perform on the message M before transmitting it?",
+   "options": [
+    "E( E(M, PR_Alice), PU_Bob )",
+    "E( E(M, PU_Bob), PR_Alice )",
+    "E( E(M, PU_Alice), PR_Bob )",
+    "E( E(M, PR_Bob), PU_Alice )"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - E( E(M, PR_Alice), PU_Bob )\n\nApplying PR_Alice to the message acts as a digital signature, because the result can be checked by anyone holding PU_Alice, thereby providing authentication of the sender.\n\nEncrypting the signed result with PU_Bob ensures confidentiality, since only the holder of PR_Bob can decrypt the outer layer and recover the signed message.\n\nOn receipt, the holder of PR_Bob first decrypts the outer encryption to obtain the signed data, and then uses PU_Alice to verify the signature; successful verification confirms the message originated from Alice and that the plaintext was not altered.\n\nThe order is important: signing first and then encrypting provides both authentication and confidentiality for the intended recipient, which is why the chosen operation is correct."
+  },
+  {
+   "n": 11,
+   "stem": "An IP router receives an IPv4 datagram of length 4000 bytes (including a 20-byte IPv4 header). The router must forward this datagram over a link with a Maximum Transmission Unit (MTU) of 1500 bytes. Which of the following sets of values for the Total Length, More Fragments (MF) flag, and Fragment Offset field is correct for the second fragment?",
+   "options": [
+    "Total Length = 1500, MF = 1, Offset = 185",
+    "Total Length = 1480, MF = 1, Offset = 1480",
+    "Total Length = 1500, MF = 0, Offset = 185",
+    "Total Length = 1040, MF = 0, Offset = 370"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - Total Length = 1500, MF = 1, Offset = 185\n\nThe original datagram's data (payload) size is 4000 minus the header 20, so payload = 3980 bytes.\n\nThe link MTU is 1500 bytes and each fragment must include the 20-byte IP header, so the maximum data per fragment is 1500 - 20 = 1480 bytes.\n\n1480 ÷ 8 = 185\n\nFragment offsets are measured in units of 8 bytes. Because 1480 is a multiple of 8, each full fragment carries 1480 bytes (offset increment = 185).\n\nThe first fragment carries the first 1480 bytes of data and has Total Length = 1500, MF = 1, Offset = 0.\n\nRemaining data after the first fragment: 3980 - 1480 = 2500 bytes.\n\nThe second fragment will carry the next 1480 bytes (full-sized), so its Total Length = 1500. Its data starts at byte offset 1480, giving an offset field of 1480 ÷ 8 = 185. Since data remains after this fragment, MF = 1.\n\nAfter the second fragment the remaining data is 2500 - 1480 = 1020 bytes, which will fit in the final fragment with Total Length = 1020 + 20 = 1040 and MF = 0 (offset for that final fragment = (1480 + 1480) ÷ 8 = 370).\n\nTherefore the correct values for the second fragment are Total Length = 1500, MF = 1, Offset = 185, which matches Option A."
+  }
+ ]
+}

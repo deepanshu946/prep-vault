@@ -1,0 +1,361 @@
+{
+ "url": "https://edurev.in/test/14769",
+ "title": "Test: Control Unit- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Control Unit- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which set of instruction transfers the memory word specified by the effective address to AC or Load to AC?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fb4e53fe-91ac-42fc-a043-2811723f0716_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ec573b2a-6b48-4e14-b071-a9577b1fd586_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7829b5c4-def4-4cf9-9ca8-05dcc52a1260_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/80a0d20a-5d4b-4866-b77a-c03d59f4543d_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fb4e53fe-91ac-42fc-a043-2811723f0716_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ec573b2a-6b48-4e14-b071-a9577b1fd586_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/7829b5c4-def4-4cf9-9ca8-05dcc52a1260_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/80a0d20a-5d4b-4866-b77a-c03d59f4543d_lg.jpg"
+    ]
+   ],
+   "explanation": "LDA AC load to AC instruction transfers the memory word specified by the effective address to AC\n \nHere register MD represent MDR."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is not involved in a memory write operation?",
+   "options": [
+    "MAR",
+    "PC",
+    "MDR",
+    "data bus"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Program counter register used to read the value or instruction not in write operation. For write operation MAR, IR and MDR registers are used."
+  },
+  {
+   "n": 3,
+   "stem": "In Flynn’s classification of computers, the vector and array classes of machines belong to",
+   "options": [
+    "Single instruction/single data category",
+    "Single instruction/multiple data category",
+    "Multiple instruction/single data category",
+    "Multiple instruction/multiple data category"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Following are some statements associated with microprocessors. Identify the false statement.",
+   "options": [
+    "The control unit is the component of the CPU that implements the microprocessors instruction set.",
+    "The instruction received by the CPU is decoded by the arithmetic logic unit.",
+    "A CPU register is used to hold a binary value temporarily for storage, for manipulation, and/ or for simple calculations.",
+    "The control units are programmed and not hardwired."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Instruction received by the CPU is decoded by control unit not by arithmetic unit."
+  },
+  {
+   "n": 5,
+   "stem": "The following are four statements regarding what a CPU with only a set of 32 bit registers can perform.\n 1. Hold and operate on 32 bit integers.\n 2. Hold and operate on 16 bit integers.\n 3. Hold and operate on 64 bit floating point arithmetic.\n 4. Hold and operate on 16 bit UNICODE characters.\n Which of the following is true about such a CPU?",
+   "options": [
+    "1, 2 and 3 only",
+    "1, 3 and 4 only",
+    "1, 2 and 4 only",
+    "All are true"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A CPU with only a set of 32 bit registers can perform:\n1. Hold and operate on 32 bit integers.\n2. Hold and operate on 16 bits integers.\n3. Hold and operate on 16 bits Unicode characters."
+  },
+  {
+   "n": 6,
+   "stem": "The following are four statements about Reduced Instruction Set Computer (RISC) architectures.\n 1. The typical RISC machine instruction set is small, and is usually a subject of a CISC instruction set.\n 2. No arithmetic or logical instruction can refer to the memory directly.\n 3. A comparatively large number of user registers are available.\n 4. Instructions can be easily decoded through hard-wired control units.\n Which of the above statements is true?",
+   "options": [
+    "1 and 3 only",
+    "1,3 and 4 only",
+    "1, 2 and 3 only",
+    "All of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Reduced instruction set uses comparatively large number of user registers, all arithmetic or logical instruction refer to memory via registers only, instructions can be easily decoded through hardwired control unit and is small instruction set and is usually a subject of a CISI instruction set"
+  },
+  {
+   "n": 7,
+   "stem": "Consider an unpipelined processor assume that it has a 1 ns clock cycles and that it uses 4 cycles for ALU operation and branches and 5 cycles for memory operations. Assume that the relative frequencies of these operations are 40%, 20% and 40% respectively. Suppose due to clock skew and setup, pipelining the processor adds 0.2 ns of overhead to the clock, ignore any latency impact.\n Q. What is the average instruction execution time for unpipelined processor?",
+   "options": [
+    "3.4 ns",
+    "4.4 ns",
+    "3.1 ns",
+    "1.2 ns"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Average instruction execution time"
+  },
+  {
+   "n": 8,
+   "stem": "Consider an unpipelined processor assume that it has a 1 ns clock cycles and that it uses 4 cycles for ALU operation and branches and 5 cycles for memory operations. Assume that the relative frequencies of these operations are 40%, 20% and 40% respectively. Suppose due to clock skew and setup, pipelining the processor adds 0.2 ns of overhead to the clock, ignore any latency impact.\n Q. What speedup gain after pipelined the processor?",
+   "options": [
+    "3.4 ns",
+    "3.8 ns",
+    "3.7 ns",
+    "1.2 ns"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Average instruction time pipelined = 1 + 0.2 = 1.2 ns\nSpeedup from pipelined"
+  },
+  {
+   "n": 9,
+   "stem": "The following are the some of the sequences of operations in instruction cycle, which one is correct sequence?",
+   "options": [
+    "",
+    "",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d5a17bfe-bd6f-4802-aadc-2db238ae23b2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b991c99d-7085-45dd-b61b-166f9abfb0cc_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/849093ee-9458-4eeb-b1a6-464e38390a0d_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d5a17bfe-bd6f-4802-aadc-2db238ae23b2_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/b991c99d-7085-45dd-b61b-166f9abfb0cc_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/849093ee-9458-4eeb-b1a6-464e38390a0d_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "1. PC → MAR\n2. M[MAR] → MDR \nPC + 1 → PC\n3. M[MDR] → IR\nRepresents the instruction fetch cycle"
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following situation and fill in the blanks:\n The computer starts the tape moving by issuing a command: the processor then monitors the status of the tape by means of a _____. When the tape is in the correct position, the processor issues a _______.",
+   "options": [
+    "Data input, status, data output command",
+    "Data input, status control command",
+    "Control, status, data output command",
+    "Control, status, data input command"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Control command: A control command is issued to activate the peripheral and to inform it what to do.\nStatus: A status command is used to test various status conditions in the interface and the peripheral.\nData output command causes the interface to respond by transferring data from the bus into one of its register."
+  },
+  {
+   "n": 11,
+   "stem": "Asynchronous data transfer between two independent units requires that control signals be transmitted between the communicating units to indicate the time at which data is being transm itted, way of achieving this ______.",
+   "options": [
+    "is by means of a strobe pulse from one of the unit",
+    "Is by means of handshaking",
+    "Both (a) and (b)",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A synchronous data transfer between two independent units requires that control signals be transmitted between the communicating units to indicate the time at which data is being transmitted.\nTwo way of achieving this:\n1. By means of a strobe pulse supplied by one of the units to indicate to the other unit when the transfer has to occur.\n\n2. To accompany each data item being transferred with a control signal that indicates the presence of data in the bus. The unit receiving the data item responds with another control signal to acknowledge receipt of the data. This type of agreement between two independent units is referred to as handshaking."
+  },
+  {
+   "n": 12,
+   "stem": "Determine the width of Micro-instruction having the following control-signal fields in a vertical microprogrammed control unit.\n1. Next Address field of 7 bits\n2. ALU Function field selecting 1 out of 13 ALU functions\n3. Register-in field selecting 1 out of 8 registers\n4. Register-out field selecting 1 out of 8 registers\n5. Shifter field selecting no shift, right shift or left shift\n6. Auxiliary control field of 4 bits",
+   "options": [
+    "22",
+    "23",
+    "24",
+    "25"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option: B (23 bits).\nNext address = 7 bits.\nALU function needs to select 1 of 13 functions, so it requires 4 bits (since 2^3 = 8 < 13 ≤ 16 = 2^4).\nRegister-in (1 of 8 registers) requires 3 bits.\nRegister-out (1 of 8 registers) requires 3 bits.\nShifter (1 of 3 choices: no shift, right, left) requires 2 bits.\nAuxiliary control = 4 bits.\nTotal width = 7 + 4 + 3 + 3 + 2 + 4 = 23 bits.\nAnswer: Option B."
+  },
+  {
+   "n": 13,
+   "stem": "Which statement is false in case of microprogram control?",
+   "options": [
+    "In a microprogram control, the control variables that initiate microperations are stored in memory. The control memory is usually a ROM, since the control sequence is permanent and needs no alternation.",
+    "The control variables stored in memory are read one at a time to initiate the sequence of microperations for the system.",
+    "The words stored in a control memory are micro instructions, and each micro instruction specifies one or more microperations for the components in the system.",
+    "Once these microoperations are executed, the control unit must determine its next address. Therefore, all bits of the micro instruction are used to control the generation of the address for the next micro instruction."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 14,
+   "stem": "The disadvantage of hard-wired control units with flip-flops is ______.",
+   "options": [
+    "Design becomes complex",
+    "It require more number of flip-flops",
+    "Control circuit speed does not matches with flip-flops",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The disadvantage of hardwired control units with flip-flops is that it requires more number of flip- flops."
+  },
+  {
+   "n": 15,
+   "stem": "A CPU has a cache with block size 64 bytes. The main memory has k blocks, each block being c bytes wide. Consecutive c-byte chunks are mapped on consecutive blocks with warp-around. All the k blocks can be accessed in parallel, but two accesses to the same block must be serialized. A cache block access may involve multiple iterations of parallel block accesses depending on the amount of data obtained by accessing all the k-blocks in parallel. Each iteration requires decoding the block numbers to be accessed in parallel and this takes k/2 ns.\n The latency of one block access is 80 ns. If c = 2 and k = 24, then latency of retrieving a cache block starting at address zero from main memory is",
+   "options": [
+    "92 ns",
+    "104 ns",
+    "172 ns",
+    "184 ns"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Cache block size = 64 bytes\nMain memory has K banks or k = 24\nEach bank is 2 byte long because c = 2\nTotal time for one parallel access\n\nTotal latency time = CT\n= 2 x 92 = 184 ns"
+  }
+ ]
+}

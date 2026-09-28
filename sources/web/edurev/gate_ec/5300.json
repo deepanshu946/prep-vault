@@ -1,0 +1,546 @@
+{
+ "url": "https://edurev.in/test/5300",
+ "title": "Test: Electronic Devices - 2",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Electronic Devices - 2 - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For a MOS capacitor, V_fb and V_t are the flat-band voltage and the threshold voltage, respectively. The variation of the depletion width (W_dep) for varying gate voltage (V_g) is best represented by",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/30350776-70f6-4433-84e7-3a395b410150_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/577fedf4-263a-44fb-904e-748e01d58323_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/fef7b7a2-58d2-435f-be2e-c78350fcef1f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d618e07f-4b79-4ded-9f02-e0c0f70a2c79_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/30350776-70f6-4433-84e7-3a395b410150_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/577fedf4-263a-44fb-904e-748e01d58323_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fef7b7a2-58d2-435f-be2e-c78350fcef1f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d618e07f-4b79-4ded-9f02-e0c0f70a2c79_lg.jpg"
+    ]
+   ],
+   "explanation": "1. Key Concepts:Flat-band voltage (VfbV_{fb}Vfb​): The gate voltage at which there is no band bending in the semiconductor, and the depletion region width is zero (Wdep=0W_{\\text{dep}} = 0Wdep​=0).\nThreshold voltage (VtV_tVt​): The gate voltage at which the inversion layer forms, and the depletion region width reaches its maximum.\nDepletion width (WdepW_{\\text{dep}}Wdep​): The width of the region in the semiconductor where mobile carriers are depleted under the influence of an electric field.\n2. Depletion Width Regions:Region 1: Vg<VfbV_g < V_{fb}Vg​<Vfb​: In this region, the gate voltage is insufficient to bend the bands, and the depletion region does not form:\nWdep=0W_{\\text{dep}} = 0Wdep​=0\nRegion 2: Vfb<Vg<VtV_{fb} < V_g < V_tVfb​<Vg​<Vt​: In this region, as VgV_gVg​ increases, a depletion region begins to form, and its width increases with the gate voltage. The depletion width is given by:\nWdep=2ϵsqNd(Vg−Vfb)W_{\\text{dep}} = \\sqrt{\\frac{2 \\epsilon_s}{q N_d} (V_g - V_{fb})}Wdep​=qNd​2ϵs​​(Vg​−Vfb​)​Where:\nϵs\\epsilon_sϵs​: Permittivity of the semiconductor,\nqqq: Charge of an electron (1.6×10−19 C1.6 \\times 10^{-19} \\, C1.6×10−19C),\nNdN_dNd​: Doping concentration of the semiconductor.\n\nRegion 3: Vg>VtV_g > V_tVg​>Vt​: Once the gate voltage exceeds the threshold voltage, the depletion width saturates and becomes constant. This is because any further increase in VgV_gVg​ causes the formation of an inversion layer, preventing further expansion of the depletion region:\nWdep=Wdep, maxW_{\\text{dep}} = W_{\\text{dep, max}}Wdep​=Wdep, max​Wdep, maxW_{\\text{dep, max}}Wdep, max​ is determined by:\nWdep, max=2ϵsqNd(Vt−Vfb)W_{\\text{dep, max}} = \\sqrt{\\frac{2 \\epsilon_s}{q N_d} (V_t - V_{fb})}Wdep, max​=qNd​2ϵs​​(Vt​−Vfb​)​\n3. Example Substitution:Let’s assume typical values:\nϵs=1.05×10−12 F/m\\epsilon_s = 1.05 \\times 10^{-12} \\, F/mϵs​=1.05×10−12F/m (for silicon),\nq=1.6×10−19 Cq = 1.6 \\times 10^{-19} \\, Cq=1.6×10−19C,\nNd=1016 cm−3=1022 m−3N_d = 10^{16} \\, \\text{cm}^{-3} = 10^{22} \\, \\text{m}^{-3}Nd​=1016cm−3=1022m−3,\nVfb=−1 VV_{fb} = -1 \\, VVfb​=−1V,\nVt=1 VV_t = 1 \\, VVt​=1V,\nVg=0.5 VV_g = 0.5 \\, VVg​=0.5V (in the depletion region).\nCalculation:\nFor Vfb<Vg<VtV_{fb} < V_g < V_tVfb​<Vg​<Vt​ (Vg=0.5 VV_g = 0.5 \\, VVg​=0.5V):\nWdep=2(1.05×10−12)(1.6×10−19)(1022)(0.5−(−1))W_{\\text{dep}} = \\sqrt{\\frac{2 (1.05 \\times 10^{-12})}{(1.6 \\times 10^{-19}) (10^{22})} (0.5 - (-1))}Wdep​=(1.6×10−19)(1022)2(1.05×10−12)​(0.5−(−1))​Simplifying:\nWdep=2.1×10−121.6×103⋅1.5W_{\\text{dep}} = \\sqrt{\\frac{2.1 \\times 10^{-12}}{1.6 \\times 10^{3}} \\cdot 1.5}Wdep​=1.6×1032.1×10−12​⋅1.5​ Wdep=1.96875×10−15W_{\\text{dep}} = \\sqrt{1.96875 \\times 10^{-15}}Wdep​=1.96875×10−15​ Wdep≈1.4×10−8 m=14 nmW_{\\text{dep}} \\approx 1.4 \\times 10^{-8} \\, \\text{m} = 14 \\, \\text{nm}Wdep​≈1.4×10−8m=14nm\nFor Vg>VtV_g > V_tVg​>Vt​ (Vg=2 VV_g = 2 \\, VVg​=2V):\nWdep=Wdep, max=2(1.05×10−12)(1.6×10−19)(1022)(1−(−1))W_{\\text{dep}} = W_{\\text{dep, max}} = \\sqrt{\\frac{2 (1.05 \\times 10^{-12})}{(1.6 \\times 10^{-19}) (10^{22})} (1 - (-1))}Wdep​=Wdep, max​=(1.6×10−19)(1022)2(1.05×10−12)​(1−(−1))​Simplifying:\nWdep, max=2.1×10−121.6×103⋅2W_{\\text{dep, max}} = \\sqrt{\\frac{2.1 \\times 10^{-12}}{1.6 \\times 10^{3}} \\cdot 2}Wdep, max​=1.6×1032.1×10−12​⋅2​ Wdep, max=2.625×10−15W_{\\text{dep, max}} = \\sqrt{2.625 \\times 10^{-15}}Wdep, max​=2.625×10−15​ Wdep, max≈1.62×10−8 m=16.2 nmW_{\\text{dep, max}} \\approx 1.62 \\times 10^{-8} \\, \\text{m} = 16.2 \\, \\text{nm}Wdep, max​≈1.62×10−8m=16.2nm\n4. Interpretation of Results:When Vg<VfbV_g < V_{fb}Vg​<Vfb​: Wdep=0W_{\\text{dep}} = 0Wdep​=0,\nWhen Vfb<Vg<VtV_{fb} < V_g < V_tVfb​<Vg​<Vt​: Wdep=14 nmW_{\\text{dep}} = 14 \\, \\text{nm}Wdep​=14nm (increases with VgV_gVg​),\nWhen Vg>VtV_g > V_tVg​>Vt​: Wdep=16.2 nmW_{\\text{dep}} = 16.2 \\, \\text{nm}Wdep​=16.2nm (saturates)."
+  },
+  {
+   "n": 2,
+   "stem": "Two n-channel MOSFETs, T1 and T2, are identical in all respects except that the width of T2 is double of T1. Both the transistor are biased in the saturation region of operation, but the gate overdrive voltage (V_GS - V_TH) of T2 is double that of T1, where V_GS and V_TH are the gate-to-source voltage and threshold voltage of the transistors, respectively. If the drain current and transconductance of T1 are I_D1 and g_m1 respectively ; the corresponding values of these two parameters for T2 are",
+   "options": [
+    "8I_D1 and 2g_m1",
+    "8I_D1 and 4g_m1",
+    "4I_D1 and 4g_m1",
+    "4I_D1 and 2g_m1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, two transistors T_1 and T_2 which are identical in all respects except for width and gate overdrive voltage (V_GS - V_th).\nFor T_1 MOSFET,\ng_m1 ∝ W_1 (V_GS - V_th)_1  and  I_D1 ∝ W_1 (V_GS - V_th)^2_1\nSimilarly for T_2, g_m2 ∝ W_2 (V_GS - V_th)_2  and  I_D2 ∝ W_2 (V_GS - V_th)^2_2\n\nGiven W_2 = 2W_1,\nAnd (V_GS - V­_th)_2 = 2 (V_GS - V_th)_1\nPutting these in Equation (1), we get,\n\nSimilarly,\n\ng_m2 = 4g_m"
+  },
+  {
+   "n": 3,
+   "stem": "If saturation currents of 2 diodes are 1 µA and 2 µA.\n If break down voltages of diode are same and are equal to 100 volt, what is value of current in D1.\n \n Q.\n If V = 90 volt",
+   "options": [
+    "0 µA",
+    "1 µA",
+    "1.5 µA",
+    "2 µA"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_21d81f20-0be6-4475-bef4-106d88e57629_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_21d81f20-0be6-4475-bef4-106d88e57629_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "- Consider two diodes, D1 and D2, with saturation currents (I_s) of 1 µA and 2 µA, respectively.\n- Both diodes have a breakdown voltage of 100 volts.\n- When V = 90 volts, the diodes are not in breakdown and operate in reverse bias.\n- The diode with lower saturation current (D_1) will have the same reverse bias voltage across it.\n- Since D_1's saturation current is 1 µA, the current through D_1 with V = 90 volts is 1 µA.\n- Thus, the correct answer is B: 1 µA."
+  },
+  {
+   "n": 4,
+   "stem": "If saturation currents of 2 diodes are 1 µA and 2 µA.\n If break down voltages of diode are same and are equal to 100 volt, what is value of current in D1.\n \n Q.\n If V = 110 volt",
+   "options": [
+    "0 µA",
+    "1 µA",
+    "1.5 µA",
+    "2 µA"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_21d81f20-0be6-4475-bef4-106d88e57629_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_21d81f20-0be6-4475-bef4-106d88e57629_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "For Si transistor, if β ≥ 30 and I_CBO = 10 nA  The minimum value of R, for transistor to remain in active region for v_i = 12 volt, is __________ kΩ.",
+   "options": [
+    "60.85",
+    "63.025",
+    "20.25",
+    "453.25"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a6af33c2-c994-4ce0-a4b9-a430f03ad17a_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a6af33c2-c994-4ce0-a4b9-a430f03ad17a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "A sample of silicon (uniformly doped n-type) at T = 300° K has the electron concentration varying linearly with distance as shown in the figure\n \n The diffusion current is found to be −1120 A/cm^2. If the diffusion constant D_n = 35 cm^2/s, the electron concentration at x = 0 is",
+   "options": [
+    "8 × 10^16",
+    "10^17",
+    "10^18",
+    "10^19"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b1b9851-2702-49a1-b0ee-3505a5a18841_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b1b9851-2702-49a1-b0ee-3505a5a18841_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 7,
+   "stem": "In a semiconductor sample,\n \n where LP (hole diffusion length) = 4.8 × 10^−4 cm\n Hole diffusion coefficient DP = 20 cm^2/s\n The hole diffusion current density at x = 0 is",
+   "options": [
+    "+ 3.36 A/cm^2",
+    "− 6.72 A/cm^2",
+    "+ 6.72 A/cm^2",
+    "− 3.36 A/cm^2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_70636ea9-b439-4602-9650-ff4d9c1031f3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_70636ea9-b439-4602-9650-ff4d9c1031f3_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "In the plot of log I vs V for a semiconductor Ge diode, the slope at room temperature is _________. Assume V >> V_T and room temperature 27°C.",
+   "options": [
+    "22",
+    "28",
+    "17",
+    "11"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "Consider a p-type semiconductor which is lightly doped i.e. condition of p >> n is not valid. p, n, n_i are holes, electrons and intrinsic carrier concentration respectively. Then 2n + N_A is ___________ if N_A is immobile acceptor ions concentration",
+   "options": [
+    "p + N_A",
+    "p",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_747b6d3c-a507-4810-94b7-b4827a5e6966_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_aa5d1788-6365-4260-9a12-cc58f0586bc2_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_747b6d3c-a507-4810-94b7-b4827a5e6966_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_aa5d1788-6365-4260-9a12-cc58f0586bc2_lg.PNG"
+    ]
+   ],
+   "explanation": "According to charge neutrality,"
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following network \n \n V_L is to be maintained at 10 V.\n The correct representation of V_L versus R_L is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f0e8187e-a55b-4726-9229-fe09db27d631_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2e51fd18-1074-427c-a758-ab1240f5d5b7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5e222c9c-a302-42ff-82a0-ecbed423bb24_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ce9ca8be-44ab-4c65-8a6f-bbabdbff3fe4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2d60503e-dd40-4917-b63b-890b3749c17a_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f0e8187e-a55b-4726-9229-fe09db27d631_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2e51fd18-1074-427c-a758-ab1240f5d5b7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5e222c9c-a302-42ff-82a0-ecbed423bb24_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ce9ca8be-44ab-4c65-8a6f-bbabdbff3fe4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2d60503e-dd40-4917-b63b-890b3749c17a_lg.PNG"
+    ]
+   ],
+   "explanation": "RLmin to turn-on the zener diode"
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following sentences in respect of LEDs (Light emitting diodes) and semiconductor laser diode.\n S1 :  Only direct band gap type semiconductors are suitable for fabrication of LEDs.\n S2 : Both direct band gap type and indirect band gap type semiconductors are suitable for fabrication of semiconductor laser diode.\n Choose the best alternative",
+   "options": [
+    "S1 is TRUE, S2 is FALSE",
+    "S1 is FALSE, S2 is TRUE",
+    "Both S1, S2 are TRUE",
+    "Both S1, S2 are FALSE"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the fabrication of semiconductor laser diode, direct band gap type semiconductor is required"
+  },
+  {
+   "n": 12,
+   "stem": "An n-channel enhancement mode MOSFET is biased at V_GS > V_TH and V_DS > (V_GS - V_TH), where V_GS is the gate-to-source voltage, V_DS is the drain-to-source voltage and V_TH is the threshold voltage. Considering channel length modulation effect to be significant, the MOSFET behaves as a",
+   "options": [
+    "voltage source with zero output impedance",
+    "voltage source with non-zero output impedance",
+    "current source with finite output impedance",
+    "current source with infinite output impedance"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "- In the given condition V_GS > V_TH and V_DS > (V_GS - V_TH), the MOSFET operates in the saturation region.\n- In the saturation region, the MOSFET behaves as a current source.\n- Channel length modulation affects the output characteristics, making the output impedance finite rather than infinite, as the drain current \\(I_D) depends on ( V_DS).\n- Therefore, the MOSFET acts as a current source with finite output impedance, which corresponds to option C."
+  },
+  {
+   "n": 13,
+   "stem": "What are the states of three ideal diodes of circuit shown below:",
+   "options": [
+    "D_1 ON, D_2 OFF, D_3 OFF",
+    "D_1 OFF, D_2 ON, D_3 OFF",
+    "D_1 ON, D_2 OFF, D_3 ON",
+    "D_1 OFF, D_2 ON, D_3 ON"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ac9db51-5d63-4714-886b-ba01bcbca2b6_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ac9db51-5d63-4714-886b-ba01bcbca2b6_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 14,
+   "stem": "For BJT, circuit shown assume that β of transistor is very large, if here Si transistor is used, then transistor will operate in",
+   "options": [
+    "Cut off region",
+    "Saturation",
+    "Normal mode of active",
+    "Reverse active"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b9fe2bbc-b537-465f-ac9f-c990ea79da84_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b9fe2bbc-b537-465f-ac9f-c990ea79da84_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If β is large then transistor will be in S.R"
+  },
+  {
+   "n": 15,
+   "stem": "Consider the following circuit:\n \n Q.\n If v_i is as shown\n \n then R_B and R_C for the circuit concerned can be _________ and _________ respectively, if I_Csat = 6 mA. Assume the transistor inverter operation",
+   "options": [
+    "80 kΩ, 10 kΩ",
+    "100 kΩ, 10 kΩ",
+    "80 kΩ, 0.8 kΩ",
+    "100 kΩ, 1 kΩ"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_03e6ca67-ec1c-485f-98ff-5fa06454b07c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_44ff137b-e99e-4623-8652-4b169fd623e6_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_03e6ca67-ec1c-485f-98ff-5fa06454b07c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_44ff137b-e99e-4623-8652-4b169fd623e6_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Just at onset of saturation,"
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following circuit:\n \n Q.\n The V_0 shall be represented by",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_03e6ca67-ec1c-485f-98ff-5fa06454b07c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6af9dc2b-dafc-45cc-8673-e6f38cf92916_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ab3b8061-64d6-47b5-be77-688597836dd7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a6f5bee7-a2b0-4950-8d13-7a723c2ae0dc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_41d1802d-e297-42ea-899e-b0a961113db3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_03e6ca67-ec1c-485f-98ff-5fa06454b07c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_6af9dc2b-dafc-45cc-8673-e6f38cf92916_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ab3b8061-64d6-47b5-be77-688597836dd7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a6f5bee7-a2b0-4950-8d13-7a723c2ae0dc_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_41d1802d-e297-42ea-899e-b0a961113db3_lg.PNG"
+    ]
+   ],
+   "explanation": "Transistor is switch in inverter operation."
+  },
+  {
+   "n": 17,
+   "stem": "A BJT having β = 125 is biased at a dc collector current of 1.23 mA. The values of g_m, r_e and r_π at the bias point are: (Assume temperature of operation = 25°C).",
+   "options": [
+    "47 mA/volt, 50 Ω, 75 kΩ",
+    "50 mA/volt, 50 Ω, 50 kΩ",
+    "47 mA/volt, 25 Ω, 75 kΩ",
+    "47 mA/volt, 21 Ω, 2.642 kΩ"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 18,
+   "stem": "Assuming that transistor M_1 and M_2 are identical and have a threshold voltage of 1V, the state of transistors M_1 and M_2 are respectively",
+   "options": [
+    "Saturation, Saturation",
+    "Linear, Linear",
+    "Linear, Saturation",
+    "Saturation, Linear"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/91fd0ab4-2544-4a0d-b44a-a790397324d8_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/91fd0ab4-2544-4a0d-b44a-a790397324d8_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the given figure,\nLet x be the voltage at node A.\n\nNow, V_DS2 = 3 − x\nV_GS2 − V_t = 2.5 − x − 1\n= 1.5 - x\nWe observe that, V_DS2 is always > V_GS2 − V_t\nSo, M_2 will always be in saturation.\nAssuming M_1 to be in saturation, we calculate the saturation current as shown.\n(I_DSat)_1 = (I_DSat)_2\n⇒ K_n(V_GS - V_t)^2_1 = K_n (V_GS - V_t)^2_2\n⇒ (2 - 1)^2 = (2.5 - x - 1)^2\n⇒ 1 = 1.5 - x\nx = 0.5 V\nIf ‘x’ were to be 0.5 V then for M_1,\nV_DS = x - 0 = 0.5 V\nand V_GS - V_t = 1 V\nSo, V_DS < V_GS - V_t\nThis shows that our assumption is wrong, and M_1 cannot be in saturation.\nSo, M_1 is in cut off."
+  },
+  {
+   "n": 19,
+   "stem": "For the circuit shown in the figure, P and Q are the inputs and Y is the output.\n \n The logic implemented by the circuit is",
+   "options": [
+    "XNOR",
+    "XOR",
+    "NOR",
+    "OR"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d3994f33-b3d6-4aab-9509-50e933ab9810_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d3994f33-b3d6-4aab-9509-50e933ab9810_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "⇒ If P = high:\nPMOS is OFF\nNMOS is ON \nthen y = Q̅\n⇒If P = low\nPMOS is ON\nNMOS is OFF \nthen  y = Q\nThe truth table of the above will be as shown:\n\n= P ⊕ Q\nSo, Ex – OR Operation is being performed."
+  },
+  {
+   "n": 20,
+   "stem": "The figure shows the band diagram of a Metal Oxide Semiconductor (MOS). The surface region of this MOS is in",
+   "options": [
+    "accumulation",
+    "inversion",
+    "depletion",
+    "flat band"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0e64d2f9-8e8d-4eef-a45b-69c4cddd82f2_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0e64d2f9-8e8d-4eef-a45b-69c4cddd82f2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When the semiconductor in a MOS is in inversion, the intrinsic energy level crosses over Fermi level and goes as deep into the other side of Fermi at the interface as distant it is from the Fermi level in the bulk.\nHere, the intrinsic Femi level is below E_FS by ϕ_B in the bulk and above E_FS by ϕ_B at the interface. Thus the MOS is in inversion."
+  }
+ ]
+}

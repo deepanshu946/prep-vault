@@ -1,0 +1,234 @@
+{
+ "url": "https://edurev.in/test/27485",
+ "title": "Test: Feedback Amplifiers",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Feedback Amplifiers - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For the closed loop amplifier circuit shown below, the magnitude of open loop low frequency small signal voltage gain is 40. All the transistors are biased in saturation. The current source I_ss is ideal. Neglect body effect, channel length modulation and intrinsic device capacitances. The closed loop low frequency small signal voltage gain v_out / v_in (rounded off to three decimal places) is ____.",
+   "options": [
+    "0.976",
+    "1.000",
+    "1.025",
+    "0.488"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3336ec2a-cbe4-466b-b06e-101a9818b2d1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3336ec2a-cbe4-466b-b06e-101a9818b2d1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the closed loop voltage gain of the amplifier circuit, follow these steps:\nThe open loop gain of the circuit is given as 40.\nAssume an ideal current source and neglect the effects like body effect, channel length modulation, and intrinsic capacitances.\nAll transistors are biased in saturation, ensuring they operate in their intended region.\nThe closed loop voltage gain v_out / v_in is calculated using the formula for feedback amplifiers:\nThe closed loop gain is approximately 0.976 after calculations."
+  },
+  {
+   "n": 2,
+   "stem": "A cascade of common-source amplifiers in a unity gain feedback configuration oscillates when",
+   "options": [
+    "the closed loop gain is less than 1 and the phase shift is less than 180^∘.",
+    "the closed loop gain is greater than 1 and the phase shift is less than 180^∘.",
+    "the closed loop gain is less than 1 and the phase shift is greater than 180^∘.",
+    "the closed loop gain is greater than 1 and the phase shift is greater than 180^∘."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine when a cascade of common-source amplifiers in a unity gain feedback configuration oscillates, we need to consider both the gain and the phase shift conditions of the system. The critical criteria for oscillation can be derived from the Barkhausen stability criterion, which states:\n1. The loop gain (product of the amplifier gain and the feedback factor) must be equal to or greater than 1.\n2. The total phase shift around the loop must be an integer multiple of 360^∘ (or 0^∘ modulo 360^∘).\nIn the context of unity gain feedback configuration:\nIf the closed-loop gain is greater than 1, this means the amplitude condition for oscillation is satisfied.\nFor the phase condition, if the phase shift is greater than 180^∘, it ensures that additional circuitry (or inherent amplifier phase shift) can bring the total phase shift around the loop to precisely 360^∘ or 0^∘ modulo 360^∘, thus satisfying the phase condition for oscillation.\nHence, a cascade of common-source amplifiers in a unity gain feedback configuration will oscillate when:\nOption D: the closed loop gain is greater than 1 and the phase shift is greater than 180^∘."
+  },
+  {
+   "n": 3,
+   "stem": "In the ac equivalent circuit shown in the figure, if iF is very large, the type of feedback is",
+   "options": [
+    "voltage-voltage feedback",
+    "voltage-current feedback",
+    "current-voltage feedback",
+    "current-current feedback"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3fc386b8-8cfd-4b32-b802-f3d044e1e452_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3fc386b8-8cfd-4b32-b802-f3d044e1e452_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The type of feedback in the given circuit is voltage-current feedback. Here's why:\nThe feedback involves both voltage sensing and current sampling.\nThis means the output voltage is sampled and fed back into the input as a current, hence the name voltage-current feedback.\nSuch feedback is useful for stabilising the system and controlling the gain."
+  },
+  {
+   "n": 4,
+   "stem": "A good current buffer has",
+   "options": [
+    "low input impedance and low output impedance.",
+    "low input impedance and high output impedance.",
+    "high input impedance and low output impedance.",
+    "high input impedance and high output impedance."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A current buffer is a device that helps maintain the stability of an electrical circuit. For optimal performance, it should have:\nHigh input impedance: This ensures minimal current is drawn from the source, preventing signal distortion.\nLow output impedance: This allows the buffer to drive loads effectively, maintaining the signal's integrity.\nThese features help in isolating different stages of a circuit, ensuring that the interaction between them is minimised."
+  },
+  {
+   "n": 5,
+   "stem": "The desirable characteristics of a transconductance amplifier are",
+   "options": [
+    "high input resistance and high output resistance",
+    "high input resistance and low output resistance",
+    "low input resistance and high output resistance",
+    "low input resistance and low output resistance"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The desirable characteristics of a transconductance amplifier include:\nHigh input resistance ensures minimal loading on the signal source.\nHigh output resistance allows for effective current transfer to the load."
+  },
+  {
+   "n": 6,
+   "stem": "The feedback topology in the amplifier circuit (the base bias circuit is not shown for simplicity) in the figure is",
+   "options": [
+    "Voltage shunt feedback.",
+    "Current series feedback.",
+    "Current shunt feedback.",
+    "Voltage series feedback."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/30127caa-f3ec-4792-ac34-c0eda74c3330_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/30127caa-f3ec-4792-ac34-c0eda74c3330_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The amplifier circuit uses a current series feedback topology. This type of feedback is characterised by:\nImproving the stability of the amplifier by reducing the gain variability.\nIncreasing the bandwidth, allowing the circuit to handle a wider range of frequencies.\nEnhancing the linearity of the amplifier, which improves the signal quality by reducing distortion."
+  },
+  {
+   "n": 7,
+   "stem": "In a voltage-voltage feedback as shown below, which one of the following statements is TRUE, if the gain k is increased?",
+   "options": [
+    "The input impedance increases and output impedance decreases.",
+    "The input impedance increases and output impedance also increases.",
+    "The input impedance increases and output impedance increases.",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0aa045e6-c132-4303-ba96-5aaa48f3d4e5_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0aa045e6-c132-4303-ba96-5aaa48f3d4e5_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When the gaink is increased in a voltage-voltage feedback circuit:\nThe input impedance increases.\nThe output impedance decreases."
+  },
+  {
+   "n": 8,
+   "stem": "In a shunt-shunt negative feedback Amplifier, as compared to the basic Amplifier,",
+   "options": [
+    "both input and output impedance decreases .",
+    "input impedance decreases but output impedance increases.",
+    "input impedance increases but output impedance decreases",
+    "both input and output impedance decreases"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a shunt-shunt negative feedback amplifier, the effects compared to a basic amplifier are:\nBoth input and output impedance decrease.\nThe feedback reduces the amplifier's gain.\nThis configuration improves stability and reduces distortion."
+  },
+  {
+   "n": 9,
+   "stem": "To obtain very high input and output impedances in a feedback Amplifier, the mostly used is",
+   "options": [
+    "Voltage - series",
+    "Current - series",
+    "Voltage - shunt",
+    "Current - shunt"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To achieve high input and high output impedances in a feedback amplifier, the most commonly used configuration is:\nCurrent-series feedback is often preferred for this purpose.\nThis configuration effectively increases the input impedance.\nIt also increases the output impedance, making it suitable for high impedance requirements."
+  },
+  {
+   "n": 10,
+   "stem": "Negative feedback in Amplifiers.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "​​​​​​​Negative feedback in amplifiers can have several effects:\nIt improves the signal-to-noise ratio at the input, making the signal clearer.\n\nIt improves the signal-to-noise ratio at the output as well.\n\nIt reduces distortion, resulting in a more accurate reproduction of the input signal."
+  }
+ ]
+}

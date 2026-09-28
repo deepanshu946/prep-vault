@@ -1,0 +1,538 @@
+{
+ "url": "https://edurev.in/test/15167",
+ "title": "Test: Linear Algebra - 3",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Linear Algebra - 3 - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The system of equations",
+   "options": [
+    "a unique solutions",
+    "finitely many solutions",
+    "infinitely many solutions",
+    "no solution"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/65276786-2f2c-4475-bb59-b927dd6ef856_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/65276786-2f2c-4475-bb59-b927dd6ef856_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equation,\n\nIt may be written in the matrix form as,\n\nHere, the coefficient of matrix is,\n\nand the augmented matrix is given by,\n\nReduce the system equation in echelon form using the operations\n R_1\" and\nR_3 -> R_3 - R_1\nThese operation yield:\n\nand also, R_3 --> R_3 - 2R_2\n\nHere, Rank of A = Rank of aug(A) < number of unknowns.\nHence, the given system of equation has infinite many solutions."
+  },
+  {
+   "n": 2,
+   "stem": "The dimension of zero vector space is",
+   "options": [
+    ". not defined",
+    "1",
+    "0",
+    "Infinite"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The zero vector space, which contains only the zero vector, has a dimension of 0. This is because the dimension of a vector space is defined as the number of vectors in its basis, and the basis for the zero vector space is the empty set. There are no vectors that can form a basis for this space other than the empty set, since any non-zero vector would not satisfy the requirement that all linear combinations of basis vectors must be able to produce all vectors in the space (in this case, only the zero vector).\nSo, the correct answer is:\nC. 0"
+  },
+  {
+   "n": 3,
+   "stem": "Which one of the following is true?",
+   "options": [
+    "dim Horn (M_2,_3, R^4) = 24",
+    "dim Horn (M_2,_3, R^4) = 9",
+    "dim Horn (M_2,_3, R^4) = 6",
+    "dim Horn (M_2,_3, R^4) = 12"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the dimension of Horn (M_2,_3, R^4).\nSince dim M_2,_3 = 2 x 3 = 6\nand dim R^4 = 4\nTherefore,dim Horn (M_2,_3, R^4)\n= 6 x 4 = 24\nLet M_n,m be the vector space of all n x m matrices over R. Then\ndim M_n,m = n x m"
+  },
+  {
+   "n": 4,
+   "stem": "Let :R^3 --> R^2 be the linear transformation given by\n T(x, y, z) = (x, y),  \n with respect to standard basis of R^3 and the basis {(1,0), (1, 1)} of R^3. What is the matrix representation of T?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1418aeeb-415d-414d-bffc-d8a4a89db924_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2f69cb09-144d-4c8e-a9e4-3f73ae9946fc_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/66a5dd83-8ce1-42b4-92a9-4bd5966a919a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/43530f75-d1de-432e-800e-707f7c7af2f5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8ce64646-8fa9-4667-9c6f-b93e36b4973f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1418aeeb-415d-414d-bffc-d8a4a89db924_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2f69cb09-144d-4c8e-a9e4-3f73ae9946fc_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/66a5dd83-8ce1-42b4-92a9-4bd5966a919a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/43530f75-d1de-432e-800e-707f7c7af2f5_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8ce64646-8fa9-4667-9c6f-b93e36b4973f_lg.jpg"
+    ]
+   ],
+   "explanation": "Let T : R^3--> R^2 be the linear transformation defined by\nT(x, y, z) = (x, y)\nwe need to determine the matrix of linear transformation T w.r.t. standard basis of R^3 and the basis {(1, 0), (1 ,1 } of R^2. since {(1 ,0 ,0) , (0,1,0) (0,0,1)} be the standard basis of R^3, therefore,\n\nThus, the matrix of linear transformation T w.r.t. the standard basis R^3 and the basis"
+  },
+  {
+   "n": 5,
+   "stem": "Let T : R^3 --> R^3 be defined by T(x, y, z) = (x, y, 0) and S : R^2 —> R^2 be defined by S(x, y) = (2x, 3y), be linear transformations on the real vector spaces R^3 and R^2, respectively. Then, which one of the following statement is correct?",
+   "options": [
+    "T and S are both singular",
+    "T and S are both non-singular",
+    "T is singular and S is non-singular",
+    "S is singular and T is non-singular"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let T : R^3 -> R^3 be the linear transformation defined by\n\nand S : R^2 ---> R^2 be the linear transformation defined by\nS(x, y) = (2x, 3y)\nNow,ker T = {(x, y , z) such that T(x,y, z) = 0}\n= {(x, y ,z) : (x, y, 0) = (0,0,0)}\n= {(0,0,z) : z ∈ R }\ntherefore, ker T ≠ {0, 0, 0} hence T is singular.\nNext,ker S = {(x, y ) : S(x, y) = 0}\n= {(x,y) : (2x,3y) = (0, 0)}\n= {(0, 0)}\nTherefore, S is non-singular."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the equation AX = B, where A =  and B = , then",
+   "options": [
+    "the equation has no solution",
+    "is a solution of the equation",
+    "there exists a non-zero unique solution",
+    "the equation has infinitely many solutions"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/195f116c-de69-49ed-843e-a2837f26b57a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/22dc0a48-ca4f-45e0-9cef-f00affccd9fc_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f594fc7d-3591-46e7-8e6b-2aa3bb701fb0_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/195f116c-de69-49ed-843e-a2837f26b57a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/22dc0a48-ca4f-45e0-9cef-f00affccd9fc_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f594fc7d-3591-46e7-8e6b-2aa3bb701fb0_lg.jpg"
+    ],
+    [],
+    []
+   ],
+   "explanation": "We are given that the equation AX = B, where\n\n\nHence, the rank of A = 2 and, the augmented matrix is given by,\n\nThe rank of A = rank of aug (A) = 2\n= number of unknowns.\nHence, there exist a unique solutions."
+  },
+  {
+   "n": 7,
+   "stem": "The system of equation 2x + y = 5, x - 3y = -1\n 3x + 4y = k is consistent, when k is",
+   "options": [
+    "1",
+    "2",
+    "5",
+    "10"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equations,\n2x + y = 5\nx - 3y = - 1\n3x + 4y = k is consistent.\nWe need to find the value of k. The given system of equation may be written as, \nSince, this system of equation is consistent. Therefore\n\nor 2(-3k + 4) -1(k +3) + 5(4 + 9) = 0\n-7k + 70 = 0 \nk =10"
+  },
+  {
+   "n": 8,
+   "stem": "The value of α for which the system of equations\n x + y + z = 0\n y + 2z = 0\n αx + z = 0 has more than one solution is",
+   "options": [
+    "-1",
+    "0",
+    "1/2",
+    "1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the system of equation,\nx + y + z =0\ny + 2z = 0\nαx + z= 0\nhas more than one solution. We need to find the value of α. The determinant of the coefficient matrix must be zero, i.e.,"
+  },
+  {
+   "n": 9,
+   "stem": "The system of the equations:\n x + 2y + z - 9\n 2x + y + 3z=7\n can be expressed as",
+   "options": [
+    "",
+    "",
+    "",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/19526ee8-6f38-4182-aa95-5bf5e750491a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8ffa0600-61d1-4414-b8df-55b3d93ac453_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c1301f45-6fca-4730-a4ad-c45dca7b9987_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/19526ee8-6f38-4182-aa95-5bf5e750491a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8ffa0600-61d1-4414-b8df-55b3d93ac453_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c1301f45-6fca-4730-a4ad-c45dca7b9987_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "We are given that the system of equations,\nx + 2y + z = 9\n2x + y + 3z = 7\nThis system of equation can be expressed in the form AX = B i.e.\n\nwhich is required matrix form."
+  },
+  {
+   "n": 10,
+   "stem": "Let A be an n x n matrix from the set of numbers and A^3 - 3A^2 + 4A - 6I = 0, w hereI is nxn unit matrix. If A^-1 exist, then",
+   "options": [
+    "A^-1 = A - I",
+    "A^-1 = A + 6I",
+    "A^-1 = 3A - 6I",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0911c741-8bea-4479-af56-0f3196ec6ab3_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/0911c741-8bea-4479-af56-0f3196ec6ab3_lg.jpg"
+    ]
+   ],
+   "explanation": "We are given that A be an n x n matrix from the set of real num bers and A^3 - 3A^2 + 4A - 6I = 0 ,\nwhere, I is n x n unit matrix.\nSince,\nA^3 - 3A^2 + 4A = 6I"
+  },
+  {
+   "n": 11,
+   "stem": "If T : R^2 --> R^3 is a linear transformation T(1, 0) = (2, 3, 1) and T(1,1) = (3,0,2), then which one of the following is correct?",
+   "options": [
+    "T(x, y) = (x + y, 2x + y , 3 x - 3y),",
+    "T(x, y) = (2x + y, 3x - 3y , x + y ) ,",
+    "7(x, y) = (2 x -y ,3 x + 3y , x - y ) ,",
+    "T(x, y) = ( x ^ y , 2x - y , 3 x - 3y) ,"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a2403db5-3a45-4c98-9342-1cfe768919d9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/25540d9d-29f5-47eb-b1e2-0baf702253c7_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/0711fd77-8159-4215-a1d3-2a8667bf4770_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2e02f071-f00c-44a0-b691-cf3da1d4f825_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/a2403db5-3a45-4c98-9342-1cfe768919d9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/25540d9d-29f5-47eb-b1e2-0baf702253c7_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/0711fd77-8159-4215-a1d3-2a8667bf4770_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2e02f071-f00c-44a0-b691-cf3da1d4f825_lg.jpg"
+    ]
+   ],
+   "explanation": "We are given that a linear transformation T: R^2--> R^3\nshow that\nT(1,0) = (2,3,1)\nand T(1 , 1) = (3, 0, 2)\nWe need to determine the image of (x, y) under the linear transformation T.\nLet there exist scalars α, β,\nsuch that (x,y) = a(l,0) + β(l, 1) or equivalently\n(x,y) =(α + β, β)\nComparing the components of the co-ordinates we get,\nα + β = x, β = y\nSolving for α and β, we get\nα = x-y, β = y\ntherefore, (x, y) = (x - y) (1,0) + y( 1,1) taking the image under linear transformation T, we get\n\nUsing the linearity condition, we get T(x,y) = (x-y)T(l,0)+yT(l,l)\nSubstituting the value of T(1,0) and T(1, 1) we get\nT(x, y) = (x -y) (2, 3, 1) + y(3, 0, 2)\n= (2x -2y + 3y, 3x - 3y, x - y + 2y)\n= (2x + y, 3x - 3y, x + y)\nTherefore , the image of (x, y) under T that is"
+  },
+  {
+   "n": 12,
+   "stem": "Consider, the linear transformation\n T : R^4 ----> R^4 given by: \n T(x, y, z, u) = (x, y, 0, 0), \n Then, which one of the following is correct?",
+   "options": [
+    "Rank of T > Nullity of T",
+    "Nullity of T > Rank of T",
+    "Rank of T = Nullity of T = 3",
+    "Rank of T = Nullity of T = 2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4567b5f0-640e-4ffb-b748-c24e1a3e85fd_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4567b5f0-640e-4ffb-b748-c24e1a3e85fd_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that linear transformation\n\nWe need to determine Rank and Nullity of T.\nLet (x,y, z, u) ∈ ker T\nThen T(x, y, z, u) = (0, 0, 0, 0)\nUsing the definition of linear transformation we get\n(x,y, 0, 0) = (0, 0, 0, 0)\nimplies x = 0, y = 0, z and u are arbitrary\nTherefore,\n\nHence, Nullity of T = 2\nUsing Rank Nullity theorem, we get"
+  },
+  {
+   "n": 13,
+   "stem": "What is the rank of the linear transformation T : R^3 ---> R^3 defined by T(x, y, z) = (y, 0, z)?",
+   "options": [
+    "3",
+    "2",
+    "l",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the linear transformation T : R^3 ---> R^3 defined by\nWe need to determine the rank of the linear transformation T.\nLet (x, y, z) ∈ ker T\nThenT(x, y, z) = (0, 0, 0)\nUsing the definition of linear transformation, we get,\n\nimplies y = 0, z = 0 and x is arbitrary Therefore, ker T = {( x, y, z ) : y = 0, z = 0 and x is arbitrary}\nHence, Nullify of T= 1\nUsing Rank Nullity theorem, we get Rank T= dim R^3 - Nullity T\n= 3 - 1 = 2"
+  },
+  {
+   "n": 14,
+   "stem": "Let V be the vector space of all 2 x 2 matrix over the field R of real numbers and B = . If T : V--> V is a linear transformation defined by T(A) = AB - BA, then what is the dimension of the Kernel of T?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/26b46402-bbff-49cf-8e7d-b24f78870490_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/26b46402-bbff-49cf-8e7d-b24f78870490_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let V be the vector space of all 2 x 2 matrices over the field R of real numbers and matrix\n\nLet T : V —> V be a linear transformation defined by T(A) = AB - BA\nWe need to determine the dim of ker T.\nLet \nThen, take T(A) = 0 implies AB - BA = 0\nSubstituting the values of matrices A and B,\nwe get\n\nor equivalently\n\n= \nor equivalently \nimplies c =0 and a + b - d = 0 Therefore,\n\nHence, dim (ker T) = Total number of variables - Number of restrictions = 4 - 2 = 2"
+  },
+  {
+   "n": 15,
+   "stem": "Let T :R^3 ---> R^3 be a linear transformation given by T(x, y, z) . What is the rank of T?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9a8d5c0f-0ea1-40f9-a3f1-70e8d94c4cec_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9a8d5c0f-0ea1-40f9-a3f1-70e8d94c4cec_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that the linear transformation T : R^3---> R^3 defined by\n\nWe need to determine Rank of T.\nNow, \nTherefore, dim of ker T = 1\nHence by Rank Nullity theorem, we get Rank T = dim R^3 - Nullity T\n             = 3 - 1 = 2"
+  },
+  {
+   "n": 16,
+   "stem": "Let T : R^3 ---> R^3 be a linear transformation given by T(x, y, z) = (x, y, 0). Then, the null space is generated by which one of the following?",
+   "options": [
+    "(0,0,1)",
+    "(0,1,0)",
+    "(1,0, 0)",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a linear transformation T : R^3 —> R^3 defined by\n\nTherefore\n(0,0,1) ∈ ker T and Hence, the Null space is generated by (0, 0,1)."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the vector space C over R and let 7: C --> C be a linear transformation given by T(z) = z. Then, which one of the following is correct?",
+   "options": [
+    "T is one-one, but not onto",
+    "T is onto, but not one-one",
+    "T is one-one as well as onto",
+    "T is neither one-one nor onto"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that a linear transformation T : C -->C defined by T(z) =\nWhere C is a vector space over the field of Real Number R and z is the conjugate of complex number z.\nker T= {z : T(z) = 0}\n        = { z : z = 0} = {0}\nHence, T is one-one.\nSince C over R is a finite dimensional vector space (two dimensional vector space) and T : C --> C is one linear transformation. Therefore T is onto."
+  },
+  {
+   "n": 18,
+   "stem": "The rank of the matrix (m × n) where m<n cannot be more than?",
+   "options": [
+    "n",
+    "m",
+    "m * n",
+    "m - n"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "let us consider a 2 × 3 matrix\n\nWhere R1 ≠ R2 rank is 2\nAnother 2 × 3 matrix\n\nHere, R1 = R2 rank is 1\nAnd the rank of these two matrices is 1, 2\nSo rank cannot be more than m."
+  },
+  {
+   "n": 19,
+   "stem": "Consider the mapping\n \n Q. ​Which of the above are linear transformation?",
+   "options": [
+    "I, II and III",
+    "I and II, only",
+    "II and III only",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ccc8c685-5f0b-40d5-8891-e38ef07a3418_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ccc8c685-5f0b-40d5-8891-e38ef07a3418_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I. We are given that the transformation T: R^3 —> R^2 defined by\nT (x , y , z) = (x + 1, y + z)\nWe need to determine the linearity of the given linear transformation.\nNow,T'(0, 0, 0) = (1, 0)\nSince the image of (0, 0,0) under transformation T is (1, 0) which is not the zero of R^2.\nHence, T is non-linear.\nII. We are given that the transformation T : R^3 --> R defined by\nT(x,y,z) = (xy)\nWe need to determine the linearity of this given transformation.\nSince the image of (x, y, z) under linear transformation.\nT is an algebraic term of degree 2.\nTherefore, T is non linear.\nIII. We are given that the transformation T: R^3 —> R^2 defined by\nT(x, y, z) = (| x |, 0)\nWe need to determine the linearity of this linear transformation\nLet (1, 0, 0) and (-1, 0, 0) be two vectors of R^3\nThen T(l,0,0) = (l,0)\nandT(-l, 0, 0) = (1, 0)\nNow,T [(1, 0, 0) + (-1, 0, 0)] =\nT(0, 0, 0) = (0, 0)\nand T(1, 0, 0) + T(-1, 0, 0)\n= (1, 0) + (1,0) = (2, 0)\nHence, T [(1, 0, 0) + (-1, 0, 0)] ≠ T{ 1, 0, 0) + T (-1, 0, 0).\nTherefore, T is non linear."
+  },
+  {
+   "n": 20,
+   "stem": "Let T : R^2 --->R^2 be a linear transformation such that T\n  What is the value of ?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/97267b85-f057-4271-86bb-e3feb956138a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7cdb4136-2910-47d1-bf1a-792ef8827596_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6938b9c7-d1a4-4288-aaae-1f3b3bbca4c4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ad799dcd-e312-4923-9eeb-16c378e0f521_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/20f60ea2-ef5b-4e13-9ab9-8025676b65c7_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/35a87c0a-b740-4665-abcb-4d18b08da3b0_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/97267b85-f057-4271-86bb-e3feb956138a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7cdb4136-2910-47d1-bf1a-792ef8827596_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6938b9c7-d1a4-4288-aaae-1f3b3bbca4c4_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ad799dcd-e312-4923-9eeb-16c378e0f521_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/20f60ea2-ef5b-4e13-9ab9-8025676b65c7_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/35a87c0a-b740-4665-abcb-4d18b08da3b0_lg.jpg"
+    ]
+   ],
+   "explanation": "Let T : R^2 —> R^2 be a linear transformation such that\nWe need to determine the image of under linear tansformation T.\nLet there exist scalars α and β such that\n\nSince\n\nand taking the image under T, we get"
+  }
+ ]
+}

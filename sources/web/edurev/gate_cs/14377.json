@@ -1,0 +1,262 @@
+{
+ "url": "https://edurev.in/test/14377",
+ "title": "Test: Combinational Circuit- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Combinational Circuit- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The term Product-of-sum in Boolean algebra means",
+   "options": [
+    "AND function of several OR functions",
+    "OR function of several AND functions",
+    "OR function of several OR functions",
+    "AND function of several AND functions"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Product of Sum (POS) expression comes from the fact that two or more sums (OR's) are added (AND'ed) together. That is the outputs from two or more OR gates are connected to the input of an AND gate so that they are effectively AND'ed together to create the final (OR AND) output."
+  },
+  {
+   "n": 2,
+   "stem": "Which expression is computed by the following NAND-gate circuit diagram:",
+   "options": [
+    "x ' y ' + z",
+    "(x + y)z'",
+    "x'y'z'",
+    "x' + y' + z'"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/65e427c8-6881-4ef9-a611-8de71417ce4a_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/65e427c8-6881-4ef9-a611-8de71417ce4a_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 3,
+   "stem": "What is the Boolean expression for the following circuit:",
+   "options": [
+    "F(A, B) = (A + B) . (B + A')",
+    "F(A, B) = 1 (Tautology)",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2aa2af71-1815-4ce1-9923-1a5760c78d4b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/bef3809e-89ea-4843-a933-12590b3937ff_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6acde430-1627-4443-86b0-8012d1a5c029_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2aa2af71-1815-4ce1-9923-1a5760c78d4b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/bef3809e-89ea-4843-a933-12590b3937ff_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6acde430-1627-4443-86b0-8012d1a5c029_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 4,
+   "stem": "A multiplexer is also known as",
+   "options": [
+    "Coder",
+    "Decoder",
+    "Data selector",
+    "Multivibrator"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In electronics, a multiplexer (or mux; spelled sometimes as multiplexor), also known as a data selector, is a device that selects between several analog or digital input signals and forwards the selected input to a single output line."
+  },
+  {
+   "n": 5,
+   "stem": "The quantity 837 in excess-3 BCD code would be represented as",
+   "options": [
+    "1001 0011 0111",
+    "1000 0001 1001",
+    "1011 0110 1010",
+    "1000 0011 0111"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The quantity 837 is first converted to BCD representation then it is incremented by 3 bit by bit."
+  },
+  {
+   "n": 6,
+   "stem": "The minimum number of two-input NAND gates required to implement a half-adder is",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A half-adder produces two outputs: Sum and Carry.\nThe Boolean expressions for a half-adder with inputs A and B are:\nSum = A ⊕ B\nCarry = A · B\nTo implement this using only 2-input NAND gates, we can share the output of the first NAND gate for both the Sum and Carry circuits. The step-by-step realization is as follows:\nGate 1: C₁ = (A · B)'\nGate 2: C₂ = (A · C₁)'\nGate 3: C₃ = (B · C₁)'\nGate 4 (Sum): S = (C₂ · C₃)' = A ⊕ B\nGate 5 (Carry): C = (C₁ · C₁)' = A · B\nThus, the minimum number of 2-input NAND gates required to implement a half-adder is 5."
+  },
+  {
+   "n": 7,
+   "stem": "Consider an n-bit serial adder and an n-bit ripple carry adder. Which of the following statements is correct regarding their combinational hardware requirement and speed of operation?",
+   "options": [
+    "The serial adder requires less combinational hardware and operates slower than the ripple carry adder.",
+    "The serial adder requires more combinational hardware and operates slower than the ripple carry adder.",
+    "The serial adder requires less combinational hardware and operates faster than the ripple carry adder.",
+    "The serial adder requires more combinational hardware and operates faster than the ripple carry adder."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An n-bit serial adder uses a single Full Adder along with a flip-flop (to store the carry) to add two n-bit numbers bit-by-bit over n clock cycles. Therefore, it requires less combinational hardware (only 1 Full Adder) but operates slower because it takes n clock cycles to complete the addition.\nIn contrast, an n-bit ripple carry adder is a purely combinational circuit that uses n Full Adders connected in cascade. It requires more combinational hardware (n Full Adders) but operates faster because it computes the entire n-bit sum in a single operation, limited only by the combinational carry propagation delay (which is faster than n sequential clock cycles).\nThus, the serial adder requires less combinational hardware and operates slower than the ripple carry adder."
+  },
+  {
+   "n": 8,
+   "stem": "How many full adders are needed to construct an m-bit parallel adder ;",
+   "options": [
+    "m /2",
+    "m",
+    "m - 1",
+    "m + 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can construct a m-bit parallel adder by,\n(i) m-full adders OR\n(ii) (m - 1) full adders and one half adder OR\niii) (2m - 1 ) full adders and (n - 1) OR GATES"
+  },
+  {
+   "n": 9,
+   "stem": "Identify the logic function performed by the circuit shown in the given figure:",
+   "options": [
+    "Exclusive OR",
+    "Exclusive NOR .",
+    "NAND",
+    "NOR"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7870e79f-ad30-4e0b-9fc8-b28334fc6354_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7870e79f-ad30-4e0b-9fc8-b28334fc6354_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Therefore the above circuit performed exclusive NOR gate."
+  },
+  {
+   "n": 10,
+   "stem": "The logic expression for the output of the circuit shown in the figure below is:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4ccec267-a5ea-4d3d-bb61-e661815a6e40_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f04b4e6c-c799-4e6d-8e63-558b07d2c2f6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/0daecc2c-fd2f-48f1-9777-fe72bdd67109_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f1a762dd-0ce5-411a-9d71-aa32d84461af_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/a4289269-59f8-405e-a178-ab0e7a5f6f61_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4ccec267-a5ea-4d3d-bb61-e661815a6e40_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f04b4e6c-c799-4e6d-8e63-558b07d2c2f6_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/0daecc2c-fd2f-48f1-9777-fe72bdd67109_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f1a762dd-0ce5-411a-9d71-aa32d84461af_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/a4289269-59f8-405e-a178-ab0e7a5f6f61_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  }
+ ]
+}

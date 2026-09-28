@@ -1,0 +1,486 @@
+{
+ "url": "https://edurev.in/test/5855",
+ "title": "Test: Number Representations- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Number Representations- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the result of evaluating the following two expressions using three-digit floating point arithmetic with rounding?\n (113. + -111.) + 7.51\n 113. + (-111. + 7.51)",
+   "options": [
+    "9.51 and 10.0 respectively",
+    "10.0 and 9.51 respectively",
+    "9.51 and 9.51 respectively",
+    "10.0 and 10.0 respectively"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 2,
+   "stem": "Let A = 1111 1010 and B = 0000 1010 be two 8-bit 2’s complement numbers. Their product in 2’s complement is",
+   "options": [
+    "1100 0100",
+    "1001 1100",
+    "1010 0101",
+    "1101 0101"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A = 1111 1010 = -6\nB = 0000 1010 = 10\nA*B = -60\n=1100 0100"
+  },
+  {
+   "n": 3,
+   "stem": "Using a 4-bit 2's complement arithmetic, which of the following additions will result in an overflow?\n i. 1100 + 1100\n ii. 0011 + 0111\n iii. 1111 + 0111",
+   "options": [
+    "i only",
+    "ii only",
+    "iii only",
+    "i and iii only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Only (ii) is the answer.\nIn 2's complement arithmetic, overflow happens only when\n1. Sign bit of two input numbers is 0, and the result has sign bit 1\n2. Sign bit of two input numbers is 1, and the result has sign bit 0.\nOverflow is important only for signed arithmetic while carry is important only for unsigned arithmetic.\nA carry happens when there is a carry to (or borrow from) the most significant bit. Here, (i) and (iii) cause a carry but only (ii) causes overflow."
+  },
+  {
+   "n": 4,
+   "stem": "The number (123456)_8 is equivalent to",
+   "options": [
+    "(A72E)_16 and (22130232)_4",
+    "(A72E)_16 and (22131122)_4",
+    "(A73E)_16 and (22130232)_4",
+    "(A62E)_16 and (22120232)_4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(123456)_8 = (001 010 011 100 101 110)_2 = (00 1010 0111 0010 1110)_2 = (A72E)_16\n= (00 10 10 01 11 00 10 11 10)_2 = (22130232)_4"
+  },
+  {
+   "n": 5,
+   "stem": "The range of integers that can be represented by an  bit 2’s complement number system is:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_36448d81-9ed4-4104-9aea-57c4247d3150_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_57f8efde-63ce-4eb6-8c75-c1725056c3d4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fd49a36c-ea1b-43d6-8f82-dce23733fa53_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2878f7ca-ef5e-4b6f-9a7e-03fb8163d256_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_36448d81-9ed4-4104-9aea-57c4247d3150_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_57f8efde-63ce-4eb6-8c75-c1725056c3d4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fd49a36c-ea1b-43d6-8f82-dce23733fa53_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2878f7ca-ef5e-4b6f-9a7e-03fb8163d256_lg.PNG"
+    ]
+   ],
+   "explanation": "An n-bit two's-complement numeral system can represent every integer in the range −(2^n − 1) to +(2^n − 1 − 1).\nwhile ones' complement can only represent integers in the range −(2^n − 1 − 1) to +(2^n − 1 − 1).\nA is answer"
+  },
+  {
+   "n": 6,
+   "stem": "The hexadecimal representation of (657)_8 is:",
+   "options": [
+    "1AF",
+    "D78",
+    "D71",
+    "32F"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 7,
+   "stem": "We consider the addition of two 2`s complement numbers A binary adder for adding unsigned binary numbers is used to add  the two numbers. The sum is denoted by  and the carry-out byC_out .\n Which one of the following options correctly identifies the overflow condition?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1724e964-09ac-4d7e-801a-3d62bcc44599_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f39707cb-1e9e-4150-8e43-67dd87e8b9b1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b674eb6f-98a0-48e9-bb9a-1953bcf35acc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9f466b46-1b3b-49f7-8791-a24fba6dce09_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_38d9a2ed-2a96-4f6a-a2f2-9ea9c9c76632_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_513eca4e-f746-435d-b3ef-a06e1c3999b6_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1724e964-09ac-4d7e-801a-3d62bcc44599_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f39707cb-1e9e-4150-8e43-67dd87e8b9b1_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b674eb6f-98a0-48e9-bb9a-1953bcf35acc_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9f466b46-1b3b-49f7-8791-a24fba6dce09_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_38d9a2ed-2a96-4f6a-a2f2-9ea9c9c76632_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_513eca4e-f746-435d-b3ef-a06e1c3999b6_lg.PNG"
+    ]
+   ],
+   "explanation": "Number representation in 2's complement representation:\nPositive numbers as it is\nNegative numbers in 2's complement form.\nSo, the overflow conditions are\n1. When we add two positive numbers (sign bit 0) and we get a sign bit 1\n2. When we add two negative numbers (sign bit 1) and we get sign bit 0\n3. Overflow is relevant only for signed numbers and we use carry for Unsigned numbers\n4. When the carry out bit and the carry in to the most significant bit differs\nPS: When we add one positive and one negative number we won't get a carry. Also points 1 and 2 is leading to point 4.\nNow the question is a bit tricky. It is actually asking the condition of overflow of signed numbers when we use an adder\nwhich is meant to work for unsigned numbers.\nSo, if we see the options, B is the correct one here as the first part takes care of case 2 (negative numbers) and the second part takes care of case 1 (positive numbers) - point 4.  We can see a counter example each for other options:\nA - Let n = 4 and we do 0111 + 0111 =. This overflows as in 2`s complement representation we can store only up to 7. But the overflow condition in A returns false as .\nC_out = 0. \nC - This works for the above example. But fails for 1001 + 0001 = 1010 where there is no actual overflow (-7+1 = -6), but the given condition gives an overflow as C_out = 0 and c_n-1 = 1.\nD - This works for both the above examples, but fails for 1111 + 1111 = 1110 (-1 + -1 = -2) where there is no actual overflow but the given condition says so."
+  },
+  {
+   "n": 8,
+   "stem": "The addition of 4-bit, two's complement, binary numbers 1101 and 0100 results in",
+   "options": [
+    "0001 and an overflow",
+    "1001 and no overflow",
+    "0001 and no overflow",
+    "1001 and an overflow"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The addition results in 0001 and no overflow with 1 as carry bit.\nIn 2's complement addition Overflow happens only when :\nSign bit of two input numbers is 0, and the result has sign bit 1.\nSign bit of two input numbers is 1, and the result has sign bit 0."
+  },
+  {
+   "n": 9,
+   "stem": "(C012.25)_H - (10111001110.101)_B =",
+   "options": [
+    "(135103.412)o",
+    "(564411.412)o",
+    "(564411.205)o",
+    "(135103.205)o"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(C012.25)_H - (10111001110.101)_B \n= 1100 0000 0001 0010. 0010 0101\n-  0000 0101 1100 1110. 1010 0000\n= 1011 1010 0100 0011. 1000 0101\n= 1 011 101  001 000 011 . 100 001 010\n= (135103.412)o\nBinary subtraction is like decimal subtraction: 0-0 = 0, 1-1 = 0, 1-0 = 1, 0-1 = 1 with 1 borrow"
+  },
+  {
+   "n": 10,
+   "stem": "Let r denote number system radix. The only value(s) of r that satisfy the equation",
+   "options": [
+    "decimal 10",
+    "decimal 11",
+    "decimal 10 and 11",
+    "any value > 2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5e340c3e-3bc7-4721-a8ff-dcd0863f80f7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5e340c3e-3bc7-4721-a8ff-dcd0863f80f7_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So any integer r satisfies this but r must be > 2 as we have 2 in 121 and radix must be greater than any of the digits .(D) is the most appropriate answer"
+  },
+  {
+   "n": 11,
+   "stem": "A processor that has carry, overflow and sign flag bits as part of its program status word (PSW) performs addition of the following two 2's complement numbers 01001101 and 11101001. After the execution of this addition operation, the status of the carry, overflow and sign flags, respectively will be:",
+   "options": [
+    "1, 1, 0",
+    "1, 0, 0",
+    "0, 1, 0",
+    "1, 0, 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "01001101\n+ 11101001\n-----------------\n 100110110\nCarry = 1\nOverflow = 0 (In 2's complement addition Overflow happens only when : Sign bit of two input numbers is 0, and the result has sign bit 1 OR Sign bit of two input numbers is 1, and the result has sign bit 0.)\nSign bit = 0"
+  },
+  {
+   "n": 12,
+   "stem": "(1217)_8 is equivalent to",
+   "options": [
+    "(1217)_16",
+    "(028F)_16",
+    "(2297)_10",
+    "(0B17)_16"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "P is a 16-bit signed integer. The 2's complement representation of P is (F87B)_16. The 2's complement representation of",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6ec81f49-56b1-40c1-9885-e88d4b017d3e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a6e10e18-c90c-4ac7-a863-aa8228d92b01_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b98a455d-312f-40b3-b9f2-5292ddd18bf7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_60631dec-1e24-4b8d-bcd0-4f5d5c910979_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0e280277-fbc3-47cc-8e55-64cee478ce32_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6ec81f49-56b1-40c1-9885-e88d4b017d3e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a6e10e18-c90c-4ac7-a863-aa8228d92b01_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b98a455d-312f-40b3-b9f2-5292ddd18bf7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_60631dec-1e24-4b8d-bcd0-4f5d5c910979_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0e280277-fbc3-47cc-8e55-64cee478ce32_lg.PNG"
+    ]
+   ],
+   "explanation": "Multiplication can be directly carried in 2's complement form. F87B = 1111 1000 0111 1011 can be left shifted 3 times to give 8P = 1100 0011 1101 1000 = C3D8.\nOr, we can do as follows:\nMSB in (F87B) is 1. So, P is a negative number. So, P = -1 * 2's complement of (F87B) = -1 * (0785) = -1 * (0000 0111 1000 0101)\n8 * P = -1 *  (0011 1100 0010 1000) (P in binary left shifted 3 times)\nIn 2's complement representation , this equals, 1100 0011 1101 1000 = C3D8"
+  },
+  {
+   "n": 14,
+   "stem": "The smallest integer that can be represented by an 8-bit number in 2's complement form is",
+   "options": [
+    "-256",
+    "-128",
+    "-127",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Range of 2's compliment no = > (- 2^n-1)to + (2^n-1 - 1)\nHere n = No of bits = 8.\nSo minimum no = -2 ^ 7 = (B) -128"
+  },
+  {
+   "n": 15,
+   "stem": "The base (or radix) of the number system such that the following equation holds is____________.  312/20 = 13.1",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let ‘x’ be the base or radix of the number system .\nThe equation is : (3.x^2+1.x1+2.x^0) /(2.x^1 +0.x^0) =1.x^1 +3.x^0 +1.x^-1\n=>(3.x^2+x +2) /(2.x) =x +3 +1/x\n=>(3.x^2+x +2) /(2.x) =(x^2 +3x +1) /x\nBy solving above quadratic equation you will get  x=0 and x=5\nAs base or radix of a number system cannot be zero, here x = 5"
+  },
+  {
+   "n": 16,
+   "stem": "Consider the equation (123)_5 = (x8)_y with x and y as unknown. THe number  of  possible solutions is ______.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Changing (123) base 5 into base 10= 1*25+2*5+3*1=38\nChanging x8 base y in decimal= x*y+8\nEquating both we get xy+8=38\nxy=30\npossible combinations =(1,30)(2,15),(3,10)\nbut we have ‘8’ present in x8 so base y>8 as all three are satisfying the conditions so total solutions =3"
+  },
+  {
+   "n": 17,
+   "stem": "Consider the equation (43)x = (y3)_8 where x and y are unknow. The number of possible solutions is _____",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "(43)_x = (y3)_8\nSince a number in base -k can only have digits from 0 to (k-1), we can conclude that: x > 5 and y < 7\nNow, the original equation, when converted to decimal base gives:\n\nSo, we have the following constraints:\n\nThe set of values of (x,y) that satisfy these constraints are:\n\nI am counting 5 pairs of values."
+  },
+  {
+   "n": 18,
+   "stem": "When two 8-bit numbers  complement representation (with A_0 and B_0 as the least significant bits) are added using a ripple-carry adder, the sum bits obtained are  and the carry bits are . An overflow is said to have occurred if",
+   "options": [
+    "the carry bit C_7 is 1.",
+    "all the carry bits",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_522e7ec4-5d79-4a36-a67e-7742ed0e2abc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fd9f87a1-7e6b-4400-8553-3b0ff6845956_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e40158a2-9484-4cbd-b009-4618f305c4a4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90bef24d-d3b0-4d6a-aee1-742ad7fd1fe5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1cdd698e-355a-4cd5-99f1-c80ef970fb2f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_522e7ec4-5d79-4a36-a67e-7742ed0e2abc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fd9f87a1-7e6b-4400-8553-3b0ff6845956_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e40158a2-9484-4cbd-b009-4618f305c4a4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_90bef24d-d3b0-4d6a-aee1-742ad7fd1fe5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1cdd698e-355a-4cd5-99f1-c80ef970fb2f_lg.PNG"
+    ]
+   ],
+   "explanation": "Overflow is said to occur in the following cases\n\nThe 3rd condition occurs in the following case A7B7S7', now the question arises how ? \n\n\nNOW, A7=1 AND B7=1 S7=0 is only possible when C6=0 otherwise s7 would become 1 C7 has to be 1 (1+1+0 generates carry)\nON similar basis we can prove that C7=0 and C6=1 is produced by A7'B7'S7. Hence either of the two conditions cause overflow . Hence ans is C .\nWhy not A ? when C7=1 and C6 =1 this doesnt indicate overflow (4th row in the table)\nWhy not B ? if all carry bits are 1 then C7=1 and C6=1 (This also generates 4th row)\nWhy not D ? These combinations are C0 and C1 , the lower carrys dont indicate overflow"
+  },
+  {
+   "n": 19,
+   "stem": "The representation of the value of a 16 - bit unsigned integer X in hexadecimal number system is BC A9. The representation of the value of X in octal number system is",
+   "options": [
+    "571244",
+    "736251",
+    "571247",
+    "136251"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given: ( BCA9)_16\n1011 1100 1010 1001\n....for octal number system...grouping of three- three bits from right to left..\n\nAnswer: Option D    (1 3 6  2 5 1)_8"
+  },
+  {
+   "n": 20,
+   "stem": "A variable that takes thirteen possible values can be communicated using?",
+   "options": [
+    "Thirteen bits.",
+    "Three bits.",
+    "log_2 13 bits.",
+    "Four bits.",
+    "None of the above."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As there are only 13 possible values variable can take, we can use ceil [log13] = 4 bits. As variable can take only 13 values we don't need to worry what those values are. Answer\n:- Option D"
+  }
+ ]
+}

@@ -1,0 +1,452 @@
+{
+ "url": "https://edurev.in/test/5846",
+ "title": "Test: Digital Transmission ",
+ "course": "Electronics and Communication Engineering (ECE) Exam › Electronics and Communication Engineering (ECE) Tests › GATE ECE (Electronics) Mock Test Series 2027 › Test: Digital Transmission  - Electronics and Communication Engineering (ECE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A linear delta modulator is designed to operate on speech signals limited to 3.4 kHz. The sampling rate is 10 time the Nyquist rate of the speech signal. The step size δ  is 100 mV. The modulator is tested with a this test signal required to avoid slope overload is",
+   "options": [
+    "2.04 V",
+    "1.08 V",
+    "4.08 V",
+    "2.16 V"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 2,
+   "stem": "Consider a linear DM system designed to accommodate analog message signals limited to bandwidth of 3.5 kHz. A sinusoidal test signals of amplitude A_max = 1 V and frequency f_m = 800 Hz is applied to system. The sampling rate of the system is 64 kHz.\n Que: The minimum value of the step size to avoid overload is",
+   "options": [
+    "240 mV",
+    "120 mV",
+    "670 mV",
+    "78.5 mV"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\nB = 3.5 kHz,\nA_m = 1 V,\nf_m = 800 Hz and f_s = 64 kHz\nSince f_s = 64 kHz, the time duration of the sample will be:\nLet the step-size of the delta modulated signal be δ.\nδ ≥ (1.56 × 10^-5) × 1 × (2π × 800)\nδ ≥ 7.84 × 10^-2 V\n∴ The minimum step size to avoid slope overload will be:\nδ = 78.5 mV"
+  },
+  {
+   "n": 3,
+   "stem": "Consider a linear DM system designed to accommodate analog message signals limited to bandwidth of 3.5 kHz. A sinusoidal test signals of amplitude A_max = 1 V and frequency f_m = 800 Hz is applied to system. The sampling rate of the system is 64 kHz.\n Que: The granular-noise power would be",
+   "options": [
+    "1.68 x 10^-3 W",
+    "2.86 x 10^-4 W",
+    "2.48 x 10^-3 W",
+    "1.12 x 10^-4 W"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 4,
+   "stem": "The SNR will be",
+   "options": [
+    "298",
+    "1.75 x 10^-3 W",
+    "4.46 x 10^3",
+    "201"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 5,
+   "stem": "The output signal-to-quantization-noise ratio of a 10-bit PCM was found to be 30 dB. The desired SNR is 42 dB. It can be increased by increasing the number of quantization level.In this way the fractional increase in the transmission bandwidth would be (assume log_210 = 0.3)",
+   "options": [
+    "20%",
+    "30%",
+    "40%",
+    "50%"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "= log C\f + 20 nlog2  = \f α + 6 ndB. This equation shows that increasing n by one bits increase the by 6 dB.\nHence an increase in the SNR by 12 dB can be accomplished by increasing 9is form 10 to 12, the transmission bandwidth would be increased by 20%"
+  },
+  {
+   "n": 6,
+   "stem": "The amplitude of a random signal is uniformly distributed between –5V and 5V. If the signal to quantization noise ratio required in uniformly quantizing the signal is 43.5dB, the step size of the quantization is approximately-",
+   "options": [
+    "0.0333V",
+    "0.05V",
+    "0.0667V",
+    "0.10V"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given; Signal to quantization noise  = 43.5 dB\nThe amplitude of a random signal is uniformly distributed between –5V and 5V.\n\n \nE[X^2] = 5^2/3 = 25/3\nE[X_QE^2] = δ^2/12\nSNR = (25/3)/ (δ2/12) = 100/ δ^2\nSNR (dB) = 10log(SNR)\n⇒ 43.5 =  10log(SNR)\n⇒  log(SNR) = 43.5/10\n⇒  SNR= 10^4.35 \nTherefore\n100/ δ2 = 104.35 \n⇒ δ^2 = 100/104.35 \n⇒ δ = 0.0667"
+  },
+  {
+   "n": 7,
+   "stem": "A signal having a bandwidth of 5 MHz is transmitted using the Pulse code modulation (PCM) scheme as follows. The signal is sampled at a rate of 50% above the Nyquist rate and quantized into 256 levels. The binary pulse rate of the PCM signal in Mbits per second is ___.",
+   "options": [
+    "120",
+    "134",
+    "340",
+    "145"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "For a PCM signal the compression parameter μ = 100 and the minimum signal to quantization-noiseratio is 50 dB. The number of bits per sample would be.",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "14"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "A sinusoidal message signal is converted to a PCM signal using a uniform quantizer. The required signal-to-quantization noise ratio (SQNR) at the output of the quantizer is 40 dB. The minimum number of bits per sample needed to achieve the desired SQNR is __________ .",
+   "options": [
+    "7",
+    "10",
+    "5",
+    "3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nSNR (Signal to Noise Ratio) for a sinusoidal message signal Quantized uniformly with ‘n’ bits in given by;  SNR_AB = 6n + 1.8\nCalculation: Given, SNR = 40 dB, required at the output;\nSo, 40 ≤  6n + 1.8\n6n ≥  40 – 1.8\nn ≥  6.366\nSo, the minimum number of bits per sample needed to achieve the derived SQNR is 7 bits"
+  },
+  {
+   "n": 10,
+   "stem": "A speech signal has a total duration of 20 sec. It is sampled at the rate of 8 kHz and then PCM encoded. The signal-to-quantization noise ratio is required to be 40dB. The minimum storage capacity needed to accommodate this signal is",
+   "options": [
+    "1.12 KBytes",
+    "140 KBytes",
+    "168 KBytes",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 11,
+   "stem": "The input to a linear delta modulator having f_a step-size Δ = 0.628 is a sine wave with frequency f_m and peak amplitude E_m. If the sampling frequency f_s = 40 kHz, the combination of the sinc-wave frequency and the peak amplitude, where slope overload will take place is",
+   "options": [
+    "E_m = 0.3V   , f_m = 8KHz",
+    "E_m = 1.5V , f_m = 4kHz",
+    "E_m = 1.5 V  , f_m = 2kHz",
+    "E_m = 3.0V    , f_m = 1kHZ"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "A sinusoidal signal with peak-to-peak amplitude of 1.536 V is quantized into 128 levels using a mid-rise uniform quantizer. The quantization-noise power is",
+   "options": [
+    "0.768 V",
+    "48 x 10^-6 V^2",
+    "12 x 10^-6 V^2",
+    "3.072 V"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "signal is sampled at 8 kHz and is quantized using 8 bit uniform quantizer. Assuming SNR_q for a sinusoidal signal, the correct statement for PCM signal with a bit rate of R is",
+   "options": [
+    "R = 32 kbps, SNR_q = 25.8 dB",
+    "R = 64 kbps, SNR_q = 49.8 dB",
+    "R = 64 kbps, SNR_q = 55.8 dB",
+    "R = 32 kbps, SNR_q = 49.8 dB"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Bit Rate = 8k x 8 = 64 kbps"
+  },
+  {
+   "n": 14,
+   "stem": "A 1.0 kHz signal is flat-top sampled at the rate of 180 samples sec and the samples are applied to an idealrectangular LPF with cat-off frequency of 1100 Hz, then the output of the filter contains",
+   "options": [
+    "only 800 Hz component",
+    "800 and 900 Hz components",
+    "800 Hz and 1000 Hz components",
+    "800 Hz, 900 and 1000 Hz components"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since the sampling rate is 1800 samples/sec the highest frequency that can be recovered is 900 Hz."
+  },
+  {
+   "n": 15,
+   "stem": "The Nyquist sampling interval, for the signal sinc(700t) \f+ sinc(500t) is",
+   "options": [
+    "1/350sec",
+    "π/350sec",
+    "1/700sec",
+    "π/175sec"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "x(t) = sinc 700t + sinc 500t"
+  },
+  {
+   "n": 16,
+   "stem": "A signal x(t) = 100 cos(24π x 10^3)t is ideally sampled with a sampling period of 50 sec and then passed through an ideal lowpass filter with cutoff frequency of 15 KHz. Which of the following frequencies is/are present at the filter output",
+   "options": [
+    "12 KHz only",
+    "8 KHz only",
+    "12 KHz and 9 KHz",
+    "12 KHz and 8 KHz"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 17,
+   "stem": "In a PCM system, if the code word length is increased form 6 to 8 bits, the signal to quantization noise ratio improves by the factor.",
+   "options": [
+    "8/6",
+    "16",
+    "12",
+    "8"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 18,
+   "stem": "Four signals g_1(t) , g_3(t), g_2(t) and g_4(t) are to be multiplexed and transmitted. g_1(t)  and g_4(t) have a bandwidth of 4 kHz, and the remaining two signals have bandwidth of 8 kHz,. Each sample requires 8 bit for encoding. What is the minimum transmission bit rate of the system.",
+   "options": [
+    "512 kbps",
+    "16 kbps",
+    "192 kbps",
+    "384 kbps"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "signals g_1(t) , g_3(t), g_2(t) and g_4(t) will have 8 k, 8 k, 16 k and 16 k sample/sec at Nyquist rate. Thus 48000 sample/sec bit rate 48000 x  8 =384 kbps"
+  },
+  {
+   "n": 19,
+   "stem": "Three analog signals, having bandwidths 1200 Hz, 600 Hz and 600 Hz, are sampled at their respective Nyquist rates, encoded with 12 bit words, and time division multiplexed. The bit rate for the multiplexed signal is",
+   "options": [
+    "115.2 kbps",
+    "28.8 kbps",
+    "57.6 kbps",
+    "38.4 kbps"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Analog signals, having bandwidth 1200 Hz, 600 Hz and 600 Hz have 2400, 1200 samples/sec at Nyquist rate. Hence 48000 sample/sec\nbit rate  = 48000 sample/sec x 12 = 57.6 kbps"
+  },
+  {
+   "n": 20,
+   "stem": "The minimum sampling frequency (in samples/sec) required to reconstruct the following signal form its samples without distortion would be",
+   "options": [
+    "2 x 10^3",
+    "4 x 10^3",
+    "6 x 10^3",
+    "8 x 10^3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_37f25f06-a89b-420a-ad3d-7fb3c56e9a0a_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_37f25f06-a89b-420a-ad3d-7fb3c56e9a0a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Maximum frequency component = 3 x 1000 = 3 kHz Sampling rate = 2 f_m = 6kHz"
+  }
+ ]
+}

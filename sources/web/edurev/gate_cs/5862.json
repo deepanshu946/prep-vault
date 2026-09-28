@@ -1,0 +1,218 @@
+{
+ "url": "https://edurev.in/test/5862",
+ "title": "Test: Application Layer Protocols ",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Application Layer Protocols  - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following is/are example(s) of stateful application layer protocol?\n i. HTTP\n ii. FTP\n iii. TCP\n iv. POP3",
+   "options": [
+    "(i) and (ii) only",
+    "(ii) and (iii) only",
+    "(ii) and (iv) only",
+    "(iv) only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "HTTP - stateless\nFTP - stateful\nTCP - not application layer protocol\nPOP3 - Stateful\nAnd according to options answer would be C)"
+  },
+  {
+   "n": 2,
+   "stem": "Which one of the following allows a user at one site to establish a connection to another site and then pass keystrokes from local host to remote host?",
+   "options": [
+    "HTTP",
+    "FTP",
+    "Telnet",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "Which one of the following uses UDP as the transport protocol?",
+   "options": [
+    "HTTP",
+    "Telnet",
+    "DNS",
+    "SMTP"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The answer is C.\nWhere quick response is needed, there UDP is preferred."
+  },
+  {
+   "n": 4,
+   "stem": "What is the maximum size of data that the application layer can pass on to the TCP layer below?",
+   "options": [
+    "Any size",
+    "2^16bytes - size of TCP header",
+    "2^16bytes",
+    "1500 bytes"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "OPTION A\nIts transport layers responsibility to divide data in to fragments/ packets. Application layer need not worry about it."
+  },
+  {
+   "n": 5,
+   "stem": "A bit-stuffing based framing protocol uses an 8-bit delimiter pattern of 01111110. If the output bit-string after stuffing is01111100101, then the input bit-string is",
+   "options": [
+    "0111110100",
+    "0111110101",
+    "0111111101",
+    "0111111111"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "011111 *one zero emitted here* 0101"
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following statements is TRUE about CSMA/CD",
+   "options": [
+    "IEEE 802.11 wireless LAN runs CSMA/CD protocol",
+    "Ethernet is not based on CSMA/CD protocol",
+    "CSMA/CD is not suitable for a high propagation delay network like satellite network",
+    "There is no contention in a CSMA/CD network"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer->C\nCSMA/CD was used in early days,802.3 not in 802.11\nThere will be contention in this protocol.\nEthernet is based on csma/cd early in 1980s,"
+  },
+  {
+   "n": 7,
+   "stem": "A network has a data transmission bandwidth of 20 x 10^6  bits per second. It uses CSMA/CD in the MAC layer. The maximum signal propagation time from one node to another node is 40 microseconds. The minimum size of a frame in the network is __________ bytes.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Since CSMA/CD\nTransmission Delay = RTT\nhence,\nL=B RTT\nL=B 2 Tpropagation delay\nL=(20 106) 2 40 10-6\n=20 2 40\n=1600bits\n=200bytes\nHence 200Bytes is the answer."
+  },
+  {
+   "n": 8,
+   "stem": "Assume that \"host1.mydomain.dom\" has an IP address of 145.128.16.8. Which of the following options would be most appropriate as a subsequence of steps in performing the reverse lookup of 145.128.16.8? In the following options \"NS\" is an abbreviation of \"nameserver\".",
+   "options": [
+    "Query a NS for the root domain and then NS for the \"dom\" domains",
+    "Directly query a NS for \"dom\" and then a NS for \"mydomain.dom\" domains",
+    "Query a NS for in-addr.arpa and then a NS for 128.145.in-addr.arpa domains",
+    "Directly query a NS for 145.in-addr.arpa and then a NS for 128.145.in-addr.arpa domains"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is C)\nA & B are clearly wrong as we are doing Reverse lookup.\nC is most closest answer to process given in RFC 1033. We need to get NS for in-addr.arpa before doing query to\n8.16.128.145.in-addr.arpa\nD is not correct, it is not close to process."
+  },
+  {
+   "n": 9,
+   "stem": "Traceroute reports a possible route that is taken by packets moving from some host A to some other host B. Which of the following options represents the technique used by traceroute to identify these hosts",
+   "options": [
+    "By progressively querying routers about the next router on the path to B using ICMP packets, starting with the first router",
+    "By requiring each router to append the address to the ICMP packet as it is forwarded to B. The list of all routers en - route to B is returned by B in an ICMP reply packet",
+    "By ensuring that an ICMP reply packet is returned to A by each router en-route to B, in the ascending order of their hop\n distance from A",
+    "By locally computing the shortest path from A to B"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A) Traceroute works by sending packets with gradually increasing TTL value, starting with TTL value of 1. The first router receives the packet, decrements the TTL value and drops the packet because it then\nhas TTL value zero. The router sends an ICMP Time Exceeded message back to the source. The next set of packets are given a TTL value of 2, so the first router forwards the packets, but the second router\ndrops them and replies with ICMP Time Exceeded. Proceeding in this way, traceroute uses the returned ICMP Time Exceeded messages to build a list of routers that packets traverse, until the destination is\nreached and returns an ICMP Echo Reply message"
+  },
+  {
+   "n": 10,
+   "stem": "The protocol data unit (PDU) for the application layer in the Internet stack is",
+   "options": [
+    "Segment",
+    "Datagram",
+    "Message",
+    "Frame"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(C) Message is answer.\nFor Application, Presentation and Session layers, the PDU is message\nFor Transport layer, PDU is segment for TCP and datagram for UDP\nFor Network layer, PDU is packet\nFor Datalink layer, PDU is frames\nFor physical layer, PDU is stream of bits"
+  }
+ ]
+}

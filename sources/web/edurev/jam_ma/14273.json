@@ -1,0 +1,392 @@
+{
+ "url": "https://edurev.in/test/14273",
+ "title": "Test: Matrix",
+ "course": "Mathematics Exam › Mathematics Tests › Topic-wise Tests & Solved Examples for Mathematics › Test: Matrix - Mathematics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Let,  and A^–1 =  Then (a + b) =",
+   "options": [
+    "7/20",
+    "3/20",
+    "19/60",
+    "11/20"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6f81cf64-f17e-4875-810c-21717ed6e8cd_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c2c7a784-cfa6-4f41-ac5a-15df4da67b98_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6f81cf64-f17e-4875-810c-21717ed6e8cd_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c2c7a784-cfa6-4f41-ac5a-15df4da67b98_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We know AA^-1 = I_2"
+  },
+  {
+   "n": 2,
+   "stem": "Given the matrix A = , the matrix [AA^T]^−1 is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e2fca1a8-29b6-4af5-8abc-d2bd831bc9fa_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2afdab50-ec29-45e6-b4d7-6be67cd261e4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/12439313-6c5d-45bb-92d6-5230c0cba269_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6eacafa6-cfe1-414a-ae31-f335bf81e85d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4facd4b3-bce9-4487-8bc9-6f5bed414bef_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e2fca1a8-29b6-4af5-8abc-d2bd831bc9fa_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2afdab50-ec29-45e6-b4d7-6be67cd261e4_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/12439313-6c5d-45bb-92d6-5230c0cba269_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6eacafa6-cfe1-414a-ae31-f335bf81e85d_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4facd4b3-bce9-4487-8bc9-6f5bed414bef_lg.jpg"
+    ]
+   ],
+   "explanation": "Given the matrix A, let's identify its rows to compute AA^T:\nRow 1 (R_1): [1, 1, 1, 1]\nRow 2 (R_2): [1, 1, −1, −1]\nRow 3 (R_3): [1, −1, 0, 0]\nRow 4 (R_4): [0, 0, 1, −1]\nThe elements of the product matrix AA^T are given by the dot products of the rows of A. Specifically, the element in the i-th row and j-th column is R_i · R_j.\nFirst, we calculate the diagonal elements (i = j):\nR_1 · R_1 = 1² + 1² + 1² + 1² = 4\nR_2 · R_2 = 1² + 1² + (−1)² + (−1)² = 4\nR_3 · R_3 = 1² + (−1)² + 0² + 0² = 2\nR_4 · R_4 = 0² + 0² + 1² + (−1)² = 2\nNext, we calculate the off-diagonal elements (i ≠ j):\nR_1 · R_2 = (1)(1) + (1)(1) + (1)(−1) + (1)(−1) = 1 + 1 − 1 − 1 = 0\nR_1 · R_3 = (1)(1) + (1)(−1) + (1)(0) + (1)(0) = 1 − 1 + 0 + 0 = 0\nR_1 · R_4 = (1)(0) + (1)(0) + (1)(1) + (1)(−1) = 0 + 0 + 1 − 1 = 0\nR_2 · R_3 = (1)(1) + (1)(−1) + (−1)(0) + (−1)(0) = 1 − 1 + 0 + 0 = 0\nR_2 · R_4 = (1)(0) + (1)(0) + (−1)(1) + (−1)(−1) = 0 + 0 − 1 + 1 = 0\nR_3 · R_4 = (1)(0) + (−1)(0) + (0)(1) + (0)(−1) = 0 + 0 + 0 + 0 = 0\nSince all off-diagonal elements are 0, AA^T is a diagonal matrix:\nAA^T = diag(4, 4, 2, 2)\nTo find the inverse of a diagonal matrix, we take the reciprocal of each diagonal entry:\n[AA^T]^−1 = diag(1/4, 1/4, 1/2, 1/2)\nThis matches the matrix shown in Option A."
+  },
+  {
+   "n": 3,
+   "stem": "The rank of the matrix  is",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9791fe7d-c331-40a0-bddb-51127d2841a2_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9791fe7d-c331-40a0-bddb-51127d2841a2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 4,
+   "stem": "The eigen values of a skew-symmetric matrix are",
+   "options": [
+    "Always zero",
+    "always pure imaginary",
+    "Either zero or pure imaginary",
+    "always real"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "ANSWER :- c\nSolution :- Let  A  be real skew symmetric and suppose  λ∈C  is an eigenvalue, with (complex) eigenvector  v . Then, denoting by  H  hermitian transposition,\nλvHv=vH(λv)=vH(Av)=vH(−AHv)=−(vHAH)v=−(Av)Hv=−(λv)Hv=−λ¯vHv \nSince  vHv≠0 , as  v≠0 , we get\nλ=−λ¯ \nso  λ  is purely imaginary (which includes 0). Note that the proof works the same for a antihermitian (complex) matrix.\nWith a completely similar technique you can prove that the eigenvalues of a Hermitian matrix (which includes real symmetric) are real."
+  },
+  {
+   "n": 5,
+   "stem": "Find the rank of below matrix:",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "√2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/52934671-1fca-4c73-97c3-1fa46dbeaa16_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/52934671-1fca-4c73-97c3-1fa46dbeaa16_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Start with the original matrix:\n^​\nPerform row operations to simplify the matrix. We can scale the first row and use it to eliminate the entries below it. First, we can divide the first row by 3:\n\nThis gives us:\n\nNext, we eliminate the first column entries below the first row. For the second row:\n\nAnd for the third row:\n\nThis results in:\n\nThe resulting matrix shows that there is only one non-zero row. Therefore, the rank of the matrix is determined by the number of non-zero rows.\nThus, the rank of the matrix is 1."
+  },
+  {
+   "n": 6,
+   "stem": "The rank of a 3 x 3 matrix C (=AB), found by multiplying a non-zero column matrix A of size 3 x 1 and a non-zero row matrix B of size 1 x 3, is",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Then also every minor or order 2 is also zero.\n∴ rank (C) = 1"
+  },
+  {
+   "n": 7,
+   "stem": "A is a 3 x 4 real matrix and Ax = b is an inconsistent system of equations. What is the highest possible rank of A?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the system Ax = b to be inconsistent, the rank of the augmented matrix [A|b] must exceed the rank of A. Since A is a 3x4 matrix, its maximum possible rank is 3.\nHowever, if A has rank 3, the rank of [A|b] cannot exceed 3 (due to only 3 rows), making the system consistent.\nTherefore, the highest rank A can have for inconsistency is 2, allowing [A|b] to reach rank 3."
+  },
+  {
+   "n": 8,
+   "stem": "Match the items in columns I and II.\n(Note: Assume item (S) in Column-I refers to a special orthogonal matrix)",
+   "options": [
+    "P-3, Q-1, R-4, S-2",
+    "P-2, Q-3, R-4, S-1",
+    "P-3, Q-2, R-5, S-4",
+    "P-3, Q-4, R-2, S-1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3e21f7e3-e16a-4581-a265-dd8ba2fdad53_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3e21f7e3-e16a-4581-a265-dd8ba2fdad53_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let's analyze the properties of the matrices in Column-I to find their correct matches in Column-II:\n(P) Singular matrix: By definition, a square matrix is called singular if and only if its determinant is zero. Therefore, (P) matches with (3).\n(Q) Non-square matrix: The determinant is mathematically defined only for square matrices. For a non-square matrix, the determinant is undefined. Therefore, (Q) matches with (1).\n(R) Real symmetric matrix: A standard theorem in linear algebra states that all eigenvalues of a real symmetric matrix are strictly real numbers. Therefore, (R) matches with (4).\n(S) Special orthogonal matrix: An orthogonal matrix A satisfies AA^T = I, which implies det(A) = ±1. The question explicitly notes that item (S) refers to a special orthogonal matrix. A special orthogonal matrix is specifically defined as an orthogonal matrix with a determinant of exactly +1. Therefore, (S) matches with (2).\nCombining these observations, the correct matching sequence is P-3, Q-1, R-4, S-2.\nThis perfectly matches Option A."
+  },
+  {
+   "n": 9,
+   "stem": "[A] is a square matrix which is neither symmetric nor skew-symmetric and [A]^T is its transpose. The sum and difference of these matrices are defined as [S] = [A] + [A]^T and [D] = [A] -[A]^T, respectively. Which of the following statements is True?",
+   "options": [
+    "both [S] and [D] are symmetric",
+    "both [S] and [D] are skew-symmetric",
+    "[S] is skew-symmetric and [D] is symmetric",
+    "[S] is symmetric and [D] is skew-symmetric."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let A be a square matrix which is neither symmetric nor skew-symmetric, and A^T is its transpose. The sum and difference of these matrices are defined as:\nS = A + A^T\nD = A - A^T\n1. Sum of A and A^T:\nWe are given:\nS = A + A^T\nTo check if S is symmetric, we take the transpose of S:\nS^T = (A + A^T)^T = A^T + A = A + A^T = S\nSince S^T = S, the matrix S is symmetric.\n2. Difference of A and A^T:\nWe are given:\nD = A − A^T\nTo check if D is skew-symmetric, we take the transpose of D:\nD^T = (A − A^T)^T = A^T − A = −(A − A^T) = −D\nSince D = A - A^T, the matrix D is skew-symmetric.\nConclusion:\nS = A + A^T is symmetric.\nD = A - A^T is skew-symmetric.\nTherefore, the correct answer is Option D: S is symmetric and D is skew-symmetric."
+  },
+  {
+   "n": 10,
+   "stem": "Given matrix [A] =  the rank of the matrix is",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5072383_facf206a-4272-4df8-8af8-0a92ea515917_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5072383_facf206a-4272-4df8-8af8-0a92ea515917_lg.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "∴ Rank (A) = 2"
+  },
+  {
+   "n": 11,
+   "stem": "Real matrices [A]_3 x 1, [B]_3 x 3, [C]_3 x 5,[D]_5 x 3, [E]_5 x 5 and [F]_5 x 1  are given. Matrices [B] and [E] are symmetric.\n Following statements are made with respect to these matrices. \n 1. Matrix product [F]^T [C]^T [B] [C] [F] is a scalar.\n 2. Matrix product [D]^T [F] [D] is always symmetric. \n With reference to above statements, which of the following applies?",
+   "options": [
+    "Statement 1 is true but 2 is false",
+    "Statement 1 is false but 2 is true",
+    "Both the statements are true",
+    "Both the statements are false"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "Consider the matrices X (4 × 3), Y (4 × 3) and P (2 × 3). What will be the order of the matrix resulting from the expression [P(X^TY)^−1P^T]^T?",
+   "options": [
+    "(2 × 2)",
+    "(3 × 3)",
+    "(4 × 4)",
+    "(3 × 4)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the order of the resulting matrix, we evaluate the dimension of each term step by step using the rules of matrix multiplication and transposition.\nThe order of matrix X is 4 × 3. The transpose operation swaps rows and columns, so the order of X^T is 3 × 4.\nThe order of matrix Y is given as 4 × 3.\nWhen multiplying two matrices, the number of columns in the first must match the number of rows in the second. Multiplying X^T (3 × 4) and Y (4 × 3) yields the matrix X^TY with an order of 3 × 3.\nThe inverse of a square matrix has the same dimensions as the original matrix. Thus, the order of (X^TY)^−1 remains 3 × 3.\nThe order of matrix P is 2 × 3. Taking its transpose gives P^T with an order of 3 × 2.\nNow, let's find the order of the inner expression P(X^TY)^−1P^T:\nFirst, multiply P (2 × 3) by (X^TY)^−1 (3 × 3). The inner dimensions (3) match, and the resulting matrix has an order of 2 × 3.\nNext, multiply this 2 × 3 intermediate matrix by P^T (3 × 2). The inner dimensions (3) match, yielding a resulting matrix of order 2 × 2.\nFinally, we account for the outermost transpose operation indicated in the expression: [P(X^TY)^−1P^T]^T.\nSince the transpose of a 2 × 2 square matrix remains a 2 × 2 matrix, the final order is strictly 2 × 2."
+  },
+  {
+   "n": 13,
+   "stem": "The inverse of the 2  x 2 matrix  is,",
+   "options": [
+    "",
+    "_",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f7e54f5a-e83e-4207-97ae-f079551adbcd_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d5abd82d-274b-4269-b8a6-4f1cdc7e48e7_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d71587de-20ab-46c1-8e3f-e1800a42fb85_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3959bbeb-aa2d-495d-b94a-36cb8e19ccb2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e60265af-6e2b-438d-aa76-ea60c6fd9944_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f7e54f5a-e83e-4207-97ae-f079551adbcd_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d5abd82d-274b-4269-b8a6-4f1cdc7e48e7_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d71587de-20ab-46c1-8e3f-e1800a42fb85_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3959bbeb-aa2d-495d-b94a-36cb8e19ccb2_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e60265af-6e2b-438d-aa76-ea60c6fd9944_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 14,
+   "stem": "The product of matrices (PQ)^-1 P is",
+   "options": [
+    "P^-1",
+    "Q^-1",
+    "P^-1Q^-1P",
+    "PQ P^-1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "A square matrix B is skew-symmetric if",
+   "options": [
+    "B^T = – B",
+    "B^T = B",
+    "B^–1 = B",
+    "B^–1 = B^T"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A square matrix B is said to be skew-symmetric if its transpose is equal to the negative of the matrix itself. In other words:\nB^T = – B\nThis means that the matrix B is skew-symmetric if when you transpose the matrix, you get the same matrix with all elements multiplied by -1.\nTherefore, the correct answer is Option A: B^T = −B."
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "url": "https://edurev.in/test/11859",
+ "title": "Test: Engineering Mathematics- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Engineering Mathematics- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Find the value of k for which the following system of equations will be consistent.\n  2x – 5y = 10 and 6x – 15y = k",
+   "options": [
+    "40",
+    "15",
+    "60",
+    "30"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the given system of equations, the ratio of the coefficients of x equals the ratio of coefficients of y.\nTherefore, they would be consistent only if this ratio equals the constant terms.\nThat is, If 10/k = 2/6 = -5/-15\nHence if k = 30, then the given system of equations is consistent."
+  },
+  {
+   "n": 2,
+   "stem": "The system of equation, 5x + 2y + z = 3,7x + 10y + 2z = 7,2x + 8y + z = 4 has",
+   "options": [
+    "One Solution",
+    "Two Solutions",
+    "No Solution",
+    "Infinite Solutions"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given system of equations are of the form AX = Bwhich represents the system of  non homogeneous equations.\nAugmented matrix is given by\n\nby applying row transformation R_2 → R_2 − (R_1+R_3), we get\n\nso, rank of matrix = rank of augmented matrix = 2 < number of variables\n∴ System has infinite solutions\nAlternatively we can simply observe that second equation is redundant as it can be obtained from rest two. Hence we have 2 primary equations and 3 variables hence infinite solution."
+  },
+  {
+   "n": 3,
+   "stem": "Matrix for which LU decomposition is not possible?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0b316e84-8d38-4faf-8f54-bea42864f71b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/70ddde0f-f8bc-4672-89e1-a83749e88f47_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d8f9993f-643b-4d84-a55f-63f21ff5a0d6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/58dd0c8b-3287-4206-8f58-6ca01b758e07_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/0b316e84-8d38-4faf-8f54-bea42864f71b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/70ddde0f-f8bc-4672-89e1-a83749e88f47_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d8f9993f-643b-4d84-a55f-63f21ff5a0d6_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/58dd0c8b-3287-4206-8f58-6ca01b758e07_lg.jpg"
+    ]
+   ],
+   "explanation": "An invertible matrix A has an LU decomposition provided that all it's leading submatrices have non-zero determinants.\nAll the matrices in the options are invertible because \n\nIn option 4\n in this leading sub matrix A = [0]\nHence LU decomposition is not possible"
+  },
+  {
+   "n": 4,
+   "stem": "If the coefficient matrix is C_n x n and its corresponding rank is c also the augmented matrix is A_n x (n+1) and its corresponding rank is a, then how many statements given below are incorrect?\n I. If c ≠ a, the equations are inconsistent with an infinite number of solutions.\n II. If c = a < n, the equations are inconsistent\n III. If c = a =n, equation may be inconsistent.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Analysis of Statements:\n\nStatement I: If c ≠ a, the equations are inconsistent with an infinite number of solutions.This statement is incorrect. If c ≠ a, the system is inconsistent, but it does not have any solutions.\n\nStatement II: If c = a < n, the equations are inconsistent.This statement is incorrect. If c = a < n, the system is consistent with infinitely many solutions.\n\n \nStatement III: If c = a = n, the equation may be inconsistent.This statement is incorrect. If c = a = n, the system is consistent and has a unique solution.\n\nConclusion: All three statements are incorrect."
+  },
+  {
+   "n": 5,
+   "stem": "Find the value of x and y for the below given simultaneous equations that has no solutions?\n a + b + c = 18\n 2a + 4b + 6c = 12\n 2a + xc + 4b = y",
+   "options": [
+    "x ≠ 6 and y ≠ 12",
+    "x = 6 and y = 12",
+    "x ≠ 6 and y = 12",
+    "x = 6 and y ≠ 12"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For given system of equations to have no solution, the determinant of the coefficient matrix should be equal to 0\n\n1 × (4x−24) − 1 × (2x−12) + 1(8−8) = 0\n2x − 12 = 0\n∴ x = 6\nAugmented matrix is given by\n\nFor given system of equations to have no solution, rank of augmented matrix should be greater than coefficient matrix\n∴ y − 12 ≠ 0\n∴ y ≠ 12"
+  },
+  {
+   "n": 6,
+   "stem": "In the LU decomposition of the matrix, , if the diagonal elements of U are both 1, then the trace of L is:",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9e5167b6-12eb-4c11-93d5-687eefa04c29_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9e5167b6-12eb-4c11-93d5-687eefa04c29_lg.jpg"
+   ],
+   "opt_imgs": [],
+   "explanation": "We get x = 1 and z = 2.\nHence tr(L) = 3."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following system of equations in three real variables x, y, z.\n 2x – 3y + 7z = 5\n 3x + y – 3z = 13\n 2x + 19y – 47z = 32\n The system of the equation has",
+   "options": [
+    "No solution",
+    "A unique solution",
+    "More than one but a finite number of solutions",
+    "An infinite number of solutions"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Augmented matrix will be\n\nR_3 → R_3 – R_1\nR_2 → 2R_2 – 3R_1\n\nR_3 → R_3 – 2R_2\n\n \nRank of A ≠ Rank of Augmented matrix\nHence given system of equations has no solution."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following systems of linear equations is/are consistent?\nI. 3x + ay + 4z = 0, bx + 2y + z = 0, 5x + 7y + 9z = 0\nII. 2x + 6y = −11, 6x + 20y − 6z = −3, 6y − 18z = −1",
+   "options": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement I:\nThe given system of equations is:\n3x + ay + 4z = 0\nbx + 2y + z = 0\n5x + 7y + 9z = 0\nThis is a system of homogeneous linear equations (the constants on the right-hand side are all zero). A homogeneous system always possesses at least the trivial solution (x = 0, y = 0, z = 0). Therefore, System I is always consistent.\nStatement II:\nThe given system of equations is:\n2x + 6y = -11\n6x + 20y - 6z = -3\n6y - 18z = -1\nThe augmented matrix [A|B] for this system is:\n[ 2   6   0  |  -11 ]\n[ 6   20   -6  |  -3 ]\n[ 0   6   -18  |  -1 ]\nApplying the row operation R₂ → R₂ - 3R₁:\n[ 2   6   0  |  -11 ]\n[ 0   2   -6  |  30 ]\n[ 0   6   -18  |  -1 ]\nApplying the row operation R₃ → R₃ - 3R₂:\n[ 2   6   0  |  -11 ]\n[ 0   2   -6  |  30 ]\n[ 0   0   0  |  -91 ]\nHere, the rank of the coefficient matrix A is 2 (as there are two non-zero rows).\nThe rank of the augmented matrix [A|B] is 3 (as there are three non-zero rows).\nSince Rank(A) ≠ Rank([A|B]), the system of equations has no solution. Thus, System II is inconsistent.\nConclusion: Only System I is consistent."
+  },
+  {
+   "n": 9,
+   "stem": "The number of values of k for which the system of equations (k + 1) x + 8y = 4k, kx + (k + 3)y = 3k – 1 has infinitely many solutions, is",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "Infinite"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(k + 1)x + 8y = 4k\nkx + (k + 3)y = 3k – 1\nThe given system of linear equations has infinitely many solutions if ρ(A) = ρ(A|B) < n = 2\n\nTo get the rank less than 2, one row should be dependent on another.\nnk = (k + 1), n(k + 3) = 8, n(3k – 1) = 4k\nby solving the above equations, we get\nn = 2, k = 1\nHence for k = 1 only the system has infinitely many solutions."
+  },
+  {
+   "n": 10,
+   "stem": "The simultaneous equations\n 2x + ay + z = 20 \n x + 3y + 4z = b\n x + 2y + 3z = c\n has unique solution then what is the value of a, b and c respectively?",
+   "options": [
+    "a ≠ ± 1, b and c can be any value.",
+    "a ≠ ± 1, b ≠ 0, c ≠ 1.",
+    "a ≠ -1, b and c can be any value.",
+    "a, b and c can be any value."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For given system of equations to have unique solution, the determinant of the coefficient matrix should be not equal to 0\n\n \n2 (9−8) − a(3−4) + (2−3) ≠ 0\n2 + a − 1 ≠ 0\na ≠ −1\n \nSince Δ of coefficient matrix is not equal to 0 then b and c can take any value\nNote:\nIf coefficient matrix’s Δ ≠ 0 then rank of coefficient matrix is always equal rank of augmented matrix so right-hand side of given equation can take any value"
+  }
+ ]
+}

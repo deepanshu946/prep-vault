@@ -1,0 +1,184 @@
+{
+ "url": "https://edurev.in/test/14780",
+ "title": "Test: Secondary Memory & DMA- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Secondary Memory & DMA- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Memory mapped I/O involves",
+   "options": [
+    "Transferring information between memory locations.",
+    "Transferring information between registers and memory.",
+    "Transferring information between the CPU and I/O devices in the same way as between the CPU and memory.",
+    "Transferring information between I/O devices and memory."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Memory-mapped I/O performing I/O between CPU and peripheral devices (I/O) in a computer. In memory mapped I/O uses same address space to address both memory and I/O i.e. some address are reserved for I/O devices and rest used for memory. So it works in same way as b/w CPU and memory."
+  },
+  {
+   "n": 2,
+   "stem": "Compare the following by considering data transfer rate:\n 1. I/O processor\n 2. Data communication processor",
+   "options": [
+    "1 = 2",
+    "1 > 2",
+    "1 < 2",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A data communication processor communicates with each terminal through a single pair of wires. Both data and control information are transferred in a serial fashion with the result that the transfer rate is much slower as compare to input output processor."
+  },
+  {
+   "n": 3,
+   "stem": "Consider a Disk I/O transfer, in which 1500 bytes are to be transferred, but number of bytes on a track is 1000, and rotation speed of disk is 1500 rps but the average time required to move the disk arm to the required track is 15 ms, then what will be total access time?",
+   "options": [
+    "16.33 ms",
+    "15.33 ms",
+    "16.33 μs",
+    "15.33 μs"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\nT_a→ transfer time T\ns → average seek time =15 ms\nr → rotation speed in rpms = 1500 rps\nb → number of bytes to be transferred = 1500 bytes\nN → num ber of bytes on a track = 1000 bytes"
+  },
+  {
+   "n": 4,
+   "stem": "The computer can execute 1,000,000 instructions per second: A program running on this computer performs on average a one sector read and one sector write for every 200 instructions that it executes. The disk drive handling the I/O transfers requires 0.00010 seconds each to perform the read and write operations. Assuming no overlap of these operations, the percent of CPU time spent in the wait state is",
+   "options": [
+    "12%",
+    "39%",
+    "57%",
+    "91%"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "•  The response time of I/O devices are magnitude order slower than that of CPU, hence direct interfacing is impossible.\n• It is always better to off load the I/O processing to a secondary processor on the I/O controller board then to depend on the primary CPU for I/O processing.\n• The variety of I/O devices in the market, requires that separate I/O controller exist for each device."
+  },
+  {
+   "n": 5,
+   "stem": "In a general purpose computer system the CPU, the main memory and the cache may be interconnected via one or more shared system bus(es). However, input/output devices (eg. Hard disk, network interfaces) may only be connected to the system bus through an I/O controller. The following are four statements regarding the requirement for an I/O controller.\n 1. The capacities of I/O devices are magnitude order larger than that of main memory and hence direct interfacing is impossible.\n 2. The response times of I/O devices are magnitude order slower than that of CPU and hence direct interfacing is impossible.\n 3. It is always better to off load the I/O processing to a secondary processor on the I/O controller board then to depend on the primary CPU for I/O processing.\n 4. The variety of I/O devices in the market requires that a separate I/O controller exist for each device.\n Q. What statement(s) best explain the requirement for an I/O controller?",
+   "options": [
+    "Only 1 is true",
+    "Only 3 is true",
+    "Only 2, 3 are true",
+    "Only 2, 3, 4 are true"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "An 8-Bit DMA Device is operating is Cycle Stealing Mode (Single Transfer Mode). Each DMA cycle is of 6 clock states and DMA clock is 2 MHz. Intermediate CPU machine cycle takes 2 μs, determine the DMA Data Transfer Rate",
+   "options": [
+    "100 Kbytes/sec",
+    "200 Kbytes/sec",
+    "350 Kbytes/sec",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "DMA Clock is 2 MHz ⇒ Each DMA Clock state is 0.5μs \nEach DMA Cycle has 6 Clock States ⇒ Each DMA cycle is of 3 μs\nIn Cycle Stealing 1 CPU and 1 DMA Cycles run alternately and the CPU Cycle takes 2 μs.\nTherefore, every 3 + 2 = 5 μs, 1 byte is transferred by DMA device.\nData Transfer Rate = 1000000/5 x 1 Byte\n= 200 Kbytes / Sec"
+  },
+  {
+   "n": 7,
+   "stem": "A device with data transfer rate 10 KB/sec is connected to a CPU. Data is transferred byte- wise. Let the interrupt overhead be 4 μsec. The byte transfer time between the device interface register and CPU or memory is negligible. What is the minimum performance gain of operating the device under interrupt mode over operating it under program controlled mode?",
+   "options": [
+    "15",
+    "25",
+    "35",
+    "45"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "Consider a disk drive with the following specifications: 16 surfaces, 512 tracks / surface, 512 sectors / track, 1 KB/sector, rotation speed 3000 rpm. The disk is operated in cycle stealing mode whereby whenever one byte word is ready it is sent to memory; similarly, for writing, the disk interface reads a 4 byte word from the memory in each DMA cycle. Memory cycle time is 40 nsec. The maximum percentage of time that the CPU gets blocked during DMA operation is",
+   "options": [
+    "10",
+    "25",
+    "40",
+    "50"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Revolution Per minute = 3000 RPM \nor 3000/60 = 50 RPS\nIn one track rotation it can read = 512 KB\nIn 50 RPS it can read = 512 x 50\n\n⇒ For 4 bytes it takes 156 ns\nPercentage of time that the CPU gets blocked\nduring DMA operation"
+  }
+ ]
+}

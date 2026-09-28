@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27727",
+ "title": "Test: Switching Techniques",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Switching Techniques - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following is not an application layer service?",
+   "options": [
+    "Network virtual terminal",
+    "File transfer, access, and management",
+    "Mail service",
+    "Error control"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Application layer is the topmost layer in the OSI model. Network virtual terminal, mail service, file transfer, access and management are all services of the application layer. It uses protocols like HTTP, FTP, and DNS etc. to provide these services."
+  },
+  {
+   "n": 2,
+   "stem": "Consider a network connecting host A to host B over a path of 3 links (2 intermediate routers). Each link has a length of 2000 km, propagation speed of 2 × 10⁸ m/s, and a bandwidth of 1 Mbps. A file of size 1 MB (10⁶ bytes) needs to be transferred from A to B.\nIn circuit switching, a connection setup time of 100 ms is required before data transfer can begin. The teardown time is negligible.\nIn packet switching, the file is broken into packets of 1000 bytes each (ignoring header size). The routers use store-and-forward switching with negligible processing delay.\nWhat is the difference in total time taken (in ms) to deliver the entire file from A to B using circuit switching versus packet switching?",
+   "options": [
+    "114 ms",
+    "68 ms",
+    "84 ms",
+    "100 ms"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - 84 ms\n\nDistance per link: 2 000 km = 2 000 000 m; propagation speed = 2 × 10^8 m/s; propagation delay per link = distance / speed = 2 000 000 / (2 × 10^8) = 0.01 s = 10 ms.\n\nTotal propagation delay over 3 links = 3 × 10 ms = 30 ms.\n\nBandwidth = 1 Mbps = 10^6 bits/s. File size = 1 MB = 10^6 bytes = 8 × 10^6 bits.\n\nTransmission time (circuit) = file bits / bandwidth = (8 × 10^6) / (10^6) = 8 s = 8000 ms.\n\nCircuit setup time = 100 ms. Therefore total circuit-switched time = setup + transmission + total propagation = 100 ms + 8000 ms + 30 ms = 8130 ms.\n\nPacket size = 1000 bytes = 8000 bits; number of packets N = 10^6 bytes / 1000 bytes = 1000 packets.\n\nTransmission time per packet = 8000 bits / 10^6 bits/s = 0.008 s = 8 ms. Let L/R = 8 ms.\n\nWith store-and-forward over k = 3 links, total time to deliver all N packets is (N + k - 1) × (L/R) + k × (propagation per link).\n\nSubstituting values: (1000 + 3 - 1) × 8 ms + 3 × 10 ms = 1002 × 8 ms + 30 ms = 8016 ms + 30 ms = 8046 ms.\n\nDifference (circuit - packet) = 8130 ms - 8046 ms = 84 ms. This equals Option C."
+  },
+  {
+   "n": 3,
+   "stem": "Consider a message of size M bits that needs to be sent from a source to a destination over a path of k hops (i.e., k-1 routers). The bandwidth of each link is R bps, and the propagation delay is negligible. The message is segmented into packets of size P bits, where each packet includes a header of H bits. The routers use store-and-forward switching with zero processing delay. Assuming M is perfectly divisible by (P - H), which of the following expressions represents the total time to transfer the message from the source to the destination?",
+   "options": [
+    "(M / P + k - 1) × ((P - H) / R)",
+    "(M / (P - H) + k - 1) × (P / R)",
+    "(M / (P - H) + k) × (P / R)",
+    "(M / (P - H) + k - 1) × (M / R)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - (M / (P - H) + k - 1) × (P / R)\n\nLet N = M / (P - H) be the number of packets required.\n\nThe transmission time for one packet on a single link is P / R.\n\nUnder store-and-forward with pipelining, the first packet reaches the destination after k × (P / R) time.\n\nPackets are sent back-to-back so the i-th packet arrives after (i + k - 1) × (P / R).\n\nTherefore the last (N-th) packet arrives at time (N + k - 1) × (P / R).\n\nSubstituting N = M / (P - H) gives the total transfer time as (M / (P - H) + k - 1) × (P / R), which matches Option B."
+  },
+  {
+   "n": 4,
+   "stem": "A router connects two links, Link 1 and Link 2. A packet of length 2000 bytes arrives on Link 1 at a rate of 10 Mbps. The router uses store-and-forward switching. The transmission rate of Link 2 is 100 Mbps. The router's processing delay is 200 μs. What is the total time elapsed from the moment the first bit of the packet arrives at the router until the last bit of the packet is transmitted onto Link 2?",
+   "options": [
+    "1800 μs",
+    "1760 μs",
+    "360 μs",
+    "1960 μs"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - 1960 μs\n\nPacket size: 2000 bytes = 16000 bits.\n\nTransmission time on Link 1: t_1 = 16000 bits ÷ 10 Mbps = 0.0016 s = 1600 μs.\n\nProcessing delay: 200 μs.\n\nTransmission time on Link 2: t_2 = 16000 bits ÷ 100 Mbps = 0.00016 s = 160 μs.\n\nTotal time = t_1 + processing delay + t_2 = 1600 μs + 200 μs + 160 μs = 1960 μs."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following statements is/are TRUE regarding switching techniques in computer networks?\nS1: In datagram packet switching, all packets belonging to a given message necessarily follow the same path from source to destination.\nS2: In virtual circuit switching, a connection setup phase is required before data transfer can begin.\nS3: Circuit switching offers a dedicated point-to-point path and guarantees a constant transmission rate.\nS4: Datagram networks require intermediate routers to maintain per-connection state information for each active flow.",
+   "options": [
+    "S1, S2 and S3 only",
+    "S2 and S3 only",
+    "S2, S3 and S4 only",
+    "S1 and S4 only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - S2 and S3 only\n\nS1 is false because datagram packet switching is connectionless: each packet is routed independently using the destination address carried in the packet, so packets of the same message may take different paths and can arrive out of order.\n\nS2 is true because virtual circuit switching requires a connection setup phase before data transfer so that intermediate nodes establish the virtual circuit and agree on the identifiers and route to be used for subsequent packets.\n\nS3 is true because circuit switching reserves a dedicated point-to-point path and associated resources for the duration of the connection, which provides a constant transmission rate for that connection while the circuit is established.\n\nS4 is false because datagram networks do not require intermediate routers to keep per-connection state; routers use routing tables and forward each packet independently. Maintaining per-connection state is characteristic of virtual circuit approaches, not datagram switching.\n\nTherefore, only S2 and S3 are true."
+  },
+  {
+   "n": 6,
+   "stem": "Suppose a source wants to send a file of 960,000 bytes to a destination over a path that consists of 4 links (3 intermediate routers). Each link has a bandwidth of 10 Mbps. The propagation delay of each link is 2 ms. The file is divided into packets of size 1000 bytes, where each packet contains 960 bytes of payload and 40 bytes of header. The routers use store-and-forward packet switching and have negligible processing delay. What is the total time required to transfer the entire file from the source to the destination?",
+   "options": [
+    "808.4 ms",
+    "803.2 ms",
+    "810.4 ms",
+    "812.2 ms"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - 810.4 ms\n\nNumber of packets: N = 960000 / 960 = 1000.\n\nPacket size in bits: 1000 × 8 = 8000 bits.\n\nLink bandwidth: 10 Mbps = 10,000,000 b/s.\n\nTransmission time per packet: t_tx = 8000 / 10,000,000 = 0.0008 s = 0.8 ms.\n\nPropagation delay per link: t_prop = 2 ms. Number of links: l = 4.\n\nTime for the first packet to reach the destination = l × (t_tx + t_prop) = 4 × (0.8 + 2) ms = 11.2 ms.\n\nTime for the remaining N - 1 = 999 packets at pipeline rate = 999 × t_tx = 999 × 0.8 ms = 799.2 ms.\n\nTotal time = 11.2 ms + 799.2 ms = 810.4 ms.\n\n810.4 ms is the total time required to transfer the entire file."
+  },
+  {
+   "n": 7,
+   "stem": "A packet of length L bits is transmitted from a source to a destination over a path with N intermediate routers (i.e., N+1 links). Each link has a transmission rate of R bps and a propagation delay of d seconds. Assuming store-and-forward switching, no queuing delays, and zero processing delay at the routers, what is the total end-to-end delay for the packet?",
+   "options": [
+    "N(L/R + d)",
+    "(N + 1)(L/R) + N(d)",
+    "N(L/R) + (N + 1)d",
+    "(N + 1)(L/R + d)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - (N + 1)(L/R + d)\n\nThere are N + 1 links; for each link the transmission delay is L/R and the propagation delay is d.\n\nUnder store-and-forward, each router must receive the entire packet before beginning to transmit it on the next link, so the delays for all links add sequentially.\n\nSumming the delays over all links gives:\n\nTotal delay = (N + 1) × (L/R + d)\n\nHence the expression in Option D is the correct total end-to-end delay."
+  },
+  {
+   "n": 8,
+   "stem": "Consider a network with a source and a destination connected via two intermediate routers. All three links have a bandwidth of 10 Mbps and a propagation delay of 1 ms each. The source sends a single packet of 10,000 bits. The routers use cut-through switching, meaning a router begins forwarding the packet after reading the first 200 bits of the header. Assuming processing delays are negligible, what is the total end-to-end delay experienced by the packet?",
+   "options": [
+    "6.00 ms",
+    "3.04 ms",
+    "4.04 ms",
+    "5.06 ms"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - 4.04 ms\n\nL = 10,000 bits and R = 10 Mbps (10,000,000 bps), so the packet transmission time is t_packet = L / R = 10,000 / 10,000,000 = 0.001 s = 1 ms.\n\nHeader = 200 bits, so the header transmission time is t_header = 200 / 10,000,000 = 0.00002 s = 0.02 ms.\n\nPropagation delay per link = 1 ms.\n\nTrace the last bit: it leaves the source at t = t_packet = 1.00 ms and arrives at the first router after propagation at 1.00 + 1.00 = 2.00 ms.\n\nThe first router forwards the bit after the header delay, so the bit departs the first router at 2.00 + 0.02 = 2.02 ms and arrives at the second router at 2.02 + 1.00 = 3.02 ms.\n\nThe second router adds the header delay and forwards, so the bit departs the second router at 3.02 + 0.02 = 3.04 ms and arrives at the destination after the final propagation at 3.04 + 1.00 = 4.04 ms.\n\nTherefore the total end-to-end delay for the packet is 4.04 ms."
+  },
+  {
+   "n": 9,
+   "stem": "A network uses a packet switching protocol. A sender wants to transmit a 50 KB file to a receiver over a path containing 2 intermediate routers (i.e., 3 links). Each link has a bandwidth of 1 Mbps and a propagation delay of 5 ms. The file is divided into packets of 1000 bytes of payload each, and a 20-byte header is added to each packet. The routers use store-and-forward switching with a processing delay of 1 ms per packet. What is the total time to deliver the entire file? (Assume 1 KB = 1000 bytes)",
+   "options": [
+    "441.32 ms",
+    "424.32 ms",
+    "448.24 ms",
+    "408.00 ms"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 441.32 ms\n\nNumber of packets = file size / payload = 50,000 bytes / 1,000 bytes = 50 packets.\n\nSize of each packet (including header) = 1,000 + 20 = 1,020 bytes = 1,020 × 8 = 8,160 bits.\n\nTransmission delay per link (t_tx) = 8,160 bits / 1,000,000 bps = 0.00816 s = 8.16 ms.\n\nPropagation delay per link (t_prop) = 5 ms.\n\nProcessing delay per packet at each intermediate router (t_proc) = 1 ms; there are 2 intermediate routers, so total processing per packet along the path = 2 × 1 ms = 2 ms.\n\nTime for the first packet to reach the destination = L·t_tx + L·t_prop + R·t_proc, where L = 3 links and R = 2 intermediate routers. Numerically: 3×8.16 + 3×5 + 2×1 = 24.48 + 15 + 2 = 41.48 ms.\n\nTime to send the remaining 49 packets enters the pipeline at spacing equal to t_tx = 8.16 ms, so additional time = (50-1)×8.16 = 49×8.16 = 399.84 ms.\n\nTotal time = 41.48 ms + 399.84 ms = 441.32 ms."
+  },
+  {
+   "n": 10,
+   "stem": "A packet-switched network uses a Stop-and-Wait protocol where the sender can transmit the next packet only after receiving an acknowledgment for the previous packet. The link has a bandwidth of 100 Mbps and a one-way propagation delay of 10 ms. The packet size is 12,500 bytes and the acknowledgment size is negligibly small. Assuming processing delay is zero, what is the link utilization?",
+   "options": [
+    "9.09%",
+    "4.76%",
+    "2.45%",
+    "10.00%"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 4.76%\n\nU = t_tx / (t_tx + 2·t_prop)\n\nt_tx = (packet size in bits) / (bandwidth)\n\nPacket size = 12,500 bytes = 12,500 × 8 = 100,000 bits; bandwidth = 100 Mbps = 100,000,000 bps\n\nTherefore t_tx = 100,000 / 100,000,000 = 0.001 s = 1 ms\n\nOne-way propagation delay = 10 ms; round-trip propagation = 2 × 10 ms = 20 ms\n\nTotal cycle time = t_tx + 2·t_prop = 1 ms + 20 ms = 21 ms\n\nU = 1 ms / 21 ms ≈ 0.047619 = 4.7619%\n\nRounded value: 4.76%"
+  }
+ ]
+}

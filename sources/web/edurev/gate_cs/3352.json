@@ -1,0 +1,192 @@
+{
+ "url": "https://edurev.in/test/3352",
+ "title": "Test: Turing Machines & Undecidability- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Turing Machines & Undecidability- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The number of states required to automate the last question i.e. {a,b}*{aba}{a,b}* using finite automata:",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following problems are decidable?",
+   "options": [
+    "1, 2, 3, 4",
+    "1, 2",
+    "2, 3, 4",
+    "3, 4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c298227e-d943-496b-95be-d877a4763c67_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c298227e-d943-496b-95be-d877a4763c67_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following are decidable?\n I. Whether the intersection of two regular languages is infinite\n II. Whether a given context-free language is regular\n III. Whether two push-down automata accept the same language\n IV. Whether a given grammar is context-free",
+   "options": [
+    "I and II",
+    "I and IV",
+    "II and III",
+    "II and IV"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A) Intersection of two regular languages is regular and checking if a regular language is infinite is decidable.\n(B) Deciding regularity of a context free language is undecidable. We check if L(CFG) contains any string with length between n and 2n−1 , where n is the pumping lemma constant. If so, L(CFG) is infinite otherwise it is finite.\n(C) Equality problem is undecidable for all languages except in case of finite automata i.e. for regular languages.\n(D) We have to check if the grammar obeys the rules of CFG. If, it obeys such rules then it is decidable.  Thus, option (B) is correct. Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following problems is undecidable?",
+   "options": [
+    "Membership problem for CFGs",
+    "Ambiguity problem for CFGs.",
+    "Finiteness problem for FSAs.",
+    "Equivalence problem for FSAs."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A set is closed under an operation means when we operate an element of that set with that operator we get an element from that set. \nHere, CFG generates a CFL and set of all CFLs is the set. But ambiguity is not an operation and hence we can never say that CFG is closed under such operation. \nOnly ambiguity problem for CFGs are undecidable. \n \nThus, option (B) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following statements is/are FALSE?\n 1. For every non-deterministic Turing machine, there exists an equivalent deterministic Turing machine.\n 2. Turing recognizable languages are closed under union and complementation.\n 3. Turing decidable languages are closed under intersection and complementation.\n 4. Turing recognizable languages are closed under union and intersection.",
+   "options": [
+    "1 and 4 only",
+    "1 and 3 only",
+    "2 only",
+    "3 only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A recognizer of a language is a machine that recognizes that language. A decider of a language is a machine that decides that language. Both types of machine halt in the Accept state on strings that are in the language A Decider also halts if the string is not in the language A Recogizer MAY or MAY NOT halt on strings that are not in the language On all input: A Decider MUST halt (in Accept or Reject state) A Recogizer MAY or MAY NOT halt on some strings (Q: Which ones?) A language is Turing-decidable (or decidable) if some Turing machine decides it. Aka Recursive Language. A language is Turing-recognizable if some Turing machine recognizes it. Aka Recursively Enumerable Language.\nRecursive (Turing Decidable) languages are closed under following Kleene star, concatenation, union, intersection, complement and set difference. Recursively enumerable language are closed under Kleene star, concatenation, union, intersection. They are NOT closed under complement or set difference."
+  },
+  {
+   "n": 6,
+   "stem": "Let L1 be a recursive language. Let L2 and L3 be languages that are recursively enumerable but not recursive.\n Which of the following statements is not necessarily true?",
+   "options": [
+    "L2 – L1 is recursively enumerable",
+    "L1 – L3 is recursively enumerable",
+    "L2 ∩ L1 is recursively enumerable",
+    "L2 ∪ L1 is recursively enumerable"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A) Always True (Recursively enumerable - Recursive) is Recursively enumerable\nB) Not always true L1 - L3 = L1 intersection (Complement L3) L1 is recursive , L3 is recursively enumerable but not recursive Recursively enumerable languages are NOT closed under complement.\nC) and D) Always true Recursively enumerable languages are closed under intersection and union."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following is true for the language",
+   "options": [
+    "It is not accepted by a Turing Machine",
+    "It is regular but not context-free",
+    "It is context-free but not regular",
+    "It is neither regular nor context-free, but accepted by a Turing machine"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a4b92db6-5038-49c8-b7bf-8a914fe51ebd_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a4b92db6-5038-49c8-b7bf-8a914fe51ebd_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Turing machine can be designed for a^p using the concept of ‘Sieve of Eratosthenes’.\nSuppose we are given an integer ‘n’ and we want to find out all the prime numbers less than or equal to ‘n’. We repeat the following steps : We find the smallest number in the list, declare it prime and eliminate all the multiples of that number from the list. We keep doing this until each element has been declared prime or eliminated from the list.\nNow, if p = 0 or p = 1, we reject the input. Else, we replace the first and the last ‘a’ with symbol $.\nIn the above steps, what we do is we find the first non-black symbol from the left. Let this symbol occur at position ‘x’. Suppose ‘x’ is a prime number. If this non-blank symbol is $, input string will be accepted. But, if the symbol is ‘a’, we mark it as a* and replace all the multiples of ‘x’ with the symbol ‘blank’. If at the end, symbol $ is replaced with 'blank’, we reject the input string (because p will be multiple of some ‘x’ in that case). Else, we go back and repeat the steps.\nThus, the input is neither regular nor context-free, but is accepted by a Turing machine.\nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 8,
+   "stem": "If L and L' are recursively enumerable, then L is",
+   "options": [
+    "regular",
+    "context-free",
+    "context-sensitive",
+    "recursive"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If L is recursively enumerable, then L' is recursively enumerable if and only if L is also recursive."
+  }
+ ]
+}

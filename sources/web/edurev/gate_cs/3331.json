@@ -1,0 +1,460 @@
+{
+ "url": "https://edurev.in/test/3331",
+ "title": "Test: Binary Search Trees- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Binary Search Trees- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the worst case time complexity for search, insert and delete operations in a general Binary Search Tree?",
+   "options": [
+    "O(n) for all",
+    "O(Logn) for all",
+    "O(Logn) for search and insert, and O(n) for delete",
+    "O(Logn) for search, and O(n) for insert and delete"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In skewed Binary Search Tree (BST), all three operations can take O(n). See the following example BST and operations.\n\nSearch 40.\nDelete 40\nInsert 50."
+  },
+  {
+   "n": 2,
+   "stem": "In delete operation of BST, we need inorder successor (or predecessor) of a node when the node to be deleted has both left and right child as non-empty. Which of the following is true about inorder successor needed in delete operation?",
+   "options": [
+    "Inorder Successor is always a leaf node",
+    "Inorder successor is always either a leaf node or a node with empty left child",
+    "Inorder successor may be an ancestor of the node",
+    "Inorder successor is always either a leaf node or a node with empty right child"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let X be the node to be deleted in a tree with root as 'root'. There are three cases for deletion 1) X is a leaf node: We change left or right pointer of parent to NULL (depending upon whether X is left or right child of its parent) and we delete X 2) One child of X is empty: We copy values of non-empty child to X and delete the non-empty child 3) Both children of X are non-empty: In this case, we find inorder successor of X. Let the inorder successor be Y. We copy the contents of Y to X, and delete Y. Sp we need inorder successor only when both left and right child of X are not empty. In this case, the inorder successor Y can never be an ancestor of X. In this case, the inorder successor is the leftmost node in right subtree of X. Since it is leftmost node, the left child of Y must be empty."
+  },
+  {
+   "n": 3,
+   "stem": "We are given a set of n distinct elements and an unlabeled binary tree with n nodes. In how many ways can we populate the tree with the given set so that it becomes a binary search tree? (GATE CS 2011)",
+   "options": [
+    "0",
+    "1",
+    "n!",
+    "(1/(n+1)).2nCn"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There is only one way. The minimum value has to go to the leftmost node and the maximum value to the rightmost node. Recursively, we can define for other nodes."
+  },
+  {
+   "n": 4,
+   "stem": "How many distinct binary search trees can be created out of 4 distinct keys?",
+   "options": [
+    "4",
+    "14",
+    "24",
+    "42"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following traversal outputs the data in sorted order in a BST?",
+   "options": [
+    "Preorder",
+    "Inorder",
+    "Postorder",
+    "Level order"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Inorder traversal of a BST outputs data in sorted order. Read here for details."
+  },
+  {
+   "n": 6,
+   "stem": "Suppose the numbers 7, 5, 1, 8, 3, 6, 0, 9, 4, 2 are inserted in that order into an initially empty binary search tree. The binary search tree uses the usual ordering on natural numbers. What is the in-order traversal sequence of the resultant tree?",
+   "options": [
+    "7 5 1 0 3 2 4 6 8 9",
+    "0 2 4 3 1 6 5 9 8 7",
+    "0 1 2 3 4 5 6 7 8 9",
+    "9 8 6 4 2 3 0 1 5 7"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In-order traversal of a BST gives elements in increasing order. So answer c is correct without any doubt."
+  },
+  {
+   "n": 7,
+   "stem": "The following numbers are inserted into an empty binary search tree in the given order: 10, 1, 3, 5, 15, 12, 16. What is the height of the binary search tree (the height is the maximum distance of a leaf node from the root)? (GATE CS 2004)",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Constructed binary search tree will be.."
+  },
+  {
+   "n": 8,
+   "stem": "The preorder traversal sequence of a binary search tree is 30, 20, 10, 15, 25, 23, 39, 35, 42. Which one of the following is the postorder traversal sequence of the same tree?",
+   "options": [
+    "10, 20, 15, 23, 25, 35, 42, 39, 30",
+    "15, 10, 25, 23, 20, 42, 35, 39, 30",
+    "15, 20, 10, 23, 25, 42, 35, 39, 30",
+    "15, 10, 23, 25, 20, 35, 42, 39, 30"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The following is the constructed tree"
+  },
+  {
+   "n": 9,
+   "stem": "Consider the following Binary Search Tree\n \n  \n Q. \n If we randomly search one of the keys present in above BST, what would be the expected number of comparisons?",
+   "options": [
+    "2.75",
+    "2.25",
+    "2.57",
+    "3.25"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9b8def3e-f2e9-4dcf-9450-82fcfb846f02_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9b8def3e-f2e9-4dcf-9450-82fcfb846f02_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Expected number of comparisons = (1*1 + 2*2 + 3*3 + 4*1)/7 = 18/7 = 2.57"
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following traversals is sufficient to construct BST from given traversals 1) Inorder 2) Preorder 3) Postorder",
+   "options": [
+    "Any one of the given three traversals is sufficient",
+    "Either 2 or 3 is sufficient",
+    "2 and 3",
+    "1 and 3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When we know either preorder or postorder traversal, we can construct the BST. Note that we can always sort the given traversal and get the inorder traversal. Inorder traversal of BST is always sorted."
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following code snippet in C. The function print() receives root of a Binary Search Tree (BST) and a positive integer k as arguments.\n // A BST node\n struct node {\n      int data;\n      struct node *left, *right;\n };\n int count = 0;\n void print(struct node *root, int k)\n {\n         if (root != NULL && count <= k)\n         {\n               print(root->right, k);\n               count++;\n               if (count == k)\n                  printf(\"%d \", root->data);\n          print(root->left, k);\n        }\n }\n  \n Q. What is the output of print(root, 3) where root represent root of the following BST.",
+   "options": [
+    "10",
+    "16",
+    "20",
+    "20 10"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cb36b8f1-d478-4541-b5b7-6e3cd883d4f7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cb36b8f1-d478-4541-b5b7-6e3cd883d4f7_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The code mainly finds out k'th largest element in BST, see K’th Largest Element in BSTfor details."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the same code as given in above question. What does the function print() do in general? The function print() receives root of a Binary Search Tree (BST) and a positive integer k as arguments.\n // A BST node\n struct node {\n      int data;\n      struct node *left, *right;\n };\n int count = 0;\n void print(struct node *root, int k)\n {\n         if (root != NULL && count <= k)\n         {\n               print(root->right, k);\n               count++;\n               if (count == k)\n                  printf(\"%d \", root->data);\n          print(root->left, k);\n        }\n }",
+   "options": [
+    "Prints the kth smallest element in BST",
+    "Prints the kth largest element in BST",
+    "Prints the leftmost node at level k from root",
+    "Prints the rightmost node at level k from root"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function basically does reverse inorder traversal of the given Binary Search Tree. The reverse inorder traversal produces data in reverse sorted order. Whenever a nod is visited, count is incremented by 1 and data of a node is printed only when count becomes k."
+  },
+  {
+   "n": 13,
+   "stem": "You are given the postorder traversal, P, of a binary search tree on the n elements 1, 2, ..., n. You have to determine the unique binary search tree that has P as its postorder traversal. What is the time complexity of the most efficient algorithm for doing this?",
+   "options": [
+    "O(Logn)",
+    "O(n)",
+    "O(nLogn)",
+    "none of the above, as the tree cannot be uniquely determined."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "One important thing to note is, it is Binary Search Tree, not Binary Tree. In BST, inorder traversal can always be obtained by sorting all keys."
+  },
+  {
+   "n": 14,
+   "stem": "Suppose we have a balanced binary search tree T holding n numbers. We are given two numbers L and H and wish to sum up all the numbers in T that lie between L and H. Suppose there are m such numbers in T. If the tightest upper bound on the time to compute the sum is O(n^alog^b n + m^clog^d n), the value of a + 10b + 100c + 1000d is ____.",
+   "options": [
+    "60",
+    "110",
+    "210",
+    "50"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "int getSum(node *root, int L, int H)\n{\n     // Base Case\n     if (root == NULL)\n         return 0;\n     if (root->key < L)\n         return getSum(root->right, L, H);\n     if (root->key > H)\n         return getSum(root->left, L, H)\n     if (root->key >= L && root->key <=H)\n    return getSum(root->left, L, H) + root->key + getSum(root->right, L, H);\n}\nThe above always takes O(m + Logn) time. Note that the code first traverses across height to find the node which lies in range.  Once such a node is found, it recurs for left and right children. Two recursive calls are made only if the node is in range. So for every node that is in range, we make at most one extra call (here extra call means calling for a node that is not in range)."
+  },
+  {
+   "n": 15,
+   "stem": "Let T(n) be the number of different binary search trees on n distinct elements. Then \n \n  where x is",
+   "options": [
+    "n-k+1",
+    "n-k",
+    "n-k-1",
+    "n-k-2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_235dffe9-9123-4c24-8482-0a10d5b1af62_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_235dffe9-9123-4c24-8482-0a10d5b1af62_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The idea is to make a key root, put (k-1) keys in one subtree and remaining n-k keys in other subtree. A Binary Search Tree (BST) is a tree in which all the nodes follow the below-mentioned properties −\nThe left sub-tree of a node has a key less than or equal to its parent node's key.\nThe right sub-tree of a node has a key greater than to its parent node's key.\nNow construction binary search trees from n distinct number- Lets for simplicity consider n distinct numbers as first n natural numbers (starting from 1) If n=1 We have only one possibility, therefore only 1 BST. If n=2 We have 2 possibilities , when smaller number is root and bigger number is the right child or second when the bigger number is root and smaller number as left child.  \n\n\nIf n=3 We have 5 possibilities. Keeping each number first as root and then arranging the remaining 2 numbers as in case of n=2.\n\nn=4 We have 14 possibilities. Taking each number as root and arranging smaal numbers as left subtree and larger numbers as right subtree.\n \nThus we can conclude that with n distinct numbers, if we take ‘k’ as root then all the numbers smaller than k will left subtree and numbers larger than k will be right subtree where the the right subtree and left subtree will again be constructed recursively like the root. Therefore,"
+  },
+  {
+   "n": 16,
+   "stem": "What are the worst-case complexities of insertion and deletion of a key in a binary search tree?",
+   "options": [
+    "Θ(logn) for both insertion and deletion",
+    "Θ(n) for both insertion and deletion",
+    "Θ(n) for insertion and Θ(logn) for deletion",
+    "Θ(logn) for insertion and Θ(n) for deletion"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The time taken by search, insert and delete on a BST is always proportional to height of BST. Height may become O(n) in worst case."
+  },
+  {
+   "n": 17,
+   "stem": "While inserting the elements 71, 65, 84, 69, 67, 83 in an empty binary search tree (BST) in the sequence shown, the element in the lowest level is",
+   "options": [
+    "65",
+    "67",
+    "69",
+    "83"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here is The Insertion Algorithm For a Binary Search Tree :\nInsert(Root,key)\n{\n       if(Root is NULL)\n           Create a Node with value as key and return\n       Else if(Root.key <= key)                                     Insert(Root.left,key)\n       Else\n                Insert(Root.right,key)\n}\nCreating the BST one by one using the above algorithm in the below given image :"
+  },
+  {
+   "n": 18,
+   "stem": "The number of ways in which the numbers 1, 2, 3, 4, 5, 6, 7 can be inserted in an empty binary search tree, such that the resulting tree has height 6, is _____________ Note: The height of a tree with a single node is 0. [This question was originally a Fill-in-the-Blanks question]",
+   "options": [
+    "2",
+    "4",
+    "64",
+    "32"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To get height 6, we need to put either 1 or 7 at root. So count can be written as T(n) = 2*T(n-1) with T(1) = 1\n\nTherefore count is 2^6 = 64 Another Explanation: Consider these cases, 1 2 3 4 5 6 7 1 2 3 4 5 7 6 1 7 6 5 4 3 2 1 7 6 5 4 2 3 7 6 5 4 3 2 1 7 6 5 4 3 1 2 7 1 2 3 4 5 6 7 1 2 3 4 6 5 For height 6, we have 2 choices. Either we select the root as 1 or 7. Suppose we select 7. Now, we have 6 nodes and remaining height = 5. So, now we have 2 ways to select root for this sub-tree also. Now, we keep on repeating the same procedure till remaining height = 1 For this last case also, we have 2 ways. Therefore, total number of ways = 2^6= 64"
+  },
+  {
+   "n": 19,
+   "stem": "Suppose that we have numbers between 1 and 100 in a binary search tree and want to search for the number 55. Which of the following sequences CANNOT be the sequence of nodes examined?",
+   "options": [
+    "{10, 75, 64, 43, 60, 57, 55}",
+    "{90, 12, 68, 34, 62, 45, 55}",
+    "{9, 85, 47, 68, 43, 57, 55}",
+    "{79, 14, 72, 56, 16, 53, 55}"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In BST on right side of parent number should be greater than it, but in C after 47, 43 appears that is wrong."
+  },
+  {
+   "n": 20,
+   "stem": "When searching for the key value 60 in a binary search tree, nodes containing the key values 10, 20, 40, 50, 70 80, 90 are traversed, not necessarily in the order given. How many different orders are possible in which these key values can occur on the search path from the root to the node containing the value 60?",
+   "options": [
+    "35",
+    "64",
+    "128",
+    "5040"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are two set of values, smaller than 60 and greater than 60. Smaller values 10, 20, 40 and 50 are visited, means they are visited in order. Similarly, 90, 80 and 70 are visited in order. \n= 7!/(4!3!)\n= 35"
+  }
+ ]
+}

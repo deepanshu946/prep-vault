@@ -1,0 +1,540 @@
+{
+ "url": "https://edurev.in/test/3324",
+ "title": "Test: Propositional & First Order Logic- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Propositional & First Order Logic- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Identify the correct translation into logical notation of the following assertion.\n \"Some boys in the class are taller than all the girls\"\n Note : taller(x,y) is true if x is taller than y.",
+   "options": [
+    "(∃x) (boy(x) → (∀y) (girl(y) ∧ taller(x,y)))",
+    "(∃x) (boy(x) ∧ (∀y) (girl(y) ∧ taller(x,y)))",
+    "(∃x) (boy(x) → (∀y) (girl(y) → taller(x,y)))",
+    "(∃x) (boy(x) ∧ (∀y) (girl(y) → taller(x,y)))"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Now many people get confused when to use ∧ and when to use →. This question tests exactly that. We use ∧ when we want to say that the both predicates in this statement are always true, no matter what the value of x is. We use → when we want to say that although there is no need for left predicate to be true always, but whenever it becomes true, right predicate must also be true. D means there exist some boys x which taller than all girls y."
+  },
+  {
+   "n": 2,
+   "stem": "The following propositional statement is (P → (Q v R)) → ((P ^ Q) → R)",
+   "options": [
+    "satisfiable but not valid",
+    "valid",
+    "a contradiction",
+    "none of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We create the truth table for given statement S as :\n\nA formula is satisfiable if there is atleast one assignment for which it is true. Clearly this formula is satisfiable as there are 7 assignments for which it is true. A formula is valid if it is true for all assignments, which is not the case here. Thus, option (A) is correct. Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following is a valid first order formula ? (Here α and β are first order formulae with x as their only free variable)",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a692c5d2-c29e-492e-a349-ea291f610a99_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b1b22780-a9e9-4ca0-a09c-e5164b3048ea_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_261ca06a-3343-4949-a53a-29cd1c0447f6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_865f2fc6-7261-48c1-aa0f-dceac2418629_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a692c5d2-c29e-492e-a349-ea291f610a99_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b1b22780-a9e9-4ca0-a09c-e5164b3048ea_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_261ca06a-3343-4949-a53a-29cd1c0447f6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_865f2fc6-7261-48c1-aa0f-dceac2418629_lg.PNG"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the following formula a and its two interpretations I1 and I2 \n \n P_x = 'x is a prime number '\n Qxy = ' y divides x'\n I_2 : same as I_1 except that Px - 'x is a composite number'\n Q. \n Which of the following statements is true?",
+   "options": [
+    "I1 satisfies α, I2 does not",
+    "I2 satisfies α, I1 does not",
+    "Neither I2 nor I2 satisfies α",
+    "Both I1 and I2 satisfy α"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7e63c859-9c9d-4184-aa9f-988640f43025_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7e63c859-9c9d-4184-aa9f-988640f43025_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First of all, note that, in α, ¬Qyy is always false, because every number divides itself. Also not that rightmost formula (∀x)[¬Px] is always false, because clearly it is not the case that every number is not the prime number (in case of I1), nor it is the case that every number is not the composite number (in case of I2). Also note that, variable x in this expression is not same as variable x in leftside expression, they are independent. In fact, we can rewrite α as α:(∀x)[Px⇔(∀y)[Qxy⇔¬Qyy]]⇒(∀z)[¬Pz]. Let us consider I1 first. So let us assign some value to x, and see if it satisfies α. We can partition assignments of x into 3 parts : when x is prime, when x is composite, when x is 1.\nWhen x is prime : Px is true, also Qxy is false for all y except 1, because only 1 divides x. So formula Qxy⇔¬Qyy is true for all y except 1, but due to ∀y outside this, whole formula ∀y[Qxy⇔¬Qyy] becomes false, because it would have been true if Qxy⇔¬Qyy was true for every y. So now [Px⇔(∀y)[Qxy⇔¬Qyy]] becomes false for all x whenever x is prime. Since for some x (where x is prime), [Px⇔(∀y)[Qxy⇔¬Qyy]] is false, so (∀x)[Px⇔(∀y)[Qxy⇔¬Qyy]] is definitely false, since false⇒ false is true, so α is true in I1, and we don't need other cases of x.\nNow consider I2. Here also we can argue in the same way as we did in cases of I1, here case of x being composite leads to false⇒false, and so α is also true in I2, hence option (D) is correct."
+  },
+  {
+   "n": 5,
+   "stem": "Consider the following logic program P A(x) <- B(x, y), C(y) <- B(x,x) Which of the following first order sentences is equivalent to P?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3738a3a2-ebb8-4bef-b2da-b9f4d1fac9fd_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a5daf1a1-ca44-4c1d-9d75-b466ff67ba25_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_79e7df24-c096-4cf3-93d9-2e76858502a5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c6463cb4-68bf-4afd-ab81-22ba56afbd17_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3738a3a2-ebb8-4bef-b2da-b9f4d1fac9fd_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a5daf1a1-ca44-4c1d-9d75-b466ff67ba25_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_79e7df24-c096-4cf3-93d9-2e76858502a5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c6463cb4-68bf-4afd-ab81-22ba56afbd17_lg.PNG"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "The following resolution rule is used in logic programming:\n Derive clause (P v Q) from clauses (P v R), (Q v ¬ R)\n Q.\n Which of the following statements related to this rule is FALSE?",
+   "options": [
+    "((P v R) ^ (Q v ¬ R)) (P v Q) is logically valid",
+    "(P v Q) ⇒ ((P v R) ^ (Q v ¬ R)) is logically valid",
+    "(P v Q) is satisfiable if and only if (P v R) ^ (Q v ¬ R) is satisfiable",
+    "(P v Q) ⇒ FALSE if and only if both P and Q are unsatisfiable"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "\"If X, then Y unless Z\" is represented by which of the following formulae in propositional logic? (\"¬\" is negation \"^\" is conjunction, and \"→\" is implication)",
+   "options": [
+    "(X ^ ¬ Z) → Y",
+    "(X ^ Y) → ¬ Z",
+    "(X → (Y ^ ¬ Z)",
+    "(X → Y(^ ¬ Z)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The statement \"If X then Y unless Z\" means, if Z doesn't occur, X implies Y i.e. ¬Z→(X→Y), which is equivalent to Z∨(X→Y) (since P→Q ≡ ¬P∨Q), which is then equivalent to Z∨(¬X∨Y). Now we can look into options which one matches with this. \nSo option (a) is (X∧¬Z)→Y = ¬((X∧¬Z))∨Y = (¬X∨Z)∨Y, which matches our expression. So option A is correct."
+  },
+  {
+   "n": 8,
+   "stem": "Consider two well-formed formulas in prepositional logic.\n \n Q. \n Which of the following statements is correct?",
+   "options": [
+    "F1 is satisfiable, F2 is valid",
+    "F1 unsatisfiable, F2 is satisfiable",
+    "F1 is unsatisfiable, F2 is valid",
+    "F1 and F2 are both satisfiabl"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a50080e5-1923-42d2-8081-75a6e3d1af23_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a50080e5-1923-42d2-8081-75a6e3d1af23_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The concept behind this solution is: a) Satisfiable If there is an assignment of truth values which makes that expression true. b) UnSatisfiable If there is no such assignment which makes the expression true c) Valid If the expression is Tautology Here, P => Q is nothing but –P v Q F1: P => -P = -P v –P = -P F1 will be true if P is false and F1 will be false when P is true so F1 is Satisfiable F2: (P => -P) v (-P => P) which is equals to (-P v-P) v (-(-P) v P) = (-P) v (P) = Tautology So, F1 is Satisfiable and F2 is valid Option (a) is correct."
+  },
+  {
+   "n": 9,
+   "stem": "Let a, b, c, d be propositions. Assume that the equivalences a ↔ (b V-b) and b ↔ c hold. Then the truth value of the formula (a ∧ b) → (a ∧ c) ∨ d) is always",
+   "options": [
+    "True",
+    "False",
+    "Same as the truth value of b",
+    "Same as the truth value of d"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 10,
+   "stem": "Which one of the following is not equivalent to p←→q",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cf292ee5-4599-4d17-80f3-a65a3accc342_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_56b1048d-e229-42b4-8f5f-f32cd0a9201c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f23de3b7-c5f7-4a2c-9a10-155fac3ebeec_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d6dc7f15-7f88-4ff0-a218-e0681243cc06_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cf292ee5-4599-4d17-80f3-a65a3accc342_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_56b1048d-e229-42b4-8f5f-f32cd0a9201c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f23de3b7-c5f7-4a2c-9a10-155fac3ebeec_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d6dc7f15-7f88-4ff0-a218-e0681243cc06_lg.PNG"
+    ]
+   ],
+   "explanation": "This question is the revision of basics of propositional logic. Conjunction Conjunction of p and q, denoted by p ∨q, is the proposition ‘p or q’.The Conjunction p ∨q is when anyone of p or q is TRUE. Disjunction Disjunction of p and q, denoted by p ∧q, is the proposition ‘p and q’. The Disjunction p ∧q is TRUE when both p and q is TRUE. Logical Implication It is a type of relationship between two statements or sentence. Denoted by ‘p → q’. The conditional statement p → q is false when p is true and q is false, and true otherwise. i.e. p→ q = ¬p ∨q Bi-Condition A bi-conditional statement is a compound statement formed by combining two conditionals under “and.” Bi-conditionals are true when both statements have the exact same truth value. Solution : p←→q means both p→q and q→p p→q is equivalent to ⌉p ∨ q So A and B are fine. D is a different way of writing A p ↔ q = (p→ q) ∧ (q→p) (⌉p ∨ q) ∧ (q → p) ( As p→ q = ⌉p ∨ q) (⌉p ∨ q) ∧ (⌉q ∨ p) = (¬p ∧ p)∨ (¬p ∧¬q)∨ (q ∧p) ∨(q ∧¬q) (Distributive law) As ((¬p∧ p)=0,(q ∧¬q)=0) (Complementation) (⌉p ∧ ⌉q) ∨ (p ∧ q) So, answer C"
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following two statements.\n S1: If a candidate is known to be corrupt, then he will not be elected.\n S2: If a candidate is kind, he will be elected.\n Q. \n Which one of the following statements follows from S1 and S2 as per sound inference rules of logic?",
+   "options": [
+    "If a person is known to be corrupt, he is kind",
+    "If a person is not known to be corrupt, he is not kind",
+    "If a person is kind, he is not known to be corrupt",
+    "If a person is not kind, he is not known to be corrupt"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S1: If a candidate is known to be corrupt, then he will not be elected.\nS2: If a candidate is kind, he will be elected. If p → q, then ¬q → ¬p\nSo from S1, elected → not corrupt\nand S2 is, kind → elected\nTherefore, kind → not corrupt"
+  },
+  {
+   "n": 12,
+   "stem": "Which one of the following well formed formulae is a tautology?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7fbc083b-546a-49e2-9cac-75a0e97c0db2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e9d0aba9-c93b-48ec-b496-93d377e637b7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c1a0a576-132f-439a-9530-91e137433173_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_63aafc53-3f70-463d-b06f-fe072c0a032a_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7fbc083b-546a-49e2-9cac-75a0e97c0db2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e9d0aba9-c93b-48ec-b496-93d377e637b7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c1a0a576-132f-439a-9530-91e137433173_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_63aafc53-3f70-463d-b06f-fe072c0a032a_lg.PNG"
+    ]
+   ],
+   "explanation": "In logic, a tautology is a formula that is true in every possible interpretation. All options here are based on order of application of quantifier. So, there are 2 rules:\nThe positions of the same type of quantifiers can be switched\nThe positions of different types of quantifiers cannot be switched.\nNow, let's see the Choices of the question: Option (a) Sign <-> represents \"not equivalent\".\n∀x∃y R( x, y) is not equivalent to ∃Y ∀X RX, Y)\nLet R(X, Y) represent X < Y for the set of numbers as the universe, for example. Then ∀X ∃Y R(X, Y) reads \"for every number x, there is a number y that is greater than x\", which is true, while ∃Y ∀X R(X, Y) reads \"there is a number that is greater than every (any) number\", which is not true. So this option is rejected. Option (d) Sign -> represents \"euivalent\"\n∀X ∀Y R(X, Y) is equivalent to ∀X ∀Y R(Y, X)\nLet R(X, Y) represent X < Y for the set of numbers as the universe, for example. Then ∀X ∀Y R(X, Y) reads \"for every number X, there is every Y that is greater than x\", while ∀X ∀Y R(Y, X) reads \"for every number Y, there is every X that is greater than Y\". And both can’t be equivalent (because at one time, one will be true and other one will be false) So this option is rejected. Option (b) is clearly rejected as two predicate can’t be equivalent to one predicate only. So Option (c) is the correct one. Explanation for Pption (c) – as position of the quantifier is not changed and since LHS P -> R = ⌐P ᴠ R which is equal to RHS. Option c is tautology and correct answer too. Note: For solving proposition logic question, always remember not to try with rules only. Just take an example and see if options are satisfying it or not. Because for a particular example, three options will give same result and one will be different. And different one is your answer. For basics to this question, you can refer to:"
+  },
+  {
+   "n": 13,
+   "stem": "Let # be a binary operator defined as X # Y = X′ + Y′ where X and Y are Boolean variables. Consider the following two statements.\n S1: (P # Q) # R = P # (Q # R)\n S2: Q # R = R # Q \n Q. \n Which of the following is/are true for the Boolean variables P, Q and R?",
+   "options": [
+    "Only S1 is True",
+    "Only S2 is True",
+    "Both S1 and S2 are True",
+    "Neither S1 nor S2 are True"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S2 is true, as X' + Y' = Y' + X'\nS1 is false.\nLet P = 1, Q = 1, R = 0, we get different results\n(P # Q) # R = (P' + Q')' + R' = (0 + 0)' + 1 = 1 + 1 = 1\nP # (Q # R) = P' + (Q' + R')' = 0 + (0 + 1)' = 0 + 0 = 0"
+  },
+  {
+   "n": 14,
+   "stem": "Suppose U is the power set of the set S = {1,2,3,4,5,6}. For any T ∈ U, let |T| denote the number of elements in T and T′ denote the complement of T. For any T, R ∈ U, let TR be the set of all elements in T which are not in R. Which one of the following is true?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a46244d5-229d-4d8e-8f71-78f0c64898d1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/b89dc882-2570-441c-b8de-8407266d15b7_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1ae86319-0802-4278-b294-219080fad273_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2ba642aa-9d5b-40a3-946e-e99c442295b4_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a46244d5-229d-4d8e-8f71-78f0c64898d1_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/b89dc882-2570-441c-b8de-8407266d15b7_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1ae86319-0802-4278-b294-219080fad273_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2ba642aa-9d5b-40a3-946e-e99c442295b4_lg.PNG"
+    ]
+   ],
+   "explanation": "D is true, it can be seen by drawing Venn Diagram.\n\nA is false, Take an example like X = {1, 2, 3, 4},\nX' = {5, 6}, |X| is not same as |X'|.\nB is false, as any two subsets of size 5 of U would definitely have some common elements.\nC is false, Take an example like X = {1, 2} Y = {3, 4, 5}, XY = {1, 2}."
+  },
+  {
+   "n": 15,
+   "stem": "In a room there are only two types of people, namely Type 1 and Type 2. Type 1 people always tell the truth and Type 2 people always lie. You give a fair coin to a person in that room, without knowing which type he is from and tell him to toss it and hide the result from you till you ask for it. Upon asking, the person replies the following:\n “The result of the toss is head if and only if I am telling the truth.”\n Q. \n Which of the following options is correct?",
+   "options": [
+    "The result is head",
+    "The result is tail",
+    "If the person is of Type 2, then the result is tail",
+    "If the person is of Type 1, then the result is tai"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "“The result of the toss is head if and only if I am telling the truth.”\nIf the person is of Type 1 who always tell truth, then result must be head.\nIf the person is of Type 2 who always tell lie, then result must be head.\nNegation of a sentence of the form \"X is true if and only if Y is true\" is \"Either X is true and Y is false, or X is false and Y is true.\"\nWhich means \"Either toss is head and I am not telling truth, or toss is tail and I am telling truth\".\nSince the person always lie, it is \"Either toss is head and I am not telling truth\""
+  },
+  {
+   "n": 16,
+   "stem": "Let p,q,r and s be four primitive statements. Consider the following arguments \n \n \n Q. \n Which of the above arguments are valid?",
+   "options": [
+    "P and Q only",
+    "P and R only",
+    "P and S only",
+    "P, Q, R and S"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8ec3e43c-9ac7-4d78-8807-40d27ab43c14_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7d75190a-5709-408d-a1f4-f806dff551c6_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8ec3e43c-9ac7-4d78-8807-40d27ab43c14_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7d75190a-5709-408d-a1f4-f806dff551c6_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "Let P(x) and Q(x) be arbitrary predicates. Which of the following statements is always TRUE?",
+   "options": [
+    "((∀x(P(x)∨Q(x))))⟹((∀xP(x))∨(∀xQ(x)))",
+    "(∀x(P(x)⟹Q(x)))⟹((∀xP(x))⟹(∀xQ(x)))",
+    "(∀x(P(x))⟹∀x(Q(x)))⟹(∀x(P(x)⟹Q(x)))",
+    "(∀x(P(x))⇔(∀x(Q(x))))⟹(∀x(P(x)⇔Q(x)))"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Generally, these type of questions can be solved by using two statements and checking the validity of each and every option. Here, let the statements be P and Q where, P : Student is a girl Q : Student is smart Option B says that, IF for all student x : If x is a girl then the student is smart THEN IF the whole class comprises of girls then the whole class comprises of smart students."
+  },
+  {
+   "n": 18,
+   "stem": "Consider the following expressions:\n (i) false    (ii) Q\n (iii) true (iv) P ∨ Q   \n (v) ¬Q ∨ P\n The number of expressions given above that are logically implied by P ∧ (P ⇒ Q) is ______________\n [This Question was originally a Fill-in-the-blanks Question]",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This solution is contributed by Anil Saikrishna Devarasetty.   Alternate Explanation : Answer is 4. Here is the solution If say X is 'Logically Implied' by [P ∧ (P ⇒ Q)] then [P ∧ (P ⇒ Q)] ⇒ X is always true i.e it is a tautology so if the above expression is a tautology then we can say that X is logically implied by P ∧ (P ⇒ Q) So we need to find X for which [P ∧ (P ⇒ Q)] ⇒ X will be always true for all values of P, Q and X. Look at the below table\n\nnotice that value of X doesn't matter if premise of expression i.e Premise of [P ∧ (P ⇒ Q)] ⇒ X i.e [P ∧ (P ⇒ Q)] is 0 meaning the final expression would be a tautology for all values of X if [P ∧ (P ⇒ Q)] is 0 but if premise is 1 (as in last row) then X must be 1 so that the final implication i.e., [P ∧ (P ⇒ Q)] ⇒ X is true for all values. if you replace X by all 5 options then you will find that for X = Q, True, P ∨ Q, ¬Q ∨ P the said expression would always be true for X = False the expression would not be a tautology Hence # of expression is 4 ------------------------------------------------------------------\nNote: An important inference rule called \"modus ponenes\" says this [P ∧ (P ⇒ Q)] ⇒ Q is a tautology we noted that if we replace X by Q then it is indeed a tautology meaning Q is implied by [P ∧ (P ⇒ Q)]"
+  },
+  {
+   "n": 19,
+   "stem": "Which one of the following well-formed formulae in predicate calculus is NOT valid?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b3b5962f-8a26-4757-b0ec-aa4d0c8a4cb2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_37749e98-18ab-4b98-8693-429830e70253_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_75ad82a1-d45c-47ea-be0a-27e72372b766_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_597e0d60-6d3f-4f0d-843a-726a8c5575b2_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b3b5962f-8a26-4757-b0ec-aa4d0c8a4cb2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_37749e98-18ab-4b98-8693-429830e70253_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_75ad82a1-d45c-47ea-be0a-27e72372b766_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_597e0d60-6d3f-4f0d-843a-726a8c5575b2_lg.PNG"
+    ]
+   ],
+   "explanation": "Suppose if there are two statements P and Q, P=>Q = ~PvQ i.e.\nThe only situation where implication fails is (=>) when P is true and Q is false. i.e. A truth statement can't imply a false statement.\nSo, for these type of questions it will be better to take option and check for some arbitrary condition\nBy looking options, we are pretty sure that A,B are correct\nSuppose X is any number and statement is P(x) = X is a prime number\nQ(x) = X is a non-prime number\nIf we look at option D,\nBefore Implication :- For all x, x is either prime or non-prime which is true\nAfter Implication :- For all x, x is prime or for all x, x is non-prime which is obviously false i.e. here, truth statement implies a false statement which is not valid.\nIf we carefully look at option C, There exists a number x, which is both prime and non-prime which is false and a false statement can imply either true or false. So option (C) is correct So Answer is Option (D)"
+  },
+  {
+   "n": 20,
+   "stem": "Which one of these first-order logic formula is valid?",
+   "options": [
+    "∀x(P(x) => Q(x)) => (∀xP(x) => ∀xQ(x))",
+    "∃x(P(x) ∨ Q(x)) => (∃xP(x) => ∃xQ(x))",
+    "∃x(P(x) ∧ Q(x)) <=> (∃xP(x) ∧ ∃xQ(x))",
+    "∀x∃y P(x, y) => ∃y∀x P(x, y)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A) LHS->RHS\nLHS: For every x (if P holds then Q holds)\nRHS: If P(x) holds for all x, then Q(x) holds for all x.\n(B) LHS !->RHS\nLHS: An x exist for which either P(x) is true or Q(x) is true.\nRHS: If an x exist for which P(x) is true then another x exist for which Q(x) is true.\n(C) It is not necessary that on RHS both x are same.\nLHS: There exist an x for which both P(x) and Q(x) are true.\nRHS: There exist an x for which P(x) is true and there exist an x for which Q(x) is true.\n(D) LHS!->RHS\nLHS: For every x, there exist a y such that P(x, y) holds.\nRHS: There exist a y such that for all x P(x, y) holds."
+  }
+ ]
+}

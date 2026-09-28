@@ -1,0 +1,506 @@
+{
+ "url": "https://edurev.in/test/3366",
+ "title": "Test: Asymptotic Worst Case Time & Space Complexity- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Asymptotic Worst Case Time & Space Complexity- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A list of n string, each of length n, is sorted into lexicographic order using the merge-sort algorithm. The worst case running time of this computation is",
+   "options": [
+    "O(nlogn)",
+    "O(n^2logn)",
+    "O(n^2+logn)",
+    "O(n^2)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The recurrence tree for merge sort will have height Log(n). And O(n^2) work will be done at each level of the recurrence tree (Each level involves n comparisons and a comparison takes O(n) time in worst case). So time complexity of this Merge Sort will be [Tex]O (n^2 log n) [/Tex]."
+  },
+  {
+   "n": 2,
+   "stem": "In quick sort, for sorting n elements, the (n/4)th smallest element is selected as pivot using an O(n) time algorithm.\n Q.\n What is the worst case time complexity of the quick sort?",
+   "options": [
+    "θ(n)",
+    "θ(nLogn)",
+    "θ(n^2)",
+    "θ(n^2 log n)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The recursion expression becomes: T(n) = T(n/4) + T(3n/4) + cn After solving the above recursion, we get  θ(nLogn)."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the Quicksort algorithm. Suppose there is a procedure for finding a pivot element which splits the list into two sub-lists each of which contains at least one-fifth of the elements. Let T(n) be the number of comparisons required to sort n elements. Then",
+   "options": [
+    "T(n) <= 2T(n/5) + n",
+    "T(n) <= T(n/5) + T(4n/5) + n",
+    "T(n) <= 2T(4n/5) + n",
+    "T(n) <= 2T(n/2) + n"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the case where n/5 elements are in one subset, T(n/5) comparisons are needed for the first subset with n/5 elements, T(4n/5) is for the rest 4n/5 elements, and n is for finding the pivot. If there are more than n/5 elements in one set then other set will have less than 4n/5 elements and time complexity will be less than T(n/5) + T(4n/5) + n because recursion tree will be more balanced."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the following functions:\n f(n) = 2^n\n g(n) = n!\n h(n) = n^logn\n Q. Which of the following statements about the asymptotic behavior of f(n), g(n), and h(n) is true?",
+   "options": [
+    "f(n) = O(g(n)); g(n) = O(h(n))",
+    "f(n) = Ω(g(n)); g(n) = O(h(n))",
+    "g(n) = O(f(n)); h(n) = O(f(n))",
+    "h(n) = O(f(n)); g(n) = Ω(f(n))"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to order of growth: h(n) < f(n) < g(n) (g(n) is asymptotically greater than f(n) and f(n) is asymptotically greater than h(n) ) We can easily see above order by taking logs of the given 3 functions\nlognlogn < n < log(n!) (logs of the given f(n), g(n) and h(n)).\nNote that log(n!) ="
+  },
+  {
+   "n": 5,
+   "stem": "In the following C function, let n >= m.\n \n Q. How many recursive calls are made by this function?",
+   "options": [
+    "θ(logn)",
+    "Ω(n)",
+    "θ(loglogn)",
+    "θ(sqrt(n))"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fb3deac8-2a7c-45a2-8b8c-a5f5c796164e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fb3deac8-2a7c-45a2-8b8c-a5f5c796164e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Above code is implementation of the Euclidean algorithm for finding Greatest Common Divisor (GCD)."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following sorting algorithms has the lowest worst-case complexity?",
+   "options": [
+    "Merge Sort",
+    "Bubble Sort",
+    "Quick Sort",
+    "Selection Sort"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Worst case complexities for the above sorting algorithms are as follows: Merge Sort — nLogn Bubble Sort — n^2 Quick Sort — n^2 Selection Sort — n^2"
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following functions",
+   "options": [
+    "h(n) is 0(f(n))",
+    "h(n) is 0(g(n))",
+    "g(n) is not 0(f(n))",
+    "f(n) is 0(g(n))"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a096deed-c5ec-40ad-8d00-1cddad1fe714_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a096deed-c5ec-40ad-8d00-1cddad1fe714_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "g(n) = f(n) and g(n) are of same asymptotic order and following statements are true. f(n) = O(g(n)) g(n) = O(f(n)). (a) and (b) are false because n! is of asymptotically higher order than."
+  },
+  {
+   "n": 8,
+   "stem": "Consider the following three claims I (n + k)^m = θ(n^m), where k and m are constants II 2^(n + 1) = 0(2^n) III 2^(2n + 1) = 0(2^n) Which of these claims are correct?",
+   "options": [
+    "I and II",
+    "I and III",
+    "II and III",
+    "I, II and III"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(I) (n+m)^k = n^k + c1*n^(k-1) + ... k^m = θ(n^k)\n(II) 2^(n+1) = 2*2^n = θ(2^n)"
+  },
+  {
+   "n": 9,
+   "stem": "Let s be a sorted array of n integers. Let t(n) denote the time taken for the most efficient algorithm to determined if there are two elements with sum less than 1000 in s. which of the following statements is true?",
+   "options": [
+    "t(n) is 0 (1)",
+    "n < t (n) < nlog_2n",
+    "n log 2 n < t (n) <^nC_2",
+    "t (n) =^nC_2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let array be sorted in ascending order, if sum of first two elements is less than 1000 then there are  two elements with sum less than 1000 otherwise not. For array sorted in descending order we need to check last two elements. For an array data structure, number of operations are fixed in both the cases and not dependent on n, complexity is O(1)"
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following function\n \n Q. What is the returned value of the above function?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d627a5af-a775-43f1-86f1-c64483c5ce63_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fbb02705-10e2-49c9-8d3a-3dac602b204c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d5f9c5d0-bc10-4412-8eed-176062d2855a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f6df5f63-ae51-4ea4-88a5-c4a4032249aa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fe8ed45e-4302-486e-a667-aa757f55a7c6_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d627a5af-a775-43f1-86f1-c64483c5ce63_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fbb02705-10e2-49c9-8d3a-3dac602b204c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d5f9c5d0-bc10-4412-8eed-176062d2855a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f6df5f63-ae51-4ea4-88a5-c4a4032249aa_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fe8ed45e-4302-486e-a667-aa757f55a7c6_lg.PNG"
+    ]
+   ],
+   "explanation": "The outer loop runs n/2 or θ times. The inner loop runs θ(Logn) times (Note that j is multiplied by 2 in every iteration). So the statement \"k = k + n/2;\" runs θ(nLogn) times. The statement increases value of k by n/2. So the value of k becomes n/2* θ(nLogn) which is θ(n^2Logn)"
+  },
+  {
+   "n": 11,
+   "stem": "The number of elements that can be sorted in  time using heap sort is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9d2965e2-0b47-425f-9b5d-633f80c7a909_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_df2bb444-1951-4d03-8b6b-49de32ef24c1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1afdc4c7-ab58-4578-9b88-b20abe752208_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4df4d992-c719-485f-b5bc-af4fd51e11d7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a27168db-14f2-4502-b1c7-f354db947eb3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9d2965e2-0b47-425f-9b5d-633f80c7a909_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_df2bb444-1951-4d03-8b6b-49de32ef24c1_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1afdc4c7-ab58-4578-9b88-b20abe752208_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4df4d992-c719-485f-b5bc-af4fd51e11d7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a27168db-14f2-4502-b1c7-f354db947eb3_lg.PNG"
+    ]
+   ],
+   "explanation": "Time complexity of Heap Sort is θ(mLogm) for m input elements. For m = , the value of θ(m * Logm) will be which will be [ which is θ(Log n)"
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following two functions. What are time complexities of the functions?",
+   "options": [
+    "O(2^n) for both fun1() and fun2()",
+    "O(n) for fun1() and O(2^n) for fun2()",
+    "O(2^n) for fun1() and O(n) for fun2()",
+    "O(n) for both fun1() and fun2()"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4441e9b1-0f6a-4b7f-92b3-3fb9be7ced32_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_46c366bc-2c71-4daa-90cc-9d62b86f000f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4441e9b1-0f6a-4b7f-92b3-3fb9be7ced32_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_46c366bc-2c71-4daa-90cc-9d62b86f000f_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Time complexity of fun1() can be written as T(n) = T(n-1) + C which is O(n) Time complexity of fun2() can be written as T(n) = 2T(n-1) + C which is O(2^n)"
+  },
+  {
+   "n": 13,
+   "stem": "In quick sort, for sorting n elements, the (n/4)th smallest element is selected as pivot using an O(n) time algorithm. What is the worst case time complexity of the quick sort?",
+   "options": [
+    "θ(n)",
+    "θ(nLogn)",
+    "θ(n^2)",
+    "θ(n^2 log n)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer(B) The recursion expression becomes: T(n) = T(n/4) + T(3n/4) + cn After solving the above recursion, we get heta(nLogn)."
+  },
+  {
+   "n": 14,
+   "stem": "Consider the Quicksort algorithm. Suppose there is a procedure for finding a pivot element which splits the list into two sub-lists each of which contains at least one-fifth of the elements. Let T(n) be the number of comparisons required to sort n elements. Then",
+   "options": [
+    "T(n) <= 2T(n/5) + n",
+    "T(n) <= T(n/5) + T(4n/5) + n",
+    "T(n) <= 2T(4n/5) + n",
+    "T(n) <= 2T(n/2) + n"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the case where n/5 elements are in one subset, T(n/5) comparisons are needed for the first subset with n/5 elements, T(4n/5) is for the rest 4n/5 elements, and n is for finding the pivot. If there are more than n/5 elements in one set then other set will have less than 4n/5 elements and time complexity will be less than T(n/5) + T(4n/5) + n because recursion tree will be more balanced."
+  },
+  {
+   "n": 15,
+   "stem": "Consider the following segment of C-code:\n \n Q. The number of comparisons made in the execution of the loop for any n > 0 is: Base of Log is 2 in all options.",
+   "options": [
+    "CEIL(logn) + 2",
+    "n",
+    "CEIL(logn)",
+    "FLOOR(logn) + 2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_58858018-9d71-43cd-880b-ad5fa0e7c056_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_58858018-9d71-43cd-880b-ad5fa0e7c056_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can see it by taking few examples like n = 1, n = 3, etc.\nFor example, for n=5 we have the following (4) comparisons:\n\nCEIL(log_2 n)+2 = CEIL(log_2 5) + 2 = CEIL(2.3) + 2 = 3 + 2 = 5"
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following C-program fragment in which i, j and n are integer variables.\n for (i = n, j = 0; i >0; i /= 2, j += i);\n Q. Let val(j) denote the value stored in the variable j after termination of the for loop. Which one of the following is true?",
+   "options": [
+    "val(j) =θ(logn)",
+    "vaI(j) = θ(sqrt(n))",
+    "val(j) = θ(n)",
+    "val(j) = θ(nlogn)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The variable j is initially 0 and value of j is sum of values of i. i is initialized as n and is reduced to half in each iteration. j = n/2 + n/4 + n/8 + .. + 1 = Θ(n) Note the semicolon after the for loop, so there is nothing in the body."
+  },
+  {
+   "n": 17,
+   "stem": "The minimum number of comparisons required to find the minimum and the maximum of 100 numbers is _________________.",
+   "options": [
+    "148",
+    "147",
+    "146",
+    "140"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find minimum and maximum element out of n numbers, we need to have at least (3n/2-2) comparisons."
+  },
+  {
+   "n": 18,
+   "stem": "Consider the following pseudo code. What is the total number of multiplications to be performed?",
+   "options": [
+    "Half of the product of the 3 consecutive integers.",
+    "One-third of the product of the 3 consecutive integers.",
+    "One-sixth of the product of the 3 consecutive integers.",
+    "None of the above."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d7c5485b-83c2-4440-8706-5dde734c72fc_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d7c5485b-83c2-4440-8706-5dde734c72fc_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 19,
+   "stem": "You have an array of n elements. Suppose you implement quicksort by always choosing the central element of the array as the pivot. Then the tightest upper bound for the worst case performance is",
+   "options": [
+    "O(n^2)",
+    "O(nLogn)",
+    "Theta(nLogn)",
+    "O(n^3)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The central element may always be an extreme element, therefore time complexity in worst case becomes O(n^2)"
+  },
+  {
+   "n": 20,
+   "stem": "Consider the following C-function:\n \n Q. The space complexity of the above function is:",
+   "options": [
+    "O(1)",
+    "O(n)",
+    "O(n!)",
+    "O(n^n)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d047e38c-4336-44a5-b050-0d369921288c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d047e38c-4336-44a5-b050-0d369921288c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Note that the function foo() is recursive. Space complexity is O(n) as there can be at most O(n) active functions (function call frames) at a time."
+  }
+ ]
+}
