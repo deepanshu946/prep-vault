@@ -179,6 +179,9 @@ label.lbl{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
 .sdot.ok{background:var(--ok-soft);color:var(--ok)}
 .sdot.bad{background:var(--bad-soft);color:var(--bad)}
 .sdot.new{border:1.5px solid var(--line-2)}
+.qlist-more{display:flex;align-items:center;gap:14px;padding:12px;flex-shrink:0}
+.qlist-more-info{display:flex;align-items:center;gap:10px;font-size:12px;flex:1;min-width:0}
+.qlist-more-info .bar{flex:1;max-width:110px}
 .mobile-filter{display:none}
 @media (max-width:700px){.filters{display:none}.mobile-filter{display:flex}}
 
