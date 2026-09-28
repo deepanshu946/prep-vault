@@ -1,0 +1,628 @@
+{
+ "url": "https://edurev.in/test/5844",
+ "title": "Test: Graphs Algorithms- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Graphs Algorithms- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the following directed graph: \n \n The number of different topological orderings of the vertices of the graph is _____________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f5ca15f8-3b64-433c-8b8c-46b5d10e01c9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f5ca15f8-3b64-433c-8b8c-46b5d10e01c9_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "Here Start with a and End with f.\na _ _ _ _ f\nBlanks spaces are to be filled with b, c, d, e such that b comes before c, and d comes before e..\nNumber of ways to arrange b,c,d,e such that b comes before c and d comes before e. will be = 4!/(2!*2!) = 6"
+  },
+  {
+   "n": 2,
+   "stem": "Breadth First Search (BFS) is started on a binary tree beginning from the root vertex. There is a vertex t  at a distance four from the root. If t is the  n-th vertex in this BFS traversal, then the maximum possible value of n is _________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "No of nodes at level 0(root) of tree =>1\nNo of nodes at level 1 of tree =>2\nNo of nodes at level 2 of tree =>4\nNo of nodes at level 3 of tree =>8\nNo of nodes at level 4 of tree =>16\nLast node in level 4th is the node we are looking for => 1+2+4+8+16 => 31"
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following statements is false?",
+   "options": [
+    "Optimal binary search tree construction can be performed efficiently using dynamic programming",
+    "Breadth-first search cannot be used to find connected components of a graph",
+    "Given the prefix and postfix walks over a binary tree, the binary tree cannot be uniquely constructed.",
+    "Depth-first search can be used to find connected components of a graph"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(a) True.\n(b) False.\n(c) True.\n(d) True."
+  },
+  {
+   "n": 4,
+   "stem": "Which one of the following algorithm design techniques is used in finding all pairs of shortest distances in a graph?",
+   "options": [
+    "Dynamic programming",
+    "Backtracking",
+    "Greedy",
+    "Divide and Conquer"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is A because floyd warshall algorithm used to find all shortest path which is a dynamic programming approach."
+  },
+  {
+   "n": 5,
+   "stem": "The most appropriate matching for the following pairs\n \n is:",
+   "options": [
+    "X - 1  Y - 2  Z - 3",
+    "X - 3  Y - 1  Z - 2",
+    "X - 3  Y - 2  Z - 1",
+    "X - 2  Y - 3  Z - 1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8f016725-8bd5-4160-b9ad-c2aef95e1212_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8f016725-8bd5-4160-b9ad-c2aef95e1212_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "X - 3 DFS uses stack implicitly\nY-2 BFS uses queue explicitly in Algo\nZ-1 Heap-Heapsort"
+  },
+  {
+   "n": 6,
+   "stem": "Consider an undirected unweighted graph G. Let a breadth-first traversal of G be done starting from a node r. Let d(r,u) and d(r,v) be the lengths of the shortest paths from r to u and v respectively in G. if u visited before v during the breadth-first traversal, which of the following statements is correct?",
+   "options": [
+    "",
+    "",
+    "",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6fe46a58-8bef-49db-a326-878e1b382f04_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f0e03151-3389-473e-b51f-6fb165a93647_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_95d175fc-d56e-48bb-bdc8-1eb2f2574497_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_6fe46a58-8bef-49db-a326-878e1b382f04_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f0e03151-3389-473e-b51f-6fb165a93647_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_95d175fc-d56e-48bb-bdc8-1eb2f2574497_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "BFS is used to count shortest path from source (If all path costs are 1 !)\nnow if u is visited before v it means 2 things.\n1. Either u is closer to v.\n2. if u & v are same distance from r, then our BFS algo chose to visit u before v."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following graph \n \n Among the following sequences\n I. abeghf\n II. abfehg\n III. abfhge\n IV. afghbe\n which are depth first traversals of the above graph?",
+   "options": [
+    "I, II and IV only",
+    "I and IV only",
+    "II, III and IV only",
+    "I, III and IV only"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a9b784fb-ff83-4b3d-9eaf-e8b139192e27_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a9b784fb-ff83-4b3d-9eaf-e8b139192e27_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "DFS goes upto how much depth possible and then backtrack and go to the next link.\nHere only 'abfehg' not possible because e and h consecutively is not possible by any backtracking of DFS traversal"
+  },
+  {
+   "n": 8,
+   "stem": "Suppose we run Dijkstra’s single source shortest-path algorithm on the following edge-weighted directed graph with vertex P as the source.\n \n In what order do the nodes get included into the set of vertices for which the shortest path distances are finalized?",
+   "options": [
+    "P,Q,R,S,T,U",
+    "P,Q,R,U,S,T",
+    "P,Q,R,U,T,S",
+    "P,Q,T,R,U,S"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_169183b0-21ed-48b7-ad7e-80d64d8f5f2f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_169183b0-21ed-48b7-ad7e-80d64d8f5f2f_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In Dijkstra's algorithm at each point we choose the smallest weight edge which starts from any one of the vertices in the shortest path found so far and add it to the shortest path."
+  },
+  {
+   "n": 9,
+   "stem": "Let G_1 = (V, E_1) and G_2 = (V, E_2)  be connected graphs on the same vertex set V with more than two vertices. If   G_1 ∩ G_2  = (V, E_1 ∩ E_2 )  is not a connected graph, then the graph G_1 ∪ G_2  = (V, E_1 ∪ E_2 )",
+   "options": [
+    "cannot have a cut vertex",
+    "must have a cycle",
+    "must have a cut-edge (bridge)",
+    "Has chromatic number strictly greater than those of G_1 and G_2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Take a tree for example\n\n\n\n(A) False. Every vertex of tree(other than leaves) is a cut vertex\n(B)True\n(C)False. Without E in G1 and G2, G1 U G2 has no bridge.\n(D)False. G1 U G2, G1, G2 three graphs have same chromatic number of 2."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the undirected graph below:\n \n Using Prim's algorithm to construct a minimum spanning tree starting with node A, which one of the following sequences of edges represents a possible order in which the edges would be added to construct the minimum spanning tree?",
+   "options": [
+    "(E, G), (C, F), (F, G), (A, D), (A, B), (A, C)",
+    "(A, D), (A, B), (A, C), (C, F), (G, E), (F, G)",
+    "(A, B), (A, D), (D, F), (F, G), (G, E), (F, C)",
+    "(A, D), (A, B), (D, F), (F, C), (F, G), (G, E)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90d1fed0-4107-43fb-be9b-63059f3cd677_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90d1fed0-4107-43fb-be9b-63059f3cd677_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A) and (B) produce disconnected components with the GIVEN order in options which is NEVER allowed by\nprims's algorithm.\n(C) produces connected component every instant a new edge is added BUT when first vertex is chosen(first vertex is chosen randomly) first edge must be the minimum weight edge that is chosen . Therefore (A,D)\nMUST be chosen BEFORE (A,B). Therefore (C) is FALSE"
+  },
+  {
+   "n": 11,
+   "stem": "Let S and t be two vertices in a undirected graph G=(V,E) having distinct positive edge weights. Let [X,Y] be a partition of  V such that  s ∈ X and t ∈ Y . Consider the edge  having the minimum  weight amongst all those edges that have one vertex in X and one vertex in Y\n The edge e must definitely belong to:.",
+   "options": [
+    "the minimum weighted spanning tree of G",
+    "the weighted shortest path from s to t",
+    "each path from s to t",
+    "the weighted longest path from s to t"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For 82a The answer should be Option A because edge 'e' is the lightest safe edge connecting X and Y so the minimum\nspanning tree of G must contain 'e' (Greedy and optimal choice).\nWhile B might seem correct but it is not always true. One such case is when G is not connected therefore there might not\nbe any path between 's' and 't'.\nSince the question is about definitely true B is incorrect and A is the only correct option\n\nLets say AC =1 CD = 2 BD = 3 and AB=4\nThen if s= A and t= B then AC is the lightest edge crossing X and Y where X = { A } and Y = { C, B, D}\nBut clearly AC is not on the shortest path from A to B. The shortest path is AB = 4."
+  },
+  {
+   "n": 12,
+   "stem": "In a depth-first traversal of a graph G with n vertices, K edges are marked as tree edges. The number of connected components in G is",
+   "options": [
+    "k",
+    "k+1",
+    "n-k-1",
+    "n-k"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Tree edges are the edges that are part of DFS tree.  If there are x tree edges in a tree, then  x+1 vertices in the tree.\nThe output of DFS is a forest if the graph is disconnected.  Let us see below simple example where graph is disconnected."
+  },
+  {
+   "n": 13,
+   "stem": "In the following table, the left column contains the names of standard graph algorithms and the right column contains the time complexities of the algorithms. Match each algorithm with its time complexity.",
+   "options": [
+    "1→ C, 2 → A, 3 → B, 4 → D",
+    "1→ B, 2 → D, 3 → C, 4 → A",
+    "1→ C, 2 → D, 3 → A, 4 → B",
+    "1→ B, 2 → A, 3 → C, 4 → D"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a00105dc-5ec5-4e54-859e-5d85c8334bc9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a00105dc-5ec5-4e54-859e-5d85c8334bc9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1. Bellman-Ford algorithm =>: O (nm) Assuming n as edges , m as vertices, for every vertex we relax all edges. m*n ,\nO(mn)\n2. Kruskal’s algorithm => Remaining Option ,A : O ( m log n)\n3. Floyd-Warshall algorithm => Dynamic Programming Algo, O(N3)\n4. Topological sorting => Boils Down to DFS, O(V+E) D"
+  },
+  {
+   "n": 14,
+   "stem": "To implement Dijkstra’s shortest path algorithm on unweighted graphs so that it runs in linear time, the data structure to be used is:",
+   "options": [
+    "Queue",
+    "Stack",
+    "Heap",
+    "B-Tree"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "we can find single source shortest path in unweighted graph by using Breadth first search (BFS) algorithm which using \"Queue\" data structure , which time O(m+n) (i.e. linear with respect to the number of vertices and edges. )"
+  },
+  {
+   "n": 15,
+   "stem": "Let T be a depth first search tree in an undirected graph G. Vertices u and ν are leaves of this tree T. The degrees of both u and ν in G are at least 2. which one of the following statements is true?",
+   "options": [
+    "There must exist a vertex w adjacent to both u and ν in G",
+    "There must exist a vertex w whose removal disconnects u and ν in G",
+    "There must exist a cycle in G containing u and ν",
+    "There must exist a cycle in G containing u and all its neighbours in G"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider following graph\n \n\nDfs is .\nso D is answer."
+  },
+  {
+   "n": 16,
+   "stem": "Which of the following is the correct decomposition of the directed graph given below into its strongly connected components?",
+   "options": [
+    "{P, Q, R, S}, {T}, {U}, {V}",
+    "{P,Q, R, S, T, V}, {U}",
+    "{P, Q, S, T, V}, {R}, {U}",
+    "{P, Q, R, S, T, U, V}"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1599bcec-5e60-43e6-9728-0b8e9397ebff_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1599bcec-5e60-43e6-9728-0b8e9397ebff_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A graph is said to be strongly connected if every vertex is reachable from every other vertex.\nThe strongly connected component is always maximal that is if x is strongly connected component there should not exist another strongly connected component which contains x.\nIf we take R as a strongly connected component but which is part of PQRS and PQRS is part of PQRSVT."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the depth-first-search of an undirected graph with 3 vertices P, Q, and R. Let discovery time d(u) represent the time instant when the vertex u is first visited, and finish time f(u) represent the time instant when the vertex u is last visited. Given that\n \n Which one of the following statements is TRUE about the graph",
+   "options": [
+    "There is only one connected component",
+    "There are two connected components, and P and R are connected",
+    "There are two connected components, and Q and R are connected",
+    "There are two connected components, and P and Q are connected"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90632735-a32b-4c54-9367-4c1b12fcb521_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90632735-a32b-4c54-9367-4c1b12fcb521_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As seen in quetion after 10 we have to go for p again and since p is finish and then r is start so r must be disconnected because if their is edges from q to r then r must be visited before of q and p ending."
+  },
+  {
+   "n": 18,
+   "stem": "In an unweighted, undirected connected graph, the shortest path from a node S to every other node is computed most efficiently, in terms of time complexity, by",
+   "options": [
+    "Dijkstra’s algorithm starting from S.",
+    "Warshall’s algorithm.",
+    "Performing a DFS starting from S.",
+    "Performing a BFS starting from S."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Dijkastra and warshall 's algo only used for weighted graph.\nBoth DFS and BFS can be used for finding path between 2 vertices in undirected and unweighted graph but BFS can only give the shortest path as concern in given question so BFS is Ans.\nNote :- finding only path(DFS) and finding shortest path(BFS) ..Matters a lot"
+  },
+  {
+   "n": 19,
+   "stem": "Consider the DAG with  \n \n Which of the following is not a topological ordering?",
+   "options": [
+    "1 2 3 4 5 6",
+    "1 3 2 4 5 6",
+    "1 3 2 4 6 5",
+    "3 2 4 1 6 5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f8e9fe99-c75a-46e9-a73b-9fb3a06d9639_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ed5bd63-1c35-433a-8ffa-4e4fa685f6c6_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f8e9fe99-c75a-46e9-a73b-9fb3a06d9639_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ed5bd63-1c35-433a-8ffa-4e4fa685f6c6_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Go with Vertex with indegree 0 remove that vertex with all edges foing from it . Follow that procedure.\nWe See 3 cannot come at first B/c indegree is not 0. so D is answer here .\nALL other options are Topologocal order.\nOnly 1 and 4 order matter for this quetion."
+  },
+  {
+   "n": 20,
+   "stem": "A depth-first search is performed on a directed acyclic graph. Let d[u] denote the time at which vertex u is visited for the first time and f[u] the time at which the dfs call to the vertex u terminates. Which of the following statements is always true for all edges (u, v) in the graph ?",
+   "options": [
+    "d[u] < d[v]",
+    "d[u] < f[v]",
+    "f[u] < f[v]",
+    "f[u] > f[v]"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I'm gonna disprove all wrong options here.\nA) d[u] < d[v] , Counter Example => Well if we directly start DFS on V first. Then I call DFS on X which visits U.\nB) d[u] < f[v] Counter example => Same as A)\nC) f[u] < f[v] Counter example => Same as A) again\nSo answer is D)"
+  },
+  {
+   "n": 21,
+   "stem": "Consider a weighted undirected graph with positive edge weights and let  be an edge in the graph. It is known that the shortest path from the source vertex  to  has weight 53 and the shortest path from  to  has weight 65. Which one of the following statements is always true?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_304718a1-96b8-46b5-a2e6-7e8eb490ea87_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0132a72a-11a4-44e4-89fa-1be0ad5bb08e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d1dc585d-42ff-4bc7-82c4-e2f01499cf57_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f2b7e424-a727-4c95-926b-73550cdab98e_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_304718a1-96b8-46b5-a2e6-7e8eb490ea87_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0132a72a-11a4-44e4-89fa-1be0ad5bb08e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d1dc585d-42ff-4bc7-82c4-e2f01499cf57_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f2b7e424-a727-4c95-926b-73550cdab98e_lg.PNG"
+    ]
+   ],
+   "explanation": "The minimum weight happens when (S,U) + (U,V) = (S,V)\nElse (S,U) + (U,V) >= (S,V)\nGiven (S,U) = 53, (S,V) = 65\n53 + (U,V) >= 63\n(U,V) >= 12."
+  },
+  {
+   "n": 22,
+   "stem": "The Breadth First Search algorithm has been implemented using the queue data structure. One possible order of visiting the nodes of the following graph is",
+   "options": [
+    "MNOPQR",
+    "NQMPOR",
+    "QMNPRO",
+    "QMNPOR"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7366a41c-779c-481d-b4c7-2b324bec1dc2_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7366a41c-779c-481d-b4c7-2b324bec1dc2_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A) MNOPQR -> If you try to run BFS, after M, you must traverse NQR (In some order) Here P is traversed before Q, which\nis wrong.\nB) NQMPOR -> This is also not BFS. P is traversed before O !\nC) QMNPRO -> Correct\nD) QMNPOR -> Incorrect. Because R need to be traversed before O.(Because M is ahead of N in queue.\nAnswer :- > C"
+  },
+  {
+   "n": 23,
+   "stem": "Dijkstra's single source shortest path algorithm when run from vertex  in the above graph, computes the correct shortest path distance to",
+   "options": [
+    "only vertex a",
+    "only vertices a,e,f,g,h",
+    "only vertices a,b,c,d",
+    "all the vertices"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3c2be451-4ad4-4148-8d2e-7baadb3d2a25_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3c2be451-4ad4-4148-8d2e-7baadb3d2a25_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(d) all the vertices. Just simulate the Dijkstra's algorithm on it. Dijkstra's algorithm is not meant for graphs with negative edge- weight-cycle, but here it does give the correct shortest path."
+  },
+  {
+   "n": 24,
+   "stem": "The most efficient algorithm for finding the number of connected components in an undirected graph on  vertices and edges has time complexity",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1fe401ba-1108-4643-989a-01e4affafa61_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8c5f59c0-a88d-4f43-b54f-6b657483f5c9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_61883828-57ec-4061-a045-a0ab67c852ce_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_65df00ef-a6d5-432c-b1fc-21c8f33b0abe_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1fe401ba-1108-4643-989a-01e4affafa61_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8c5f59c0-a88d-4f43-b54f-6b657483f5c9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_61883828-57ec-4061-a045-a0ab67c852ce_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_65df00ef-a6d5-432c-b1fc-21c8f33b0abe_lg.PNG"
+    ]
+   ],
+   "explanation": "Run DFS to find connected components. Its time complexity is"
+  },
+  {
+   "n": 25,
+   "stem": "Consider the following sequence of nodes for the undirected graph given below.\n \n A Depth First Search (DFS) is started at node a. The nodes are listed in the order they are first visited. Which all of the above is (are) possible output(s)?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d8e67531-4b75-45a1-abff-1b303a3d82a5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_36b7ed5d-3287-48f2-b21c-97d9eafe2c9b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7b8a7316-0cd6-426d-acf0-c60d728613f9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d8e67531-4b75-45a1-abff-1b303a3d82a5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_36b7ed5d-3287-48f2-b21c-97d9eafe2c9b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7b8a7316-0cd6-426d-acf0-c60d728613f9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1. After f is visited, c or g should be visited next. So, the traversal is incorrect.\n4. After c is visited, e or f should be visited next. So, the traversal is incorrect.\n2 and 3 are correct."
+  }
+ ]
+}

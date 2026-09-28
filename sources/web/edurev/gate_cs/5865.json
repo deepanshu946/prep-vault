@@ -1,0 +1,301 @@
+{
+ "url": "https://edurev.in/test/5865",
+ "title": "Test: Time Complexity- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Time Complexity- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The below question is based on following program:\n  \n procedure mystery (A : array [1..100] of int)\n int i,j,position,tmp;\n begin\n for j := 1 to 100 do\n position := j;\n for i := j to 100 do\n if (A[i] > A[position]) then                    \n position := i;                \n endfor            \n tmp := A[j];          \n  A[j] := A[position];            \n A[position] := tmp;        \n endfor\n end\n The number of times the test  is executed is:",
+   "options": [
+    "100",
+    "5050",
+    "10000",
+    "Depends on contents of A"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_803dd45f-8d24-45ac-b018-3010c71e0470_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_803dd45f-8d24-45ac-b018-3010c71e0470_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Ans- 5050 ( 100 +99 + 98 + ..... +1 = (100 *101)/2)"
+  },
+  {
+   "n": 2,
+   "stem": "How many times is the comparison i > = n performed in the following program?\n int i=85, n=5;\n main() {\n while (i >= n) {        \n i=i-1;        \n n=n+1;\n }\n }",
+   "options": [
+    "40",
+    "41",
+    "42",
+    "43"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It will start comparison from (85, 5), (84, 6), (83, 7) .............. (45, 45), (44, 46)\nHence total number of comparison will be (85-44) + 1 = 41 + 1 = 42"
+  },
+  {
+   "n": 3,
+   "stem": "The complexity of merge sort algorithm is",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(n^2)",
+    "O(n log n)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The worst case complexity for merge sort is O(nlogn)."
+  },
+  {
+   "n": 4,
+   "stem": "Suppose we want to arrange the  numbers stored in any array such that all negative values occur before all positive ones. Minimum number of exchanges required in the worst case is",
+   "options": [
+    "n-1",
+    "n",
+    "n+1",
+    "None of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is (d) None of these\nWe just require n/2 swaps in the worst case. The algorithm is as given below:\nFind positive number from left side and negative number from right side and do exchange. Since, at least one of them must be less than or equal to n/2, there cannot be more than n/2 exchanges. An implementation is given below:"
+  },
+  {
+   "n": 5,
+   "stem": "If n is a power of 2, then the minimum number of multiplications needed to compute a^n is",
+   "options": [
+    "log_2n",
+    "",
+    "n-1",
+    "n"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6b755c81-8e6b-48fe-a8fb-6adb77d42e55_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6b755c81-8e6b-48fe-a8fb-6adb77d42e55_lg.jpg"
+    ],
+    [],
+    []
+   ],
+   "explanation": "One multiplication and recurrence on n/2 . So, we get the recurrence relation for the number of multiplications as"
+  },
+  {
+   "n": 6,
+   "stem": "Let S be a sorted array of n integers. Let T(n) denote the time taken for the most efficient algorithm to determined if there are two elements with sum less than 1000 in S. Which of the following statement is true?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_aa3385d1-a81c-46a0-85f5-2086e01e61d4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3dcc35f3-e341-4eaa-9d28-15105e716188_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8e448690-4a01-4a63-8f52-086919eb5364_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_853c4275-832e-425d-87a2-14173cdb8558_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_aa3385d1-a81c-46a0-85f5-2086e01e61d4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3dcc35f3-e341-4eaa-9d28-15105e716188_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8e448690-4a01-4a63-8f52-086919eb5364_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_853c4275-832e-425d-87a2-14173cdb8558_lg.PNG"
+    ]
+   ],
+   "explanation": "Because array is always sorted just check the 1st two elements. option a."
+  },
+  {
+   "n": 7,
+   "stem": "The cube root of a natural number n is defined as the largest natural number m such that  The complexity of computing the cube root of n (n is represented by binary notation) is",
+   "options": [
+    "but not",
+    "but not    for any constant",
+    "for some constant k>0, but not    for any constant m > 0",
+    "for some constant k> 0 , but not"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_28606830-f1df-4679-be1d-ab5f713d4b66_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_04bd4a72-5020-4f31-8cca-6c2ffd166cba_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_daaf360d-c04b-4957-8ff6-28286e28a9bc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_364d0b24-0601-4ca5-9cd7-0c6a60b138d3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6cd50169-5bb5-4858-80ad-112c19da7123_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8e32cf8d-7780-49f6-9337-f1cfe5985b98_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_943061e6-0378-4b89-a496-d39d0ab607b3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e143824a-0b95-4dcc-b0ce-45b3d37c2449_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7b298a2b-f042-4b53-889d-7eec8bcfccb1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b4b5ce48-2dfd-462c-8606-9862accc7621_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_28606830-f1df-4679-be1d-ab5f713d4b66_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_04bd4a72-5020-4f31-8cca-6c2ffd166cba_lg.PNG",
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_daaf360d-c04b-4957-8ff6-28286e28a9bc_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_364d0b24-0601-4ca5-9cd7-0c6a60b138d3_lg.PNG",
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_6cd50169-5bb5-4858-80ad-112c19da7123_lg.PNG",
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8e32cf8d-7780-49f6-9337-f1cfe5985b98_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_943061e6-0378-4b89-a496-d39d0ab607b3_lg.PNG",
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e143824a-0b95-4dcc-b0ce-45b3d37c2449_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7b298a2b-f042-4b53-889d-7eec8bcfccb1_lg.PNG",
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b4b5ce48-2dfd-462c-8606-9862accc7621_lg.PNG"
+    ]
+   ],
+   "explanation": "We can simply do a binary search in the array of natural numbers from 1...n and check if the cube of the number matches n (i.e., check if    This check takes    time and in the worst case we need to do the search  times. So, in this way we can find the cube root in    So, options (A) and (B) are wrong.\nNow, a number is represented in binary using logn bit. Since each bit is important in finding the cube root, any cube root finding algorithm must examine each bit at least once. This ensures that complexity of cube root finding algorithm cannot be lower than logn (It must be Ω(logn)). So, (D) is also false and (C) is the correct answer."
+  },
+  {
+   "n": 8,
+   "stem": "Two matrices M_1 and M_2 are to be stored in arrays A and B respectively. Each array can be stored either in row-major or column-major order in contiguous memory locations. The time complexity of an algorithm to compute M_1*M_2 will be",
+   "options": [
+    "best if A is in row-major, and B is in column-major order",
+    "best if both are in row-major order",
+    "best if both are in column-major order",
+    "independent of the storage scheme"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a trick question. Note that the questions asks about time complexity, not time taken by the program. for time complexity, it doesn’t matter how we store array elements, we always need to access same number of elements of M1 and M2 to multiply the matrices. It is always constant or O(1) time to do element access in arrays, the constants may differ for different schemes, but not the time complexity."
+  },
+  {
+   "n": 9,
+   "stem": "Let A[1, …n] be an array storing a bit (1 or 0) at each location, and f(m) is a function whose time complexity is θ(m). Consider the following program fragment written in a C like language:\n counter = 0;\n for (i=1; i<=n; i++)\n { if a[i] == 1) counter++;\n else {f (counter);\n counter = 0;}\n }\n The complexity of this program fragment is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ba9f0fa7-c4c6-408c-9613-00915fdcff98_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2bde6116-d95f-43ca-8d30-a193c71608b6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_754a467c-5914-4799-a9ce-29617f7c2c26_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_74ee88b0-80fa-4453-88d2-1f7fd47244b5_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ba9f0fa7-c4c6-408c-9613-00915fdcff98_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2bde6116-d95f-43ca-8d30-a193c71608b6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_754a467c-5914-4799-a9ce-29617f7c2c26_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_74ee88b0-80fa-4453-88d2-1f7fd47244b5_lg.PNG"
+    ]
+   ],
+   "explanation": "The key part in the code is \"counter = 0\" in the else part as we can see below.\nLets take the best case. This happens when    for all i,and then the loop executes with time complexity θ(1) for each iteration and hence overall time complexity of θ(n) and we can say time complexity of the code fragment is Ω(n) and hence options a and b are false.\nNow, consider the worst case. This happens when a[i] = 0 or when else part is executed. Here, the time complexity of each iteration will be θ(Counter) and after each else, counter is reset to 0. Let k iterations go to the else part during the worst case. Then the worst case time complexity will be  \nwhere X_i is the value of the counter when,    is called. But due to Counter =0after each call to f(), we have, \n\n\n\nSince the time complexity is    we can say it is θ(n) Option (C). (Option D is false because the small o\nneeds the growth rate to be STRICTLY lower and not equal to or lower as the case for big 0)\nIF Counter = 0was not there in else part, then time complexity would be    as in worst case we can have equal number of 0's and 1's in array a giving time complexity  \nwould give"
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following C-program fragment in which i, j and n are integer variables. \n for( i = n, j = 0; i > 0; i /= 2, j +=i );\n Let val ( j ) denote the value stored in the variable j after termination of the for loop. Which one of the following is true?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b1769f03-76c5-4b91-a3a7-7adc768e0fdb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_725d805b-7839-4b94-8834-b70f62dd13d7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e05638fc-c413-46ea-9e10-95d05bc2d77c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9dcd8015-1a30-4a35-ab6a-5b09122ff358_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b1769f03-76c5-4b91-a3a7-7adc768e0fdb_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_725d805b-7839-4b94-8834-b70f62dd13d7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e05638fc-c413-46ea-9e10-95d05bc2d77c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9dcd8015-1a30-4a35-ab6a-5b09122ff358_lg.PNG"
+    ]
+   ],
+   "explanation": "number of iteration will be  \nthis is in GP find sum till"
+  }
+ ]
+}

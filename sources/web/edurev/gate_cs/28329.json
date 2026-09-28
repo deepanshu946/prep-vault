@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/28329",
+ "title": "Test: Computer Networks - 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Computer Networks - 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following is a standard physical interface for serial data transmission?",
+   "options": [
+    "ASCII",
+    "RS-232C",
+    "SCSI",
+    "Centronics"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The RS232C is a standard interface for serial data transmission that defines the protocol and physical interface for transmitting serial data fairly easily between associated appliances and computers."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following transmission directions listed is not a legitimate channel?",
+   "options": [
+    "Simplex",
+    "Half Duplex",
+    "Full Duplex",
+    "Double Duplex"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Double duplex is not a legitimate channel for transmission in computer network."
+  },
+  {
+   "n": 3,
+   "stem": "What kind of transmission medium is most appropriate to carry data in a computer network that is exposed to electrical interferences?",
+   "options": [
+    "Unshielded twisted pair",
+    "Optical fiber",
+    "Coaxial cable",
+    "Microwave"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The optical fiber is made of glass or plastic. In this cable, the transmission of data occurs in the form of light rather than the electric current, so this cable provides higher data transfer speed than other cables."
+  },
+  {
+   "n": 4,
+   "stem": "The location of a resource on the internet is given by its?",
+   "options": [
+    "Protocol",
+    "URL",
+    "E-mail address",
+    "ICQ"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A URL (Uniform Resource Locator) is a database connection that describes the database's location on a computer network and the retrieval process. A URL is a different form of URI (Uniform Resource Identifier) although the two words are used interchangeably by many people."
+  },
+  {
+   "n": 5,
+   "stem": "In a computer network, a proxy server is primarily used to:",
+   "options": [
+    "act as an intermediary for client requests seeking resources from other servers",
+    "provide a reliable backup of network routing tables",
+    "perform low-level file handling operations",
+    "manage network user authentication permissions"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A proxy server is a computer that acts as a gateway between a user's computer and the Internet. The proxy server is also called application level gateway. By this the client computer can establish indirect network connection to another network."
+  },
+  {
+   "n": 6,
+   "stem": "Which software prevents the external access to a system?",
+   "options": [
+    "Firewall",
+    "Gateway",
+    "Router",
+    "Virus checker"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A firewall is a network securing software that prevents unauthorized users and dangerous elements from accessing the network. Software firewall acts as a filter for our network which prevents harmful information."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following application layer protocols uses two separate TCP connections (one for control and one for data) during a session?",
+   "options": [
+    "HTTP",
+    "SMTP",
+    "TELNET",
+    "FTP"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "FTP (File Transfer Protocol) is an application layer protocol that uses two separate TCP connections during a session:\nControl Connection: Uses TCP port 21. It is established first and is used to send commands and receive responses (e.g., authentication, directory navigation). It remains open for the duration of the interactive session.\nData Connection: Typically uses TCP port 20 (in active mode). It is opened separately to transfer the actual file data and closed after the transfer is complete.\nIn contrast, protocols like HTTP, SMTP, and TELNET use a single TCP connection for both control and data."
+  },
+  {
+   "n": 8,
+   "stem": "In a digital transmission system, the number of signal elements transmitted per second is referred to as:",
+   "options": [
+    "Bit rate",
+    "Propagation speed",
+    "Baud rate",
+    "Throughput"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a digital transmission system, the Baud rate (or symbol rate) refers to the number of signal elements (symbols) transmitted per second.\nBy contrast:\nBit rate: The number of data bits transmitted per second. (Bit rate = Baud rate × number of bits per signal element).\nPropagation speed: The speed at which a signal travels through a physical medium (e.g., in meters per second).\nThroughput: The actual rate at which valid data is successfully delivered over the network."
+  },
+  {
+   "n": 9,
+   "stem": "The IP network 192.168.50.0 is to be divided into 10 equal sized subnets. Which of the following subnet masks can be used for the above requirement?",
+   "options": [
+    "255.255.255.240",
+    "255.255.0.0",
+    "255.255.0",
+    "255.255.255"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To divide the IP network 192.168.50.0 into at least 10 equal-sized subnets, we need to find a subnet mask that provides at least 10 subnets. The subnet mask 255.255.255.240 (/28) allows for 16 subnets, each with 14 usable host addresses. This configuration meets the requirement of having at least 10 subnets. Each subnet will have 16 total addresses, of which 14 are usable, as 2 addresses are reserved for network and broadcast addresses."
+  },
+  {
+   "n": 10,
+   "stem": "The length of an IPv6 address is?",
+   "options": [
+    "32 bits",
+    "64 bits",
+    "128 bits",
+    "256 bits"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An IPv6 address is 128 bits long, which has 2^128 address space."
+  },
+  {
+   "n": 11,
+   "stem": "Which of the following address belongs class A?",
+   "options": [
+    "121.12.12.248",
+    "130.12.12.248",
+    "128.12.12.248",
+    "129.12.12.248"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "121.12.12.248 address belongs the class A because the first octet value of this address lies between 0 and 127."
+  },
+  {
+   "n": 12,
+   "stem": "Which of the following IP addresses can be used as (a) loop-back addresses?",
+   "options": [
+    "0.0.0.0",
+    "127.0.0.1",
+    "255.255.255.255",
+    "0.255.255.255"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A loopback address is a special IP address whose IP address is between 127.0.0.1 to 127.255.255.255. It is reserved for loopback. It doesn't require a physical connection to a network."
+  },
+  {
+   "n": 13,
+   "stem": "Which of the following cannot be used as a medium for 802.3 ethernet?",
+   "options": [
+    "A thin coaxial cable",
+    "A twisted pair cable",
+    "A microwave link",
+    "A fiber optical cable"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A microwave link cannot be used as a medium for 802.3 ethernets, because a microwave link is a transmission network that utilizes a beam of radio waves in the microwave frequency spectrum to relay video, audio, or data between two places."
+  },
+  {
+   "n": 14,
+   "stem": "The term IANA stands for?",
+   "options": [
+    "Internet Assigned Numbers Authority",
+    "Internal Assigned Numbers Authority",
+    "Internet Associative Numbers Authoritative",
+    "Internal Associative Numbers Authority"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The term IANA stands for Internet Assigned Numbers Authority."
+  },
+  {
+   "n": 15,
+   "stem": "Which layer of the TCP / IP stack corresponds to the OSI model transport layer?",
+   "options": [
+    "Host to host",
+    "Application",
+    "Internet",
+    "Network Access"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The host to host layer conforms the transport layer of the OSI model. This layer is responsible for the final correspondence and error-free distribution of data."
+  }
+ ]
+}

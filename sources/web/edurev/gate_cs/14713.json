@@ -1,0 +1,413 @@
+{
+ "url": "https://edurev.in/test/14713",
+ "title": "Test: Relational Algebra, Tuple Calculus & SQL- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Relational Algebra, Tuple Calculus & SQL- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Given relations R(w, x) and S(y, z), the result of\n SELECT DISTINCT w,x\n FROM R, S\n Is guaranteed to be same as R, if",
+   "options": [
+    "R has no duplicates and S is non-empty",
+    "R and S have no duplicates",
+    "S has no duplicates and R is non-empty",
+    "R and S have the same number of tuples"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given query\nSELECT DISTINCT W, X\nFROM R, S\nIs guaranteed to be same as R, if R has no duplicates and ‘S’ is non-empty.\nSince, if R is having a duplicates, then the tuples selected by SELECT operation of the R and the given query will not be same also if ‘S’ is empty then the given query outputs null."
+  },
+  {
+   "n": 2,
+   "stem": "Branch-scheme = (Branch - name, assets, branch- city)\n Customer-scheme = (Customer-name, street, customer- city)\n Deposit-scheme = (Branch-name, account-number, customer-name, balance)\n Borrow-scheme = (Branch-name, loan-number, customer-name, amount)\n Client-scheme = (Customer-name, banker-name)\n Using relational algebra, the query that finds customers who have a balance of over 1000 is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3813ac47-2d4a-495f-a05e-d02fabfeebb9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/17016e5b-f59d-4eed-b10d-daee0e57219c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2b2ee2c3-c094-4577-915b-dc7559b78d3a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d2c1a95a-474a-4fac-a85b-6b6df3fe3c33_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3813ac47-2d4a-495f-a05e-d02fabfeebb9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/17016e5b-f59d-4eed-b10d-daee0e57219c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2b2ee2c3-c094-4577-915b-dc7559b78d3a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d2c1a95a-474a-4fac-a85b-6b6df3fe3c33_lg.jpg"
+    ]
+   ],
+   "explanation": "From the relation DEPOSIT first we have to select the those entries in which balance is over 1000. This can be obtained by  (Deposit), Now, we have to select those customers name who have balance over 1000 which can be obtained by simply projecting customer name in above subquery."
+  },
+  {
+   "n": 3,
+   "stem": "​Branch-scheme = (Branch - name, assets, branch- city)\n Customer-scheme = (Customer-name, street, customer- city)\n Deposit-scheme = (Branch-name, account-number, customer-name, balance)\n Borrow-scheme = (Branch-name, loan-number, customer-name, amount)\n Client-scheme = (Customer-name, banker-name)\n Which of the following queries finds the clients of banker Agassi and the city they live in?",
+   "options": [
+    "1 and 3",
+    "2 and 3",
+    "1 and 4",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8b57ee78-4cad-4817-a9c0-4cb2b7c82174_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1e7b0422-493b-4dcb-b078-1a348a23a278_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8b57ee78-4cad-4817-a9c0-4cb2b7c82174_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1e7b0422-493b-4dcb-b078-1a348a23a278_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Clients of Bankers Agassi can be obtained by using the relation client_scheme while the corresponding customer_city can be obtained -using customer_scheme.\nHence cross product of client and customer must be taken. This can be achieved in two ways.\n(i) First taking the Bankers Agassi clients and then checking their name in customer relation and projecting their customer city.\n(ii) First taking all the customers and matching them in customer_scheme, then finding out the customers who have the Agassi as the Banker, finally projecting the customer_city of the respective customers."
+  },
+  {
+   "n": 4,
+   "stem": "​Branch-scheme = (Branch - name, assets, branch- city)\n Customer-scheme = (Customer-name, street, customer- city)\n Deposit-scheme = (Branch-name, account-number, customer-name, balance)\n Borrow-scheme = (Branch-name, loan-number, customer-name, amount)\n Client-scheme = (Customer-name, banker-name)\n Which of the following tuple relational calculus finds all customers who have a loan amount of more than 1200?",
+   "options": [
+    "",
+    "",
+    "",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f72f48e9-1fdf-42e6-84d3-f09966068cd2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b2172448-cb74-4f38-8778-fa8df6f02dcb_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/70e300bc-1442-4346-a45b-46f37852960a_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f72f48e9-1fdf-42e6-84d3-f09966068cd2_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/b2172448-cb74-4f38-8778-fa8df6f02dcb_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/70e300bc-1442-4346-a45b-46f37852960a_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "We have to find all customers in the relation Borrow, this can be achieved by\n borrow (t [custome _name ])=s [customer_name]\nThe s here is bound variable and the condition of checking Ioan-amount more than 1200 is to be checked with each customer name condition."
+  },
+  {
+   "n": 5,
+   "stem": "Branch-scheme = (Branch - name, assets, branch- city)\n Customer-scheme = (Customer-name, street, customer- city)\n Deposit-scheme = (Branch-name, account-number, customer-name, balance)\n Borrow-scheme = (Branch-name, loan-number, customer-name, amount)\n Client-scheme = (Customer-name, banker-name)\n Which of the following Domain relational calculus finds all customers who have a loan amount of over 1200?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d2428234-fa19-4b58-8184-5836b65c1ebb_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/29dcaedd-7b22-46aa-a349-9356b4c7a84a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4758922b-5078-4b8d-9c5b-e2f9a17b5ff0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c2dcd707-10f8-4544-9f76-366b3ea010bd_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d2428234-fa19-4b58-8184-5836b65c1ebb_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/29dcaedd-7b22-46aa-a349-9356b4c7a84a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4758922b-5078-4b8d-9c5b-e2f9a17b5ff0_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c2dcd707-10f8-4544-9f76-366b3ea010bd_lg.jpg"
+    ]
+   ],
+   "explanation": "All customers who have a lone amount of over 1200"
+  },
+  {
+   "n": 6,
+   "stem": "Consider the set of relations given below and the SQL query that follows:\nStudents: (Roll_number, Name, date_of_birth)\nCourses: (Course_number, Course_name, Instructor)\nGrades: (Roll_number, Course_number, Grade)\nSELECT DISTINCT Name\nFROM Students, Courses, Grades\nWHERE Students.Roll_number = Grades.Roll_number\nAND Courses.Instructor = 'Korth'\nAND Courses.Course_number = Grades.Course_number\nAND Grades.Grade = 'A'\nWhich of the following sets is computed by the above query?",
+   "options": [
+    "Names of students who have got an A grade in all courses taught by Korth.",
+    "Names of students who have got an A grade in all courses.",
+    "Names of students who have got an A grade in at least one of the courses taught by Korth.",
+    "None of the above."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given SQL query performs an equijoin on the Students, Courses, and Grades relations. It selects the distinct names of students who satisfy the following conditions:\nThey are enrolled in a course where the Instructor is 'Korth'.\nThey have received a Grade of 'A' in that specific course.\nSince a student only needs to satisfy this for at least one course to be included in the output, the query computes the names of students who have got an A grade in at least one of the courses taught by Korth."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following relational schema pertaining to a students database:\nStudent: (rollno, name, address)\nEnroll: (rollno, courseno, coursename)\nThe primary keys are shown underlined. The number of tuples in the Student and the Enroll tables are 120 and 8 respectively. What are the maximum and the minimum number of tuples that can be present in (Student * Enroll), where * denotes natural join?",
+   "options": [
+    "8, 8",
+    "120, 8",
+    "960, 120",
+    "960, 8"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Understanding the Natural Join\nA natural join (Student * Enroll) combines tuples from both relations where the common attribute (rollno) matches.\nStep 2: Maximum Number of Tuples\nIn the Student relation, rollno is the primary key. This means each rollno is unique, so there is at most one matching tuple in Student for any given rollno in Enroll.\nSince the Enroll relation has exactly 8 tuples, each of these 8 tuples can join with at most one tuple in Student. Thus, the maximum number of tuples in the result is 8.\nStep 3: Minimum Number of Tuples\nWithout a foreign key constraint, it is possible that none of the rollno values in Enroll exist in Student, which would yield 0 tuples. However, 0 is not among the given options, implying that rollno in Enroll acts as a foreign key referencing Student.\nUnder this assumption, every tuple in Enroll has exactly one matching tuple in Student. Therefore, the minimum number of tuples is also 8.\nFinal Answer:\nMaximum number of tuples = 8\nMinimum number of tuples = 8"
+  },
+  {
+   "n": 8,
+   "stem": "The employee information in a company is stored in the relation. Assume name is the primary key:\n Employee: (name, sex, salary, deptName)\n Consider the SQL query;\n SELECT deptName\n FROM Employee\n WHERE sex = M\n GROUP By deptName\n HAVING avg(salary) > (SELECT avg(salary)\n FROM Employee)\n It returns the names of the departments in which the average salary.",
+   "options": [
+    "Is more than the average salary in the company.",
+    "Of the male employees is more than the average salary of all the male employees in the company.",
+    "Of the male employees is more than the average salary of the employees in the same department.",
+    "Of the male employees is more than the average salary in the company."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given query first calculates the average salary from the relation Employee, then it selects the department name where employees who have average salary more than the average salary of the company."
+  },
+  {
+   "n": 9,
+   "stem": "Choose the correct statements:",
+   "options": [
+    "Relational algebra and relational calculus are both procedural query languages.",
+    "Relational algebra and relational calculus are both non-procedural query languages.",
+    "Relational algebra is a procedural query language and relational calculus is a nonprocedural query language.",
+    "Relational algebra is a non-procedural query language and relational calculus is a procedural query language."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Relation algebra is procedural query language while relational calculus is non-procedural query language."
+  },
+  {
+   "n": 10,
+   "stem": "The SQL expression:\nSELECT DISTINCT T.branch_name\nFROM branch T, branch S\nWHERE T.assets > S.assets AND S.branch_city = 'PONDICHERRY'\nfinds the names of:",
+   "options": [
+    "All branches that have greater assets than some branch located in PONDICHERRY.",
+    "All branches that have greater assets than all branches located in PONDICHERRY.",
+    "The branches that have greater assets in PONDICHERRY.",
+    "Any branches that have greater assets than any branch located in PONDICHERRY."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The query performs a self-join on the branch relation (with aliases T and S).\nThe condition S.branch_city = 'PONDICHERRY' selects branches located in Pondicherry.\nThe condition T.assets > S.assets checks if the assets of branch T are greater than the assets of branch S.\nSince the query evaluates the Cartesian product filtered by these conditions without requiring aggregation (like ALL), the join condition evaluates to true if T.assets is greater than the assets of at least one (or some) branch S located in Pondicherry.\nTherefore, the query finds the names of all branches that have greater assets than some branch located in PONDICHERRY."
+  },
+  {
+   "n": 11,
+   "stem": "If P and Q are predicates and e is a relational algebra expression, then which of the following equivalences is/are valid?",
+   "options": [
+    "σ_P(σ_Q(e)) = σ_Q(σ_P(e))",
+    "σ_P(σ_Q(e)) = σ_P ∧ Q(e)",
+    "σ_Q(σ_P(e)) = σ_P ∧ Q(e)",
+    "All of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In relational algebra, the selection operation (σ) is commutative, and multiple selection conditions can be combined using logical AND (∧).\nLet e be a relational algebra expression, and P and Q be predicates. The following equivalences hold true:\nσ_P(σ_Q(e)) = σ_Q(σ_P(e)): The order of applying selection predicates does not change the result.\nσ_P(σ_Q(e)) = σ_P ∧ Q(e): Two consecutive selections can be merged into a single selection with the logical AND of the conditions.\nσ_Q(σ_P(e)) = σ_P ∧ Q(e): Similarly, applying P then Q is equivalent to merging them with AND.\nSince all the given equivalences are valid, the correct option is All of these."
+  },
+  {
+   "n": 12,
+   "stem": "Which of the following query transformations (i.e., replacing the LHS expression by the RHS expression) is incorrect? R₁ and R₂ are relations, C₁ and C₂ are selection conditions, and A₁ is a subset of attributes of R₁.",
+   "options": [
+    "π_A₁(σ_C₁(R₁)) → σ_C₁(π_A₁(R₁))",
+    "σ_C₁(π_A₁(R₁)) → π_A₁(σ_C₁(R₁))",
+    "σ_C₁(R₁ ∪ R₂) → σ_C₁(R₁) ∪ σ_C₁(R₂)",
+    "σ_C₁(σ_C₂(R₁)) → σ_C₂(σ_C₁(R₁))"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us evaluate each transformation:\nOption A: π_A₁(σ_C₁(R₁)) → σ_C₁(π_A₁(R₁))\nThis transformation is incorrect. In the left-hand side, the selection condition C₁ is applied before the projection. It is possible that C₁ involves attributes of R₁ that are not in A₁. If we push the selection outside the projection (as in the right-hand side), the attributes required for C₁ may have already been removed by the projection, making the expression invalid.\nOption B: σ_C₁(π_A₁(R₁)) → π_A₁(σ_C₁(R₁))\nThis is correct. For the left-hand side to be valid, C₁ must only use attributes present in A₁. If so, we can safely apply the selection before the projection.\nOption C: σ_C₁(R₁ ∪ R₂) → σ_C₁(R₁) ∪ σ_C₁(R₂)\nThis is a valid relational algebra equivalence. Selection distributes over set union.\nOption D: σ_C₁(σ_C₂(R₁)) → σ_C₂(σ_C₁(R₁))\nThis is valid. The selection operation is commutative.\nThus, the incorrect transformation is π_A₁(σ_C₁(R₁)) → σ_C₁(π_A₁(R₁))."
+  },
+  {
+   "n": 13,
+   "stem": "Consider a following declaration:\n \n Then to find the customers who appears in r_2, with every branch name in r_1 the query is:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/316170e4-6729-4927-a93a-bf66d119338c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ed721c58-8d2a-4859-a855-1baacc385033_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/44957aee-d292-45eb-98e1-c1a968055d3e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/78fe82ac-919f-4782-8e3f-264f1cd92cff_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/92682b9f-0524-49e3-9dfc-019ec1de9469_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/316170e4-6729-4927-a93a-bf66d119338c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/ed721c58-8d2a-4859-a855-1baacc385033_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/44957aee-d292-45eb-98e1-c1a968055d3e_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/78fe82ac-919f-4782-8e3f-264f1cd92cff_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/92682b9f-0524-49e3-9dfc-019ec1de9469_lg.jpg"
+    ]
+   ],
+   "explanation": "Find the customers who appears in r_2 with every branch name in r_1\nSo, it is represented by division query:"
+  },
+  {
+   "n": 14,
+   "stem": "With the help of which of the following relations operation set we can perform division on relations?",
+   "options": [
+    "{π, x, -}",
+    "",
+    "{x,-}",
+    "{x}"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e0c52ab7-1fac-446b-8eed-ed9758a07f0a_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e0c52ab7-1fac-446b-8eed-ed9758a07f0a_lg.jpg"
+    ],
+    [],
+    []
+   ],
+   "explanation": "With the help of {π, x, -} we can perform division operation.\nNote: Division operator produces a relation R(X) that includes all tuples t[x] in R(z) that appear in R in combination with every tuple from R_2y) when Z = X ∪ Y."
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following relational calculas expressions is not safe?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/737d761f-7a32-4e8c-b051-4e0efd9d490b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8263915d-72d1-4348-91a9-45ab2da96fb1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/565a7dee-1fdf-4a62-9888-bc4712368b01_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d44177b7-9649-44b3-a753-aa6996269d49_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/737d761f-7a32-4e8c-b051-4e0efd9d490b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8263915d-72d1-4348-91a9-45ab2da96fb1_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/565a7dee-1fdf-4a62-9888-bc4712368b01_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d44177b7-9649-44b3-a753-aa6996269d49_lg.jpg"
+    ]
+   ],
+   "explanation": "A relational calculus expression may contain infinite tuples that are not in the relation, R_1.\n\nHence, the above expression is not safe."
+  }
+ ]
+}

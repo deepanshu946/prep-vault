@@ -1,0 +1,700 @@
+{
+ "url": "https://edurev.in/test/3344",
+ "title": "Test: CPU Scheduling ",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: CPU Scheduling  - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider three processes (process id 0, 1, 2 respectively) with compute time bursts 2, 4 and 8 time units. All processes arrive at time zero. Consider the longest remaining time first (LRTF) scheduling algorithm. In LRTF ties are broken by giving priority to the process with the lowest process id. The average turn around time is:",
+   "options": [
+    "13 units",
+    "14 units",
+    "15 units",
+    "16 units"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the processes be p0, p1 and p2. These processes will be executed in following order.\n\nTurn around time of a process is total time between submission of the process and its completion. Turn around time of p0 = 12 (12-0) Turn around time of p1 = 13 (13-0) Turn around time of p2 = 14 (14-0) Average turn around time is (12+13+14)/3 = 13."
+  },
+  {
+   "n": 2,
+   "stem": "Consider three processes, all arriving at time zero, with total execution time of 10, 20 and 30 units, respectively. Each process spends the first 20% of execution time doing I/O, the next 70% of time doing computation, and the last 10% of time doing I/O again. The operating system uses a shortest remaining compute time first scheduling algorithm and schedules a new process either when the running process gets blocked on I/O or when the running process finishes its compute burst. Assume that all I/O operations can be overlapped as much as possible. For what percentage of time does the CPU remain idle?",
+   "options": [
+    "0%",
+    "10.6%",
+    "30.0%",
+    "89.4%"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let three processes be p0, p1 and p2. Their execution time is 10, 20 and 30 respectively. p0 spends first 2 time units in I/O, 7 units of CPU time and finally 1 unit in I/O. p1 spends first 4 units in I/O, 14 units of CPU time and finally 2 units in I/O. p2 spends first 6 units in I/O, 21 units of CPU time and finally 3 units in I/O.\n\nTotal time spent = 47 Idle time = 2 + 3 = 5 Percentage of idle time = (5/47)*100 = 10.6 %"
+  },
+  {
+   "n": 3,
+   "stem": "Consider three CPU-intensive processes, which require 10, 20 and 30 time units and arrive at times 0, 2 and 6, respectively. How many context switches are needed if the operating system implements a shortest remaining time first scheduling algorithm? Do not count the context switches at time zero and at the end.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let three process be P0, P1 and P2 with arrival times 0, 2 and 6 respectively and CPU burst times 10, 20 and 30 respectively. At time 0, P0 is the only available process so it runs. At time 2, P1 arrives, but P0 has the shortest remaining time, so it continues. At time 6, P2 arrives, but P0 has the shortest remaining time, so it continues. At time 10, P1 is scheduled as it is the shortest remaining time process. At time 30, P2 is scheduled. Only two context switches are needed. P0 to P1 and P1 to P2."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following process scheduling algorithm may lead to starvation",
+   "options": [
+    "FIFO",
+    "Round Robin",
+    "Shortest Job Next",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Shortest job next may lead to process starvation for processes which will require a long time to complete if short processes are continually added."
+  },
+  {
+   "n": 5,
+   "stem": "If the quantum time of round robin algorithm is very large, then it is equivalent to:",
+   "options": [
+    "First in first out",
+    "Shortest Job Next",
+    "Lottery scheduling",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If time quantum is very large, then scheduling happens according to FCFS."
+  },
+  {
+   "n": 6,
+   "stem": "A scheduling algorithm assigns priority proportional to the waiting time of a process. Every process starts with priority zero (the lowest priority). The scheduler re-evaluates the process priorities every T time units and decides the next process to schedule. Which one of the following is TRUE if the processes have no I/O operations and all arrive at time zero?",
+   "options": [
+    "This algorithm is equivalent to the first-come-first-serve algorithm",
+    "This algorithm is equivalent to the round-robin algorithm.",
+    "This algorithm is equivalent to the shortest-job-first algorithm..",
+    "This algorithm is equivalent to the shortest-remaining-time-first algorithm"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The scheduling algorithm works as round robin with quantum time equals to T. After a process's turn comes and it has executed for T units, its waiting time becomes least and its turn comes again after every other process has got the token for T units."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the 3 processes, P1, P2 and P3 shown in the table.\n \n The completion order of the 3 processes under the policies FCFS and RR2 (round robin scheduling with CPU quantum of 2 time units) are",
+   "options": [
+    "FCFS: P1, P2, P3\n RR2: P1, P2, P3",
+    "FCFS: P1, P3, P2\n RR2: P1, P3, P2",
+    "FCFS: P1, P2, P3\n RR2: P1, P3, P2",
+    "FCFS: P1, P3, P2\n RR2: P1, P2, P3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_47a06836-480f-4372-9e97-a4022de01799_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_47a06836-480f-4372-9e97-a4022de01799_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "FCFS Scheduling:In FCFS, processes are executed in the order of their arrival times.\nP1 arrives at time 0 and requires 5 time units. It runs from time 0 to 5.\n\nP2 arrives at time 1 but must wait until P1 finishes. It runs from time 5 to 12 (5 + 7 = 12).\n\nP3 arrives at time 3 but must wait until P2 finishes. It runs from time 12 to 16 (12 + 4 = 16).\n\nCompletion order for FCFS: P1, P2, P3.\nRR2 Scheduling:In Round Robin with a quantum of 2, each process gets 2 time units before moving to the next process in the queue.\nTime 0: P1 arrives and starts execution.\nP1 runs for 2 units (time 0-2). Remaining time for P1: 5 - 2 = 3.\n\n\nTime 1: P2 arrives but P1 is already running.\n\nTime 2: P1 is preempted. Queue: P2, P1.\nP2 runs for 2 units (time 2-4). Remaining time for P2: 7 - 2 = 5.\n\n\nTime 3: P3 arrives during P2's execution.\n\nTime 4: P2 is preempted. Queue: P1, P3, P2.\nP1 runs for 2 units (time 4-6). Remaining time for P1: 3 - 2 = 1.\n\n\nTime 6: P1 is preempted. Queue: P3, P2, P1.\nP3 runs for 2 units (time 6-8). Remaining time for P3: 4 - 2 = 2.\n\n\nTime 8: P3 is preempted. Queue: P2, P1, P3.\nP2 runs for 2 units (time 8-10). Remaining time for P2: 5 - 2 = 3.\n\n\nTime 10: P2 is preempted. Queue: P1, P3, P2.\nP1 runs for 1 unit (time 10-11). P1 completes.\n\n\nTime 11: P1 is done. Queue: P3, P2.\nP3 runs for 2 units (time 11-13). P3 completes.\n\n\nTime 13: P3 is done. Queue: P2.\nP2 runs for 3 units (time 13-16). P2 completes.\n\n\nCompletion order for RR2: P1, P3, P2.\nFinal Answer:The correct completion orders are:\nFCFS: P1, P2, P3\n\nRR2: P1, P3, P2\n\nOption c)"
+  },
+  {
+   "n": 8,
+   "stem": "Consider the following table of arrival time and burst time for three processes P0, P1 and P2.\n \n The pre-emptive shortest job first scheduling algorithm is used. Scheduling is carried out only at arrival or completion of processes. What is the average waiting time for the three processes?",
+   "options": [
+    "5.0 ms",
+    "4.33 ms",
+    "6.33",
+    "7.33"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_41184461-881b-46c9-9c5b-9723a54dac80_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_41184461-881b-46c9-9c5b-9723a54dac80_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following statements are true?\n I. Shortest remaining time first scheduling may cause starvation\n II. Preemptive scheduling may cause starvation\n III. Round robin is better than FCFS in terms of response time",
+   "options": [
+    "I only",
+    "I and III only",
+    "II and III only",
+    "I, II and III"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I) Shortest remaining time first scheduling is a pre-emptive version of shortest job scheduling. In SRTF, job with the shortest CPU burst will be scheduled first. Because of this process, It may cause starvation as shorter processes may keep coming and a long CPU burst process never gets CPU.\nII) Pre-emptive just means a process before completing its execution is stopped and other process can start execution. The stopped process can later come back and continue from where it was stopped. In pre-emptive scheduling, suppose process P1 is executing in CPU and after some time process P2 with high priority then P1 will arrive in ready queue then p1 is pre-empted and p2 will brought into CPU for execution. In this way if process which is arriving in ready queue is of higher priority then p1, then p1 is always pre-empted and it may possible that it suffer from starvation.\nIII) round robin will give better response time then FCFS ,in FCFS when process is executing ,it executed up to its complete burst time, but in round robin it will execute up to time quantum. So Round Robin Scheduling improves response time as all processes get CPU after a specified time. So, I,II,III are true which is option (D). Option (D) is correct answer."
+  },
+  {
+   "n": 10,
+   "stem": "In the following process state transition diagram for a uniprocessor system, assume that there are always some processes in the ready state: Now consider the following statements:\n \n I. If a process makes a transition D, it would result in another process making transition A immediately.\n II. A process P2 in blocked state can make transition E while another process P1 is in running state.\n III. The OS uses preemptive scheduling.\n IV. The OS uses non-preemptive scheduling.\n  \n Q. Which of the above statements are TRUE?",
+   "options": [
+    "I and II",
+    "I and III",
+    "II and III",
+    "II and IV"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_92e7bdf6-80ec-4c88-8f8c-d6666a3c905b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_92e7bdf6-80ec-4c88-8f8c-d6666a3c905b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I is false. If a process makes a transition D, it would result in another process making transition B, not A. II is true. A process can move to ready state when I/O completes irrespective of other process being in running state or not. III is true because there is a transition from running to ready state. IV is false as the OS uses preemptive scheduling."
+  },
+  {
+   "n": 11,
+   "stem": "Group 1 contains some CPU scheduling algorithms and Group 2 contains some applications. Match entries in Group 1 to entries in Group 2.\n Group I                                                                    Group II\n (P) Gang Scheduling                                      (1) Guaranteed Scheduling\n (Q) Rate Monotonic Scheduling                     (2) Real-time Scheduling\n (R) Fair Share Scheduling                              (3) Thread Scheduling",
+   "options": [
+    "P – 3 Q – 2 R – 1",
+    "P – 1 Q – 2 R – 3",
+    "P – 2 Q – 3 R – 1",
+    "P – 1 Q – 3 R – 2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "An operating system uses Shortest Remaining Time first (SRT) process scheduling algorithm. Consider the arrival times and execution times for the following processes:\n Process                   Execution time                      Arrival time\n P1                              20                                              0\n P2                              25                                              15\n P3                              10                                              30\n P4                              15                                              45\n Q. What is the total waiting time for process P2?",
+   "options": [
+    "5",
+    "15",
+    "40",
+    "55"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Shortest remaining time, also known as shortest remaining time first (SRTF), is a scheduling method that is a pre-emptive version of shortest job next scheduling. In this scheduling algorithm, the process with the smallest amount of time remaining until completion is selected to execute. Since the currently executing process is the one with the shortest amount of time remaining by definition, and since that time should only reduce as execution progresses, processes will always run until they complete or a new process is added that requires a smaller amount of time. The Gantt chart of execution of processes: \n\nAt time 0, P1 is the only process, P1 runs for 15 time units. At time 15, P2 arrives, but P1 has the shortest remaining time. So P1 continues for 5 more time units. At time 20, P2 is the only process. So it runs for 10 time units. at time 30, P3 is the shortest remaining time process. So it runs for 10 time units. at time 40, P2 runs as it is the only process. P2 runs for 5 time units. At time 45, P3 arrives, but P2 has the shortest remaining time. So P2 continues for 10 more time units. P2 completes its execution at time 55.\n\nAs we know, turn around time is total time between submission of the process and its completion. Waiting time is the time The amount of time that is taken by a process in ready queue and waiting time is the difference between Turn around time and burst time. Total turnaround time for P2 = Completion time - Arrival time = 55 - 15 = 40 Total Waiting Time for P2= turn around time - Burst time = 40 – 25 = 15"
+  },
+  {
+   "n": 13,
+   "stem": "Consider three CPU-intensive processes, which require 10, 20 and 30 time units and arrive at times 0, 2 and 6, respectively. How many context switches are needed if the operating system implements a shortest remaining time first scheduling algorithm? Do not count the context switches at time zero and at the end.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Shortest remaining time, also known as shortest remaining time first (SRTF), is a scheduling method that is a pre-emptive version of shortest job next scheduling. In this scheduling algorithm, the process with the smallest amount of time remaining until completion is selected to execute. Since the currently executing process is the one with the shortest amount of time remaining by definition, and since that time should only reduce as execution progresses, processes will always run until they complete or a new process is added that requires a smaller amount of time. Solution: Let three process be P0, P1 and P2 with arrival times 0, 2 and 6 respectively and CPU burst times 10, 20 and 30 respectively. At time 0, P0 is the only available process so it runs. At time 2, P1 arrives, but P0 has the shortest remaining time, so it continues. At time 6, P2 also arrives, but P0 still has the shortest remaining time, so it continues. At time 10, P1 is scheduled as it is the shortest remaining time process. At time 30, P2 is scheduled. Only two context switches are needed. P0 to P1 and P1 to P2."
+  },
+  {
+   "n": 14,
+   "stem": "Three processes A, B and C each execute a loop of 100 iterations. In each iteration of the loop, a process performs a single computation that requires tc CPU milliseconds and then initiates a single I/O operation that lasts for tio milliseconds. It is assumed that the computer where the processes execute has sufficient number of I/O devices and the OS of the computer assigns different I/O devices to each process. Also, the scheduling overhead of the OS is negligible. The processes have the following characteristics:\n Process id                                         tc                        tio\n A                                                       100 ms                500 ms\n B                                                        350 ms               500 ms\n C                                                        200 ms               500 ms\n  \n Q. The processes A, B, and C are started at times 0, 5 and 10 milliseconds respectively, in a pure time sharing system (round robin scheduling) that uses a time slice of 50 milliseconds. The time in milliseconds at which process C would complete its first I/O operation is ___________.",
+   "options": [
+    "500",
+    "1000",
+    "2000",
+    "10000"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are three processes A, B and C that run in round robin manner with time slice of 50 ms.\nProcesses atart at 0, 5 and 10 miliseconds.\nThe processes are executed in below order\nA, B, C, A\n50 + 50 + 50 + 50 (200 ms passed)\nNow A has completed 100 ms of computations and goes for I/O now\nB, C, B, C, B, C\n50 + 50 + 50 + 50 + 50 + 50 (300 ms passed)\nC goes for i/o at 500ms and it needs 500ms to finish the IO.\nSo C would complete its first IO at 1000 ms"
+  },
+  {
+   "n": 15,
+   "stem": "An operating system uses shortest remaining time first scheduling algorithm for pre-emptive scheduling of processes. Consider the following set of processes with their arrival times and CPU burst times (in milliseconds):\n Process Arrival                           Time Burst          Time\n P1                                                   0                         12\n P2                                                   2                          4\n P3                                                   3                          6\n P4                                                   8                          5\n  \n Q. The average waiting time (in milliseconds) of the processes is _________.",
+   "options": [
+    "4.5",
+    "5.0",
+    "5.5",
+    "6.5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Process         Arrival Time     Burst Time\nP1                           0                      12\nP2                            2                       4\nP3                            3                       6\nP4                            8                       5\n \nBurst Time - The total time needed by a process from the CPU for its complete execution. Waiting Time - How much time processes spend in the ready queue waiting their turn to get on the CPU Now, The Gantt chart for the above processes is :\nP1 - 0 to 2 milliseconds\nP2 - 2 to 6 milliseconds\nP3 - 6 to 12 milliseconds\nP4 - 12 to 17 milliseconds\nP1 - 17 to 27 milliseconds\nProcess p1 arrived at time 0, hence cpu started executing it. After 2 units of time P2 arrives and burst time of P2 was 4 units, and the remaining time of the process p1 was 10 units,hence cpu started executing P2, putting P1 in waiting state(Pre-emptive and Shortest remaining time first scheduling). Due to P1's highest remaining time it was executed by the cpu in the end.\nNow calculating the waiting time of each process:\nP1 -> 17 -2 = 15\nP2 -> 0\nP3 -> 6 - 3 = 3\nP4 -> 12 - 8 = 4\nHence total waiting time of all the processes is = 15+0+3+4=22\nTotal no of processes = 4\nAverage waiting time = 22 / 4 = 5.5\nHence C is the answer."
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following set of processes, with the arrival times and the CPU-burst times given in milliseconds\n Process                          Arrival Time                    Burst Time\n P1                                           0                                        5\n P2                                           1                                        3\n P3                                           2                                        3\n P4                                           4                                        1\n  \n Q.What is the average turnaround time for these processes with the preemptive shortest remaining processing time first (SRPT) algorithm ?",
+   "options": [
+    "5.50",
+    "5.75",
+    "6.00",
+    "6.25"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The following is Gantt Chart of execution\nP1           P2            P4             P3        P1\n1               4               5               8         12\nTurn Around Time = Completion Time - Arrival Time   Avg Turn Around Time  =  (12 + 3 + 6+  1)/4 = 5.50"
+  },
+  {
+   "n": 17,
+   "stem": "A uni-processor computer system only has two processes, both of which alternate 10ms CPU bursts with 90ms I/O bursts. Both the processes were created at nearly the same time. The I/O of both processes can proceed in parallel. Which of the following scheduling strategies will result in the least CPU utilization (over a long period of time) for this system ?",
+   "options": [
+    "First come first served scheduling",
+    "Shortest remaining time first scheduling",
+    "Static priority scheduling with different priorities for the two processes",
+    "Round robin scheduling with a time quantum of 5 ms"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When Round Robin scheduling is used We are given that the time slice is 5ms. Consider process P and Q. Say P utilizes 5ms of CPU and then Q utilizes 5ms of CPU. Hence after 15ms P starts with I/O And after 20ms Q also starts with I/O. Since I/O can be done in parallel, P finishes IO at 105th ms (15 + 90) and Q finishes its IO at 110th ms (20 + 90). Therefore we can see that CPU remains idle from 20th to 105th ms. That is when Round Robin scheduling is used, Idle time of CPU = 85ms CPU Utilization = 20/105 = 19.05% When First Come First Served scheduling scheduling or Shortest Remaining Time First is used Say P utilizes 10ms of CPU and then starts its I/O. At 11th ms Q starts processing. Q utilizes 10ms of CPU. P completes its I/O at 100ms (10 + 90) Q completes its I/O at 110ms (20 + 90) At 101th ms P again utilizes CPU. Hence, Idle time of CPU = 80ms CPU Utilization = 20/100 = 20% Since only two processes are involved and IO time is much more than CPU time, \"Static priority scheduling with different priorities\" for the two processes reduces to FCFS or Shortest remaining time first. Therefore, Round robin will result in least CPU utilization."
+  },
+  {
+   "n": 18,
+   "stem": "Which of the following scheduling algorithms is non-preemptive?",
+   "options": [
+    "Round Robin",
+    "First-In First-Out",
+    "Multilevel Queue Scheduling",
+    "Multilevel Queue Scheduling with Feedback"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Round Robin - Preemption takes place when the time quantum expires First In First Out - No Preemption, the process once started completes before the other process takes over Multi Level Queue Scheduling - Preemption takes place when a process of higher priority arrives Multi Level Queue Scheduling with Feedback - Preemption takes a place when process of higher priority arrives or when the quantum of high priority queue expires and we need to move the process to low priority queue So, B is the correct choice.   Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 19,
+   "stem": "Consider a set of n tasks with known runtimes r1, r2, .... rn to be run on a uniprocessor machine. Which of the following processor scheduling algorithms will result in the maximum throughput?",
+   "options": [
+    "Round-Robin",
+    "Shortest-Job-First",
+    "Highest-Response-Ratio-Next",
+    "First-Come-First-Served"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Throughput means total number of tasks executed per unit time i.e. sum of waiting time and burst time. \nShortest job first scheduling is a scheduling policy that selects the waiting process with the smallest execution time to execute next. \nThus, in shortest job first scheduling, shortest jobs are executed first. This means CPU utilization is maximum. So, maximum number of tasks are completed. \n \nThus, option (B) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 20,
+   "stem": "Consider a uniprocessor system executing three tasks T1, T2 and T3, each of which is composed of an infinite sequence of jobs (or instances) which arrive periodically at intervals of 3, 7 and 20 milliseconds, respectively. The priority of each task is the inverse of its period and the available tasks are scheduled in order of priority, with the highest priority task scheduled first. Each instance of T1, T2 and T3 requires an execution time of 1, 2 and 4 milliseconds, respectively. Given that all tasks initially arrive at the beginning of the 1st milliseconds and task preemptions are allowed, the first instance of T3 completes its execution at the end of ______________ milliseconds.",
+   "options": [
+    "5",
+    "10",
+    "12",
+    "15"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Periods of T1, T2 and T3 are 3ms, 7ms and 20ms\nSince priority is inverse of period, T1 is the highest priority task, then T2 and finally T3\nEvery instance of T1 requires 1ms, that of T2 requires 2ms and that of T3 requires 4ms\nInitially all T1, T2 and T3 are ready to get processor, T1 is preferred\nSecond instances of T1, T2, and T3 shall arrive at 3, 7, and 20 respectively.\nThird instance of T1, T2 and T3 shall arrive at 6, 14, and 49 respectively."
+  },
+  {
+   "n": 21,
+   "stem": "The maximum number of processes that can be in Ready state for a computer system with n CPUs is",
+   "options": [
+    "n",
+    "n^2",
+    "2n",
+    "Independent of n"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The size of ready queue doesn't depend on number of processes. A single processor system may have a large number of processes waiting in ready queue."
+  },
+  {
+   "n": 22,
+   "stem": "For the processes listed in the following table, which of the following scheduling schemes will give the lowest average turnaround time?",
+   "options": [
+    "First Come First Serve",
+    "Non-preemptive Shortest Job First",
+    "Shortest Remaining Time",
+    "Round Robin with Quantum value two"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_501f4622-cf3c-45ca-b2d5-ef4aba89c5cf_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_501f4622-cf3c-45ca-b2d5-ef4aba89c5cf_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Turnaround time is the total time taken between the submission of a program/process/thread/task (Linux) for execution and the return of the complete output to the customer/user. Turnaround Time = Completion Time - Arrival Time. FCFS = First Come First Serve (A, B, C, D) SJF = Non-preemptive Shortest Job First (A, B, D, C) SRT = Shortest Remaining Time (A(3), B(1), C(4), D(2), B(5)) RR = Round Robin with Quantum value 2 (A(2), B(2), A(1),C(2),B(2),D(2),C(2),B(2)  \n\nShortest Remaining Time produces minimum average turn-around time."
+  },
+  {
+   "n": 23,
+   "stem": "Which of the following is FALSE about SJF (Shortest Job First Scheduling)?\n S1: It causes minimum average waiting time\n S2: It can cause starvation",
+   "options": [
+    "Only S1",
+    "Only S2",
+    "Both S1 and S2",
+    "Neither S1 nor S2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both SJF and Shortest Remaining time first algorithms may cause starvation. Consider a situation when long process is there in ready queue and shorter processes keep coming.\nSJF is optimal in terms of average waiting time for a given set of processes, but problems with SJF is how to know/predict time of next job."
+  },
+  {
+   "n": 24,
+   "stem": "Two concurrent processes P1 and P2 use four shared resources R1, R2, R3 and R4, as shown below.\n \n Both processes are started at the same time, and each resource can be accessed by only one process at a time The following scheduling constraints exist between the access of resources by the processes:\n P2 must complete use of R1 before P1 gets access to R1\n P1 must complete use of R2 before P2 gets access to R2.\n P2 must complete use of R3 before P1 gets access to R3.\n P1 must complete use of R4 before P2 gets access to R4.\n There are no other scheduling constraints between the processes. If only binary semaphores are used to enforce the above scheduling constraints, what is the minimum number of binary semaphores needed?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_457258f0-7160-4c2c-a1db-5b53482df0f9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_457258f0-7160-4c2c-a1db-5b53482df0f9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P1:\nCompute;\nWait(A);\nUse R1;\nUse R2;\nSignal(B);\nWait(A);\nUse R3;\nUse R4;\nSignal(B);\nP2:\nCompute;\nWait(B);\nUse r1;\nSignal(A);\nWait(B);\nUse R2;\nUse R3;\nSignal(A);\nWait(B);\nUse R4;\nSignal(B);\nIn process p1, initially control will be stuck in while loop of Wait(A) because A = 0. In process p2, Wait(B) decrements the value of B to 0 . Now, P2 uses the resource R1 and increments the value to A to 1 so that process P1 can enter its critical section and use resource R1. \nThus, P2 will complete use of R1 before P1 gets access to R1. \nNow, in P2 values of B = 0. So, P2 can not use resource R2 till P1 uses R2 and calls function Signal(B) to increment the value of B to 1. Thus, P1 will complete use of R2 before P2 gets access to R2. \nNow, semaphore A = 0. So, P1 can not execute further and gets stuck in while loop of function Wait(A). Process P2 uses R3 and increments the value of semaphore A to 1.Now, P1 can enter its critical section to use R3. Thus, P2 will complete use of R3 before P1 gets access to R3. \nNow, P1 will use R4 and increments the value of B to 1 so that P2 can enter is critical section to use R4. Thus, P1 will complete use of R4 before P2 gets access to R4. \nThus, option (B) is correct. \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 25,
+   "stem": "We wish to schedule three processes P1, P2 and P3 on a uniprocessor system. The priorities, CPU time requirements and arrival times of the processes are as shown below.\n \n We have a choice of preemptive or non-preemptive scheduling. In preemptive scheduling, a late-arriving higher priority process can preempt a currently running process with lower priority. In non-preemptive scheduling, a late-arriving higher priority process must wait for the currently executing process to complete before it can be scheduled on the processor. What are the turnaround times (time from arrival till completion) of P2 using preemptive and non-preemptive scheduling respectively.",
+   "options": [
+    "30 sec, 30 sec",
+    "30 sec, 10 sec",
+    "42 sec, 42 sec",
+    "30 sec, 42 sec"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9ff5e32d-4bec-427e-9777-6d3b04dce407_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9ff5e32d-4bec-427e-9777-6d3b04dce407_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 26,
+   "stem": "Consider an arbitrary set of CPU-bound processes with unequal CPU burst lengths submitted at the same time to a computer system. Which one of the following process scheduling algorithms would minimize the average waiting time in the ready queue?",
+   "options": [
+    "Shortest remaining time first",
+    "Round-robin with time quantum less than the shortest CPU burst",
+    "Uniform random",
+    "Highest priority first with priority proportional to CPU burst length"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Turnaround time is the total time taken by the process between starting and the completion and waiting time is the time for which process is ready to run but not executed by CPU scheduler. As we know, in all CPU Scheduling algorithms, shortest job first is optimal i.ie. it gives minimum turn round time, minimum average waiting time and high throughput and the most important thing is that shortest remaining time first is the pre-emptive version of shortest job first. shortest remaining time first scheduling algorithm may lead to starvation because If the short processes are added to the cpu scheduler continuously then the currently running process will never be able to execute as they will get pre-empted but here all the processes are arrived at same time so there will be no issue such as starvation. So, the answer is Shortest remaining time first, which is answer (A)."
+  },
+  {
+   "n": 27,
+   "stem": "Consider the following processes, with the arrival time and the length of the CPU burst given in milliseconds. The scheduling algorithm used is preemptive shortest remaining-time first.\n \n The average turn around time of these processes is ___________ milliseconds.   Note : This question was asked as Numerical Answer Type.",
+   "options": [
+    "8.25",
+    "10.25",
+    "6.35",
+    "4.25"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ed9aa098-0a8b-4c9e-940a-ad970630e4b0_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ed9aa098-0a8b-4c9e-940a-ad970630e4b0_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "PreEmptive Shortest Remaining time first scheduling, i.e. that processes will be scheduled on the CPU which will be having least remaining burst time( required time at the CPU). The processes are scheduled and executed as given in the below Gantt chart.\n\nTurn Around Time(TAT) = Completion Time(CT) - Arrival Time(AT) TAT for P1 = 20 - 0 = 20 TAT for P2 = 10 - 3 = 7 TAT for P3 = 8- 7 = 1 TAT for P4 = 13 - 8 = 5 Hence, Average TAT = Total TAT of all the processes / no of processes = ( 20 + 7 + 1 + 5 ) / 4 = 33 / 4 = 8.25   Thus, A is the correct choice."
+  },
+  {
+   "n": 28,
+   "stem": "Consider n jobs J_1, J_2,......J_n such that job J_i has execution time t_i and a non-negative integer weight w_i. The weighted mean completion time of the jobs is defined to be  , where T_i is the completion time of job J_i. Assuming that there is only one processor available, in what order must the jobs be executed in order to minimize the weighted mean completion time of the jobs?",
+   "options": [
+    "Non-decreasing order of t_i",
+    "Non-increasing order of w_i",
+    "Non-increasing order of w_it_i",
+    "None-increasing order of w_i/t_i"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_128de292-9b41-41f5-9cf1-823248b7ce95_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_128de292-9b41-41f5-9cf1-823248b7ce95_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 29,
+   "stem": "Assume every process requires 3 seconds of service time in a system with single processor. If new processes are arriving at the rate of 10 processes per minute, then estimate the fraction of time CPU is busy in system?",
+   "options": [
+    "20%",
+    "30%",
+    "50%",
+    "60%"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "10 processes -> 1 min\n1 process-> 1/10 min = 6 sec (Arrival rate)\nEach process -> 3 sec service time 3/6 * 100 = 50% of time CPU is busy."
+  },
+  {
+   "n": 30,
+   "stem": "The strategy of making processes that are logically runnable to be temporarily suspended is called :",
+   "options": [
+    "Non preemptive scheduling",
+    "Preemptive scheduling",
+    "Shortest job first",
+    "First come First served"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  }
+ ]
+}

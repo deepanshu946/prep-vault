@@ -1,0 +1,465 @@
+{
+ "url": "https://edurev.in/test/5857",
+ "title": "Test: TCP/ UDP & Sockets",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: TCP/ UDP & Sockets - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Host A is sending data to host B over a full duplex link. A and B are using the sliding window protocol for flow control. The send and receive window sizes are 5 packets each. Data packets (sent only from A to B) are all 1000 bytes long and the transmission time for such a packet is 50 μs. Acknowledgement packets (sent only from B to A) are very small and require negligible transmission time. The propagation delay over the link is 200 μs. What is the maximum achievable throughput in this communication?",
+   "options": [
+    "7.69 x 10^6 Bps",
+    "11.11 x 10^6 Bps",
+    "12.33 x 10^6 Bps",
+    "15.00 x 10^6 Bps"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need the maximum throughput, and for that we need to send as much data as possible to fully utilize the bandwidth.\nso, maximum packets that can be sent = 1 + 2a = 9(after calculation) for 100% efficiency.\nBut we have a window size of 5 only, so we can send only 5 packets at max.\nEfficiency = 5/9\nNow, A/Q, Bandwidth of the channel (BW) = L/Tt = 1000 / (50*10^-6) = 20*10^6 bytes/sec.\nSo, max. throughput achievable = Efficiency * BW = 5/9 * 20*10^6 = 11.11 * 10^6 bytes/sec. (B)"
+  },
+  {
+   "n": 2,
+   "stem": "In a sliding window ARQ scheme, the transmitter's window size is N and the receiver's window size is M. The minimumnumber of distinct sequence numbers required to ensure correct operation of the ARQ scheme is",
+   "options": [
+    "min (M, N)",
+    "max (M, N)",
+    "M + N",
+    "MN"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "C) M+N\nBecause Ws+Wr ≤ Sequence numbers (as the maximum number of unacknowledged packets at sender will be Ws and at the receiver it will be Wr, similar to the sequence numbering in Selective Repeat)\nwhere Ws is size of sender window and Wr is receiver window's size."
+  },
+  {
+   "n": 3,
+   "stem": "A 20 Kbps satellite link has a propagation delay of 400 ms. The transmitter employs the \"go back n ARQ\" scheme with n setto 10. Assuming that each frame is 100 bytes long, what is the maximum data rate possible?",
+   "options": [
+    "5 Kbps",
+    "10 Kbps",
+    "15 Kbps",
+    "20 Kbps"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: B\nTransmission TIme = 100*8 bits/20 Kbps = 40 ms\nPropagation Time = 400 ms\nEfficiency = Window Size*Transmission Time/(Transmission Time + 2*Propagation Time) = 10*40/(40+2*400) = .476\nMaximum Data Rate = .476*20 Kbps = 9.52 Kbps which is close to option B."
+  },
+  {
+   "n": 4,
+   "stem": "Suppose that the maximum transmit window size for a TCP connection is 12000 bytes. Each packet consists of 2000 bytes.At some point of time, the connection is in slow-start phase with a current transmit window of 4000 bytes. Subsequently,the transmitter receives two acknowledgements. Assume that no packets are lost and there are no time-outs. What is themaximum possible value of the current transmit window?",
+   "options": [
+    "4000 bytes",
+    "8000 bytes",
+    "10000 bytes",
+    "12000 bytes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In slow-start phase, for each ACK, the sender increases the current transmit window by Maximum Segment Size (MSS). In\nthe question it is given a packet consists of 2000 bytes and that can be taken as MSS. So, after two ACKs, current transmit\nwindow\n= 4000 + 2000 + 2000\n= 8000"
+  },
+  {
+   "n": 5,
+   "stem": "The maximum window size for data transmission using the selective reject protocol with frame sequence numbers is:",
+   "options": [
+    "2^n",
+    "2^n-1",
+    "2^n - 1",
+    "2^n-2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "ans b)\nIn selective reject protocol, the maximum window size must be half the sequence number space = 2^n/2 = 2^n-1.\nFor Go-back n, the maximum window size can be 2^n-1"
+  },
+  {
+   "n": 6,
+   "stem": "Station A uses 32 byte packets to transmit messages to Station B using a sliding window protocol. The round trip delaybetween A and B is 80 milliseconds and the bottleneck bandwidth on the path between A and B is 128 kbps. What isthe optimal window size that A should use?",
+   "options": [
+    "20",
+    "40",
+    "160",
+    "320"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: B\nRound Trip Time = 80ms\nFrame size = 32\n8 bits\nBandwidth = 128kbps\nTransmission Time =\n\nLet\nn be the window size.\nUtilization =\n\nwhere\n\nFor maximum utilization:\nn = 41 which is close to option (B)."
+  },
+  {
+   "n": 7,
+   "stem": "Station A needs to send a message consisting of 9 packets to Station B using a sliding window (window size 3) and go-back near or control strategy. All packets are ready and immediately available for transmission. If every 5 th packet that A transmits gets lost (but no acks from B ever get lost), then what is the number of packets that A will transmit for sendingthe message to B?",
+   "options": [
+    "12",
+    "14",
+    "16",
+    "18"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since all packets are ready initially itself, we can assume a time out is detected after all possible packets are sent. So, the sending happens as shown in figure (I draw the figure assuming 10 packets. For 9 packets answer will be 16)."
+  },
+  {
+   "n": 8,
+   "stem": "Suppose that it takes 1 unit of time to transmit a packet (of fixed size) on a communication link. The link layer uses a window flow control protocol with a window size of N packets. Each packet causes an ack or a nak to be generated by the receiver, and ack/nak transmission times are negligible. Further, the round trip time on the link is equal to N units. Consider time i > N. If only acks have been received till time i(no naks), then the goodput evaluated at the transmitter at time i (in packets per unit time) is",
+   "options": [
+    "1 - N/i",
+    "i/(N + i)",
+    "1",
+    "1 - e^(i/N)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In computer networks, goodput is the application level throughput, i.e. the number of useful information bits delivered by\nthe network to a certain destination per unit of time. (From wikipedia).\nSo, successful delivery of packet can be assured if ACK has been received for it.\nSo till time 'i' we would have transmitted 'i' packets but only (i-N) can be acknowledged as minimum time for a packet to\nget Acknowledged is N (since RTT is N which is equal to the window size, there is no waiting time for the sender).\nSo successfully delivered packets = (i-N)\nTime for transmission = i\nGoodput = Successfully delivered data/ Time = (i-N)/i = 1- N/i\nTherefore (A)"
+  },
+  {
+   "n": 9,
+   "stem": "The distance between two stations M and N is L kilometers. All frames are K bits long. The propagation delay per kilometer is t seconds. Let R bits/second be the channel capacity. Assuming that the processing delay is negligible, the minimum number of bits for the sequence number field in a frame for maximum utilization, when the sliding window protocol is used, is:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8b913496-28fe-4556-877b-25e9f39ef5e3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e72f5bf1-f3cd-4fea-808b-69f6314d5a02_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f83bfe8c-48b2-4770-9318-3bb6a059b4cc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_034b0b4d-51eb-410e-a618-028f09d1ef3e_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8b913496-28fe-4556-877b-25e9f39ef5e3_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e72f5bf1-f3cd-4fea-808b-69f6314d5a02_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f83bfe8c-48b2-4770-9318-3bb6a059b4cc_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_034b0b4d-51eb-410e-a618-028f09d1ef3e_lg.PNG"
+    ]
+   ],
+   "explanation": "Answer: C\nfor maximum utilization η = 1\n so,\n\ngives the number of packets that are sent. It means that it is the Sender's Window Size.\nBut we also know that\n\nso, to get the minimum number of bits needed to represent the sequence numbers we should consider what protocols are in use.\nif GBN ARQ:\n \nif Selective Repeat ARQ :"
+  },
+  {
+   "n": 10,
+   "stem": "A 1 Mbps satellite link connects two ground stations. The altitude of the satellite is 36,504 km and speed of the signal is 3 ×10^8 m/s. What should be the packet size for a channel utilization of 25% for a satellite link using go-back-127 sliding window protocol? Assume that the acknowledgment packets are negligible in size and that there are no errors during communication.",
+   "options": [
+    "120 bytes",
+    "60 bytes",
+    "240 bytes",
+    "90 bytes"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Distance from Station A to Satellite = 36504 x 10^3 m\nTime to reach satellite = \n\n\n\n\nEfficiency is the ratio of the amount of data sent to the maximum amount of data that could be sent. Let X be the packet size.\nIn Go-Back-N, within RTT we can sent n packets. So, useful data is nxX, where X is the packet size. Now, before we can sent another packet ACK must reach back. Time for this is transmission time for a packet (other packets are pipelined and we care only for first ACK), and RTT for a bit (propagation times for the packet + propagation time for ACK +\ntransmission time for ACK - neglected as per question)\n\n\nPacket Size = 960 bits = 120 Bytes\nso option (A)"
+  },
+  {
+   "n": 11,
+   "stem": "Frames of 1000 bits are sent over a 10^6 bps duplex link between two hosts. The propagation time is 25ms. Frames are to be transmitted into this link to maximally pack them in transit (within the link).What is the minimum number of bits (I) that will be required to represent the sequence numbers distinctly? Assume that no time gap needs to be given between transmission of two frames.",
+   "options": [
+    "I=2",
+    "I=3",
+    "I=4",
+    "I=5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Bandwidth won't be halved in full duplex. \nPropagation time is given as 25 ms.\nBandwidth = 10^6 bps.\nSo, to fully utilize the channel, we must send 10^6 bits into the channel in a second, which will be 1000 frames per second as each frame is 1000 bits. Now, since the propagation time is 25 ms, to fully pack the link we need to send at least 1000 * 25 * 10^-3 = 25 frames. So, we need ⌈log_2 25⌉ = 5 bits."
+  },
+  {
+   "n": 12,
+   "stem": "The subnet mask for a particular network is 255.255.31.0. Which of the following pairs of IP addresses could belong to this network?",
+   "options": [
+    "172.57.88.62 and 172.56.87.23",
+    "10.35.28.2 and 10.35.29.4",
+    "191.203.31.87 and 191.234.31.88",
+    "128.8.129.43 and 128.8.161.55"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A and C are not the answers as the second byte of IP differs and subnet mast has 255 for second byte.\nConsider B, (& for bitwise AND)\n10.35.28.2 & 255.255.31.0 = 10.35.28.0 (28 = 111002)\n10.35.29.4 & 255.255.31.0 = 10.35.29.0 (29 = 111112)\nSo, we get different subnet numbers\nConsider D.\n128.8.129.43 & 255.255.31.0 = 128.8.1.0 (129 = 100000012)\n128.8.161.55 & 255.255.31.0 = 128.8.1.0 (161 = 101000012)\nThe subnet number matches. So, D is the answer."
+  },
+  {
+   "n": 13,
+   "stem": "The routing table of a router is shown below:\n \n On which interface will the router forward packets addressed to destinations 128.75.43.16 and 192.12.17.10 respectively?",
+   "options": [
+    "Eth1 and Eth2",
+    "Eth0 and Eth2",
+    "Eth0 and Eth3",
+    "Eth1 and Eth3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_841047c3-ed91-4ee6-80a7-9b598f688842_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_841047c3-ed91-4ee6-80a7-9b598f688842_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Answer must be A.\nFor 1st packet,\n(128.75.43.16) && (255.255.255.0) = (128.75.43.0) since {16 && 0 = 0}, as well as\n(128.75.43.16) && (255.255.255.128) = (128.75.43.0) since {16 && 128 = 0}.\nNow, since both these subnet masks are producing the same Network ID, hence The one with greater number of ones will\nbe selected, and the packet will be forwarded there. Hence packet 1 will be forwarded to Eth1.\nFor 2nd packet,\n(192.12.17.10) when anded with each of the subnet masks does not match with any of the network ID, since:\n(192.12.17.10) && (255.255.255.0) = (192.12.17.0) {Does not match with any of the network addresses}\n(192.12.17.10) && (255.255.255.128) = (192.12.17.0) {Does not match with any of the network addresses}\n(192.12.17.10) && (255.255.255.255) = (192.12.17.10) {Does not match with any of the network addresses}\nHence, Default interface must be selected for packet 2, i.e Interface Eth2."
+  },
+  {
+   "n": 14,
+   "stem": "A subnet has been assigned a subnet mask of 255.255.255.192. What is the maximum number of hosts that can belong tothis subnet?",
+   "options": [
+    "14",
+    "30",
+    "62",
+    "126"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "C is answer since you have 6 zeroes so u can make 64-2 hosts"
+  },
+  {
+   "n": 15,
+   "stem": "An organization has a class B network and wishes to form subnets for 64 departments. The subnet mask would be:",
+   "options": [
+    "255.255.0.0",
+    "255.255.64.0",
+    "255.255.128.0",
+    "255.255.252.0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "D is correct answer.\nto form subnet for 64 departments we need 6 continuous bit and the value of 11111100 = 252. organization has class B network so subnet mask would be 255.255.252.0"
+  },
+  {
+   "n": 16,
+   "stem": "Identify the correct sequence in which the following packets are transmitted on the network by a host when a browserrequests a webpage from a remote server, assuming that the host has just been restarted.",
+   "options": [
+    "HTTP GET request, DNS query, TCP SYN",
+    "DNS query, HTTP GET request, TCP SYN",
+    "DNS query, TCP SYN, HTTP GET request.",
+    "TCP SYN, DNS query, HTTP GET request.``"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here\nC) Seems correct answer.\nSay you type www.google.com\nFIrst you send DNS request to get IP address. Then you establish connection with IP of google using TCP. Finally you start\ntalking in HTTP !"
+  },
+  {
+   "n": 17,
+   "stem": "Which one of the following statements is FALSE?",
+   "options": [
+    "TCP guarantees a minimum communication rate",
+    "TCP ensures in-order delivery",
+    "TCP reacts to congestion by reducing sender window size",
+    "TCP employs retransmission to compensate for packet loss"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option B: \"Sequence numbers allow receivers to discard duplicate packets and properly sequence reordered packets.\"\nOption C: \"When congestion is detected, the transmitter decreases the transmission rate by a multiplicative factor; for example, cut the congestion window in half after loss.\" (Additive Increase/multiplicative\ndecrease)\nOption D: \"Acknowledgments allow senders to determine when to retransmit lost packets.\"\nSo, A is answer."
+  },
+  {
+   "n": 18,
+   "stem": "In TCP, a unique sequence number is assigned to each",
+   "options": [
+    "byte",
+    "word",
+    "segment",
+    "message"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "a) it should be byte"
+  },
+  {
+   "n": 19,
+   "stem": "For a host machine that uses the token bucket algorithm for congestion control, the token bucket has a capacity of 1 megabyte and the maximum output rate is 20 mega bytes per second. Tokens arrive at a rate to sustain output at a rate of 10mega bytes per second. The token bucket is currently full and the machine needs to send 12 mega bytes of data _____________ seconds.",
+   "options": [
+    "total time is 2+0.1= 1.1sec",
+    "total time is 0+0.1= 1.1sec",
+    "total time is 0.5+0.1= 1.1sec",
+    "total time is 1+0.1= 1.1sec"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 20,
+   "stem": "A computer on a 10 Mbps network is regulated by a token bucket. The token bucket is filled at a rate of 2 Mbps. It is initially filled to capacity with 16 Megabits. What is the maximum duration for which the computer can transmit at the full 10 Mbps?",
+   "options": [
+    "1.6 seconds",
+    "2 seconds",
+    "5 seconds",
+    "8 seconds"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "New tokens are added at the rate of r bits/sec which is\n2Mbps in the given question.\nCapacity of the token bucket (b) = 16 Mbits\nMaximum possible transmission rate (M) = 10Mbps\nSo the maximum burst time = b/(M-r) = 16/(10-2) = 2 seconds\nhere is the animation for token bucket hope this will help us to understand the concept."
+  }
+ ]
+}

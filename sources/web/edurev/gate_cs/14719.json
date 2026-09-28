@@ -1,0 +1,362 @@
+{
+ "url": "https://edurev.in/test/14719",
+ "title": "Test: Transactions & Concurrency Control- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Transactions & Concurrency Control- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the goal of concurrency control protocol?",
+   "options": [
+    "Schedule should be serializable",
+    "Schedule should be recoverable",
+    "Both (a) and (b)",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The goal of concurrency control protocol is schedule should be serializable."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following concurrency control protocol ensures both conflict serializability and freedom from deadlock? (i) 2 phase locking (ii) Time stamp ordering",
+   "options": [
+    "(i) only",
+    "(i) and (ii)",
+    "(ii) only",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct answer: option C - (ii) only.\nTimestamp ordering assigns each transaction a unique timestamp and enforces that conflicting operations follow the global timestamp order. If an operation would violate the timestamp order, the transaction is aborted and restarted rather than made to wait. This enforcement produces conflict serializability and, because transactions are not made to wait for locks, the protocol is deadlock-free.\nTwo-phase locking (2PL) guarantees conflict serializability by requiring a transaction to acquire all locks before releasing any (growing then shrinking phases). However, because transactions can block while waiting for locks held by others, 2PL can lead to deadlocks.\nHence, only timestamp ordering ensures both conflict serializability and freedom from deadlock."
+  },
+  {
+   "n": 3,
+   "stem": "If the precedency graph of a given schedule is acyclic, then schedule",
+   "options": [
+    "Will be always serializable",
+    "Will never serializable",
+    "May be serializable",
+    "Can’t say"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If the precedency graph of a given schedules is acyclis, then schedule will always be serializable."
+  },
+  {
+   "n": 4,
+   "stem": "When n transactions are run concurrently and in an interleaved manner, the number of possible schedules are_________",
+   "options": [
+    "Much larger than n!",
+    "Much lower than n!",
+    "Much larger than ( n - 1)!",
+    "Much low erthan ( n - 1)!"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When ‘n- transactions are runs concurrently then lower that n! interleaved schedules are possible."
+  },
+  {
+   "n": 5,
+   "stem": "​In an DBMS without concurrency control, what consistency problem does the following transaction schedule depict?",
+   "options": [
+    "Dirty Read",
+    "Uncommitted Dependency",
+    "Inconsistent Analysis",
+    "Lost Update"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2fca7632-efd2-461e-bbac-2524d5bacad7_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/2fca7632-efd2-461e-bbac-2524d5bacad7_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the given schedule transaction B reads a value R and is modified by Transaction A which one turn is again modified by Transaction B. In later time if Transaction B failed then the data modified due to transaction A is not recovered hence updation made by A is not matching with the recovered schedule.\nHence, lost update problem occurs."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following log sequence of two transactions on a bank account, with initial balance 12000, that transfer 2000 to a mortage payment and, then apply a 5% interest.\n 1. T_1 start\n 2. T_1 B old = 12000 new = 10000\n 3. T_1 M old = 0 new = 2000\n 4. T_1 commit\n 5. T_2 start\n 6. T_2 Bold = 10000 new = 10500\n ​7. T_2 commit\n Suppose the database system crashed just before log record 7 is written. When the system is restarted, which one statement is true of the recovery procedure?",
+   "options": [
+    "We must redo log record 6 set B to 10500.",
+    "We must undo log record 6 to set B to 10000 and then redo log records 2 and 3.",
+    "We need not redo log records 2 and 3 because transaction T_1 has committed.",
+    "We can apply redo and undo operations in arbitrary order because they are idempotent."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given that the database system crashed just before log record 7 is written.\nSince, before 7 T_2 is not committed and T_1, has committed. Therefore, T_1, need not be redo log records 2 and 3."
+  },
+  {
+   "n": 7,
+   "stem": "​Consider the following schedules involving two transactions. Which one of the following statements is TRUE?",
+   "options": [
+    "Both S_1 and S_2 are conflict serializable.",
+    "S_1 is conflict serializable and S_2 is not conflict serializable.",
+    "S_1 is not conflict serialization and S_2 is conflict serializable.",
+    "Both S_1 and S_2 are not conflict serializable."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/da8e5d10-08dc-45c1-82cf-adf5d2ae29e8_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/da8e5d10-08dc-45c1-82cf-adf5d2ae29e8_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Making the dependency graph for S_1 and S_2\n\nAccording to the above graph we can easily see that\nS_1 is not conflict serializable but S_2 is conflict serializable."
+  },
+  {
+   "n": 8,
+   "stem": "​From transaction scenario given the precedence graph, which of the following is true?",
+   "options": [
+    "That the transaction schedule is unserializable.",
+    "Nothing as there is not enough information in the graph.",
+    "That the transaction schedule-is serializable.",
+    "That the transaction schedule could be both serializable and unserializable."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d4ae3d65-70b5-4b90-844c-0e0c1d5bc8f2_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d4ae3d65-70b5-4b90-844c-0e0c1d5bc8f2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since cycle is present in given precedence graph. So transaction schedule is unserializable."
+  },
+  {
+   "n": 9,
+   "stem": "Suppose that process P has been running for several days when a new process Q starts up and begins contending with Pfor resources. Which of the following is true?",
+   "options": [
+    "In a wait-die system, if P needs a resource held by Q, then Pwaits.",
+    "In a wait-die system, if Q needs a resource held by P, then Q waits.",
+    "In wound-wait system, if P needs a resource held by Q, then Q yields and waits.",
+    "in a wound-wait system, if Q needs a resource held by P, then Q dies."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Process P has been running for several days, when a new process Q starts-up and begins contending with P for resource."
+  },
+  {
+   "n": 10,
+   "stem": "For the schedule given below, which of the following is correct? 1) Read A; 2) Read B; 3) Write A; 4) Read A; 5) Write A; 6) Write B; 7) Read B; 8) Write B",
+   "options": [
+    "This schedule is serializable and can occur in a scheme using 2PL protocol.",
+    "This schedule is serializable but cannot occur in a scheme using 2PL protocol.",
+    "This schedule is not serializable but can occur in a scheme using 2PL protocol.",
+    "This schedule is not serializable and cannot occur in a scheme using 2PL protocol."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option: D.\nTransaction IDs are not given in the question; to check conflict-serializability we infer two transactions and assign the operations so the interleaving is explicit.\nOne consistent assignment is:\nT1: step 1 R(A), step 4 R(A), step 5 W(A), step 7 R(B), step 8 W(B)\nT2: step 2 R(B), step 3 W(A), step 6 W(B)\nFrom these operations we get the following conflicting pairs (same data item with at least one write):\nStep 1 R by T1 then step 3 W by T2 on A gives an edge T1 → T2.\nStep 3 W by T2 then step 4 R by T1 on A gives an edge T2 → T1.\nThese two edges form a cycle T1 → T2 → T1, so the schedule is not conflict-serializable.\nAny schedule produced under the two-phase locking (2PL) protocol is conflict-serializable. Since this schedule is not conflict-serializable, it cannot occur under 2PL.\nTherefore the correct statement is: the schedule is not serializable and cannot occur in a scheme using 2PL protocol, i.e., option D."
+  },
+  {
+   "n": 11,
+   "stem": "Consider three data items D1, D2, and D3, and the following execution schedule of transactions T1, T2 and T3. In the diagram, R(D) and W(D) denote the actions reading and writing the data item D respectively.",
+   "options": [
+    "The schedule is seriaiizabie as T2; T3; T1;",
+    "The schedule is serializable as T2; T1; T3;",
+    "The schedule is serializable as T3; T2; T1;",
+    "The schedule is not serializable"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5640c9e3-a0aa-4199-95b4-10c8b42441ba_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5640c9e3-a0aa-4199-95b4-10c8b42441ba_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have sequence W2(D2)→ W1(D1). Which means T2 →T1 whereas we also have W1(D1) →R2(D1) which means T1→ T2. Both are not possible. Therefore, schedule is not serializable."
+  },
+  {
+   "n": 12,
+   "stem": "​Consider the following schedules involving two transactions. Which one of the following statements is TRUE?",
+   "options": [
+    "Both S_1 and S_2 are conflict seriaIizabIe",
+    "S_1 is conflict seriaiizabie and S_2 is not conflict serializable",
+    "S_1 is not conflict serializable and S_2 is conflict seriaIizabIe",
+    "Both S_1 and S_2are not conflict serializable"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/675f2e91-6929-4c91-ae3c-6a66f5f545e0_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/675f2e91-6929-4c91-ae3c-6a66f5f545e0_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider the table for transaction\n\nThere is no serializable conflict in transaction S_1 but for statement w_1(x) ; there is a conflict in S_2 but it is also serializable."
+  },
+  {
+   "n": 13,
+   "stem": "An index is clustered, if",
+   "options": [
+    "It is on a set of fields that form a candidate key.",
+    "It is on a set of fields that include the primary key.",
+    "The data record of the file are organized in the same order as the date entries of the index.",
+    "The data records of the file are organized not in the same order as the data entries of the index."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Clustered index sort the data in the table based on their key values of the column on which clustered index is created."
+  },
+  {
+   "n": 14,
+   "stem": "Consider two transactions T_1 and T_2, and four schedules S_1 S_2, S_3, S_4 of T_1 and T_2 as given below:\n \n Which of the above schedules are conflict- serializable?",
+   "options": [
+    "S_1 and S_2",
+    "S_4 only",
+    "S_3 only",
+    "S_2 and S_3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a6afd77-37c6-4f00-8f3e-b1a88f2fe95a_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a6afd77-37c6-4f00-8f3e-b1a88f2fe95a_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Schedule S_2"
+  },
+  {
+   "n": 15,
+   "stem": "Consider the following four schedules due to three transactions (indicated by the subscript) using read and write on a data item x, denoted by r(x) and w(x) respectively. Which one of them is conflict serializable?",
+   "options": [
+    "r_1(x); r_2(x); w_1(x); r_3(x); w_2(x)",
+    "r_2(x); r_1(x); w_2(x); r_3(x); w_1(x)",
+    "r_3(x); r_2(x); w_1(x); r_2(x); w_1(x)",
+    "r_2(x); r_3(x); w_2(x); r_1(x); w_1(x)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "r_1(x); r_2(x); w_1(x); r_3(x); w_2(x)\n\nContains cycle; Not conflict serializable\n\nNot contains cycle; conflict serializable."
+  }
+ ]
+}

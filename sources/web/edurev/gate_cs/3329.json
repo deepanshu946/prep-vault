@@ -1,0 +1,455 @@
+{
+ "url": "https://edurev.in/test/3329",
+ "title": "Test: Trees- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Trees- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following statements about binary trees is correct?",
+   "options": [
+    "Every binary tree is either complete or full.",
+    "Every complete binary tree is also a full binary tree.",
+    "Every full binary tree is also a complete binary tree.",
+    "A binary tree can be both full and complete."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A binary tree need not be complete or full → A is false.\n\nA complete binary tree may have nodes with only one child → B is false.\n\nA full binary tree may not satisfy left-to-right filling → C is false.\n\nA perfect binary tree satisfies both properties → D is true."
+  },
+  {
+   "n": 2,
+   "stem": "If arity of operators is fixed, then which of the following notations can be used to parse expressions without parentheses?\n (a) Infix Notation (Inorder traversal of a expression tree)\n (b) Postfix Notation (Postorder traversal of a expression tree)\n (c) Prefix Notation (Preorder traversal of a expression tree)",
+   "options": [
+    "b and c",
+    "Only b",
+    "a, b and c",
+    "None of them"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Polish notation (PN), also known as normal Polish notation (NPN), Lukasiewicz notation, Warsaw notation, Polish prefix notation or simply prefix notation, is a mathematical notation in which operators precede their operands, in contrast to reverse Polish notation (RPN) in which operators follow their operands. It does not need any parentheses as long as each operator has a fixed number of operands. The description \"Polish\" refers to the nationality of logician Jan Lukasiewicz, who invented Polish notation in 1924.\nThe term Polish notation is sometimes taken (as the opposite of infix notation) to also include reverse Polish notation.\nWhen Polish notation is used as a syntax for mathematical expressions by programming language interpreters, it is readily parsed into abstract syntax trees and can, in fact, define a one-to-one representation for the same. Because of this, Lisp (see below) and related programming languages define their entire syntax in terms of prefix notation (and others use postfix notation)."
+  },
+  {
+   "n": 3,
+   "stem": "Level of a node is distance from root to that node. For example, level of root is 1 and levels of left and right children of root is 2. The maximum number of nodes on level i of a binary tree is ____.\n In the following answers, the operator '^' indicates power.",
+   "options": [
+    "2^(i-1)",
+    "2^i",
+    "2^(i+1)",
+    "2^[(i+1)/2]"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2^(i-1) where i ≧1. Proof: by Induction,\n• Introduction base: i=1 (root) The number of node is: 2^(i-1) = 2^0 = 1.\n• Induction hypothesis Assume that for i ≧1, the maximum number of nodes on level i-1 is 2^(i-2).\n• Induction step Since each node in a binary tree has a maximum degree of 2. Therefore, the maximum number of nodes on level i is 2*2^(i-2) which is 2^(i-1)"
+  },
+  {
+   "n": 4,
+   "stem": "In a complete k-ary tree, every internal node has exactly k children or no child. The number of leaves in such a tree with n internal nodes is:",
+   "options": [
+    "nk",
+    "(n – 1) k+ 1",
+    "n( k – 1) + 1",
+    "n(k – 1)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For an k-ary tree where each node has k children or no children, following relation holds L = (k-1)*n + 1 Where L is the number of leaf nodes and n is the number of internal nodes. Let us see following for example\n\nk = 3\nNumber of internal nodes n = 4\nNumber of leaf nodes = (k-1)*n + 1\n= (3-1)*4 + 1\n= 9"
+  },
+  {
+   "n": 5,
+   "stem": "The maximum number of binary trees that can be formed with three unlabeled nodes is:",
+   "options": [
+    "1",
+    "5",
+    "4",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Note that nodes are unlabeled. If the nodes are labeled, we get more number of trees."
+  },
+  {
+   "n": 6,
+   "stem": "The number of leaf nodes in a rooted tree of n nodes, with each node having 0 or 3 children is:",
+   "options": [
+    "n/2",
+    "(n-1)/3",
+    "(n-1)/2",
+    "(2n+1)/3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let L be the number of leaf nodes and I be the number of internal nodes, then following relation holds for above given tree\nL = (3-1)I + 1 = 2I + 1\nTotal number of nodes(n) is sum of leaf nodes and internal nodes\nn = L + I\nAfter solving above two, we get L = (2n+1)/3"
+  },
+  {
+   "n": 7,
+   "stem": "A weight-balanced tree is a binary tree in which for each node. The number of nodes in the left sub tree is at least half and at most twice the number of nodes in the right sub tree. The maximum possible height (number of nodes on the path from the root to the farthest leaf) of such a tree on n nodes is best described by which of the following?",
+   "options": [
+    "log_2 n",
+    "",
+    "log_3 n",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_93e78fff-3d0f-4ca9-b37a-1d666cc7caa8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b7044e9c-f245-4ebb-95f3-d10a74b9e813_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_93e78fff-3d0f-4ca9-b37a-1d666cc7caa8_lg.PNG"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b7044e9c-f245-4ebb-95f3-d10a74b9e813_lg.PNG"
+    ]
+   ],
+   "explanation": "Let the maximum possible height of a tree with n nodes is represented by H(n). The maximum possible value of H(n) can be approximately written using following recursion\nH(n) = H(2n/3) + 1\nThe solution of above recurrence is . We can simply get it by drawing a recursion tree."
+  },
+  {
+   "n": 8,
+   "stem": "A complete n-ary tree is a tree in which each node has n children or no children. Let I be the number of internal nodes and L be the number of leaves in a complete n-ary tree. If L = 41, and I = 10, what is the value of n?",
+   "options": [
+    "6",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For an n-ary tree where each node has n children or no children, following relation holds\nL = (n-1)*I + 1\nWhere L is the number of leaf nodes and I is the number of internal nodes. Let us find out the value of n for the given data.\nL = 41 , I = 10\n41 = 10*(n-1) + 1\n(n-1) = 4\nn = 5"
+  },
+  {
+   "n": 9,
+   "stem": "The height of a binary tree is the maximum number of edges in any root to leaf path. The maximum number of nodes in a binary tree of height h is:",
+   "options": [
+    "2^h -1",
+    "2^(h-1) – 1",
+    "2^(h+1) -1",
+    "2^(h+1)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Maximum number of nodes will be there for a complete tree.\nNumber of nodes in a complete tree of height h = 1 + 2 + 2^2 + 2*3 + …. 2^h = 2^(h+1) – 1"
+  },
+  {
+   "n": 10,
+   "stem": "A scheme for storing binary trees in an array X is as follows. Indexing of X starts at 1 instead of 0. the root is stored at X[1]. For a node stored at X[i], the left child, if any, is stored in X[2i] and the right child, if any, in X[2i+1]. To be able to store any binary tree on n vertices the minimum size of X should be.",
+   "options": [
+    "log^2n",
+    "n",
+    "2n + 1",
+    "2^n — 1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For a right skewed binary tree, number of nodes will be 2^n - 1. For example, in below binary tree, node 'A' will be stored at index 1, 'B' at index 3, 'C' at index 7 and 'D' at index 15."
+  },
+  {
+   "n": 11,
+   "stem": "Postorder traversal of a given binary search tree, T produces the following sequence of keys 10, 9, 23, 22, 27, 25, 15, 50, 95, 60, 40, 29 Which one of the following sequences of keys can be the result of an in-order traversal of the tree T?",
+   "options": [
+    "9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95",
+    "9, 10, 15, 22, 40, 50, 60, 95, 23, 25, 27, 29",
+    "29, 15, 9, 10, 25, 22, 23, 27, 40, 60, 50, 95",
+    "95, 50, 60, 40, 27, 23, 22, 25, 10, 9, 15, 29"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Inorder traversal of a BST always gives elements in increasing order. Among all four options, a) is the only increasing order sequence."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following nested representation of binary trees: (X Y Z) indicates Y and Z are the left and right sub stress, respectively, of node X. Note that Y and Z may be NULL, or further nested. Which of the following represents a valid binary tree?",
+   "options": [
+    "(1 2 (4 5 6 7))",
+    "(1 (2 3 4) 5 6) 7)",
+    "(1 (2 3 4)(5 6 7))",
+    "(1 (2 3 NULL) (4 5))"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(1 (2 3 4)(5 6 7)) represents following binary tree\n\n(A) (1 2 (4 5 6 7)) is not fine as there are 4 elements in one bracket.\n(B) (1 (2 3 4) 5 6) 7) is not fine as there are 2 opening brackets and 3 closing.\n(D) (1 (2 3 NULL) (4 5)) is not fine one bracket has only two entries (4 5)"
+  },
+  {
+   "n": 13,
+   "stem": "Consider a node X in a Binary Tree. Given that X has two children, let Y be Inorder successor of X. Which of the following is true about Y?",
+   "options": [
+    "Y has no right child.",
+    "Y has no left child.",
+    "Y has both children.",
+    "None of the above."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since X has both children, Y must be leftmost node in right child of X."
+  },
+  {
+   "n": 14,
+   "stem": "In a binary tree with n nodes, every node has an odd number of descendants. Every node is considered to be its own descendant. What is the number of nodes in the tree that have exactly one child?",
+   "options": [
+    "0",
+    "1",
+    "(n-1)/2",
+    "n-1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is mentioned that each node has odd number of descendants including node itself, so all nodes must have even number of descendants 0, 2, 4 so on. Which means each node should have either 0 or 2 children. So there will be no node with 1 child. Hence 0 is answer. Following are few examples.\n\nSuch a binary tree is full binary tree (a binary tree where every node has 0 or 2 children)."
+  },
+  {
+   "n": 15,
+   "stem": "The inorder and preorder traversal of a binary tree are d b e a f c g and a b d e c f g, respectively. The postorder traversal of the binary tree is:",
+   "options": [
+    "e d b f g c a",
+    "e d b g f c a",
+    "d e b f g c a",
+    "d e f g b c a"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Below is the given tree."
+  },
+  {
+   "n": 16,
+   "stem": "The height of a tree is the length of the longest root-to-leaf path in it. The maximum and minimum number of nodes in a binary tree of height 5 are:",
+   "options": [
+    "63 and 6, respectively",
+    "64 and 5, respectively",
+    "32 and 6, respectively",
+    "31 and 5, respectively"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of nodes is maximum for a perfect binary tree. A perfect binary tree of height h has 2^h+1 - 1 nodes.\nNumber of nodes is minimum for a skewed binary tree. A perfect binary tree of height h has h+1 nodes."
+  },
+  {
+   "n": 17,
+   "stem": "A binary tree T has 20 leaves. The number of nodes in T having two children is",
+   "options": [
+    "18",
+    "19",
+    "17",
+    "Any number between 10 and 20"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Sum of all degrees = 2 * |E|. Here considering tree as a k-ary tree :\nSum of degrees of leaves + Sum of degrees for Internal Node except root + Root's degree = 2 * (No. of nodes - 1). Putting values of above terms,\nL + (I-1)*(k+1) + k = 2 * (L + I - 1)\nL + k*I - k + I -1 + k = 2*L + 2I - 2\nL + K*I + I - 1 = 2*L + 2*I - 2\nK*I + 1 - I = L\n(K-1)*I + 1 = L\nGiven k = 2, L=20\n⇒ (2-1)*I + 1 = 20\n⇒ I = 19\n⇒ T has 19 internal nodes which are having two children."
+  },
+  {
+   "n": 18,
+   "stem": "Consider a complete binary tree where the left and the right subtrees of the root are max-heaps. The lower bound for the number of operations to convert the tree to a heap is",
+   "options": [
+    "Ω(log n)",
+    "Ω(n)",
+    "Ω(n log n)",
+    "Ω(n^2)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The answer to this question is simply max-heapify function. Time complexity of max-heapify is O(Log n) as it recurses at most through height of heap.\n// A recursive method to heapify a subtree with root at given index\n// This method assumes that the subtrees are already heapified void MinHeap::MaxHeapify(int i)\n{\nint l = left(i);\nint r = right(i);\nint largest = i;\nif (l < heap_size && harr[l] < harr[i]) largest = l;\nif (r < heap_size && harr[r] < harr[smallest]) largest = r;\nif (largest != i) { swap(&harr[i], &harr[largest]); MinHeapify(largest);\n }\n}"
+  },
+  {
+   "n": 19,
+   "stem": "An array of integers of size n can be converted into a heap by adjusting the heaps rooted at each internal node of the complete binary tree starting at the node ⌊(n – 1) /2⌋, and doing this adjustment up to the root node (root node is at index 0) in the order ⌊(n – 1)/2⌋, ⌊(n – 3)/ 2⌋, ….., 0. The time required to construct a heap in this manner is:",
+   "options": [
+    "O(log n)",
+    "O(n)",
+    "O (n log log n)",
+    "O(n log n)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "BUILD-HEAP(A) \n    heapsize := size(A); \n    for i := floor(heapsize/2) downto 1 \n        do HEAPIFY(A, i); \n    end for \nEND\nUpper bound of time complexity is O(n) for above algo"
+  },
+  {
+   "n": 20,
+   "stem": "What are the main applications of tree data structure?\n 1) Manipulate hierarchical data.\n 2) Make information easy to search (see tree traversal).\n 3) Manipulate sorted lists of data.\n 4) Router algorithms.\n 5) Form of a multi-stage decision-making, like Chess Game.\n 6) As a workflow for compositing digital images for visual effects",
+   "options": [
+    "1, 2, 3, 4 and 6",
+    "1, 2, 3, 4 and 5",
+    "1, 3, 4, 5 and 6",
+    "1, 2, 3, 4, 5 and 6"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Main applications of tree data structure:\nManipulating hierarchical data: Trees represent data in a way that reflects its hierarchy.\nEfficient searching: Tree traversal methods make finding information faster.\nHandling sorted lists: Trees can manage and organise sorted data effectively.\nRouting algorithms: Trees are used in networking to determine the best paths.\nMulti-stage decision-making: Trees model complex decisions, as seen in strategies like chess.\nCompositing digital images: In visual effects, trees help streamline workflows."
+  }
+ ]
+}

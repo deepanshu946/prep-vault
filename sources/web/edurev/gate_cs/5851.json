@@ -1,0 +1,877 @@
+{
+ "url": "https://edurev.in/test/5851",
+ "title": "Test: K Map & Logic Gates ",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: K Map & Logic Gates  - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider numbers represented inbe the Gray code  representation of a number n and let  be the Gray code of  value of the number .Which one of the following functions is correct?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6c85ac71-7084-4fba-b27c-4d28ab77dc3d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f5ff78e4-8dee-47b4-b4fe-52ace5a68941_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8b9df519-9b9b-49f2-9b7d-9b50b8cb2b7d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_170fb60d-0b40-4d45-8b7a-21bc9fcce4a2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c67f7052-0cf9-47b4-9434-c0471ea7ad82_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c96b418a-cda8-47a7-ad59-cdeebed5db8e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_084521f2-5934-4c1f-8013-4932d0c68f93_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6c85ac71-7084-4fba-b27c-4d28ab77dc3d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f5ff78e4-8dee-47b4-b4fe-52ace5a68941_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8b9df519-9b9b-49f2-9b7d-9b50b8cb2b7d_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_170fb60d-0b40-4d45-8b7a-21bc9fcce4a2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c67f7052-0cf9-47b4-9434-c0471ea7ad82_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c96b418a-cda8-47a7-ad59-cdeebed5db8e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_084521f2-5934-4c1f-8013-4932d0c68f93_lg.PNG"
+    ]
+   ],
+   "explanation": "We need to map min terms of  \nHence as highlighted g_2 matches with option C\nEdit : we have to map h(x) with g(x)...mod 16 is used in g(x) only because since we have 4 bits ,mamximum possible no that can be represented is 15..so after 15 we shouldn't get 16 and go back to 0.. thats why..\nnow mapping is simple...we just have to map such that h(x)---->g(x+1)\nmeans if h represents gray code of 0 then g will represent gray code of 1\nif h represents gray code of 1 then g will represent for 2 and so on....\nfor last number h(15) ,mod 16 actually comes into picture which will make it to represent as g(0)\nso draw table as mentioned above... now write g as a function of f ..simply how we do minimisation...see the min terms..\nbe careful only in one thing here...\nexample... for 2..gray code representation is 0011 meaning 3 in decimal..so if we select this row as a min term(just an example) then we have selected 3 and not 2 ..means row numbers are not representing min terms...rest everything is fine!"
+  },
+  {
+   "n": 2,
+   "stem": "For any natural number , an ordering of all binary strings of length n is a Gray code if it starts with 0^n, and any successive strings in the ordering differ in exactly one bit (the first and last string must also differ by one bit). Thus, for n = 3, the ordering (000, 100, 101, 111, 110, 010, 011, 001) is a Gray code. Which of the following must be TRUE for all Gray codes over strings of length n?",
+   "options": [
+    "the number of possible Gray codes is even",
+    "the number of possible Gray codes is odd",
+    "In any Gray code, if two strings are separated by k other strings in the ordering, then they must differ in exactly K + 1 bits",
+    "In any Gray code, if two strings are separated by k other strings in the ordering, then they must differ in exactly k bits",
+    "none of the above"
+   ],
+   "site_answer": [
+    4
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1). In the question it is stated that -> Thus, for n=3, the ordering (000, 100, 101, 111, 110, 010, 011, 001) is a Gray code.\n2). We have to find orderings such that they start with 0^n , must contain all bit strings of length n and successive strings must differ in one bit.\nOption c&d are clearly wrong.\nNow, consider n=1. The only Gray code possible is {0,1}. Hence no of Gray code = odd for n=1.\nFor n=2 only two Gray code exists {00, 10, 11, 01} and {00, 01, 11, 10}. Thus no of Gray code = even for n=2.\nThus it is not that gray codes could be only even or only odd.\nHence option e is correct."
+  },
+  {
+   "n": 3,
+   "stem": "A half adder is implemented with XOR and AND gates. A full adder is implemented with  two half adders and one OR gate.\n The propagation delay of an XOR gate is twice that of an AND/OR gate. The propagation delay of an AND/OR gate is 1.2 microseconds. A 4-bit-ripple-carry binary adder is implemented by using four full adders. The total propagation time of this 4-bit binary adder in microseconds is ______.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": ""
+  },
+  {
+   "n": 4,
+   "stem": "Consider the binary code that consists of only four valid codewords as given below: 00000, 01011, 10101, 11110\n Let the minimum Hamming distance of the code p and the maximum number of erroneous bits that can be corrected by the code be q. Then the values of p and q are",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cb28450d-77d6-4f43-8f22-2a82d2fd34d8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90f87eb8-596c-4b8d-bf27-38c8f1a629e6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d73dd998-0935-464d-809b-405507240c7c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_911f19c8-0259-4611-a5cd-64f2fa15d7ec_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cb28450d-77d6-4f43-8f22-2a82d2fd34d8_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_90f87eb8-596c-4b8d-bf27-38c8f1a629e6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d73dd998-0935-464d-809b-405507240c7c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_911f19c8-0259-4611-a5cd-64f2fa15d7ec_lg.PNG"
+    ]
+   ],
+   "explanation": "00000(code1),01011(code2),10101(code3),11110(code4)\nHaming distance = min of all hamming distances.\nwhich is 3 b/w (code1) and (code2) so p = 3\nNow to correct d bit error we need hamming distance = 2d+1\nso 2d+1 = 3 will gives d= 1.\nA is answer"
+  },
+  {
+   "n": 5,
+   "stem": "In the IEEE floating point representation the hexadecimal value  corresponds to",
+   "options": [
+    "The normalized value 2^-127",
+    "The normalized value 2^-126",
+    "The normalized value + 0",
+    "The special value + 0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_02ea9af0-3a46-478c-abec-36d0e7811251_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_02ea9af0-3a46-478c-abec-36d0e7811251_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "answer = option D"
+  },
+  {
+   "n": 6,
+   "stem": "The following bit pattern represents a floating point number in IEEE 754 single precision format\n 1 10000011 101000000000000000000000\n The value of the number in decimal form is",
+   "options": [
+    "-10",
+    "-13",
+    "-26",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Sign bit is 1 -> number is negative\nExponent bits- 10000011\nExponent is added with 127 bias in IEEE single precision format.\nSo, Actual exponent = 10000011 - 127 = 131 - 127 = 4\nMantissa bits- 101000000000000000000000\nIn IEEE format, an implied 1 is before mantissa, and hence the actual number is\n-1.101 * 2^4 \n=- (11010)2 = - 26"
+  },
+  {
+   "n": 7,
+   "stem": "The decimal value 0.5 in IEEE single precision floating point representation has",
+   "options": [
+    "fraction bits of  and exponent value of 0",
+    "fraction bits of  and exponent value of -1",
+    "fraction bits of  and exponent value of -0",
+    "no exact representation"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(B) is the answer. In IEEE uses normalized representation and hence an implicit '1' is used before the decimal point. So, if mantissa is 0000..0\nit would be treated as 1.000..0\nand hence the exponent need to be -1 for us to get 0.1 which is the binary representation of 0.5. \nMore into IEEE floating point representation:"
+  },
+  {
+   "n": 8,
+   "stem": "A Boolean function f is to be realized only by NOR gates. Its K-map is given below:\n \n The realization is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_566bfda3-dccb-4ac4-bdd9-df08eb59bc21_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ea98f15f-dc1a-4b09-8f6a-7486366943fb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5b4e2622-5e0d-4ec2-a438-e05d1d3cb4c4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_056a5a35-3554-40b4-88e2-ea14c7169c07_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ddfe908a-5f7b-489b-ab9a-6da4b473a85b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_566bfda3-dccb-4ac4-bdd9-df08eb59bc21_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ea98f15f-dc1a-4b09-8f6a-7486366943fb_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5b4e2622-5e0d-4ec2-a438-e05d1d3cb4c4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_056a5a35-3554-40b4-88e2-ea14c7169c07_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ddfe908a-5f7b-489b-ab9a-6da4b473a85b_lg.PNG"
+    ]
+   ],
+   "explanation": "A. can't be ans. ans wants without solving ??\nTwo Max Terms are: (a+b)(a+c) so \"a\" is common here only possibility is option D. ----------------------------------------------------------------------------------------------------------------------------------\n-----------\nKmap will give min terms = a[4 1's circle] + bc[2 1's box] Option D ckt will give  = (a+b) (b+c) = a+bc\nD will be answer"
+  },
+  {
+   "n": 9,
+   "stem": "What is the equivalent Boolean expression in product-of-sums form for the Karnaugh map given in Fig",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8b17a43f-c738-48fd-99bf-58ab7cea1200_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_296c3c85-0a14-438f-b40b-d0f74fa3aa23_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_67a62b13-1fa6-4cf9-99b0-148ef1232ad3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_116f6feb-4726-49fe-a674-5bc43c1f71bd_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1b755a7d-5648-4680-983c-cb038aefbf54_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8b17a43f-c738-48fd-99bf-58ab7cea1200_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_296c3c85-0a14-438f-b40b-d0f74fa3aa23_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_67a62b13-1fa6-4cf9-99b0-148ef1232ad3_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_116f6feb-4726-49fe-a674-5bc43c1f71bd_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1b755a7d-5648-4680-983c-cb038aefbf54_lg.PNG"
+    ]
+   ],
+   "explanation": "If all the empty cells are filled with '0' and then the POS expression is calculated as:\n\nThen the POS expression of f = (D+B)(D'+B') = BD' + B'D"
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following expressions is in the product-of-sums form?",
+   "options": [
+    "(AB) (CD)",
+    "AB + CD",
+    "(A+B) (C+D)",
+    "AB(CD)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "Which of the following functions implements the Karnaugh map shown below?",
+   "options": [
+    "",
+    "D(C + A)",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cf7bbcc2-f11b-49f5-a93d-b05b7a437fd6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_04e3aee0-aec2-4002-9d71-c4dbc3b16867_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bf3c34f2-3e53-45b0-a532-5d9b316486fc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8c8e36f7-358e-4b67-b61f-2fc3bdb16d71_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cf7bbcc2-f11b-49f5-a93d-b05b7a437fd6_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_04e3aee0-aec2-4002-9d71-c4dbc3b16867_lg.PNG"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_bf3c34f2-3e53-45b0-a532-5d9b316486fc_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8c8e36f7-358e-4b67-b61f-2fc3bdb16d71_lg.PNG"
+    ]
+   ],
+   "explanation": "CD+AD"
+  },
+  {
+   "n": 12,
+   "stem": "The prime implicant which has at least one element that is not present in any other implicant is known as",
+   "options": [
+    "Essential Prime Implicant",
+    "Implicant",
+    "Complement",
+    "None of the Mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Essential prime implicants are prime implicants that cover an output of the function that no combination of other prime implicants is able to cover."
+  },
+  {
+   "n": 13,
+   "stem": "Given the following karnaugh map, which one of the following represents the minimal Sum-Of-Products of the map?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0c7150f0-a442-4e34-af03-5aaae614fde7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_58ad1b4a-e480-42b2-bde2-7a69cb7b87c1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3bb8e963-6e32-490e-80b9-cb6fc97df7e7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a29c693d-14b5-4aaa-b0a2-b33c77516066_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d05dde64-dabc-4817-8147-b72b78a601c6_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0c7150f0-a442-4e34-af03-5aaae614fde7_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_58ad1b4a-e480-42b2-bde2-7a69cb7b87c1_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3bb8e963-6e32-490e-80b9-cb6fc97df7e7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a29c693d-14b5-4aaa-b0a2-b33c77516066_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d05dde64-dabc-4817-8147-b72b78a601c6_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 14,
+   "stem": "Minimum sum of product expression for f(w,x,y,z) shown in Karnaugh-map below",
+   "options": [
+    "xz + y'z",
+    "xz' + zx'",
+    "x'y + zx'",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4bcaaa79-088a-4ef0-8e1a-f07f414e2878_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4bcaaa79-088a-4ef0-8e1a-f07f414e2878_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "m1,m3,m9,m11 form one quad xz'\nm4,m6,m12,m14 form one quad x'z So f=x'z+z'x"
+  },
+  {
+   "n": 15,
+   "stem": "The boolean function for a combinational circuit with four inputs is represented by the following Karnaugh map.\n \n Which of the product terms given below is an essential prime implicant of the function?",
+   "options": [
+    "QRS",
+    "PQS",
+    "PQ'S'",
+    "Q'S'"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0d5f1cd8-9549-46f1-8e97-22ff306af388_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0d5f1cd8-9549-46f1-8e97-22ff306af388_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "essential prime implicants which r grouped only by only one method or way so in above question cornor's ones r grouped by only one method\nd) will be the answer"
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following expression\n \n Which of the following Karnaugh Maps correctly represents the expression?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5fdc22d2-fb58-49c4-aca2-0570171f0c60_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5a8cd0e7-c2a6-43a6-b5c6-31070de044d1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_eda2ec23-77c2-4ddb-b0ad-aae69ceeb89a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1d58af51-6d6b-413a-ba0b-051506e875e7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d21092cf-03ac-45f9-b2a4-652c4125f145_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5fdc22d2-fb58-49c4-aca2-0570171f0c60_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5a8cd0e7-c2a6-43a6-b5c6-31070de044d1_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_eda2ec23-77c2-4ddb-b0ad-aae69ceeb89a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1d58af51-6d6b-413a-ba0b-051506e875e7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d21092cf-03ac-45f9-b2a4-652c4125f145_lg.PNG"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the following expression\n \n Which of the following expressions does not correspond to the Karnaugh Map obtained for the given expression?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_790c8b4d-1e55-4cb4-9145-56821d226d06_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2ad4454f-a06f-4108-b04e-79d921c144cf_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4c6dd8d7-058b-4baf-9b4f-3cdfecafddf3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0cbb59e9-0f2b-4503-8461-c9be47809aca_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_702750f5-4eb8-4721-8fa3-64040d080839_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_790c8b4d-1e55-4cb4-9145-56821d226d06_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2ad4454f-a06f-4108-b04e-79d921c144cf_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4c6dd8d7-058b-4baf-9b4f-3cdfecafddf3_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0cbb59e9-0f2b-4503-8461-c9be47809aca_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_702750f5-4eb8-4721-8fa3-64040d080839_lg.PNG"
+    ]
+   ],
+   "explanation": "ad'   [fill minterm in K-map in front for a and d' ]\n\nsimilarly fill all minterms  for ad'+a'c' +bc'd , resulting K-map will be \n\noption a) c'd'+ ad' + abc' + a'c'd\n\ns equivalent to given expression option b) a'c' + c'd' + ad' + abc'd\n\nis equivalent to given expression.\noption c) a'c' + ad' + abc' + c'd\n\nis not equivalent to given expression.\noption d) b'c'd' + acd' + a'c' + abc'\n\nis equivalent to given expression.\nSo, answer is C."
+  },
+  {
+   "n": 18,
+   "stem": "In the Karnaugh map shown below, X denotes a don’t care term. What is the minimal form of the function represented by the Karnaugh map?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_32382d38-9307-4147-ba11-a7465aff8b25_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e4b017bf-5d2a-4b08-be3f-21c9a2d63b81_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8e405fbb-3d86-4553-89d7-d3e0bec07ad7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4d5dd5ea-28ac-4484-9107-89e25b3de28a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_40d2720e-a376-4079-9bcf-8dd2f6260ea9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_32382d38-9307-4147-ba11-a7465aff8b25_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e4b017bf-5d2a-4b08-be3f-21c9a2d63b81_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8e405fbb-3d86-4553-89d7-d3e0bec07ad7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4d5dd5ea-28ac-4484-9107-89e25b3de28a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_40d2720e-a376-4079-9bcf-8dd2f6260ea9_lg.PNG"
+    ]
+   ],
+   "explanation": "2 Quads are getting formed\n\nValue for First one is a'd' and value for 2nd one is b'd'."
+  },
+  {
+   "n": 19,
+   "stem": "What is the minimal form of the Karnaugh map shown below? Assume that X denotes a don’t care term",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c594061c-f2a6-41b2-8493-e58d960f7505_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_81e42cd6-a829-4c7e-8f5c-f3dca3b84b52_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_347a7da9-b517-48d8-a518-7b1786f52f2c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_64d86ac1-20d3-44f3-a599-7608ce12b337_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b3c4aa35-1774-4e0b-8944-885752d6d83e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c594061c-f2a6-41b2-8493-e58d960f7505_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_81e42cd6-a829-4c7e-8f5c-f3dca3b84b52_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_347a7da9-b517-48d8-a518-7b1786f52f2c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_64d86ac1-20d3-44f3-a599-7608ce12b337_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b3c4aa35-1774-4e0b-8944-885752d6d83e_lg.PNG"
+    ]
+   ],
+   "explanation": "2 quads are getting formed.\nValue for First one is b'd' and value for 2nd one is b'c'.So,Ans is option B"
+  },
+  {
+   "n": 20,
+   "stem": "Consider the Karnaugh map given below, where X represents \"don't care\" and blank represents 0.\n \n Assume for all inputs the respective complements are also available. The above logic is implemented using 2-input NOR gates only. The minimum number of gates required is ____________ .",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ebe88b63-2276-405e-afdf-a107b809db88_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f2faa27d-867c-44cd-8fd9-bd9c911a0ff2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_14bfb428-9973-4f82-a36b-58a95bbb5603_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ebe88b63-2276-405e-afdf-a107b809db88_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f2faa27d-867c-44cd-8fd9-bd9c911a0ff2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_14bfb428-9973-4f82-a36b-58a95bbb5603_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "From K-map simplification we get the min-term as CA' . So We can simplyfy it for NOR gate expression\ni.e. C' NOR A = (C'+A)' = CA'\nNow complemented inputs are also given to us so for 2 input NOR gate we need only 1 NOR gate.\n1 is correct answer"
+  },
+  {
+   "n": 21,
+   "stem": "Choose the correct alternatives (more than one may be correct) and write the corresponding letters only:\n All digital circuits can be realized using only",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "NOR gate, NAND gate, Multiplexers and Half adders can also be used to realise all digital circuits."
+  },
+  {
+   "n": 22,
+   "stem": "Which one of the following circuits is NOT equivalent to a 2-input XNOR (exclusive NOR) gate?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_50361153-0b9b-49b2-828f-cf8b8ec69e36_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_feee2d22-dc25-48da-b55e-32c50a3114a6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_11d78e60-0e80-4a88-a84c-ed03a7da5dc2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_521e777d-4def-4d88-9598-cd0e504b8ef6_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_50361153-0b9b-49b2-828f-cf8b8ec69e36_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_feee2d22-dc25-48da-b55e-32c50a3114a6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_11d78e60-0e80-4a88-a84c-ed03a7da5dc2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_521e777d-4def-4d88-9598-cd0e504b8ef6_lg.PNG"
+    ]
+   ],
+   "explanation": "So, Ans D)"
+  },
+  {
+   "n": 23,
+   "stem": "The Boolean function obtained by adding an inverter to each and every input of an gate is:",
+   "options": [
+    "",
+    "",
+    "",
+    "",
+    "None of the above."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cac5ec8d-840f-4356-90ee-dadc2c60041b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c1bc5c2a-a829-4d90-93e0-2e078ed7812a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_944f7318-9b26-4dc7-bef6-c97f83ae415c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b9d1c721-3fdf-4770-b31c-c5391f726da6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90c86d83-c248-4b93-aa96-845d311fff5a_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cac5ec8d-840f-4356-90ee-dadc2c60041b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c1bc5c2a-a829-4d90-93e0-2e078ed7812a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_944f7318-9b26-4dc7-bef6-c97f83ae415c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b9d1c721-3fdf-4770-b31c-c5391f726da6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_90c86d83-c248-4b93-aa96-845d311fff5a_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 24,
+   "stem": "The capacity of a memory unit is defined by the number of words multiplied by the number of bits/word. How many separate address and data lines are needed for a memory of ?",
+   "options": [
+    "10 address, 16 data lines",
+    "11 address, 8 data lines",
+    "12 address, 16 data lines",
+    "12 address, 12 data lines"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_198fc7fe-122a-4537-94ed-e78af9ffc3de_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_198fc7fe-122a-4537-94ed-e78af9ffc3de_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "ROM memory size =2^m x n\nm=no. of address lines  n= no. of data lines\ngiven  4K x 16\n= 2^2 x 2^10 x 16\n= 2^12 x 16 address lines =12\ndata lines= 16"
+  },
+  {
+   "n": 25,
+   "stem": "A circuit outputs a digit in the form of 4 bits. 0 is represented by 0000, 1 by 0001, …, 9 by 1001. A combinational circuit is to be designed which takes these 4 bits as input and outputs 1 if the digit > 5, and 0 otherwise. If only AND, OR and NOT gates may be used, what is the minimum number of gates required?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer should be (B) As according to question .. truth table will be like\nA B C D    f    \n0 0 0 0      0\n0 0 0 1     0\n0 0 1 0     0\n0 0 1 1     0\n0 1 0 0    0\n0 1 0 1    1\n0 1 1 0    1\n0 1 1 1    1\n1 0 0 0     1\n1 0 0 1     1\n1 0 1 0     dont care\n1 0 1 1    dont care\n1 1 0 0     dont care\n1 1 0 1    dont care\n1 1 1 0    dont care\n1 1 1 1    dont care \nusing this truth table we get  3 sub cube which are combined with following minterms  A (8,9,10,11,12,13,14,15) , BD( 5,13,7,15) and BC(6,7,14,15)\n SO f = A+ BD +BC= A+ B(C+D)\nSO minimum gate required 2 OR gate and 1 AND gate = 3 minimum gate ..."
+  },
+  {
+   "n": 26,
+   "stem": "What is the minimum number of NAND gates required to implement a 2-input EXCLUSIVE-OR function without using any other logic gate?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 27,
+   "stem": "What is the minimum number of gates required to implement the Boolean function (AB+C) if we have to use only 2-input NOR gates?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "given boolean function is\n f = AB + C\n  = (A+C) . (B +C)  \n   =((A+C)' +(B+C)')' \n\ntherefore 3 NOR gate required ."
+  },
+  {
+   "n": 28,
+   "stem": "Consider the following Boolean function of four variables:\n \n The function is",
+   "options": [
+    "independent of one variables.",
+    "independent of two variables.",
+    "independent of three variables.",
+    "dependent on all variables"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2e880cd8-3fc2-4687-beec-61500009dee3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2e880cd8-3fc2-4687-beec-61500009dee3_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The K-map would be\n\nSo, the minimized expression would be x'z + xz'.\nSo, option B."
+  },
+  {
+   "n": 29,
+   "stem": "Consider the following Boolean function of four variables\n \n The function is",
+   "options": [
+    "independent of one variable",
+    "independent of two variables",
+    "independent of three variable",
+    "dependent on all the variables"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_94e571d5-d6af-41b9-9477-e7d90d8043d3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_94e571d5-d6af-41b9-9477-e7d90d8043d3_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 30,
+   "stem": "The simplified SOP (Sum of Product) from the Boolean expression\n \n is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90f4f539-144f-426a-90ad-8f29d7e412ed_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a8026f74-98d5-4ba2-8b0b-fd11969785fa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8bee4b98-2958-44f6-a5cd-b600c9ccbdc3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d1107f12-9705-4ea1-b7a6-803fc2736f71_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_33c5e067-b7e9-4f16-bb4f-daf5d143cb17_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90f4f539-144f-426a-90ad-8f29d7e412ed_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a8026f74-98d5-4ba2-8b0b-fd11969785fa_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8bee4b98-2958-44f6-a5cd-b600c9ccbdc3_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d1107f12-9705-4ea1-b7a6-803fc2736f71_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_33c5e067-b7e9-4f16-bb4f-daf5d143cb17_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  }
+ ]
+}

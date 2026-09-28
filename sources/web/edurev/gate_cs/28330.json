@@ -1,0 +1,208 @@
+{
+ "url": "https://edurev.in/test/28330",
+ "title": "Test: Computer Networks - 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Computer Networks - 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A message consisting of 2400 bytes is passed to the transport layer, which appends a 20-byte TCP header. The resulting segment is passed to the network layer, which appends a 20-byte IPv4 header. This IPv4 datagram is then routed through a link whose Maximum Transmission Unit (MTU) is 900 bytes. What is the total number of fragments generated and the total size of the last fragment (including the IPv4 header), respectively?",
+   "options": [
+    "3 fragments, 680 bytes",
+    "3 fragments, 660 bytes",
+    "4 fragments, 680 bytes",
+    "4 fragments, 660 bytes"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\n Message size = 2400 bytes\n TCP header = 20 bytes\n IPv4 header = 20 bytes\n Link MTU = 900 bytes\nStep 1: Calculate the payload for the IP layer\nThe transport layer appends a 20-byte TCP header to the 2400-byte message.\nTotal TCP segment size (IP payload) = 2400 + 20 = 2420 bytes.\nStep 2: Determine maximum payload per IP fragment\nThe maximum size of an IP datagram is limited by the MTU of the link (900 bytes).\nMaximum IP payload per fragment = MTU − IPv4 header size = 900 − 20 = 880 bytes.\nIn IPv4 fragmentation, the payload size of all fragments (except the last) must be a multiple of 8 bytes.\nSince 880 is exactly divisible by 8 (880 ÷ 8 = 110), the maximum payload per fragment remains 880 bytes.\nStep 3: Calculate the number of fragments and their sizes\nThe total IP payload of 2420 bytes needs to be fragmented:\n Fragment 1: 880 bytes payload. Total size = 880 + 20 = 900 bytes. Remaining payload = 2420 − 880 = 1540 bytes.\n Fragment 2: 880 bytes payload. Total size = 880 + 20 = 900 bytes. Remaining payload = 1540 − 880 = 660 bytes.\n Fragment 3: 660 bytes payload. Total size = 660 + 20 = 680 bytes. Remaining payload = 0 bytes.\nThus, a total of 3 fragments are generated.\nThe total size of the last fragment (including the 20-byte IPv4 header) is 680 bytes."
+  },
+  {
+   "n": 2,
+   "stem": "Suppose that code has the following four valid codewords:\n 00000000\n 11001100\n 00110011\n 11111111\n What is the maximum number of errors that can be corrected for the above code?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Concept:\nMaximum number of errors that can be corrected= ⌊ (Minimum Hamming distance – 1) ÷ 2 ⌋ \nHamming distance: Number of positions at which each corresponding bits are different\nExplanation:\nMinimum Hamming distance is 4 more than one combination is here one of them is distance between 11001100 and 00000000 = 4\nMaximum number of errors that can be detected =  ⌊ (Minimum Hamming distance – 1) ÷ 2 ⌋  =  ⌊( 4 – 1) ÷ 2 ⌋ = 1"
+  },
+  {
+   "n": 3,
+   "stem": "Consider an IP packet with a data length of 4400 bytes. TCP header is of 40 bytes while that of IPv4 header is 20 bytes. The packet is forwarded to an IPv4 router that supports MTU of 900 bytes. Length of the IP header for outgoing fragments is 20 bytes. Assume that the fragment offset value stored in the first fragment is 100.\n The fragmentation offset value of the penultimate fragment is _____.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Data = 4400 Byte\nRouter MTU = 900 byte\nData + header = 900\nData = 900 – 20\n∴ Data = 880\nNumber of fragments = 4400/880 = 5\nSince initial fragment offset is 100.\nFragment offset of 2^nd fragment = 100 + 880/8 = 210\nFragment offset of 3rd fragment =  210 + 880/8 = 320\nFragment offset of 4th fragment =  320 + 880/8 = 430\nFragment offset of 5^th fragment = 430 + 880/8 = 540\npenultimate fragment = 2nd last fragment = 430\nShortcuts:\npenultimate fragment = Initial fragment offset + 110 × (n - 2)\nwhere n is number of fragments"
+  },
+  {
+   "n": 4,
+   "stem": "What flavour of Network Address Translation can be used to have one IP address allow many users to connect to the global internet?",
+   "options": [
+    "NAT",
+    "Static",
+    "Dynamic",
+    "PAT"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "PAT (Port Address Translation):\nAllows a one to many approaches to network address translation (NAT)\nPermits multiple devices on a LAN to be mapped to a single public IP address.\nGoal of PAT is to conserve IP address\nMost home networks use PAT.\nThousands of users can be connected to the internet by using one public address.\nStatic NAT:\nA single private IP address is mapped with single public IP address.\nUsed in web hosting.\nPrivate IP address is translated to a public IP address.\nDynamic NAT:\nMultiple private IP address are mapped to a pool of public IP address.\nUsed when we know the number of fixed user wants to access the internet at any time.\nExplanation:\nFrom above concepts we can say that PAT is used can be used to have one IP address allow many users to connect to the global internet."
+  },
+  {
+   "n": 5,
+   "stem": "A TCP message consisting of 2100 bytes is passed to IP for delivery across two networks. The first network can carry a maximum payload of 1200 bytes per frame and the second network can carry a maximum payload of 400 bytes per frame, excluding network overload. Assume that IP overhead per packet is 26 bytes. What is the total IP overhead (in bytes) in the network for this transmission?",
+   "options": [
+    "156 bytes",
+    "52 bytes",
+    "208 bytes",
+    "26 bytes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\nMaximum payload = 1200 bytes per frame of first network.\nMaximum payload = 400 bytes per frame of second network.\nPer packet IP overhead = 26 bytes\nNow,\n1^st network,\n2100 bytes will be divided into 2 packets of size 1200 and 900 bytes.\n∴ IP overhead of 1^st network (2 × 26) = 52 bytes.\n2^nd network,\n2100 bytes will be divided into 6 packets of 5 packets having size 400 bytes and 1 packet having size 100 byte.\n∴ IP overhead of 2^nd network (6 × 26)\n= 156 bytes\nTotal IP overhead = (52 + 156) = 208 bytes"
+  },
+  {
+   "n": 6,
+   "stem": "A pure ALOHA network operates on a shared channel with a bandwidth of 20 Mbps, transmitting packets of size 1000 bytes. What is the approximate maximum throughput of this network?",
+   "options": [
+    "1.84 Mbps",
+    "3.68 Mbps",
+    "7.36 Mbps",
+    "10.00 Mbps"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\n Channel bandwidth = 20 Mbps\n Packet size = 1000 bytes (Not required for maximum throughput calculation)\nStep 1: Maximum efficiency of Pure ALOHA\nThe maximum efficiency (or maximum channel utilization) of a Pure ALOHA network is achieved when the offered load is 0.5, and is given by 1 / (2e).\nMaximum efficiency ≈ 0.184 (or 18.4%).\nStep 2: Calculate the maximum throughput\nMaximum Throughput = Maximum Efficiency × Channel Bandwidth\nMaximum Throughput = 0.184 × 20 Mbps = 3.68 Mbps.\nThus, the approximate maximum throughput of the network is 3.68 Mbps."
+  },
+  {
+   "n": 7,
+   "stem": "What is the maximum efficiency of slotted aloha at G = 1?",
+   "options": [
+    "36.8",
+    "35.8",
+    "35.5",
+    "5.83. 35.5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The maximum efficiency of slotted aloha formula is G * e^-G.\nGiven, G = 1\n= 1 x e-1\n= 1 / e\n= 0.368\n= 36.8%"
+  },
+  {
+   "n": 8,
+   "stem": "Assume that source S and destination D are connected through two intermediate routers labeled R. Determine how many times each packet has to visit the network layer and the data link layer during a transmission from S to D.",
+   "options": [
+    "Network layer – 4 times and Data link layer – 4 times",
+    "Network layer – 4 times and Data link layer – 3 times",
+    "Network layer – 4 times and Data link layer – 6 times",
+    "Network layer – 2 times and Data link layer – 6 times"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept: \nThe Routers only contains 3 layer that's the reason sometimes they also called as 3-layer switch.\nThe Router is a physical or virtual internetworking device that is designed to receive, analyze, and forward data packets between computer networks. A router examines a destination IP address of a given data packet, and it uses the headers and forwarding tables to decide the best way to transfer the packets.\n\nAt Intermediate Router R the packet will not go beyond the network layer. Hence Network layer will only be visited once at both the routers.\nBut the Data link layer will be visited twice.\nHence Network layer will be visited 4 times and the Data link layer will be visited 6 times (1 + 2 (at R) + 2 (at R) + 1 = 6 )"
+  },
+  {
+   "n": 9,
+   "stem": "Consider a source computer (S) transmitting a file of size 10^6 bits to a destination computer (D) over a network of two routers (R_1 and R_2) and three links (L_1, L_2, and L_3). L_1 connects S to R_1; L_2 connects R_1 to R_2; and L_3 connects R_2 to D. Let each link be of length 100 km. Assume signals travel over each link at a speed of 10^8 meters per second. Assume that the link bandwidth on each link is 1Mbps. Let the file be broken down into 1000 packets each of size 1000 bits. Find the total sum of transmission and propagation delays in transmitting the file from S to D?",
+   "options": [
+    "1005 ms",
+    "1010 ms",
+    "3000 ms",
+    "3003 ms"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Data:\nNumber of packets = n =1000\nSize of each Packet = L = 1000 bits\nThe link bandwidth on each link is = BW = 1Mbps =10^6 bits/s\nEach link be of length = d= 100 km\nSignals travel over each link at a speed = v= 108m/s\nTransmission delay = T\nPropagation delay = P\n\nFormula:\n\nCalculation:\nPropagation delay for the first packet to transmit S to R_1\n\nSo, the propagation delay for the first packet to transmit S to D\nP =1 × 3 = 3ms\nTransmission delay for the first packet to transmit S to R_1\n\nSo, the transmission delay for the first packet to transmit S to D\nT=1 × 3 = 3ms\nSo, total time is taken to transmit the first packet from S to D =P +T=6ms\nUsing pipelining, the remaining packet follows the first packet\nthen remaining every packet take 1ms to transmit from S to D\nSo, the total time is taken to transmit all 1000 packets from S to D is\n⇒ time for the first packet + time for the remaining 999 packets\n⇒ 6ms + 999ms\n⇒ 1005ms\nSo, the total time is taken to transmit all 1000 packets from S to D is 1005ms."
+  },
+  {
+   "n": 10,
+   "stem": "What is the maximum efficiency of pure aloha at G = 1/2?",
+   "options": [
+    "1.89",
+    "17.99",
+    "18.999",
+    "18.4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The maximum efficiency of pure aloha formula is G * e^-2G.\nGiven, G =1/2\n=1/2 x e^-2 x 1/2\n= 1 / 2e\n= 0.184\n= 18.4%"
+  }
+ ]
+}

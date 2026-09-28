@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/14362",
+ "title": "Test: ER-Model- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: ER-Model- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider an Entity-Relationship (ER) model containing a strong entity set E₁ and a weak entity set E₂. Let R be the identifying relationship set connecting E₁ and E₂. Which of the following statements is necessarily TRUE?",
+   "options": [
+    "The entity set E₂ must have total participation in the relationship set R.",
+    "The entity set E₁ must have total participation in the relationship set R.",
+    "The relationship set R must have its own descriptive attributes.",
+    "The primary key of E₁ alone can uniquely identify an entity in E₂."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - The entity set E₂ must have total participation in the relationship set R.\n\nStatement A is true because a weak entity set cannot be identified without its identifying relationship to an owner (strong) entity; therefore every weak entity must participate in that identifying relationship, which is exactly total participation.\n\nStatement B is false because the strong entity set that owns the weak entity need not participate totally in the identifying relationship; the owner may have other instances that do not relate to the weak entities.\n\nStatement C is false because the identifying relationship may have descriptive attributes, but it is not mandatory; descriptive attributes on a relationship are optional.\n\nStatement D is false because a weak entity is uniquely identified only by combining the primary key of the owner (E₁) with the weak entity's own partial key (also called a discriminator); the primary key of E₁ alone is insufficient to uniquely identify an entity of E₂."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following desired features are beyond the capability of relational algebra?",
+   "options": [
+    "Aggregate computation",
+    "Multiplication",
+    "Finding transitive closure",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Relational algebra can not preform the following:\n(a) Aggregate computation (avg, sum, etc. must be used).\n(b) Multiplication\n(c) Finding transitive closure\nThese operations are beyond the capability of relational algebra."
+  },
+  {
+   "n": 3,
+   "stem": "In airline reservation system, the entities are date, flight number, place of departure, destination, type of plane and seats available. The primary key is:",
+   "options": [
+    "Flight number + date",
+    "Flight number + place of departure",
+    "Flight number",
+    "Flight number + destination"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In an airline reservation system, the primary key should uniquely identify each flight instance. Here, the appropriate primary key would generally be a combination of:\n- **Date**\n- **Flight number**\nThis combination uniquely identifies a specific flight on a specific day, as a flight number alone could apply to multiple dates, and a date alone would apply to multiple flights. Other attributes, like place of departure, destination, type of plane, and seats available, can vary but do not uniquely identify a single flight instance.\nThus, the **primary key is the combination of Date and Flight number**."
+  },
+  {
+   "n": 4,
+   "stem": "An entity set E has four attributes: A, B, C, and D. Attribute A is the primary key. Attribute B is a composite attribute consisting of simple attributes B₁ and B₂. Attribute C is a multivalued attribute, and attribute D is a derived attribute. When mapping the entity set E to a relational schema, what is the minimum number of relations required and what are their respective primary keys?",
+   "options": [
+    "2 relations with primary keys A and {A, C}",
+    "2 relations with primary keys A and C",
+    "3 relations with primary keys A, {A, B₁}, and {A, C}",
+    "1 relation with primary key A"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 2 relations with primary keys A and {A, C}\n\nWhen mapping an entity to relations, the attribute that uniquely identifies each tuple becomes the relation's primary key; therefore the relation representing the entity uses A as its primary key.\n\nA composite attribute is represented by storing its simple components as separate attributes in the same relation, so B₁ and B₂ appear as columns in the same relation and do not require a separate relation.\n\nA multivalued attribute is mapped to a separate relation that pairs the owner key with each value; that relation's primary key is the combined key {A, C}.\n\nA derived attribute need not be stored as a separate relation because it can be computed when required; therefore no extra relation is created for it.\n\nTherefore the minimum number of relations required is two: one relation with primary key A and one relation for the multivalued attribute with primary key {A, C}, which corresponds to the chosen option."
+  },
+  {
+   "n": 5,
+   "stem": "Let E₁ and E₂ be two strong entity sets in an ER diagram with simple single-valued attributes. R₁ and R₂ are two relationship sets between E₁ and E₂. R₁ is a many-to-one relationship from E₁ to E₂, and R₂ is a many-to-many relationship between E₁ and E₂. Neither R₁ nor R₂ has any descriptive attributes. What is the minimum number of tables required to represent E₁, E₂, R₁, and R₂ in the relational model?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 3\n\nEach strong entity set with simple single-valued attributes is represented by a separate table; therefore E₁ and E₂ require one table each.\n\nThe many-to-one relationship R₁ can be implemented by adding a foreign key in the \"many\" side table (E₁) that references the primary key of E₂; since R₁ has no descriptive attributes, no separate table is needed for it.\n\nThe many-to-many relationship R₂ requires a separate relation table that holds the foreign keys referencing E₁ and E₂; with no descriptive attributes, this table need only store those foreign keys (typically as a composite primary key).\n\nCounting tables: 2 (for the two entities) + 0 (for R₁) + 1 (for R₂) = 3."
+  },
+  {
+   "n": 6,
+   "stem": "Consider an ER diagram containing three entity sets E₁, E₂, and E₃, and a ternary relationship set R connecting them. The primary keys of E₁, E₂, and E₃ are K₁, K₂, and K₃ respectively. The cardinality constraint on R specifies that for a given pair of entities from E₁ and E₂, there is at most one entity from E₃ associated with them through R. Which of the following functional dependencies must hold on the relational schema for R?",
+   "options": [
+    "K₁, K₂ → K₃",
+    "K₃ → K₁, K₂",
+    "K₁, K₃ → K₂",
+    "K₂ → K₁, K₃"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - K₁, K₂ → K₃\n\nIn the relation representing the ternary association, the attributes that reference entity keys are K₁, K₂ and K₃.\n\nThe specified constraint means the combination of K₁ and K₂ uniquely determines at most one value of K₃; formally this gives the functional dependency\n\nK₁, K₂ → K₃\n\nThe other dependencies are not guaranteed by that constraint: K₃ → K₁, K₂ would require each K₃ to map to a unique pair, and K₁, K₃ → K₂ or K₂ → K₁, K₃ would require different uniqueness conditions; none of these follow from the given determination, so they need not hold.\n\nTherefore the necessary functional dependency is K₁, K₂ → K₃."
+  },
+  {
+   "n": 7,
+   "stem": "Match the ER model concepts in List I with their standard relational mapping rules in List II:\n\nList I:\nP. Multivalued attribute\nQ. Derived attribute\nR. Identifying relationship of a weak entity\nS. Many-to-many relationship\n\nList II:\n1. Not mapped to any column or table in the schema\n2. Mapped to a separate table containing the primary keys of the participating entities\n3. Mapped to a separate table containing the attribute itself and the primary key of the entity\n4. Merged into the weak entity's table, which includes a foreign key referencing the strong entity",
+   "options": [
+    "P-3, Q-1, R-4, S-2",
+    "P-2, Q-1, R-4, S-3",
+    "P-3, Q-4, R-1, S-2",
+    "P-2, Q-4, R-1, S-3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - P-3, Q-1, R-4, S-2\n\nMultivalued attribute is implemented by creating a separate table that stores the attribute values together with the primary key of the owning entity; this preserves one-to-many storage of multiple values and corresponds to 3.\n\nDerived attribute is computed from other stored attributes (for example, age from date of birth) and therefore is typically not stored as a column or table in the schema; this corresponds to 1.\n\nIdentifying relationship of a weak entity is represented by the weak entity's relation containing a foreign key reference to the owning strong entity and using that key (often with the weak entity's partial key) as its primary key; this is the mapping described by 4.\n\nMany-to-many relationship is implemented by a separate relation (junction table) that contains the primary keys of the participating entity relations; this corresponds to 2.\n\nAll four individual mappings match the entries given in Option A, so Option A is the correct choice."
+  },
+  {
+   "n": 8,
+   "stem": "Consider a weak entity set 'Dependent' that is related to a strong entity set 'Employee' via an identifying relationship 'Has_Dependent'. The 'Employee' entity has attributes Emp_ID (Primary Key) and Name. The 'Dependent' entity has attributes Dep_Name (Partial Key) and Age. When mapping this ER schema to a relational model, what will be the primary key of the table representing the 'Dependent' entity set?",
+   "options": [
+    "{Dep_Name}",
+    "{Emp_ID}",
+    "{Emp_ID, Dep_Name}",
+    "{Emp_ID, Dep_Name, Age}"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - {Emp_ID, Dep_Name}\n\nA weak entity does not have a standalone primary key; it is identified by combining its partial key with the key of the owning strong entity via an identifying relationship.\n\nIn the relational mapping, the weak-entity table must include the owner's key Emp_ID (as a foreign key) together with the weak entity's partial key Dep_Name.\n\nDep_Name alone cannot serve as the primary key because the same dependent name can occur for different employees, so it is not unique across the relation.\n\nEmp_ID alone cannot serve as the primary key because an employee may have multiple dependents, so it does not uniquely identify a particular dependent.\n\nAge is an attribute that does not contribute to uniqueness; including it would contradict the requirement of a minimal primary key.\n\nTherefore the correct and minimal primary key for the dependent relation is the composite {Emp_ID, Dep_Name}."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the following statements regarding ER modeling:\nS1: A weak entity set must have total participation in its identifying relationship set.\nS2: The primary key of a weak entity set is formed by the primary key of the strong entity set on which it is existence-dependent, plus its own discriminator (partial key).\nS3: A binary many-to-many relationship set can be mapped to a relational schema without creating a separate table.\n\nWhich of the statements given above are correct?",
+   "options": [
+    "S1 and S2 only",
+    "S2 and S3 only",
+    "S1 and S3 only",
+    "S1, S2, and S3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - S1 and S2 only\n\nS1 is correct. A weak entity does not have a complete key of its own and is existence-dependent on a identifying (owner) entity; therefore it must have total participation in the identifying relationship so that every weak entity instance is associated with an owner instance.\n\nS2 is correct. The primary key for a weak entity is formed by combining the primary key of the identifying strong entity (owner key) with the weak entity's own discriminator (partial key), which together uniquely identify each weak-entity instance.\n\nS3 is incorrect. A binary many-to-many relationship between two entity sets is represented by a separate relation/table that stores the pairs of primary keys (as foreign keys); mapping it without creating a separate table cannot represent multiple associations correctly.\n\n\n\nHence, S1 and S2 are correct and S3 is incorrect; therefore Option A is the correct choice."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following statements:\nStatement 1: A tuple is a row in a relation.\nStatement 2: Existence of multiple foreign keys in the same relation is possible.",
+   "options": [
+    "Both the statements are true.",
+    "Statement 1 is true but Statement 2 is false.",
+    "Statement 1 is false but Statement 2 is true.",
+    "Both the statements are false."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement 1 is True: In the relational database model, a relation is represented as a table. A row in this table is formally called a tuple, which represents a single record or data item.\nStatement 2 is True: A single relation (table) can have multiple foreign keys. This occurs when the table contains multiple attributes that reference the primary keys of two or more different relations (or even the same relation) to establish various relationships.\nSince both statements are correct, the correct option is (A)."
+  }
+ ]
+}

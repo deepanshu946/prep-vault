@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/28331",
+ "title": "Test: Pumping Lemma",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Pumping Lemma - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "While applying Pumping lemma over a language, we consider a string w that belong to L and fragment it into _________ parts.",
+   "options": [
+    "2",
+    "5",
+    "3",
+    "6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We select a string w such that w=xyz and |y|>0 and other conditions. However, there exists an integer n such that |w|>=n for any wÎL"
+  },
+  {
+   "n": 2,
+   "stem": "Let w= xyz and y refers to the middle portion and |y|>0.What do we call the process of repeating y 0 or more times before checking that they still belong to the language L or not?",
+   "options": [
+    "Generating",
+    "Pumping",
+    "Producing",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The process of repeatation is called pumping and so, pumping is the process we perform before we check whether the pumped string belongs to L or not."
+  },
+  {
+   "n": 3,
+   "stem": "Fill in the blank in terms of p, where p is the maximum string length in L. Statement: Finite languages trivially satisfy the pumping lemma by having n = ______",
+   "options": [
+    "p*1",
+    "p+1",
+    "p-1",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Finite languages trivially satisfy the pumping lemma by having n equal to the maximum string length in l plus 1."
+  },
+  {
+   "n": 4,
+   "stem": "If d is a final state, which of the following is correct according to the given diagram?",
+   "options": [
+    "x=p, y=qr, z=s",
+    "x=p, z=qrs",
+    "x=pr, y=r, z=s",
+    "All of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/64e4e33b-0a63-43e4-985e-747b746dab70_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/64e4e33b-0a63-43e4-985e-747b746dab70_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The FSA accepts the string pqrs. In terms of pumping lemma, the string pqrs is broken into an x portion an a, a y portion qr and a z portion s."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following one can relate to the given statement:\n Statement: If n items are put into m containers, with n>m, then atleast one container must contain more than one item.",
+   "options": [
+    "Pumping lemma",
+    "Pigeon Hole principle",
+    "Count principle",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pigeon hole principle states the following example: If there exists n=10 pigeons in m=9 holes, then since 10>9, the pigeonhole principle says that at least one hole has more than one pigeon."
+  },
+  {
+   "n": 6,
+   "stem": "Relate the following statement:\n Statement: All sufficiently long words in a regular language can have a middle section of words repeated a number of times to produce a new word which also lies within the same language.",
+   "options": [
+    "Turing Machine",
+    "Pumping Lemma",
+    "Arden’s theorem",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pumping lemma defines an essential property for every regular language in automata theory. It has certain rules which decide whether a language is regular or not."
+  },
+  {
+   "n": 7,
+   "stem": "If we select a string w such that w∈L, and w=xyz. Which of the following portions cannot be an empty string?",
+   "options": [
+    "x",
+    "y",
+    "z",
+    "all of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The lemma says, the portion y in xyz cannot be zero or empty i.e. |y|>0, this condition needs to be fulfilled to check the conclusion condition."
+  },
+  {
+   "n": 8,
+   "stem": "There exists a language L. We define a string w such that w∈L and w=xyz and |w| >=n for some constant integer n. What can be the maximum length of the substring xy i.e. |xy|<=?",
+   "options": [
+    "n",
+    "|y|",
+    "|x|",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is the first conditional statement of the lemma that states that |xy|<=n, i.e. the maximum length of the substring xy in w can be n only."
+  },
+  {
+   "n": 9,
+   "stem": "Answer in accordance to the third and last statement in pumping lemma:For all _______ xyiz ∈L",
+   "options": [
+    "i>0",
+    "i<0",
+    "i<=0",
+    "i>=0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Suppose L is a regular language . Then there is an integer n so that for any x∈L and |x|>=n, there are strings u,v,w so that\nx= uvw\n|uv|<=n\n|v|>0\nfor any m>=0, uvmw ∈L."
+  },
+  {
+   "n": 10,
+   "stem": "Let w be a string and fragmented by three variable x, y, and z as per pumping lemma. What does these variables represent?",
+   "options": [
+    "string count",
+    "string",
+    "string count and string",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given: w =xyz. Here, xyz individually represents strings or rather substrings which we compute over conditions to check the regularity of the language."
+  }
+ ]
+}

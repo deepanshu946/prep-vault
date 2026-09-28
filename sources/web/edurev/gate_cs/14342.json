@@ -1,0 +1,226 @@
+{
+ "url": "https://edurev.in/test/14342",
+ "title": "Test: Arrays, Stack, Queues & Linked List- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Arrays, Stack, Queues & Linked List- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following statements regarding the Stack data structure is/are TRUE? (More than one option may be correct)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The correct answer is Option A - It strictly operates on the Last-In-First-Out (LIFO) principle\n\nStatement A is true. A stack follows the LIFO discipline: the most recently inserted element is the first to be removed. This behaviour is achieved by maintaining a single end (commonly called top) where push and pop act.\n\nStatement B is true. A stack can be implemented using a single standard queue by making one operation costly (for example, after enqueuing a new element, repeatedly dequeue and enqueue existing elements to place the new element at the front). This yields correct stack semantics using one queue, although one of the operations becomes O(n).\n\nStatement C is false. The FIFO discipline (first-in-first-out) describes a queue, not a stack. A stack does not follow FIFO.\n\nStatement D is true. Using a linked list with a pointer to the top, the push and pop operations can be implemented to run in O(1) time, since each operation affects only the node at the top. (Using a fixed-size array with a top index also gives O(1) for these operations.)\n\n\n\nFinal determination: the true statements are A, B and D; C is false."
+  },
+  {
+   "n": 2,
+   "stem": "A stack A has 4 entries as following sequence a,b,c,d and stack B is empty. An entry popped out of stack A can be printed or pushed to stack B. An entry popped out of stack B can only be printed.\n Then the number of possible permutations that the entries can be printed will be ?",
+   "options": [
+    "24",
+    "12",
+    "21",
+    "14"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a7dceb6d-4e74-463b-9edc-c685da22def9_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a7dceb6d-4e74-463b-9edc-c685da22def9_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "permutations which start with D:\nto print D first , all a,b,c must be pushed on to stack before popping D and the only arrangement possible = D C B A\npermutations start with C:\nyou need to push a and b from stack A to stack B , now print C\ncontent of stack B= b a (from top to bottom)\ncontent of stack A = d\npermutations possible = 3!/2! = 3 = they are c d b a, c b d a, c b a d --> 3 permutations here\npermutations starting with b :\nto print b first, a will be pushed onto stack B\ncontent of stack B= a\ncontent of stack A= c d\nyou can bring these out in (3! -1) as (d a c) is not possible--> 5 possible\npermutations starting with a:\nfix ab\na b _ _\nin this a b c d or a b dc\nfix ac\na c _ _\na c b d or a c d b\nfix ad\na d _ _\na d c b\ntotal 5\ntotal = 1+3+5+5= 14"
+  },
+  {
+   "n": 3,
+   "stem": "An item that is read as input can be either pushed to a stack and later popped and printed, or printed directly. Which of the following will be the output if the input is the sequence of items -1, 2, 3, 4, 5?",
+   "options": [
+    "3, 4, 5, 1, 2",
+    "3, 4, 5, 2, 1",
+    "1, 5, 2, 3, 4",
+    "5, 4, 3, 1, 2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The item can be pushed to stack and later popped and printed, or printed directly. 1, 2, 3, 4, 5 is the input then (a) is not possible because once pushed 1 is printed after 2. Similarly (c) and (d) are also not possible.\nWe can obtain the sequence by performing the operations in the manner given below.\n\nThe sequence obtained will be 3,4,5,2,1.\nHence, (b) is the output."
+  },
+  {
+   "n": 4,
+   "stem": "The concatenation of two lists is to be performed in O(1) time. Which of the following implementations of a list could be used?",
+   "options": [
+    "Singly linked list",
+    "Doubly linked list",
+    "Circular doubly linked list",
+    "Array implementation of list"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In circular doubly linked list, one does not need to traverse the whole list to find the end of the list.\nThe second list can be concatenated at any location. Only fixed number of pointers need to be changed. Hence can be done in O(1) time."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following is essential for converting an infix expression to the postfix form efficiently?",
+   "options": [
+    "An operator stack",
+    "An operand stack",
+    "An operator stack and an operand stack",
+    "A parse tree"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Operator stack is used to convert infix expression to postfix form whereas operand stack is used to convert postfix to infix notation."
+  },
+  {
+   "n": 6,
+   "stem": "Consider a standard array-based implementation of a circular queue of size N, where the array indices range from 0 to N-1. The variables Front and Rear track the indices of the front and rear elements, respectively. If an empty queue is denoted by Front = -1 and Rear = -1, which of the following conditions must be true when the circular queue contains exactly one element?",
+   "options": [
+    "Front = Rear = 0",
+    "Front = (Rear + 1) mod N",
+    "Front = Rear = -1",
+    "Front = Rear and Front ≠ -1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - Front = Rear and Front ≠ -1\n\nThe empty condition is commonly indicated by\n\nFront = Rear = -1\n\nAfter inserting the first element both indices are set to the same valid array position, so they are equal and not equal to -1.\n\nFront = Rear and Front ≠ -1\n\nOption A is not always true because the common index used for the first element need not be 0; it can be any value from 0 to N-1.\n\nOption B, Front = (Rear + 1) mod N, is typically the condition used to detect a full circular queue, not a single-element queue.\n\nOption C describes the empty condition and therefore is not correct for one element.\n\nThus the correct condition is Front = Rear and Front ≠ -1."
+  },
+  {
+   "n": 7,
+   "stem": "In a compact single dimensional array representation for lower triangular matrices (i.e. all the elements above the diagonal are zero) of size n x n, non-zero elements (i.e. elements of the lower triangle) of each row are stored one after another, starting from the first row, the index of the (i, j)^th element of the lower triangular matrix in this new representation is",
+   "options": [
+    "i + j",
+    "i + j - 1",
+    "j + i(i-1)/2",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/69fce776-3ef8-402b-a4c4-565a76b0afd6_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/69fce776-3ef8-402b-a4c4-565a76b0afd6_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "Let A be a two-dimensional array declared as follows:\n A : array [1 ... 10] [1... 15] of integer;\n Assuming that each integer takes one memory location. The array is stored in row-major order and the first element of the array is stored at location 100, what is the address of the element A [i] [j] ?",
+   "options": [
+    "15i + j + 84",
+    "15j + i + 84",
+    "10i + j + 89",
+    "10j + i + 89"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The array is stored in row-major order, that means the elements are stored in the memory row-wise. \nSuppose we have the 2D array\n1 2 3\n4 5 6\nIt will be stored in the memory as 1 2 3 4 5 6\nIf array is stored as column-major order then it will be stored as 1 4 2 5 3 6\n\nLet A be a 2D array, A: array [b_1 …. u_1] [b_2 …… u_2], then \nTo find the location of A[i][j] for a 2D array stored in Row-major order use the following formula:\n \nLoc A[i][j] = L + [ (i - b_1) (u_2 - b_2 +1) + (j  - b_2) ] x M\nL - base address of the array, i.e. address of the first element of the array\nM - Memory Size, here each integer takes only 1 memory location therefore M = 1\nLoc A[i][j] = 100 + [ (i - 1) (15 - 1 +1) + (j  - 1) ] x 1\n                = 100 + (i - 1) 15 + j -1 = 15i + j + 84"
+  },
+  {
+   "n": 9,
+   "stem": "An n x n array v is defined as follows: v[i, j] = i - j for all i, j, 1 < i < n, 1 < j < n.The sum of the elements of the array v is:",
+   "options": [
+    "0",
+    "n -1",
+    "n^2 - 3n + 2",
+    "n^2(n + 1)/2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Array is\n\nSum = 0 + 1 + 2 + ... + (-1) + (-2) + ... = 0."
+  },
+  {
+   "n": 10,
+   "stem": "Suppose you are given an array s[1...n] and a procedure reverse (s, i, j) which reverses the order of elements in between positions i and j (both inclusive). What does the following sequence do, where 1 < k < n:\n reverse (s, 1, k):\n reverse (s, k + 1, n):\n reverse (s, 1, n);",
+   "options": [
+    "Rotates s left by k positions.",
+    "Leaves s unchanged.",
+    "Reverses all elements of s.",
+    "None of the above."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Effect of the given 3 reversals for any k is equivalent to left rotation of the array of size n by k.\n\n∴ n = 7, k = 2\nreverse (S, 1, 2) we get [2, 1, 3, 4, 5, 6, 7]\nreverse (S, 3, 7) we get [2, 1, 7, 6, 5, 4, 3]\nreverse (S, 1, 7) we get [3, 4, 5, 6, 7, 1,2]"
+  }
+ ]
+}

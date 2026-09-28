@@ -1,0 +1,212 @@
+{
+ "url": "https://edurev.in/test/28357",
+ "title": "Test: Computer Organisation & Architecture - 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Computer Organisation & Architecture - 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A stack-based CPU organization uses_______ address instructions",
+   "options": [
+    "2",
+    "0",
+    "1",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Stack-based CPU organization uses zero address instruction.\nKey Points\nThe computers which use Stack-based CPU Organization are based on a data structure called a stack. \nIt makes use of the Last In First Out (LIFO) access technique, which is the most common in most CPUs.\nThe address of the highest member of the stack, known as the Stack pointer, is stored in a register (SP).\nPush and Pop are the two most common operations done on the stack's operators. These two operations are only carried out from one end.\nThis instruction contains the opcode only with no address field. It pops the two top data from the stack, subtracting the data, and pushing the result into the stack at the top. \nPDP-11, Intel’s 8085, and HP 3000 are some examples of stack-organized computers.\nThe advantages of Stack-based CPU organization –\nEfficient computation of complex arithmetic expressions. \nExecution of instructions is fast because operand data are stored in consecutive memory locations. \nThe length of instruction is short as they do not have an address field. \nThe disadvantages of Stack-based CPU organization\nThe size of the program increases."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the following table:\n \n Which of the following is true about the average CPI of the above given table?",
+   "options": [
+    "ALU takes ~27.27% of the total cycles.",
+    "Load takes ~27.27% of the total cycles.",
+    "Store takes ~27.27% of the total cycles.",
+    "Branch takes ~10.10% of the total cycles."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bc0b9dce-caa3-463d-a57a-4db07fd67204_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bc0b9dce-caa3-463d-a57a-4db07fd67204_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "CPI: Cycles per instruction or clock per instruction is used as a measure of processors' performance, that is, number of CPU cycles required to execute and instruction at low level. One instruction consists of ALU, Load, Store and Branch.\n\nALU takes ~30.30% of the total cycles.\nLoad takes ~30.30% of the total cycles.\nStore takes ~27.27% of total cycles.\nBranch takes ~12.12% of total cycles."
+  },
+  {
+   "n": 3,
+   "stem": "A processor has 300 distinct instructions and 70 general-purpose registers. A 32-bit instruction word has an opcode, two register operands, and an immediate operand. The number of bits available for the immediate operand field is_____",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Concept:\nThe given data,\nDistinct instructions= 300\nGeneral-purpose registers = 70\nopcode instruction word = 32-bit\nTwo register operands and an immediate operand.\nEach instruction has 32 bits. To support 300 instructions, the opcode must contain 9-bits.\nRegister operand1 requires 7 bits, since the total registers are 70, Register operand 2 also requires 7 bits.\nSo, 32 - (9+7+7) = 9 bits are left over for immediate operand.\nHence the correct answer is 9."
+  },
+  {
+   "n": 4,
+   "stem": "Permanent Memory of a computer is known as-",
+   "options": [
+    "RAM",
+    "CD-ROM",
+    "ROM",
+    "CPU"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Key Points\nThe permanent memory of a computer is known as ROM(Read-only memory).\nIn computers and other electronic devices, read-only memory (ROM) is a form of non-volatile memory.\nAfter the memory unit is manufactured, data contained in ROM cannot be electronically changed. Read-only memory, also known as firmware, is useful for storing software that is rarely updated during the life of the device.\nPlug-in cartridges containing ROM can be used to distribute software applications (such as video games) for programmable computers.\nRead-only memory refers to memory that is hard-wired and cannot be modified electronically after manufactures, such as a diode matrix or a mask ROM integrated circuit (IC)."
+  },
+  {
+   "n": 5,
+   "stem": "The first instructor of bootstrap loader program of an operating system is stored in ____________.",
+   "options": [
+    "RAM",
+    "Hard Disk",
+    "BIOS",
+    "None"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Key Points\nThe first instructor of the bootstrap loader program of an operating system is stored in BIOS(Basic Input/Output System).\nThe bootstrap loader is a programme that resides on the EPROM, ROM or other non-volatile memory of the machine.\nIt is executed by the processor automatically when the device is turned on. To continue installing the computer's operating system, the bootstrap loader reads the boot sector of the hard drives.\nThe bootstrap loader first conducts the power-on self-test, also referred to as POST, when the machine is switched on or restarted.\nThe bootstrap loader loads the operating system for the machine into memory if the POST is successful and no problems are found.\nIt is then possible for the machine to access, load, and operate the operating system.\nIn computers that have an EFI (Extensible Firmware Interface), the bootstrap loader has been replaced and is now part of the EFI BIOS."
+  },
+  {
+   "n": 6,
+   "stem": "1 gigabyte is equal to-",
+   "options": [
+    "1391 megabytes",
+    "1024 kilobytes",
+    "1024 megabytes",
+    "1150 megabytes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Key Points\n1 gigabyte = 2^30 bytes = 2^10 × 2^20 bytes\nSince 1 megabyte =  220 bytes\n1 gigabyte =  210 × megabytes\n1 gigabyte = 1024 megabytes\nTherefore option 3 is correct."
+  },
+  {
+   "n": 7,
+   "stem": "______ is the fastest to read from and write to than the other kinds of storage in a computer.",
+   "options": [
+    "Floppy disk",
+    "Hard disk",
+    "CD-ROM",
+    "RAM"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "RAM is the fastest to read from and write to than the other kinds of storage in a computer.It is Volatile or temporary memory.\nData gets erased when the power supply is off.\nFaster memory than ROM.\nIt is used in the normal operations of a computer after starting up and loading the operating system.\n\nCD-ROM for \"Compact Disc Read-Only Memory\".CD-ROM is a CD that can be read by a computer with an optical drive.\n\nFloppy Disk is a type of disk storage composed of a disk of the thin and flexible magnetic storage medium.It is used for backup purpose.\nIt is a type of secondary storage.\nThe storage capacity of a common floppy disk is 1.44 MB.\n\nThe hard disk is the main device for storing data in the computer.It uses magnetic technology (nowadays optical technology for storing data).\nIt has a strong coating above the magnetic metallic oxide in order to protect the major components."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following is NOT one of the types of buses?",
+   "options": [
+    "Control bus",
+    "Data bus",
+    "Address bus",
+    "Utility bus"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Bus: In computer architecture, a bus (related to the Latin “omnibus”, meaning “for all”) is a communication system that transfers data between components inside a computer, or between computers. This expression covers all related hardware components (wire, optical fiber, etc.) and software, including communication protocols.\nThe types of buses are:\nAddress Bus:\nIt is a unidirectional Bus, which is responsible for only one-way communication.\nData Bus:\nIt is a bi-directional bus.\nData and Instructions pass through this bus to reach the microprocessor.\nThis is responsible for the exchange of information between the main memory and microprocessor.\nControl Bus:\nThe control bus carries control signals partly unidirectional and partly bidirectional\nThis tells whether read or write, which operation should be performed that is in which direction the data should flow.\nSo Utility Bus is not a type of bus used in computer architecture, hence option 4 is the correct answer."
+  },
+  {
+   "n": 9,
+   "stem": "Network of Communication protocol is formed by one master and ___ slaves with a unique address.",
+   "options": [
+    "230",
+    "237",
+    "247",
+    "245"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Network of Communication protocol is formed by one master and 247 slaves with a unique address.\nKey Points\nMODBUS ASCII/RTU is a master-slave communication protocol, able to support up to 247 slaves connected in a bus or a star network.\nThe protocol uses a simplex connection on a single line. In this way, the communication messages move on a single line in two opposite directions."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following statements is/are true?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Concept:\nOption 1: Parallelism is high in the horizontal microprogrammed control unit as compared to a vertical microprogrammed control unit.\nTrue, Parallelism is high in horizontal microprogramming as several operations on different registers can be performed simultaneously.\nOption 2: Hardwired control unit is slower compared to the microprogrammed control unit.\nFalse, a Hardwired control unit is faster as compared to the microprogrammed control unit as there won’t be a delay of fetch, decoding, and executing the control instructions in the case of the hardwired control unit.\nOption 3: In 2’s complement sum carry flag and overflow are the same.\nFalse, In unsigned numbers, carry out is equivalent to overflow. But in two's complement, carry out tells you nothing about overflow.\nOption 4: In 2’s complement sum if the sum of two negative numbers yields a positive result, the sum has overflowed.\nTrue, the Following are the rules for detecting overflow in a two's complement sum:\nIf the sum of two positive numbers yields a negative result, the sum has overflowed.\nIf the sum of two negative numbers yields a positive result, the sum has overflowed.\nOtherwise, the sum has not overflowed.\nHence the correct answer is A and option B."
+  }
+ ]
+}

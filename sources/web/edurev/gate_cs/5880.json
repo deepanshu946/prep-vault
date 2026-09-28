@@ -1,0 +1,609 @@
+{
+ "url": "https://edurev.in/test/5880",
+ "title": "Test: Queues & Stacks",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Queues & Stacks - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A queue is implemented using an array such that ENQUEUE and DEQUEUE operations are performed efficiently. Which one of the following statements is CORRECT ( n refers to the number of items in the queue)?",
+   "options": [
+    "Both operations can be performed in O(1) time.",
+    "At most one operation can be performed in O(1) time but the worst case time for the operation will be Ω(n).",
+    "The worst case time complexity for both operations will be Ω(n).",
+    "Worst case time complexity for both operations will be Ω(logn)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer A - Circular Queue Implementation\nBoth operations can be performed in O(1) time in Circular Queue implimentation where Enqueue and Dequeue operation are done at last node. Single pointer needed at last node."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the following statements:\n i. First-in-first-out types of computations are efficiently supported by STACKS.\n ii. Implementing LISTS on linked lists is more efficient than implementing LISTS on an array for almost all the basic LIST operations.\n iii. Implementing QUEUES on a circular array is more efficient than implementing QUEUES on a linear array with two indices.\n iv. Last-in-first-out type of computations are efficiently supported by QUEUES.",
+   "options": [
+    "(ii) and (iii) are true",
+    "(i) and (ii) are true",
+    "(iii) and (iv) are true",
+    "(ii) and (iv) are true"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let's analyze each statement to determine which ones are true:\ni. First-in-first-out types of computations are efficiently supported by STACKS.\n   - This statement is false. Stacks support Last-in-First-out (LIFO) operations, not FIFO. So, this statement is not true.\nii. Implementing LISTS on linked lists is more efficient than implementing LISTS on an array for almost all the basic LIST operations.**\n   - This statement is generally true. Linked lists allow for efficient insertion and deletion operations, which are costly in arrays due to the need to shift elements.\niii. Implementing QUEUES on a circular array is more efficient than implementing QUEUES on a linear array with two indices.\n   - This statement is true. Circular arrays can utilize the entire array space more efficiently and avoid unnecessary shifts compared to a linear array with two indices.\niv. Last-in-first-out type of computations are efficiently supported by QUEUES.\n   - This statement is false. Last-in-first-out (LIFO) operations are supported by stacks, not queues. Queues support First-in-First-out (FIFO) operations.\nConclusion\nBased on the analysis:\n- Statement ii and iii are true:\n  - ii. Implementing LISTS on linked lists is more efficient than implementing LISTS on an array for almost all the basic LIST operations.\n  - iii. Implementing QUEUES on a circular array is more efficient than implementing QUEUES on a linear array with two indices.\nTherefore, the correct answer is:\n1. (ii) and (iii) are true"
+  },
+  {
+   "n": 3,
+   "stem": "What is the minimum number of stacks of size  required to implement a queue of size ?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "Four"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A queue can be implemented using two stacks.\nLet queue be represented as \" q \"\nand stacks used to implement q be \"stack1\" and \"stack2\".\nq can be implemented in two ways:\nMethod 1 (By making EnQueue operation costly)\nThis method makes sure that newly entered element is always at the bottom of stack 1, so that deQueue operation just pops from stack1. To put the element at top of stack1, stack2 is used.\nenQueue(q, x)\n1) While stack1 is not empty, push everything from satck1 to stack2.\n2) Push x to stack1 (assuming size of stacks is unlimited).\n3) Push everything back to stack1.\ndnQueue(q)\n1) If stack1 is empty then error\n2) Pop an item from stack1 and return it\nMethod 2 (By making deQueue operation costly)\nIn this method, in en-queue operation, the new element is entered at the top of stack1. In de-queue operation, if stack2 is\nempty then all the elements are moved to stack2 and finally top of stack2 is returned.\nenQueue(q, x)\n1) Push x to stack1 (assuming size of stacks is unlimited).\ndeQueue(q)\n1) If both stacks are empty then error.\n2) If stack2 is empty\nWhile stack1 is not empty, push everything from satck1 to stack2.\n3) Pop the element from stack2 and return it."
+  },
+  {
+   "n": 4,
+   "stem": "An implementation of a queue Q, using two stacks S1 and S2, is given below: \n void insert (Q, x) {\n  push (S1, x);\n }\n void delete (Q) {\n if (stack-empty(S2)) then\n if (stack-empty(S1)) then {\n print(“Q is empty”);\n return;\n }\n else while (!(stack-empty(S1))){\n x=pop(S1);\n push(S2,x);\n }\n     x=pop(S2);\n }\n let n insert and  m(≤  n)delete operations be performed in an arbitrary order on an empty queue Q. Let x and  y be the number of push and pop operations  performed respectively in the process. Which one of the following is true for all m and n?",
+   "options": [
+    "n + m ≤ x < 2n and 2m ≤ y ≤ n+m",
+    "n+ m≤x < 2n and 2m ≤ y ≤  2n",
+    "2m≤ x < 2n and 2m ≤y ≤n+m",
+    "2m≤x <2n and 2m≤y≤2n"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is (a)\nThe order in which insert and delete operations are performed matters here.\nThe best case: Insert and delete operations are performed alternatively. In every delete operation, 2 pop and 1 push\noperations are performed. So, total m+ n push (n push for insert() and m push for delete()) operations and 2m pop operations are performed.\nThe worst case: First n elements are inserted and then m elements are deleted. In first delete operation, n + 1 pop operations and n push operation are performed. Other than first, in all delete operations, 1 pop operation is performed. So, total m + n pop operations and 2n push operations are performed (n push for insert() and m push for delete())"
+  },
+  {
+   "n": 5,
+   "stem": "Suppose you are given an implementation of a queue of integers. The operations that can be performed on the queue are:\n i. isEmpty (Q) — returns true if the queue is empty, false otherwise.\n ii. delete (Q) — deletes the element at the front of the queue and returns its value.\n iii. insert (Q, i) — inserts the integer i at the rear of the queue.\n Consider the following function:\n void f (queue Q) {\n int i ;\n if (!isEmpty(Q)) {\n  i = delete(Q);\n f(Q);\n insert(Q, i);\n }\n }\n What operation is performed by the above function f ?",
+   "options": [
+    "Leaves the queue Q unchanged",
+    "Reverses the order of the elements in the queue Q",
+    "Deletes the element at the front of the queue Q and inserts it at the rear keeping the other elements in the same order",
+    "Empties the queue Q"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "insert() will inserts the value in just reverse order."
+  },
+  {
+   "n": 6,
+   "stem": "Suppose a circular queue of capacity (n - 1) elements is implemented with an array of n elements. Assume that the insertion and deletion operations are carried out using REAR and FRONT as array index variables, respectively. Initially, REAR = FRONT = 0. The conditions to detect queue full and queue empty are",
+   "options": [
+    "full: (REAR+1) mod n == FRONT\n empty: REAR == FRONT$",
+    "full: (REAR+1) mod n == FRONT\n empty: (FRONT+1) mod n == REAR",
+    "full: REAR == FRONT\n empty: (REAR+1) mod n == FRONT",
+    "full: (FRONT+1) mod n == REAR\n empty: REAR == FRONT"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "rear = Write\nfront = Read\nfull: (REAR+1) mod n == FRONT\nempty: REAR == FRONT\nOnly option A matches."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following operation along with Enqueue and Dequeue operations on queues, where k is a global parameter.\n MultiDequeue(Q){\n  m = k\n while (Q is not empty) and (m > 0) {\n Dequeue(Q)\n m = m – 1\n }\n }\n What is the worst case time complexity of a sequence of n queue operations on an initially empty queue?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9240bd91-5183-4d9a-9ed8-2bf68acc2b44_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9482dd87-f8ea-4c8d-acf1-11f9c6412698_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_982bae54-d725-4c35-9ef0-0bfd62efa795_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1b3290c9-3a9b-4a0e-818d-d15041adf4ab_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9240bd91-5183-4d9a-9ed8-2bf68acc2b44_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9482dd87-f8ea-4c8d-acf1-11f9c6412698_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_982bae54-d725-4c35-9ef0-0bfd62efa795_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1b3290c9-3a9b-4a0e-818d-d15041adf4ab_lg.PNG"
+    ]
+   ],
+   "explanation": "There are three possible operations on queue- Enqueue, Dequeue and MultiDequeue. MultiDequeue is calling Dequeue multiple times based on a global variable k. Since, the queue is initially empty, whatever be the order of these operations, there cannot be more no. of Dequeue operations than Enqueue operations. Hence, the total no. operations will be  n only."
+  },
+  {
+   "n": 8,
+   "stem": "A circular queue has been implemented using a singly linked list where each node consists of a value and a single pointer pointing to the next node. We maintain exactly two external pointers FRONT and REAR pointing to the front node and the rear node of the queue, respectively. Which of the following statements is/are CORRECT for such a circular queue, so that insertion and deletion operations can be performed in O(1) time?\n (I) Next pointer of front node points to the rear node.\n (II) Next pointer of rear node points to the front node.",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_330625d3-36bb-40f2-b993-9ef061be563e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_330625d3-36bb-40f2-b993-9ef061be563e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is Next pointer to Rear node has Pointer to Front node.\nHence, only  II is correct."
+  },
+  {
+   "n": 9,
+   "stem": "Choose the correct alternatives (more than one may be correct) and write the corresponding letters only:\n The following sequence of operations is performed on a stack:\n PUSH  (10), PUSH (20), POP, PUSH (10), PUSH (20), POP, POP, POP, PUSH (20), POP\n The sequence of values popped out is",
+   "options": [
+    "20,10,20,10,20",
+    "20,20,10,10,20",
+    "10,20,20,10,20",
+    "20,20,10,20,10"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Lets try something different when you read the word pop then delete the last pushed element and print it ..now delete the push word which we have already executed ..now go on from left to right and do the same\nSo, Output will be 20, 20, 10, 10, 20"
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following permutations can be obtained in the output (in the same order) using a stack assuming that the input is the sequence  1,2,3,4,5 in that order?",
+   "options": [
+    "3, 4, 5, 1, 2",
+    "3, 4, 5, 2, 1",
+    "1, 5, 2, 3, 4",
+    "5, 4, 3, 1, 2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "push 1 push 2 push 3 pop 3 push 4 pop 4 push 5 pop 5 pop 2 pop 1 then o/p is 3,4,5,2,1 option b"
+  },
+  {
+   "n": 11,
+   "stem": "The postfix expression for the infix expression",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3a0b584e-04d2-426d-ac1c-8c3673509628_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7c65a597-bb8f-4c4b-98ff-96902c202a4b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f4eb2abf-3de1-46f1-a49d-743f6ed87fc2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_df59339b-1bcb-4d2f-a9ee-93a325a94ee6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_97136c20-642f-4384-9dd8-a796eee1e4ec_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3a0b584e-04d2-426d-ac1c-8c3673509628_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7c65a597-bb8f-4c4b-98ff-96902c202a4b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f4eb2abf-3de1-46f1-a49d-743f6ed87fc2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_df59339b-1bcb-4d2f-a9ee-93a325a94ee6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_97136c20-642f-4384-9dd8-a796eee1e4ec_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "A priority queue Q is used to implement a stack that stores characters. PUSH (C) is implemented as INSERT (Q, C, K) where K is an appropriate integer key chosen by the implementation. POP is implemented as DELETEMIN(Q). For a sequence of operations, the keys chosen are in",
+   "options": [
+    "non-increasing order",
+    "non-decreasing order",
+    "strictly increasing order",
+    "strictly decreasing order"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Implementing stack using priority queue require first element inserted in stack will be deleted at last, and to implement it using deletemin() operation of queue will require first element inserted in queue must have highest priority.\nSo the keys must be in strictly decreasing order."
+  },
+  {
+   "n": 13,
+   "stem": "Let S be a stack of size n ≥1. Starting with the empty stack, suppose we push the first n natural numbers in sequence, and then perform n pop operations. Assume that Push and Pop operations take X seconds each, and Y seconds elapse between the end of one such stack operation and the start of the next operation. For m ≥1, define the stack-life of m as the time elapsed from the end of Push(m) to the start of the pop operation that removes m from S. The average stack-life of an element of this stack is",
+   "options": [
+    "n(X+Y)",
+    "3Y+2X",
+    "n(X+Y)-X",
+    "Y+2X"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "let us represent stack-life of i^th element as S(i). The i^th element will be in stack till (n-i) elements are pushed and popped. Plus one more Y for the time interval between the push of   i^th  element and the i+1^th element. So,"
+  },
+  {
+   "n": 14,
+   "stem": "A single array A[1 .. MAXSIZE] is used to implement two stacks. The two stacks grow from opposite ends of the array.\n Variables top1 and top 2 (top < top 2) point to the location of the topmost element in each of the stacks. If the space is to be used efficiently, the condition for “stack full” is",
+   "options": [
+    "top1 = MAXSIZE / 2) and (top2 = MAXSIZE / 2 + 1)",
+    "top1 + top2 = MAXSIZE",
+    "(top1 = MAXSIZE / 2) or (top2 = MAXSIZE)",
+    "top1 = top2 - 1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since the stacks are growing from opposite ends, initially top1 = 1 and top2 = MAXSIZE. Now, to make the space usage most efficient we should allow one stack to use the maximum possible space as long as other stack doesn't need it. So, either of the stack can grow as long as there is space on the array and hence the condition must be top1 = top2 - 1;"
+  },
+  {
+   "n": 15,
+   "stem": "Assume that the operators +, , X  are left associative and  is right associative. The order of precedence (from highest to lowest) is , X, +, -. The postfix expression corresponding to the infix expression  is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_447242b1-7bfe-4e15-8876-e617da4b82d0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e749d212-9ce6-4687-9c55-73142b560ee1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4e9bf52e-b0a5-48ea-ac42-0bc2f75fc00e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cccac244-2c1b-4624-a23e-7db32c9d235d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6851c335-b7cc-401b-b7bd-3c4ef06955ba_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_447242b1-7bfe-4e15-8876-e617da4b82d0_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e749d212-9ce6-4687-9c55-73142b560ee1_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4e9bf52e-b0a5-48ea-ac42-0bc2f75fc00e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cccac244-2c1b-4624-a23e-7db32c9d235d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_6851c335-b7cc-401b-b7bd-3c4ef06955ba_lg.PNG"
+    ]
+   ],
+   "explanation": "Here is the procedure first :\nScan Infix Expression from left to right whenever you see operand just print it.\nBut In case of operator\nif(stack is empty) then push it.\nif(precedence(tos) < precedence(current operator) ) push it.\nelse if (precedence(tos) > precedence(current operator) ) pop and print.\nelse if (precedence(tos) == precedence(current operator) ) then check for associativity.In case Operators are Left to right\nthen pop and print it otherwise push the current operator (Right to Left Associativity)\nAnd once you have scanned infix expression completely. Make sure pop all the element and print it in same order.\nHere the infix expression is a+b×c−d^e^f\na : print it\n+ : push into the Operator Stack\nb : print it\n* : its having higher precedence than + then push into Operator Stack\nc : print it\n'-' : '-' is having less precedence than '*' so pop from operator stack and print '*'.after this stack will be having '+' on\ntop.which is having same precedence as '-' but both are left to right associative then just pop + and print it.Now stack is\nempty. Push '-' to it.\nd : print it\n'^' : top of the stack is having '-' which has lower precedence than '^' so simply push '^' into stack\ne : print it.\n'^' : Now top of the stack is '^' and has same precedence so associativity will come to picture. Since '^' is right associative\nas given in question. So '^' will be pushed.\nf : print it.\nNow we have scanned entire infix expression.Now pop the stack untill it becomes empty.This way you will get\nabc*+def^^-"
+  },
+  {
+   "n": 16,
+   "stem": "The best data structure to check whether an arithmetic expression has balanced parentheses is a",
+   "options": [
+    "queue",
+    "stack",
+    "tree",
+    "list"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "STACK Scan the expression from left to right whenever a left paranthesis is encountered just PUSH it into stack and whenever a right paranthesis is encountered just POP it from stack ..if at the end of expression we are left with an empty stack then it is a correctly parenthesized expression"
+  },
+  {
+   "n": 17,
+   "stem": "A program attempts to generate as many permutations as possible of the string, 'abcd' by pushing the characters  in the same order onto a stack, but it may pop off the top character at any time. Which one of the following strings CANNOT be generated using this program?",
+   "options": [
+    "abcd",
+    "dcba",
+    "cbad",
+    "cabd"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A. push a & pop a, push b & pop b, push c & pop c, and finally push d and pop d\nsequence of popped elements will come to abcd\nB. first push abcd, and after that pop one by one sequence of popped elements will come to dcba\nC. push abc, and after that pop one by one sequence of popped elements will come to cba, now push d and pop d, final\nsequence comes to cbad\nD. this sequence is not possible because 'a' can not be pooped before 'b' any how"
+  },
+  {
+   "n": 18,
+   "stem": "A function f defined on stacks of integers satisfies the following properties. f(∅) = 0 and f (push (S, i)) = max (f(S), 0) + i for all stacks S and integers i. \n If a stack S contains the integers 2, -3, 2, -1, 2 in order from bottom to top, what is f(S)?",
+   "options": [
+    "6",
+    "4",
+    "3",
+    "2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "i Element to be pushed\nInitial State f(φ) = 0 For Empty Stack F(S) is 0.\nThen we push each element ( )one by one and calculate f(s)for each insertion as given\n\nIs the function to compute F(s) for each insertions\n1. INSERT 2 into Stack\n\n\nSimilarly ,\n\n\nThe value of F(s) after inserting all elements into stack is 3"
+  },
+  {
+   "n": 19,
+   "stem": "The following postfix expression with single digit operands is evaluated using a stack:\n 8 2 3 ^ / 2 3 * + 5 1 * -\n Note that ^ is the exponentiation operator. The top two elements of the stack after the first * is evaluated are",
+   "options": [
+    "6, 1",
+    "5, 7",
+    "3, 2",
+    "1, 5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "push 8 so stack is 8\npush 2 so stack is 8 2\npush 8 2 3\n^ pop 3 and 2 perform opn 2^3 and push to stack. stack is 8 8\n/ pop 8 and 8 perform 8/8 and push result to stack . stack is 1\npush 2 stack is 1 2\npush 3 stack is 1 2 3\n* pop 3 and 2 perform by 2*3 and push . stack is 1 6"
+  },
+  {
+   "n": 20,
+   "stem": "Consider the following C program: \n #include <stdio.h>\n #define EOF -1\n void push (int); /* push the argument on the stack */\n int pop  (void); /* pop the top of the stack */\n void flagError ();\n int main ()\n {                         int c, m, n, r;  \n while ((c = getchar ()) != EOF)\n { if (isdigit (c) )\n  push (c);\n else if ((c == '+') || (c == '*'))\n {          m = pop ();\n n = pop ();\n r = (c == '+') ? n + m : n*m;\n push (r);\n }\n else if (c != ' ')\n  flagError ();\n }\n               printf(\"% c\", pop ());\n }\n What is the output of the program for the following input?\n 5 2 * 3 3 2 + * +",
+   "options": [
+    "15",
+    "25",
+    "30",
+    "150"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "B) 25\nlet first part\n5 ----push\n2------push\npush------5*2=10. (pops 5 and 2)\npush 3\npush 3\npush 2\npush 3+2 = 5 (pops 2 and 3)\npush 5*3 = 15 (pops (5 and 3)\npush 15 + 10 = 25 (pops (15 and 10)"
+  },
+  {
+   "n": 21,
+   "stem": "Suppose a stack implementation supports an instruction REVERSE, which reverses the order of elements on the stack, in addition to the PUSH and POP instructions. Which one of the following statements is TRUE (with respect to this modified stack)?",
+   "options": [
+    "A queue cannot be implemented using this stack.",
+    "A queue can be implemented where ENQUEUE takes a single instruction and DEQUEUE takes a sequence of two instructions.",
+    "A queue can be implemented where ENQUEUE takes a sequence of three instructions and DEQUEUE takes a single instruction.",
+    "A queue can be implemented where both ENQUEUE and DEQUEUE take a single instruction each."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(C) is the answer. While ENQUEUE we REVERSE the stack, PUSH the element and then again REVERSE the stack. For DEQUE we simply POP the element.\n(Option (B) can be used to get the first element from the stack by doing a POP after REVERSE for DEQUEUE and PUSH for\\ ENQUEUE. But we have to restore the stack using REVERSE (otherwise next POP won't work) which means DEQUEUE actually needs 3 instructions and not 2)"
+  },
+  {
+   "n": 22,
+   "stem": "The result evaluating the postfix expression 10 5 + 60 6 / * 8 - is",
+   "options": [
+    "284",
+    "213",
+    "142",
+    "71"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "we have to keep symbol into stack and when we get two operands followed by operator ..we will apply operator on last two operands\nsymbol                     stack\n10                       10 (keep in stack)\n 5                 10 5 (keep in stack)\n+                  10 5 + = 10+5 = 15 ( apply operator on last 2 operands)\n60                 15 60 (keep in stack) \n6                  15 60 6 (keep in stack)\n/                        15 60 6 / = 15 10 ( apply operator on last  2 operands)\n*                      15 10 * = 150 ( apply operator on last 2 operands)\n8                     150 8 (Keep in stack)   \n-                  150 8 - = 150 - 8 = 142 (apply operator on last 2 operands)"
+  },
+  {
+   "n": 23,
+   "stem": "We have an implementation that supports the following operations on a stack (in the instructions below,  is the name of the stack).\n isempty (s) : returns  if  is empty, and  otherwise.\n top (s) : returns the top element of the stack, but does not pop the stack; returns  if the stack is empty.\n push (s,x) :  places  on top of the stack.\n pop(s) : pops the stack; does nothing if  is empty.\n Consider the following code:\n pop_ray_pop(x):\n  s=empty\n for i=1 to length(x):\n if (x[i] == '('):\n push(s, x[i])\n else:\n while (top(s)=='('):\n pop(s)\n end while\n push(s, ')')\n end if\n end for\n while not isempty(s):\n print top(s)\n pop(s)\n end while\n What is the output of this program when\n pop_ray_pop(\"(((()((())((((\")\n is executed?",
+   "options": [
+    "((((",
+    "))) ((((",
+    ")))",
+    "(((()))",
+    "()()"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First push (((( on stack. Now when ) comes pop all (((( and push ) on stack. Now push ((( and stack become )((( . Now when ) come it pop all ((( from stack and new stack become )). Again ) comes and stack become ))) . Now push (((( on stack and the stack becomes (((())). Now pop one by one and get option D as the answer"
+  },
+  {
+   "n": 24,
+   "stem": "Consider the following pseudocode that uses a stack\n declate a stack of characters\n while (there are more characters in the word to read)\n {\n read a character\n push the character on the stack\n }\n while ( the stack is not empty)\n {\n pop a chatacher off the stack\n write the character to the screen\n }\n Q.\n What is output for input \"geeksquiz\"?",
+   "options": [
+    "geeksquizgeeksquiz",
+    "ziuqskeeg",
+    "geeksquiz",
+    "ziuqskeegziuqskeeg"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since the stack data structure follows LIFO order. When we pop() items from stack, they are popped in reverse order of their insertion (or push())"
+  },
+  {
+   "n": 25,
+   "stem": "Following is an incorrect pseudocode for the algorithm which is supposed to determine whether a sequence of parentheses is balanced:\n \n declare a character stack \n while ( more input is available) \n { \n read a character \n if ( the character is a '(' ) \n     push it on the stack \n else if ( the character is a ')' and the stack is not empty ) \n     pop a character off the stack \n else\n     print \"unbalanced\" and exit\n } \n print \"balanced\"\n  \n Q.\n which of these unbalanced sequences does the above code think is balanced?",
+   "options": [
+    "((())",
+    "())(()",
+    "(()()))",
+    "(()))()"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "At the end of while loop, we must check whether the stack is empty or not. For input ((()), the stack doesn't remain empty after the loop."
+  }
+ ]
+}

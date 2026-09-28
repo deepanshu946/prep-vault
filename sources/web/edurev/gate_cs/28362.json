@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28362",
+ "title": "Test: Digital Logic - 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Digital Logic - 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a particular number system, the roots of the quadratic equation x² - 11x + 22 = 0 are x = 3 and x = 6. What is the base of this number system?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the quadratic equation: x² - 11x + 22 = 0\nThe roots of this equation are given as x = 3 and x = 6.\nLet the base of the number system be r.\nIn any base r, the sum of the roots and the product of the roots can be compared to the coefficients of the quadratic equation.\n Sum of the roots = 3 + 6 = 9 (in decimal).\n Product of the roots = 3 × 6 = 18 (in decimal).\nAccording to the given equation, the sum of roots is represented as 11 in base r, and the product of roots is represented as 22 in base r.\nConverting the sum of roots to decimal:\n(11)_r = 1 × r¹ + 1 × r⁰ = r + 1\nEquating this to the decimal sum of roots:\nr + 1 = 9\nr = 8\nLet's verify with the product of roots:\n(22)_r = 2 × r¹ + 2 × r⁰ = 2r + 2\nSubstitute r = 8:\n2(8) + 2 = 16 + 2 = 18 (which matches the decimal product).\nThus, the base of the number system is 8."
+  },
+  {
+   "n": 2,
+   "stem": "The following hexadecimal number (1E.43)16 is equivalent to",
+   "options": [
+    "(36.506)_8",
+    "(36.206)_8",
+    "(35.506)_8",
+    "5.506)_8"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If you want to convert a hexadecimal number into an octal number, the first thing you need to do is convert a hexadecimal number into binary form by writing the binary equivalent of each digit in the form of 4 bits. Once you write the number into binary form, you need to group the binary equivalent in 3 bits, then for each of the three bits, the respective digit is written.\n(1E.43)_16 = (0001 1110.0100 0011)_2\n= (00011110.01000011)_2\n= (011110.010000110)_2\n= (011 110.010 000 110)_2\n= (36.206)_8"
+  },
+  {
+   "n": 3,
+   "stem": "How many minimum bits are required to represent the decimal number 2026 in packed BCD format and standard binary format respectively?",
+   "options": [
+    "16 and 11",
+    "16 and 12",
+    "32 and 11",
+    "12 and 11"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1. Packed BCD Format:\nIn Binary Coded Decimal (BCD) format, each decimal digit is represented by a 4-bit binary sequence.\nThe decimal number 2026 has 4 digits (2, 0, 2, 6).\nMinimum bits required = 4 digits × 4 bits/digit = 16 bits.\n2. Standard Binary Format:\nTo represent a decimal number N in standard binary format, the number of bits n required must satisfy: 2^n > N.\nFor N = 2026:\n2^10 = 1024 (Not enough)\n2^11 = 2048 (Sufficient, as 2048 > 2026)\nThus, the minimum number of bits required in standard binary is 11 bits.\nThe minimum bits required are 16 and 11, respectively."
+  },
+  {
+   "n": 4,
+   "stem": "Consider a 4-to-1 multiplexer with data inputs I₀, I₁, I₂, I₃ and select lines S₁ and S₀ (where S₁ is the MSB). If I₀ = 0, I₁ = 1, I₂ = C', and I₃ = C, and the select lines are connected as S₁ = A and S₀ = B, what is the Boolean function F(A, B, C) implemented by the multiplexer?",
+   "options": [
+    "Σm(2, 3, 4, 7)",
+    "Σm(1, 2, 5, 7)",
+    "Σm(2, 4, 5, 7)",
+    "Σm(3, 4, 6, 7)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The output of a 4-to-1 multiplexer with select lines S₁ and S₀ is given by the Boolean expression:\nF = S₁' S₀' I₀ + S₁' S₀ I₁ + S₁ S₀' I₂ + S₁ S₀ I₃\nGiven the connections:\nSelect lines: S₁ = A, S₀ = B\nData inputs: I₀ = 0, I₁ = 1, I₂ = C', I₃ = C\nSubstitute these values into the expression:\nF = A' B' (0) + A' B (1) + A B' (C') + A B (C)\nF = A' B + A B' C' + A B C\nNow, expand these terms into standard sum-of-minterms form by including the missing variables:\n A' B = A' B (C + C') = A' B C + A' B C' = m₃ + m₂\n A B' C' = m₄\n A B C = m₇\nCombining all the minterms:\nF(A, B, C) = m₂ + m₃ + m₄ + m₇\nF(A, B, C) = Σm(2, 3, 4, 7)"
+  },
+  {
+   "n": 5,
+   "stem": "What is the minimum number of 2-input NAND gates required to implement a 2-input XOR gate?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A 2-input XOR gate outputs true when its inputs A and B differ. Its Boolean expression is Y = A ⊕ B = A'B + AB'.\nTo implement this function using only 2-input NAND gates, we require a minimum of 4 NAND gates. The connections are as follows:\n Gate 1: Connect inputs A and B to the first NAND gate.\n Output 1 = (A B)'\n Gate 2: Connect A and Output 1 to the second NAND gate.\n Output 2 = (A · (A B)')' = (A · (A' + B'))' = (A B')'\n Gate 3: Connect B and Output 1 to the third NAND gate.\n Output 3 = (B · (A B)')' = (B · (A' + B'))' = (A' B)'\n Gate 4: Connect Output 2 and Output 3 to the fourth NAND gate.\n Final Output = (Output 2 · Output 3)'\n = ((A B')' · (A' B)')'\n Applying De Morgan's Law:\n = (A B')'' + (A' B)'' = A B' + A' B = A ⊕ B\nTherefore, exactly 4 NAND gates are needed."
+  },
+  {
+   "n": 6,
+   "stem": "In the toggle mode, a JK flip-flop has",
+   "options": [
+    "J = 0, K = 1",
+    "J = 1, K = 1",
+    "J = 0, K = 0",
+    "J = 1, K = 0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Toggling means switching between the two states when output changes to its complement on applying clock signal. For example, suppose you assume the initial output to be X (1 or 0), then after toggling, the output state will be X' (0 or 1, respectively). Both j and k should be 1 for toggle in JK flip flop."
+  },
+  {
+   "n": 7,
+   "stem": "Consider a sequential circuit consisting of a T flip-flop and a D flip-flop. Let Q₁ and Q₀ be the outputs of the T and D flip-flops respectively. The inputs are connected as T = Q₀ and D = Q₁' (complement of Q₁). If the initial state is Q₁Q₀ = 00, what is the sequence of states (Q₁Q₀) for the next three clock cycles?",
+   "options": [
+    "01, 11, 10",
+    "01, 11, 00",
+    "10, 11, 01",
+    "01, 10, 00"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The sequential circuit consists of a T flip-flop and a D flip-flop with the following inputs:\nT = Q₀\nD = Q₁'\nThe next-state equations for the flip-flops are:\nFor the T flip-flop: Q₁_next = T ⊕ Q₁ = Q₀ ⊕ Q₁\nFor the D flip-flop: Q₀_next = D = Q₁'\nGiven the initial state is Q₁ Q₀ = 0 0, let's trace the states for the next three clock cycles:\nCycle 1:\nCurrent state: Q₁ = 0, Q₀ = 0\nQ₁_next = 0 ⊕ 0 = 0\nQ₀_next = 0' = 1\nNext state Q₁Q₀ = 01\nCycle 2:\nCurrent state: Q₁ = 0, Q₀ = 1\nQ₁_next = 1 ⊕ 0 = 1\nQ₀_next = 0' = 1\nNext state Q₁Q₀ = 11\nCycle 3:\nCurrent state: Q₁ = 1, Q₀ = 1\nQ₁_next = 1 ⊕ 1 = 0\nQ₀_next = 1' = 0\nNext state Q₁Q₀ = 00\nThe sequence of states for the next three clock cycles is 01, 11, 00."
+  },
+  {
+   "n": 8,
+   "stem": "In an 8-bit Johnson counter, what is the number of unused states?",
+   "options": [
+    "240",
+    "228",
+    "16",
+    "256"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For a counter with n flip-flops, the total number of possible states is given by 2^n.\nFor an 8-bit Johnson counter (n = 8):\n Total possible states = 2^8 = 256\nA Johnson counter utilizes only 2n states in its main sequence. These are the valid or used states.\n Total used states = 2 × 8 = 16\nThe number of unused states is the difference between the total possible states and the used states:\n Total unused states = 256 - 16 = 240\nTherefore, there are 240 unused states in an 8-bit Johnson counter."
+  },
+  {
+   "n": 9,
+   "stem": "A 4-bit ripple carry adder is constructed using four identical full adders. The propagation delay of each full adder is 20 ns from any input to the sum output, and 15 ns from any input to the carry output. What is the worst-case propagation delay of this 4-bit ripple carry adder?",
+   "options": [
+    "60 ns",
+    "65 ns",
+    "80 ns",
+    "50 ns"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The worst-case propagation delay of a ripple carry adder is the time taken from the application of inputs until the final sum and carry outputs are stable.\nFor an N-bit ripple carry adder built using full adders, the carry must ripple from the least significant bit (FA₀) through each subsequent stage up to the most significant bit (FA₃). \nGiven for each full adder:\nPropagation delay to generate carry (t_carry) = 15 ns\nPropagation delay to generate sum (t_sum) = 20 ns\nLet's calculate the timeline (assuming all inputs A, B, C_in are available at t = 0 ns):\n Stage 0 (FA₀):\n Carry out (C₁) is available at: 15 ns\n Stage 1 (FA₁):\n Carry out (C₂) is available at: C₁ + 15 ns = 15 + 15 = 30 ns\n Stage 2 (FA₂):\n Carry out (C₃) is available at: C₂ + 15 ns = 30 + 15 = 45 ns\n Stage 3 (FA₃):\n The final stage receives C₃ at 45 ns.\n Final carry out (C₄) is available at: 45 + 15 = 60 ns\n Final sum (S₃) is available at: 45 + 20 = 65 ns\nThe worst-case delay is the maximum time for all outputs to settle, which is determined by the final sum output S₃ at 65 ns. Therefore, the worst-case propagation delay is 65 ns."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the Boolean function F(A, B, C, D) = Σm(0, 1, 2, 3, 6, 12, 13, 14, 15). What is the number of essential prime implicants of this function?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the Boolean function F(A, B, C, D) = Σm(0, 1, 2, 3, 6, 12, 13, 14, 15).\nLet's place these minterms in a 4-variable K-map:\n Row 00 (A=0, B=0): m0, m1, m2, m3 are all 1s.\n Row 01 (A=0, B=1): m4=0, m5=0, m6=1, m7=0.\n Row 11 (A=1, B=1): m12, m13, m14, m15 are all 1s.\n Row 10 (A=1, B=0): m8, m9, m10, m11 are all 0s.\nNow, let's group the 1s to find the Prime Implicants (PIs):\n The four 1s in row 00 (m0, m1, m2, m3) form a quad. This gives the term A'B'.\n The four 1s in row 11 (m12, m13, m14, m15) form a quad. This gives the term AB.\n The 1 at m6 can be grouped with m2 to form a pair (m2, m6), giving the term A'CD'.\n The 1 at m6 can also be grouped with m14 to form a pair (m6, m14), giving the term BCD'.\nThese four groups (A'B', AB, A'CD', BCD') are all the Prime Implicants.\nNext, we identify the Essential Prime Implicants (EPIs). An implicant is essential if it covers at least one minterm that is not covered by any other prime implicant.\n A'B': Covers m0, m1, and m3 exclusively (no other PI covers them). It is an EPI.\n AB: Covers m12, m13, and m15 exclusively. It is an EPI.\n A'CD' (m2, m6) & BCD' (m6, m14): The minterms m2 and m14 are already covered by the EPIs above. The only remaining uncovered minterm is m6. Since m6 can be covered by either A'CD' or BCD', neither of these two PIs contains a minterm that is exclusively covered by it alone. Thus, neither is an essential prime implicant.\nTherefore, there are exactly 2 essential prime implicants (A'B' and AB)."
+  }
+ ]
+}

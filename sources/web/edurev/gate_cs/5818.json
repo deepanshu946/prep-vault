@@ -1,0 +1,552 @@
+{
+ "url": "https://edurev.in/test/5818",
+ "title": "Test: Syntax Directed Translation- 1\t",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Syntax Directed Translation- 1\t - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "To evaluate an expression without any embedded function calls",
+   "options": [
+    "One stack is enough.",
+    "Two stacks are needed.",
+    "As many stacks as the height of the expression tree are needed.",
+    "A Turing machine is needed in the general case."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "► Expression without any calls in it ⇒ 1+2*3-4\n► Expression with embedded calls ⇒ 1 + fun1(a,b,c) *fun2(3.4,58) - fun3(x,yz);\nFirst we can convert Infix to Postfix using single stack (Using it as operator stack)\nThen we can evaluate that expression using Single stack."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the expression tree shown. Each leaf represents a numerical value, which can either be 0 or 1. Over all possible choices of the values at the leaves, the maximum possible value of the expression represented by the tree is ___.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://gateoverflow.in/?qa=blob&amp;qa_blobid=7183521350271101016"
+   ],
+   "stem_imgs": [
+    "https://gateoverflow.in/?qa=blob&amp;qa_blobid=7183521350271101016"
+   ],
+   "opt_imgs": [],
+   "explanation": "at left  leafs\n+   -----> (1,1)=2         intermediate + ------->  2-(-1)=3    -  -------->(0,1)=-1\nat right leafs\n-  minus ------->(1,0)=1       intermediate   +    ------> 1+2=3 +     ------------->(1,1)=2\nat root   + -------> 3+3=6"
+  },
+  {
+   "n": 3,
+   "stem": "Which one of the following grammars is free from left recursion?",
+   "options": [
+    "B → c",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_819e51a7-47bd-44ca-b473-04b03ca2e82c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_da965110-8500-4c79-bbdd-a9bbb8612baf_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_01822b3d-7ae8-4446-abef-6800367cc502_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b539f5fd-84da-45f3-9c20-2e920ee73a22_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_819e51a7-47bd-44ca-b473-04b03ca2e82c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_da965110-8500-4c79-bbdd-a9bbb8612baf_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_01822b3d-7ae8-4446-abef-6800367cc502_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b539f5fd-84da-45f3-9c20-2e920ee73a22_lg.PNG"
+    ]
+   ],
+   "explanation": "Option (b) is free from left recursion. No direct left recursion. No indirect left recursion."
+  },
+  {
+   "n": 4,
+   "stem": "The number of possible min-heaps containing each value from {1, 2, 3, 4, 5, 6, 7} exactly once is _______.",
+   "options": [
+    "80",
+    "8",
+    "20",
+    "210"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Set minimum element as root (i.e 1), now 6 are remaining and left subtree will have 3 elements, each left subtree combination can be permuted in 2! ways.\nTotal ways to design min-heap with 7-elements =  *2! * 2! = 20*2*2 = 80\nAlternative approach – Total number of min or max heap tree with 1 to N elements are using recurrence relation:\nT(N) = (N-1)Ck * T(k) * T(N-k-1), were k = number of nodes on left subtree\n T(1) = 1 T(2) = 1 T(3) = 2 T(4) = 3C2 * T(2) * T(1) = 3 T(5) = 4C3 * T(3) * T(1) = 8 T(6) = 5C3 * T(3) * T(2) = 20 T(7) = 5C3 * T(3) * T(3) = 80\nSo, answer is 80."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following features cannot be captured by context-free grammars?",
+   "options": [
+    "Syntax of if-then-else statements.",
+    "Syntax of recursive procedures.",
+    "Whether a variable has been declared before its use.",
+    "Variable names of arbitrary length."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since CFG's are used to show syntactic rules while designing compiler, and syntactic rules don't check for meaningful things such as if a variable has been declared before its use or not. Such things are meant to be handled by Semantic Analysis phase (requires power of a context sensitive grammar).\nFor D, a regular expression does not restrict the string length. Languages have restriction for variable name length for storing purpose like in symbol table.\nFor A, if then else is inherently ambiguous. But CFG can represent inherently ambiguous languages just that there are more than one parse trees possible for some strings."
+  },
+  {
+   "n": 6,
+   "stem": "Consider a grammar with the following productions\n \n The above grammar is:",
+   "options": [
+    "Context free",
+    "Regular",
+    "Context sensitive",
+    "LR(k)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1a666b08-ad2d-40a7-aa83-96080ed07fbe_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1a666b08-ad2d-40a7-aa83-96080ed07fbe_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S∝ ->\nThis violates the conditions of context-free and hence the grammar becomes context-sensitive."
+  },
+  {
+   "n": 7,
+   "stem": "The grammar whose productions are\n -> if id then <stmt>\n -> if id then <stmt> else <stmt>\n -> id := id\n is ambiguous because",
+   "options": [
+    "the sentence\n if a then if b then c:= d\n has more than two parse trees",
+    "the left most and right most derivations of the sentence\n if a then if b then c:= d\n give rise to different parse trees",
+    "the sentence if a then\n if b then c:= d else c:= f\n has more than two parse trees",
+    "the sentenceif a then\n if b then c:= d else c:= f\n has two parse trees"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "if a then if b then c: = d else c:= f  has two parse trees as follows:\n1. if a then (if b then c:= d) else c:= f 2. and if a then (if b then c:=d else c:= f)"
+  },
+  {
+   "n": 8,
+   "stem": "In the following grammar\n \n Which of the following is true?",
+   "options": [
+    "is left associative while '* ' is right associative.",
+    "Both  and '* ' are left associative.",
+    "is right associative while ' *' is left associative.",
+    "None of the above."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_02ae2376-a369-4513-a148-6322c7e5f4e4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5b3d2161-2a4f-40a0-aaa7-5bc6f01f50b7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5b3d2161-2a4f-40a0-aaa7-5bc6f01f50b7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5b3d2161-2a4f-40a0-aaa7-5bc6f01f50b7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_02ae2376-a369-4513-a148-6322c7e5f4e4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5b3d2161-2a4f-40a0-aaa7-5bc6f01f50b7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5b3d2161-2a4f-40a0-aaa7-5bc6f01f50b7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5b3d2161-2a4f-40a0-aaa7-5bc6f01f50b7_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "It will be A. For multiple ' ', the derivation is possible only via ' ' which is on left side of ' ' in the production. Hence it is left associative. \nFor multiple '* ', the derivation is possible only via '* ' which is on the right side of ' ' in the production. Hence it is right associative. \nIf both left and right derivations were possible, the grammar would have been ambiguous and we couldn't have given associativity."
+  },
+  {
+   "n": 9,
+   "stem": "A grammar that is both left and right recursive for a non-terminal, is:",
+   "options": [
+    "Ambiguous",
+    "Unambiguous",
+    "Information is not sufficient to decide whether it is ambiguous or unambiguous",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let grammar is like this :\n\nThis grammar is left as well as right recursive but still unambiguous.. A is useless production but still part of grammar..\nA grammar having both left as well as right recursion may or may not be ambiguous ..\nLet's take a grammar say \n\nNow, according to the link https://en.wikipedia.org/wiki/Formal_grammar\nFor a grammar G, if we have L(G) then all the strings/sentences in this language can be produced after some finite number of steps .\nBut, for the grammar\n\nCan we produce any string after a finite number of steps ? NO, and hence language of this grammar is empty set {} .\nHence, If a grammar is having both left and right recursion, then grammar may or may not be ambiguous ."
+  },
+  {
+   "n": 10,
+   "stem": "Given the following expression grammar:\n \n Which of the following is true?",
+   "options": [
+    "*has higher precedence than +",
+    "- has higher precedence than*",
+    "+ and - have same precedence",
+    "+ has higher precedence than *"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6088bdc5-820e-4279-ac67-afdb0c2000b9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6088bdc5-820e-4279-ac67-afdb0c2000b9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Operator which is at lower level in the grammar is termed to have higher precedence."
+  },
+  {
+   "n": 11,
+   "stem": "Which of the following statements is false?",
+   "options": [
+    "An unambiguous grammar has same leftmost and rightmost derivation.",
+    "An LL(1) parser is a top-down parser.",
+    "LALR is more powerful than SLR.",
+    "An ambiguous grammar can never be LR(k) for any k."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A) We can not have different Left Most Derivation and Right Most Derivation parse trees BUT we can certainly have different LMD and RMD for a given string.(LMD and RMD here refers to the order of various productions used for derivation which could be different.)\n(D) is wrong w.r.t. question because IT IS TRUE that any LR(k) IS NEVER AMBIGUOUS and so an ambiguous can never be an LR(K) for any k, no matter how large k becomes.\n(B) and (C) can not be the answer because LL(1) is TOP-DOWN parser and LALR is powerful than SLR. So both are TRUE."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the grammar shown below\n S → i E t S S’ | a\n S’ → e S | ε\n E → b\n In the predictive parse table, M, of this grammar, the entries M[S’ , e] and M[S’ , $] respectively are",
+   "options": [
+    "{S’ → e S} and {S’ → e}",
+    "{S’ → e S} and {}",
+    "{S’ → ε} and {S’ → ε}",
+    "{S’ → e S, S’→ ε} and {S’ → ε}"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "Consider the translation scheme shown below.\n \n Here num is a token that represents an integer and num.val represents the corresponding integer value. For an input string ‘9 + 5 + 2’, this translation scheme will print",
+   "options": [
+    "9 + 5 + 2",
+    "9 5 + 2 +",
+    "9 5 2 + +",
+    "+ + 9 5 2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_be180ef8-b8ab-413a-b2a9-4d96b4ba590c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_be180ef8-b8ab-413a-b2a9-4d96b4ba590c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us make the parse tree for 9+5+2 in top down manner, left first derivation.\nSteps:\nExapnd S-> TR\napply T-> Num...\napply R -> +T...\napply T->Num...\napply R-> +T..\napply T-> Num..\napply R-> epsilon\nAfter printing through the print statement in the parse tree formed you will get the answer as 9 5 + 2 +."
+  },
+  {
+   "n": 14,
+   "stem": "Consider the grammar with the following translation rules and E as the start symbol\n                            \n \n                            \n Compute E.value for the root of the parse tree for the expression:2 # 3 & 5 # 6 & 4",
+   "options": [
+    "200",
+    "180",
+    "160",
+    "40"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_19a0e76f-3aae-4357-95a6-e1322d668659_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_31aa3ceb-f2a7-4c67-bfa3-32127534bfef_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e8757d17-b8d8-436c-bbe0-ad33e5d969bf_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_19a0e76f-3aae-4357-95a6-e1322d668659_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_31aa3ceb-f2a7-4c67-bfa3-32127534bfef_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e8757d17-b8d8-436c-bbe0-ad33e5d969bf_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can do it in a simple manner.\nHere # is multiplication and & is addition by semantics rules given in the question and by observation of productions.\nhere &(+) is higher precedence than #(*). bcoz & is far from starting symbol.\nand both &,# are left associative so we can solve the express in this way ((2*(3+5))*(6+4)) =160 so ans should be (C)."
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following grammar rules violate the requirements of an operator grammar? P, Q, R are nonterminals, and r, s, t are terminals.",
+   "options": [
+    "(I) only",
+    "(I) and (III) only",
+    "(II) and (III) only",
+    "(III) and (IV) only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_875ea592-76d9-4d10-aaa6-26f6072db9e7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_875ea592-76d9-4d10-aaa6-26f6072db9e7_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "because operator grammer  does not contain  1)  nullable variable  2) 2 adjacent non-terminal on rhs of production"
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following grammar G:\n \n Let N_a(ω) and Nb(ω)  denote the number of a’s and b’s in a string ω respectively.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_236001b7-966f-46a6-8993-5cec31ca1cae_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_870acd54-b2cb-4826-984e-cec0717bf0d6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b0785242-2c13-4d35-9064-18fb65fdbdaa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_19e59451-1a55-44d2-8737-c66df4c9d052_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_879bf570-3aea-4849-a666-e77b33f67910_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ef116f7d-7466-47f5-bc44-55caf025df11_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_236001b7-966f-46a6-8993-5cec31ca1cae_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_870acd54-b2cb-4826-984e-cec0717bf0d6_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b0785242-2c13-4d35-9064-18fb65fdbdaa_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_19e59451-1a55-44d2-8737-c66df4c9d052_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_879bf570-3aea-4849-a666-e77b33f67910_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ef116f7d-7466-47f5-bc44-55caf025df11_lg.PNG"
+    ]
+   ],
+   "explanation": "above CFG generate string b, aaa.. b will eliminate options A and D aaa eliminate options B.\nC is answer i.e. number of a = 3k, k = 0,1,2...."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the grammar:\n \n For a sentence , the handles in the right-sentential form of the reduction are:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b4b533ef-7a86-442e-9728-a1d10e58474d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/f0cfade2-ad14-4761-be33-53b0673f64c3_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d8f45331-6440-4f7d-82f5-62e31b74a198_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_72418870-cc9c-4ba6-99b0-71bf7480891f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_43a83825-04fe-468c-999e-b44600a9ab2a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8565d98a-cc26-40ef-9769-bf2c984a1807_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b4b533ef-7a86-442e-9728-a1d10e58474d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/f0cfade2-ad14-4761-be33-53b0673f64c3_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d8f45331-6440-4f7d-82f5-62e31b74a198_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_72418870-cc9c-4ba6-99b0-71bf7480891f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_43a83825-04fe-468c-999e-b44600a9ab2a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8565d98a-cc26-40ef-9769-bf2c984a1807_lg.PNG"
+    ]
+   ],
+   "explanation": "n+n*n\nE+n*n\nE*n\nE\nstring in red indicates handle here"
+  },
+  {
+   "n": 18,
+   "stem": "Consider the following statements about the context free grammar\n \n I. G is ambiguous\n II. G produces all strings with equal number of a's and b's\n III. G can be accepted by a deterministic PDA\n Which combination below expresses all the true statements about ?",
+   "options": [
+    "I only",
+    "I and III only",
+    "II and III only",
+    "I, II and III"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c4c52107-56eb-406c-ab57-7012b1d3435e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c4c52107-56eb-406c-ab57-7012b1d3435e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1.G is ambiguous. E.g. the string  has multiple derivation trees like\n\nII. False.  does not produce all strings with equal no. of `s and `s. ( cannot be generated).\nIII. True. The given grammar G generates the language , which is Regular and therefore also DCFL. So, a DPDA can be designed for G ."
+  },
+  {
+   "n": 19,
+   "stem": "Which one of the following grammars generates the language",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b4ef4229-6b5b-4306-be81-f88936f78dfd_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ad48b701-04bb-47bb-9be5-3ba896b57d83_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3d832fb0-5eb9-416f-a3cf-98973a65e8d9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_82b509d7-36fb-4bac-9279-e066b70452ff_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_76ebdf06-27e6-457e-9bad-0c6aab63532f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b4ef4229-6b5b-4306-be81-f88936f78dfd_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ad48b701-04bb-47bb-9be5-3ba896b57d83_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3d832fb0-5eb9-416f-a3cf-98973a65e8d9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_82b509d7-36fb-4bac-9279-e066b70452ff_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_76ebdf06-27e6-457e-9bad-0c6aab63532f_lg.PNG"
+    ]
+   ],
+   "explanation": "as A will generate a or aa or aaa... i,e a+ ,  so S→ AC will generate a^+a^nb^n , i.e a^ib^j i>j"
+  },
+  {
+   "n": 20,
+   "stem": "Consider the grammar with non-terminals N= {S,C,S_1} terminals T = {a,b,i,t,e} with S as the start symbol, and the following set of rules:\n \n The grammar is NOT LL(1) because:",
+   "options": [
+    "It is left recursive",
+    "It is right recursive",
+    "It is ambiguous",
+    "It is not context-free"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ade336f3-9f6a-40ca-a9c9-dee966cd4bf4_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ade336f3-9f6a-40ca-a9c9-dee966cd4bf4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A  LL(1) grammar doesn’t give to multiple entries in a single cell of its parsing table. It has only single entry in a single cell, hence it should be unambiguous. \nOption A is wrong. Grammar is not left recursive. For a grammar to be left recursive a production should be of form A->Ab, where A is a single Non-Terminal and b is any string of grammar symbols.\nOption B is wrong. Because a right recursive grammar has nothing to do with LL(1).\nOption D is wrong. Because the given grammar is clearly a Context Free Grammar. A grammar is CFG if it has productions of the form A->(V∪ T)* , where A is a single non-terminal and V is a set of Non-terminals and T is a set of Terminals. \nHence Option C should be the correct one. i.e. the grammar is ambiguous.\nBut let’s see how the grammar is ambiguous.\nIf the grammar is ambiguous then it should give multiple entry in a cell while making its parsing table. And Parse table is made with the aid of two functions : FIRST and FOLLOW.\nA parsing table of a grammar will not have multiple entries in a cell( i.e. will be a LL(1) grammar) if and only if the following conditions hold for each production of the form A->α|β\n1) FIRST(α)  ∩ FIRST(β) =   Φ\n2) if FIRST(α) contains ‘ ε ‘ then FIRST(α) ∩ FOLLOW (A) =  Φ and vice-versa.\nNow,\nFor the production , S->iCtSS1|a, rule 1 is satisfied, because FIRST(iCtSS1) ∩ FIRST(a) = {i} ∩ {a} = Φ\nFor the production, S1->eS|ε, rule 1 is satisfied, as FIRST(eS) ∩ FIRST(ε) = {e} ∩ {ε} = Φ   .  But here due to ‘ε’ in FIRST, we have to check for rule 2. FIRST(eS)  ∩ FOLLOW(S1) = {e} ∩ {e, $} ≠ Φ .  Hence rule 2 fails in this production rule. Therefore there will be multiple entries in the parsing table, hence the grammar is ambiguous and not LL(1)."
+  }
+ ]
+}

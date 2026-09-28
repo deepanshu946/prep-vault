@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/14404",
+ "title": "Test: Introduction & IP Addressing- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Introduction & IP Addressing- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In classful IP addressing, how many bits are allocated for the Network ID in a Class C IP address?",
+   "options": [
+    "8",
+    "16",
+    "24",
+    "32"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In classful IP addressing, an IPv4 address is 32 bits long and is divided into a Network ID and a Host ID. The bit allocation varies depending on the class:\n Class A: 8 bits are reserved for the Network ID and 24 bits for the Host ID.\n Class B: 16 bits are reserved for the Network ID and 16 bits for the Host ID.\n Class C: 24 bits are reserved for the Network ID and 8 bits for the Host ID.\nTherefore, in a Class C IP address, 24 bits are allocated for the Network ID."
+  },
+  {
+   "n": 2,
+   "stem": "You are working with a network that is 172.16.0.0 and would like to support 600 hosts per subnet. What subnet mask should you use?",
+   "options": [
+    "255.255.192.0",
+    "255.255.224.0",
+    "255.255.252.0",
+    "None of the options"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nIn class B, the first two octets(16 bits) represent network address and out of these 16 bits first two bits are fixed(10) to specify that its class B and the remaining 14 bits represent 2^14 networks, and each network has 2^16 - 2 host.\nSo,\nIPv4 address: 32 bits\nNetwork Id = 16 bits\nSince there are 600 Host ID\n∴ Host ID = ⌈log_2 600⌉= 10\nIP address = Network ID + Subnet ID + Host ID\n32 = 16 + Subnet ID + 10\n∴ Subnet ID = 6\nIn subnet mask, all host id bits are 0 and network id, subnet id are 1’s\nNetwork ID + Subnet ID = 6 + 16 = 22 bits\nsubnet mask: 11111111. 11111111. 11111100.00000000\nsubnet mask: 255. 255.252.0"
+  },
+  {
+   "n": 3,
+   "stem": "A router has the following CIDR entries in its routing table:\n\n\n\nDestinationInterface\n131.22.0.0/15Eth0\n131.22.0.0/16Eth1\n131.23.0.0/16Eth2\nDefaultEth3\n\n\nIf a packet arrives at the router with the destination IP address 131.23.151.76, to which interface will it be forwarded?",
+   "options": [
+    "Eth0",
+    "Eth1",
+    "Eth2",
+    "Eth3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - Eth2\n\nRouting decisions use the longest-prefix match rule: the route with the largest prefix length (most specific subnet mask) that matches the destination address is chosen.\n\nA route with prefix length /16 is more specific than one with prefix length /15 and the default route, so any matching /16 entry takes precedence over those.\n\nWhen more than one route has the same prefix length, the router selects the route whose network prefix actually matches the destination address; the matching /16 entry is therefore selected.\n\nHence the packet is forwarded via Eth2."
+  },
+  {
+   "n": 4,
+   "stem": "Match List - I with List - II.\n \n Choose the correct answer from the options given below:",
+   "options": [
+    "(A) - (II), (B) - (III), (C) - (I), (D) - (IV)",
+    "(A) - (I), (B) - (IV), (C) - (II), (D) - (III)",
+    "(A) - (I), (B) - (II), (C) - (IV), (D) - (III)",
+    "(A) - (III), (B) - (IV), (C) - (II), (D) - (I)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0ee892ce-aeb8-4f7e-8a86-42ba1240afec_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0ee892ce-aeb8-4f7e-8a86-42ba1240afec_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is A - III, B - IV, C - II, D - I\n10.20.30.40 (A):\nThis IP address falls within the range of 1.0.0.0 to 126.0.0.0, which is designated for Class A. So, A matches with III.\n210.20.30.3 (B):\nThis IP address falls within the range of 192.0.1.0 to 223.255.254.0, which is designated for Class C. So, B matches with IV.\n180.30.100.10 (C):\nThis IP address falls within the range of 128.1.0.0 to 191.255.0.0, which is designated for Class B. So, C matches with II.\n252.5.15.11 (D):\nThis IP address falls within the range of 240.0.0.0 to 255.255.255.255, which is designated for Class E. So, D matches with I.\nTherefore, the correct option is A - III, B - IV, C - II, D - I. So, the correct option is 4)."
+  },
+  {
+   "n": 5,
+   "stem": "The IP address _______ is used by hosts when they are being booted.",
+   "options": [
+    "0.0.0.0",
+    "1.0.0.0",
+    "1.1.1.1",
+    "255.255.255.255"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is option A.\nIn IPv4 0.0.0.0 is used for the default route. IP address 0.0.0.0 is used by hosts when they are being booted. If the packet's destination address is unknown, and the default route is unknown, but the default route is present in the router's routing table, the packet is not discarded but forwarded to the next router.\n∴ Hence the correct answer is 0.0.0.0."
+  },
+  {
+   "n": 6,
+   "stem": "A company is granted the network block 201.70.64.0/21. The network administrator needs to divide this network into 6 subnets, where each subnet must support at least 250 usable host IP addresses. Which of the following is a valid subnet mask that satisfies these requirements?",
+   "options": [
+    "255.255.255.0",
+    "255.255.255.128",
+    "255.255.255.224",
+    "255.255.254.0"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 255.255.255.0\n\nRequired usable hosts per subnet: 250. The formula for usable hosts is 2^h - 2, where h is the number of host bits.\n\nFind smallest h with 2^h - 2 ≥ 250. 2^7 - 2 = 126 (insufficient), and 2^8 - 2 = 254 (sufficient). Thus h = 8.\n\nWith h = 8, the subnet prefix length is /24 (because 32 - h = 24), which corresponds to dotted mask 255.255.255.0.\n\nCheck count of subnets available: starting block is /21. Number of /24 subnets inside a /21 is 2^24-21 = 2^3 = 8, and 8 ≥ 6, so enough subnets are available.\n\nWhy other masks fail: 255.255.254.0 (/23) gives 2^9 - 2 = 510 usable hosts (satisfies host count) but yields only 2^23-21 = 4 subnets inside the /21 (insufficient for 6 subnets). 255.255.255.128 (/25) gives 2^7 - 2 = 126 usable hosts, and 255.255.255.224 (/27) gives 2^5 - 2 = 30 usable hosts; both are below the required 250.\n\nTherefore, 255.255.255.0 is the correct subnet mask because it provides at least 250 usable hosts per subnet and allows at least 6 subnets within the given block."
+  },
+  {
+   "n": 7,
+   "stem": "In the IPv4 addressing format, the number of networks allowed under Class C addresses is",
+   "options": [
+    "2^14",
+    "2^7",
+    "2^21",
+    "2^24"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "IPv4 address: 32 bits\nIP address = Network ID + Host ID\nNetwork ID + Host ID =32\nPREFIX is the part of the Network ID"
+  },
+  {
+   "n": 8,
+   "stem": "An IP packet has arrived with the first 8 bits as 0100 0010. Which of the following is correct ?",
+   "options": [
+    "The number of hops this packet can travel is 2",
+    "The total number of bytes in header is 16 bytes.",
+    "The upper layer protocol is ICMP",
+    "The receiver rejects the packet"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept\nMinimum header size of IPv4 = 20 byte\nMaximum header size of IPv4 = 60 byte\nHeader length field in the IPv4 header is 4 bits.\nMaximum possible value (1111) = 15\nThe scaling factor of 6015=4 is introduced\nIP header: \n \nBut the first 8 bits in the Question are 0100 0010.\nThe first 4 bits indicate the version which is IPv4 (0100)\nNow the next four bit indicates Header length (bits decimal value × 4) which is 2 × 4 = 8 bytes\nwhich is not possible since the minimum header length for IPv4 is 20 bytes.\nHence Receiver will reject the packet.\nTherefore option D is the correct answer."
+  },
+  {
+   "n": 9,
+   "stem": "Two computers A and B are configured as follows: A has IP address 203.197.2.53 and subnet mask 255.255.128.0, B has IP address 203.197.75.201 and subnet mask 255.255.192.0. What one of the following statement is true?",
+   "options": [
+    "A and B both assume they are on the same network",
+    "B assumes, A is on same network, A assumes B is on different network",
+    "A assumes, B is on same network, but B assumes, A is on a different network",
+    "A and B both assume they are on different network"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is A assumes, B is on same network, but B assumes, A is on a different network\nGiven Information:\nComputer A:IP Address: 203.197.2.53\nSubnet Mask: 255.255.128.0\n\nComputer B:IP Address: 203.197.75.201\nSubnet Mask: 255.255.192.0\n\nStep 1: Calculate the Network Address for A\n1. Convert the Subnet Mask to Binary:\nSubnet Mask A: 255.255.128.0 \nIn binary: 11111111.11111111.10000000.00000000\n2. Convert the IP Address to Binary:\nIP Address A: 203.197.2.53 \nIn binary: 11001011.11000101.00000010.00110101\n3. Perform Bitwise AND:\nNetwork Address A:\n\nStep 2: Calculate the Network Address for B\n1. Convert the Subnet Mask to Binary:\nSubnet Mask B: 255.255.192.0\nIn binary: 11111111.11111111.11000000.00000000\n2. Convert the IP Address to Binary:\nIP Address B: 203.197.75.201 \nIn binary: 11001011.11000101.01001011.11001001\n​3. Perform Bitwise AND:\nNetwork Address B:\n\nSummary of Network Addresses:\nNetwork Address A: 203.197.0.0\nNetwork Address B: 203.197.64.0\nStep 3: Determine Network Assumptions\nFor Computer A (203.197.2.53):It calculates its network address as 203.197.0.0.\nIt considers Computer B (203.197.75.201) as being on the same network if the IP falls within the same network address range.\n\nFor Computer B (203.197.75.201):It calculates its network address as 203.197.64.0.\nSince 203.197.2.53 does not fall within the range of 203.197.64.0, it assumes that A is on a different network.\n\nConclusion\nComputer A assumes that Computer B is on the same network.\nComputer B assumes that Computer A is on a different network.\nThus, the correct option is indeed: c) A assumes B is on the same network, but B assumes A is on a different network."
+  },
+  {
+   "n": 10,
+   "stem": "What flavour of Network Address Translation can be used to have one IP address allow many users to connect to the global internet?",
+   "options": [
+    "NAT",
+    "Static",
+    "Dynamic",
+    "PAT"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "PAT (Port Address Translation):\nAllows a one to many approaches to network address translation (NAT)\nPermits multiple devices on a LAN to be mapped to a single public IP address.\nGoal of PAT is to conserve IP address\nMost home networks use PAT.\nThousands of users can be connected to the internet by using one public address.\nStatic NAT:\nA single private IP address is mapped with single public IP address.\nUsed in web hosting.\nPrivate IP address is translated to a public IP address.\nDynamic NAT:\nMultiple private IP address are mapped to a pool of public IP address.\nUsed when we know the number of fixed user wants to access the internet at any time.\nSo,\nFrom above concepts we can say that PAT is used can be used to have one IP address allow many users to connect to the global internet."
+  }
+ ]
+}

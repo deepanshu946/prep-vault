@@ -1,0 +1,725 @@
+{
+ "url": "https://edurev.in/test/3330",
+ "title": "Test: Trees- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Trees- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a binary tree, for every node the difference between the number of nodes in the left and right subtrees is at most 2. If the height of the tree is h > 0, then the minimum number of nodes in the tree is:",
+   "options": [
+    "2^h - 1",
+    "2^h - 1 + 1",
+    "2^h - 1",
+    "2^h"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let there be n(h) nodes at height h.\nIn a perfect tree where every node has exactly two children, except leaves, following recurrence holds.\nn(h) = 2*n(h-1) + 1\nIn given case, the numbers of nodes are two less, therefore\nn(h) = 2*n(h-1) + 1 - 2\n= 2*n(h-1) - 1 Now if try all options, only option (b) satisfies above recurrence.\nLet us see option (B) n(h) = 2^h - 1 + 1\nSo if we substitute n(h-1) = 2^h-2 + 1, we should get n(h) = 2^h-1 + 1\nn(h) = 2*n(h-1) - 1\n= 2*(2^h-2 + 1) -1\n= 2^h-1 + 1."
+  },
+  {
+   "n": 2,
+   "stem": "Breadth First Search (BFS) is started on a binary tree beginning from the root vertex. There is a vertex t at a distance four from the root. If t is the n-th vertex in this BFS traversal, then the maximum possible value of n is ________ [This Question was originally a Fill-in-the-blanks Question]",
+   "options": [
+    "15",
+    "16",
+    "31",
+    "32"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It would be node number 31 for given distance 4. For example if we consider at distance 2, below highlighted node G can be the farthest node at position 7."
+  },
+  {
+   "n": 3,
+   "stem": "In a binary tree, the number of internal nodes of degree 1 is 5, and the number of internal nodes of degree 2 is 10. The number of leaf nodes in the binary tree is",
+   "options": [
+    "10",
+    "11",
+    "12",
+    "15"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a binary tree, the number of leaf nodes is always 1 more than number of internal nodes with 2 children, refer\nSo, Number of Leaf Nodes = Number of Internal nodes with 2 children + 1 Number of Leaf Nodes = 10 + 1 Number of Leaf Nodes = 11"
+  },
+  {
+   "n": 4,
+   "stem": "The following three are known to be the preorder, inorder and postorder sequences of a binary tree. But it is not known which is which.\n MBCAFHPYK\n KAMCBYPFH\n MABCKYFPH\n Pick the true statement from the following.",
+   "options": [
+    "I and II are preorder and inorder sequences, respectively",
+    "I and III are preorder and postorder sequences, respectively",
+    "II is the inorder sequence, but nothing more can be said about the other two sequences",
+    "II and III are the preorder and inorder sequences, respectively"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The approach to solve this question is to first find 2 sequences whose first and last element is same. The reason being first element in the Pre-order of any binary tree is the root and last element in the Post-order of any binary tree is the root. Looking at the sequences given,\nPre-order = KAMCBYPFH Post-order = MBCAFHPYK Left-over sequence MABCKYFPH will be in order. Since we have all the traversals identified, let's try to draw the binary tree if possible.\n\nI. Post order\nII. Pre order\nIII. Inorder"
+  },
+  {
+   "n": 5,
+   "stem": "A binary tree with n > 1 nodes has n_1, n_2 and n_3 nodes of degree one, two and three respectively. The degree of a node is defined as the number of its neighbors. n_3 can be expressed as",
+   "options": [
+    "n_1 + n_2 - 1",
+    "n_1 - 2",
+    "[((n_1 + n_2)/2)]",
+    "n_2 - 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "A binary tree with n > 1 nodes has n_1, n_2 and n_3 nodes of degree one, two and three respectively. The degree of a node is defined as the number of its neighbors.\n Starting with the ques 5, while there remains a node v of degree two in the tree, add an edge between the two neighbors of v and then remove v from the tree. How many edges will remain at the end of the process?",
+   "options": [
+    "2 * n_1 - 3",
+    "n_2 + 2 * n_1 - 2",
+    "n_3 - n_2",
+    "n_2 + n_1 - 2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "Following function is supposed to calculate the maximum depth or height of a Binary tree -- the number of nodes along the longest path from the root node down to the farthest leaf node.\n int maxDepth(struct node* node)\n {\n    if (node==NULL)\n         return 0;\n    else\n    {\n          /* compute the depth of each subtree */\n         int lDepth = maxDepth(node->left);\n         int rDepth = maxDepth(node->right);\n        /* use the larger one */\n        if (lDepth > rDepth)\n            return X;\n     else return Y;\n      }\n }\n  \n Q. What should be the values of X and Y so that the function works correctly?",
+   "options": [
+    "X = lDepth, Y = rDepth",
+    "X = lDepth + 1, Y = rDepth + 1",
+    "X = lDepth - 1, Y = rDepth -1",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If a tree is not empty, height of tree is MAX(Height of Left Subtree, Height of Right Subtree) + 1 See program to Find the Maximum Depth or Height of a Tree for more details."
+  },
+  {
+   "n": 8,
+   "stem": "What is common in three different types of traversals (Inorder, Preorder and Postorder)?",
+   "options": [
+    "Root is visited before right subtree",
+    "Left subtree is always visited before right subtree",
+    "Root is visited after left subtree",
+    "All of the above",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The order of inorder traversal is LEFT ROOT RIGHT The order of preorder traversal is ROOT LEFT RIGHT The order of postorder traversal is LEFT RIGHT ROOT In all three traversals, LEFT is traversed before RIGHT"
+  },
+  {
+   "n": 9,
+   "stem": "The inorder and preorder traversal of a binary tree are d b e a f c g and a b d e c f g, respectively. The postorder traversal of the binary tree is:",
+   "options": [
+    "d e b f g c a",
+    "e d b g f c a",
+    "e d b f g c a",
+    "d e f g b c a"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Below is the given tree."
+  },
+  {
+   "n": 10,
+   "stem": "What does the following function do for a given binary tree?\n int fun(struct node *root)\n {\n    if (root == NULL)\n        return 0;\n    if (root->left == NULL && root->right == NULL)\n        return 0;\n    return 1 + fun(root->left) + fun(root->right);\n }",
+   "options": [
+    "Counts leaf nodes",
+    "Counts internal nodes",
+    "Returns height where height is defined as number of edges on the path from root to deepest node",
+    "Return diameter where diameter is number of edges on the longest path between any two nodes."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function counts internal nodes. 1) If root is NULL or a leaf node, it returns 0. 2) Otherwise returns, 1 plus count of internal nodes in left subtree, plus count of internal nodes in right subtree."
+  },
+  {
+   "n": 11,
+   "stem": "Which of the following pairs of traversals is not sufficient to build a binary tree from the given traversals?",
+   "options": [
+    "Preorder and Inorder",
+    "Preorder and Postorder",
+    "Inorder and Postorder",
+    "None of the Above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "Consider two binary operators ' ' and '' with the precedence of operator  being lower than that of the  operator. Operator  is right associative while operator  is left associative. Which one of the following represents the parse tree for expression (7  3 ­ 4 ­ 3  2)? (GATE CS 2011)",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ee2b11e9-c9b6-4ca4-af22-b37ee29e69a3_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/0031202e-0546-4aa4-9a86-5a2e5052d333_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9bf5a643-ab60-4e46-b7ff-8a7f139752cc_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3152f338-ca0b-439c-a3ab-5ce4d3835eef_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ae6ce363-9bcb-4383-a82f-2f2e0630e6a8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f622b27b-e8af-4fab-8455-e8f10aed188d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6b53dab9-698a-4a2a-a885-e9b38b5432d6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1f8d1b5d-a16a-4cea-bb61-38b09f5e6a70_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/13ff1f02-048c-41f7-acc4-611961f8818d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d5270055-d7f4-4d00-b0f9-48b31b7dd288_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a5cba5a0-266d-496e-81af-cdd9a169494a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cb57b45a-b1d7-43a5-9541-8afc0f7c827d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7d0f70d1-0916-4537-bbc5-4a67f1400a2d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_afa8b6b1-3ba1-4c33-9d41-56effbf8592c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ee2b11e9-c9b6-4ca4-af22-b37ee29e69a3_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/0031202e-0546-4aa4-9a86-5a2e5052d333_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9bf5a643-ab60-4e46-b7ff-8a7f139752cc_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3152f338-ca0b-439c-a3ab-5ce4d3835eef_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/ae6ce363-9bcb-4383-a82f-2f2e0630e6a8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f622b27b-e8af-4fab-8455-e8f10aed188d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6b53dab9-698a-4a2a-a885-e9b38b5432d6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/1f8d1b5d-a16a-4cea-bb61-38b09f5e6a70_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/13ff1f02-048c-41f7-acc4-611961f8818d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d5270055-d7f4-4d00-b0f9-48b31b7dd288_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a5cba5a0-266d-496e-81af-cdd9a169494a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cb57b45a-b1d7-43a5-9541-8afc0f7c827d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7d0f70d1-0916-4537-bbc5-4a67f1400a2d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_afa8b6b1-3ba1-4c33-9d41-56effbf8592c_lg.PNG"
+    ]
+   ],
+   "explanation": "Let us consider the given expression ([Tex]7 downarrow 3 uparrow 4 uparrow 3 downarrow 2[/Tex]). Since the precedence of [Tex]uparrow[/Tex] is higher, the sub-expression ([Tex]3 uparrow 4 uparrow 3[/Tex]) will be evaluated first. In this sub-expression, [Tex]4 uparrow 3[/Tex] would be evaluated first because [Tex]uparrow[/Tex] is right to left associative. So the expression is evaluated as [Tex]((7 downarrow (3 uparrow (4 uparrow 3))) downarrow 2)[/Tex]. Also, note that among the two [Tex]downarrow [/Tex] operators, first one is evaluated before the second one because the associativity of [Tex]downarrow[/Tex] is left to right."
+  },
+  {
+   "n": 13,
+   "stem": "Which traversal of tree resembles the breadth first search of the graph",
+   "options": [
+    "Preorder",
+    "Inorder",
+    "Postorder",
+    "Level order"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Breadth first search visits all the neighbors first and then deepens into each neighbor one by one. The level order traversal of the tree also visits nodes on the current level and then goes to the next level."
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following tree traversal uses a queue data structure?",
+   "options": [
+    "Preorder",
+    "Inorder",
+    "Postorder",
+    "Level order"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Level order traversal uses a queue data structure to visit the nodes level by level."
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following cannot generate the full binary tree?",
+   "options": [
+    "Inorder and Preorder",
+    "Inorder and Postorder",
+    "Preorder and Postorder",
+    "None of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To generate a binary tree, two traversals are necessary and one of them must be inorder. But, a full binary tree can be generated from preorder and postorder traversals. Read the algorithm here. Read Can tree be constructed from given traversals?"
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following C program segment\n struct CellNode\n {\n    struct CelINode *leftchild;\n    int element;\n    struct CelINode *rightChild;\n }\n int Dosomething(struct CelINode *ptr)\n {\n      int value = 0;\n      if (ptr != NULL)\n      {\n        if (ptr->leftChild != NULL)\n          value = 1 + DoSomething(ptr->leftChild);\n        if (ptr->rightChild != NULL)\n          value = max(value, 1 + DoSomething(ptr->rightChild));\n     }\n       return (value);\n }\n  \n Q. The value returned by the function DoSomething when a pointer to the root of a non-empty tree is passed as argument is (GATE CS 2004)",
+   "options": [
+    "The number of leaf nodes in the tree",
+    "The number of nodes in the tree",
+    "The number of internal nodes in the tree",
+    "The height of the tree"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Explanation: DoSomething() returns max(height of left child + 1, height of left child + 1). So given that pointer to root of tree is passed to DoSomething(), it will return height of the tree. Note that this implementation follows the convention where height of a single node is 0"
+  },
+  {
+   "n": 17,
+   "stem": "Let LASTPOST, LASTIN and LASTPRE denote the last vertex visited in a postorder, inorder and preorder traversal. Respectively, of a complete binary tree. Which of the following is always true? (GATE CS 2000)",
+   "options": [
+    "LASTIN = LASTPOST",
+    "LASTPRE = LASTPOST",
+    "None of the above",
+    "LASTIN = LASTPRE"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct option is D LASTIN = LASTPRE\nBecause of complete binary tree option (D) is always correct"
+  },
+  {
+   "n": 18,
+   "stem": "The array representation of a complete binary tree contains the data in sorted order. Which traversal of the tree will produce the data in sorted form?",
+   "options": [
+    "Preorder",
+    "Inorder",
+    "Postorder",
+    "Level order trasversal"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Explanation: The level order traversal of a binary tree prints the data in the same order as it is stored in the array representation of a complete binary tree."
+  },
+  {
+   "n": 19,
+   "stem": "Consider the following rooted tree with the vertex P labeled as root\n \n  \n Q. The order in which the nodes are visited during in-order traversal is",
+   "options": [
+    "SQPTRWUV",
+    "SQPTURWV",
+    "SQPTWUVR",
+    "SQPTRUWV"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6873501c-881d-477c-9aa5-9e1c79e55035_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6873501c-881d-477c-9aa5-9e1c79e55035_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Algorithm Inorder(tree) - Use of Recursion Steps:\n1. Traverse the left subtree, i.e., call Inorder(left-subtree)\n2. Visit the root.\n3. Traverse the right subtree, i.e., call Inorder(right-subtree)\nUnderstanding this algorithm requires the basic understanding of Recursion\nTherefore, We begin in the above tree with root as the starting point, which is P.\n# Step 1( for node P) :\nTraverse the left subtree of node or root P.\nSo we have node Q on left of P.\n-> Step 1( for node Q)\nTraverse the left subtree of node Q.\nSo we have node S on left of Q.\n* Step 1 (for node S)\nNow again traverse the left subtree of node S which is NULL here.\n* Step 2(for node S)\nVisit the node S, i.e print node S as the 1st element of inorder traversal.\n* Step 3(for node S) Traverse the right subtree of node S.\nWhich is NULL here.\nNow move up in the tree to Q which is parent of S.( Recursion, function of Q called for function of S).\nHence we go back to Q.\n-> Step 2( for node Q):\nVisit the node Q, i.e print node Q as the 2nd element of inorder traversal.\n-> Step 3 (for node Q) Traverse the right subtree of node Q.\nWhich is NULL here.\nNow move up in the tree to P which is parent of Q.( Recursion, function of P called for function of Q).\nHence we go back to P.\n# Step 2(for node P)\nVisit the node P, i.e print node S as the 3rd element of inorder traversal.\n# Step 3 (for node P) Traverse the right subtree of node P.\nNode R is at the right of P.\nTill now we have printed SQP as the inorder of the tree. Similarly other elements can be obtained by traversing the right subtree of P.\nThe final correct order of Inorder traversal would be SQPTRWUV."
+  },
+  {
+   "n": 20,
+   "stem": "Consider the pseudocode given below. The function DoSomething() takes as argument a pointer to the root of an arbitrary tree represented by the leftMostChild-rightSibling representation. Each node of the tree is of type treeNode.\n typedef struct treeNode* treeptr;\n struct treeNode\n {\n treeptr leftMostChild, rightSibling;\n };\n int DoSomething (treeptr tree)\n {\n       int value=0;\n       if (tree != NULL)\n       {\n           if (tree->leftMostChild == NULL)\n               value = 1;\n           else\n           value = DoSomething(tree->leftMostChild); value = value + DoSomething(tree->rightSibling);\n       }\n return(value);\n }\n  \n Q. When the pointer to the root of a tree is passed as the argument to DoSomething, the value returned by the function corresponds to the",
+   "options": [
+    "number of internal nodes in the tree.",
+    "height of the tree.",
+    "number of nodes without a right sibling in the tree.",
+    "number of leaf nodes in the tree."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function counts leaf nodes for a tree represented using leftMostChild-rightSibling representation. Below is function with comments added to demonstrate how function works. [sourcecode language=\"C\"] int DoSomething (treeptr tree) { // If tree is empty, 0 is returned int value = 0; // IF tree is not empty if (tree != NULL) { // IF this is a leaf node, then values is initialized as 1 if (tree->leftMostChild == NULL) value = 1; // Else value is initialized as the value returned by leftmost // child which in turn calls for the other children of this node // Using last call \"value = value + DoSomething(tree->rightSibling);\" else value = DoSomething(tree->leftMostChild); // Add value returned by right sibling value = value + DoSomething(tree->rightSibling); } return(value); }[/sourcecode]"
+  },
+  {
+   "n": 21,
+   "stem": "Level order traversal of a rooted tree can be done by starting from the root and performing",
+   "options": [
+    "preorder traversal",
+    "inorder traversal",
+    "depth first search",
+    "breadth first search"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 22,
+   "stem": "Consider the label sequences obtained by the following pairs of traversals on a labeled binary tree. Which of these pairs identify a tree uniquely ?\n (i) preorder and postorder\n (ii) inorder and postorder\n (iii) preorder and inorder\n (iv) level order and postorder",
+   "options": [
+    "(i) only",
+    "(ii), (iii)",
+    "(iii) only",
+    "(iv) only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here, we consider each and every option to check whether it is true or false. 1) Preorder and postorder\n\nFor the above trees, Preorder is AB Postorder is BA It shows that preorder and postorder can’t identify a tree uniquely. 2) Inorder and postorder define a tree uniquely 3) Preorder and Inorder also define a tree uniquely 4) Levelorder and postorder can’t define a tree uniquely. For the above example, Level order is AB Postorder is BA See"
+  },
+  {
+   "n": 23,
+   "stem": "Let LASTPOST, LASTIN and LASTPRE denote the last vertex visited in a postorder, inorder and preorder traversal, respectively, of a complete binary tree. Which of the following is always true?",
+   "options": [
+    "LASTIN = LASTPOST",
+    "LASTPRE = LASTPOST",
+    "None of the above",
+    "LASTIN = LASTPRE"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct option is D LASTIN = LASTPRE\nBecause of complete binary tree option (D) is always correct"
+  },
+  {
+   "n": 24,
+   "stem": "Which one of the following binary trees has its inorder and preorder traversals as BCAD  and ABCD, respectively?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7b5a1f9c-d3a5-468e-9868-edc0a8daa2fa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1ef9bd0c-e4d7-491c-a4de-d6e92e6cbcdb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3aa89d68-5a2c-4238-8128-d00f11a7144e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c2f2b9c4-7835-4652-a7fc-4070ca47fd1c_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7b5a1f9c-d3a5-468e-9868-edc0a8daa2fa_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1ef9bd0c-e4d7-491c-a4de-d6e92e6cbcdb_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3aa89d68-5a2c-4238-8128-d00f11a7144e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c2f2b9c4-7835-4652-a7fc-4070ca47fd1c_lg.PNG"
+    ]
+   ],
+   "explanation": "Inorder Traversal: Left -Root -Right PreOrder Traversal: Root-Left-Right\nInOrder PreOrder\n \nA.   BADC   ABCD\nB.   BCAD   ACBD\nC.   ACBD   ABCD\nD.    BCAD  ABCD\nTherefore, D is Correct"
+  },
+  {
+   "n": 25,
+   "stem": "The numbers 1, 2, .... n are inserted in a binary search tree in some order. In the resulting tree, the right subtree of the root contains p nodes. The first number to be inserted in the tree must be",
+   "options": [
+    "p",
+    "p + 1",
+    "n - p",
+    "n - p + 1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Binary Search Tree, is a node-based binary tree data structure which has the following properties:\nThe left subtree of a node contains only nodes with keys less than the node’s key.\nThe right subtree of a node contains only nodes with keys greater than the node’s key.\nThe left and right subtree each must also be a binary search tree. There must be no duplicate nodes.\nSo let us say n=10, p=4. According to BST property the root must be 10-4=6 (considering all unique elements in BST)\nAnd according to BST insertion, root is the first element to be inserted in a BST.\nTherefore, the answer is (n-p)."
+  },
+  {
+   "n": 26,
+   "stem": "A binary search tree contains the numbers 1, 2, 3, 4, 5, 6, 7, 8. When the tree is traversed in pre-order and the values in each node printed out, the sequence of values obtained is 5, 3, 1, 2, 4, 6, 8, 7. If the tree is traversed in post-order, the sequence obtained would be",
+   "options": [
+    "8, 7, 6, 5, 4, 3, 2, 1",
+    "1, 2, 3, 4, 8, 7, 6, 5",
+    "2, 1, 4, 3, 6, 7, 8, 5",
+    "2, 1, 4, 3, 7, 8, 6, 5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 27,
+   "stem": "If all the edge weights of an undirected graph are positive, then any subset of edges that connects all the vertices and has minimum total weight is a",
+   "options": [
+    "Hamiltonian cycle",
+    "grid",
+    "hypercube",
+    "tree"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As here we want subset of edges that connects all the vertices and has minimum total weight i.e. Minimum Spanning Tree Option A - includes cycle, so may or may not connect all edges. Option B - has no relevance to this question. Option C - includes cycle, so may or may not connect all edges. Related"
+  },
+  {
+   "n": 28,
+   "stem": "When searching for the key value 60 in a binary search tree, nodes containing the key values 10, 20, 40, 50, 70 80, 90 are traversed, not necessarily in the order given. How many different orders are possible in which these key values can occur on the search path from the root to the node containing the value 60?",
+   "options": [
+    "35",
+    "64",
+    "128",
+    "5040"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are two set of values, smaller than 60 and greater than 60. Smaller values 10, 20, 40 and 50 are visited, means they are visited in order. Similarly, 90, 80 and 70 are visited in order. \n= 7!/(4!3!)\n= 35"
+  },
+  {
+   "n": 29,
+   "stem": "Which of the following number of nodes can form a full binary tree?",
+   "options": [
+    "15",
+    "8",
+    "14",
+    "13"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "a full binary tree is a binary tree in which all nodes except leaves have two children.\nIn a Full Binary, number of leaf nodes is number of internal nodes plus 1\nL = I + 1\nWhere L = Number of leaf nodes, I = Number of internal nodes"
+  },
+  {
+   "n": 30,
+   "stem": "Consider the following sequence of nodes for the undirected graph given below.\n a b e f d g c\n a b e f c g d\n a d g e b c f\n a d b c g e f\n A Depth First Search (DFS) is started at node a. The nodes are listed in the order they are first visited. Which all of the above is (are) possible output(s)?",
+   "options": [
+    "1 and 3 only",
+    "2 and 3 only",
+    "2, 3 and 4 only",
+    "1, 2, and 3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_08eca759-4ed7-49ed-8f3d-1e6c6219ff76_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_08eca759-4ed7-49ed-8f3d-1e6c6219ff76_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1: abef->c or g should be covered\n4: adbc->e or f should be covered \n2: abefcgd correct\n3: adgebcf correct"
+  }
+ ]
+}

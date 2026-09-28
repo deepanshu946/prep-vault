@@ -2,7 +2,7 @@
 tag(text, allowed_chapters, prior_chapter=None) -> tag or None. Rules are (tag, regex); the tag with most regex hits wins."""
 import re
 
-R = """
+R = r"""
 bio/biomolecules/water-ph-buffers|buffer|pka|henderson|ionic product|hydrogen bond in water|water molecule
 bio/biomolecules/carbohydrates|sugar|glucose|fructose|starch|glycogen|polysaccharide|cellulose|anomer|glycosidic|disaccharide|monosaccharide|carbohydrate|chitin|epimer|mutarotation|reducing
 bio/biomolecules/lipids|lipid|fatty acid|phospholipid|cholesterol|triglyceride|steroid|micelle|prostaglandin|sphingo|glycolipid|lipoprotein
@@ -361,6 +361,57 @@ math/jama-groups/cyclic-abelian-groups|cyclic group|abelian group|non.abelian gr
 math/jama-groups/permutation-groups|permutation group|symmetric group|cycle notation|transposition|alternating group|s_n\b
 math/jama-groups/subgroups-lagrange|subgroup|normal subgroup|quotient group|lagrange.?s theorem|coset|index of a subgroup
 math/jama-groups/homomorphisms|homomorphism|isomorphism|kernel of a homomorphism|automorphism|first isomorphism theorem
+cs/engineering-mathematics/discrete-math|set theory|relation|equivalence relation|partial order|lattice|graph theory|combinatorics|propositional logic|predicate logic|first order logic|boolean function|counting principle|pigeonhole
+cs/engineering-mathematics/linear-algebra|matrix|matrices|determinant|eigenvalue|eigenvector|rank of a matrix|linear system|vector space|linear independence
+cs/engineering-mathematics/calculus|limit|continuity|differentiation|integration|maxima|minima|taylor series|partial derivative
+cs/engineering-mathematics/probability-statistics|probability|random variable|expectation|variance|distribution|conditional probability|bayes theorem|mean\b|median|standard deviation
+cs/digital-logic/boolean-algebra|boolean algebra|k.map|karnaugh|de morgan|minimization of|sop\b|pos\b|boolean expression|boolean function
+cs/digital-logic/combinational-circuits|multiplexer|demultiplexer|decoder|encoder|adder circuit|combinational circuit|half adder|full adder|comparator circuit
+cs/digital-logic/sequential-circuits|flip.flop|latch|counter|shift register|sequential circuit|state table|state diagram|mealy machine|moore machine
+cs/digital-logic/number-representation|number system|binary representation|1.?s complement|2.?s complement|floating point|ieee 754|fixed point|signed magnitude|number representation|computer arithmetic
+cs/computer-organization/machine-instructions|addressing mode|instruction format|machine instruction|opcode|instruction set|assembly instruction
+cs/computer-organization/alu-datapath-control|alu\b|arithmetic logic unit|data.?path|control unit|micro.?instruction|microprogram|hardwired control
+cs/computer-organization/pipelining|pipelin|instruction pipeline|pipeline hazard|branch prediction|forwarding|stall\b
+cs/computer-organization/memory-hierarchy|cache memory|cache hit|cache miss|memory hierarchy|main memory|virtual memory|replacement policy|associative mapping|direct mapped cache|set associative
+cs/computer-organization/io|interrupt|dma\b|direct memory access|i/o interface|polling|io interface
+cs/programming-data-structures/programming-in-c|pointer|recursion|function call|c program|compile time error|runtime error|scanf|printf|struct\b|array declaration
+cs/programming-data-structures/arrays-stacks-queues|stack\b|queue\b|push\b|pop\b|enqueue|dequeue|circular queue|array\b|infix|postfix|prefix expression
+cs/programming-data-structures/linked-lists|linked list|singly linked|doubly linked|circular linked|node pointer|traversal of.*list
+cs/programming-data-structures/trees|binary tree|binary search tree|avl tree|b.?tree|heap\b|tree traversal|inorder|preorder|postorder|red.black tree|tree height|threaded binary tree
+cs/programming-data-structures/graphs-ds|adjacency matrix|adjacency list|graph representation|degree of a vertex|directed graph|undirected graph
+cs/programming-data-structures/hashing|hash function|hash table|collision resolution|open addressing|chaining|load factor|hashing
+cs/algorithms/asymptotic-complexity|time complexity|space complexity|big.o|asymptotic|worst case|best case|average case|recurrence relation|master theorem
+cs/algorithms/searching-sorting|sorting algorithm|quicksort|mergesort|heapsort|bubble sort|insertion sort|selection sort|binary search|linear search|radix sort
+cs/algorithms/divide-and-conquer|divide and conquer|strassen|closest pair|merge step
+cs/algorithms/greedy|greedy algorithm|greedy approach|huffman coding|kruskal|prim.?s algorithm|activity selection|fractional knapsack
+cs/algorithms/dynamic-programming|dynamic programming|memoization|optimal substructure|overlapping subproblem|knapsack problem|longest common subsequence|matrix chain multiplication
+cs/algorithms/graph-algorithms|dijkstra|bellman.ford|floyd.warshall|breadth first search|depth first search|bfs\b|dfs\b|topological sort|minimum spanning tree|shortest path
+cs/theory-of-computation/regular-languages-automata|regular expression|regular language|finite automaton|dfa\b|nfa\b|deterministic finite|non.deterministic finite|myhill.nerode
+cs/theory-of-computation/context-free-languages|context.free grammar|context.free language|pushdown automaton|cfg\b|pda\b|chomsky normal form|parse tree
+cs/theory-of-computation/turing-machines|turing machine|church.turing|recursively enumerable|halting problem instance
+cs/theory-of-computation/undecidability|undecidable|decidability|halting problem|reduction.*undecidab|rice.?s theorem
+cs/compiler-design/lexical-analysis|lexical analysis|lexeme|token\b|lexical analyzer|finite automaton for lexical
+cs/compiler-design/parsing|parsing|parser|ll\(1\)|lr\(0\)|lr\(1\)|shift.reduce|ambiguous grammar|left recursion|first and follow
+cs/compiler-design/syntax-directed-translation|syntax directed translation|type checking|attribute grammar|semantic analysis|symbol table
+cs/compiler-design/runtime-environments|activation record|runtime environment|stack frame|scope resolution|static scoping|dynamic scoping
+cs/compiler-design/code-optimization|code generation|code optimization|intermediate code|three address code|basic block|register allocation
+cs/operating-systems/processes-threads|process\b|thread\b|process control block|context switch|process state|multithreading
+cs/operating-systems/concurrency-synchronization|semaphore|mutex|critical section|synchronization|race condition|producer consumer|monitor\b|peterson.?s
+cs/operating-systems/deadlock|deadlock|banker.?s algorithm|resource allocation graph|circular wait|mutual exclusion.*deadlock
+cs/operating-systems/scheduling|cpu scheduling|round robin|fcfs|sjf\b|priority scheduling|scheduling algorithm|turnaround time|waiting time|context switching
+cs/operating-systems/memory-management|paging|segmentation|virtual memory|page fault|page replacement|demand paging|memory management|belady.?s anomaly|thrashing
+cs/operating-systems/file-systems|file system|inode|file allocation table|directory structure|disk scheduling|file organization
+cs/databases/er-relational-model|er diagram|entity relationship|relational model|primary key|foreign key|relational schema|entity set
+cs/databases/relational-algebra|relational algebra|relational calculus|tuple calculus|domain calculus|selection operation|projection operation|join operation
+cs/databases/sql|select statement|sql query|group by|having clause|inner join|outer join|sql\b
+cs/databases/normalization|normalization|normal form|1nf\b|2nf\b|3nf\b|bcnf\b|functional dependency|lossless decomposition
+cs/databases/transactions-concurrency|transaction\b|acid propert|concurrency control|two.phase locking|serializability|deadlock in database|commit\b|rollback\b
+cs/databases/indexing|indexing|b.?tree index|b\+.?tree|file organization|hashing.*index|sparse index|dense index
+cs/computer-networks/layering|osi model|tcp/ip model|protocol stack|layering|network layer model
+cs/computer-networks/addressing-routing|ip address|subnet|routing protocol|routing table|ip addressing|classful|classless|cidr\b|distance vector|link state
+cs/computer-networks/transport-protocols|tcp\b|udp\b|transport layer|congestion control|flow control|three.way handshake|sliding window
+cs/computer-networks/application-protocols|http\b|ftp\b|smtp\b|dns\b|application layer protocol|email protocol
+cs/computer-networks/network-security|encryption|cryptography|digital signature|firewall|network security|public key|private key|ssl\b|tls\b
 """
 def _rx(pats):
     """Word-start boundary for every keyword; whole-word for short ones (<=4 chars) so 'cre', 'ras', 'line' don't hit inside words."""

@@ -1,0 +1,348 @@
+{
+ "url": "https://edurev.in/test/14747",
+ "title": "Test: Introduction & IP Addressing- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Introduction & IP Addressing- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "To prevent signal alternation, what is the max number of repeaters that can be placed on one 10 Base 5 or 10.Base 2 network?",
+   "options": [
+    "Four",
+    "Five",
+    "Three",
+    "Any number"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Maximum 4 repeaters can be placed in one transmission path between two nodes while 5 between two nodes."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following IP classes provides the fewest number of hosts per network?",
+   "options": [
+    "Class A",
+    "Class B",
+    "Class C",
+    "Class D"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In IPv4 addressing, different classes have different numbers of bits allocated for the network ID and the host ID:\nClass A: Uses 8 bits for the network ID and 24 bits for the host ID. The number of usable hosts per network is 2^24 - 2 = 16,777,214.\nClass B: Uses 16 bits for the network ID and 16 bits for the host ID. The number of usable hosts per network is 2^16 - 2 = 65,534.\nClass C: Uses 24 bits for the network ID and 8 bits for the host ID. The number of usable hosts per network is 2^8 - 2 = 254.\nClass D: Reserved for multicast addressing. It does not have a network and host hierarchy, so it does not provide hosts per network.\nAmong the classes that define networks and hosts (Classes A, B, and C), Class C provides the fewest number of hosts per network.\nTherefore, the correct option is Option C."
+  },
+  {
+   "n": 3,
+   "stem": "A repeater takes a weak and or corrupted signal and _____ it.",
+   "options": [
+    "Amplifiers",
+    "Regenerates",
+    "Resembles",
+    "Reroutes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A repeater takes a weak or corrupted signal and regenerate it"
+  },
+  {
+   "n": 4,
+   "stem": "A subnet mask in class A can have ______ 1’s with the remaining bits 0’s.",
+   "options": [
+    "8",
+    "4",
+    "33",
+    "3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Default subnet mask of class A network 11111111-00000000-00000000-00000000 \n⇒ 255-0-0-0."
+  },
+  {
+   "n": 5,
+   "stem": "To interconnect two IP classes, class A and class C networks",
+   "options": [
+    "Abridge is needed",
+    "A class B network is needed",
+    "A router is needed",
+    "Can't say"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Router is used to connect two different class networks."
+  },
+  {
+   "n": 6,
+   "stem": "Given a Class B IP address 156.233.42.56, if 7 bits are borrowed from the host portion for subnetting, how many usable hosts per subnet and how many total subnets are possible, respectively? (Assume all subnets are usable)",
+   "options": [
+    "128 usable hosts and 510 subnets",
+    "512 usable hosts and 128 subnets",
+    "510 usable hosts and 128 subnets",
+    "510 usable hosts and 126 subnets"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given IP address is 156.233.42.56, which belongs to Class B (the first octet 156 falls in the 128–191 range).\nA default Class B network allocates 16 bits for the Network ID and 16 bits for the Host ID.\nStep 1: Calculate the number of subnets\nThe question states that 7 bits are borrowed from the host portion to create subnets.\nTotal subnets possible = 2^7 = 128.\nBecause the problem explicitly states to \"Assume all subnets are usable\", we do not subtract 2. Thus, there are 128 subnets.\nStep 2: Calculate the number of usable hosts per subnet\nAfter borrowing 7 bits, the remaining number of host bits = 16 - 7 = 9 bits.\nTotal host addresses per subnet = 2^9 = 512.\nUsable hosts per subnet = 512 - 2 (subtracting the subnet address and the broadcast address) = 510 usable hosts.\nThe number of usable hosts and total subnets are 510 and 128 respectively."
+  },
+  {
+   "n": 7,
+   "stem": "Class_______has the greatest number of hosts per given network address.",
+   "options": [
+    "B",
+    "A",
+    "D",
+    "C"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of hosts in class A = 2^24 - 2 Number of hosts in class B = 2^16 - 2 Number of hosts in class C = 2^8 - 2"
+  },
+  {
+   "n": 8,
+   "stem": "The effective bandwidth is based on ______ .",
+   "options": [
+    "Average data rate",
+    "Peak data rate",
+    "Maximum burst size",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The effective data burst is a measure of average data rate, peak data rate and maximum data rate."
+  },
+  {
+   "n": 9,
+   "stem": "Identify the unequal pair(s):",
+   "options": [
+    "Physical Address - MAC Address",
+    "IP Address - Logical Address",
+    "Ethernet-IEEE802.4",
+    "Serial port - COM1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Physical address is also known as MAC address. Logical address is also known as IP address COM1 is a communication port."
+  },
+  {
+   "n": 10,
+   "stem": "There are three IP addresses as given below:\n X = 202.23.14.150 \n Y = 168.19.200.12 \n Z = 72.192.52.210\n Which of the following statements is/are correct?",
+   "options": [
+    "X is Class A, Y is Class B and Z is Class C",
+    "X is Class C, Y is Class A and Z is Class B",
+    "X is Class C, Y is Class B and Z is Class A",
+    "X is Class A, Y is Class C and Z is Class B"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In IP add re sse s class A, B, and C used for general purpose."
+  },
+  {
+   "n": 11,
+   "stem": "The default subnet mask for a Class B network can be",
+   "options": [
+    "255.255.255.0",
+    "255.255.0.0",
+    "255.255.192.0",
+    "255.0.0.0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If IP address is AND with subnet mask result will network address.\nDefault subnet mask:\nClass A = 255.0.0.0\nClass B = 255.255.0.0\nClass C = 255.255.255.0"
+  },
+  {
+   "n": 12,
+   "stem": "Match List-I (Function) with List-11 (Layer) and select the correct answer using the codes given below the lists:",
+   "options": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a8eb6fc3-1eb9-4a5d-9175-cac2e917f4af_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/723ef416-37b1-42d1-a281-f0b20b9c853f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a8eb6fc3-1eb9-4a5d-9175-cac2e917f4af_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/723ef416-37b1-42d1-a281-f0b20b9c853f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Packet switching→ network iayer.\nRoute determination→ 4 network layer.\nFlow control → datalink and transport layer."
+  },
+  {
+   "n": 13,
+   "stem": "Match List-I (Function) with List-lI (Layer) and select the correct answer using the codes given below the lists\n List-I\n A. Reassembly of packets\n B. Responsibility for delivery between adjacent nodes\n C. Mechanical electrical and functional interface\n D. Error correction and retransmission\n List-II\n 1. Transport\n 2. Data link\n 3. Physical",
+   "options": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ff71b00c-dcc8-439b-9f8f-899e53abe541_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ff71b00c-dcc8-439b-9f8f-899e53abe541_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Reassembly of packets is done at transport iayer.\nResponsibility for delivery between adjacent nodes is of data link layer.\nMechanical electrical and functional interface is related to physical layer. \n Error correction and retransmission is done at data link layer as well as transport layer."
+  },
+  {
+   "n": 14,
+   "stem": "A subnet mask in class A has fourteen 1’s. How many subnet does it define?",
+   "options": [
+    "32",
+    "8",
+    "64",
+    "128"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Subnet mask\n\n6 bit are used for subnetting.\nSo number of possible subnets - 2^6 = 64."
+  },
+  {
+   "n": 15,
+   "stem": "In a class A subnet, we know the IP address of one of the hosts and the mask as given below:\n IP address = 25.34.12.56\n Mask = 255.255.0.0\n What is the first address (network address)?",
+   "options": [
+    "25.34.12.0",
+    "25.34.12.56",
+    "25.34.0.0",
+    "25.0.0.0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

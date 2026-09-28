@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/27764",
+ "title": "Test: Data Path and Control Unit",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Data Path and Control Unit - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following control signals has separate destinations?",
+   "options": [
+    "Data Paths",
+    "ALU & System Bus",
+    "Data Paths, ALU & System Bus",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The data path is the collection of functional units such as arithmetic logic units or multipliers. The data path is required to perform data processing operations.\nTypically, in a microprocessor, the units in at least one of the datapaths would be: instruction registers, decode latch, ALU registers, load-store unit, writeback unit, and the memory.\nTo perform any operation in the CPU, data follows a specific path within the CPU to execute the instruction."
+  },
+  {
+   "n": 2,
+   "stem": "How many address lines and data lines are required to provide a memory capacity of 16K x 16?",
+   "options": [
+    "10, 4",
+    "16, 16",
+    "10,16",
+    "14, 16"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Memory capacity =16K × 16 = 2^14 × 2^4\nMemory Capacity is of the form = 2^m × 2^n\nAddress lines required = m = 14\nData Lines required = 2^n = 16\nOption 4 is correct"
+  },
+  {
+   "n": 3,
+   "stem": "What is/are the advantages of using microprogramming as compared to hardwired method in implementation of control unit?",
+   "options": [
+    "Cheaper and faster",
+    "Cheaper and less error prone to implement",
+    "Faster and less error prone to implement",
+    "Cheaper, faster and less error prone to implement"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Hardwired v/s micro-programmed control unit:- To execute an instruction, the control unit of the CPU must generate the required control signal in the proper sequence. There are two approaches used for generating the control signals in proper sequence as Hardwired Control unit and the Micro-programmed control unit."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following is considered to be the brain of a computer system?",
+   "options": [
+    "pascal",
+    "control unit",
+    "CPU",
+    "memory"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Central Processing Unit (CPU) consists of the following features:\nCPU is considered the brain of the computer.\nCPU performs all types of data processing operations.\nIt stores data, intermediate results, and instructions (program).\nIt controls the operation of all parts of the computer."
+  },
+  {
+   "n": 5,
+   "stem": "EBCDIC coding scheme uses ______ bits to code different characters.",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Extended Binary Coded Decimal Interchange Code is an eight-bit character encoding used mainly on IBM mainframe and IBM midrange computer operating systems.\nEBCDIC was devised in 1963 and 1964 by IBM. It is an eight-bit character encoding, developed separately from the seven-bit ASCII encoding scheme."
+  },
+  {
+   "n": 6,
+   "stem": "A chip having 150 gates will be classified as ________.",
+   "options": [
+    "SSI",
+    "MSI",
+    "LSI",
+    "VLSI"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nMemory chips are integrated circuits that can hold information. Memory chips are now available in a variety of RAM formats, including DRAM, EPROM, EEPROM, and SRAM. Memory chips can also be included in hardware devices such as video cards.\nA chip having 150 gates will be classified as LSI (large-scale integration).\nLarge-scale integration (LSI) is the process of integrating or embedding thousands of transistors on a single silicon semiconductor microchip.\n\nHence the correct answer is LSI."
+  },
+  {
+   "n": 7,
+   "stem": "Which component of the computer is used to resolve the difference between CPU and the peripheral device?",
+   "options": [
+    "Arithmetic Logic Unit",
+    "Control unit",
+    "Interface unit",
+    "Memory unit"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The purpose of the Interface unit is to resolve the differences that exist between the central computer and each peripheral. \nThe Major Differences are:-\nPeripherals are electromechanical and electromagnetic devices and CPU and memory are electronic devices. Therefore, a conversion of signal values may be needed.\nThe data transfer rate of peripherals is usually slower than the transfer rate of the CPU and consequently, a synchronization mechanism may be needed.\nData codes and formats in the peripherals differ from the word format in the CPU and memory.\nThe operating modes of peripherals are different from each other and must be controlled so as not to disturb the operation of other peripherals connected to the CPU.\nTo Resolve these differences, computer systems include special hardware components between the CPU and Peripherals to supervises and synchronizes all input and out transfers."
+  },
+  {
+   "n": 8,
+   "stem": "Dynamic RAM (DRAM) is slower than Static RAM (SRAM) because  _________",
+   "options": [
+    "DRAM uses flip-flops",
+    "DRAM is costlier",
+    "DRAM requires refreshing",
+    "DRAM is cheaper"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "SRAM (static RAM) is random access memory (RAM) that retains data bits in its memory as long as power is being supplied.\nInside a dynamic RAM chip, each memory cell holds one bit of information and is made up of two parts: a transistor and a capacitor.\nAs DRAM has a capacitor, it continuously leaks current. Therefore it requires frequent refresh which consumes power. Hence, DRAM is slower than SRAM."
+  },
+  {
+   "n": 9,
+   "stem": "A register in the microprocessor that keeps track of the answer or result of any arithmetic or logic operation is the _________.",
+   "options": [
+    "Stack pointer",
+    "Instruction pointer",
+    "Program counter",
+    "Accumulator"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Accumulator:\nIt is a register used for storing intermediate results of larger computation. It keeps track of result of any arithmetic or logic operation.\nStack pointer:\nIt is a register that stores the address of the last program request in a stack. It gives the address of the top of the stack. When a value is pushed into stack the processor gets the value in stack pointer, then processor decrements the address to point to the next available slot in memory and store its address in stack pointer.\nProgram counter:\nIt is a register in a computer processor that contains the address of the instruction to be executed next. It is a digital counter needed for faster execution of tasks. It is also known as instruction counter, instruction pointer, instruction address register."
+  },
+  {
+   "n": 10,
+   "stem": "The following program is stored in memory unit of the basic computer. What is the content of the accumulator after the execution of program? (All location numbers listed below are in hexadecimal).",
+   "options": [
+    "1002H",
+    "2011H",
+    "2022H",
+    "0215H"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/810c565b-bb14-4242-9513-dbd5c383353f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/810c565b-bb14-4242-9513-dbd5c383353f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(9CE_2)_16 = (1001 1100 1110 0010)_2\n1's complement of (9CE2)_16 = (0110 0011 0001 1101)_2 = (631D)_16\n(631D)_16 & (1235)_16 = (0215)_16\nHence the correct answer is 0215H."
+  }
+ ]
+}

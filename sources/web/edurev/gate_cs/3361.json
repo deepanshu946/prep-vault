@@ -1,0 +1,350 @@
+{
+ "url": "https://edurev.in/test/3361",
+ "title": "Test: Queues",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Queues - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Following is C like pseudo code of a function that takes a Queue as an argument, and uses a stack S to do processing.\n void fun(Queue *Q) \n { \n     Stack S; // Say it creates an empty stack S \n     // Run while Q is not empty \n     while (!isEmpty(Q)) \n     { \n         // deQueue an item from Q and push the dequeued item to S \n         push(&S, deQueue(Q)); \n     } \n     // Run while Stack S is not empty \n     while (!isEmpty(&S)) \n     { \n     // Pop an item from S and enqueue the poppped item to Q \n     enQueue(Q, pop(&S)); \n     } \n } \n \n Q.\n What does the above function do in general?",
+   "options": [
+    "Removes the last from Q",
+    "Keeps the Q same as it was before the call",
+    "Makes Q empty",
+    "Reverses the Q"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function takes a queue Q as an argument. It dequeues all items of Q and pushes them to a stack S. Then pops all items of S and enqueues the items back to Q. Since stack is LIFO order, all items of queue are reversed."
+  },
+  {
+   "n": 2,
+   "stem": "Which one of the following is an application of Queue Data Structure?",
+   "options": [
+    "When a resource is shared among multiple consumers.",
+    "When data is transferred asynchronously (data not necessarily received at same rate as sent) between two processes",
+    "Load Balancing",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "How many stacks are needed to implement a queue. Consider the situation where no other data structure like arrays, linked list is available to you.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A queue operates on a First In, First Out (FIFO) principle, while a stack works on a Last In, First Out (LIFO) principle.\nBy using two stacks, we can simulate the FIFO behavior of a queue.\nthus option B is correct"
+  },
+  {
+   "n": 4,
+   "stem": "How many queues are needed to implement a stack. Consider the situation where no other data structure like arrays, linked list is available to you.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A stack can be implemented using two queues. Please see following for details."
+  },
+  {
+   "n": 5,
+   "stem": "A priority queue can efficiently implemented using which of the following data structures? Assume that the number of insert and peek (operation to see the current highest priority item) and extraction (remove the highest priority item) operations are almost same.",
+   "options": [
+    "Array",
+    "Linked List",
+    "Heap Data Structures like Binary Heap, Fibonacci Heap",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following is true about linked list implementation of queue?",
+   "options": [
+    "In push operation, if new nodes are inserted at the beginning of linked list, then in pop operation, nodes must be removed from end.",
+    "In push operation, if new nodes are inserted at the end, then in pop operation, nodes must be removed from the beginning.",
+    "Both of the above",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To keep the First In First Out order, a queue can be implemented using linked list in any of the given two ways."
+  },
+  {
+   "n": 7,
+   "stem": "Suppose a circular queue of capacity (n – 1) elements is implemented with an array of n elements. Assume that the insertion and deletion operation are carried out using REAR and FRONT as array index variables, respectively. Initially, REAR = FRONT = 0. The conditions to detect queue full and queue empty are",
+   "options": [
+    "Full: (REAR+1) mod n == FRONT, empty: REAR == FRONT",
+    "Full: (REAR+1) mod n == FRONT, empty: (FRONT+1) mod n == REAR",
+    "Full: REAR == FRONT, empty: (REAR+1) mod n == FRONT",
+    "Full: (FRONT+1) mod n == REAR, empty: REAR == FRONT"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Suppose we start filling the queue.\nLet the maxQueueSize ( Capacity of the Queue) is 4.\nSo the size of the array which is used to implement this circular queue is 5, which is n.\nIn the begining when the queue is empty, FRONT and REAR point to 0 index in the array.\nREAR represents insertion at the REAR index.\nFRONT represents deletion from the FRONT index.\nenqueue(\"a\"); REAR = (REAR+1)%5; ( FRONT = 0, REAR = 1)\nenqueue(\"b\"); REAR = (REAR+1)%5; ( FRONT = 0, REAR = 2)\nenqueue(\"c\"); REAR = (REAR+1)%5; ( FRONT = 0, REAR = 3)\nenqueue(\"d\"); REAR = (REAR+1)%5; ( FRONT = 0, REAR = 4)"
+  },
+  {
+   "n": 8,
+   "stem": "A Priority-Queue is implemented as a Max-Heap. Initially, it has 5 elements. The level-order traversal of the heap is given below: 10, 8, 5, 3, 2 Two new elements ”1‘ and ”7‘ are inserted in the heap in that order. The level-order traversal of the heap after the insertion of the elements is:",
+   "options": [
+    "10, 8, 7, 5, 3, 2, 1",
+    "10, 8, 7, 2, 3, 1, 5",
+    "10, 8, 7, 1, 2, 3, 5",
+    "10, 8, 7, 3, 2, 1, 5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "An implementation of a queue Q, using two stacks S1 and S2, is given below:\n \n Q. Let n insert and m (<=n) delete operations be performed in an arbitrary order on an empty queue Q. Let x and y be the number of push and pop operations performed respectively in the process. Which one of the following is true for all m and n?",
+   "options": [
+    "n+m <= x < 2n and 2m <= y <= n+m",
+    "n+m <= x < 2n and 2m<= y <= 2n",
+    "2m <= x < 2n and 2m <= y <= n+m",
+    "2m <= x <2n and 2m <= y <= 2n"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_009b2226-b0a5-48d6-9a25-4f78876e91db_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_009b2226-b0a5-48d6-9a25-4f78876e91db_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The order in which insert and delete operations are performed matters here. The best case: Insert and delete operations are performed alternatively. In every delete operation, 2 pop and 1 push operations are performed. So, total m+ n push (n push for insert() and m push for delete()) operations and 2m pop operations are performed. The worst case: First n elements are inserted and then m elements are deleted. In first delete operation, n + 1 pop operations and n push operation are performed. Other than first, in all delete operations, 1 pop operation is performed. So, total m + n pop operations and 2n push operations are performed (n push for insert() and n push for delete())"
+  },
+  {
+   "n": 10,
+   "stem": "The following C program is executed on a Unix/Linux system:\n#include <unistd.h>\nint main()\n{\n    int i;\n    for (i=0; i<10; i++)\n        if (i%2 == 0) fork();\n    return 0;\n}The total number of child processes created is ______.",
+   "options": [
+    "31",
+    "21",
+    "37",
+    "22"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The program runs a loop from 0 to 9. At each even iteration (i=0, 2, 4, 6, 8), the fork() function is called. Each call to fork() doubles the number of processes at that moment. Here's the step-by-step breakdown:\ni=0: 1 process → fork() creates 1 child. Total processes: 2. Children created: 1.\ni=2: 2 processes → each calls fork(), creating 2 children. Total processes: 4. Children created: 2 (cumulative: 3).\ni=4: 4 processes → each calls fork(), creating 4 children. Total processes: 8. Children created: 4 (cumulative: 7).\ni=6: 8 processes → each calls fork(), creating 8 children. Total processes: 16. Children created: 8 (cumulative: 15).\ni=8: 16 processes → each calls fork(), creating 16 children. Total processes: 32. Children created: 16 (cumulative: 31).\nTotal child processes created: 31.\nAnswer: 31"
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following pseudo code. Assume that IntQueue is an integer queue. What does the function fun do?",
+   "options": [
+    "Prints numbers from 0 to n-1",
+    "Prints numbers from n-1 to 0",
+    "Prints first n Fibonacci numbers",
+    "Prints first n Fibonacci numbers in reverse order"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b674dc75-baf3-4c9e-89bb-468751762469_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b674dc75-baf3-4c9e-89bb-468751762469_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function prints first n Fibonacci Numbers. Note that 0 and 1 are initially there in q. In every iteration of loop sum of the two queue items is enqueued and the front item is dequeued."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following operation along with Enqueue and Dequeue operations on queues, where k is a global parameter.\nMultiDequeue(Q){\n    m = k\n    while (Q is not empty and m > 0) {\n        Dequeue(Q)\n        m = m - 1\n    }\n}What is the worst case time complexity of a sequence of n queue operations on an initially empty queue?",
+   "options": [
+    "Θ(n)",
+    "Θ(n + k)",
+    "Θ(nk)",
+    "Θ(n²)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the worst-case time complexity of a sequence of n queue operations on an initially empty queue, we can use aggregate analysis (a method of amortized analysis).\nThe sequence consists of n operations chosen from Enqueue, Dequeue, and MultiDequeue. Let us analyze the total cost across the entire sequence:\nAn element must first be enqueued before it can be dequeued.\nIn a sequence of n operations, the maximum possible number of Enqueue operations is n. Thus, at most n elements can be added to the queue overall.\nEvery element that is enqueued can be dequeued at most once. This implies that across the entire sequence of n operations, the core Dequeue(Q) action (whether called individually or from within the MultiDequeue loop) can execute at most n times in total.\nNow consider the overhead of the MultiDequeue operation itself. Each call to MultiDequeue takes O(1) base time for initialization (m = k) and for the initial evaluation of the while loop condition. Because there are at most n operations in total, the combined overhead for all operations is bounded by O(n).\nThe time spent continuously executing the body of the while loop is strictly proportional to the number of elements successfully dequeued. Since at most n elements are dequeued across the entire sequence, the total time spent inside the loop across all MultiDequeue calls combined is O(n).\nAdding the base O(n) overhead of the n operations and the O(n) time spent performing dequeues, the total time for the sequence of n operations is O(n) + O(n) = O(n).\nBecause a simple sequence of n operations (such as n Enqueue operations) takes at least Ω(n) time, the tight bound for the worst-case time complexity is Θ(n)."
+  },
+  {
+   "n": 13,
+   "stem": "Suppose implementation supports an instruction REVERSE, which reverses the order of elements on the stack, in addition to the PUSH and POP instructions. Which one of the following statements is TRUE with respect to this modified stack?",
+   "options": [
+    "A queue cannot be implemented using this stack.",
+    "A queue can be implemented where ENQUEUE takes a single instruction and DEQUEUE takes a sequence of two instructions.",
+    "A queue can be implemented where ENQUEUE takes a sequence of three instructions and DEQUEUE takes a single instruction.",
+    "A queue can be implemented where both ENQUEUE and DEQUEUE take a single instruction each."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To DEQUEUE an item, simply POP. To ENQUEUE an item, we can do following 3 operations 1) REVERSE 2) PUSH 3) REVERSE"
+  },
+  {
+   "n": 14,
+   "stem": "A queue is implemented using an array such that ENQUEUE and DEQUEUE operations are performed efficiently. Which one of the following statements is CORRECT (n refers to the number of items in the queue)?",
+   "options": [
+    "Both operations can be performed in O(1) time",
+    "At most one operation can be performed in O(1) time but the worst case time for the other operation will be Ω(n)",
+    "The worst case time complexity for both operations will be Ω(n)",
+    "Worst case time complexity for both operations will be Ω(log n)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can use circular array to implement both in O(1) time. See below article for details.  \nQueue Introduction and Array Implementation"
+  },
+  {
+   "n": 15,
+   "stem": "Let Q denote a queue containing sixteen numbers and S be an empty stack. Head(Q) returns the element at the head of the queue Q without removing it from Q. Similarly Top(S) returns the element at the top of S without removing it from S. Consider the algorithm given below.\n \n Q. The maximum possible number of iterations of the while loop in the algorithm is______\n [This Question was originally a Fill-in-the-Blanks question]",
+   "options": [
+    "16",
+    "32",
+    "256",
+    "64"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/195c2fab-d537-40b9-8125-9b236d8c95d3_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/195c2fab-d537-40b9-8125-9b236d8c95d3_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The worst case happens when the queue is sorted in decreasing order. In worst case, loop runs n*n times."
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "url": "https://edurev.in/test/14740",
+ "title": "Test: IPC, Synchronization & Concurrency- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: IPC, Synchronization & Concurrency- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "At a particular time of computation, the value of a counting semaphore is 7. Then 20 P operation and ‘x’ V operation were completed on this semaphore. If the final value of the semaphore is 5, x will be",
+   "options": [
+    "15",
+    "22",
+    "18",
+    "13"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Each P operation will decrease the semaphore value by 1 and V operation increases it by 1. If x is 18, then 7 Poperations will make semaphore value 0. If this is followed by 7 V operations the value comes back to 7. So, after 18 P and 18 V operations, the value of the semaphore will be 7. The remaining 2 P operations result in the semaphore values 5."
+  },
+  {
+   "n": 2,
+   "stem": "‘Aging’ is",
+   "options": [
+    "Keeping track of cache contents.",
+    "Keeping track of what pages are currently residing in the memory.",
+    "Keeping track of how many times a given page is referenced.",
+    "Increasing the priority of jobs to ensure termination in a finite time."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "‘Aging’ is a process that increases the priority of jobs corresponding to the time process is waiting for the CPU. So, the process with longer waiting time turns to have more priority over the process that is just arriving. This is done to ensure there is no STARVATION and termination of processes in a finite time."
+  },
+  {
+   "n": 3,
+   "stem": "Each process Pi, i = 1,2, 3,...., 9 is coded as\n follows:\n repeat\n P (mutex)\n { critical section }\n V (mutex)\n forever\n The code for P 10 is identical except that is uses V (mutex) instead of P (mutex). What is the largest number of processes that can be inside the critical section at any moment?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "None of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the mutex be initialized to 1. Any one of the 9 processes P_i, i = 1 , 2 , 3 , ... 9 can get into the critical section after executing P (mutex) which decrements the mutex value to 0. At this time P10 can enter into the critical section as it uses V (mutex) instead of P(mutex) to get into the critical section. As a result of this, mutex will be incremented by 1. Now any one of the 9 processes P_i, i — 1, 2 , 3 , ... 9 (excepting the one that is already inside the critical section) can get into the critical section after decrementing the mutex to 0. None of the remaining processes can get into the critical section.\nIf the mutex is initialized to 0, only 2 processes can get into the critical section. So the largest number of processes is 3."
+  },
+  {
+   "n": 4,
+   "stem": "Process P1 and P2 have a producer-consumer relationship, communicating by the use of a set of shared buffers:\n P_1 :\n repeat\n obtain an empty buffer\n Fill it\n return a full buffer\n forever\n P_2:\n repeat\n obtain a full buffer\n empty it\n return an empty buffer\n forever\n Increasing the number of buffers is likely to do which of the following?\n 1. Increase the rate at which requests are satisfied.\n 2. Decrease the likelihood of deadlock.\n 3. Increase the case of achieving a correct implementation.",
+   "options": [
+    "1 only",
+    "2 only",
+    "2 and 3 only",
+    "1,2 and 3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given set of processes depicts a standard producer-consumer relationship. Increasing the number of buffers will help in providing more slots to P_1 to fill a buffer and more slots to P_2 to empty a buffer. Hence, increase the rate at which requests are satisfied.\nThis will not affect the likelihood of deadlock:"
+  },
+  {
+   "n": 5,
+   "stem": "Consider a queue between the two processes indicated below. A/is the length of queue and e, f and b are semaphore, init : e : = N; f = 0; b : = 1;\n \n Which of the following statements is/are true?\n 1. The purpose of semaphore f is to ensure that dequeue is not executed on an empty queue.\n 2. The purpose of semaphore e is to ensure that deadlock does not occur.\n ​3. The purpose of semaphore b is to provide mutual exclusion for queue operations.",
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 3 only",
+    "2 and 3 only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8d900e3f-1a98-4851-a5e6-f2744a353c9b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8d900e3f-1a98-4851-a5e6-f2744a353c9b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "e = N=> empty = N [The complete array is empty initially]\nf= 0 = > full = 1 [No item is there in the array] b = 1 => Only one process can execute at a time\nThe purpose of semaphore 'f' is to ensure that dequeue is not executed on an empty queue. Process 2 will block itself on first statement i.e. p(t).\nThe purpose of semaphore ‘e’ is to ensure that not more than N elements being present in queue or if N element are already there in queue, process 1 must block itself.\nThe purpose of semaphore ‘b’ is to ensure mutual exclusion for queue operations."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following :\n int numreader = 0;\n mutex = semaphore (1);\n room empty (1);\n \n The above code is a proposed solution of the Readers/Writer problem.\n Consider which of the following statements is/are true?\n 1.    The code allow several writers to execute in the writers critical area at the same time\n 2.    The code allow several readers to execute in the readers critical area at the same time.",
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 both",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e6dc4712-32e8-44c0-abcd-26b90674ba31_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e6dc4712-32e8-44c0-abcd-26b90674ba31_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since binary semaphore used, so at a time either reader or writer can active inside critical section.\nReadsers can use binary semaphore without interversion of writers and can enter into critical section, so statement is true."
+  },
+  {
+   "n": 7,
+   "stem": "Processes P_1 and P_2 use critical_flag in the following routine to achieve mutual exclusion. Assume that critical_flag is initialized to FALSE in the main program:\n \n Consider the follow ing statements:\n 1. It is possible for both P_1 and P_2 to access critical_region concurrently.\n 2. This may lead to a deadlock.\n Which of the following holds?",
+   "options": [
+    "1 is false and 2 is true",
+    "Both 1 and 2 are false",
+    "1 is true and 2 is false",
+    "Both 1 and 2 are true"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/41f6f906-61d3-4693-a49b-51e0ad035e98_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/41f6f906-61d3-4693-a49b-51e0ad035e98_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If after checking the condition (critical - flag == FALSE) P_1 preempts without making critical flag TRUE and in turn gives option for P_2 to check the condition and since critical - flag is FALSE till this point. P_2 will also enter the if block and make the critical - flag as TRUE and start assessing critical -region ().\nIf P_1 again comes back, it will start from time 2 directly and rewrite critical - flag as TRUE again and will start assessing critical - region (). So, it is possible for P_1 and P_2 to access critical - region concurrently.\nSince, mutual exclusion is mandatory condition for deadlock, deadlock will never occur in this case. However, consistency can’t be ensured in such cases."
+  },
+  {
+   "n": 8,
+   "stem": "The following is a code with two threads, producer and consumer, that can run parallel. Further, S and Q are binary semaphore equipped with the standards P and V operations,\n semaphore S - 1, Q = 0\n integer x;\n \n Which of the following is TRUE about the program above?",
+   "options": [
+    "The process can deadlock.",
+    "One of the threads can starve.",
+    "Some of the items produced by the producer may be lost.",
+    "Values generated and stored in 'x' by the producer will always be consumed before the producer can generate a new value."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/aa8eca53-e1db-495b-8cfa-7c6bdd50e8f6_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/aa8eca53-e1db-495b-8cfa-7c6bdd50e8f6_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since there is a strict alteration between producer and consumer. So values generated and stored in 'x' by producer will always be consumed before the producer can generate a new value."
+  },
+  {
+   "n": 9,
+   "stem": "Let R_1, R_2, R_3 be reader processes and let W_1 and W_2 be writer processes requesting shared data. If R_1 is selected for access. Which of the statement is/are correct?\n 1. Mutual exclusion is necessary for R_2 and R_3.\n 2. No mutual exclusion is necessary for R_2 and R_3.\n 3. Mutual exclusion must be there for W_1 and W_2.\n 4. No mutual exclusion must be there for W_1 and W_2.",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "3 and 4 only",
+    "1 and 4 only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If R_1 accesses the critical section:\n1. No mutual exclusion needed for R_2 and R_3.\n2, Mutual exclusion must be there for W_1and W_2."
+  },
+  {
+   "n": 10,
+   "stem": "Assume that 'C' is counting semaphore. Consider the following program segment:\n C= 10;\n P(C);\n V(C);\n P(C);\n P(C);\n P(C);\n V(C);\n P(C);\n P(C);\n What is the value of 'C' at the end of the above program execution?",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "10"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of P(C) wait process = 6 i.e. decrement\nNumber of V(C) signal process = 2 i.e. increment\nTherefore value of ‘C’ at the end of program execution\n= Initial value - Number of P(C) + Number of V(C)\n= 10 - 6 + 2 = 6"
+  },
+  {
+   "n": 11,
+   "stem": "At a particular time of ocmputation the value of a counting semaphore is 7. Then 20 P operations and 15 V operation were completed on this semaphore. The resulting value of the semaphore is",
+   "options": [
+    "42",
+    "2",
+    "7",
+    "12"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of wait process = 20 i.e. decrement Number of signal process = 15 i.e. increment Therefore value of semaphore at the end of program execution\n= Initial value - Number of P(C) + Number of V(C)\n= 7 - 20 + 15 = 2"
+  }
+ ]
+}

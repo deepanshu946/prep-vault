@@ -1,0 +1,222 @@
+{
+ "url": "https://edurev.in/test/28338",
+ "title": "Test: Operating System - 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Operating System - 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider a system having 20 resources of same type. These resources are shared by 4 process which have peak demands of 4, 5, x, y respectively. What is the maximum value of x + y to ensure that there will be no deadlock in the system?",
+   "options": [
+    "16",
+    "20",
+    "14",
+    "12"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\n20 resources of same type.\nFour processes with demand of 4, 5, x, y respectively.\nSo, (4 - 1) + (5 - 1) + (x -1) + (y -1) + 1 = 20\n3 + 4 + x – 1 + y – 1 + 1 = 20\n7 + x – 1 + y = 20\nx + y + 7 = 21\nx + y = 14\nMaximum value of x + y so that there will be no deadlock in system = 14."
+  },
+  {
+   "n": 2,
+   "stem": "At time 0, an OS with round-robin scheduling (time quantum = 5 units) has 5 processes P_1, P_2, P_3, P_4, P_5 with burst times 15, 10, 20, 5, 15 respectively. What is the average turn-around time?",
+   "options": [
+    "40 units",
+    "46 units",
+    "56 units",
+    "65 units"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The round-robin (RR) scheduling algorithm is designed especially for timesharing systems.\nIt is similar to FCFS scheduling, but preemption is added to enable the system to switch between processes.\nA small unit of time called a time quantum or time slice is defined.\nThe ready queue is treated as a circular queue. The CPU scheduler goes around the ready queue, allocating the CPU to each process for a time interval of up to 1-time​ quantum.\nTo calculate the average turn-around time for the given processes using round-robin scheduling with a time quantum of 5 units, we need to follow these steps:\n1. List of Processes and Burst Times:\nP1: 15 units\nP2: 10 units\nP3: 20 units\nP4: 5 units\nP5: 15 units\n2. Gantt Chart:\n\n\n3. Turnaround Time Calculation:\nTurn-around time for each process is the time at which the process completes minus its arrival time (which is 0 for all processes).\nP1: Completes at 50 units\nP2: Completes at 35 units\nP3: Completes at 65 units\nP4: Completes at 20 units\nP5: Completes at 60 units\n4. Average Turnaround Time:\nAverage Turnaround Time = (50 + 35 + 65 + 20 + 60) / 5 = 230 / 5 = 46 units\nFinal Answer:\n46 units"
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following scenario: A, B, C, D are processes and X, Y are resources used by the processes.\n \n If Resources available: [X: 40 Y: 40] then what will be a safe sequence so that the processes complete execution without deadlock?",
+   "options": [
+    "ABDC",
+    "ACBD",
+    "ADCB",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/86b8b238-a61b-4c56-81b7-9f31f48abd58_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/86b8b238-a61b-4c56-81b7-9f31f48abd58_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Data:\nRemaining Need(X) = (max-needs-X) – (has-X)\nRemaining Need(Y) = (max-needs-Y) – (has-Y)\n\nCalculation:\nAvailable resource of X = 40\nAvailable resource of Y = 40\nSequence: ACDB\nNeed of A(30, 30) ≤ available of (40, 40)\nA is executed and release the resource held by it\nAvailable of X = 40 + 35 = 75\nAvailable of Y = 40 + 10 = 55\nAvailable of (X, Y) = (75, 55)\nNeed of C(75, 30) ≤ available of (75, 55)\nAlso Need of D(X, Y) ≤ available of (X, Y)\nTaking C first (as an exercise take D and solve)\nC is executed and release the resource held by it\nAvailable of X = 75 + 35 = 110\nAvailable of Y = 55 + 20 = 75\nAvailable of (X, Y) = (110, 75)\nNeed of D(50, 20) ≤ available of (110, 75)   // B won't be satisfied\nD is executed and release the resource held by it\nAvailable of X = 110 + 0 = 110\nAvailable of Y = 75 + 70 = 145\nAvailable of (X, Y) = (110, 140)\nNeed of B(50, 140) ≤ available of (110, 140)\nB is executed and release the resource held by it\nAvailable of X = 110 + 50 = 160\nAvailable of Y = 145 + 140 = 285\nAvailable of (X, Y) = (160, 2885)\n∴ safe sequence is ACDB\nSimilarly, safe sequence is ADCB"
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following is/are not true about deadlock handling schemes?\nI. In deadlock avoidance, resources are numbered uniquely and a process never requests a lower-numbered resource.\nII. In deadlock avoidance, the request for resources is always granted if the resulting state is safe.\nIII. In deadlock prevention, a request for a new resource can be made only after releasing all currently held resources.",
+   "options": [
+    "Only II",
+    "Only I and II",
+    "Only I",
+    "Only I and III"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement I: False\nIn deadlock avoidance (e.g., Banker's algorithm), resources are allocated based on safe states. Numbering resources uniquely and requiring processes to request them in strictly increasing order is a technique for deadlock prevention (specifically, preventing the circular wait condition).\nStatement II: True\nIn deadlock avoidance, a resource request is only granted if the resulting system state is a safe state, which guarantees that a deadlock will not occur.\nStatement III: True\nIn deadlock prevention, one of the standard protocols to prevent the \"hold and wait\" condition requires a process to release all currently held resources before it can make a request for new resources.\nSince only Statement I is not true, the correct option is Only I."
+  },
+  {
+   "n": 5,
+   "stem": "Consider a shared variable with an initial value of 10. This shared variable is used by four concurrent processes A, B, C, and D.\nProcess A reads the shared variable, decrements it by 2, and writes it back to memory.\nProcess B reads the shared variable, increments it by 3, and writes it back to memory.\nProcess C reads the shared variable, decrements it by 3, and writes it back to memory.\nProcess D reads the shared variable, increments it by 2, and writes it back to memory.\nBefore reading the value, every process performs a wait operation on a counting semaphore variable S. After writing the value to memory, every process performs a signal operation on S before terminating. If the initial value of S is 2, what is the minimum possible value of the shared variable in memory after all four processes terminate?",
+   "options": [
+    "5",
+    "7",
+    "8",
+    "10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concepts:\nV(S): Signal operation increments the semaphore variable (S = S + 1).\nP(S): Wait operation decrements the semaphore variable (S = S - 1).\nGiven:\nShared variable x = 10\nCounting semaphore S = 2\n\nCalculation for Minimum Possible Value:\nTo obtain the minimum possible final value for the shared variable x, the last process to write to memory should be the one that decrements x the most (Process C, which subtracts 3), and it should base its calculation on the lowest possible read value.\nConsider the following execution sequence:\nProcess A executes completely: It performs P(S), reducing S to 1. It reads x = 10, computes x = 10 - 2 = 8, writes x = 8 to memory, and performs V(S), restoring S to 2.\nProcess C starts: It performs P(S), reducing S to 1. It reads the updated value x = 8 and computes x = 8 - 3 = 5. Process C is then preempted before writing its value to memory.\nProcess B executes completely: It performs P(S), reducing S to 0. It reads x = 8, computes x = 8 + 3 = 11, writes x = 11, and performs V(S), making S = 1.\nProcess D executes completely: It performs P(S), reducing S to 0. It reads x = 11, computes x = 11 + 2 = 13, writes x = 13, and performs V(S), making S = 1.\nProcess C resumes: It writes its previously computed value x = 5 to memory, overriding the previous writes, and performs V(S), restoring S to 2.\nThe final value of the shared variable in memory is 5, which is the absolute minimum possible value."
+  },
+  {
+   "n": 6,
+   "stem": "Consider a counting semaphore S. The wait operation P(S) performs S = S - 1 and the signal operation V(S) performs S = S + 1. During a program's execution, 13 P(S) operations and 5 V(S) operations are performed in some order. If the initial value of the counting semaphore is 1, find the number of processes in a blocked state after all these operations are completed.",
+   "options": [
+    "7",
+    "8",
+    "12",
+    "13"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concepts:\nV(S): Signal operation increments the semaphore variable (S = S + 1).\nP(S): Wait operation decrements the semaphore variable (S = S - 1).\nWhen a counting semaphore's value becomes negative, its absolute magnitude represents the number of processes in the blocked (or waiting) state.\nData:\nInitial counting semaphore (S) = 1\nWait operations = 13 P\nSignal operations = 5 V\nCalculation:\nFinal semaphore value = Initial value - (Number of P operations) + (Number of V operations)\nS = 1 - 13 + 5\nS = -7\nSince the final value is -7, there are 7 processes in the blocked state."
+  },
+  {
+   "n": 7,
+   "stem": "Consider six memory partitions of size 250KB, 470KB, 600 KB, 500 KB, 300KB, and 410 KB where KB refers to kilobyte. These partitions need to be allotted to four processes of sizes 350 KB, 200 KB , 468 KB and 480 KB in that order. Which partitions are not allotted to any process when we use best fit and worst fit algorithm?",
+   "options": [
+    "Best fit: 600KB, 300KBWorst fit: 250KB, 300KB, 410KB",
+    "Best fit: 250KB, 300KBWorst fit: 450 KB, 300KB, 250KB",
+    "Best fit: 450KB, 300 KBWorst fit:300KB, 410 KB",
+    "Best fit: 600KB, 500 KBWorst fit: 250 KB, 300 KB, 410KB"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nBest fit algorithm: In this method, algorithm searches the complete list of partitions and then chooses the smallest hole in which process can fit with minimum internal fragmentation.\nWorst fit algorithm: In this method, algorithm searches the complete list of partitions and then chooses the largest hole in which process can fit with maximum internal fragmentation.\nGiven partitions are:\n250KB, 470KB, 600 KB, 500 KB, 300KB, and 410 KB\nProcesses are: 350 KB, 200 KB, 468 KB and 480 KB\nUsing best fit policy:\n\nUsing worst fit policy:\n\nUsing worst fit, one process cannot be allocated any partition."
+  },
+  {
+   "n": 8,
+   "stem": "A computer uses a 48-bit virtual address space and 256 GB of physical memory with a page size of 4 KB. The page table entry size is 4 bytes. If each page table is required to fit exactly within a single page, what is the minimum number of levels of paging required?",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Data:\nVirtual address space = 48 bits\nPage size = 4 KB = 2^12 bytes\nPage Table Entry (PTE) size = 4 bytes = 2^2 bytes\nCalculation:\n1. Find the number of entries per page:\nSince each page table must fit exactly within a single page, the maximum number of entries a page table node can hold is:\n(Page size) ÷ (PTE size) = 2^12 ÷ 2^2 = 2^10 entries.\nBecause each level of the page table contains up to 2^10 entries, it requires exactly 10 bits of the virtual address to index into any page table level.\n2. Find the Virtual Page Number (VPN) size:\nPage offset bits = log_2(Page size) = log_2(2^12) = 12 bits.\nVPN size = (Total virtual address bits) - (Page offset bits) = 48 - 12 = 36 bits.\n3. Determine the number of levels:\nThe 36 bits of the VPN must be partitioned among the levels of the page table, with each level consuming up to 10 bits:\nLevel 1 (inner): 10 bits\nLevel 2: 10 bits\nLevel 3: 10 bits\nLevel 4 (outer): 6 bits\nTotal bits mapped = 10 + 10 + 10 + 6 = 36 bits.\nSince the VPN bits span 4 hierarchical levels, the minimum number of levels of paging required is 4."
+  },
+  {
+   "n": 9,
+   "stem": "A demand-paging system uses a TLB (Translation Look-aside Buffer) and a single-level page table stored in main memory. The memory access time is 5 μs and the page fault service time is 25 ms. If 70% of the memory accesses result in a TLB hit (with no page fault) and of the remaining accesses, 20% cause a page fault, what is the approximate effective memory access time in ms? (Assume TLB lookup time is negligible)",
+   "options": [
+    "1.51",
+    "1.55",
+    "1.45",
+    "1.60"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\nMemory access time (t_m) = 5 μs\nPage fault service time (t_pf) = 25 ms = 25000 μs\nTLB hit rate (h_t) = 0.70\nTLB miss rate = 1 - 0.70 = 0.30\nPage fault rate given a TLB miss (p) = 0.20\nHit rate in Page Table given a TLB miss = 1 - 0.20 = 0.80\nTLB lookup time = 0 μs (negligible)\nEffective Access Time (EAT) Formula:\nEAT = (TLB hit rate) × (Time on TLB hit) + (TLB miss rate) × [ (PT hit rate) × (Time on PT hit) + (Page fault rate) × (Time on Page fault) ]\nTime Breakdown:\nTime on TLB hit: TLB lookup + Data memory access = 0 + 5 μs = 5 μs\nTime on PT hit (TLB miss, no page fault): TLB lookup + PT memory access + Data memory access = 0 + 5 μs + 5 μs = 10 μs\nTime on Page fault: 25000 μs\nCalculation:\nEAT = 0.70 × (5 μs) + 0.30 × [ 0.80 × (10 μs) + 0.20 × (25000 μs) ]\nEAT = 3.5 μs + 0.30 × [ 8 μs + 5000 μs ]\nEAT = 3.5 μs + 0.30 × (5008 μs)\nEAT = 3.5 μs + 1502.4 μs\nEAT = 1505.9 μs\nConverting to milliseconds:\nEAT = 1505.9 μs = 1.5059 ms ≈ 1.51 ms."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following is/are TRUE about user-level threads and kernel-level threads?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Option 1: TRUE:\nIf a user-level thread block then entire process will get blocked\nOption 2: FALSE\nKernel level threads are independent that is why they also require more context switch than user – level threads.\nOption 3: TRUE\nEvery thread has its own register and stack\nOption 4: TRUE\nCommunication between multiple threads is easier, as the threads shares common address space. while in process we have to follow some specific communication technique for communication between two process."
+  }
+ ]
+}

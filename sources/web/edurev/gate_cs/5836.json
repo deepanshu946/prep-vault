@@ -1,0 +1,752 @@
+{
+ "url": "https://edurev.in/test/5836",
+ "title": "Test: Probability- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Probability- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Four fair six-sided dice are rolled. The probability that the sum of the results being 22 is  . The value of X is ______",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bdfa7504-c811-4d1c-9431-cf511e2a10cd_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bdfa7504-c811-4d1c-9431-cf511e2a10cd_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "There are only two possible sets whose elements sum to 22 : {6,6,6,4}, {6,6,5,5}\nNumber of permutations for 1st set : 4!/3! = 4\nNumber of permutations for 2nd set : 4!/(2!*2!) = 6\nSo total number of ways to sum 22 = 10\nSo X =10."
+  },
+  {
+   "n": 2,
+   "stem": "Let P(E) denote the probability of the event  E. Given P(A) = 1, P(B) = 1/2, the values of P(A|B) and P(B|A) and respectively are",
+   "options": [
+    "1/4,1/2",
+    "1/2,1/4",
+    "1/2,1",
+    "1,1/2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It immediately follows from the monotonicity property that ,\n0 <= P(E) <= 1 ,\nprobability of atleast one means union of the probability of events , i.e.\nP(A U B) = P(A) + P(B) - P(A⋂B) \nhere , P(AUB) = 1 , because it can not be more than 1 and if atleast one of event have probability 1 (here , P(A) = 1) , then union of both should be 1 .\nso , P(A U B) = P(A) + P(B) - P(A⋂B)\n1 = 1 + 1/2 - P(A⋂B) ,\nP(A⋂B) = 1/2 , \nnow , P(A/B) = P(A⋂B) / P(B) = (1/2) / (1/2) = 1 ,\nP(B/A) = P(A⋂B) / P(A) = (1/2) / (1) = 1/2 . \nhence option (D) , \nNOTE :- if atleast one of the two events has/have the probability 1 . then both events should be independent events but vise - versa not true ."
+  },
+  {
+   "n": 3,
+   "stem": "You have to play three games with opponents A and B in a specified sequence. You win the series if you win two consecutive games. A is a stronger player than B. Which sequence maximizes your chance of winning the series?",
+   "options": [
+    "AAB",
+    "ABA",
+    "BAB",
+    "BAA",
+    "All are the same."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the probability of winning against player A be  and the probability of winning against player B be b.\n\n be the probability of winning the series in which the games played are against x,y and z in order.\n\nWe can see that not all probabilities are equal, so option E is not correct.\nWe can also see that options A and D result in the same value, so they are not correct either.\nComparing option B and option C.\n\nHence, option B is the correct answer."
+  },
+  {
+   "n": 4,
+   "stem": "Three dice are rolled independently. What is the probability that the highest and the lowest value differ by 4?",
+   "options": [
+    "1/3",
+    "1/6",
+    "1/9",
+    "5/18",
+    "2/9"
+   ],
+   "site_answer": [
+    4
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Case 1:largest is 5 , smallest 1 and middle is 2 or 3 or 4 : 3*3!\nCase 2.largest is 5 , smallest 1 and middle is 1 or 5 : 3!*2/2!\nCase 3:largest is 6 , smallest 2 and middle is 3 or 4 or 5 : 3*3!\nCase 4:largest is 6 , smallest 2 and middle is 6 or 2: 3!*2/2!\nSo probability the highest and the lowest value differ by 4 =( 3*3!+3!*2/2!+3*3!+3!*2/2!)/6^3 =2/9"
+  },
+  {
+   "n": 5,
+   "stem": "The probability of throwing six perfect dices and getting six different faces is",
+   "options": [
+    "",
+    "",
+    "",
+    "",
+    "None of the above."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3f3e5bd6-0e5c-4fd4-a3a1-dd9b2a5bf31c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5a821c55-dab8-43aa-a3cc-22860e2300e9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_da73cde1-d3ef-4140-a757-8f76364315cb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3e84e583-d01b-415c-b60e-c5a397f5928b_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3f3e5bd6-0e5c-4fd4-a3a1-dd9b2a5bf31c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5a821c55-dab8-43aa-a3cc-22860e2300e9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_da73cde1-d3ef-4140-a757-8f76364315cb_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3e84e583-d01b-415c-b60e-c5a397f5928b_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "B) for all the 6 different faces 1,2,3,4,5,6 the probability is\n1/6^6 and then for\n6! different permutations :\n6! / 6^6"
+  },
+  {
+   "n": 6,
+   "stem": "There are 1000 balls in a bag, of which 900 are black and  are white. I randomly draw 100 balls from the bag. What is the probability that the 100st ball will be black?",
+   "options": [
+    "9/10",
+    "More than 9/10 but less than .1",
+    "Less than 9/10 but more than 0.",
+    "0",
+    "1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here we are having a total of 1000 Balls, out of which we firstly draw 100 balls , and then 101^st ball..\nFirstly we have to find expected number of white and black balls in drawn 100 balls , as both can occur in 100 balls..\nWe have a situation like this:\n\nExpected number of white balls = n*W/N = 100*(100/1000) = 10\nExpected number of black balls = n*B/N = 100*(900/1000) = 90\nSo,  we have drawn 100 balls(90 black, 10 white)\nLeft balls = (810 Black , 90 white) = 900 total\nNow,\nprobability for 101^st ball to be black = 810/900 = 9/10\nSo, option (A) is Correct"
+  },
+  {
+   "n": 7,
+   "stem": "Two n bit binary strings, S_1 and S_2 are chosen randomly with uniform probability. The probability that the Hamming distance between these strings (the number of bit positions where the two strings differ) is equal to d is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a710e79-9775-46ec-9c3d-56f2794ca395_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_882078ac-56e3-431f-8bdc-4e3a5f283a78_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fe852ebb-1ce8-4634-89b0-8deb1666f708_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_df55c4aa-bcea-4a12-995d-c7c2376aafac_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9a710e79-9775-46ec-9c3d-56f2794ca395_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_882078ac-56e3-431f-8bdc-4e3a5f283a78_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fe852ebb-1ce8-4634-89b0-8deb1666f708_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_df55c4aa-bcea-4a12-995d-c7c2376aafac_lg.PNG"
+    ]
+   ],
+   "explanation": "there n binary bits that can differ but only d should differ in this case\nways of choosing these d bits = ^nC_d probability of d bits differ but, n - d bits do not differ = (1/2)^d(1/2)^(n - d)\nno of ways = ^nC_d/2^n"
+  },
+  {
+   "n": 8,
+   "stem": "A biased coin is tossed repeatedly. Assume that the outcomes of different tosses are independent and probability of heads is 2/3 in each toss. What is the probability of obtaining an even number of heads in  tosses, zero being treated as an evennumber?",
+   "options": [
+    "121/243",
+    "122/243",
+    "124/243",
+    "125/243",
+    "128/243"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "probability of obtaining an even number of heads in 5 tosses, zero being treated as an even number number of event = 0 head or 2 head or 4 head\nProbability of head = 2/3\nProbability of tail = 1/3\nProbability =  \n= 121/243"
+  },
+  {
+   "n": 9,
+   "stem": "You are lost in the National park of Kabrastan. The park population consists of tourists and Kabrastanis. Tourists comprise two-thirds of the population the park, and give a correct answer to requests for directions with probability 3/4. The air of Kabrastan has an amnesaic quality however, and so the answers to repeated questions to tourists are independent, even if the question and the person are the same. If u ask a Kabrastani for directions, the answer is always wrong.\n Suppose you ask a randomly chosen passer by whether the exit from the park is East or West. The answer is East. You then ask the same person again, and the reply is again East. What is the probability of East being correct?",
+   "options": [
+    "1/4",
+    "1/3",
+    "1/2",
+    "2/3",
+    "3/4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Tourists are 2/3 of population of the park\nAmong them probability of correct answer is 3/4\nso, 2/3*3/4=1/2"
+  },
+  {
+   "n": 10,
+   "stem": "Doctors A and B perform surgery on patients in stages III and IV of a disease. Doctor A has performed a 100 surgeries (on 80 stage III and 20 stage  patients) and 80 out of her 100 patients have survived (78 stage III and 2 stage IV survivors). Doctor B has also performed 100 surgeries (on 50 stage III and 50 stage IV patients). Her success rate is  (49 stage III survivors and 11 stage IV survivors). A patient has been advised that she is equally likely to besuffering from stage III or stage IV of this disease. Which doctor would you recommend to this patient and why?",
+   "options": [
+    "Doctor A since she has a higher success rate",
+    "Doctor A since she specializes in stage III patients and the success of surgery in stage IV patients is anyway too low",
+    "Doctor B since she has performed more stage IV surgeries",
+    "Doctor B since she appears to be more successfu",
+    "There is not enough data since the choice depends on the stage of the disease the patient is suffering from."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As, %of Doctor A successful for stage III 78/80*100=97.5\nfor stage IV 2/20*100=10\nAs, %of Doctor B successful for stage III 49/50*100=98\nstage IV 11/50*100=22"
+  },
+  {
+   "n": 11,
+   "stem": "An unbiased die is thrown n times. The probability that the product of numbers would be even is",
+   "options": [
+    "",
+    "",
+    "",
+    "",
+    "None of the above."
+   ],
+   "site_answer": [
+    4
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_be0ac547-2635-4e4b-b1e6-e74d8e7783db_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ad64f9c0-ca19-4e3a-869a-aca6b8255941_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f4b58ab1-a3e0-4ba4-af97-a5caa5ecfde2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3b605dc8-cbd1-4c1f-b9c7-a80b4045b622_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_be0ac547-2635-4e4b-b1e6-e74d8e7783db_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ad64f9c0-ca19-4e3a-869a-aca6b8255941_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f4b58ab1-a3e0-4ba4-af97-a5caa5ecfde2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3b605dc8-cbd1-4c1f-b9c7-a80b4045b622_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "Even number = 2,4,6\nodd number = 1,3,5\nProduct will come even when even one time even number comes odd product will be if every time odd comes"
+  },
+  {
+   "n": 12,
+   "stem": "If a fair coin is tossed four times. What is the probability that two heads and two tails will result?",
+   "options": [
+    "3/8",
+    "1/2",
+    "5/8",
+    "3/4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "out of 4 times 2 times head should be present\nways of selecting these 2 places 4C2 probability of getting 2 heads and 2 tails = (1/2^2)(1/2^2)\nprobability = ^4C_2/2^4 = 3/8"
+  },
+  {
+   "n": 13,
+   "stem": "Consider a -sided die with all sides not necessarily equally likely such that probability of an even number is , probability of a multiple of    and probability of . Given the above conditions, choose the strongest (most stringent) condition of the following that must always hold about , the probability of 5.",
+   "options": [
+    "",
+    "",
+    "",
+    "",
+    "None of the above."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a678eb8f-7219-4721-8679-81d64bb0e366_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7710cbae-2e6e-43af-b1eb-d97167253498_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d93a84d0-4940-4eef-8a25-b4226508dac4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ce2eb075-9e5c-42fd-80ba-92fbcb963c6c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a7ce80c6-129f-4563-9842-04c3adef0d6e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_669a0e82-d678-49a8-804c-934f82bb37d2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_deeb56af-dbed-4bfe-b2cd-f8df07dc98d9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_925bd303-787e-4e64-961f-4aeb5841214b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a678eb8f-7219-4721-8679-81d64bb0e366_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7710cbae-2e6e-43af-b1eb-d97167253498_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d93a84d0-4940-4eef-8a25-b4226508dac4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ce2eb075-9e5c-42fd-80ba-92fbcb963c6c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a7ce80c6-129f-4563-9842-04c3adef0d6e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_669a0e82-d678-49a8-804c-934f82bb37d2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_deeb56af-dbed-4bfe-b2cd-f8df07dc98d9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_925bd303-787e-4e64-961f-4aeb5841214b_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "P{3,5} = 1 - P{2,4,6} - P{1} = 1/2 - 1/6 = 1/3\nCan P{3} = 0? then P{6} = 1/3 and P{2,4} = 1/2 - 1/3 = 1/6. And P{5} = 1/3. Possible. So, option D."
+  },
+  {
+   "n": 14,
+   "stem": "Four fair coins are tossed simultaneously. The probability that at least one head and one tail turn up is",
+   "options": [
+    "1/16",
+    "1/8",
+    "7/8",
+    "15/16"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "probability of getting all heads = 1/16\nprobability of getting all tails = 1/16\nprobability of getting at least one head and one tail = 1 - 1/16 - 1/16 = 7/8"
+  },
+  {
+   "n": 15,
+   "stem": "The probability of three consecutive heads in four tosses of a fair coin is.",
+   "options": [
+    "1/4",
+    "1/8",
+    "1/16",
+    "3/16",
+    "None of the above."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the 4 tosses be named P,Q,R and S\nTo have 3 consecutive heads:\n\nThus, the probability of getting 3 consecutive heads is given by:\n\nHence, option D is the correct answer.\nAnother way of looking at it is:"
+  },
+  {
+   "n": 16,
+   "stem": "A probability density function on the interval [a,1] is given by 1/x^2 and outside this interval the value of the function is zero.\n The value of a is _________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "We know that the sum of all the probabilities is 1.\nTherefore on integrating    with limits a to 1, the result should be 1.\n\nHence a = 0.5\nIntegrate 1/x^2 in the limits a to 1.. and equate it to 1.. solving we get a=0.5"
+  },
+  {
+   "n": 17,
+   "stem": "Consider the following experiment.\n Step 1. Flip a fair coin twice.\n Step 2. If the outcomes are (TAILS, HEADS) then output Y and stop.\n Step 3. If the outcomes are either (HEADS, HEADS) or (HEADS, TAILS), then output N and stop.\n Step 4. If the outcomes are (TAILS, TAILS), then go to Step 1.\n The probability that the output of the experiment is Y is (up to two decimal places) ____________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "1st time it is 0.25(1/4), when tail tail comes, entire process gets repeated, so next time probability of Y to happen is 0.25*0.25 ((1/4)*(1/4)), likewise it goes on as infinite GP\nSum of infinite GP = a/(1-r)\nhere a= 1/4 and r = 1/4\nso answer becomes 1/3 i.e 0.33\nAnswer should be 0.33 P(TH)=1/4\nP(HH + HT)=1/2\nnow if TT comes then toss again,\nSo, P(TTTH)= 1/16 . and so on.... P(TH+TTTH+........) = 1/4 + 1/16+... = 1/3"
+  },
+  {
+   "n": 18,
+   "stem": "An unbalanced dice (with 6 faces, numbered from 1 to 6) is thrown. The probability that the face value is odd is 90 of the probability that the face value is even. The probability of getting any even numbered face is the same. If the probability that the face is even given that it is greater than 3 is 0.75, which one of the following options is closest to the probability that the face value exceeds 3?",
+   "options": [
+    "0.453",
+    "0.468",
+    "0.485",
+    "0.492"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given that probability of getting 2 or  4 or 6 is same."
+  },
+  {
+   "n": 19,
+   "stem": "A man has three cats. At least one is male. What is the probability that all three are male?",
+   "options": [
+    "1/2",
+    "1/7",
+    "1/8",
+    "3/8"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given that A man has three cats and  At least one is male.\nPossible combination for atleast one cat is male=(M,F,F),(F,M,F),(F,F,M),(M,F,M),(M,M,F),(F,M,M),(M,M,M)\nProbability that all three are male = 1/7\nHence,Option(B)\n1/7 is the correct Choice."
+  },
+  {
+   "n": 20,
+   "stem": "The probability that a number selected at random between 100 and 999 (both inclusive) will not contain the digit 7 is:",
+   "options": [
+    "16/25",
+    "(9/10)^3",
+    "27/75",
+    "18/25"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First digit can be chosen in 8 ways from 1−9 excluding 7\nSecond digit can be chosen in 9 ways from 0−9 excluding 7 and similarly the third digit in 9 ways.\nSo, total no. of ways excluding 7 = 8∗9∗9\nTotal no. of ways including 7 = 9∗10∗10\nSo, ans = (8∗9∗9)/(9∗10∗10)=18/25"
+  },
+  {
+   "n": 21,
+   "stem": "The 12 houses on one side of a street are numbered with even numbers starting at 2 and going up to 24. A free newspaper is delivered on Monday to 3 different houses chosen at random from these 12. Find the probability that at least 2 of these newspapers are delivered to houses with numbers strictly greater than 14.",
+   "options": [
+    "7/11",
+    "5/12",
+    "4/11",
+    "5/22"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are  12 houses on one side of a street are numbered with even numbers.\nIn which 5 houses are strictly greater than Number 14.\nAnd remaining 7 houses are numbered smaller than 14 (i.e. including 14)\nNo of way of choosing at least 2 of these newspapers are delivered to houses with numbers strictly greater than 14.\n5C_3  +5C_2 * 7C_1 =80\nTotal way of choosing 3 houses=12C_3 =220\nSo Required probability=80/220=4/11"
+  },
+  {
+   "n": 22,
+   "stem": "You arrive at a snack bar and you can’t decide whether to order a lime juice or a lassi. You decide to throw a fair 6-sided die to make the choice, as follows.\n If you throw 2 or 6 you order a lime juice.\n If you throw a 4, you order a lassi.\n Otherwise, you throw the die again and follow the same algorithm.\n What is the probability that you end up ordering a lime juice?",
+   "options": [
+    "1/3",
+    "1/2",
+    "2/3",
+    "3/4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we want lime juice then we need to throw {2 or 6} . And If we don't get {2 or 6} in first go, then we need to throw {1 or 3 or 5} in first go and again we will try to get {2 or 6} in 2nd throw and so on.\nNote - If we throw 4 in any go then we will end up getting lassi. But we want lime juice.\nSo probability of getting lime juice = (2/6)  + (3/6) * (2/6) + (3/6)2 * (2/6) + .......  to infinity."
+  },
+  {
+   "n": 23,
+   "stem": "Consider the  function on three bits, maj : where maj   if and only if  be the probability that the output is 1 when each input is set to 1 independently with probability α. What is",
+   "options": [
+    "3α",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3b1daf35-8e1a-4988-85a5-ddfbe56eb003_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_29e5df4b-8147-42f1-9e68-3aac664dee16_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_24587f70-d797-43f1-9d85-e595d2388c54_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9ebe2df9-763e-4fa4-be1b-3954b855ff58_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b6ff9858-eece-47b7-8d7f-72b398694cc4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1f0beab2-f0b0-481e-b655-64c744c8d29a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f4141d76-ed77-4979-a97c-e7eef4e1e4f4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d8663a19-51f8-4880-abf0-607af5cffa92_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5249dd4c-5828-46c8-bf5e-5b47c6f2fac7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3b1daf35-8e1a-4988-85a5-ddfbe56eb003_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_29e5df4b-8147-42f1-9e68-3aac664dee16_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_24587f70-d797-43f1-9d85-e595d2388c54_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9ebe2df9-763e-4fa4-be1b-3954b855ff58_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b6ff9858-eece-47b7-8d7f-72b398694cc4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1f0beab2-f0b0-481e-b655-64c744c8d29a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_f4141d76-ed77-4979-a97c-e7eef4e1e4f4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d8663a19-51f8-4880-abf0-607af5cffa92_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5249dd4c-5828-46c8-bf5e-5b47c6f2fac7_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 24,
+   "stem": "If P and Q are two random events, then the following is TRUE:",
+   "options": [
+    "Independence of P and Q implies that probability (P ∩ Q) = 0",
+    "Probability (P ∪ Q) ≥ Probability (P) + Probability (Q)",
+    "If P and Q are mutually exclusive, then they must be independent",
+    "Probability (P ∩ Q) ≤ Probability (P)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "here i check option---> i let P = probability,  P and Q is replaced by A and B.\nA) it  is saying independent means P(A ^ B) =  P(A)* P(B)  so option A is false\nB) P(AÜ B) =  P(A) + P(B) - P(A ^ B)\nhence P(AÜB) >= P(A) + P(B)  its false option B is false\nC) if A and B is mutually exclusive means P(A ^ B) =  0 then its independent ........its false  there is no relation independent and mutually exclusive\nD)  P(A ^ B) <= P(A)\nits true\nhence option D is correct"
+  },
+  {
+   "n": 25,
+   "stem": "Seven (distinct) car accidents occurred in a week. What is the probability that they all occurred on the same day?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e21e4d15-74c9-4444-b145-ecf7275ff3a3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c34419b2-ed06-4c00-a493-b2a11b587c77_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_978ed8d8-99c2-4c9d-81c7-0dd1f881a45f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_baff650b-fee9-4e29-8793-91b3c49a3eff_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e21e4d15-74c9-4444-b145-ecf7275ff3a3_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c34419b2-ed06-4c00-a493-b2a11b587c77_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_978ed8d8-99c2-4c9d-81c7-0dd1f881a45f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_baff650b-fee9-4e29-8793-91b3c49a3eff_lg.PNG"
+    ]
+   ],
+   "explanation": "for every car accident we can pick a day in 7 ways\ntotal number of ways in which accidents can be assigned to days = 7^7\nprobability of accidents happening on a particular day = 1/7^7\nwe can choose a day in 7 ways\nhence probability = 7/7^7= 1/7^6"
+  },
+  {
+   "n": 26,
+   "stem": "E_1 and E_2 are events in a probability space satisfying the following constraints:\n Pr(E_1) = Pr(E_2)\n Pr(E_1 ∪ E_2) = 1\n E_1 and E_2 are independent\n The value of Pr(E_1), the probability of the event E_1, is",
+   "options": [
+    "0",
+    "¼",
+    "½",
+    "1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "let probability of Event E1 = x = prob of E2\nprob(E1 union E2) = prob(E1) + prob(E2) - prob(E1 intersect E2)\n1 = x + x -x^2 (prob(E1 intersect E2) = prob(E1) * prob(E2) as events are independent)\nx = 1"
+  },
+  {
+   "n": 27,
+   "stem": "The minimum number of cards to be dealt from an arbitrarily shuffled deck of 52 cards to guarantee that three cards are from same suit is",
+   "options": [
+    "3",
+    "8",
+    "9",
+    "12"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are 4 sets of cards. So, up till 8 cards there is a chance that no more than 2 cards are from a given set. But, once we pick the 9^th one, it should make  3 cards from any one of the sets. So, (C) is the answer."
+  },
+  {
+   "n": 28,
+   "stem": "A bag contains 10 white balls and 15 black balls. Two balls are drawn in succession. The probability that one of them is black and the other is white is:",
+   "options": [
+    "2/3",
+    "4/5",
+    "1/2",
+    "1/3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "probability of first ball white and second one black = (10/25)x(15/24)\nprobability of first ball black and second one white = (15/25)x(10/24)\nprobabilty = sum of above two probabilities = 1/2"
+  },
+  {
+   "n": 29,
+   "stem": "The probability that a given positive integer lying between 1 and 100 (both inclusive) is NOT divisible by 2, 3 or 5 is ______ .\n gate2014-2 probability numerical-answers normal",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "no of integers divisible by 2 = 50\nno of integers divisible by 3 = 33\nno of integers divisible by 5 = 20\nno of integers divisible by 2 and 3 = 16\nno of integers divisible by 2 and 5 = 10\nno of integers divisible by 3 and 5 = 6\nno of integers divisible by 2 and 3 and 5 = 3\ntotal numbers divisible by 2 or 3 or 5 = 50 + 33 + 20 -16 -10 - 6 + 3 = 74\ntotal number not divisible by 2 or 3 or 5 = 26\nprobability = 0.26 [EDIT]"
+  },
+  {
+   "n": 30,
+   "stem": "If two fair coins are flipped and at least one of the outcomes is known to be a head, what is the probability that both outcomes are heads?",
+   "options": [
+    "1/3",
+    "1/4",
+    "1/2",
+    "2/3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "prob(at least one head) = 3/4\nprob(both heads) = 1/4\nusing bayes' theorem = (1/4)/(3/4) = 1/3"
+  }
+ ]
+}

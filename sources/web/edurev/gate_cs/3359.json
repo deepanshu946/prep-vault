@@ -1,0 +1,532 @@
+{
+ "url": "https://edurev.in/test/3359",
+ "title": "Test: Recursion- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Recursion- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Predict output of following program",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "Runtime Error"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2206d535-d7c9-4bb0-b0a1-9e427c3f8742_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2206d535-d7c9-4bb0-b0a1-9e427c3f8742_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Initial Call: The main function calls fun(2).\n\nfun(2): Since 2 != 4, the else block executes, returning 2 * fun(3).\n\nfun(3): Since 3 != 4, the else block executes, returning 2 * fun(4).\n\nfun(4): Since 4 == 4, the base case is met. The if block executes, returning the value of n, which is 4.\n\nNow, the program unwinds the recursive stack by substituting the returned values back up the chain:\nfun(3) receives the return value 4, so it evaluates to 2 * 4 = 8.\n\nfun(2) receives the return value 8, so it evaluates to 2 * 8 = 16.\n\nFinally, main prints the final result of 16 (followed by a space as specified in the printf statement)."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the following recursive function fun(x, y). What is the value of fun(4, 3)",
+   "options": [
+    "13",
+    "12",
+    "9",
+    "10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_832a8fd5-4415-42e6-93d6-cf4ffcc547a4_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_832a8fd5-4415-42e6-93d6-cf4ffcc547a4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function fun() calculates and returns ((1 + 2 … + x-1 + x) +y) which is x(x+1)/2 + y."
+  },
+  {
+   "n": 3,
+   "stem": "What does the following function print for n = 25?",
+   "options": [
+    "11001",
+    "10011",
+    "11111",
+    "00000"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3a23ce4b-6911-48c4-a3e0-6aa2facf4140_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3a23ce4b-6911-48c4-a3e0-6aa2facf4140_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function mainly prints binary representation in reverse order."
+  },
+  {
+   "n": 4,
+   "stem": "What does the following function do?",
+   "options": [
+    "x + y",
+    "x + x*y",
+    "x*y",
+    "x^y"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c0f4fd71-a098-4d94-a548-71391d43e56c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c0f4fd71-a098-4d94-a548-71391d43e56c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function adds x to itself y times which is x*y."
+  },
+  {
+   "n": 5,
+   "stem": "What does fun2() do in general?",
+   "options": [
+    "x*y",
+    "x+x*y",
+    "x^y",
+    "y^x"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7da858d6-1fab-473e-8c18-a1817bf15ba5_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7da858d6-1fab-473e-8c18-a1817bf15ba5_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function multiplies x to itself y times which is x^y."
+  },
+  {
+   "n": 6,
+   "stem": "Output of following program?",
+   "options": [
+    "1000 2000 4000",
+    "1000 2000 4000 4000 2000 1000",
+    "1000 2000 4000 2000 1000",
+    "1000 2000 2000 1000"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a74f8f4d-60ff-4631-a32d-337b6678bc3d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a74f8f4d-60ff-4631-a32d-337b6678bc3d_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "What does the following function do?",
+   "options": [
+    "It returns 1 when n is a multiple of 3, otherwise returns 0",
+    "It returns 1 when n is a power of 3, otherwise returns 0",
+    "It returns 0 when n is a multiple of 3, otherwise returns 1",
+    "It returns 0 when n is a power of 3, otherwise returns 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f28227ee-6a9e-4b9d-8516-fdb0e55057ae_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f28227ee-6a9e-4b9d-8516-fdb0e55057ae_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 8,
+   "stem": "Predict the output of following program",
+   "options": [
+    "Stack Overflow",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9202aa95-5bee-45a6-a4e0-a8c9594f30d2_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9202aa95-5bee-45a6-a4e0-a8c9594f30d2_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the following recursive C function that takes two arguments\n unsigned int foo(unsigned int n, unsigned int r){\n if(n >0) return (n%r + foo (n/r, r));\n else return 0;\n }\n Q.\n What is the return value of the function foo when it is called as foo(345, 10) ?",
+   "options": [
+    "345",
+    "12",
+    "5",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The call foo(345, 10) returns sum of decimal digits (because r is 10) in the number n. Sum of digits for 345 is 3 + 4 + 5 = 12."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following recursive C function:\nunsigned int foo(unsigned int n, unsigned int r) {\n    if (n > 0) return (n % r + foo(n / r, r));\n    else return 0;\n}\nWhat is the return value of the function foo when it is called as foo(513, 2)?",
+   "options": [
+    "9",
+    "8",
+    "5",
+    "2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function foo(n, r) recursively computes the sum of the digits of the number n when represented in base r.\nWhen r = 2, the function effectively calculates the number of set bits (i.e., the sum of bits) in the binary representation of n.\nLet's trace the function calls for foo(513, 2):\n foo(513, 2) returns (513 % 2) + foo(513 / 2, 2) = 1 + foo(256, 2)\n foo(256, 2) returns (256 % 2) + foo(256 / 2, 2) = 0 + foo(128, 2)\n foo(128, 2) returns (128 % 2) + foo(128 / 2, 2) = 0 + foo(64, 2)\n ... this pattern of returning 0 continues for 64, 32, 16, 8, 4, and 2.\n foo(1, 2) returns (1 % 2) + foo(1 / 2, 2) = 1 + foo(0, 2)\n foo(0, 2) hits the base case (since n is not > 0) and returns 0.\nSumming up all the returned values, the total is 1 + 0 + 0 + ... + 1 + 0 = 2.\nAlternatively, knowing that 513 in binary is 1000000001 (since 513 = 512 + 1 = 2^9 + 2^0), we can see it has exactly two set bits, meaning the function will return 2."
+  },
+  {
+   "n": 11,
+   "stem": "",
+   "options": [
+    "-9",
+    "5",
+    "15",
+    "19"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fd97c059-37be-447f-ac97-74a61776a64c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fd97c059-37be-447f-ac97-74a61776a64c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f() is a recursive function which adds f(a+1, n-1) to *a if *a is even. If *a is odd then f() subtracts f(a+1, n-1) from *a. See below recursion tree for execution of f(a, 6).\n\nSo, the final returned value is 12 + (7 – (13 – (4 + (11 – (6 + 0))))) = 15"
+  },
+  {
+   "n": 12,
+   "stem": "Output of following program?",
+   "options": [
+    "6",
+    "8",
+    "14",
+    "15"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ceb8a04e-0952-450e-b966-159aa82debe8_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ceb8a04e-0952-450e-b966-159aa82debe8_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following code snippet:\n \n What will happen when the above snippet is executed?",
+   "options": [
+    "The code will be executed successfully and no output will be generated",
+    "The code will be executed successfully and random output will be generated",
+    "The code will show a compile time error",
+    "The code will run for some time and stop when the stack overflows"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_58a04ea7-8554-40ad-8612-b40e0ab62998_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_58a04ea7-8554-40ad-8612-b40e0ab62998_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Every function call is stored in the stack memory. In this case, there is no terminating condition(base case). So, my_recursive_function() will be called continuously till the stack overflows and there is no more space to store the function calls. At this point of time, the program will stop abruptly."
+  },
+  {
+   "n": 14,
+   "stem": "Consider the C function given below.\n \n \n Q. Which one of the following is TRUE?",
+   "options": [
+    "The function returns 0 for all values of j.",
+    "The function prints the string something for all values of j.",
+    "The function returns 0 when j = 50.",
+    "The function will exhaust the runtime stack or run into an infinite loop when j = 50"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0c20f1b8-1665-42b2-b286-0aef91fd95ad_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0c20f1b8-1665-42b2-b286-0aef91fd95ad_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When j is 50, the function would call itself again and again as neither i nor j is changed inside the recursion."
+  },
+  {
+   "n": 15,
+   "stem": "",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_18b96d99-3120-47dc-84de-667e48335ea5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9f2368c9-bc52-408f-843d-6a0449235032_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cff9455b-6fb4-460e-b8a5-017c17538ab9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9d573dce-a2a4-4310-9236-bb7919384c78_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1d8fc534-cf4f-4612-a405-3ed3ca513843_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_18b96d99-3120-47dc-84de-667e48335ea5_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9f2368c9-bc52-408f-843d-6a0449235032_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cff9455b-6fb4-460e-b8a5-017c17538ab9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9d573dce-a2a4-4310-9236-bb7919384c78_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1d8fc534-cf4f-4612-a405-3ed3ca513843_lg.PNG"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following C function:\n \n The value returned by f(1) is",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_38e348d6-79dd-4692-849a-abb1ed55cc6c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_38e348d6-79dd-4692-849a-abb1ed55cc6c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the following C function.\n \n \n Q. The return value of fun(5) is __________.",
+   "options": [
+    "0",
+    "26",
+    "51",
+    "71"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dfb4adbe-e16b-4016-bf67-344ed7b00b23_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dfb4adbe-e16b-4016-bf67-344ed7b00b23_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 18,
+   "stem": "Consider the following recursive C function. If get(6) function is being called in main() then how many times will the get() function be invoked before returning to the main()?",
+   "options": [
+    "15",
+    "25",
+    "35",
+    "45"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6e004f50-94a9-4394-a3c9-83fa42097112_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6e004f50-94a9-4394-a3c9-83fa42097112_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 19,
+   "stem": "What will be the output of the following C program?",
+   "options": [
+    "3 1 2 2 1 3 4 4 4",
+    "3 1 2 1 1 1 2 2 2",
+    "3 1 2 2 1 3 4",
+    "3 1 2 1 1 1 2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_40d289fe-0784-456d-938b-ca3195f2e6b7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_40d289fe-0784-456d-938b-ca3195f2e6b7_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "count(3) will print value of n and d. So 3 1 will be printed and d will become 2.\nThen count(2) will be called. It will print value of n and d.\nSo 2 2 will be printed and d will become 3.\nThen count(1) will be called. It will print value of n and d.\nSo 1 3 will be printed and d will become 4.\nNow count(1) will print value of d which is 4. count(1) will finish its execution.\nThen count(2) will print value of d which is 4.\nSimilarly, count(3) will print value of d which is 4.\nSo series will be A."
+  },
+  {
+   "n": 20,
+   "stem": "The function f is defined as follows:\n \n Assuming that arbitrarily large integers can be passed as a parameter to the function, consider the following statements.\n 1. The function f terminates for finitely many different values of n ≥ 1. \n ii. The function f terminates for infinitely many different values of n ≥ 1. \n iii. The function f does not terminate for finitely many different values of n ≥ 1. \n iv. The function f does not terminate for infinitely many different values of n ≥ 1. \n Which one of the following options is true of the above?",
+   "options": [
+    "(i) and (iii)",
+    "(i) and (iv)",
+    "(ii) and (iii)",
+    "(ii) and (iv)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8a7aa467-0e61-44b4-af24-6241fd5f7979_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8a7aa467-0e61-44b4-af24-6241fd5f7979_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function terminates for all values having a factor of 2 {(2.x)2==0}\nSo, (i) is false and (ii) is TRUE.\nLet n = 3, it will terminate in 2nd iteration.\nLet n=5, it will go like 5 - 14 - 7 - 20 - 10 - 5 – and now it will repeat.\nAnd any number with a factor of 5 and 2, there are infinite recursions possible.\nSo, (iv) is TRUE and (iii) is false."
+  }
+ ]
+}

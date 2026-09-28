@@ -1,0 +1,779 @@
+{
+ "url": "https://edurev.in/test/3355",
+ "title": "Test: SQL ",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: SQL  - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following statements are TRUE about an SQL query?\n P : An SQL query can contain a HAVING clause even if it does not have a GROUP BY clause\n Q : An SQL query can contain a HAVING clause only if it has a GROUP BY clause\n R : All attributes used in the GROUP BY clause must appear in the SELECT clause\n S : Not all attributes used in the GROUP BY clause need to appear in the SELECT clause",
+   "options": [
+    "P and R",
+    "P and S",
+    "Q and R",
+    "Q and S"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to standard SQL answer should be C. Refer If we talk about different SQL implementations like MySQL, then option B is also right. But in question they seem to be talking about standard SQL not about implementation. For example below is a P is correct in most of the implementations. HAVING clause can also be used with aggregate function. If we use a HAVING clause without a GROUP BY clause, the HAVING condition applies to all rows that satisfy the search condition. In other words, all rows that satisfy the search condition make up a single group. See this for more details. S is correct . To verify S, try following queries in SQL.\nCREATE TABLE temp\n      (\n             id INT,\n             name VARCHAR(100)\n      );\nINSERT INTO temp VALUES (1, \"abc\"); INSERT INTO temp VALUES (2, \"abc\"); INSERT INTO temp VALUES (3, \"bcd\"); INSERT INTO temp VALUES (4, \"cde\");\nSELECT Count(*)\nFROM temp\nGROUP BY name;\nOutput:\ncount(*)\n--------\n2\n1\n1"
+  },
+  {
+   "n": 2,
+   "stem": "Consider the above tables A, B and C. How many tuples does the result of the following SQL query contains?",
+   "options": [
+    "4",
+    "3",
+    "0",
+    "1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8f75cf03-40fd-4f3b-8cf0-9c840e6ee479_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c6461234-c140-45f1-84dd-63f8bafd4b99_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8f75cf03-40fd-4f3b-8cf0-9c840e6ee479_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c6461234-c140-45f1-84dd-63f8bafd4b99_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The meaning of “ALL” is the A.Age should be greater than all the values returned by the subquery. There is no entry with name “arun” in table B. So the subquery will return NULL. If a subquery returns NULL, then the condition becomes true for all rows of A (See this for details). So all rows of table A are selected."
+  },
+  {
+   "n": 3,
+   "stem": "Consider a database table T containing two columns X and Y each of type integer. After the creation of the table, one record (X=1, Y=1) is inserted in the table. Let MX and My denote the respective maximum values of X and Y among all records in the table at any point in time. Using MX and MY, new records are inserted in the table 128 times with X and Y values being MX+1, 2*MY+1 respectively. It may be noted that each time after the insertion, values of MX and MY change. What will be the output of the following SQL query after the steps mentioned above are carried out?\n SELECT Y FROM T WHERE X=7;",
+   "options": [
+    "127",
+    "255",
+    "129",
+    "257"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Database table by name Loan_Records is given below.\n \n What is the output of the following SQL query?",
+   "options": [
+    "3",
+    "9",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0716bbb0-bbe4-4169-ad2e-a8bb2b663b47_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_920e5589-6557-4f73-a780-4a0e23260858_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0716bbb0-bbe4-4169-ad2e-a8bb2b663b47_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_920e5589-6557-4f73-a780-4a0e23260858_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "A relational schema for a train reservation database is given below. Passenger (pid, pname, age) Reservation (pid, class, tid)\n \n What pids are returned by the following SQL query for the above instance of the tables?",
+   "options": [
+    "1, 0",
+    "1, 2",
+    "1, 3",
+    "1, 5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9b8fff1e-7dfe-4b40-b999-5befbbb915c1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_59a6fcf3-cb97-4a05-a321-273d8677013b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9b8fff1e-7dfe-4b40-b999-5befbbb915c1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_59a6fcf3-cb97-4a05-a321-273d8677013b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When a subquery uses values from outer query, the subquery is called correlated subquery. The correlated subquery is evaluated once for each row processed by the outer query. The outer query selects 4 entries (with pids as 0, 1, 5, 3) from Reservation table. Out of these selected entries, the subquery returns Non-Null values only for 1 and 3."
+  },
+  {
+   "n": 6,
+   "stem": "Let R and S be relational schemes such that R={a,b,c} and S={c}. Now consider the following queries on the database: \n  \n  \n IV.\n  \n Q. Which of the above queries are equivalent?",
+   "options": [
+    "I and II",
+    "I and III",
+    "II and IV",
+    "III and IV"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4c660038-728c-4f22-8488-25668dff2cfa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_be7f9f83-1b44-4202-8871-9679ce196481_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4c660038-728c-4f22-8488-25668dff2cfa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_be7f9f83-1b44-4202-8871-9679ce196481_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I and II describe the division operator in Relational Algebra and Tuple Relational Calculus respectively. See Page 3 of this and slide numbers 9,10 of this for more details."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following relational schema:\nSuppliers(sid:integer, sname:string, city:string, street:string)\nParts(pid:integer, pname:string, color:string)\nCatalog(sid:integer, pid:integer, cost:real)\nConsider the following relational query on the above database:\nSELECT S.sname\nFROM Suppliers S\nWHERE S.sid NOT IN (SELECT C.sid\n                    FROM Catalog C\n                    WHERE C.pid IN (SELECT P.pid\n                                    FROM Parts P\n                                    WHERE P.color <> 'blue'));\nAssume that relations corresponding to the above schema are not empty. Which one of the following is the correct interpretation of the above query?",
+   "options": [
+    "Find the names of all suppliers who have not supplied only blue parts",
+    "Find the names of all suppliers who have not supplied a non-blue part.",
+    "Find the names of all suppliers who have supplied only blue parts.",
+    "Find the names of all suppliers who have supplied a non-blue part."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To understand the query, let us break it down from the innermost subquery to the outermost query:\n1. Innermost Query:\nSELECT P.pid FROM Parts P WHERE P.color <> 'blue'\nThis subquery retrieves the pid (part IDs) of all parts that are not blue (i.e., non-blue parts).\n2. Middle Query:\nSELECT C.sid FROM Catalog C WHERE C.pid IN (...)\nThis subquery retrieves the sid (supplier IDs) from the Catalog of suppliers who supply at least one part whose ID is in the list generated by the innermost query. In other words, it finds suppliers who have supplied at least one non-blue part.\n3. Outermost Query:\nSELECT S.sname FROM Suppliers S WHERE S.sid NOT IN (...)\nThis query retrieves the sname (names) of suppliers whose sid is not in the list generated by the middle query. Therefore, it finds all suppliers who do not supply any non-blue part.\nCombining these steps, the query retrieves the names of all suppliers who have not supplied a non-blue part (which includes suppliers who supply only blue parts and suppliers who supply nothing at all).\nThis exactly matches Option B."
+  },
+  {
+   "n": 8,
+   "stem": "Consider the table employee(empId, name, department, salary) and the two queries Q1 ,Q2 below. Assuming that department 5 has more than one employee, and we want to find the employees who get higher salary than anyone in the department 5, which one of the statements is TRUE for any arbitrary employee table?",
+   "options": [
+    "Q1 is the correct query",
+    "Q2 is the correct query",
+    "Both Q1 and Q2 produce the same answer",
+    "Neither Q1 nor Q2 is the correct query"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_38d764f2-e977-42a3-aeed-468f294cbae5_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_38d764f2-e977-42a3-aeed-468f294cbae5_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the employee(empId, name, department, salary) have the following instance. empId name department salary ----------------------------------\n\nNow the actual result should contain empId : e1 , e3 and e5 ( because they have salary greater than anyone employee in the department '5') -------------------------------------------------------- Now Q1 : Note : EXISTS(empty set) gives FALSE, and NOT EXISTS(empty set) gives TRUE.\n\nQ1 will result only empId e1. --------------------------------------------------------- whereas Q2 :\n\nQ2 will result empId e1, e3 and e5. -------------------------------------------------------- Hence Q2 is the correct query."
+  },
+  {
+   "n": 9,
+   "stem": "Given the following statements:\n \n  \n Q. Which one of the following statements is CORRECT?",
+   "options": [
+    "S1 is TRUE and S2 is FALSE.",
+    "Both S1 and S2 are TRUE.",
+    "S1 is FALSE and S2 is TRUE.",
+    "Both S1 and S2 are FALSE."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bcbaa72a-8441-4963-8f5f-70eeeed066f4_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bcbaa72a-8441-4963-8f5f-70eeeed066f4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "False: Check assertions are not sufficient to replace foreign key. Foreign key declaration may have cascade delete which is not possible by just check insertion.\n\nFalse: Foreign key in one table should uniquely identifies a row of other table. In above table definition, table S has a foreign key that refers to field 'a' of R. The field 'a' in table S doesn't uniquely identify a row in table R."
+  },
+  {
+   "n": 10,
+   "stem": "Given the following schema:\n employees(emp-id, first-name, last-name, hire-date, dept-id, salary) departments(dept-id, dept-name, manager-id, location-id)\n You want to display the last names and hire dates of all latest hires in their respective departments in the location ID 1700. You issue the following query:\n \n \n Q. What is the outcome?",
+   "options": [
+    "It executes but does not give the correct result.",
+    "It executes and gives the correct result.",
+    "It generates an error because of pairwise comparison.",
+    "It generates an error because the GROUP BY clause cannot be used with table joins in a subquery"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d6608839-ba20-49e4-9c96-1bbd77d709dd_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d6608839-ba20-49e4-9c96-1bbd77d709dd_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given query uses below inner query.\n\nThe inner query produces last max hire-date in every department located at location id 1700. The outer query simply picks all pairs of inner query. Therefore, the query produces correct result."
+  },
+  {
+   "n": 11,
+   "stem": "SQL allows tuples in relations, and correspondingly defines the multiplicity of tuples in the result of joins. Which one of the following queries always gives the same answer as the nested query shown below:\n select * from R where a in (select S.a from S)",
+   "options": [
+    "select R.* from R, S where R.a=S.a (D)",
+    "select distinct R.* from R,S where R.a=S.a",
+    "select R.* from R,(select distinct a from S) as S1 where R.a=S1.a",
+    "select R.* from R,S where R.a=S.a and is unique R"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The solution of this question lies in the data set(tuples) of Relations R and S we define. If we miss some case then we may get wrong answer. Let's say, Relation R(BCA) with attributes B, C and A contains the following tuples.\n\nAnd Relation S(AMN) with attributes A, M, and N contains the following tuples.\n\nNow ,the original Query will give result as: \"select * from R where a in (select S.a from S) \" - The query asks to display every tuple of Relation R where R.a is present in the complete set S.a.\n\nOption A query will result in : \"select R.* from R, S where R.a=S.a\"\n\nOption B query will result in : \" select distinct R.* from R,S where R.a=S.a\"\n\n----------------------------------------------------------------------------------------------------------- Option C query will result in : \"select R.* from R,(select distinct a from S) as S1 where R.a=S1.a\" B C A --------- 7 2 1 7 2 1 8 9 5 8 9 5 ----------------------------------------------------------------------------------------------------------- Option D query will result in : NULL set \"select R.* from R,S where R.a=S.a and is unique R\" ---------------------------------------------------------------------------------------------------------- Hence option C query matches the original result set. Note : As mentioned earlier, we should take those data sets which can show us the difference in different queries. Suppose in R if you don't put identical tuples then you will get wrong answers. (Try this yourself, this is left as an exercise for you)."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following relational schema:\n employee(empId, empName, empDept)\n customer(custId, custName, salesRepId, rating)\n salesRepId is a foreign key referring to empId of the employee relation. Assume that each employee makes a sale to at least one customer. What does the following query return?",
+   "options": [
+    "Names of all the employees with at least one of their customers having a ‘GOOD’ rating.",
+    "Names of all the employees with at most one of their customers having a ‘GOOD’ rating.",
+    "Names of all the employees with none of their customers having a ‘GOOD’ rating.",
+    "Names of all the employees with all their customers having a ‘GOOD’ rating."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4422bafe-5a4c-4d58-998b-f743b4aed4dd_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4422bafe-5a4c-4d58-998b-f743b4aed4dd_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If any employee has received rating other than 'good' from some customer, then there will be some rows returned by the inner query.\nAnd not exists will return false so that employee won't be printed only those employees which have got rating good from all their customers will be printed."
+  },
+  {
+   "n": 13,
+   "stem": "The statement that is executed automatically by the system as a side effect of the modification of the database is",
+   "options": [
+    "backup",
+    "assertion",
+    "recovery",
+    "trigger"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following command is used to delete a table in SQL?",
+   "options": [
+    "delete",
+    "truncate",
+    "remove",
+    "drop"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "drop is used to delete a table completely"
+  },
+  {
+   "n": 15,
+   "stem": "Consider the relation account (customer, balance) where customer is a primary key and there are no null values. We would like to rank customers according to decreasing balance. The customer with the largest balance gets rank 1. ties are not broke but ranks are skipped: if exactly two customers have the largest balance they each get rank 1 and rank 2 is not assigned\n \n Consider these statements about Query1 and Query2.\n 1. Query1 will produce the same row set as Query2 for some but not all databases.\n 2. Both Query1 and Query2 are correct implementation of the specification\n 3. Query1 is a correct implementation of the specification but Query2 is not\n 4. Neither Query1 nor Query2 is a correct implementation of the specification\n 5. Assigning rank with a pure relational query takes less time than scanning in decreasing balance order assigning ranks using ODBC.\n \n Q. Which two of the above statements are correct?",
+   "options": [
+    "2 and 5",
+    "1 and 3",
+    "1 and 4",
+    "3 and 5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c8210de8-5a2c-4669-bdff-26d30f0bfc62_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c8210de8-5a2c-4669-bdff-26d30f0bfc62_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Query 1 and Query 2 will give the same result if all the customers have distinct balance. So, for some databases, the result of query 1 and query 2 will be same. \nNow, let us consider a fact that all the entries in the database have the same value for balance. Ideally, all the customers should have rank 1, but both the queries will give all the customers a rank equal to the number of customers in the database. So, both the queries do not give us the required output. \nThus, C is the correct choice. \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 16,
+   "stem": "Consider the relation \"enrolled(student, course)\" in which (student, course) is the primary key, and the relation \"paid(student, amount)\" where student is the primary key. Assume no null values and no foreign keys or integrity constraints. Given the following four queries:\n \n  \n Q. Which one of the following statements is correct?",
+   "options": [
+    "All queries return identical row sets for any database",
+    "Query2 and Query4 return identical row sets for all databases but there exist databases for which Query1 and Query2 return different row sets.",
+    "There exist databases for which Query3 returns strictly fewer rows than Query2",
+    "There exist databases for which Query4 will encounter an integrity violation at runtime."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b1d48ff7-fd73-4c6c-a812-fd4dc9808d20_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b1d48ff7-fd73-4c6c-a812-fd4dc9808d20_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "The following table has two attributes A and C where A is the primary key and C is the foreign key referencing A with on-delete cascade.\n \n The set of all tuples that must be additionally deleted to preserve referential integrity when the tuple (2,4) is deleted is:",
+   "options": [
+    "(3,4) and (6,4)",
+    "(5,2) and (7,2)",
+    "(5,2), (7,2) and (9,5)",
+    "(3,4), (4,3) and (6,4)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e01b1ad2-bc53-49a6-99bc-c120390283ba_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e01b1ad2-bc53-49a6-99bc-c120390283ba_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 18,
+   "stem": "The relation book (title, price) contains the titles and prices of different books. Assuming that no two books have the same price, what does the following SQL query list?",
+   "options": [
+    "Titles of the four most expensive books",
+    "Title of the fifth most inexpensive book",
+    "Title of the fifth most expensive bookTitles of the five most expensive books",
+    "Titles of the five most expensive books"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b967dda4-9311-467e-ad75-392ebc38223b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b967dda4-9311-467e-ad75-392ebc38223b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 19,
+   "stem": "Consider the following relation schema pertaining to a students database:\n Student (rollno, name, address)\n Enroll (rollno, courseno, coursename)\n where the primary keys are shown underlined. The number of tuples in the Student and Enroll tables are 120 and 8 respectively. What are the maximum and minimum number of tuples that can be present in (Student * Enroll), where '*' denotes natural join ?",
+   "options": [
+    "8, 0",
+    "120, 8",
+    "960, 8",
+    "960, 120"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The result of the natural join is the set of all combinations of tuples in R and S that are equal on their common attribute names. What is the maximum possible number of tuples? The result of natural join becomes equal to the Cartesian product when there are no common attributes. The given tables have a common attribute, so the result of natural join cannot have more than the number of tuples in larger table.\n\n\n\nWhat is the maximum possible number of tuples? It might be possible that there is no rollnumber common. In that case, the number of tupples would be 0."
+  },
+  {
+   "n": 20,
+   "stem": "The employee information in a company is stored in the relation\n Employee (name, sex, salary, deptName)\n Consider the following SQL query\n \n \n It returns the names of the department in which",
+   "options": [
+    "the average salary is more than the average salary in the company",
+    "the average salary of male employees is more than the average salary of all male employees in the company",
+    "the average salary of male employees is more than the average salary of employees in the same department",
+    "the average salary of male employees is more than the average salary in the company"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f69e50e6-f7d7-43fa-abda-3dc415319e47_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f69e50e6-f7d7-43fa-abda-3dc415319e47_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In this SQL query, we have\n\n(select avg (salary) from Employee) ----- Having the average salary greater than the average salary of all employees in the organization.\nSo, this query would return the name of all departments in which the average salary of male employees is greater than the average salary of all employees in the company. Hence, D is the correct choice.  Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 21,
+   "stem": "Consider the following SQL query\n select distinct al, a2,........., an\n from r1, r2,........, rm\n where P\n For an arbitrary predicate P, this query is equivalent to which of the following relational algebra expressions ?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_80442fb8-a7ec-4020-a5af-e0a71ba54ba8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e0501a25-a36f-4ba3-8ebf-1c8ce3c11dc5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9d7b05ed-3f8a-4154-a6c2-9bc4624d9d9e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fbbd7301-5cd7-4bc0-8a94-5eb527f394b0_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_80442fb8-a7ec-4020-a5af-e0a71ba54ba8_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e0501a25-a36f-4ba3-8ebf-1c8ce3c11dc5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9d7b05ed-3f8a-4154-a6c2-9bc4624d9d9e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fbbd7301-5cd7-4bc0-8a94-5eb527f394b0_lg.PNG"
+    ]
+   ],
+   "explanation": "Cross product (x) combines the tuples of one relation with all the tuples of the other relation. Thus, tuples of relation r1, r2 …. rn are combined. \nSelect operator  is used to select resultant tuples. \nProjection operator  is used to select a subset of attributes from the resultant tuples by specifying the names of the attributes. So attributes a1, a2, an are projected from the resultant tuples. \n \nThus, option (A) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 22,
+   "stem": "Consider the set of relations shown below and the SQL query that follows.\n \n \n  \n Q. Which of the following sets is computed by the above query?",
+   "options": [
+    "Names of students who have got an A grade in all courses taught by Korth",
+    "Names of students who have got an A grade in all courses",
+    "Names of students who have got an A grade in at least one of the courses taught by Korth",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e601f2ca-3640-4d4c-832b-673c7f9fd4ba_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7deee2c8-8660-4cb7-bc79-f5a7741f20d9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e601f2ca-3640-4d4c-832b-673c7f9fd4ba_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7deee2c8-8660-4cb7-bc79-f5a7741f20d9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The query gives the name of all the students who have scored \"A\" grade in any of the courses that are taught by Korth. So, C is the correct choice. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 23,
+   "stem": "Given relations r(w, x) and s(y, z), the result of\n \n is guaranteed to be same as r, provided",
+   "options": [
+    "r has no duplicates and s is non-empty",
+    "r and s have no duplicates",
+    "s has no duplicates and r is non-empty",
+    "r and s have the same number of tuples"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d635d9e3-4af3-4f97-8cba-f98d9b111f40_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d635d9e3-4af3-4f97-8cba-f98d9b111f40_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 24,
+   "stem": "In SQL, relations can contain null values, and comparisons with null values are treated as unknown. Suppose all comparisons with a null value are treated as false. Which of the following pairs is not equivalent?",
+   "options": [
+    "x = 5 AND not(not(x = 5))",
+    "x = 5 AND x > 4 AND x < 6, where x is an integer",
+    "x <> 5 AND not(x = 5)",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When x is a valid integer, all the given pairs of expressions are logically equivalent. We need to evaluate their equivalence when x is NULL, given the custom rule that any comparison with a NULL value is treated as False.\nLet us check each option for x = NULL:\nOption A: x = 5 AND not(not(x = 5))\nFor x = NULL, x = 5 evaluates to False.\nnot(not(x = 5)) → not(not(False)) → not(True) → False.\nBoth expressions are False, so they are equivalent.\nOption B: x = 5 AND x > 4 AND x < 6\nFor x = NULL, x = 5 is False.\nx > 4 is False, and x < 6 is False. Thus, False AND False evaluates to False.\nBoth expressions are False, so they are equivalent.\nOption C: x <> 5 AND not(x = 5)\nFor x = NULL, the comparison x <> 5 evaluates to False (as per the given rule).\nHowever, for not(x = 5), x = 5 is False, so not(False) evaluates to True.\nHere, the first expression is False while the second is True. Therefore, they are not equivalent.\nHence, the pair in Option C is not equivalent."
+  },
+  {
+   "n": 25,
+   "stem": "Consider the following three table to store student enrollements in different courses.\n Student(EnrollNo, Name)\n Course(CourseID, Name)\n EnrollMents(EnrollNo, CourseID)\n Q. What does the following query do?",
+   "options": [
+    "Name of all students who are either enrolled in \"DBMS\" or \"OS\" courses",
+    "Name of all students who are enrolled in \"DBMS\" and \"OS\"",
+    "Name of all students who are either enrolled in \"DBMS\" or \"OS\" or both.",
+    "Non of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b5edcd3d-c121-44ab-86b9-2e2befa5fbec_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b5edcd3d-c121-44ab-86b9-2e2befa5fbec_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Background Reading: The above query is an example of nested query i.e. query within a query. Firstly the inner query is solved and then the outer one depending on the result of the inner query.\nWHERE IN returns values that matches values in a list or subquery.\nWHERE IN is a shorthand for multiple OR conditions.\nHere, firstly the inner query is solved. It returns all the Enrollment\nNumbers (SELECT S2.EnrollNo) of students where the students’ enrollment\nnumber matches with the enrollment number of the courses\n(WHERE S2.EnrollNo = E2.EnrollNo) which have the course IDs whose Course\nName is “OS” (E2.CourseID = C2.CourseID and C2.Name = “OS”).\nHence all the enrollment IDs are filtered out for the students who are enrolled for the “OS” course.\nThe outer query works similarly and filters out all the all tuples where the Students Enrollment Number matches with the Enrollment Number where the course ID’s are for the course names “DBMS”\n(S.EnrollNo = E.EnrollNo AND C.Name =”DBMS” AND E.CourseID = C.CourseId) and additionally matches with the ones that are returned by the inner query i.e. Enrollment Number of students who are enrolled for the course “OS”.\nHence the above queries returns names of all students (SELECT S.Name) who have enrolled for both courses “DBMS” and “OS”. Hence option (B)."
+  },
+  {
+   "n": 26,
+   "stem": "Consider the following Employee table\n \n How many rows are there in the result of following query?",
+   "options": [
+    "0",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_afdad6e8-8da2-4319-8222-00e3a1da26b1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_49c77b76-d28c-4645-92fe-257a4ba647ab_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_afdad6e8-8da2-4319-8222-00e3a1da26b1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_49c77b76-d28c-4645-92fe-257a4ba647ab_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Background:\nWHERE EXISTS tests for the existence of any records in a subquery.\nEXISTS returns true if the subquery returns one or more records.\nEXISTS is commonly used with correlated subqueries.\nHere in the above question, there is a correlated subquery because the subquery references the enclosing query (relation Employee renamed as E) The subquery (SELECT E2.salary FROM Employee E2 WHERE E2.DeptName = 'CS') Filters out E2 relation as (all tuples where DeptName is CS and the respective salaries) Now the correlated query works as follows: SELECT E.ID FROM Employee E WHERE EXISTS (SELECT E2.salaryFROM Employee E2 WHERE E2.DeptName = 'CS' AND E.salary > E2.salary) It takes one tuple from the Employee Relation and displays its ID if the WHERE EXISTS returns true i.e. the subquery returns one or more records. This happens in the case when the tuple from the Employee Relation E has the value of the salary attribute greater than any one of the values of the salary attribute filtered out above. So tuples filtered out would be all the tuples that have their salary attribute value greater than the salary values of at least one from the E2 relation (3000 and 7000). ID salary DeptName 2 40000 EC 4 40000 ME 5 50000 ME 6 60000 ME 7 70000 CS Finally it displays their ID’s and the output would be: 2 4 5 6 7 Hence option (C) 5 rows."
+  },
+  {
+   "n": 27,
+   "stem": "Select operation in SQL is equivalent to",
+   "options": [
+    "the selection operation in relational algebra",
+    "the selection operation in relational algebra, except that select in SQL retains duplicates",
+    "the projection operation in relational algebra",
+    "the projection operation in relational algebra, except that select in SQL retains duplicates"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Select operation is equivalent to the projection operation in relational algebra, except that select in SQL retains duplicates and on the contrary projection removes the duplicates."
+  },
+  {
+   "n": 28,
+   "stem": "Consider the following relations: \n \n \n The number of rows that will be returned by the SQL query is _________",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ef001e36-1549-4f29-96c1-91b39ead08db_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2aea651c-6518-4fe6-b8df-faef6de02d5c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ef001e36-1549-4f29-96c1-91b39ead08db_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2aea651c-6518-4fe6-b8df-faef6de02d5c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Below is result of given query. Note that there are only two student names and query prints sum(P.Marks) for every student."
+  },
+  {
+   "n": 29,
+   "stem": "Consider the following relation\n Cinema (theater, address, capacity)\n Which of the following options will be needed at the end of the SQL query\n \n Q. Such that it always finds the addresses of theaters with maximum capacity?",
+   "options": [
+    "WHERE P1. Capacity> = All (select P2. Capacity from Cinema P2)",
+    "WHERE P1. Capacity> = Any (select P2. Capacity from Cinema P2)",
+    "WHERE P1. Capacity > All (select max(P2. Capacity) from Cinema P2)",
+    "WHERE P1. Capacity > Any (select max (P2. Capacity) from Cinema P2)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5f08e126-f90b-47f7-954d-85fe7dadfe14_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5f08e126-f90b-47f7-954d-85fe7dadfe14_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When the ALL condition is followed by a list, the optimizer expands the initial condition to all elements of the list and strings them together with AND operators. When the ANY condition is followed by a list, the optimizer expands the initial condition to all elements of the list and strings them together with OR operators, as shown below."
+  },
+  {
+   "n": 30,
+   "stem": "A company maintains records of sales made by its salespersons and pays them commission based on each individual's total sales made in a year. This data is maintained in a table with following schema:\n salesinfo = (salespersonid, totalsales, commission)\n In a certain year, due to better business results, the company decides to further reward its salespersons by enhancing the commission paid to them as per the following formula:\n If commission < = 50000, enhance it by 2% If 50000 < commission < = 100000, enhance it by 4% If commission > 100000, enhance it by 6%\n The IT staff has written three different SQL scripts to calculate enhancement for each slab, each of these scripts is to run as a separate transaction as follows:\n \n \n \n  \n Q. Which of the following options of running these transactions will update the commission of all salespersons correctly",
+   "options": [
+    "Execute T1 followed by T2 followed by T3",
+    "Execute T2, followed by T3; T1 running concurrently throughout",
+    "Execute T3 followed by T2; T1 running concurrently throughout",
+    "Execute T3 followed by T2 followed by T1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e324bd9b-ca46-4f26-9cf5-952dc7cf4abe_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d935ee89-e9ef-404d-b051-92bb44b4bd06_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f239a5ed-6d75-4e7c-a103-1fbe2a1d11fd_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e324bd9b-ca46-4f26-9cf5-952dc7cf4abe_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d935ee89-e9ef-404d-b051-92bb44b4bd06_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f239a5ed-6d75-4e7c-a103-1fbe2a1d11fd_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "T3 followed by T2 followed by T1  If this sequence is not followed then it may happen that Officer of one slab get benefited twice. Say an officer is having commission as 99,999,He must be get updated commision according to T2.But then 99,999*1.04=1,03998 and he again becomes eligible for next slab of commision. T3 followed by T2 followed by T1 will be check all border cases like above.So Answer is D"
+  }
+ ]
+}

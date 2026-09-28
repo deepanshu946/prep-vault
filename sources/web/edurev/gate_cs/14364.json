@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/14364",
+ "title": "Test: Functional Dependencies & Normalization- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Functional Dependencies & Normalization- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which normal form is considered adequate for relational database design?",
+   "options": [
+    "2 NF",
+    "3 NF",
+    "4 NF",
+    "BCNF"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "3NF is considered to be most adequate for relational database design. It always preserves dependency as compare to BCNF which is more io restrictive form of 3NF. Although it does not eliminates redundancy due to MVD’s but it does satisfies two essential properties.\n1. If eliminates redundancy due to FD’s. \n2. It preserve FD’s\n4NF is not considered to be adequate because it does not preserve FD’s always."
+  },
+  {
+   "n": 2,
+   "stem": "A relation is in ________ if it is in First Normal Form (1NF) and every non-prime attribute is fully functionally dependent on the primary key.",
+   "options": [
+    "First normal form",
+    "Third normal form",
+    "Second normal form",
+    "Fourth normal form"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Second normal form.\nConditions for various normal forms:\n 1NF (First Normal Form): A relation is in 1NF if and only if all underlying attributes contain atomic (indivisible) values.\n 2NF (Second Normal Form): A relation is in 2NF if and only if it is in 1NF and every non-prime attribute is fully functionally dependent on every candidate key (i.e., there is no partial dependency).\n 3NF (Third Normal Form): A relation is in 3NF if and only if it is in 2NF and every non-prime attribute is non-transitively dependent on the primary key.\n BCNF (Boyce-Codd Normal Form): A relation is in BCNF if and only if for every non-trivial functional dependency X → Y, X is a superkey.\nThe given definition directly matches the condition for Second Normal Form (2NF), which requires a relation to be in 1NF and have no partial dependencies of non-prime attributes on the primary key."
+  },
+  {
+   "n": 3,
+   "stem": "Given the functional dependencies:\n X→W; X→Y; Y→Z and Z→PQ\n Which of the following does not hold good?",
+   "options": [
+    "X→Z",
+    "W→Z",
+    "X→WY",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since there is no FD’s for which W functionally depends on other attributes."
+  },
+  {
+   "n": 4,
+   "stem": "For a database relation R(a, b, c, d) where the domains of a, b, c and d include only atomic values, only the following functional dependencies and those that can be inferred from them hold.\n a → c \n b→d\n The relation is in",
+   "options": [
+    "First normal form but not in second normal form",
+    "Second normal form but not in third normal form",
+    "Third normal form",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since for Database relation R(a, b, c, d) all values are atomic and\n\nHere neither of a, b, c, d are primary key.\nThe primary key is 'ab‘ prime attributes = {a, b} here part of key (a in a → c and in b in b → d) is dependent on non key hence there is a partial dependency and the relation is not in 2 NF.\nHence (a) is the correct option"
+  },
+  {
+   "n": 5,
+   "stem": "Third normal form is inadequate in situations where the relation",
+   "options": [
+    "Has multiple candidate keys",
+    "Has candidate keys that are composite",
+    "Has overlapped candidate keys",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Third normal form is considered adequate for relational database design, it is inadequate in all situations with the relation having multiple, composes or overlapped candidate keys."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following acts as the discriminator of the weak entity set TRANSACTION?",
+   "options": [
+    "account_number",
+    "transaction_number",
+    "{account_number, date}",
+    "date"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is transaction_number.\nIn the Entity-Relationship (ER) model, a weak entity set does not have a primary key of its own. Instead, it contains a discriminator (also known as a partial key), which is a set of attributes that can uniquely distinguish weak entities related to the same strong entity.\nAccording to the problem statement, TRANSACTION is a weak entity set dependent on ACCOUNT, and transactions are uniquely identified within a specific account by their transaction_number.\nTherefore, the discriminator (partial key) of the weak entity set TRANSACTION is transaction_number."
+  },
+  {
+   "n": 7,
+   "stem": "What is the primary key of the weak entity set TRANSACTION?",
+   "options": [
+    "account_number",
+    "{account_number, transaction_number}",
+    "{account_number, date}",
+    "{transaction_number, date}"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is {account_number, transaction_number}.\nA weak entity set does not have a primary key of its own because it is existence-dependent on an identifying strong entity set. To uniquely identify a weak entity globally, we must combine the primary key of the identifying strong entity set with the discriminator (partial key) of the weak entity set.\n The primary key of the strong entity set ACCOUNT is account_number.\n The discriminator of the weak entity set TRANSACTION is transaction_number.\nBy combining these two attributes, the primary key of the weak entity set TRANSACTION becomes {account_number, transaction_number}."
+  },
+  {
+   "n": 8,
+   "stem": "If a relation scheme is in BCNF, then it is also in",
+   "options": [
+    "First normal form",
+    "Second normal form",
+    "Third normal form",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "BCNF is the more restrictive compared to 3NF. 3NF is more restrictive as compared to 2NF and so on.\nHence option (d) is correct."
+  },
+  {
+   "n": 9,
+   "stem": "For relation R(A, B, C, D, E, F) the set of FD’s is {A → C, B → D, C →  E, D → E, E → A, F → B} What is the candidate key for R?",
+   "options": [
+    "A",
+    "C",
+    "D",
+    "F"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to the given set of functional dependencies"
+  },
+  {
+   "n": 10,
+   "stem": "A set of FDs is given for a relation R (A, B, C, D, E, F, G)\n \n What is the closure of {A, C}^+ under this set?",
+   "options": [
+    "A, B, C",
+    "A, B, C, D",
+    "A, B, C, D, E, F",
+    "A, B, C, D, E"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/84ed537e-c7bb-4690-a3dc-cb7c7740ec44_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/84ed537e-c7bb-4690-a3dc-cb7c7740ec44_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Hence (d) is the correct option."
+  }
+ ]
+}

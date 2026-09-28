@@ -1,0 +1,471 @@
+{
+ "url": "https://edurev.in/test/3356",
+ "title": "Test: Normal Forms- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Normal Forms- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Relation R has eight attributes ABCDEFGH. Fields of R contain only atomic values. F = {CH -> G, A -> BC, B -> CFH, E -> A, F -> EG} is a set of functional dependencies (FDs) so that F+ is exactly the set of FDs that hold for R. How many candidate keys does the relation R have?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A+ is ABCEFGH which is all attributes except D. B+ is also ABCEFGH which is all attributes except D. E+ is also ABCEFGH which is all attributes except D. F+ is also ABCEFGH which is all attributes except D. So there are total 4 candidate keys AD, BD, ED and FD"
+  },
+  {
+   "n": 2,
+   "stem": "For the relation R(ABCDEFGH) with FD's= {CH->G, A->BC, B->CHF, E->A, F->EG such that F+ is exactly the set of FDs that hold for R.} Consider the FDs given in above question. The relation R is",
+   "options": [
+    "in 1NF, but not in 2NF.",
+    "in 2NF, but not in 3NF.",
+    "in 3NF, but not in BCNF.",
+    "in BCNF"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The table is not in 2nd Normal Form as the non-prime attributes are dependent on subsets of candidate keys. The candidate keys are AD, BD, ED and FD. In all of the following FDs, the non-prime attributes are dependent on a partial candidate key. A -> BC B -> CFH F -> EG"
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following is TRUE?",
+   "options": [
+    "Every relation in 3NF is also in BCNF",
+    "A relation R is in 3NF if every non-prime attribute of R is fully functionally dependent on every key of R",
+    "Every relation in BCNF is also in 3NF",
+    "No relation can be in both BCNF and 3NF"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "BCNF is a stronger version 3NF. So every relation in BCNF will also be in 3NF."
+  },
+  {
+   "n": 4,
+   "stem": "Consider a relational table with a single record for each registered student with the following attributes.\n 1. Registration_Num: Unique registration number of each registered student\n 2. UID: Unique identity number, unique at the national level for each citizen\n 3. BankAccount_Num: Unique account number at the bank. A student can have multiple accounts or join accounts. This attribute stores the primary account number.\n 4. Name: Name of the student\n 5. Hostel_Room: Room number of the hostel\n \n Q. Which one of the following option is INCORRECT?",
+   "options": [
+    "BankAccount_Num is candidate key",
+    "Registration_Num can be a primary key",
+    "UID is candidate key if all students are from the same country",
+    "If S is a superkey such that S∩UID is NULL then S∪UID is also a superkey"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A Candidate Key value must uniquely identify the corresponding row in table. BankAccount_Number is not a candidate key. As per the question “A student can have multiple accounts or joint accounts. This attributes stores the primary account number”. If two students have a joint account and if the joint account is their primary account, then BankAccount_Number value cannot uniquely identify a row."
+  },
+  {
+   "n": 5,
+   "stem": "Consider the following relational schema:\n Suppliers(sid:integer, sname:string, city:string, street:string)\n Parts(pid:integer, pname:string, color:string)\n Catalog(sid:integer, pid:integer, cost:real)\n \n Q. Assume that, in the suppliers relation above, each supplier and each street within a city has a unique name, and (sname, city) forms a candidate key. No other functional dependencies are implied other than those implied by primary and candidate keys. Which one of the following is TRUE about the above schema?",
+   "options": [
+    "The schema is in BCNF",
+    "The schema is in 3NF but not in BCNF",
+    "The schema is in 2NF but not in 3NF",
+    "The schema is not in 2NF"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A relation is in BCNF if for every one of its dependencies X → Y, at least one of the following conditions hold:\nX → Y is a trivial functional dependency (Y ⊆ X)\nX is a superkey for schema R\nSince (sname, city) forms a candidate key, there is no non-tirvial dependency X → Y where X is not a superkey"
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following relational schemes for a library database: Book (Title, Author, Catalog_no, Publisher, Year, Price) Collection (Title, Author, Catalog_no) with in the following functional dependencies:\n I. Title Author --> Catalog_no\n II. Catalog_no --> Title, Author, Publisher, Year\n III. Publisher Title Year --> Price\n  \n Q. Assume {Author, Title} is the key for both schemes. Which of the following statements is true?",
+   "options": [
+    "Both Book and Collection are in BCNF",
+    "Both Book and Collection are in 3NF only",
+    "Book is in 2NF and Collection is in 3NF",
+    "Both Book and Collection are in 2NF only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Book (Title, Author, Catalog_no, Publisher, Year, Price)\nCollection (Title, Author, Catalog_no)\nwith in the following functional dependencies:\nI. Title, Author --> Catalog_no\nII. Catalog_no --> Title, Author, Publisher, Year\nIII. Publisher, Title, Year --> Price Assume {Author, Title} is the key for both schemes\nThe table \"Collection\" is in BCNF as there is only one functional dependency “Title Author –> Catalog_no” and {Author, Title} is key for collection.\nBook is not in BCNF because Catalog_no is not a key and there is a functional dependency “Catalog_no –> Title Author Publisher Year”.\nBook is not in 3NF because non-prime attributes (Publisher Year) are transitively dependent on key [Title, Author].\nBook is in 2NF because every non-prime attribute of the table is either dependent on the whole of a candidate key [Title, Author], or on another non prime attribute. In table book, candidate keys are {Title, Author} and {Catalog_no}. In table Book, non-prime attributes (attributes that do not occur in any candidate key) are Publisher, Year and Prince\nPlease refer Database Normalization | Normal Forms for details of normal forms."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the relation scheme R = {E, F, G, H, I, J, K, L, M, M} and the set of functional dependencies {{E, F} -> {G}, {F} -> {I, J}, {E, H} -> {K, L}, K -> {M}, L -> {N} on R. What is the key for R?",
+   "options": [
+    "{E, F}",
+    "{E, F, H}",
+    "{E, F, H, K, L}",
+    "{E}"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "All attributes can be derived from {E, F, H} To solve these kind of questions that are frequently asked in GATE paper, try to solve it by using shortcuts so that enough amount of time can be saved.\nFist Method: Using the given options try to obtain closure of each options. The solution is the one that contains R and also minimal Super Key, i.e Candidate Key.\nA) {EF}+ = {EFGIJ} ≠ R(The given relation)\nB) {EFH}+ = {EFGHIJKLMN} = R (Correct since each member of the given relation is determined)\nC) {EFHKL}+ = {EFGHIJKLMN} = R (Not correct although each member of the given relation can be determined but it is not minimal, since by the definition of Candidate key it should be minimal Super Key)\nD) {E}+ = {E} ≠ R\nSecond Method:\nSince, {EFGHIJKLMN}+ = {EFGHIJKLMN}\n{EFGHIJKLM}+ = {EFGHIJKLMN} (Since L -> {N}, hence can replace N by L)\nIn a similar way K -> {M} hence replace M by K\n{EFGHIJKL}+ = {EFGHIJKLMN}\nAgain {EFGHIJ}+ = {EFGHIJKLMN} (Since {E, H} -> {K, L}, hence replace KL by EH)\n{EFGH}+ = {EFGHIJKLMN} (Since {F} -> {I, J})\n{EFH}+ = {EFGHIJKLMN} (Since {E, F} -> {G})"
+  },
+  {
+   "n": 8,
+   "stem": "Given the following two statements:\n S1: Every table with two single-valued attributes is in 1NF, 2NF, 3NF and BCNF.\n S2: AB->C, D->E, E->C is a minimal cover for the set of functional dependencies AB->C, D->E, AB->E, E->C.\n \n Q. Which one of the following is CORRECT?",
+   "options": [
+    "S1 is TRUE and S2 is FALSE.",
+    "Both S1 and S2 are TRUE.",
+    "S1 is FALSE and S2 is TRUE.",
+    "Both S1 and S2 are FALSE."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S1: Every table with two single-valued\nattributes is in 1NF, 2NF, 3NF and BCNF.\nA relational schema R is in BCNF iff in Every non-trivial Functional Dependency X->Y, X is Super Key. If we can prove the relation is in BCNF then by default it would be in 1NF, 2NF, 3NF also. Let R(AB) be a two attribute relation, then\nIf {A->B} exists then BCNF since {A}+ = AB = R\nIf {B->A} exists then BCNF since {B}+ = AB = R\nIf {A->B,B->A} exists then BCNF since A and B both are Super Key now.\nIf {No non trivial Functional Dependency} then default BCNF.\nHence it's proved that a Relation with two single - valued attributes is in BCNF hence its also in 1NF, 2NF, 3NF. Hence S1 is true.\nS2: AB->C, D->E, E->C is a minimal cover for the set of functional dependencies\nAB->C, D->E, AB->E, E->C.\nAs we know Minimal Cover is the process of eliminating redundant Functional Dependencies and Extraneous attributes in Functional Dependency Set. So each dependency of F = {AB->C, D->E, AB->E, E->C} should be implied in minimal cover. As we can see AB->E is not covered in minimal cover since {AB}+ = ABC in the given cover {AB->C, D->E, E->C} Hence, S2 is false."
+  },
+  {
+   "n": 9,
+   "stem": "The maximum number of superkeys for the relation schema R(E,F,G,H) with E as the key is",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Maximum no. of possible superkeys for a table with n attributes = 2^(n-1) Here, n = 4. So, the possible superkeys = 2^4-1 = 8 The possible superkeys are : E, EH, EG, EF, EGH, EFH, EFG, EFGH"
+  },
+  {
+   "n": 10,
+   "stem": "Given the STUDENTS relation as shown below.\n \n For (StudentName, StudentAge) to be the key for this instance, the value X should not be equal to",
+   "options": [
+    "18",
+    "19",
+    "16",
+    "17"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fe89c995-243a-4672-ae13-1af564115cfc_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fe89c995-243a-4672-ae13-1af564115cfc_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There is already an entry with same name and age as 19. So the age of this entry must be something other than 19."
+  },
+  {
+   "n": 11,
+   "stem": "Which one of the following statements about normal forms is FALSE?",
+   "options": [
+    "BCNF is stricter than 3NF",
+    "Lossless, dependency-preserving decomposi­tion into 3NF is always possible",
+    "Lossless, dependency-preserving decomposi­tion into BCNF is always possible",
+    "Any relation with two attributes is in BCNF"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "Let r be a relation instance with schema R = (A, B, C, D). We define r_1 = Π_A, B, C (r) and r_2 = Π_A.D (r). Let s = r_1 * r_2 where * denotes natural join. Given that the decomposition of r into r_1 and r_2 is lossy, which one of the following is TRUE?",
+   "options": [
+    "s ⊂ r",
+    "r ∪ s",
+    "r ⊂ s",
+    "r * s = s"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 13,
+   "stem": "Consider a relation scheme R = (A, B, C, D, E, H) on which the following functional dependencies hold: {A–>B, BC–>D, E–>C, D–>A}. What are the candidate keys of R?",
+   "options": [
+    "AE, BE",
+    "AE, BE, DE",
+    "AEH, BEH, BCH",
+    "AEH, BEH, DEH"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 14,
+   "stem": "Let R1 (A, B, C) and R2 (D, E) be two relation schema, where the primary keys are shown underlined, and let C be a foreign key in R1 referring to R2. Suppose there is no violation of the above referential integrity constraint in the corresponding relation instances r1 and r2. Which one of the following relational algebra expressions would necessarily produce an empty relation ?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a7aadff-1057-4d85-a629-2ff9e9fcf0fc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a9f5255e-e5ad-4c1b-a10f-5117734b4ff6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3e2552e2-a8f1-4f01-a4db-2382a1d6a03b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_61380628-4f87-4821-a1ad-5628b5727e54_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9a7aadff-1057-4d85-a629-2ff9e9fcf0fc_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a9f5255e-e5ad-4c1b-a10f-5117734b4ff6_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3e2552e2-a8f1-4f01-a4db-2382a1d6a03b_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_61380628-4f87-4821-a1ad-5628b5727e54_lg.PNG"
+    ]
+   ],
+   "explanation": "Since C is a foreign key in R1 and there is no violation of the above referential integrity constraint, the set of values in C must be a subset of values in R2."
+  },
+  {
+   "n": 15,
+   "stem": "The relation scheme Student Performance (name, courseNo, rollNo, grade) has the following functional dependencies:\n name, courseNo → grade\n rollNo, courseNo → grade\n name → rollNo\n rollNo → name\n \n Q. The highest normal form of this relation scheme is",
+   "options": [
+    "2 NF",
+    "3 NF",
+    "BCNF",
+    "4NF"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For easy understanding let's say attributes (name, courseNo, rollNo, grade) be (A,B,C,D)\nThen given FDs are as follows:\nAB->D, CB->D, A->C, C->A\nHere there are two Candidate keys, AB and CB.\nNow AB->D and CB->D satisfy BCNF as LHS is superkey in both.\nBut, A->C and C->A, doesn't satisfy BCNF. Hence we check for 3NF for these 2 FDs.\nAs C and A on RHS of both the FDs are prime attributes, they satisfy 3NF.\nHence for the whole relation the highest normal form is 3NF."
+  },
+  {
+   "n": 16,
+   "stem": "Consider the relation Student (name, sex, marks), where the primary key is shown underlined, pertaining to students in a class that has at least one boy and one girl. What does the following relational algebra expression produce? (Note: r is the rename operator).\n  \n \n  Q. The condition in join is \"(sex = female ^ x = male ^ marks ≤ m)\"",
+   "options": [
+    "names of girl students with the highest marks",
+    "names of girl students with more marks than some boy student",
+    "names of girl students with marks not less than some boy students4)",
+    "names of girl students with more marks than all the boy students"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_00ae0b61-2e71-49f3-b3c4-1e7ec5d651d0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_256f656a-2cac-4c09-a5a5-70846b1315f9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_00ae0b61-2e71-49f3-b3c4-1e7ec5d651d0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_256f656a-2cac-4c09-a5a5-70846b1315f9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The above relational algebra expression has two sub expressions. The first one takes as input the Student relation (Student) and filters out all the tuples where sex=female(r _sex=female (Student)) and then projects their names (P name r _sex=female (Student)). So we get a new relation with names of all the female students.\nThe second one takes as input the Student relation and performs a rename operation on one with attributes name, sex and marks renamed as n, x, m respectively (r _n, x, m(Student)) and then followed by a self-Cartesian product on the Student relation. The condition (sex = female ^ m = male ^ marks ≤ m) filters tuples with all female students from the first relation, male students from the second relation and performs a Cartesian product where marks of the female student is either less than or equal to a male student and then projects their names. So we get a new relation with names of all female students whose marks are lesser than at least one of the male student.\nThe difference operator(-) between the two subexpressions gives the names of all female students whose marks are more than all male students of the class. (From all the female students’ names we remove all those whose marks are at least more the one male student)"
+  },
+  {
+   "n": 17,
+   "stem": "Consider the following functional dependencies in a database:\n Data_of_Birth → Age\n Age → Eligibility\n Name → Roll_number\n Roll_number → Name\n Course_number → Course_name\n Course_number → Instructor\n (Roll_number, Course_number) → Grade\n \n Q. The relation (Roll_number, Name, Date_of_birth, Age) is:",
+   "options": [
+    "In second normal form but not in third normal form",
+    "In third normal form but not in BCNF",
+    "In BCNF",
+    "None of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given table is not in 2NF as age is dependent on date of birth."
+  },
+  {
+   "n": 18,
+   "stem": "Relation R with an associated set of functional dependencies, F is decomposed into BCNF. The redundancy (arising out of functional dependencies) in the resulting set relations is.",
+   "options": [
+    "Zero",
+    "More than zero but less than that of an equivalent 3NF decomposition",
+    "Proportional to the size of F+",
+    "Indeterminate"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If a relational schema is in BCNF then all redundancy based on functional dependency has been removed, although other types of redundancy may still exist."
+  },
+  {
+   "n": 19,
+   "stem": "With regard to the expressive power of the formal relational query languages, which of the following statements is true?",
+   "options": [
+    "Relational algebra is more powerful than relational calculus",
+    "Relational algebra has the same power as relational calculus",
+    "Relational algebra has the same power as safe relational calculus",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A query can be formulated in relational calculus if and only if it can be formulated in relational algebra. So, relational algebra has the same power as relational calculus. \nBut, it is possible to write syntactically correct relational calculus queries that have infinite number of answers. Such queries are unsafe. Queries that have an finite number of answers are safe relational calculus queries. \nThus, Relational algebra has the same power as safe relational calculus. \n \nThus, option (C) is the answer. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 20,
+   "stem": "Functional Dependencies are the types of constraints that are based on______",
+   "options": [
+    "Key",
+    "Key revisited",
+    "Superset key",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  }
+ ]
+}

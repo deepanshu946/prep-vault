@@ -1,0 +1,240 @@
+{
+ "url": "https://edurev.in/test/3370",
+ "title": "Test: Greedy",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Greedy - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following standard algorithms is not a Greedy algorithm?",
+   "options": [
+    "Dijkstra's shortest path algorithm",
+    "Prim's algorithm",
+    "Kruskal algorithm",
+    "Huffman Coding",
+    "Bellmen Ford Shortest path algorithm"
+   ],
+   "site_answer": [
+    4
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "Suppose we run Dijkstra’s single source shortest-path algorithm on the following edge weighted directed graph with vertex P as the source. In what order do the nodes get included into the set of vertices for which the shortest path distances are finalized?",
+   "options": [
+    "P, Q, R, S, T, U",
+    "P, Q, R, U, S, T",
+    "P, Q, R, U, T, S",
+    "P, Q, T, R, U, S"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0da0c6c3-9285-46dc-a2aa-8ceba256baef_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0da0c6c3-9285-46dc-a2aa-8ceba256baef_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "A networking company uses a compression technique to encode the message before transmitting over the network. Suppose the message contains the following characters with their frequency:\n \n Note : Each character in input message takes 1 byte. If the compression technique used is Huffman Coding, how many bits will be saved in the message?",
+   "options": [
+    "224",
+    "800",
+    "576",
+    "324"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_05f81a5d-26a9-4b46-8298-656ba66fe848_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_05f81a5d-26a9-4b46-8298-656ba66fe848_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of characters in the message = 100.\nEach character takes 1 byte. So total number of bits needed = 800.\nAfter Huffman Coding, the characters can be represented with:\nf: 0\nc: 100\nd: 101\na: 1100\nb: 1101\ne: 111\nTotal number of bits needed = 224\nHence, number of bits saved = 800 - 224 = 576\nSee here for complete explanation and algorithm."
+  },
+  {
+   "n": 4,
+   "stem": "What is the time complexity of Huffman Coding?",
+   "options": [
+    "O(N)",
+    "O(NlogN)",
+    "O(N(logN)^2)",
+    "O(N^2)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "O(nlogn) where n is the number of unique characters. If there are n nodes, extractMin() is called 2*(n – 1) times. extractMin() takes O(logn) time as it calles minHeapify(). So, overall complexity is O(nlogn). See here for more details of the algorithm."
+  },
+  {
+   "n": 5,
+   "stem": "In question #2, which of the following represents the word \"dead\"?",
+   "options": [
+    "1011111100101",
+    "0100000011010",
+    "Both A and B",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Huffman Tree generated is: \n\n\nThe word dead can be represented as: 101 111 1100 101 However, the alternative codeword can also be found by assigning 1 to the left edge and 0 to the right edge of the tree, i.e. dead can also be represented as: 010 000 0011 010 See here for more details of the algorithm."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following is true about Kruskal and Prim MST algorithms? Assume that Prim is implemented for adjacency list representation using Binary Heap and Kruskal is implemented using union by rank.",
+   "options": [
+    "Worst case time complexity of both algorithms is same.",
+    "Worst case time complexity of Kruskal is better than Prim",
+    "Worst case time complexity of Prim is better than Kruskal"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following is true about Huffman Coding.",
+   "options": [
+    "Huffman coding may become lossy in some cases",
+    "Huffman Codes may not be optimal lossless codes in some cases",
+    "In Huffman coding, no code is prefix of any other code.",
+    "All of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Huffman coding is a lossless data compression algorithm. The codes assigned to input characters are Prefix Codes, means the codes are assigned in such a way that the code assigned to one character is not prefix of code assigned to any other character. This is how Huffman Coding makes sure that there is no ambiguity when decoding."
+  },
+  {
+   "n": 8,
+   "stem": "Suppose the letters a, b, c, d, e, f have probabilities 1/2, 1/4, 1/8, 1/16, 1/32, 1/32 respectively. Which of the following is the Huffman code for the letter a, b, c, d, e, f?",
+   "options": [
+    "0, 10, 110, 1110, 11110, 11111",
+    "11, 10, 011, 010, 001, 000",
+    "11, 10, 01, 001, 0001, 0000",
+    "110, 100, 010, 000, 001, 111"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We get the following Huffman Tree after applying Huffman Coding Algorithm. The idea is to keep the least probable characters as low as possible by picking them first."
+  },
+  {
+   "n": 9,
+   "stem": "Suppose the letters a, b, c, d, e, f have probabilities 1/2, 1/4, 1/8, 1/16, 1/32, 1/32 respectively. What is the average length of Huffman codes?",
+   "options": [
+    "3",
+    "2.1875",
+    "2.25",
+    "1.9375"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We get the following Huffman Tree after applying Huffman Coding Algorithm. The idea is to keep the least probable characters as low as possible by picking them first."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the undirected graph below:\n \n \n Q. \n Using Prim's algorithm to construct a minimum spanning tree starting with node A, which one of the following sequences of edges represents a possible order in which the edges would be added to construct the minimum spanning tree?",
+   "options": [
+    "(E, G), (C, F), (F, G), (A, D), (A, B), (A, C)",
+    "(A, D), (A, B), (A, C), (C, F), (G, E), (F, G)",
+    "(A, B), (A, D), (D, F), (F, G), (G, E), (F, C)",
+    "(A, D), (A, B), (D, F), (F, C), (F, G), (G, E)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/db5de12f-2a05-44e2-9bc0-6bdf593d039c_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/db5de12f-2a05-44e2-9bc0-6bdf593d039c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A and B are False  : The idea behind Prim’s algorithm is to construct a spanning tree - means all vertices must be connected but here vertices are disconnected C. False. Prim's is a greedy algorithm and At every step, it considers all the edges that connect the two sets, and picks the minimum weight edge from these edges. In this option weight of AB<AD so must be picked up first. D.TRUE. It represents a possible order in which the edges would be added to construct the minimum spanning tree. Prim’s algorithm is also a Greedy algorithm. It starts with an empty spanning tree. The idea is to maintain two sets of vertices. The first set contains the vertices already included in the MST, the other set contains the vertices not yet included. At every step, it considers all the edges that connect the two sets, and picks the minimum weight edge from these edges. After picking the edge, it moves the other endpoint of the edge to the set containing MST."
+  }
+ ]
+}

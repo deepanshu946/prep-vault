@@ -1,0 +1,368 @@
+{
+ "url": "https://edurev.in/test/14361",
+ "title": "Test: Programming in C++, C & Java- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Programming in C++, C & Java- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What does the following C-statement declare? \n int (*f) (int *);",
+   "options": [
+    "A function that takes an integer pointer as argument and returns an integer",
+    "A function that takes an integer pointer as argument and returns an integer pointer",
+    "A pointer to a function that takes an integer pointer as argument and returns an integer",
+    "A function that takes an integer pointer as argument returns a function pointer"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "int (*f) (int*);\nreturn type int, (*f) is a pointer to a function the argument is (int*) an integer pointer So, int (*f) (int*) means a pointer to a function that takes an integer pointer as an argument and returns an integer."
+  },
+  {
+   "n": 2,
+   "stem": "An Abstract Data Type (ADT) is",
+   "options": [
+    "Same as an abstract class",
+    "A data type that cannot be instantiated",
+    "A data type for which only the operations defined on it can be used, but none else",
+    "All of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The abstract data type (ADT) refers to a programmer defined data type together with a set of operations that can be performed on that data so the choice (c) is correct."
+  },
+  {
+   "n": 3,
+   "stem": "A common property of logic programming languages and functional languages is",
+   "options": [
+    "Both are procedural language",
+    "Both are based on λ-calculus",
+    "Both are declarative",
+    "All of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A common property of logic programming languages and functional languages is both are declarative because we declare any statement before we will use it."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following are essential features of an object-oriented programming languages?\n 1. Abstraction and encapsulation\n 2. Strictiy-typedness\n 3. Type-safe property coupled with sub-type rule\n 4. Polymorphism in the presence of inheritance",
+   "options": [
+    "1 and 2 only",
+    "1 and 4 only",
+    "1, 2 and 4 only.",
+    "1, 3 and 4 only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Object oriented programming language is Object based PL + Abstraction + Inheritance.\nThe last two (abstraction and inheritance) are must for any L to be OOPL."
+  },
+  {
+   "n": 5,
+   "stem": "Early binding refers to a binding performed at compile time and late binding refers to a binding performed at execution time. Consider the following statements:\n (i) Static scope facilitates w1 bindings.\n (ii) Dynamic scope requires w2 bindings.\n (iii) Early bindings w3 execution efficiency.\n (iv) Late bindings w4 execution efficiency.\n The right choices of w1, w2, w3 and w4 (in that order) are",
+   "options": [
+    "Early, late, decrease, increase",
+    "Late, early, increase, decrease",
+    "Late, early, decrease, increase",
+    "Early, late, increase, decrease"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(i) Static scoping facilitate early binding because it is done at compile time.\n(ii) Dynamic scoping require late binding because it is done at runt time.\n(iii) Early binding increases execution efficiency because both necessary and uncessary things are load at compile time.\n(iv) Late binding decrease execution efficiency because only necessary things are loaded when they are needed."
+  },
+  {
+   "n": 6,
+   "stem": "Match the programming paradigms and languages given in the following table:\n \n Codes:",
+   "options": [
+    "I-C, ll-D, lll-B, IV-A",
+    "I-A, ll-D, lll-C, IV-B",
+    "l-D, lI-C, lll-B, IV-A",
+    "l-C, ll-D, Ill-A, IV-B"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/981095e5-1869-4be2-9450-d43eb39a4a0b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/981095e5-1869-4be2-9450-d43eb39a4a0b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Imperative: C, Fortran 77, Pascal\nObject oriented : C + + , Smalltalk, Java\nFunctional: Lisp\nLogic: Prolog"
+  },
+  {
+   "n": 7,
+   "stem": "Which combination of the integer variables x, y and z makes the variable a get the value 4 in the following expression?\n a = (x > y) ? ((x > z) ? x : z) : ((y > z) ? y : z)",
+   "options": [
+    "x = 3, y = 4, z = 2",
+    "x = 6, y = 5, z = 3",
+    "x = 6, y = 3, z = 5",
+    "x = 5, y = 4, z = 5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "a = (x < y) ? ((x < z) ? x : z) : ((y > z) ? y: z)\nIn C “ ? is a ternary operator the syntax is (exp1 ? exp2 : exp3). it means if exp1 is true print exp2 else exp3.\nLet x = 3, y = 4, z = 2.\n⇒ a = (3 > 4) ? ((3 > 2) ? 3 : 2 ) : ((4 > 2) ? 4 : 2) \na = (3 > 4) ? 3 : 4\na = 4"
+  },
+  {
+   "n": 8,
+   "stem": "What does the following program print?",
+   "options": [
+    "2 2",
+    "2 1",
+    "0 1",
+    "0 2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a6f7517-f9c1-45fe-99ce-b787b529b12a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5bbe1fdc-84d1-42d9-b15a-d758b898e85d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a6f7517-f9c1-45fe-99ce-b787b529b12a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5bbe1fdc-84d1-42d9-b15a-d758b898e85d_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the given program it begin from main function, i and j are globally initialized by 0 and 1. So when we call function f(& i, & j) the address of i and j are passed.\nwhen p = q and *p = 2 means\n*q = 2, so value of *q is passed. \nand value of *q return to j.\nValue of i and j are 0 and 2 respected.\nSo print i (“ % d % d ”, i, j) gives output (0, 2)."
+  },
+  {
+   "n": 9,
+   "stem": "What is the value printed by the following C program?",
+   "options": [
+    "-9",
+    "5",
+    "15",
+    "19"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/915b948a-bab6-46b1-92d6-52ff7aded007_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/915b948a-bab6-46b1-92d6-52ff7aded007_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So f(a, 6) → first this call\nThus is the number stored in the array and we can access these by using"
+  },
+  {
+   "n": 10,
+   "stem": "What does the following fragment of C program print?",
+   "options": [
+    "GATE 2011",
+    "E2011",
+    "2011",
+    "011"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bb0470a5-50d6-4f32-bdcd-988adccd256c_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/bb0470a5-50d6-4f32-bdcd-988adccd256c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P + P[3] - P[1] = 2000 + 69 - 65 \n= 2004\n⇒ 2011 string will be printed.\n(From 2004 Address)"
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following program in C language: \n \n Which one of the following statements is TRUE?",
+   "options": [
+    "Compilation fails",
+    "Execution results in a run-time error.",
+    "On execution, the value printed is 5 more than the address of variable i.",
+    "On execution, the value printed is 5 more than the integer value entered."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1d5e3545-ac48-4ff3-a2a1-cf802c0d1870_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1d5e3545-ac48-4ff3-a2a1-cf802c0d1870_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "Consider the C function given below:\n \n Which one of the following is TRUE?",
+   "options": [
+    "The function returns 0 for all values of j.",
+    "The function prints the string something for all values of j.",
+    "The function returns 0 when j = 50.",
+    "The function will exhaust the runtime stack or run into an infinite loop when j = 50."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6ccb4e20-79b1-4e1a-810d-22d1e7ae6497_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6ccb4e20-79b1-4e1a-810d-22d1e7ae6497_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f(50) goes into infinite loop by calling f(i) recursively for i = j = 50."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following C program segment:\n \n What will be printed by the program?",
+   "options": [
+    "12",
+    "120400",
+    "1204",
+    "1034"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/b1314a71-df72-4ffe-a650-adc60d20132b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/b1314a71-df72-4ffe-a650-adc60d20132b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Therefore the output is 1204"
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following comments are not true?\n 1. C provides no input-output features\n 2. C provides no file access features\n 3. C borrowed most of its ideas from BCPL\n 4. C provides no features to manipulate composite objects",
+   "options": [
+    "1 only",
+    "1,2 and 3",
+    "1,2,3 and 4",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "BCPL: Basic Combined Programming Language primary used for system software and called simply B."
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following are not keywords in C?",
+   "options": [
+    "print f",
+    "main",
+    "if",
+    "both a and b"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option D is correct.\nKeywords are reserved words that form part of the C language syntax and cannot be used as identifiers.\nif is a reserved keyword used for conditional branching, so it is a keyword.\nmain is not a keyword; it is the conventional name of the program entry function but is not a reserved word of the language.\nprint f as written is not a C keyword. The standard library function is printf, declared in <stdio.h>, and library functions are not language keywords.\nThus, the non-keywords among the choices are print f and main, so both a and b (Option D) is the correct answer."
+  }
+ ]
+}

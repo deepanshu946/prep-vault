@@ -1,0 +1,456 @@
+{
+ "url": "https://edurev.in/test/3334",
+ "title": "Test: Graphs- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Graphs- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following algorithms can be used to most efficiently determine the presence of a cycle in a given graph ?",
+   "options": [
+    "Depth First Search",
+    "Breadth First Search",
+    "Prim's Minimum Spanning Tree Algorithm",
+    "Kruskal' Minimum Spanning Tree Algorithm"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "Traversal of a graph is different from tree because",
+   "options": [
+    "There can be a loop in graph so we must maintain a visited flag for every vertex",
+    "DFS of a graph uses stack, but inorrder traversal of a tree is recursive",
+    "BFS of a graph uses queue, but a time efficient BFS of a tree is recursive.",
+    "All of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "What are the appropriate data structures for following algorithms?\n 1) Breadth First Search\n 2) Depth First Search\n 3) Prim's Minimum Spanning Tree\n 4) Kruskal' Minimum Spanning Tree",
+   "options": [
+    "1) Stack\n 2) Queue\n 3) Priority Queue\n 4) Union Find",
+    "1) Queue\n 2) Stack\n 3) Priority Queue\n 4) Union Find",
+    "1) Stack\n 2) Queue\n 3) Union Find\n 4) Priority Queue",
+    "1) Priority Queue\n 2) Queue\n 3) Stack\n 4) Union Find"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1) Breadth First Search uses Queue\n2) Depth First Search uses Stack\n3) Prim's Minimum Spanning Tree uses Priority Queue.\n4) Kruskal' Minimum Spanning Tree uses Union Find."
+  },
+  {
+   "n": 4,
+   "stem": "The Breadth First Search algorithm has been implemented using the queue data structure. One possible order of visiting the nodes of the following graph is",
+   "options": [
+    "MNOPQR",
+    "NQMPOR",
+    "QMNPRO",
+    "QMNPOR"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_58646f5f-95c7-4963-9b5e-d51832725704_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_58646f5f-95c7-4963-9b5e-d51832725704_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option (A) is MNOPQR. It cannot be a BFS as the traversal starts with M, but O is visited before N and Q. In BFS all adjacent must be visited before adjacent of adjacent. Option (B) is NQMPOR. It also cannot be BFS, because here, P is visited before O. (C) and (D) match up to QMNP. We see that M was added to the queue before N and P (because M comes before NP in QMNP). Because R is M's neighbor, it gets added to the queue before the neighbor of N and P (which is O). Thus, R is visited before O."
+  },
+  {
+   "n": 5,
+   "stem": "Let G be an undirected graph. Consider a depth-first traversal of G, and let T be the resulting depth-first search tree. Let u be a vertex in G and let v be the first new (unvisited) vertex visited after visiting u in the traversal. Which of the following statements is always true? (GATE CS 2000)",
+   "options": [
+    "{u,v} must be an edge in G, and u is a descendant of v in T",
+    "{u,v} must be an edge in G, and v is a descendant of u in T",
+    "If {u,v} is not an edge in G then u is a leaf in T",
+    "If {u,v} is not an edge in G then u and v must have the same parent in T"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In DFS, if 'v' is visited after 'u', then one of the following is true.\n1) (u, v) is an edge.\n\n2) 'u' is a leaf node.\n\nIn DFS, after visiting a node, we first recur for all unvisited children. If there are no unvisited children (u is leaf), then control goes back to parent and parent then visits next unvisited children."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following graph\n \n Among the following sequences \n I) a b e g h f \n II) a b f e h g \n III) a b f h g e \n IV) a f g h b e\n Q. Which are depth first traversals of the above graph?",
+   "options": [
+    "I, II and IV only",
+    "I and IV only",
+    "II, III and IV only",
+    "I, III and IV only"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3af235b8-d4ec-4e0e-bb57-beb7dfdea7bb_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3af235b8-d4ec-4e0e-bb57-beb7dfdea7bb_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can check all DFSs for following properties.\nIn DFS, if a vertex 'v' is visited after 'u', then one of the following is true.\n1) (u, v) is an edge.\n\n2) 'u' is a leaf node.\n\nIn DFS, after visiting a node, we first recur for all unvisited children. If there are no unvisited children (u is leaf), then control goes back to parent and parent then visits next unvisited children."
+  },
+  {
+   "n": 7,
+   "stem": "Make is a utility that automatically builds executable programs and libraries from source code by reading files called makefiles which specify how to derive the target program. Which of the following standard graph algorithms is used by Make.",
+   "options": [
+    "Strongly Connected Components",
+    "Topological Sorting",
+    "Breadth First Search",
+    "Dijkstra's Shortest Path"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Make can decide the order of building a software using topological sorting. Topological sorting produces the order considering all dependencies provide by makefile. See following for details. Topological Sorting"
+  },
+  {
+   "n": 8,
+   "stem": "Given two vertices in a graph s and t, which of the two traversals (BFS and DFS) can be used to find if there is path from s to t?",
+   "options": [
+    "Only BFS",
+    "Only DFS",
+    "Both BFS and DFS",
+    "Neither BFS nor DFS"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can use both traversals to find if there is a path from s to t."
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following condition is sufficient to detect cycle in a directed graph?",
+   "options": [
+    "There is an edge from currently being visited node to an already visited node.",
+    "There is an edge from currently being visited node to an ancestor of currently visited node in DFS forest.",
+    "Every node is seen twice in DFS.",
+    "None of the bove"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "Is following statement true/false If a DFS of a directed graph contains a back edge, any other DFS of the same graph will also contain at least one back edge",
+   "options": [
+    "True",
+    "False"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    []
+   ],
+   "explanation": "A back edge means a cycle in graph. So if there is a cycle, all DFS traversals would contain at least one back edge."
+  },
+  {
+   "n": 11,
+   "stem": "Is following statement true/false? A DFS of a directed graph always produces the same number of tree edges, i.e., independent of the order in which vertices are considered for DFS.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    []
+   ],
+   "explanation": "Consider the following graph. If we start from 'a', then there is one tree edge. If we start from 'b', then there is no tree edge. a---->b"
+  },
+  {
+   "n": 12,
+   "stem": "If the DFS finishing time f[u] > f[v] for two vertices u and v in a directed graph G, and u and v are in the same DFS tree in the DFS forest, then u is an ancestor of v in the depth first tree.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    []
+   ],
+   "explanation": "In a graph with three nodes, r u and v, with edges (r; u) and (r; v), and r is the starting point for the DFS, u and v are siblings in the DFS tree, neither as the ancestor of the other."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the DAG with Consider V = {1, 2, 3, 4, 5, 6}, shown below. Which of the following is NOT a topological ordering?",
+   "options": [
+    "1 2 3 4 5 6",
+    "1 3 2 4 5 6",
+    "1 3 2 4 6 5",
+    "3 2 4 1 6 5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8f8fb271-66e4-442f-939b-2272ba8fa551_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8f8fb271-66e4-442f-939b-2272ba8fa551_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In option D, 1 appears after 2 and 3 which is not possible in Topological Sorting. In the given DAG it is directly visible that there is an outgoing edge from vertex 1 to vertex 2 and 3 hence 2 and 3 cannot come before vertex 1 so clearly option D is incorrect topological sort. But for questions in which it is not directly visible we should know how to find topological sort of a DAG."
+  },
+  {
+   "n": 14,
+   "stem": "Let G be a graph with n vertices and m edges. What is the tightest upper bound on the running time on Depth First Search of G? Assume that the graph is represented using adjacency matrix.",
+   "options": [
+    "O(n)",
+    "O(m+n)",
+    "O(n^2)",
+    "O(mn)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Depth First Search of a graph takes O(m+n) time when the graph is represented using adjacency list. In adjacency matrix representation, graph is represented as an \"n x n\" matrix. To do DFS, for every vertex, we traverse the row corresponding to that vertex to find all adjacent vertices (In adjacency list representation we traverse only the adjacent vertices of the vertex). Therefore time complexity becomes O(n^2)"
+  },
+  {
+   "n": 15,
+   "stem": "Consider the tree arcs of a BFS traversal from a source node W in an unweighted, connected, undirected graph. The tree T formed by the tree arcs is a data structure for computing.",
+   "options": [
+    "the shortest path between every pair of vertices.",
+    "the shortest path from W to every vertex in the graph.",
+    "the shortest paths from W to only those nodes that are leaves of T.",
+    "the longest path in the graph"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "BFS always produces shortest path from source to all other vertices in an unweighted graph."
+  },
+  {
+   "n": 16,
+   "stem": "Suppose depth first search is executed on the graph below starting at some unknown vertex. Assume that a recursive call to visit a vertex is made only after first checking that the vertex has not been visited earlier. Then the maximum possible recursion depth (including the initial call) is",
+   "options": [
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4fa00f82-b15b-4f83-bd65-e8c246c321d1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4fa00f82-b15b-4f83-bd65-e8c246c321d1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The following diagram shows the worst case situation where the recursion tree has maximum depth.\n\nSo the recursion depth is 19 (including the first node)."
+  },
+  {
+   "n": 17,
+   "stem": "Let T be a depth first search tree in an undirected graph G. Vertices u and n are leaves of this tree T. The degrees of both u and n in G are at least 2. which one of the following statements is true?",
+   "options": [
+    "There must exist a vertex w adjacent to both u and n in G",
+    "There must exist a vertex w whose removal disconnects u and n in G",
+    "There must exist a cycle in G containing u and n",
+    "There must exist a cycle in G containing u and all its neighbours in G."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Below example shows that A and B are FALSE:\n\nBelow example shows C is false:"
+  },
+  {
+   "n": 18,
+   "stem": "Let G be an undirected graph. Consider a depth-first traversal of G, and let T be the resulting depth-first search tree. Let u be a vertex in G and let v be the first new (unvisited) vertex visited after visiting u in the traversal. Which of the following statements is always true?",
+   "options": [
+    "{u,v} must be an edge in G, and u is a descendant of v in T",
+    "{u,v} must be an edge in G, and v is a descendant of u in T",
+    "If {u,v} is not an edge in G then u is a leaf in T",
+    "If {u,v} is not an edge in G then u and v must have the same parent in T"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In DFS, if 'v' is visited after 'u', then one of the following is true.\n1) (u, v) is an edge.\n\n2) 'u' is a leaf node.\n\nIn DFS, after visiting a node, we first recur for all unvisited children. If there are no unvisited children (u is leaf), then control goes back to parent and parent then visits next unvisited children."
+  },
+  {
+   "n": 19,
+   "stem": "In a depth-first traversal of a graph G with n vertices, k edges are marked as tree edges. The number of connected components in G is",
+   "options": [
+    "k",
+    "k + 1",
+    "n - k - 1",
+    "n - k"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Tree edges are the edges that are part of DFS tree.  If there are x tree edges in a tree, then  x+1 vertices in the tree. The output of DFS is a forest if the graph is disconnected.  Let us see below simple example where graph is disconnected.\n\nThe above example matches with D option More Examples: 1) All vertices  of Graph are connected.  k must be n-1.  We get number of connected components  = n- k =  n - (n-1) = 1 2) No vertex is connected. k must be 0.  We get number of connected components  = n- k =  n - 0 = n"
+  },
+  {
+   "n": 20,
+   "stem": "Consider the following directed graph.\n \n  \n Q. The number of different topological orderings of the vertices of the graph is\n Note : This question was asked as Numerical Answer Type.",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "6"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7db87483-64bd-4800-a203-06937d998dc3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7db87483-64bd-4800-a203-06937d998dc3_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Following are different 6 Topological Sortings\na-b-c-d-e-f\na-d-e-b-c-f\na-b-d-c-e-f\na-d-b-c-e-f\na-b-d-e-c-f\na-d-b-e-c-f"
+  }
+ ]
+}

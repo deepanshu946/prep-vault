@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/14376",
+ "title": "Test: File System & Device Management- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: File System & Device Management- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The page replacement policy that sometimes leads to more page faults when the size of the memory is increased is",
+   "options": [
+    "FIFO",
+    "LRU",
+    "No such policy exists",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is due to Belady’s Anomaly in which more frames may sometimes lead to more page fault."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following page replacement algorithms suffers from Belady’s anomaly?",
+   "options": [
+    "Shortest job first",
+    "Round robin",
+    "First-come-first-serve",
+    "Elevator"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are two types of page replacement algorithm mainly stack based and non-stack based, it is observed that algorithms which follows the latter one suffers from Belady’s anomaly. FIFO suffers from Belady's anomaly."
+  },
+  {
+   "n": 3,
+   "stem": "Match List-I with List-ll select the correct answer using the codes given below the lists:",
+   "options": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fa7966c2-644c-430d-b5ec-588ab58ab975_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/fa7966c2-644c-430d-b5ec-588ab58ab975_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "SCAN is a disk scheduling algorithm:\nBatch processing can be successfully done by FIFO without starvation.\nRound Robin work son times haring mechanism.\nInterrupt processing (means interrupted process to be handled, last in first out). (LIFO)"
+  },
+  {
+   "n": 4,
+   "stem": "Thrashing",
+   "options": [
+    "Reduces page I/O",
+    "Decreases the degree of multiprogramming",
+    "Implies excessive page I/O",
+    "Improves the system performance"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When to increase multi-programming, a lot of processes are brought into memory. Then, what happens is, no process gets enough memory space and processor needs to keep bringing new pages into the memory to satisfy the requests. (A lot of page faults occurs). This process of excessive page replacements is called thrashing, which in turn reduces the overall performance."
+  },
+  {
+   "n": 5,
+   "stem": "The data block of a very large file in the Unix file system are allocated using",
+   "options": [
+    "Contiguous allocation",
+    "Linked allocation",
+    "Indexed allocation",
+    "An extension of indexed allocation"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Data block of a very large file in the UNIX file system are allocated using an extersion of induced allocation."
+  },
+  {
+   "n": 6,
+   "stem": "Given reference to the following page by a program:\n 0, 9, 0, 1,8, 1,8, 7, 8, 7, 1,2, 8, 2, 7, 8, 2, 3, 8, 3 \n If the program contains 3 page frames.\n How many page fault will occur in optimal page replacement policy?",
+   "options": [
+    "4",
+    "5 .",
+    "6",
+    "7"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 7,
+   "stem": "On a system the average process size be 128 KB and each page entry requires 8 bytes then what will be the optimal page size.",
+   "options": [
+    "1024 bytes",
+    "1448 bytes",
+    "512 bytes",
+    "2048 bytes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "How many page faults occur in LRU page replacement algorithm for the given reference\n string, with four-page frames\n 7, 0, 1, 2, 0, 3, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1",
+   "options": [
+    "6",
+    "8",
+    "9",
+    "7"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "Determine the page faults when FIFO is applied to the following string with 3 frames 2, 4, 3, 1, 5, 3, 2, 5, 3, 1, 4, 2",
+   "options": [
+    "7",
+    "12",
+    "9",
+    "10"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So, 10 page faults."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following page addresses stream frequency by executing the program with 3 frames. 1 2 3 1 2 5 8 7\n By using optimal page replacement, number of page fault will be ....... and the number of page hit will be .......",
+   "options": [
+    "3  6",
+    "5  6",
+    "2  6",
+    "6  2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So, 6 page faults and 2 page hit."
+  }
+ ]
+}

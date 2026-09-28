@@ -1,0 +1,480 @@
+{
+ "url": "https://edurev.in/test/3333",
+ "title": "Test: Graphs- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Graphs- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following is an advantage of adjacency list representation over adjacency matrix representation of a graph?",
+   "options": [
+    "In adjacency list representation, space is saved for sparse graphs.",
+    "DFS and BSF can be done in O(V + E) time for adjacency list representation. These operations take O(V^2) time in adjacency matrix representation. Here is V and E are number of vertices and edges respectively.",
+    "Adding a vertex in adjacency list representation is easier than adjacency matrix representation.",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "The degree sequence of a simple graph is the sequence of the degrees of the nodes in the graph in decreasing order. Which of the following sequences can not be the degree sequence of any graph?\n I. 7, 6, 5, 4, 4, 3, 2, 1\n II. 6, 6, 6, 6, 3, 3, 2, 2\n III. 7, 6, 6, 4, 4, 3, 2, 2\n IV. 8, 7, 7, 6, 4, 2, 1, 1",
+   "options": [
+    "I and II",
+    "III and IV",
+    "IV only",
+    "II and IV"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "The time complexity of computing the transitive closure of a binary relation on a set of n elements is known to be:",
+   "options": [
+    "O(n)",
+    "O(nLogn)",
+    "O(n^(3/2))",
+    "O(n^3)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "The most efficient algorithm for finding the number of connected components in an undirected graph on n vertices and m edges has time complexity.",
+   "options": [
+    "&thetha;(n)",
+    "&thetha;(m)",
+    "&thetha;(m + n)",
+    "&thetha;(mn)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Connected components can be found in O(m + n) using Tarjan's algorithm. Once we have connected components, we can count them."
+  },
+  {
+   "n": 5,
+   "stem": "Consider an undirected unweighted graph G. Let a breadth-first traversal of G be done starting from a node r. Let d(r, u) and d(r, v) be the lengths of the shortest paths from r to u and v respectively, in G. lf u is visited before v during the breadth-first traversal, which of the following statements is correct? (GATE CS 2001)",
+   "options": [
+    "d(r, u) < d (r, v)",
+    "d(r, u) > d(r, v)",
+    "d(r, u) <= d (r, v)",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "d(r, u) and d(r, v) will be equal when u and v are at same level, otherwise d(r, u) will be less than d(r, v)"
+  },
+  {
+   "n": 6,
+   "stem": "How many undirected graphs (not necessarily connected) can be constructed out of a given set V= {V 1, V 2,…V n} of n vertices ?",
+   "options": [
+    "n(n-l)/2",
+    "2^n",
+    "n!",
+    "2^(n(n-1)/2)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In an undirected graph, there can be maximum n(n-1)/2 edges. We can choose to have (or not have) any of the n(n-1)/2 edges. So, total number of undirected graphs with n vertices is 2^(n(n-1)/2)."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following statements is/are TRUE for an undirected graph?\n P: Number of odd degree vertices is even\n Q: Sum of degrees of all vertices is eve",
+   "options": [
+    "P Only",
+    "Q Only",
+    "Both P and Q",
+    "Neither P nor Q"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P is true for undirected graph as adding an edge always increases degree of two vertices by 1. Q is true: If we consider sum of degrees and subtract all even degrees, we get an even number because every edge increases the sum of degrees by 2. So total number of odd degree vertices must be even."
+  },
+  {
+   "n": 8,
+   "stem": "Consider an undirected random graph of eight vertices. The probability that there is an edge between a pair of vertices is 1/2. What is the expected number of unordered cycles of length three?",
+   "options": [
+    "1/8",
+    "1",
+    "7",
+    "8"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A cycle of length 3 can be formed with 3 vertices. There can be total ^8C_3 ways to pick 3 vertices from 8. The probability that there is an edge between two vertices is 1/2. So expected number of unordered cycles of length 3 = (^8C_3)*(1/2)^3 = 7"
+  },
+  {
+   "n": 9,
+   "stem": "Given an undirected graph G with V vertices and E edges, the sum of the degrees of all vertices is",
+   "options": [
+    "E",
+    "2E",
+    "V",
+    "2V"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since the given graph is undirected, every edge contributes as 2 to sum of degrees. So the sum of degrees is 2E."
+  },
+  {
+   "n": 10,
+   "stem": "What is the maximum number of edges in an acyclic undirected graph with n vertices?",
+   "options": [
+    "n-i",
+    "n",
+    "n + 1",
+    "2n-1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "n * (n - 1) / 2 when not cyclic. An acyclic graph with the maximum number of edges is actually a spanning tree and therefore, correct answer is n-1 edges. So Answer is A"
+  },
+  {
+   "n": 11,
+   "stem": "Let G be a weighted undirected graph and e be an edge with maximum weight in G. Suppose there is a minimum weight spanning tree in G containing the edge e. Which of the following statements is always TRUE?",
+   "options": [
+    "There exists a cutset in G having all edges of maximum weight.",
+    "There exists a cycle in G having all edges of maximum weight",
+    "Edge e cannot be contained in a cycle.",
+    "All edges in G have the same weight"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Background : Given a connected and undirected graph, a spanning tree of that graph is a subgraph that is a tree and connects all the vertices together.\nA spanning tree has exactly V - 1 edges.\nA single graph can have many different spanning trees. A minimum spanning tree (MST) or minimum weight spanning tree for a weighted, connected and undirected graph is a spanning tree with weight less than or equal to the weight of every other spanning tree. The weight of a spanning tree is the sum of weights given to each edge of the spanning tree.\nThere can be more that one possible spanning trees of a graph. For example, the graph in this question has 6 possible spanning trees.\nMST has lightest edge of every cutset. Remember Prim's algorithm which basically picks the lightest edge from every cutset.\nChoices of this question : a) There exists a cutset in G having all edges of maximum weight : This is correct. If there is a heaviest edge in MST, then there exist a cut with all edges with weight equal to heavies edge. See point 4 discussed in above background.\n\nb) There exists a cycle in G having all edges of maximum weight : Not always TRUE. The cutset of heaviest edge may contain only one edge. In fact there may be overall one edge of heavies weight which is part of MST (Consider a graph with two components which are connected by only one edge and this edge is the heavies) c) Edge e cannot be contained in a cycle. Not Always True. The curset may form cycle with other edges. d) All edges in G have the same weight Not always True. As discussed in option b, there can be only one edge of heaviest weight."
+  },
+  {
+   "n": 12,
+   "stem": "A sink in a directed graph is a vertex i such that there is an edge from every vertex j ≠ i to i and there is no edge from i to any other vertex. A directed graph G with n vertices is represented by its adjacency matrix A, where A[i] [j] = 1 if there is an edge directed from vertex i to j and 0 otherwise. The following algorithm determines whether there is a sink in the graph G.\n i = 0\n do {\n      j = i + 1;\n     while ((j < n) && E1) j++;\n if (j < n) E2;\n } while (j < n);\n flag = 1;\n for (j = 0; j < n; j++)\n       if ((j! = i) && E3)\n            flag = 0;\n if (flag)\n     printf(\"Sink exists\");\n else\n     printf(\"Sink does not exist\");\n  \n Q. Choose the correct expressions for E3",
+   "options": [
+    "(A[i][j] && !A[j][i])",
+    "(!A[i][j] && A[j][i])",
+    "(!A[i][j] | |  A[j][i])",
+    "(A[i][j] | | !A[j][i])"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Below explanation is for Previous Part of this question: For vertex i to be a sink, there should be no edge from i to any other vertex.\n\nAccording the input given in question,\nA[i][j] = 1 means there is an edge from vertex i to j.\nA[i][j] = 0 means there is no edge from i to j\nFor a node to i to be sink,\nA[i][j] should be 0 for all j\nA[j][i] should be 1 for all j.\nThe above pseudo code checks every vertex i for sink, starting from i = 0. It basically checks every vertex j after i for being a sink. The trick in pseudo code is, it doesn't check for j smaller than i. The i picked by this loop may not be sink. It basically makes sure that we don't ignore a potential sink. The check whether i is actually a sink or not is done later after do while loop. Vertex i is a potential sink while A[i][j] is zero Thus, E1 : !A[i][j] If the above condition is false, then i is not a sink. All j < i can also not be a sink because there is no edge from i to j. Now, the next potential sink can be j. So, E2 : i = jExplanation for this question The following pseudo code basically checks if the potential sink picked by the code above is actually a sink or not.\nflag = 1;\nfor (j = 0; j < n; j++)\n      if ((j! = i) && E3)\n            flag = 0;\nflag equals to 0 means i is not a sink. The code sets the flag 0 as soon as it finds out that i is not a sink.\nA node i is not a sink if either of the following two conditions become true for any j not equal to i.\nA[i][j] is 1 for any j\nOR A[j][i] is 0 for any j\nE3 : (A[i][j] | | !A[j][i]) Therefore option D is correct"
+  },
+  {
+   "n": 13,
+   "stem": "Consider a simple graph with unit edge costs. Each node in the graph represents a router. Each node maintains a routing table indicating the next hop router to be used to relay a packet to its destination and the cost of the path to the destination through that router. Initially, the routing table is empty. The routing table is synchronously updated as follows. In each updation interval, three tasks are performed.\n A node determines whether its neighbours in the graph are accessible. If so, it sets the tentative cost to each accessible neighbour as 1. Otherwise, the cost is set to ∞.\n From each accessible neighbour, it gets the costs to relay to other nodes via that neighbour (as the next hop).\n Each node updates its routing table based on the information received in the previous two steps by choosing the minimum cost.\n \n For the graph given above, possible routing tables for various nodes after they have stabilized, are shown in the following options. Identify the correct table.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bebe32a0-0bfe-42e3-a4b6-5a814b10a717_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/3d098e96-9226-49cc-93e4-c8ab7255e5fa_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6c4d3e26-80ea-4ca8-aea6-61a2d229f270_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d610020b-d80a-49e7-9099-0e8a80bfd5fb_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8b979616-1285-4d56-9eca-36e0af7ac627_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bebe32a0-0bfe-42e3-a4b6-5a814b10a717_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3d098e96-9226-49cc-93e4-c8ab7255e5fa_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6c4d3e26-80ea-4ca8-aea6-61a2d229f270_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d610020b-d80a-49e7-9099-0e8a80bfd5fb_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/8b979616-1285-4d56-9eca-36e0af7ac627_lg.jpg"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 14,
+   "stem": "Consider a simple graph with unit edge costs. Each node in the graph represents a router. Each node maintains a routing table indicating the next hop router to be used to relay a packet to its destination and the cost of the path to the destination through that router. Initially, the routing table is empty. The routing table is synchronously updated as follows. In each updation interval, three tasks are performed.\n A node determines whether its neighbours in the graph are accessible. If so, it sets the tentative cost to each accessible neighbour as 1. Otherwise, the cost is set to ∞.\n From each accessible neighbour, it gets the costs to relay to other nodes via that neighbour (as the next hop).\n Each node updates its routing table based on the information received in the previous two steps by choosing the minimum cost.\n \n For the graph given above, possible routing tables for various nodes after they have stabilized, are shown in the following options. Identify the correct table.\n \n \n \n \n  \n Q. Continuing from the earlier problem, suppose at some time t, when the costs have stabilized, node A goes down. The cost from node F to node A at time (t + 100) is",
+   "options": [
+    ">100 but finite",
+    "∞",
+    "3",
+    ">3 and ≤100"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f5b2610a-bcab-4f63-8288-ae192c24b46f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4804e803-b7bc-43d0-8edc-324e16a2079e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a441d96a-29c9-4360-9485-419638e3877e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_499bea2d-b11d-4b27-bd43-ef0c1b92f317_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e8d29fe8-7cfe-4cc9-82f9-29c41aed12d9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f5b2610a-bcab-4f63-8288-ae192c24b46f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4804e803-b7bc-43d0-8edc-324e16a2079e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a441d96a-29c9-4360-9485-419638e3877e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_499bea2d-b11d-4b27-bd43-ef0c1b92f317_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e8d29fe8-7cfe-4cc9-82f9-29c41aed12d9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 15,
+   "stem": "The cyclomatic complexity of the flow graph of a program provides",
+   "options": [
+    "an upper bound for the number of tests that must be conducted to ensure that all statements have been executed at most once",
+    "a lower bound for the number of tests that must be conducted to ensure that all statements have been executed at most once",
+    "an upper bound for the number of tests that must be conducted to ensure that all statements have been executed at least once",
+    "a lower bound for the number of tests that must be conducted to ensure that all statements have been executed at least once"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 16,
+   "stem": "What is the largest integer m such that every simple connected graph with n vertices and n edges contains at least m different spanning trees?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "n"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A graph is connected iff all nodes can be traversed from each node. For a graph with n nodes, there will be n-1 minimum number of edges. \nGiven that there are n edges, that means a cycle is there in the graph.\nThe simplex graph with these conditions may be:\n\nNow we can make a different spanning tree by removing one edge from the cycle, one at a time.\nMinimum cycle length can be 3, So, there must be atleast 3 spanning trees in any such Graph."
+  },
+  {
+   "n": 17,
+   "stem": "For the undirected, weighted graph given below, which of the following sequences of edges represents a correct execution of Prim's algorithm to construct a Minimum Span­ning Tree?",
+   "options": [
+    "(a, b), (d, f), (f, c), (g, i), (d, a), (g, h), (c, e), (f, h)",
+    "(c, e), (c, f), (f, d), (d, a), (a, b), (g, h), (h, f), (g, i)",
+    "(d, f), (f, c), (d, a), (a, b), (c, e), (f, h), (g, h), (g, i)",
+    "(h, g), (g, i), (h, f), (f, c), (f, d), (d, a), (a, b), (c, e)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_be190bf3-82b6-4f59-9029-b6f9303f0b84_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_be190bf3-82b6-4f59-9029-b6f9303f0b84_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In prims algorithm we start with any node and keep on exploring minimum cost neighbors of nodes already covered."
+  },
+  {
+   "n": 18,
+   "stem": "Consider a directed graph with n vertices and m edges such that all edges have same edge weights. Find the complexity of the best known algorithm to compute the minimum spanning tree of the graph?",
+   "options": [
+    "O(m+n)",
+    "O(m logn)",
+    "O(mn)",
+    "O(n logm)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It’s a special case in which all edge weights are equal, so dfs would work and resultant depth first tree would be the spanning tree. So the answer would be O(m+n)."
+  },
+  {
+   "n": 19,
+   "stem": "You are given a graph containing n vertices and m edges and given that the graph doesn’t contain cycle of odd length. Time Complexity of the best known algorithm to find out whether the graph is bipartite or not is",
+   "options": [
+    "O(m+n)",
+    "O(1)",
+    "O(mn)",
+    "O(n2)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is by definition that a graph is bipartite iff it does not contain odd length cycles. So the answer is O(1)."
+  },
+  {
+   "n": 20,
+   "stem": "Let G be a simple graph with 20 vertices and 8 components. If we delete a vertex in G, then number of components in G should lie between ____.",
+   "options": [
+    "8 and 20",
+    "8 and 19",
+    "7 and 19",
+    "7 and 20"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Case 1: If the vertex we are deleting from G is an isolated vertex, which is a component by itself, then number of components in G becomes 7.\nCase 2: If G is a start Graph, then by deleting the cut vertex of G, we get 19 components.\nHence, number of components in G should lie between 7 and 19."
+  }
+ ]
+}

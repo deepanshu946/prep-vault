@@ -1,0 +1,460 @@
+{
+ "url": "https://edurev.in/test/3328",
+ "title": "Test: Graphs Theory- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Graphs Theory- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If G is a forest with n vertices and k connected components, how many edges does G have?",
+   "options": [
+    "floor(n/k)",
+    "ceil(n/k)",
+    "n-k",
+    "n-k+1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Each component will have n/k vertices (pigeonhole principle). Hence, for each component there will be (n/k)-1 edges. Since there are k components, total number of edges= k*((n/k)-1) = n-k."
+  },
+  {
+   "n": 2,
+   "stem": "Let d denote the minimum degree of a vertex in a graph. For all planar graphs on n vertices with d ≥ 3, which one of the following is TRUE?",
+   "options": [
+    "In any planar embedding, the number of faces is at least n/2 + 2",
+    "In any planar embedding, the number of faces is less than n/2 + 2",
+    "There is a planar embedding in which the number of faces is less than n/2 + 2",
+    "There is a planar embedding in which the number of faces is at most n/(d+1)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Euler's formula for planar graphs:\nv − e + f = 2.\nv => Number of vertices\ne => Number of edges\nf => Number of faces\nSince degree of every vertex is at least 3, below is true from handshaking lemma (Sum of degrees is twice the number of edges)\n3v >= 2e\n3v/2 >= e\nPutting these values in Euler's formula.\nv - 3v/2 + f >= 2\nf >= v/2 + 2"
+  },
+  {
+   "n": 3,
+   "stem": "The 2^n vertices of a graph G corresponds to all subsets of a set of size n, for n >= 6 . Two vertices of G are adjacent if and only if the corresponding sets intersect in exactly two elements. The number of vertices of degree zero in G is:",
+   "options": [
+    "1",
+    "n",
+    "n+1",
+    "2^n"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are n nodes which are single and 1 node which belong to empty set. And since they are not having 2 or more elements so they won’t be connected to anyone hence total number of nodes with degree 0 are n+1 hence answer should be none. Thanks to roger for the explanation."
+  },
+  {
+   "n": 4,
+   "stem": "The 2^n vertices of a graph G corresponds to all subsets of a set of size n, for n >= 6. Two vertices of G are adjacent if and only if the corresponding sets intersect in exactly two elements. The number of connected components in G is:",
+   "options": [
+    "n",
+    "n+2",
+    "2^n/2",
+    "2^n / n"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "n+1 nodes of the graph not connected to anyone as explained in question 70 while others are connected so total number of connected components are n+2 (n+1 connected components by each of the n+1 vertices plus 1 connected component by remaining vertices)"
+  },
+  {
+   "n": 5,
+   "stem": "Let G be a simple connected planar graph with 13 vertices and 19 edges. Then, the number of faces in the planar embedding of the graph is",
+   "options": [
+    "6",
+    "8",
+    "9",
+    "13"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An undirected graph is called a planar graph if it can be drawn on a paper without having two edges cross and such a drawing is called Planar Embedding. We say that a graph can be embedded in the plane, if it planar. A planar graph divides the plane into regions (bounded by the edges), called faces. Graph K4 is palanar graph, because it has a planar embedding as shown in figure below.\n\nEuler's Formula : For any polyhedron that doesn't intersect itself (Connected Planar Graph),the • Number of Faces(F) • plus the Number of Vertices (corner points) (V) • minus the Number of Edges(E) , always equals 2. This can be written: F + V − E = 2. Solution : Here as given, F=?,V=13 and E=19 -> F+13-19=2 -> F=8 So Answer is (B)."
+  },
+  {
+   "n": 6,
+   "stem": "Let G be a simple graph with 20 vertices and 100 edges. The size of the minimum vertex cover of G is 8. Then, the size of the maximum indepen­dent set of G is",
+   "options": [
+    "12",
+    "8",
+    "Less than 8",
+    "More than 12"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Background Explanation: Vertex cover is a set S of vertices of a graph such that each edge of the graph is incident to at least one vertex of S. Independent set of a graph is a set of vertices such that none of the vertices in this set have an edge connecting them i.e. no two are adjacent. A single vertex is an independent set, but we are interested in maximum independent set, that is largest set which is independent set. Relation between Independent Set and Vertex Cover : An interesting fact is, the number of vertices of a graph is equal to its minimum vertex cover number plus the size of a maximum independent set. How? removing all vertices of minimum vertex cover leads to maximum independent set. So if S is the size of minimum vertex cover of G(V,E) then the size of maximum independent set of G is |V| - S. Solution: size of minimum vertex cover = 8 size of maximum independent set = 20 - 8 =12 Therefore, correct answer is (A). References : vertex cover maximum independent set."
+  },
+  {
+   "n": 7,
+   "stem": "Which one of the following graphs is NOT planar?",
+   "options": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e677f943-be5a-4e3a-a82f-82524df7fead_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e677f943-be5a-4e3a-a82f-82524df7fead_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A graph is planar if it can be redrawn in a plane without any crossing edges. G1 is a typical example of nonplanar graphs."
+  },
+  {
+   "n": 8,
+   "stem": "Let s and t be two vertices in a undirected graph G + (V, E) having distinct positive edge weights. Let [X, Y] be a partition of V such that s ∈ X and t ∈ Y. Consider the edge e having the minimum weight amongst all those edges that have one vertex in X and one vertex in Y. Let the weight of an edge e denote the congestion on that edge. The congestion on a path is defined to be the maximum of the congestions on the edges of the path. We wish to find the path from s to t having minimum congestion. Which one of the following paths is always such a path of minimum congestion?",
+   "options": [
+    "a path from s to t in the minimum weighted spanning tree",
+    "a weighted shortest path from s to t",
+    "an Euler walk from s to t",
+    "a Hamiltonian path from s to"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Suppose shortest path from A->B is 6, but in MST, we have A->C->B (A->C = 4, C->B = 3), then along the path in MST, we have minimum congestion, i.e 4"
+  },
+  {
+   "n": 9,
+   "stem": "The minimum number of colours required to colour the following graph, such that no two adjacent vertices are assigned the same colour, is",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c46bc901-ef0e-4866-bab6-75f90bd85fc7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c46bc901-ef0e-4866-bab6-75f90bd85fc7_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Two vertices are said to be adjacent if they are directly connected, i.e., there is a direct edge between them. So, here, we can assign same color to 1 & 2 (red), 3 & 4 (grey), 5 & 7 (blue) and 6 & 8 (brown). Therefore, we need a total of 4 distinct colors. Thus, C is the correct choice. \n  \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 10,
+   "stem": "Let G be an arbitrary graph with n nodes and k components. If a vertex is removed from G, the number of components in the resultant graph must necessarily lie between",
+   "options": [
+    "k and n",
+    "k - 1 and k + 1",
+    "k - 1 and n - 1",
+    "k + 1 and n - k"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Minimum: The removed vertex itself is a separate connected component. So removal of a vertex creates k-1 components. Maximum: It may be possible that the removed vertex disconnects all components. For example the removed vertex is center of a star. So removal creates n-1 components."
+  },
+  {
+   "n": 11,
+   "stem": "How many perfect matchings are there in a complete graph of 6 vertices ?",
+   "options": [
+    "15",
+    "24",
+    "30",
+    "60"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A perfect matching, every vertex of the graph is incident to exactly one edge of the matching. A perfect matching is therefore a matching of a graph containing n/2 edges, the largest possible, meaning perfect matchings are only possible on graphs with an even number of vertices."
+  },
+  {
+   "n": 12,
+   "stem": "A graph G = (V, E) satisfies |E| ≤ 3 |V| - 6. The min-degree of G is defined as \n Therefore, min-degree of G cannot be",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1ed1055c-5b3f-411e-ac4c-c98f0b523f83_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1ed1055c-5b3f-411e-ac4c-c98f0b523f83_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the min-degree of G be x, then G has at least |v| *x/2 edges. |v|*x/2 <= 3* |v| -6 for x=6, we get 0 <= -6, Therefore, min degree of G cannot be 6. Hence answer is (D)."
+  },
+  {
+   "n": 13,
+   "stem": "The minimum number of colours required to colour the vertices of a cycle with η nodes in such a way that no two adjacent nodes have the same colour is",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "n - 2⌊n/2⌋ + 2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need 3 colors to color a odd cycle and 2 colors to color an even cycle."
+  },
+  {
+   "n": 14,
+   "stem": "Maximum number of edges in a n - node undirected graph without self loops is",
+   "options": [
+    "n^2",
+    "n(n - 1)/2",
+    "n - 1",
+    "(n + 1) (n)/2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Background required - Basic Combinatorics Since the given graph is undirected, that means the order of edges doesn't matter. Since we have to insert an edge between all possible pair of vertices, therefore problem reduces to finding the count of the number of subsets of size 2 chosen from the set of vertices. Since the set of vertices has size n, the number of such subsets is given by the binomial coefficient C(n,2) (also known as \"n choose 2\"). Using the formula for binomial coefficients, C(n,2) = n(n-1)/2."
+  },
+  {
+   "n": 15,
+   "stem": "Let G be a connected planar graph with 10 vertices. If the number of edges on each face is three, then the number of edges in G is _______________.",
+   "options": [
+    "24",
+    "20",
+    "32",
+    "64"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Euler's formula states that if a finite, connected, planar graph is drawn in the plane without any edge intersections, then\nv − e + f = 2.\nv -> Number of vertices\ne -> Number of edges\nf -> Number of faces\nAs per the question v = 10 And number of edges on each face is three Therefore, 2e = 3f [Note that every edge is shared by 2 faces]\nPutting above values in v − e + f = 2\n10 - e + 2e/3 = 2\ne = 3*10 - 6 = 24"
+  },
+  {
+   "n": 16,
+   "stem": "A graph is self-complementary if it is isomorphic to its complement. For all self-complementary graphs on n vertices, n is",
+   "options": [
+    "A multiple of 4",
+    "Even",
+    "Odd",
+    "Congruent to 0 mod 4, or 1 mod 4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An n-vertex self-complementary graph has exactly half number of edges of the complete graph, i.e., n(n − 1)/4 edges, and (if there is more than one vertex) it must have diameter either 2 or 3. Since n(n −1) must be divisible by 4, n must be congruent to 0 or 1 mod 4; for instance, a 6-vertex graph cannot be self-complementary."
+  },
+  {
+   "n": 17,
+   "stem": "In a connected graph, a bridge is an edge whose removal disconnects a graph. Which one of the following statements is True?",
+   "options": [
+    "A tree has no bridge",
+    "A bridge cannot be part of a simple cycle",
+    "Every edge of a clique with size ≥ 3 is a bridge (A clique is any complete subgraph of a graph)",
+    "A graph with bridges cannot have a cycle"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A bridge in a graph cannot be a part of cycle as removing it will not create a disconnected graph if there is a cycle."
+  },
+  {
+   "n": 18,
+   "stem": "What is the number of vertices in an undirected connected graph with 27 edges, 6 vertices of degree 2, 3 vertices of degree 4 and remaining of degree 3?",
+   "options": [
+    "10",
+    "11",
+    "18",
+    "19"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The idea is to use Handshaking Lemma :- In any graph, the sum of all the vertex-degree is equal to twice the number of edges.\nLet x = Number of vertices of degree 3.\nBy Handshaking Lemma\n6*2 + 3*4 + (x-9)*3 = 27*2\n24 + (x-9)*3 = 54\nx-9 = 10\nx = 19"
+  },
+  {
+   "n": 19,
+   "stem": "The minimum number of colours that is sufficient to vertex-colour any planar graph is _______________\n [This Question was originally a Fill-in-the-blanks Question]",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A planar graph is a graph on a plane where no two edges are crossing each other. The set of regions of a map can be represented more abstractly as an undirected graph that has a vertex for each region and an edge for every pair of regions that share a boundary segment. Hence the four color theorem is applied here. Here is a property of a planar graph that a planar graph does not require more than 4 colors to color its vertices such that no two vertices have same color. This is known four color theorem."
+  },
+  {
+   "n": 20,
+   "stem": "If all the edge weights of an undirected graph are positive, then any subset of edges that connects all the vertices and has minimum total weight is a",
+   "options": [
+    "Hamiltonian cycle",
+    "grid",
+    "hypercube",
+    "tree"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As here we want subset of edges that connects all the vertices and has minimum total weight i.e. Minimum Spanning Tree Option A - includes cycle, so may or may not connect all edges. Option B - has no relevance to this question. Option C - includes cycle, so may or may not connect all edges. Related:"
+  }
+ ]
+}

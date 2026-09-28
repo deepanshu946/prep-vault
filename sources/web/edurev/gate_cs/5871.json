@@ -1,0 +1,254 @@
+{
+ "url": "https://edurev.in/test/5871",
+ "title": "Test: Recursion- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Recursion- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What will be the output of the following C program?\n void count (int n) {\n static int d=1;\n printf (\"%d\",n);\n printf (\"%d\",d);\n d++;\n if (n>1) count (n-1);\n printf (\"%d\",d);\n }\n void main(){\n count (3);\n }",
+   "options": [
+    "3 1 2 2 1 3 4 4 4",
+    "3 1 2 1 1 1 2 2 2",
+    "3 1 2 2 1 3 4",
+    "3 1 2 1 1 1 2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option A is correct: 3 1 2 2 1 3 4 4 4\nstatic int d = 1 is initialized once and retains its value across all calls to the function.\nCall 1: n = 3, d = 1. The function prints 3 1, then increments d to 2 and calls count(2).\nCall 2: n = 2, d = 2. It prints 2 2, increments d to 3 and calls count(1).\nCall 3: n = 1, d = 3. It prints 1 3, increments d to 4. The if condition is false, so it does not recurse; the printf after the if prints 4 for this call.\nReturning to Call 2, the printf after the recursive call prints the current d = 4. Returning to Call 1, its final printf also prints the current d = 4.\nPutting all prints in chronological order yields: 3 1 2 2 1 3 4 4 4."
+  },
+  {
+   "n": 2,
+   "stem": "A language with string manipulation facilities uses the following operations\n head(s): first character of a string\n tail(s): all but exclude the first character of a string\n concat(s1, s2): s1s2\n For the string \"acbc\" what will be the output of\n concat(head(s), head(tail(tail(s))))",
+   "options": [
+    "ac",
+    "bc",
+    "ab",
+    "cc"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "concat(a,head(tail(tail(acbc))))\nconcat(a,head(tail(cbc)))\nconcat(a,head(bc))\nconcat(a,b)\nab."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following C function:\n int f(int n)\n {\n static int i = 1;\n if(n >= 5) return n;\n n = n+i;    \n i++;\n return f(n);\n }\n The value returned by f(1) is",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Function Flow:\nStarts with n = 1 and i = 1 (static).\nAdds i to n and increments i recursively until n >= 5.\nSteps:\nWe start with n = 1 and i = 1.\n            First Call: f(1)\nInitial values: n = 1, i = 1.\nCondition: n >= 5 → False.\nUpdate n: n = n + i = 1 + 1 = 2.\nIncrement i: i = 2.\nRecursive call: f(2).\n           Second Call: f(2)\nThird Call: f(4)\nFourth Call: f(7)\nInitial values: n = 2, i = 2 (retained from the previous call).\nCondition: n >= 5 → False.\nUpdate n: n = n + i = 2 + 2 = 4.\nIncrement i: i = 3.\nRecursive call: f(4).\nInitial values: n = 4, i = 3 (retained from the previous call).\nCondition: n >= 5 → False.\nUpdate n: n = n + i = 4 + 3 = 7.\nIncrement i: i = 4.\nRecursive call: f(7).\nInitial values: n = 7, i = 4 (retained from the previous call).\nCondition: n >= 5 → True.\nReturn value: n = 7.Once the base case is met (n = 7), the recursion stops. Each recursive call returns the same value (7) back up the chain:\n\nThe third call (f(4)) returns 7.\nThe second call (f(2)) returns 7.\nThe first call (f(1)) returns 7Answer:\n(c) 7"
+  },
+  {
+   "n": 4,
+   "stem": "double foo(int n)\n {\n int i;\n double sum;\n if(n == 0)\n {\n return 1.0;\n }\n else\n {\n sum = 0.0;\n for(i = 0; i < n; i++)\n {         \n sum += foo(i);\n }\n return sum;\n }\n }\n The space complexity of the above code is?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a33ca4db-d3f3-43d8-9ad4-8c0f9804b9d3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bbf412c6-a474-4809-8ca5-eaceb632cd27_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_14855e1a-e46a-4e01-819c-619b7fa47e99_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_14b45970-36d8-469a-8aa0-3cbb03977b18_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a33ca4db-d3f3-43d8-9ad4-8c0f9804b9d3_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_bbf412c6-a474-4809-8ca5-eaceb632cd27_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_14855e1a-e46a-4e01-819c-619b7fa47e99_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_14b45970-36d8-469a-8aa0-3cbb03977b18_lg.PNG"
+    ]
+   ],
+   "explanation": "A. The code here is storing only local variables. So, the space complexity will be the recursion depth- maximum happening for the last iteration of the for loop- foo(n-1) - foo(n-2) - .... - foo(0) all live giving space complexity O(n).\nB. To store the n values we need space complexity O(n). So, the space complexity won't change and will be O(n)."
+  },
+  {
+   "n": 5,
+   "stem": "double foo(int n)\n {\n int i;\n double sum;\n if(n == 0)\n {return 1.0;\n }\n else\n {\n sum = 0.0;\n for(i = 0; i < n; i++)\n {\n  sum += foo(i);\n }\n return sum;\n }\n }\n Suppose we modify the above function foo() and stores the value of foo(i) 0 <= i < n, as and when they are computed. With this modification the time complexity for function foo() is significantly reduced. The space complexity of the modified function would be:",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_59b42e3d-a62a-42d2-8489-daeb23cffa1f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d999700b-eadc-437b-bbd3-ea674433d784_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c90ca90a-4943-4b28-8f26-dee13d4d0bc8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cb67e1b8-682b-480a-8ee1-ca7783908242_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_59b42e3d-a62a-42d2-8489-daeb23cffa1f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d999700b-eadc-437b-bbd3-ea674433d784_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c90ca90a-4943-4b28-8f26-dee13d4d0bc8_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_cb67e1b8-682b-480a-8ee1-ca7783908242_lg.PNG"
+    ]
+   ],
+   "explanation": "The modification being proposed is tabulation method of Dynamic Programming.\nSo let we have an auxillary array which stores the value of foo(i) once it is computed and can be used at later stage .So foo(i) is not called again , instead lookup from the table takes place. It would be something like :\n#include <stdio.h>\n#define max 1000\nint foo[max];\nfoo(int n) {\nif(foo[n] == -1) //compute it and store at foo[n] and return\nelse // return foo[n] directly\n}\nint main(void) {\n//initialize all elements of foo[max] to -1\nreturn 0;\n}Using this approach , we need an auxillary array of size n to store foo(i) where i ranges from 0 to n-1.\nSo space complexity of this method = O(n) And function foo(n) computes 2^n - 1"
+  },
+  {
+   "n": 6,
+   "stem": "int f(int n)\n{\n static int r = 0;\n if (n <= 0) return 1;\n if (n > 3)\n {\n r = n;\n return f(n-2) + 2;\n }\n return f(n-1) + r;\n}\nWhat is the value of f(5)?",
+   "options": [
+    "5",
+    "7",
+    "9",
+    "18"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option D is correct; f(5) = 18.\nCall f(5). Since n > 3, the code sets r = 5 and returns f(3) + 2.\nCompute f(3). Here n = 3 is not > 3, so the function returns f(2) + r. The static variable r retains the value 5.\nf(0) = 1 by the base case.\nf(1) = f(0) + r = 1 + 5 = 6.\nf(2) = f(1) + r = 6 + 5 = 11.\nf(3) = f(2) + r = 11 + 5 = 16.\nTherefore f(5) = f(3) + 2 = 16 + 2 = 18."
+  },
+  {
+   "n": 7,
+   "stem": "The function f is defined as follows:\n int f (int n) {\n if (n <= 1) return 1;\n else if (n % 2 == 0) return f(n/2);\n else return f(3n - 1);\n }\n Assuming that arbitrarily large integers can be passed as a parameter to the function, consider the following statements.\n i. The function f terminates for finitely many different values of n ≥ 1.\n ii. The function f terminates for infinitely many different values of n ≥ 1.\n iii. The function f does not terminate for finitely many different values of n ≥ 1.\n iv. The function f does not terminate for infinitely many different values of n ≥ 1.\n Which one of the following options is true of the above?\n A. i and iii\n B. i and iv\n C. ii and iii\n D. ii and iv",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The function terminates for all powers of 2 (which is infinite), hence (i) is false and (ii) is TRUE.\nLet n = 5.\nNow, recursive calls will go like 5 - 14 - 7 - 20 - 10 - 5 -\nAnd this goes into infinite recursion. And if we multiply 5 with any power of 2, also result will be infinite recursion. Since, there are infinite powers of 2 possible, there are infinite recursions possible (even considering this case only). So, (iv) is TRUE and (iii) is false.\nSo, correct answer is (D)"
+  },
+  {
+   "n": 8,
+   "stem": "Consider the following two functions.\n void fun1(int n) {\n if(n == 0) return;    \n printf(\"%d\", n);    \n fun2(n - 2);    \n printf(\"%d\", n);\n }\n void fun2(int n) {\n if(n == 0) return;    \n printf(\"%d\", n);    \n fun1(++n);    \n printf(\"%d\", n);\n }\n The output printed when fun1 (5) is called is",
+   "options": [
+    "53423122233445",
+    "53423120112233",
+    "53423122132435",
+    "53423120213243"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Unroll recursion up to a point where we can distinguish the given options and choose the correct one!\nOptions B and D are eliminated.\nA is the answer."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the following computation rules. Parallel-outermost rule: Replace all the outermost occurrences of F (i.e., all occurrences of F which do not occur as arguments of other F's) simultaneously. Parallel - innermost rule: Replace all the innermost occurrences of F (i.e.,all occurrences of F with all arguments free of F's) simultaneously. Now consider the evaluations of the recursive program over the integers.  \n F(x, y) <== if x = 0 then 0 else\n [ F(x + 1, F(x, y)) * F(x - 1, F(x, y))]\n  where the multiplication functions * is extended as follows:  \n 0 * w & w * 0 are 0\n a * w & w * a are w (for any non-zero integer a)\n w * w is w  \n We say that F(x, y) = w when the evaluation of F(x, y) does not terminate. Computing F(1, 0) using the parallel - innermost and parallel - outermost rule yields",
+   "options": [
+    "ω and 0 respectively",
+    "0 and 0 respectively",
+    "ω and ω respectively",
+    "ω and 1 respectively"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is A) w and 0\nIf we solve using parallel innermost rule\nF(1,0) = F(2,F(1,0)) * F(0,F(1,0))\n=F(2, F(2,F(1,0)) * F(0,F(1,0)) ) * F(0, F(2,F(1,0)) * F(0,F(1,0)) )\nSince computation of F(1,0) goes on\nwe assign F(1,0) to w\nSo F(1,0)= w\nUsing parallel outermost rule\nF(1,0)= F(2,F(1,0)) * F(0,F(1,0))\n= F(2,F(1,0)) * 0\n= 0"
+  },
+  {
+   "n": 10,
+   "stem": "Consider the class of recursive and iterative programs. Which of the following statements is false?",
+   "options": [
+    "Recursive programs are more powerful than iterative programs.",
+    "For every iterative program there is an equivalent recursive program.",
+    "Recursive programs require dynamic memory management.",
+    "Recursive programs may not terminate for some inputs."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Recursive and iterative programs are equivalent in computational power; neither is more powerful than the other. Hence, Option A is false. Option B is true because any iterative program can be converted into a recursive one. Option C is true since recursion uses the call stack, which involves dynamic memory allocation. Option D is also true because improper recursive definitions can lead to non-termination (infinite recursion)."
+  }
+ ]
+}

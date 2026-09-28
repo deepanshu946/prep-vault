@@ -1,0 +1,499 @@
+{
+ "url": "https://edurev.in/test/3357",
+ "title": "Test: Normal Forms- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Normal Forms- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Relation R is decomposed using a set of functional dependencies, F and relation S is decomposed using another set of functional dependencies G. One decomposition is definitely BCNF, the other is definitely 3NF, but it is not known which is which. To make a guaranteed identification, which one of the following tests should be used on the decompositions? (Assume that the closures of F and G are available).",
+   "options": [
+    "Dependency-preservation",
+    "Lossless-join",
+    "BCNF definition",
+    "3NF definition"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is (C) since to identify BCNF we need BCNF definition. One relation which satisfies will be in BCNF and other will be in 3NF. 1st is wrong because dependency may be preserved by both 3NF and BCNF. 2nd is wrong Because both 3NF and BCNF decomposition can be lossless. 4th is wrong because 3NF and BCNF both are in 3NF also."
+  },
+  {
+   "n": 2,
+   "stem": "From the following instance of a relation scheme R (A, B, C), we can conclude that :",
+   "options": [
+    "A functionally determines B and B function­ally determines C",
+    "A functionally determines B and B does not functionally determine C",
+    "B does not functionally determine C",
+    "A does not functionally determine B and B does not functionally determine C"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2b40c3a2-b2f6-43b2-99f6-b742449d0bcb_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2b40c3a2-b2f6-43b2-99f6-b742449d0bcb_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Generally Normalization is done on the schema itself. From the relational instance given,we may strike out FD s that do not hold. e.g.B does not functionally determine C(This is true). But we cannot say that A functionally determines B for the entire relation itself. This is because that, A->B holds for this instance, but in future there might be some tuples added to the instance that may violate A->B. So overall on the relation we cannot conclude that A->B, from the relational instance which is just a subset of an entire relation."
+  },
+  {
+   "n": 3,
+   "stem": "Consider a schema R(A,B,C,D) and functional dependencies A->B and C->D. Then the decomposition of R into R1(AB) and R2(CD) is",
+   "options": [
+    "dependency preserving and lossless join",
+    "lossless join but not dependency preserving",
+    "dependency preserving but not lossless join",
+    "not dependency preserving and not lossless join"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Dependency Preserving Decomposition:\nDecomposition of R into R1 and R2 is a dependency preserving decomposition if closure of functional dependencies after decomposition is same as closure of of FDs before decomposition.\nA simple way is to just check whether we can derive all the original FDs from the FDs present after decomposition.\nIn the above question R(A, B, C, D) is decomposed into R1 (A, B) and R2(C, D) and there are only two FDs A -> B and C -> D. So, the decomposition is dependency preserving\nLossless-Join Decomposition:\nDecomposition of R into R1 and R2 is a lossless-join decomposition if at least one of the following functional dependencies are in F+ (Closure of functional dependencies)\nR1 ∩ R2 → R1\nOR\nR1 ∩ R2 → R2\nIn the above question R(A, B, C, D) is decomposed into R1 (A, B) and R2(C, D), and R1 ∩ R2 is empty. So, the decomposition is not lossless."
+  },
+  {
+   "n": 4,
+   "stem": "Suppose the adjacency relation of vertices in a graph is represented in a table Adj(X,Y). Which of the following queries cannot be expressed by a relational algebra expression of constant length?",
+   "options": [
+    "List of all vertices adjacent to a given vertex",
+    "List all vertices which have self loops",
+    "List all vertices which belong to cycles of less than three vertices",
+    "List all vertices reachable from a given vertex"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A) This is simple query as we need to find (X, Y) for a given X. (B) This is also simple as need to find (X, X) (C) :-> Cycle < 3 . Means cycle of length 1 & 2. Cycle of length 1 is easy., Same as self loop. Cycle of length 2 is is also not too hard to compute. Though it'll be little complex, will need to do like (X,Y) & (Y, X ) both present & X != Y,. We can do this with constant RA query. (D) :-> This is most hard part. Here we need to find closure of vertices. This will need kind of loop. If the graph is like skewed tree, our query must loop for O(N) Times. We can't do with constant length query here. Answer is :-> D"
+  },
+  {
+   "n": 5,
+   "stem": "Let r and s be two relations over the relation schemes R and S respectively, and let A be an attribute in R. then the relational algebra expression  is always equal to",
+   "options": [
+    "",
+    "r",
+    "",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b6b740c1-ab0a-428b-89a9-846ea6851ee5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9d29fc5c-d2d4-4056-9a03-8e15007121ef_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b69277d6-4ef8-4452-ab77-e30c4174dff7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b6b740c1-ab0a-428b-89a9-846ea6851ee5_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9d29fc5c-d2d4-4056-9a03-8e15007121ef_lg.PNG"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b69277d6-4ef8-4452-ab77-e30c4174dff7_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "The above expression evaluates A = a for tables r and s Option A : is only displaying attributes of table r on the select condition Option B : is only displaying attributes of table rOption C: evaluates A = a by joining tables r and s  efficiently , thus correct Therefore, Answer C"
+  },
+  {
+   "n": 6,
+   "stem": "R(A,B,C,D) is a relation. Which of the following does not have a lossless join, dependency preserving BCNF decomposition?",
+   "options": [
+    "A->B, B->CD",
+    "A->B, B->C, C->D",
+    "AB->C, C->AD",
+    "A ->BCD"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Background :\nLossless-Join Decomposition:\nDecomposition of R into R1 and R2 is a lossless-join decomposition if at least one of the following functional dependencies are in F+ (Closure of functional dependencies)\n\nR1 ∩ R2 → R1\nOR\nR1 ∩ R2 → R2\ndependency preserving :\nDecomposition of R into R1 and R2 is a dependency preserving decomposition if closure of functional dependencies after decomposition is same as closure of of FDs before decomposition.\nA simple way is to just check whether we can derive all the original FDs from the FDs present after decomposition.\n\nQuestion : We know that for lossless decomposition common attribute should be candidate key in one of the relation. A) A->B, B->CD R1(AB) and R2(BCD) B is the key of second and hence decomposition is lossless. B) A->B, B->C, C->D R1(AB) , R2(BC), R3(CD) B is the key of second and C is the key of third, hence lossless. C) AB->C, C->AD R1(ABC), R2(CD) C is key of second, but C->A violates BCNF condition in ABC as C is not a key. We cannot decompose ABC further as AB->C dependency would be lost.D) A ->BCD Already in BCNF. Therefore, Option C AB->C, C->AD is the answer."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following relational calculus expressions is not safe?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4b787d92-97d2-43c0-a607-f1ea681463ee_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b509a51b-f021-4a4b-9200-6e0f507ee9b9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_823558f6-9ea8-4e53-b31a-138d74f66e45_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_78235cff-d2c9-470e-8fab-ff83f6556737_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4b787d92-97d2-43c0-a607-f1ea681463ee_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b509a51b-f021-4a4b-9200-6e0f507ee9b9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_823558f6-9ea8-4e53-b31a-138d74f66e45_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_78235cff-d2c9-470e-8fab-ff83f6556737_lg.PNG"
+    ]
+   ],
+   "explanation": "A tuple relational calculus expression may at times generate an infinite relation. It may also contain values that do not even appear in the database. Such expressions are said to be unsafe. A safe tuple relational calculus expression is the one which surely generates finite results. To pose a restriction over the unsafety of expressions in tuple relational calculus there is a concept of domain of a tuple relational formula denoted by dom (P) is the set of values referenced by P i.e. values there in P or values in tuple of a relation mentioned in P. Eg: The expression {t | ¬ (t € R)} is not safe because there are infinitely many tuples that do not occur in R relation . In the above question Options (A), (B) and option (D) produce finite set of tuples as each gives out tuples restricted from a particular relation and hence are safe. Option (C) produces infinite number of tuples as it generates all the tuples not in R1 i.e. it can have tuples from any other relation other than R1.Hence it is not safe."
+  },
+  {
+   "n": 8,
+   "stem": "Consider a relation geq which represents “greater than or equal to”, that is, (x,y) ∈ geq only if y >= x.\n \n Q. Which of the following is possible if a tuple (x,y) is deleted?",
+   "options": [
+    "A tuple (z,w) with z > y is deleted",
+    "A tuple (z,w) with z > x is deleted",
+    "A tuple (z,w) with w < x is deleted",
+    "The deletion of (x,y) is prohibited"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ca04cb5b-ccda-4098-bd04-b85baf1f0ce0_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ca04cb5b-ccda-4098-bd04-b85baf1f0ce0_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the above question, the relation schema is (lb , ub), where lb is the primary key, and ub is the foreign key which is referencing the primary key of its own relation. Hence the table geq is both the master (which has the referenced key) as well as the child table (which has the referencing key). The table has two constraint, one is that if there is a tuple (x, y), then y is greater than or equal to x, And the other is referential integrity constraint, which is on-cascade-delete on the foreign key. On-cascade-delete says, that \"When the referenced row is deleted from the other table (master table), then delete also from the child table\".\nSuppose the instance in the given relation is the following:\n\nNow if we delete tuple (5,6) then tuple (4,5) should also be deleted (as 5 in the tuple (4, 5) was referencing to 5 in the tuple(5,6) which no longer exist, hence the referencing tuple should also be deleted), and as (4,5) got deleted hence tuple (3,4) should also be deleted for the same reason. Therefore in total 3 rows have to be deleted if tuple (5,6) is deleted. Now from the above instance we can say that if (x,y), i.e. ( 5,6 ) gets deleted then a tuple (z, w) i.e, (3, 4) is also deleted. And we can see here that w < x. Hence option C."
+  },
+  {
+   "n": 9,
+   "stem": "Given the relations\n employee (name, salary, deptno) and department (deptno, deptname, address)\n Q. Which of the following queries cannot be expressed using the basic relational algebra operations (U, -, x, , p)?",
+   "options": [
+    "Department address of every employee",
+    "Employees whose name is the same as their department name",
+    "The sum of all employees’ salaries",
+    "All employees of a given department"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_593302bb-b25c-4101-a140-2e8116e23b18_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_593302bb-b25c-4101-a140-2e8116e23b18_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "Given the following relation instance.\n \n Which of the following functional dependencies are satisfied by the instance?",
+   "options": [
+    "XY -> Z and Z -> Y",
+    "YZ -> X and Y -> Z",
+    "YZ -> X and X -> Z",
+    "XZ -> Y and Y -> X"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_08583dc7-4053-47d5-acea-326f9bd21e8f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_08583dc7-4053-47d5-acea-326f9bd21e8f_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "Consider an Entity-Relationship (ER) model in which entity sets E1 and E2 are connected by an m : n relationship R_12, E1 and E3 are connected by a 1 : n (1 on the side of E1 and n on the side of E3) relationship R_13. E1 has two single-valued attributes a_11 and a_12 of which a_11 is the key attribute. E2 has two single-valued attributes a_21 and a_22 is the key attribute. E3 has two single-valued attributes a_31 and a_32 of which a_31 is the key attribute. The relationships do not have any attributes. If a relational model is derived from the above ER model, then the minimum number of relations that would be generated if all the relations are in 3NF is ___________.",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "Consider the relation X(P, Q, R, S, T, U) with the following set of functional dependencies\n \n Q. Which of the following is the trivial functional dependency in F+ is closure of F?",
+   "options": [
+    "{P,R}→{S,T}",
+    "{P,R}→{R,T}",
+    "{P,S}→{S}",
+    "{P,S,U}→{Q}"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b2c0533e-7110-4dab-b69a-1b9b8e089faf_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b2c0533e-7110-4dab-b69a-1b9b8e089faf_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A functional dependency X -> Y is trivial if Y is a subset of X."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following entity relationship diagram (ERD), where two entities E1 and E2 have a relation R of cardinality 1 : m.\n \n The attributes of E1 are A11, A12 and A13 where A11 is the key attribute. The attributes of E2 are A21, A22 and A23 where A21 is the key attribute and A23 is a multi-valued attribute. Relation R does not have any attribute. A relational database containing minimum number of tables with each table satisfying the requirements of the third normal form (3NF) is designed from the above ERD. The number of tables in the database is",
+   "options": [
+    "2",
+    "3",
+    "5",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4e67859c-f146-4e0e-87aa-db01375ac9b3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4e67859c-f146-4e0e-87aa-db01375ac9b3_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: 1NF T1: A11, A12, A13 T2: A11, A21, A22, A23  //because A23 is multivalued ,it has to be included in Key attribute Step 2: 2NF // A23 is Multivalued attribute and not allowed in 2NF therefore new tables are: T1: A11, A12, A13 T2: A11, A21, A22 T3: A21, A23 Step 3: 3NF // There is no transitive functional dependency in all tables , So in 3NFTherefore answer is B"
+  },
+  {
+   "n": 14,
+   "stem": "A relational database contains two tables student and department in which student table has columns roll_no, name and dept_id and department table has columns dept_id and dept_name. The following insert statements were executed successfully to populate the empty tables:\n Insert into department values (1, 'Mathematics')\n Insert into department values (2, 'Physics')\n Insert into student values (l, 'Navin', 1)\n Insert into student values (2, 'Mukesh', 2)\n Insert into student values (3, 'Gita', 1)\n Q. How many rows and columns will be retrieved by the following SQL statement?\n Select * from student, department",
+   "options": [
+    "0 row and 4 columns",
+    "3 rows and 4 columns",
+    "3 rows and 5 columns",
+    "6 rows and 5 columns"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Simple,Cartesian product of two tables will result Rows = 3*2=6 Columns= 3+2=5 So Answer is D"
+  },
+  {
+   "n": 15,
+   "stem": "Consider the entities 'hotel room', and 'person' with a many to many relationship 'lodging' as shown below:\n \n If we wish to store information about the rent payment to be made by person (s) occupying different hotel rooms, then this information should appear as an attribute of",
+   "options": [
+    "Person",
+    "Hotel Room",
+    "Lodging",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d00fda4a-713e-45ae-ad50-3eeafa14b2be_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d00fda4a-713e-45ae-ad50-3eeafa14b2be_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Lodging is the only attribute relating person and hotel room."
+  },
+  {
+   "n": 16,
+   "stem": "A table has fields Fl, F2, F3, F4, F5 with the following functional dependencies   F1 → F3   F2→ F4   (F1 . F2) → F5 In terms of Normalization, this table is in",
+   "options": [
+    "1 NF",
+    "2 NF",
+    "3 NF",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First Normal Form A relation is in first normal form if every attribute in that relation is singled valued attribute. Second Normal Form A relation is in 2NF iff it has No Partial Dependency, i.e., no non-prime attribute (attributes which are not part of any candidate key) is dependent on any proper subset of any candidate key of the table. This table has Partial Dependency f1->f3, f2-> f4 given (F1,F2) is Key So answer is A"
+  },
+  {
+   "n": 17,
+   "stem": "Which of the following is NOT a superkey in a relational schema with attributes V, W, X, Y, Z and primary key V Y ?",
+   "options": [
+    "V X Y Z",
+    "V W X Z",
+    "V W X Y",
+    "V W X Y Z"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Super key = Candidate Key + other attributes. But option B does not include Y which is a part of PK or candidate key."
+  },
+  {
+   "n": 18,
+   "stem": "Let R (A, B, C, D, E, P, G) be a relational schema in which the following functional depen­dencies are known to hold: AB → CD, DE → P, C → E, P → C and B → G. The relational schema R is",
+   "options": [
+    "in BCNF",
+    "in 3NF, but not in BCNF",
+    "in 2NF, but not in 3NF",
+    "not in 2NF"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Candidate key = AB\nB->G is partial dependency\nSo, not in 2NF"
+  },
+  {
+   "n": 19,
+   "stem": "Which option is true about the SQL query given below?\n SELECT firstName, lastName\n FROM Employee\n WHERE lastName BETWEEN 'A%' AND 'D%';",
+   "options": [
+    "It will display all the employees having last names starting with the alphabets 'A' till 'D' inclusive of A and exclusive of D.",
+    "It will throw an error as BETWEEN can only be used for Numbers and not strings.",
+    "It will display all the employees having last names starting from 'A' and ending with 'D'.",
+    "It will display all the employees having last names in the range of starting alphabets as 'A' and 'D' excluding the names starting with 'A' and 'D'."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The BETWEEN operator works with the range of character values also."
+  },
+  {
+   "n": 20,
+   "stem": "Which of the given options define a transaction correctly?",
+   "options": [
+    "A transaction consists of DDL statements on the database schema.",
+    "A transaction consists of COMMIT or ROLLBACK in a database session.",
+    "A transaction consists of either a collection of DML statements or a DDL or DCL or TCL statement to form a logical unit of work in a database session.",
+    "A transaction consists of collection of DML and DDL statements in different sessions of the database."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A database transaction consists of one or more DML statements to constitute one consistent change in data, or a DDL statement or a DCL command (GRANT or REVOKE). It starts with the first DML statement and ends with a DCL or DDL or TCL (COMMIT or ROLLBACK) command. Note that DDL and DCL commands hold auto commit feature."
+  }
+ ]
+}

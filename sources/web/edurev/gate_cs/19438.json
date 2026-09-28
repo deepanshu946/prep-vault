@@ -1,0 +1,456 @@
+{
+ "url": "https://edurev.in/test/19438",
+ "title": "Test: Threads- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Threads- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following is/are not shared by all the threads in a process?\n I. Program Counter\n II. Stack\n III. Registers\n IV. Address space",
+   "options": [
+    "I and II only",
+    "II and III only",
+    "I, II and III only",
+    "IV only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Every thread have its own stack, register, and PC, so only address space that is shared by all thread for a single process. Option (C) is correct."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the set of processes with arrival time(in milliseconds), CPU burst time (in milliseconds), and priority(0 is the highest priority) shown below. None of the processes have I/O burst time.\n \n The waiting time (in milliseconds) of process P1 using preemptive priority scheduling algorithm is ____.",
+   "options": [
+    "26",
+    "49",
+    "38",
+    "29"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/315eafed-c135-4208-b0d0-ba74b40134b7_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/315eafed-c135-4208-b0d0-ba74b40134b7_lg.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The gantt chart is using preemptive priority scheduling algorithm:\n\nWaiting Time = Completion time - Arrival time - Burst Time Therefore, waiting time of process P1 is = 49 - 0 - 11 = 38 So, option (C) is correct."
+  },
+  {
+   "n": 3,
+   "stem": "Consider three CPU intensive processes, which require 10, 20, 30 units and arrive at times 0, 2, 6 respectively. How many context switches are needed if shortest remaining time first is implemented? Context switch at 0 is included but context switch at end is ignored",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let three process be P0, P1 and P2 with arrival times 0, 2 and 6 respectively and CPU burst times 10, 20 and 30 respectively. At time 0, P0 is the only available process so it runs. At time 2, P1 arrives, but P0 has the shortest remaining time, so it continues. At time 6, P2 also arrives, but P0 still has the shortest remaining time, so it continues. At time 10, P1 is scheduled as it is the shortest remaining time process. At time 30, P2 is scheduled."
+  },
+  {
+   "n": 4,
+   "stem": "Two atomic operations permissible on Semaphores are __________ and __________.",
+   "options": [
+    "wait, stop",
+    "wait, hold",
+    "hold, signal",
+    "wait, signal"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Wait and signal are the atomic operation possible on semaphore."
+  },
+  {
+   "n": 5,
+   "stem": "User level threads are threads that are visible to the programmer and are unknown to the kernel. The operating system kernel supports and manages kernel level threads. Three different types of models relate user and kernel level threads. Which of the following statements is/are true ?\n (a)\n (i) The Many - to - one model maps many user threads to one kernel thread\n (ii) The one - to - one model maps one user thread to one kernel thread\n (iii) The many - to - many model maps many user threads to smaller or equal kernel threads\n (b)\n (i) Many - to - one model maps many kernel threads to one user thread\n (ii) One - to - one model maps one kernel thread to one user thread\n (iii) Many - to - many model maps many kernel threads to smaller or equal user threads",
+   "options": [
+    "(a) is true; (b) is false",
+    "(a) is false; (b) is true",
+    "Both (a) and (b) are true",
+    "Both (a) and (b) are false"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(a) (i) The Many - to - one model maps many user threads to one kernel thread (ii) The one - to - one model maps one user thread to one kernel thread (iii) The many - to - many model maps many user threads to smaller or equal kernel threads\n(b) (i) Many - to - one model maps many kernel threads to one user thread (ii) One - to - one model maps one kernel thread to one user thread (iii) Many - to - many model maps many kernel threads to smaller or equal user threads All satement are correct. So, option (A) is correct."
+  },
+  {
+   "n": 6,
+   "stem": "At particular time, the value of a counting semaphore is 10, it will become 7 after: (a) 3 V operations (b) 3 P operations (c) 5 V operations and 2 P operations (d) 2 V operations and 5 P operations Which of the following option is correct?",
+   "options": [
+    "Only (b)",
+    "Only(d)",
+    "Both (b) and (d)",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P: Wait operation decrements the value of the counting semaphore by 1. V: Signal operation increments the value of counting semaphore by 1. Current value of the counting semaphore = 10 a) after 3 P operations, value of semaphore = 10-3 = 7 d) after 2 v operations, and 5 operations value of semaphore = 10 + 2 - 5 = 7 Hence option (C) is correct."
+  },
+  {
+   "n": 7,
+   "stem": "At a particular time of computation the value of a counting semaphore is 7. Then 20 P operations and xV operations were completed on this semaphore. If the new value of semaphore is 5 ,x will be",
+   "options": [
+    "18",
+    "22",
+    "15",
+    "13"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P operation : Decrements the value of semaphore by 1 V operation : Increments the value of semaphore by 1 Initially, value of semaphore = 7 After 20 P operations, value of semaphore = 7 - 20 = -13 Now, after xV operations, value of semaphore = 5 -13 + xV = 5 xV = 5 + 13 = 18 So, option (A) is correct."
+  },
+  {
+   "n": 8,
+   "stem": "Names of some of the Operating Systems are given below:\n (a) MS-DOS\n (b) XENIX\n (c) OS/2\n In the above list, following operating systems didn’t provide multiuser facility.",
+   "options": [
+    "(a) only",
+    "(a) and (b) only",
+    "(b) and (c) only",
+    "(a), (b) and (c)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "MS-DOS is an operating system for x86-based personal computers mostly developed by Microsoft. It doesn't provide multi-user facility. XENIX is a discontinued version of the Unix operating system for various microcomputer platforms, licensed by Microsoft from AT&T Corporation. It doesn't provide multi-user facility. OS/2 is a series of computer operating systems, initially created by Microsoft and IBM. It doesn't provide multi-user facility. So, Option (D) is correct."
+  },
+  {
+   "n": 9,
+   "stem": "One of the disadvantages of user level threads compared to Kernel level threads is",
+   "options": [
+    "If a user-level thread of a process executes a system call, all threads in that process are blocked.",
+    "Scheduling is application dependent.",
+    "Thread switching doesn’t require kernel mode privileges.",
+    "The library procedures invoked for thread management in user level threads are local procedures."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Advantage of User level thread: \n1- Scheduling is application dependent.\n2- Thread switching doesn’t require kernel mode privileges.\n3- The library procedures invoked for thread management in user level threads are local procedures.\n4- User level threads are fast to create and manage.\n5- User level thread can run on any operating system.\nDisadvantage of User-level thread:\n1- Most system calls are blocked on a typical OS.\n2- Multiprocessing is not supported for multi-threaded application.\nSo, Option (A) is correct."
+  },
+  {
+   "n": 10,
+   "stem": "Consider a system having ‘m’ resources of the same type. These resources are shared by three processes P_1, P_2 and P_3 which have peak demands of 2, 5 and 7 resources respectively. For what value of ‘m’ deadlock will not occur ?",
+   "options": [
+    "6",
+    "2",
+    "13",
+    "7"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "Suppose there are four processes in execution with 12 instances of a Resource R in a system. The maximum need of each process and current allocation are given below:\n \n With reference to current allocation, is system safe ? If so, what is the safe sequence ?",
+   "options": [
+    "No",
+    "Yes, P_1P_2P_3P_4",
+    "Yes, P_4P_3P_1P_2",
+    "Yes, P_2P_1P_3P_4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/59bdac06-94f3-4ffa-ae95-28a9f05d8c0e_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/59bdac06-94f3-4ffa-ae95-28a9f05d8c0e_lg.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Current allocation of P_1P_2P_3P_4 are 3, 4, 2, 1 which is 10 in total. We have 12 total no of resources and out of them 10 are allocated so, we have only 2 resources. There is 5, 5, 3, 2 resources are needed for P_1P_2P_3P_4 respectively. So, P_4 will run first and free 3 resources after execution. Which are sufficient for P_3 So it will execute and do free 5 resources. Now P_1 and P_2 both require 5 resources each So we can execute any of them first but we will give priority to P_1. The execution order will be P_4P_3P_1P_2.\nSO, option (C) is correct."
+  },
+  {
+   "n": 12,
+   "stem": "An Operating System (OS) crashes on the average once in 30 days, that is, the Mean Time Between Failures (MTBF) = 30 days. When this happens, it takes 10 minutes to recover the OS, that is, the Mean Time To Repair (MTTR) = 10 minutes. The availability of the OS with these reliability figures is approximately :",
+   "options": [
+    "96.97%",
+    "97.97%",
+    "99.009%",
+    "99.97%"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "System crashes once in 30 days and need 10 minutes to get repaired. Either convert 30 days into minute or 10 minute into days 30 days = 30 ∗ 24 ∗ 60 minute fraction of time system is not available = (10 / (30 ∗ 24 ∗ 60 )) ∗ 100 = 0.023% Availability = 100 - 0.023 = 99.97%\nSo, option (D) is correct."
+  },
+  {
+   "n": 13,
+   "stem": "A CPU scheduling algorithm determines an order for the execution of its scheduled processes. Given 'n' processes to be scheduled on one processor, how many possible different schedules are there?",
+   "options": [
+    "n",
+    "n^2",
+    "n!",
+    "2^n"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For 'n' processes to be scheduled on one processor, there can be n! different schedules possible. Example: Suppose an OS has 4 processes to schedule P1, P2, P3 and P4. For scheduling the first process, it has 4 choices, then from the remaining three processes it can take 3 choices, and so on. So, total schedules possible are 4*3*2*1 = 4!\nOption (C) is correct."
+  },
+  {
+   "n": 14,
+   "stem": "The state of a process after it encounters an I/O instruction is",
+   "options": [
+    "ready",
+    "blocked",
+    "idle",
+    "running"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Whenever a process is just created, it is kept in Ready queue. When it starts execution, it is in Running state, as soon as it starts doing input/output operation, it is kept in the blocked state."
+  },
+  {
+   "n": 15,
+   "stem": "A starvation free job scheduling policy guarantees that no job indefinitely waits for a service. Which of the following job scheduling policies is starvation free?",
+   "options": [
+    "Priority queing",
+    "Shortest Job First",
+    "Youngest Job First",
+    "Round robin"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Round Robin is a starvation free scheduling algorithm as it imposes a strict time bound on the response time of each process i.e. for a system with 'n' processes running in a round robin system with time quanta tq, no process will wait for more than (n-1) t_q time units to get its CPU turn. Option (D) is correct."
+  },
+  {
+   "n": 16,
+   "stem": "System calls are usually invoked by using :",
+   "options": [
+    "A privileged instruction",
+    "An indirect jump",
+    "A software interrupt",
+    "Polling"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "System calls are usually invoked by using a software interrupt.\nPolling is the process where the computer or controlling device waits for an external device to check for its readiness or state, often with low-level hardware.\nPrivileged instruction is an instruction (usually in machine code) that can be executed only by the operating system in a specific mode.\nIn direct jump, the target address (i.e. its relative offset value) is encoded into the jump instruction itself.\nSo, option (C) is correct."
+  },
+  {
+   "n": 17,
+   "stem": "Which of the following strategy is employed for overcoming the priority inversion problem?",
+   "options": [
+    "Temporarily raise the priority of lower priority level process",
+    "Have a fixed priority level scheme",
+    "Implement kernel pre-emption scheme",
+    "Allow lower priority process to complete its job"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Priority inversion is a scenario in scheduling when a higher priority process is indirectly preempted by a lower priority process, thereby inverting the relative priorities of the process. This problem can be eliminated by temporarily raising the priority of lower priority level process, so that it can not preempt the higher priority process.\nOption (A) is correct."
+  },
+  {
+   "n": 18,
+   "stem": "A disk drive has 100 cyclinders, numbered 0 to 99. Disk requests come to the disk driver for cyclinders 12, 26, 24, 4, 42, 8 and 50 in that order. The driver is currently serving a request at cyclinder 24. A seek takes 6 msec per cyclinder moved. How much seek time is needed for shortest seek time first (SSTF) algorithm?",
+   "options": [
+    "0.984 sec",
+    "0.396 sec",
+    "0.738 sec",
+    "0.42 sec"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "seek time = 2 =(2 + 14 + 4 + 4 + 38 + 8) = 420 msec 1000 msec = 1 sec 420 msec = 0.42 sec So, option (D) is correct."
+  },
+  {
+   "n": 19,
+   "stem": "In an operating system, indivisibility of operation means:",
+   "options": [
+    "Operation is interruptable",
+    "Race - condition may occur",
+    "Processor can not be pre-empted",
+    "All of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In an operating system, indivisibility of operation means processor can not be pre-empted. One a process starts its execution it will not suspended or stop its execution inside the processor.\nSo, option (C) is correct."
+  },
+  {
+   "n": 20,
+   "stem": "The performance of Round Robin algorithm depends heavily on",
+   "options": [
+    "size of the process",
+    "the I/O bursts of the process",
+    "the CPU bursts of the process",
+    "the size of the time quantum"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In round robin algorithm, the size of time quanta plays a very important role as: If size of quanta is too small: Context switches will increase and it is counted as the waste time, so CPU utilization will decrease. If size of quanta is too large: Larger time quanta will lead to Round robin regenerated into FCFS scheduling algorithm. So, option (D) is correct."
+  }
+ ]
+}

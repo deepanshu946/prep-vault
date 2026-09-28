@@ -1,0 +1,458 @@
+{
+ "url": "https://edurev.in/test/3341",
+ "title": "Test: Parsing- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Parsing- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the following expression grammar. The seman­tic rules for expression calculation are stated next to each grammar production.\n E → number E.val = number. val\n | E '+' E E(1).val = E(2).val + E(3).val\n | E '×' E E(1).val = E(2).val × E(3).val\n  \n Q. The above grammar and the semantic rules are fed to a yacc tool (which is an LALR (1) parser generator) for parsing and evaluating arithmetic expressions. Which one of the following is true about the action of yacc for the given grammar?",
+   "options": [
+    "It detects recursion and eliminates recursion",
+    "It detects reduce-reduce conflict, and resolves",
+    "It detects shift-reduce conflict, and resolves the conflict in favor of a shift over a reduce action",
+    "It detects shift-reduce conflict, and resolves the conflict in favor of a reduce over a shift action"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Background yacc conflict resolution is done using following rules: shift is preferred over reduce while shift/reduce conflict. first reduce is preferred over others while reduce/reduce conflict.   You can answer to this question straightforward by constructing LALR(1) parse table, though its a time taking process. To answer it faster, one can see intuitively that this grammar will have a shift-reduce conflict for sure. In that case, given this is a single choice question, (C) option will be the right answer. Fool-proof explanation would be to generate LALR(1) parse table, which is a lengthy process. Once we have the parse table with us, we can clearly see that i. reduce/reduce conflict will not arise in the above given grammar ii. shift/reduce conflict will be resolved by giving preference to shift, hence making the expression calculator right associative. According to the above conclusions, only correct option seems to be (C)."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the following expression grammar. The seman­tic rules for expression calculation are stated next to each grammar production.\n E → number E.val = number. val\n | E '+' E E(1).val = E(2).val + E(3).val\n | E '×' E E(1).val = E(2).val × E(3).val\n  \n Q. Assume the conflicts in Part (a) of this question are resolved and an LALR(1) parser is generated for parsing arithmetic expressions as per the given grammar. Consider an expression 3 × 2 + 1. What precedence and associativity properties does the generated parser realize?",
+   "options": [
+    "Equal precedence and left associativity; ex­pression is evaluated to 7",
+    "Equal precedence and right associativity; ex­pression is evaluated to 9",
+    "Precedence of '×' is higher than that of '+', and both operators are left associative; expression is evaluated to 7",
+    "Precedence of '+' is higher than that of '×', and both operators are left associative; expression is evaluated to 9"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is B as the productions belong to the same non-terminal and since YACC resolves by shift over reduce, the associativity will be right associative."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following grammar rules violate the requirements of an operator grammar ? P, Q, R are nonterminals, and r, s, t are terminals.\n 1. P → Q R\n 2. P → Q s R\n 3. P → ε\n 4. P → Q t R r",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "3 and 4 only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the grammar with the following translation rules and E as the start symbol.\n E → E1 # T {E.value = E1.value * T.value}\n                    | T{E.value = T.value}\n T → T1 & F {T.value = T1.value + F.value}\n                     | F{T.value = F.value}\n F → num {F.value = num.value}\n  \n Q. Compute E.value for the root of the parse tree for the expression: 2 # 3 & 5 # 6 & 4.",
+   "options": [
+    "200",
+    "180",
+    "160",
+    "40"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following suffices to convert an arbitrary CFG to an LL(1) grammar?",
+   "options": [
+    "Removing left recursion alone",
+    "Factoring the grammar alone",
+    "Removing left recursion and factoring the grammar",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Removing left recursion and factoring the grammar do not suffice to convert an arbitrary CFG to LL(1) grammar."
+  },
+  {
+   "n": 6,
+   "stem": "Assume that the SLR parser for a grammar G has n_1 states and the LALR parser for G has n_2 states. The relationship between n_1 and n_2 is:",
+   "options": [
+    "n_1 is necessarily less than n_2",
+    "n_1 is necessarily equal to n_2",
+    "n_1 is necessarily greater than n_2",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "In a bottom-up evaluation of a syntax directed definition, inherited attributes can",
+   "options": [
+    "always be evaluated",
+    "be evaluated only if the definition is L-­attributed",
+    "be evaluated only if the definition has synthesized attributes",
+    "never be evaluated"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A Syntax Directed Definition (SDD) is called S Attributed if it has only synthesized attributes. L-Attributed Definitions contain both synthesized and inherited attributes but do not need to build a dependency graph to evaluate them."
+  },
+  {
+   "n": 8,
+   "stem": "Consider the grammar shown below S → i E t S S' | a S' → e S | ε E → b In the predictive parse table. M, of this grammar, the entries M[S', e] and M[S', $] respectively are",
+   "options": [
+    "{S' → e S} and {S' → e}",
+    "{S' → e S} and {}",
+    "{S' → ε} and {S' → ε}",
+    "{S' → e S, S'→ ε} and {S' → ε}"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here representing the parsing table as M[ X , Y], where X represents rows(Non terminals) and Y represents columns(terminals). Here are the rules to fill the parsing table. For each distinct production rule A->α, of the grammar, we need to apply the given rules:\nRule 1: if A –> α is a production, for each terminal ‘a’ in FIRST(α), add A–>α to M[ A , a]\n Rule 2 : if ‘ ε ‘ is in FIRST(α), add A –> α to M [A , b] for each ‘b’ in FOLLOW(A). As Entries have been asked corresponding to Non-Terminal S', hence we only need to consider its productions to get the answer. For S' → eS, according to rule 1, this production rule should be placed at the entry M[ S', FIRST(eS)], and from the given grammar, FIRST(eS) ={e}, hence S'->eS is placed in the parsing table at entry M[S' , e]. Similarly, For S'->ε, as FIRST(ε) = {ε}, hence rule 2 should be applied, therefore, this production rule should be placed in the parsing table at entry M[S',FOLLOW(S')], and FOLLOW(S') = FOLLOW(S) = {e, $}, hence R->ε is placed at entry M[S', e] and M[S' , $]. Therefore Answer is option D. Visit the Following links to Learn how to find First and Follow sets."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the grammar shown below.\n S → C C\n C → c C | d\n The grammar is",
+   "options": [
+    "LL(1)",
+    "SLR(1) but not LL(1)",
+    "LALR(1) but not SLR(1)",
+    "LR(1) but not LALR(1)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since there is no conflict, the grammar is LL(1). We can construct a predictive parse table with no conflicts. This grammar also LR(0), SLR(1), CLR(1) and LALR(1)."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the translation scheme shown below\n S → T R\n R → + T {print ('+');} R | ε\n T → num {print (num.val);}\n Here num is a token that represents an integer and num.val represents the corresponding integer value. For an input string '9 + 5 + 2', this translation scheme will print",
+   "options": [
+    "9 + 5 + 2",
+    "9 5 + 2 +",
+    "9 5 2 + +",
+    "+ + 9 5 2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us make the parse tree for 9+5+2 in top down manner, left first derivation.\nSteps:\n1) Exapnd S->TR\n2) apply T->Num...\n3) apply R -> +T...\n4) appy T->Num...\n5) apply R-> +T..\n6) apply T-> Num..\n7) apply R-> epsilon\nAfter printing through the print statement in the parse tree formed you will get the answer as 95+2+"
+  },
+  {
+   "n": 11,
+   "stem": "Consider the syntax directed definition shown below.\n S → id : = E {gen (id.place = E.place;);}\n E → E1 + E2 {t = newtemp ( ); gen (t = El.place + E2.place;); E.place = t}\n E → id {E.place = id.place;}\n Here, gen is a function that generates the output code, and newtemp is a function that returns the name of a new temporary variable on every call. Assume that ti's are the temporary variable names generated by newtemp. For the statement 'X: = Y + Z', the 3-address code sequence generated by this definition is",
+   "options": [
+    "X = Y + Z",
+    "t1 = Y + Z; X = t1",
+    "t1 =Y; t2 = t1 + Z; X = t2",
+    "t1 = Y; t2 = Z; t3 = t1 + t2; X = t3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It must be B. The production E --> E + E is used only one time and hence only one temporary variable is generated."
+  },
+  {
+   "n": 12,
+   "stem": "Which of the following statements is false?",
+   "options": [
+    "An unambiguous grammar has same leftmost and rightmost derivation",
+    "An LL(1) parser is a top-down parser",
+    "LALR is more powerful than SLR",
+    "An ambiguous grammar can never be LR(k) for any k"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1. A grammar is ambiguous if there exists a string s such that the grammar has more than one leftmost derivations for s. We could also come up with more than one rightmost derivations for a string to prove the above proposition, but not both of right and leftmost. An unambiguous grammar can have different rightmost and leftmost derivations.\n2. LL parser is top-down by nature. Leftmost derivation is, intuitively, expanding or top-down in fashion, hence such convention. Rightmost derivation, on the other hand, seems like a compressing or bottom-up thing.\n3. LALR is more powerful than SLR, even when both have the same LR(0) states, due to the fact that SLR checks for lookaheads by looking at FIRST and FOLLOW from the grammar after constructing its parse table and on the other hand, LALR computes lookaheads from the LR(0) states while constructing the parse table, which is a better method.\n4. An ambiguous grammar can never be LR(k) for any k, because LR(k) algorithm aren’t designed to handle ambiguous grammars. It would get stuck into undecidability problem, if employed upon an ambiguous grammar, no matter how large the constant k is"
+  },
+  {
+   "n": 13,
+   "stem": "Which of the following derivations does a top-down parser use while parsing an input string? The input is assumed to be scanned in left to right order.",
+   "options": [
+    "Leftmost derivation",
+    "Leftmost derivation traced out in reverse",
+    "Rightmost derivation",
+    "Rightmost derivation traced out in reverse"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 14,
+   "stem": "Given the following expression grammar:\n E -> E * F | F + E | F\n F -> F - F | id\n which of the following is true? (GATE CS 2000)",
+   "options": [
+    "* has higher precedence than +",
+    "– has higher precedence than *",
+    "+ and — have same precedence",
+    "+ has higher precedence than *"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let say i/p is 3*4-5 when we draw parse tree according to grammar\n\nAs we can see first '- ' will be evaluated then ' * ' is evaluated so ' - ' has higher precedence then *. So correct choice is B See question 1 of"
+  },
+  {
+   "n": 15,
+   "stem": "Which one of the following is True at any valid state in shift-reduce parsing?",
+   "options": [
+    "Viable prefixes appear only at the bottom of the stack and not inside",
+    "Viable prefixes appear only at the top of the stack and not inside",
+    "The stack contains only a set of viable prefixes",
+    "The stack never contains viable prefixes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The prefixes of right sentential forms that can appear on the stack of a shift-reduce parser are called viable prefixes. By definition, a viable prefix is a prefix of a right sentential form that does not continue past the right end of the rightmost handle of that sentential form."
+  },
+  {
+   "n": 16,
+   "stem": "In the context of abstract-syntax-tree (AST) and control-flow-graph (CFG), which one of the following is True?",
+   "options": [
+    "In both AST and CFG, let node N2 be the successor of node N1. In the input program, the code corresponding to N2 is present after the code corresponding to N1",
+    "For any input program, neither AST nor CFG will contain a cycle",
+    "The maximum number of successors of a node in an AST and a CFG depends on the input program",
+    "Each node in AST and CFG corresponds to at most one statement in the input program"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A) is false, In CFG (Control Flow Graph), code of N2 may be present before N1 when there is a loop or goto.\n(B) is false, CFG (Control Flow Graph) contains cycle when input program has loop.\n(C) is true, successors in AST and CFG depedend on input program\n(D) is false, a single statement may belong to a block of statements."
+  },
+  {
+   "n": 17,
+   "stem": "Match the following:\n \n Codes:",
+   "options": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8b3366d9-e73f-4960-856e-6e385ab8aee4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_175b02b0-775a-4a15-a95d-7ae442aae458_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8b3366d9-e73f-4960-856e-6e385ab8aee4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_175b02b0-775a-4a15-a95d-7ae442aae458_lg.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Register allocation is a variation of Graph Coloring problem.\nLexical Analysis uses DFA.\nParsing makes production tree Expression evaluation is done using tree traversal"
+  },
+  {
+   "n": 18,
+   "stem": "Among simple LR (SLR), canonical LR, and look-ahead LR (LALR), which of the following pairs identify the method that is very easy to implement and the method that is the most powerful, in that order?",
+   "options": [
+    "SLR, LALR",
+    "Canonical LR, LALR",
+    "SLR, canonical LR",
+    "LALR, canonical LR"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "SLR parser is a type of LR parser with small parse tables and a relatively simple parser generator algorithm. Canonical LR parser or LR(1) parser is an LR(k) parser for k=1, i.e. with a single lookahead terminal. It can handle all deterministic context-free languages.LALR parser or Look-Ahead LR parser is a simplified version of a canonical LR parser,"
+  },
+  {
+   "n": 19,
+   "stem": "Consider the following grammar G.\n S → F ⎪ H\n F → p ⎪ c\n H → d ⎪ c\n Q. Where S, F and H are non-terminal symbols, p, d and c are terminal symbols. Which of the following statement(s) is/are correct?\n S1: LL(1) can parse all strings that are generated using grammar G.\n S2: LR(1) can parse all strings that are generated using grammar G.",
+   "options": [
+    "Only S1",
+    "Only S2",
+    "Both S1 and S2",
+    "Neither S1 and S2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given grammar is ambiguous as there are two possible leftmost derivations for string \"c\".\nFirst Leftmost Derivation\nS → F\nF → c\nSecond Leftmost Derivation\nS → H\nH → c\nAn Ambiguous grammar can neither be LL(1) nor LR(1)"
+  },
+  {
+   "n": 20,
+   "stem": "Consider the following Syntax Directed Translation Scheme (SDTS), with non-terminals {S, A} and terminals {a, b}}.\n \n Using the above SDTS, the output printed by a bottom-up parser, for the input aab is",
+   "options": [
+    "1 3 2",
+    "2 2 3",
+    "2 3 1",
+    "Syntax Error"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7a52ab06-0cb4-458a-9f21-6c8450f9ccf4_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7a52ab06-0cb4-458a-9f21-6c8450f9ccf4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Bottom up parser builds the parse tree from bottom to up, i.e from the given string to the starting symbol. The given string is aab and starting symbol is S. so the process is to start from aab and reach S. =>aab ( given string) =>aSb (after reduction by S->a, and hence print 2) =>aA (after reduction by A->Sb, and hence print 3) =>S (after reduction by S->aA, and hence print 1) As we reach the starting symbol from the string, the string belongs to the language of the grammar. Another way to do the same thing is :- bottom up parser does the parsing by RMD in reverse. RMD is as follows: =>S => aA (hence, print 1) => aSb (hence, print 3) => aab (hence, print 2) If we take in Reverse it will print : 231"
+  }
+ ]
+}

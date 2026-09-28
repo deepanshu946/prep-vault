@@ -1,0 +1,630 @@
+{
+ "url": "https://edurev.in/test/5878",
+ "title": "Test: Pipelining- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Pipelining- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The stage delays in a -stage pipeline are 800, 500, 400 and 300 picoseconds. The first stage (with delay 800 picoseconds) is replaced with a functionality equivalent design involving two stages with respective delays 600 and 350 picoseconds. The throughput increase of the pipeline is ___________ percent.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "In pipeline ideally CPI = 1\nSo in 1 cycle 1 instruction gets completed\nThroughout is instructions in unit time\nIn pipeline 1, cycle time = max stage delay = 800psec\nIn 800 * psec, we expect to finish 1 instuction\nSo, in 1s, 1/800 instructions are expected to be completed, which is also the throughput for pipeline 1.\nSimilarly pipeline 2, throughput = 1/600\nThroughput increase in percentage\n\n\n= 33.33%"
+  },
+  {
+   "n": 2,
+   "stem": "Consider a\n 3 GHz (gigahertz) processor with a three stage pipeline and stage latencies\n T_1, T_2 and T_3 such that\n If the longest pipeline stage is split into two pipeline stages of equal latency , the new frequency is\n __________\n GHz,  ignoring delays in the pipeline registers.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ad063733-4352-4ed8-acf3-106c68fa4d91_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ad063733-4352-4ed8-acf3-106c68fa4d91_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "Answer is 4 GHz.\nGiven 3 stage pipeline , with 3 GHz processor.\nGiven , e 1 = 3 e2 / 4 = 2 e 3\nPut e1 = 6x\nwe get, e2 = 8x , e 3 = 3x\nNow largest stage time is 8x.\nSo, frequency is\n1/8x\n1/8x= 3 GHz\n=>\n1/x= 24 GHz ---------(1)\nNow, we divide e 2 into two stages of 4x & 4x.\nNew processor has 4 stages -\n6x , 4x, 4x, 3x.\nNow largest stage time is 6x.\nSo, new frequency is\n1\\6x = 24/6= 4 GHz (Ans)\n------- from (1)"
+  },
+  {
+   "n": 3,
+   "stem": "The stage delays in a -stage pipeline are 800, 500, 400 and 300 picoseconds. The first stage (with delay 800 picoseconds) is replaced with a functionality equivalent design involving two stages with respective delays 600 and 350 picoseconds. The throughput increase of the pipeline is ___________ percent.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "In pipeline ideally CPI = 1\nSo in 1 cycle 1 instruction gets completed\nThroughout is instructions in unit time\nIn pipeline 1, cycle time = max stage delay = 800psec\nIn 800 * psec, we expect to finish 1 instuction\nSo, in 1s, 1/800 instructions are expected to be completed, which is also the throughput for pipeline 1.\nSimilarly pipeline 2, throughput = 1/600\nThroughput increase in percentage\n\n\n= 33.33%"
+  },
+  {
+   "n": 4,
+   "stem": "An instruction pipeline consists of 4 stages – Fetch (F), Decode field (D), Execute (E) and Result Write (W). The 5 instructions in a certain instruction sequence need these stages for the different number of clock cycles as shown by the table below\n No. of cycles needed for\n Instruction F  D  E  W\n 1                1  2  1  1\n 2                1  2  2  1\n 3                2  1  3  2\n 4                1  3  2  1\n 5                1  2  1  2\n Find the number of clock cycles needed to perform the 5 instructions.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "answer = 15 cycles are required."
+  },
+  {
+   "n": 5,
+   "stem": "Comparing the time T1 taken for a single instruction on a pipelined CPU with time T2 taken on a non-pipelined but identicalCPU, we can say that",
+   "options": [
+    "T1 ≤ T2",
+    "T1 ≥ T2",
+    "T1 < T2",
+    "T1 and T2 plus the time taken for one instruction fetch cycle"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here we are comparing the execution time of only a single instruction. Pipelining in no way increases the execution time of a single instruction (the time from its start to end). It increases the overall performance by splitting the execution to multiple pipeline stages so that the following instructions can use the finished stages of the previous instructions. But in doing so pipelining causes some problems also as given in the below link, which might slow some instructions. So, (B) is the answer."
+  },
+  {
+   "n": 6,
+   "stem": "In the stated five-stage, 2 ns pipeline, 20% of instructions are branches; 80% are conditional and half of those are taken. What is average execution time?",
+   "options": [
+    "2.96 ns",
+    "2.40 ns",
+    "3.20 ns",
+    "3.60 ns"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "Consider a 5-stage pipeline - IF (Instruction Fetch), ID (Instruction Decode and register read), EX (Execute), MEM (memory), and WB (Write Back). All (memory or register) reads take place in the second phase of a clock cycle and all writes occur in the first phase. Consider the execution of the following instruction sequence:\n \n a. Show all data dependencies between the four instructions.\n b. Identify the data hazards.\n c. Can all hazards be avoided by forwarding in this case.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ea4fb9b0-f9c1-4c87-acd6-82261edba19f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ea4fb9b0-f9c1-4c87-acd6-82261edba19f_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "4 RAW\n \n3 WAR\n \nWith operand forwarding:\n\nWithout it:\n(both tables represent the same pipeline)"
+  },
+  {
+   "n": 8,
+   "stem": "The performance of a pipelined processor suffers if",
+   "options": [
+    "the pipeline stages have different delays",
+    "consecutive instructions are dependent on each other",
+    "the pipeline stages share hardware resources",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: D\nA: Yes. Total delay = Max (All delays) + Register Delay.\nB: Yes, if data forwarding is not there.\nC: Yes, like ID and EX shares ID/EX register."
+  },
+  {
+   "n": 9,
+   "stem": "For a pipelined CPU with a single ALU, consider the following situations\n I. The j+1 –st instruction uses the result of the j-th instruction as an operand\n II. The execution of a conditional jump instruction\n III. The j-th and j+1st instructions require the ALU at the same time.\n Which of the above can cause a hazard",
+   "options": [
+    "I and II only",
+    "II and III only",
+    "III only",
+    "All the three"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1. Data hazard\n2. Control hazard\n3. Structural hazard as only one ALU is there\nSo, D all of these."
+  },
+  {
+   "n": 10,
+   "stem": "A 4-stage pipeline has the stage delays as 150, 120, 160 and 140 nanoseconds respectively. Registers that are usedbetween the stages have a delay of 5 nanoseconds each. Assuming constant clocking rate, the total time taken to process1000 data items on this pipeline will be",
+   "options": [
+    "120.4 microseconds",
+    "160.5 microseconds",
+    "165.5 microseconds",
+    "590.0 microseconds"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pipelining requires all stages to be synchronized meaning, we have to make the delay of all stages equal to the maximum pipeline stage delay which here is 160.\nTime for execution of the first instruction = (160+5) * 3 + 160 = 655 ns (5 ns for intermediate registers which is not needed for the final stage).\nNow, in every 165 ns, an instruction can be completed. So, Total time for 1000 instructions = 655 + 999*165 = 165.49 microseconds"
+  },
+  {
+   "n": 11,
+   "stem": "Consider a pipeline processor with 4 stages S1 to S4. We want to execute the following loop:\n for (i = 1; i < = 1000; i++)\n {I1, I2, I3, I4}\n where the time taken (in ns) by instructions I1 to I4 for stages S1 to S4 are given below:\n \n The output of I1 for i = 2 will be available after",
+   "options": [
+    "11 ns",
+    "12 ns",
+    "13 ns",
+    "28 ns"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c23f152c-d3da-43c0-8f15-ed6660fc87cd_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c23f152c-d3da-43c0-8f15-ed6660fc87cd_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "so total time would be=13 ns\nso option (c)."
+  },
+  {
+   "n": 12,
+   "stem": "A 5 stage pipelined CPU has the following sequence of stages:\n IF – instruction fetch from instruction memory\n RD – Instruction decode and register read\n EX – Execute: ALU operation for data and address computation\n MA – Data memory access – for write access, the register read at RD state is used.\n WB – Register write back\n Consider the following sequence of instructions:\n I_1: L R0, loc 1; R0 <= M[loc1]\n I_2: A R0, R0; R0 <= R0 +R0\n I_3: S R2, R0; R2 <= R2-R0\n Let each stage take one clock cycle\n What is the number of clock cycles taken to complete the above sequence of instructions starting from the fetch of ?",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "15"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "answer = option A\n8 cycles required with operand forwarding.\n\n\nit is not given that RD and WB stage could overlap."
+  },
+  {
+   "n": 13,
+   "stem": "We have two designs D1 and D2 for a synchronous pipeline processor. D1 has 5 pipeline stages with execution times of 3nsec, 2 nsec, 4 nsec, 2 nsec and 3 nsec while the design D2 has 8 pipeline stages each with 2 nsec execution time Howmuch time can be saved using design D2 over design D1 for executing 100 instructions?",
+   "options": [
+    "214 nsec",
+    "202 nsec",
+    "86 nsec",
+    "-200 nsec"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(B) is the correct option for this question.\nExecution time for Pipeline = (K+n-1)*execution_time where k = no of stages in pipeline n = no of instructions\nexecution time = Max(all stages execution time)\nD1 = (5+100-1)*4 = 416\nD2 = (8+100-1)*2 = 214\nTime saved using D2 = 416-214 =202"
+  },
+  {
+   "n": 14,
+   "stem": "A CPU has a five-stage pipeline and runs at 1 GHz frequency. Instruction fetch happens in the first stage of the pipeline. A conditional branch instruction computes the target address and evaluates the condition in the third stage of the pipeline. The processor stops fetching new instructions following a conditional branch until the branch outcome is known. A program\n executes 10^9 instructions out of which 20% are conditional branches. If each instruction takes one cycle to complete on average, the total execution time of the program is:",
+   "options": [
+    "1.0 second",
+    "1.2 seconds",
+    "1.4 seconds",
+    "1.6 seconds"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Delay slots in pipeline caused due to a branch instruction is 2 as after the 3rd stage of current instruction (during 4th stage) IF of next begins. Ideally this should be during 2nd stage.\nSo, for total no. of instructions =10^9 and 20% branch, we have 0.2 x 2 x10^9 = 4 x 10^8 cycle penalty.\nSince, clock speed is 1GHz and each instruction on average takes 1 cycle, total execution time in seconds will be\n10^9/10^9+4x10^8/10^9 = 1.4"
+  },
+  {
+   "n": 15,
+   "stem": "A pipelined processor uses a 4-stage instruction pipeline with the following stages: Instruction fetch (IF), Instruction decode (ID), Execute (EX) and Writeback (WB). The arithmetic operations as well as the load and store operations are carried out in the EX stage. The sequence of instructions corresponding to the statement X = (S - R * (P + Q))/T is given below. The values of variables P, Q, R, S and T are available in the registers R0, R1, R2, R3 and R4 respectively, before the execution of the instruction sequence.\n ADD R5, R0, R1 ; R5 ← R0 + R1\n MUL R6, R2, R5 ; R6 ← R2 * R5\n SUB R5, R3, R6 ; R5 ← R3 - R6\n DIV R6, R5, R4 ; R6 ← R5/R4\n STORE R6, X ; X ← R6\n The number of Read-After-Write (RAW) dependencies, Write-After-Read( WAR) dependencies, and Write-After-Write (WAW) dependencies in the sequence of instructions are, respectively,",
+   "options": [
+    "2, 2, 4",
+    "3, 2, 3",
+    "4, 2, 2",
+    "3, 3, 2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(C) is the correct option for this question:\nRAW\n1. I1 - I2 (R5)\n2. I2 - I3 (R6)\n3. I3 - I4 (R5)\n4. I4 - I5 (R6)\nWAR\n1. I2 - I3 (R5)\n2. I3 - I4 (R6)\nWAW\n1. I1 - I3 (R5)\n2. I2 - I4 (R6)"
+  },
+  {
+   "n": 16,
+   "stem": "A pipelined processor uses a 4-stage instruction pipeline with the following stages: Instruction fetch (IF), Instruction decode (ID), Execute (EX) and Writeback (WB). The arithmetic operations as well as the load and store operations are carried out in the EX stage. The sequence of instructions corresponding to the statement X = (S - R * (P + Q))/T is given below. The values of variables P, Q, R, S and T are available in the registers R0, R1, R2, R3 and R4 respectively, before the execution of the instruction sequence.\n ADD R5, R0, R1 ; R5 → R0 + R1\n MUL R6, R2, R5 ; R6 → R2 * R5\n SUB R5, R3, R6 ; R5 → R3 - R6\n DIV R6, R5, R4 ; R6 → R5/R4\n STORE R6, X ; X ← R6\n The IF, ID and WB stages take 1 clock cycle each. The EX stage takes 1 clock cycle each for the ADD, SUB and STORE operations, and 3 clock cycles each for MUL and DIV operations. Operand forwarding from the EX stage to the ID stage is used. The number of clock cycles required to complete the sequence of instructions is",
+   "options": [
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is what i have solved. so answer is 12"
+  },
+  {
+   "n": 17,
+   "stem": "Consider a pipelined processor with the following four stages:\n IF: Instruction Fetch\n ID: Instruction Decode and Operand Fetch\n EX: Execute\n WB: Write Back\n The IF, ID and WB stages take one clock cycle each to complete the operation. The number of clock cycles for the EX stage depends on the instruction. The ADD and SUB instructions need 1 clock cycle and the MUL instruction needs 3 clock cycles in the EX stage. Operand forwarding is used in the pipelined processor. What is the number of clock cycles taken to complete the following sequence of instructions?\n ADD   R2, R1, R0   R2 ← R1 + R0\n MUL   R4, R3, R2   R4 ← R3 * R2\n SUB   R6, R5, R4   R6 ← R5 - R4",
+   "options": [
+    "7",
+    "8",
+    "10",
+    "14"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: option B\nconsidering EX to EX data forwarding."
+  },
+  {
+   "n": 18,
+   "stem": "A processor takes 12 cycles to complete an instruction I. The corresponding pipelined processor uses 6 stages with the execution times of 3, 2, 5, 4, 6 and 2 cycles respectively. What is the asymptotic speedup assuming that a very large number of instructions are to be executed?",
+   "options": [
+    "1.83",
+    "2",
+    "3",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For non pipeline processor we have n instruction and each instruction take 12 cycle so total 12n instruction.\nFor pipeline processor we have each stage strict to 6ns so time to complete the n instruction is 6*6+ (n-1)*6 Lim_n->∞ 12n / 36 + (n-1)*6 = 12 / 6 =2"
+  },
+  {
+   "n": 19,
+   "stem": "Which of the following are NOT true in a pipelined processor?\n I. Bypassing can handle all RAW hazards\n II. Register renaming can eliminate all register carried WAR hazards\n III. Control hazard penalties can be eliminated by dynamic branch prediction",
+   "options": [
+    "I and II only",
+    "I and III only",
+    "II and III only",
+    "I, II and III"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(B) I and III\nI - False Bypassing can't handle all RAW hazard, consider when any instruction depends on the result of LOAD\ninstruction, now LOAD updates register value at Memory Access Stage (MA), so data will not be available directly on\nExecute stage.\nII - True, register renaming can eliminate all WAR Hazard.\nIII- False, It cannot completely eliminate, though it can reduce Control Hazard Penalties"
+  },
+  {
+   "n": 20,
+   "stem": "Delayed branching can help in the handling of control hazardsFor all delayed conditional branch instructions, irrespective of whether the condition evaluates to true or false,",
+   "options": [
+    "The instruction following the conditional branch instruction in memory is executed",
+    "The first instruction in the fall through path is executed",
+    "The first instruction in the taken path is executed",
+    "The branch takes longer to execute than any other instruction"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "76. Answer is A. In order to avoid the pipeline delay due to conditional branch instruction, a suitable instruction is placed\nbelow the conditional branch instruction such that the instruction will be executed irrespective of whether branch is taken\nor not and won't affect the program behaviour.\n77. Answer is D) I4. The STORE instruction can be moved below the conditional branch instruction. Whether the branch is\ntaken or not, STORE will be executed as the next instruction after conditional branch instruction, due to delayed branching.\nHere, I3 is not the answer because the branch conditional variable R1 is dependent on it. Same for I1. Similarly, I4 has a dependency on I2 and hence I2 must be executed before I4."
+  },
+  {
+   "n": 21,
+   "stem": "Delayed branching can help in the handling of control hazards\n The following code is to run on a pipelined processor with one branch delay slot:\n I1: ADD \n I2: Sub \n I3: ADD \n I4: STORE Memory \n BRANCH to Label if \n Which of the instructions I1, I2, I3 or I4 can legitimately occupy the delay slot without any program modification?",
+   "options": [
+    "I1",
+    "I2",
+    "I3",
+    "I4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a3dbed10-0e34-4d6c-bcac-a967fca94403_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_37c16d84-900a-43b1-8d7e-dc565a9630a6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4974bd56-1852-42bf-8513-e58b88d247a3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_541f5d7b-cd5a-4d05-990f-884f05af2d32_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_97e69939-4da6-4850-871f-0d6f28fe422b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a3dbed10-0e34-4d6c-bcac-a967fca94403_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_37c16d84-900a-43b1-8d7e-dc565a9630a6_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4974bd56-1852-42bf-8513-e58b88d247a3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_541f5d7b-cd5a-4d05-990f-884f05af2d32_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_97e69939-4da6-4850-871f-0d6f28fe422b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "What is Delayed Branching ?\nOne way to maximize the use of the pipeline, is to find an instruction that can be safely exeucted whether the branch is taken or not, and execute that instruction. So, when a branch instruction is encountered, the hardware puts the instruction\nfollowing the branch into the pipe and begins executing it, just as in predict-not-taken. However, unlike in predict-nottaken, we do not need to worry about whether the branch is taken or not, we do not need to clear the pipe because no matter whether the branch is taken or not, we know the instruction is safe to execute.\nMoving I_1 after branch\nI_1 is updating the value of R2\nR2 which is used to determine branch condition R1\nValue of R2 is available after branch\n⇒ Cannot be moved\nMoving I_3 after branch\nvalue of R1 is computed in this instruction\nR1 is the branch condition\n⇒ Cannot be moved\nMoving I_4 after branch\nI_4 is simple store instruction used to store R1 in memory\nprogram execution will have no effect if this is placed after conditional branch\n⇒ Cannot be moved\nMoving I_2 after branch\nIt update the memory location to place the storing of conditional branch instruction R1\nIf moved after branch , when compiler reaches I_4 program execution will stop\n⇒ Cannot be moved\nHowever I_2 I_4 both can be moved after the branch instruction\nApt choice will be I_4\nHence Option D"
+  },
+  {
+   "n": 22,
+   "stem": "A non pipelined single cycle processor operating at 100 MHz is converted into a synchronous pipelined processor with five stages requiring 2.5 nsec, 1.5 nsec, 2 nsec, 1.5 nsec and 2.5 nsec, respectively. The delay of the latches is 0.5 nsec. The speedup of the pipeline processor for a large number of instructions is",
+   "options": [
+    "4.5",
+    "4.0",
+    "3.33",
+    "3.0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "answer is C..\nexplanation:\nfor non pipeline system time required = 2.5 + 1.5 + 2.0 + 1.5 + 2.5 = 10\nfor pipelined system = max(stage delay) + max(latch delay) = 2.5 + 0.5 = 3 speedup = time in non pipelie / time in pipeline = 10/3 = 3.33"
+  },
+  {
+   "n": 23,
+   "stem": "Consider a 4 stage pipeline processor. The number of cycles needed by the four instructions I1, I2, I3, I4 in stages S1, S2,\n S3, S4 is shown below:\n \n What is the number of cycles needed to execute the following loop?\n For (i=1 to 2) {I1; I2; I3; I4;}",
+   "options": [
+    "16",
+    "23",
+    "28",
+    "30"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_30a45cb9-bf8a-4e2d-9784-8de78bde8908_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_30a45cb9-bf8a-4e2d-9784-8de78bde8908_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here bound of the loop are constants, therefore compiler will do the loop unrolling(If compiler won't then prefetcher will do) to increase the instruction level parallelism. And after loop unrolling 23 cycles are required for execution. Therefore correct answer would be (B).\nPS: We assume the buffers between the pipeline stages can store multiple results in the form of a queue."
+  },
+  {
+   "n": 24,
+   "stem": "A 5-stage pipelined processor has Instruction Fetch (IF), Instruction Decode (ID), Opearnd Fetch (OF), Perform Operation (PO) and Write Operand (WO) stages. The IF, ID, OF and WO stages take 1 clock cycle each for any instruction. The PO stage takes 1 clock cycle for ADD and SUB instructions, 3 clock cycles for MUL instruction and 6 clock cycles for DIV instruction respectively. Operand forwarding is used in the pipeline. What is the number of clock cycles needed to execute the following sequence of instructions?\n Instruction             Meaning of instruction\n t_0 : MUL R_2,R_0,R_1R_2 ← R_0 ∗ R_1\n t_1 : DIV R_5,R_3,R_4 R_5 ← R_3/R_4\n t_2 : ADD R_2,R_5,R_2R_2 ← R_5 + R_2\n t_3 : SUB R_5,R_2,R_6 R ← − 5 R_2 R_6",
+   "options": [
+    "13",
+    "15",
+    "17",
+    "19"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Operand forwarding allows an output to be passed for the next instruction. Here from the output of PO stage of DIV instruction operand is forwarded to the PO stage of ADD instruction and similarly between ADD and SUB instructions.\nHence, 15 cycles required."
+  },
+  {
+   "n": 25,
+   "stem": "Consider an instruction pipeline with four stages (S1, S2, S3 and S4) each with combinational circuit only. The pipeline registers are required between each stage and at the end of the last\n stage. Delays for the stages and for the pipeline registers are as given in the figure.\n \n What is the approximate speed up of the pipeline in steady state under ideal conditions when compared to the corresponding non-pipeline implementation?",
+   "options": [
+    "4.0",
+    "2.5",
+    "1.1",
+    "3.0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a29058b-da99-45d0-8fd7-f510f24057e5_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a29058b-da99-45d0-8fd7-f510f24057e5_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is (B) 2.5\nIn pipeline system Time taken is determined by the max delay at any stage i.e., 11ns plus the delay incurred by pipeline\nstages i.e., 1ns = 12ns. In non-pipeline system Delay = 5ns + 6ns + 11ns + 8ns = 30ns."
+  },
+  {
+   "n": 26,
+   "stem": "Register renaming is done in pipelined processors",
+   "options": [
+    "as an alternative to register allocation at compile time",
+    "for efficient access to function parameters and local variables",
+    "to handle certain kinds of hazards",
+    "as part of address translation"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Register renaming is done to eliminate WAR (Write after Read) and WAW (Write after Write) dependency between instructions which could have caused pipieline stalls. Hence (C) is the answer.\nExample:\nI1: Read A to B\nI2: Write C to A\nHere, there is a WAR dependency and pipeline would need stalls. In order to avoid it register renaming is done and Write C to A will be\nWrite C to A' WAR dependency is actually called anti-dependency and there is no real dependency except the fact that both uses same memory location. Register renaming can avoid this. Similarly WAW also."
+  },
+  {
+   "n": 27,
+   "stem": "Consider an instruction pipeline with five stages without any branch prediction: Fetch Instruction (FI), Decode Instruction(DI), Fetch Operand (FO), Execute Instruction (EI) and Write Operand (WO). The stage delays for FI, DI, FO, EI and WO are5 ns, 7 ns, 10 ns, 8 ns and 6 ns, respectively. There are intermediate storage buffers after each stage and the delay of eachbuffer is 1 ns. A program consisting of 12 instructions I1, I2, I3, …, I12 is executed in this pipelined processor. Instruction I4is the only branch instruction and its branch target is I9. If the branch is taken during the execution of this program, thetime (in ns) needed to complete the program is",
+   "options": [
+    "132",
+    "165",
+    "176",
+    "328"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "After pipelining we have to adjust the stage delays such that no stage will be waiting for another to ensure smooth pipelining (continuous flow). Since we can not easily decrease the stage delay, we can increase all the stage delays to the maximum delay possible. So, here maximum delay is 10ns. Buffer delay given is 1ns. So, each stage takes 11ns in total.\nFI of I9 can start only after the EI of I4. So, the total execution time will be\n15 x 11 = 165"
+  },
+  {
+   "n": 28,
+   "stem": "Consider a 6-stage instruction pipeline, where all stages are perfectly balanced. Assume that there is no cycle-time overhead of pipelining. When an application is executing on this 6-stage pipeline, the speedup achieved with respect to non-pipelined execution if 25% of the instructions incur 2 pipeline stall cycles is ____________",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Time without pipeline = 6 stages=6 cycles\nTime with pipeline =1+stall freqency*stall cycle\n=1+.25*2\n=1.5\nSpeed up = 6/1.5\n=4"
+  },
+  {
+   "n": 29,
+   "stem": "An instruction pipeline has five stages, namely, instruction fetch (IF), instruction decode and register fetch (ID/RF), instruction execution (EX), memory access (MEM), and register writeback (WB) with stage latencies 1 ns, 2.2 ns, 2 ns, 1 ns, and 0.75 ns, respectively (ns stands for nanoseconds). To gain in terms of frequency, the designers have decided to split the ID/RF stage into three stages (ID, RF1, RF2) each of latency 2.2/3 ns. Also, the EX stage is split into two stages (EX1, EX2) each of latency 1 ns. The new design has a total of eight pipeline stages. A program has 20% branch instructions which execute in the EX stage and produce the next instruction pointer at the end of the EX stage in the old design and at the end of the EX2 stage in the new design. The IF stage stalls after fetching a branch instruction until the next instruction pointer is computed. All instructions other than the branch instruction have an average CPI of one in both the designs. The execution times of this program on the old and the new design are P and Q nanoseconds, respectively. The value of P/Q is __________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "cpi for first case = 2.2(1+2*.2) as the stall required is 2 and 2.2 is the maximum stage delay.\ncpi for second state = 1*(1+5*.2) as now stall increase to 5 as there are five stages before the address is calculated and\nthe maximum stage delay now is 1.\ncpu_time1/cpu_time2 = 3.08/2 = 1.54"
+  },
+  {
+   "n": 30,
+   "stem": "Consider the following processors (ns stands for nanoseconds). Assume that the pipeline registers have zero latency.\n P1: Four-stage pipeline with stage latencies 1 ns, 2 ns, 2 ns, 1 ns.\n P2: Four-stage pipeline with stage latencies 1 ns, 1.5 ns, 1.5 ns, 1.5 ns.\n P3: Five-stage pipeline with stage latencies 0.5 ns, 1 ns, 1 ns, 0.6 ns, 1 ns.\n P4: Five-stage pipeline with stage latencies 0.5 ns, 0.5 ns, 1 ns, 1 ns, 1.1 ns.\n Which processor has the highest peak clock frequency?",
+   "options": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "frequency = 1 / max( time in stages)\nfor P3 it is 1/1 GHz\nfor P1 it is 1/2 = 0.5 GHz\nfor P2, it is 1/1.5 = 0.67 GHz\nfor P4, it is 1/1.1 GHz"
+  }
+ ]
+}

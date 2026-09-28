@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28371",
+ "title": "Test: Arrays",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Arrays - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider a two-dimensional array A[0...9][0...19] stored in row-major order in the memory. The base address of the array is 1000 and each element occupies 4 bytes of memory. What is the memory address of the element A[6][12]?",
+   "options": [
+    "1528",
+    "1288",
+    "1264",
+    "1480"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 1528\n\nNumber of columns = 20 (indices 0 to 19).\n\nUse the address formula: Address(A[i][j]) = base + ((i × columns) + j) × size.\n\nCompute the linear index: (6 × 20) + 12 = 132.\n\nCompute the byte offset: 132 × 4 = 528 bytes.\n\nCompute the final address: 1000 + 528 = 1528.\n\nThus the memory address is 1528, so Option A is correct."
+  },
+  {
+   "n": 2,
+   "stem": "What is the output of the following C program?\n\n#include <stdio.h>\nint main() {\n int arr[3][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};\n int (*p)[4] = arr;\n printf(\"%d\", *(*(p + 1) + 2));\n return 0;\n}",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "Compilation error"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 7\n\nDeclaration int (*p)[4] = arr; makes p a pointer to an array of 4 ints; that is, p points to a row of the two-dimensional array.\n\np + 1 advances the pointer by one row, so it points to the second row (index 1).\n\n*(p + 1) yields the second row; in expressions this row decays to a pointer to its first element, so *(p + 1) + 2 points to the element at column index 2 of that row.\n\n*(*(p + 1) + 2) dereferences that pointer and therefore gives the value stored at that position, which is 7.\n\nHence the program prints 7."
+  },
+  {
+   "n": 3,
+   "stem": "What is the output of the following C program?\n\n#include <stdio.h>\nint main() {\n int a[] = {2, 4, 6, 8, 10};\n int i, sum = 0, *b = a + 4;\n for (i = 0; i < 5; i++) {\n sum = sum + (*b - i) - *(b - i);\n }\n printf(\"%d\", sum);\n return 0;\n}",
+   "options": [
+    "10",
+    "15",
+    "11",
+    "0"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 10\n\nb points to the last element of the array, whose value is 10.\n\nThe loop runs for i = 0 to 4. Each iteration adds the value of the expression (*b - i) - *(b - i) to the running sum.\n\nFor i = 0: (*b - i) = 10 - 0 = 10; *(b - i) = 10; difference = 0; cumulative sum = 0.\n\nFor i = 1: (*b - i) = 9; *(b - i) = 8; difference = 1; cumulative sum = 1.\n\nFor i = 2: (*b - i) = 8; *(b - i) = 6; difference = 2; cumulative sum = 3.\n\nFor i = 3: (*b - i) = 7; *(b - i) = 4; difference = 3; cumulative sum = 6.\n\nFor i = 4: (*b - i) = 6; *(b - i) = 2; difference = 4; cumulative sum = 10.\n\nThe final printed value is 10, which matches the chosen option."
+  },
+  {
+   "n": 4,
+   "stem": "What is the output of the following C program?\n\n#include <stdio.h>\nint main() {\n int a[5] = {10, 20, 30, 40, 50};\n int *p[] = {a, a + 1, a + 2, a + 3, a + 4};\n int **ptr = p;\n ptr++;\n printf(\"%d %d %d\", (int)(ptr - p), (int)(*ptr - a), **ptr);\n return 0;\n}",
+   "options": [
+    "1 1 30",
+    "1 4 20",
+    "1 1 20",
+    "4 4 20"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - 1 1 20\n\np is an array of int * values and ptr is a pointer to elements of that array; after executing ptr++, ptr points to the second element of the array p (index 1).\n\nThe expression ptr - p computes the number of array elements between ptr and p; this difference is 1.\n\nThe expression *ptr is an int * that points to the second element of the integer array (one position after the base), so *ptr - a equals 1.\n\nThe expression ptr dereferences twice to yield the integer stored at that position, which is 20.\nTherefore the printed output is 1 1 20, matching Option C."
+  },
+  {
+   "n": 5,
+   "stem": "Consider a 3D array A[10][20][30] stored in memory using row-major order. The starting address of A is 2000. If each element requires 4 bytes of storage, what is the memory address of A[4][5][10]? (Assume all indices start from 0).",
+   "options": [
+    "10240",
+    "12240",
+    "11240",
+    "12560"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 12240\n\nUse the row-major address formula: Address = Base + ElementSize × (i×D2×D3 + j×D3 + k)\n\nCompute D2 × D3 = 20 × 30 = 600.\n\nOffset (in elements) = 4 × 600 + 5 × 30 + 10 = 2560.\n\nOffset (in bytes) = 2560 × 4 = 10240.\n\nFinal address = 2000 + 10240 = 12240, which matches the chosen option."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following C declaration:\n\nint a[3][4][5];\nWhich of the following expressions is equivalent to the value of a[1][2][3]?",
+   "options": [
+    "*(*(a + 1) + 2) + 3",
+    "*(a + 1) + *(a + 2) + 3",
+    "*(*(a + 1) + 2 + 3)",
+    "*(*(*(a + 1) + 2) + 3)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - *(*(*(a + 1) + 2) + 3)\n\na has type int[3][4][5]; when used in pointer arithmetic it decays to a pointer of type int (*)[4][5].\n\na + 1 is a pointer to the element at index 1 of the outermost array; its type is int (*)[4][5].\n\n*(a + 1) denotes the 2-D array at that position; in expressions it decays to a pointer to its first row with type int (*)[5].\n\n(*(a + 1) + 2) is a pointer to the row at index 2 within that 2-D array; its type is int (*)[5].\n\n*(*(a + 1) + 2) is that 1-D row (an array of 5 ints); in value contexts it decays to a pointer of type int * (pointer to its first element).\n\n*(*(*(a + 1) + 2) + 3) therefore accesses the element at column index 3 of that row and yields an int value; this is the same element addressed by a[1][2][3].\n\nHence *(*(*(a + 1) + 2) + 3) is equivalent to a[1][2][3], so Option D is correct."
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following C function:\n\nint fun(int a[], int n) {\n int x;\n if (n == 1) return a[0];\n x = fun(a, n - 1);\n return (x < a[n - 1]) ? x : a[n - 1];\n}\nWhich of the following best describes what the function fun computes?",
+   "options": [
+    "The sum of all elements in the array a of size n",
+    "The maximum element of the array a of size n",
+    "The minimum element of the array a of size n",
+    "The number of elements in the array a"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - The minimum element of the array a of size n\n\nThe function has a base case n == 1 that returns a[0], so for a single-element array it returns that element.\n\nThe call x = fun(a, n - 1) gives the minimum of the first n - 1 elements (by recursive definition).\n\nThe expression (x < a[n - 1]) ? x : a[n - 1] returns the smaller of x and a[n - 1], thus combining the minimum of the first n - 1 elements with the last element to yield the minimum of all n elements.\n\nHence the function returns the minimum element of the array."
+  },
+  {
+   "n": 8,
+   "stem": "What is the output of the following C program?\n\n#include <stdio.h>\nint main() {\n int arr[5] = {1, 2};\n printf(\"%d %d %d\", arr[1], arr[2], arr[4]);\n return 0;\n}",
+   "options": [
+    "2 0 0",
+    "2 garbage garbage",
+    "2 1 2",
+    "Compile time error"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option A - 2 0 0\n\nIn C, when an array is given fewer initializers than its size, the unspecified elements are initialized to 0.\n\nThus after initialization the elements are arr[0] = 1, arr[1] = 2, and arr[2] = 0, arr[3] = 0, arr[4] = 0.\n\nThe printf reads arr[1], arr[2] and arr[4] and therefore prints the values 2 0 0."
+  },
+  {
+   "n": 9,
+   "stem": "Consider a two-dimensional array A[−2...4][−3...5] stored in memory using column-major order. The base address of the array is 500, and each element requires 2 bytes of memory. What is the address of the element A[1][2]?",
+   "options": [
+    "546",
+    "568",
+    "576",
+    "590"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - 576\n\nLet r₁ = -2, r₂ = 4, c₁ = -3 and c₂ = 5.\n\nNumber of rows = r₂ - r₁ + 1 = 4 - (-2) + 1 = 7.\n\nNumber of columns = c₂ - c₁ + 1 = 5 - (-3) + 1 = 9.\n\nAddress(A[i][j]) = base + size × [ (j - c₁) × rows + (i - r₁) ] (column-major order).\n\nFor the required element, j - c₁ = 2 - (-3) = 5 and i - r₁ = 1 - (-2) = 3.\n\nNumber of elements before the element = (5 × 7) + 3 = 38.\n\nByte offset = 38 × 2 = 76 bytes (element size = 2 bytes).\n\nFinal address = 500 + 76 = 576."
+  },
+  {
+   "n": 10,
+   "stem": "What is the output of the following C program?\n\n#include <stdio.h>\n#include <string.h>\nint main() {\n char arr[] = \"GATE\\0CS\";\n printf(\"%d %d\", (int)strlen(arr), (int)sizeof(arr));\n return 0;\n}",
+   "options": [
+    "7 8",
+    "4 8",
+    "4 7",
+    "7 7"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option B - 4 8\n\nThe string literal used to initialise the array contains the characters 'G', 'A', 'T', 'E', the explicit '\\0', 'C', 'S', and the implicit terminating '\\0' added by the compiler.\n\nstrlen returns the number of characters before the first '\\0', so its value is 4.\n\nsizeof returns the total number of bytes occupied by the array. There are eight char elements in the array, so sizeof evaluates to 8.\n\nHence the printed output is 4 8."
+  }
+ ]
+}

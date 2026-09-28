@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28337",
+ "title": "Test: ICMP (Internet Control Message Protocol)",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: ICMP (Internet Control Message Protocol) - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Header size of the ICMP message is _________",
+   "options": [
+    "8-bytes",
+    "8-bits",
+    "16-bytes",
+    "16-bits"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An ICMP message has an 8-byte header and a variable size data section. Out of the 8 bytes, the first 4 bytes are of a fixed format having the type, code and checksum fields and the next 4 bytes depend upon the type of the message."
+  },
+  {
+   "n": 2,
+   "stem": "Which of these is not a type of error-reporting message?",
+   "options": [
+    "Destination unreachable",
+    "Source quench",
+    "Router error",
+    "Time exceeded"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Router error is not a type of error-reporting message in ICMP. The type of error reporting message is specified in the ICMP header. Destination unreachable is type 3 error message, source quench is type 4, and time exceeded is type 11 error message."
+  },
+  {
+   "n": 3,
+   "stem": "When a router cannot route a datagram or host cannot deliver a datagram, the datagram is discarded and the router or the host sends a ____________ message back to the source host that initiated the datagram.",
+   "options": [
+    "Destination unreachable",
+    "Source quench",
+    "Router error",
+    "Time exceeded"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Router sends destination unreachable message if the destination is not found. Destination unreachable is type 3 error reporting message. It is invoked when the router can’t find a path to the intended destination to forward the packet through."
+  },
+  {
+   "n": 4,
+   "stem": "In case of time exceeded error, when the datagram visits a router, the value of time to live field is _________",
+   "options": [
+    "Remains constant",
+    "Decremented by 2",
+    "Incremented by 1",
+    "Decremented by 1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This field will be decremented by 1 at every router, and will be zero by the time it reaches source. This error reporting message is type 11 and is used to prevent the router from travelling forever in case some unknown path anomaly occurs."
+  },
+  {
+   "n": 5,
+   "stem": "During debugging, we can use the ____________ program to find if a host is alive and responding.",
+   "options": [
+    "traceroute",
+    "shell",
+    "ping",
+    "java"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Ping program is used to find if a host is alive and responding. It is to be entered into a command line with the syntax “ping (IP address)” to be executed. Traceroute is a program used to find the shortest route to the destination IP."
+  },
+  {
+   "n": 6,
+   "stem": "In a simple echo-request message, the value of the sum is 01010000 01011100. Then, value of checksum is ___________",
+   "options": [
+    "10101111 10100011",
+    "01010000 01011100",
+    "10101111 01011100",
+    "01010000 10100011"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The sender side adds the bits of the fragmented packet to find a sum. Checksum is the compliment of the sum (exchange 0’s and 1’s). The receiver then has to verify the checksum by adding the bits of the received packet to ensure that the packet is error-free."
+  },
+  {
+   "n": 7,
+   "stem": "Internet Control Message Protocol (ICMP) has been designed to compensate _________",
+   "options": [
+    "Error-reporting",
+    "Error-correction",
+    "Host and management queries",
+    "All of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "IP by itself does not provide the features of error reporting or error correction. So, to address these issues a network layer protocol called Internet Control Message Protocol is used. ICMP operates over the IP packet to provide error reporting functionality."
+  },
+  {
+   "n": 8,
+   "stem": "During error reporting, ICMP always reports error messages to ________",
+   "options": [
+    "Destination",
+    "Source",
+    "Next router",
+    "Previous router"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "ICMP notifies the source about the error when an error is detected because the datagram knows information about source and destination IP address. The source can then retransmit the data again or try to correct those errors."
+  },
+  {
+   "n": 9,
+   "stem": "ICMP error message will not be generated for a datagram having a special address such as _______",
+   "options": [
+    "127.0.0.0",
+    "12.1.2",
+    "11.1",
+    "127"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "127.0.0.0 is a special address known as the loopback address which is used for testing purpose of a machine without actually communicating with a network. Thus no error reporting message will be generated for such special addresses."
+  },
+  {
+   "n": 10,
+   "stem": "The source-quench message in ICMP was designed to add a kind of ____________ to the IP.",
+   "options": [
+    "error control",
+    "flow control",
+    "router control",
+    "switch control"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Firstly, it informs the source that the datagram has been discarded. Secondly, it warns the source that there is congestion in the network. It’s type 4 error reporting message after which the source is expected to reduce the flow of packets."
+  }
+ ]
+}

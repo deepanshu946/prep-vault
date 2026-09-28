@@ -1,0 +1,432 @@
+{
+ "url": "https://edurev.in/test/5832",
+ "title": "Test: Identify Class Language ",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Identify Class Language  - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The language    over the alphabet",
+   "options": [
+    "not recursive",
+    "is recursive and is a deterministic CFL",
+    "is a regular language",
+    "is not a deterministic CFL but a CFL"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f91c9450-c1f7-421e-a7c9-78a38dd46115_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90864a4c-f148-4083-831d-038c8f1f6a0d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f91c9450-c1f7-421e-a7c9-78a38dd46115_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_90864a4c-f148-4083-831d-038c8f1f6a0d_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "has only one comparison that can be done using a DPDA. Hence, its DCFL.\nContext free languages are a proper subset of Recursive Languages. ∴ it is recursive too."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is true for the language",
+   "options": [
+    "It is not accepted by a Turing Machine",
+    "It is regular but not context-free",
+    "It is context-free but not regular",
+    "It is neither regular nor context-free, but accepted by a Turing machine"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cb5362b4-3879-4a6a-b46c-b8aca930f581_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cb5362b4-3879-4a6a-b46c-b8aca930f581_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have algorithms to generate prime numbers ⇒ we can generate sequence of P for the given language, hence\nstrings as defined by the language definition.\nSo by Church Turing Thesis we can say that there exists a Turing Machine which can accept the given language."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following languages.",
+   "options": [
+    "L_1 is not a CFL but L_2 is",
+    "L_1 ∩ L_2 = ∅ and L_1 is non-regular",
+    "L_1 ∪ L_2 is not a CFL but L_2 is",
+    "There is a 4-state PDA that accepts L_1, but there is no DPDA that accepts L_2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ab26bcc0-2d13-49b3-9019-04b3fbd282bc_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ab26bcc0-2d13-49b3-9019-04b3fbd282bc_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both languages can be accepted by a DPDA :\nL1 = start pushing element X into the stack on input 'a' ... start poping X on input 'b' ... move to final state when stack empty and input = 'c'\nL2 = start pushing elements XX into the stack on input 'a' ... start poping X on input 'b' ... move to final state when stack\nempty and input = 'epsilon'\nso (A) and (D) are False\nL1 ∪ L2 is a CFL ... we can build it by having L1, L2 and an extra state ... and an 'epsilon' transition to both L1 and L2 from\nthat extra state.\nso (C) is false\nL1 ∩ L2 = Phi because we have no string a^ib^j where i=j and i=2j for i,j>=1\nand clearly L1 is not a regular language"
+  },
+  {
+   "n": 4,
+   "stem": "Let    are languages as defined below:\n \n Then L is",
+   "options": [
+    "Not recursive",
+    "Regular",
+    "Context free but not regular",
+    "Recursively enumerable but not context free."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fc668f29-e428-4811-83c7-26085a37357f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_13c0a08b-f536-409c-b7a9-decdbfa5c37d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fc668f29-e428-4811-83c7-26085a37357f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_13c0a08b-f536-409c-b7a9-decdbfa5c37d_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "which is context free but not regular."
+  },
+  {
+   "n": 5,
+   "stem": "Consider the languages",
+   "options": [
+    "Only L_2 is context free.",
+    "Only L_2 and L_3 are context free.",
+    "Only L_1 and L_2 are context free.",
+    "All are context free"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_46ebb32e-0d0b-4a88-99fa-deac426220ff_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_46ebb32e-0d0b-4a88-99fa-deac426220ff_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "All are context free.\nL1 -> Push 0 on stack and when 1 comes, start popping. If stack becomes empty and 1's are remaining start pushing 1. At\nend of string accept if stack is non- empty.\nL2 -> Do the same as for L1, but accept if stack is empty at end of string.\nL3 -> Do, the same as for L2, but for each 0, push two 0's on stack and start the stack with a 0.\nL4 -> Do the same as for L1, but for each 0, push two 0's on stack\nAll are in fact DCFL. Pushing two 0's on stack might sound non-trivial but we can do this by pushing one symbol and going\nto a new state. Then on this new state on empty symbol, push one more symbol on stack and come back."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the languages L_1,L_2 and L_3 as given below.\n \n \n and \n Which of the following statements is NOT TRUE?",
+   "options": [
+    "Push Down Automata (PDA) can be used to recognize L1 and L2",
+    "L1 is a regular language",
+    "All the three languages are context free",
+    "Turing machines can be used to recognize all the languages"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_07859472-d30a-432d-aa64-5ca72a2321c3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0e9b1836-f518-4b50-8c83-5dd9b9c9fa7e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_15aa72e0-84b2-4da7-99a1-b95c927e60c7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_07859472-d30a-432d-aa64-5ca72a2321c3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0e9b1836-f518-4b50-8c83-5dd9b9c9fa7e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_15aa72e0-84b2-4da7-99a1-b95c927e60c7_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Turning Machine is powerful Machine it can be used to accept all the languages (RL,CFL,CSL,RE)"
+  },
+  {
+   "n": 7,
+   "stem": "Consider the following languages.\n \n Which one of the following statements is FALSE?",
+   "options": [
+    "L_2 is context-free.",
+    "Complement of L_1 is context-free but not regular.",
+    "Complement of L_2 is recursive.",
+    "L_1 ∩ L_2  is context-free."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0a47f208-9bdf-43e7-87af-46ad8a1b99c9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0a47f208-9bdf-43e7-87af-46ad8a1b99c9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Explanation: (B) is false.\nL1 is regular, so its complement would also be regular.\nL1 is a regular language of the form 0^* 1^* 0^*. L2 on the other hand is a CFL as it can be derived from the following CFG\nL2 = { 0^p 1^q 0^r | p,q,r>0   And p notEqualTo r }\nS -> AC|CA\nC -> 0C0|B\nA -> 0A|0\nB -> 1B|epsilon\nIf coming up with a CFG for L2 is difficult, one can intuitively see that by reducing it to a simpler problem. L2 is very similar to a known CFL L3 = { a^m b^l | m notEqualTo n }\n(A) L2 is context free, which is true [CORRECT]\n(B) L1 intersection L2 is context free, which is again true because L1 is a regular language and L2 is a CFL. RL union CFL is always a CFL. Hence [CORRECT]\n(C) Complement of L2 is recursive, which is true due to the fact that complement of a CFL is CSL for sure (Context sensitive language), which in turn (CSL) is a subset of recursive languages. Hence [CORRECT]\n(D) Complement of L1 is context free but not regular, which is false due to closure laws of regular languages. Complement of a RL is always a RL. Hence [INCORRECT]"
+  },
+  {
+   "n": 8,
+   "stem": "Consider the following languages over the alphabet   \n \n Here, ω^r is the reverse of the string . Which of these languages are deterministic Context-free languages?",
+   "options": [
+    "None of the languages",
+    "Only L_1",
+    "Only L_1 and L_2",
+    "All the three languages"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_87f8daa1-105d-44ff-a541-925ca4bc0a8a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_88d6442f-94fe-470c-9a03-269bb1a0078b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_87f8daa1-105d-44ff-a541-925ca4bc0a8a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_88d6442f-94fe-470c-9a03-269bb1a0078b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "C.\nL3 is CFL and not DCFL as in no way we can deterministically determine the MIDDLE point of the input string."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the context-free grammars over the alphabet    given below.  S and T are non-terminals.",
+   "options": [
+    "Finite.",
+    "Not finite but regular.",
+    "Context-Free but not regular.",
+    "Recursive but not context-free."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_22933717-60f9-4c12-8c1c-84e81502dc59_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_353d2224-f15c-4523-8d31-2d5383e3db8b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_22933717-60f9-4c12-8c1c-84e81502dc59_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_353d2224-f15c-4523-8d31-2d5383e3db8b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since while intersection all strings produced by production aSb in G1 and bSa in G2 will be 0\nso only common production will be\nS-->T\nT-->cT | epsilon\nwhich is nothing but c* hence it is REGULAR and INFINITE"
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following languages.\n \n Which of the following are CORRECT?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7f952b25-6833-4779-ab7b-a13ad03fee06_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1f9dd342-2879-465c-9f9b-b81ee949535d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a46ef044-ff44-4cad-a563-d82afc542200_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7f952b25-6833-4779-ab7b-a13ad03fee06_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1f9dd342-2879-465c-9f9b-b81ee949535d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a46ef044-ff44-4cad-a563-d82afc542200_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L1 is Csl,L2 is context free\nL3 is not Context free and L4 is Dcfl"
+  },
+  {
+   "n": 11,
+   "stem": "Let L consist of all binary strings beginning with a 1 such that its value when converted to decimal is divisible by 5. Which of the following is true?",
+   "options": [
+    "L can be recognized by a non-deterministic finite state automaton but not by a deterministic finite state automaton.",
+    "L can be recognized by a deterministic finite state automaton.",
+    "L can be recognized by a deterministic push-down automaton but not by a non-deterministic finite state automaton.",
+    "L can be recognized by a non-deterministic push-down automaton but not by a deterministi push-down automaton.",
+    "L cannot be recognized by any push-down automaton."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "l can be recognized by a dfa. we have a dfa to accept all such strings which when interpretated as decimal number are\ndivisible by n. where n can be anything the dfa of such can be made by a trick.\nstates are equal to possible remainders\n\nif u can see the symmetry in it. write states and make fill like q0 q1 q2 q3 ...\nnow it is saying that it has to always start with 1 which the above dfa will not satisfy so make it a nfa by making a\ntransition from q0 on zero to a new dead state. now you have a nfa reduce it which will result in a deterministic dfa ."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following languages over the alphabet {0,1}.\n \n Where x^r is the reverse of string x; e.g. 011^R =110 Which of the following is true?",
+   "options": [
+    "Both L1 and L2 are regular.",
+    "L1 is context-free but not regular where as L2 is regualr.",
+    "Both L1 and L2 are context free and neither is regular.",
+    "L1is context free but L2 is not context free.",
+    "Both L1 and L2 are not context free."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a1853c2-0fd5-4816-b805-d41a429cb765_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a1853c2-0fd5-4816-b805-d41a429cb765_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "Let L be a given context-free language over the alphabet   . Construct L_1 ,L_2  as follows. Let",
+   "options": [
+    "Both L_1 and L_2 are regular.",
+    "Both L_1 and L_2 are context free but not necessarily regular.",
+    "L_1 is regular and L_2 is context free.",
+    "L_1 and L_2 both may not be context free.",
+    "L_1 is regular but L_2 may not be context free."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a792d81a-689c-464f-b180-59e5243f567a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b24a5402-9034-4c64-939f-12f307fd5cfa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f9e7ebca-968c-43bb-bfac-30f3d7dcc70e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a792d81a-689c-464f-b180-59e5243f567a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b24a5402-9034-4c64-939f-12f307fd5cfa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f9e7ebca-968c-43bb-bfac-30f3d7dcc70e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L2 = L.L\nContext free languages are closed under Concatenation.\nSo L2 is Context Free Language."
+  },
+  {
+   "n": 14,
+   "stem": "Let     be a one letter alphabet and     be a two letter alphabet. A language over an alphabet is a set of finite length words comprising letters of the alphabet. Let L_1 and L_2  be the set of languages over  ∑_1 and   ∑_2    respectively. Which of the following is true about L_1 and L_2 :",
+   "options": [
+    "Both are finite.",
+    "Both are countably infinite.",
+    "L_1 is countable but L_2 is not.",
+    "L_2 is countable but L_1 is not.",
+    "Neither of them is countable."
+   ],
+   "site_answer": [
+    4
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d60b6900-4f59-455d-8a88-0f9691abc24f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_818294fb-3a76-40e0-a4a1-e5354f1fe292_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d60b6900-4f59-455d-8a88-0f9691abc24f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_818294fb-3a76-40e0-a4a1-e5354f1fe292_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "languages over alphabet set are uncountable so ans should be e"
+  },
+  {
+   "n": 15,
+   "stem": "Consider the following grammar  G with terminals     start symbol S , and non-terminals  \n \n A language L is called prefix-closed if for every     every prefix of X is also in L . Which of the following is FALSE?",
+   "options": [
+    "L(G) is context free",
+    "L(G) is infinite",
+    "L(G)  can be recognized by a deterministic push down automaton",
+    "L(G) is prefix-closed",
+    "L(G) is recursive"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_272df04f-1e72-476d-81bf-98d6ce8f2aca_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7580be48-2dd5-420f-b2e3-91e43229e9f5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_edd5b4e0-b8e3-4899-985e-0ba56b1de34e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2972e68a-2925-4e44-adc4-c23b93bf06f1_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_272df04f-1e72-476d-81bf-98d6ce8f2aca_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7580be48-2dd5-420f-b2e3-91e43229e9f5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_edd5b4e0-b8e3-4899-985e-0ba56b1de34e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2972e68a-2925-4e44-adc4-c23b93bf06f1_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given grammar generates balanced parenthesis.\nLets take a smallest string : [ [ ] ] (say x )\nPrefixes of x are : [ , [ [ ,[ [ ]\nBUT they don't belong to the langauge generated by the given grammar.\nSO, the answer will be Option D"
+  }
+ ]
+}

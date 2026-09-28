@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27749",
+ "title": "Searching Algorithms",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Searching Algorithms - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For which of the following tasks, stack is not suitable data structure?\n (a) Binary search in an array\n (b) Breadth first search\n (c) Implementing function calls\n (d) Process scheduling",
+   "options": [
+    "(b) and (d)",
+    "(b) and (c)",
+    "(a) and (c)",
+    "(c) and (d)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nStack is a data structure in which elements can be inserted and deleted only from one end i.e. top of the stack. It follows the LIFO property i.e. last in first out.\nExplanation:\n(a) Binary search in an array\nBinary search in an array can be performed with the help of stack.  Binary search works on the divide and conquer approach and finds the middle element and then perform the search in the left side if element is smaller than the middle element otherwise search proceed in the right of middle element.\n(b) Breadth first search\nBreadth first search is graph traversal algorithm. It uses queue data structure to traverse the graph or the tree. It is also used to find the connected components in a graph.\n(c) Implementing function calls\nFunction calls are implemented using the stack data structure. As, when a function call arrives then the state or the data currently operated on is stored on the stack where it is resumed after the execution of function call.\n(d) Process scheduling\nProcess scheduling is implemented using the queue data structure . Ready queue is maintained for the processes which are ready for the execution."
+  },
+  {
+   "n": 2,
+   "stem": "Finding the location of the element with a given value is:",
+   "options": [
+    "Traversal",
+    "Search",
+    "Sort",
+    "None of the options"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Searching: \nAlgorithms are designed to check for an element or retrieve an element from any data structure where it is stored. Therefore finding the location of the element with a given value is Search.\nSequential Search: In this, the list or array is traversed sequentially and every element is checked.\nBinary Search: These algorithms are specifically designed for searching in sorted data-structures\nTherefore option 2 is correct\nImportant Point:\nThe sorting algorithm is used to rearrange a given array or list elements according to a comparison operator on the elements. The comparison operator is used to decide the new order of elements in the respective data structure.\nTraversal is a process to visit all the nodes of a tree and may print their values too. Because all nodes are connected via edges (links) we always start from the root (head) node. That is, we cannot randomly access a node in a tree. There are three ways which we use to traverse a tree −\nIn-order Traversal\nPost-Order Traversal\nPre-Order Traversal"
+  },
+  {
+   "n": 3,
+   "stem": "Which open addressing technique is free from Clustering problems?",
+   "options": [
+    "Linear probing",
+    "Quadratic probing",
+    "Double hashing",
+    "Rehashing"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Primary clustering:\nIt is one of two major failure modes of open addressing based hash tables, especially those using linear probing.\nIt occurs after a hash collision causes two of the records in the hash table to hash to the same position, and causes one of the records to be moved to the next location in its probe sequence.\nSecondary clustering:\nSecondary clustering occurs more generally with open addressing modes including linear probing and quadratic probing in which the probe sequence is independent of the key, as well as in hash chaining.\nDouble hashing:\nDouble hashing is a computer programming technique used in conjunction with open-addressing in hash tables to resolve hash collisions, by using a secondary hash of the key as an offset when a collision occurs.\nDouble hashing technique is free from Clustering problems"
+  },
+  {
+   "n": 4,
+   "stem": "Consider the array L = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]. Suppose you’re searching for the value 3 using binary search method. What is the value of the variable last after two iterations?",
+   "options": [
+    "14",
+    "2",
+    "6",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The starting values of first and last are 0 and 14 respectively.\nThe iterations are shown below:\n\nTherefore, the value of the variable last is 2 after the first two iterations.\nImportant points:\nThe binary search method works on sorted arrays only.\nIt checks the middle element with the search element. If it matches, the index is returned.\nOtherwise, if the search element is lesser than the middle element then the algorithm repeats the process in the left half of the array. Else, it searches in the right half of the array."
+  },
+  {
+   "n": 5,
+   "stem": "Example 1:\n Consider array has 4 elements and a searching element 16.\n A[4]= {10, 16, 22, 25} \n The number of iterations are required to search an element by using a binary search= T1\n Example 2:\n Consider array has 4 elements and a searching element 22.\n A[4]= {10, 16, 22, 25} \n The number of iterations are required to search an element by using a binary search= T2\n Note: Searching is successful.\n Q.Which of the following statement are true?",
+   "options": [
+    "T_1 = T_2",
+    "T_1 < T_2",
+    "T_1 >T_2",
+    "T_2 < T_1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is option 2.\nConcept:\nBinary Search:\nA Binary Search is a sorting method used to find a specific member in a sorted array. Because binary search works only on sorted arrays, an array must be sorted before using binary search on it. As the number of iterations in the binary search reduces, it is a superior searching approach to the liner search technique.\nAlgorithm:\nint binarySearch(int a[], int beg, int end, int K)    \n{    \n    int mid;    \n    if(end >= beg)     \n    {   mid = (beg + end)/2;    \n        if(a[mid] == K)                 \n            return mid+1;    \n        else if(a[mid] < K) \n            return binarySearch(a, mid+1, end, K);      \n        else   \n            return binarySearch(a, beg, mid-1, K);            \n    }    \n    return -1;     \n}   \nExample 1:\nThe given data,\nA[4]= {10, 16, 22, 25} \nSearching element= K= 16\nbeg= 0\nend = 3\nmid = 3/2 = 1\n if K with A[mid] and search is successful. \nHence the number iterations are =1.\nExample 2:\nThe given data,\nA[4]= {10, 16, 22, 25} \nSearching element= K= 22\nbeg= 0\nend = 3\nmid = 3/2 = 1.\nCompare 22 with A[1] is not found and K is greater than A[mid]. So  call binarySearch(a, 1+1, 3, 2); \nbeg= 2\nend = 3\nmid = 5/2 = 2.\nCompare 22 with A[2] is found.\nHence the number of iterations is = 2\nHence the correct answer is T_1 < T_2."
+  },
+  {
+   "n": 6,
+   "stem": "Example 1:\n Consider array has 4 elements and a searching element 16.\n A[4]= {10, 16, 22, 25} \n The number of iterations are required to search an element by using a binary search= T1\n Example 2:\n Consider array has 4 elements and a searching element 22.\n A[4]= {10, 16, 22, 25} \n The number of iterations are required to search an element by using a binary search= T2\n Note: Searching is successful.\n Which of the following statement are true?",
+   "options": [
+    "T_1 = T_2",
+    "T_1 < T_2",
+    "T_1 >T_2",
+    "T_2 < T_1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is option b.\nConcept:\nBinary Search:\nA Binary Search is a sorting method used to find a specific member in a sorted array. Because binary search works only on sorted arrays, an array must be sorted before using binary search on it. As the number of iterations in the binary search reduces, it is a superior searching approach to the liner search technique.\nAlgorithm:\nint binarySearch(int a[], int beg, int end, int K)    \n{    \n    int mid;    \n    if(end >= beg)     \n    {   mid = (beg + end)/2;    \n        if(a[mid] == K)                 \n            return mid+1;    \n        else if(a[mid] < K) \n            return binarySearch(a, mid+1, end, K);      \n        else   \n            return binarySearch(a, beg, mid-1, K);            \n    }    \n    return -1;     \n}   \nExample 1:\nThe given data,\nA[4]= {10, 16, 22, 25} \nSearching element= K= 16\nbeg= 0\nend = 3\nmid = 3/2 = 1\n if K with A[mid] and search is successful. \nHence the number iterations are =1.\nExample 2:\nThe given data,\nA[4]= {10, 16, 22, 25} \nSearching element= K= 22\nbeg= 0\nend = 3\nmid = 3/2 = 1.\nCompare 22 with A[1] is not found and K is greater than A[mid]. So  call binarySearch(a, 1+1, 3, 2); \nbeg= 2\nend = 3\nmid = 5/2 = 2.\nCompare 22 with A[2] is found.\nHence the number of iterations is = 2\nHence the correct answer is T1 < T2."
+  },
+  {
+   "n": 7,
+   "stem": "When two elements map to the same slot in the hash table, it is called ____________?",
+   "options": [
+    "Sorting",
+    "Searching",
+    "Collision",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is option c.\nConcept:\nCollision:\nA collision occurs when more than one value is to be hashed by a particular hash function hash to the same slot in the table or data structure (hash table) being generated by the hash function. (or)\nWhen two elements map to the same slot in the hash table, it is called a collision.\nExample:\nlist of numbers (34, 16, 2, 93, 80, 77, 51) and has a table size is 10. \n\nThe hash table is,\n\nThe remaining index stores the null values.\nHence the correct answer is Collision."
+  },
+  {
+   "n": 8,
+   "stem": "Consider a hash table of size 7, with hash function H (k) = k % 7, and pseudo random i = (i + 5) % 7. We want to insert the following keys one by one from left to right.\n 15, 11, 25, 16, 9, 8, 12\n What will be the position of the key 25, if we use random probing?",
+   "options": [
+    "4",
+    "5",
+    "1",
+    "2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since we are using random probing:\nInsert 15:\n(15)%7 = 1\nInsert 11:\n(11)%7 = 4\nInsert 25:\n(25)%7 = 4 // collision:\ni = 4\n i = (i + 5) % 7    // using random function\ni = (4 + 5)%7 = 2\nHence 25 position is 2nd"
+  },
+  {
+   "n": 9,
+   "stem": "What is the worst-case and average-case time complexity of the Binary search?",
+   "options": [
+    "O(n^2)",
+    "O(1)",
+    "O(n log n)",
+    "O(log n)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Binary search algorithm:\nBinary search algorithm is used to find an element in an already sorted array.\nSTEPS 1:\nIt finds the middle element of the array and compare the element with the element to be searched, if it matches then return true.\nSTEPS 2:\nIf not, then divide the array into two halves in which if element to be search is less than middle element then search takes place in left part otherwise search in right half.\nSTEP 3:\nRepeat this process, until you get the element.\nExplanation:\nFor worst case 52\nWorst Case: Search 50 in below give array\n\n\n50 > 32\n\n50 < 63\n\nmatched\nT(n) = O(log n)\nAlso, for average case:\nT(n) = O(log n)"
+  },
+  {
+   "n": 10,
+   "stem": "Consider a hash table with 100 slots. Collisions are resolved using chaining. Assuming simple uniform hashing, what is the probability that the first 3 slots are unfilled after the first 3 insertions?",
+   "options": [
+    "(97 × 97 × 97) / 100^3",
+    "(99 × 98 × 97) / 100^3",
+    "(97 × 96 × 95) / 100^3",
+    "(97 × 96 × 95) / (3! × 100^3)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Chaining:\nEach slot may contain a chain of elements but in linear probing, we can insert only one element in every slot.\n\nIn order to insert element 1, we have 4 to 100 = 97 slots out of 100 slots\nIn order to insert second element, we have 4 to 100 = 97 slots out of 100 slots\nIn order to insert third element, we have 4 to 100 = 97 slots out of 100 slots\nRequired probability \nHence option a is the correct option."
+  }
+ ]
+}

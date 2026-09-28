@@ -1,0 +1,426 @@
+{
+ "url": "https://edurev.in/test/5827",
+ "title": "Test: Context Free Language- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Context Free Language- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following statements is true?",
+   "options": [
+    "If a language is context free it can always be accepted by a deterministic push-down automaton",
+    "The union of two context free languages is context free",
+    "The intersection of two contest free languages is a context free",
+    "The complement of a context free language is a context free"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A) is wrong as a language can be context free even if it is being accepted by non deterministic  \nreverse}\n(C) and (D) not always true as Context free languages are not closed under Complement and Intersection."
+  },
+  {
+   "n": 2,
+   "stem": "Let    be a context free grammar where the rule set R is    Which of the following statements is true?",
+   "options": [
+    "G is not ambiguous",
+    "There exis x,y ∈ L(G) such that xy ∉ L(G)",
+    "There is a deterministic pushdown automaton that accepts L(G)",
+    "We can find a deterministic finite state automaton that accepts L(G)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a618433-544e-4010-8488-3ad2f288e50a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8d64fbf8-04d1-4d28-8a03-13e0b6abb07c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9a618433-544e-4010-8488-3ad2f288e50a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8d64fbf8-04d1-4d28-8a03-13e0b6abb07c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It will be easy to analyze the problem if we replace terminal a and b by ( and ) respectively. \nS →(S) | SS | ε\nL(G) = balanced parentheses [each left parenthesis has a matching right parenthesis and are well nested ]\nexample () , ()(), (()), (()()()).\n\nString () can be derived by above three way each having different derivation tree.\nSo G is Ambiguous\nb) Concatenation of two balance parenthesis will be balanced also . eq. x = (()) y= () xy= (())().\nc) We can design Deterministic PDA for L. put left parenthesis (only) in stack and pop with right parenthesis.\nd) We cannot design DFA for L because we need a stack to match left parenthesis with right parenthesis.\nonly option C is true."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the languages:\n \n Which one of the following is TRUE?",
+   "options": [
+    "L_1 is a deterministic CFL",
+    "L_2  is a deterministic CFL",
+    "L_3  is a CFL, but not a deterministic CFL",
+    "L_3 is a deterministic CFL"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bfc6f08b-6ca5-45f2-ad4a-9ab1bfa1ba31_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bfc6f08b-6ca5-45f2-ad4a-9ab1bfa1ba31_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Let\n \n Which of these languages are NOT context free?",
+   "options": [
+    "L_1 only",
+    "L_3 only",
+    "L_1 and L_2",
+    "L_2 and L_3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_11e6e613-d702-46d9-b8d9-bda957dfd997_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_11e6e613-d702-46d9-b8d9-bda957dfd997_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L1 is context-free. We count the number of 0's and check if the remaining number of 1's followed by 0's count to the initial\nnumber of 0's.\nL2 is not context-free. Here the number of 0's and the following 1's must be same, which can be checked using a PDA. But\nafter that we must also ensure that the following number of 0's must be less than the previous count of 0's and 1's\n(otherwise n < 0, which violates the condition for acceptance) and we cannot do these two checks using a single PDA.\nL3 is again not context-free as it is nothing but equal number of 0's followed by equal number of 1's followed by equal\nnumber of 0's."
+  },
+  {
+   "n": 5,
+   "stem": "In the context-free grammar below, S is the start symbol, a and b are terminals, and ϵ denotes the empty string.\n \n The grammar generates the language",
+   "options": [
+    "((a + b)* b)",
+    "(a^mb^n | m ≤ n}",
+    "(a^mb^n | m = n)",
+    "a* b*"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1d96dd68-f899-44aa-af9a-60a290c880f9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1d96dd68-f899-44aa-af9a-60a290c880f9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 6,
+   "stem": "In the context-free grammar below, S is the start symbol, a and b are terminals, and ϵ denotes the empty string\n \n Which of the following strings is NOT generated by the grammar?",
+   "options": [
+    "aaaa",
+    "baba",
+    "abba",
+    "babaaabab"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ccb3f839-a937-42db-b2a5-f34ccbfea79a_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ccb3f839-a937-42db-b2a5-f34ccbfea79a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L(G) = PALINDROME\nbaba does not belong to palindrome , so B is the answer"
+  },
+  {
+   "n": 7,
+   "stem": "The two grammars given below generate a language over the alphabet {x, y, z}\n \n Which one of the following choices describes the properties satisfied by the strings in these languages?",
+   "options": [
+    "G1 : No y appears before any x G2 : Every x is followed by at least one y",
+    "G1 : No y appears before any x G2 : No x appears before any y",
+    "G1 : No y appears after any x G2 : Every x is followed by at least one y",
+    "G1 : No y appears after any x G2 : Every y is followed by at least one x"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6a2edb80-fe4d-41c4-aa22-928626dac3be_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6a2edb80-fe4d-41c4-aa22-928626dac3be_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "from Above grammar\nRegular expression for G1: (x+z)^+ + (x+z)*y(y+z)^+\n^Regular expression for G2 :(y+z+xy)+"
+  },
+  {
+   "n": 8,
+   "stem": "Consider the grammar given below\n \n Consider the following strings.\n \n Which of the above strings are generated by the grammar ?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_32ddcbf7-1254-46b3-94e3-0cb811eeefe9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f82d3624-8b5e-4bdb-a951-217a49051586_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_52eff6a5-4a9e-4012-b322-375bbdc33678_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_32ddcbf7-1254-46b3-94e3-0cb811eeefe9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f82d3624-8b5e-4bdb-a951-217a49051586_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_52eff6a5-4a9e-4012-b322-375bbdc33678_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Above grammar is for equal no of x and y\nfrom Non-terminal S -> xB\n=>xy [as B->y one y for one x]\nS->xB\n=> xxBB [as B ->yBB one B result in one y for one x ]\nS->xB\n=>xyS [as B->yS one y for one x and start again]\nNote :Same applies for string start with y i.e . S->yA"
+  },
+  {
+   "n": 9,
+   "stem": "Consider the following grammars. Names representing terminals have been specified in capital letters.\n \n \n Which one of the following statements is true?",
+   "options": [
+    "G1 is context-free but not regular and G2 is regular",
+    "G2 is context-free but not regular and G1 is regular",
+    "Both G1 and G2 are regular",
+    "Both G1 and G2 are context-free but neither of them is regular"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bab9b85b-6703-4260-af77-938e626a99c5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fad17584-5f73-45fe-a69d-9222b9a285c6_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bab9b85b-6703-4260-af77-938e626a99c5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fad17584-5f73-45fe-a69d-9222b9a285c6_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Regular grammar is either right linear or left linear. A left linear grammar is one in which there is at most 1 non-terminal on the right side of any production, and it appears at the left most position. Similarly, in right linear grammar non-terminal appears at the right most position.\nHere, we can write a right linear grammar for G1 as\n\n(w - WHILE, o - OTHER)\nSo, L(G1) is regular.\nNow for G2 also we can write a right linear grammar:\n\nmaking its language regular.\nSo, both G1 and G2 have an equivalent regular grammar. But as such both these grammars are neither right linear nor left\nlinear and hence not a regular grammar. So, D must be the answer."
+  },
+  {
+   "n": 10,
+   "stem": "A CFG G is given with the following productions where S is the start symbol, A is a non-terminal and a and b are terminals.\n \n Which of the following strings is generated by the grammar above?",
+   "options": [
+    "aabbaba",
+    "aabaaba",
+    "abababb",
+    "aabbaab"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_77805262-d5b8-4d4f-8ffc-d4348c79e118_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_77805262-d5b8-4d4f-8ffc-d4348c79e118_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S→ aS\nS→ aA\nS→ aaAb\nS→ aabAab\nS→ aabbAaab\nS→ aabbaab\nhence d is d answer"
+  },
+  {
+   "n": 11,
+   "stem": "The language generated by the above grammar over the alphabet  is the set of",
+   "options": [
+    "all palindromes",
+    "all odd length palindromes",
+    "strings that begin and end with the same symbol",
+    "all even length palindromes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ba29dbdf-f59e-4da4-b8ac-6827a0513e24_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ba29dbdf-f59e-4da4-b8ac-6827a0513e24_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "string generated by this language is a,b,aba,bab,aabaa,.....all this strings are odd length palindromes"
+  },
+  {
+   "n": 12,
+   "stem": "Which of the following languages are context-free?",
+   "options": [
+    "L_1 and L_2 only",
+    "L_1 and L_3 only",
+    "L_2 and L_3 only",
+    "L_3 only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_72770951-7e5a-431e-b523-88184c144e76_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_72770951-7e5a-431e-b523-88184c144e76_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "first check for L1. now look a^m&b^m and a^n&b^n must b comparable using one stack for CFL. now take a stack push all a^m in to the stack then push all b^n in to stack now a^n is coming so pop b^n for each a^n by this b^n and a^n will b comparable. now we have left only a^m in stack and b^m is coming so pop a^m for each b^m by which we can compare a^m to b^m ..we conclude that we are comparing this L1 using a single stack so this is CFG.\nnow for L2.this can not be done in to a single stack because m and n are not comparable we can not find when to push or pop so this is CSL.\nnow for L3.push all a's into stack and pop 2a 's for every b and at last we left with a single a .\nbcz here aaaaabb is a valid string where m=2n+1 and n=2.So realized using single stack hence L3 is CFG."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following context-free grammar over the alphabet ∑  = {a,b,c } with S as the start symbol:\n \n Which one of the following represents the language generated by the above grammar?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b8f4f45c-6f7a-46be-8ba7-6ac4bca1a5ee_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3633203f-a963-43a3-81c4-1cfe8f790825_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7fa077ef-46e5-4a85-9a76-670835d5d3f7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2ad0b4b9-e8b8-46a6-a998-40ed6075363a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d2e991ac-50aa-4ee5-a9de-66ca61a7d90b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b8f4f45c-6f7a-46be-8ba7-6ac4bca1a5ee_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3633203f-a963-43a3-81c4-1cfe8f790825_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7fa077ef-46e5-4a85-9a76-670835d5d3f7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2ad0b4b9-e8b8-46a6-a998-40ed6075363a_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_d2e991ac-50aa-4ee5-a9de-66ca61a7d90b_lg.PNG"
+    ]
+   ],
+   "explanation": "Consider the 1st production S-> abScT\nThis production generates equal number of (ab)'s and c's but after each c there is T which goes to T->bT\nso with each c there can be one or more b's (one because of production T->b and more because of T->bT)\nand these b's are independent.\nFor example\nababcbbcbb is the part of the langugage\nand ababcbbbbbbcbb is also the part of the language so we rule out A and C both say equal number of b's after each c\nIn option D equal number of (ab)'s and c's is not satisfied . The only option that satisfies these 2 conditions is B\nnumber of (ab)'s and c's is not satisfied . The only option that satisfies these 2 conditions is B\npeople who says this will be the string at any case\nS-> abcT\n-> abcb\nno problem for i B in this case also here cm^n=cm^1 means n value 1 thats it\nand remember in B c is not coming eternally.it is coming until m value reaches n of b..right there\n.if m=n=1 then cb stops"
+  },
+  {
+   "n": 14,
+   "stem": "If G is a grammar with productions\n \n where S is the start variable, then which one of the following strings is not generated by G ?",
+   "options": [
+    "ababb",
+    "aaab",
+    "abbaa",
+    "babba"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6e55a217-bc33-43eb-9290-cad13aff0393_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6e55a217-bc33-43eb-9290-cad13aff0393_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 15,
+   "stem": "Consider a CFG with the following productions.\n \n S is the start symbol, A and B are non-terminals and 0 and 1 are the terminals. The language generated by this grammar is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cf3f8caa-0d59-4d1a-8eeb-38ac84ece715_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_73ea138a-96c6-40bd-bd9f-82b7625564f9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_450cd6f3-8dcb-40da-b56f-7efee9f865fb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ea1b19ec-eb7d-4f48-ab64-aed52420aae9_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4f6bfa8b-cd77-42fc-9d69-8f85a0380268_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cf3f8caa-0d59-4d1a-8eeb-38ac84ece715_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_73ea138a-96c6-40bd-bd9f-82b7625564f9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_450cd6f3-8dcb-40da-b56f-7efee9f865fb_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ea1b19ec-eb7d-4f48-ab64-aed52420aae9_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_4f6bfa8b-cd77-42fc-9d69-8f85a0380268_lg.PNG"
+    ]
+   ],
+   "explanation": "generates    which is there in only B and D choices. D is not the answer as \"00\" is not generated by the given grammar. So, only option left is B and if we see carefully, non-terminal B is generating the second part of B choice and AA is generating the first part."
+  }
+ ]
+}

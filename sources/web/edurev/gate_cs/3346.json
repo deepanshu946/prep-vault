@@ -1,0 +1,672 @@
+{
+ "url": "https://edurev.in/test/3346",
+ "title": "Test: Memory Management & Virtual Memory- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Memory Management & Virtual Memory- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following is NOT an advantage of using shared, dynamically linked libraries as opposed to using statically linked libraries ?",
+   "options": [
+    "Smaller sizes of executable files",
+    "Lesser overall page fault rate in the system",
+    "Faster program startup",
+    "Existing programs need not be re-linked to take advantage of newer versions of libraries"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Refer Static and Dynamic Libraries In Non-Shared (static) libraries, since library code is connected at compile time, the final executable has no dependencies on the the library at run time i.e. no additional run-time loading costs, it means that you don’t need to carry along a copy of the library that is being used and you have everything under your control and there is no dependency."
+  },
+  {
+   "n": 2,
+   "stem": "A processor uses 2-level page tables for virtual to physical address translation. Page tables for both levels are stored in the main memory. Virtual and physical addresses are both 32 bits wide. The memory is byte addressable. For virtual to physical address translation, the 10 most significant bits of the virtual address are used as index into the first level page table while the next 10 bits are used as index into the second level page table. The 12 least significant bits of the virtual address are used as offset within the page. Assume that the page table entries in both levels of page tables are 4 bytes wide. Further, the processor has a translation look-aside buffer (TLB), with a hit rate of 96%. The TLB caches recently used virtual page numbers and the corresponding physical page numbers. The processor also has a physically addressed cache with a hit rate of 90%. Main memory access time is 10 ns, cache access time is 1 ns, and TLB access time is also 1 ns. Assuming that no page faults occur, the average time taken to access a virtual address is approximately (to the nearest 0.5 ns)",
+   "options": [
+    "1.5 ns",
+    "2 ns",
+    "3 ns",
+    "4 ns"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The possibilities are\nTLB Hit*Cache Hit +\nTLB Hit*Cache Miss +\nTLB Miss*Cache Hit +\nTLB Miss*Cache Miss\n= 0.96*0.9*2 +\n0.96*0.1*12 + 0.04*0.9*22 +\n0,04*0.1*32\n= 3.8\n≈ 4\nWhy 22 and 32? 22 is because when TLB miss occurs it takes 1ns and the for the physical address it has to go through two level page tables which are in main memory and takes 2 memory access and the that page is found in cache taking 1 ns which gives a total of 22"
+  },
+  {
+   "n": 3,
+   "stem": "A processor uses 2-level page tables for virtual to physical address translation. Page tables for both levels are stored in the main memory. Virtual and physical addresses are both 32 bits wide. The memory is byte addressable. For virtual to physical address translation, the 10 most significant bits of the virtual address are used as index into the first level page table while the next 10 bits are used as index into the second level page table. The 12 least significant bits of the virtual address are used as offset within the page. Assume that the page table entries in both levels of page tables are 4 bytes wide. Further, the processor has a translation look-aside buffer (TLB), with a hit rate of 96%. The TLB caches recently used virtual page numbers and the corresponding physical page numbers. The processor also has a physically addressed cache with a hit rate of 90%. Main memory access time is 10 ns, cache access time is 1 ns, and TLB access time is also 1 ns. Suppose a process has only the following pages in its virtual address space: two contiguous code pages starting at virtual address 0x00000000, two contiguous data pages starting at virtual address 0×00400000, and a stack page starting at virtual address 0×FFFFF000. The amount of memory required for storing the page tables of this process is:",
+   "options": [
+    "8 KB",
+    "12 KB",
+    "16 KB",
+    "20 KB"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Breakup of given addresses into bit form:- 32bits are broken up as 10bits (L2) | 10bits (L1) | 12bits (offset)\nfirst code page:\n0x00000000 = 0000 0000 00 | 00 0000 0000 | 0000 0000 0000\nso next code page will start from 0x00001000 = 0000 0000 00 | 00 0000 0001 | 0000 0000 0000\nfirst data page:\n0x00400000 = 0000 0000 01 | 00 0000 0000 | 0000 0000 0000\nso next data page will start from 0x00401000 = 0000 0000 01 | 00 0000 0001 | 0000 0000 0000\nonly one stack page:\n0xFFFFF000 = 1111 1111 11 | 11 1111 1111 | 0000 0000 0000\nNow, for second level page table, we will just require 1 Page which will contain following 3 distinct entries i.e. 0000 0000 00, 0000 0000 01, 1111 1111 11. Now, for each of these distinct entries, we will have 1-1 page in Level-1.\nHence, we will have in total 4 pages and page size = 2^12 = 4KB.\nTherefore, Memory required to store page table = 4*4KB = 16KB."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following is not a form of memory?",
+   "options": [
+    "instruction cache",
+    "instruction register",
+    "instruction opcode",
+    "translation lookaside buffer"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Instruction Cache - Used for storing instructions that are frequently used Instruction Register - Part of CPU's control unit that stores the instruction currently being executed Instruction Opcode - It is the portion of a machine language instruction that specifies the operation to be performed Translation Lookaside Buffer - It is a memory cache that stores recent translations of virtual memory to physical addresses for faster access. So, all the above except Instruction Opcode are memories. Thus, C is the correct choice. Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 5,
+   "stem": "The optimal page replacement algorithm will select the page that",
+   "options": [
+    "Has not been used for the longest time in the past.",
+    "Will not be used for the longest time in the future.",
+    "Has been used least number of times.",
+    "Has been used most number of times."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The optimal page replacement algorithm will select the page whose next occurrence will be after the longest time in future. For example, if we need to swap a page and there are two options from which we can swap, say one would be used after 10s and the other after 5s, then the algorithm will swap out the page that would be required 10s later. Thus, B is the correct choice. Please comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 6,
+   "stem": "Dynamic linking can cause security concerns because:",
+   "options": [
+    "Security is dynamic",
+    "The path for searching dynamic libraries is not known till runtime",
+    "Linking is insecure",
+    "Crytographic procedures are not available for dynamic linking"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Static Linking and Static Libraries is the result of the linker making copy of all used library functions to the executable file. Static Linking creates larger binary files, and need more space on disk and main memory. Examples of static libraries (libraries which are statically linked) are, .a files in Linux and .lib files in Windows. Dynamic linking and Dynamic Libraries Dynamic Linking doesn’t require the code to be copied, it is done by just placing name of the library in the binary file. The actual linking happens when the program is run, when both the binary file and the library are in memory. Examples of Dynamic libraries (libraries which are linked at run-time) are, .so in Linux and .dll in Windows. In Dynamic Linking,the path for searching dynamic libraries is not known till runtime"
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following statements is false?",
+   "options": [
+    "Virtual memory implements the translation of a program‘s address space into physical memory address space",
+    "Virtual memory allows each program to exceed the size of the primary memory",
+    "Virtual memory increases the degree of multiprogramming",
+    "Virtual memory reduces the context switching overhead"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 8,
+   "stem": "The process of assigning load addresses to the various parts of the program and adjusting the code and date in the program to reflect the assigned addresses is called",
+   "options": [
+    "Assembly",
+    "Parsing",
+    "Relocation",
+    "Symbol resolution"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Relocation of code is the process done by the linker-loader when a program is copied from external storage into main memory. \nA linker relocates the code by searching files and libraries to replace symbolic references of libraries with actual usable addresses in memory before running a program. \n \nThus, option (C) is the answer. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 9,
+   "stem": "Where does the swap space reside?",
+   "options": [
+    "RAM",
+    "Disk",
+    "ROM",
+    "On-chip cache"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Swap space is an area on disk that temporarily holds a process memory image. When memory is full and process needs memory, inactive  parts of process are put in swap space of disk."
+  },
+  {
+   "n": 10,
+   "stem": "Consider a virtual memory system with FIFO page replacement policy. For an arbitrary page access pattern, increasing the number of page frames in main memory will",
+   "options": [
+    "always decrease the number of page faults",
+    "always increase the number of page faults",
+    "sometimes increase the number of page faults",
+    "never affect the number of page faults"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "Consider a machine with 64 MB physical memory and a 32-bit virtual address space. If the page size is 4KB, what is the approximate size of the page table?",
+   "options": [
+    "16 MB",
+    "8 MB",
+    "2 MB",
+    "24 MB"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "Suppose the time to service a page fault is on the average 10 milliseconds, while a memory access takes 1 microsecond. Then a 99.99% hit ratio results in average memory access time of",
+   "options": [
+    "1.9999 milliseconds",
+    "1 millisecond",
+    "9.999 microseconds",
+    "1.9999 microseconds"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If any page request comes it will first search into page table, if present, then it will directly fetch the page from memory, thus in this case time requires will be only memory access time. But if required page will not be found, first we have to bring it out and then go for memory access. This extra time is called page fault service time. Let hit ratio be p , memory access time be t1 , and page fault service time be t2.\nHence, average memory access time = p*t1 + (1-p)*t2\n=(99.99*1 + 0.01*(10*1000 + 1))/100 =1.9999 *10^-6 sec"
+  },
+  {
+   "n": 13,
+   "stem": "Consider a system with byte-addressable memory, 32 bit logical addresses, 4 kilobyte page size and page table entries of 4 bytes each. The size of the page table in the system in megabytes is ___________",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "16"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of entries in page table = 2^32 / 4Kbyte\n= 2^32 / 2^12\n= 2^20\n^Size of page table = (No. page table entries)*(Size of an entry)\n= 220 * 4 bytes\n= 2^22 = 4 Megabytes"
+  },
+  {
+   "n": 14,
+   "stem": "A computer system implements a 40 bit virtual address, page size of 8 kilobytes, and a 128-entry translation look-aside buffer (TLB) organized into 32 sets each having four ways. Assume that the TLB tag does not store any process id. The minimum length of the TLB tag in bits is _________",
+   "options": [
+    "20",
+    "10",
+    "11",
+    "22"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total virtual address size = 40\nSince there are 32 sets, set offset = 5\nSince page size is 8kilobytes, word offset = 13\nMinimum tag size = 40 - 5- 13 = 22"
+  },
+  {
+   "n": 15,
+   "stem": "Consider six memory partitions of size 200 KB, 400 KB, 600 KB, 500 KB, 300 KB, and 250 KB, where KB refers to kilobyte. These partitions need to be allotted to four processes of sizes 357 KB, 210 KB, 468 KB and 491 KB in that order. If the best fit algorithm is used, which partitions are NOT allotted to any process?",
+   "options": [
+    "200 KB and 300 KB",
+    "200 KB and 250 KB",
+    "250 KB and 300 KB",
+    "300 KB and 400 KB"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Best fit allocates the smallest block among those that are large enough for the new process. So the memory blocks are allocated in below order.\n357 ---> 400\n210 ---> 250\n468 ---> 500\n491 ---> 600\nSot the remaining blocks are of 200 KB and 300 KB"
+  },
+  {
+   "n": 16,
+   "stem": "A Computer system implements 8 kilobyte pages and a 32-bit physical address space. Each page table entry contains a valid bit, a dirty bit three permission bits, and the translation. If the maximum size of the page table of a process is 24 megabytes, the length of the virtual address supported by the system is _______________ bits",
+   "options": [
+    "36",
+    "32",
+    "28",
+    "40"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Max size of virtual address can be calculated by calculating maximum number of page table entries.\nMaximum Number of page table entries can be calculated using given maximum page table size and size of a page table entry.\nGiven maximum page table size = 24 MB\nLet us calculate size of a page table entry.\nA page table entry has following number of bits.\n1 (valid bit) +\n1 (dirty bit) +\n3 (permission bits) +\nx bits to store physical address space of a page.\nValue of x = (Total bits in physical address) - (Total bits for addressing within a page)\nSince size of a page is 8 kilobytes, total bits needed within a page is 13.\nSo value of x = 32 - 13 = 19\nPutting value of x, we get size of a page table entry = 1 + 1 + 3 + 19 = 24bits.\nNumber of page table entries\n= (Page Table Size) / (An entry size)\n= (24 megabytes / 24 bits)\n= 2^23\nVrtual address Size\n= (Number of page table entries) * (Page Size)\n= 2^23 * 8 kilobits\n= 2^36\nTherefore, length of virtual address space = 36"
+  },
+  {
+   "n": 17,
+   "stem": "Which one of the following is NOT shared by the threads of the same process?",
+   "options": [
+    "Stack",
+    "Address Space",
+    "File Descriptor Table",
+    "Message Queue"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Threads can not share stack (used for maintaining function calls) as they may have their individual function call sequence."
+  },
+  {
+   "n": 18,
+   "stem": "Consider a fully associative cache with 8 cache blocks (numbered 0-7) and the following sequence of memory block requests: 4, 3, 25, 8, 19, 6, 25, 8, 16, 35, 45, 22, 8, 3, 16, 25, 7 If LRU replacement policy is used, which cache block will have memory block 7?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Block size is =8 Given 4, 3, 25, 8, 19, 6, 25, 8, 16, 35, 45, 22, 8, 3, 16, 25, 7 So from 0 to 7 ,we have\n4 3 25 8 19 6 16 35    //25,8 LRU so next 16,35 come in the block.\n 45 3 25 8 19 6 16 35\n45 22 25 8 19 6 16 35\n45 22 25 8 19 6 16 35\n45 22 25 8 3 6 16 35     //16 and 25 already there\n45 22 25 8 3 7 16 35   //7 in 5th block Therefore , answer is  B"
+  },
+  {
+   "n": 19,
+   "stem": "The storage area of a disk has innermost diameter of 10 cm and outermost diameter of 20 cm. The maximum storage density of the disk is 1400bits/cm. The disk rotates at a speed of 4200 RPM. The main memory of a computer has 64-bit word length and 1µs cycle time. If cycle stealing is used for data transfer from the disk, the percentage of memory cycles stolen for transferring one word is",
+   "options": [
+    "0.5%",
+    "1%",
+    "5%",
+    "10%"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Inner most diameter = 10 cm Storage density = 1400 bits/cm \nCapacity of each track : = 3.14 * diameter * density = 3.14 * 10 * 1400 = 43960 bits \nRotational latency = 60/4200 =1/70 seconds \nIt is given that the main memory of a computer has 64-bit word length and 1µs cycle time. \nData transferred in 1 sec = 64 * 10^6 bits Data read by disk in 1 sec = 43960 * 70 = 3.08 * 10^6 bits \nTotal memory cycle = (3.08 * 10^6) / (64 * 10^6) = 5% \n \nThus, option (C) is correct. \n \nPlease comment below if you find anything wrong in the above post"
+  },
+  {
+   "n": 20,
+   "stem": "A disk has 200 tracks (numbered 0 through 199). At a given time, it was servicing the request of reading data from track 120, and at the previous request, service was for track 90. The pending requests (in order of their arrival) are for track numbers. 30 70 115 130 110 80 20 25. How many times will the head change its direction for the disk scheduling policies SSTF(Shortest Seek Time First) and FCFS (First Come Fist Serve)",
+   "options": [
+    "2 and 3",
+    "3 and 3",
+    "3 and 4",
+    "4 and 4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to Shortest Seek Time First: 90-> 120-> 115-> 110-> 130-> 80-> 70-> 30-> 25-> 20 Change of direction(Total 3); 120->15; 110->130; 130->80 According to First Come First Serve: 90-> 120-> 30-> 70-> 115-> 130-> 110-> 80-> 20-> 25 Change of direction(Total 4); 120->30; 30->70; 130->110;20->25 Therefore,Answer is C"
+  },
+  {
+   "n": 21,
+   "stem": "In a virtual memory system, size of virtual address is 32-bit, size of physical address is 30-bit, page size is 4 Kbyte and size of each page table entry is 32-bit. The main memory is byte addressable. Which one of the following is the maximum number of bits that can be used for storing protection and other information in each page table entry?",
+   "options": [
+    "2",
+    "10",
+    "12",
+    "14"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Virtual memory = 2^32 bytes Physical memory = 2^30 bytes \nPage size = Frame size = 4 * 10^3 bytes = 2^2 * 2^10 bytes = 2^12 bytes \nNumber of frames = Physical memory / Frame size = 2^30/2^12 = 2^18 \nTherefore, Numbers of bits for frame = 18 bits \nPage Table Entry Size = Number of bits for frame + Other information Other information = 32 - 18 = 14 bits \n \nThus, option (D) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 22,
+   "stem": "In a particular Unix OS, each data block is of size 1024 bytes, each node has 10 direct data block addresses and three additional addresses: one for single indirect block, one for double indirect block and one for triple indirect block. Also, each block can contain addresses for 128 blocks. Which one of the following is approximately the maximum size of a file in the file system?",
+   "options": [
+    "512 MB",
+    "2GB",
+    "8GB",
+    "16GB"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The diagram is taken from Operating System Concept book.\nMaximum size of the File System = Summation of size of all the data blocks whose addresses belongs to the file.\nGiven: Size of 1 data block = 1024 Bytes No. of addresses which 1 data block can contain = 128\n \nNow, Maximum File Size can be calculated as:\n10 direct addresses of data blocks = 10*1024\n1 single indirect data block = 128*1024\n1 doubly indirect data block = 128*128*1024\n1 triple indirect data block = 128*128*128*1024\nHence,\nMax File Size = 10*1024 + 128*1024 + 128*128*1024 + 128*128*128*1024 Bytes\n= 2113674*1024 Bytes\n= 2.0157 GB ~ 2GB"
+  },
+  {
+   "n": 23,
+   "stem": "A two-way switch has three terminals a, b and c. In ON position (logic value 1), a is connected to b, and in OFF position, a is connected to c. Two of these two-way switches S1 and S2 are connected to a bulb as shown below.\n \n Which of the following expressions, if true, will always result in the lighting of the bulb ?",
+   "options": [
+    "S1.S2'",
+    "S1+S2",
+    "(S1⊕S2)'",
+    "S1⊕S2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9ab2be79-ca94-44f4-928f-0ed0e1ae8008_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9ab2be79-ca94-44f4-928f-0ed0e1ae8008_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we draw truth table of the above circuit,it'll be \nS1              S2    \nBulb 0         0      \nOn 0            1\nOff 1            0        \nOff 1            1        \nOn = (S1⊕ S2)'\nTherefore answer is C"
+  },
+  {
+   "n": 24,
+   "stem": "Consider a 2-way set associative cache memory with 4 sets and total 8 cache blocks (0-7) and a main memory with 128 blocks (0-127). What memory blocks will be present in the cache after the following sequence of memory block references if LRU policy is used for cache block replacement. Assuming that initially the cache did not have any memory block from the current job? 0 5 3 9 7 0 16 55",
+   "options": [
+    "0 3 5 7 16 55",
+    "0 3 5 7 9 16 55",
+    "0 5 7 9 16 55",
+    "3 5 7 9 16 55"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2-way set associative cache memory, .i.e K = 2.\nNo of sets is given as 4, i.e. S = 4 (numbered 0 - 3)\nNo of blocks in cache memory is given as 8, i.e. N =8 (numbered from 0 -7)\nEach set in cache memory contains 2 blocks.\nThe number of blocks in the main memory is 128, i.e  M = 128. (numbered from 0 -127)\nA referred block numbered X of the main memory is placed in the set numbered (X mod S) of the the cache memory. In that set, the block can be placed at any location, but if the set has already become full, then the current referred block of the main memory should replace a block in that set according to some replacement policy. Here the replacement policy is LRU ( i.e. Least Recently Used block should be replaced with currently referred block).\nX (Referred block no) and the corresponding Set values are as follows:\nX-->set no (X mod 4)\n0--->0   (block 0 is placed in set 0, set 0 has 2 empty block locations, block 0 is placed in any one of them)\n5--->1   (block 5 is placed in set 1, set 1 has 2 empty block locations, block 5 is placed in any one of them)\n3--->3  (block 3 is placed in set 3, set 3 has 2 empty block locations, block 3 is placed in any one of them)\n9--->1  (block 9 is placed in set 1, set 1 has currently 1 empty block location, block 9 is placed in that, now set 1 is full, and block 5 is the least recently used block)\n7--->3  (block 7 is placed in set 3, set 3 has 1 empty block location, block 7 is placed in that, set 3 is full now, and block 3 is the least recently used block)\n0---> block 0 is referred again, and it is present in the cache memory in set 0, so no need to put again this block into the cache memory.\n16--->0  (block 16 is placed in set 0, set 0 has 1 empty block location, block 0 is placed in that, set 0 is full now, and block 0 is the LRU one)\n55--->3 (block 55 should be placed in set 3, but set 3 is full with block 3 and 7, hence need to replace one block with block 55, as block 3 is the least recently used block in the set 3, it is replaced with block 55.\nHence the main memory blocks present in the cache memory are : 0, 5, 7, 9, 16, 55 .(Note: block 3 is not present in the cache memory, it was replaced with block 55) Read the following articles to learn more related to the above question: Cache Memory Cache Organization | Introduction."
+  },
+  {
+   "n": 25,
+   "stem": "A disk has 8 equidistant tracks. The diameters of the innermost and outermost tracks are 1 cm and 8 cm respectively. The innermost track has a storage capacity of 10 MB. What is the total amount of data that can be stored on the disk if it is used with a drive that rotates it with (i) Constant Linear Velocity (ii) Constant Angular Velocity?",
+   "options": [
+    "(i) 80 MB (ii) 2040 MB",
+    "(i) 2040 MB (ii) 80 MB",
+    "(i) 80 MB (ii) 360 MB",
+    "(i) 360 MB (ii) 80 MB"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Constant linear velocity : \nDiameter of inner track = d = 1cm Circumference of inner track : = 2 * 3.14 * (d/2) = 3.14 cm \nStorage capacity = 10 MB (given) Circumference of all equidistant tracks : = 2 * 3.14 *(0.5 + 1 + 1.5 + 2 + 2.5 + 3+ 3.5 + 4) = 113.14cm \nHere, 3.14 cm holds 10 MB. Therefore, 1 cm holds 3.18 MB. 113.14 cm holds 113.14 * 3.18 = 360 MB. Total amount of data that can be stored on the disk = 360 MB \n \nConstant angular velocity : \nIn case of CAV, the disk rotates at a constant angular speed. Same rotation time is taken by all the tracks. Total amount of data that can be stored on the disk = 8 * 10 = 80 MB \n \nThus, option (D) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 26,
+   "stem": "Consider a computer system with 40-bit virtual addressing and page size of sixteen kilobytes. If the computer system has a one-level page table per process and each page table entry requires 48 bits, then the size of the per-process page table is _________megabytes.\n Note : This question was asked as Numerical Answer Type.",
+   "options": [
+    "384",
+    "48",
+    "192",
+    "96"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Size of memory = 2^40 Page size = 16KB = 2^14   No of pages= size of Memory/ page size = 2^40 / 2^14 = 2^26 Size of page table = 2^26 * 48/8 bytes = 2^6*6 MB =384 MB   Thus, A is the correct choice."
+  },
+  {
+   "n": 27,
+   "stem": "Consider a computer system with ten physical page frames. The system is provided with an access sequence a1, a2, ..., a20, a1, a2, ..., a20), where each ai number. The difference in the number of page faults between the last-in-first-out page replacement policy and the optimal page replacement policy is __________\n [Note that this question was originally Fill-in-the-Blanks question]",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "LIFO stands for last in, first out a1 to a10 will result in page faults, So 10 page faults from a1 to a10. Then a11 will replace a10(last in is a10), a12 will replace a11 and so on till a20, so 10 page faults from a11 to a20 and a20 will be top of stack and a9…a1 are remained as such. Then a1 to a9 are already there. So 0 page faults from a1 to a9. a10 will replace a20, a11 will replace a10 and so on. So 11 page faults from a10 to a20. So total faults will be 10+10+11 = 31.\nOptimal a1 to a10 will result in page faults, So 10 page faults from a1 to a10. Then a11 will replace a10 because among a1 to a10, a10 will be used later, a12 will replace a11 and so on. So 10 page faults from a11 to a20 and a20 will be top of stack and a9…a1 are remained as such. Then a1 to a9 are already there. So 0 page faults from a1 to a9. a10 will replace a1 because it will not be used afterwards and so on, a10 to a19 will have 10 page faults. a20 is already there, so no page fault for a20. Total faults 10+10+10 = 30. Difference = 1"
+  },
+  {
+   "n": 28,
+   "stem": "In which one of the following page replacement algorithms it is possible for the page fault rate to increase even when the number of allocated frames increases?",
+   "options": [
+    "LRU (Least Recently Used)",
+    "OPT (Optimal Page Replacement)",
+    "MRU (Most Recently Used)",
+    "FIFO (First In First Out)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In some situations FIFO page replacement gives more page faults when increasing the number of page frames. This situation is Belady’s anomaly. Belady’s anomaly proves that it is possible to have more page faults when increasing the number of page frames while using the First in First Out (FIFO) page replacement algorithm. For example, if we consider reference string 3 2 1 0 3 2 4 3 2 1 0 4 and 3 slots, we get 9 total page faults, but if we increase slots to 4, we get 10 page faults."
+  },
+  {
+   "n": 29,
+   "stem": "The address sequence generated by tracing a particular program executing in a pure demand paging system with 100 bytes per page is\n 0100, 0200, 0430, 0499, 0510, 0530, 0560, 0120, 0220, 0240, 0260, 0320, 0410.\n Suppose that the memory can store only one page and if x is the address which causes a page fault then the bytes from addresses x to x + 99 are loaded on to the memory.\n Q. How many page faults will occur ?",
+   "options": [
+    "0",
+    "4",
+    "7",
+    "8"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 30,
+   "stem": "A paging scheme uses a Translation Look-aside Buffer (TLB). A TLB-access takes 10 ns and a main memory access takes 50 ns. What is the effective access time(in ns) if the TLB hit ratio is 90% and there is no page-fault?",
+   "options": [
+    "54",
+    "60",
+    "65",
+    "75"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Effective access time = hit ratio * time during hit + miss ratio * time during miss TLB time = 10ns, Memory time = 50ns Hit Ratio= 90% E.A.T. = (0.90)*(60)+0.10*110 =65"
+  }
+ ]
+}

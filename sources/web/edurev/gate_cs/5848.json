@@ -1,0 +1,386 @@
+{
+ "url": "https://edurev.in/test/5848",
+ "title": "Test: Digital Circuits & Flip Flops ",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Digital Circuits & Flip Flops  - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A logic network has two data inputs A and B, and two control inputs C_0 and C_1. It implements the function F according to the following table.\n \n Implement the circuit using one 4 to 1 Multiplexer, one 2-input Exclusive OR gate, one 2-input AND gate, one 2-input OR gate and one Inverter.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_917f875b-b554-40d1-8274-1838ffb99f08_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_917f875b-b554-40d1-8274-1838ffb99f08_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "This is the implementation asked in question\nC0 = 0 , C1 = 0  line 00 will be selected and F will give (A+B)'\nC0 = 0 , C1 = 1  line 01 will be selected and F will give (A+B)\nC0 = 1 , C1 = 0  line 10 will be selected and F will give (A⊕B)\nC0 = 1 , C1 = 1 line 11 will be selected and F will give (A+B)'.(A+B) =0"
+  },
+  {
+   "n": 2,
+   "stem": "In the following truth table, V = 1 if and only if the input is valid.\n \n What function does the truth table represent?",
+   "options": [
+    "Priority encoder",
+    "Decoder",
+    "Multiplexer",
+    "Demultiplexer"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cdf90da1-10da-4066-a5ce-7b71c6026195_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_cdf90da1-10da-4066-a5ce-7b71c6026195_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For 2^n inputs we are having n outputs.\nHere n = 2."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following combinational function block involving four Boolean variables x,y,a,b where x,a,b are inputs and y is the output.\n if(x, a,b,y)\n {\n    if( x is 1) y=a;\n     else y=b;\n }\n Which one of the following digital logic blocks is the most suitable for implementing this function?",
+   "options": [
+    "Full adder",
+    "Priority encoder",
+    "Multiplexor",
+    "Flip-flop"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2X1 multiplexer"
+  },
+  {
+   "n": 4,
+   "stem": "How many pulses are needed to change the contents of a 8-bit up counter from 10101100 to 00100111 (rightmost bit is the LSB)?",
+   "options": [
+    "134",
+    "133",
+    "124",
+    "123"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As in a 2^8 Counter the range would be from 0-255. Hence to go from 10101100 (172) to 00100111 (39) , the counter has to go initially from 172 to 255 and then from 0 to 39.\nHence to go from 172 to 255,  255-172 = 83 Clock pulses would be required. then from 255 to 0 , again 1 clock pulse would be required.Then from 0 to 39 , 39 clock pulses would be required. Hence in total 83+1+39 =123 Clock pulses would be required."
+  },
+  {
+   "n": 5,
+   "stem": "The minimum number of D flip-flops needed to design a mod-258 counter is",
+   "options": [
+    "9",
+    "8",
+    "512",
+    "258"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "mod 258 counter has 258 states. We need to find no. of bits to represent 257 at max.\n2^n > 258 ⇒ n > 9."
+  },
+  {
+   "n": 6,
+   "stem": "Let = k = 2^n. A circuit is built by giving the output of an n-bit binary counter as input to an n- to-2^n bit decoder. This circuit is equivalent to a",
+   "options": [
+    "k-bit binary up counter.",
+    "k-bit binary down counter.",
+    "k--bit ring counter.",
+    "k-bit Johnson counter."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In binary counter of n bits can count upto 2^n numbers..when this op from counter  is fed to decoder one of n out of ^2n will be activated..so this arrangement of counter and decoder is behaving as 2^n(k) ring counter.."
+  },
+  {
+   "n": 7,
+   "stem": "Consider a 4-bit Johnson counter with an initial value of 0000. The counting sequence of this counter is",
+   "options": [
+    "0, 1, 3, 7, 15, 14, 12, 8, 0",
+    "0, 1, 3, 5, 7, 9, 11, 13, 15, 0",
+    "0, 2, 4, 6, 8, 10, 12, 14, 0",
+    "0, 8, 12, 14, 15, 7, 3, 1, 0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "0000 - 0\n1000 - 8\n1100 - 12\nand so on."
+  },
+  {
+   "n": 8,
+   "stem": "The next state table of a 2-bit saturating up-counter is given below.\n \n The counter is built as a synchronous sequential circuit using T flip-flops. The expressions for  are",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ea6da038-f891-473e-9083-cab7ffbeb883_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b0a0d1cb-514f-436e-bdab-0664eaa031db_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b3605242-7b02-4c0d-bdf6-5356c5358246_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_49e93afb-102d-4c0b-b32b-7a0a5df3fa6f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3a9a2e21-41e1-4a6b-85a1-f36f27136de0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7264097c-9ae9-4964-8f35-ebbfb2e1b6c9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ea6da038-f891-473e-9083-cab7ffbeb883_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b0a0d1cb-514f-436e-bdab-0664eaa031db_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_b3605242-7b02-4c0d-bdf6-5356c5358246_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_49e93afb-102d-4c0b-b32b-7a0a5df3fa6f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_3a9a2e21-41e1-4a6b-85a1-f36f27136de0_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7264097c-9ae9-4964-8f35-ebbfb2e1b6c9_lg.PNG"
+    ]
+   ],
+   "explanation": "By using above excitation table, T1=q1'q0,\nT2=(q1q0)'=q1'+q0'"
+  },
+  {
+   "n": 9,
+   "stem": "The dual of a Boolean function written as  is the same expression as that of F with + and swapped. F is said to be self-dual if . The number of self-dual functions with  Boolean variables is",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a140c6b7-79c7-4f0c-a3a5-4938b58a5c7e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ce82bd77-9619-4aa4-8e31-b66b4f0777ae_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_33714426-ba09-4d5b-b9db-70df34a3fb3c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_43122291-19cb-41e3-9cff-287757dd6922_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_72c9b8d9-b1a3-42fe-bf61-81be5715b16c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c81a3f5d-e14a-4549-919b-8194bb8577ac_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1ffc5098-8c21-4981-b218-2849d13fd537_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a140c6b7-79c7-4f0c-a3a5-4938b58a5c7e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ce82bd77-9619-4aa4-8e31-b66b4f0777ae_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_33714426-ba09-4d5b-b9db-70df34a3fb3c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_43122291-19cb-41e3-9cff-287757dd6922_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_72c9b8d9-b1a3-42fe-bf61-81be5715b16c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c81a3f5d-e14a-4549-919b-8194bb8577ac_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1ffc5098-8c21-4981-b218-2849d13fd537_lg.PNG"
+    ]
+   ],
+   "explanation": "A function is self dual if it is equal to its dual (A dual function is obtained by interchanging.  and +).\nFor self-dual functions,\n1. Number of min terms equals number of max terms\n2. Function should not contain two complementary minterms  - whose sum equals 2^n - 1, where n is the number of variables.\n\nso here (0,7) (1,6) (2,5) (3,4) are complementary terms so in self-dual we can select any one of them but not both. possibility because say from we can pick anyone in minterm but not both.\n\nNOTE:here i have taken only one of the complementary term for min term from the sets.\nso remaining numbers will go to MAXTERMS\nFor above example, 2^4 = 16 self dual functions are possible\nso if we have N variables, total Minterms possible is 2^n\nthen half of them we selected so .\nand now we have 2 choices for every pair for being selected.\nso total such choices"
+  },
+  {
+   "n": 10,
+   "stem": "Latches constructed with NOR and NAND gates tend to remain in the latched condition due to which configuration feature?",
+   "options": [
+    "Low input voltages",
+    "Synchronous operation",
+    "Gate impedance",
+    "Cross coupling"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both inputs of a latch are directly connected to the other’s output. Such types of structure is called cross coupling and due to which latches remain in the latched condition."
+  },
+  {
+   "n": 11,
+   "stem": "Find the maximum clock frequency at which the counter in the figure below can be operated. Assume that the propagation delay through each flip flop and each AND gate is 10 ns. Also assume that the setup time for the J K inputs of the flip flops is negligible.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8d0a1344-a1d8-42a9-ae6d-6a6e2d08825e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8d0a1344-a1d8-42a9-ae6d-6a6e2d08825e_lg.PNG"
+   ],
+   "opt_imgs": [],
+   "explanation": "In a JK flip flop the output toggles when both J and K inputs are 1. So, we must ensure that with each clock the output from the previous stage reaches the current stage. From the figure, there is an AND gate between each stage and  (10ns for output to reach the gate and 10ns for the output of AND gate to reach the next flipflop) isneeded for the output to reach the next stage. So, minimum time period needed for clock is 20ns which would mean a maximum clock frequency of"
+  },
+  {
+   "n": 12,
+   "stem": "The exponent of a floating-point number is represented in excess-N code so that:",
+   "options": [
+    "The dynamic range is large.",
+    "The precision is high.",
+    "The smallest number is represented by all zeros.",
+    "Overflow is avoided."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Ans : C) The smallest number is represented by all zeros.\nIn computer system, a floating-point number is represented as S E M, i.e. using Sign bit, Exponent bits and Mantissa bits.\nThe exponent can be a positive as well as a negative number. So to represent negative number we can use 1's complement or 2's complement. Better choice would be 2's complement.\nIf we use 2's complement system to represent exponent, then problem will arise while comparing 2 floating point numbers.\nFor example, if exponent of the 2 numbers are negative then for comparing we will have to convert them into positive number.\nSo to avoid this extra work, excess-N code is used so that all exponent can be represented in positive numbers, starting with 0."
+  },
+  {
+   "n": 13,
+   "stem": "The following is a scheme for floating point number representation using 16 bits\n \n Let s, e, and m be the numbers represented in binary in the sign, exponent, and mantissa fields respectively. Then the floating point number represented is:\n \n What is the maximum difference between two successive real numbers representable in this system?",
+   "options": [
+    "2^-40",
+    "2^-9",
+    "2^22",
+    "2^31"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_de63083b-021b-42db-b121-6b464501519e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bf4b9f22-4c79-449b-82ba-cb44384de4a7_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_de63083b-021b-42db-b121-6b464501519e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_bf4b9f22-4c79-449b-82ba-cb44384de4a7_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Maximum difference between two successive real number will occur at extremes. This is because numbers are represented upto mantissa bits and as the exponent grows larger, the difference gets multiplied by a larger value. (The minimum difference happens for the least positive exponent value).\nBiasing will be done by adding 31 as given in question. So, actual value of exponent will be represented value - 31. Also, we can not have exponent field as all 1's as given in question (usually taken for representing infinity, NAN etc). So, largest value that can be stored is 111110 = 62.\nLargest number will be \nSecond largest number will be"
+  },
+  {
+   "n": 14,
+   "stem": "Consider the following floating-point format.\n \n Mantissa is a pure fraction in sign-magnitude form.\n The decimal number has the following hexadecimal representation (without normalization and rounding off):",
+   "options": [
+    "0D 24",
+    "0D 4D",
+    "4D 0D",
+    "4D 3D"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8ef2b27e-110e-48f9-b263-6417f3020445_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_475ecbc3-d66d-42bf-b5bd-bc5126ac0753_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8ef2b27e-110e-48f9-b263-6417f3020445_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_475ecbc3-d66d-42bf-b5bd-bc5126ac0753_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "answer = option D in both questions."
+  },
+  {
+   "n": 15,
+   "stem": "Consider the following floating-point format.\n \n Mantissa is a pure fraction in sign-magnitude form.\n The normalized representation for the above format is specified as follows. The mantissa has an implicit 1 preceding the binary (radix) point. Assume that only 0’s are padded in while shifting a field.\n The normalized representation of the above number",
+   "options": [
+    "0A 20",
+    "11 34",
+    "49 D0",
+    "4A E8"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8632b77e-effd-4d45-9abe-9cc061ac499f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5cea188f-2dbe-4752-9f5d-4d8f80f8b464_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8632b77e-effd-4d45-9abe-9cc061ac499f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5cea188f-2dbe-4752-9f5d-4d8f80f8b464_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For finding normalised representation we need to find unnormalised one first..So we have , 0.239 * 2^13 as the number ..So we find the binary equivalent of 0.239 till 8 digits as capacity of mantissa field is 8 bits..\nSo following the procedure we have , 0.239 * 2 = 0.478\n0.478 * 2 = 0.956\n0.956 * 2 = 1.912\n0.912 * 2 = 1.824\n0.824 * 2 = 1.648\n0.648 * 2 = 1.296\n0.296 * 2 = 0.512\n0.512 * 2 = 1.024\nWe stop here as we have performed 8 iterations and hence 8 digits of mantissa of unnormalised number is obtained.So we have\nMantissa of given number  =  0011 1101\nSo the number can be written as : 0.00111101 * 213 Now we need to align the mantissa towards left to get normalised number..And in the question it is mentioned that during alignment process 0's will be padded in the right side as a result of mantissa alignment to left..\nSo to get normalised number , we align to left 3 times , so new mantissa = 11101 000\nSo exponent will also decrease by 3 hence new exponent  =  10\nSo normalised number = 1.11101000 * 2^10\nSo actual exponent = 10\nGiven excess 64 is used..So bias value = 64\nSo exponent field value = 74\nAnd of course sign bit = 0 being a positive number.\nThus the final representation of number  =  0 1001010 11101000         =  0100 1010 1110 1000\n        =  (4AE816)\nHence D) should be the correct answer."
+  }
+ ]
+}

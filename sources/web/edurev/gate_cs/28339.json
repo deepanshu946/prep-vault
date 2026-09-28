@@ -1,0 +1,342 @@
+{
+ "url": "https://edurev.in/test/28339",
+ "title": "Test: Operating System - 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Operating System - 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The main function of the dispatcher (the portion of the process scheduler) is:",
+   "options": [
+    "swapping a process to the disk",
+    "assigning ready process to the CPU",
+    "suspending some of the processes when the CPU load is high",
+    "bring processes from the disk to the main memory"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Mid-term scheduler: swap the processes from the wait state to hard disk\nShort-term scheduler: selects the processes that are ready to execute and allocates the CPU to one of them\nDispatcher: Context switches, in which the dispatcher saves the state of the previous process then the dispatcher loads the saved state of the new process selected by the short-term scheduler\nLong-term scheduler: bring the processes to main memory from the hard disk"
+  },
+  {
+   "n": 2,
+   "stem": "Consider a system has hit ratio as h%. Average access time to service a page fault is s milliseconds and average effective memory access time is e in milliseconds. What is the memory access time in microseconds (m is considered with service time)?",
+   "options": [
+    "100 × (10 × (s - e) + s × h)",
+    "1000 × e - 1000 × s + 100 × s × h",
+    "10 × (100 × (e - s) + s × h)",
+    "100 × (10 × (e - s) + s × h)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Service time = s milliseconds = 1000s microseconds\nHit ratio = h % = h ÷ 100\n∴ miss ratio = p = (1 - h ÷ 100) (page fault rate)\nEMAT = e millisecond = 1000e microseconds\nIf m is considered\nEMAT = p × (s + m) + (1 - p) × m\nEMAT = p × s + m\nSubstitute the values:\n1000e = (1 – (h ÷ 100)) 1000s + m\n∴ m = 1000 × e - 1000 × s + 10 × s × h\n∴ m = 10 × (100 × (e - s) + s × h)\nImportant Points:\nEMAT → effective memory access time\np → page fault rate\ns → service time\nm → memory access time\nConfusion point:\nm is very large, in this case m is ignored and not take with service time\nEMAT = p × s + (1 - p) × m\nIf m is considered\nEMAT = p × (s + m) + (1 - p) × m\nEMAT = p × s + m"
+  },
+  {
+   "n": 3,
+   "stem": "Suppose there is a paging system with a translation lookaside buffer. Assuming that the entire page table and all the pages are in the physical memory, what is the effective memory access time in ms if it takes 5 msec to search the TLB and 70 msec to access physical memory? The TLB hit ratio is 0.8.",
+   "options": [
+    "89-89",
+    "894-891",
+    "897-896",
+    "899-892"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Data:\nTLB hit ratio = p = 0.8\nTLB access time = 5 milliseconds\nMemory access time = m = 70 milliseconds\nFormula:\nEMAT = p × (t + m) + (1 – p) × (t + m + m)\nCalculation:\nEMAT = 0.8 × (5 + 70) + (1 – 0.8) × (5 + 70 + 70)\nEMAT = 89 milliseconds.\nImportant points:\nDuring TLB hit\nThe frame number is fetched from the TLB (5 ms)\nand page is fetched from physical memory (70 ms)\nDuring TLB miss\nTLB no entry matches (5 ms)\nThe frame number is fetched from the physical memory (70 ms)\nand pages are fetched from physical memory (70 ms)"
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following statements are true?\n (a) External Fragmentation exists when there is enough total memory space to satisfy a request but the available space is contiguous.\n (b) Memory Fragmentation can be internal as well as external.\n (c) One solution to external Fragmentation is compaction.",
+   "options": [
+    "(a) and (b) only",
+    "(a) and (c) only",
+    "(b) and (c) only",
+    "(a), (b) and (c)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(a) External Fragmentation exists when there is enough total memory space to satisfy a request but the available space is contiguous.\nThis statement is incorrect. As process are loaded and removed from memory, the free memory space is  broken into little pieces. External fragmentation exists when enough total memory space exists to satisfy a request but it is not contiguous; storage is fragmented into large number of small holes.  External fragmentation is also known as checker boarding. Suppose we have memory blocks available of size 400KB each. But if request come for 600Kb then it cannot be allocated.\n(b) Memory Fragmentation can be internal as well as external.\nThis statement is correct. There is an important issue related to the contiguous multiple partition allocation scheme is to deal with memory fragmentation. There are two types of fragmentation: internal and external fragmentation. Internal fragmentation exists in the case of memory having multiple fixed partitions when the memory is allocated to a process is not fully used by the process.\n(c) One solution to external Fragmentation is compaction.\nGiven statement is correct. To get rid of external fragmentation problem, it is desirable to relocated some or all portions of the memory in order to place all the free holes together at one end of memory to make one large hole. This technique of reforming the storage is known as compaction."
+  },
+  {
+   "n": 5,
+   "stem": "Consider a computer system having R resources of the same type and these resources are shared by 6 processes that have maximum demands of 7, 5, 3, 8, 4, 6 respectively. Then for what minimum values of R, the system will not be in deadlock?",
+   "options": [
+    "26",
+    "27",
+    "28",
+    "29"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Deadlock can occur If any process gets < needed (requested) resource\nMax resource per process to be in deadlock = max demand – 1 \nFor 6 process, max resource to be in deadlock = (7 – 1) + (5 – 1) + (3 – 1) + (8 - 1) + (4 - 1) + (6 - 1) =27 \nFor 6 process, min resource not to be in a deadlock: 27 + 1 =28\nTips and Tricks:\n\nwhere P_i is the max resource needed by the ith process and n is the total number of process"
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following statement is not true about round – robin scheduling?",
+   "options": [
+    "To implement RR scheduling, we keep the ready queue as a FIFO queue of processes.",
+    "If there are n processes in the ready queue and time quantum is q , then each process gets nq of the CPU time in chunks of atmost q time units.",
+    "Each process must wait for no longer than (n-1)/q time units until its next time quantum.",
+    "If the time quantum is too large, then Round robin scheduling behaves like FCFS."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nThe round – robin scheduling algorithm is designed for time sharing systems. It is similar to FCFS but preemption is added to enable the system to switch between processes.\nSome points about round- robin scheduling :\nTo implement round robin, we keep the queue as a FIFO queue of processes.\nRound robin scheduling is preemptive.\nIf there are n processes in the ready queue and the time quantum is q, then each process gets 1/n of the CPU time in chunks of at most q time units. Each process must wait no longer than (n-1) × q time units until its next time quantum.\nPerformance of the round robin algorithm depends on the size of time quantum.\nIf time quantum is too large, then round robin behaves like FCFS.\nIf time quantum is too small, then this approach is called processor sharing."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following is TRUE about user-level threads and kernel-level threads?\n S_1: Typically if a user-level thread is performing blocking system call then the entire process will be blocked\n S_2: Kernel level threads are designed as dependent threads\n S_3: Every thread has its own register and stack",
+   "options": [
+    "S_1 and S_2 only",
+    "S_2  and S_3 only",
+    "S_1 and S_3 only",
+    "All are true"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S_1: TRUE:\nIf a user-level thread block then entire process will get blocked\nS_2: FALSE\nKernel level threads are independent that is why they also require more context switch than user – level threads.\nS_3: TRUE\nEvery thread has its own register and stack\nTherefore S_1 and S_3 are TRUE"
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following statement is correct about cascading termination of a child process?",
+   "options": [
+    "The child has exceeded its usage of some of the resources that it has been allocated.",
+    "When the parent has terminated and operating system does not allow a child to exist.",
+    "When the task assigned to the child is no longer required.",
+    "When the child process finishes its execution"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nFork system call is used to create a new process. Newly creates process is known as child process. Fork system call takes no arguments and return a process ID.\nA process terminates when it finishes its final statement and asks the operating system to delete it by using the exit() system call. At that point, process may return a status value to its parent process. All the resources are deallocated by the operating system.\nA parent may terminate the execution of one of its children for a variety of reasons such as :\nChild has exceeded its usage of some of the resources that it has been allocated\nThe task assigned to the child is no longer required.\nThe parent has terminated and operating system does not allow a child to exist. This is known as cascading termination."
+  },
+  {
+   "n": 9,
+   "stem": "Consider a hypothetical system with byte-addressable memory, 64-bit logical addresses, 8 Megabyte page size and page table entries of 16 bytes each. What is the size of the page table in the system in terabytes?",
+   "options": [
+    "32-32",
+    "324-321",
+    "327-326",
+    "329-322"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Data\n1 word (W) = 1 byte (B)\nLogical address = 2^64 B\npage size = 8 MB = 2^23 B\npage table entry (PTE) = 16 B\nFormula:\nPage table size (PTS) = number of pages × PTE\nCalculation:\nnumber of pages = 2^64 / 2^23=2^41\nPage table size (PTS) = number of pages × y\nPTS = 2^41 × 16B=2^45B\n∴ PTS = 32 TB\nImportant points\n1 TB = 2^40 B\nwhere B stands for byte"
+  },
+  {
+   "n": 10,
+   "stem": "Given the Burst Time (BT) of 4 processes P_1, P_2, P_3, and P4 as BT(t_1, t_2, t_3, t_4) – (4, 8, 6, 7), smoothening factor(α) – 0.5, and T_1 = 10, what will be the burst time of process P5 for shortest Job first scheduling, using the technique of exponential averaging?",
+   "options": [
+    "5.785 unit time",
+    "6.25 unit time",
+    "5.5 unit time",
+    "6.875 unit time"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In case of exponential averaging, formula used is:\nT’ = αt_1 + (1 - α)T\nHere processes are given as:\n\nHere α = 0.5, T_1 = 10\nT_2 = 0.5 × 4 + (1 – 0.5) × 10\n= 2 + 5 = 7\nT_3 = 0.5 × 8 + 0.5 × 7\n= 4 + 3.5 = 7.5\nT_4 = 0.5 × 6 + 0.5 × 7.5\n= 3 + 3. 75 = 6.75\nT_5 = 0.5 × 7 + 0.5 × 6.75\n= 3.5 + 3.375 = 6.875\nRequired burst time = 6.875 time units"
+  },
+  {
+   "n": 11,
+   "stem": "Suppose that jobs arrive according to the following schedule :                                                 \n \n Now give the sequence of the processes as they gets share of CPU if the scheduler used is Shortest Remaining Time First.",
+   "options": [
+    "A,B,C,B,E,D,B,A,F",
+    "A,B,C,B,E,B,D,B,A,F",
+    "A,B,C,B,E,B,D,A,F",
+    "A,B,C,B,B,B,E,D,A,F"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0f98d096-e87f-4b60-96cf-438dadf561e1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0f98d096-e87f-4b60-96cf-438dadf561e1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nShortest remaining time next:  pre-emptive scheduling\nIn shortest remaining time next, when a process of less burst time(run time) arrives than in ready queue then context switch will happen."
+  },
+  {
+   "n": 12,
+   "stem": "The probability that a process spends its time in performing I/O operations is 50%. In a multi programmed operating system environment, if there are 4 processes in memory at once, then the probability that all processes are waiting for I/O and the system utilization are respectively",
+   "options": [
+    "¼, 5^4",
+    "(0.5)^4, 1 – (0.5)^4",
+    "5, 5^4",
+    "1/5^4, 1 – (0.5)^4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nIf the probability of process spending its time in performing I/O operations is P.\nThen probability that all processes goes for I/O is P*P*P……….*P for n processes i.e. P^n.\nHence, the probability of CPU utilization will be 1- p^n.\nHere, the probability that a process spends its time in performing I/O operations is 50% i.e. 0.5\nThen probability that all processes are waiting for I/O = (0.5)^4\nThe probability of CPU utilization = 1 – (0.5)^n"
+  },
+  {
+   "n": 13,
+   "stem": "The process executes the code where x is an integer and x is initialized to 10\n while(--x){\n fork();\n if(x == 2)\n break;\n }\n The total number of child processes created is",
+   "options": [
+    "255-255",
+    "2554-2551",
+    "2557-2556",
+    "2559-2552"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From the table it is clear that fork is called 8 times\nFormula:\nIf n times fork is called the number of child processes created = 2^n – 1\nCalculation:\nSince n = 8\nnumber of child processes created = 2^8 - 1 = 255"
+  },
+  {
+   "n": 14,
+   "stem": "Mutual exclusion problem occurs",
+   "options": [
+    "Between two disjoint processes that do not interact",
+    "Among processes that share resources",
+    "Among processes that do not use the same resource",
+    "Between two processes that uses different resources of different machine"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept:\nMutual exclusion happens when two or more processes share the same resources but can not access the same resource at the same time. \nMutual exclusion is a property of concurrency control, which is instituted for the purpose of preventing race conditions.\nIt is the requirement that one thread of execution never enters its critical section at the same time that another concurrent thread of execution enters its own critical section. This problem is resolved using different tools, e.g. semaphores."
+  },
+  {
+   "n": 15,
+   "stem": "A system has 12 identical resources and Y processes competing for them. Each process can request at most 3 resources. Which one of the following values of Y could lead to a deadlock?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "Both 6 and 7"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Data:\nAvailable identical Resources = R = 12\nMax needs per process = 3\nConcepts:\nDeadlock can occur If any process gets available resource < needed (requested) resource\nMax resource per process to be in deadlock = needed – 1 = 3 – 1 = 2\nFor Y process, max resource to be in deadlock = Y × 2 = 2Y\nCondition for deadlock\n2Y ≥ R\n2Y ≥ 12\nY  ≥ 6\nvalues of Y could lead to a deadlock is 6 and 7"
+  }
+ ]
+}

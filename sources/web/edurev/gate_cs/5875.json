@@ -1,0 +1,438 @@
+{
+ "url": "https://edurev.in/test/5875",
+ "title": "Test: Machine Instructions & Addressing Modes",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Machine Instructions & Addressing Modes - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The most relevant addressing mode to write position-independent codes is:",
+   "options": [
+    "Direct mode",
+    "Indirect mode",
+    "Relative mode",
+    "Indexed mode"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "C) Relative Mode since we can just change the content of base register if we wish to relocate."
+  },
+  {
+   "n": 2,
+   "stem": "Match the pairs in the following questions:\n (A) Base addressing               (p) Reentranecy\n (B) Indexed addressing          (q) Accumulator\n (C) Stack addressing              (r) Array\n (D) Implied addressing           (s) Position independent",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "(A) Base addressing - Position independent (By changing value in Base register location of address can be changed)\n(B) Indexed addressing - Array\n(C) Stack addressing - Reentranecy (Whenever code happens to be used again, address need not be the same)\n(D) Implied addressing - Accumulator (If an address is not specified, it is assumed/implied to be the Accumulator)"
+  },
+  {
+   "n": 3,
+   "stem": "When we use auto increment or auto decrements, which of the following is/are true?\n 1) In both, the address is used to retrieve the operand and then the address gets altered\n 2) In auto increment the operand is retrieved first and then the address altered\n 3) Both of them can be used on general purpose registers as well as memory locations",
+   "options": [
+    "1, 2, 3",
+    "2",
+    "1, 3",
+    "2, 3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the case of, auto increment the increment is done afterward and in auto decrement the decrement is done first."
+  },
+  {
+   "n": 4,
+   "stem": "A certain processor has 16 general-purpose registers and supports an instruction set of 12 different instructions. If each instruction is formatted to contain an opcode, two register operands, and an 8-bit immediate value, what is the minimum length of an instruction in bits?",
+   "options": [
+    "16",
+    "20",
+    "24",
+    "32"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the minimum length of an instruction, we must determine the number of bits required for each of its fields:\nOpcode: The processor supports 12 different instructions. The number of bits needed is ⌈log₂(12)⌉ = 4 bits.\nRegister Operands: There are 16 general-purpose registers. The number of bits needed to address one register is ⌈log₂(16)⌉ = 4 bits. Since the instruction requires two register operands, they need 2 × 4 = 8 bits.\nImmediate Value: The immediate value is given as 8 bits.\nTotal instruction length:\n= Opcode bits + Register bits + Immediate bits\n= 4 + 8 + 8 = 20 bits\nTherefore, the minimum length of an instruction is 20 bits."
+  },
+  {
+   "n": 5,
+   "stem": "A processor has a 32-bit architecture with 1-word long instructions. It features 64 general-purpose registers. The instruction set must support 45 different instructions, where each instruction format includes an opcode, two register operands, and an immediate operand. What is the maximum size of the immediate operand in bits?",
+   "options": [
+    "14",
+    "16",
+    "12",
+    "18"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The total instruction length is given as 1 word, which corresponds to the 32-bit architecture. So, Instruction Size = 32 bits.\nWe need to determine the size of the various fields in the instruction format:\nOpcode: The processor supports 45 different instructions. The minimum number of bits required is ⌈log₂(45)⌉ = 6 bits.\nRegister Operands: There are 64 general-purpose registers. The number of bits required to address one register is ⌈log₂(64)⌉ = 6 bits. The instruction has two register operands, requiring 2 × 6 = 12 bits.\nImmediate Operand Size:\n= Total Instruction Size − (Opcode Size + Register Operands Size)\n= 32 − (6 + 12)\n= 32 − 18 = 14 bits\nTherefore, the maximum size of the immediate operand is 14 bits."
+  },
+  {
+   "n": 6,
+   "stem": "A certain processor supports only the immediate and the direct addressing modes. Which of the following programminglanguage features cannot be implemented on this processor?",
+   "options": [
+    "Pointers",
+    "Arrays",
+    "Records",
+    "Recursive procedures with local variable"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pointers can not be implemented if the processor supports only immediate and direct addressing modes. Pointer requires indirect addressing modes."
+  },
+  {
+   "n": 7,
+   "stem": "The most appropriate matching for the following pairs\n X: Indirect addressing 1: Loops\n Y: Immediate addressing 2: Pointers\n Z: Auto decrement addressing 3: Constantsis",
+   "options": [
+    "X - 3 Y - 2 Z - 1",
+    "X - 1 Y - 3 Z - 2",
+    "X - 2 Y - 3 Z - 1",
+    "X - 3 Y - 1 Z - 2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "C is the most appropriate one"
+  },
+  {
+   "n": 8,
+   "stem": "Which is the most appropriate match for the items in the first column with the items in the second column\n X. Indirect Addressing                       I. Array implementation\n Y. Indexed addressing                      II. Writing relocatable code\n Z. Base Register  Addressing          III. Passing array as parameter",
+   "options": [
+    "(X, III) (Y, I) (Z, II)",
+    "(X, II) (Y, III) (Z, I)",
+    "(X, III) (Y, II) (Z, I)",
+    "(X, I) (Y, III) (Z, II)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(A) is the answer.\nArray implementation can use Indexed addressing\nWhile passing array as parameter we can make use of a pointer (as in C) and hence can use Indirect addressing\nBase Register addressing can be used to write relocatable code by changing the content of Base Register."
+  },
+  {
+   "n": 9,
+   "stem": "In the absolute addressing mode",
+   "options": [
+    "the operand is inside the instruction",
+    "the address of the operand in inside the instruction",
+    "the register containing the address of the operand is specified inside the instruction",
+    "the location of the operand is implicit"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(b) is the answer. Absolute addressing mode means address of operand is given in the instruction.\n(a) operand is inside the instruction -> immediate addressing\n(c) register containing the address in specified in operand-> register Indirect addressing\n(d) the location of operand is implicit-> implicit addressing"
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following addressing modes are suitable for program relocation at run time?\n I. Absolute addressing\n II. Based addressing\n III. Relative addressing\n IV. Indirect addressing",
+   "options": [
+    "I and IV",
+    "I and II",
+    "II and III",
+    "I, II and IV"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: C\nA displacement type addressing should be preferred. So, I is not the answer.\nIndirect Addressing leads to extra memory reference which is not preferable at run time. So, IV is not the answer."
+  },
+  {
+   "n": 11,
+   "stem": "Consider a three word machine instruction\n ADD A[R0], @B\n The first operand (destination) “A[R0]” uses indexed addressing mode with R0 as the index register. The second operand(source) “@B” uses indirect addressing mode. A and B are memory addresses residing at the second and third words,respectively. The first word of the instruction specifies the opcode, the index register designation and the source anddestination addressing modes. During execution of ADD instruction, the two operands are added and stored in thedestination (first operand).\n The number of memory cycles needed during the execution cycle of the instruction is:",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1 memory read - get first operand from memory address A+R0 (A is given as part of instruction)\n1 memory read - get address of second operand (since second uses indirect addressing)\n1 memory read - to get second operand from the address given by the previous memory read\n1 memory write - to store to first operand (which is the destination)\nSo, totally 4 memory cycles once the instruction is fetched."
+  },
+  {
+   "n": 12,
+   "stem": "Match each of the high level language statements given on the left hand side with the most natural addressing mode from those listed on the right hand side.\n (1) A[I] = B[J] (a) Indirect addressing\n (2) while (*A++); (b) Indexed addressing\n (3) int temp = *x (c) Auto increment",
+   "options": [
+    "(1, c), (2, b) (3, a)",
+    "(1, c), (2, c) (3, b)",
+    "(1, b), (2, c) (3, a)",
+    "(1, a), (2, b) (3, c)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(c) is the answer.\nA[i] = B[j]; Indexed addressing\nwhile(*A++); Auto increment\ntemp = *x; Indirect addressing"
+  },
+  {
+   "n": 13,
+   "stem": "Which of the following statements about relative addressing mode is FALSE?\n A. It enables reduced instruction size\n B. It allows indexing of array element with same instruction\n C. It enables easy relocation of data\n D. It enables faster address calculation than absolute addressing",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As relative addresses are calculated from absolute addresses, So relative addressing cannot be faster than absolute addressing."
+  },
+  {
+   "n": 14,
+   "stem": "The memory locations 1000, 1001 and 1020 have data values 18, 1 and 16 respectively before the following program is\n executed.\n MOVI               R_s, 1                ; Move immediate\n LOAD               R_d, 1000 (R_s)  ; Load from memory\n ADDI                R_d, 1000          ; Add immediate\n STOREI           0 (R_d), 20         ; Store immediate\n Which of the statements below is TRUE after the program is executed ?",
+   "options": [
+    "Memory location 1000 has value 20",
+    "Memory location 1020 has value 20",
+    "Memory location 1021 has value 20",
+    "Memory location 1001 has value 20"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "D) Memory location 1001 has value 20.\nR_s  1 (Immediate Addressing)\n\nR_d  1 (Indexed Addressing, value at memory location 1+1000 = 1001 is loaded to R_d which is 1)\n( R_d becomes 1+1000)\nstore in address  1001   20"
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following is/are true of the auto-increment addressing mode?\n I. It is useful in creating self-relocating code\n II. If it is included in an Instruction Set Architecture, then an additional ALU is required for effective address calculation\n III. The amount of increment depends on the size of the data item accessed",
+   "options": [
+    "I only",
+    "II only",
+    "III only",
+    "II and III only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In auto increment addressing mode, the base address is incremented after operand fetch. This is useful in fetching elements from an array. But this has no effect in self-relocating code (where code can be loaded to any address) as this\nworks on the basis of an initial base address.\nAn additional ALU is desirable for better execution especially with pipelining, but never a necessity.\nAmount of increment depends on the size of the data item accessed as there is no need to fetch a part of a data.\nSo, answer must be C only."
+  },
+  {
+   "n": 16,
+   "stem": "Consider a hypothetical processor with an instruction of type, which during execution reads a 32-bit word from memory and stores it in a 32-bit register. The effective address of the memory location is obtained by the addition of a constant 20 and the contents of register. Which of the following best reflects the addressing mode implemented by this instruction for the operand in memory?",
+   "options": [
+    "Immediate addressing",
+    "Register addressing",
+    "Register Indirect Scaled Addressing",
+    "Base Indexed Addressing"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: D\nBase Index Addressing, as the content of register R2 will serve as the index and 20 will be the Base address."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the C struct defined below:\n struct data {\n int marks [100];\n char grade;\n int cnumber;\n };\n struct data student;\n The base address of student is available in register R1. The field student.grade can be accessed efficiently using",
+   "options": [
+    "Post-increment addressing mode, (R1)+",
+    "Pre-decrement addressing mode, -(R1)",
+    "Register direct addressing mode, R1",
+    "Index addressing mode, X(R1), where X is an offset represented in 2's complement 16-bit representation."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option (D)\nDisplacement Mode :-\nSimilar to index mode, except instead of a index register a base register will be used. Base register contains a pointer to a memory location. An integer (constant) is also referred to as a displacement. The address of the operand is obtained by\nadding the contents of the base register plus the constant. The difference between index mode and displacement mode is in the number of bits used to represent the constant. When the constant is represented a number of bits to access the\nmemory, then we have index mode. Index mode is more appropriate for array accessing; displacement mode is more appropriate for structure (records) accessing."
+  },
+  {
+   "n": 18,
+   "stem": "For the daisy chain scheme of connecting I/O devices, which of the following statements is true?",
+   "options": [
+    "It gives non-uniform priority to various devices",
+    "It gives uniform priority to all devices",
+    "It is only useful for connecting slow devices to a processor device",
+    "It requires a separate interrupt pin on the processor for each device"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "daisy chaining approach tell the processor i which order the interrupt should be handled by providing priority to the devices\nIn daisy chaining method all the devices are connected in serial. The device with the highest priority is placed in the first position, followed by lower priority devices . interrupt pin is common to all\nso answer is a"
+  },
+  {
+   "n": 19,
+   "stem": "A hard disk is connected to a 50 MHz processor through a DMA controller. Assume that the initial set-up of a DMA transfer takes 1000 clock cycles for the processor, and assume that the handling of the interrupt at DMA completion requires 500 clock cycles for the processor. The hard disk has a transfer rate of 2000 Kbytes/sec and average block transferred is 4 Kbytes. What fraction of the processor time is consumed by the disk, if the disk is actively transferring 100% of the time?",
+   "options": [
+    "0.015",
+    "0.025",
+    "0.050",
+    "0.150"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\nProcessor clock rate = 50 MHz = 50 × 10⁶ cycles/sec\nDisk transfer rate = 2000 Kbytes/sec\nBlock size = 4 Kbytes\nCPU overhead per block = Initial setup + Interrupt handling = 1000 + 500 = 1500 clock cycles\nSince the disk is actively transferring 100% of the time, we can calculate the CPU time consumed in 1 second of total time:\nStep 1: Calculate the number of blocks transferred per second.\nNumber of blocks = (Disk transfer rate) / (Block size) = (2000 Kbytes/sec) / (4 Kbytes/block) = 500 blocks/sec.\nStep 2: Calculate total CPU cycles consumed by DMA per second.\nTotal CPU cycles = 500 blocks × 1500 cycles/block = 750,000 cycles.\nStep 3: Calculate the fraction of processor time consumed.\nThe CPU executes 50 × 10⁶ cycles in 1 second.\nFraction of CPU time = (CPU cycles consumed by DMA) / (Total CPU cycles in 1 sec)\nFraction = 750,000 / 50,000,000 = 75 / 5000 = 0.015.\nThus, the fraction of processor time consumed by the disk is 0.015."
+  },
+  {
+   "n": 20,
+   "stem": "The correct matching for the following pairs is:\n (A) DMA I/O (1) High speed RAM\n (B) Cache (2) Disk\n (C) Interrupt I/O (3) Printer\n (D) Condition Code Register (4) ALU",
+   "options": [
+    "A-4 B-3 C-1 D-2",
+    "A-2 B-1 C-3 D-4",
+    "A-4 B-3 C-2 D-1",
+    "A-2 B-3 C-4 D-1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "DMA (Direct Memory Access) transfers blocks of data between I/O devices and main memory without constant CPU involvement; this is typically used for high-throughput devices such as disks. Hence DMA I/O matches Disk (2).\nCache is a small, fast memory placed between the CPU and main memory to reduce access time; it is the system's high-speed RAM (1).\nInterrupt-driven I/O is used by peripherals that notify the CPU when they need service; devices like printers commonly use interrupts. Hence Interrupt I/O matches Printer (3).\nThe Condition Code Register stores flags produced by the ALU after arithmetic or logical operations; thus it corresponds to the ALU (4).\nTherefore the correct matching is A-2 B-1 C-3 D-4, which corresponds to option B."
+  }
+ ]
+}

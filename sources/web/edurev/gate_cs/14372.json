@@ -1,0 +1,206 @@
+{
+ "url": "https://edurev.in/test/14372",
+ "title": "Test: Deadlock- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Deadlock- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Dijkstra’s banking algorithm in an operating system performs",
+   "options": [
+    "Deadlock avoidance",
+    "Deadlock recovery",
+    "Mutual exclusion",
+    "Context switching"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Banker’s algorithm resources will only be allocated if system will remain in SAFE state (DEADLOCK can’t occur if system is in SAFE state), so performing DEADLOCK AVOIDANCE."
+  },
+  {
+   "n": 2,
+   "stem": "Necessary conditions for deadlock are",
+   "options": [
+    "Non-preemption and circular wait",
+    "Mutual exclusion and partial allocation",
+    "Both (a) and (b)",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For deadlock four necessary condition are to be met\n(i) Mutual exclusion\n(ii) Non-preemption\n(iii) Circular wait\n(iv) Partial allocation [Bounded waiting]"
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following statements is not true?",
+   "options": [
+    "Deadlock can never occur if resources can be shared by competing processes.",
+    "Deadlock can never occur if resources must be requested in the same order by processes.",
+    "The Banker’s algorithm for avoiding deadlock requires knowing resource requirements in advance",
+    "If the resource allocation graph depicts a cycle then deadlock has certainly occured."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Suppose we have a system in which processes is in hold and wait condition then which of the following approach prevent the deadlock.",
+   "options": [
+    "Request all resources initially",
+    "Spool everything",
+    "Take resources away",
+    "Order resources numerically"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To ensure that deadlock will not occur in a system in which processes are in HOLD and WAIT condition, a process requires to request all resources before it begins execution, or allow process to request resources only when the process has no other resources already allocated."
+  },
+  {
+   "n": 5,
+   "stem": "What is a reusable resource?",
+   "options": [
+    "that can be used by one process at a time and is not depleted by that use",
+    "none of the mentioned",
+    "that can be used by more than one process at a time",
+    "that can be shared between various threads"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Reusable resource: A resource, such as a CPU or tape transport, that is not rendered useless by being used. A magnetic disk or tape can be used often indefinitely and are to be regarded as reusable resources. Compare consumable resources."
+  },
+  {
+   "n": 6,
+   "stem": "An operating system makes use of Banker’s algorithm to allocate 12 printers. Printers will be allocated to a process requesting them only if  there are enough available printers to allow it to run to completion.\n User 1 using 7 printers and will need at most a total of 10 printers.\n User 2 is using 1 printer and will need at most 4 printers.\n User 3 is using 2 printers and will need at most 4 printers.\n Each user is currently requesting 1 more printer, Which of the following is true?",
+   "options": [
+    "The operating system will grant a printer to User 1 only.",
+    "The operating system will grant a printer to User 2 only.",
+    "The operating system will grant a printer to User 3 only.",
+    "The operating system will not grant any more printers until some are relinquished."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total printers = 12\nPrinters allocated to user 1, user 2 and user 3 are 7, 1 and 2 respectively\n\nSo, only safest sequence is V_3 first then either or V_3. So, operating system will grant printer to user 3 only."
+  },
+  {
+   "n": 7,
+   "stem": "A state is safe if the system can allocate resources to each process (up to its maximum) in some order and still avoid deadlock, which of the following is/are true\n 1. Deadlocked state is unsafe,\n 2. Unsafe state may lead to a deadlock situation.\n 3. Unsafe state must lead to a deadlock situation.\n 4. Deadlock state is a subset of unsafe state,",
+   "options": [
+    "1, 2 and 3",
+    "1 and 2 only",
+    "1, 3 and 4",
+    "1, 2 and 4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(i) Deadlock is unsafe state\n(ii) The unsafe state may lead to deadlock.\n(iii) Clearly deadlock state is subset of unsafe state.\nIts not compulsory that unsafe state always result in deadlock"
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following is NOT true of deadlock prevention and deadlock avoidance schemes?",
+   "options": [
+    "In deadlock prevention, the request for resources is always granted if the resulting state is safe.",
+    "In deadlock avoidance, the request for resources is always granted if the resulting state is safe.",
+    "Deadlock avoidance is less restrictive than deadlock prevention.",
+    "Deadlock avoidance requires knowledge of resource requirements a priori."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Deadlock prevention scheme handles the dead lock by confirms that either of the four necessary condition for deadlock doesn’t occur. Hence a resource request may not be granted even if the resulting state is safe."
+  },
+  {
+   "n": 9,
+   "stem": "An operating system implements a policy that requires a process to release all resources before making a request for another resource.",
+   "options": [
+    "Both starvation and deadlock can occur",
+    "Neither starvation nor deadlock can occur",
+    "Starvation cannot occur but deadlock can occur",
+    "Starvation can occur but deadlock cannot occur"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Starvation can occur as each time a process requests a resource it has to release all its resources. Now, maybe the process has not used the resources properly yet. This will happen again when the process requests another resource. So, the process starves for proper utilisation of resources.\n\nDeadlock will not occur as it is similar to a deadlock prevention scheme."
+  }
+ ]
+}

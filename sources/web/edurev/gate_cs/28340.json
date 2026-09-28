@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28340",
+ "title": "Test: Transport Layer",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Transport Layer - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following are transport layer protocols used in networking?",
+   "options": [
+    "TCP and FTP",
+    "UDP and HTTP",
+    "TCP and UDP",
+    "HTTP and FTP"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both TCP and UDP are transport layer protocol in networking. TCP is an abbreviation for Transmission Control Protocol and UDP is an abbreviation for User Datagram Protocol. TCP is connection oriented whereas UDP is connectionless."
+  },
+  {
+   "n": 2,
+   "stem": "Transmission control protocol ___________",
+   "options": [
+    "is a connection-oriented protocol",
+    "uses a three way handshake to establish a connection",
+    "receives data from application as a single stream",
+    "all of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "TCP provides reliable and ordered delivery of a stream of bytes between hosts communicating via an IP network. Major internet applications like www, email, file transfer etc rely on TCP. TCP is connection oriented and it is optimized for accurate delivery rather than timely delivery."
+  },
+  {
+   "n": 3,
+   "stem": "Socket-style API for windows is called ____________",
+   "options": [
+    "wsock",
+    "winsock",
+    "wins",
+    "sockwi"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Winsock is a programming interface which deals with input output requests for internet applications in windows OS. It defines how windows network software should access network services."
+  },
+  {
+   "n": 4,
+   "stem": "A _____ is a TCP name for a transport service access point.",
+   "options": [
+    "port",
+    "pipe",
+    "node",
+    "protocol"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Just as the IP address identifies the computer, the network port identifies the application or service running on the computer. A port number is 16 bits. The combination of IP address preceded with the port number is called the socket address."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following is a transport layer protocol?",
+   "options": [
+    "stream control transmission protocol",
+    "internet control message protocol",
+    "neighbor discovery protocol",
+    "dynamic host configuration protocol"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Stream Control Transmission Protocol (SCTP) is a transport layer protocol used in networking system where streams of data are to be continuously transmitted between two connected network nodes. Some of the other transport layer protocols are RDP, RUDP, TCP, DCCP, UDP etc."
+  },
+  {
+   "n": 6,
+   "stem": "Transport layer aggregates data from different applications into a single stream before passing it to ____________",
+   "options": [
+    "network layer",
+    "data link layer",
+    "application layer",
+    "physical layer"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The flow of data in the OSI model flows in following manner Application -> Presentation -> Session -> Transport -> Network -> Data Link -> Physical. Each and every layer has its own set of functions and protocols to ensure efficient network performance."
+  },
+  {
+   "n": 7,
+   "stem": "User datagram protocol is called connectionless because _____________",
+   "options": [
+    "all UDP packets are treated independently by transport layer",
+    "it sends data as a stream of related packets",
+    "it is received in the same order as sent order",
+    "it sends data very quickly"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "UDP is an alternative for TCP and it is used for those purposes where speed matters most whereas loss of data is not a problem. UDP is connectionless whereas TCP is connection oriented."
+  },
+  {
+   "n": 8,
+   "stem": "An endpoint of an inter-process communication flow across a computer network is called __________",
+   "options": [
+    "socket",
+    "pipe",
+    "port",
+    "machine"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Socket is one end point in a two way communication link in the network. TCP layer can identify the application that data is destined to be sent by using the port number that is bound to socket."
+  },
+  {
+   "n": 9,
+   "stem": "Which one of the following is a version of UDP with congestion control?",
+   "options": [
+    "datagram congestion control protocol",
+    "stream control transmission protocol",
+    "structured stream transport",
+    "user congestion control protocol"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The datagram congestion control is a transport layer protocol which deals with reliable connection setup, teardown, congestion control, explicit congestion notification, and feature negotiation. It is used in modern day systems where there are really high chances of congestion. The protocol was last updated in the year 2008."
+  },
+  {
+   "n": 10,
+   "stem": "Transport layer protocols deals with ____________",
+   "options": [
+    "application to application communication",
+    "process to process communication",
+    "node to node communication",
+    "man to man communication"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Transport layer is 4th layer in TCP/IP model and OSI reference model. It deals with logical communication between process. It is responsible for delivering a message between network host."
+  }
+ ]
+}

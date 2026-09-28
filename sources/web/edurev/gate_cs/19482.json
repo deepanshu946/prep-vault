@@ -1,0 +1,346 @@
+{
+ "url": "https://edurev.in/test/19482",
+ "title": "Test: Dynamic Programing",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Dynamic Programing - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following standard algorithms is not Dynamic Programming based.",
+   "options": [
+    "Bellman–Ford Algorithm for single source shortest path",
+    "Floyd Warshall Algorithm for all pairs shortest paths",
+    "0-1 Knapsack problem",
+    "Prim's Minimum Spanning Tree"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Prim's Minimum Spanning Tree is a Greedy Algorithm. All other are dynamic programming based."
+  },
+  {
+   "n": 2,
+   "stem": "An algorithm to find the length of the longest monotonically increasing sequence of numbers in an array A[0 :n-1] is given below. Let Li denote the length of the longest monotonically increasing sequence starting at index i in the array.\n \n Which of the following statements is TRUE?",
+   "options": [
+    "The algorithm uses dynamic programming paradigm",
+    "The algorithm has a linear complexity and uses branch and bound paradigm",
+    "The algorithm has a non-linear polynomial complexity and uses branch and bound paradigm",
+    "The algorithm uses divide and conquer paradigm."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d7d60606-2393-434a-a714-dafeb9984c85_lg.gif"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d7d60606-2393-434a-a714-dafeb9984c85_lg.gif"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The time complexity of the above Dynamic Programming (DP) solution is O(n^2) and there is a O(N log N) solution for the LIS problem. We have not discussed the O(N log N) solution here as the purpose of this post is to explain Dynamic Programming with a simple example. See below post for O(N log N) solution."
+  },
+  {
+   "n": 3,
+   "stem": "We use dynamic programming approach when",
+   "options": [
+    "We need an optimal solution",
+    "The solution has optimal substructure",
+    "The given problem can be reduced to the 3-SAT problem",
+    "It's faster than Greedy"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option (D) is incorrect because Greedy algorithms are generally faster than Dynamic programming."
+  },
+  {
+   "n": 4,
+   "stem": "Four matrices M1, M2, M3 and M4 of dimensions pxq, qxr, rxs and sxt respectively can be multiplied is several ways with different number of total scalar multiplications. For example, when multiplied as ((M1 X M2) X (M3 X M4)), the total number of multiplications is pqr + rst + prt. When multiplied as (((M1 X M2) X M3) X M4), the total number of scalar multiplications is pqr + prs + pst. If p = 10, q = 100, r = 20, s = 5 and t = 80, then the number of scalar multiplications needed is",
+   "options": [
+    "248000",
+    "44000",
+    "19000",
+    "25000"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is basically matrix chain multiplication problem. We get minimum number of multiplications using ((M1 X (M2 X M3)) X M4). Total number of multiplications = 100x20x5 (for M2 x M3) + 10x100x5 + 10x5x80 = 19000."
+  },
+  {
+   "n": 5,
+   "stem": "Kadane algorithm is used to find:",
+   "options": [
+    "Maximum sum subsequence in an array",
+    "Maximum sum subarray in an array",
+    "Maximum product subsequence in an array",
+    "Maximum product subarray in an array"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Kadane algorithm is used to find the maximum sum subarray in an array. It runs in O(n) time complexity."
+  },
+  {
+   "n": 6,
+   "stem": "In the above question, which entry of the array X, if TRUE, implies that there is a subset whose elements sum to W?",
+   "options": [
+    "X[1, W]",
+    "X[n ,0]",
+    "X[n, W]",
+    "X[n -1, n]"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we get the entry X[n, W] as true then there is a subset of {a1, a2, .. an} that has sum as W."
+  },
+  {
+   "n": 7,
+   "stem": "The subset-sum problem is defined as follows. Given a set of n positive integers, S = {a1 ,a2 ,a3 ,…,an} and positive integer W, is there a subset of S whose elements sum to W? A dynamic program for solving this problem uses a 2-dimensional Boolean array X, with n rows and W+1 columns. X[i, j],1 <= i <= n, 0 <= j <= W, is TRUE if and only if there is a subset of {a1 ,a2 ,...,ai} whose elements sum to j. Which of the following is valid for 2 <= i <= n and ai <= j <= W?",
+   "options": [
+    "X[i, j] = X[i - 1, j] ∨ X[i, j -ai]",
+    "X[i, j] = X[i - 1, j] ∨ X[i - 1, j - ai]",
+    "X[i, j] = X[i - 1, j] ∧ X[i, j - ai]",
+    "X[i, j] = X[i - 1, j] ∧ X[i -1, j - ai]"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "X[I, j] (2 <= i <= n and ai <= j <= W), is true if any of the following is true 1) Sum of weights excluding ai is equal to j, i.e., if X[i-1, j] is true. 2) Sum of weights including ai is equal to j, i.e., if X[i-1, j-ai] is true so that we get (j – ai) + ai as j"
+  },
+  {
+   "n": 8,
+   "stem": "Consider two strings A = \"qpqrr\" and B = \"pqprqrp\". Let x be the length of the longest common subsequence (not necessarily contiguous) between A and B and let y be the number of such longest common subsequences between A and B. Then x + 10y = ___.",
+   "options": [
+    "33",
+    "23",
+    "43",
+    "34"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The LCS is of length 4. There are 3 LCS of length 4 \"qprr\", \"pqrr\" and qpqr   A subsequence is a sequence that can be derived from another sequence by selecting zero or more elements from it, without changing the order of the remaining elements. Subsequence need not be contiguous. Since the length of given strings A = “qpqrr” and B = “pqprqrp” are very small, we don’t need to build a 5x7 matrix and solve it using dynamic programming. Rather we can solve it manually just by brute force. We will first check whether there exist a subsequence  of length 5 since min_length(A,B) = 5. Since there is no subsequence , we will now check for length 4. “qprr”, “pqrr” and “qpqr” are common in both strings. X = 4 and Y = 3 X + 10Y = 34"
+  },
+  {
+   "n": 9,
+   "stem": "A sub-sequence of a given sequence is just the given sequence with some elements (possibly none or all) left out. We are given two sequences X[m] and Y[n] of lengths m and n respectively, with indexes of X and Y starting from 0. We wish to find the length of the longest common sub-sequence(LCS) of X[m] and Y[n] as l(m,n), where an incomplete recursive definition for the function l(i,j) to compute the length of The LCS of X[m] and Y[n] is given below:\n l(i,j) = 0, if either i=0 or j=0\n = expr1, if i,j > 0 and X[i-1] = Y[j-1]\n = expr2, if i,j > 0 and X[i-1] != Y[j-1]",
+   "options": [
+    "expr1 ≡ l(i-1, j) + 1",
+    "expr1 ≡ l(i, j-1)",
+    "expr2 ≡ max(l(i-1, j), l(i, j-1))",
+    "expr2 ≡ max(l(i-1,j-1),l(i,j))"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In Longest common subsequence problem, there are two cases for X[0..i] and Y[0..j]\n1) The last characters of two strings match. \n   The length of lcs is length of lcs of X[0..i-1] and Y[0..j-1]\n2) The last characters don't match.\n   The length of lcs is max of following two lcs values\n   a) LCS of X[0..i-1] and Y[0..j]\n   b) LCS of X[0..i] and Y[0..j-1]"
+  },
+  {
+   "n": 10,
+   "stem": "Let A1, A2, A3, and A4 be four matrices of dimensions 10 x 5, 5 x 20, 20 x 10, and 10 x 5, respectively. The minimum number of scalar multiplications required to find the product A1A2A3A4 using the basic matrix multiplication method is",
+   "options": [
+    "1500",
+    "2000",
+    "500",
+    "100"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have many ways to do matrix chain multiplication because matrix multiplication is associative. In other words, no matter how we parenthesize the product, the result of the matrix chain multiplication obtained will remain the same. Here we have four matrices A1, A2, A3, and A4, we would have: ((A1A2)A3)A4 = ((A1(A2A3))A4) = (A1A2)(A3A4) = A1((A2A3)A4) = A1(A2(A3A4)). However, the order in which we parenthesize the product affects the number of simple arithmetic operations needed to compute the product, or the efficiency. Here, A1 is a 10 × 5 matrix, A2 is a 5 x 20 matrix, and A3 is a 20 x 10 matrix, and A4 is 10 x 5. If we multiply two matrices A and B of order l x m and m x n respectively,then the number of scalar multiplications in the multiplication of A and B will be lxmxn. Then, The number of scalar multiplications required in the following sequence of matrices will be : A1((A2A3)A4) = (5 x 20 x 10) + (5 x 10 x 5) + (10 x 5 x 5) = 1000 + 250 + 250 = 1500. All other parenthesized options will require number of multiplications more than 1500."
+  },
+  {
+   "n": 11,
+   "stem": "Consider the weights and values of items listed below. Note that there is only one unit of each item.\n \n The task is to pick a subset of these items such that their total weight is no more than 11 Kgs and their total value is maximized. Moreover, no item may be split. The total value of items picked by an optimal algorithm is denoted by V_opt. A greedy algorithm sorts the items by their value-to-weight ratios in descending order and packs them greedily, starting from the first item in the ordered list. The total value of items picked by the greedy algorithm is denoted by V_greedy. The value of V_opt − V_greedy is ______ .\n Note -This was Numerical Type question.",
+   "options": [
+    "16",
+    "8",
+    "44",
+    "60"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/514751e1-89fb-413a-a8ca-be4be4f9897a_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/514751e1-89fb-413a-a8ca-be4be4f9897a_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First we will pick item_4 (Value weight ratio is highest). Second highest is item_1, but cannot be picked because of its weight. Now item_3 shall be picked. item_2 cannot be included because of its weight. Therefore, overall profit by V_greedy = 20+24 = 44 Hence, V_opt - V_greedy = 60-44 = 16 So, answer is 16."
+  },
+  {
+   "n": 12,
+   "stem": "Consider a sequence F_00 defined as : F_00(0) = 1, F_00(1) = 1 F_00(n) = 10 ∗ F_00(n – 1) + 100 F_00(n – 2) for n ≥ 2 Then what shall be the set of values of the sequence F_00 ?",
+   "options": [
+    "(1, 110, 1200)",
+    "(1, 110, 600, 1200)",
+    "(1, 2, 55, 110, 600, 1200)",
+    "(1, 55, 110, 600, 1200)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "F_00(0) = 1, F_00(1) = 1 F_00(n) = 10 ∗ F_00(n – 1) + 100 F_00(2) = 10 * F_00(1) + 100 = 10 * 1 + 100 = 10 + 100 = 110 Similarly: F_00(3) = 10 * F_00(2) + 100 = 10 * 110 + 100 = 1100 + 100 = 1200 The sequence will be (1, 110, 1200).\nSo, (A) will be the answer."
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following two sequences :\n X = < B, C, D, C, A, B, C >, and \n Y = < C, A, D, B, C, B > \n The length of longest common subsequence of X and Y is :",
+   "options": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Initially, We check for length 5 sub-sequence between both given sequences but couldn't find. Then checked for length 4 sub-sequences and CDBC and CDCB two sub-sequences found."
+  },
+  {
+   "n": 14,
+   "stem": "What happens when a top-down approach of dynamic programming is applied to any problem?",
+   "options": [
+    "It increases both, the time complexity and the space complexity",
+    "It increases the space complexity and decreases the time complexity.",
+    "It increases the time complexity and decreases the space complexity",
+    "It decreases both, the time complexity and the space complexity"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As the mentioned approach uses the memoization technique it always stores the previously calculated values. Due to this, the time complexity is decreased but the space complexity is increased."
+  },
+  {
+   "n": 15,
+   "stem": "The following paradigm can be used to find the solution of the problem in minimum time: Given a set of non-negative integer, and a value K, determine if there is a subset of the given set with sum equal to K:",
+   "options": [
+    "Divide and Conquer",
+    "Dynamic Programming",
+    "Greedy Algorithm",
+    "Branch and Bound"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given problem is Subset-sum problem in which a set of non-negative integers, and a value sum is given, to determine if there is a subset of the given set with sum equal to given sum. With recursion technique, time complexity of the above problem is exponential. We can solve the problem in Pseudo-polynomial time using Dynamic programming. Refer: Subset Sum Problem Option (B) is correct"
+  }
+ ]
+}

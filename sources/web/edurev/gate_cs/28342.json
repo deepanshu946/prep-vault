@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/28342",
+ "title": "Test: Compiler Design - 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Compiler Design - 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is a compiler?",
+   "options": [
+    "system program that converts instructions to machine language",
+    "system program that converts machine language to high-level language",
+    "system program that writes instructions to perform",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A compiler is a system program that converts instructions in form of code to machine understandable language."
+  },
+  {
+   "n": 2,
+   "stem": "What is the use of a symbol table in compiler design?",
+   "options": [
+    "Finding name’s scope",
+    "Type checking",
+    "Keeping all of the names of all entities in one place",
+    "All of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both the analysis and synthesis components of a compiler use the symbol table.\ni) To keep all of the names of all entities in one place in a systematic format.\nii) To determine whether or not a variable has been declared.\niii) Type checking is implemented by ensuring that assignments and expressions in source code are semantically accurate.\niv) To figure out what a name’s scope is (scope resolution)."
+  },
+  {
+   "n": 3,
+   "stem": "A programmer, writes a program to multiply two numbers instead of dividing them by mistake, how can this error be detected?",
+   "options": [
+    "Compiler or interpreter",
+    "Compiler only",
+    "Interpreter only",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is a logical error that can’t be detected by any compiler or interpreter."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following is a definition of compiler?",
+   "options": [
+    "Acceptance of a program written in a high-level language and produces an object program",
+    "Program is put into memory and executes it",
+    "Translation of assembly language into machine language",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A compiler is a software (or combination of programs) that converts source code written in one programming language (the source language) into code written in another programming language (the target language) (the target language, often having a binary form known as object code)."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following concept of FSA is used in the compiler?",
+   "options": [
+    "Code optimization",
+    "Code generation",
+    "Lexical analysis",
+    "Parser"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Because the lexer performs its analysis by going from one stage to another."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following is a part of a compiler that takes as input a stream of characters and produces as output a stream of words along with their associated syntactic categories?",
+   "options": [
+    "Optimizer",
+    "Scanner",
+    "Parser",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A compiler’s scanner scans a character-based input stream and creates a word-based output stream, with each word identified with its Syntactic category."
+  },
+  {
+   "n": 7,
+   "stem": "What is CFG?",
+   "options": [
+    "Regular Expression",
+    "Compiler",
+    "Language expression",
+    "All of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "They’re defined by the rule A->b, where A isn’t terminal and b is."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following is correct regarding an optimizer Compiler?",
+   "options": [
+    "Optimize the code",
+    "Is optimized to occupy less space",
+    "Both of the mentioned",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An optimising compiler is a computer programme that strives to minimise or maximise specific characteristics of an executable programme."
+  },
+  {
+   "n": 9,
+   "stem": "In which of the following phase of the compiler is Lexical Analyser?",
+   "options": [
+    "Second",
+    "Third",
+    "First",
+    "All of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Lexical Analyzer is the First Phase of the Compiler."
+  },
+  {
+   "n": 10,
+   "stem": "An object module for a group of programs that were compiled separately is handed to a linker. Which of the following about an object module isn’t true?",
+   "options": [
+    "Relocation bits",
+    "Names and locations of all external symbols denied in the object module",
+    "Absolute addresses of internal symbols",
+    "Object code"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A linker, sometimes known as a link editor, is a computer program that merges one or more object files generated by a compiler into a single executable, library, or another object file."
+  }
+ ]
+}

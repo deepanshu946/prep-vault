@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/14374",
+ "title": "Test: File Structures- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: File Structures- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Choose the correct statements:",
+   "options": [
+    "For fixed length records unspanned organization is preferred.",
+    "For variable length records unspanned organization is preferred.",
+    "For fixed length records spanned organization is preferred.",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is not a file operation?",
+   "options": [
+    "Find Next",
+    "Find",
+    "Reset",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In file structures and database management systems, various operations are defined to manipulate and access records within a file. The standard record-at-a-time file operations include:\nFind: Searches for the first record in the file that satisfies a given search condition and sets the file pointer to it.\nFind Next: Continues the search from the current file pointer to locate the next record that satisfies the given search condition.\nReset: Resets the file pointer of an open file back to the very beginning of the file (i.e., pointing to the first record).\nSince Find Next, Find, and Reset are all valid file operations, none of the options A, B, or C represents an invalid operation.\nTherefore, the correct answer is None of these."
+  },
+  {
+   "n": 3,
+   "stem": "Index sequential file is made of all of these expect",
+   "options": [
+    "Primary data storage area",
+    "Overflow area",
+    "Hierarchy of indices",
+    "Address of prime data track"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following is correct?",
+   "options": [
+    "B-trees are for storing data on disk and B^+ trees are for main memory.",
+    "Range queries are faster on B^+ trees.",
+    "B-trees are for primary indexes and B^+ trees are for secondary indexes.",
+    "The height of a B^+ tree is independent of the number of records,"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Most database systems use indexes built on some form of a B^+ tree due to its many advantages, in particular its support for range queries. Leaf nodes are linked together in B^+ trees hence range queries are faster."
+  },
+  {
+   "n": 5,
+   "stem": "B^+ trees are preferred to binary trees in databases because",
+   "options": [
+    "Disk capacities are greater than memory capacities",
+    "Disk access is much slower than memory access",
+    "Disk data transfer rates are much less than memory data transfer rates",
+    "Disks are more reliable than memory"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Disk access is slow and B^+ tree provide search in less number of disk hits. This is primarily because unlike binary search trees, B+trees have very high fanout (typically on the order of 100 or more), which reduce the number of I/O operations required to find an element in the tree."
+  },
+  {
+   "n": 6,
+   "stem": "AB^+ tree index is to be built on the Name attribute of the relation STUDENT. Assume that all student names are of length 8 bytes, disk blocks are of size 512 bytes, and index pointers are of size 4 bytes. Given this scenario, what would be the best choice of the degree (i.e. the number of pointers per node) of the B^+ tree?",
+   "options": [
+    "16",
+    "42",
+    "43",
+    "44"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let n be the degree\nGiven, k, key size (length of the name = 8 byte attribute of student)\nDisk block size, B = 512 bytes \nIndex pointer size, b = 4 bytes \nDegree of B^+ tree can be calculated if we know the maximum number of key a internal node can have the formula for that is"
+  },
+  {
+   "n": 7,
+   "stem": "A database table T1 has 2000 records and occupies 80 disk blocks. Another table T2 has 400 records and occupies 20 disk blocks. These two tables have to be joined as per a specified join condition that needs-to be evaluated for every pair of records from these two tables. The memory buffer space available can hold exactly one block of records for T1 and one block of records for T2 simultaneously at any point in time. No index is available on either table.\n Q. If Nested-loop join algorithm is employed to perform the join, with the most appropriate choice of table to be used in outer loop, the number of block accesses required for reading the data are",
+   "options": [
+    "800000",
+    "40080",
+    "32020",
+    "100"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here condition given only 1 block of T1 and 1 block of T2 can present simultaneously inside the memory buffer space.\n\nIn Nested loop join every record of one table every block of second table is loaded.\nSo, If T1 is outer = 2000 x 20 + 80 = 40080 \nIf T2 is outer = 400 x 80 + 20 = 32020 \nSo we go with T2 as outer table = 32020"
+  },
+  {
+   "n": 8,
+   "stem": "A database table T1 has 2000 records and occupies 80 disk blocks. Another table T2 has 400 records and occupies 20 disk blocks. These two tables have to be joined as per a specified join condition that needs-to be evaluated for every pair of records from these two tables. The memory buffer space available can hold exactly one block of records for T1 and one block of records for T2 simultaneously at any point in time. No index is available on either table.\n Q. If, instead of Nested-loop join, Block nested-loop join is used, again with the most appropriate choice of table in the outer loop, the reduction in number of block accesses required for reading the data will be",
+   "options": [
+    "0",
+    "30400",
+    "38400",
+    "798400"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In Nested block loop join, in place of for every record of table 1, fetch every block of table 2, we go for every block of table 1, fetch every block of table 2.\n\nSo, If T1 is outer = 80 x 20 + 80 = 1680 \nIf T2 is outer = 80 x 20 + 20 = 1620 \nSo we go with T2 as outer table = 1620\nReduction in number of block access \n= 32020-1620 = 30400"
+  },
+  {
+   "n": 9,
+   "stem": "A clustering index is defined on the fields which are of type",
+   "options": [
+    "Non-key and ordering",
+    "Non-key and non-ordering",
+    "Key and ordering",
+    "Key and non-ordering"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If records of a file are physically ordered on a non-key field which doesn't have a distinct value for each record that field is called the clustering field."
+  },
+  {
+   "n": 10,
+   "stem": "Consider a file of 16384 records. Each record is 32 bytes long and its key field is of size 6 bytes. The file is ordered on a non-key field, and the file organization is unspanned. The file is stored in a file system with block size 1024 bytes, and the size of a block pointer is 10 bytes. If the secondary index is built on the key field of the file, and a multilevel index scheme is used to store the secondary index, the number of first- level and second-level blocks in the multilevel index are respectively",
+   "options": [
+    "8 and 0",
+    "128 and 6",
+    "256 and 4",
+    "512 and 5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of records = 16384 \nRecord size = 32 B \nlock size = 1024 B\nNumber of records inside block \nIn index block number of entries \nSo, at 1^st level index block \nat 2^nd level index block"
+  }
+ ]
+}

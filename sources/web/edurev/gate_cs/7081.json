@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/7081",
+ "title": "Test: Network Layer",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Network Layer - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The network layer concerns with",
+   "options": [
+    "bits",
+    "frames",
+    "packets",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "Which one of the following is not a function of the network layer?",
+   "options": [
+    "Routing",
+    "Inter-networking",
+    "Congestion control",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The primary functions of the network layer include:\n Routing: Determining the optimal path for data packets to travel from the source to the destination.\n Inter-networking: Allowing different types of networks to communicate and work together, enabling seamless data transfer.\n Congestion control: Managing the traffic within the subnet to prevent network overload and collapse (using techniques such as choke packets, traffic shaping, and load shedding).\nSince Routing, Inter-networking, and Congestion control are all valid functions of the network layer, the correct option is None of the mentioned."
+  },
+  {
+   "n": 3,
+   "stem": "The 4 byte IP address consists of",
+   "options": [
+    "network address",
+    "host address",
+    "both (a) and (b)",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "In virtual circuit network each packet contains",
+   "options": [
+    "full source and destination address",
+    "a short VC number",
+    "both (a) and (b)",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "Which one of the following routing algorithm can be used for network layer design?",
+   "options": [
+    "shortest path algorithm",
+    "distance vector routing",
+    "link state routing",
+    "all of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following is true regarding multidestination routing?",
+   "options": [
+    "It is the same as broadcast routing",
+    "The packet contains a list of all intended destinations",
+    "Data is not sent by packets",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Multidestination routing is a routing technique where a single packet is intended for multiple specific receivers.\n In this method, the source sends a packet that contains a list of all intended destinations (or a destination bit map).\n As the packet traverses the network, routers read this list and forward the packet along the required paths, duplicating the packet only when the routes to the various destinations diverge.\n It is not the same as broadcast routing (Option A), which indiscriminately sends packets to all nodes in the network rather than a specific list.\n Data is indeed sent in the form of packets, making Option C incorrect.\nTherefore, the correct statement is that the packet contains a list of all intended destinations."
+  },
+  {
+   "n": 7,
+   "stem": "A subset of a network that includes all the routers but contains no loops is called",
+   "options": [
+    "spanning tree",
+    "spider structure",
+    "spider tree",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 8,
+   "stem": "Which one of the following algorithm is not used for congestion control?",
+   "options": [
+    "traffic aware routing",
+    "admission control",
+    "load shedding",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "The network layer protocol of internet is",
+   "options": [
+    "ethernet",
+    "internet protocol",
+    "hypertext transfer protocol",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct Answer and Explanation:\n\nThe correct answer is option B, \"internet protocol.\" Internet Protocol (IP) is an essential component of the Internet's network layer. It is responsible for routing data packets between devices across different networks, ensuring that information is accurately delivered from the sender to the receiver. This protocol operates by assigning a unique IP address to each device on the network, facilitating communication and data exchange.\n\nUnderstanding Network Layer Protocol:\n\nThe network layer is a crucial part of the OSI (Open Systems Interconnection) model, which provides a framework for understanding how different networking protocols interact. The primary function of the network layer is to manage packet routing, including addressing, forwarding, and receiving data packets across interconnected networks.\n\nKey Features of Internet Protocol (IP):\n \nIP Addressing: Assigns unique addresses to devices, allowing them to be identified on the network.\n\nPacket Routing: Determines the best path for data to travel across networks, based on network conditions and topology.\n\nFragmentation and Reassembly: Splits large data packets into smaller ones for transmission and reassembles them at the destination.\n\n\n \n\nPractical Example:\n\nConsider a scenario where a user wants to access a website. The user's computer sends a request that travels over the internet using IP. The IP protocol ensures that this request is directed to the correct server hosting the website, and the server's response is routed back to the user's computer, allowing the webpage to be displayed."
+  },
+  {
+   "n": 10,
+   "stem": "ICMP is primarily used for",
+   "options": [
+    "error and diagnostic functions",
+    "addressing",
+    "forwarding",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  }
+ ]
+}

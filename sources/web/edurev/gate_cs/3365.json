@@ -1,0 +1,485 @@
+{
+ "url": "https://edurev.in/test/3365",
+ "title": "Test: Asymptotic Worst Case Time & Space Complexity- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Asymptotic Worst Case Time & Space Complexity- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is recurrence for worst case of QuickSort and what is the time complexity in Worst case?",
+   "options": [
+    "Recurrence is T(n) = T(n-2) + O(n) and time complexity is O(n^2)",
+    "Recurrence is T(n) = T(n-1) + O(n) and time complexity is O(n^2)",
+    "Recurrence is T(n) = 2T(n/2) + O(n) and time complexity is O(nLogn)",
+    "Recurrence is T(n) = T(n/10) + T(9n/10) + O(n) and time complexity is O(nLogn)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The worst case of QuickSort occurs when the picked pivot is always one of the corner elements in sorted array. In worst case, QuickSort recursively calls one subproblem with size 0 and other subproblem with size (n-1). So recurrence is T(n) = T(n-1) + T(0) + O(n) The above expression can be rewritten as T(n) = T(n-1) + O(n) 1\nvoid exchange(int *a, int *b)\n{\n  int temp;\n  temp = *a;\n  *a   = *b;\n  *b   = temp;\n}\nint partition(int arr[], int si, int ei)\n{\n  int x = arr[ei];\n  int i = (si - 1);\n  int j;\n  for (j = si; j <= ei - 1; j++)\n  {\n    if(arr[j] <= x)\n    {\n      i++;\n      exchange(&arr[i], &arr[j]);\n    }\n  }    \n  exchange (&arr[i + 1], &arr[ei]);\n  return (i + 1);\n}    \n/* Implementation of Quick Sort\narr[] --> Array to be sorted\nsi  --> Starting index\nei  --> Ending index\n*/\nvoid quickSort(int arr[], int si, int ei)\n{\n  int pi;    /* Partitioning index */\n  if(si < ei)\n  {\n    pi = partition(arr, si, ei);\n    quickSort(arr, si, pi - 1);\n    quickSort(arr, pi + 1, ei);\n  }\n}"
+  },
+  {
+   "n": 2,
+   "stem": "Suppose we have a O(n) time algorithm that finds median of an unsorted array. Now consider a QuickSort implementation where we first find median using the above algorithm, then use median as pivot. What will be the worst case time complexity of this modified QuickSort.",
+   "options": [
+    "O(n^2 Logn)",
+    "O(n^2)",
+    "O(n Logn Logn)",
+    "O(nLogn)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we use median as a pivot element, then the recurrence for all cases becomes T(n) = 2T(n/2) + O(n) The above recurrence can be solved using Master Method. It falls in case 2 of master method."
+  },
+  {
+   "n": 3,
+   "stem": "Given an unsorted array. The array has this property that every element in array is at most k distance from its position in sorted array where k is a positive integer smaller than size of array. Which sorting algorithm can be easily modified for sorting this array and what is the obtainable time complexity?",
+   "options": [
+    "Insertion Sort with time complexity O(kn)",
+    "Heap Sort with time complexity O(nLogk)",
+    "Quick Sort with time complexity O(kLogk)",
+    "Merge Sort with time complexity O(kLogk)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following is not true about comparison based sorting algorithms?",
+   "options": [
+    "The minimum possible time complexity of a comparison based sorting algorithm is O(nLogn) for a random input array",
+    "Any comparison based sorting algorithm can be made stable by using position as a criteria when two elements are compared",
+    "Counting Sort is not a comparison based sorting algortihm",
+    "Heap Sort is not a comparison based sorting algorithm"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "What is time complexity of fun()?",
+   "options": [
+    "O(n^2)",
+    "O(nLogn)",
+    "O(n)",
+    "O(nLognLogn)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2a240454-7552-4cba-beff-f80bbd2b6edb_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2a240454-7552-4cba-beff-f80bbd2b6edb_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For a input integer n, the innermost statement of fun() is executed following times. n + n/2 + n/4 + ... 1 So time complexity T(n) can be written as T(n) = O(n + n/2 + n/4 + ... 1) = O(n) The value of count is also n + n/2 + n/4 + .. + 1"
+  },
+  {
+   "n": 6,
+   "stem": "What is the time complexity of fun()?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4de1b5fa-faa9-40e6-a786-14e557aa5d53_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/438ccdaf-8082-4209-82ae-772e0df046a5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/88a6d3fd-da88-48d6-b240-8e25a58afd7c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2860518e-7f4b-4a23-bb94-e6c1af883f95_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e8ee988a-feba-4e92-806c-995b83c8b468_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4de1b5fa-faa9-40e6-a786-14e557aa5d53_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/438ccdaf-8082-4209-82ae-772e0df046a5_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/88a6d3fd-da88-48d6-b240-8e25a58afd7c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2860518e-7f4b-4a23-bb94-e6c1af883f95_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e8ee988a-feba-4e92-806c-995b83c8b468_lg.jpg"
+    ]
+   ],
+   "explanation": "The time complexity can be calculated by counting number of times the expression \"count = count + 1;\" is executed. The expression is executed 0 + 1 + 2 + 3 + 4 + .... + (n-1) times. Time complexity ="
+  },
+  {
+   "n": 7,
+   "stem": "The recurrence relation capturing the optimal time of the Tower of Hanoi problem with n discs is.",
+   "options": [
+    "T(n) = 2T(n – 2) + 2",
+    "T(n) = 2T(n – 1) + n",
+    "T(n) = 2T(n/2) + 1",
+    "T(n) = 2T(n – 1) + 1"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Following are the steps to follow to solve Tower of Hanoi problem recursively.\nLet the three pegs be A, B and C. The goal is to move n pegs from A to C. To move n discs from peg A to peg C: move n-1 discs from A to B. This leaves disc n alone on peg A move disc n from A to C move n?1 discs from B to C so they sit on disc n\nThe recurrence function T(n) for time complexity of the above recursive solution can be written as following. T(n) = 2T(n-1) + 1"
+  },
+  {
+   "n": 8,
+   "stem": "Let w(n) and A(n) denote respectively, the worst case and average case running time of an algorithm executed on an input of size n. which of the following is ALWAYS TRUE?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dd7e336d-cf4c-4960-bbc2-d986410f9056_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0f3c3830-701e-48e0-839c-03320c5fe1b1_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0d5bfb80-0463-430c-abd8-d4c9a1617104_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_47ddf460-1927-453b-b079-8f0354227e2e_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_dd7e336d-cf4c-4960-bbc2-d986410f9056_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0f3c3830-701e-48e0-839c-03320c5fe1b1_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_0d5bfb80-0463-430c-abd8-d4c9a1617104_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_47ddf460-1927-453b-b079-8f0354227e2e_lg.PNG"
+    ]
+   ],
+   "explanation": "The worst case time complexity is always greater than or same as the average case time complexity."
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following is not O(n^2)?",
+   "options": [
+    "(15^10) * n + 12099",
+    "n^1.98",
+    "n^3 / (sqrt(n))",
+    "(2^20) * n"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The order of growth of option c is n^2.5 which is higher than n^2."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the given options provides the increasing order of asymptotic complexity of functions f1, f2, f3 and f4?\n f1(n) = 2^n\n f2(n) = n^(3/2)\n f3(n) = nLogn\n f4(n) = n^(Logn)",
+   "options": [
+    "f3, f2, f4, f1",
+    "f3, f2, f1, f4",
+    "f2, f3, f1, f4",
+    "f2, f3, f4, f1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f1(n) = 2^n\nf2(n) = n^(3/2)\nf3(n) = nLogn\nf4(n) = n^(Logn)\nExcept f3, all other are exponential. So f3 is definitely first in output. Among remaining, n^(3/2) is next. One way to compare f1 and f4 is to take Log of both functions. Order of growth of Log(f1(n)) is Θ(n) and order of growth of Log(f4(n)) is Θ(Logn * Logn). Since Θ(n) has higher growth than Θ(Logn * Logn), f1(n) grows faster than f4(n). Following is another way to compare f1 and f4. Let us compare f4 and f1. Let us take few values to compare"
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following program fragment for reversing the digits in a given integer to obtain a new integer. Let n = D1D2…Dm\n \n Q. The loop invariant condition at the end of the ith iteration is:",
+   "options": [
+    "n = D1D2….Dm-i and rev = DmDm-1…Dm-i+1",
+    "n = Dm-i+1…Dm-1Dm and rev = Dm-1….D2D1",
+    "n != rev",
+    "n = D1D2….Dm and rev = DmDm-1…D2D1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b61b34c-74c1-47d1-bc8c-ef5c818adf39_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6b61b34c-74c1-47d1-bc8c-ef5c818adf39_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can get it by taking an example like n = 54321. After 2 iterations, rev would be 12 and n would be 543."
+  },
+  {
+   "n": 12,
+   "stem": "What is the best time complexity of bubble sort?",
+   "options": [
+    "N^2",
+    "NlogN",
+    "N",
+    "N(logN)^2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The bubble sort is at its best if the input data is sorted. i.e. If the input data is sorted in the same order as expected output. This can be achieved by using one boolean variable. The boolean variable is used to check whether the values are swapped at least once in the inner loop. Consider the following code snippet:\n[sourcecode language=\"C\"]\nint main() {\nint arr[] = {10, 20, 30, 40, 50}, i, j, isSwapped;\nint n = sizeof(arr)/ sizeof(*arr);\nisSwapped = 1; for(i = 0; i < n - 1 && isSwapped; ++i)\n{\nisSwapped = 0;\nfor(j = 0; j < n - i - 1; ++j)\nif (arr[j] > arr[j + 1])\n{\nswap(&arr[j], &arr[j + 1]);\nisSwapped = 1;\n} }\nfor(i = 0; i < n; ++i)\nprintf(\"%d \", arr[i]); return 0;\n}\n[/sourcecode]\nPlease observe that in the above code, the outer loop runs only once."
+  },
+  {
+   "n": 13,
+   "stem": "What is the worst case time complexity of insertion sort where position of the data to be inserted is calculated using binary search?",
+   "options": [
+    "N",
+    "NlogN",
+    "N^2",
+    "N(logN)^2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Applying binary search to calculate the position of the data to be inserted doesn't reduce the time complexity of insertion sort. This is because insertion of a data at an appropriate position involves two steps: 1. Calculate the position. 2. Shift the data from the position calculated in step #1 one step right to create a gap where the data will be inserted. Using binary search reduces the time complexity in step #1 from O(N) to O(logN). But, the time complexity in step #2 still remains O(N). So, overall complexity remains O(N^2)."
+  },
+  {
+   "n": 14,
+   "stem": "The tightest lower bound on the number of comparisons, in the worst case, for comparison-based sorting is of the order of",
+   "options": [
+    "N",
+    "N^2",
+    "NlogN",
+    "N(logN)^2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of comparisons that a comparison sort algorithm requires increases in proportion to Nlog(N), where N is the number of elements to sort. This bound is asymptotically tight: Given a list of distinct numbers (we can assume this because this is a worst-case analysis), there are N factorial permutations exactly one of which is the list in sorted order. The sort algorithm must gain enough information from the comparisons to identify the correct permutations. If the algorithm always completes after at most f(N) steps, it cannot distinguish more than 2^f(N) cases because the keys are distinct and each comparison has only two possible outcomes. Therefore, 2^f(N) >= N! or equivalently f(N) >= log(N!). Since log(N!) is Omega(NlogN), the answer is NlogN. For more details, read here"
+  },
+  {
+   "n": 15,
+   "stem": "In a modified merge sort, the input array is splitted at a position one-third of the length(N) of the array. What is the worst case time complexity of this merge sort?",
+   "options": [
+    "N(logN base 3)",
+    "N(logN base 2/3)",
+    "N(logN base 1/3)",
+    "N(logN base 3/2)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The time complexity is given by: T(N) = T(N/3) + T(2N/3) + N Solving the above recurrence relation gives, T(N) = N(logN base 3/2)"
+  },
+  {
+   "n": 16,
+   "stem": "What is the time complexity of the below function?",
+   "options": [
+    "O(n)",
+    "O(n^2)",
+    "O(nlogn)",
+    "O(n(logn)^2)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_636ea48f-413e-4ab7-a9c3-a20da08aa1c8_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_636ea48f-413e-4ab7-a9c3-a20da08aa1c8_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the first look, the time complexity seems to be O(n^2) due to two loops. But, please note that the variable j is not initialized for each value of variable i. So, the inner loop runs at most n times. Please observe the difference between the function given in question and the below function:\n[sourcecode language=\"C\"]\nvoid fun(int n, int arr[])\n{\nint i = 0, j = 0;\nfor(; i < n; ++i)\n{\nj = 0;\nwhile(j < n && arr[i] < arr[j]) j++;\n} }\n[/sourcecode]"
+  },
+  {
+   "n": 17,
+   "stem": "In a competition, four different functions are observed. All the functions use a single for loop and within the for loop, same set of statements are executed. Consider the following for loops:\n Q. If n is the size of input(positive), which function is most efficient(if the task to be performed is not an issue)?",
+   "options": [
+    "for(i = 0; i < n; i++)",
+    "for(i = 0; i < n; i += 2)",
+    "for(i = 1; i < n; i *= 2)",
+    "for(i = n; i > -1; i /= 2)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The time complexity of first for loop is O(n). The time complexity of second for loop is O(n/2), equivalent to O(n) in asymptotic analysis. The time complexity of third for loop is O(logn). The fourth for loop doesn't terminate."
+  },
+  {
+   "n": 18,
+   "stem": "The following statement is valid. log(n!) = θ(n log n).",
+   "options": [
+    "True",
+    "False"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    []
+   ],
+   "explanation": "Order of growth of [Tex]log n![/Tex] and [Tex]nlog n[/Tex] is same for large values of [Tex]n[/Tex], i.e., [Tex]heta (log n!) = heta (nlog n)[/Tex]. So time complexity of fun() is [Tex] heta (nlog n)[/Tex]. The expression [Tex]heta (log n!) = heta (nlog n)[/Tex] can be easily derived from following Stirling's approximation (or Stirling's formula). [Tex] log n! = nlog n - n +O(log(n)) [/Tex]"
+  },
+  {
+   "n": 19,
+   "stem": "What does it mean when we say that an algorithm X is asymptotically more efficient than Y?",
+   "options": [
+    "X will be a better choice for all inputs",
+    "X will be a better choice for all inputs except small inputs",
+    "X will be a better choice for all inputs except large inputs",
+    "Y will be a better choice for small inputs"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In asymptotic analysis we consider growth of algorithm in terms of input size. An algorithm X is said to be asymptotically better than Y if X takes smaller time than y for all input sizes n larger than a value n0 where n0 > 0."
+  },
+  {
+   "n": 20,
+   "stem": "What is the time complexity of Floyd–Warshall algorithm to calculate all pair shortest path in a graph with n vertices?",
+   "options": [
+    "O(n^2logn)",
+    "O(n^2logn)",
+    "O(n^4)",
+    "O(n^3)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Floyd–Warshall algorithm uses three nested loops to calculate all pair shortest path. So, time complexity is O(n^3). Read here for more details."
+  }
+ ]
+}

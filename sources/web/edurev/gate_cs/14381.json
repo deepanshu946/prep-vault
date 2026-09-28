@@ -1,0 +1,234 @@
+{
+ "url": "https://edurev.in/test/14381",
+ "title": "Test: Addressing Modes- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Addressing Modes- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Match List-I with List-ll and select the correct answer using the codes given below the lists:\n List-I\n A. Regs[R_4] ← Regs[R_4] + Regs[R_3]\n B. Regs[R_4] ← Regs[R_4] + 3\n C. Regs[R_4] ← Regs[R_4] + Mem[100 + Regs[R_1]]\n \n List-II\n 1. Immediate\n 2. Register\n 3. Displacement\n \n Codes:\n (a) A=3, B=2, C=1\n (b) A=2, B=1, C=3\n (c) A=1, B=2, C=3\n (d) A=3, B=1, C=2",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Regs[R_4] ← Regs[R_4] + Regs[R_3] - Register.\nRegister addressing mode includes every instruction from processor register, I/O device, or a memory location as an operand.\nRegs[R_4] ← Regs[R_4] + 3 - Immediate.\nIn the immediate addressing mode in the instruction, the value of the operands is mentioned explicitly.\nRegs[R_4] ← Regs[R_4] + Mem[100] + Regs[R_1] - Displacement.\nIn the displacement modes, operands are formed of the address by adding the content of the displacement into the base register."
+  },
+  {
+   "n": 2,
+   "stem": "The register which keeps track of the execution of a program and which contains the memory address of the instruction which is to be executed next is known as ______ .",
+   "options": [
+    "Index-Register",
+    "Memory address register",
+    "Program counter .",
+    "Instruction registers"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Program counter is the register which keeps track of the execution of a program and which contains the memory address of the instruction which is to be executed next by the processor."
+  },
+  {
+   "n": 3,
+   "stem": "In case of vectored interrupt, interrupt vector means",
+   "options": [
+    "The branch information from the source which interrupts the system",
+    "An address that points to a location in memory where the beginning address of the I/O service routine is stored",
+    "Both (a) and (b)",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a vectored interrupt, the source that interrupts supplies the branch information to the computer. This information is called the interrupt vector. In. some computers the interrupt vector is an address that points to a location in memory where the beginning address of the Input Output service routine is stored."
+  },
+  {
+   "n": 4,
+   "stem": "Match the following addressing modes with their most suitable applications:\nList I\nI. Indirect Addressing\nII. Indexed Addressing\nIII. PC Relative Addressing\nIV. Base Register Addressing\nList II\nP. Position independent code\nQ. Passing array as a parameter\nR. Program relocation\nS. Array implementation",
+   "options": [
+    "I - S, II - Q, III - P, IV - R",
+    "I - Q, II - S, III - R, IV - P",
+    "I - Q, II - S, III - P, IV - R",
+    "I - P, II - Q, III - S, IV - R"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us map each addressing mode to its most suitable application:\n I. Indirect Addressing: Passing array as a parameter (Q). When an array is passed as a parameter, its base address is passed. Indirect addressing is used to access the array elements using this pointer.\n II. Indexed Addressing: Array implementation (S). Indexed addressing mode uses an index register to iterate through the array elements by adding a variable offset to a fixed base address.\n III. PC Relative Addressing: Position independent code (P). PC-relative addressing uses the Program Counter (PC) as the base register. This allows the code to be loaded anywhere in memory without modification, as all branches are calculated relative to the current instruction.\n IV. Base Register Addressing: Program relocation (R). Base register addressing allows an entire program or segment to be loaded at a different starting address (relocation) by simply changing the base value in the base register.\nTherefore, the correct matching is I - Q, II - S, III - P, IV - R."
+  },
+  {
+   "n": 5,
+   "stem": "Match List-I with List-ll and select the correct answer using the codes given below the lists:",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4fc385d0-761c-49d4-8ffc-cdd2e565bd02_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/093a15c2-9cd3-4ad5-b188-fe4e25b2a7af_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4fc385d0-761c-49d4-8ffc-cdd2e565bd02_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/093a15c2-9cd3-4ad5-b188-fe4e25b2a7af_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "3 address instruction:\nTwo operand locations and a result location are explicitly contained in the instruction word, \ne.g, Y = A - B\n2 address instruction:\nOne of the addresses is used to specify both an operand and the result location,\ne.g, Y = Y + X\n1 address instruction:\nTwo addresses are implied in the instruction and accumulator based operations, \ne.g. ACC = ACC + X\n0 address instructions:\nThey are applicable to a special memory organization called a stack. It interact with a stack using push and pop operations. All addresses are implied as in register based operations\nT = Top ( T - 1 )"
+  },
+  {
+   "n": 6,
+   "stem": "In a certain processor, a 2-byte Jump instruction is encountered at memory address 3010 H. The Jump instruction uses PC-relative addressing mode. The instruction is JMP -7, where the offset -7 is a decimal value represented as a signed byte. Determine the branch target address.",
+   "options": [
+    "300B H",
+    "3005 H",
+    "3009 H",
+    "300F H"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Jump instruction is located at memory address 3010 H, and its size is 2 bytes.\nWhen the CPU fetches the instruction, the Program Counter (PC) is incremented by the size of the instruction to point to the next instruction.\nUpdated PC = 3010 H + 2 H = 3012 H\nIn PC-relative addressing mode, the Branch Target Address (BTA) is calculated by adding the offset to the updated PC.\nThe given offset is -7 (decimal), which is -7 H in hexadecimal.\nBranch Target Address = Updated PC + Offset\nBTA = 3012 H - 7 H\nPerforming the hexadecimal subtraction:\nIn the least significant digit, 2 - 7 requires a borrow. Borrowing 1 from the next position (which is 1) gives 16 + 2 = 18 (decimal).\n18 - 7 = 11 (decimal), which is B in hexadecimal.\nThe 1 becomes 0, leaving us with 00B H.\nTherefore, 3012 H - 7 H = 300B H.\nThe branch target address is 300B H."
+  },
+  {
+   "n": 7,
+   "stem": "Relative Addressing Mode is used to write Position-independent code because",
+   "options": [
+    "The Code in this mode is easy to atomize.",
+    "The Code in this mode is easy to relocate in the memory.",
+    "The Code in this mode is easy to make resident.",
+    "Code executes faster in this mode."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The address reference is not absolute, it is relative to current location and therefore .these programs are easy to relocate in the memory of the computer."
+  },
+  {
+   "n": 8,
+   "stem": "The immediate addressing mode can be used for:\nLoading internal registers with an initial value.\nPerforming arithmetic or logical operations on immediate data.",
+   "options": [
+    "Only 1",
+    "Only 2",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In immediate addressing mode, the operand is specified directly within the instruction itself, rather than in a memory location or a separate register. This mode is commonly used for:\n Loading internal registers with an initial value: Constants can be directly loaded into a register (e.g., loading the value 10 into register R1).\n Performing arithmetic or logical operations on immediate data: Arithmetic or logical operations can be performed directly using constant values (e.g., adding 5 directly to the contents of R1).\nTherefore, both statements 1 and 2 represent correct applications of the immediate addressing mode."
+  },
+  {
+   "n": 9,
+   "stem": "Processor XYZ supports only the immediate and the direct addressing modes. Which of the following programming language data structures cannot be implemented on this processors?\n 1. Pointers\n 2. Arrays\n 3. Record",
+   "options": [
+    "1,2 and 3",
+    "2 and 3",
+    "1 and 2",
+    "Only 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To access pointer, arrays and records we need indirect addressing modes, so with direct and immediate addressing modes we cannot implement these."
+  },
+  {
+   "n": 10,
+   "stem": "The register which contains the data to be written into or read out of the addressed location is known as",
+   "options": [
+    "Memory address register",
+    "Memory data register",
+    "Program computer",
+    "Index register"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "MDR register needed to read or written data into or onto memory location."
+  }
+ ]
+}

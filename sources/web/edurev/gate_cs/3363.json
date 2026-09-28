@@ -1,0 +1,456 @@
+{
+ "url": "https://edurev.in/test/3363",
+ "title": "Test: Dynamic Programming & Divide-And-Conquer",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Dynamic Programming & Divide-And-Conquer - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following standard algorithms is not Dynamic Programming based.",
+   "options": [
+    "Bellman–Ford Algorithm for single source shortest path",
+    "Floyd Warshall Algorithm for all pairs shortest paths",
+    "0-1 Knapsack problem",
+    "Prim's Minimum Spanning Tree"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Prim's Minimum Spanning Tree is a Greedy Algorithm. All other are dynamic programming based."
+  },
+  {
+   "n": 2,
+   "stem": "If a problem can be solved by combining optimal solutions to non-overlapping problems, the strategy is called _____________",
+   "options": [
+    "Dynamic programming",
+    "Greedy",
+    "Divide and conquer",
+    "Recursion"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In divide and conquer, the problem is divided into smaller non-overlapping subproblems and an optimal solution for each of the subproblems is found. The optimal solutions are then combined to get a global optimal solution. For example, mergesort uses divide and conquer strategy."
+  },
+  {
+   "n": 3,
+   "stem": "An algorithm to find the length of the longest monotonically increasing sequence of numbers in an array A[0 :n-1] is given below. Let Li denote the length of the longest monotonically increasing sequence starting at index i in the array.\n  \n Initialize L_n−1=1\n For all i such that  0 ≤ i  ≤ n-2\n \n  \n Finally, the length of the longest monotonically increasing sequence is max(L_0,L_1,…,L_n−1).\n Q.\n Which of the following statements is TRUE?",
+   "options": [
+    "The algorithm uses dynamic programming paradigm",
+    "The algorithm has a linear complexity and uses branch and bound paradigm",
+    "The algorithm has a non-linear polynomial complexity and uses branch and bound paradigm",
+    "The algorithm uses divide and conquer paradigm"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9b65edb0-69ea-44c9-9a8c-c4b978809276_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9b65edb0-69ea-44c9-9a8c-c4b978809276_lg.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Kadane algorithm is used to find:",
+   "options": [
+    "Maximum sum subsequence in an array",
+    "Maximum sum subarray in an array",
+    "Maximum product subsequence in an array",
+    "Maximum product subarray in an array"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Kadane algorithm is used to find the maximum sum subarray in an array. It runs in O(n) time complexity. See details of the algorithm here."
+  },
+  {
+   "n": 5,
+   "stem": "Four matrices M1, M2, M3 and M4 of dimensions pxq, qxr, rxs and sxt respectively can be multiplied is several ways with different number of total scalar multiplications. For example, when multiplied as ((M1 X M2) X (M3 X M4)), the total number of multiplications is pqr + rst + prt. When multiplied as (((M1 X M2) X M3) X M4), the total number of scalar multiplications is pqr + prs + pst. If p = 10, q = 100, r = 20, s = 5 and t = 80, then the number of scalar multiplications needed is",
+   "options": [
+    "248000",
+    "44000",
+    "19000",
+    "25000"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is basically matrix chain multiplication problem. We get minimum number of multiplications using ((M1 X (M2 X M3)) X M4). Total number of multiplications = 100x20x5 (for M2 x M3) + 10x100x5 + 10x5x80 = 19000."
+  },
+  {
+   "n": 6,
+   "stem": "The subset-sum problem is defined as follows. Given a set of n positive integers, S = {a1 ,a2 ,a3 ,…,an} and positive integer W, is there a subset of S whose elements sum to W? A dynamic program for solving this problem uses a 2-dimensional Boolean array X, with n rows and W+1 columns. X[i, j],1 <= i <= n, 0 <= j <= W, is TRUE if and only if there is a subset of {a1 ,a2 ,...,ai} whose elements sum to j. Which of the following is valid for 2 <= i <= n and ai <= j <= W?",
+   "options": [
+    "X[i, j] = X[i - 1, j] ∨ X[i, j -ai]",
+    "X[i, j] = X[i - 1, j] ∨ X[i - 1, j - ai]",
+    "X[i, j] = X[i - 1, j] ∧ X[i, j - ai]",
+    "X[i, j] = X[i - 1, j] ∧ X[i -1, j - ai]"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "X[I, j] (2 <= i <= n and ai <= j <= W), is true if any of the following is true 1) Sum of weights excluding ai is equal to j, i.e., if X[i-1, j] is true. 2) Sum of weights including ai is equal to j, i.e., if X[i-1, j-ai] is true so that we get (j – ai) + ai as j"
+  },
+  {
+   "n": 7,
+   "stem": "In the above question, which entry of the array X, if TRUE, implies that there is a subset whose elements sum to W?",
+   "options": [
+    "X[1, W]",
+    "X[n ,0]",
+    "X[n, W]",
+    "X[n -1, n]"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we get the entry X[n, W] as true then there is a subset of {a1, a2, .. an} that has sum as W."
+  },
+  {
+   "n": 8,
+   "stem": "A sub-sequence of a given sequence is just the given sequence with some elements (possibly none or all) left out. We are given two sequences X[m] and Y[n] of lengths m and n respectively, with indexes of X and Y starting from 0. We wish to find the length of the longest common sub-sequence(LCS) of X[m] and Y[n] as l(m,n), where an incomplete recursive definition for the function l(i,j) to compute the length of The LCS of X[m] and Y[n] is given below:\n l(i,j) = 0, if either i=0 or j=0\n        = expr1, if i,j > 0 and X[i-1] = Y[j-1]\n        = expr2, if i,j > 0 and X[i-1] != Y[j-1]",
+   "options": [
+    "expr1 ≡ l(i-1, j) + 1",
+    "expr1 ≡ l(i, j-1)",
+    "expr2 ≡ max(l(i-1, j), l(i, j-1))",
+    "expr2 ≡ max(l(i-1,j-1),l(i,j))"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In Longest common subsequence problem, there are two cases for X[0..i] and Y[0..j]\n1) The last characters of two strings match.\nThe length of lcs is length of lcs of X[0..i-1] and Y[0..j-1]\n2) The last characters don't match.\nThe length of lcs is max of following two lcs values\na) LCS of X[0..i-1] and Y[0..j]\nb) LCS of X[0..i] and Y[0..j-1]"
+  },
+  {
+   "n": 9,
+   "stem": "Consider two strings A = \"qpqrr\" and B = \"pqprqrp\". Let x be the length of the longest common subsequence (not necessarily contiguous) between A and B and let y be the number of such longest common subsequences between A and B. Then x + 10y = ___.",
+   "options": [
+    "33",
+    "23",
+    "43",
+    "34"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "//The LCS is of length 4. There are 3 LCS of length 4 \"qprr\", \"pqrr\" and qpqr A subsequence is a sequence that can be derived from another sequence by selecting zero or more elements from it, without changing the order of the remaining elements. Subsequence need not be contiguous. Since the length of given strings A = “qpqrr” and B = “pqprqrp” are very small, we don’t need to build a 5x7 matrix and solve it using dynamic programming. Rather we can solve it manually just by brute force. We will first check whether there exist a subsequence  of length 5 since min_length(A,B) = 5. Since there is no subsequence , we will now check for length 4. “qprr”, “pqrr” and “qpqr” are common in both strings. X = 4 and Y = 3 X + 10Y = 34"
+  },
+  {
+   "n": 10,
+   "stem": "Let A1, A2, A3, and A4 be four matrices of dimensions 10 x 5, 5 x 20, 20 x 10, and 10 x 5, respectively. The minimum number of scalar multiplications required to find the product A1A2A3A4 using the basic matrix multiplication method is",
+   "options": [
+    "1500",
+    "2000",
+    "500",
+    "100"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have many ways to do matrix chain multiplication because matrix multiplication is associative. In other words, no matter how we parenthesize the product, the result of the matrix chain multiplication obtained will remain the same. Here we have four matrices A1, A2, A3, and A4, we would have: ((A1A2)A3)A4 = ((A1(A2A3))A4) = (A1A2)(A3A4) = A1((A2A3)A4) = A1(A2(A3A4)). However, the order in which we parenthesize the product affects the number of simple arithmetic operations needed to compute the product, or the efficiency. Here, A1 is a 10 × 5 matrix, A2 is a 5 x 20 matrix, and A3 is a 20 x 10 matrix, and A4 is 10 x 5. If we multiply two matrices A and B of order l x m and m x n respectively,then the number of scalar multiplications in the multiplication of A and B will be lxmxn. Then, The number of scalar multiplications required in the following sequence of matrices will be : A1((A2A3)A4) = (5 x 20 x 10) + (5 x 10 x 5) + (10 x 5 x 5) = 1000 + 250 + 250 = 1500. All other parenthesized options will require number of multiplications more than 1500."
+  },
+  {
+   "n": 11,
+   "stem": "Which of the following algorithms is NOT a divide & conquer algorithm by nature?",
+   "options": [
+    "Euclidean algorithm to compute the greatest common divisor",
+    "Heap Sort",
+    "Cooley-Tukey fast Fourier transform",
+    "Quick Sort"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "See Divide and Conquer"
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following C program\n \n Q. What does the program compute?",
+   "options": [
+    "x + y using repeated subtraction",
+    "x mod y using repeated subtraction",
+    "the greatest common divisor of x and y",
+    "the least common multiple of x and y"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_320af2f9-dca9-4e95-a353-899feb6e18d9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_320af2f9-dca9-4e95-a353-899feb6e18d9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is an implementation of Euclid’s algorithm to find GCD"
+  },
+  {
+   "n": 13,
+   "stem": "Consider the polynomial p(x) = a0 + a1x + a2x^2 +a3x^3, where ai != 0, for all i. The minimum number of multiplications needed to evaluate p on an input x is:",
+   "options": [
+    "3",
+    "4",
+    "6",
+    "9"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Multiplications can be minimized using following order for evaluation of the given expression. p(x) = a0 + x(a1 + x(a2 + a3x))"
+  },
+  {
+   "n": 14,
+   "stem": "Maximum Subarray Sum problem is to find the subarray with maximum sum. For example, given an array {12, -13, -5, 25, -20, 30, 10}, the maximum subarray sum is 45. The naive solution for this problem is to calculate sum of all subarrays starting with every element and return the maximum of all. We can solve this using Divide and Conquer, what will be the worst case time complexity using Divide and Conquer.",
+   "options": [
+    "O(n)",
+    "O(nLogn)",
+    "O(Logn)",
+    "O(n^2)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 15,
+   "stem": "Consider a situation where you don't have function to calculate power (pow() function in C) and you need to calculate x^n where x can be any number and n is a positive integer. What can be the best possible time complexity of your power function?",
+   "options": [
+    "O(n)",
+    "O(nLogn)",
+    "O(LogLogn)",
+    "O(Logn)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can calculate power using divide and conquer in O(Logn) time."
+  },
+  {
+   "n": 16,
+   "stem": "Consider the problem of searching an element x in an array 'arr[]' of size n. The problem can be solved in O(Logn) time if. 1) Array is sorted 2) Array is sorted and rotated by k. k is given to you and k <= n 3) Array is sorted and rotated by k. k is NOT given to you and k <= n 4) Array is not sorted",
+   "options": [
+    "1 Only",
+    "1 & 2 only",
+    "1, 2 and 3 only",
+    "1, 2, 3 and 4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "The secant method is used to find the root of an equation f(x) = 0. It is started from two distinct estimates x_a and x_b for the root. It is an iterative procedure involving linear interpolation to a root. The iteration stops if f(x_b) is very small and then x_b is the solution. The procedure is given below. Observe that there is an expression which is missing and is marked by? Which is the suitable expression that is to be put in place of? So that it follows all steps of the secant method? \n Initialize: x_a, x_b, ε, N // ε = convergence indicator\n f_b = f(x_b) i = 0\n while (i < N and |f_b| > ε) do\n i = i + 1             // update counter\n x_t = ?                // missing expression for\n                         // intermediate value\n x_a = x_b             // reset x_a\n x_b = x_t              // reset x_b\n f_b = f(x_b)           // function value at new x_b\n end while\n if |f_b| > ε\n then            // loop is terminated with i = N\n write “Non-convergence”\n else\n write “return x_b”\n end if",
+   "options": [
+    "x_b – (f_b– f(x_a)) f_b/ (x_b – x_a)",
+    "x_a– (f_a– f(x_a)) f_a/ (x_b – x_a)",
+    "x_b – (f_b – x_a) f_b/ (x_b – f_b(x_a)",
+    "x_a – (x_b – x_a) f_a/ (f_b – f(x_a))"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 18,
+   "stem": "Suppose you are provided with the following function declaration in the C programming language.\n int partition (int a[ ], int n);\n The function treats the first element of a[] as a pivot, and rearranges the array so that all elements less than or equal to the pivot is in the left part of the array, and all elements greater than the pivot is in the right part. In addition, it moves the pivot so that the pivot is the last element of the left part. The return value is the number of elements in the left part. The following partially given function in the C programming language is used to find the kth smallest element in an array a[ ] of size n using the partition function. We assume k ≤ n\n int kth_smallest (int a[], int n, int k) \n { \n int left_end = partition (a, n); \n if (left_end+1==k) \n { \n     return a [left_end]; \n } \n if (left_end+1 > k) \n { \n     return kth_smallest (____________________); \n } \n else\n { \n     return kth_smallest (____________________); \n     } \n } \n  \n Q.\n The missing argument lists are respectively",
+   "options": [
+    "(a, left_end, k) and (a+left_end+1, n–left_end–1, k–left_end–1)",
+    "(a, left_end, k) and (a, n–left_end–1, k–left_end–1)",
+    "(a, left_end+1, N–left_end–1, K–left_end–1) and(a, left_end, k)",
+    "(a, n–left_end–1, k–left_end–1) and (a, left_end, k)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 19,
+   "stem": "Consider the problem of computing min-max in an unsorted array where min and max are minimum and maximum elements of array. Algorithm A1 can compute min-max in a1 comparisons without divide and conquer. Algorithm A2 can compute min-max in a2 comparisons by scanning the array linearly. What could be the relation between a1 and a2 considering the worst case scenarios?",
+   "options": [
+    "a1 < a2",
+    "a1 > a2",
+    "a1 = a2",
+    "Depends on the input"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When Divide and Conquer is used to find the minimum-maximum element in an array, Recurrence relation for the number of comparisons is \nT(n) = 2T(n/2) + 2 where 2 is for comparing the minimums as well the maximums of the left and right subarrays \nOn solving, T(n) = 1.5n - 2. \nWhile doing linear scan, it would take 2*(n-1) comparisons in the worst case to find both minimum as well maximum in one pass."
+  },
+  {
+   "n": 20,
+   "stem": "Consider the C program below.\n #include <stdio.h> \n int *A, stkTop; \n int stkFunc (int opcode, int val) \n { \n     static int size=0, stkTop=0; \n     switch (opcode) \n     { \n     case -1: \n         size = val; \n         break; \n     case 0: \n         if (stkTop < size ) A[stkTop++]=val; \n         break; \n     default: \n         if (stkTop) return A[--stkTop]; \n     } \n     return -1; \n } \n int main() \n { \n     int B[20]; \n     A=B; \n     stkTop = -1; \n     stkFunc (-1, 10); \n     stkFunc (0, 5); \n     stkFunc (0, 10); \n     printf (\"%d\\n\", stkFunc(1, 0)+ stkFunc(1, 0)); \n } \n The value printed by the above program is ___________",
+   "options": [
+    "15",
+    "10",
+    "27",
+    "9"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The code in main, basically initializes a stack of size 10, then pushes 5, then pushes 10.\nFinally the printf statement prints sum of two pop operations which is 10 + 5 = 15.\nstkFunc (-1, 10); // Initialize size as 10 stkFunc (0, 5); // push 5\nstkFunc (0, 10); // push 10\n// print sum of two pop\nprintf (\"%d\\n\", stkFunc(1, 0) + stkFunc(1, 0));"
+  }
+ ]
+}

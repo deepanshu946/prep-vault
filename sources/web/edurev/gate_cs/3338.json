@@ -1,0 +1,476 @@
+{
+ "url": "https://edurev.in/test/3338",
+ "title": "Test: Minimum Spanning Trees",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Minimum Spanning Trees - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "An undirected graph G(V, E) contains n ( n > 2 ) nodes named v1 , v2 ,….vn. Two nodes vi , vj are connected if and only if 0 < |i – j| <= 2. Each edge (vi, vj ) is assigned a weight i + j. A sample graph with n = 4 is shown below. What will be the cost of the minimum spanning tree (MST) of such a graph with n nodes?",
+   "options": [
+    "1/12(11n^2 – 5n)",
+    "n^2 – n + 1",
+    "6n – 11",
+    "2n + 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0554a7ab-f32c-498d-bcff-9cfad0d949c9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0554a7ab-f32c-498d-bcff-9cfad0d949c9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "The length of the path from v5 to v6 in the MST of previous question with n = 10 is",
+   "options": [
+    "11",
+    "25",
+    "31",
+    "41"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "Consider a complete undirected graph with vertex set {0, 1, 2, 3, 4}. Entry Wij in the matrix W below is the weight of the edge {i, j}. What is the minimum possible weight of a spanning tree T in this graph such that vertex 0 is a leaf node in the tree T?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2374a7d5-bfdd-44a5-96c9-563f2d1d6193_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2374a7d5-bfdd-44a5-96c9-563f2d1d6193_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To get the minimum spanning tree with vertex 0 as leaf, first remove 0th row and 0th column and then get the minimum spanning tree (MST) of the remaining graph. Once we have MST of the remaining graph, connect the MST to vertex 0 with the edge with minimum weight (we have two options as there are two 1s in 0th row)."
+  },
+  {
+   "n": 4,
+   "stem": "In the graph given in above question question, what is the minimum possible weight of a path P from vertex 1 to vertex 2 in this graph such that P contains at most 3 edges?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Path: 1 -> 0 -> 4 -> 2 Weight: 1 + 4 + 3"
+  },
+  {
+   "n": 5,
+   "stem": "An undirected graph G has n nodes. Its adjacency matrix is given by an n × n square matrix whose\n (i) diagonal elements are 0‘s and\n (ii) non-diagonal elements are 1‘s.\n which one of the following is TRUE?",
+   "options": [
+    "Graph G has no minimum spanning tree (MST)",
+    "Graph G has a unique MST of cost n-1",
+    "Graph G has multiple distinct MSTs, each of cost n-1",
+    "Graph G has multiple spanning trees of different costs"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following graph: \n \n  \n Q. Which one of the following cannot be the sequence of edges added, in that order, to a minimum spanning tree using Kruskal’s algorithm?",
+   "options": [
+    "(a—b),(d—f),(b—f),(d—c),(d—e)",
+    "(a—b),(d—f),(d—c),(b—f),(d—e)",
+    "(d—f),(a—b),(d—c),(b—f),(d—e)",
+    "(d—f),(a—b),(b—f),(d—e),(d—c)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/20137882-1036-4484-a2e9-ba5b14699c64_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/20137882-1036-4484-a2e9-ba5b14699c64_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The edge (d-e) cannot be considered before (d-c) in Kruskal's minimum spanning tree algorithm because Kruskal’s algorithm picks the edge with minimum weight from the current set of edges at each step."
+  },
+  {
+   "n": 7,
+   "stem": "Let G be an undirected connected graph with distinct edge weight. Let emax be the edge with maximum weight and emin the edge with minimum weight. Which of the following statements is false? (GATE CS 2000)",
+   "options": [
+    "Every minimum spanning tree of G must contain emin",
+    "If emax is in a minimum spanning tree, then its removal must disconnect G",
+    "No minimum spanning tree contains emax",
+    "G has a unique minimum spanning tree"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(a) and (b) are always true. (c) is false because (b) is true. (d) is true because all edge weights are distinct for G."
+  },
+  {
+   "n": 8,
+   "stem": "Consider a weighted complete graph G on the vertex set {v1,v2 ,v} such that the weight of the edge (v,,v) is 2|i-j|. The weight of a minimum spanning tree of G is:",
+   "options": [
+    "n - 1",
+    "2n - 2",
+    "^nC_2",
+    "2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Minimum spanning tree of such a graph is\n\nWeight of the minimum spanning tree = 2|2 - 1| + 2|3 - 2| + 2|4 - 3| + 2|5 - 4| .... + 2| n - (n-1) | = 2n - 2"
+  },
+  {
+   "n": 9,
+   "stem": "Let G be a weighted graph with edge weights greater than one and G'be the graph constructed by squaring the weights of edges in G. Let T and T' be the minimum spanning trees of G and G', respectively, with total weights t and t'. Which of the following statements is TRUE?",
+   "options": [
+    "T' = T with total weight t' = t^2",
+    "T' = T with total weight t' < t^2",
+    "T' != T but total weight t' = t^2",
+    "None of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Squaring the weights of the edges in a weighted graph will not change the minimum spanning tree. Assume the opposite to obtain a contradiction. If the minimum spanning tree changes then at least one edge from the old graph G in the old minimum spanning tree T must be replaced by a new edge in tree T' from the graph G' with squared edge weights. The new edge from G' must have a lower weight than the edge from G. This implies that there exists some weights C1 and C2 such that C1 < C2 and C12 >= C22. This is a contradiction. Sums of squares of two or more numbers is always smaller than square of sum. Example: 2^2 + 2^2 < (4)^2 But there is one counter example when the graph has only one edge. In that case, the two values are same."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the following graph: \n \n  \n Q. Which one of the following is NOT the sequence of edges added to the minimum spanning tree using Kruskal's algorithm?",
+   "options": [
+    "(b,e)(e,f)(a,c)(b,c)(f,g)(c,d)",
+    "(b,e)(e,f)(a,c)(f,g)(b,c)(c,d)",
+    "(b,e)(a,c)(e,f)(b,c)(f,g)(c,d)",
+    "(b,e)(e,f)(b,c)(a,c)(f,g)(c,d)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8c07a14d-11a4-4405-99af-ad11e77bf765_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8c07a14d-11a4-4405-99af-ad11e77bf765_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the sequence (b, e) (e, f) (b, c) (a, c) (f, g) (c, d) given option D, the edge (a, c) of weight 4 comes after (b, c) of weight 3. In Kruskal's Minimum Spanning Tree Algorithm, we first sort all edges, then consider edges in sorted order, so a higher weight edge cannot come before a lower weight edge."
+  },
+  {
+   "n": 11,
+   "stem": "The number of distinct minimum spanning trees for the weighted graph below is ____",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0d226770-1a8f-48e8-ab2d-7c88b13035e4_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0d226770-1a8f-48e8-ab2d-7c88b13035e4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Below diagram shows a minimum spanning tree. Highlighted (in green) are the edges picked to make the MST.\n\nIn the right side of MST, we could either pick edge ‘a’ or ‘b’. In the left side, we could either pick ‘c’ or ‘d’ or ‘e’ in MST. There are 2 options for one edge to be picked and 3 options for another edge to be picked. Therefore, total 2*3 possible MSTs."
+  },
+  {
+   "n": 12,
+   "stem": "Let s and t be two vertices in a undirected graph G + (V, E) having distinct positive edge weights. Let [X, Y] be a partition of V such that s ∈ X and t ∈ Y. Consider the edge e having the minimum weight amongst all those edges that have one vertex in X and one vertex in Y The edge e must definitely belong to:",
+   "options": [
+    "the minimum weighted spanning tree of G",
+    "the weighted shortest path from s to t",
+    "each path from s to t",
+    "the weighted longest path from s to t"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The minimum weight edge on any s-t cut is always part of MST. This is called Cut Property. This is the idea used in Prim's algorithm. The minimum weight cut edge is always a minimum spanning tree edge. Why B (the weighted shortest path from s to t) is not an answer? See below example, edge 4 (lightest in highlighted red cut from s to t) is not part of shortest path."
+  },
+  {
+   "n": 13,
+   "stem": "What is the weight of a minimum spanning tree of the following graph ?",
+   "options": [
+    "29",
+    "31",
+    "38",
+    "41"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5d8fe73e-9676-41a0-bb2c-d4d58a8c43ed_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5d8fe73e-9676-41a0-bb2c-d4d58a8c43ed_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(a,c), (a,d), (d,b), (b,g), (g,h), (h,f), (h,i), (i,j), (i,e) = 31   Background required - Minimum Spanning Tree (Prims / Kruskal) In these type of questions, always go for kruskal’s algorithm to find out the the minimum spanning tree as it is easy and there are less chances of doing silly mistakes. Algorithm: Always pick the minimum edge weight and try to add to current forest (Collection of Trees) if no cycle is formed else discard. As soon as u have added n-1 edges to the forest, stop and you have got your minimum spanning tree. See the below image for construction of MST of this question.\n\nWeight of minimum spanning tree = Sum of all the edges in Minimum Spanning tree = 31"
+  },
+  {
+   "n": 14,
+   "stem": "Consider an undirected unweighted graph G. Let a breadth-first traversal of G be done starting from a node r. Let d(r, u) and d(r, v) be the lengths of the shortest paths from r to u and v respectively in G. If u is visited before v during the breadth-first traversal, which of the following statements is correct?",
+   "options": [
+    "d(r, u) < d(r, v)",
+    "d(r, u) > d(r, v)",
+    "d(r, u) <= (r, v)",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 15,
+   "stem": "The graph shown below 8 edges with distinct integer edge weights. The minimum spanning tree (MST) is of weight 36 and contains the edges: {(A, C), (B, C), (B, E), (E, F), (D, F)}. The edge weights of only those edges which are in the MST are given in the figure shown below. The minimum possible sum of weights of all 8 edges of this graph is ______________.",
+   "options": [
+    "66",
+    "69",
+    "68",
+    "70"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_124facef-dcc8-4bc8-90be-09283562e6ee_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_124facef-dcc8-4bc8-90be-09283562e6ee_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In every cycle, the weight of an edge that is not part of MST must by greater than or equal to weights of other edges which are part of MST. Since all edge weights are distinct, the weight must be greater. So the minimum possible weight of ED is 7, minimum possible weight of CD is 16 and minimum possible weight of AB is 10. Therefore minimum possible sum of weights is 69."
+  },
+  {
+   "n": 16,
+   "stem": "Let G be connected undirected graph of 100 vertices and 300 edges. The weight of a minimum spanning tree of G is 500. When the weight of each edge of G is increased by five, the weight of a minimum spanning tree becomes ________.",
+   "options": [
+    "1000",
+    "995",
+    "2000",
+    "1995"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since there are 100 vertices, there must be 99 edges in Minimum Spanning Tree (MST). When weight of every edge is increased by 5, the increment in weight of MST is = 99 * 5 = 495 So new weight of MST is 500 + 495 which is 995"
+  },
+  {
+   "n": 17,
+   "stem": "Let G be a weighted connected undirected graph with distinct positive edge weights. If every edge weight is increased by the same value, then which of the following statements is/are TRUE?\n P: Minimum spanning tree of G does not change\n Q: Shortest path between any pair of vertices does not change",
+   "options": [
+    "P only",
+    "Q only",
+    "Neither P nor Q",
+    "Both P and Q"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The shortest path may change. The reason is, there may be different number of edges in different paths from s to t. For example, let shortest path be of weight 15 and has 5 edges. Let there be another path with 2 edges and total weight 25. The weight of the shortest path is increased by 5*10 and becomes 15 + 50. Weight of the other path is increased by 2*10 and becomes 25 + 20. So the shortest path changes to the other path with weight as 45. The Minimum Spanning Tree doesn't change. Remember the Kruskal's algorithm where we sort the edges first. IF we increase all weights, then order of edges won't change."
+  },
+  {
+   "n": 18,
+   "stem": "Let G be a complete undirected graph on 4 vertices, having 6 edges with weights being 1, 2, 3, 4, 5, and 6. The maximum possible weight that a minimum weight spanning tree of G can have is.",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "One graph that has maximum possible weight of spanning tree"
+  },
+  {
+   "n": 19,
+   "stem": "G = (V, E) is an undirected simple graph in which each edge has a distinct weight, and e is a particular edge of G. Which of the following statements about the minimum spanning trees (MSTs) of G is/are TRUE\n I. If e is the lightest edge of some cycle in G, then every MST of G includes e\n II. If e is the heaviest edge of some cycle in G, then every MST of G excludes e",
+   "options": [
+    "I only",
+    "II only",
+    "both I and II",
+    "neither I nor II"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I is NOT true. Let G=(V, E) be a rectangular graph where V = {a, b, c, d} and E = {ab, bc, cd, da, ac}. Let the edges have weights: ab = 1, bc = 2, cd = 4, da = 5, ac = 3. Then, clearly, ac is the lightest edge of the cycle cdac, however, the MST abcd with cost 7 (= ab + bc + cd) does not include it. Let the edges have weights: ab = 6, bc - 7, cd = 4, da = 5, ac = 3. Then, again, ac is the lightest edge of the cycle cdac, and, the MST bacd with cost 13 (= ba + ac + cd) includes it. So, the MSTs of G may or may not include the lightest edge.\nII is true Let the heavies edge be e. Suppose the minimum spanning tree which contains e. If we add one more edge to the spanning tree we will create a cycle. Suppose we add edge e' to the spanning tree which generated cycle C. We can reduce the cost of the minimum spanning tree if we choose an edge other than e from C for removal which implies that e must not be in minimum spanning tree and we get a contradiction."
+  },
+  {
+   "n": 20,
+   "stem": "What is the largest integer m such that every simple connected graph with n vertices and n edges contains at least m different spanning trees?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "n"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A graph is connected iff all nodes can be traversed from each node. For a graph with n nodes, there will be n-1 minimum number of edges. \nGiven that there are n edges, that means a cycle is there in the graph.\nThe simplex graph with these conditions may be:\n\nNow we can make a different spanning tree by removing one edge from the cycle, one at a time.\nMinimum cycle length can be 3, So, there must be atleast 3 spanning trees in any such Graph."
+  }
+ ]
+}

@@ -1,0 +1,438 @@
+{
+ "url": "https://edurev.in/test/3342",
+ "title": "Test: Process- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Process- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the following code fragment:\n if (fork() == 0)\n { a = a + 5; printf(\"%d,%d \", a, &a); }\n else { a = a –5; printf(\"%d, %d \", a, &a); }\n Let u, v be the values printed by the parent process, and x, y be the values printed by the child process. Which one of the following is TRUE?",
+   "options": [
+    "u = x + 10 and v = y",
+    "u = x + 10 and v != y",
+    "u + 10 = x and v = y",
+    "u + 10 = x and v != y"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "fork() returns 0 in child process and process ID of child process in parent process. In Child (x), a = a + 5 In Parent (u), a = a – 5; Therefore x = u + 10. The physical addresses of ‘a’ in parent and child must be different. But our program accesses virtual addresses (assuming we are running on an OS that uses virtual memory). The child process gets an exact copy of parent process and virtual address of ‘a’ doesn’t change in child process. Therefore, we get same addresses in both parent and child. See this run for example."
+  },
+  {
+   "n": 2,
+   "stem": "The atomic fetch-and-set x, y instruction unconditionally sets the memory location x to 1 and fetches the old value of x in y without allowing any intervening access to the memory location x. consider the following implementation of P and V functions on a binary semaphore .\n void P (binary_semaphore *s) {\n      unsigned y;\n      unsigned *x = &(s->value);\n      do {\n            fetch-and-set x, y;\n       } while (y);\n }\n void V (binary_semaphore *s) {\n     S->value = 0;\n }\n  \n Q. Which one of the following is true?",
+   "options": [
+    "The implementation may not work if context switching is disabled in P.",
+    "Instead of using fetch-and-set, a pair of normal load/store can be used",
+    "The implementation of V is wrong",
+    "The code does not implement a binary semaphore"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us talk about the operation P(). It stores the value of s in x, then it fetches the old value of x, stores it in y and sets x as 1. The while loop of a process will continue forever if some other process doesn't execute V() and sets the value of s as 0. If context switching is disabled in P, the while loop will run forever as no other process will be able to execute V()."
+  },
+  {
+   "n": 3,
+   "stem": "Three concurrent processes X, Y, and Z execute three different code segments that access and update certain shared variables. Process X executes the P operation (i.e., wait) on semaphores a, b and c; process Y executes the P operation on semaphores b, c and d; process Z executes the P operation on semaphores c, d, and a before entering the respective code segments. After completing the execution of its code segment, each process invokes the V operation (i.e., signal) on its three semaphores. All semaphores are binary semaphores initialized to one. Which one of the following represents a deadlockfree order of invoking the P operations by the processes?",
+   "options": [
+    "X: P(a)P(b)P(c) Y:P(b)P(c)P(d) Z:P(c)P(d)P(a)",
+    "X: P(b)P(a)P(c) Y:P(b)P(c)P(d) Z:P(a)P(c)P(d)",
+    "X: P(b)P(a)P(c) Y:P(c)P(b)P(d) Z:P(a)P(c)P(d)",
+    "X: P(a)P(b)P(c) Y:P(c)P(b)P(d) Z:P(c)P(d)P(a)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option A can cause deadlock. Imagine a situation process X has acquired a, process Y has acquired b and process Z has acquired c and d. There is circular wait now. Option C can also cause deadlock. Imagine a situation process X has acquired b, process Y has acquired c and process Z has acquired a. There is circular wait now. Option D can also cause deadlock. Imagine a situation process X has acquired a and b, process Y has acquired c. X and Y circularly waiting for each other.\nA) for example here all 3 processes are concurrent so X will get semaphore a, Y will get b and Z will get c, now X is blocked for b, Y is blocked for c, Z gets d and blocked for a. Thus it will lead to deadlock. Similarly one can figure out that for B) completion order is Z,X then Y."
+  },
+  {
+   "n": 4,
+   "stem": "A shared variable x, initialized to zero, is operated on by four concurrent processes W, X, Y, Z as follows. Each of the processes W and X reads x from memory, increments by one, stores it to memory, and then terminates. Each of the processes Y and Z reads x from memory, decrements by two, stores it to memory, and then terminates. Each process before reading x invokes the P operation (i.e., wait) on a counting semaphore S and invokes the V operation (i.e., signal) on the semaphore S after storing x to memory. Semaphore S is initialized to two. What is the maximum possible value of x after all processes complete execution?",
+   "options": [
+    "-2",
+    "-1",
+    "1",
+    "2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Processes can run in many ways, below is one of the cases in which x attains max value\nSemaphore S is initialized to 2 Process W executes S=1, x=1 but it doesn't update the x variable.\nThen process Y executes S=0, it decrements x, now x= -2 and signal semaphore S=1\nNow process Z executes s=0, x=-4, signal semaphore S=1\nNow process W updates x=1, S=2 Then process X executes X=2\nSo correct option is D"
+  },
+  {
+   "n": 5,
+   "stem": "A certain computation generates two arrays a and b such that a[i]=f(i) for 0 ≤ i < n and b[i]=g(a[i]) for 0 ≤ i < n. Suppose this computation is decomposed into two concurrent processes X and Y such that X computes the array a and Y computes the array b. The processes employ two binary semaphores R and S, both initialized to zero. The array a is shared by the two processes. The structures of the processes are shown below.\n Process X:                        Process Y:\n private i;                              private i;\n for (i=0; i < n; i++) {             for (i=0; i < n; i++) {\n      a[i] = f(i);                             EntryY(R, S);\n      ExitX(R, S);                        b[i]=g(a[i]);\n }                                            }\n  \n Q. Which one of the following represents the CORRECT implementations of ExitX and EntryY?",
+   "options": [
+    "ExitX(R, S) {\n     P(R);\n     V(S);\n }\n EntryY (R, S) {\n     P(S);\n     V(R);\n }",
+    "ExitX(R, S) {\n     V(R);\n     V(S);\n }\n EntryY(R, S) {\n     P(R);\n     P(S);\n }",
+    "ExitX(R, S) {\n    P(S);\n    V(R);\n }\n EntryY(R, S) {\n    V(S);\n    P(R);\n }",
+    "ExitX(R, S) {\n     V(R);\n     P(S);\n }\n EntryY(R, S) {\n     V(S);\n     P(R);\n }"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The purpose here is neither the deadlock should occur nor the binary semaphores be assigned value greater than one.\nA leads to deadlock\nB can increase value of semaphores b/w 1 to n\nD may increase the value of semaphore R and S to 2 in some cases"
+  },
+  {
+   "n": 6,
+   "stem": "Consider a computer system with n processes and a single resource type. Each process requires a maximum of 4 units of this resource to complete its execution. The total number of resource units available in the system is 10. What is the maximum value of n for which the system is guaranteed to be deadlock-free?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To ensure that a system is guaranteed to be deadlock-free, the total number of resources must be strictly greater than the maximum resources required by all processes in the worst-case scenario.\nLet the number of processes be n.\nTotal available resources, R = 10.\nMaximum resource requirement per process, M = 4.\nIn the worst-case scenario for deadlock, each process acquires exactly one less than its maximum requirement. So, each process holds M − 1 resources.\nTotal resources held in this worst-case scenario = n × (M − 1).\nIf there is at least 1 more resource available in the system, then at least one process can get its required resource, complete its execution, and release all its resources, thereby breaking the circular wait and avoiding deadlock.\nCondition for a guaranteed deadlock-free system:\nn × (M − 1) + 1 ≤ R\nSubstituting the given values:\nn × (4 − 1) + 1 ≤ 10\n3n + 1 ≤ 10\n3n ≤ 9\nn ≤ 3\nThus, the maximum value of n for which the system is guaranteed to be deadlock-free is 3."
+  },
+  {
+   "n": 7,
+   "stem": "A counting semaphore S is initialized to 8. Then, 24 P (wait) operations and 14 V (signal) operations are performed on S. Assuming no other operations are performed on S, what is the number of processes currently blocked on the semaphore S?",
+   "options": [
+    "0",
+    "2",
+    "4",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The value of a counting semaphore indicates the number of available resources. When the value is negative, its magnitude represents the number of processes currently waiting (blocked) in the semaphore's queue.\nGiven:\nInitial value of semaphore, S = 8\nNumber of P (wait) operations = 24. (Each P operation decrements the semaphore value by 1)\nNumber of V (signal) operations = 14. (Each V operation increments the semaphore value by 1)\nThe final value of the semaphore after these operations can be calculated as:\nS_final = S_initial − (Number of P operations) + (Number of V operations)\nS_final = 8 − 24 + 14\nS_final = −16 + 14 = −2\nSince the final value of the semaphore is −2, the absolute value indicates the number of blocked processes.\nTherefore, the number of processes currently blocked on the semaphore S is 2."
+  },
+  {
+   "n": 8,
+   "stem": "Fetch_And_Add(X,i) is an atomic Read-Modify-Write instruction that reads the value of memory location X, increments it by the value i, and returns the old value of X. It is used in the pseudocode shown below to implement a busy-wait lock. L is an unsigned integer shared variable initialized to 0. The value of 0 corresponds to lock being available, while any non-zero value corresponds to the lock being not available.\n AcquireLock(L){\n               while (Fetch_And_Add(L,1))\n                          L = 1;\n }\n ReleaseLock(L){\n                          L = 0;\n }\n  \n This implementation",
+   "options": [
+    "fails as L can overflow",
+    "fails as L can take on a non-zero value when the lock is actually available",
+    "works correctly but may starve some processes",
+    "works correctly without starvation"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Take closer look the below while loop.\nwhile (Fetch_And_Add(L,1))\n               L = 1; // A waiting process can be here just after\n                       // the lock is released, and can make L = 1.\nConsider a situation where a process has just released the lock and made L = 0. Let there be one more process waiting for the lock, means executing the AcquireLock() function. Just after the L was made 0, let the waiting processes executed the line L = 1. Now, the lock is available and L = 1. Since L is 1, the waiting process (and any other future coming processes) can not come out of the while loop. The above problem can be resolved by changing the AcuireLock() to following.\nAcquireLock(L){\n             while (Fetch_And_Add(L,1))\n              { // Do Nothing }\n}"
+  },
+  {
+   "n": 9,
+   "stem": "A thread is usually defined as a \"light weight process\" because an operating system (OS) maintains smaller data structures for a thread than for a process. In relation to this, which of the following is TRUE?",
+   "options": [
+    "On per-thread basis, the OS maintains only CPU register state",
+    "The OS does not maintain a separate stack for each thread",
+    "On per-thread basis, the OS does not maintain virtual memory state",
+    "On per-thread basis, the OS maintains only scheduling and accounting information"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Threads share address space of Process. Virtually memory is concerned with processes not with Threads. A thread is a basic unit of CPU utilization, consisting of a program counter, a stack, and a set of registers, (and a thread ID.) As you can see, for a single thread of control - there is one program counter, and one sequence of instructions that can be carried out at any given time and for multi-threaded applications-there are multiple threads within a single process, each having their own program counter, stack and set of registers, but sharing common code, data, and certain structures such as open files.\n\nOption (A): as you can see in the above diagram, NOT ONLY CPU Register but stack and code files, data files are also maintained. So, option (A) is not correct as it says OS maintains only CPU register state.\nOption (B): according to option (B), OS does not maintain a separate stack for each thread. But as you can see in above diagram, for each thread, separate stack is maintained. So this option is also incorrect.\nOption (C): according to option (C), the OS does not maintain virtual memory state. And It is correct as Os does not maintain any virtual memory state for individual thread.\nOption (D): according to option (D), the OS maintains only scheduling and accounting information. But it is not correct as it contains other information like cpu registers stack, program counters, data files, code files are also maintained."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the methods used by processes P1 and P2 for accessing their critical sections whenever needed, as given below. The initial values of shared boolean variables S1 and S2 are randomly assigned.\n Method Used by P1\n while (S1 == S2) ;\n Critica1 Section\n S1 = S2;\n Method Used by P2\n while (S1 != S2) ;\n Critica1 Section\n S2 = not (S1);\n  \n Q. Which one of the following statements describes the properties achieved?",
+   "options": [
+    "Mutual exclusion but not progress",
+    "Progress but not mutual exclusion",
+    "Neither mutual exclusion nor progress",
+    "Both mutual exclusion and progress"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Mutual Exclusion: A way of making sure that if one process is using a shared modifiable data, the other processes will be excluded from doing the same thing. while one process executes the shared variable, all other processes desiring to do so at the same time moment should be kept waiting; when that process has finished executing the shared variable, one of the processes waiting; while that process has finished executing the shared variable, one of the processes waiting to do so should be allowed to proceed. In this fashion, each process executing the shared data (variables) excludes all others from doing so simultaneously. This is called Mutual Exclusion.\nProgress Requirement: If no process is executing in its critical section and there exist some processes that wish to enter their critical section, then the selection of the processes that will enter the critical section next cannot be postponed indefinitely.\nSolution: It can be easily observed that the Mutual Exclusion requirement is satisfied by the above solution, P1 can enter critical section only if S1 is not equal to S2, and P2 can enter critical section only if S1 is equal to S2. But here Progress Requirement is not satisfied. Suppose when s1=1 and s2=0 and process p1 is not interested to enter into critical section but p2 want to enter critical section. P2 is not able to enter critical section in this as only when p1 finishes execution, then only p2 can enter (then only s1 = s2 condition be satisfied). Progress will not be satisfied when any process which is not interested to enter into the critical section will not allow other interested process to enter into the critical section."
+  },
+  {
+   "n": 11,
+   "stem": "The enter_CS() and leave_CS() functions to implement critical section of a process are realized using test-and-set instruction as follows:\n void enter_CS(X)\n {\n          while test-and-set(X) ;\n }\n void leave_CS(X)\n {\n      X = 0;\n }\n  \n Q. In the above solution, X is a memory location associated with the CS and is initialized to 0. Now consider the following statements: I. The above solution to CS problem is deadlock-free II. The solution is starvation free. III. The processes enter CS in FIFO order. IV More than one process can enter CS at the same time. Which of the above statements is TRUE?",
+   "options": [
+    "I only",
+    "I and II",
+    "II and III",
+    "IV only"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The above solution is a simple test-and-set solution that makes sure that deadlock doesn’t occur, but it doesn’t use any queue to avoid starvation or to have FIFO order."
+  },
+  {
+   "n": 12,
+   "stem": "Consider a computer system with n CPUs and k processes, where k > n. Which of the following statements is FALSE?",
+   "options": [],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let us evaluate each statement given the system has n CPUs and k processes, where k > n:\nOption A (True): The maximum number of processes in the blocked state is k. It is entirely possible that all k processes in the system are simultaneously waiting for I/O operations or some event, meaning all of them can be in the blocked state at the same time.\nOption B (True): The minimum number of processes in the running state is 0. If all processes in the system are blocked or suspended, there will be no process ready to execute, leaving 0 processes in the running state.\nOption C (False): The maximum number of processes in the running state is k. At any given time, a single CPU can execute at most one process. Since there are n CPUs, the maximum number of processes that can be in the running state simultaneously is n. Since k > n, it is physically impossible to have k processes running at the same time.\nOption D (True): The maximum number of processes in the running state is n. As explained above, the number of concurrently running processes is bounded by the number of CPUs available.\nSince the question asks for the FALSE statement, the correct choice is Option C."
+  },
+  {
+   "n": 13,
+   "stem": "The P and V operations on counting semaphores, where s is a counting semaphore, are defined as follows:\n P(s) : s = s - 1;\n    if (s < 0) then wait;\n V(s) : s = s + 1;\n     if (s <= 0) then wakeup a process waiting on s;\n Assume that Pb and Vb the wait and signal operations on binary semaphores are provided. Two binary semaphores Xb and Yb are used to implement the semaphore operations P(s) and V(s) as follows:\n P(s) : Pb(Xb);\n     s = s - 1;\n    if (s < 0) {\n   Vb(Xb) ;\n   Pb(Yb) ;\n }\n else Vb(Xb);\n \n V(s) : Pb(Xb) ;\n     s = s + 1;\n     if (s <= 0) Vb(Yb) ;\n Vb(Xb) ;\n \n The initial values of Xb and Yb are respectively",
+   "options": [
+    "0 and 0",
+    "0 and 1",
+    "1 and 0",
+    "1 and 1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Suppose Xb = 0, then because of P(s): Pb(Xb) operation, Xb will be -1 and processs will get blocked as it will enter into waiting section. So, Xb will be one. Suppose s=2(means 2 process are accessing shared resource), taking Xb as 1,\nfirst P(s): Pb(Xb) operation will make Xb as zero. s will be 1 and Then Vb(Xb) operation will be executed which will increase the count of Xb as one. Then same process will be repeated making Xb as one and s as zero.\nNow suppose one more process comes, then Xb will be 1 but s will be -1 which will make this process go into loop (s <0) and will result into calling Vb(Xb) and Pb(Yb) operations. Vb(Xb) will result into Xb as 2 and Pb(Yb) will result into decrementing the value of Yb.\ncase 1: if Yb has value as 0, it will be -1 and it will go into waiting and will be blocked.total 2 process will access shared resource (according to counting semaphore, max 3 process can access shared resource) and value of s is -1 means only 1 process will be waiting for resources and just now, one process got blocked. So it is still true.\ncase 2: if Yb has value as 1, it will be 0. Total 3 process will access shared resource (according to counting semaphore, max 3 process can access shared resource) and value of s is -1 means only 1 process will be waiting for resources and but there is no process waiting for resources.So it is false."
+  },
+  {
+   "n": 14,
+   "stem": "Information about a process is maintained in a ______.",
+   "options": [
+    "Stack",
+    "Translation Lookaside Buffer",
+    "Process Control Block",
+    "Program Control Block"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Process control block: It is a data structure that is maintained by the Operating System for every process. A process state is a condition of the process at a specific instant of time. Every process is represented in the operating system by a process control block, which is also called a task control block.\nHence the correct answer is process control block."
+  },
+  {
+   "n": 15,
+   "stem": "A process executes the following code\n for (i = 0; i < n; i++) fork();\n The total number of child processes created is",
+   "options": [
+    "n",
+    "2^n - 1",
+    "2^n",
+    "2^(n+1) - 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we sum all levels of above tree for i = 0 to n-1, we get 2^n - 1. So there will be 2^n – 1 child processes. Also see this post for more details."
+  },
+  {
+   "n": 16,
+   "stem": "Which of the following types of operating systems is non- interactive?",
+   "options": [
+    "Multitasking operating system",
+    "Multi-user operating system",
+    "Batch processing operating system",
+    "Multiprogramming operating system"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Batch Operating System does not interact with the computer directly. There is an operator which takes similar jobs having the same requirement and group them into batches. It is the responsibility of the operator to sort jobs with similar needs.\n\nHence the correct answer is the Batch processing operating system."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the following statements about user level threads and kernel level threads. Which one of the following statement is FALSE?",
+   "options": [
+    "Context switch time is longer for kernel level threads than for user level threads.",
+    "User level threads do not need any hardware support.",
+    "Related kernel level threads can be scheduled on different processors in a multi-processor system.",
+    "Blocking one kernel level thread blocks all related threads."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Kernel level threads are managed by the OS, therefore, thread operations are implemented in the kernel code. Kernel level threads can also utilize multiprocessor systems by splitting threads on different processors. If one thread blocks it does not cause the entire process to block. Kernel level threads have disadvantages as well. They are slower than user level threads due to the management overhead. Kernel level context switch involves more steps than just saving some registers. Finally, they are not portable because the implementation is operating system dependent.\nOption (A): Context switch time is longer for kernel level threads than for user level threads. True, As User level threads are managed by user and Kernel level threads are managed by OS. There are many overheads involved in Kernel level thread management, which are not present in User level thread management. So context switch time is longer for kernel level threads than for user level threads.\nOption (B): User level threads do not need any hardware support True, as User level threads are managed by user and implemented by Libraries, User level threads do not need any hardware support.\nOption (C): Related kernel level threads can be scheduled on different processors in a multi- processor system. This is true.\nOption (D): Blocking one kernel level thread blocks all related threads. false, since kernel level threads are managed by operating system, if one thread blocks, it does not cause all threads or entire process to block."
+  },
+  {
+   "n": 18,
+   "stem": "Which of the following components of an operating system is responsible for giving control of the CPU to the process selected by the short-term scheduler?",
+   "options": [
+    "Interrupt handler",
+    "Dispatcher",
+    "Medium-term scheduler",
+    "Job scheduler"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the context of operating system process management, the correct component is the Dispatcher.\nShort-term scheduler: Also known as the CPU scheduler, it selects a process from the ready queue that is ready to execute and decides to allocate the CPU to it. However, it does not perform the actual context switch.\nDispatcher: This is the module that actually gives control of the CPU to the process selected by the short-term scheduler. It performs the following functions: Context switching: Saving the state of the currently running process and loading the saved state of the newly selected process.\n Switching to user mode.\n Jumping to the proper location: Restarting the user program from exactly where it left off.\n \nInterrupt handler: Responsible for managing hardware or software interrupts, but not for scheduling process transitions.\nMedium-term scheduler: Responsible for swapping processes in and out of main memory.\nJob scheduler (Long-term scheduler): Determines which programs are admitted to the system for processing and brings them into the ready queue.\nTherefore, the dispatcher is responsible for handing over control of the CPU to the chosen process."
+  },
+  {
+   "n": 19,
+   "stem": "Two processes, P1 and P2, need to access a critical section of code. Consider the following synchronization construct used by the processes:Here, wants1 and wants2 are shared variables, which are initialized to false. Which one of the following statements is TRUE about the above construct?v\n    /* P1 */\n while (true) {\n      wants1 = true;\n      while (wants2 == true);\n      /* Critical\n          Section */\n     wants1=false;\n }\n /* Remainder section */\n /* P2 */\n while (true) {\n     wants2 = true;\n     while (wants1==true);\n      /* Critical\n         Section */\n      wants2 = false;\n }\n /* Remainder section */",
+   "options": [
+    "It does not ensure mutual exclusion.",
+    "It does not ensure bounded waiting.",
+    "It requires that processes enter the critical section in strict alternation.",
+    "It does not prevent deadlocks, but ensures mutual exclusion."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Bounded waiting :There exists a bound, or limit, on the number of times other processes are allowed to enter their critical sections after a process has made request to enter its critical section and before that request is granted. mutual exclusion prevents simultaneous access to a shared resource. This concept is used in concurrent programming with a critical section, a piece of code in which processes or threads access a shared resource. Solution: Two processes, P1 and P2, need to access a critical section of code. Here, wants1 and wants2 are shared variables, which are initialized to false. Now, when both wants1 and wants2 become true, both process p1 and p2 enter in while loop and waiting for each other to finish. This while loop run indefinitely which leads to deadlock. Now, Assume P1 is in critical section (it means wants1=true, wants2 can be anything, true or false). So this ensures that p2 won’t enter in critical section and vice versa. This satisfies the property of mutual exclusion. Here bounded waiting condition is also satisfied as there is a bound on the number of process which gets access to critical section after a process request access to it."
+  },
+  {
+   "n": 20,
+   "stem": "What name is given to a program in execution?",
+   "options": [
+    "Process",
+    "Data load",
+    "Program",
+    "Mutex"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A process is the instance of a computer program that is being executed. It contains the program code and its activity. A process may be made up of multiple threads of execution that execute instructions concurrently.\nProgram in execution is called process. The process is an active entity.\nHence the correct answer is process."
+  }
+ ]
+}

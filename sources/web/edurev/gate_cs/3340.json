@@ -1,0 +1,488 @@
+{
+ "url": "https://edurev.in/test/3340",
+ "title": "Test: Parsing- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Parsing- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the maximum number of reduce moves that can be taken by a bottom-up parser for a grammar with no epsilon- and unit-production (i.e., of type A -> є and A -> a) to parse a string with n tokens?",
+   "options": [
+    "n/2",
+    "n-1",
+    "2n-1",
+    "2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the following two sets of LR(1) items of an LR(1) grammar.\n X -> c.X, c/d\n X -> .cX, c/d\n X -> .d, c/d\n X -> c.X, $\n X -> .cX, $\n X -> .d, $\n Q. Which of the following statements related to merging of the two sets in the corresponding LALR parser is/are FALSE?\n 1. Cannot be merged since look aheads are different.\n 2. Can be merged but will result in S-R conflict.\n 3. Can be merged but will result in R-R conflict.\n 4. Cannot be merged since goto on c will lead to two different sets.",
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 4 only",
+    "1, 2, 3, and 4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given two LR(1) set of items are :\nX -> c.X, c/d\nX -> .cX, c/d\nX -> .d, c/d\nand\nX -> c.X, $\nX -> .cX, $\nX -> .d, $\nThe symbols/terminals after the comma are Look-Ahead symbols. These are the sets of LR(1) (LR(1) is also called CLR(1)) items. The LALR(1) parser combines those set of LR(1) items which are identical with respect to their 1st component but different with respect to their 2nd component. In a production rule of a LR(1) set of items, (A -> B , c) , A->B is the 1st component , and the Look-Ahead set of symbols, which is c here, is the second component. Now we can see that in the sets given, 1st component of the corresponding production rule is identical in both sets, and they only differ in 2nd component (i.e. their look-ahead symbols) hence we can combine these sets to make a a single set which would be :\nX -> c.X, c/d/$\nX -> .cX, c/d/$\nX -> .d, c/d/$\nThis is done to reduce the total number of parser states. Now we can check the statements given. Statement 1 : The statement is false, as merging has been done because 2nd components i.e. look-ahead were different. Statement 2 : In the merged set, we can't see any Shift-Reduce conflict ( because no reduction even possible, reduction would be possible when a production of form P -> q. is present) Statement 3 : In the merged set, we can't see any Reduce-Reduce conflict ( same reason as above, no reduction even possible, so no chances of R-R conflict ) Statement 4: This statement is also wrong, because goto is carried on Non-Terminals symbols, not on terminal symbols, and c is a terminal symbol. Thus, all statements are wrong, hence option D."
+  },
+  {
+   "n": 3,
+   "stem": "For the grammar below, a partial LL(1) parsing table is also presented along with the grammar. Entries that need to be filled are indicated as E1, E2, and E3. ∈ is the empty string, $ indicates end of input, and, | separates alternate right hand sides of productions.",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_48a1362b-42ac-4cd5-9067-aa4add13e223_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3c54779e-7080-465b-97a1-c3c99f346d88_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e8c8216c-ff9a-4e75-98f3-aee3e02a4f18_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_18e9e52a-cc89-4b8a-bb71-4bd8cc3d1f71_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e46889e0-1880-4246-802a-50624bed1179_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_31a6c811-2f49-47ce-9c4c-498b4749fce9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_48a1362b-42ac-4cd5-9067-aa4add13e223_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3c54779e-7080-465b-97a1-c3c99f346d88_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e8c8216c-ff9a-4e75-98f3-aee3e02a4f18_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_18e9e52a-cc89-4b8a-bb71-4bd8cc3d1f71_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e46889e0-1880-4246-802a-50624bed1179_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_31a6c811-2f49-47ce-9c4c-498b4749fce9_lg.PNG"
+    ]
+   ],
+   "explanation": "First(X) - It is the set of terminals that begin the strings derivable from X.\nFollow(X) - It is the set of terminals that can appear immediately to the right of X in some sentential form.\nNow in the above question,\nFIRST(S) = {a, b, epsilon} FIRST(A) = FIRST(S) = {a, b, epsilon} FIRST(B) = FIRST(S) = {a, b, epsilon}\nFOLLOW (A) = {b , a}\nFOLLOW (S) = {$} U FOLLOW (A) = {b , a , $}\nFOLLOW (B) = FOLLOW (S) = {b ,a , $}\nepsilon corresponds to empty string."
+  },
+  {
+   "n": 4,
+   "stem": "For the grammar below, a partial LL(1) parsing table is also presented along with the grammar. Entries that need to be filled are indicated as E1, E2, and E3. ∈ is the empty string, $ indicates end of input, and, | separates alternate right hand sides of productions.\n \n \n Q.\n The appropriate entries for E1, E2, and E3 are",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_48a1362b-42ac-4cd5-9067-aa4add13e223_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3c54779e-7080-465b-97a1-c3c99f346d88_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_84db6ba3-cb49-4640-be80-4f2a8d104ade_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a489a12b-95ec-4a8e-b7ac-7b5615278dd3_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ef83cb82-cd09-4d0e-93fb-9d3f8e8f6ec5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2aae9f4c-bf47-40df-9885-1aefb1bd03c9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_48a1362b-42ac-4cd5-9067-aa4add13e223_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3c54779e-7080-465b-97a1-c3c99f346d88_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_84db6ba3-cb49-4640-be80-4f2a8d104ade_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a489a12b-95ec-4a8e-b7ac-7b5615278dd3_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ef83cb82-cd09-4d0e-93fb-9d3f8e8f6ec5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_2aae9f4c-bf47-40df-9885-1aefb1bd03c9_lg.PNG"
+    ]
+   ],
+   "explanation": "As we need to find entries E1, E2 and E3 which are against Non terminals S and B, so we will deal with only those productions which have S and B on LHS. Here representing the parsing table as M[X , Y], where X represents rows( Non terminals) and Y represents columns(terminals).\nRule 1: if P --> Q is a production, for each terminal 't' in FIRST(Q) add P-->Q to M [ P , t ]\nRule 2 : if epsilon is in FIRST(Q), add P --> Q to M [P , f] for each f in FOLLOW(P).\nFor the production rule S--> aAbB, it will be added to parsing table at the position M[ S , FIRST(aAbB)], Now FIRST(aAbB) = {a}, hence add S--> aAbB to M[S , a] which is E1. For the production rule S--> bAaB, it will be added to parsing table at the position M[ S , FIRST(bAaB)], Now FIRST(bAaB) = {b}, hence add S--> bAaB to M[ S , b] which is E2 For the production rule S--> epsilon , it will be added to parsing table at the position M[ S , FOLLOW(S)], Now FOLLOW(S) = {a , b , $}, hence add S --> epsilon to M[ S , a] and M[ S , b] which are again E1 and E2 respectively. For the production rule B --> S, it will be added to parsing table at the position M[ B , FIRST(S)], Now FIRST(S) also contains epsilon, hence add B --> S to M[ S , FOLLOW(B)], and FOLLOW(B) contains {$}, i.e. M[S , $] which is E3. epsilon corresponds to empty string."
+  },
+  {
+   "n": 5,
+   "stem": "The grammar S → aSa | bS | c is",
+   "options": [
+    "LL(1) but not LR(1)",
+    "LR(1)but not LR(1)",
+    "Both LL(1)and LR(1)",
+    "Neither LL(1)nor LR(1)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First(aSa) = a\nFirst(bS) = b\nFirst(c) = c\nAll are mutually disjoint i.e no common terminal between them, the given grammar is LL(1).\nAs the grammar is LL(1) so it will also be LR(1) as LR parsers are more powerful then LL(1) parsers. and all LL(1) grammar are also LR(1) So option C is correct.\nBelow are more details. A grammar is LL(1) if it is possible to choose the next production by looking at only the next token in the input string.\nFormally, grammar G is LL(1) if and only if\n      For all productions A → α1 | α2 | ... | αn,\n            First(αi) ∩ First(αj) = ∅, 1 ≤ i,j ≤ n, i ≠ j.\n    For every non-terminal A such that First(A) contains ε,\n             First(A) ∩ Follow(A) = ∅"
+  },
+  {
+   "n": 6,
+   "stem": "Match all items in Group 1 with correct options from those given in Group 2.",
+   "options": [
+    "P-4. Q-1, R-2, S-3",
+    "P-3, Q-1, R-4, S-2",
+    "P-3, Q-4, R-1, S-2",
+    "P-2, Q-1, R-4, S-3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/c3537ab0-17ad-4cc0-94bc-03fa19c3dd19_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/c3537ab0-17ad-4cc0-94bc-03fa19c3dd19_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Regular expressions are used in syntax analysis. Pushdown automata is related to context free grammar which is related to syntax analysis. Dataflow analysis is done in code optimization. Register allocation is done in code generation."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following statements are TRUE?\n I. There exist parsing algorithms for some programming languages whose complexities are less than O(n^3).\n II. A programming language which allows recursion can be implemented with static storage allocation.\n III. No L-attributed definition can be evaluated in The framework of bottom-up parsing.\n IV. Code improving transformations can be performed at both source language and intermediate code level.",
+   "options": [
+    "I and II",
+    "I and IV",
+    "III and IV",
+    "I, III and IV"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "II is false, in recursion, compiler cannot determine the space needed for recursive calls. III is false."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following describes a handle (as applicable to LR-parsing) appropriately?",
+   "options": [
+    "It is the position in a sentential form where the next shift or reduce operation will occur",
+    "It is non-terminal whose production will be used for reduction in the next step",
+    "It is a production that may be used for reduction in a future step along with a position in the sentential form where the next shift or reduce operation will occur",
+    "It is the production p that will be used for reduction in the next step along with a position in the sentential form where the right hand side of the production may be found"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let's first understand the terminology used here. LR Parsing - Here 'L' stands for Left to Right screening of input string, and 'R' stands for Right Most Derivation in Reverse (because it is about bottom-up parsing). Sentential Form - Suppose For a given Context Free Grammar G, we have a start symbol S, then to define Language generated by Grammar G, i.e. L(G), we start the derivation starting from S using the production rules of the grammar. After one complete derivation we get a string w which consists of only terminal symbols, i.e. w belongs to L(G). Then we can say that w is a sentence of the Grammar G. Now, while the derivation process, if it gets some form q, where q may contain some Non-terminal then we say that q is a sentential form of the Grammar G. Even the start symbol S is also the sentential form of the Grammar G (because it also contains Non-terminal S).\nFor Ex :\nGrammar is :\nS-> aAcBe\nA->Ab|b\nB->d\nInput string : abbcde\nDerivation : (Top-Down, Right Most Derivation)\nS->aAcBe\n->aAcde\n->aAbcde\n->abbcde\nHere {abbcde} is the sentence of the Grammar(because it contains only terminal symbols), and {S, aAcBe, aAcde, aAbcde} are the sentential forms of the G (because these forms contain non-terminals during the derivation process) Now, let's look at the question. The question is related to LR parsing which is a bottom-up parsing. Let's take the same grammar above, as it is a bottom up parsing we need to start from the string \"abbcde\" and try to get S using production rules.\n: abbcde\n->aAbcde (using A-> b)\n->aAcde (using A-> Ab)\n->aAcBe (using B -> d)\n->S (using S-> aAcBe)\nThe above process is called reduction. The RHS of the Production which is being replaced by their LHS is called Handle, So , { b, Ab, d, aAcBe} are handles, and replacing it with its LHS is called Handle-Pruning. Hence option D suits best."
+  },
+  {
+   "n": 9,
+   "stem": "An LALR(1) parser for a grammar G can have shift-reduce (S-R) conflicts if and only if",
+   "options": [
+    "the SLR(1) parser for G has S-R conflicts",
+    "the LR(1) parser for G has S-R conflicts",
+    "the LR(0) parser for G has S-R conflicts",
+    "the LALR(1) parser for G has reduce-reduce conflicts"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both LALR(1) and LR(1) parser uses LR(1) set of items to form their parsing tables. And LALR(1) states can be find by merging LR(1) states of LR(1) parser that have the same set of first components of their items. i.e. if LR(1) parser has 2 states I and J with items A->a.bP,x and A->a.bP,y respectively, where x and y are look ahead symbols, then as these items are same with respect to their first component, they can be merged together and form one single state, let's say K. Here we have to take union of look ahead symbols. After merging, State K will have one single item as A->a.bP,x,y . This way LALR(1) states are formed (i.e. after merging the states of LR(1)). Now, S-R conflict in LR(1) items can be there whenever a state has items of the form :\nA-> a.bB , p\nC-> d. , b\ni.e. it is getting both shift and reduce at symbol b, hence a conflict.\nNow, as LALR(1) have items similar to LR(1) in terms of their first component, shift-reduce form will only take place if it is already there in LR(1) states. If there is no S-R conflict in LR(1) state it will never be reflected in the LALR(1) state obtained by combining LR(1) states. Note: But this process of merging may introduce R-R conflict, and then the Grammar won't be LALR(1)."
+  },
+  {
+   "n": 10,
+   "stem": "Which one of the following is a top-down parser?",
+   "options": [
+    "Recursive descent parser.",
+    "Operator precedence parser.",
+    "An LR(k) parser.",
+    "An LALR(k) parser"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Recursive Descent parsing is LL(1) parsing which is top down parsing."
+  },
+  {
+   "n": 11,
+   "stem": "Consider the grammar with non-terminals N = {S,C,S1},terminals T={a,b,i,t,e}, with S as the start symbol, and the following set of rules:\n S --> iCtSS_1|a\n S_1 --> eS|ϵ\n C --> b\n The grammar is NOT LL(1) because:",
+   "options": [
+    "it is left recursive",
+    "it is right recursive",
+    "it is ambiguous",
+    "It is not context-free"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A  LL(1) grammar doesn't give to multiple entries in a single cell of its parsing table. It has only single entry in a single cell, hence it should be unambiguous. \nOption A is wrong. Grammar is not left recursive. For a grammar to be left recursive a production should be of form A->Ab, where A is a single Non-Terminal and b is any string of grammar symbols.\nOption B is wrong. Because a right recursive grammar has nothing to do with LL(1).\nOption D is wrong. Because the given grammar is clearly a Context Free Grammar. A grammar is CFG if it has productions of the form A->(V∪T)* , where A is a single non-terminal and V is a set of Non-terminals and T is a set of Terminals. \nHence Option C should be the correct one. i.e. the grammar is ambiguous.\nBut let's see how the grammar is ambiguous.\nIf the grammar is ambiguous then it should give multiple entry in a cell while making its parsing table. And Parse table is made with the aid of two functions : FIRST and FOLLOW.\nA parsing table of a grammar will not have multiple entries in a cell( i.e. will be a LL(1) grammar) if and only if the following conditions hold for each production of the form A->α|β 1) FIRST(α)  ∩ FIRST(β) =  Φ2) if FIRST(α) contains ' ε ' then FIRST(α) ∩ FOLLOW (A) =  Φ and vice-versa.\nNow,\nFor the production , S->iCtSS1|a, rule 1 is satisfied, because FIRST(iCtSS1) ∩ FIRST(a) = {i} ∩ {a} = Φ\nFor the production, S1->eS|ε, rule 1 is satisfied, as FIRST(eS) ∩ FIRST(ε) = {e} ∩ {ε} = Φ. But here due to 'ε' in FIRST, we have to check for rule 2. FIRST(eS)  ∩ FOLLOW(S1) = {e} ∩ {e, $} ≠ Φ. Hence rule 2 fails in this production rule. Therefore there will be multiple entries in the parsing table, hence the grammar is ambiguous and not LL(1)."
+  },
+  {
+   "n": 12,
+   "stem": "Consider the following two statements:\n P: Every regular grammar is LL(1)\n Q: Every regular set has a LR(1) grammar\n Q. Which of the following is TRUE?",
+   "options": [
+    "Both P and Q are true",
+    "P is true and Q is false",
+    "P is false and Q is true",
+    "Both P and Q are false"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A regular grammar can also be ambiguous also For example, consider the following grammar,\nS → aA/a\nA → aA/ε\nIn above grammar, string 'a' has two leftmost derivations.\n(1) S → aA\n(2)   S → a\nS->a (using A->ε)\nAnd LL(1) parses only unambiguous grammar, so statement P is False. Statement Q is true is for every regular set, we can have a regular grammar which is unambiguous so it can be parse by LR parser.\nSo option C is correct choice"
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following grammar.\n S -> S * E\n S -> E\n E -> F + E\n E -> F\n F -> id\n Consider the following LR(0) items corresponding to the grammar above.\n (i) S -> S * .E\n (ii) E -> F. + E\n (iii) E -> F + .E\n  \n Q. Given the items above, which two of them will appear in the same set in the canonical sets-of-items for the grammar?",
+   "options": [
+    "(i) and (ii)",
+    "(ii) and (iii)",
+    "(i) and (iii)",
+    "None of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let's make the LR(0) set of items. First we need to augment the grammar with the production rule S' -> .S , then we need to find closure of items in a set to complete a set. Below are the LR(0) sets of items."
+  },
+  {
+   "n": 14,
+   "stem": "A canonical set of items is given below\n S --> L. > R\n Q --> R.\n On input symbol < the set has",
+   "options": [
+    "a shift-reduce conflict and a reduce-reduce conflict.",
+    "a shift-reduce conflict but not a reduce-reduce conflict.",
+    "a reduce-reduce conflict but not a shift-reduce conflict.",
+    "neither a shift-reduce nor a reduce-reduce conflict"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The question is asked with respect to the symbol  ' < ' which is not present in the given canonical set of items. Hence it is neither a shift-reduce conflict nor a reduce-reduce conflict on symbol '<'. Hence D is the correct option. But if the question would have asked with respect to the symbol  ' > ' then it would have been a shift-reduce conflict."
+  },
+  {
+   "n": 15,
+   "stem": "Consider the grammar defined by the following production rules, with two operators ∗ and +\n S --> T * P\n T --> U | T * U\n P --> Q + P | Q\n Q --> Id\n U --> Id\n  \n Q. Which one of the following is TRUE?",
+   "options": [
+    "+ is left associative, while ∗ is right associative",
+    "+ is right associative, while ∗ is left associative",
+    "Both + and ∗ are right associative",
+    "Both + and ∗ are left associative"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From the grammar we can find out associative by looking at grammar.\nLet us consider the 2nd production T -> T * U\nT is generating T*U recursively (left recursive) so * is left associative.\nSimilarly\nP -> Q + P\nRight recursion so + is right associative. So option B is correct.\nNOTE: Above is the shortcut trick that can be observed after drawing few parse trees. One can also find out correct answer by drawing the parse tree."
+  },
+  {
+   "n": 16,
+   "stem": "Consider the following grammar:\n S → FR\n R → S | ε\n F → id\n In the predictive parser table, M, of the grammar the entries M[S, id] and M[R, $] respectively.",
+   "options": [
+    "{S → FR} and {R → ε}",
+    "{S → FR} and { }",
+    "{S → FR} and {R → *S}",
+    "{F → id} and {R → ε}"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here representing the parsing table as M[X , Y], where X represents rows(Non terminals) and Y represents columns(terminals). Here are the rules to fill the parsing table. For each distinct production rule A->α, of the grammar, we need to apply the given rules:\n Rule 1: if A --> α is a production, for each terminal 'a' in FIRST(α), add A-->α to M[ A , a]\n Rule 2 : if ' ε ' is in FIRST(α), add A --> α to M [A , b] for each 'b' in FOLLOW(A). As Entries have been asked corresponding to Non-Terminal S and R, hence we only need to consider their productions to get the answer. For S → FR, according to rule 1, this production rule should be placed at the entry M[ S, FIRST(FR)], and from the given grammar, FIRST(FR) ={id}, hence S->FR is placed in the parsing table at entry M[S , id]. Similarly, For R → S, this production rule should be placed at entry M[ R, FIRST(S)], and as FIRST(S) = FIRST(F) = {id} hence, R->S is placed at entry M[R,id] and For R->ε, as FIRST(ε) = {ε}, hence rule 2 should be applied, therefore, this production rule should be placed in the parsing table at entry M[R,FOLLOW(R)], and FOLLOW(R) = FOLLOW(S) = {$}, hence R->ε is placed at entry M[R, $]. Therefore Answer is option A. Visit the Following links to Learn how to find First and Follow sets."
+  },
+  {
+   "n": 17,
+   "stem": "Consider the following translation scheme. S → ER R → *E{print(\"*\");}R | ε E → F + E {print(\"+\");} | F F → (S) | id {print(id.value);} Here id is a token that represents an integer and id.value represents the corresponding integer value. For an input '2 * 3 + 4', this translation scheme prints",
+   "options": [
+    "2 * 3 + 4",
+    "2 * +3 4",
+    "2 3 * 4 +",
+    "2 3 4+*"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Background Required to solve the question - Syntax Directed Translation and Parse Tree Construction.\nxplanation : We are given L-Attributed Syntax Directed Translation as semantic actions like printf statements are inserted anywhere on the RHS of production (R → *E{print(“*”);}R). After constructing the parse tree as shown below from the given grammar, we will follow depth first order left to right evaluation in order to generate the final output.\nParse Tree:\n\nJust follow the arrows in the picture (This is actually Depth first left to right evaluation) and the moment we take exit from any child which is printf statement in this question, we print that symbol which can be a integer value or ‘*’ or ‘+’.\nEvaluation :"
+  },
+  {
+   "n": 18,
+   "stem": "The grammar A → AA | (A) | ε is not suitable for predictive-parsing because the grammar is",
+   "options": [
+    "ambiguous",
+    "left-recursive",
+    "right-recursive",
+    "an operator-grammar"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "nswer (B) is correct because grammar is left recursive, hence the parser may fall into a loop. Answer A is not correct because ambiguity can occur from both left or right recursion."
+  },
+  {
+   "n": 19,
+   "stem": "Consider the grammar\n E → E + n | E × n | n\n For a sentence n + n × n, the handles in the right-sentential form of the reduction are",
+   "options": [
+    "n, E + n and E + n × n",
+    "n, E + n and E + E × n",
+    "n, n + n and n + n × n",
+    "n, E + n and E × n"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "E → E + n            {Applying E → E + n}\n    → E + E * n      {Applying E → E * n}\n    → E + n * n       {Applying E → n}\n    → n + n * n        {Applying E → n}"
+  },
+  {
+   "n": 20,
+   "stem": "Consider the grammar\n S → (S) | a\n Let the number of states in SLR(1), LR(1) and LALR(1) parsers for the grammar be n_1, n_2 and n_3 respectively. The following relationship holds good",
+   "options": [
+    "n_1 < n_2 < n_3",
+    "n_1 = n_3 < n_2",
+    "n_1 = n_2 = n_3",
+    "n_1 ≥ n_3 ≥ n_2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "LALR(1) is formed by merging states of LR(1) (also called CLR(1)), hence no of states in LALR(1) is less than no of states in LR(1), therefore n_3 < n_2. And SLR(1) and LALR(1) have same no of states, i.e (n1 = n3).\nHence n1 = n3 < n2"
+  }
+ ]
+}

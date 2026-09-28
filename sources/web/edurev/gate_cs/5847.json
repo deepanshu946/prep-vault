@@ -1,0 +1,403 @@
+{
+ "url": "https://edurev.in/test/5847",
+ "title": "Test: Graphs Algorithms- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Graphs Algorithms- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the directed graph shown in the figure below. There are multiple shortest paths between vertices  and . Which one will be reported by Dijkstra’s shortest path algorithm? Assume that, in any iteration, the shortest path to a vertex  is updated only when a strictly shorter path to  is discovered.",
+   "options": [
+    "SDT",
+    "SBDT",
+    "SACDT",
+    "SACET"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6c3d23a4-5747-4a98-8095-0856fedaca19_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6c3d23a4-5747-4a98-8095-0856fedaca19_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Relaxation at every vertex is as follows\nNote the next vertex is taken out here is in RED colour\n\n\nNow We see for S to T its (S->A->C->E->.T)\nwhich is Option d"
+  },
+  {
+   "n": 2,
+   "stem": "Let G be a graph with n vertices and m edges. What is the tightest upper bound on the running time on Depth First Search of G? Assume that the graph is represented using adjacency matrix.",
+   "options": [
+    "O(n)",
+    "O(m+n)",
+    "O(n^2)",
+    "O(mn)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "What is the time complexity of Bellman-Ford single-source shortest path algorithm on a complete graph of n vertices?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_aaad9f72-b86c-4b25-acdc-75742ca43dd2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_75a7940f-65ae-4854-8212-fd4b0f32caca_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7187d28e-b3e8-488d-af11-691cf8b5be69_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1de1e769-fb37-4648-b8e1-2132b3194495_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_aaad9f72-b86c-4b25-acdc-75742ca43dd2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_75a7940f-65ae-4854-8212-fd4b0f32caca_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7187d28e-b3e8-488d-af11-691cf8b5be69_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_1de1e769-fb37-4648-b8e1-2132b3194495_lg.PNG"
+    ]
+   ],
+   "explanation": "Time complexity of Bellman-Ford algorithm is    is number of vertices and   is number of edges. If the graph is complete, the value of  becomes    So overall time complexity becomes     And given here is n vertices. So answers ends up to"
+  },
+  {
+   "n": 4,
+   "stem": "Consider the directed graph below given. \n \n Which one of the following is TRUE?",
+   "options": [
+    "The graph does not have any topological ordering.",
+    "Both PQRS and SRQP are topological orderings.",
+    "Both PSRQ and SPRQ are topological orderings.",
+    "PSRQ is the only topological ordering."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b0e181e6-73a6-4482-bbf5-51d82e8fcaea_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b0e181e6-73a6-4482-bbf5-51d82e8fcaea_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The C option has been copied wrongly\nC) Both PSRQ and SPRQ are topological orderings\ni)Apply DFS by choosing P or S as starting vertices\nii)As the vertex gets a finishing time assign it to the head of a linked list\niii)The linked list is your required topological ordering"
+  },
+  {
+   "n": 5,
+   "stem": "Consider the tree arcs of a BFS traversal from a source node W in an unweighted, connected, undirected graph. The tree T formed by the tree arcs is a data structure for computing",
+   "options": [
+    "the shortest path between every pair of vertices.",
+    "the shortest path from W to every vertex in the graph.",
+    "the shortest paths from W to only those nodes that are leaves of T.",
+    "the longest path in the graph."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A Breadth-First Search (BFS) traversal explores a graph level by level, starting from the source node W.\nIn an unweighted graph, the shortest path between two nodes is the path with the minimum number of edges. Because BFS visits all reachable nodes at a distance k from W before visiting any node at a distance k+1, the path formed by the tree edges from W to any visited vertex v corresponds to the shortest path from W to v.\nTherefore, the BFS tree T formed by the tree arcs is a data structure that explicitly represents the shortest path from W to every other reachable vertex in the graph."
+  },
+  {
+   "n": 6,
+   "stem": "be a simple undirected graph, and  be a particular vertex in it called the source.    denote the shortest distance in G from s to x. A breadth first search (BFS) is performed starting at s. Let T be the resultant BFS tree.  If (u,v) is an edge of G that is not in Tthen which one of the following CANNOT be the value of ,",
+   "options": [
+    "-1",
+    "0",
+    "1",
+    "2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8ad8d073-58a3-4c2d-96ea-cf0cef836926_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2cad0a87-1752-4144-86e0-edb9ce414fdb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f2c35cc1-2ef0-45f0-982f-b8307baf612e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8ad8d073-58a3-4c2d-96ea-cf0cef836926_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_2cad0a87-1752-4144-86e0-edb9ce414fdb_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f2c35cc1-2ef0-45f0-982f-b8307baf612e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "is possible when both u and v have an edge from t and t is in the shortest path from s to u or v .\n  is possible when v and t are in the shortest path from s to u and both t  and v are siblings- same distance from s to both t and v causing t-u to both and causing v-u\n  is possible as explained above by interchanging u and v.\n  is not possible. This is because on BFS traversal we either visit u first or v . Let's u take first. Now, we put all neighbors of u on queue. Since v is a neighbour and v is not visited before as assumed, d(v) will become d(u)+1\nSimilarly, for v being visited first."
+  },
+  {
+   "n": 7,
+   "stem": "In an adjacency list representation of an undirected simple graph G = (V,E) , each edge (u,v)  has two adjacency list entries: [v] in the adjacency list of u , and [u] in the adjacency list of v. These are called twins of each other. A twin pointer is a pointer from an adjacency list entry to its twin. If    , and the memory size is not a constraint, what is the time complexity of the most efficient algorithm to set the twin pointer in each entry in each adjacency list?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_99b39766-7bbd-4600-ba91-aeb665ddea4a_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/cd416c23-ac3f-48b6-98b1-072d2e86534a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b749591f-3b61-4123-9543-22c089201e3b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/2257e6b0-4fe4-4d20-8ae7-b68eb62f0829_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/73ac5331-311c-4bb8-b3c7-ef860944124e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_99b39766-7bbd-4600-ba91-aeb665ddea4a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/cd416c23-ac3f-48b6-98b1-072d2e86534a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/b749591f-3b61-4123-9543-22c089201e3b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/2257e6b0-4fe4-4d20-8ae7-b68eb62f0829_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/73ac5331-311c-4bb8-b3c7-ef860944124e_lg.jpg"
+    ]
+   ],
+   "explanation": "Applying BFS on Undirected graph give you twin pointer .Visit every vertex level-wise for every vertex fill adjacent vertex in the adjacency list. BFS take 0(m+n) time.\n\ntake extra field for storing no. of linked list for perticular vertex. take extra m+n time( m vertex and n edges).\nSo B is answer"
+  },
+  {
+   "n": 8,
+   "stem": "Let G = (V,E) be  connected undirected edge-weighted graph. The weights of the edges in E are positive and distinct. Consider the following statements:\n (I) Minimum Spanning Tree of G is always unique.\n (II) Shortest path between any two vertices of G is always unique.\n Which of the above statements is/are necessarily true?",
+   "options": [
+    "(I) only",
+    "(II) only",
+    "both (I) and (II)",
+    "neither (I) nor (II)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "> MST is not unique only when edges are not distinct. Here the edges are distinct. Be careful for the keyword\nDISTINCT.\n> Shortest Path can be different even if the edges are distinct. Example is shown below. Shortest path from A\nto C is not unique here."
+  },
+  {
+   "n": 9,
+   "stem": "The Breadth First Search (BFS) algorithm has been implemented using the queue data structure. Which one of the following is a possible order of visiting the nodes in the graph below?",
+   "options": [
+    "MNOPQR",
+    "NQMPOR",
+    "QMNROP",
+    "POQNMR"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d059afa9-2f35-4dcf-9626-8f5068bc7c02_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d059afa9-2f35-4dcf-9626-8f5068bc7c02_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In BFS starting from a node, we traverse all node adjacent to it at first then repeat same for next nodes\nHere you can see only D is following BFS sequence properly\nAs per BFS if we start from M then RQN has to come after it in any order but in A here O comes so it is not\nAs per BFS if we start from Nthen QMO has to come after it in any order but in A here P comes so it is not\nAs per BFS if we start from M then MNOP has to come after it in any order but in A here R comes so it is not but D following the sequences\nso D is correct answer"
+  },
+  {
+   "n": 10,
+   "stem": "Let G be an undirected graph. Consider a depth-first traversal of G, and let T be the resulting depth-first search tree. Let u be a vertex in G and let v be the first new (unvisited) vertex visited after visiting u in the traversal. Which of the following statement is always true?",
+   "options": [
+    "{u, v} must be an edge in G, and u is a descendant of v in T",
+    "{u, v} must be an edge in G, and v is a descendant of u in T",
+    "If {u, v} is not an edge in G then u and v must have the same parent in T",
+    "If {u, v} is not an edge in G then u is a leaf in T"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option is C. If {u, v} is not an edge in G then u is a leaf in T"
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following directed graph.\n\nSuppose a depth-first traversal of this graph is performed, assuming that whenever there is a choice, the vertex earlier in the alphabetical order is to be chosen. Suppose the number of tree edges is T, the number of back edges is B, and the number of cross edges is C. Then",
+   "options": [
+    "B = 1, C = 1, and T = 4",
+    "B = 0, C = 3, and T = 4",
+    "B = 2, C = 1, and T = 3",
+    "B = 1, C = 2, and T = 3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9c26f0ab-73f8-4f1d-8967-2d810f3fd5ff_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9c26f0ab-73f8-4f1d-8967-2d810f3fd5ff_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The standard Depth-First Search (DFS) algorithm iterates through all vertices, calling a DFS visit procedure on any unvisited vertex. Since choices are made in alphabetical order, the main loop considers vertices in the order a, b, c, d, e.\nStart with vertex a (unvisited).From a, the only outgoing edge is to b. Since b is unvisited, (a, b) is a Tree edge.\nFrom b, the only outgoing edge is to e. Since e is unvisited, (b, e) is a Tree edge.\nFrom e, the only outgoing edge is to c. Since c is unvisited, (e, c) is a Tree edge.\nFrom c, the only outgoing edge is to b. Vertex b is already visited and is currently in the active path (an ancestor in the current DFS tree). Thus, (c, b) is a Back edge.\nThe exploration from a finishes, having visited {a, b, c, e}.\nThe main loop skips b and c because they are already visited.\nNext, the algorithm visits d (unvisited).From d, there are outgoing edges to a and b. We check them in alphabetical order.\nEdge (d, a): Vertex a is already fully visited (its exploration is complete). Since a belongs to a previously visited tree in the DFS forest (it is neither an ancestor nor a descendant of d), (d, a) is a Cross edge.\nEdge (d, b): Similarly, b is already fully visited and belongs to a previous tree. Thus, (d, b) is a Cross edge.\nThe exploration from d finishes.\nThe main loop skips e as it is already visited.\nSummary of edges:\nTree edges (T) = 3: (a, b), (b, e), (e, c)\nBack edges (B) = 1: (c, b)\nCross edges (C) = 2: (d, a), (d, b)\nTherefore, B = 1, C = 2, and T = 3."
+  },
+  {
+   "n": 12,
+   "stem": "The minimum number of record movements required to merge five files A (with 10 records), B (with 20 records), C (with 15 records), D (with 5 records) and E (with 25 records) is:",
+   "options": [
+    "165",
+    "90",
+    "75",
+    "65"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Arrange files in increasing order of records\n\n\n5(D) 10(A)\nNo of movements=15+30+45+75=165"
+  },
+  {
+   "n": 13,
+   "stem": "We are given 9 tasks    The execution of each task requires one unit of time. We can execute one task at a time. Each task  T_i has a profit P_i^ and a deadline d_i . Profit  P_i is earned if the task is completed before the end of the d_i^th unit of time. \n \n Are all tasks completed in the schedule that gives maximum profit?",
+   "options": [
+    "All tasks are completed",
+    "T_1 and T_6 are left out",
+    "T_1 and T8 are left out",
+    "T4 and T_6 are left out"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_61da0db5-c6f5-433a-91c4-7f56228044ea_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1b825080-937b-46d6-b65d-4dfa08db880b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_61da0db5-c6f5-433a-91c4-7f56228044ea_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1b825080-937b-46d6-b65d-4dfa08db880b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The most important statement in question is\neach task requires one unit of time\nThis shows that we can greedily choose the better task and that should give us the optimal solution. The best task would be the one with maximum profit. Thus we can sort the tasks based on deadline and then profit as follows:\n\n0 ----T7 ----- 1----T2-----2-----T9-----3-----T5-----4-----T3-----5-----T8-----6-----T1------7\nT4 and T6 left out"
+  },
+  {
+   "n": 14,
+   "stem": "We are given 9 tasks    The execution of each task requires one unit of time. We can execute one task at a time. Each task  T_i has a profit P_i^ and a deadline d_i . Profit  P_i is earned if the task is completed before the end of the d_i^th unit of time. \n \n What is the maximum profit earned?",
+   "options": [
+    "147",
+    "165",
+    "167",
+    "175"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_61da0db5-c6f5-433a-91c4-7f56228044ea_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1b825080-937b-46d6-b65d-4dfa08db880b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_61da0db5-c6f5-433a-91c4-7f56228044ea_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1b825080-937b-46d6-b65d-4dfa08db880b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The most important statement in question is\neach task requires one unit of time\nThis shows that we can greedily choose the better task and that should give us the optimal solution. The best task would be the one with maximum profit. Thus we can sort the tasks based on deadline and then profit as follows:\n\n0 --T7 -- 1 -- T2 -- 2 -- T9 -- 3 -- T5 -- 4 -- T3 -- 5 -- T8 -- 6 -- T1 -- 7\nso we know that T4 and T6 are left\nso profit will not include T4 and T6 = 15 + 20 +30 +18 + 16 + 23 + 25 = 147"
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following degree sequences represents a simple connected Eulerian graph?",
+   "options": [
+    "2, 2, 2, 2, 4",
+    "2, 2, 4, 4, 4",
+    "2, 2, 3, 3, 4",
+    "2, 3, 3, 4, 4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An undirected graph is called an Eulerian graph if it contains an Eulerian circuit. For a connected graph to have an Eulerian circuit, every vertex must have an even degree.\nLet us analyze the given degree sequences:\nOption A (2, 2, 2, 2, 4): All degrees are even. We verify if it can form a simple graph using the Havel-Hakimi theorem:\nSequence: 4, 2, 2, 2, 2\nRemove 4, subtract 1 from the next four elements: 1, 1, 1, 1\nRemove 1, subtract 1 from the next one element (sorted): 1, 1, 0\nRemove 1, subtract 1 from the next one element: 0, 0\nSince we reach a valid sequence of zeros, it represents a valid simple graph. With all even degrees, it is an Eulerian graph.\nOption B (2, 2, 4, 4, 4): All degrees are even, but we must check if it is a valid simple graph.\nSorted sequence: 4, 4, 4, 2, 2\nRemove 4, subtract 1 from the next four elements: 3, 3, 1, 1\nRemove 3, subtract 1 from the next three elements: 2, 0, 0\nRemoving 2 requires subtracting 1 from the next two elements. However, we only have zeros, which would lead to negative degrees. Thus, this sequence does not represent a valid simple graph.\nOptions C (2, 2, 3, 3, 4) and D (2, 3, 3, 4, 4): Both sequences contain vertices with an odd degree (degree 3). A graph with odd-degree vertices cannot have an Eulerian circuit and is therefore not an Eulerian graph.\nTherefore, only the sequence in Option A represents a simple connected Eulerian graph."
+  }
+ ]
+}

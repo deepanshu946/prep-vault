@@ -1,0 +1,310 @@
+{
+ "url": "https://edurev.in/test/14772",
+ "title": "Test: Pipelining- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Pipelining- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A 5 stage pipeline with the stages taking 1, 1, 3, 1, 1 units of time has a throughput of",
+   "options": [
+    "1/3",
+    "1/7",
+    "7",
+    "3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First output will come after 5 time units, then after every 3 time units, we will get the output. So throughput 1/3."
+  },
+  {
+   "n": 2,
+   "stem": "What is the control unit’s function in the CPU?",
+   "options": [
+    "To decode program instructions",
+    "To transfer data to primary storage",
+    "To perform logical operations",
+    "To store program instructions"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The control unit is a component of a computer’s control processing unit that directs the operations of the processor. Control unit transfer the data between registers of CPU or microprocessor and ALU and decode the instruction for execution (ALU)."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following statements is false with regard to instruction pipelining?",
+   "options": [
+    "The basic goal of instruction pipelining is to achieve a CPI of 1.",
+    "Instruction set architectures having simple registry/register addressing modes can be easily pipelined than those having complex addressing modes.",
+    "By the use of hardware special features and compiler design techniques, pipeline hazards can be removed.",
+    "The basic goal of instruction pipelining is to achieve a CPI of more than 1."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The primary goal of instruction pipelining is to achieve a CPI of 1 but not more than 1."
+  },
+  {
+   "n": 4,
+   "stem": "The performance of a pipelined processor suffers if _______.",
+   "options": [
+    "The pipeline stages have different delays.",
+    "Consecutive instructions are dependent on each other.",
+    "The pipeline stages share hardware resources,",
+    "All of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The performance of a pipelined processor depends upon delays of different stage and its hardware resources also it depends upon consecutive instructions format."
+  },
+  {
+   "n": 5,
+   "stem": "Pipelined operation is interrupted whenever two operations being attempted in parallel need same hardware component. Such a conflict can occur if _______.",
+   "options": [
+    "The execution phase of an instruction requires access to the main memory, which also contains the next instruction that should be fetched at the same time.",
+    "The prefetch phase of an instruction requires access to the main, memory, which also contains the next instruction that should be fetched at the same time.",
+    "The decode phase of an instruction requires access to the main memory, which also contains the next instruction that should be fetched at the same time.",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pipelined operation is interrupted whenever two operations being attempted in parallel need the same hardware component, such a conflict can occur if the execution phase of an instruction requires access to the main memory, which also contains the next instruction that should be fetched at the same time."
+  },
+  {
+   "n": 6,
+   "stem": "Consider the unpipelined machine with 10 ns clock cycles. It uses four cycles for ALU operations and branches, whereas five cycles for memory operations. Assume that the relative frequencies of there operations are 40%, 20%, 40% respectively. Suppose that due to clock skew and setup, pipelining the machine adds 1 ns overhead to the clock. How much speed up in the instruction execution rate will we gain from a pipeline?",
+   "options": [
+    "5 times",
+    "4 times",
+    "8 times",
+    "4.5 times"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total clock cycle\n\nUnder non pipeline time = 4.4 x (10) = 44\nUnder pipeline time\n= 10 + overhead = 10 + 1 = 11\nSo, speedup  = 44/11 = 4 times"
+  },
+  {
+   "n": 7,
+   "stem": "Using a sequential implementation, it takes a total of 320 ns for each instruction, 300 ns for the combinational logic to complete, and 20 ns to store the result (in a register). This means that a throughput will be about 3.12 millions instructions/second. Assuming you switch to a 3 stage pipeline by splitting the combinational logic into three equal parts and all registers take 20 ns to store results\n \n How long will it take for a single instruction to execute in the pipelined implementation?",
+   "options": [
+    "300 ns",
+    "360 ns",
+    "100 ns",
+    "380 ns"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/cdad1564-a395-4071-b30a-b35882a0c7d8_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/cdad1564-a395-4071-b30a-b35882a0c7d8_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Pipelined version will take\n3 x 100 + 3 x 20 = 360 ns per instruction"
+  },
+  {
+   "n": 8,
+   "stem": "Using a sequential implementation, it takes a total of 320 ns for each instruction, 300 ns for the combinational logic to complete, and 20 ns to store the result (in a register). This means that a throughput will be about 3.12 millions instructions/second. Assuming you switch to a 3 stage pipeline by splitting the combinational logic into three equal parts and all registers take 20 ns to store results\n \n By assuming the pipeline never starts, what will the improvement in throughput be?",
+   "options": [
+    "2 Instruction / 300 ns",
+    "2 Instruction / 360 ns",
+    "3 Instruction / 360 ns",
+    "3 Instruction / 300 ns"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/55207d4f-d86e-4764-a379-a8ca37665802_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/55207d4f-d86e-4764-a379-a8ca37665802_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As we calculate, for single instruction pipelined version will take\n3 x 100 + 3 x 20 = 360 ns per instructions\n∴ Throughput will improve to ⇒ 3 instructions/ 360 ns\ni.e. (about 8.33 million instructions/second)"
+  },
+  {
+   "n": 9,
+   "stem": "A 5 stage pipeline is used to overlap all the instructions except the branch instructions. The target of the branch can’t be fetched till the current instruction is completed. What is throughput of the system if 20% of instructions are branch instructions? Ignore the overhead of buffer register. Each stage is having same amount delay. The pipeline clock is 10 ns. Branch penalty is of 4 cycles.",
+   "options": [
+    "55 MIPS",
+    "45 MIPS",
+    "65 MIPS",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "∴ Throughput = Number of instructions executed/ sec\n18 ns ........... one instruction\n10^9 ns ......... ?\n⇒"
+  },
+  {
+   "n": 10,
+   "stem": "A pipelined processor uses a 4-stage instruction pipeline with the following stages: instruction fetch (IF), Instruction decode (ID), Execute (EX) and Write-back (WB). The arithmetic operations as well as the load and store operations are carried out in the EX stage. The sequence of instructions corresponding to the statement X = (S - R * (P+ G))/T is given below. The values of variables P, Q, R, S and T are available in the registers R_0, R _1, R_2, R_3 and R_4 respectively, before the execution of the instruction sequence.\n \n Q. The number of Read-After-Write (RAW) dependencies, Write-After-R ead (WAR) dependencies, and Write-After-Write (WAW) dependencies in the sequence of instructions are, respectively,",
+   "options": [
+    "2, 2, 4",
+    "3, 2, 3",
+    "4, 2, 2",
+    "3, 3, 2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/19c2a030-cb75-4768-ac7f-51fbc53dec8d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/19c2a030-cb75-4768-ac7f-51fbc53dec8d_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Their are 2 WAW dependencies present between I_1 and I_3, l_2 and I_6.\nTheir are 2 WAR dependencies present between I_2 and I_5, I_3 and I_6.\nTheir are 4 RAW dependencies present between I_1 and I_2, I_2 and I_3, I_2 and I_4, I_4 and I_5."
+  },
+  {
+   "n": 11,
+   "stem": "A pipelined processor uses a 4-stage instruction pipeline with the following stages: instruction fetch (IF), Instruction decode (ID), Execute (EX) and Write-back (WB). The arithmetic operations as well as the load and store operations are carried out in the EX stage. The sequence of instructions corresponding to the statement X = (S - R * (P+ G))/T is given below. The values of variables P, Q, R, S and T are available in the registers R_0, R _1, R_2, R_3 and R_4 respectively, before the execution of the instruction sequence.\n \n Q. The IF, ID and WB stages take 1 clock cycle each. The EX stage takes 1 clock cycle each for the ADD, SUB and STORE operations, and 3 clock cycles each for MUL and DIV operations. Operand forwarding from the EX stage to the ID stage is used. The number of clock cycles required to complete the sequence of instructions is",
+   "options": [
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/19c2a030-cb75-4768-ac7f-51fbc53dec8d_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/19c2a030-cb75-4768-ac7f-51fbc53dec8d_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The problem involves a 4-stage pipelined processor (IF, ID, EX, WB) executing a sequence of instructions: ADD, MUL, SUB, DIV, and STORE. The EX stage takes 1 cycle for ADD, SUB, and STORE, and 3 cycles for MUL and DIV. Data dependencies cause pipeline stalls, but operand forwarding from the EX stage reduces delays. After analyzing the pipeline with forwarding, the instruction sequence completes in 12 clock cycles.\nFinal Answer: a) 12"
+  },
+  {
+   "n": 12,
+   "stem": "We have two designs D_1 and D_2 for a synchronous pipeline processor. D_1 has 5 pipeline stages with execution times of 3 nsec, 2 nsec, 4 nsec, 2 nsec and 3 nsec while the design D_2 has 8 pipeline stages each with 2 nsec execution time. How much time can be saved using design D_2 over design D_1 for executing 100 instructions?",
+   "options": [
+    "214 nsec",
+    "202 nsec",
+    "86 nsec",
+    "200 nsec"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Execution time for Pipeline\n= (K + n - 1) x execution _time\nWhere, k = Number of stages in pipeline\nn = Number of instructions execution time\n= Max (all stages execution time)\nD_1 - (5 + 100 - 1 ) x 4 = 416\nD_2 = (8 + 100 - 1) x 2 = 214 \nTime saved using: D_2 = 416 - 214 = 202"
+  },
+  {
+   "n": 13,
+   "stem": "Suppose that an unpipelined processor has a cycle time of 25 ns, and that its datapath is made up of modules with latencies of 2,3,4,7,3,2 and 4 ns (in that order). In pipelining this processor, it is not possible to rearrange the order of the modules (for examples, putting the register read stage before the instruction decode stage) or to divide a module into multiple pipeline stages (for complexity reasons). Given pipeline latches with 1 ns latency:\n If the processor is divided into the rewest number of stages that allow is to achieve the minimum latency from part 1, what is the latency of the pipeline?",
+   "options": [
+    "No latency",
+    "35 ns latency",
+    "56 ns latency",
+    "40 ns latency"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct Answer :- C\nExplanation : latency of pipeline = no of stages * cycle time. now from above no of stages are 7 (2,3,4,7,3,2,4) and cycle time = max(2,3,4,7,3,2,4)+latch latency that is 7+1=8.\nnow latency of pipeline= 7*8\n=56ns."
+  }
+ ]
+}

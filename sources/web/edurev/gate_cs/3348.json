@@ -1,0 +1,516 @@
+{
+ "url": "https://edurev.in/test/3348",
+ "title": "Test: Regular Expressions & Finite Automata- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Regular Expressions & Finite Automata- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which one of the following is TRUE?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_ea4e8a22-2100-41cf-87d5-0adce9ad19ad_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9bfbc23d-fd10-4a81-8b45-0c89a49c1ae7_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e17e1ba8-3de4-4b19-a6d4-f0b40c275174_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_81dcc1dd-5840-41b4-8c45-601e50ff3266_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_ea4e8a22-2100-41cf-87d5-0adce9ad19ad_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9bfbc23d-fd10-4a81-8b45-0c89a49c1ae7_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_e17e1ba8-3de4-4b19-a6d4-f0b40c275174_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_81dcc1dd-5840-41b4-8c45-601e50ff3266_lg.PNG"
+    ]
+   ],
+   "explanation": "(A) L = {a n b n |n >= 0} is not regular because there does not exists a finite automaton that can derive this grammar. Intuitively, finite automaton has finite memory, hence it can’t track number of as. It is a standard CFL though.\n(B) L = {a n b n |n is prime} is again not regular because there is no way to remember/check if current n is prime or not. Hence, no finite automaton exists to derive this grammar, thus it is not regular.\n(C) L = {w|w has 3k+1 bs} is a regular language because k is a fixed constant and we can easily emulate L as a ∗ ba ∗ .....ba ∗ such that there are exactly 3k + 1 bs and a ∗ s surrounding each b in the grammar.\n\n(D) L = {ww| w ∈ Σ ∗ } is again not a regular grammar, infact it is not even a CFG. There is no way to remember and derive double word using finite automaton. Hence, correct answer would be (C)."
+  },
+  {
+   "n": 2,
+   "stem": "",
+   "options": [
+    "{q0, q1, q2}",
+    "{q0, q1}",
+    "{q0, q1, q2, q3}",
+    "{q3}"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_286f8598-1126-4eb2-8f81-9a9b31cc40c9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_286f8598-1126-4eb2-8f81-9a9b31cc40c9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the regular expressions given below represent the following DFA? \n \n I) 0*1(1+00*1)*\n II) 0*1*1+11*0*1\n III) (0+1)*1",
+   "options": [
+    "I and II only",
+    "I and III only",
+    "II and III only",
+    "I, II, and III"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c9d542af-8d0d-4b99-86f6-05238da154c3_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c9d542af-8d0d-4b99-86f6-05238da154c3_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I) 0*1(1+00*1)*\nII) 0*1*1+11*0*1\nIII) (0+1)*1\n(I) and (III) represent DFA.\n(II) doesn't represent as the DFA accepts strings like 11011, but the regular expression doesn't accept."
+  },
+  {
+   "n": 4,
+   "stem": "Q. Which one of the following is CORRECT?",
+   "options": [
+    "Only (I)",
+    "Only (II)",
+    "Both (I) and (II)",
+    "Neither (I) nor (II)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_78bb1f6e-eb9a-4d93-bd33-9bef61a08da9_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_78bb1f6e-eb9a-4d93-bd33-9bef61a08da9_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L_1.L_2 is also regular since regular languages are closed under concatenation.\nBut, L_1.L_2 is not { a^nb^n | n ≥ 0 }, because both the variable is independent in both languages.\nIt should have been L1.L2 = { a^mb^n | m ≥ 0, n ≥ 0 }"
+  },
+  {
+   "n": 5,
+   "stem": "Let L1 = {w ∈ {0,1}^∗ | w has at least as many occurrences of (110)’s as (011)’s}.\n Let L2 = { ∈ {0,1}^∗ | w has at least as many occurrences of (000)’s as (111)’s}.\n Q. Which one of the following is TRUE?",
+   "options": [
+    "L1 is regular but not L2",
+    "L2 is regular but not L!",
+    "Both L2 and L1 are regular",
+    "Neither L1 nor L2 are regular"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L1 is regular let us consider the string 011011011011 In this string, number of occurrences of 011 are 4 but when we see here 110 is also occurred and the number of occurrence of 110 is 3. Note that if i add a 0 at the last of string we can have same number of occurrences of 011 and 110 so this string is accepted. We can say if the string is ending with 011 so by appending a 0 we can make 110 also. Now string2: 110110110110 in this number of occurrences of 110 is 4 and 011 is 3 which already satisfy the condition So we can observe here that whenever 110 will be there string will be accepted So with this idea we can build an automata for this. Therefore, it is regular."
+  },
+  {
+   "n": 6,
+   "stem": "The length of the shortest string NOT in the language (over Σ = {a, b}) of the following regular expression is ______________.\n a*b*(ba)*a*",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The string \"bab\" is the shortest string not acceptable by regular expression."
+  },
+  {
+   "n": 7,
+   "stem": "If s is a string over (0 + 1)* then let n_0(s) denote the number of 0’s in s and n_1(s) the number of 1’s in s. Which one of the following languages is not regular?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7bbeedda-b7a1-4e1f-a9e5-28cd5f0f16fa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_10517679-9507-44ac-b624-66c500379821_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fc426734-70e8-4af8-be74-408db95bc9a4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9584af76-d11d-4c82-9281-8951dd58fa6f_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_7bbeedda-b7a1-4e1f-a9e5-28cd5f0f16fa_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_10517679-9507-44ac-b624-66c500379821_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_fc426734-70e8-4af8-be74-408db95bc9a4_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9584af76-d11d-4c82-9281-8951dd58fa6f_lg.PNG"
+    ]
+   ],
+   "explanation": "Languages in option (A) And (D) are finite so both the options are eliminated. For option A: There are finite no. of 3 digit prime numbers. There exists a FA for every finite set. Hence FA is possible. For option D: Possible remainders for 7 is 0 to 6, and for 5 its 0 to 4. Using 35 states, FA can be made. For option B: We can have 6 states (including 1 reject state) state 1: difference is 0 state 2: difference is 1 (more 1s) state 3: difference is 1 (more 0s) state 4: difference is 2 (more 1s) state 5: difference is 2 (more 0s) state 6: reject state for difference >= 3 Suppose the string is 000101 Scan 0 -> state 3 Scan 0 -> state 5 Scan 0 -> reject (since diff. is 3 now) Similarly if we try for string: 010100, this will be accepted."
+  },
+  {
+   "n": 8,
+   "stem": "Consider the regular language L = (111 + 11111)*. The minimum number of states in any DFA accepting this languages is:",
+   "options": [
+    "3",
+    "5",
+    "8",
+    "9"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is given that language L = (111 + 11111)*\nStrings , that belongs in the language are\nL = {null , 111 , 11111, 111111 , 11111111 , 111111111 , 1111111111 , ……. form string length 8 , (number of 1’s) , now we can can generate any length of string from length 3 and 5 (i.e. length 8 ,length 9, length 10 , length 11 ,…etc)}\nL = {null , 111 , 11111, 111111 , 11111111 , 111111111* }\nStrings in length , that belongs in the language\nL = {0 ,3, 5, 6, 8, 9, 10, 11, …}\nSo, there are 5 states that are final states and 4 states that are non-final states\nTherefore total number of states are 9 states ."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the machine M: \n \n Q. The language recognized by M is :",
+   "options": [
+    "{w ∈ {a, b}* / every a in w is followed by ex­actly two b's}",
+    "{w ∈ {a, b}* every a in w is followed by at least two b’}",
+    "{w ∈ {a, b}* w contains the substring 'abb'}",
+    "{w ∈ {a, b}* w does not contain 'aa' as a substring}"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4004c163-ff6f-4e0d-a24a-7781d23988dc_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_4004c163-ff6f-4e0d-a24a-7781d23988dc_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here w ∈ {a, b}* means w can be any string from the set of {a, b}* and {a, b}* is set of all strings composed of a and b (any string of a and b that you can think of) like null, a, b, aaa, abbaaa, bbbbb, aaaaa, aaaabbbbaabbababab etc.\nThese type of questions are frequently asked in GATE, where it is asked to choose best fit language among the options. To slove the question like this, there is a better way, we try to eliminate wrong options by choosing testing strings intelligently until we are left with one right option.As given in question, let’s we try to eliminate option (A), it recognizes only those string (composed of a and b) in which every a in w is followed by exactly two b’s , so if we take string abbb(three b’s), then it is accepted by machine , so this options is wrong. Now we try to eliminate option (C), it recognizes only those strings(composed of a and b) in which w contains the substring ‘abb’, so if we take string abbaa (has substring abb), then it is not accepted by machine, so this options is also wrong. Now we try to eliminate option (D), it recognizes only those string(composed of a and b) in which w does not contains ‘aa’ as a substring , so if we take string abbaba(‘aa’ not as a substring), then it is not accepted by machine ,so this options is also wrong. Only option with which we are left, is option (b) in which every a in w is followed by at least two b’ ,is correct.So answer is option (B)."
+  },
+  {
+   "n": 10,
+   "stem": "Let Nf and Np denote the classes of languages accepted by non-deterministic finite automata and non-deterministic push-down automata, respectively. Let Df and Dp denote the classes of languages accepted by deterministic finite automata and deterministic push-down automata, respectively. Which one of the following is TRUE?",
+   "options": [
+    "Df ⊂ Nf and Dp ⊂ Np",
+    "Df ⊂ Nf and Dp = Np",
+    "Df = Nf and Dp = Np",
+    "Df = Nf and Dp ⊂ Np"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Deterministic pushdown automata can recognize all deterministic context-free languages while nondeterministic ones can recognize all context-free languages. Mainly the former are used in parser design.\nDeterministic context-free languages (DCFL) are a proper subset of context-free languages. Non-deterministic finite automata and Deterministic finite automata, both accept same set of languages as NFAs can be translated to equivalent DFAs using the subset construction algorithm."
+  },
+  {
+   "n": 11,
+   "stem": "The following diagram represents a finite state machine which takes as input a binary number from the least significant bit.\n \n Q. Which one of the following is TRUE?",
+   "options": [
+    "It computes 1's complement of the input number",
+    "It computes 2's complement of the input number",
+    "It increments the input number",
+    "It decrements the input number"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fe893060-a09f-4a0f-955f-14b13061339d_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_fe893060-a09f-4a0f-955f-14b13061339d_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given finite state machine takes a binary number from LSB as input. \nThe given FSM remains unchanged till first ‘1’ . After that it takes 1’s complement of rest of the input string. \nWe assume the input string to be ‘110010’ . Thus, according to the FSM, output is ‘001110’ . \n2’s complement of ‘110010’ = 1’s complement of ‘110010’ + 1 = 001101 + 1 = 001110 Thus, the FSM computes 2’s complement of the input string. \n \nHence, option (B) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 12,
+   "stem": "The following finite state machine accepts all those binary strings in which the number of 1's and 0's are respectively.",
+   "options": [
+    "divisible by 3 and 2",
+    "odd and even",
+    "even and odd",
+    "divisible by 2 and 3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3255c3a5-2dd5-4afa-9725-eaa8b3b9aa4c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3255c3a5-2dd5-4afa-9725-eaa8b3b9aa4c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option (B) is eliminated because string 100 contains odd number of 1s and even number of 0s but is not accepted by the DFA. Option(C) is eliminated because string 011 contains even number of 1s and odd number of 0s but is not accepted by the DFA. Option (D) is eliminated because string 11000 has number of 1s divisible by 2 and number of 0s divisible by 3 but still not accepted by the DFA. Option (A) accepts all strings with number of 1s divisible by 3 and number of 0s divisible by 2.\nExtra note: In any case where (no of 1s) MOD N= some integer k and (no of 0s) MOD M= some integer q the number of states in the DFA will be equal to N*M. (The product could be taken for all input alphabets.) E.g.: if we say no. of ones is even and no. of 0s is odd (we check if (no. of 1s) MOD 2=0 and (no. of 0s) MOD 2=0) so no. of states in the DFA=2*2=4. Hence option (B) and (C) can directly be eliminated as the DFA has 6 states and we can look only at the remaining two options."
+  },
+  {
+   "n": 13,
+   "stem": "The regular expression 0*(10*)* denotes the same set as",
+   "options": [
+    "(1*0)*1*",
+    "0 + (0 + 10)*",
+    "(0 + 1)* 10(0 + 1)*",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given regular expression is 0*(10*)*\nA: (1*0)*1* All strings that can be generated from given regular expression can also be generated from this.\nB: 0 + (0 + 10)* and C: (0 + 1)* 10(0 + 1)* We can generate 11 from given regular expression which is not possible with B and C\nC: (0 + 1)* 10(0 + 1)* Not possible as we can produce {epsilon} from the given Regular Expression but not from C"
+  },
+  {
+   "n": 14,
+   "stem": "Consider the following deterministic finite state automaton M. \n \n Let S denote the set of seven bit binary strings in which the first, the fourth, and the last bits are 1. The number of strings in S that are accepted by M is",
+   "options": [
+    "1",
+    "5",
+    "7",
+    "8"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_97ec022c-0b59-4a0c-ba30-84f76f7d07f0_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_97ec022c-0b59-4a0c-ba30-84f76f7d07f0_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given a language of 7 bit strings where 1st, 4th and 7th bits are 1. The following are 7 strings of language that can be accepted by DFA. 1001001 1001011 1001101 1001111 1101001 1111001 1011001"
+  },
+  {
+   "n": 15,
+   "stem": "Consider the NFA M shown below.\n \n  \n Q. Let the language accepted by M be L. Let L1 be the language accepted by the NFA M1, obtained by changing the accepting state of M to a non-accepting state and by changing the non-accepting state of M to accepting states. Which of the following statements is true ?",
+   "options": [
+    "L1 = {0, 1}* - L",
+    "L1 = {0, 1}*",
+    "L1 ⊆ L",
+    "L1 = L"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8cf32fda-ab2d-4b7a-b883-100f5c138013_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8cf32fda-ab2d-4b7a-b883-100f5c138013_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In case of a Deterministic Finite Automata (DFA) when we change the accepting states into non-accepting states and non-accepting states into accepting states, the new DFA obtained accepts the complement of the language accepted by the initial DFA. It is because we have one single movement for a particular input alphabet from one state so the strings accepted by the transformed DFA will be all those which are not accepted by the actual DFA.\nBut it is not the case with the NFA’s (Non-Deterministic Finite Automata). In case of NFA we need to have a check on the language accepted by the NFA. The NFA obtained by changing the accepting states to non-accepting states and non-accepting states to accepting states is as follows:-\n\nHere we can see that as i. The initial state is an accepting state hence null string is always accepted by the NFA. ii. There is a movement from state 1 to state 2 on both {0, 1} input alphabets and further any number of 1’s and 0’s or even none in the string lets the string be at an accepting state(state 2).\nHence the language accepted by the NFA can be any string with any combination of 0’s and 1’s including a null string i.e. {null, 0, 1, 00, 01, 10, 11,……………..} so L1= {0, 1}*."
+  },
+  {
+   "n": 16,
+   "stem": "The Finite state machine described by the following state diagram with A as starting state, where an arc label is x / y and x stands for 1-bit input and y stands for 2- bit output",
+   "options": [
+    "Outputs the sum of the present and the previous bits of the input.",
+    "Outputs 01 whenever the input sequence contains 11.",
+    "Outputs 00 whenever the input sequence contains 10.",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7ef34b34-317c-4b4c-bf84-54fb002f6e6a_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7ef34b34-317c-4b4c-bf84-54fb002f6e6a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We assume the input string to be 1101. \n1. (A, 1) --> (B, 01) Here, previous input bit + present input bit = 0 + 1 = 01 = output \n2. (B, 1) --> (C, 10) Here, previous input bit + present input bit = 1 + 1 = 10 = output \n3. (C, 0) --> (A, 01) Here, previous input bit + present input bit = 1 + 0 = 01 = output \n4. (A, 1) --> (B, 01) Here, previous input bit + present input bit = 0 + 1 = 01 = output \n \nThus, option (A) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 17,
+   "stem": "The smallest finite automation which accepts the language {x | length of x is divisible by 3} has :",
+   "options": [
+    "2 states",
+    "3 states",
+    "4 states",
+    "5 states"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Input set = {1}\n\nThus, we require 3 states.\n \nSo, B is the correct choice. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 18,
+   "stem": "Consider the following two statements:",
+   "options": [
+    "Only S1 is correct",
+    "Only S2 is correct",
+    "Both S1 and S2 are correct",
+    "None of S1 and S2 is correct"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e3531b37-14cf-470e-877d-f5ab7b8c3165_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b6a21d7d-ed54-4a43-8bd7-3422b39a423b_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e3531b37-14cf-470e-877d-f5ab7b8c3165_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_b6a21d7d-ed54-4a43-8bd7-3422b39a423b_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can easily build a DFA for S1. All we need to check is whether input string has even number of 0's. Therefore S1 is regular. We can't make a DFA for S2. For S2, we need a stack. Therefore S2 is not regular."
+  },
+  {
+   "n": 19,
+   "stem": "Given an arbitary non-deterministic finite automaton (NFA) with N states, the maximum number of states in an equivalent minimized DFA is at least",
+   "options": [
+    "N^2",
+    "2^N",
+    "2N",
+    "N!"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 20,
+   "stem": "Consider a DFA over ∑ = {a, b} accepting all strings which have number of a’s divisible by 6 and number of b’s divisible by 8. What is the minimum number of states that the DFA will have?",
+   "options": [
+    "8",
+    "14",
+    "15",
+    "48"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We construct a DFA for strings divisible by 6. It requires minimum 6 states as length of string mod 6 = 0, 1, 2, 3, 4, 5 \nWe construct a DFA for strings divisible by 8. It requires minimum 8 states as length of string mod 8 = 0, 1, 2, 3, 4, 5, 6, 7 \nIf first DFA is minimum and second DFA is also minimum then after merging both DFAs resultant DFA will also be minimum. Such DFA is called as compound automata. \nSo, minimum states in the resultant DFA = 6 * 8 = 48 \n \nThus, option (D) is the answer. \n \nPlease comment below if you find anything wrong in the above post."
+  }
+ ]
+}

@@ -1,0 +1,726 @@
+{
+ "url": "https://edurev.in/test/3325",
+ "title": "Test: Sets- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Sets- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A binary operation  on a set of integers is defined as x  y = x^2 + y^2. Which one of the following statements is TRUE about ?",
+   "options": [
+    "Commutative but not associative",
+    "Both commutative and associative",
+    "Associative but not commutative",
+    "Neither commutative nor associative"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6187ec0e-c3e2-4b54-93f2-b3bc2d372595_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9353dc5e-b1d6-4055-8636-1b50f6190521_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8daac4d2-f8b7-4e64-8bb0-b01ce877e860_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6187ec0e-c3e2-4b54-93f2-b3bc2d372595_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9353dc5e-b1d6-4055-8636-1b50f6190521_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/8daac4d2-f8b7-4e64-8bb0-b01ce877e860_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Associativity: A binary operation ∗ on a set S is said to be associative if it satisfies the associative law: a ∗ (b ∗c) = (a ∗b) ∗c for all a, b, c ∈S. \nCommutativity: A binary operation ∗ on a set S is said to be commutative if it satisfies the condition: a ∗b=b ∗a for all a, b, ∈S. In this case, the order in which elements are combined does not matter.\nSolution: Here a binary operation on a set of integers is defined as x ⊕ y = x^2 + y^2. for Commutativity: x ⊕ y= y ⊕ x. LHS=> x ⊕ y= x^^2+ y^2 RHS=> y ⊕ x= y^2+x^2 LHS = RHS. hence commutative. for Associativity: x ⊕ (y ⊕ z) =(x ⊕ y) ⊕ z LHS=> x ⊕ (y ⊕ z) = x ⊕ ( y^2+z^2)= x^2+(y^2+z^2)^2 RHS=> (x ⊕ y) ⊕ z= ( x^2+y^2) ⊕ z=(x^2+y^2)^2+z^2 So, LHS ≠ RHS, hence not associative.\nAnother Solution : [Tex]oplus[/Tex] commutative as x[Tex]oplus[/Tex]y is always same as y[Tex]oplus[/Tex]x. [Tex]oplus[/Tex] is not associative as (x[Tex]oplus[/Tex]y)[Tex]oplus[/Tex]z is (x^2 + y^2)^2 + z^2, but x[Tex]oplus[/Tex](y[Tex]oplus[/Tex]z) is x^2 + (y^2 + z^2)^2."
+  },
+  {
+   "n": 2,
+   "stem": "Consider the set S = {1, ω, ω2}, where ω and w^2 are cube roots of unity. If * denotes the multiplication operation, the structure (S, *) forms",
+   "options": [
+    "A group",
+    "A ring",
+    "An integral domain",
+    "A field"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A group is a set of elements together with an operation that combines any two of its elements to form a third element also in the set while satisfying four conditions called the group axioms, namely closure, associativity, identity and invertibility."
+  },
+  {
+   "n": 3,
+   "stem": "Which one of the following in NOT necessarily a property of a Group?",
+   "options": [
+    "Commutativity",
+    "Associativity",
+    "Existence of inverse for every element",
+    "Existence of identity"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A group is a set, G, together with an operation • (called the group law of G) that combines any two elements a and b to form another element, denoted a • b or ab. To qualify as a group, the set and operation, (G, •), must satisfy four requirements known as the group axioms: Closure For all a, b in G, the result of the operation, a • b, is also in G.b Associativity For all a, b and c in G, (a • b) • c = a • (b • c). Identity element There exists an element e in G, such that for every element a in G, the equation e • a = a • e = a holds. Such an element is unique (see below), and thus one speaks of the identity element. Inverse element For each a in G, there exists an element b in G such that a • b = b • a = e, where e is the identity element. The result of an operation may depend on the order of the operands. In other words, the result of combining element a with element b need not yield the same result as combining element b with element a; the equation a • b = b • a may not always be true. This equation always holds in the group of integers under addition, because a + b = b + a for any two integers (commutativity of addition). Groups for which the commutativity equation a • b = b • a always holds are called abelian groups (in honor of Niels Abel)"
+  },
+  {
+   "n": 4,
+   "stem": "Consider the binary relation R = {(x, y), (x, z), (z, x), (z, y)} on the set {x, y, z}. Which one of the following is TRUE?",
+   "options": [
+    "R is symmetric but NOT antisymmetric",
+    "R is NOT symmetric but antisymmetric",
+    "R is both symmetric and antisymmetric",
+    "R is neither symmetric nor antisymmetric"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "R is not symmetric as (x, y) is present, but (y, x) is not present in R. R is also not antisymmetric as both (x, z) and (z, x) are present in R"
+  },
+  {
+   "n": 5,
+   "stem": "For the composition table of a cyclic group shown below\n \n Q. \n Which one of the following choices is correct?",
+   "options": [
+    "a, b are generators",
+    "b, c are generators",
+    "c, d are generators",
+    "d, a are generators"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/92bd6e0f-528b-4465-961b-5de430b5a05b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/92bd6e0f-528b-4465-961b-5de430b5a05b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check for all:- a^1 = a ,\na^2 = a * a = a\na^3 = a^2 * a = a * a = a\na is not the generator since we are not able to express other members of the group in powers of a\nCheck for c -\nc^1 = c\nc^2 = c * c = b\nc^3 = c^2 * c = b * c = d\nc^4 = c^2 * c^2 = b * b = a\nWe are able to generate all the members of the group from c , Hence c is the generator\nSimilarly check for d"
+  },
+  {
+   "n": 6,
+   "stem": "If P, Q, R are subsets of the universal set U, then",
+   "options": [
+    "Q^c U R^c",
+    "P U Q^c U R^c",
+    "P^c U Q^c U R^c",
+    "U"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_82473f48-65ea-4aed-a3e9-b6b329141cb4_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_82473f48-65ea-4aed-a3e9-b6b329141cb4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 7,
+   "stem": "Let S be a set of nelements. The number of ordered pairs in the largest and the smallest equivalence relations on S are:",
+   "options": [
+    "n and n",
+    "n^2 and n",
+    "n^2 and 0",
+    "n and 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider an example set, S = (1,2,3)\nEquivalence property follows, reflexive, symmetric and transitive\nLargest ordered set are s x s = {(1,1) (1,2) (1,3) (2,1) (2,2) (2,3) (3,1) (3,2) (3,3)} which are 9 which equal to 3^2 = n^2\nSmallest ordered set are {(1,1) (2,2) (3,3)} which are 3 and equals to n. number of elements."
+  },
+  {
+   "n": 8,
+   "stem": "How many different non-isomorphic Abelian groups of order 4 are there",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2 can be written as 2 power 2.\nNumber of partitioning of 2 = no. of non isomorphic abelian groups\n2 can be partitioned as {(2),(1,1)}"
+  },
+  {
+   "n": 9,
+   "stem": "Consider the set S = {a,b,c,d}. consider the following 4 partitions π_1, π_2, π_3, π_4 on S : π_1 =  π_2 = π_3 = π_4 =  Let ρ be the partial order on the set of partitions S' = {π_1,π_2,π_3, π_4} defined as follows : π_i  ρ π_j if and only if π_i refines πj . The poset diagram for (S', ρ) is :",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/46ea03a8-64d6-4fa7-b9d9-da8b9a000dc0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5f4683bd-ffa9-4023-98f2-5ff22c41c4d1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c8153dfe-1385-40d8-a38f-08453504a1be_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/84d657fa-8fcf-4932-854c-fa397d23c896_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_05798b4c-ed4a-49f5-a862-4d42c67b9a0d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5a7fcf4c-3753-4ea5-aae6-c1af7fe2e806_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_31808bd2-504f-4c2e-975c-4cef0901cce0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_9d706809-184f-44c7-a61d-ccc0b591c167_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/46ea03a8-64d6-4fa7-b9d9-da8b9a000dc0_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5f4683bd-ffa9-4023-98f2-5ff22c41c4d1_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c8153dfe-1385-40d8-a38f-08453504a1be_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/84d657fa-8fcf-4932-854c-fa397d23c896_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_05798b4c-ed4a-49f5-a862-4d42c67b9a0d_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_5a7fcf4c-3753-4ea5-aae6-c1af7fe2e806_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_31808bd2-504f-4c2e-975c-4cef0901cce0_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_9d706809-184f-44c7-a61d-ccc0b591c167_lg.PNG"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "Consider the set of (column) vector defined by \n  \n Which of the following is True ?",
+   "options": [
+    "",
+    "is a linearly independent set, but it does not span X and therefore is not a basis of XX.",
+    "X is not a subspace of R^3",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/22d15da8-9dcd-4b88-bed7-6f18ab7a3d4a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b60f0a58-dcdd-4974-b1eb-7864bc9e4347_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_86631d86-d010-4267-99b6-15039e77a919_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/496217bb-8d3b-4c84-9669-8e318a238165_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/22d15da8-9dcd-4b88-bed7-6f18ab7a3d4a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b60f0a58-dcdd-4974-b1eb-7864bc9e4347_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_86631d86-d010-4267-99b6-15039e77a919_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/496217bb-8d3b-4c84-9669-8e318a238165_lg.jpg"
+    ],
+    [],
+    []
+   ],
+   "explanation": "To be basis of subspace x, 2 conditions are to be fulfilled 1) They must span x^2) The vectors have to be linearly independent 1)the general solution of x1+x^2+x3=0 is [-x^2-x^3 , x^2 , x^3]^T (Transpose) Which gives two linearly independent solutions by by assuming x^2 = 1 and x^3 = 0 and next x^3 = 1 and x^2 = 0 gives [-1,1,0]^T and [-1,0,1]^T respectively. Since both of these can be generated by linear combinations of [1,-1,0]^T & [-1,0,1]^T given in question, it span x. 2) Above set of column vector is linearly independent because one cannot be obtained from another by scalar multiplication (second method rank is 2..that is why linearly independent)"
+  },
+  {
+   "n": 11,
+   "stem": "Let X, Y, Z be sets of sizes x, y and z respectively. Let W = X x Y. Let E be the set of all subsets of W. The number of functions from Z to E is:",
+   "options": [
+    "z^2xy",
+    "z x 2 ^xy",
+    "z^2x + y",
+    "2^xyz"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of functions from a set A of size m to set B of size n is n^m, because each of the m elements of A has n choices for mapping. Now here m=|Z|=z, and n=|E|=2^xy because number of subsets of a set of size n is 2^n, and here set W has size of xy. \nSo number of functions from Z to E = (2^xy)z=2^xyz. So option (D) is correct."
+  },
+  {
+   "n": 12,
+   "stem": "The set {1, 2, 3, 5, 7, 8, 9} under multiplication modulo 10 is not a group. Given below are four plausible reasons. Which one of them is false?",
+   "options": [
+    "It is not closed",
+    "2 does not have an inverse",
+    "3 does not have an inverse",
+    "8 does not have an inverse"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A is not closed under multiplication as we may get 0 after multiplication and 0 is not present in set. 2 doesn't have an inverse as there is no x such that (2*x) mod 10 is 1. 3 has an inverse as (3*7) mod 10 is 1. 8 doesn't have an inverse as there is no x such that (2*x) mod 10 is 1."
+  },
+  {
+   "n": 13,
+   "stem": "A relation R is defined on ordered pairs of integers as follows: (x,y) R(u,v) if x < u and y > v. Then R is: Then R is:",
+   "options": [
+    "Neither a Partial Order nor an Equivalence Relation",
+    "A Partial Order but not a Total Order",
+    "A Total Order",
+    "An Equivalence Relation"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A relation R is defined on ordered pairs of integers as follows: (x,y) R(u,v) if x < u and y > v. Then R is: Then R is: (A) Neither a Partial Order nor an Equivalence Relation (B) A Partial Order but not a Total Order (C) A Total Order (D) An Equivalence Relation\nSolution:\nAn equivalence relation on a set x is a subset of x*x, i.e., a collection R of ordered pairs of elements of x, satisfying certain properties. Write “x R y\" to mean (x,y) is an element of R, and we say \"x is related to y,\" then the properties are 1. Reflexive: a R a for all a Є R, 2. Symmetric: a R b implies that b R a for all a,b Є R 3. Transitive: a R b and b R c imply a R c for all a,b,c Є R.\nAn partial order relation on a set x is a subset of x*x, i.e., a collection R of ordered pairs of elements of x, satisfying certain properties. Write “x R y\" to mean (x,y) is an element of R, and we say \"x is related to y,\" then the properties are\n1. Reflexive: a R a for all a Є R, 2. Anti-Symmetric: a R b and b R a implies that for all a,b Є R 3. Transitive: a R b and b R c imply a R c for all a,b,c Є R.\nAn total order relation a set x is a subset of x*x, i.e., a collection R of ordered pairs of elements of x, satisfying certain properties. Write “x R y\" to mean (x,y) is an element of R, and we say \"x is related to y,\" then the properties are\n1. Reflexive: a R a for all a Є R, 2. Symmetric: a R b implies that b R a for all a,b Є R 3. Transitive: a R b and b R c imply a R c for all a,b,c Є R. 4. Comparability : either a R b or b R a for all a,b Є R.\nAs given in question, a relation R is defined on ordered pairs of integers as follows: (x,y) R(u,v) if x < u and y > v , reflexive property is not satisfied here , because there is > or < relationship between (x ,y) pair set and (u,v) pair set . Other way , if there would have been x <= u and y>= v (or x=u and y=v) kind of relation amongs elements of sets then reflexive property could have been satisfied. Since reflexive property in not satisfied here , so given realtion can not be equivalence ,partial order or total order relation.So ,Answer (A) is true ."
+  },
+  {
+   "n": 14,
+   "stem": "Let S denote the set of all functions f: {0,1}^4 -> {0,1}. Denote by N the number of functions from S to the set {0,1}.\n Q.\n The value of Log_2Log_2N is ______.",
+   "options": [
+    "12",
+    "13",
+    "15",
+    "16"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given mapping S is defined by f:{0,1}^4 -> {0,1}.\nSo, number of functions from S will be 2^16.\nNow N is defined by f : S-> {0,1}.\nSo Number of functions from S to {0,1} will be 2^S.\nHence log_2log_2N = log_2S = 16"
+  },
+  {
+   "n": 15,
+   "stem": "Consider the following relation on subsets of the set S of integers between 1 and 2014. For two distinct subsets U and V of S we say U < V if the minimum element in the symmetric difference of the two sets is in U. Consider the following two statements:\n S1: There is a subset of S that is larger than every other subset.\n S2: There is a subset of S that is smaller than every other subset.\n  \n Q. Which one of the following is CORRECT?",
+   "options": [
+    "Both S1 and S2 are true",
+    "S1 is true and S2 is false",
+    "S2 is true and S1 is false",
+    "Neither S1 nor S2 is true"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to the given information : \nS1 is true because NULL set is smaller than every other set. \nS2 is true because the UNIVERSAL set {1, 2, ..., 2014} is larger than every other set. \n \nThus, both S1 and S2 are true. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 16,
+   "stem": "Let X and Y be finite sets and f: X -> Y be a function. Which one of the following statements is TRUE?",
+   "options": [
+    "For any subsets A and B of X,|f(A∪B)| = |f(A)|+|f(B)|",
+    "For any subsets A and B of X, f(A∩B) = f(A)∩f(B)",
+    "For any subsets A and B of X, |f(A∩B)| =min{|f(A)|,|f(B)|}",
+    "For any subsets S and T of Y, f^-1(S∩T) =f^-1(s)∩f^-1(T)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let x = {a, b, c} and y = {1, 2} A Function f maps each element of x to 1 in y. f(a)=1 , f(b)=1 , f(c) =1 A = {a, b} B = {b, c}\n----------------------------------------------\nA] |f(A u B) | = |f({a, b, c})| = 3 | f(A)|+|f(B)| = 2 + 2 = 4 , LHS != RHS.\n----------------------------------------------\nB] f(A ∩ B) = f({b}) = { 1 } f(A) ∩ f(B) = {1, 1} ∩ {1, 1} = {1, 1} LHS != RHS\n-----------------------------------------------\nC] |f(A ∩ B)| = |f({b})| = |{ 1 }| = 1 min{|f(A)|,|f(B)|} = min(2,2) = 2 LHS != RHS\n-----------------------------------------------\nD] In a function a value can be mapped only to one value."
+  },
+  {
+   "n": 17,
+   "stem": "Let G be a group with 15 elements. Let L be a subgroup of G. It is known that L != G and that the size of L is at least 4.\n Q. The size of L is __________.",
+   "options": [
+    "3",
+    "5",
+    "7",
+    "9"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is according to Lagrange's theorem that states that the order of subgroup should divide the order of group. Subgroups of G can be of order 1,3,5 or 15 and according to the conditions and choices, B is the right answer."
+  },
+  {
+   "n": 18,
+   "stem": "If V1 and V2 are 4-dimensional subspaces of a 6-dimensional vector space V, then the smallest possible dimension of V1 ∩ V2 is ______.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First, note that V1+V2 is still in V, so dim(V1+V2)≤ 6. We know that dim(V1+V2)=dimV1+dimV2−dim(V1∩V2).\nSo 6≥dim(V1+V2)=dimV1+dimV2−dim(V1∩V2) dim(V1∩V2)≥4+4−6=2. The answer is B."
+  },
+  {
+   "n": 19,
+   "stem": "There are two elements x, y in a group (G,∗) such that every element in the group can be written as a product of some number of x's and y's in some order. It is known that\n x ∗ x = y ∗ y = x ∗ y ∗ x ∗ y = y ∗ x ∗ y ∗ x = e\n Q. \n where e is the identity element. The maximum number of elements in such a group is __________.",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "x * x = e, x is its own inverse\ny * y = e, y is its own inverse\n(x*y) * (x* y) = e, x*y is its own inverse\n(y*x) * (y*x) = e, y*x is its own inverse\nalso x*x*e = e*e can be rewritten as follows\nx*y*y*x = e*y*y*e = e, (Since y *y = e)\n(x*y) * (y*x) = e shows that (x *y) and (y *x) are each other’s inverse and we already know that (x*y) and (y*x) are inverse of its own.\nAs per (G,*) to be group any element should have only one inverse element (unique)\nThis implies x*y = y*x (is one element)\nSo the elements of such group are 4 which are {x, y, e, x*y}.\nSee following definition of group from wikipedia. A group is a set, G, together with an operation • (called the group law of G) that combines any two elements a and b to form another element, denoted a • b or ab. To qualify as a group, the set and operation, (G, •), must satisfy four requirements known as the group axioms:[5] Closure For all a, b in G, the result of the operation, a • b, is also in G.b[›] Associativity For all a, b and c in G, (a • b) • c = a • (b • c). Identity element There exists an element e in G, such that for every element a in G, the equation e • a = a • e = a holds. Such an element is unique (see below), and thus one speaks of the identity element. Inverse element For each a in G, there exists an element b in G such that a • b = b • a = e, where e is the identity element."
+  },
+  {
+   "n": 20,
+   "stem": "Consider the set of all functions f: {0,1, … ,2014} → {0,1, … ,2014} such that f(f(i)) = i, for all 0 ≤ i ≤ 2014. Consider the following statements:\n P. For each such function it must be the case that for every i, f(i) = i.\n Q. For each such function it must be the case that for some i, f(i) = i.\n R. Each such function must be onto.\n  \n Q. \n Which one of the following is CORRECT?",
+   "options": [
+    "P, Q and R are true",
+    "Only Q and R are true",
+    "Only P and Q are true",
+    "Only R is true"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This kind of functions are called identity functions. We assume f(i) = k. So, f(k) = i. Now, since the values of ' i ' and ' j ' would be same for atleast some values if the domain and co - domain intersect, which is true for the given question, Q is definitely true. But this might not happen for all the values of ' i ', hence, P is not always true. Now, ' i ' ranges from 0 to 2014, so, it takes 2015 possible values. From the definition of a function, we know that for each input to the function, we have a unique output. Also, in the given question, domain and co - domain are exactly same. Therefore, the function is onto and hence, R is definitely true.   Thus, the correct option is B."
+  },
+  {
+   "n": 21,
+   "stem": "Let E, F and G be finite sets. Let X = (E ∩ F) - (F ∩ G) and Y = (E - (E ∩ G)) - (E - F). Which one of the following is true?",
+   "options": [
+    "X ⊂ Y",
+    "X ⊃ Y",
+    "X = Y",
+    "X - Y ≠ φ and Y - X ≠ φ"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we draw the venn diagrams of both X and Y, we find that both cover exactly same  region (shown in figure below).\n\nSo option (C) is correct."
+  },
+  {
+   "n": 22,
+   "stem": "Given a set of elements N = {1, 2, ..., n} and two arbitrary subsets A⊆N and B⊆N, how many of the n! permutations π from N to N satisfy min(π(A)) = min(π(B)), where min(S) is the smallest integer in the set of integers S, and π(S) is the set of integers obtained by applying permutation π to each element of S?",
+   "options": [
+    "(n - |A ∪ B|) |A| |B|",
+    "(|A|^2+|B|^2)n^2",
+    "n! |A∩B| / |A∪B|",
+    "|A∩B|^2nC|A∪B"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First let us understand what question is asking. So π is a function from N to N, which just permutes the elements of N, so there will be n! such permutations. Now given a particular π i.e. given a particular permutation scheme, we have to find number of permutations out of these n! permuations in which minimum elements of A and B after applying π to them are same. So for example, if N = {1,2,3}, π is {2,3,1}, and if A is {1,3}, then π(A) = {2,1}. Now number of elements in A ∪ B is |A ∪ B|. We can choose permutations for A ∪ B in nC|A∪B| ways. Note that here we are just choosing elements for permutation, and not actually permuting. Let this chosen set be P. Now once we have chosen numbers for permutations, we have to select mapping from each element of A ∪ B to some element of P. So first of all, to achieve required condition specified in question, we have to map minimum number in P to any of the number in A ∩ B, so that min(π(A)) = min(π(B)). We can do this in |A∩B| ways, since we can choose any element of |A∩B| to be mapped to minimum number in P. Now we come to permutation. We can permute numbers in P in |A∪B-1|! ways, since one number (minimum) is already fixed. Moreover, we can also permute remaining n - |A∪B-1| in (n - |A∪B-1|)! ways, so total no. of ways = nC|A∪B|∗|A∩B|∗|A∪B−1|!∗(n−|A∪B−1|)!=n!|A∩B||A∪B| So option (C) is correct. Note: Some answer keys on web have shown answer as option (D), which is clearly incorrect. Suppose |A ∪ B| = 3, and |A ∩ B| = 1, and n = 4, then option (D) evaluates to 14=0.25, which doesn't make sense."
+  },
+  {
+   "n": 23,
+   "stem": "Let S = {1,2,3, ....... , m}, m >3. Let X_1 ...... X_n be subset of S each of size 3. Define a function f from S to the set of atural numbers as, f(i) is the number of sets X_j  that contain the element i. That is",
+   "options": [
+    "3m",
+    "3n",
+    "2m + 1",
+    "2n + 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c3fbc79d-f5ba-4b54-b350-7845006d7087_lg.png"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c3fbc79d-f5ba-4b54-b350-7845006d7087_lg.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First of all, number of subsets of S of size 3 is mC3 i.e. n=mC3. Now we count number of subsets in which a particular element i appears, that will be (m−1)C2, because 1 element is already known, and we have to choose 2 elements from remaining m-1 elements. [Tex]sumlimits_{i=1}^{m} f(i) = m * ^{m-1}mathrm{C}_2 = 3 * ^mmathrm{C}_3 = 3n[/Tex]"
+  },
+  {
+   "n": 24,
+   "stem": "Let A, B and C be non-empty sets and let X = (A - B) - C and Y = (A - C) - (B - C). Which one of the following is TRUE?",
+   "options": [
+    "X = Y",
+    "X ⊂ Y",
+    "Y ⊂ X",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can solve it by making Venn diagram"
+  },
+  {
+   "n": 25,
+   "stem": "The following is the Hasse diagram of the poset [{a, b, c, d, e}, ≤]\n \n The poset is",
+   "options": [
+    "not a lattice",
+    "a lattice but not a distributive lattice",
+    "a distributive lattice but not a Boolean algebra",
+    "a Boolean algebra"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0a777b1f-bb12-409a-8116-92f88234956e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_0a777b1f-bb12-409a-8116-92f88234956e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is a lattice but not a distributive lattice.\nTable for Join Operation of above Hesse diagram\n\nTable for Meet Operation of above Hesse diagram\n\nTherefore for any two element p, q in the lattice (A,<=) p <= p V q ; p^q <= p This satisfies for all element (a,b,c,d,e).\nwhich has 'a' as unique least upper bound and 'e' as unique greatest lower bound.\nThe given lattice doesn't obey distributive law, so it is not distributive lattice,\nNote that for b,c,d we have distributive law\nb^(cVd) = (b^c) V (b^d). From the diagram / tables given above we can verify as follows,\n(i) L.H.S. = b ^ (c V d) = b ^ a = b\n(ii) R.H.S. = (b^c) V (b^d) = e v e = e\nb != e which contradict the distributive law. Hence it is not distributive lattice. so, option (B) is correct."
+  },
+  {
+   "n": 26,
+   "stem": "The set {1, 2, 4, 7, 8, 11, 13, 14} is a group under multiplication modulo 15. The inverses of 4 and 7 are respectively",
+   "options": [
+    "3 and 13",
+    "2 and 11",
+    "4 and 13",
+    "8 and 14"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We know that, \nFor a number 'n', (n) x (n') = I, where\nn' = inverse of 'n' I = Identity element Now, the identity element for multiplication is 1. So, we need to find two numbers 'm' and 'n' such that (4 x m) % 15 = 1 and (7 x n) % 15 = 1, \nwhere 'm' is the inverse of 4 and 'n' is the inverse of 7, and both 'm' and 'n' belong to the given set. Thus, from the given set, it can be easily identified by putting values that m = 4 and n = 13. So, C is the correct choice. \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 27,
+   "stem": "Let R and S be any two equivalence relations on a non-empty set A. Which one of the following statements is TRUE?",
+   "options": [
+    "R ∪ S, R ∩ S are both equivalence relations",
+    "R ∪ S is an equivalence relation",
+    "R ∩ S is an equivalence relation",
+    "Neither R ∪ S nor R ∩ S is an equivalence relation"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 28,
+   "stem": "Let f: B → C and g: A → B be two functions and let h = f o g. Given that h is an onto function. Which one of the following is TRUE?",
+   "options": [
+    "f and g should both be onto functions.",
+    "f should be onto but g need not be onto",
+    "g should be onto but f need not be onto",
+    "both f and g need not be onto"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A function f: X → Y is called on-to function if for every value in set Y, there is a value in set X.\nGiven that, f: B → C and g: A → B and h = f o g.\nNote that the sign o represents composition.\nh is basically f(g(x)). So h is a function from set A to set C.\nIt is also given that h is an onto function which means for every value in C there is a value in A.\nWe map from C to A using B. So for every value in C, there must be a value in B. It means f must be onto. But g may or may not be onto as there may be some values in B which don't map to A.\nExample :\nLet us consider following sets\nA : {a1, a2, a3}\nB : {b1, b2}\nC : {c1} And following function values\nf(b1) = c1\ng(a1) = b1, g(a2) = b1, g(a3) = b1\nValues of h() would be, h(a1) = c1, h(a2) = c1, h(a3) = c1\nHere h is onto, therefore f is onto, but g is onto as b2 is not mapped to any value in A.\nGiven that, f: B → C and g: A → B and h = f o g."
+  },
+  {
+   "n": 29,
+   "stem": "What is the minimum number of ordered pairs of non-negative numbers that should be chosen to ensure that there are two pairs (a, b) and (c, d) in the chosen set such that \"a ≡ c mod 3\" and \"b ≡ d mod 5\"",
+   "options": [
+    "4",
+    "6",
+    "16",
+    "24"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "a = c mod 3 (given) Thus, ‘a’ can be any one of these values : 0, 1, 2 \nb = d mod 5 (given) Thus, ‘b’ can be any one of these values : 0, 1, 2, 3, 4 \nThus, ordered pair for (a, b) are : (0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (1, 0), (1, 1), (1, 2), (1, 3), (1, 4), (2, 0), (2, 1), (2, 2), (2, 3), (2, 4) \nTherefore, ordered pair (a, b) has 15 combinations and ordered pair (c, d) has 1 combination. Total combinations = 15 + 1 = 16 \n \nHence, option (C) is correct. \n \nPlease comment below if you find anything wrong in the above post."
+  },
+  {
+   "n": 30,
+   "stem": "Consider the binary relation:\n S = {(x, y) | y = x+1 and x, y ∈ {0, 1, 2, ...}}\n Q. The reflexive transitive closure of S is",
+   "options": [
+    "{(x, y) | y > x and x, y ∈ {0, 1, 2, ... }}",
+    "{(x, y) | y ≥ x and x, y ∈ {0, 1, 2, ... }}",
+    "{(x, y) | y < x and x, y ∈ {0, 1, 2, ... }}",
+    "{(x, y) | y ≤ x and x, y ∈ {0, 1, 2, ... }}"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Reflexive closure of a relation R on set S is the smallest reflexive relation which contains R. \nIf S = {(0, 1), (1, 2)} , we make it reflexive by taking its union with set {(0, 0), (1, 1), (2, 2)}. Thus, reflexive closure of S = {(0, 0), (0, 1), (1, 1), (1, 2), (2, 2)}. \nNow transitive closure is defined as smallest transitive relation which contains S. \nWe check where does it violate property of transitivity then add appropriate pair. We have (0, 1) and (1, 2) but not (0, 2). So, S = {(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)} now. \n \nThus, option (B) matches the final set S. \n \nPlease comment below if you find anything wrong in the above post."
+  }
+ ]
+}

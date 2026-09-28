@@ -1,0 +1,276 @@
+{
+ "url": "https://edurev.in/test/14730",
+ "title": "Test: File Structures- 1",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: File Structures- 1 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Suppose we have a block-addressable disk drive. With such block-organized disk nondata overhead of subblocks and interblock gaps have to be accounted for. There are 40000 bytes per track and the amount of space taken up/by subblocks and interblocks gaps equivalent to 250 bytes per block. A file contains records and record size is 200 bytes to be stored on the disk, if a total of 32 blocks can be stored per track then what is the blocking factor? The term \"blocking factor” is used to indicate the number of records that are to the stored in each block in a file. A block is organized to hold an integral number of logical records.",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 2,
+   "stem": "Which allocation scheme would work best for a file system implemented on a device that can only be accessed sequentially, a tape drive, for instance?",
+   "options": [
+    "Contiguous allocation",
+    "Non Contiguous allocation",
+    "Indexed allocation",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Contiguous allocation scheme would work best for a file system implementation on a device that can only be accessed sequentially, a tape drive."
+  },
+  {
+   "n": 3,
+   "stem": "Consider the following statements:\n S_1 : Anchor block contains first records of chain.\n S_2:  Anchor record is first record of a block.\n Which of the above statements is/are true?",
+   "options": [
+    "S_1 only",
+    "S_2 only",
+    "Both S_1 and S_2 are true",
+    "Both S_1 and S_2 are false"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Anchor block contains first records of chain, while overflow block contains records other than those that are 1st records of a chain.\nAnchor record is first record of a block."
+  },
+  {
+   "n": 4,
+   "stem": "Which statement is false?",
+   "options": [
+    "The leaf nodes of the B^+ tree are usually linked together to provide ordered access on the search field to the records.",
+    "Most implementations of dynamic multilevel index use a variation of the B tree data structure called as B^+ tree.",
+    "For a B^+ tree constructed on a key, the pointers in internal nodes are tree pointers to blocks that are tree nodes.",
+    "In B^+ tree, data pointer's are stored in the leaf nodes of the tree and the structure of leaf nodes is same as that of the internal nodes."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "Which indices search key defines the sequential order of file and which indices search key specifies an order different from sequential order of file?",
+   "options": [
+    "Primary, Secondary",
+    "Clustering, Primary",
+    "Non-clustering, Secondary",
+    "Clustering, Secondary"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Primary indices search key defines the sequential order of fill while secondary indices search key defines an order different from sequential order of fills."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following is correct?",
+   "options": [
+    "B tress are for storing data on disk and B^+ trees are for main memory.",
+    "Range queries are faster on B^+ trees.",
+    "B trees are for primary indexes and B^+ trees are for secondary indexes.",
+    "The height of a B^+ tree is independent of the number of records."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Most database systems use indexes built on some form of a B^+ tree due to its many advantages, in particular its support for range queries. Leaf nodes are linked together in B* trees hence range queries are faster."
+  },
+  {
+   "n": 7,
+   "stem": "The order of an internal node in a B^+ tree index is the maximum number of children it can have. Suppose that a child pointer takes 6 bytes, the search field value takes 14 bytes, and the block size is 512 bytes. What is the order of the internal node?",
+   "options": [
+    "24",
+    "25",
+    "26",
+    "27"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Size of child pointer = 6 byte\nSize of search field value takes 14 bytes Block size = 512"
+  },
+  {
+   "n": 8,
+   "stem": "A B tree used as an index for a large database table has four levels including the root node. If a new key is inserted in this index, then the maximum number of nodes that could be newly created in the process are",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Suppose all nodes are completely full that means every node has n - 1 keys.\nTree has 4 levels. If a new key is inserted then at every level new node will be created.\nIn worst case root node will also be broken into two parts and we have 4 levels.\nSo answer should be 5 because tree will be increased with one more level."
+  },
+  {
+   "n": 9,
+   "stem": "In a database file structure, the search key field is 9 bytes long, the block size is 512 bytes, a record pointer is 7 bytes and a block pointer is 6 bytes. The largest possible order of a non- leaf node in a B^+ tree implementing this file structure is",
+   "options": [
+    "23",
+    "24",
+    "34",
+    "44"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From the structure of B^+ tree we can get the following equation:\n\nIn B^+ tree, non leaf node has no record pointer: (by putting q = 0) \n\nLargest possible order of a non-leaf node = 34."
+  },
+  {
+   "n": 10,
+   "stem": "With respect to the B⁺ tree index method, which of the following statements is true?",
+   "options": [
+    "Leaf nodes are linked together to provide sequential access.",
+    "B⁺ trees use a hashing algorithm.",
+    "The index tree may become unbalanced as a result of updates.",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A B⁺ tree is a self-balancing tree data structure widely used for indexing in databases.\nOption A is true: In a B⁺ tree, all data pointers or actual records are stored only at the leaf nodes. These leaf nodes are linked together sequentially (often forming a doubly linked list), which allows for highly efficient sequential access and range queries.\nOption B is false: B⁺ trees rely on hierarchical key comparisons to navigate the tree structure, rather than using hashing algorithms.\nOption C is false: B⁺ trees are strictly self-balancing. Insertions and deletions trigger internal restructuring (such as splitting or merging of nodes) when necessary, guaranteeing that all leaf nodes remain at the exact same depth."
+  },
+  {
+   "n": 11,
+   "stem": "Given a block can hold either 3 records or 10 key pointers. A database contains n records, then how many blocks do we need to hold the data file and the dense index.",
+   "options": [
+    "",
+    "n/3",
+    "n/10",
+    "n/30"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/858431d2-bc15-427a-aca3-fc4574b30f76_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/858431d2-bc15-427a-aca3-fc4574b30f76_lg.jpg"
+    ],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For storing the records no. of blocks required =n/3\nand For storing the keys in dense index no. of blocks required =n/10\nSo total blocks required"
+  },
+  {
+   "n": 12,
+   "stem": "Which is the best suitable for sequential access of data?",
+   "options": [
+    "B tree",
+    "B^+ tree",
+    "Both (a) and (b)",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "B^+ tree is best suitable for sequential acess of data."
+  }
+ ]
+}

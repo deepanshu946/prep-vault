@@ -1,0 +1,462 @@
+{
+ "url": "https://edurev.in/test/5860",
+ "title": "Test: Routers & Routing Algorithms",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Routers & Routing Algorithms - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In the following pairs of OSI protocol layer/sub-layer and its functionality, the INCORRECT pair is",
+   "options": [
+    "Network layer and Routing",
+    "Data Link Layer and Bit synchronization",
+    "Transport layer and End-to-end process communication",
+    "Medium Access Control sub-layer and Channel sharing"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is B) Data Link Layer & Bit Synchronization.\nBecause, Data Link Layer is associated with Frame Synchronization, and not Bit Synchronization."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is NOT true with respect to a transparent bridge and a router?",
+   "options": [
+    "Both bridge and router selectively forward data packets",
+    "A bridge uses IP addresses while a router uses MAC addresses",
+    "A bridge builds up its routing table by inspecting incoming packets",
+    "A router can connect between a LAN and a WAN"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Bridges are used to connect two or more networks and create a bigger network. A bridge works up upto the second layer only, i.e. it only implements the Physical and Data Link layers. Therefore it does not use IP addresses for its routing.\nTherefore option (B) is correct."
+  },
+  {
+   "n": 3,
+   "stem": "In a network of LANs connected by bridges, packets are sent from one LAN to another through intermediate bridges. Sincemore than one path may exist between two LANs, packets may have to be routed through multiple bridges. Why is thespanning tree algorithm used for bridge-routing?",
+   "options": [
+    "For shortest path routing between LANs",
+    "For avoiding loops in the routing paths",
+    "For fault tolerance",
+    "For minimizing collisions"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The answer is B.\nSince, in a spanning tree, there is a unique path from a source to the destination, which avoids loops, since it is a tree, and\ncontains all the nodes, since it is a spanning tree."
+  },
+  {
+   "n": 4,
+   "stem": "Consider a simple graph with unit edge costs. Each node in the graph represents a router. Each node maintains a routing table indicating the next hop router to be used to relay a packet to its destination and the cost of the path to the destination through that router. Initially, the routing table is empty. The routing table is synchronously updated as follows. In each updation interval, three tasks are performed.\n i. A node determines whether its neighbours in the graph are accessible. If so, it sets the tentative cost to each accessible\n neighbour as 1. Otherwise, the cost is set to ∞.\n ii. From each accessible neighbour, it gets the costs to relay to other nodes via that neighbour (as the next hop).\n iii. Each node updates its routing table based on the information received in the previous two steps by choosing the minimum cost.\n \n For the graph given above, possible routing tables for various nodes after they have stabilized, are shown in the following options. Identify the correct table.",
+   "options": [
+    "Table for node A\n A - -\n B B 1\n C C 1\n D B 3\n E C 3\n F C 4",
+    "Table for node C\n A A 1\n B B 1\n C - -\n D D 1\n E E 1\n F E 3",
+    "Table for node B\n A A 1\n B - -\n C C 1\n D D 1\n E C 2\n F D 2",
+    "Table for node D\n A B 3\n B B 1\n C C 1\n D - -\n E E 1\n F F 1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1cd2a2ae-4636-4645-93fe-80af7df7de9e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1cd2a2ae-4636-4645-93fe-80af7df7de9e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "correct table are updated only option C is matching here with given tables"
+  },
+  {
+   "n": 5,
+   "stem": "Consider a simple graph with unit edge costs. Each node in the graph represents a router. Each node maintains a routing table indicating the next hop router to be used to relay a packet to its destination and the cost of the path to the destination through that router. Initially, the routing table is empty. The routing table is synchronously updated as follows. In each  updation interval, three tasks are performed.\n i. A node determines whether its neighbours in the graph are accessible. If so, it sets the tentative cost to each accessible neighbour as 1. Otherwise, the cost is set to ∞.\n ii. From each accessible neighbour, it gets the costs to relay to other nodes via that neighbour (as the next hop).\n iii. Each node updates its routing table based on the information received in the previous two steps by choosing the minimum cost.\n \n Continuing from the earlier problem, suppose at some time t, when the costs have stabilized, node A goes down. The cost from node F to node A at time (t + 100) is :",
+   "options": [
+    "> 100 but finite",
+    "∞",
+    "3",
+    "> 3 and ≤ 100"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f62acb0e-bd9a-4752-8739-8bd7604bb097_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f62acb0e-bd9a-4752-8739-8bd7604bb097_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "OPTION C\nHere, we have to count average hops per message.\nSteps -\n1) Message goes up from sender to root\n2) Message comes down from root to destination\n1) Average hops message goes to root -  \n= 2.267\nHere 3 * 8 represents 3 hops & 8 routers for Bottommost level & So on..\n2) Similarly average hops when message comes down -  \n{Same as above}\nSo, Total Hops = 2 * 2.267 = 4.53 (Ans)"
+  },
+  {
+   "n": 6,
+   "stem": "A group of 15 routers are interconnected in a centralized complete binary tree with a router at each tree node. Router icommunicates with router j by sending a message to the root of the tree. The root then sends the message back down torouter j. The mean number of hops per message, assuming all possible router pairs are equally likely is",
+   "options": [
+    "3",
+    "4.26",
+    "4.53",
+    "5.26"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The path length differs for nodes from each level. For a node in level 4, we have maximum no. of hops as follows\n\nSo, mean no. of hops for a node in level 4\n\nas we have 1, 2, 4 and 8 nodes respectively in levels 1, 2, 3 and 4 and we discard the source one\n\nin level 4.\nSimilarly, from a level 3 node we get mean no. of hops,\n\nFrom level 2, we get mean no. of hops\n\nAnd from level 1, we get, mean no. of hops\n \nSo, now we need to find the overall mean no. of hops which will be"
+  },
+  {
+   "n": 7,
+   "stem": "A group of 15 routers are interconnected in a centralized complete binary tree with a router at each tree node. Router icommunicates with router j by sending a message to the root of the tree. The root then sends the message back down torouter j. The mean number of hops per message, assuming all possible router pairs are equally likely is",
+   "options": [
+    "3",
+    "4.26",
+    "4.53",
+    "5.26"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The path length differs for nodes from each level. For a node in level 4, we have maximum no. of hops as follows\n So, mean no. of hops for a node in level 4\n\nas we have 1, 2, 4 and 8 nodes respectively in levels 1, 2, 3 and 4 and we discard the source one\n\nin level 4.\nSimilarly, from a level 3 node we get mean no. of hops,\n\nFrom level 2, we get mean no. of hops\n\nAnd from level 1, we get, mean no. of hops\n \nSo, now we need to find the overall mean no. of hops which will be"
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following is TRUE about the interior gateway routing protocols Routing Information Protocol (RIP) and Open Shortest Path First OSPF",
+   "options": [
+    "RIP uses distance vector routing and OSPF uses link state routing",
+    "OSPF uses distance vector routing and RIP uses link state routing",
+    "Both RIP and OSPF use link state routing",
+    "Both RIP and OSPF use distance vector routing"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the following statements about the routing protocols. Routing Information Protocol (RIP) and Oprn Shortest Path\n First (OSPF) in an IPv4 network.\n I. RIP uses distance vector routing\n II. RIP packets are sent using UDP\n III. OSPF packets are sent using TCP\n IV. OSPF operation is based on link-state routing\n Which of the above statements are CORRECT?",
+   "options": [
+    "I and IV only",
+    "I, II and III only",
+    "I, II and IV only",
+    "II, III and IV only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement 1 is CORRECT Bcoz RIP is one of the Oldest DVR(Distance Vector Routing) Protocols which employ the hop count as a routing metric.\nStatement 2 is CORRECT Bcoz RIP uses the UDP as its transport protocol with port no 520.\nStatement 3 is INCORRECT Bcoz OSPF doesnot use a transport protocol such as UDP or TCP but encapsulates its data directly into IP Packets.\nStatement 4 is CORRECT Bcoz OSPF is a routing protocol which uses Link State Routing(LSR) and works within a single Autonomous System.\nPS:\nOSPF needs to perform reliable multicasting because it needs to talk to multiple possible neighbors on the\nsame network segment. Now, TCP does not support multicast and UDP is not reliable Therefore, OSPF\nimplements its own transport mechanism that allows both for reliability (acknowledgements and\nretransmissions of lost segments) and multicasting, bypassing both TCP and UDP.\nHence, Option C is CORRECT."
+  },
+  {
+   "n": 10,
+   "stem": "In RSA, p=13, q=17 and e=35. What is private exponent d?",
+   "options": [
+    "5",
+    "35",
+    "192",
+    "11"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "In RSA, p = 13 and q = 17. What is the value of n used in the public and private keys?",
+   "options": [
+    "30",
+    "192",
+    "221",
+    "35"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "In RSA, p = 13 and q = 17. What is the value of Euler's totient function φ(n)?",
+   "options": [
+    "35",
+    "192",
+    "221",
+    "204"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 13,
+   "stem": "Consider a 128 x 10^3bits/second satellite communication link with one way propagation delay of 150 milliseconds.\n Selective retransmission (repeat) protocol is used on this link to send data with a frame size of 1 kilobyte. Neglect the transmission time of acknowledgement. The minimum number of bits required for the sequence number field to achieve 100% utilization is ________.",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Answer is 4 bits.\nAs we want 100 percent efficiency, ws=1+2a\n Available seq numbers>= ws+wr\nIn Selective Repeat,\nws=wr(let it be n)\n2*n=2*6=12\navail seq numbers>=12\nso minimum seq numbers are 12\nnumber of bits for that is ceil of"
+  },
+  {
+   "n": 14,
+   "stem": "Start and stop bits do not contain any \"information\" but are used in serial communication for",
+   "options": [
+    "Error detection",
+    "Error correction",
+    "Synchronization",
+    "Slowing down the communications."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 15,
+   "stem": "In serial communication employing 8 data bits, a parity bit and 2 stop bits, the minimum band rate required to sustain atransfer rate of 300 characters per second is",
+   "options": [
+    "2400 band",
+    "19200 band",
+    "4800 band",
+    "1200 band"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since stop bit is given it is asynchronous communication and 1 start bit is implied. So,\n(8 + 2 + 1 + 1) * 300 = 3600 bps\nMinimum band rate required would be 4800 here."
+  },
+  {
+   "n": 16,
+   "stem": "How many bytes of data can be sent in 15 seconds over a serial link with baud rate of 9600 in asynchronous mode with oddparity and two stop bits in the frame?",
+   "options": [
+    "10,000 bytes",
+    "12,000 bytes",
+    "15,000 bytes",
+    "27,000 bytes"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: B\nGiven that it is asynchronous mode of transmission, then along with per byte, you have to send some extra bit like start,\nstop bit and party bits,etc (start and stop bit are compulsory).\n1 bit for start bit, 8 bits for data, 1 bit for parity, 2 bits for stop bits.\n9600*15/(1+8+1+2) Byte = 12000 Byte."
+  },
+  {
+   "n": 17,
+   "stem": "Count to infinity is a problem associated with",
+   "options": [
+    "link state routing protocol.",
+    "distance vector routing protocol",
+    "DNS while resolving host name",
+    "TCP for congestion control"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer->B\nDistance vector routing"
+  },
+  {
+   "n": 18,
+   "stem": "For the network given in the figure below, the routing tables of the four nodes A, E, D and G are shown. Suppose that F has estimated its delay to its neighbors, A, E, D and G as 8, 10, 12 and 6 msecs respectively and updates its routing table using distance vector routing technique.",
+   "options": [
+    "A 8\n B 20\n C 17\n D 12\n E  0\n F 10\n G 6",
+    "A 21\n B 8\n C 7\n D 19\n E 14\n F 0\n G 22",
+    "A 8\n B 20\n C 17\n D 12\n E 10\n F 16\n G 6",
+    "A 8\n B 8\n C 7\n D 12\n E 10\n F 0\n G 6"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f9782d46-4be4-49fa-a086-15fb4e774876_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d77e6c3b-0c67-4bec-901b-9492045f7059_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_33cb7c0c-f4aa-4c42-ae36-502353521bbc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_adade37b-98f7-4e14-9012-b62d35801770_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_84591a48-e6b2-490a-b796-132ec9231f2e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_f9782d46-4be4-49fa-a086-15fb4e774876_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_d77e6c3b-0c67-4bec-901b-9492045f7059_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_33cb7c0c-f4aa-4c42-ae36-502353521bbc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_adade37b-98f7-4e14-9012-b62d35801770_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_84591a48-e6b2-490a-b796-132ec9231f2e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: A\nDistance from F to F is 0 which eliminates option C.\nUsing distance vector routing protocol, F -> D -> B yields distance as 20 which eliminates option B and D."
+  },
+  {
+   "n": 19,
+   "stem": "Consider the following three statements about link state and distance vector routing protocols, for a large network with 500network nodes and 4000 links.\n [S1]: The computational overhead in link state protocols is higher than in distance vector protocols.\n [S2]: A distance vector protocol (with split horizon) avoids persistent routing loops, but not a link state protocol.\n [S3]: After a topology change, a link state protocol will converge faster than a distance vector protocol.Which one of the following is correct about S1, S2, and S3 ?",
+   "options": [
+    "S1, S2, and S3 are all true.",
+    "S1, S2, and S3 are all false.",
+    "S1 and S2 are true, but S3 is false.",
+    "S1 and S3 are true, but S2 is false."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The computational overhead in link state protocols is higher than in distance vector protocols. Bcz LSR is based upon global knowledge whereas DVR is based upon Local info .\nPersistent looping can be avoid with the help of split horizon in DVR.But there is no concept of persisitent looping in LSR,In\nLSR only temporary loop exist and can automatically solved by system or router.S2 is false.\nAnd After a topology change, a link state protocol will converge faster than a distance vector protocol.S3 is true.\nOption-D"
+  },
+  {
+   "n": 20,
+   "stem": "A router uses the following routing table:\n \n packet bearing a destination address 144.16.68.117 arrives at the router. On which interface will it be forwarded?",
+   "options": [
+    "eth0",
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3f48bad9-0980-4fa4-a719-f941cf67270c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_3f48bad9-0980-4fa4-a719-f941cf67270c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Firstly start with Longest mask\n144. 16 . 68 .117 = 144. 16. 68. 01110101 AND 255.255.255.224 = 255.255.255. 11100000 = 144.16.68.96 (Not matching with Destination)\nNow, take 255. 255. 255. 0\n144.16. 68.117 AND 255.255.255.0 = 144.16.68.0 (matched) So,interface chosen is eth2 OPTION (C)."
+  }
+ ]
+}

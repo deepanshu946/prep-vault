@@ -1,0 +1,249 @@
+{
+ "url": "https://edurev.in/test/3369",
+ "title": "Test: Hashing",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: Hashing - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A hash table of length 10 uses open addressing with hash function h(k)=k mod 10, and linear probing. After inserting 6 values into an empty hash table, the table is as shown below.\n \n Q. Which one of the following choices gives a possible order in which the key values could have been inserted in the table?",
+   "options": [
+    "46, 42, 34, 52, 23, 33",
+    "34, 42, 23, 52, 33, 46",
+    "46, 34, 42, 23, 52, 33",
+    "42, 46, 33, 23, 34, 52"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e0c2cafc-a403-42db-9c66-0d49cae69ddd_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_e0c2cafc-a403-42db-9c66-0d49cae69ddd_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct Answer: c) 46, 34, 42, 23, 52, 33 Corrected Solution:\nLet's analyze the insertion order using the hash function h(k) = k mod 10 and the linear probing method:\nInsert 46: h(46) = 6, so 46 goes to index 6.\nInsert 34: h(34) = 4, so 34 goes to index 4.\nInsert 42: h(42) = 2, so 42 goes to index 2.\nInsert 23: h(23) = 3, so 23 goes to index 3.\nInsert 52: h(52) = 2, but index 2 is occupied by 42, so using linear probing we check index 3 (occupied by 23), then index 4 (occupied by 34), and finally index 5 is free, so 52 goes to index 5.\nInsert 33: h(33) = 3, but indexes 3 (23), 4 (34), 5 (52), and 6 (46) are occupied, so 33 goes to the next free slot at index 7.\nNow, let's verify the other sequences:\nSequence (A): 46, 42, 34, 52, 23, 33 - 52 appears before 23, but 52 needs to probe past 23 to find a free slot. So 23 must be inserted before 52.\nSequence (B): 34, 42, 23, 52, 33, 46 - 33 appears before 46, but 33 requires 46's slot to be occupied to probe forward, so 46 must be inserted before 33.\nSequence (D): 42, 46, 33, 23, 34, 52 - 33 appears before 23, but 33 hashes to 3, which is initially occupied by 23, so 23 must be inserted first.\nTherefore, only sequence (C) results in the given hash table configuration."
+  },
+  {
+   "n": 2,
+   "stem": "How many different insertion sequences of the key values using the same hash function and linear probing will result in the hash table shown above?",
+   "options": [
+    "10",
+    "20",
+    "30",
+    "40"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f3461466-d437-4b87-9d9a-ab998ccab039_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/f3461466-d437-4b87-9d9a-ab998ccab039_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the above hash table to occur, collision occurs for 52 and 33. That means, 42 and 23 must always appear before 52 and 33. Also note that 34 should always come before 52 and 33, else 52 and 33 may occupy 34's place. Therefore 42,23, and 34 should appear before 52 and 33. Hence 42, 23 and 34 can occur in 3! ways.\nNow notice that 52 should come before, and finally 46 can appear at 5 different places.\nTherefore, total number of different sequences = 3! x 5 = 30"
+  },
+  {
+   "n": 3,
+   "stem": "The keys 12, 18, 13, 2, 3, 23, 5 and 15 are inserted into an initially empty hash table of length 10 using open addressing with hash function h(k) = k mod 10 and linear probing. What is the resultant hash table?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/573d2438-afeb-43d9-9a86-bc92615cafee_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e3187054-8951-49cb-bbcb-e9c0c551fe8c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f08797e8-62ff-4db8-9a73-0bc42c6dd61c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/5b886fab-81b5-4e84-8d0a-5e26046b68e3_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/573d2438-afeb-43d9-9a86-bc92615cafee_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e3187054-8951-49cb-bbcb-e9c0c551fe8c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f08797e8-62ff-4db8-9a73-0bc42c6dd61c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/5b886fab-81b5-4e84-8d0a-5e26046b68e3_lg.jpg"
+    ]
+   ],
+   "explanation": "Open addressing, or closed hashing, is a method of collision resolution in hash tables. With this method a hash collision is resolved by probing, or searching through alternate locations in the array (the probe sequence) until either the target record is found, or an unused array slot is found, which indicates that there is no such key in the table.\nWell known probe sequences include: linear probing in which the interval between probes is fixed--often at 1. quadratic probing in which the interval between probes increases linearly (hence, the indices are described by a quadratic function). double hashing in which the interval between probes is fixed for each record but is computed by another hash function."
+  },
+  {
+   "n": 4,
+   "stem": "Consider a hash table of size seven, with starting index zero, and a hash function (3x + 4)mod7. Assuming the hash table is initially empty, which of the following is the contents of the table when the sequence 1, 3, 8, 10 is inserted into the table using closed hashing? Note that ‘_’ denotes an empty location in the table.",
+   "options": [
+    "8, _, _, _, _, _, 10",
+    "1, 8, 10, _, _, _, 3",
+    "1, _, _, _, _, _,3",
+    "1, 10, 8, _, _, _, 3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us put values 1, 3, 8, 10 in the hash of size 7. Initially, hash table is empty\n\nThe value of function (3x + 4)mod 7 for 1 is 0, so let us put the value at 0\n\nThe value of function (3x + 4)mod 7 for 3 is 6, so let us put the value at 6\n\nThe value of function (3x + 4)mod 7 for 8 is 0, but 0 is already occupied, let us put the value(8) at next available space(1)\n\nThe value of function (3x + 4)mod 7 for 10 is 6, but 6 is already occupied, let us put the value(10) at next available space(2)"
+  },
+  {
+   "n": 5,
+   "stem": "Given the following input (4322, 1334, 1471, 9679, 1989, 6171, 6173, 4199) and the hash function x mod 10, which of the following statements are true?\n i. 9679, 1989, 4199 hash to the same value.\n ii. 1471, 6171 has to the same value.\n iii. All elements hash to the same value.\n iv. Each element hashes to a different value.",
+   "options": [
+    "i only",
+    "ii only",
+    "i and ii only",
+    "iii or iv"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Hash function given is mod(10).\n9679, 1989 and 4199 all these give same hash value i.e 9.\n1471 and 6171 give hash value 1."
+  },
+  {
+   "n": 6,
+   "stem": "Consider a hash table with 100 slots. Collisions are resolved using chaining. Assuming simple uniform hashing, what is the probability that the first 3 slots are unfilled after the first 3 insertions?",
+   "options": [
+    "(97 × 97 × 97)/100^3",
+    "(99 × 98 × 97)/100^3",
+    "(97 × 96 × 95)/100^3",
+    "(97 × 96 × 95)/(3! × 100^3)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Simple Uniform hashing function is a hypothetical hashing function that evenly distributes items into the slots of a hash table. Moreover, each item to be hashed has an equal probability of being placed into a slot, regardless of the other elements already placed. \n► Probability that the first 3 slots are unfilled after the first 3 insertions =(probability that first item doesn't go in any of the first 3 slots)*\n(probability that second item doesn't go in any of the first 3 slots)*\n(probability that third item doesn't go in any of the first 3 slots)\n= (97/100) * (97/100) * (97/100)"
+  },
+  {
+   "n": 7,
+   "stem": "Which one of the following hash functions on integers will distribute keys most uniformly over 10 buckets numbered 0 to 9 for i ranging from 0 to 2020?",
+   "options": [
+    "h(i) = i^2 mod 10",
+    "h(i) = i^3 mod 10",
+    "h(i) = (11 ∗ i^2) mod 10",
+    "h(i) = (12 ∗ i) mod 10"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since mod 10 is used, the last digit matters. If you do cube all numbers from 0 to 9, you get following\n\nTherefore all numbers from 0 to 2020 are equally divided in 10 buckets. If we make a table for square, we don't get equal distribution. In the following table. 1, 4, 6 and 9 are repeated, so these buckets would have more entries and buckets 2, 3, 7 and 8 would be empty."
+  },
+  {
+   "n": 8,
+   "stem": "Given a hash table T with 25 slots that stores 2000 elements, the load factor α for T is __________",
+   "options": [
+    "80",
+    "0.0125",
+    "8000",
+    "1.25"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "load factor = (no. of elements) / (no. of table slots) = 2000/25 = 80"
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following statement(s) is TRUE?\n A hash function takes a message of arbitrary length and generates a fixed length code.\n A hash function takes a message of fixed length and generates a code of variable length.\n A hash function may give the same hash value for distinct messages.",
+   "options": [
+    "I only",
+    "II and III only",
+    "I and III only",
+    "II only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Hash function is defined as any function that can be used to map data of arbitrary size of data to a fixed size data.. The values returned by a hash function are called hash values, hash codes, digests, or simply hashes  : Statement 1 is correct Yes, it is possible that a Hash Function maps a value to a same location in the memmory that's why collision occurs and we have different technique to handle  this problem : Statement 3 is coorect. eg : we have hash function, h(x) = x mod 3 Acc to Statement 1, no matter what the value of 'x' is h(x) results in a fixed mapping location. Acc. to Statement 3, h(x) can result in same mapping mapping location for different value of 'x' e.g. if x = 4 or x = 7 , h(x) = 1 in both the cases, although collision occurs."
+  },
+  {
+   "n": 10,
+   "stem": "Consider a hash function that distributes keys uniformly. The hash table size is 20. After hashing of how many keys will the probability that any new key hashed collides with an existing one exceed 0.5.",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "10"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For each entry probability of collision is 1/20 {as possible total spaces = 20, and an entry will go into only 1 place}\nSay after inserting x values probability becomes ½\n(1/20).x = ½\nX = 10"
+  }
+ ]
+}

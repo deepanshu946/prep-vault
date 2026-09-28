@@ -1,0 +1,521 @@
+{
+ "url": "https://edurev.in/test/3354",
+ "title": "Test: ER-Model- 2",
+ "course": "Computer Science Engineering (CSE) Exam › Computer Science Engineering (CSE) Tests › GATE Computer Science Engineering (CSE) 2027 Mock Test › Test: ER-Model- 2 - Computer Science Engineering (CSE) MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider the following relational schema.\n Students(rollno: integer, sname: string) Courses(courseno: integer, cname: string) Registration(rollno: integer, courseno: integer, percent: real)\n Q. Which of the following queries are equivalent to this query in English?\n \"Find the distinct names of all students who score more than 90% in the course numbered 107\"",
+   "options": [
+    "I, II, III and IV",
+    "I, II and III only",
+    "I, II and IV only",
+    "II, III and IV only"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c9abe197-cf31-407d-bd51-f898276cddba_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c9abe197-cf31-407d-bd51-f898276cddba_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option A:\nThis is a SQL query expression. It first perform a cross product of Students and Registration, then WHERE clause only keeps those rows in the cross product set where the student is registered for course no 107, and percentage is > 90. Then select distinct statement gives the distinct names of those students as the result set.\nOption B:\nThis is a relational algebra expression. It first perform a NATURAL JOIN of Students and Registration (NATURAL JOIN implicitly joins on the basis of common attribute, which here is rollno ), then the select operation( sigma) keeps only those rows where the student is registered for courseno 107, and percentage is > 90. And then the projection operation (pi) projects only distinct student names from the set.\nNote: Projection operation (pi) always gives the distinct result.\nOption C:\nThis is a Tuple Relational Calculus (TRC) language expression, It is not a procedural language (i.e. it only tells “what to do”, not “how to do”). It just represents a declarative mathematical expression.\nHere T is a Tuple variable.\nFrom left to right, it can be read like this, “It is a set of tuples T, where, there exists a tuple S in Relation Students, and there exist a tuple R in relation Registration, such that S.rollno = R.rollno AND R.couseno = 107 AND R.percent > 90 AND T.sname = S.sname”. And the schema of this result is (sname), i.e. each tuple T will contain only student name, because only T.sname has been defined in the expression.\nAs TRC is a mathematical expression, hence it is expected to give only distinct result set.\nOption D:\nThis is a Domain Relational Calculus (DRC) language expression. This is also not procedural. Here SN is a Domain Variable. It can be read from left to right like this “The set of domain variable SN, where, there exist a domain variable SR , and a domain variable Rp, such that, SN and SR domain variables is in relation Students and SR,107,RP is a domain variables set in relation Registration, AND RP > 90 “ Above, SN represents sname domain attribute in Students relation, SR represents rollno domain attribute in Students relation, and RP represents percentage domain attribute in Registration relation. The schema for the result set is (SN), i.e. only student name.\nAs DRC is a mathematical expression, hence it is expected to give only distinct result set."
+  },
+  {
+   "n": 2,
+   "stem": "Given the basic ER and relational models, which of the following is INCORRECT?",
+   "options": [
+    "An attribute of an entity can have more than one value",
+    "An attribute of an entity can be composite",
+    "In a row of a relational table, an attribute can have more than one value",
+    "In a row of a relational table, an attribute can have exactly one value or a NULL value"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The term ‘entity’ belongs to ER model and the term ‘relational table’ belongs to relational model. A and B both are true. ER model supports both multivalued and composite attributes See this for more details. (C) is false and (D) is true. In Relation model, an entry in relational table can can have exactly one value or a NULL."
+  },
+  {
+   "n": 3,
+   "stem": "Suppose (A, B) and (C,D) are two relation schemas. Let r1 and r2 be the corresponding relation instances. B is a foreign key that refers to C in r2. If data in r1 and r2 satisfy referential integrity constraints, which of the following is ALWAYS TRUE?",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_616a0222-540a-4555-a18a-9a5a9a78feb2_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8e0deba4-0dcd-4bb5-a84d-06e1de2e0453_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c0366e06-4435-4389-9229-5b3380386481_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_8fc4d3d2-e226-4eba-b932-f6531eee2faa_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_616a0222-540a-4555-a18a-9a5a9a78feb2_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8e0deba4-0dcd-4bb5-a84d-06e1de2e0453_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_c0366e06-4435-4389-9229-5b3380386481_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_8fc4d3d2-e226-4eba-b932-f6531eee2faa_lg.PNG"
+    ]
+   ],
+   "explanation": "B is a foreign key in r1 that refers to C in r2. r1 and r2 satisfy referential integrity constraints. So every value that exists in column B of r1 must also exist in column C of r2."
+  },
+  {
+   "n": 4,
+   "stem": "Consider the following relations A, B, C. How many tuples does the result of the following relational algebra expression contain? Assume that the schema of A U B is the same as that of A",
+   "options": [
+    "7",
+    "4",
+    "5",
+    "9"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1024459e-ac94-4c26-b4f8-e0459aba002d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_096a5177-5aca-4884-a012-bf0760a28af4_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1024459e-ac94-4c26-b4f8-e0459aba002d_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_096a5177-5aca-4884-a012-bf0760a28af4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "|x| is cross product followed selection and projection.\nIf you need further help with this content, just let me know!"
+  },
+  {
+   "n": 5,
+   "stem": "Consider a relational table r with sufficient number of records, having attributes A1, A2,…, An and let 1 <= p <= n. Two queries Q1 and Q2 are given below.\n \n \n Q. The database can be configured to do ordered indexing on Ap or hashing on Ap. Which of the following statements is TRUE?",
+   "options": [
+    "Ordered indexing will always outperform hashing for both queries",
+    "Hashing will always outperform ordered indexing for both queries",
+    "Hashing will outperform ordered indexing on Q1, but not on Q2",
+    "Hashing will outperform ordered indexing on Q2, but not on Q1."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a5432f7d-3812-44e8-8bc4-2c246b0fb2b5_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a5432f7d-3812-44e8-8bc4-2c246b0fb2b5_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If record are accessed for a particular value from table, hashing will do better. If records are accessed in a range of values, ordered indexing will perform better."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following tuple relational calculus expression(s) is/are equivalent to",
+   "options": [
+    "I only",
+    "II only",
+    "III only",
+    "III and IV only"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_45994eb2-246b-4045-9e23-adccb5b2ae6b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_211b46f0-2b8d-43de-8ff4-bfc5529aac25_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_45994eb2-246b-4045-9e23-adccb5b2ae6b_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_211b46f0-2b8d-43de-8ff4-bfc5529aac25_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Some transformation rules for tuple relational calculus are : \n\nThus, using the above rules option (C) is correct."
+  },
+  {
+   "n": 7,
+   "stem": "Let R and S be two relations with the following schema R (P,Q,R1,R2,R3) S (P,Q,S1,S2) Where {P, Q} is the key for both schemas. Which of the following queries are equivalent?",
+   "options": [
+    "Only I and II",
+    "Only I and III",
+    "Only I, II and III",
+    "Only I, III and IV"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1d44c8d8-c2b3-42d5-850b-38eb786a127a_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_1d44c8d8-c2b3-42d5-850b-38eb786a127a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Statement I : ΠP(R⋈S)\nIn I, Ps from natural join of R and S are selected.\nStatement II: ΠP(R)⋈ΠP(S)\nII is not equivalent as it may also include Ps where Qs are not same in R and S.\nStatement III: ΠPΠP,Q(R)∩ΠP,Q(S)\nAll Ps from the intersection of ( P,Q ) pairs present in R and S.\nStatement IV ΠPΠP,Q(R)-ΠP,Q(R)-ΠP,Q(S)\nIt is also equivalent to III because of (R-(R-S))=R∩S."
+  },
+  {
+   "n": 8,
+   "stem": "Consider the following ER diagram.\n \n The minimum number of tables needed to represent M, N, P, R1, R2 is",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c0297ba3-7577-4199-82a5-8bab23bedb2a_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_c0297ba3-7577-4199-82a5-8bab23bedb2a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer is B, i.e, 3 minimum tables. M, P are strong entities hence they must be represented by separate tables. Many-to-one and one-to-many relationship sets that are total on the many-side can be represented by adding an extra attribute to the “many” side, containing the primary key of the “one” side. ( This way no extra table will be needed for Relationship sets ) M table is modified to include primary key of P side(i.e. P1). N is weak entity, and is modified to include primary key of P (i.e, P1). Therefore there would be minimum of 3 tables with schema given below :\nM (M1, M2, M3, P1)\nP (P1, P2)\nN (P1, N1, N2)\nNote: This modification of a table in the case of one-many or many-one to include relationship set at the many side works well, but only in the case when the relationship set doesn't have its own attributes. If the relationship set has its own attribute then we need to make a separate table for the relationship set also."
+  },
+  {
+   "n": 9,
+   "stem": "Consider the data given in above question. Which of the following is a correct attribute set for one of the tables for the correct answer to the above question?",
+   "options": [
+    "{M1, M2, M3, P1}",
+    "{M1, P1, N1, N2}",
+    "{M1, P1, N1}",
+    "{M1, P1}"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ccd585f-6075-4da8-aa3a-2998d41acf47_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_5ccd585f-6075-4da8-aa3a-2998d41acf47_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We get 3 tables. M: {M1, M2, M3, P1} P: {P1, P2} N: {P1, N1, N2} The only attribute set that matches the given table sets is A. Therefore, option A"
+  },
+  {
+   "n": 10,
+   "stem": "Information about a collection of students is given by the relation studinfo(studId, name, sex). The relation enroll(studId, courseId) gives which student has enrolled for (or taken) that course(s). Assume that every course is taken by at least one male and at least one female student. What does the following relational algebra expression represent?",
+   "options": [
+    "Courses in which all the female students are enrolled.",
+    "Courses in which a proper subset of female students are enrolled.",
+    "Courses in which only male students are enrolled.",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/dfe4ae77-0b16-41d7-816d-e5aa30cf588f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/dfe4ae77-0b16-41d7-816d-e5aa30cf588f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The expression given in question does following steps in sequence.\na) Select studids of all female students and selects all courseids of all courses.\nb) Then the query does a Cartesian Product of the above select two columns from different tables.\nc) Finally it subtracts enroll table from the result of above step (b). This will remove all the (studid, courseid) pairs which are present in enroll table. If all female students have registered in a courses, then this course will not be there in the subtracted result.\nSo the complete expression returns courses in which a proper subset of female students are enrolled."
+  },
+  {
+   "n": 11,
+   "stem": "Consider the relation employee(name, sex, supervisorName) with name as the key. supervisorName gives the name of the supervisor of the employee under consideration. What does the following Tuple Relational Calculus query produce?",
+   "options": [
+    "Names of employees with a male supervisor.",
+    "Names of employees with no immediate male subordinates.",
+    "Names of employees with no immediate female subordinates.",
+    "Names of employees with a female supervisor."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6094af72-d55f-480b-adfd-4ec948af010e_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_6094af72-d55f-480b-adfd-4ec948af010e_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "OR (∨) is commutative and associative, therefore i can rewrite given query as:\n\nIt is clear now they are saying something about female employees, This query does not say anything about male employees. Therefore Option A and B are out of consideration.\n\nThis query retrieves those e.name who satisfies this condition:\n\nMeans retrieves those e.name, who is not a supervisor of any female employees.\ni.e it retrieves name of employees with no female subordinate.\n(here \"immediate\" is obvious, as we are checking first level supervisor.)\nHence, option C."
+  },
+  {
+   "n": 12,
+   "stem": "Consider a join (relation algebra) between relations r(R)and s(S) using the nested loop method. There are 3 buffers each of size equal to disk block size, out of which one buffer is reserved for intermediate results. Assuming size(r(R)) < size(s(S)), the join will have fewer number of disk block accesses if",
+   "options": [
+    "relation r(R) is in the outer loop.",
+    "relation s(S) is in the outer loop.",
+    "join selection factor between r(R) and s(S) is more than 0.5.",
+    "join selection factor between r(R) and s(S) is less than 0.5."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Nested loop join is one of the methods to implement database in memory. A nested loop join is an  algorithm that joins two sets by using two nested loops.\nAccording to nested join,given relation R and S   For each tuple r in R do For each tuple s in S do If r and s satisfy the join condition Then output the tuple <r,s> Cost estimations for the above loop: – b(R) and  b(S) number of blocks in R and in S – Each block of outer relation is read once – Inner relation is read once for each block of outer relation Summing up : IO= b(R)+b(R)*b(S) total  IO operations Lets assume |R|>|S|  i.e b(R) =10  and b(s) =3 Now,   if R is outer relation then, IO= 10+10*3=40 if S is outer relation then IO=3+10*3=33 As it can be observed , that total IO is lesser if the value of outer variable is less and as it is already given that |R|<|S|.Therefore,  Relation r(R) should be in the outer loop to have fewer number of disk block accesses."
+  },
+  {
+   "n": 13,
+   "stem": "",
+   "options": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7c16e68d-00d8-4c12-999f-4f8c318661d4_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_df70c0fb-6148-4933-bdda-0e5ec37dea7c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_a6b8cc38-e25c-4fea-8cf9-905ff2c1b939_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_94fe330c-16e0-46f8-8e92-83dccdefdc9e_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_63a47116-92af-4d33-8dbb-51892dde7848_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_7c16e68d-00d8-4c12-999f-4f8c318661d4_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_df70c0fb-6148-4933-bdda-0e5ec37dea7c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_a6b8cc38-e25c-4fea-8cf9-905ff2c1b939_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_94fe330c-16e0-46f8-8e92-83dccdefdc9e_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/467414_63a47116-92af-4d33-8dbb-51892dde7848_lg.PNG"
+    ]
+   ],
+   "explanation": "The Relational Algebra expression in the question above, does 4 operations, step by step ( innermost braces first ) .\n1. Select those tuples from relation r which satisfies expression/condition F1, say the result of this operation is set A.\n2. Select those tuples from set A which satisfies expression/condition F2, say the result of this operation is set B.\n3. Select attrributes set A2 from set B, say the result of this operation is set C.\n4. Select attrributes set A1 from set C, say the result is set D which is the final result.\nNow to optimize this expression, we can combine operations/steps 1 and 2 by AND operator between F1 and F2 condition, like F1 ^ F2, and instead of selecting first attribute set A2, we can directly select attribute set A1 from the result of the combined operation, which is represented by expression in Option A ."
+  },
+  {
+   "n": 14,
+   "stem": "Consider the relational schema given below, where eId of the relation dependent is a foreign key referring to empId of the relation employee. Assume that every employee has at least one associated dependent in the dependent relation.\n employee (empId, empName, empAge) dependent(depId, eId, depName, depAge)\n Consider the following relational algebra query:\n \n \n Q. The above query evaluates to the set of empIds of employees whose age is greater than that of",
+   "options": [
+    "some dependent.",
+    "all dependents.",
+    "some of his/her dependents",
+    "all of his/her dependents."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dae15ac4-ac10-466b-b14c-bb6a89f7b402_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/467414_dae15ac4-ac10-466b-b14c-bb6a89f7b402_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The below subquery after the subtraction sign produces id's of those employees who have at least one dependent with age greater than or equal the employee's age.\n\nWhen the result of above subquery is subtracted from all employees, we get the employees whose age is greater than all dependents."
+  },
+  {
+   "n": 15,
+   "stem": "Let E1 and E2 be two entities in an E/R diagram with simple single-valued attributes. R1 and R2 are two relationships between E1 and E2, where R1 is one-to-many and R2 is many-to-many. R1 and R2 do not have any attributes of their own. What is the minimum number of tables required to represent this situation in the relational model?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The answer is B, i.e minimum 3 tables. Strong entities E1 and E2 are represented as separate tables. In addition to that many-to-many relationships(R2) must be converted as seperate table by having primary keys of E1 and E2 as foreign keys. One-to-many relaionship (R1) must be transferred to 'many' side table(i.e. E2) by having primary key of one side(E1) as foreign key( this way we need not to make a seperate table for R1). Let relation schema be E1(a1,a2) and E2( b1,b2). Relation E1( a1 is the key)\n\nRelation E2( b1 is the key, a1 is the foreign key, hence R1(one-many) relationship set satisfy here)\n\nRelation R2 ( {a1, b1} combined is the key here , representing many-many relationship R2)\n\nHence we will have minimum of 3 tables."
+  },
+  {
+   "n": 16,
+   "stem": "In a schema with attributes A, B, C, D and E following set of functional dependencies are given\n A → B A → C CD → E B → D E → A\n Q. Which of the following functional dependencies is NOT implied by the above set?",
+   "options": [
+    "CD → AC",
+    "BD → CD",
+    "BC → CD",
+    "AC → BC"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Apply membership test for all the given Functional Dependencies.\n\n i.e. BD cannot derive CD\n\nand hence is not implied.\nSimilarly do for rest two."
+  },
+  {
+   "n": 17,
+   "stem": "A database of research articles in a journal uses the following schema.\n (VOLUME, NUMBER, STARTPGE, ENDPAGE, TITLE, YEAR, PRICE)\n The primary key is (VOLUME, NUMBER, STARTPAGE, ENDPAGE) and the following functional dependencies exist in the schema.\n (VOLUME, NUMBER, STARTPAGE, ENDPAGE) -> TITLE (VOLUME, NUMBER) -> YEAR (VOLUME, NUMBER, STARTPAGE, ENDPAGE) -> PRICE\n The database is redesigned to use the following schemas.\n (VOLUME, NUMBER, STARTPAGE, ENDPAGE, TITLE, PRICE) (VOLUME, NUMBER, YEAR)\n \n Q. Which is the weakest normal form that the new database satisfies, but the old one does not?",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Volume, Number -> Year is partial dependency. So it does not follow 2NF. But decomposed relation follows."
+  },
+  {
+   "n": 18,
+   "stem": "Which of the following relational query languages have the same expressive power?\n Relational algebra\n Tuple relational calculus restricted to safe expressions\n Domain relational calculus restricted to safe expressions",
+   "options": [
+    "II and III only",
+    "I and II only",
+    "I and III only",
+    "I, II and III"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Relational algebra is a procedural query language where we input - relations and it yields relations as output. It provides method to get the result. It is performed recursively on a relation and the in between results are relations(output). Basic set of operations for the relational model. Relational calculus is a non - procedural query language. It provides the query to get result. Higher level declarative language for specifying relational queries. Tupple Relational Calculus operates on each tupple. Domain Relational Calculus operates on each column or attribute. Safe expression means fixed no. of tupple or column or attribute as a result But all of them has same expressive power. Just different ways to do so."
+  },
+  {
+   "n": 19,
+   "stem": "A Relation R with FD set {A->BC, B->A, A->C, A->D, D->A}. How many candidate keys will be there in R?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Simple candidate key means single attributed key. As (A)^+ = {A, B, C, D}, (B)^+ = {B,A, C, D}, (C)^+ = {C} and (D)^+ = {D, A, B, C}. So, A, B and D are candidate keys which are simple as well. So, correct option is 3."
+  },
+  {
+   "n": 20,
+   "stem": "What is the min and max number of tables required to convert an ER diagram with 2 entities and 1 relationship between them with partial participation constraints of both entities?",
+   "options": [
+    "Min 1 and max 2",
+    "Min 1 and max 3",
+    "Min 2 and max 3",
+    "Min 2 and max 2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Maximum number of tables required is 3 in case of many to many relationships between entities. Minimum number of tables is 1 in case of unary relationship and total participation of atleast one entity. But in case of partial participation of both entities, minimum number of tables required is 2."
+  }
+ ]
+}
