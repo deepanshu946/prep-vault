@@ -83,8 +83,11 @@ def check(q, where, is_pyq, exam):
 
 
 for f in sorted(ROOT.glob("*/**/*.json")):
+    rel = f.relative_to(ROOT)
+    if rel.parts[0] == "exams":  # exam catalog metadata (content/exams/*.json), not question content
+        continue
     doc = json.loads(f.read_text())
-    meta, rel = doc.get("meta", {}), f.relative_to(ROOT)
+    meta = doc.get("meta", {})
     is_pyq = rel.parts[0] == "pyq"
     if rel.as_posix() not in SOURCES:
         errors.append(f"{rel}: not registered in content/sources.json")

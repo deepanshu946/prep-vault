@@ -1,0 +1,252 @@
+{
+ "url": "https://edurev.in/test/13013",
+ "title": "Linear Algebra MCQ Level - 2",
+ "course": "Physics Exam › Physics Tests › Topic wise Tests for IIT JAM Physics › Linear Algebra MCQ Level - 2 - Physics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The system of the equations,\n x – 4y + 7z = 14\n 3x + 8y – 2z = 13\n 7x – 8y + 26z = 5\n is :",
+   "options": [
+    "Consistent and (0, 0, 0)^T is the only solution",
+    "Inconsistent",
+    "Consistent and infinitely number of solutions are there",
+    "Consistent and (–1, 2, 1)^T is the only solution."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Then, consider the augmented matrix,\n\n \n∵  Rank A ≠ Rank [A : B]\n∴  The system is inconsistent.\nThe correct answer is: Inconsistent"
+  },
+  {
+   "n": 2,
+   "stem": "Consider the matrix   Then",
+   "options": [
+    "A is diagonalisable over  but not C",
+    "A is diagonalisable neither over  nor  C.",
+    "A is diagonalisable over C but not",
+    "A is diagonalisable over both  and  C"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ea1fc244-6786-47fe-9a12-d407923a60ec_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9ec023cb-dd7c-4414-bb20-53b5bffffcc5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/eea7eb75-4f2b-4f36-94b1-79d9b1d094c9_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7d6a57ad-ec2b-454f-bd6b-eda14fb723dc_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/4422ce45-76f1-4b37-8961-0bd76cd50e21_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ea1fc244-6786-47fe-9a12-d407923a60ec_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/9ec023cb-dd7c-4414-bb20-53b5bffffcc5_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/eea7eb75-4f2b-4f36-94b1-79d9b1d094c9_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/7d6a57ad-ec2b-454f-bd6b-eda14fb723dc_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/4422ce45-76f1-4b37-8961-0bd76cd50e21_lg.jpg"
+    ]
+   ],
+   "explanation": "tr(A) = 0, |A| = 1\n∴ The characteristic polynomial will be,\nt(t) = t^2 + 1 = 0\nNow, A is a matrix over the field .Then t(t) has no real roots. Thus A has no eigenvalues and no eigen vectors.\nSo, A is not diagonalisable over . \nNow, if A is a matrix over C. Then,\nt(t) = t^2 – 1\nhas two roots i and –i\nThus, A  has two distinct eigenvalues i and –i.\nHence A has two independent eigenvectors. Accordingly, A is diagonalisable over  C.\nThe correct answer is: A is diagonalisable over C but not"
+  },
+  {
+   "n": 3,
+   "stem": "For what values of  k, the given system of equations will have a unique solution?\n 2x + 3ky + (3k + 4)z = 0\n x + (k + 4)y + (4k + 2)z = 0\n x + 2(k + 1)y + (3k + 4)z = 0",
+   "options": [
+    "k = 2",
+    "k ≠ ±2",
+    "k = ±2",
+    "k = –2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the unique solution. |A| should be non-zero where A  is the coefficient matrix. i.e.,\n\n\n \n⇒ 2k^2 + 8 ≠ 0\n⇒ k^2 ≠ 4\n⇒  k ≠ ± 2\nThe correct answer is: k ≠ ±2"
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following will satisfy the given system?\n 2x_1 – 3x_2 – 6x_3 – 5x_4 + 2x_5 = 7\n x_3 + 3x_4 – 7x_5 = 6\n x_4 – 2x_5 = 1",
+   "options": [
+    "(15, 0, 3, 1, 0)^T",
+    "(–1, 5, –2, –1, 0)^T",
+    "(–1, 5, 2, 1, 0)^T",
+    "(14, 0, 2, 2, 0)^T"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider the augmented matrix,\n\nWe can see that the pivot elements exists in columns 1, 3 and 4\nSo, x_2 and x_5  are free variables.\nGiven, 2x_1 – 3x_2 – 6x_3 – 5x_4 + 2x_5 = 7     ...(1)\nx_3 + 3x_4 – 7x_5 = 6     ...(2)\nx_4 – 2x_5 = 1       ...(3)\nfrom (3),\nx_4 = 1 + 2x_5\nfrom (2),\nx_3 + 3(1 + 2x_5) – 7x_5 = 6\nx_3 = 3 + x_5\nfrom (1),\n2x_1 – 3x_2 –6(3 + x_5) –5(1 + 2x_5) + 2x_5 = 7\n⇒  2x_1 – 3x_2 – 18 – 6x_5 – 5 - 10x_5 + 2x_5 = 7\n⇒ 2x_1 – 3x_2 – 23 – 14x_5 = 7\n⇒ 2x_1 = 30 + 3x_2 + 14x_5\n\n∵  x_2  and x_5 are free variables, Let  x_2 = x_5 = 0\nthen  (15, 0, 3, 1, 0)^T  becomes one of the solutions.\nThe correct answer is: (15, 0, 3, 1, 0)^T"
+  },
+  {
+   "n": 5,
+   "stem": "The system of equations,\n x + y + z = 0\n 2x – y – 3z = 0\n 3x – 5y + 4z = 0\n x + 17y + 4z = 0\n Will have :",
+   "options": [
+    "No solution",
+    "Unique solution",
+    "Cannot be determined",
+    "Infinite many solutions"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider the coefficient matrix,\n\n\n\nRank of the coefficient matrix is 3 which is equal to the number of unknowns.\nThe given system of equations possesses non zero solution.\nThe correct answer is: Unique solution"
+  },
+  {
+   "n": 6,
+   "stem": "Choose the correct option about the system,\n 3x + y + z = 8\n –x + y – 2z = –5\n x + y + z = 6\n –2x + 2y – 3z = –7",
+   "options": [
+    "The system is consistent having unique solution, (2, –1, 3)^T",
+    "The system is inconsistent",
+    "The system is consistent having infinite number of solutions",
+    "The system is consistent having unique solution, (1, 2, 3)^T"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider the augmented matrix,\n\n\n\n∴  Rank of coefficient matrix = Rank of augmented matrix =  Number of unknowns\nHence,  unique solution, the system reduces to,\n–3z = – 9  ⇒  z = 3\n2y – z = 1  ⇒  y = 2\nx + y + z = 6  ⇒  x = 1\n∴  The solution is  (1, 2, 3)^T.\nThe correct answer is: The system is consistent having unique solution,  (1, 2, 3)^T"
+  },
+  {
+   "n": 7,
+   "stem": "A necessary and sufficient condition that values, not all zero may be assigned to n variables x_1, x_2, ......., x_n  so that the homogeneous equations, a_i1x_1 + a_i2x_2 + ..... + a_inx_n = 0  (i = 1, 2,.....n) hold simultaneously, is :",
+   "options": [
+    "|a_ij|_n × n = 0",
+    "|a_ij|_n × n ≠ 0",
+    "x_1, x_2, ....., x_n is a linear independent set",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the scalars,  a_i1, a_i2, ..........., a_in  (i,= 1, 2,.....,n)\nnot all zero such that  a_i1x_1 + a_i2x_2 + ...... + a_in x_n = 0\n⇔ that  {x_1, x_2,..........,x_n}  is linearly dependent.\n⇒ Rank of coefficient matrix will be less than. Hence, minor of order n in the matrix or determinant of the coefficient matrix will be zero.\nThe correct answer is: |a_ij|_n × n = 0"
+  },
+  {
+   "n": 8,
+   "stem": "Consider the following statements about the given system of equations,\n x + 2y + 3z  = 0\n 3x + 4y + 4z  = 0\n 7x + 10y + 12z  = 0\n and choose the correct one",
+   "options": [
+    "The given system is consistent and has a infinite number of solutions.",
+    "The given system is inconsistent.",
+    "The data is incomplete.",
+    "The given system is consistent and has a unique solution."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Coefficient matrix to the given system of equation is,\n\nHence, the rank of the coefficient matrix is 3 which is equal to the number of unknown variables in the system.\n∴  The system has a unique solution.\nThe correct answer is: The given system is consistent and has a unique solution."
+  },
+  {
+   "n": 9,
+   "stem": "Then",
+   "options": [
+    "M is diagonalisable but not M^2",
+    "M^2 is a diagonalisable but not  M",
+    "Neither M nor M^2 is diagonalisable",
+    "Both M and M^2 are diagonalisable"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6159fbac-14b9-4583-b8e0-3cb076947353_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6159fbac-14b9-4583-b8e0-3cb076947353_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since, M  is upper triangular, M^2 will also be upper triangular and hence, both of them will be diagonalisable.\nThe correct answer is: Both M and M^2  are diagonalisable"
+  },
+  {
+   "n": 10,
+   "stem": "",
+   "options": [
+    "Null",
+    "Singular",
+    "Unit",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8fb4c61b-849a-420e-bf9e-fdf331f2d3e3_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8fb4c61b-849a-420e-bf9e-fdf331f2d3e3_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

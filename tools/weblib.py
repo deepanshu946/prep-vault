@@ -25,6 +25,10 @@ def raw(site, exam):
             continue
         for q in d["questions"]:
             q = dict(q, file=f.stem, url=d["url"], title=d["title"], label=d.get("course") or d.get("label"))
+            if not q.get("options"):  # NAT: options is empty, the answer is a number/range, not an index
+                q["key"] = {"min": q["nat_range"][0], "max": q["nat_range"][1]} if q.get("nat_range") else q.get("nat_answer")
+                out[f"{f.stem}#{q['n']}"] = q
+                continue
             sa = q.get("site_answer")
             if isinstance(sa, str):  # EBC gives the answer text
                 m = [i for i, o in enumerate(q["options"]) if o.strip() == sa.strip()]
@@ -43,7 +47,7 @@ def candidates(site, exam):
     seen = set()
     for k, q in raw(site, exam).items():
         norm = re.sub(r"\W+", "", q["stem"].lower())
-        if q["key"] is None or len(q["options"]) < 2 or not q["stem"] or norm in seen:
+        if q["key"] is None or (q["options"] and len(q["options"]) < 2) or not q["stem"] or norm in seen:
             continue
         seen.add(norm)
         yield k, q

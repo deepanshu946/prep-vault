@@ -242,6 +242,100 @@ apt/reasoning/data-interpretation|table|graph|bar chart|pie chart|data interpret
 apt/verbal/grammar|grammar|tense|preposition|article|subject.verb|sentence correction|error spotting|voice|narration|conjunction|pronoun
 apt/verbal/vocab|synonym|antonym|meaning of|idiom|phrase|one word|word|vocabulary|analogy|odd one|spelling
 apt/verbal/comprehension|passage|comprehension|author|tone|paragraph|according to the passage
+phy/jamph-calculus-vectors/calculus-partial-derivatives|partial derivative|jacobian|taylor expansion|taylor series|multivariable|multi.variable|chain rule.*partial
+phy/jamph-calculus-vectors/differentials|exact differential|inexact differential|perfect differential|imperfect differential
+phy/jamph-calculus-vectors/vector-algebra-calculus|gradient|divergence|curl|vector calculus|dot product|cross product|del operator|nabla
+phy/jamph-calculus-vectors/multiple-integrals|double integral|triple integral|multiple integral|line integral|surface integral|volume integral
+phy/jamph-calculus-vectors/integral-theorems|stokes.? theorem|green.?s theorem|divergence theorem|gauss.?s theorem.*vector
+phy/jamph-odes-fourier/fourier-series|fourier series|fourier coefficient|fourier expansion
+phy/jamph-odes-fourier/first-order-odes|first.order (differential|ordinary)|separable equation|integrating factor
+phy/jamph-odes-fourier/second-order-odes|second.order (differential|ordinary|linear)|constant coefficient|homogeneous (differential|linear) equation|complementary function|particular integral
+phy/jamph-matrices-complex/matrices-determinants|matrix|matrices|determinant|eigenvalue|eigenvector|rank of|transpose|inverse of a matrix
+phy/jamph-matrices-complex/complex-numbers|complex number|argand|de moivre|modulus of z|conjugate|imaginary|iota
+phy/jamph-error-analysis/significant-digits|significant figure|significant digit|rounding|round off
+phy/jamph-error-analysis/types-of-errors|systematic error|random error|propagation of error|error analysis|least count|instrumental error
+phy/jamph-error-analysis/mean-median-sd|mean\b|median|standard deviation|variance of data|average deviation
+phy/jamph-newtonian-mechanics/newtons-laws|newton|friction|inertia|tension|pulley|normal reaction|free body|inclined plane|apparent weight|banking of road
+phy/jamph-newtonian-mechanics/coordinate-systems|polar coordinate|cylindrical coordinate|circular motion|angular velocity|centripetal|radial and transverse
+phy/jamph-newtonian-mechanics/rotating-frames|rotating frame|centrifugal force|coriolis force|pseudo force|non.inertial frame
+phy/jamph-central-force-gravitation/central-force|central force|motion under a central force|effective potential
+phy/jamph-central-force-gravitation/kepler|kepler|orbital motion|elliptical orbit|areal velocity
+phy/jamph-central-force-gravitation/gravitation|gravitation|gravitational field|escape velocity|gravitational potential energy
+phy/jamph-central-force-gravitation/conservative-forces|conservative force|non.conservative force|curl of force|path independent
+phy/jamph-particle-systems/centre-of-mass|centre of mass|center of mass|com\b
+phy/jamph-particle-systems/conservation-laws|conservation of (momentum|energy|angular momentum)|elastic collision|inelastic collision|work.energy theorem|kinetic energy|potential energy
+phy/jamph-particle-systems/variable-mass|variable mass|rocket (motion|equation)|mass ejection
+phy/jamph-particle-systems/collisions|collision|coefficient of restitution|recoil
+phy/jamph-rigid-body/fixed-axis-rotation|rigid body|fixed axis|torque|angular momentum|rolling without slipping|rotation and translation
+phy/jamph-rigid-body/moment-of-inertia|moment of inertia|radius of gyration|parallel axis theorem|perpendicular axis theorem|product of inertia
+phy/jamph-rigid-body/principal-axes|principal axis|principal moment of inertia|inertia tensor
+phy/jamph-fluids/continuity|equation of continuity|fluid flow|streamline|velocity field of fluid
+phy/jamph-fluids/euler-bernoulli|bernoulli|euler.?s equation.*fluid|viscosity|buoyancy|surface tension
+phy/jamph-oscillations/shm|simple harmonic|shm\b|harmonic oscillator|restoring force|pendulum
+phy/jamph-oscillations/superposition-lissajous|lissajous|superposition of oscillat|beats?\b
+phy/jamph-oscillations/damped-forced|damped oscillation|forced oscillation|resonance|quality factor|q.factor
+phy/jamph-waves/wave-equation|wave equation|travelling wave|standing wave|transverse wave|longitudinal wave
+phy/jamph-waves/energy-transmission|energy density.*wave|power transmitted|intensity of wave
+phy/jamph-waves/group-phase-velocity|group velocity|phase velocity|dispersion relation
+phy/jamph-waves/sound-doppler|doppler effect|sound wave|speed of sound|echo
+phy/jamph-geometrical-optics/fermat|fermat.?s principle|path of light
+phy/jamph-geometrical-optics/image-formation|image formation|lens maker|mirror formula|refraction at.*surface|thick lens
+phy/jamph-wave-optics/interference|interference|young.?s double slit|fringe|coherent source|path difference|thin film
+phy/jamph-wave-optics/diffraction|diffraction|fraunhofer|fresnel|rayleigh criterion|resolving power|single slit
+phy/jamph-wave-optics/gratings|diffraction grating|grating element
+phy/jamph-wave-optics/polarization|polari[sz]ation|polaroid|brewster|malus|birefringence|optical rotation|double refraction
+phy/jamph-electrostatics/coulomb-gauss|coulomb|gauss.?s law|electric flux|electric field due to
+phy/jamph-electrostatics/potential-laplace|laplace.?s equation|poisson.?s equation|electric potential|boundary condition.*potential
+phy/jamph-electrostatics/conductors-capacitors|capacitor|capacitance|conductor.*charge
+phy/jamph-electrostatics/dielectrics|dielectric|polari[sz]ation of dielectric|bound charge|electric susceptibility
+phy/jamph-electrostatics/electrostatic-energy|electrostatic energy|energy stored in.*field|energy density.*electric
+phy/jamph-magnetism-induction/biot-savart-ampere|biot.savart|ampere.?s law|magnetic field due to current|magnetostatic
+phy/jamph-magnetism-induction/faraday-induction|faraday|lenz|electromagnetic induction|induced emf
+phy/jamph-magnetism-induction/inductance|self inductance|mutual inductance|inductor\b
+phy/jamph-magnetism-induction/lorentz-force|lorentz force|charged particle in.*field|cyclotron|magnetic force on charge
+phy/jamph-circuits/dc-circuits|dc circuit|kirchhoff|resistor network|rc circuit\b|rl circuit\b
+phy/jamph-circuits/ac-circuits|alternating current|ac circuit|impedance|reactance|lcr circuit|rms value
+phy/jamph-maxwell-em-waves/displacement-maxwell|displacement current|maxwell.?s equation
+phy/jamph-maxwell-em-waves/plane-em-waves|plane (electromagnetic|em) wave|poynting vector|poynting theorem|field energy density
+phy/jamph-maxwell-em-waves/reflection-refraction|reflection.*dielectric|refraction.*interface|fresnel equation|normal incidence
+phy/jamph-kinetic-theory/velocity-distribution|maxwell.boltzmann|velocity distribution|equipartition of energy
+phy/jamph-kinetic-theory/specific-heats|specific heat.*gas|degrees of freedom|monatomic|diatomic|triatomic
+phy/jamph-kinetic-theory/real-gases|van der waals|real gas|equation of state|compressibility factor
+phy/jamph-kinetic-theory/mean-free-path|mean free path|collision frequency
+phy/jamph-thermodynamics/laws-thermo|zeroth law|first law of thermodynamic|isothermal|adiabatic|isochoric|isobaric
+phy/jamph-thermodynamics/reversibility|reversible process|irreversible process|quasi.static
+phy/jamph-thermodynamics/second-law-entropy|second law of thermodynamic|entropy|carnot cycle|heat engine|efficiency of engine
+phy/jamph-thermodynamics/relations-potentials|maxwell relation|thermodynamic potential|gibbs free energy|helmholtz free energy|enthalpy
+phy/jamph-thermodynamics/phase-transitions|phase transition|clausius.clapeyron|latent heat|triple point
+phy/jamph-statistical-physics/ensembles|microcanonical|canonical ensemble|grand canonical|partition function
+phy/jamph-statistical-physics/distributions|fermi.dirac|bose.einstein|maxwell.boltzmann distribution|quantum statistics
+phy/jamph-relativity/postulates-lorentz|lorentz transformation|postulates of.*relativity|inertial frame|special relativity
+phy/jamph-relativity/contraction-dilation|length contraction|time dilation|proper time|proper length
+phy/jamph-relativity/velocity-mass-energy|velocity addition|mass.energy equivalence|relativistic momentum|rest mass
+phy/jamph-quantum-origins/blackbody-photoelectric|black.?body radiation|photoelectric effect|work function|stopping potential|planck.?s (law|radiation)
+phy/jamph-quantum-origins/compton-xrays|compton effect|compton scattering|x.ray\b
+phy/jamph-quantum-origins/bohr-model|bohr.?s (model|atom)|bohr radius|hydrogen spectrum
+phy/jamph-quantum-origins/wave-particle-duality|wave.particle duality|de broglie|matter wave
+phy/jamph-quantum-mechanics/uncertainty-superposition|uncertainty principle|superposition principle|heisenberg
+phy/jamph-quantum-mechanics/expectation-values|expectation value|operator.*quantum|eigenstate
+phy/jamph-quantum-mechanics/schrodinger-boxes|schrodinger equation|particle in a box|infinite well|finite well|quantum well
+phy/jamph-quantum-mechanics/harmonic-oscillator|quantum harmonic oscillator|ladder operator|zero point energy
+phy/jamph-quantum-mechanics/step-potential|step potential|potential barrier|tunneling|transmission coefficient|reflection coefficient
+phy/jamph-quantum-mechanics/pauli-exclusion|pauli exclusion|fermion|identical particles
+phy/jamph-nuclear-physics/nucleus-binding-energy|binding energy|mass defect|nuclear structure|nuclear force
+phy/jamph-nuclear-physics/radioactivity|radioactiv|half.life|decay constant|alpha decay|beta decay|gamma decay
+phy/jamph-solid-state/crystal-structure|crystal structure|bravais lattice|miller indices|unit cell|lattice constant
+phy/jamph-solid-state/xray-bragg|bragg.?s law|x.ray diffraction of crystal
+phy/jamph-solid-state/semiconductors-fermi|fermi level|intrinsic semiconductor|extrinsic semiconductor|resistivity of semiconductor|fermi energy
+phy/jamph-semiconductor-devices/pn-diode|p.n junction|diode.*characteristic|rectifier|forward bias|reverse bias
+phy/jamph-semiconductor-devices/zener|zener diode|voltage regulator
+phy/jamph-semiconductor-devices/bjt|bipolar junction transistor|\bbjt\b|common base|common emitter|common collector
+phy/jamph-analog-electronics/amplifiers|rc coupled amplifier|two.stage amplifier|voltage gain|single stage amplifier
+phy/jamph-analog-electronics/oscillators|barkhausen|sinusoidal oscillator|colpitts|hartley|wien bridge oscillator
+phy/jamph-analog-electronics/opamp|op.amp|operational amplifier|inverting amplifier|non.inverting amplifier|virtual ground
+phy/jamph-digital-electronics/number-systems|binary number|number system|hexadecimal|octal|1.?s complement|2.?s complement
+phy/jamph-digital-electronics/boolean-de-morgan|boolean algebra|de morgan|k.map|karnaugh
+phy/jamph-digital-electronics/logic-gates|logic gate|nand|nor|xor|xnor|truth table|and gate|or gate|not gate
 """
 def _rx(pats):
     """Word-start boundary for every keyword; whole-word for short ones (<=4 chars) so 'cre', 'ras', 'line' don't hit inside words."""

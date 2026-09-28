@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/12988",
+ "title": "Differential Calculus MCQ Level - 1",
+ "course": "Physics Exam › Physics Tests › Topic wise Tests for IIT JAM Physics › Differential Calculus MCQ Level - 1 - Physics MCQ",
+ "fetched": "2026-09-28",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The position of a particle moving along the x-axis is given by x = 5t - 2t². At what time does it reach its maximum x coordinate?",
+   "options": [
+    "1.25 s",
+    "2.5 s",
+    "5.0 s",
+    "10.0 s"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The position of the particle as a function of time is given by:\nx(t) = 5t - 2t²\nThe maximum x-coordinate is reached when the velocity of the particle becomes zero. The velocity v is the rate of change of position with respect to time:\nv = dx/dt\nDifferentiating x(t) with respect to t:\nv = d/dt (5t - 2t²) = 5 - 4t\nSet the velocity to zero to find the time at which the maximum x-coordinate is reached:\n5 - 4t = 0\n4t = 5\nt = 5/4 = 1.25 s\nTo confirm it is a maximum, we check the acceleration (second derivative):\na = dv/dt = -4 m/s²\nSince acceleration is negative, the x-coordinate is indeed at its maximum at t = 1.25 s."
+  },
+  {
+   "n": 2,
+   "stem": "The potential energy of a conservative system varies with position x as U(x) = x² - 4x + 3. The system is in stable equilibrium at:",
+   "options": [
+    "x = 0",
+    "x = 2",
+    "x = 3",
+    "x = 4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The potential energy of the conservative system is given by:\nU(x) = x² - 4x + 3\nFor a system to be in equilibrium, the net force acting on it must be zero. The force F is given by the negative gradient of the potential energy:\nF = -dU/dx = 0\nDifferentiating U(x) with respect to x:\ndU/dx = d/dx (x² - 4x + 3) = 2x - 4\nSetting this to zero for equilibrium:\n2x - 4 = 0\n2x = 4 ⇒ x = 2\nTo determine if the equilibrium is stable, we need to check the second derivative of the potential energy. For stable equilibrium, d²U/dx² > 0 (potential energy is at a minimum).\nd²U/dx² = d/dx (2x - 4) = 2\nSince 2 > 0, the potential energy is minimum at x = 2, meaning the system is in stable equilibrium at this point."
+  },
+  {
+   "n": 3,
+   "stem": "The charge flowing through a conductor varies with time as q(t) = 2t² + 3t + 1 (in Coulombs). The current at t = 2 s is:",
+   "options": [
+    "7 A",
+    "11 A",
+    "13 A",
+    "15 A"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The charge flowing through the conductor is given by:\nq(t) = 2t² + 3t + 1\nThe electric current i is defined as the rate of flow of electric charge with respect to time:\ni = dq/dt\nDifferentiating q(t) with respect to time t:\ni(t) = d/dt (2t² + 3t + 1) = 4t + 3\nTo find the current at t = 2 s, substitute t = 2 into the current equation:\ni(2) = 4(2) + 3\ni(2) = 8 + 3 = 11 A\nThe current at t = 2 s is 11 A."
+  },
+  {
+   "n": 4,
+   "stem": "The velocity of a particle moving in a straight line is given by v = 4t³ - 2t. Its acceleration at t = 1 s is:",
+   "options": [
+    "2 m/s²",
+    "4 m/s²",
+    "6 m/s²",
+    "10 m/s²"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The velocity of the particle is given by:\nv(t) = 4t³ - 2t\nAcceleration a is the rate of change of velocity with respect to time:\na = dv/dt\nDifferentiating v(t) with respect to time t:\na(t) = d/dt (4t³ - 2t) = 12t² - 2\nTo find the acceleration at t = 1 s, substitute t = 1 into the acceleration equation:\na(1) = 12(1)² - 2\na(1) = 12 - 2 = 10 m/s²\nThe acceleration at t = 1 s is 10 m/s²."
+  },
+  {
+   "n": 5,
+   "stem": "A particle moves along a straight line such that its displacement s at any time t is given by s = t³ - 6t² + 3t + 4. The velocity when the acceleration is zero is:",
+   "options": [
+    "3 m/s",
+    "-9 m/s",
+    "9 m/s",
+    "-12 m/s"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The displacement of the particle is given by:\ns(t) = t³ - 6t² + 3t + 4\nFirst, we find the expression for velocity v(t) by differentiating displacement with respect to time:\nv(t) = ds/dt = d/dt (t³ - 6t² + 3t + 4)\nv(t) = 3t² - 12t + 3\nNext, we find the expression for acceleration a(t) by differentiating velocity with respect to time:\na(t) = dv/dt = d/dt (3t² - 12t + 3)\na(t) = 6t - 12\nWe are given that the acceleration is zero. Set a(t) to zero to find the time:\n6t - 12 = 0\n6t = 12 ⇒ t = 2 s\nNow, substitute t = 2 s into the velocity equation to find the required velocity:\nv(2) = 3(2)² - 12(2) + 3\nv(2) = 3(4) - 24 + 3\nv(2) = 12 - 24 + 3 = -9 m/s"
+  },
+  {
+   "n": 6,
+   "stem": "The mass of a non-uniform rod of length L is given by m = cx², where x is the distance from one end and c is a constant. The linear mass density of the rod at x = L/2 is:",
+   "options": [
+    "cL/2",
+    "cL",
+    "cL²",
+    "2cL"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The mass of the rod from one end to a distance x is given by:\nm = cx²\nThe linear mass density λ is defined as the mass per unit length. For a non-uniform rod, it is the derivative of mass with respect to position x:\nλ = dm/dx\nDifferentiating m with respect to x:\nλ(x) = d/dx (cx²) = 2cx\nTo find the linear mass density at x = L/2, substitute x = L/2 into the expression for λ:\nλ(L/2) = 2c(L/2) = cL\nThe linear mass density at x = L/2 is cL."
+  },
+  {
+   "n": 7,
+   "stem": "The angular position of a rotating body is given by θ = 2t³ - 3t². The angular velocity is zero at:",
+   "options": [
+    "t = 0 and t = 1 s",
+    "t = 1 s only",
+    "t = 0 and t = 1.5 s",
+    "t = 1.5 s only"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The angular position of the rotating body is given by:\nθ(t) = 2t³ - 3t²\nThe angular velocity ω is the rate of change of angular position with respect to time:\nω = dθ/dt\nDifferentiating θ(t) with respect to time t:\nω(t) = d/dt (2t³ - 3t²) = 6t² - 6t\nWe are asked to find the time when the angular velocity is zero. Set ω(t) to zero:\n6t² - 6t = 0\n6t(t - 1) = 0\nThis gives two solutions for time:\nt = 0 or t - 1 = 0 ⇒ t = 1 s\nTherefore, the angular velocity is zero at t = 0 and t = 1 s."
+  },
+  {
+   "n": 8,
+   "stem": "The work done by a force on a particle in moving it by distance x is given by W = αx³ + βx². The force acting on the particle is given by:",
+   "options": [
+    "3αx² + 2βx",
+    "αx⁴/4 + βx³/3",
+    "3αx² + βx",
+    "2αx² + 2βx"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The work done by a force is given as a function of distance x:\nW(x) = αx³ + βx²\nWork done by a variable force F acting along the x-direction is the integral of force with respect to distance (W = ∫F dx). Therefore, the force is the derivative of work with respect to distance:\nF = dW/dx\nDifferentiating W(x) with respect to x:\nF = d/dx (αx³ + βx²)\nF = 3αx² + 2βx\nThe force acting on the particle is 3αx² + 2βx."
+  },
+  {
+   "n": 9,
+   "stem": "If the momentum of a body varies with time as p = 5t² + 2t + 1, the magnitude of the force acting on the body at t = 3 s is:",
+   "options": [
+    "30 N",
+    "32 N",
+    "45 N",
+    "52 N"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The momentum of the body is given as a function of time:\np(t) = 5t² + 2t + 1\nAccording to Newton's Second Law of Motion, the force F acting on a body is equal to the rate of change of its momentum:\nF = dp/dt\nDifferentiating p(t) with respect to time t:\nF(t) = d/dt (5t² + 2t + 1) = 10t + 2\nTo find the magnitude of the force at t = 3 s, substitute t = 3 into the force equation:\nF(3) = 10(3) + 2\nF(3) = 30 + 2 = 32 N\nThe magnitude of the force at t = 3 s is 32 N."
+  },
+  {
+   "n": 10,
+   "stem": "The magnetic flux through a coil varies with time as Φ = 4t² - 2t + 5 Wb. The magnitude of the induced emf at t = 2 s is:",
+   "options": [
+    "10 V",
+    "12 V",
+    "14 V",
+    "16 V"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The magnetic flux through the coil is given as a function of time:\nΦ(t) = 4t² - 2t + 5\nAccording to Faraday's law of electromagnetic induction, the magnitude of the induced emf |e| is equal to the rate of change of magnetic flux:\n|e| = |dΦ/dt|\nFirst, differentiate Φ(t) with respect to time t:\ndΦ/dt = d/dt (4t² - 2t + 5) = 8t - 2\nTo find the magnitude of the induced emf at t = 2 s, substitute t = 2 into the expression:\n(dΦ/dt) at t = 2 = 8(2) - 2 = 16 - 2 = 14 Wb/s\nThe magnitude of the induced emf is:\n|e| = 14 V"
+  }
+ ]
+}
