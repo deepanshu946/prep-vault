@@ -21,7 +21,11 @@ export interface Backend {
   setBookmark(uid: string, b: Bookmark, on: boolean): Promise<void>
   saveMock(uid: string, m: MockSession): Promise<void>
   report(uid: string, r: { qid: string; reason: string; text: string }): Promise<void>
+  /** Admin only (firestore.rules): every user report, and marking one handled. Local mode has none. */
+  listReports(): Promise<StoredReport[]>
+  setReportResolved(id: string, resolved: boolean): Promise<void>
 }
+export interface StoredReport { id: string; qid: string; reason: string; text: string; uid: string; at: number; resolved?: boolean }
 
 const env = import.meta.env
 const config = {
@@ -109,6 +113,8 @@ export function localBackend(): Backend {
     async setBookmark(uid, b, on) { write(uid, (d) => { d.bookmarks = d.bookmarks.filter((x) => x.qid !== b.qid).concat(on ? [b] : []) }) },
     async saveMock(uid, m) { write(uid, (d) => { d.mocks = d.mocks.filter((x) => x.id !== m.id).concat([clean(m)]) }) },
     async report(uid, r) { write(uid, (d) => { ((d as any).reports ??= []).push({ ...r, at: Date.now() }) }) },
+    async listReports() { return [] },
+    async setReportResolved() {},
   }
 }
 
@@ -175,6 +181,8 @@ async function firebaseBackend(): Promise<Backend> {
     setBookmark: (uid, b, on) => (on ? F.setDoc(F.doc(col(uid, 'bookmarks'), b.qid), clean(b)) : F.deleteDoc(F.doc(col(uid, 'bookmarks'), b.qid))),
     saveMock: (uid, m) => F.setDoc(F.doc(col(uid, 'mocks'), m.id), clean(m)),
     async report(uid, r) { await F.addDoc(F.collection(db, 'reports'), { ...r, uid, at: Date.now() }) },
+    async listReports() { return (await F.getDocs(F.collection(db, 'reports'))).docs.map((d) => ({ ...d.data(), id: d.id }) as StoredReport) },
+    setReportResolved: (id, resolved) => F.updateDoc(F.doc(db, 'reports', id), { resolved }),
   }
 }
 

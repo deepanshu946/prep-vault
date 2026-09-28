@@ -10,6 +10,8 @@ import { Practice, PracticeExam, PracticeIndex, PracticeKind } from './pages/Pra
 import { Mock } from './pages/Mock'
 import { Results } from './pages/Results'
 import { Dashboard } from './pages/Dashboard'
+import { AdminReports } from './pages/AdminReports'
+import { ADMIN_PATH } from './lib/admin'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 
 // Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
@@ -41,6 +43,7 @@ export function App() {
               <Route path="/mocks" element={<Mocks />} />
               <Route path="/result/:sid" element={<Results />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path={ADMIN_PATH} element={<AdminReports />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Route>
