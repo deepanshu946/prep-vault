@@ -149,6 +149,7 @@ def main():
 
     # ---- final tag per question
     out = collections.defaultdict(list)
+    ids = set()
     agree = collections.Counter()
     for i, it in enumerate(pool):
         s = it["subject"]
@@ -175,7 +176,11 @@ def main():
         agree[(how, bool(it["prior"] and tag.rsplit("/", 1)[0] == it["prior"]))] += 1
         sub, ch, tt = tag.split("/")
         site = it["site"]
-        out[site].append({"id": f"{site}-{EX}-{it['file']}-q{int(it['n']):02d}", "subject": sub, "chapter": ch, "subtopic": tt, "exam_tags": [EX], "type": "mcq",
+        qid = f"{site}-{EX}-{it['file']}-q{int(it['n']):02d}"
+        while qid in ids:  # same page file name under two sitemap groups
+            qid += "b"
+        ids.add(qid)
+        out[site].append({"id": qid, "subject": sub, "chapter": ch, "subtopic": tt, "exam_tags": [EX], "type": "mcq",
                           "stem": it["stem"], "options": it["options"], "answer": it["key"], "solution": it["solution"], "images": [], "reviewed": False,
                           "source_url": it["url"], "source_label": f"{SITES[site][0]} · {it['title']}", "auto_tag": True,
                           "tag_signal": how, "title_agrees": bool(it["prior"] and tag.rsplit("/", 1)[0] == it["prior"])})
