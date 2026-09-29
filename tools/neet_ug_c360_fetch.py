@@ -13,6 +13,18 @@ FILES = {
     "2024_reexam_key_nta": "https://exams.nta.ac.in/NEET/images/NEET_2024_RE_EXAM_KEY_30.06.2024.pdf",
     "2024_final_key_nta": "https://nta.ac.in/Download/Notice/Notice_20240726171027.pdf",
     "2026_retest_key_nta": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/07/20260716131467523.pdf",
+    "2020_key_nta": "https://nta.ac.in/Download/Notice/Notice_20201016104324.pdf",
+    "2021_key_nta": "https://nta.ac.in/Download/Notice/Notice_20211101205130.pdf",
+    "2022_key_cand_a": "https://nta.ac.in/Download/Notice/Notice_20220831191638.pdf",
+    "2022_key_cand_b": "https://nta.ac.in/Download/Notice/Notice_20220916163026.pdf",
+    "2023_key_nta": "https://www.nta.ac.in/Download/Notice/Notice_20230615172159.pdf",
+    "2025_key_nta_prov": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2025/06/2025060369.pdf",
+    "2018_aakash_AA": "https://www.aakash.ac.in/neet-answer-key-solution/neet-code-aa-solution.pdf",
+    "2018_paper_AA": B + "Sep/13/E-1_set_AA.pdf",
+    "2018_key_AA": B + "Sep/18/NEET-answer-key-2018-English-Code-AA_AJWeKFl.pdf",
+    "2017_zollege": "https://static.zollege.in/public/image/aef340e7dc669a95e32eb65c5eaca6e4.pdf",
+    "2016_p1_unacademy": "https://unacademy.com/content/wp-content/uploads/sites/2/2022/05/2016-NEET-Solutions-Phase-1-Code-A-P-W.pdf",
+    "2016_paper_c360": B + "May/5/NEET_2016_QUESTION_PAPER.pdf",
     "2018_paper_key_aa_dd": "https://medicine.careers360.com/download/sample-papers/neet-2018-question-paper-answer-key-code-aa-bb-cc-dd",
 }
 os.makedirs(ROOT, exist_ok=True)
