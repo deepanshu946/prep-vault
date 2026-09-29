@@ -1,0 +1,242 @@
+{
+ "url": "https://edurev.in/test/5068",
+ "title": "Test: Combination of Cells",
+ "course": "NEET Exam › NEET Tests › Topic-wise MCQ Tests for NEET › Test: Combination of Cells - NEET MCQ",
+ "fetched": "2026-09-29",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "When a number of cells are connected in parallel between two points, which of the following physical quantities must be identical for each cell branch?",
+   "options": [
+    "Current through each cell",
+    "Electromotive force (emf)",
+    "Potential difference",
+    "Internal resistance"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a parallel combination, all branches are connected between the same two common nodes. By definition, the potential difference between two specific points in a circuit is unique.\nTherefore, the potential difference across each parallel branch (i.e., across each cell) must be identical, regardless of the individual electromotive forces (emfs) or internal resistances of the cells.\nThe current through each cell would only be the same if the cells were identical, and their emfs and internal resistances are properties of the individual cells which need not be identical."
+  },
+  {
+   "n": 2,
+   "stem": "The internal resistance of a given cell is 20 Ω. A number of such identical cells are connected to an external resistor of resistance R. If the current through the external resistor is the same whether the cells are connected in series or in parallel, what is the value of R?",
+   "options": [
+    "20 Ω",
+    "10 Ω",
+    "40 Ω",
+    "0 Ω"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let there be n identical cells, each having an electromotive force (emf) E and internal resistance r.\nCase 1: Cells connected in series\nEquivalent emf, E_eq = nE\nEquivalent internal resistance, r_eq = nr\nCurrent through the external resistor R is:\nI_s = nE / (R + nr)\nCase 2: Cells connected in parallel\nEquivalent emf, E_eq = E\nEquivalent internal resistance, r_eq = r/n\nCurrent through the external resistor R is:\nI_p = E / (R + r/n) = nE / (nR + r)\nCondition given: Current is the same in both cases, so I_s = I_p.\nnE / (R + nr) = nE / (nR + r)\nCanceling nE from both sides:\nR + nr = nR + r\nnr - r = nR - R\nr(n - 1) = R(n - 1)\nAssuming the number of cells n > 1, we can divide by (n - 1) to get:\nR = r\nGiven the internal resistance of each cell is r = 20 Ω, the external resistance must be R = 20 Ω."
+  },
+  {
+   "n": 3,
+   "stem": "Three identical cells, each of 4 V and internal resistance r, are connected in series to a 6 ohm resistor. If the current flowing in the circuit is 2 A. The internal resistance of each cell is​",
+   "options": [
+    "0.11 ohm",
+    "0 ohm",
+    "0. 12 ohm",
+    "1.1 ohm"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total emf = 3 x 4 = 12 V\nTotal resistance = 6 + 3r\nCurrent in the circuit = 2 A\nUsing ohm's law\n2 = 12/ (6+3r)\n2(6+3r)=12\n12+6r=12\n6r = 12-12 = 0\nr = 0/6 = 0"
+  },
+  {
+   "n": 4,
+   "stem": "When the number of identical cells connected in parallel is increased, the equivalent electromotive force (emf) of the combination will:",
+   "options": [
+    "increase proportionally with the number of cells",
+    "decrease inversely with the number of cells",
+    "remain the same as that of a single cell",
+    "depend on the internal resistance of the cells"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When n identical cells, each having an electromotive force (emf) E and internal resistance r, are connected in parallel, the equivalent emf (E_eq) is calculated using the formula:\nE_eq = (E₁/r₁ + E₂/r₂ + ... + Eₙ/rₙ) / (1/r₁ + 1/r₂ + ... + 1/rₙ)\nSince all cells are identical (E₁ = E₂ = ... = E, and r₁ = r₂ = ... = r):\nE_eq = (n × E/r) / (n × 1/r)\nE_eq = (nE/r) / (n/r) = E\nThus, the equivalent emf of identical cells connected in parallel remains equal to the emf of a single cell, irrespective of how many cells are added. Increasing the number of cells decreases the overall equivalent internal resistance, allowing the combination to supply more current, but the emf remains E."
+  },
+  {
+   "n": 5,
+   "stem": "When n identical cells, each of electromotive force (emf) E, are connected in series aiding each other, the equivalent emf of the combination is:",
+   "options": [
+    "nE",
+    "E",
+    "E/n",
+    "zero"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When n identical cells, each of electromotive force (emf) E, are connected in series aiding each other (i.e., the positive terminal of one cell is connected to the negative terminal of the next), their individual emfs add up algebraically.\nBy applying Kirchhoff's Voltage Law across the series combination, the equivalent emf (E_eq) is the sum of the emfs of all individual cells:\nE_eq = E + E + E + ... (up to n terms)\nE_eq = nE\nThus, the equivalent emf of the combination is nE."
+  },
+  {
+   "n": 6,
+   "stem": "If there are n cells of emf E_1, E_2, …E_n and of internal resistances r_1, r_2 …r_n , connected in parallel, the combination is equivalent to a cell of emf Eeq such that",
+   "options": [
+    "E_eq = E_1 + E_2 +...E_n",
+    "E_eq = E_1 - E_2 +...-E_n",
+    "",
+    ""
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_727dbbda-92f0-4d94-ba0f-697dc8792fbd_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_25d8b42b-38a6-4f0b-a428-22d0b59aa580_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_727dbbda-92f0-4d94-ba0f-697dc8792fbd_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_25d8b42b-38a6-4f0b-a428-22d0b59aa580_lg.PNG"
+    ]
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 7,
+   "stem": "The equivalent emf of two cells (with ε_1 > ε_2) in series if we connect two negative electrodes of adjacent cells is",
+   "options": [
+    "ε_equivalent =",
+    "ε_equivalent =",
+    "ε_equivalent = ε_2 - ε_1 (ε_1 > ε_2)",
+    "ε_equivalent = ε_1 - ε_2 (ε_1 > ε_2)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_db7e70e6-bbd9-4496-adae-5288d049ce9c_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_bcfdef69-7c43-4fa4-b78d-f9e1cc164e2f_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_db7e70e6-bbd9-4496-adae-5288d049ce9c_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_bcfdef69-7c43-4fa4-b78d-f9e1cc164e2f_lg.PNG"
+    ],
+    [],
+    []
+   ],
+   "explanation": "When we connect cells to form a battery, we join opposite ends(+ve with -ve and vice versa) to get supporting emf, i.e. net emf get added, but when we join the same polarities(-ve with -ve, like in the question), they oppose each other, hence net emf is the difference b/w them.\nThe expression for equivalent emf when two cells of emf’s\nε_eq = ε_1 - ε_2 (ε_1> ε_2)"
+  },
+  {
+   "n": 8,
+   "stem": "The internal resistance of two identical cells, with same current whether joined in series or parallel to a 1Ω resistor is​",
+   "options": [
+    "1 ohm",
+    "0.5 ohm",
+    "1.5 ohm",
+    "2 ohm"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1^st case[series]\nI=E+E/r+r+1-----1\n2^nd case[parallel]\nI=E[E will be same in parallel]/(1/r)+(1/r)+(1/1)----2\nCurrent in both cases are the same.\n1=2\n2E/2r+1=E/(2/r)+1\nR=1 Ω"
+  },
+  {
+   "n": 9,
+   "stem": "When a number of cells of different emfs and internal resistances are connected in series to an external circuit, which of the following statements is strictly true?",
+   "options": [
+    "The internal resistance of each cell is the same.",
+    "The potential difference across each cell is the same.",
+    "The electromotive force (emf) of each cell is the same.",
+    "The current flowing through each cell is the same."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a series circuit, components are connected end-to-end to form a single continuous path for the flow of electric charge.\nAccording to the principle of conservation of charge, charge cannot accumulate at any point in a continuous single-loop circuit. Therefore, the rate of flow of charge (which is the current) must be identical at every point.\nThus, when multiple cells (even those with different emfs and internal resistances) are connected in series with an external circuit, the current flowing through each cell is strictly the same.\nNote: The potential difference across each cell will generally be different because it depends on the individual emf and internal resistance of that cell (V = E - Ir)."
+  },
+  {
+   "n": 10,
+   "stem": "Three identical cells, each of 2V and internal resistance of 0.2 ohm are connected in series to an external resistance of 7.4 ohm. The current in the circuit will be​",
+   "options": [
+    "0.75 A",
+    "1.05 A",
+    "2 A",
+    "3 A"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From the Question,\nEmf (E) = 2 V\n\nInternal Resistance (r) = 0.2 Ω\n\nResistance (R) = 7.4 Ω\n\nThree cells of 2V and 0.2 each are connected in series.\nConsider two cells connected to each other.\nThe total potential difference would be :\nTotal Potential Difference in a cell is given as :\nV=E-IR\nThus,\n⇒E-Ir=E1-Ir_1+E_2+Ir_2\n⇒E_eq=E_1+E_2 and r_eq=r_1+r_2\nTherefore,\nFor three cells each of emf 2V,\nE=2+2+2=6V\nFor three cells with internal resistance 0.2 Ω,\nR=.02+.02+.02=0.6 Ω\nWe know that,\nI=E/r+R\nImplies,\n I=6/0.6+7.4\nI=6/8\n I=0.75A"
+  }
+ ]
+}

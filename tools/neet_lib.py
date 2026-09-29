@@ -24,12 +24,12 @@ def _lines(doc):
                     yield pn, l["bbox"], t
 
 
-def parse(pdf, first_page=1, plan=None, cols=1):
+def parse(pdf, first_page=1, plan=None, cols=1, colx=297):
     """-> (doc, questions). Subject/section from the printed headers; `plan` = [(first, last, subject, section|None)] where a paper prints none
     (official block structure: verify it with verify_blocks before trusting it). Question numbers must come in sequence 1..n."""
     doc = pymupdf.open(pdf)
     qs, cur, subj, grp, sec, want = [], None, None, None, None, 1
-    col = lambda bb: int(cols == 2 and bb[0] > 297)  # two-column papers: left column first, then right
+    col = lambda bb: int(cols == 2 and bb[0] > colx)  # two-column papers: left column first, then right
     lim = 90 if cols == 1 else 60  # left margin of the question number, in the column
     for pn, bb, t in sorted(_lines(doc), key=lambda r: (r[0], col(r[1]), round(r[1][1]), r[1][0])):  # reading order
         if pn < first_page:
@@ -38,13 +38,13 @@ def parse(pdf, first_page=1, plan=None, cols=1):
             subj, grp = SUBJ[t.upper()]
         elif re.fullmatch(r"SECTION\s*[-–]\s*([AB])", t.upper()):
             sec = t[-1].upper()
-        elif cur is None and (bb[0] - 297 * col(bb)) < lim and re.match(rf"{want}\s*\.(?!\d)|{want}\s+[A-Z]", t):
+        elif cur is None and (bb[0] - colx * col(bb)) < lim and re.match(rf"{want}\s*\.(?!\d)|{want}\s+[A-Z]", t):
             n = want
             if plan:
                 subj, sec = next((s_, c_) for a_, b_, s_, c_ in plan if a_ <= n <= b_)
                 grp = subj
-            cur = {"number": n, "subject": subj, "group": grp, "sec": sec, "start": (pn, bb[1], col(bb)), "end": None, "key": None, "cols": cols}
-        elif cur and t.startswith("Answer (") and (bb[0] - 297 * col(bb)) < 110:
+            cur = {"number": n, "subject": subj, "group": grp, "sec": sec, "start": (pn, bb[1], col(bb)), "end": None, "key": None, "cols": cols, "colx": colx}
+        elif cur and t.startswith("Answer (") and (bb[0] - colx * col(bb)) < 110:
             cur.update(key=re.match(r"Answer \(([^)]*)\)", t).group(1), end=(pn, bb[1], col(bb)))  # top of the Answer line: the crop stops above it (the key must not be in the image)
             qs.append(cur)
             cur, want = None, want + 1
@@ -77,8 +77,17 @@ def parse_nta(pdf, pages, cols=2):
                 qs.append(cur)
             cur = {"number": want, "subject": subj, "group": grp, "sec": sec, "start": (pn, bb[1], col(bb)), "end": None, "key": None, "cols": cols}
             want += 1
-    if cur:
-        cur["end"] = (pages[1] - 1, doc[pages[1] - 1].rect.height - 20, cols - 1)
+    if cur:  # the last question ends at its last text line, before "Space For Rough Work" / the page footer
+        last = None
+        for pn, bb, t in sorted(lines, key=lambda r: (r[0], col(r[1]), round(r[1][1]), r[1][0])):
+            if (pn, col(bb), bb[1]) <= (cur["start"][0], cur["start"][2], cur["start"][1]):
+                continue
+            if re.search(r"(?i)rough\s*work|^M\d$|^\d{1,2}$", t):
+                if re.search(r"(?i)rough", t):
+                    break
+                continue
+            last = (pn, bb[3] + 3, col(bb))
+        cur["end"] = last or (pages[1] - 1, doc[pages[1] - 1].rect.height - 20, cols - 1)
         qs.append(cur)
     return doc, qs
 
@@ -90,7 +99,8 @@ def pieces(doc, q):
     out = []
     for i, (pn, c) in enumerate(seq):
         W, H = doc[pn].rect.width, doc[pn].rect.height
-        x0, x1 = (25, 297) if q["cols"] == 2 and c == 0 else (297, W - 25) if q["cols"] == 2 else (30, W - 30)
+        cx = q.get("colx", 297)
+        x0, x1 = (25, cx) if q["cols"] == 2 and c == 0 else (cx, W - 25) if q["cols"] == 2 else (30, W - 30)
         r = pymupdf.Rect(x0, y0 - 4 if i == 0 else HEAD_Y, x1, y1 - 1 if i == len(seq) - 1 else H - 20)
         if r.height >= 6:  # a start line at the very bottom of a column leaves no room
             out.append((pn, r))

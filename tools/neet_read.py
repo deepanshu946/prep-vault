@@ -19,6 +19,7 @@ sys.path.insert(0, str(REPO / "tools"))
 sys.path.insert(0, str(REPO / "tools" / "papers"))
 import neet_lib as N
 import neet_ug_aakash as A
+import jee_text as J
 from ingestion import gemini as G
 from ingestion.paddle_clean import cut_loops
 
@@ -26,6 +27,7 @@ G.drop_tables = lambda t: (t, 0)  # keep table rows; match lists are rebuilt as 
 # phrases that mean "there is a picture": "given below are two statements" / "labelled as Assertion" do not
 STRONG = re.compile(r"\b(in the figure|as shown|shown (in|below|above|here)|the (given |following )?(figure|diagram|graph|circuit|arrangement|structure)|"
                     r"(figure|diagram|graph|curve|circuit) (shown|given|below)|fig\.|labelled in|represented in|plotted)\b", re.I)
+FOOT = False
 MATH = re.compile(r"\\(sqrt|frac)")
 FOOTER = re.compile(r"(?m)^\s*-\s*\d+\s*-\s*$")  # "- 13 -" page footer inside a crop
 SUPSUB = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⁺⁻₊₋", "0123456789" "0123456789" "+-+-")
@@ -41,7 +43,10 @@ def toks(s, n=None):
     s = re.sub(r"\(\s*[1-4]\s*\)", " ", s)
     s = re.sub(r"\\[a-zA-Z]+", " ", s)  # LaTeX commands (the text layer has none)
     s = re.sub("[–−]", "-", s).replace("->", " ")  # one minus sign; reaction arrows are not minus signs
-    return Counter(re.findall(r"\d|-", s)), {w.lower() for w in re.findall(r"[A-Za-z]{4,}", s)}
+    if FOOT:  # NTA booklet: the page footer at the end of a crop ("4 M4", a bare page number); elsewhere a trailing number is a real option value
+        s = re.sub(r"(?:\s+\d{1,2})?(?:\s+[MNOP]\d)?\s*$", "", s)
+    words = {w.lower() for w in re.findall(r"[A-Za-z]{4,}", s) if not re.search(r"(?i)cos|sin|tan|cot|sec|log", w)}  # "V0 omega C cos t" glues into "ccos" in the layer
+    return Counter(re.findall(r"\d|-", s)), words  # digits and minus signs
 
 
 def close(a, b):
@@ -148,7 +153,9 @@ def layer_options(doc, q):
 
 
 def read(paper):
+    global FOOT
     c, pdf, doc, qs = A.load(paper)
+    FOOT = c.get("mode") == "nta"
     raw = json.loads((REPO / "data" / "review" / f"neet_ug-{paper}" / "read" / "paddle.json").read_text())
     fx = REPO / "tools" / "neet_fixes" / f"{paper}.json"
     fixes = json.loads(fx.read_text()) if fx.exists() else {}
@@ -159,7 +166,11 @@ def read(paper):
         if k in fixes:
             fx_e = dict(fixes[k])
             if fx_e.get("figs") in ("auto", "union"):  # every non-table figure found in the PDF, in order: stem figures first, then option 1..4
-                fl = [f for f in sorted(N.figures(pdf, doc, q, min_h=8), key=lambda f: (f["part"] != "stem", f["part"], f["box"][1], f["box"][0])) if f["kind"] == "figure" or (f["kind"] == "small" and fx_e.get("small"))]  # small drawings are roots/fractions unless the fix says they are structures
+                need = len({int(m) for m in re.findall(r"\{fig(\d+)\}", fx_e["stem"] + " ".join(fx_e["options"]))})
+                for gap in (7, 4, 3, 2):  # stacked structure options can merge into one box: tighten the clustering until the count matches the {figN} placeholders
+                    fl = [f for f in sorted(N.figures(pdf, doc, q, gap=gap, min_h=8), key=lambda f: (f["part"] != "stem", f["part"], f["box"][1], f["box"][0])) if f["kind"] == "figure" or (f["kind"] == "small" and fx_e.get("small"))]  # small drawings are roots/fractions unless the fix says they are structures
+                    if fx_e["figs"] == "union" or "stem_box" in fx_e or len(fl) == need:
+                        break
                 st = [f["box"] for f in fl if f["part"] == "stem"]
                 if "stem_box" in fx_e:  # a hand-picked crop replaces what the geometry found in the stem (reaction schemes with text lines)
                     st = [fx_e.pop("stem_box")]
@@ -173,6 +184,7 @@ def read(paper):
         text, looped = cut_loops(raw[k]["raw"])
         text = FOOTER.sub("", re.sub(r"^\s*\d{1,3}\s*\.\s*", "", text))
         text = re.sub(r"\n?\s*Answer\s*\([^)]*\)\s*$", "", text)  # never keep the printed key
+        text = re.sub(r"\n\s*\d{1,3}\s*$", "", text)  # a bare page number at the end of the crop
         e = G.paddle_entry(text, "1234")
         stem, opts = e["stem"], e["options"]
         garbage = lambda o: not re.search(r"[A-Za-z0-9]", o) or re.search(r"\\ce|chemfig|begin\{array\}|\?", o)
@@ -229,6 +241,8 @@ def read(paper):
                 why.append("empty option")
             n1, w1 = toks(N.text_of(doc, q), q["number"])
             n2, w2 = toks(stem0 + " " + " ".join(opts))
+            if c.get("deg8"):  # this text layer encodes the degree sign as the digit 8 ("60°" -> "608"): every OCR degree sign cancels one layer "8"
+                n1["8"] = max(0, n1["8"] - (stem0 + " ".join(opts)).count("circ") - (stem0 + " ".join(opts)).count("°"))
             if t and abs(n1["-"] - n2["-"]) == 2:  # a match list: the layer may carry the "List-I  List-II" column-header line (2 hyphens) the OCR leaves out
                 n1["-"] = n2["-"]
             if n1 != n2:
@@ -252,6 +266,10 @@ def read(paper):
             audit.append(k)
         elif fg:
             audit.append(k)
+        errs = J.check_entry({"type": "mcq", "options": ["", "", "", ""], "subject": q["subject"]}, ent)  # the same structural checks tools/jee_text.py apply runs
+        if errs:
+            report[k] = errs
+            continue
         entries[k] = ent
     tf.parent.mkdir(parents=True, exist_ok=True)
     tf.write_text(json.dumps(entries, indent=1, ensure_ascii=False))

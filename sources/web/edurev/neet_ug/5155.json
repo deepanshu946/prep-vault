@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/5155",
+ "title": "Test: Logic Gates",
+ "course": "NEET Exam › NEET Tests › Physics Class 12 › Test: Logic Gates - NEET MCQ",
+ "fetched": "2026-09-29",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a logic circuit, the output of a NAND gate is connected to the input of a NOT gate. The overall combination behaves as an:",
+   "options": [
+    "AND gate",
+    "OR gate",
+    "NOR gate",
+    "XOR gate"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Boolean expression for the output of a NAND gate with inputs A and B is:\nY' = (A.B)'\nWhen this output is fed to the input of a NOT gate, the signal gets inverted. The final output Y will be:\nY = (Y')' = ((A.B)')'\nAccording to the involution law of Boolean algebra, the double inversion cancels out:\nY = A.B\nThis is the Boolean expression for an AND gate. Therefore, the overall combination behaves as an AND gate."
+  },
+  {
+   "n": 2,
+   "stem": "Two switches A and B are connected in series with a battery and a bulb. This electrical circuit is equivalent to which of the following logic gates?",
+   "options": [
+    "OR gate",
+    "AND gate",
+    "NOR gate",
+    "NAND gate"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When two switches A and B are connected in series with a battery and a bulb, the current will flow through the circuit only when both switches A and B are closed (turned ON).\nLet '1' represent the closed state of a switch and '0' represent the open state.\nThe bulb will glow (output Y = 1) only if both A = 1 and B = 1.\nIf either A = 0 or B = 0, the circuit is broken and the bulb will not glow (output Y = 0).\nThis behavior strictly follows the logic of an AND gate, where the output is given by Y = A.B."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following logic gates is considered a universal gate?",
+   "options": [
+    "OR gate",
+    "AND gate",
+    "NAND gate",
+    "NOT gate"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A universal gate is a gate which can implement any Boolean function without need to use any other gate type. The NAND and NOR gates are universal gates. In practice, this is advantageous since NAND and NOR gates are economical and easier to fabricate and are the basic gates used in all IC digital logic families."
+  },
+  {
+   "n": 4,
+   "stem": "If both the inputs of a NAND gate are joined together, the resulting circuit behaves as a:",
+   "options": [
+    "NOT gate",
+    "AND gate",
+    "OR gate",
+    "NOR gate"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Boolean expression for a NAND gate with inputs A and B is:\nY = (A.B)'\nWhen both inputs are joined together, the same signal is applied to both terminals, so A = B.\nSubstituting this into the expression, we get:\nY = (A.A)'\nAccording to the idempotent law of Boolean algebra, A.A = A.\nTherefore, the output becomes:\nY = A'\nThis is the Boolean expression for a NOT gate. Hence, a NAND gate with its inputs joined behaves as a NOT gate."
+  },
+  {
+   "n": 5,
+   "stem": "The output of an OR gate is connected to both the inputs of a NAND gate. The combination will serve as a:",
+   "options": [
+    "AND gate",
+    "OR gate",
+    "NOT gate",
+    "NOR gate"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the inputs to the OR gate be A and B. The output of the OR gate will be:\nY_1 = A + B\nThis output Y_1 is fed to both inputs of a NAND gate. When the inputs of a NAND gate are joined together, it behaves as a NOT gate.\nTherefore, the final output Y will be the inversion of Y_1:\nY = (Y_1)' = (A + B)'\nThis is the standard Boolean expression for a NOR gate."
+  },
+  {
+   "n": 6,
+   "stem": "The truth table given below is for a gate with A and B as inputs and C as output. Which of the following gates obeys this truth table?",
+   "options": [
+    "OR gate",
+    "XOR gate",
+    "AND gate",
+    "NAND gate"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_5a122a9c-2ff3-44b7-b816-8054a1bbc4b1_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_5a122a9c-2ff3-44b7-b816-8054a1bbc4b1_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let's analyze the given truth table:\nInputs A = 0, B = 0 ⇒ Output C = 1\nInputs A = 0, B = 1 ⇒ Output C = 1\nInputs A = 1, B = 0 ⇒ Output C = 1\nInputs A = 1, B = 1 ⇒ Output C = 0\nNotice that the output is 0 only when both inputs A and B are 1. In all other cases, the output is 1.\nThis is the exact inversion of an AND gate (whose output is 1 only when both inputs are 1).\nTherefore, the Boolean expression is C = (A.B)'.\nThis corresponds to a NAND gate."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following logic gates produces a high output (1) only when all of its inputs are high (1)?",
+   "options": [
+    "OR gate",
+    "NOT gate",
+    "AND gate",
+    "NAND gate"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The logic or Boolean expression given for a digital logic AND gate is that for Logical Multiplication which is denoted by a single dot or full stop symbol, ( . ) giving us the Boolean expression of:  A.B = Y.\n \nThen we can define the operation of a digital 2-input logic AND gate as being:\n“If both A and B are true, then Y is true”"
+  },
+  {
+   "n": 8,
+   "stem": "For a 2-input OR gate, the output is zero only when:",
+   "options": [
+    "both inputs are 0",
+    "either input is 1",
+    "both inputs are 1",
+    "either input is 0"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The truth table for 2-input OR gate is as shown in the figure. Thus, the output is zero only when both inputs are zero."
+  },
+  {
+   "n": 9,
+   "stem": "A logic circuit consists of two inputs A and B. The output of an AND gate (with inputs A and B) and the input A are fed into an OR gate. The final output of the circuit is equivalent to:",
+   "options": [
+    "A",
+    "B",
+    "A + B",
+    "A · B"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The output of the AND gate with inputs A and B is given by:\nY_1 = A.B\nThis output Y_1 and the input A are fed into an OR gate. The final output Y will be:\nY = A + Y_1\nY = A + A.B\nTaking A as a common factor, we get:\nY = A(1 + B)\nAccording to the rules of Boolean algebra, 1 + B = 1 (since 1 OR any Boolean variable is 1).\nSubstituting this back into the equation:\nY = A.1 = A\nThe final output of the circuit is equivalent to A."
+  },
+  {
+   "n": 10,
+   "stem": "Which logic gate produces a low output (0) when any one of its inputs is high (1), and produces a high output (1) only when all of its inputs are low (0)?",
+   "options": [
+    "NAND gate",
+    "NOR gate",
+    "OR gate",
+    "AND gate"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let's analyze the given conditions for the logic gate:\nIt produces a high output (1) ONLY when all of its inputs are low (0).\nIt produces a low output (0) when ANY one of its inputs is high (1).\nLet the inputs be A and B, and the output be Y. Based on the conditions, we can construct the truth table:\nA = 0, B = 0 ⇒ Y = 1\nA = 0, B = 1 ⇒ Y = 0\nA = 1, B = 0 ⇒ Y = 0\nA = 1, B = 1 ⇒ Y = 0\nThis truth table represents an operation where the output is the exact complement of an OR gate (which gives 0 only when both inputs are 0). The Boolean expression is:\nY = (A + B)'\nThis corresponds to the operation of a NOR gate."
+  }
+ ]
+}

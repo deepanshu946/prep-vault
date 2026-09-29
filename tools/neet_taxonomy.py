@@ -97,8 +97,8 @@ def main():
     for sid in ("phy", "chem", "bio"):
         add(sid, chapter(f"{EX}-unsorted", "NEET UG (chapters to be tagged)", {"all": "All"}))
 
-    def ids(sid, pred):
-        return [f"{sid}/{c['id']}" for c in subj[sid]["chapters"] if EX in c["exams"] and c["id"] != f"{EX}-unsorted" and pred(c["id"])]
+    def ids(sid, pred, unsorted=True):  # the "<exam>-unsorted" placeholder sits in a section, like jee-unsorted in JEE Main's
+        return [f"{sid}/{c['id']}" for c in subj[sid]["chapters"] if EX in c["exams"] and ((c["id"] == f"{EX}-unsorted" and unsorted) or (c["id"] != f"{EX}-unsorted" and pred(c["id"])))]
     bio_grp = {cid: g for cid, _, g, _ in BIO}
     t["exam_syllabus"][EX] = {
         "short": "NEET UG",
@@ -107,7 +107,7 @@ def main():
             {"id": "physics", "name": "Physics", "chapters": ids("phy", lambda c: True)},
             {"id": "chemistry", "name": "Chemistry", "chapters": ids("chem", lambda c: True)},
             {"id": "botany", "name": "Botany", "chapters": ids("bio", lambda c: bio_grp.get(c) == "botany")},
-            {"id": "zoology", "name": "Zoology", "chapters": ids("bio", lambda c: bio_grp.get(c) == "zoology")},
+            {"id": "zoology", "name": "Zoology", "chapters": ids("bio", lambda c: bio_grp.get(c) == "zoology", unsorted=False)},
         ],
     }
     TAX.write_text(json.dumps(t, indent=1, ensure_ascii=False) + "\n")

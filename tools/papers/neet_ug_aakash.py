@@ -21,13 +21,13 @@ NAMES = {"phy": "Physics", "chem": "Chemistry", "bot": "Botany", "zoo": "Zoology
 # blocks: subject order of the four 45-question blocks for papers that print no PHYSICS/CHEMISTRY/.. headers (2020, 2025); the order
 # was checked from the images at the block boundaries (evidence in reports/neet_ug_subjects.json); cols: 2 = two-column layout.
 PAPERS = {
-    "2017": dict(pdf="c360/2017_zollege.pdf", year=2017, date="2017-05-07", label="7 May", duration=180, cols=2, blocks="auto",
+    "2017": dict(pdf="c360/2017_zollege.pdf", colx=312, year=2017, date="2017-05-07", label="7 May", duration=180, cols=2, blocks="auto",
                  key_url="https://static.zollege.in/public/image/aef340e7dc669a95e32eb65c5eaca6e4.pdf", note="Aakash Answers & Solutions (zollege copy)"),
     "2018": dict(pdf="c360/2018_aakash_AA.pdf", year=2018, date="2018-05-06", label="6 May · Code AA", duration=180, cols=2, blocks="auto",
                  key_url="https://www.aakash.ac.in/neet-answer-key-solution/neet-code-aa-solution.pdf", note="Aakash Answers & Solutions, code AA"),
     "2019": dict(nta_key=("c360/2019_key_nta_all_codes.pdf", "P1"), pdf="c360/2019_P1_solution.pdf", year=2019, date="2019-05-05", label="5 May · Code P1", duration=180, cols=2, blocks="auto",
                  key_url="https://medicine.careers360.com/articles/neet-2019-question-paper", note="Aakash Answers & Solutions, code P1 (Careers360 copy)"),
-    "2021": dict(pdf="c360/2021_M4N4O4P4_paper.pdf", mode="nta", pages=(0, 28), nta_key=("c360/2021_key_nta.pdf", "M4"), year=2021, date="2021-09-12", label="12 Sep · Code M4",
+    "2021": dict(pdf="c360/2021_M4N4O4P4_paper.pdf", mode="nta", deg8=True, pages=(0, 28), nta_key=("c360/2021_key_nta.pdf", "M4"), year=2021, date="2021-09-12", label="12 Sep · Code M4",
                  duration=200, b_limit=10, key_url="https://nta.ac.in/Download/Notice/Notice_20211101205130.pdf", note="NTA question paper (Careers360 copy), code M4; official NTA final key"),
     "2020": dict(nta_key=("c360/2020_key_nta.pdf", "E1"), pdf="aakash/2020_E1_ans.pdf", year=2020, date="2020-09-13", label="13 Sep · Code E1", duration=180, cols=2, blocks=("bio", "bio", "chem", "phy"),
                  key_url="https://www.aakash.ac.in/neet-previous-year-question-papers", note="Aakash Answers & Solutions, code E1"),
@@ -51,11 +51,11 @@ def load(pid):
         return c, SRC / c["pdf"], doc, qs
     blocks = c.get("blocks")
     if blocks == "auto":  # no printed headers and an unknown block order: the keyword votes over every question decide (and are checked again below)
-        doc, qs = N.parse(SRC / c["pdf"], plan=[(45 * i + 1, 45 * (i + 1), "x", None) for i in range(4)], cols=c.get("cols", 1))
+        doc, qs = N.parse(SRC / c["pdf"], plan=[(45 * i + 1, 45 * (i + 1), "x", None) for i in range(4)], cols=c.get("cols", 1), colx=c.get("colx", 297))
         blocks = [k for _, _, k, _ in S.block_plan([N.text_of(doc, q) for q in qs])[0]]
         c["blocks"] = tuple(blocks)
     plan = [(45 * i + 1, 45 * (i + 1), sj, None) for i, sj in enumerate(blocks)] if blocks else None
-    doc, qs = N.parse(SRC / c["pdf"], plan=plan, cols=c.get("cols", 1))
+    doc, qs = N.parse(SRC / c["pdf"], plan=plan, cols=c.get("cols", 1), colx=c.get("colx", 297))
     assert [q["number"] for q in qs] == list(range(1, len(qs) + 1)), "question numbers are not 1..n in order"
     return c, SRC / c["pdf"], doc, qs
 
