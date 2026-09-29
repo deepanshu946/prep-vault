@@ -26,6 +26,7 @@ CHS = {e: {s["id"]: {c["id"]: (c["name"], c["subtopics"]) for c in s["chapters"]
        for e in TAX["exams"]}  # JEE Advanced adds states-of-matter and surface-chemistry
 MIN_GOLD = 300  # an exam with less tagged data of its own is never auto-tagged (cold start): Claude decides everything, those decisions become its gold
 AUTO_MARGIN = 1.15  # calibrated leave-one-paper-out: 96 % precision on the auto-tagged half
+AUTO_MARGINS = {"neet_ug": 0.5}  # tools/neet_calibrate.py on held-out gold: 84 % of questions at 97 % chapter precision
 QUEUE = R.REVIEW / "tag_queue.jsonl"
 
 
@@ -41,6 +42,16 @@ def gold(exam="jee_main"):
         for k, e in json.loads(f.read_text()).items():
             if e.get("chapter") and e.get("tagged_by") != "auto":
                 out.append([text_of(e), e["subject"], e["chapter"], e["subtopic"]])
+    if exam == "neet_ug":  # web-bank questions whose chapter agrees with their source page's title: high-precision gold for all three subjects
+        for f in sorted((REPO / "content/bank").glob("web_*/neet_ug.json")):
+            for q in json.loads(f.read_text())["questions"]:
+                if q.get("title_agrees"):
+                    out.append([q["stem"] + "\n" + "\n".join(q["options"]), q["subject"], q["chapter"], q["subtopic"]])
+    if exam == "neet_ug":  # NEET Physics/Chemistry share JEE Main's 20+20 NTA chapters: JEE Main gold teaches them (chapters NEET has, subjects phy/chem only)
+        for f in sorted((J.TEXT / "jee_main").glob("*.json")):
+            for k, e in json.loads(f.read_text()).items():
+                if e.get("chapter") and e.get("tagged_by") != "auto" and e["subject"] in ("phy", "chem") and e["chapter"] in CHS[exam].get(e["subject"], {}):
+                    out.append([text_of(e), e["subject"], e["chapter"], e["subtopic"]])
     return out
 
 
@@ -71,12 +82,14 @@ def tag(paper_id):
     if not todo:
         return {"auto": 0, "queued": 0}
     CH = CHS[exam]
-    cold = len(gold(exam)) < MIN_GOLD
+    golds = gold(exam)
+    n_gold = {sj: sum(1 for g in golds if g[1] == sj) for sj in {g[1] for g in golds} | {t[1] for t in todo}}
     pred = predict(todo, paper_id, exam)
     auto, queued = {}, []
     for k, subj, text in todo:
         p = pred[k]
-        if not cold and p["margin"] >= AUTO_MARGIN and valid(subj, p["chapter"], p["subtopic"], exam):
+        cold = n_gold.get(subj, 0) < MIN_GOLD  # per subject: NEET biology has no gold of its own until Claude has tagged ~300 of it
+        if not cold and p["margin"] >= AUTO_MARGINS.get(exam, AUTO_MARGIN) and valid(subj, p["chapter"], p["subtopic"], exam):
             auto[k] = {"subject": subj, "chapter": p["chapter"], "subtopic": p["subtopic"], "tagged_by": "auto"}
         else:
             queued.append({"paper": paper_id, "key": k, "subject": subj, "guess": [p["chapter"], p["subtopic"]], "margin": round(p["margin"], 2), "top": [c for c, _ in p["top"]],

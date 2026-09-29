@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/5140",
+ "title": "Test: Simple Harmonic Motion",
+ "course": "NEET Exam › NEET Tests › Physics Class 11 › Test: Simple Harmonic Motion - NEET MCQ",
+ "fetched": "2026-09-29",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A particle executes simple harmonic motion with an amplitude of 5 cm. At what distance from the mean position is its speed half of its maximum speed?",
+   "options": [
+    "2.5 cm",
+    "2.5√3 cm",
+    "5 cm",
+    "5/√3 cm"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the amplitude of the SHM be A and its angular frequency be ω.\nThe speed v of a particle in SHM at a distance x from the mean position is given by:\nv = ω√(A² - x²)\nThe maximum speed of the particle is at the mean position (x = 0), given by:\nv_max = Aω\nAccording to the question, the speed is half of its maximum speed:\nv = v_max / 2\nω√(A² - x²) = Aω / 2\nSquaring both sides, we get:\nA² - x² = A² / 4\nx² = A² - A²/4 = 3A² / 4\nx = A√3 / 2\nGiven amplitude A = 5 cm, we have:\nx = 5√3 / 2 = 2.5√3 cm"
+  },
+  {
+   "n": 2,
+   "stem": "A particle executes simple harmonic motion with a time period of 8 s. After what time from its passing through the mean position will its kinetic energy be equal to its potential energy?",
+   "options": [
+    "1 s",
+    "2 s",
+    "3 s",
+    "4 s"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the displacement of the particle from the mean position be given by:\nx = A sin(ωt)\nThe velocity of the particle is:\nv = dx/dt = Aω cos(ωt)\nThe potential energy (PE) and kinetic energy (KE) of the particle are:\nPE = ½ mω²x² = ½ mω²A² sin²(ωt)\nKE = ½ mv² = ½ mω²A² cos²(ωt)\nAccording to the question, KE = PE:\n½ mω²A² cos²(ωt) = ½ mω²A² sin²(ωt)\ncos²(ωt) = sin²(ωt)\ntan²(ωt) = 1\nFor the first time after passing the mean position, tan(ωt) = 1, which gives:\nωt = π/4\nSubstituting ω = 2π/T:\n(2π/T) × t = π/4\nt = T / 8\nGiven the time period T = 8 s:\nt = 8 / 8 = 1 s"
+  },
+  {
+   "n": 3,
+   "stem": "A simple pendulum performs simple harmonic motion about x = 0 with an amplitude A and time period T. The speed of the pendulum at x = A/2 will be:",
+   "options": [
+    "πA√3 / T",
+    "πA / T",
+    "πA√3 / 2T",
+    "3π²A / T"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The speed v of a particle executing simple harmonic motion at a distance x from its mean position is given by the formula:\nv = ω√(A² - x²)\nWhere:\nA is the amplitude of the motion.\nω is the angular frequency, and ω = 2π / T.\nWe are given that the position x = A/2. Substituting this into the speed equation:\nv = ω√(A² - (A/2)²)\nv = ω√(A² - A²/4)\nv = ω√(3A² / 4)\nv = ωA√3 / 2\nNow, substitute ω = 2π / T:\nv = (2π / T) × (A√3 / 2)\nv = πA√3 / T"
+  },
+  {
+   "n": 4,
+   "stem": "A second's pendulum is mounted in a rocket. Its period of oscillation will decrease if the rocket is:",
+   "options": [
+    "moving in a geostationary orbit",
+    "accelerating upwards with uniform acceleration",
+    "accelerating downwards with uniform acceleration",
+    "moving upwards with uniform velocity"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The time period T of a simple pendulum is given by:\nT = 2π√(l / g_eff)\nWhere:\nl = Length of the pendulum\ng_eff = Effective acceleration due to gravity\nFor the period of oscillation to decrease, the effective gravity (g_eff) must increase, because T ∝ 1 / √g_eff.\nWhen the rocket accelerates upwards with a uniform acceleration a, the effective gravity becomes g_eff = g + a.\nSince g_eff > g, the effective acceleration due to gravity increases.\nConsequently, the time period T of the pendulum decreases.\nIn other cases:\nMoving in a geostationary orbit: The rocket is in a state of weightlessness (g_eff = 0), so T becomes infinite.\nAccelerating downwards with uniform acceleration: g_eff = g - a, so g_eff decreases and T increases.\nMoving upwards with uniform velocity: Acceleration is zero, so g_eff = g and T remains unchanged."
+  },
+  {
+   "n": 5,
+   "stem": "A particle of mass 10 gm lies in a potential field v = (50x^2+100) J/kg. The value of frequency of oscillations in cycle/sec is",
+   "options": [
+    "5/π",
+    "50/π",
+    "10/π",
+    "100/π"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option: A\nMass is m = 10 g = 0.01 kg.\nThe actual potential energy is U = m × (potential per unit mass); the quadratic contribution is U_q = 50 m x^2.\nCompare with U = (1/2) k x^2. Thus (1/2) k = 50 m, so k = 100 m.\nAngular frequency satisfies ω² = k/m. Substituting gives ω² = 100, hence ω = 10 rad s^-1.\nFrequency is f = ω / (2π) = 10 / (2π) = 5/π Hz. Therefore option A is correct."
+  },
+  {
+   "n": 6,
+   "stem": "A particle executing simple harmonic motion has an amplitude of 50 mm and a time period of 2 s. The maximum velocity of the particle is:",
+   "options": [
+    "0.157 m/s",
+    "0.314 m/s",
+    "0.5 m/s",
+    "3.14 m/s"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a simple harmonic motion, the maximum velocity of a particle is given by:\nv_max = Aω\nWhere:\nA is the amplitude of the motion.\nω is the angular frequency.\nGiven:\nAmplitude, A = 50 mm = 50 × 10⁻³ m = 0.05 m\nTime period, T = 2 s\nWe know that the angular frequency ω is related to the time period T by:\nω = 2π / T\nω = 2π / 2 = π rad/s\nSubstituting the values into the formula for maximum velocity:\nv_max = 0.05 × π\nv_max = 0.05 × 3.1416\nv_max ≈ 0.157 m/s"
+  },
+  {
+   "n": 7,
+   "stem": "Two particles are executing simple harmonic motion. Their displacements are given by y₁ = a sin(ωt + π/6) and y₂ = a cos(ωt). The phase difference between them is:",
+   "options": [
+    "π/6",
+    "π/3",
+    "π/2",
+    "2π/3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The displacements of the two particles are given by:\ny₁ = a sin(ωt + π/6)\ny₂ = a cos(ωt)\nTo find the phase difference, we must express both displacements using the same trigonometric function. Let us convert the second equation into a sine function.\nWe know that cos(θ) = sin(θ + π/2). Therefore, y₂ can be rewritten as:\ny₂ = a sin(ωt + π/2)\nNow, the phase of the first particle is: φ₁ = ωt + π/6\nThe phase of the second particle is: φ₂ = ωt + π/2\nThe phase difference (Δφ) between the two particles is:\nΔφ = φ₂ - φ₁\nΔφ = (ωt + π/2) - (ωt + π/6)\nΔφ = π/2 - π/6\nΔφ = 3π/6 - π/6 = 2π/6\nΔφ = π/3"
+  },
+  {
+   "n": 8,
+   "stem": "Find the amplitude of the S.H.M whose displacement y in cm is given by equation y= 3 sin157t + 4 cos157t, where t is time in seconds.",
+   "options": [
+    "2m",
+    "5cm",
+    "5m",
+    "4cm"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When the displacement of a SHM is:\ny=a sin wt+ b cos wt\nAmplitude of the SHM will be:\nA=√a^2+b^2\nHere, a = 3, b = 4\nAmplitude, A= √(3^2+4^2) = 5 cm\nHence option B is correct."
+  },
+  {
+   "n": 9,
+   "stem": "What will be the phase difference between bigger pendulum (with time period 5T/4 ) and smaller pendulum (with time period T) after one oscillation of bigger pendulum?",
+   "options": [
+    "π/4",
+    "π/2",
+    "π/3",
+    "π"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "After one oscillation of a bigger pendulum i.e. 5T/4, ¼ of the total phase is travelled by the smaller pendulum while the bigger is still at initial position.\nThus, the phase difference between two is: ¼ (2π) - 0 = π/2"
+  },
+  {
+   "n": 10,
+   "stem": "A particle executes linear simple harmonic motion with an amplitude of 2 cm. When the particle is at 1 cm from the mean position, the magnitude of its velocity is equal to that of its acceleration. Then its time period in seconds is:",
+   "options": [
+    "2π/√3",
+    "2π√3",
+    "√3/2π",
+    "1/ 2π√3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "∴ We get, ω = √3 s^-1\n   T = 2π / √3"
+  }
+ ]
+}

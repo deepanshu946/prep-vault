@@ -1,0 +1,680 @@
+{
+ "url": "https://edurev.in/test/4748",
+ "title": "Test: Motion in a Straight Line -1",
+ "course": "NEET Exam › NEET Tests › Physics Class 11 › Test: Motion in a Straight Line -1 - NEET MCQ",
+ "fetched": "2026-09-29",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A particle moves along the x-axis such that its position x varies with time t as x = 2t^3 - 3t^2 + 4, where x is in meters and t is in seconds. The velocity of the particle when its acceleration is zero is:",
+   "options": [
+    "-1.5 m/s",
+    "1.5 m/s",
+    "0 m/s",
+    "3 m/s"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the position of the particle as a function of time:\nx = 2t³ - 3t² + 4\nThe velocity v is the derivative of position with respect to time:\nv = dx/dt = d/dt (2t³ - 3t² + 4) = 6t² - 6t\nThe acceleration a is the derivative of velocity with respect to time:\na = dv/dt = d/dt (6t² - 6t) = 12t - 6\nTo find the velocity when the acceleration is zero, we first set a = 0:\n12t - 6 = 0\nt = 6/12 = 0.5 s\nNow, substitute t = 0.5 s into the velocity equation:\nv = 6(0.5)² - 6(0.5) = 6(0.25) - 3 = 1.5 - 3 = -1.5 m/s\nThus, the velocity of the particle when its acceleration is zero is -1.5 m/s."
+  },
+  {
+   "n": 2,
+   "stem": "The velocity-time graph of a particle in one-dimensional motion is a straight line passing through the origin. The corresponding position-time graph of the particle will be:",
+   "options": [
+    "a parabola",
+    "a straight line",
+    "an ellipse",
+    "a circle"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The velocity-time graph of the particle is a straight line passing through the origin. This implies that the velocity is directly proportional to time.\nWe can write the equation for velocity as:\nv = kt\nwhere k is a non-zero constant (the slope of the line, which represents constant acceleration).\nSince velocity is the rate of change of position (v = dx/dt), we can find the position x by integrating the velocity:\ndx/dt = kt\ndx = kt dt\nIntegrating both sides, we get:\nx = ∫ kt dt = ½kt² + C\nwhere C is the constant of integration (initial position).\nThe equation x = ½kt² + C is a quadratic equation in t. Therefore, the corresponding position-time graph is a parabola."
+  },
+  {
+   "n": 3,
+   "stem": "A car travels the first half of a total distance with a speed of 40 km/h and the second half of the distance with a speed of 60 km/h. The average speed of the car for the entire journey is:",
+   "options": [
+    "50 km/h",
+    "45 km/h",
+    "52 km/h",
+    "48 km/h"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the total distance of the journey be 2x.\nThe car travels the first half of the distance (x) with a speed v₁ = 40 km/h.\nTime taken for the first half, t₁ = Distance / Speed = x / 40\nThe car travels the second half of the distance (x) with a speed v₂ = 60 km/h.\nTime taken for the second half, t₂ = Distance / Speed = x / 60\nThe total time taken for the entire journey is:\nt = t₁ + t₂ = x/40 + x/60\nTo add the fractions, find a common denominator, which is 120:\nt = (3x + 2x) / 120 = 5x / 120 = x / 24\nThe average speed is the total distance divided by the total time:\nAverage speed = Total distance / Total time\nAverage speed = 2x / (x / 24) = 2 × 24 = 48 km/h\nThus, the average speed of the car for the entire journey is 48 km/h."
+  },
+  {
+   "n": 4,
+   "stem": "A body starts from rest and moves with uniform acceleration a. The ratio of the distance covered in the n^th second to the distance covered in n seconds is:",
+   "options": [
+    "1/n^2",
+    "(2n - 1)/n^2",
+    "2/n",
+    "(2n + 1)/n^2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the initial velocity of the body be u and the uniform acceleration be a.\nSince the body starts from rest, u = 0.\nThe distance covered by the body in the n^th second is given by the formula:\nS_n^th = u + (a/2)(2n - 1)\nSubstituting u = 0:\nS_n^th = (a/2)(2n - 1)\nThe total distance covered by the body in n seconds is given by the second equation of motion:\nS_n = un + ½an²\nSubstituting u = 0:\nS_n = ½an²\nNow, we find the ratio of the distance covered in the n^th second to the total distance covered in n seconds:\nRatio = S_n^th / S_n\nRatio = [ (a/2)(2n - 1) ] / [ ½an² ]\nThe a/2 terms cancel out:\nRatio = (2n - 1) / n²"
+  },
+  {
+   "n": 5,
+   "stem": "A bullet loses 1/20 of its velocity after penetrating a single wooden plank. How many such identical planks are required to just stop the bullet?",
+   "options": [
+    "11",
+    "10",
+    "12",
+    "9"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the initial velocity of the bullet be u and the thickness of a single wooden plank be x.\nWhen the bullet passes through one plank, it loses 1/20 of its velocity. So, the final velocity after one plank is:\nv = u - u/20 = 19u/20\nUsing the third equation of motion (v² - u² = 2as) for the first plank:\n(19u/20)² - u² = 2a(x)\n(361u² / 400) - u² = 2ax\n-39u² / 400 = 2ax\nNow, let n be the total number of identical planks required to just stop the bullet. The final velocity will be 0 after a total distance of nx.\nUsing the third equation of motion again for the entire journey:\n0² - u² = 2a(nx)\n-u² = n(2ax)\nSubstitute the value of 2ax from the first part:\n-u² = n(-39u² / 400)\n1 = 39n / 400\nn = 400 / 39 ≈ 10.25\nSince the number of planks must be an integer, 10 planks will not be enough to completely stop the bullet. Thus, we need 11 planks."
+  },
+  {
+   "n": 6,
+   "stem": "A particle is moving along a straight line such that its velocity v is given by v = √(180 - 16x) m/s, where x is the displacement. The uniform acceleration of the particle is:",
+   "options": [
+    "8 m/s^2",
+    "-16 m/s^2",
+    "16 m/s^2",
+    "-8 m/s^2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The velocity of the particle is given by the relation:\nv = √(180 - 16x)\nSquaring both sides, we get:\nv² = 180 - 16x\nWe know that acceleration a is given by the rate of change of velocity, which can also be written in terms of displacement as a = v(dv/dx).\nDifferentiating the equation v² = 180 - 16x with respect to x:\nd(v²)/dx = d(180 - 16x)/dx\n2v(dv/dx) = 0 - 16\nSince a = v(dv/dx), we can substitute this into the equation:\n2a = -16\na = -8 m/s²\nThus, the uniform acceleration of the particle is -8 m/s²."
+  },
+  {
+   "n": 7,
+   "stem": "A particle moves in a straight line with a constant acceleration. It changes its velocity from 10 m/s to 20 m/s while passing through a distance of 135 m in t seconds. The value of t is:",
+   "options": [
+    "12",
+    "9",
+    "10",
+    "1.8"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the initial velocity u = 10 m/s and the final velocity v = 20 m/s.\nThe distance travelled by the particle is s = 135 m.\nSince the acceleration is constant, the average velocity of the particle over the time interval t is given by:\nv_avg = (u + v) / 2\nv_avg = (10 + 20) / 2 = 30 / 2 = 15 m/s\nWe also know that distance is the product of average velocity and time:\ns = v_avg × t\n135 = 15 × t\nt = 135 / 15 = 9 s\nThus, the value of t is 9 s."
+  },
+  {
+   "n": 8,
+   "stem": "A car moving with a speed of 50 km/h can be stopped by brakes after at least 6 m. If the same car is moving at a speed of 100 km/h, the minimum stopping distance is:",
+   "options": [
+    "12 m",
+    "24 m",
+    "18 m",
+    "6 m"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the initial speed of the car be u and the constant deceleration applied by the brakes be a.\nThe final velocity v is 0 when the car stops.\nUsing the third equation of motion: v² = u² + 2as\n0 = u² + 2as\ns = -u² / (2a)\nThis shows that for a given braking force (constant deceleration a), the stopping distance s is directly proportional to the square of the initial speed (s ∝ u²).\nLet s₁ = 6 m be the stopping distance for speed u₁ = 50 km/h, and s₂ be the stopping distance for speed u₂ = 100 km/h.\ns₂ / s₁ = (u₂ / u₁)²\ns₂ / 6 = (100 / 50)²\ns₂ / 6 = (2)² = 4\ns₂ = 4 × 6 = 24 m\nThus, the minimum stopping distance is 24 m."
+  },
+  {
+   "n": 9,
+   "stem": "A ball is dropped from a high rise platform at t = 0 starting from rest. After 6 seconds, another ball is thrown downwards from the same platform with a speed v. The two balls meet at t = 18 s. What is the value of v? (Take g = 10 m/s^2)",
+   "options": [
+    "55 m/s",
+    "40 m/s",
+    "60 m/s",
+    "75 m/s"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the height from which the balls are dropped/thrown be the reference point (y = 0).\nFor the first ball:\nIt is dropped from rest, so its initial velocity u₁ = 0.\nThe time it travels before they meet is t₁ = 18 s.\nUsing the second equation of motion, the distance travelled downwards is:\nh₁ = u₁t₁ + ½gt₁²\nh₁ = 0 + ½(10)(18)² = 5 × 324 = 1620 m\nFor the second ball:\nIt is thrown downwards with an initial velocity u₂ = v.\nIt is thrown 6 seconds after the first ball, so the time it travels before they meet is t₂ = 18 - 6 = 12 s.\nThe distance travelled downwards by the second ball is:\nh₂ = u₂t₂ + ½gt₂²\nh₂ = v(12) + ½(10)(12)² = 12v + 5 × 144 = 12v + 720\nSince both balls meet at the same point, they must have covered the same vertical distance:\nh₁ = h₂\n1620 = 12v + 720\n1620 - 720 = 12v\n900 = 12v\nv = 900 / 12 = 75 m/s\nThus, the value of v is 75 m/s."
+  },
+  {
+   "n": 10,
+   "stem": "An object moves in a circular path of radius R. What will be the ratio of distance to displacement when it covers exactly half of the circle?",
+   "options": [
+    "π/2",
+    "π",
+    "2/π",
+    "1/π"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When the object covers exactly half of the circular path, it moves along a semicircle.\nDistance:\nThe distance is the actual path length travelled by the object, which is the arc length of the semicircle.\nDistance = ½ × (Circumference of the circle) = ½ × 2πR = πR\nDisplacement:\nDisplacement is the shortest straight-line distance between the initial and final positions. For a semicircle, this corresponds to the diameter of the circle.\nDisplacement = 2R\nRatio:\nRatio of distance to displacement = (πR) / (2R) = π/2"
+  },
+  {
+   "n": 11,
+   "stem": "The area under the acceleration-time graph of a moving particle represents:",
+   "options": [
+    "initial velocity",
+    "distance travelled",
+    "change in velocity",
+    "displacement"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Acceleration is defined as the rate of change of velocity with respect to time.\nMathematically, a = dv/dt\nRearranging this, we get dv = a dt.\nIntegrating both sides over a time interval from t₁ to t₂:\n∫ dv = ∫ a dt\nv₂ - v₁ = ∫ a dt\nHere, the integral ∫ a dt represents the area under the acceleration-time graph.\nThe term (v₂ - v₁) represents the change in velocity.\nTherefore, the area under the acceleration-time graph represents the change in velocity of the moving particle."
+  },
+  {
+   "n": 12,
+   "stem": "A thief is running away on a straight road in a jeep moving with a speed of 9 m/s. A policeman chases him on a motorcycle moving at a speed of 10 m/s. If the instantaneous separation of the jeep from the motorcycle is 100 m, how much time will it take for the policeman to catch the thief?",
+   "options": [
+    "1 s",
+    "100 s",
+    "90 s",
+    "19 s"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the speed of the thief's jeep be v_t = 9 m/s and the speed of the policeman's motorcycle be v_p = 10 m/s.\nSince both are moving in the same direction, the relative velocity of the policeman with respect to the thief is:\nv_rel = v_p - v_t\nv_rel = 10 m/s - 9 m/s = 1 m/s\nThis means the policeman is closing the gap at a relative rate of 1 m/s.\nThe initial separation between them is s = 100 m.\nThe time taken by the policeman to catch the thief is the distance to be closed divided by the relative velocity:\nTime = s / v_rel\nTime = 100 m / (1 m/s) = 100 s\nThus, it will take 100 s for the policeman to catch the thief."
+  },
+  {
+   "n": 13,
+   "stem": "A body is projected vertically upwards. If t_1 and t_2 are the times at which it is at a height h above the point of projection while ascending and descending respectively, then h is:",
+   "options": [
+    "½ g t_1 t_2",
+    "g t_1 t_2",
+    "2 g t_1 t_2",
+    "¼ g t_1 t_2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the body be projected vertically upwards with an initial velocity u.\nThe height h attained by the body at any time t is given by the second equation of motion:\nh = ut - ½gt²\nRearranging this equation into a standard quadratic form in terms of t, we get:\n½gt² - ut + h = 0\nThis quadratic equation has two roots, let's call them t₁ and t₂, which represent the times at which the body is at height h (once while ascending and once while descending).\nFrom the properties of quadratic equations (at² + bt + c = 0), the product of the roots is given by c/a.\nHere, a = ½g and c = h.\nTherefore, the product of the roots is:\nt₁ × t₂ = h / (½g)\nt₁ × t₂ = 2h / g\nRearranging for h, we get:\nh = ½ g t₁ t₂"
+  },
+  {
+   "n": 14,
+   "stem": "A particle moves with a velocity v_1 for half of the total time of its journey and with a velocity v_2 for the rest half time. Its average velocity is:",
+   "options": [
+    "(2v_1v_2) / (v_1 + v_2)",
+    "(v_1v_2) / (v_1 + v_2)",
+    "(v_1 + v_2) / 2",
+    "√(v_1v_2)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the total time of the journey be 2t.\nThe particle travels with velocity v₁ for the first half of the time (t seconds). The distance covered is:\nd₁ = v₁ × t\nThe particle travels with velocity v₂ for the second half of the time (t seconds). The distance covered is:\nd₂ = v₂ × t\nThe total distance covered during the entire journey is:\nTotal distance = d₁ + d₂ = v₁t + v₂t = (v₁ + v₂)t\nThe total time taken is 2t.\nAverage velocity is defined as the total distance divided by the total time:\nAverage velocity = Total distance / Total time\nAverage velocity = (v₁ + v₂)t / (2t)\nAverage velocity = (v₁ + v₂) / 2"
+  },
+  {
+   "n": 15,
+   "stem": "A particle is released from rest from a tower of height 3h. The ratio of the times taken to fall through equal successive heights h is:",
+   "options": [
+    "1 : 2 : 3",
+    "√3 : √2 : 1",
+    "1 : 4 : 9",
+    "1 : (√2 - 1) : (√3 - √2)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the particle fall from rest, so its initial velocity u = 0.\nUsing the equation of motion for free fall, h = ½gt², the time taken to fall a height y from rest is t = √(2y/g).\n1. Time taken to fall the first height h:\nLet this time be t₁.\nh = ½gt₁²   ⇒   t₁ = √(2h/g)\n2. Time taken to fall the next successive height h (total distance 2h):\nLet the total time to fall a distance of 2h be T₂.\n2h = ½gT₂²   ⇒   T₂ = √(4h/g) = √2 × √(2h/g)\nThe time taken to fall the second successive height h (let's call it t₂) is the total time for 2h minus the time for the first h:\nt₂ = T₂ - t₁ = √2√(2h/g) - √(2h/g) = (√2 - 1)√(2h/g)\n3. Time taken to fall the final successive height h (total distance 3h):\nLet the total time to fall a distance of 3h be T₃.\n3h = ½gT₃²   ⇒   T₃ = √(6h/g) = √3 × √(2h/g)\nThe time taken to fall the third successive height h (let's call it t₃) is the total time for 3h minus the total time for 2h:\nt₃ = T₃ - T₂ = √3√(2h/g) - √2√(2h/g) = (√3 - √2)√(2h/g)\nRatio of the times:\nt₁ : t₂ : t₃ = √(2h/g) : (√2 - 1)√(2h/g) : (√3 - √2)√(2h/g)\nCancelling the common term √(2h/g), we get:\nt₁ : t₂ : t₃ = 1 : (√2 - 1) : (√3 - √2)"
+  },
+  {
+   "n": 16,
+   "stem": "The displacement x of a particle moving in one dimension under the action of a constant force is related to time t by the equation t = √x + 3, where x is in meters and t is in seconds. What is the displacement of the particle when its velocity is zero?",
+   "options": [
+    "3 m",
+    "6 m",
+    "0 m",
+    "9 m"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the relation between time t and displacement x:\nt = √x + 3\nTo find the displacement x as a function of time, rearrange the equation:\n√x = t - 3\nSquaring both sides:\nx = (t - 3)²\nx = t² - 6t + 9\nThe velocity v of the particle is the rate of change of displacement with respect to time (v = dx/dt):\nv = d/dt (t² - 6t + 9)\nv = 2t - 6\nTo find the time when the velocity is zero, set v = 0:\n2t - 6 = 0\n2t = 6\nt = 3 s\nNow, substitute t = 3 s back into the equation for displacement x:\nx = (3 - 3)² = 0² = 0 m\nThus, the displacement of the particle when its velocity is zero is 0 m."
+  },
+  {
+   "n": 17,
+   "stem": "A stone falls freely under gravity. It covers distances h_1, h_2 and h_3 in the first 5 seconds, the next 5 seconds and the next 5 seconds respectively. The relation between h_1, h_2 and h_3 is:",
+   "options": [
+    "h_1 = h_2 = h_3",
+    "h_1 = h_2/3 = h_3/5",
+    "h_1 = 2h_2 = 3h_3",
+    "h_1 = h_2/2 = h_3/3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When an object falls freely from rest under gravity, the initial velocity u = 0.\nThe distance fallen in a time t is given by h = ½gt².\n1. Distance covered in the first 5 seconds (h₁):\nh₁ = ½g(5)² = ½g(25) = 12.5g\n2. Distance covered in the next 5 seconds (h₂):\nThe total distance covered in the first 10 seconds is:\nH₂ = ½g(10)² = ½g(100) = 50g\nThe distance h₂ covered exactly between t = 5 s and t = 10 s is the total distance in 10 s minus the distance in 5 s:\nh₂ = H₂ - h₁ = 50g - 12.5g = 37.5g\nNotice that h₂ = 3 × 12.5g = 3h₁.\n3. Distance covered in the next 5 seconds (h₃):\nThe total distance covered in the first 15 seconds is:\nH₃ = ½g(15)² = ½g(225) = 112.5g\nThe distance h₃ covered exactly between t = 10 s and t = 15 s is the total distance in 15 s minus the total distance in 10 s:\nh₃ = H₃ - H₂ = 112.5g - 50g = 62.5g\nNotice that h₃ = 5 × 12.5g = 5h₁.\nFinding the relation:\nFrom the above, we have:\nh₁ = h₁\nh₂ = 3h₁  ⇒  h₁ = h₂/3\nh₃ = 5h₁  ⇒  h₁ = h₃/5\nCombining these, the relation is: h₁ = h₂/3 = h₃/5."
+  },
+  {
+   "n": 18,
+   "stem": "A body starts from rest with a uniform acceleration. If its velocity after n seconds is v, then its displacement in the last two seconds is:",
+   "options": [
+    "2v(n - 1) / n",
+    "v(n - 1) / n",
+    "2v(n + 1) / n",
+    "2v(n - 1) / n^2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the uniform acceleration of the body be a.\nSince the body starts from rest, its initial velocity u = 0.\nThe velocity v after n seconds is given by the first equation of motion (v = u + at):\nv = 0 + a(n) ⇒ a = v / n\nThe displacement in the last two seconds is the total displacement in n seconds minus the displacement in (n - 2) seconds.\nUsing the second equation of motion (S = ut + ½at²), and setting u = 0:\nDisplacement in n seconds, S_n = ½an²\nDisplacement in (n - 2) seconds, S_n-2 = ½a(n - 2)²\nDisplacement in the last two seconds, S = S_n - S_n-2\nS = ½an² - ½a(n - 2)²\nS = ½a [ n² - (n² - 4n + 4) ]\nS = ½a [ 4n - 4 ]\nS = 2a(n - 1)\nSubstitute the value of a = v / n into this expression:\nS = 2(v / n)(n - 1)\nS = 2v(n - 1) / n"
+  },
+  {
+   "n": 19,
+   "stem": "A particle moves a distance x in time t according to the equation x = (t + 5)^-1. The acceleration of the particle is proportional to:",
+   "options": [
+    "(distance)^2",
+    "(velocity)^3/2",
+    "(distance)^-2",
+    "(velocity)^2/3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the equation for position as a function of time:\nx = (t + 5)^-1\nVelocity v is the first derivative of position with respect to time (v = dx/dt):\nv = d/dt [ (t + 5)^-1 ]\nv = -1(t + 5)^-2\nTo find the relationship between acceleration and velocity, let's first consider the magnitude of velocity:\n|v| = (t + 5)^-2\nAcceleration a is the derivative of velocity with respect to time (a = dv/dt):\na = d/dt [ -(t + 5)^-2 ]\na = -(-2)(t + 5)^-3\na = 2(t + 5)^-3\nNow, we need to express acceleration in terms of velocity. From the magnitude of velocity, we can write:\n|v| = (t + 5)^-2\nTaking the power of 3/2 on both sides:\n|v|^3/2 = [ (t + 5)^-2 ]^3/2\n|v|^3/2 = (t + 5)^-3\nSubstitute this back into the acceleration equation:\na = 2 × |v|^3/2\nTherefore, the acceleration is proportional to (velocity)^3/2."
+  },
+  {
+   "n": 20,
+   "stem": "Two cars P and Q start from a point at the same time in a straight line and their positions are represented by x_P(t) = at + bt^2 and x_Q(t) = ft - t^2. At what time do the cars have the same velocity?",
+   "options": [
+    "(a - f) / (1 + b)",
+    "(f + a) / (2(1 + b))",
+    "(f - a) / (2(b + 1))",
+    "(f - a) / (2(1 - b))"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the position functions for cars P and Q:\nx_P(t) = at + bt²\nx_Q(t) = ft - t²\nThe velocity of a car is the derivative of its position with respect to time (v = dx/dt).\nVelocity of car P:\nv_P(t) = d/dt (at + bt²) = a + 2bt\nVelocity of car Q:\nv_Q(t) = d/dt (ft - t²) = f - 2t\nWe are asked to find the time when the cars have the same velocity. Set v_P(t) = v_Q(t):\na + 2bt = f - 2t\nGroup the terms with t on one side:\n2bt + 2t = f - a\nFactor out t:\nt(2b + 2) = f - a\nt(2(b + 1)) = f - a\nt = (f - a) / (2(b + 1))"
+  },
+  {
+   "n": 21,
+   "stem": "A ball is thrown vertically downwards from a height of 20 m with an initial velocity v_0. It collides with the ground, loses 50% of its kinetic energy in collision and rebounds to the same height. The initial velocity v_0 is (Take g = 10 m/s^2):",
+   "options": [
+    "10 m/s",
+    "14 m/s",
+    "28 m/s",
+    "20 m/s"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the initial velocity of the ball be v_0 and the height be h = 20 m.\nThe velocity of the ball just before it hits the ground (let's call it v₁) can be found using the third equation of motion:\nv₁² = v_0² + 2gh\nv₁² = v_0² + 2(10)(20)\nv₁² = v_0² + 400   --- (Equation 1)\nThe kinetic energy of the ball just before impact is K₁ = ½mv₁².\nDuring the collision, the ball loses 50% (half) of its kinetic energy. So, the kinetic energy just after rebounding is K₂ = K₁ / 2.\n½mv₂² = ½ ( ½mv₁² )\nv₂² = v₁² / 2\nThe ball rebounds to the same height h = 20 m. At the highest point, its final velocity is zero. Using the third equation of motion again for the upward journey:\n0 = v₂² - 2gh\nv₂² = 2gh = 2(10)(20) = 400\nNow, substitute v₂² = 400 back into the energy relation:\n400 = v₁² / 2\nv₁² = 800\nSubstitute v₁² = 800 into Equation 1:\n800 = v_0² + 400\nv_0² = 400\nv_0 = 20 m/s\nThus, the initial velocity is 20 m/s."
+  },
+  {
+   "n": 22,
+   "stem": "A particle is thrown vertically upwards. Its velocity at half of the maximum height is 10 m/s. The maximum height attained by it is (Take g = 10 m/s^2):",
+   "options": [
+    "20 m",
+    "10 m",
+    "15 m",
+    "5 m"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the initial velocity of the particle be u and the maximum height attained be h.\nAt the maximum height h, the final velocity of the particle is zero. Using the third equation of motion (v² = u² + 2as, where a = -g):\n0 = u² - 2gh\nu² = 2gh   --- (Equation 1)\nWe are given that the velocity at half of the maximum height (h/2) is v = 10 m/s. Using the third equation of motion again for this part of the journey:\nv² = u² - 2g(h/2)\nv² = u² - gh\nSubstitute v = 10 m/s and u² = 2gh from Equation 1:\n(10)² = 2gh - gh\n100 = gh\nUsing g = 10 m/s²:\n100 = 10 × h\nh = 100 / 10 = 10 m\nThus, the maximum height attained is 10 m."
+  },
+  {
+   "n": 23,
+   "stem": "A bus is moving with a speed of 10 m/s on a straight road. A scooterist wishes to overtake the bus in 100 s. If the bus is at a distance of 1 km ahead of the scooterist, with what speed should the scooterist chase the bus?",
+   "options": [
+    "10 m/s",
+    "30 m/s",
+    "20 m/s",
+    "40 m/s"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the speed of the bus be v_b = 10 m/s and the speed of the scooterist be v_s.\nSince both are moving in the same direction, the relative velocity of the scooterist with respect to the bus is:\nv_rel = v_s - v_b = v_s - 10\nThe initial distance between the scooterist and the bus is s = 1 km = 1000 m.\nThe time taken by the scooterist to overtake the bus is t = 100 s.\nUsing the relation between distance, relative velocity, and time:\nDistance = Relative Velocity × Time\ns = v_rel × t\n1000 = (v_s - 10) × 100\nDivide both sides by 100:\n10 = v_s - 10\nv_s = 10 + 10 = 20 m/s\nThus, the speed at which the scooterist should chase the bus is 20 m/s."
+  },
+  {
+   "n": 24,
+   "stem": "The water drops fall at regular intervals from a tap 5 m above the ground. The third drop is leaving the tap at an instant when the first drop touches the ground. How far above the ground is the second drop at that instant? (Take g = 10 m/s^2)",
+   "options": [
+    "3.75 m",
+    "1.25 m",
+    "2.50 m",
+    "4.00 m"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the time interval between successive drops be t.\nThe first drop touches the ground (a distance of h = 5 m) exactly when the third drop is leaving the tap.\nThis means the first drop has been falling for a total time of 2t (one interval between 1st and 2nd drop, and one interval between 2nd and 3rd drop).\nUsing the second equation of motion for the first drop (h = ½gt²):\n5 = ½(10)(2t)²\n5 = 5(4t²)\n1 = 4t²\nt² = 1/4  ⇒  t = 0.5 s\nSo, the time interval between drops is 0.5 s.\nAt this instant, the second drop has been falling for one time interval, which is t = 0.5 s.\nThe distance fallen by the second drop from the tap is:\ny = ½g(0.5)² = ½(10)(0.25) = 5 × 0.25 = 1.25 m\nThe total height of the tap is 5 m. Therefore, the height of the second drop above the ground is:\nHeight above ground = Total height - Distance fallen = 5 m - 1.25 m = 3.75 m.\nThus, the second drop is 3.75 m above the ground."
+  },
+  {
+   "n": 25,
+   "stem": "The displacement of a particle is given by y = a + bt + ct^2 - dt^4. The initial velocity and acceleration are respectively:",
+   "options": [
+    "b, c",
+    "2c, -4d",
+    "a, 2c",
+    "b, 2c"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The displacement of the particle is given as a function of time:\ny = a + bt + ct² - dt⁴\nInitial Velocity:\nVelocity v is the first derivative of displacement with respect to time (v = dy/dt):\nv = d/dt (a + bt + ct² - dt⁴)\nv = 0 + b + 2ct - 4dt³\nv = b + 2ct - 4dt³\nThe initial velocity is the velocity at time t = 0. Substitute t = 0 into the velocity equation:\nv_initial = b + 2c(0) - 4d(0)³ = b\nInitial Acceleration:\nAcceleration A is the first derivative of velocity with respect to time (A = dv/dt):\nA = d/dt (b + 2ct - 4dt³)\nA = 0 + 2c - 12dt²\nA = 2c - 12dt²\nThe initial acceleration is the acceleration at time t = 0. Substitute t = 0 into the acceleration equation:\nA_initial = 2c - 12d(0)² = 2c\nThus, the initial velocity and acceleration are b and 2c respectively."
+  },
+  {
+   "n": 26,
+   "stem": "The motion of a body is given by the equation  where v(t) is speed in m/s and t in sec. If body was at rest at t = 0 , mark the incorrect options.",
+   "options": [
+    "The terminal speed is 2.0 m/s",
+    "The speed varies with the time as v(t) = 2 (1 - e^-3t) m/s",
+    "The speed is 0.1 m/s when the acceleration is half the initial value",
+    "The magnitude of the initial acceleration is 6.0 m/s^2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e81ff54f-5ba0-4874-8a70-22534eedfc5f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/e81ff54f-5ba0-4874-8a70-22534eedfc5f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option C is incorrect.\ndv/dt = 6 - 3v, with v(0) = 0.\nSeparate variables: dv/(6 - 3v) = dt.\nIntegrating both sides gives -(1/3) ln(6 - 3v) = t + C.\nUsing v(0) = 0 at t = 0, we get C = -(1/3) ln 6. Solving for v(t) yields v(t) = 2(1 - e^-3t) m/s.\nHence the terminal (t → ∞) speed is v_terminal = 2.0 m/s, so option A is correct and option B matches the solution.\nAcceleration is a(t) = dv/dt = 6 - 3v(t). Substituting v(t) gives a(t) = 6 e^-3t m/s^2.\nThe initial acceleration is a(0) = 6 m/s^2, so option D is correct.\nHalf the initial acceleration is 3 m/s^2. Set a = 3 = 6 - 3v, which gives v = 1.0 m/s.\nTherefore the speed when the acceleration is half the initial value is 1.0 m/s, not 0.1 m/s. Thus option C is incorrect and the correct answer is C."
+  },
+  {
+   "n": 27,
+   "stem": "A bullet emerges from a barrel of length 1.2 m with a speed of 640 m/s. Assuming constant acceleration from rest, the approximate time that it spends in the barrel after the gun is fired is:",
+   "options": [
+    "40 ms",
+    "400 ms",
+    "3.75 ms",
+    "1 s"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the initial velocity u = 0 (since the bullet starts from rest).\nThe final velocity as it emerges from the barrel v = 640 m/s.\nThe distance travelled inside the barrel s = 1.2 m.\nWe can find the time t spent in the barrel using the relation for average velocity when acceleration is constant:\nAverage velocity = (u + v) / 2\nWe also know that Average velocity = Total distance / Total time = s / t.\nTherefore:\ns / t = (u + v) / 2\n1.2 / t = (0 + 640) / 2\n1.2 / t = 320\nt = 1.2 / 320 = 12 / 3200 = 3 / 800 s\nt = 0.00375 s\nTo convert this into milliseconds (ms), multiply by 1000:\nt = 0.00375 × 1000 = 3.75 ms\nThus, the approximate time spent in the barrel is 3.75 ms."
+  },
+  {
+   "n": 28,
+   "stem": "The position vector of a particle determined by the expression The distance traversed in first 10 sec is:",
+   "options": [
+    "500 m",
+    "300 m",
+    "150 m",
+    "100 m"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3d396a85-81f0-4712-9747-f6f38beaabfc_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3d396a85-81f0-4712-9747-f6f38beaabfc_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct answer: A. The distance travelled is 500 m.\nDifferentiate the given position vector with respect to t to obtain the velocity v = 6tî + 8tĵ.\nThe speed is the magnitude of velocity: |v| = √(36t^2 + 64t^2) = 10t, which is non-negative for t ≥ 0.\nThe distance travelled from t = 0 to t = 10 s is the integral of speed: ∫_0^1010t dt.\nEvaluating the integral gives ∫_0^1010t dt = 10 · (1/2) · 10^2 = 500 m, therefore the correct option is A."
+  },
+  {
+   "n": 29,
+   "stem": "A particle moves along the x-axis such that its coordinate x varies with time t as x = 2t^2 - 3t, where x is in meters and t is in seconds. The instantaneous velocity of the particle at t = 2 s is:",
+   "options": [
+    "5 m/s",
+    "8 m/s",
+    "3 m/s",
+    "2 m/s"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the position of the particle as a function of time:\nx = 2t² - 3t\nThe instantaneous velocity v of the particle is the rate of change of its position with respect to time (v = dx/dt):\nv = d/dt (2t² - 3t)\nv = 4t - 3\nTo find the velocity at t = 2 s, substitute the value of t into the velocity equation:\nv = 4(2) - 3\nv = 8 - 3 = 5 m/s\nThus, the instantaneous velocity of the particle at t = 2 s is 5 m/s."
+  },
+  {
+   "n": 30,
+   "stem": "In the following velocity-time graph, the distance travelled by the body in metres is",
+   "options": [
+    "200",
+    "250",
+    "300",
+    "400"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6c1043ac-54ba-43b3-b359-574832d92a45_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6c1043ac-54ba-43b3-b359-574832d92a45_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The distance travelled by the body is equal to the total area under the velocity-time graph.\nThe given graph can be divided into three geometric shapes: a triangle from 0 to 10 s, a rectangle from 10 to 20 s, and another triangle from 20 to 30 s.\n1. Area of the first triangle (0 to 10 s):\nArea₁ = ½ × base × height = ½ × 10 × 10 = 50 m\n2. Area of the rectangle (10 to 20 s):\nArea₂ = base × height = (20 - 10) × 10 = 10 × 10 = 100 m\n3. Area of the second triangle (20 to 30 s):\nArea₃ = ½ × base × height = ½ × (30 - 20) × 10 = ½ × 10 × 10 = 50 m\nTotal distance:\nTotal distance = Area₁ + Area₂ + Area₃\nTotal distance = 50 + 100 + 50 = 200 m"
+  }
+ ]
+}

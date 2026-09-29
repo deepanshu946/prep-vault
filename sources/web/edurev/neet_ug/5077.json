@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/5077",
+ "title": "Test: Universal Law of Gravitation",
+ "course": "NEET Exam › NEET Tests › Physics Class 11 › Test: Universal Law of Gravitation - NEET MCQ",
+ "fetched": "2026-09-29",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Three equal point masses, each of mass m, are placed at the vertices of an equilateral triangle of side a. The net gravitational force acting on any one of the masses is:",
+   "options": [
+    "(√3 G m²)/a²",
+    "(3 G m²)/a²",
+    "(√2 G m²)/a²",
+    "(G m²)/a²"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the three vertices of the equilateral triangle be A, B, and C, and the side length be a.\nConsider the mass m placed at vertex A. It experiences gravitational forces due to the masses at B and C.\nThe gravitational force exerted by the mass at B on the mass at A is:\nF_AB = G m m / a² = G m² / a²\nThe gravitational force exerted by the mass at C on the mass at A is:\nF_AC = G m m / a² = G m² / a²\nBoth forces have the same magnitude, let's call it F = G m² / a². The angle between these two forces is 60° (since it is an equilateral triangle).\nThe magnitude of the net gravitational force F_net is given by the vector sum of F_AB and F_AC:\nF_net = √(F² + F² + 2 F F cos(60°))\nSubstituting cos(60°) = 1/2:\nF_net = √(2F² + 2F² × 1/2) = √(3F²) = √3 F\nSubstituting the value of F:\nF_net = (√3 G m²) / a²\nTherefore, the net gravitational force acting on any one of the masses is (√3 G m²) / a²."
+  },
+  {
+   "n": 2,
+   "stem": "Two solid spherical planets of equal radii R are made of the same material of density ρ. If they are in contact, the gravitational force between them is proportional to:",
+   "options": [
+    "R²",
+    "R³",
+    "R⁴",
+    "R⁶"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The mass M of a solid spherical planet of radius R and density ρ is given by:\nM = Volume × Density = (4/3) π R³ ρ\nWhen two such identical planets are in contact, the distance d between their centers is equal to the sum of their radii:\nd = R + R = 2R\nAccording to Newton's universal law of gravitation, the force F between the two planets is:\nF = G M M / d² = G M² / (2R)²\nSubstitute the expression for mass M into the force equation:\nF = G [ (4/3) π R³ ρ ]² / (4R²)\nF = G (16/9) π² R⁶ ρ² / (4R²)\nF = (4/9) G π² ρ² R⁴\nFrom the above expression, for a given density ρ, the gravitational force F is directly proportional to the fourth power of the radius:\nF ∝ R⁴"
+  },
+  {
+   "n": 3,
+   "stem": "A mass M is broken into two parts of masses m₁ and m₂. How are m₁ and m₂ related to M so that the gravitational force between them is maximum for a given constant separation?",
+   "options": [
+    "m₁ = M/4, m₂ = 3M/4",
+    "m₁ = M/3, m₂ = 2M/3",
+    "m₁ = M/2, m₂ = M/2",
+    "m₁ = M/5, m₂ = 4M/5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the mass M be broken into two parts, m₁ and m₂.\nAccording to the problem, the sum of the masses is M:\nm₁ + m₂ = M ⇒ m₂ = M - m₁\nThe gravitational force F between these two masses separated by a constant distance r is:\nF = G m₁ m₂ / r² = G m₁ (M - m₁) / r²\nTo find the condition for maximum gravitational force, we differentiate F with respect to m₁ and set it to zero (since G, M, and r are constants):\ndF/dm₁ = (G/r²) d/dm₁ [ m₁M - m₁² ] = 0\nM - 2m₁ = 0\n2m₁ = M ⇒ m₁ = M/2\nSince m₁ = M/2, the other mass is:\nm₂ = M - M/2 = M/2\nThus, the force is maximum when the mass is divided into two equal parts: m₁ = M/2 and m₂ = M/2."
+  },
+  {
+   "n": 4,
+   "stem": "Four particles, each of mass m, are placed at the corners of a square of side L. The magnitude of the net gravitational force experienced by any one of the particles is:",
+   "options": [
+    "(G m² / L²) (√2 + 1/2)",
+    "(G m² / L²) (2√2 + 1/2)",
+    "(G m² / L²) (√2 + 1)",
+    "(G m² / L²) (1/√2 + 1)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the four particles be placed at the corners of a square ABCD of side L. We need to find the net force on the particle at corner A.\nThe particle at A experiences gravitational forces from the masses at corners B, D (adjacent) and C (opposite).\n1. Forces from adjacent masses (at B and D):\nForce due to mass at B: F_AB = G m² / L² (directed along AB)\nForce due to mass at D: F_AD = G m² / L² (directed along AD)\nSince the angle between AB and AD is 90°, the resultant of these two forces F_1 acts along the diagonal AC:\nF_1 = √(F_AB² + F_AD²) = √[ (G m² / L²)² + (G m² / L²)² ] = √2 (G m² / L²)\n2. Force from the opposite mass (at C):\nThe distance between A and C is the diagonal of the square, r = L√2.\nForce due to mass at C: F_AC = G m² / (L√2)² = G m² / (2L²)\nThis force also acts along the diagonal AC.\n3. Net force on particle A:\nSince both F_1 and F_AC act along the same line (the diagonal AC), we can add their magnitudes to find the net force F_net:\nF_net = F_1 + F_AC = √2 (G m² / L²) + (G m² / (2L²))\nFactoring out (G m² / L²):\nF_net = (G m² / L²) (√2 + 1/2)"
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following statements regarding the gravitational force are correct?\nA. It is always attractive in nature.\nB. It depends on the intervening medium between the masses.\nC. It is a central force.\nD. It obeys the inverse square law.\nE. It is the strongest of all fundamental forces.",
+   "options": [
+    "A, B and C only",
+    "A, C and D only",
+    "C, D and E only",
+    "B, C and D only"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us analyze each statement regarding gravitational force:\nStatement A: It is always attractive in nature. (Correct - Masses always attract each other; there is no gravitational repulsion).\nStatement B: It depends on the intervening medium between the masses. (Incorrect - Gravitational force is independent of the medium present between the two interacting bodies).\nStatement C: It is a central force. (Correct - The force acts along the line joining the centers of the two interacting bodies).\nStatement D: It obeys the inverse square law. (Correct - The magnitude of the force is inversely proportional to the square of the distance between the masses, F ∝ 1/r²).\nStatement E: It is the strongest of all fundamental forces. (Incorrect - Gravitational force is actually the weakest of the four fundamental forces in nature).\nTherefore, statements A, C, and D are correct."
+  },
+  {
+   "n": 6,
+   "stem": "The dimensional formula of the universal gravitational constant G is:",
+   "options": [
+    "[M L³ T⁻²]",
+    "[M⁻¹ L² T⁻²]",
+    "[M⁻¹ L³ T⁻²]",
+    "[M L⁻³ T²]"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to Newton's law of universal gravitation, the force F between two masses m₁ and m₂ separated by a distance r is:\nF = G m₁ m₂ / r²\nRearranging this formula to solve for the universal gravitational constant G:\nG = F r² / (m₁ m₂)\nNow, we substitute the dimensional formulas for force, distance, and mass:\nDimensional formula of force [F] = [M L T⁻²]\nDimensional formula of distance squared [r²] = [L²]\nDimensional formula of the product of masses [m₁ m₂] = [M²]\nSubstituting these into the equation for G:\n[G] = [M L T⁻²] × [L²] / [M²]\nSimplifying the expression:\n[G] = [M¹⁻² L¹⁺² T⁻²] = [M⁻¹ L³ T⁻²]\nThus, the dimensional formula of the universal gravitational constant G is [M⁻¹ L³ T⁻²]."
+  },
+  {
+   "n": 7,
+   "stem": "Match List-I with List-II:\nList-I\n(A) Gravitational constant (G)\n(B) Gravitational potential (V)\n(C) Gravitational potential energy (U)\n(D) Gravitational field intensity (E)\nList-II\n(I) [M⁰ L² T⁻²]\n(II) [M L² T⁻²]\n(III) [M⁻¹ L³ T⁻²]\n(IV) [M⁰ L T⁻²]",
+   "options": [
+    "(A)-(III), (B)-(I), (C)-(II), (D)-(IV)",
+    "(A)-(III), (B)-(II), (C)-(I), (D)-(IV)",
+    "(A)-(I), (B)-(III), (C)-(IV), (D)-(II)",
+    "(A)-(II), (B)-(IV), (C)-(I), (D)-(III)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us determine the dimensional formula for each physical quantity in List-I:\n(A) Gravitational constant (G):\nFrom F = G m₁ m₂ / r², we get G = F r² / m₁ m₂.\nDimensions of G = [M L T⁻²] [L²] / [M²] = [M⁻¹ L³ T⁻²]. This matches (III).\n(B) Gravitational potential (V):\nGravitational potential is defined as work done per unit mass, V = W / m.\nDimensions of V = [M L² T⁻²] / [M] = [M⁰ L² T⁻²]. This matches (I).\n(C) Gravitational potential energy (U):\nGravitational potential energy is equivalent to work done, so it has the dimensions of energy.\nDimensions of U = [M L² T⁻²]. This matches (II).\n(D) Gravitational field intensity (E):\nGravitational field intensity is defined as force experienced per unit mass, E = F / m.\nDimensions of E = [M L T⁻²] / [M] = [M⁰ L T⁻²]. This matches (IV).\nTherefore, the correct matching is (A)-(III), (B)-(I), (C)-(II), (D)-(IV)."
+  },
+  {
+   "n": 8,
+   "stem": "Two point masses m and 4m are separated by a distance d. A third point mass is placed on the line joining them such that the net gravitational force on it is zero. The distance of the third mass from the mass m is:",
+   "options": [
+    "d/2",
+    "d/3",
+    "d/4",
+    "2d/3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the third point mass be m₀, and let it be placed at a distance x from the mass m. Consequently, its distance from the mass 4m will be (d - x).\nFor the net gravitational force on the third mass to be zero, the gravitational pull from mass m must be equal in magnitude and opposite in direction to the pull from mass 4m.\nF_m = F_4m\nG m m₀ / x² = G (4m) m₀ / (d - x)²\nCanceling the common terms (G, m, and m₀) from both sides:\n1 / x² = 4 / (d - x)²\nTaking the square root on both sides (since distance is a positive quantity):\n1 / x = 2 / (d - x)\nCross-multiplying to solve for x:\nd - x = 2x\nd = 3x\nx = d/3\nTherefore, the third mass must be placed at a distance of d/3 from the mass m."
+  },
+  {
+   "n": 9,
+   "stem": "Given below are two statements:\nStatement I: The gravitational force between two point masses is independent of the medium in which they are placed.\nStatement II: The gravitational force is a central force and obeys the principle of superposition.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+   "options": [
+    "Both Statement I and Statement II are correct",
+    "Both Statement I and Statement II are incorrect",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us analyze the given statements:\nStatement I: The gravitational force between two point masses is independent of the medium in which they are placed.\nThis statement is correct. According to Newton's universal law of gravitation, the force between two masses depends only on the product of their masses, the distance between them, and the universal gravitational constant (G). The value of G does not change with the medium, making gravitational force independent of any intervening medium.\nStatement II: The gravitational force is a central force and obeys the principle of superposition.\nThis statement is also correct. Gravitational force acts along the line joining the centers of the two interacting masses, which defines it as a central force. Additionally, it obeys the principle of superposition, meaning the net gravitational force on a particle due to multiple other particles is the vector sum of the individual forces acting on it.\nSince both statements are factually correct, the appropriate choice is Both Statement I and Statement II are correct."
+  },
+  {
+   "n": 10,
+   "stem": "Three equal masses each of mass m are placed at the corners of an equilateral triangle of side a.\n The gravitational force on any one mass due to the other two is:",
+   "options": [
+    "2 × G × m^2 / a^2",
+    "G × m^2 / a^2",
+    "√3 × G × m^2 / a^2",
+    "3 × G × m^2 / a^2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option C - √3 × G × m^2 / a^2\nEach of the other two masses exerts a gravitational force of magnitude Gm^2/a^2 on the chosen mass.\nThe two forces are symmetrically placed with an angle of 60° between them.\nFor two equal forces F with angle θ between them, the resultant magnitude is R = 2F cos(θ/2).\nHere F = Gm^2/a^2 and θ = 60°, so cos(θ/2) = cos30° = √3/2.\nR = 2 × (Gm^2/a^2) × (√3/2)\nR = √3 × Gm^2/a^2\nThus the magnitude of the resultant gravitational force equals √3 × G × m^2 / a^2, which corresponds to Option C."
+  },
+  {
+   "n": 11,
+   "stem": "The gravitational force between two bodies is F.\nIf one mass is increased by 50 percent and the distance is reduced to 75 percent of the original value, the new force will be:",
+   "options": [
+    "3F / 2",
+    "9F / 4",
+    "4F / 3",
+    "8F / 3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - 8F / 3\nUsing Newton's law of gravitation, the force is given by F = G m_1 m_2 / r^2.\nOne mass is increased by 50%, so it becomes 1.5 m_1 (= 3/2 m_1), and the separation is reduced to 75% of original, so r' = 0.75 r (= 3/4 r).\nThe new force is F' = G (1.5 m_1) m_2 / (0.75 r)^2.\nTaking the ratio with the original force, F'/F = (3/2) / (3/4)^2.\nEvaluating, (3/2) / (9/16) = (3/2) × (16/9) = 8/3, so F' = (8/3) F.\nTherefore the new force equals 8F / 3, which matches Option D."
+  },
+  {
+   "n": 12,
+   "stem": "Which of the following properties are characteristics of the gravitational force?\nA. It is the weakest fundamental force in nature.\nB. It is a conservative force.\nC. It is a short-range force.\nD. It obeys the principle of superposition.\nE. It can be shielded by interposing a material medium.",
+   "options": [
+    "A, B and D only",
+    "A, C and E only",
+    "B, D and E only",
+    "A, B, C and D only"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us evaluate each property:\nA. It is the weakest fundamental force in nature: Correct. Among the four fundamental forces (gravitational, electromagnetic, strong nuclear, weak nuclear), gravity is by far the weakest.\nB. It is a conservative force: Correct. The work done by the gravitational force in moving a mass between two points is independent of the path taken, which is the defining property of a conservative force.\nC. It is a short-range force: Incorrect. Gravitational force follows an inverse-square law (F ∝ 1/r²) and its range extends to infinity, making it a long-range force.\nD. It obeys the principle of superposition: Correct. The total gravitational force on an object due to multiple masses is the vector sum of the individual forces from each mass.\nE. It can be shielded by interposing a material medium: Incorrect. Gravitational force is completely independent of the medium between the masses and cannot be blocked or shielded by any material.\nTherefore, the correct characteristics are A, B, and D only."
+  },
+  {
+   "n": 13,
+   "stem": "Two spherical bodies of masses M and 5M and radii R and 2R are released in free space with initial separation between their centres equal to 12R. The distance covered by the smaller body before collision is:",
+   "options": [
+    "8R",
+    "6R",
+    "7.5R",
+    "5R"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option C is correct: the smaller body moves 7.5R before collision.\nLet the smaller mass be m_1 = M and the larger mass be m_2 = 5M. The centres touch when their separation equals R + 2R = 3R, so the reduction in separation is 12R - 3R = 9R.\nLet the displacement of the smaller mass towards the larger be Δx_1 and that of the larger mass towards the smaller be Δx_2. Because no external force acts, the centre of mass is fixed, giving the relation m_1Δx_1 = m_2Δx_2.\nWith m_1 = M and m_2 = 5M, this yields Δx_1 = 5Δx_2.\nThe total approach is Δx_1 + Δx_2 = 9R. Substituting gives 5Δx_2 + Δx_2 = 9R, so 6Δx_2 = 9R and Δx_2 = 1.5R.\nTherefore Δx_1 = 5 × 1.5R = 7.5R. Hence the smaller body travels 7.5R before collision, corresponding to Option C."
+  },
+  {
+   "n": 14,
+   "stem": "A uniform thin spherical shell of mass M and radius R surrounds a point mass m located at its centre. Which of the following statements is correct regarding the gravitational force?",
+   "options": [
+    "The force on the point mass m due to the shell is zero.",
+    "The force on the shell due to the point mass m is zero.",
+    "The net gravitational force on the point mass m is (G M m)/R².",
+    "The shell exerts a net force on the point mass m directed towards the shell's surface."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to the Shell Theorem (derived from Newton's law of gravitation and the principle of superposition), the gravitational field inside a uniform spherical shell is exactly zero at every point.\nBecause the gravitational field is zero everywhere inside the shell, any mass placed inside it will experience no net gravitational force from the shell.\nTherefore, for a point mass m located at the center (or anywhere else inside) of a uniform thin spherical shell of mass M, the net gravitational force exerted by the shell on the point mass is zero."
+  },
+  {
+   "n": 15,
+   "stem": "Two identical point masses, each of mass m, are moving in a circular orbit of radius R under their mutual gravitational attraction. The speed of each mass is:",
+   "options": [
+    "√(G m / R)",
+    "√(G m / 2R)",
+    "√(G m / 4R)",
+    "√(2G m / R)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Two identical point masses, each of mass m, are moving in a circular orbit of radius R. Since they have equal masses, they orbit around their common center of mass, which lies exactly midway between them.\nThe radius of the orbit for each mass is R, meaning the total distance separating the two masses is 2R.\nThe gravitational force F providing the necessary centripetal force for each mass is:\nF = G m m / (2R)² = G m² / 4R²\nThe centripetal force required to keep a mass m moving in a circle of radius R with speed v is:\nF_c = m v² / R\nEquating the gravitational force to the centripetal force:\nm v² / R = G m² / 4R²\nCanceling one m and one R from both sides:\nv² = G m / 4R\nTaking the square root on both sides to find the speed v:\nv = √(G m / 4R)"
+  }
+ ]
+}

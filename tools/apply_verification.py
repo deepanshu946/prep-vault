@@ -37,6 +37,8 @@ def same(ours, theirs, typ):
 counts = {}
 for f in sorted(ROOT.glob("*/**/*.json")):
     doc = json.loads(f.read_text())
+    if "meta" not in doc or "questions" not in doc:  # content/exams/*.json (exam info catalog) are not question files
+        continue
     keyless = any(s in doc["meta"]["source"] for s in ("MedMCQA", "Original"))
     for q in doc["questions"]:
         r = REVIEWS.get(q["id"], {})

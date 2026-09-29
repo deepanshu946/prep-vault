@@ -1,0 +1,238 @@
+{
+ "url": "https://edurev.in/test/5103",
+ "title": "Test: AC Applied to LCR in Series",
+ "course": "NEET Exam › NEET Tests › Topic-wise MCQ Tests for NEET › Test: AC Applied to LCR in Series - NEET MCQ",
+ "fetched": "2026-09-29",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a capacitance-dominated series LCR circuit:",
+   "options": [
+    "current leads the applied voltage",
+    "current lags the applied voltage",
+    "current and applied voltage are in phase",
+    "the phase difference between current and voltage is exactly 90°"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a series LCR circuit, the phase angle φ between the applied voltage and the current is given by:\ntan φ = (X_L - X_C) / R\nIn a capacitance-dominated circuit, the capacitive reactance is greater than the inductive reactance (X_C > X_L).\nTherefore, (X_L - X_C) is negative, resulting in a negative phase angle φ. This means that the applied voltage lags behind the current, which is equivalent to saying that the current leads the applied voltage."
+  },
+  {
+   "n": 2,
+   "stem": "In the phasor diagram analysis of a series LCR circuit, which of the following quantities is typically taken as the reference phasor?",
+   "options": [
+    "Resistance",
+    "Impedance",
+    "Current",
+    "Voltage"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In a series LCR circuit, the components (inductor, capacitor, and resistor) are connected in series. According to the basic principles of series circuits, the current remains the same across all components at any given instant.\nBecause the current is the common quantity for all the components, it is typically taken as the reference phasor (usually drawn along the positive x-axis) in the phasor diagram analysis. The voltages across the individual components (V_R, V_L, and V_C) are then drawn relative to this reference current phasor based on their respective phase differences."
+  },
+  {
+   "n": 3,
+   "stem": "A 1.0 mH inductance, a10μF capacitance and a 5.0 ohm resistance are connected series to an a.c. source. It is found that inductor and the capacitor show equal reactance. The reactance should be nearest to:​",
+   "options": [
+    "10 ohm",
+    "32 ohm",
+    "3.2 ohm",
+    "100 ohm"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From the formula we get,\nX_L=X_C\nωL=1/ωC\n⇒ω^2=1/LC\n⇒ω=1/√Lc\n⇒ω=1/√10^-3x10^-5\n⇒ω=10^4\nWe also know that,\nX_L=ωL\n⇒X_L=104x10-3\n⇒X_L=10 Ω\nTherefore,X_L=X_C=10Ω"
+  },
+  {
+   "n": 4,
+   "stem": "In which of the following cases the power factor is not equal to 1​",
+   "options": [
+    "X_C = X­_L = 0",
+    "X_L > X_C",
+    "X_L = X_C",
+    "Z = R"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Explanation:\n\n- When XL > XC, the power factor is not equal to 1.\n- The power factor is the ratio of the resistance (R) to the impedance (Z) in a circuit.\n- When the inductive reactance (XL) is greater than the capacitive reactance (XC), the power factor is not equal to 1.\n- This is because the presence of more inductive reactance causes the current to lag behind the voltage, leading to a phase difference.\n- In such cases, the power factor is less than 1, indicating that the circuit is not purely resistive and has reactive components affecting the power flow."
+  },
+  {
+   "n": 5,
+   "stem": "What is the inductance of a choke required for a lamp running at 60 V DC and consuming 5 A current, when it is connected to 110 V, 50 Hz AC mains?",
+   "options": [
+    "0.36 H",
+    "0.059 H",
+    "3.6 H",
+    "0.59 H"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Find the resistance of the lamp\nThe lamp is rated for a DC voltage (V_DC) of 60 V and a current (I) of 5 A. In a DC circuit, only the resistance opposes the current.\nR = V_DC / I = 60 / 5 = 12 Ω\nStep 2: Find the impedance of the AC circuit\nTo safely operate the lamp on the 110 V AC mains, the current must remain limited to 5 A. Therefore, the required total impedance Z of the circuit is:\nZ = V_AC / I = 110 / 5 = 22 Ω\nStep 3: Calculate the inductive reactance (X_L)\nThe total impedance is related to the resistance R and inductive reactance X_L by:\nZ^2 = R^2 + X_L^2\n22^2 = 12^2 + X_L^2\n484 = 144 + X_L^2\nX_L^2 = 484 - 144 = 340\nX_L = √340 ≈ 18.44 Ω\nStep 4: Find the inductance (L)\nThe inductive reactance is given by X_L = 2πfL, where f = 50 Hz.\n18.44 = 2 × 3.14 × 50 × L\n18.44 = 314 × L\nL = 18.44 / 314 ≈ 0.0587 H\nRounding off, we get L ≈ 0.059 H."
+  },
+  {
+   "n": 6,
+   "stem": "Ac and dc both can be measured by",
+   "options": [
+    "hot wire instruments",
+    "ordinary ammeter",
+    "ac ammeter",
+    "dc ammeter"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Hotwire instruments are based on the heat I_rms^2​Rt and/or power I_rms^2​R producing property of current. Hence it can measure both ac and dc current as both produce heat when passed through a conductor."
+  },
+  {
+   "n": 7,
+   "stem": "What is the value of power factor in RLC circuit",
+   "options": [
+    "",
+    "",
+    "",
+    "Noe of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_568d5a67-54b1-4acd-8cf4-5cdd0c936067_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_b75d555c-a17d-43c4-a34e-153006b5a0fa_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_9c420ed4-0155-4e7a-86d2-0ec7754769eb_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_568d5a67-54b1-4acd-8cf4-5cdd0c936067_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_b75d555c-a17d-43c4-a34e-153006b5a0fa_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_9c420ed4-0155-4e7a-86d2-0ec7754769eb_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "The correct answer is A.\nThe total impedance (Z) in an RLC circuit is given by:\n\nwhere:\nR: Resistance,\nX_L = ωL: Inductive reactance,\nX_C = 1 / ωC​: Capacitive reactance.\nThe power factor (cos⁡ϕ) is given by:"
+  },
+  {
+   "n": 8,
+   "stem": "In a series LCR what will be phase difference between voltage drop across inductor and capacitor",
+   "options": [
+    "0",
+    "90",
+    "180",
+    "45"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let’s keep this simple and to the point. We know that:\n1.in a series circuit the same current flows through each component\n2.the voltage across an ideal inductor L is 90˚ ahead of an AC current through it\n3.the voltage across an ideal capacitor C is 90˚ behind an AC current through it\nSo putting these facts together we can conclude that given an AC series current the voltages across any L and C must have a phase difference of 180˚"
+  },
+  {
+   "n": 9,
+   "stem": "A resistance of 5 ohm and an inductance of 50 mH are connected in series with an a. c. I = 100 sin (100 t). What is the phase difference between the instantaneous current and voltage?​",
+   "options": [
+    "45°",
+    "60°",
+    "90°",
+    "30°"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Cosφ=R/Z=R/√R^2/ ω^2L^2=5/√(25+(50)^2x (0.1)^2)\n=5/√(25+25)=1/√2\n⇒φ=π/4"
+  },
+  {
+   "n": 10,
+   "stem": "Admittance is reciprocal of",
+   "options": [
+    "Susceptance",
+    "Reactance",
+    "Impedance",
+    "Capacitance"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In electrical engineering, admittance is a measure of how easily a circuit or device will allow a current to flow. It is defined as the reciprocal of impedance, analogous to how conductance & resistance are defined. The SI unit of admittance is the siemens (symbol S); the older, synonymous unit is mho, and its symbol is ℧ (an upside-down uppercase omega Ω). Oliver Heaviside coined the term admittance in December 1887. \nAdmittance is defined as\nY=1/Z\nwhere\nY is the admittance, measured in siemens\nZ is the impedance, measured in ohms"
+  }
+ ]
+}
