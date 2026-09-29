@@ -19,7 +19,28 @@ Good enough to crop questions from; verify the paper date from the printed heade
 Paper roster still to confirm against official key files: 2013 (NEET-UG single, later cancelled: not in scope unless user says), 2016 I+II, 2019 Odisha, 2023 Manipur (6 Jun),
 2024 re-exam for 1563 candidates (23 Jun, separate key), 2026 original + Re-NEET.
 
-## Keys (the hard part; official NTA final keys only)
+## UPDATE 2026-09-29 (user: "trust Aakash keys"): plan per year, one code per year
+Scripts: `tools/neet_ug_aakash_fetch.py` (-> `aakash/`, links in `aakash_links.lst`), `tools/neet_ug_c360_fetch.py` (-> `c360/`). Both git-ignored PDFs.
+Aakash "Ques & Ans" / "Answers & Solutions" PDFs have a text layer, each question followed by `Answer (k)`; parse questions+keys from text (no OCR needed for stems if figures are cropped).
+
+| year | paper source (one code) | key source | status |
+|---|---|---|---|
+| 2016 Ph I/II | Target reprint (raw/) | none found yet | **key missing** |
+| 2017 | Target reprint (raw/) | Careers360 "official paper with solutions" (not downloaded) | key to fetch |
+| 2018 | Target reprint (raw/) | Careers360 code AA-DD paper+key (login-walled page, 476 kB HTML) | key to fetch |
+| 2019 | Careers360 `c360/2019_P1_paper` (code P1) | **official NTA final key, all codes** `c360/2019_key_nta_all_codes` (Q6 = `F`, treat as dropped/bonus) | ready |
+| 2019 Odisha | Resonance code G1 `c360/2019_G1_paper_odisha` (20 May) | none (Resonance paper); Aakash has none | key missing |
+| 2020 | Aakash E1 `aakash/2020_E1_ans` (Q+A+solutions, text) | same file (Aakash) | ready |
+| 2021 | Careers360 `c360/2021_M4N4O4P4_paper` (112 pp, 4 codes merged) | Aakash key not on their page; **key missing** | key missing |
+| 2022 | Aakash Q1 `aakash/2022_Q1_qa` (text) | same (Aakash) | ready |
+| 2023 | Aakash E1 `aakash/2023_E1_qa` (text) | same (Aakash) | ready |
+| 2023 Manipur | none | none | missing |
+| 2024 | Aakash T1 paper (image) + `aakash/2024_T1_ans` (text) | **official NTA final revised key (26.07.2024)** `c360/2024_final_key_nta` + Aakash | ready; re-exam (23 Jun) key URL 404 |
+| 2025 | Aakash code 45 paper (image) + `aakash/2025_45_ans` | Aakash (official final key via aakash blog, codes 45-48) | ready |
+| 2026 | Target text PDF (3 May, cancelled) | none | cancelled exam: skip unless user wants |
+| 2026 Re-NEET (21 Jun) | Target `raw/2026_retest` (image) | **official NTA final key** `c360/2026_retest_key_nta` (codes 50/60/70/80) | ready |
+
+## Keys (older notes; official NTA final keys only)
 Found so far (links, not downloaded yet):
 - 2026 Re-NEET final (codes 50/60/70/80): https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/07/20260716131467523.pdf  (13 kB, verified PDF)
 - 2024 final revised 26.07.2024 (code Q1): https://nta.ac.in/Download/Notice/Notice_20240726171027.pdf ; re-exam key: https://exams.nta.ac.in/NEET/images/NEET_2024_RE_EXAM_KEY_30.06.2024.pdf
