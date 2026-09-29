@@ -101,7 +101,7 @@ def build(pid):
              "chapter": "neet_ug-unsorted", "subtopic": "all", "type": "mcq", "marks": 4, "negative": 1,
              "stem": f"![Q{n}](img/neet_ug/{pid}/q{n:02d}.png)", "images": [], "reviewed": False, "verification": "aakash_key",
              "options": ["", "", "", ""]}
-        aak = [int(x) - 1 for x in re.findall(r"\d", q["key"])] if q["key"] and re.fullmatch(r"[1-4](\s*,\s*[1-4])*", q["key"]) else None  # "3" or "1, 2"; "NA"/"4*" -> None
+        aak = [int(x) - 1 for x in re.findall(r"\d", q["key"])] if q["key"] and re.fullmatch(r"[1-4](\s*,\s*[1-4])*\*?", q["key"]) else None  # "3", "1, 2", "3*" (user: trust Aakash); "NA" -> None
         off = official.get(n) if official else None
         if off == "dropped":
             e.update(answer=None, dropped=True, flag="Marks to all (question dropped by the exam body).", verification="official_key")
