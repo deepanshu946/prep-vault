@@ -2,10 +2,19 @@
   // Cloudflare Workers static-site config, used by the dashboard's "Workers Builds" flow:
   // set Path to /web, build command `npm run build`, deploy command `npx wrangler deploy`.
   // Deploying through Cloudflare Pages instead? Pages ignores this file — nothing to change.
+  //
+  // worker/index.ts serves /api/* (payments, trial, gated content); every other path is the static site below.
+  // Its settings are NOT in this file: set them in the dashboard (Worker -> Settings -> Variables and Secrets), or `npx wrangler secret put NAME`:
+  //   variables: FIREBASE_PROJECT_ID, SUPABASE_URL, RAZORPAY_KEY_ID
+  //   secrets:   SUPABASE_SERVICE_ROLE_KEY, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
+  // Local: copy web/.dev.vars.example to web/.dev.vars, run `npx wrangler dev` next to `npm run dev` (vite proxies /api to it).
   "name": "prep-vault",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-09-20",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // Unknown paths serve index.html, so /practice, /mocks and friends survive a reload.
     // This replaces the Pages-style "_redirects" rule `/* /index.html 200`, which Workers
     // rejects as an infinite loop (/index.html matches /* again). Moving back to Pages?

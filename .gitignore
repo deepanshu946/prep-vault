@@ -7,6 +7,9 @@ web/public/content/
 .env
 .env.*
 !.env.example
+# Worker local secrets (Razorpay, Supabase service role) and wrangler's local state
+.dev.vars
+.wrangler/
 # OS / Python
 .DS_Store
 __pycache__/

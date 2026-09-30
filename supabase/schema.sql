@@ -29,3 +29,30 @@ drop policy if exists "public read" on papers;
 drop policy if exists "public read" on questions;
 create policy "public read" on papers for select using (true);
 create policy "public read" on questions for select using (true);
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- Payments + access (written and read only by the Worker, web/worker/index.ts, with the service-role key).
+-- RLS is on with no policies, so the public anon key cannot see or change any of these. uid = Firebase uid.
+create table if not exists trials (
+  uid     text primary key,
+  ends_at timestamptz not null        -- set once, on a verified account's first /api/me call
+);
+create table if not exists payments (  -- one row per Razorpay order we created; the ledger
+  order_id   text primary key,
+  uid        text not null,
+  exam       text not null,
+  amount     int  not null,           -- paise, exactly what we asked Razorpay to charge
+  status     text not null default 'created',  -- created -> paid
+  payment_id text,
+  created_at timestamptz not null default now()
+);
+create table if not exists entitlements (  -- exams a user bought: full access forever
+  uid        text not null,
+  exam       text not null,
+  order_id   text not null,
+  created_at timestamptz not null default now(),
+  primary key (uid, exam)
+);
+alter table trials enable row level security;
+alter table payments enable row level security;
+alter table entitlements enable row level security;
