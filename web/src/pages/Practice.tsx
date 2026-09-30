@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { useUnlockGate } from '../components/gateContext'
@@ -261,7 +261,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const [summary, setSummary] = useState(false)
   const sessionStart = useRef(Date.now()) // the recap covers what was answered since this page opened
   const pane = useRef<HTMLDivElement>(null)
-  const workspace = useRef<HTMLDivElement>(null)
+  const [pageEl, setPageEl] = useState<HTMLDivElement | null>(null)
   const sec = index && section ? examSections(index.taxonomy, sectionExam).find((x) => x.id === section) : undefined
   const chs = useMemo(() => {
     if (!index) return []
@@ -337,21 +337,27 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   useEffect(() => { setVisible(PAGE_SIZE) }, [filterKey])
   const shown = list.slice(0, visible)
   const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list.find(isUnlocked) ?? list[0]
-  // The three columns are sticky with their own scrollbars. Before they dock under the header their bottoms sit below the screen,
-  // so the end of a column would be out of sight. The first scroll inside any column therefore brings the workspace up under the
-  // header; when a column reaches its end, further scrolling carries on to the page as usual.
-  useEffect(() => {
-    const ws = workspace.current
-    if (!ws) return
-    let last = 0
-    const dock = () => {
-      if (!matchMedia('(min-width:1101px)').matches || focus) return
-      const top = ws.getBoundingClientRect().top
-      if (top > 92 && Date.now() - last > 600) { last = Date.now(); window.scrollBy({ top: top - 84, behavior: 'smooth' }) }
+  // Workspace layout (desktop): the page itself does not scroll. The practice area is sized to exactly the space under the
+  // header and toolbar, and the filters, question list and question pane each scroll inside their own box, so the end of
+  // every column is always on screen and scrolling one never moves another. Phones and tablets keep the normal page flow.
+  useLayoutEffect(() => {
+    const el = pageEl
+    if (!el) return
+    const mq = matchMedia('(min-width:1101px)')
+    const root = document.documentElement
+    const fit = () => {
+      if (!mq.matches || focus) { el.style.height = ''; root.classList.remove('ws-lock'); return }
+      root.classList.add('ws-lock')
+      window.scrollTo(0, 0)
+      el.style.height = `${Math.max(440, window.innerHeight - el.getBoundingClientRect().top - 14)}px`
     }
-    ws.addEventListener('wheel', dock, { passive: true })
-    return () => ws.removeEventListener('wheel', dock)
-  }, [focus, !!qs])
+    fit()
+    window.addEventListener('resize', fit)
+    mq.addEventListener('change', fit)
+    const ro = new ResizeObserver(fit) // banners above (guest, trial, offline) can appear or go away
+    ro.observe(document.body)
+    return () => { window.removeEventListener('resize', fit); mq.removeEventListener('change', fit); ro.disconnect(); el.style.height = ''; root.classList.remove('ws-lock') }
+  }, [pageEl, focus])
   const sw = useStopwatch(open?.id ?? '')   // declared here: needs `open`, and must stay above the early returns
   // Esc leaves focus mode, F enters/leaves it (ignored while typing in a field)
   useEffect(() => {
@@ -429,7 +435,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const revisitAll = (ids: string[]) => { for (const id of ids) { const q = inScope.find((x) => x.id === id); if (q) { const n = noteOf.get(id); saveNote({ qid: id, subject: q.subject, chapter: q.chapter, note: n?.note ?? '', tags: [...new Set([...(n?.tags ?? []), 'revisit' as QTag])], at: Date.now() }) } } }
 
   return (
-    <div className={`practice-page${focus ? ' focus' : ''}`}>
+    <div className={`practice-page${focus ? ' focus' : ''}`} ref={setPageEl}>
       {focus && (
         <div className="focus-bar">
           <span className="fb-title">{title}</span>
@@ -474,7 +480,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           </div>
         )}
       </div>
-      <div className="practice" ref={workspace}>
+      <div className="practice">
         <div className={`filters card ${showFilters ? 'show' : ''}`}>
           {multi && <FGroup title="Chapter" n={f.ch.length}><div className="cks">
             <label><input type="checkbox" checked={!f.ch.length} onChange={() => { const n = new URLSearchParams(sp); n.delete('ch'); n.delete('sub'); setSp(n, { replace: true }) }} /> All <small>{inScope.length}</small></label>
@@ -563,7 +569,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               ) : (
                 <LockedTeaser exam={unlockExamFor(open, exam ?? undefined) ?? ''} examName={shortName(index.taxonomy, unlockExamFor(open, exam ?? undefined) ?? '')} />
               )}
-              <div className="row between">
+              <div className="row between pv-next">
                 <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}<span className="kbd-hint"> · press <kbd>?</kbd> for keyboard shortcuts</span></span>
                 {next && <button className="btn" onClick={goNext}>Next question →</button>}
               </div>

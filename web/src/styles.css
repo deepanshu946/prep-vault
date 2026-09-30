@@ -1329,15 +1329,6 @@ button.chip:hover{transform:translateY(-1px)}
 .bm-attempt{padding:14px 16px 18px;border-top:1px solid var(--line);background:var(--surface-2)}
 @media (max-width:700px){.bm-head{flex-direction:column;align-items:stretch}.bm-act{flex-wrap:wrap}}
 
-/* ---------- practice: the three columns scroll on their own ---------- */
-.tchip.frozen .tval{color:var(--ok)}
-.tchip .ibtn[disabled]{opacity:.35;cursor:default}
-@media (min-width:1101px){
-  .practice-page:not(.focus) .practice{align-items:start}
-  .practice-page:not(.focus) .practice>.filters.card,
-  .practice-page:not(.focus) .practice>.qlist,
-  .practice-page:not(.focus) .practice>.pv{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
-}
 
 /* ---------- phones: a bottom tab bar replaces the header links ---------- */
 .tabbar{display:none}
@@ -1351,3 +1342,22 @@ button.chip:hover{transform:translateY(-1px)}
   .calc{bottom:76px}
   .celebrate{padding-bottom:92px}
 }
+
+/* ---------- practice workspace (desktop): no page scroll; three columns, each scrolling inside its own box ---------- */
+.tchip.frozen .tval{color:var(--ok)}
+.tchip .ibtn[disabled]{opacity:.35;cursor:default}
+html.ws-lock,html.ws-lock body{overflow:hidden}
+html.ws-lock .app-foot{display:none}
+html.ws-lock .app-body{padding-bottom:0}
+@media (min-width:1101px){
+  html.ws-lock .practice-page:not(.focus){display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+  html.ws-lock .practice-page:not(.focus) .ph-head{flex:none}
+  html.ws-lock .practice-page:not(.focus) .ph-head h2{font-size:22px}
+  html.ws-lock .practice-page:not(.focus) .ptool{flex:none;margin-bottom:0}
+  html.ws-lock .practice-page:not(.focus) .practice{flex:1;min-height:0;align-items:stretch}
+  html.ws-lock .practice-page:not(.focus) .practice>.filters.card,
+  html.ws-lock .practice-page:not(.focus) .practice>.qlist,
+  html.ws-lock .practice-page:not(.focus) .practice>.pv{position:static;height:100%;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;scroll-behavior:smooth}
+  html.ws-lock .practice-page:not(.focus) .practice>.pv{padding-right:2px}
+}
+html.ws-lock .practice-page:not(.focus) .pv-next{position:sticky;bottom:0;z-index:2;padding:10px 0 4px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
