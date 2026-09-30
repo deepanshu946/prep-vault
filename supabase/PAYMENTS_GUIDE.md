@@ -188,6 +188,21 @@ hand (5.1) and read Worker logs (Cloudflare → Workers → Logs) for the error.
 **5.4 Secrets hygiene**: the service-role key and Razorpay secret live only in the Worker's secrets (and your password manager /
 `.env.publish` for the service key). If one leaks: rotate it at the provider, update the Worker secret, redeploy.
 
+**5.6 Cloudflare builds: reading the dashboard** (learned the hard way on the first rollout)
+- **Merging a PR is what deploys.** Cloudflare builds every push to a branch (preview version) and every push to `main` (production). Commits pushed
+  to a branch *after* its PR was merged never reach `main`: open a new PR for them. `git diff origin/main HEAD` empty = main has everything.
+- **Where to look:** Workers & Pages → `prep-vault` → **Deployments**. *Version History* lists only **finished** versions; in-progress, queued and
+  failed builds are under **Build history** (link on that tab). A merge that "doesn't show up" is usually Queued/Initializing there.
+- **Statuses:** *Queued* (waiting for a build slot), *Initializing* (starting the build container), *Running*, green check = deployed,
+  red = failed (click **View build** for the error), skip icon = superseded by a newer commit (normal; the newest commit has everything).
+- **Builds can start minutes late** (we saw 7 min, and 10+ min during Cloudflare degradation). Don't cancel and restart: a restart goes to the back of the
+  queue. Check cloudflarestatus.com; wait ~10 minutes before acting.
+- **Site broken and the fix can't deploy yet?** Deployments → Version History → pick the last good version → `…` → **Rollback**. Instant, no build needed;
+  the next successful build deploys over it. (Anything signed-in/payment related disappears while rolled back; the database changes are harmless to the old site.)
+- **Worker variables:** plain-text variables (`FIREBASE_PROJECT_ID`, `SUPABASE_URL`, `RAZORPAY_KEY_ID`) are kept across deploys by `"keep_vars": true` in
+  `web/wrangler.jsonc`. Without it a deploy wipes them and every signed-in request returns 401. Secrets are never wiped.
+- **A blank site stuck on "Loading"** (seen once, a bug in our sign-in handler) cannot be debugged from the server logs: open the browser console (F12) first.
+
 **5.5 Known limits**: no GST/invoice generation; flat ₹499 for every exam (`PRICE_INR` in the Worker, `UNLOCK_PRICE_INR` in
 `paywall.ts`: change both); images are still public (protecting them is a separate follow-up); a user who bought with the old dummy
 button no longer owns anything; the Worker reads Supabase twice per content request (fine at this scale, add a short cache if it isn't).
