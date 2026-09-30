@@ -4,7 +4,9 @@ import { useApp, useOwnedExams } from '../state'
 import { shortName } from '../components/ui'
 import { chapterOf } from '../lib/content'
 import { examFacts, weightage } from '../lib/examFacts'
-import { TRIAL_DAYS, UNLOCK_PRICE_INR, onTrial, trialDaysLeft } from '../lib/paywall'
+import { PackPicker } from '../components/PackPicker'
+import { PACK_PRICE_INR, TRIAL_DAYS, UNLOCK_PRICE_INR, onTrial, trialDaysLeft } from '../lib/paywall'
+import { hasPractice } from '../lib/exams'
 import { firebaseConfigured, setGuest } from '../lib/data'
 import { startCheckout } from '../lib/checkout'
 
@@ -30,6 +32,8 @@ export function ExamUnlock() {
   const nav = useNavigate()
   const [buying, setBuying] = useState(false)
   const [err, setErr] = useState('')
+  const [size, setSize] = useState(1)
+  const [extra, setExtra] = useState<string[]>([])
 
   if (!index) return null
   const name = index.taxonomy.exams[id] ?? id
@@ -44,12 +48,15 @@ export function ExamUnlock() {
   const range = f.yearFrom && f.yearTo ? (f.yearFrom === f.yearTo ? `${f.yearFrom}` : `${f.yearFrom}–${f.yearTo}`) : ''
 
   const guest = !user || user.local
+  const choices = Object.fromEntries(Object.entries(index.taxonomy.exams).filter(([e]) => e !== id && !owned.includes(e) && hasPractice(index, e)))
+  const pack = [id, ...extra], ready = extra.length === size - 1
+  const label = pack.map((e) => shortName(index.taxonomy, e)).join(' + ')
   const buy = async () => {
     setBuying(true); setErr('')
     try {
-      if (await startCheckout(id, name, (await be?.idToken()) ?? null, user!)) {
+      if (await startCheckout(pack, label, (await be?.idToken()) ?? null, user!)) {
         if (!(await refreshAccess(true))) throw new Error('Your payment went through, but we could not refresh your access just now. Reload this page in a few seconds; if the exam is still locked, contact us with your payment email.')
-        nav(`/practice/${id}`, { state: { justUnlocked: shortName(index.taxonomy, id) } })
+        nav(`/practice/${id}`, { state: { justUnlocked: label } })
       }
     } catch (e: any) { setErr(e.message ?? String(e)) } finally { setBuying(false) }
   }
@@ -57,16 +64,17 @@ export function ExamUnlock() {
   const buyCard = guest ? (
     <div className="buy-card card pad">
       <div className="buy-price">{TRIAL_DAYS} days free</div>
-      <div className="muted" style={{ fontSize: 13, marginBottom: 16 }}>full access to every exam, then ₹{UNLOCK_PRICE_INR} one-time per exam</div>
+      <div className="muted" style={{ fontSize: 13, marginBottom: 16 }}>full access to every exam, then from ₹{UNLOCK_PRICE_INR} one-time per exam</div>
       <button className="btn primary lg" style={{ width: '100%' }} disabled={!firebaseConfigured} onClick={() => setGuest(false, `/exams/${id}/unlock`)}>Sign in to unlock</button>
       <p className="fine">{firebaseConfigured ? 'New accounts start the free trial automatically. No card needed.' : 'Accounts need Firebase to be configured.'}</p>
     </div>
   ) : (
     <div className="buy-card card pad">
       {access && onTrial(access) && <p className="fine" style={{ marginTop: 0, marginBottom: 12 }}>Your free trial covers every exam for {trialDaysLeft(access)} more day{trialDaysLeft(access) === 1 ? '' : 's'}. Buy to keep {name} after it ends.</p>}
-      <div className="buy-price">₹{UNLOCK_PRICE_INR}</div>
-      <div className="muted" style={{ fontSize: 13, marginBottom: 16 }}>one-time · no subscription · access for as long as Prep Vault runs</div>
-      <button className="btn primary lg" style={{ width: '100%' }} disabled={buying} onClick={buy}>{buying ? 'Processing…' : 'Buy now'}</button>
+      <div className="buy-price">₹{PACK_PRICE_INR[size]}</div>
+      <div className="muted" style={{ fontSize: 13, marginBottom: 6 }}>{label}</div>
+      <div className="muted" style={{ fontSize: 12.5, marginBottom: 16 }}>one-time · no subscription · access for as long as Prep Vault runs</div>
+      <button className="btn primary lg" style={{ width: '100%' }} disabled={buying || !ready} onClick={buy}>{buying ? 'Processing…' : ready ? `Pay ₹${PACK_PRICE_INR[size]}` : `Pick ${size - 1 - extra.length} more exam${size - 1 - extra.length === 1 ? '' : 's'}`}</button>
       {err && <div className="err" style={{ marginTop: 8 }} role="alert">{err}</div>}
       <p className="fine">Secure checkout by Razorpay · instant access</p>
     </div>
@@ -83,6 +91,11 @@ export function ExamUnlock() {
             <p className="lede">{f.papers ? `${f.papers} past paper${f.papers === 1 ? '' : 's'} as timed mocks` : 'Timed mocks'}, {f.questions.toLocaleString()} chapter-wise questions with step-by-step solutions, and a dashboard that shows exactly where you lose marks. One payment, no subscription.</p>
             <div className="trust-row"><span>✓ One-time payment</span><span>✓ Instant access</span><span>✓ Secure checkout by Razorpay</span></div>
           </div>
+
+          <section id="packs">
+            <h2 className="usec">Choose your pack</h2>
+            <PackPicker exam={id} choices={Object.fromEntries(Object.entries(choices).map(([e, n]) => [e, shortName(index.taxonomy, e)]))} size={size} extra={extra} onChange={(n, x) => { setSize(n); setExtra(x) }} />
+          </section>
 
           <section>
             <h2 className="usec">What you unlock today</h2>

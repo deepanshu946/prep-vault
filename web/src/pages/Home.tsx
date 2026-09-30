@@ -176,7 +176,7 @@ function AccessCard({ exam, index }: { exam: string; index: NonNullable<ReturnTy
         )}
         <div className="free-card unlock">
           <b>{trial ? `Keep ${name} after the trial` : `Unlock ${name} fully`}</b>
-          <span>Every past paper, every chapter, every solution. One-time ₹{UNLOCK_PRICE_INR}.</span>
+          <span>Every past paper, every chapter, every solution. One-time, from ₹{UNLOCK_PRICE_INR}.</span>
           <Link className="btn primary sm" style={{ marginTop: 6 }} to={`/exams/${exam}/unlock`}>See what's included</Link>
         </div>
       </div>

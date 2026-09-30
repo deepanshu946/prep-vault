@@ -1,4 +1,4 @@
-/** Razorpay Checkout for one exam. The browser never grants access: the server creates the order (price is server-side),
+/** Razorpay Checkout for a pack of 1, 2 or 4 exams. The browser never grants access: the server creates the order (price is server-side),
  * verifies Razorpay's signature (/api/verify) and also listens to Razorpay's webhook, so a closed tab still ends up paid. */
 import { call } from './api'
 
@@ -14,13 +14,13 @@ const loadScript = () => new Promise<void>((ok, fail) => {
 })
 
 /** Resolves true once the server confirmed the payment, false if the window was closed without paying. Rejects with a readable message. */
-export async function startCheckout(exam: string, examName: string, token: string | null, who: { name: string; email?: string }): Promise<boolean> {
-  const [order] = await Promise.all([call<{ orderId: string; keyId: string; amount: number; currency: string }>('/api/checkout', token, { exam }), loadScript()])
+export async function startCheckout(exams: string[], label: string, token: string | null, who: { name: string; email?: string }): Promise<boolean> {
+  const [order] = await Promise.all([call<{ orderId: string; keyId: string; amount: number; currency: string }>('/api/checkout', token, { exams }), loadScript()])
   return new Promise((resolve, reject) => {
     let paid = false // Razorpay closes the window right after a success, which also fires ondismiss
     new window.Razorpay!({
       key: order.keyId, order_id: order.orderId, amount: order.amount, currency: order.currency,
-      name: 'Prep Vault', description: `${examName}: full access, one-time`,
+      name: 'Prep Vault', description: `${label}: full access, one-time`,
       prefill: { name: who.name, email: who.email },
       handler: (r: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
         paid = true

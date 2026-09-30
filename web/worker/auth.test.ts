@@ -152,13 +152,29 @@ describe('/api/content', () => {
 })
 
 describe('/api/checkout', () => {
-  const razorpay = () => ({ id: 'order_9', amount: 49900, currency: 'INR' })
+  const razorpay = (c: Call) => ({ id: 'order_9', amount: c.body?.amount, currency: 'INR' })
   it('creates the order at the server price and records it for this user', async () => {
     const calls = network({ razorpay })
     const r = await post('/api/checkout', { exam: 'jam_bt', amount: 1 }, await token()) // a client-supplied amount is ignored
-    expect(await r.json()).toEqual({ orderId: 'order_9', keyId: 'rzp_test_x', amount: 49900, currency: 'INR' })
-    expect(calls.find((c) => c.url.includes('razorpay.com/v1/orders'))!.body).toMatchObject({ amount: 49900, currency: 'INR', notes: { uid: 'uid1', exam: 'jam_bt' } })
-    expect(calls.find((c) => c.url.includes('/rest/v1/payments') && c.method === 'POST')!.body).toEqual({ order_id: 'order_9', uid: 'uid1', exam: 'jam_bt', amount: 49900 })
+    expect(await r.json()).toEqual({ orderId: 'order_9', keyId: 'rzp_test_x', amount: 9900, currency: 'INR' })
+    expect(calls.find((c) => c.url.includes('razorpay.com/v1/orders'))!.body).toMatchObject({ amount: 9900, currency: 'INR', notes: { uid: 'uid1', exam: 'jam_bt' } })
+    expect(calls.find((c) => c.url.includes('/rest/v1/payments') && c.method === 'POST')!.body).toEqual({ order_id: 'order_9', uid: 'uid1', exam: 'jam_bt', amount: 9900 })
+  })
+  it('prices a pack of 2 at 149 rupees and records it as one order covering both exams', async () => {
+    const calls = network({ razorpay })
+    const r = await post('/api/checkout', { exams: ['neet_ug', 'jam_bt'] }, await token())
+    expect((await r.json()).amount).toBe(14900)
+    expect(calls.find((c) => c.url.includes('/rest/v1/payments') && c.method === 'POST')!.body).toEqual({ order_id: 'order_9', uid: 'uid1', exam: 'jam_bt,neet_ug', amount: 14900 })
+  })
+  it('refuses packs that are not sold (3 exams), repeated exams, and a pack that includes an owned exam', async () => {
+    let calls = network({ razorpay })
+    expect((await post('/api/checkout', { exams: ['jam_bt', 'neet_ug', 'empty_exam'] }, await token())).status).toBe(400)
+    expect((await post('/api/checkout', { exams: ['jam_bt', 'jam_bt'] }, await token())).status).toBe(400)
+    expect((await post('/api/checkout', { exams: [] }, await token())).status).toBe(400)
+    expect(calls.some((c) => c.url.includes('razorpay'))).toBe(false)
+    calls = network({ razorpay, supabase: (c) => (c.url.includes('entitlements?') ? [{ exam: 'jam_bt' }] : []) })
+    expect((await post('/api/checkout', { exams: ['jam_bt', 'neet_ug'] }, await token())).status).toBe(409)
+    expect(calls.some((c) => c.url.includes('razorpay'))).toBe(false)
   })
   it('does not sell an exam that has no questions yet, even though the catalog lists it', async () => {
     const calls = network({ razorpay })
@@ -193,7 +209,7 @@ describe('/api/verify', () => {
     const r = await post('/api/verify', paid, await token())
     expect(r.status).toBe(200)
     const grant = calls.find((c) => c.url.includes('entitlements') && c.method === 'POST')!
-    expect(grant.body).toEqual({ uid: 'uid1', exam: 'jam_bt', order_id: 'order_9' })
+    expect(grant.body).toEqual([{ uid: 'uid1', exam: 'jam_bt', order_id: 'order_9' }])
     expect(grant.url).toContain('on_conflict=uid,exam') // one row per (user, exam) ...
     expect(grant.prefer).toContain('ignore-duplicates') // ... so verify + webhook + a retry can never duplicate or fail
   })

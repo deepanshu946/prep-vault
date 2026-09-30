@@ -15,8 +15,11 @@ export const FREE_MOCKS_PER_EXAM = 2
 export const FREE_QUESTIONS_PER_CHAPTER = 2
 /** Every new verified account gets full access to every exam for this long. */
 export const TRIAL_DAYS = 7
-/** ponytail: placeholder price, same for every exam — replace with a real per-exam price once pricing is decided. */
-export const UNLOCK_PRICE_INR = 499
+/** Price in rupees by how many exams one payment unlocks. Only these pack sizes are sold. Display only: the server
+ * (PACK_PRICE_INR in worker/index.ts) sets the real amount, so keep the two identical. */
+export const PACK_PRICE_INR: Record<number, number> = { 1: 99, 2: 149, 4: 199 }
+export const PACK_SIZES = [1, 2, 4]
+export const UNLOCK_PRICE_INR = PACK_PRICE_INR[1]
 
 const paperDate = (p: PaperEntry) => Date.parse(p.date ?? `${p.year}-01-01`) || p.year
 
