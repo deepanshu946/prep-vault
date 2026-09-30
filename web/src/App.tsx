@@ -6,6 +6,7 @@ import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { UpsellModal } from './components/UpsellModal'
 import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { SiteFooter } from './components/SiteFooter'
 import { isDark, setTheme } from './lib/theme'
 import { ShortcutsHelp } from './components/ShortcutsHelp'
 import { Celebration } from './components/Celebration'
@@ -18,7 +19,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 
 const L = {
   login: () => import('./pages/Login'), mocks: () => import('./pages/Mocks'), exams: () => import('./pages/Exams'),
   unlock: () => import('./pages/Unlock'), practice: () => import('./pages/Practice'), mock: () => import('./pages/Mock'), results: () => import('./pages/Results'),
-  dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'), account: () => import('./pages/Account'), bookmarks: () => import('./pages/Bookmarks'),
+  dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'), account: () => import('./pages/Account'), policy: () => import('./pages/Policy'), bookmarks: () => import('./pages/Bookmarks'),
 }
 const page = <M extends Record<string, unknown>, K extends keyof M>(load: () => Promise<M>, name: K) =>
   lazy(() => load().then((m) => ({ default: m[name] as ComponentType<any> })))
@@ -26,6 +27,7 @@ const Login = page(L.login, 'Login'), Mocks = page(L.mocks, 'Mocks'), ExamsCatal
 const ExamUnlock = page(L.unlock, 'ExamUnlock'), Practice = page(L.practice, 'Practice'), PracticeExam = page(L.practice, 'PracticeExam')
 const PracticeIndex = page(L.practice, 'PracticeIndex'), PracticeKind = page(L.practice, 'PracticeKind'), Mock = page(L.mock, 'Mock')
 const Results = page(L.results, 'Results'), Dashboard = page(L.dashboard, 'Dashboard'), AdminReports = page(L.reports, 'AdminReports'), FaqPage = page(L.faq, 'FaqPage')
+const Privacy = page(L.policy, 'Privacy'), Terms = page(L.policy, 'Terms'), Refunds = page(L.policy, 'Refunds'), Contact = page(L.policy, 'Contact'), Delivery = page(L.policy, 'Delivery')
 const Bookmarks = page(L.bookmarks, 'Bookmarks'), Account = page(L.account, 'Account'), Purchases = page(L.account, 'Purchases'), Receipt = page(L.account, 'Receipt')
 
 // Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
@@ -39,6 +41,12 @@ export function App() {
         <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/login" element={<Login />} />
+          {/* public policy pages: outside the sign-in gate, readable by anyone without an account */}
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/refunds" element={<Refunds />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/delivery" element={<Delivery />} />
           {AdminReview && <Route path="/admin/review" element={<Suspense><AdminReview /></Suspense>} />}
           <Route element={<Gate />}>
             <Route path="/mock/:exam/:paper" element={<Mock />} />
@@ -305,41 +313,5 @@ function Shell() {
       <SiteFooter />
       <TabBar />
     </UnlockGateProvider>
-  )
-}
-
-function SiteFooter() {
-  const { index } = useApp()
-  const tax = index?.taxonomy
-  return (
-    <footer className="app-foot">
-      <div className="app-foot-in">
-        <div className="foot-brand">
-          <span className="brand"><Logo /><span className="brand-name">Prep Vault</span></span>
-          <p>Past papers, chapter-wise practice and full-length timed mocks for competitive exams. Free, no ads, and every question credits its source.</p>
-        </div>
-        <nav aria-label="Practise">
-          <h3>Practise</h3>
-          <Link to="/practice">Question bank</Link>
-          <Link to="/mocks">PYQ mock tests</Link>
-          <Link to="/dashboard">Your progress</Link>
-          <Link to="/bookmarks">Bookmarks</Link>
-        </nav>
-        <nav aria-label="Popular exams">
-          <h3>Popular exams</h3>
-          {Object.keys(tax?.exams ?? {}).slice(0, 5).map((e) => <Link key={e} to={`/exams/${e}`}>{tax ? shortName(tax, e) : e}</Link>)}
-          <Link to="/exams" className="foot-more">Browse all exams →</Link>
-        </nav>
-        <div className="foot-note">
-          <h3>Content</h3>
-          <p>Official question papers and answer keys, reproduced for education; solutions written by us. Open-licensed sources keep their licence. Answers are checked against the official key and an independent re-solve.</p>
-          <p><Link to="/faq">FAQ</Link> · <a href="mailto:support@prepvault.online">support@prepvault.online</a></p>
-        </div>
-      </div>
-      <div className="app-foot-bar">
-        <span>© {new Date().getFullYear()} Prep Vault</span>
-        <span>{index ? `${index.papers.length} past papers · ${Object.keys(index.taxonomy.exams).length} exams` : ''}</span>
-      </div>
-    </footer>
   )
 }

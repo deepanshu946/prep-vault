@@ -88,7 +88,7 @@ export function Login() {
           <button className="btn primary lg" disabled={busy || noAuth}>{busy ? 'Just a moment…' : up ? 'Create account' : 'Sign in'}</button>
           {!local && <button type="button" className="btn ghost" onClick={() => setGuest(true)}>Continue without an account</button>}
           <p className="fine">Without an account your progress stays in this browser only. We store your name, email and practice history — nothing else.</p>
-          <div className="login-foot">© {new Date().getFullYear()} Prep Vault · Free, no ads · Question content credits its source</div>
+          <div className="login-foot">© {new Date().getFullYear()} Prep Vault · Free preview, no ads · Question content credits its source</div>
         </form>
       </div>
     </div>

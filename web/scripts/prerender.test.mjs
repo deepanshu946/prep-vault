@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { esc, renderExamPage, renderExamsIndex, renderSitemap, robotsTxt } from './prerender-lib.mjs'
+import fs from 'node:fs'
+import { esc, readPackPrices, renderExamPage, renderExamsIndex, renderSitemap, robotsTxt } from './prerender-lib.mjs'
 
 const template = '<html><head><title>Prep Vault</title>\n<meta name="description" content="old">\n<meta property="og:title" content="old">\n</head><body><div id="root"></div></body></html>'
 const info = { id: 'jee_main', name: 'JEE Main', full_name: 'Joint Entrance Examination', category: 'Engineering', purpose: 'B.Tech <b>admission</b>', application_fee: 'Not verified for 2026', eligibility: { education: 'Class 12' } }
@@ -31,5 +32,14 @@ describe('prerender', () => {
     expect(renderSitemap(['/', '/exams/a'], '2026-10-01')).toContain('<loc>https://prepvault.online/exams/a</loc>')
     expect(robotsTxt()).toContain('Disallow: /api/')
     expect(esc('<&">')).toBe('&lt;&amp;&quot;&gt;')
+  })
+
+  it('shows the pack prices on the page, and reads them from paywall.ts itself', () => {
+    const prices = readPackPrices(fs.readFileSync(new URL('../src/lib/paywall.ts', import.meta.url), 'utf8'))
+    expect(Object.keys(prices).sort()).toEqual(['1', '2', '4'])
+    const h = renderExamPage(template, info, { papers: 1, questions: 10 }, prices)
+    expect(h).toContain(`₹${prices[1]} (one exam)`)
+    expect(h).toContain(`₹${prices[4]} for four exams`)
+    expect(renderExamPage(template, info, null)).not.toContain('Pricing')
   })
 })

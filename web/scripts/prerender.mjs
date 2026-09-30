@@ -2,7 +2,7 @@
 // robots.txt into dist/. The static file at dist/exams/<id>/index.html is served for /exams/<id>; the app takes over once it loads.
 import fs from 'node:fs'
 import path from 'node:path'
-import { renderExamPage, renderExamsIndex, renderSitemap, robotsTxt } from './prerender-lib.mjs'
+import { readPackPrices, renderExamPage, renderExamsIndex, renderSitemap, robotsTxt } from './prerender-lib.mjs'
 
 const DIST = path.resolve(import.meta.dirname, '../dist')
 const read = (f) => JSON.parse(fs.readFileSync(path.join(DIST, 'content', f), 'utf8'))
@@ -10,16 +10,17 @@ const write = (rel, data) => { const f = path.join(DIST, rel); fs.mkdirSync(path
 
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
 if (!template.includes('<div id="root"></div>')) throw new Error('prerender: dist/index.html has no empty #root to fill')
+const prices = readPackPrices(fs.readFileSync(path.resolve(import.meta.dirname, '../src/lib/paywall.ts'), 'utf8'))
 const catalog = read('exams/index.json'), index = read('index.json')
 const statsOf = (id) => ({ papers: index.papers.filter((p) => p.exam === id).length, questions: Object.values(index.counts[id] ?? {}).reduce((s, c) => s + c.n, 0) })
 
 let pages = 0
 for (const e of catalog.exams) {
   const info = read(`exams/${e.id}.json`)
-  write(`exams/${e.id}/index.html`, renderExamPage(template, info, index.taxonomy.exams[e.id] ? statsOf(e.id) : null))
+  write(`exams/${e.id}/index.html`, renderExamPage(template, info, index.taxonomy.exams[e.id] ? statsOf(e.id) : null, prices))
   pages++
 }
 write('exams/index.html', renderExamsIndex(template, catalog))
-write('sitemap.xml', renderSitemap(['/', '/exams', '/faq', ...catalog.exams.map((e) => `/exams/${e.id}`)], new Date().toISOString().slice(0, 10)))
+write('sitemap.xml', renderSitemap(['/', '/exams', '/faq', '/privacy', '/terms', '/refunds', '/contact', '/delivery', ...catalog.exams.map((e) => `/exams/${e.id}`)], new Date().toISOString().slice(0, 10)))
 write('robots.txt', robotsTxt())
 console.log(`prerender: ${pages} exam pages, /exams, sitemap.xml, robots.txt`)

@@ -6,6 +6,7 @@ import { fmtMarks } from '../lib/scoring'
 import { hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import { Catalog } from '../components/Catalog'
 import { paperTitle } from '../lib/content'
+import { PACK_PRICE_INR, TRIAL_DAYS } from '../lib/paywall'
 import { examFaq } from '../lib/examFaq'
 import { useTitle } from '../lib/useTitle'
 
@@ -72,6 +73,7 @@ export function ExamDetail() {
           <div className="detail-cta">
             <Link className="btn primary lg" to={`/practice/${id}`}>Start free practice →</Link>
             {!isOwned && <Link className="btn lg" to={`/exams/${id}/unlock`}>Unlock full exam</Link>}
+            {!isOwned && <p className="price-note">Full access <b>₹{PACK_PRICE_INR[1]}</b> one-time, lifetime. 2 exams ₹{PACK_PRICE_INR[2]} · 4 exams ₹{PACK_PRICE_INR[4]}. Every exam has a free preview and a {TRIAL_DAYS}-day free trial.</p>}
           </div>
         )}
       </div>

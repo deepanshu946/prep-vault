@@ -29,7 +29,7 @@ const row = (k, v) => (ok(v) ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`
 const list = (xs) => (xs.length ? `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
 
 /** One exam's page. `stats`: what Prep Vault has for it ({ papers, questions }); none = "coming soon". */
-export function renderExamPage(template, info, stats) {
+export function renderExamPage(template, info, stats, prices = null) {
   const live = !!stats && (stats.papers > 0 || stats.questions > 0)
   const name = info.name, path = `/exams/${info.id}`
   const faq = examFaq(info)
@@ -57,6 +57,7 @@ ${dates.length ? `<h2>Important dates${info.timeline?.cycle ? ` (${esc(info.time
 ${ok(info.selection_process) ? `<h2>Selection process</h2><p>${esc(info.selection_process)}</p>` : ''}
 <h2>Practice ${esc(name)} on Prep Vault</h2>
 ${live ? `<p>${stats.papers} past papers as timed mocks and ${stats.questions.toLocaleString('en-IN')} chapter-wise questions with solutions. A free preview needs no card.</p><p><a href="/practice/${esc(info.id)}">Start free practice</a> · <a href="/exams/${esc(info.id)}/unlock">See what full access includes</a></p>` : `<p>Practice for ${esc(name)} is coming soon. Browse <a href="/exams">all exams</a> we cover.</p>`}
+${prices ? `<h2>Pricing</h2><p>Unlock ${esc(name)} for ₹${prices[1]} (one exam), ₹${prices[2]} for two exams or ₹${prices[4]} for four exams. One-time payment in INR, with lifetime access for as long as Prep Vault is operated. Every exam has a free preview and a 7-day free trial, so you can try it before you pay.</p>` : ''}
 ${faq.length ? `<h2>Frequently asked questions</h2>${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}` : ''}
 <p><small>Compiled from public sources${info.last_verified ? `, last checked ${esc(info.last_verified)}` : ''}. Dates, fees and rules change, so confirm with ${official ? `<a href="${esc(official)}" rel="noopener nofollow">the official website</a>` : 'the official notification'} before you apply.</small></p>
 </main>`
@@ -80,5 +81,14 @@ ${groups.map((g) => `<h2>${esc(g.c)}</h2>${`<ul>${g.xs.map((x) => `<li><a href="
 
 export const renderSitemap = (paths, lastmod) =>
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `<url><loc>${esc(SITE + p)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`
+
+/** The pack prices, read from the same source file the app uses (web/src/lib/paywall.ts) so the static pages can never disagree with it. */
+export function readPackPrices(paywallSource) {
+  const m = /PACK_PRICE_INR[^=]*=\s*\{([^}]*)\}/.exec(paywallSource)
+  if (!m) throw new Error('prerender: PACK_PRICE_INR not found in paywall.ts')
+  const prices = Object.fromEntries([...m[1].matchAll(/(\d+)\s*:\s*(\d+)/g)].map((x) => [Number(x[1]), Number(x[2])]))
+  if (!prices[1] || !prices[2] || !prices[4]) throw new Error('prerender: expected prices for 1, 2 and 4 exams')
+  return prices
+}
 
 export const robotsTxt = () => `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /account\nDisallow: /login\nDisallow: /mock/\n\nSitemap: ${SITE}/sitemap.xml\n`
