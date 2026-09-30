@@ -23,13 +23,14 @@ export function Login() {
   const [name, setName] = useState(''), [email, setEmail] = useState(''), [pw, setPw] = useState('')
   const [err, setErr] = useState(''), [note, setNote] = useState(''), [busy, setBusy] = useState(false), [show, setShow] = useState(false)
   const next = /^\/(?!\/)/.test(sp.get('next') ?? '') ? sp.get('next')! : '/' // same-site paths only: no open redirect
-  if (user && !user.local) return <Navigate to={next} replace />
   const local = be?.mode === 'local'
-  const noAuth = local && !firebaseConfigured // no Firebase at all: nothing to sign in to
   // A guest's backend is the local one, which cannot sign in. Start loading Firebase as soon as this page opens (so the Google popup
   // is not delayed past the click), sign in with it, then leave guest mode: Firebase keeps the session across the reload.
   const fb = useRef<Promise<Backend>>(null)
   useEffect(() => { if (local && firebaseConfigured) fb.current ??= firebaseBackend() }, [local])
+  // hooks above, early return below: a signed-in visitor is sent on, and the hook order must not change when that happens
+  if (user && !user.local) return <Navigate to={next} replace />
+  const noAuth = local && !firebaseConfigured // no Firebase at all: nothing to sign in to
   const auth = async (f: (b: Backend) => Promise<void>, leaveGuest = true) => {
     if (!local) return f(be!)
     await f(await fb.current!)
