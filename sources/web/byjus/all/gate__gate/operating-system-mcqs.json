@@ -1,0 +1,859 @@
+{
+"url": "https://byjus.com/gate/operating-system-mcqs/",
+"title": "operating-system-mcqs",
+"course": "gate/gate",
+"group": "gate/gate",
+"fetched": "2026-09-30",
+"questions": [
+{
+"n": 1,
+"stem": "In the case of the index allocation scheme of various blocks to a file, the maximum size (possible) of the file would depend on :",
+"options": [
+"the total number of blocks that have been used for the index, size of all the blocks",
+"the actual size of all blocks, the size of the blocks’ address",
+"the of the blocks’ size, the blocks’ address size, and the total number of blocks that have been used for the index",
+"None of the above"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 2,
+"stem": "The swap space in a disk is primarily used to:",
+"options": [
+"Save process data",
+"Save temporary HTML pages",
+"Store the device drivers",
+"Store the super-block"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 3,
+"stem": "Out of these page replacement algorithms, which one suffers from Belady’s anomaly?",
+"options": [
+"LRU",
+"FIFO",
+"Both LRU and FIFO",
+"Optimal Page Replacement"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 4,
+"stem": "An increase in a computer’s RAM leads to a typical improvement in performance because:",
+"options": [
+"Fewer page faults occur",
+"Virtual memory increases",
+"Fewer segmentation faults occur",
+"A larger RAM is faster"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 5,
+"stem": "Consider a computer system that supports 32-bit physical as well as virtual addresses. Now since the space of the physical address is the same size as the virtual address, the OS designers would decide to entirely get rid of its virtual memory. Which one of these is true in this case?",
+"options": [
+"It is no longer possible to efficiently implement multi-user support",
+"It is possible to make CPU scheduling more efficient now",
+"There would no longer be a requirement for hardware support for memory management",
+"It would be possible to make the processor cache organisation more efficient now"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 6,
+"stem": "The Virtual memory is:",
+"options": [
+"An illusion of a large main memory",
+"A large main memory",
+"A large secondary memory",
+"None of the above"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 7,
+"stem": "A CPU yields 32-bit virtual addresses, and the page size is 4 kilobytes. Here, the processor consists of a TLB (translation lookaside buffer). It is a 4-way set associative, and it can hold a total of 128-page table entries. The TLB tag’s minimum size is:",
+"options": [
+"20 bits",
+"15 bits",
+"13 bits",
+"11 bits"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 8,
+"stem": "Thrashing occurs in a system when:",
+"options": [
+"The processes on the system access pages and not memory frequently",
+"A page fault pops up",
+"The processes on the system are in running state",
+"The processes on the system are in the waiting state"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 9,
+"stem": "The page fault occurs whenever:",
+"options": [
+"The requested page isn’t in the memory",
+"The requested page is in the memory",
+"An exception is thrown",
+"The page is corrupted"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 10,
+"stem": "Consider a computer that uses 32–bit physical address, 46–bit virtual address, along with a page table organisation that is three-level. Here, the base register of the page table stores the T1 (first–level table) base address, which occupies exactly one page. Every entry of the T1 stores the T2 (second-level table) page’s base address. Similarly, every entry of T2 stores the T3 (third-level table) page’s base address and every entry of T3 stores a PTE (page table entry). The size of PTE is 32 bits. In the computer, the processor has a 1 MB 16 way virtually indexed set-associative physically tagged cache. If the size of the cache block is 64 bytes, then what is the size of a page in this computer in Kilobytes?",
+"options": [
+"4",
+"2",
+"16",
+"8"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 11,
+"stem": "Consider that the page fault service time in a computer is 10ms and the average memory access time is 20ns. If, in case, it generates a page fault every 10^6 memory accesses, then what would be the effective access time for this memory?",
+"options": [
+"30ns",
+"21ns",
+"35ns",
+"23ns"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 12,
+"stem": "FIFO policy is used in a system for page replacement. It consists of 4-page frames, and no pages loaded, to start with. This system initially accesses 100 separate pages in a particular order. It then accesses these same 100 pages. The difference is that now they are in the reverse order. Considering this, how many page faults would occur here?",
+"options": [
+"192",
+"195",
+"196",
+"197"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 13,
+"stem": "In every entry of a page table, the essential content(s) is/are:",
+"options": [
+"Page frame number",
+"Virtual page number",
+"Both page frame number and virtual page number",
+"Accessing the right information"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 14,
+"stem": "When translating a virtual address to a physical address, a multilevel page table is always a preference as compared to a single level page because it:",
+"options": [
+"Helps in the reduction of the total page faults in the page replacement algorithms",
+"Reduces the total memory access time for reading or writing a memory location",
+"Helps in the reduction of the page table size required for implementing a process’s virtual address space",
+"Is required by the lookaside buffer translation"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 15,
+"stem": "Consider a processor that uses 32-bit virtual addresses, 36-bit physical addresses, and a 4 KB page frame size. Each page table entry is 4 bytes in size. Here, a page table of three-level is used for the translation of virtual to a physical address. The virtual address, in this case, is used as follows: • Bits 12-20 are utilised for indexing into the page table of the third level • Bits 21-29 are utilised for indexing into the page table of the second level • Bits 30-31 are utilised for indexing into the page table of the first level, and • Bits 0-11 are utilised as an offset within the page. Thus, the total number of bits needed to address the next level page frame or page table for the first-level, second-level and third-level page table entry are respectively:",
+"options": [
+"25, 25 and 24",
+"24, 24 and 20",
+"24, 24 and 24",
+"20, 20 and 20"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 16,
+"stem": "Consider that a virtual memory system uses a FIFO page replacement policy. For a process, it allocates a fixed number of frames. Now consider these statements: A: An increase in the number of page frames that are allocated to a process sometimes leads to an increase in the page fault rate. B: A few programs do not display the locality of reference. Which one of these statements is TRUE?",
+"options": [
+"A is false, but B is true",
+"Both A and B are false",
+"Both A and B are true, and B is the reason for A",
+"Both A and B are true, but B isn’t the reason for A"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 17,
+"stem": "3 page frames have been allocated to a process. Here, we assume that none of the process’s pages is available initially in the memory, and the process creates this sequence of page references: 1, 2, 1, 3, 7, 4, 5, 6, 3, 1 (reference string). If an optimal page replacement policy is utilised, then how many page faults would occur for the reference string mentioned above?",
+"options": [
+"10",
+"9",
+"8",
+"7"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 18,
+"stem": "Consider paging hardware that has a TLB. Let us assume that the page table and the pages are in their physical memory. Searching the TLB takes 10 milliseconds, and accessing the physical memory takes 80 milliseconds. In case the TLB hit ratio is 0.6, then the effective memory access time is _________ (in milliseconds).",
+"options": [
+"124",
+"122",
+"120",
+"118"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 19,
+"stem": "A system that has 32-bit virtual addresses & 1 KB page size, it is not practical to use one-level page tables for translating virtual to a physical address, due to:",
+"options": [
+"a large amount of external fragmentation",
+"a large amount of internal fragmentation",
+"a large computation overhead in the process of translation",
+"a large memory overhead when maintaining the page tables"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 20,
+"stem": "Which of these isn’t an advantage of using dynamically linked, shared libraries, as compared to statically linked libraries?",
+"options": [
+"Faster program startup",
+"The existing programs do not need to be re-linked so as to take advantage of the newer library versions",
+"Lesser page fault rate in a system",
+"Smaller sizes of executable files"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 21,
+"stem": "Out of all the following, which one isn’t a form of memory?",
+"options": [
+"translation lookaside buffer",
+"instruction opcode",
+"instruction register",
+"instruction cache"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 22,
+"stem": "The process of dynamic linking can generate security concerns because:",
+"options": [
+"Linking is insecure",
+"The cryptographic procedures aren’t available for the process of dynamic linking",
+"Security is dynamic",
+"The path of the searching dynamic libraries isn’t known until the runtime"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 23,
+"stem": "Which of these is a false statement?",
+"options": [
+"The virtual memory translates a program‘s address space into their physical memory address space.",
+"The virtual memory allows every program to exceed the primary memory’s size.",
+"The virtual memory leads to an increase in the degree of multiprogramming",
+"The virtual memory leads to a reduction of the context switching overhead"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 24,
+"stem": "________ is the process in which load addresses are assigned to a program’s various parts, and the code and date are adjusted in the program for the reflection of the assigned addresses.",
+"options": [
+"Symbol resolution",
+"Assembly",
+"Parsing",
+"Relocation"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 25,
+"stem": "Which one of these is NOT shared by the same process’s threads?",
+"options": [
+"Address Space",
+"Stack",
+"Message Queue",
+"File Descriptor Table"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 26,
+"stem": "In the case of a particular Unix OS, every data block is 1024 bytes in size. Every node consists of 10 direct data block addresses along with three additional addresses: one for a triple, one for double, and one for a single indirect block. Each block here can consist of addresses for 128 blocks. Out of the following, which one is the approximate maximum size of the files in a file system?",
+"options": [
+"16 GB",
+"8 GB",
+"2 GB",
+"512 MB"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 27,
+"stem": "Which of these disk scheduling policies results in minimum head movement?",
+"options": [
+"Circular scan",
+"Elevator",
+"FCS",
+"None of the above"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 28,
+"stem": "Consider a hard disk that has 63 sectors/track. It has 10 platters each – 2 recording surfaces & 1000 cylinders. A sector’s address is displayed as a triple (c, h, s). Here, c refers to the cylinder number, h refers to the surface number, and s refers to the sector number. The 0th sector here is addressed as (0, 0, 0), then the 1st sector will be addressed as (0, 0, 1), and so on. According to this, the address (400,16,29) would correspond to the sector number:",
+"options": [
+"505038",
+"505037",
+"505036",
+"505035"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 29,
+"stem": "In a magnetic disk that consists of concentric circular tracks, its seek latency isn’t proportional linearly to the seek distance, because of:",
+"options": [
+"the use of arm scheduling policies that are unfair",
+"a higher track capacity on the platter’s periphery",
+"a starting and stopping inertia for arms",
+"a non-uniform distribution of all the requests"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 30,
+"stem": "Out of the following statements, which ones are NOT true about asynchronous and synchronous I/O?",
+"options": [
+"In a synchronous I/O, any process that is waiting for the I/O’s completion is woken up by the Interrupt Service Routine that is invoked after the I/O gets completed.",
+"The processes that make the synchronous I/O call wait until I/O gets completed, but the processes that make an asynchronous I/O call don’t wait for the completion of the I/O.",
+"In both asynchronous and synchronous I/O, an Interrupt Service Routine (ISR) is invoked after the I/O is finally completed.",
+"The ISR is invoked after completing the I/O in synchronous I/O. It does not do so in the case of asynchronous I/O."
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 31,
+"stem": "The usage of some larger block size in a file system of a fixed block size leads to:",
+"options": [
+"a better disk space utilisation but poorer disk throughput",
+"a poorer disk space utilisation and poorer disk throughput",
+"a poorer disk space utilisation but better disk throughput",
+"a better disk space utilisation and better disk throughput"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 32,
+"stem": "Out of the following, which one needs a device driver?",
+"options": [
+"Main memory",
+"Disk",
+"Register",
+"Cache"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 33,
+"stem": "The onboard memory of a graphics card is about 1 MB. Out of the modes mentioned below, which one does the card not support?",
+"options": [
+"A resolution of 1600 x 400 and a 17-inch monitor with 256 colours.",
+"A resolution of 1600 x 400 and a 14-inch monitor with 16 million colours.",
+"A resolution of 800 x 400 and a 17-inch monitor with 16 million colours.",
+"A resolution of 800 x 800 and a 14-inch monitor with 256 colours."
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 34,
+"stem": "Out of the following interrupt handling mechanisms and DMA transfer modes, which one enables the highest bandwidth for I/O:",
+"options": [
+"Polling interrupts and Transparent DMA",
+"Vectored interrupts and Cycle-stealing",
+"Vectored interrupts and Block transfer",
+"Polling interrupts and Block transfer"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 35,
+"stem": "Assume three processes with process IDs 0, 1, and 2, respectively. They have computed time bursts of 2, 4, and 8 units, and all the processes arrive at time 0. Now consider the LRTF (longest remaining time first) scheduling algorithm. In the case of LRTF, the ties are broken by prioritising the process that has the lowest process ID. Here, the average turnaround time would be:",
+"options": [
+"16 units",
+"15 units",
+"14 units",
+"13 units"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 36,
+"stem": "Out of these statements, which ones are/is true? P. The shortest remaining time in the first scheduling may lead to starvation Q. Preemptive scheduling may lead to starvation R. In terms of responsive time, Round robin is comparatively much better than FCFS",
+"options": [
+"P only",
+"P and R only",
+"Q and R only",
+"P, Q and R"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 37,
+"stem": "An OS utilises the SRT or Shortest Remaining Time first process scheduling algorithm. Let us consider the execution time and arrival time for these processes: Process Arrival time Execution time P1 : 0 20 P2 : 15 25 P3 : 30 10 P4 : 45 15 The total waiting time for the P2 process would be:",
+"options": [
+"55",
+"40",
+"15",
+"5"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 38,
+"stem": "In a computer system that consists of n number of CPUs, the maximum processes that can exist in the Ready State would be:",
+"options": [
+"Independent of n",
+"2n",
+"n^2",
+"n"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 39,
+"stem": "Out of the following, which one is FALSE about Shortest Job First Scheduling (SJF)? X1: It can lead to starvation X2: It can lead to a minimum average waiting time",
+"options": [
+"Only X1",
+"Only X2",
+"Neither X2 nor X1",
+"Both X2 and X1"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 40,
+"stem": "In a process, the following code is executed: fork(); fork(); fork(); As a result, a total of _______ number of child processes will be created.",
+"options": [
+"8",
+"7",
+"4",
+"3"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 41,
+"stem": "The total time taken for switching between the user and the kernel modes of execution is t1, while the total time taken for switching between two processes is t2. Out of the following, which one is TRUE?",
+"options": [
+"t2 > t1",
+"t2 = t1",
+"t2 < t1",
+"We cannot say anything about the relation between t2 and t1"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 42,
+"stem": "We can define a thread as a “lightweight process”. It is because an OS (operating system) maintains much shorter data structures for a thread instead of a process. Concerning this, which of the following statements is TRUE?",
+"options": [
+"The Operating System maintains only the CPU register state on a per-thread basis",
+"The OS does not maintain each thread’s separate stack",
+"The Operating System does not maintain a virtual memory state on a per-thread basis",
+"The Operating System maintains only accounting and scheduling information on a per-thread basis"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 43,
+"stem": "Which one of these statements about kernel-level threads and user-level threads is FALSE?",
+"options": [
+"The context switch time is comparatively longer for the kernel-level threads, as compared to the ones for the user-level threads.",
+"The user-level threads don’t require any support for hardware.",
+"We can schedule the related kernel-level threads in a multi-processor system on different processors.",
+"When one kernel-level thread is blocked, then all the related threads will be blocked."
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 44,
+"stem": "Which of these doesn’t interrupt a running process?",
+"options": [
+"Power failure",
+"Scheduler process",
+"Timer",
+"A device"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 45,
+"stem": "Which of these need not be saved necessarily during context switching between various processes?",
+"options": [
+"Translation look-aside buffer",
+"General-purpose registers",
+"Program counter",
+"None of the above"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 46,
+"stem": "In the case of a working-set strategy, which of these is done by the OS to prevent thrashing? P. If there are enough extra frames, it initiates another process. Q. It selects any process for suspending in case the sum of the working sets’ sizes exceed the number of available frames.",
+"options": [
+"P only",
+"Q only",
+"Neither P nor Q",
+"Both P and Q"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 47,
+"stem": "An OS implements a policy that needs a process to release all of the resources before it makes any requests for another resource. Out of all the statements below, select the one that is TRUE:",
+"options": [
+"Both deadlock and starvation can occur",
+"Deadlock cannot occur, but starvation can occur",
+"Deadlock can occur, but starvation cannot occur",
+"Neither deadlock nor starvation can occur"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 48,
+"stem": "Multiple words are put in a single cache block for:",
+"options": [
+"reducing the miss penalty",
+"exploiting the reference’s temporal locality in a program",
+"exploiting the reference’s spatial locality in a program",
+"none of the above"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 49,
+"stem": "The lowest number of page frames that are bound to be allocated in an environment of virtual memory to a running process is determined by:",
+"options": [
+"the page size",
+"the instruction set architecture",
+"the total number of processes in memory",
+"the size of the physical memory"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 50,
+"stem": "Consider a file whose ordering key field is 10 bytes long, the primary index has been created for the file, and the block pointer is 6 bytes long. In this case, if we wish to search a record with the help of an index, then how many block access do we require?",
+"options": [
+"11",
+"10",
+"9",
+"8"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+}
+]
+}
