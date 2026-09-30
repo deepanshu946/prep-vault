@@ -1,5 +1,5 @@
 import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useNavigate, useParams } from 'react-router'
-import { AppProvider, useApp, useOwnedExams } from './state'
+import { AppProvider, useActiveExam, useApp, useFocus, useOwnedExams } from './state'
 import { Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
@@ -139,12 +139,43 @@ function AccountMenu() {
   )
 }
 
-/** Which exams the viewer has bought, shown next to the avatar. Nothing to show for a free-preview visitor. */
-function PlanBadge() {
-  const owned = useOwnedExams()
-  const { index } = useApp()
-  if (!owned.length) return null
-  return <span className="plan-badge" title="Unlocked exams"><span className="dot" /><span>{owned.map((e) => shortName(index?.taxonomy, e)).join(' · ')}</span></span>
+/** Header exam switcher: the exam the site is focused on, with a dot for what access it has (bought / trial / free preview). */
+function ExamSwitcher() {
+  const focus = useFocus(), active = useActiveExam(), owned = useOwnedExams()
+  const { index, access, setActive } = useApp()
+  const nav = useNavigate()
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open])
+  if (!active) return null
+  const tax = index?.taxonomy
+  const status = (e: string) => owned.includes(e) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)}d left` : 'Free preview'
+  const dot = (e: string) => owned.includes(e) ? 'ok' : access && onTrial(access) ? 'trial' : 'free'
+  return (
+    <div className="acct" ref={box}>
+      <button className="plan-badge" aria-haspopup="menu" aria-expanded={open} title="Switch exam" onClick={() => setOpen(!open)}>
+        <span className={`dot ${dot(active)}`} /><span>{shortName(tax, active)}</span><span className="caret" aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <div className="acct-menu" role="menu">
+          <div className="acct-who"><b>Your exams</b><span>The whole site follows the exam you pick</span></div>
+          {focus.map((e) => (
+            <button key={e} role="menuitemradio" aria-checked={e === active} className={`acct-item sw-item${e === active ? ' on' : ''}`} onClick={() => { setActive(e); setOpen(false); nav('/') }}>
+              <span className={`dot ${dot(e)}`} /><span className="sw-name">{tax?.exams[e] ?? e}</span><span className="sw-st">{status(e)}</span>
+            </button>
+          ))}
+          <button role="menuitem" className="acct-item sw-more" onClick={() => { setOpen(false); nav('/exams') }}>+ Add or browse exams</button>
+        </div>
+      )}
+    </div>
+  )
 }
 
 /** No separate login page: a guest sees Log in / Sign up free right in the header; a real account gets the avatar menu. */
@@ -195,7 +226,7 @@ function Shell() {
           </nav>
           <div className="app-top-act">
             <ThemeButton />
-            <PlanBadge />
+            <ExamSwitcher />
             <AccountArea />
           </div>
         </div>
