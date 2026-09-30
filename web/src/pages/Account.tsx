@@ -4,6 +4,7 @@ import { Link, NavLink, useParams } from 'react-router'
 import { useApp, useFocus, useOwnedExams } from '../state'
 import { ErrorState, Loading, shortName } from '../components/ui'
 import { GoalCard } from '../components/StudyCards'
+import { Empty } from '../components/Illustrations'
 import { fetchPurchases, type Purchase } from '../lib/api'
 import { firebaseConfigured, setGuest } from '../lib/data'
 import { isDark, setTheme } from '../lib/theme'
@@ -174,7 +175,7 @@ export function Purchases() {
       {err ? <ErrorState title="Couldn't load your purchases" message={err} onRetry={load} home={false} />
         : !list ? <div className="skel skel-card" role="status" aria-busy="true" aria-label="Loading purchases…" />
         : !list.length ? (
-          <div className="card pad"><h3>No purchases yet</h3><p className="muted">When you unlock an exam, the payment and its receipt appear here. Your free trial doesn't need any payment.</p><Link className="btn primary" to="/exams">Browse exams</Link></div>
+          <div className="card"><Empty kind="receipt" title="No purchases yet" action={<Link className="btn primary" to="/exams">Browse exams</Link>}>When you unlock an exam, the payment and its receipt appear here. Your free trial doesn't need any payment.</Empty></div>
         ) : (
           <div className="grid" style={{ gap: 10 }}>
             {list.map((p) => (

@@ -4,6 +4,7 @@ import { useApp } from '../state'
 import { chapterOf } from '../lib/content'
 import { GOAL_CHOICES, goalStreak, todayCount } from '../lib/goal'
 import { DAY } from '../lib/stats'
+import { Empty } from './Illustrations'
 import { dueByChapter, inExam, revisionQueue } from '../lib/revision'
 
 /** Daily question goal, kept small: a round progress ring for today, the goal streak, and round number buttons to set or change the target. */
@@ -64,7 +65,7 @@ export function RevisionCard({ exam, showEmpty = false }: { exam?: string | null
     <div className="card pad">
       <span className="eyebrow">Revise</span>
       {!queue.length ? (
-        <p className="muted" style={{ marginTop: 6 }}>Questions you get wrong, and ones you bookmark, come back here at 1, 3, 7 and 21 days so they stick.</p>
+        <Empty kind="revise" title="Your revision queue is empty">Questions you get wrong, and ones you bookmark, come back here at 1, 3, 7 and 21 days so they stick.</Empty>
       ) : (
         <>
           <h3>{dueN ? `${dueN} question${dueN === 1 ? '' : 's'} due today` : 'Nothing due right now'}</h3>

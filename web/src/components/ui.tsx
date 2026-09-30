@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import type { ReactNode } from 'react'
 import { useApp } from '../state'
 import { useUnlockGate } from './gateContext'
+import { Spot, type SpotKind } from './Illustrations'
 import { acc, accCls, latestByQ, pct } from '../lib/stats'
 import { mockPath } from '../lib/content'
 import type { Kind, MockSession, PaperEntry, Taxonomy } from '../lib/types'
@@ -39,10 +40,10 @@ export const Loading = ({ what = 'Loading', rows = 3 }: { what?: string; rows?: 
 )
 
 /** A friendly failure: what happened in plain words, and the way out. `onRetry` defaults to reloading the page. */
-export function ErrorState({ title = 'Something went wrong', message, onRetry, home = true }: { title?: string; message?: string; onRetry?: () => void; home?: boolean }) {
+export function ErrorState({ title = 'Something went wrong', message, onRetry, home = true, art }: { title?: string; message?: string; onRetry?: () => void; home?: boolean; art?: SpotKind }) {
   return (
     <div className="errstate" role="alert">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5h.01" /></svg>
+      {art ? <Spot kind={art} /> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5h.01" /></svg>}
       <h2>{title}</h2>
       {message && <p>{message}</p>}
       <div className="row" style={{ justifyContent: 'center' }}>

@@ -8,6 +8,7 @@ import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { isDark, setTheme } from './lib/theme'
 import { ShortcutsHelp } from './components/ShortcutsHelp'
+import { Celebration } from './components/Celebration'
 import { Home } from './pages/Home'
 import { ADMIN_PATH } from './lib/admin'
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
@@ -85,7 +86,7 @@ function PrefetchPages() {
 }
 
 function NotFound() {
-  return <ErrorState title="We couldn't find that page" message="The link may be old or mistyped. Head back to Home, or browse all exams." home />
+  return <ErrorState art="lost" title="We couldn't find that page" message="The link may be old or mistyped. Head back to Home, or browse all exams." home />
 }
 
 /** Old /exam/:id links (bookmarks, external references) land on the new merged exam page. */
@@ -103,7 +104,7 @@ function Gate() {
   if (error) return <div className="app-body"><ErrorState message={error} /></div>
   if (user === null) return <Loading />
   if (!user || !data || !index || !access) return <Loading /> // access: wait for the server's answer so a trial user never sees a lock flash
-  return <><Outlet /><ShortcutsHelp /></>
+  return <><Outlet /><ShortcutsHelp /><Celebration /></>
 }
 
 function ThemeButton() {

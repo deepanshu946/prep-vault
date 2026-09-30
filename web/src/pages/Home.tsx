@@ -3,9 +3,10 @@ import { Link } from 'react-router'
 import { useActiveExam, useApp, useFocus, useOwnedExams } from '../state'
 import { Catalog } from '../components/Catalog'
 import { GoalCard, RevisionCard } from '../components/StudyCards'
+import { Empty } from '../components/Illustrations'
 import { Bar, examSections, shortName } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
-import { DAY, acc, accCls, ago, clock, latestByQ, pct, weakSubtopics } from '../lib/stats'
+import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 import { FREE_MOCKS_PER_EXAM, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
 import { loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import type { PaperEntry } from '../lib/types'
@@ -270,18 +271,25 @@ function FocusHome() {
   return (
     <div className="home">
       <div className="grid" style={{ gap: 22 }}>
-        <div className="hello grid" style={{ gap: 10 }}>
-          <h2 className="h-page">{greet()}, {data.profile.name.split(' ')[0]}</h2>
-          <span className="eyebrow">Preparing for</span>
-          <div className="target">
-            {focus.map((id) => (
-              <button key={id} className={`chip ${id === exam ? 'on' : ''}`} aria-pressed={id === exam} onClick={() => setActive(id)}>{tax.exams[id]}</button>
-            ))}
-            <Link className="chip" to="/exams">+ Add exam</Link>
+        <div className="hello-card">
+          <div className="hello-main">
+            <span className="eyebrow">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+            <h2 className="h-page">{greet()}, {data.profile.name.split(' ')[0]}</h2>
+            <div className="target">
+              {focus.map((id) => (
+                <button key={id} className={`chip ${id === exam ? 'on' : ''}`} aria-pressed={id === exam} onClick={() => setActive(id)}>{tax.exams[id]}</button>
+              ))}
+              <Link className="chip" to="/exams">+ Add exam</Link>
+            </div>
+            <div className="row" style={{ gap: 10 }}>
+              <span className={`pill ${owned.includes(exam) ? 'ok' : access && onTrial(access) ? 'warnp' : ''}`}>{owned.includes(exam) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)} day${trialDaysLeft(access) === 1 ? '' : 's'} left` : 'Free preview'}</span>
+              <Link className="fine" to={`/exams/${exam}`}>Syllabus, pattern &amp; dates →</Link>
+            </div>
           </div>
-          <div className="row" style={{ gap: 8 }}>
-            <span className={`pill ${owned.includes(exam) ? 'ok' : access && onTrial(access) ? 'warnp' : ''}`}>{owned.includes(exam) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)} day${trialDaysLeft(access) === 1 ? '' : 's'} left` : 'Free preview'}</span>
-            <Link className="fine" to={`/exams/${exam}`}>Syllabus, pattern &amp; dates →</Link>
+          <div className="hello-stats">
+            <div><b>{streak(data.attempts).current}</b><span>day streak</span></div>
+            <div><b>{data.attempts.filter((a) => a.at > Date.now() - 7 * DAY).length}</b><span>answers this week</span></div>
+            <div><b>{latest.size}</b><span>solved in {shortName(tax, exam)}</span></div>
           </div>
         </div>
 
@@ -374,7 +382,7 @@ function FocusHome() {
             {data.bookmarks.slice(-4).reverse().map((b) => (
               <div key={b.qid}><Link to={`/practice/${b.subject}/${b.chapter}?q=${encodeURIComponent(b.qid)}`} className="clamp1">{b.label}</Link><span className="pill">{b.tag}</span></div>
             ))}
-            {!data.bookmarks.length && <div className="muted">Bookmark questions with the ribbon icon.</div>}
+            {!data.bookmarks.length && <Empty kind="bookmark" title="Nothing saved yet">Tap the ribbon on any question to keep it here.</Empty>}
           </div>
         </div>
         <GoalCard />
