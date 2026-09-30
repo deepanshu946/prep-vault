@@ -68,3 +68,10 @@ export function unlockExamFor(q: Question, contextExam?: string): string | undef
   const exams = examsOf(q)
   return (contextExam && exams.includes(contextExam) ? contextExam : exams[0])
 }
+
+export const UPSELL_KEY = 'qb:upsell-shown'
+const UPSELL_EVERY_MS = 86400000
+/** The trial-ended popup: once the trial is over and the student's exam isn't bought, at most once every 24 hours. */
+export function shouldShowUpsell(access: Access, exam: string | null, lastShown: number, now = Date.now()): boolean {
+  return !!exam && access.trialEndsAt > 0 && !onTrial(access, now) && !access.exams.includes(exam) && now - lastShown >= UPSELL_EVERY_MS
+}

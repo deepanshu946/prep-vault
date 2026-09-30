@@ -3,6 +3,7 @@ import { AppProvider, useActiveExam, useApp, useFocus, useOwnedExams } from './s
 import { Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
+import { UpsellModal } from './components/UpsellModal'
 import { Login } from './pages/Login'
 import { Home } from './pages/Home'
 import { Mocks } from './pages/Mocks'
@@ -206,9 +207,17 @@ function AccessBar() {
         <button className="linkbtn" style={{ margin: 0 }} onClick={() => recheckEmail().then(() => setMsg('Not verified yet.'))}>I've verified</button>{msg && <> · {msg}</>}
       </div>
     )
-  if (!onTrial(access)) return null
+  if (!onTrial(access)) return <TrialEndedBar />
   const left = trialDaysLeft(access)
   return <div className="localbar">Free trial: full access to every exam · {left} day{left === 1 ? '' : 's'} left. <Link to="/exams" style={{ color: 'var(--accent)' }}>Keep an exam forever →</Link></div>
+}
+
+/** After the trial: a quiet reminder that the current exam is back on the free preview, unless it was bought. */
+function TrialEndedBar() {
+  const { access, index } = useApp()
+  const exam = useActiveExam()
+  if (!access || !access.trialEndsAt || !exam || access.exams.includes(exam)) return null
+  return <div className="localbar">Your free trial has ended — {shortName(index?.taxonomy, exam)} is on the free preview. <Link to={`/exams/${exam}/unlock`} style={{ color: 'var(--accent)' }}>Unlock it →</Link></div>
 }
 
 function Shell() {
@@ -236,6 +245,7 @@ function Shell() {
         ? <div className="localbar">Guest mode — progress is saved in this browser only. <button className="linkbtn" style={{ margin: 0 }} onClick={() => setGuest(false)}>Sign in to sync it across devices</button></div>
         : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
       <AccessBar />
+      <UpsellModal />
       <main className="app-body"><Outlet /></main>
       <SiteFooter />
     </>
