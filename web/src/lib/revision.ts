@@ -1,6 +1,6 @@
 import { chapterOf } from './content'
 import { DAY } from './stats'
-import type { Attempt, Bookmark, Taxonomy } from './types'
+import type { Attempt, Bookmark, Note, Taxonomy } from './types'
 
 /** Days until a question comes back: after a wrong answer (or a bookmark), then after each correct re-attempt. A 4th correct one clears it. */
 export const GAPS_DAYS = [1, 3, 7, 21]
@@ -9,11 +9,12 @@ export interface Due { qid: string; subject: string; chapter: string; exams: str
 
 /** Questions to revise, from the attempt history and current bookmarks. A wrong answer or a bookmark starts the ladder (due in 1 day);
  * each correct answer after that moves it up a rung (3, 7, 21 days) and the 4th clears it; a wrong answer starts over. */
-export function revisionQueue(attempts: Attempt[], bookmarks: Bookmark[]): Due[] {
+export function revisionQueue(attempts: Attempt[], bookmarks: Bookmark[], notes: Note[] = []): Due[] {
   type Ev = { at: number; kind: 'ok' | 'bad' | 'bm'; subject: string; chapter: string; exams: string[] }
   const byQ = new Map<string, Ev[]>()
   const add = (qid: string, e: Ev) => { const l = byQ.get(qid); if (l) l.push(e); else byQ.set(qid, [e]) }
   for (const a of attempts) add(a.qid, { at: a.at, kind: a.ok ? 'ok' : 'bad', subject: a.subject, chapter: a.chapter, exams: a.exams })
+  for (const n of notes) if (n.tags.length) add(n.qid, { at: n.at, kind: 'bm', subject: n.subject, chapter: n.chapter, exams: [] }) // "confused" / "revisit" count like a bookmark
   for (const b of bookmarks) add(b.qid, { at: b.at, kind: 'bm', subject: b.subject, chapter: b.chapter, exams: [] })
   const out: Due[] = []
   for (const [qid, evs] of byQ) {

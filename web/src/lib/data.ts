@@ -5,7 +5,7 @@
  * profile + stats summary, attempts as compact strings grouped by month, bookmarks, mocks.
  */
 import { foldStats } from './stats'
-import type { Attempt, Bookmark, MockSession, Profile, Stats, User, UserData } from './types'
+import type { Attempt, Bookmark, MockSession, Note, Profile, Stats, User, UserData } from './types'
 
 export interface Backend {
   mode: 'local' | 'firebase'
@@ -27,6 +27,8 @@ export interface Backend {
   addAttempts(uid: string, list: Attempt[]): Promise<void>
   setBookmark(uid: string, b: Bookmark, on: boolean): Promise<void>
   saveMock(uid: string, m: MockSession): Promise<void>
+  /** Saves a note/tags on a question; a note with no text and no tags removes it. */
+  setNote(uid: string, n: Note): Promise<void>
   report(uid: string, r: { qid: string; reason: string; text: string }): Promise<void>
   /** Admin only (firestore.rules): every user report, and marking one handled. Local mode has none. */
   listReports(): Promise<StoredReport[]>
@@ -40,7 +42,7 @@ const config = {
   storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET, messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID, appId: env.VITE_FIREBASE_APP_ID,
 }
 const emptyStats = (): Stats => ({ sub: {}, days: [] })
-const emptyData = (name: string): UserData => ({ profile: { name, targets: [] }, stats: emptyStats(), attempts: [], bookmarks: [], mocks: [] })
+const emptyData = (name: string): UserData => ({ profile: { name, targets: [] }, stats: emptyStats(), attempts: [], bookmarks: [], mocks: [], notes: [] })
 
 // One attempt = one string "qid|ok|ms|at|mode|file|subject/chapter/subtopic|exam,exam" (Firestore can't nest arrays).
 // ponytail: a month doc holds ~9k of these before Firestore's 1 MB limit; split months into parts if anyone gets close.
@@ -120,11 +122,12 @@ export function localBackend(): Backend {
     async deleteMyData(uid, keep) {
       for (const k of Object.keys(localStorage)) if (k.startsWith(mkey(uid, ''))) localStorage.removeItem(k)
       const { attempts: _, ...d } = emptyData(keep.name)
-      set(key(uid), { ...d, profile: { name: keep.name, targets: keep.targets } })
+      set(key(uid), { ...d, profile: { name: keep.name, targets: keep.targets }, notes: [] })
     },
     addAttempts,
     async setBookmark(uid, b, on) { write(uid, (d) => { d.bookmarks = d.bookmarks.filter((x) => x.qid !== b.qid).concat(on ? [b] : []) }) },
     async saveMock(uid, m) { write(uid, (d) => { d.mocks = d.mocks.filter((x) => x.id !== m.id).concat([clean(m)]) }) },
+    async setNote(uid, n) { write(uid, (d) => { d.notes = (d.notes ?? []).filter((x) => x.qid !== n.qid).concat(n.note.trim() || n.tags.length ? [clean(n)] : []) }) },
     async report(uid, r) { write(uid, (d) => { ((d as any).reports ??= []).push({ ...r, at: Date.now() }) }) },
     async listReports() { return [] },
     async setReportResolved() {},
@@ -182,18 +185,18 @@ export async function firebaseBackend(): Promise<Backend> {
       }
       // Reads: 1 profile + 1 per month with activity + bookmarks + mocks.
       // ponytail: loads every month; load only recent ones (and use stats for older totals) once users have years of history.
-      const [p, months, bookmarks, mocks] = await Promise.all([
-        F.getDoc(F.doc(db, 'users', uid)), all<{ a: string[] }>(uid, 'months'), all<Bookmark>(uid, 'bookmarks'), all<MockSession>(uid, 'mocks'),
+      const [p, months, bookmarks, mocks, notes] = await Promise.all([
+        F.getDoc(F.doc(db, 'users', uid)), all<{ a: string[] }>(uid, 'months'), all<Bookmark>(uid, 'bookmarks'), all<MockSession>(uid, 'mocks'), all<Note>(uid, 'notes'),
       ])
       const d = emptyData(auth.currentUser?.displayName ?? 'Student'), { stats, ...profile } = (p.data() ?? {}) as Profile & { stats?: Stats }
       const attempts = months.flatMap((m) => m.a.map(decodeAttempt)).sort((x, y) => x.at - y.at)
-      return { profile: { ...d.profile, ...profile }, stats: { ...d.stats, ...stats }, attempts, bookmarks, mocks }
+      return { profile: { ...d.profile, ...profile }, stats: { ...d.stats, ...stats }, attempts, bookmarks, mocks, notes }
     },
     saveProfile: (uid, p) => F.setDoc(F.doc(db, 'users', uid), clean(p), { merge: true }),
     async deleteMyData(uid, keep) {
       await buf.flush().catch(() => {}) // anything still buffered must not reappear after the wipe
       try { localStorage.removeItem(pendingKey(uid)) } catch {}
-      for (const name of ['months', 'bookmarks', 'mocks']) {
+      for (const name of ['months', 'bookmarks', 'mocks', 'notes']) {
         const docs = (await F.getDocs(col(uid, name))).docs
         for (let i = 0; i < docs.length; i += 400) { const b = F.writeBatch(db); docs.slice(i, i + 400).forEach((d) => b.delete(d.ref)); await b.commit() }
       }
@@ -206,6 +209,7 @@ export async function firebaseBackend(): Promise<Backend> {
     },
     setBookmark: (uid, b, on) => (on ? F.setDoc(F.doc(col(uid, 'bookmarks'), b.qid), clean(b)) : F.deleteDoc(F.doc(col(uid, 'bookmarks'), b.qid))),
     saveMock: (uid, m) => F.setDoc(F.doc(col(uid, 'mocks'), m.id), clean(m)),
+    setNote: (uid, n) => (n.note.trim() || n.tags.length ? F.setDoc(F.doc(col(uid, 'notes'), n.qid), clean(n)) : F.deleteDoc(F.doc(col(uid, 'notes'), n.qid))),
     async report(uid, r) { await F.addDoc(F.collection(db, 'reports'), { ...r, uid, at: Date.now() }) },
     async listReports() { return (await F.getDocs(F.collection(db, 'reports'))).docs.map((d) => ({ ...d.data(), id: d.id }) as StoredReport) },
     setReportResolved: (id, resolved) => F.updateDoc(F.doc(db, 'reports', id), { resolved }),
@@ -225,7 +229,7 @@ export async function migrateGuestData(b: Backend, uid: string): Promise<void> {
   try { if (localStorage.getItem(MERGED_KEY(uid))) return } catch { return }
   let guest: UserData
   try { guest = await localBackend().load('local') } catch { return }
-  const hasGuestData = guest.attempts.length || guest.bookmarks.length || guest.mocks.length || guest.profile.targets.length
+  const hasGuestData = guest.attempts.length || guest.bookmarks.length || guest.mocks.length || guest.notes?.length || guest.profile.targets.length
   if (!hasGuestData) { try { localStorage.setItem(MERGED_KEY(uid), '1') } catch {}; return }
   const existing = await b.load(uid)
   await b.saveProfile(uid, {
@@ -236,6 +240,7 @@ export async function migrateGuestData(b: Backend, uid: string): Promise<void> {
   if (guest.attempts.length) await b.addAttempts(uid, guest.attempts)
   for (const bm of guest.bookmarks) await b.setBookmark(uid, bm, true)
   for (const m of guest.mocks) await b.saveMock(uid, m)
+  for (const n of guest.notes ?? []) await b.setNote(uid, n)
   try {
     localStorage.setItem(MERGED_KEY(uid), '1')
     // clear so a different guest session in this browser later doesn't inherit this account's old data

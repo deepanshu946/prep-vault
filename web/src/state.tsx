@@ -5,7 +5,7 @@ import { fetchAccess } from './lib/api'
 import { NO_ACCESS } from './lib/paywall'
 import { foldStats } from './lib/stats'
 import { todayCount } from './lib/goal'
-import type { Access, Attempt, Bookmark, ContentIndex, MockSession, User, UserData } from './lib/types'
+import type { Access, Attempt, Bookmark, ContentIndex, MockSession, Note, User, UserData } from './lib/types'
 
 interface App {
   be: Backend | null; user: User | null | undefined; data: UserData | null; index: ContentIndex | null; error: string
@@ -28,6 +28,8 @@ interface App {
   setActive(e: string): void
   addAttempts(list: Attempt[]): void
   toggleBookmark(b: Bookmark): void
+  /** Saves a private note / self-tags on a question (no text and no tags removes it). */
+  saveNote(n: Note): void
   /** Updates state now; persists at most every 20 s with Firebase (flush=true writes now: start, section change, submit). */
   saveMock(m: MockSession, flush?: boolean): Promise<void>
   report(r: { qid: string; reason: string; text: string }): Promise<void>
@@ -121,6 +123,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const on = !data?.bookmarks.some((x) => x.qid === b.qid)
       setData((d) => d && { ...d, bookmarks: d.bookmarks.filter((x) => x.qid !== b.qid).concat(on ? [b] : []) })
       persist(be?.setBookmark(uid, b, on))
+    },
+    saveNote(n) {
+      setData((d) => d && { ...d, notes: (d.notes ?? []).filter((x) => x.qid !== n.qid).concat(n.note.trim() || n.tags.length ? [n] : []) })
+      persist(be?.setNote(uid, n))
     },
     saveMock(m, flush) {
       setData((d) => d && { ...d, mocks: d.mocks.filter((x) => x.id !== m.id).concat([m]) })

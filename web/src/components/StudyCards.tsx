@@ -56,7 +56,7 @@ export function RevisionCard({ exam, showEmpty = false }: { exam?: string | null
   const { data, index } = useApp()
   if (!data || !index) return null
   const tax = index.taxonomy, now = Date.now()
-  const queue = revisionQueue(data.attempts, data.bookmarks).filter((d) => !exam || inExam(d, tax, exam))
+  const queue = revisionQueue(data.attempts, data.bookmarks, data.notes).filter((d) => !exam || inExam(d, tax, exam))
   const due = dueByChapter(queue, now), dueN = due.reduce((s, c) => s + c.n, 0)
   const soon = queue.filter((d) => d.dueAt > now && d.dueAt <= now + 7 * DAY).length
   if (!queue.length && !showEmpty) return null
