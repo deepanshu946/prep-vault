@@ -54,6 +54,7 @@ export function freeQuestionIds(list: Question[], exam: string): Set<string> {
 /** A question is unlocked if the viewer has full access to any exam it belongs to, or it's free-preview under any of them.
  * `freeIdsByExam` is precomputed per exam (see `freeQuestionIds`) — one call per exam encountered, not per question. */
 export function isQuestionUnlocked(q: Question, access: Access, freeIdsByExam: Map<string, Set<string>>): boolean {
+  if (q.locked) return false // the server already withheld it, whatever the prediction below says
   const exams = examsOf(q)
   if (exams.some((e) => hasFullAccess(access, e))) return true
   return exams.some((e) => freeIdsByExam.get(e)?.has(q.id))

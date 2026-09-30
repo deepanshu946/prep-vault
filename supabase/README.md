@@ -27,9 +27,19 @@ python3 tools/publish_supabase.py --verify         # every chapter/paper read ba
 ```
 Draft papers (`meta.draft`) are not published, same as the static build.
 
+## Paywall rollout (payments + locked content), order matters
+Full walkthrough with the reasoning: `supabase/PAYMENTS_GUIDE.md`. Short version, on a project that already serves the old site:
+1. Run `schema.sql` **without** the line under `-- LOCK:` (adds `free`/`free_mock`, the `questions_public` view, `questions_for`, and the
+   payment tables; the old site keeps working).
+2. `python3 tools/publish_supabase.py --dry-run`, then `--db` (fills the free flags; needs the new columns, so step 1 first).
+3. Set the Worker variables/secrets, deploy, test payments in Razorpay test mode.
+4. **Last:** run the `LOCK` line (`drop policy ... on questions`), then `python3 tools/publish_supabase.py --verify`. Doing 4 earlier blanks
+   the previously deployed site, which reads `questions` directly. Rolling back = `create policy "public read" on questions for select using (true);`.
+
 ## Switch the site over
 Set in the Cloudflare build environment: `VITE_CONTENT_SOURCE=supabase`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
-(the anon key is public by design; RLS is read-only), `VITE_IMG_BASE=https://dxxxx.cloudfront.net`. The build then ships
+(the anon key is public by design; after the LOCK step it can read only the `questions_public` view, where locked questions are stubs),
+`VITE_IMG_BASE=https://dxxxx.cloudfront.net`. The build then ships
 only `index.json`, the taxonomy and exam info (~60 files) instead of ~20k. Unset the variable to go back to static files.
 
 ## Keep-alive

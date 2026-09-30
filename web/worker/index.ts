@@ -5,6 +5,7 @@
  * from verifying the Firebase ID token the browser sends.
  *
  *   GET  /api/me                 -> { exams, trialEndsAt }  (starts the trial on a verified account's first call)
+ *   GET  /api/content?...        -> questions as this viewer may see them (locked ones as stubs); signed-in viewers only, guests use the public view
  *   POST /api/checkout {exam}    -> creates a Razorpay order, price set here
  *   POST /api/verify {...}       -> checks Razorpay's signature for the payment the browser just made, grants the exam
  *   POST /api/razorpay-webhook   -> same grant, straight from Razorpay (covers a closed tab)
@@ -31,13 +32,16 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 const eq = encodeURIComponent
 
 // ---------------- identity ----------------
-export interface Who { uid: string; verified: boolean }
+// Same admin as web/src/lib/admin.ts and firestore.rules: sees every question (the review/reports page loads them by id).
+const ADMIN_EMAIL = 'deepanshuagarwal946@gmail.com'
+export interface Who { uid: string; verified: boolean; admin: boolean }
 async function whoIs(req: Request, env: Env): Promise<Who | null> {
   const token = /^Bearer (.+)$/.exec(req.headers.get('Authorization') ?? '')?.[1]
   if (!token) return null
   try {
     const { payload } = await jwtVerify(token, jwks, { issuer: `https://securetoken.google.com/${env.FIREBASE_PROJECT_ID}`, audience: env.FIREBASE_PROJECT_ID })
-    return payload.sub ? { uid: payload.sub, verified: payload.email_verified === true } : null
+    const verified = payload.email_verified === true
+    return payload.sub ? { uid: payload.sub, verified, admin: verified && payload.email === ADMIN_EMAIL } : null
   } catch { return null }
 }
 
@@ -126,16 +130,46 @@ async function webhook(req: Request, env: Env) {
   return json({ ok: true })
 }
 
+/** PostgREST filter for one of exactly three request shapes (?file= | ?subject=&chapter= | ?id=), or null. No free-form queries get through. */
+export function contentFilter(p: URLSearchParams): string | null {
+  const ok = (k: string) => { const v = p.get(k); return v && v.length <= 200 ? eq(v) : null }
+  const [file, subject, chapter, id] = ['file', 'subject', 'chapter', 'id'].map(ok)
+  if (file) return `file=eq.${file}`
+  if (subject && chapter) return `live=eq.true&subject=eq.${subject}&chapter=eq.${chapter}`
+  if (id) return `id=eq.${id}`
+  return null
+}
+
+/** One page (<=1000 rows, `offset` from the caller) of questions as this viewer may see them, streamed straight from Supabase.
+ * The database decides what is locked (questions_for in schema.sql): trial and admin see everything, buyers see their exams in full,
+ * everything else comes back as stubs. Nothing is parsed here, so a big chapter costs almost no CPU. */
+async function content(url: URL, env: Env, who: Who) {
+  const filter = contentFilter(url.searchParams)
+  if (!filter) return json({ error: 'Bad request.' }, 400)
+  const offset = Math.max(0, parseInt(url.searchParams.get('offset') ?? '0', 10) || 0)
+  const [trial, owned] = await Promise.all([
+    read<{ ends_at: string }>(env, `trials?uid=eq.${eq(who.uid)}&select=ends_at`),
+    read<{ exam: string }>(env, `entitlements?uid=eq.${eq(who.uid)}&select=exam`),
+  ])
+  const everything = who.admin || (!!trial[0] && Date.parse(trial[0].ends_at) > Date.now())
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/questions_for?select=doc&${filter}&order=seq&limit=1000&offset=${offset}`, {
+    method: 'POST', headers: headers(env), body: JSON.stringify({ owned: owned.map((o) => o.exam), everything }),
+  })
+  if (!r.ok) throw new Error(`questions_for failed (${r.status})`)
+  return new Response(r.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
-    const { pathname } = new URL(req.url)
+    const url = new URL(req.url), { pathname } = url
     try {
       if (pathname === '/api/razorpay-webhook' && req.method === 'POST') return await webhook(req, env)
-      const route = { '/api/me': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST' }[pathname]
+      const route = { '/api/me': 'GET', '/api/content': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST' }[pathname]
       if (!route) return json({ error: 'Not found.' }, 404)
       if (req.method !== route) return json({ error: 'Method not allowed.' }, 405)
       const who = await whoIs(req, env)
       if (!who) return json({ error: 'Sign in first.' }, 401)
+      if (pathname === '/api/content') return await content(url, env, who)
       return pathname === '/api/me' ? await me(env, who) : pathname === '/api/checkout' ? await checkout(req, env, who) : await verify(req, env, who)
     } catch (e) {
       console.error(pathname, e)

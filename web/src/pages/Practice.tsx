@@ -228,13 +228,13 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const latest = useMemo(() => latestByQ(data?.attempts ?? []), [data?.attempts])
   const access = useAccess()
   const nav = useNavigate()
-  // Free preview is computed per exam over what's actually shown in this view (respects the pyq/bank kind filter),
-  // so it adapts automatically as chapters/exams gain content — no backend flag needed for Phase 1.
+  // Free preview is computed per exam over the WHOLE loaded chapter, not the filtered view: the server decides it once per
+  // chapter (free_flags in tools/publish_supabase.py), so the pyq/bank filters must not change which questions count as free.
   const freeIdsByExam = useMemo(() => {
     const m = new Map<string, Set<string>>()
-    for (const e of new Set(inScope.flatMap(examsOf))) m.set(e, freeQuestionIds(inScope, e))
+    for (const e of new Set(inScope.flatMap(examsOf))) m.set(e, freeQuestionIds(qs ?? [], e))
     return m
-  }, [inScope])
+  }, [qs, inScope])
   const isUnlocked = (q: Q) => isQuestionUnlocked(q, access, freeIdsByExam)
   const bms = new Set(data?.bookmarks.map((b) => b.qid))
   const f = { ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), verified: sp.get('verified') === '1', q: sp.get('q') }

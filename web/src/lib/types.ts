@@ -38,6 +38,8 @@ export interface Question {
   /** Web question-bank items: the page they came from, and whether chapter/subtopic were assigned by keyword rules. */
   source_url?: string; source_label?: string; auto_tag?: boolean
   file?: string; meta?: Meta
+  /** The server sent a stub instead of the question (not free, not unlocked): no stem/options/answer, only enough to draw a locked row. */
+  locked?: boolean
 }
 
 export interface ContentFile { meta: Meta; questions: Question[] }

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { backend, migrateGuestData, type Backend } from './lib/data'
-import { loadIndex } from './lib/content'
+import { loadIndex, setContentAuth } from './lib/content'
 import { fetchAccess } from './lib/api'
 import { NO_ACCESS } from './lib/paywall'
 import { foldStats } from './lib/stats'
@@ -50,6 +50,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     backend.then((b) => {
       setBe(b)
       off = b.onUser(async (u) => {
+        setContentAuth(u && !u.local ? () => b.idToken() : null) // before anything loads: signed-in users read through the Worker, guests the public view
         setUser(u); setData(null); setAccess(null)
         if (u?.local) setAccess(NO_ACCESS)
         else if (u) {

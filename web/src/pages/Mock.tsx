@@ -86,6 +86,8 @@ export function Mock() {
   if (!alreadyAttempted && !isMockUnlocked(index.papers, paper.exam, paper.file, access)) return <Navigate to={`/exams/${paper.exam}/unlock`} replace />
   if (err) return <div className="app-body err">{err}</div>
   if (!doc) return <Loading what="Loading paper" />
+  // The server withheld this paper (e.g. the trial ended mid-mock): the client's prediction above can be stale, this is the truth.
+  if (doc.questions.some((q) => q.locked)) return <Navigate to={`/exams/${paper.exam}/unlock`} replace />
   const meta = doc.meta, secs = meta.sections?.length ? meta.sections : [{ id: '', name: 'All questions', type: 'mcq' as const }]
   const title = `${index.taxonomy.exams[paper.exam] ?? paper.exam} ${paperTitle(paper)}`, jee = meta.interface === 'jee'
 

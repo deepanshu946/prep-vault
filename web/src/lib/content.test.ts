@@ -9,7 +9,7 @@ let calls: string[] = []
 
 function fakeFetch(url: string) {
   calls.push(url)
-  const u = new URL(url)
+  const u = new URL(url, 'https://site.test')
   const t = u.pathname.split('/').pop()!
   let out: any[] = t === 'papers' ? PAPERS : ROWS.map((r) => ({ doc: r, ...r }))
   for (const [k, v] of u.searchParams) if (v.startsWith('eq.')) out = out.filter((r) => String(r[k]) === v.slice(3))
@@ -37,9 +37,23 @@ describe('supabase content source', () => {
     expect(qs).toHaveLength(2500)
     expect(qs.map((q) => q.id)).toEqual(Array.from({ length: 2500 }, (_, i) => `q${i}`))
     expect(qs[0].meta).toEqual(meta)
-    expect(calls.filter((c) => c.includes('/questions?'))).toHaveLength(3)
+    expect(calls.filter((c) => c.includes('/questions_public?'))).toHaveLength(3)
     await loadChapter('bio', 'genetics') // cached
-    expect(calls.filter((c) => c.includes('/questions?'))).toHaveLength(3)
+    expect(calls.filter((c) => c.includes('/questions_public?'))).toHaveLength(3)
+  })
+
+  it('guests read the public view; signed-in viewers go through the Worker with their token', async () => {
+    const { loadChapter, setContentAuth } = await load()
+    await loadChapter('bio', 'genetics')
+    expect(calls.every((c) => !c.includes('/api/content'))).toBe(true)
+    setContentAuth(async () => 'tok') // also clears the cache, so this refetches
+    calls = []
+    await loadChapter('bio', 'genetics')
+    expect(calls.filter((c) => c.startsWith('/api/content?subject=bio&chapter=genetics&offset='))).toHaveLength(3)
+    expect(calls.some((c) => c.includes('/questions_public?'))).toBe(false)
+    const worker = vi.mocked(fetch).mock.calls.filter(([u]) => String(u).startsWith('/api/content'))
+    expect(worker).toHaveLength(3)
+    expect(worker.every(([, init]) => (init?.headers as Record<string, string>).Authorization === 'Bearer tok')).toBe(true)
   })
 
   it('loadFile returns every question of the paper including dropped ones', async () => {

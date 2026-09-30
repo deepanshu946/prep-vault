@@ -1,5 +1,13 @@
 # Paywall Phase 2: backend enforcement — handoff
 
+> **Status (2026-09-30): built on branch `worktree-paywall-trial-signin`; how it works and how to roll it out is in `supabase/PAYMENTS_GUIDE.md`.**
+> This file is the original design and is kept for the reasoning. Where it differs from what shipped, the guide wins:
+> the proxy is a **Cloudflare Workers** entry (`web/worker/index.ts`, production is Workers not Pages, so no `functions/` dir);
+> entitlements/trials/payments live in **Supabase** tables (not Firestore; no service account needed, the Worker only verifies Firebase tokens);
+> locked rows reach the browser as **stubs** (a public view + `questions_for`), so the practice list can still draw locked rows;
+> the `free` rule has two flags (`free`, `free_mock`) and matches `paywall.ts` exactly per exam (not "first exam wins").
+> The payment gateway (Razorpay) and a 7-day trial for verified new accounts are included.
+
 Phase 1 (UI/UX redesign + a client-side paywall skin, PR #42, merged into `main`) is done. This
 covers Phase 2: making the gating real, so unowned content actually stops reaching the browser
 instead of just being hidden by React.
