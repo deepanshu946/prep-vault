@@ -886,3 +886,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .dash-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .dash-tabs select.chip{appearance:auto;padding-right:8px}
 .breakdown td,.breakdown th{white-space:nowrap}
+/* ---------- dashboard: mock analysis ---------- */
+.ma-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.ma-sum div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:var(--surface-2);border-radius:8px}
+.ma-sum b{font:600 20px var(--mono)}.ma-sum span{font-size:12px;color:var(--muted)}
+.ma-row{border-top:1px solid var(--line)}
+.ma-row>summary{display:grid;grid-template-columns:minmax(120px,2fr) auto auto 3fr;gap:14px;align-items:center;padding:11px 0;cursor:pointer;list-style:none;font-size:13.5px}
+.ma-row>summary::-webkit-details-marker{display:none}
+.ma-pct{font:600 15px var(--mono)}.ma-pct small{font-size:11px}
+.ma-pct .up{color:var(--ok)}.ma-pct .down{color:var(--bad)}
+.ma-det{font-size:12.5px}
+.ma-body{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:0 0 14px}
+@media (max-width:700px){.ma-row>summary{grid-template-columns:1fr auto}.ma-det{grid-column:1/-1}}
