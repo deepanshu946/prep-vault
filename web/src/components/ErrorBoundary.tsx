@@ -1,8 +1,7 @@
 import { Component, type ReactNode } from 'react'
 import { ErrorState } from './ui'
+import { isStaleChunk } from '../lib/staleChunk'
 
-/** A new deploy replaces the hashed page files, so a tab opened before it can fail to fetch one of them. */
-export const isStaleChunk = (e: unknown) => /dynamically imported module|Importing a module script failed|Failed to fetch dynamically/i.test(String((e as Error)?.message ?? e))
 const RELOADED = 'qb:chunk-reload'
 
 /** Catches a crash in a page and shows a readable message instead of a blank screen. `resetKey` (the route) clears the error when

@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router'
+import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { LineChart, SHORT } from '../components/ui'
 import { MockAnalysis } from '../components/MockAnalysis'
@@ -10,6 +11,7 @@ import { DAY, acc, accCls, ago, dayKey, examBreakdown, fmtDur, groupBy, latestBy
 const COLORS = ['var(--accent)', 'var(--eosin)', 'var(--ok)', 'var(--warn)']
 
 export function Dashboard() {
+  useTitle('Your progress')
   const { data, index } = useApp()
   const focus = useFocus(), activeExam = useActiveExam()
   const [sp, setSp] = useSearchParams()

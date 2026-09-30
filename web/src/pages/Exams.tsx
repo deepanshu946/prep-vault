@@ -5,9 +5,12 @@ import { Loading, PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
 import { hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import { Catalog } from '../components/Catalog'
+import { examFaq } from '../lib/examFaq'
+import { useTitle } from '../lib/useTitle'
 
 /** /exams: every exam we track, grouped by field, on-site or not. */
 export function ExamsCatalog() {
+  useTitle('All exams: syllabus, pattern & practice')
   const { index } = useApp()
   const [count, setCount] = useState<number | null>(null)
   useEffect(() => { loadExamsCatalog().then((c) => setCount(c.exams.length)) }, [])
@@ -31,6 +34,7 @@ export function ExamDetail() {
   const owned = useOwnedExams()
   const [info, setInfo] = useState<ExamInfo | null>(null)
   const [notFound, setNotFound] = useState(false)
+  useTitle(info ? `${info.name} syllabus, pattern & practice` : undefined)
 
   useEffect(() => {
     setInfo(null); setNotFound(false)
@@ -47,6 +51,7 @@ export function ExamDetail() {
   const qCount = Object.values(index.counts[id] ?? {}).reduce((s, c) => s + c.n, 0)
   const isOwned = owned.includes(id)
   const next = nextEvent(info)
+  const faq = examFaq(info)
   const neg = (m: number[], f = 0) => (f ? m.map((x) => `−${fmtMarks(x * f)}`).join(' or ') : '0')
 
   return (
@@ -167,6 +172,13 @@ export function ExamDetail() {
             <div className="dsec">
               <div className="sec-title"><span>Practice on Prep Vault</span><Link to="/mocks">See all mocks →</Link></div>
               <PaperList papers={papers.slice(0, 6)} />
+            </div>
+          )}
+
+          {faq.length > 0 && (
+            <div className="dsec">
+              <h2>Frequently asked questions</h2>
+              <div className="faq">{faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
             </div>
           )}
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { useTitle } from '../lib/useTitle'
 import { Link, NavLink, useParams } from 'react-router'
 import { useApp, useFocus, useOwnedExams } from '../state'
 import { ErrorState, Loading, shortName } from '../components/ui'
@@ -40,6 +41,7 @@ const Section = ({ title, hint, children }: { title: string; hint?: string; chil
 
 /** /account: who you are, how the site looks, which exams you follow, and what to do with your data. */
 export function Account() {
+  useTitle('Settings')
   const { user, data, index, access, be, setName, setTargets, recheckEmail } = useApp()
   const focus = useFocus(), owned = useOwnedExams()
   const [name, setNameText] = useState(data?.profile.name ?? '')

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTitle } from '../lib/useTitle'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { useUnlockGate } from '../components/gateContext'
@@ -10,6 +11,7 @@ import { isMockUnlocked } from '../lib/paywall'
 import type { PaperEntry } from '../lib/types'
 
 export function Mocks() {
+  useTitle('Mock tests')
   const { index, data } = useApp()
   const gate = useUnlockGate()
   const loc = useLocation(), nav = useNavigate()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isStaleChunk } from './ErrorBoundary'
+import { isStaleChunk } from '../lib/staleChunk'
 
 describe('isStaleChunk', () => {
   it('recognises the "page file is gone after a deploy" errors of Chrome, Safari and Firefox', () => {
