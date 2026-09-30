@@ -988,12 +988,6 @@ kbd{font:600 11.5px var(--mono);padding:1px 6px;border:1px solid var(--line-2);b
 .kbd-hint{display:none}
 @media (hover:hover) and (min-width:900px){.kbd-hint{display:inline}}
 
-/* ---------- daily goal ---------- */
-.goal-card h3{font:600 17px var(--serif)}
-.goal-row{display:flex;gap:16px;align-items:center;margin-top:8px}
-.ring{width:72px;height:72px;flex:none}
-.ring-t{font:600 15px var(--mono);fill:var(--ink)}
-.goal-pick{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 
 /* ---------- account pages ---------- */
 .btn.danger{border-color:var(--bad);color:var(--bad)}
@@ -1061,3 +1055,27 @@ kbd{font:600 11.5px var(--mono);padding:1px 6px;border:1px solid var(--line-2);b
   .exam-line{grid-template-columns:minmax(0,1fr) auto}
   .exam-line .exam-line-x{display:none}
 }
+
+/* ---------- daily goal: small, round ---------- */
+.goal-card.compact{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.goal-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.goal-top .linkbtn{font-size:12.5px}
+.goal-row{display:flex;align-items:center;gap:16px}
+.ring{width:76px;height:76px;flex:none}
+.ring-arc{transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.ring-t{font:600 20px var(--mono);fill:var(--ink)}
+.ring-s{font:500 9.5px var(--ui);fill:var(--muted)}
+.goal-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+.goal-info b{font:600 16px var(--serif)}
+.streak-line{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted)}
+.streak-line svg{width:14px;height:14px;fill:var(--eosin,#C6502F)}
+.goal-lede{font:600 15px var(--serif);line-height:1.35}
+.goal-lede .fine{display:block;font:400 12.5px var(--ui);margin-top:2px}
+.goal-dots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dot-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:600 14px var(--mono);cursor:pointer;display:grid;place-items:center;transition:transform .12s,border-color .15s,background .15s}
+.dot-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.dot-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.goal-custom{display:flex;gap:8px;align-items:center}
+.dot-input{width:44px;height:44px;border-radius:50%;border:1.5px dashed var(--line-2);background:transparent;color:var(--ink);text-align:center;font:600 14px var(--mono);padding:0}
+.dot-input:focus{outline:none;border-color:var(--accent);border-style:solid}
+.acct-sec .goal-card{padding:0}

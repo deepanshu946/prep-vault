@@ -6,49 +6,43 @@ import { GOAL_CHOICES, goalStreak, todayCount } from '../lib/goal'
 import { DAY } from '../lib/stats'
 import { dueByChapter, inExam, revisionQueue } from '../lib/revision'
 
-/** Daily question goal: a progress ring for today, the goal streak, and a quick way to set or change the number. */
+/** Daily question goal, kept small: a round progress ring for today, the goal streak, and round number buttons to set or change the target. */
 export function GoalCard({ plain = false }: { plain?: boolean }) {
-  const Wrap = ({ children }: { children: ReactNode }) => (plain ? <div className="goal-card">{children}</div> : <div className="card pad goal-card">{children}</div>)
-  const eyebrow = plain ? null : <span className="eyebrow">Daily goal</span>
   const { data, setGoal } = useApp()
   const [editing, setEditing] = useState(false)
   const [custom, setCustom] = useState('')
   if (!data) return null
   const goal = data.profile.goal ?? 0, done = todayCount(data.attempts)
-  const picker = (
-    <div className="goal-pick">
-      <div className="target">
-        {GOAL_CHOICES.map((n) => <button key={n} className={`chip ${goal === n ? 'on' : ''}`} onClick={() => { setGoal(n); setEditing(false) }}>{n} a day</button>)}
-      </div>
-      <form className="row" onSubmit={(e) => { e.preventDefault(); const n = Number(custom); if (n > 0) { setGoal(n); setEditing(false); setCustom('') } }}>
-        <input className="input" style={{ width: 110 }} inputMode="numeric" placeholder="Custom" aria-label="Custom daily goal" value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, '').slice(0, 3))} />
-        <button className="btn sm" disabled={!Number(custom)}>Set</button>
-        {goal > 0 && <button type="button" className="linkbtn" style={{ margin: 0 }} onClick={() => { setGoal(0); setEditing(false) }}>Remove goal</button>}
-      </form>
-    </div>
-  )
+  const Wrap = ({ children }: { children: ReactNode }) => (plain ? <div className="goal-card">{children}</div> : <div className="card goal-card compact">{children}</div>)
+
   if (!goal || editing) return (
     <Wrap>
-      {eyebrow}
-      <h3>{goal ? 'Change your daily goal' : 'How many questions a day?'}</h3>
-      <p className="muted" style={{ fontSize: 13.5 }}>A small daily target builds the habit. You have answered <b>{done}</b> today.</p>
-      {picker}
+      <div className="goal-top"><span className="eyebrow">Daily goal</span>{goal > 0 && <button className="linkbtn" style={{ margin: 0 }} onClick={() => setEditing(false)}>Cancel</button>}</div>
+      <p className="goal-lede">{goal ? 'Pick a new daily target' : 'How many questions a day?'} <span className="fine">You've answered {done} today.</span></p>
+      <div className="goal-dots" role="radiogroup" aria-label="Questions per day">
+        {GOAL_CHOICES.map((n) => <button key={n} type="button" role="radio" aria-checked={goal === n} className={`dot-btn${goal === n ? ' on' : ''}`} onClick={() => { setGoal(n); setEditing(false) }}>{n}</button>)}
+        <form className="goal-custom" onSubmit={(e) => { e.preventDefault(); const n = Number(custom); if (n > 0) { setGoal(n); setEditing(false); setCustom('') } }}>
+          <input className="dot-input" inputMode="numeric" placeholder="…" aria-label="Custom daily goal" value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, '').slice(0, 3))} />
+          {Number(custom) > 0 && <button className="dot-btn on" aria-label="Set goal">✓</button>}
+        </form>
+      </div>
+      {goal > 0 && <button className="linkbtn fine" style={{ margin: 0 }} onClick={() => { setGoal(0); setEditing(false) }}>Remove goal</button>}
     </Wrap>
   )
-  const frac = Math.min(1, done / goal), R = 30, C = 2 * Math.PI * R, streak = goalStreak(data.attempts, goal)
+  const frac = Math.min(1, done / goal), R = 31, C = 2 * Math.PI * R, streak = goalStreak(data.attempts, goal), reached = done >= goal
   return (
     <Wrap>
-      {eyebrow}
+      <div className="goal-top"><span className="eyebrow">Daily goal</span><button className="linkbtn" style={{ margin: 0 }} onClick={() => setEditing(true)}>Change</button></div>
       <div className="goal-row">
-        <svg viewBox="0 0 72 72" className="ring" role="img" aria-label={`${done} of ${goal} questions today`}>
-          <circle cx="36" cy="36" r={R} fill="none" stroke="var(--surface-2)" strokeWidth="7" />
-          <circle cx="36" cy="36" r={R} fill="none" stroke={frac >= 1 ? 'var(--ok)' : 'var(--accent)'} strokeWidth="7" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - frac)} transform="rotate(-90 36 36)" />
-          <text x="36" y="41" textAnchor="middle" className="ring-t">{done >= goal ? '✓' : `${Math.round(frac * 100)}%`}</text>
+        <svg viewBox="0 0 76 76" className="ring" role="img" aria-label={`${done} of ${goal} questions today`}>
+          <circle cx="38" cy="38" r={R} fill="none" stroke="var(--surface-2)" strokeWidth="7" />
+          <circle className="ring-arc" cx="38" cy="38" r={R} fill="none" stroke={reached ? 'var(--ok)' : 'var(--accent)'} strokeWidth="7" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - frac)} transform="rotate(-90 38 38)" />
+          <text x="38" y="40" textAnchor="middle" className="ring-t">{reached ? '✓' : done}</text>
+          {!reached && <text x="38" y="53" textAnchor="middle" className="ring-s">of {goal}</text>}
         </svg>
-        <div>
-          <h3 style={{ marginBottom: 2 }}>{done >= goal ? 'Goal reached today' : `${goal - done} to go today`}</h3>
-          <div className="mono muted" style={{ fontSize: 13 }}>{done} / {goal} questions</div>
-          <div className="fine" style={{ marginTop: 4 }}>{streak ? `${streak}-day goal streak` : 'Hit your goal today to start a streak'} · <button className="linkbtn" style={{ margin: 0 }} onClick={() => setEditing(true)}>Change</button></div>
+        <div className="goal-info">
+          <b>{reached ? 'Goal reached!' : `${goal - done} to go today`}</b>
+          <span className="streak-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z" /></svg>{streak ? `${streak}-day streak` : 'Start a streak today'}</span>
         </div>
       </div>
     </Wrap>

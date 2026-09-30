@@ -287,7 +287,7 @@ function FocusHome() {
 
         <AccessCard exam={exam} index={index} />
 
-        <div className="cont"><GoalCard /><RevisionCard exam={exam} /></div>
+        <RevisionCard exam={exam} />
 
         {(cont || active) && (
           <div>
@@ -326,7 +326,7 @@ function FocusHome() {
             {targets.slice(0, 2).map((e) => {
               const info = readiness[e]
               const next = nextEvent(info)
-              const days = next ? Math.max(0, Math.ceil((Date.parse(next.date) - Date.now()) / DAY)) : null
+              const days = next?.upcoming ? Math.ceil((next.ts - Date.now()) / DAY) : null // a date that has passed is not "0 days to go"
               const secs = examSections(tax, e)
               const totalCh = secs.reduce((s, sec) => s + sec.chapters.length, 0)
               const doneCh = new Set(data.attempts.filter((a) => a.exams.includes(e)).map((a) => `${a.subject}/${a.chapter}`)).size
@@ -377,6 +377,7 @@ function FocusHome() {
             {!data.bookmarks.length && <div className="muted">Bookmark questions with the ribbon icon.</div>}
           </div>
         </div>
+        <GoalCard />
       </aside>
     </div>
   )
