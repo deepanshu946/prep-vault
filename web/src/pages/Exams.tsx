@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useParams } from 'react-router'
 import { useApp, useOwnedExams } from '../state'
 import { PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
 import { hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import { Catalog } from '../components/Catalog'
-import { FREE_MOCKS_PER_EXAM, FREE_QUESTIONS_PER_CHAPTER, TRIAL_DAYS, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
-import { firebaseConfigured, setGuest } from '../lib/data'
-import { startCheckout } from '../lib/checkout'
 
 /** /exams: every exam we track, grouped by field, on-site or not. */
 export function ExamsCatalog() {
@@ -217,78 +214,6 @@ export function ExamDetail() {
             ) : null}
           </div>
         </aside>
-      </div>
-    </div>
-  )
-}
-
-/** /exams/:id/unlock: what full access includes, with real, exam-specific numbers. A guest is asked to sign in (new
- * accounts get a free trial), a signed-in user pays through Razorpay. */
-export function ExamUnlock() {
-  const { id = '' } = useParams()
-  const { index, user, access, be, refreshAccess } = useApp()
-  const owned = useOwnedExams()
-  const nav = useNavigate()
-  const [buying, setBuying] = useState(false)
-  const [err, setErr] = useState('')
-
-  if (!index) return null
-  const name = index.taxonomy.exams[id] ?? id
-  if (!index.taxonomy.exams[id]) return <Navigate to="/exams" replace />
-  if (owned.includes(id)) return <Navigate to={`/practice/${id}`} replace />
-
-  const papers = index.papers.filter((p) => p.exam === id)
-  const freeFiles = freeMockFiles(index.papers, id)
-  const chapterCount = Object.keys(index.counts[id] ?? {}).length
-  const qCount = Object.values(index.counts[id] ?? {}).reduce((s, c) => s + c.n, 0)
-  const freeQCount = Math.min(qCount, chapterCount * FREE_QUESTIONS_PER_CHAPTER)
-
-  const guest = !user || user.local
-  const buy = async () => {
-    setBuying(true); setErr('')
-    try {
-      if (await startCheckout(id, name, (await be?.idToken()) ?? null, user!)) {
-        if (!(await refreshAccess(true))) throw new Error('Your payment went through, but we could not refresh your access just now. Reload this page in a few seconds; if the exam is still locked, contact us with your payment email.')
-        nav(`/practice/${id}`, { state: { justUnlocked: shortName(index.taxonomy, id) } })
-      }
-    } catch (e: any) { setErr(e.message ?? String(e)) } finally { setBuying(false) }
-  }
-
-  return (
-    <div className="grid" style={{ gap: 8 }}>
-      <Link to={`/exams/${id}`} className="back-link">← Back to {name}</Link>
-      <div className="unlock-hero">
-        <span className="eyebrow">{name} · full access</span>
-        <h1>Everything {name}, unlocked</h1>
-        <p className="lede">One-time unlock. Every past paper as a timed mock, the complete chapter-wise bank, and full worked solutions — yours for as long as you're preparing.</p>
-      </div>
-      <div className="unlock-grid">
-        <table className="compare2">
-          <thead><tr><th></th><th>Free preview</th><th>Full access</th></tr></thead>
-          <tbody>
-            <tr><td>Past papers as timed mocks</td><td className="muted">{Math.min(freeFiles.size, FREE_MOCKS_PER_EXAM)} paper{freeFiles.size === 1 ? '' : 's'}</td><td><b>All {papers.length} paper{papers.length === 1 ? '' : 's'}</b></td></tr>
-            <tr><td>Chapter-wise practice</td><td className="muted">~{freeQCount.toLocaleString()} questions</td><td><b>Full bank · {qCount.toLocaleString()} questions</b></td></tr>
-            <tr><td>Detailed step-by-step solutions</td><td className="muted">—</td><td><b>Every question</b></td></tr>
-            <tr><td>Progress dashboard</td><td className="muted">Basic</td><td><b>Full, per chapter</b></td></tr>
-          </tbody>
-        </table>
-        {guest ? (
-          <div className="buy-card card pad">
-            <div className="buy-price">{TRIAL_DAYS} days free</div>
-            <div className="muted" style={{ fontSize: 13, marginBottom: 16 }}>full access to every exam, then ₹{UNLOCK_PRICE_INR} one-time per exam</div>
-            <button className="btn primary lg" style={{ width: '100%' }} disabled={!firebaseConfigured} onClick={() => setGuest(false, `/exams/${id}/unlock`)}>Sign in to unlock</button>
-            <p className="fine">{firebaseConfigured ? 'New accounts start the free trial automatically. No card needed.' : 'Accounts need Firebase to be configured.'}</p>
-          </div>
-        ) : (
-          <div className="buy-card card pad">
-            {access && onTrial(access) && <p className="fine" style={{ marginTop: 0, marginBottom: 12 }}>Your free trial covers every exam for {trialDaysLeft(access)} more day{trialDaysLeft(access) === 1 ? '' : 's'}. Buy to keep {name} after it ends.</p>}
-            <div className="buy-price">₹{UNLOCK_PRICE_INR}</div>
-            <div className="muted" style={{ fontSize: 13, marginBottom: 16 }}>one-time · lifetime access to {name}</div>
-            <button className="btn primary lg" style={{ width: '100%' }} disabled={buying} onClick={buy}>{buying ? 'Processing…' : 'Buy now'}</button>
-            {err && <div className="err" style={{ marginTop: 8 }} role="alert">{err}</div>}
-            <p className="fine">Secure checkout by Razorpay · instant access</p>
-          </div>
-        )}
       </div>
     </div>
   )

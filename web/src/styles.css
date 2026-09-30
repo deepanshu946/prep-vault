@@ -906,3 +906,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .hbars>div>span{font-size:10.5px;color:var(--faint);height:12px;white-space:nowrap}
 .srow.wide{grid-template-columns:150px minmax(0,1fr) 44px 130px}
 @media (max-width:700px){.srow.wide{grid-template-columns:100px minmax(0,1fr) 40px}.srow.wide .cov{display:none}}
+/* ---------- unlock page ---------- */
+.unlock-grid{grid-template-columns:minmax(0,1fr) 300px}
+.unlock-hero{max-width:none;padding-bottom:0}
+.buy-col{position:sticky;top:16px}
+.buy-col .buy-card{position:static}
+.trust-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--muted)}
+.usec{font:600 21px var(--serif);margin-bottom:14px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.feat{padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.feat b{font-size:15px}.feat p{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.feat.soon{border-style:dashed;background:transparent}
+.roadmap{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.rm-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wt{display:flex;flex-direction:column;gap:8px}
+.wt-row{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 52px 64px;gap:12px;align-items:center;font-size:13px}
+.wt-row .track{height:12px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.wt-row .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.wt-yrs{display:flex;align-items:flex-end;gap:2px;height:22px}
+.wt-yrs i{display:block;flex:1;background:var(--faint);border-radius:1px}
+.faq details{border-top:1px solid var(--line);padding:2px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:13px 0;font-weight:600;font-size:14.5px}
+.faq p{padding:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6;max-width:70ch}
+@media (max-width:860px){.unlock-grid{grid-template-columns:1fr}.buy-col{position:static;order:-1}.wt-row{grid-template-columns:minmax(100px,1fr) minmax(0,1fr) 48px}.wt-yrs{display:none}}

@@ -50,6 +50,8 @@ export interface FileEntry { file: string; group: string; name: string; license?
 export interface PaperEntry extends FileEntry {
   exam: string; year: number; duration_min?: number; total_marks: number; negative_fraction: NegFrac; sections: Section[]
   paper?: string; label?: string; date?: string; interface?: 'jee'
+  /** Live questions per "subject/chapter" in this paper (topic weightage). */
+  chapter_n?: Record<string, number>
 }
 export interface Taxonomy {
   exams: Record<string, string>
