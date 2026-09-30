@@ -111,14 +111,14 @@ Cloudflare has two "Variables and secrets" boxes on the Worker's **Settings** pa
 
 | Box | Who reads it | When | What goes here |
 |---|---|---|---|
-| **Runtime** → Variables and secrets | the Worker (`web/worker/index.ts`) | while it is serving requests | the six names in the table below |
-| **Builds** → Variables and secrets | `npm run build` | only while the site is being built | the ten `VITE_*` names (Firebase web config, `VITE_CONTENT_SOURCE`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_IMG_BASE`), all as plain **Text** (they end up in the public JS) |
+| **Variables and secrets** (the top-level section of the Settings page, above *Bindings*; NOT inside the "Runtime" section, which only holds Placement/Compatibility date/Cache) | the Worker (`web/worker/index.ts`) | while it is serving requests | the six names in the table below |
+| **Builds → Variables and secrets** (inside the *Builds* section, near the bottom) | `npm run build` | only while the site is being built | the ten `VITE_*` names (Firebase web config, `VITE_CONTENT_SOURCE`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_IMG_BASE`), all as plain **Text** (they end up in the public JS). **Never put a service key here**: anything `VITE_*` is published to every visitor. |
 
 A Worker setting placed only under Builds is invisible to the running Worker (e.g. no `FIREBASE_PROJECT_ID` at runtime = every signed-in request is a 401).
 **Disconnecting and reconnecting the Git repo wipes the Builds box**, so keep a copy of it (web/.env for Firebase, `.env.publish` for the Supabase URL/anon key).
 Order after a reconnect: Builds variables first (a build only sees what existed when it started), then Runtime ones, then trigger the build.
 
-Runtime: Workers & Pages → `prep-vault` → **Settings → Runtime → Variables and Secrets** (or `npx wrangler secret put NAME` from `web/`):
+Worker settings: Workers & Pages → `prep-vault` → **Settings** → the **Variables and secrets** section above *Bindings* → **Add** (or `npx wrangler secret put NAME` from `web/`):
 
 | Name | Type | Value |
 |---|---|---|
