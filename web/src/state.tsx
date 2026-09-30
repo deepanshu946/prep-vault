@@ -51,10 +51,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setBe(b)
       off = b.onUser(async (u) => {
         setContentAuth(u && !u.local ? () => b.idToken() : null) // before anything loads: signed-in users read through the Worker, guests the public view
-        setUser(u); setData(null); setAccess(null)
-        if (u?.local) setAccess(NO_ACCESS)
-        else if (u) {
-          fetchAccess(await b.idToken()).then(setAccess)
+        setUser(u); setData(null); setAccess(u?.local ? NO_ACCESS : null) // a guest has no purchases and no trial: the free preview
+        if (u) {
+          // Not awaited: a slow or failed token/access lookup must never hold up loading the user's own data below.
+          if (!u.local) b.idToken().catch(() => null).then(fetchAccess).then(setAccess)
           try {
             await migrateGuestData(b, u.uid)
             const d = await b.load(u.uid)

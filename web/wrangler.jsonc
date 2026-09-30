@@ -8,6 +8,9 @@
   //   variables: FIREBASE_PROJECT_ID, SUPABASE_URL, RAZORPAY_KEY_ID
   //   secrets:   SUPABASE_SERVICE_ROLE_KEY, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
   // Local: copy web/.dev.vars.example to web/.dev.vars, run `npx wrangler dev` next to `npm run dev` (vite proxies /api to it).
+  // keep_vars: without it, every `wrangler deploy` (i.e. every Workers Builds run) replaces the dashboard's plain-text variables with the
+  // ones in this file, which has none, so FIREBASE_PROJECT_ID / SUPABASE_URL / RAZORPAY_KEY_ID would vanish after each merge (secrets survive).
+  "keep_vars": true,
   "name": "prep-vault",
   "main": "worker/index.ts",
   "compatibility_date": "2026-09-20",
