@@ -240,6 +240,20 @@ function AccessBar() {
   return <div className="localbar">Free trial: full access to every exam · {left} day{left === 1 ? '' : 's'} left. <Link to="/exams" style={{ color: 'var(--accent)' }}>Keep an exam forever →</Link></div>
 }
 
+const ti = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', viewBox: '0 0 24 24', 'aria-hidden': true } as const
+/** Phone navigation: the header has no room for five links, so the same destinations sit in a bottom tab bar (hidden on wider screens). */
+function TabBar() {
+  return (
+    <nav className="tabbar" aria-label="Main">
+      <NavLink to="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></NavLink>
+      <NavLink to="/practice"><svg {...ti}><path d="M5 4h11l3 3v13H5zM9 11h6M9 15h6" /></svg><span>Practice</span></NavLink>
+      <NavLink to="/mocks"><svg {...ti}><circle cx="12" cy="13" r="7" /><path d="M12 9v4l2.5 2M9.5 3h5" /></svg><span>Mocks</span></NavLink>
+      <NavLink to="/exams"><svg {...ti}><path d="M3 8l9-4 9 4-9 4zM7 10.5V15c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.5" /></svg><span>Exams</span></NavLink>
+      <NavLink to="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></NavLink>
+    </nav>
+  )
+}
+
 /** Shown while the browser has no connection. Answers are already kept on this device and sent when it is back. */
 function OfflineBar() {
   const [online, setOnline] = useState(navigator.onLine)
@@ -289,6 +303,7 @@ function Shell() {
       <UpsellModal />
       <main className="app-body"><ErrorBoundary resetKey={pathname}><Suspense fallback={<Loading />}><Outlet /></Suspense></ErrorBoundary></main>
       <SiteFooter />
+      <TabBar />
     </UnlockGateProvider>
   )
 }
