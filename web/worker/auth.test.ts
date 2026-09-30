@@ -27,7 +27,8 @@ const token = (claims: Record<string, unknown> = {}, o: { aud?: string; iss?: st
     .setIssuer(o.iss ?? `https://securetoken.google.com/${PROJECT}`).setAudience(o.aud ?? PROJECT).setExpirationTime(o.exp ?? '1h').sign(key)
 
 interface Call { method: string; url: string; body?: any }
-/** Fakes the network: Google's key endpoint (real public key for our test signer), Supabase and Razorpay via per-test handlers. */
+/** Fakes the network: Google's key endpoint (real public key for our test signer), Supabase and Razorpay via per-test handlers
+ * (a handler may return a Response to simulate an error status). */
 function network(h: { supabase?: (c: Call) => unknown; razorpay?: (c: Call) => unknown } = {}) {
   const calls: Call[] = []
   vi.stubGlobal('fetch', vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
@@ -35,8 +36,9 @@ function network(h: { supabase?: (c: Call) => unknown; razorpay?: (c: Call) => u
     if (u.includes('securetoken@system.gserviceaccount.com')) return Response.json({ keys: [jwk] })
     const c: Call = { method: init?.method ?? 'GET', url: u, body: init?.body ? JSON.parse(String(init.body)) : undefined }
     calls.push(c)
-    if (u.startsWith('https://sb.test/')) return Response.json(h.supabase?.(c) ?? [])
-    if (u.startsWith('https://api.razorpay.com/')) return Response.json(h.razorpay?.(c) ?? {})
+    const out = u.startsWith('https://sb.test/') ? (h.supabase?.(c) ?? []) : u.startsWith('https://api.razorpay.com/') ? (h.razorpay?.(c) ?? {}) : undefined
+    if (out instanceof Response) return out
+    if (out !== undefined) return Response.json(out)
     throw new Error(`unexpected fetch ${u}`)
   }))
   return calls
@@ -100,7 +102,7 @@ describe('/api/me', () => {
 })
 
 describe('/api/content', () => {
-  const rpc = (calls: Call[]) => calls.find((c) => c.url.includes('/rpc/questions_for'))!
+  const rpc = (calls: Call[]) => calls.find((c) => c.url.endsWith('/rpc/content_for'))!
   /** Supabase where the user has `trial` (ISO date or none) and owns `owned`; the RPC returns one question row. */
   const as = (trial: string | undefined, owned: string[] = []) => (c: Call) =>
     c.url.includes('/rpc/') ? [{ doc: { id: 'q1' } }] : c.url.includes('trials?uid') ? (trial ? [{ ends_at: trial }] : []) : c.url.includes('entitlements?uid') ? owned.map((exam) => ({ exam })) : []
@@ -110,18 +112,17 @@ describe('/api/content', () => {
     const calls = network({ supabase: as(future()) })
     const r = await get('/api/content?subject=phy&chapter=mech&offset=1000', await token())
     expect(await r.json()).toEqual([{ doc: { id: 'q1' } }])
-    expect(rpc(calls).body).toEqual({ owned: [], everything: true })
-    expect(rpc(calls).url).toContain('live=eq.true&subject=eq.phy&chapter=eq.mech&order=seq&limit=1000&offset=1000')
+    expect(rpc(calls).body).toEqual({ owned: [], everything: true, p_offset: 1000, p_subject: 'phy', p_chapter: 'mech' })
   })
   it('expired trial: only the exams they bought are unlocked', async () => {
     const calls = network({ supabase: as(past(), ['jam_bt']) })
     await get('/api/content?id=q1', await token())
-    expect(rpc(calls).body).toEqual({ owned: ['jam_bt'], everything: false })
+    expect(rpc(calls).body).toEqual({ owned: ['jam_bt'], everything: false, p_offset: 0, p_id: 'q1' })
   })
   it('no trial, nothing bought: nothing unlocked', async () => {
     const calls = network({ supabase: as(undefined) })
     await get('/api/content?file=pyq/x/2020.json', await token())
-    expect(rpc(calls).body).toEqual({ owned: [], everything: false })
+    expect(rpc(calls).body).toEqual({ owned: [], everything: false, p_offset: 0, p_file: 'pyq/x/2020.json' })
   })
   it('admin (verified admin email) sees everything; an unverified one does not', async () => {
     let calls = network({ supabase: as(undefined) })
@@ -130,6 +131,13 @@ describe('/api/content', () => {
     calls = network({ supabase: as(undefined) })
     await get('/api/content?id=q1', await token({ email: 'deepanshuagarwal946@gmail.com', email_verified: false }))
     expect(rpc(calls).body.everything).toBe(false)
+  })
+  it('a database error becomes a 500 whose log says what the database said (the production failure)', async () => {
+    network({ supabase: (c) => (c.url.includes('/rpc/') ? new Response('{"code":"42703","message":"column record.seq does not exist"}', { status: 400 }) : as(future())(c)) })
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect((await get('/api/content?subject=apt&chapter=reasoning', await token())).status).toBe(500)
+    expect(log.mock.calls.flat().join(' ')).toContain('content_for failed (400)')
+    expect(log.mock.calls.flat().join(' ')).toContain('column record.seq does not exist')
   })
   it('refuses free-form queries', async () => {
     network({ supabase: as(future()) })

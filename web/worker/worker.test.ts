@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { createHmac } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import worker, { captured, contentFilter, hmacOk, type Env } from './index'
+import worker, { captured, contentArgs, hmacOk, type Env } from './index'
 
 const env: Env = {
   ASSETS: { fetch: async () => new Response('{}') }, FIREBASE_PROJECT_ID: 'p', SUPABASE_URL: 'https://sb.test', SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_x',
@@ -72,20 +72,20 @@ describe('captured', () => {
   })
 })
 
-describe('contentFilter', () => {
-  const f = (q: string) => contentFilter(new URLSearchParams(q))
+describe('contentArgs', () => {
+  const f = (q: string) => contentArgs(new URLSearchParams(q))
   it('allows exactly the three request shapes', () => {
-    expect(f('file=pyq/x/2020.json')).toBe('file=eq.pyq%2Fx%2F2020.json')
-    expect(f('subject=phy&chapter=mech')).toBe('live=eq.true&subject=eq.phy&chapter=eq.mech')
-    expect(f('id=q1')).toBe('id=eq.q1')
+    expect(f('file=pyq/x/2020.json')).toEqual({ p_file: 'pyq/x/2020.json' })
+    expect(f('subject=phy&chapter=mech')).toEqual({ p_subject: 'phy', p_chapter: 'mech' })
+    expect(f('id=q1')).toEqual({ p_id: 'q1' })
   })
-  it('refuses anything else, and cannot smuggle extra filters into a value', () => {
+  it('refuses anything else, and ignores extra parameters', () => {
     expect(f('')).toBeNull()
     expect(f('subject=phy')).toBeNull()
     expect(f('select=*&limit=5')).toBeNull()
     expect(f('file=' + 'a'.repeat(201))).toBeNull()
-    expect(f('id=x&live=eq.false')).toBe('id=eq.x') // extra params are simply dropped
-    expect(f('id=x%26select%3D*')).toBe('id=eq.x%26select%3D*') // an encoded & stays inside the value
+    expect(f('id=x&live=eq.false&p_file=y')).toEqual({ p_id: 'x' }) // extra params are simply dropped
+    expect(f('id=x%26select%3D*')).toEqual({ p_id: 'x&select=*' }) // whatever the value contains stays a value (it is sent as a JSON argument)
   })
 })
 

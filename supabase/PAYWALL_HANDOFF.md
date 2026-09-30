@@ -4,7 +4,7 @@
 > This file is the original design and is kept for the reasoning. Where it differs from what shipped, the guide wins:
 > the proxy is a **Cloudflare Workers** entry (`web/worker/index.ts`, production is Workers not Pages, so no `functions/` dir);
 > entitlements/trials/payments live in **Supabase** tables (not Firestore; no service account needed, the Worker only verifies Firebase tokens);
-> locked rows reach the browser as **stubs** (a public view + `questions_for`), so the practice list can still draw locked rows;
+> locked rows reach the browser as **stubs** (a public view + `content_for`), so the practice list can still draw locked rows;
 > the `free` rule has two flags (`free`, `free_mock`) and matches `paywall.ts` exactly per exam (not "first exam wins").
 > The payment gateway (Razorpay) and a 7-day trial for verified new accounts are included.
 

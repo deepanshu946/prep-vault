@@ -67,7 +67,7 @@ Open a chapter / mock ---------> GET /api/content?... (signed in)   or   questio
 - `questions` table: closed to the public key completely.
 - `questions_public` view (guests): free questions in full (minus the written solution), free-mock questions in full, everything else
   a **stub**: id, type, number, tags, and `locked: true`. No stem, options, answer or solution ever leaves the server.
-- `questions_for(owned, everything)` function (signed-in users, called only by the Worker): trial/admin get everything, buyers get
+- `content_for(owned, everything, ...)` function (signed-in users, called only by the Worker, returns one page of rows as a single JSON value): trial/admin get everything, buyers get
   their exams in full, the rest are stubs.
 - Free preview = first 2 questions of each chapter + the 2 oldest mocks per exam. The rule exists twice (`free_flags` in
   `tools/publish_supabase.py` for the server, `paywall.ts` for instant UI). They were checked identical on the real content. If you
