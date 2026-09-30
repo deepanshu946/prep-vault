@@ -131,7 +131,7 @@ function NewHome({ index }: { index: NonNullable<ReturnType<typeof useApp>['inde
           <h2>Which exam are you preparing for?</h2>
           <p>{signedIn ? "Add your exam and the whole site follows it: practice, mocks and your dashboard. Your free trial covers every exam, so you can add more than one." : "Browse by field, add your exam and the site is built around it. Try free questions and mocks before you pay anything."}</p>
         </div>
-        <Catalog />
+        <Catalog tiles />
       </section>
     </div>
   )
@@ -351,7 +351,7 @@ function FocusHome() {
 
         <details className="explore-other">
           <summary><b>Explore other exams</b><span className="muted">Browse all {Object.keys(tax.exams).length}+ by field, anytime</span></summary>
-          <Catalog compact />
+          <Catalog compact tiles />
         </details>
       </div>
 
