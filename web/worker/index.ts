@@ -42,7 +42,11 @@ async function whoIs(req: Request, env: Env): Promise<Who | null> {
     const { payload } = await jwtVerify(token, jwks, { issuer: `https://securetoken.google.com/${env.FIREBASE_PROJECT_ID}`, audience: env.FIREBASE_PROJECT_ID })
     const verified = payload.email_verified === true
     return payload.sub ? { uid: payload.sub, verified, admin: verified && payload.email === ADMIN_EMAIL } : null
-  } catch { return null }
+  } catch (e) {
+    // Why a login was refused (wrong/missing FIREBASE_PROJECT_ID shows as an "iss"/"aud" claim error). Never log the token itself.
+    console.error('ID token rejected:', (e as Error).message, env.FIREBASE_PROJECT_ID ? '' : '(FIREBASE_PROJECT_ID is not set)')
+    return null
+  }
 }
 
 // ---------------- Supabase (PostgREST, service role) ----------------
