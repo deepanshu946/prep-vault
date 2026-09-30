@@ -14,6 +14,11 @@ export interface Backend {
   signInEmail(email: string, password: string): Promise<void>
   signUpEmail(name: string, email: string, password: string): Promise<void>
   resetPassword(email: string): Promise<void>
+  /** Firebase ID token for the server API (null in local mode). `force` re-mints it, e.g. after the email got verified. */
+  idToken(force?: boolean): Promise<string | null>
+  sendVerification(): Promise<void>
+  /** Re-reads the account from Firebase (did they click the verification link yet?). */
+  reloadUser(): Promise<User | null>
   signOut(): Promise<void>
   load(uid: string): Promise<UserData>
   saveProfile(uid: string, p: Profile): Promise<void>
@@ -33,7 +38,7 @@ const config = {
   storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET, messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID, appId: env.VITE_FIREBASE_APP_ID,
 }
 const emptyStats = (): Stats => ({ sub: {}, days: [] })
-const emptyData = (name: string): UserData => ({ profile: { name, targets: [], entitlements: [] }, stats: emptyStats(), attempts: [], bookmarks: [], mocks: [] })
+const emptyData = (name: string): UserData => ({ profile: { name, targets: [] }, stats: emptyStats(), attempts: [], bookmarks: [], mocks: [] })
 
 // One attempt = one string "qid|ok|ms|at|mode|file|subject/chapter/subtopic|exam,exam" (Firestore can't nest arrays).
 // ponytail: a month doc holds ~9k of these before Firestore's 1 MB limit; split months into parts if anyone gets close.
@@ -98,6 +103,7 @@ export function localBackend(): Backend {
     mode: 'local',
     onUser(cb) { cb(user); return () => {} },
     signInGoogle: unsupported, signInEmail: unsupported, signUpEmail: unsupported, resetPassword: unsupported,
+    async idToken() { return null }, async sendVerification() {}, async reloadUser() { return null },
     async signOut() {},
     async load(uid) {
       const old = get(key(uid), {}) as { attempts?: Attempt[] }
@@ -125,7 +131,7 @@ async function firebaseBackend(): Promise<Backend> {
   const [{ initializeApp }, A, F] = await Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/firestore')])
   const app = initializeApp(config)
   const auth = A.getAuth(app), db = F.getFirestore(app)
-  const toUser = (u: import('firebase/auth').User): User => ({ uid: u.uid, name: u.displayName || u.email?.split('@')[0] || 'Student', email: u.email ?? undefined })
+  const toUser = (u: import('firebase/auth').User): User => ({ uid: u.uid, name: u.displayName || u.email?.split('@')[0] || 'Student', email: u.email ?? undefined, verified: u.emailVerified })
   const col = (uid: string, name: string) => F.collection(db, 'users', uid, name)
   const all = async <T,>(uid: string, name: string) => (await F.getDocs(col(uid, name))).docs.map((d) => d.data() as T)
   // Unsaved answers are mirrored to localStorage, so a crash or killed tab loses nothing: they are re-sent at the next sign-in.
@@ -152,8 +158,12 @@ async function firebaseBackend(): Promise<Backend> {
     async signUpEmail(name, e, p) {
       const c = await A.createUserWithEmailAndPassword(auth, e, p)
       await A.updateProfile(c.user, { displayName: name })
+      await A.sendEmailVerification(c.user).catch((e) => console.error('Verification email failed', e)) // can be resent from the banner
     },
     resetPassword: (e) => A.sendPasswordResetEmail(auth, e),
+    async idToken(force) { return (await auth.currentUser?.getIdToken(force)) ?? null },
+    async sendVerification() { if (auth.currentUser) await A.sendEmailVerification(auth.currentUser) },
+    async reloadUser() { if (!auth.currentUser) return null; await auth.currentUser.reload(); return toUser(auth.currentUser) },
     async signOut() { await buf.flush(); await A.signOut(auth) },
     async load(uid) {
       let pending: Attempt[] = []
@@ -188,7 +198,7 @@ async function firebaseBackend(): Promise<Backend> {
 
 const MERGED_KEY = (uid: string) => `qb:merged:${uid}`
 /**
- * One-time migration: a guest who practised, bookmarked or bought an exam before creating a real account
+ * One-time migration: a guest who practised or bookmarked before creating a real account
  * must not lose it. Called the first time a real Firebase sign-in loads (see state.tsx); a no-op after
  * the first successful run for that account, and a no-op if this browser never had any guest data.
  * `setGuest(false)` only clears the guest flag and reloads — it never touches this browser's `qb:local*`
@@ -199,13 +209,12 @@ export async function migrateGuestData(b: Backend, uid: string): Promise<void> {
   try { if (localStorage.getItem(MERGED_KEY(uid))) return } catch { return }
   let guest: UserData
   try { guest = await localBackend().load('local') } catch { return }
-  const hasGuestData = guest.attempts.length || guest.bookmarks.length || guest.mocks.length || guest.profile.targets.length || guest.profile.entitlements.length
+  const hasGuestData = guest.attempts.length || guest.bookmarks.length || guest.mocks.length || guest.profile.targets.length
   if (!hasGuestData) { try { localStorage.setItem(MERGED_KEY(uid), '1') } catch {}; return }
   const existing = await b.load(uid)
   await b.saveProfile(uid, {
     name: existing.profile.name,
     targets: [...new Set([...existing.profile.targets, ...guest.profile.targets])],
-    entitlements: [...new Set([...existing.profile.entitlements, ...guest.profile.entitlements])],
   })
   if (guest.attempts.length) await b.addAttempts(uid, guest.attempts)
   for (const bm of guest.bookmarks) await b.setBookmark(uid, bm, true)
@@ -221,9 +230,10 @@ export async function migrateGuestData(b: Backend, uid: string): Promise<void> {
 /** Guest mode: local mode (this browser only) even when Firebase is configured. Switching reloads the app. */
 const GUEST = 'qb:guest'
 export const isGuest = (() => { try { return localStorage.getItem(GUEST) === '1' } catch { return false } })()
-export function setGuest(on: boolean) {
+/** `next`: path to return to after signing in (Login reads `?next=`), e.g. the unlock page a guest came from. */
+export function setGuest(on: boolean, next?: string) {
   try { if (on) localStorage.setItem(GUEST, '1'); else localStorage.removeItem(GUEST) } catch {}
-  location.assign(on ? '/' : '/login')
+  location.assign(on ? '/' : next ? `/login?next=${encodeURIComponent(next)}` : '/login')
 }
 export const firebaseConfigured = !!(config.apiKey && config.projectId)
 export const backend: Promise<Backend> = firebaseConfigured && !isGuest ? firebaseBackend() : Promise.resolve(localBackend())

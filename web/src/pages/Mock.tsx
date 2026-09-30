@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
-import { useApp, useOwnedExams } from '../state'
+import { useAccess, useApp } from '../state'
 import { Question } from '../components/Question'
 import { activeMock, lastResult, Loading } from '../components/ui'
 import { examsOf, loadFile, paperTitle } from '../lib/content'
@@ -29,7 +29,7 @@ function ruleOf(qs: Q[]) {
 export function Mock() {
   const { exam, paper: paperKey } = useParams()
   const { index, data, user, saveMock, addAttempts } = useApp()
-  const owned = useOwnedExams()
+  const access = useAccess()
   const nav = useNavigate()
   const paper = index?.papers.find((p) => p.exam === exam && (p.paper ?? String(p.year)) === paperKey)
   const [doc, setDoc] = useState<ContentFile | null>(null)
@@ -83,9 +83,11 @@ export function Mock() {
   // Once legitimately started/finished, a paper stays reachable even if the free-mock set later shifts (e.g. an
   // older paper gets backfilled) — nobody should lose access to a mock they already attempted.
   const alreadyAttempted = data.mocks.some((m) => m.file === paper.file)
-  if (!alreadyAttempted && !isMockUnlocked(index.papers, paper.exam, paper.file, owned)) return <Navigate to={`/exams/${paper.exam}/unlock`} replace />
+  if (!alreadyAttempted && !isMockUnlocked(index.papers, paper.exam, paper.file, access)) return <Navigate to={`/exams/${paper.exam}/unlock`} replace />
   if (err) return <div className="app-body err">{err}</div>
   if (!doc) return <Loading what="Loading paper" />
+  // The server withheld this paper (e.g. the trial ended mid-mock): the client's prediction above can be stale, this is the truth.
+  if (doc.questions.some((q) => q.locked)) return <Navigate to={`/exams/${paper.exam}/unlock`} replace />
   const meta = doc.meta, secs = meta.sections?.length ? meta.sections : [{ id: '', name: 'All questions', type: 'mcq' as const }]
   const title = `${index.taxonomy.exams[paper.exam] ?? paper.exam} ${paperTitle(paper)}`, jee = meta.interface === 'jee'
 

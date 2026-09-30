@@ -22,7 +22,8 @@ export function Login() {
   const [up, setUp] = useState(sp.get('mode') === 'signup')
   const [name, setName] = useState(''), [email, setEmail] = useState(''), [pw, setPw] = useState('')
   const [err, setErr] = useState(''), [note, setNote] = useState(''), [busy, setBusy] = useState(false), [show, setShow] = useState(false)
-  if (user && !user.local) return <Navigate to="/" replace />
+  const next = /^\/(?!\/)/.test(sp.get('next') ?? '') ? sp.get('next')! : '/' // same-site paths only: no open redirect
+  if (user && !user.local) return <Navigate to={next} replace />
   const local = be?.mode === 'local'
   const run = (f: () => Promise<void>) => { setErr(''); setNote(''); setBusy(true); f().catch((e) => setErr(msg(e))).finally(() => setBusy(false)) }
   const submit = (e: FormEvent) => { e.preventDefault(); run(() => (up ? be!.signUpEmail(name, email, pw) : be!.signInEmail(email, pw))) }
@@ -34,7 +35,7 @@ export function Login() {
         <span className="brand" style={{ marginBottom: 18 }}><Logo /><span className="brand-name">Prep Vault</span></span>
         <form className="login-form" onSubmit={submit}>
           {local && (firebaseConfigured
-            ? <div className="warnbox"><b>Guest mode.</b> Progress stays in this browser. <button type="button" className="linkbtn" style={{ color: 'var(--accent)', margin: 0 }} onClick={() => setGuest(false)}>Sign in instead</button> · <Link to="/">Continue as guest →</Link></div>
+            ? <div className="warnbox"><b>Guest mode.</b> Progress stays in this browser. <button type="button" className="linkbtn" style={{ color: 'var(--accent)', margin: 0 }} onClick={() => setGuest(false, next === '/' ? undefined : next)}>Sign in instead</button> · <Link to="/">Continue as guest →</Link></div>
             : <div className="warnbox"><b>Local mode.</b> Firebase isn't configured, so sign-in is disabled and progress stays in this browser. <Link to="/">Continue locally →</Link></div>)}
 
           <div className="seg" role="tablist">

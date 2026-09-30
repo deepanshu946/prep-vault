@@ -75,4 +75,5 @@ function adminReview(): Plugin {
 }
 
 // KaTeX + markdown make the main chunk ~750 kB (230 kB gzipped); fine for this app.
-export default defineConfig({ plugins: [react(), adminReview()], build: { chunkSizeWarningLimit: 1000 } })
+// Dev: /api is the Worker; run `npx wrangler dev` (port 8787) next to `npm run dev`.
+export default defineConfig({ plugins: [react(), adminReview()], build: { chunkSizeWarningLimit: 1000 }, server: { proxy: { '/api': 'http://localhost:8787' } } })

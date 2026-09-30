@@ -1,0 +1,193 @@
+/**
+ * Cloudflare Worker in front of the static site (wrangler.jsonc: only /api/* reaches it, everything else is the SPA).
+ * The browser is never trusted for access: this is the one place that knows who paid, who is on a trial, and what
+ * a viewer may read. State lives in Supabase (tables in supabase/schema.sql, service-role key only); identity comes
+ * from verifying the Firebase ID token the browser sends.
+ *
+ *   GET  /api/me                 -> { exams, trialEndsAt }  (starts the trial on a verified account's first call)
+ *   GET  /api/content?...        -> questions as this viewer may see them (locked ones as stubs); signed-in viewers only, guests use the public view
+ *   POST /api/checkout {exam}    -> creates a Razorpay order, price set here
+ *   POST /api/verify {...}       -> checks Razorpay's signature for the payment the browser just made, grants the exam
+ *   POST /api/razorpay-webhook   -> same grant, straight from Razorpay (covers a closed tab)
+ */
+import { createRemoteJWKSet, jwtVerify } from 'jose'
+
+export interface Env {
+  ASSETS: { fetch(r: Request): Promise<Response> }
+  FIREBASE_PROJECT_ID: string
+  SUPABASE_URL: string
+  SUPABASE_SERVICE_ROLE_KEY: string
+  RAZORPAY_KEY_ID: string
+  RAZORPAY_KEY_SECRET: string
+  RAZORPAY_WEBHOOK_SECRET: string
+}
+
+// Keep in sync with web/src/lib/paywall.ts (TRIAL_DAYS, UNLOCK_PRICE_INR), which only *displays* them.
+const TRIAL_DAYS = 7
+const PRICE_INR = 499
+const DAY = 86400000
+
+const jwks = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'))
+const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+const eq = encodeURIComponent
+
+// ---------------- identity ----------------
+// Same admin as web/src/lib/admin.ts and firestore.rules: sees every question (the review/reports page loads them by id).
+const ADMIN_EMAIL = 'deepanshuagarwal946@gmail.com'
+export interface Who { uid: string; verified: boolean; admin: boolean }
+async function whoIs(req: Request, env: Env): Promise<Who | null> {
+  const token = /^Bearer (.+)$/.exec(req.headers.get('Authorization') ?? '')?.[1]
+  if (!token) return null
+  try {
+    const { payload } = await jwtVerify(token, jwks, { issuer: `https://securetoken.google.com/${env.FIREBASE_PROJECT_ID}`, audience: env.FIREBASE_PROJECT_ID })
+    const verified = payload.email_verified === true
+    return payload.sub ? { uid: payload.sub, verified, admin: verified && payload.email === ADMIN_EMAIL } : null
+  } catch { return null }
+}
+
+// ---------------- Supabase (PostgREST, service role) ----------------
+const headers = (env: Env, extra: Record<string, string> = {}) => {
+  const k = env.SUPABASE_SERVICE_ROLE_KEY // new sb_secret_ keys are apikey-only, legacy JWT keys also go in Authorization
+  return { apikey: k, ...(k.startsWith('eyJ') ? { Authorization: `Bearer ${k}` } : {}), 'Content-Type': 'application/json', ...extra }
+}
+async function read<T>(env: Env, path: string): Promise<T[]> {
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { headers: headers(env) })
+  if (!r.ok) throw new Error(`Supabase read ${path.split('?')[0]} failed (${r.status})`)
+  return r.json()
+}
+async function write(env: Env, path: string, method: 'POST' | 'PATCH', body: unknown, prefer = 'return=minimal') {
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { method, headers: headers(env, { Prefer: prefer }), body: JSON.stringify(body) })
+  if (!r.ok) throw new Error(`Supabase write ${path.split('?')[0]} failed (${r.status})`)
+}
+
+// ---------------- Razorpay ----------------
+const hex = (s: string) => Uint8Array.from(s.match(/../g)?.map((b) => parseInt(b, 16)) ?? [])
+/** Constant-time HMAC-SHA256 check of a hex signature (crypto.subtle.verify compares in constant time). */
+export async function hmacOk(secret: string, message: string, signatureHex: string): Promise<boolean> {
+  if (!/^[0-9a-f]{64}$/i.test(signatureHex)) return false
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify'])
+  return crypto.subtle.verify('HMAC', key, hex(signatureHex), new TextEncoder().encode(message))
+}
+
+/** Asks Razorpay itself (not the browser) whether this payment is real, for this order and amount, and has the money collected.
+ * A payment that is only "authorized" (the dashboard's capture setting is manual, or delayed) is captured here, so access never
+ * depends on that setting. The HMAC alone proves Razorpay issued the ids, not that the amount is right or the money moved. */
+export async function captured(env: Env, paymentId: string, orderId: string, amount: number): Promise<boolean> {
+  const h = { Authorization: `Basic ${btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`)}`, 'Content-Type': 'application/json' }
+  const call = async (path: string, init?: RequestInit) => (await fetch(`https://api.razorpay.com/v1/payments/${eq(paymentId)}${path}`, { ...init, headers: h })).json() as Promise<{ status?: string; order_id?: string; amount?: number; currency?: string }>
+  let p = await call('')
+  if (p.order_id !== orderId || p.amount !== amount) return false
+  if (p.status === 'authorized') p = await call('/capture', { method: 'POST', body: JSON.stringify({ amount: p.amount, currency: p.currency }) })
+  return p.status === 'captured'
+}
+
+/** Marks an order paid and gives its user the exam. Safe to run twice (verify and webhook both call it).
+ * `uid`: when set, the order must belong to that user. `amount`: when set, must equal what we asked for.
+ * `confirm`: ask Razorpay whether the money is really collected first (the browser path; the webhook already says so). */
+async function grant(env: Env, orderId: string, paymentId: string, check: { uid?: string; amount?: number; confirm?: boolean } = {}): Promise<boolean> {
+  const [p] = await read<{ uid: string; exam: string; amount: number }>(env, `payments?order_id=eq.${eq(orderId)}&select=uid,exam,amount`)
+  if (!p || (check.uid && p.uid !== check.uid) || (check.amount !== undefined && check.amount !== p.amount)) return false
+  if (check.confirm && !(await captured(env, paymentId, orderId, p.amount))) return false
+  await write(env, `payments?order_id=eq.${eq(orderId)}`, 'PATCH', { status: 'paid', payment_id: paymentId })
+  await write(env, 'entitlements?on_conflict=uid,exam', 'POST', { uid: p.uid, exam: p.exam, order_id: orderId }, 'resolution=ignore-duplicates,return=minimal')
+  return true
+}
+
+// Exam ids come from the same index.json the site ships, so /api/checkout can't be asked to sell an exam that doesn't exist.
+let examIds: Promise<Set<string>> | undefined
+const knownExams = (env: Env, req: Request) => (examIds ??= env.ASSETS.fetch(new Request(new URL('/content/index.json', req.url)))
+  .then((r) => r.json() as Promise<{ taxonomy: { exams: Record<string, unknown> } }>).then((i) => new Set(Object.keys(i.taxonomy.exams))).catch((e) => { examIds = undefined; throw e }))
+
+// ---------------- routes ----------------
+async function me(env: Env, who: Who) {
+  const [trial, owned] = await Promise.all([
+    read<{ ends_at: string }>(env, `trials?uid=eq.${eq(who.uid)}&select=ends_at`),
+    read<{ exam: string }>(env, `entitlements?uid=eq.${eq(who.uid)}&select=exam`),
+  ])
+  let ends = trial[0]?.ends_at
+  if (!ends && who.verified) { // first call of a verified account: the trial starts now (ignore-duplicates: two tabs can't restart it)
+    await write(env, 'trials?on_conflict=uid', 'POST', { uid: who.uid, ends_at: new Date(Date.now() + TRIAL_DAYS * DAY).toISOString() }, 'resolution=ignore-duplicates,return=minimal')
+    ends = (await read<{ ends_at: string }>(env, `trials?uid=eq.${eq(who.uid)}&select=ends_at`))[0]?.ends_at
+  }
+  return json({ exams: owned.map((r) => r.exam), trialEndsAt: ends ? Date.parse(ends) : 0 })
+}
+
+async function checkout(req: Request, env: Env, who: Who) {
+  const { exam } = (await req.json().catch(() => ({}))) as { exam?: string }
+  if (!exam || !(await knownExams(env, req)).has(exam)) return json({ error: 'Unknown exam.' }, 400)
+  if ((await read(env, `entitlements?uid=eq.${eq(who.uid)}&exam=eq.${eq(exam)}&select=exam`)).length) return json({ error: 'You already own this exam.' }, 409)
+  const r = await fetch('https://api.razorpay.com/v1/orders', {
+    method: 'POST',
+    headers: { Authorization: `Basic ${btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`)}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ amount: PRICE_INR * 100, currency: 'INR', receipt: `pv_${crypto.randomUUID().slice(0, 12)}`, notes: { uid: who.uid, exam } }),
+  })
+  if (!r.ok) { console.error('Razorpay order failed', r.status, await r.text()); return json({ error: 'Could not start the payment. Try again in a moment.' }, 502) }
+  const order = (await r.json()) as { id: string; amount: number; currency: string }
+  await write(env, 'payments', 'POST', { order_id: order.id, uid: who.uid, exam, amount: order.amount })
+  return json({ orderId: order.id, keyId: env.RAZORPAY_KEY_ID, amount: order.amount, currency: order.currency })
+}
+
+async function verify(req: Request, env: Env, who: Who) {
+  const b = (await req.json().catch(() => ({}))) as { razorpay_order_id?: string; razorpay_payment_id?: string; razorpay_signature?: string }
+  if (!b.razorpay_order_id || !b.razorpay_payment_id || !b.razorpay_signature) return json({ error: 'Bad request.' }, 400)
+  if (!(await hmacOk(env.RAZORPAY_KEY_SECRET, `${b.razorpay_order_id}|${b.razorpay_payment_id}`, b.razorpay_signature))) return json({ error: 'Payment signature did not match.' }, 400)
+  return (await grant(env, b.razorpay_order_id, b.razorpay_payment_id, { uid: who.uid, confirm: true })) ? json({ ok: true }) : json({ error: 'We could not confirm this payment yet.' }, 404)
+}
+
+async function webhook(req: Request, env: Env) {
+  const raw = await req.text()
+  if (!(await hmacOk(env.RAZORPAY_WEBHOOK_SECRET, raw, req.headers.get('X-Razorpay-Signature') ?? ''))) return json({ error: 'Bad signature.' }, 401)
+  const ev = JSON.parse(raw) as { event: string; payload?: { payment?: { entity?: { id: string; order_id?: string; amount: number } } } }
+  const pay = ev.payload?.payment?.entity
+  // Only captured money counts; other events (failed, refunded, ...) are acknowledged and ignored. A Supabase failure throws -> 500 -> Razorpay retries.
+  if ((ev.event === 'payment.captured' || ev.event === 'order.paid') && pay?.order_id) await grant(env, pay.order_id, pay.id, { amount: pay.amount })
+  return json({ ok: true })
+}
+
+/** PostgREST filter for one of exactly three request shapes (?file= | ?subject=&chapter= | ?id=), or null. No free-form queries get through. */
+export function contentFilter(p: URLSearchParams): string | null {
+  const ok = (k: string) => { const v = p.get(k); return v && v.length <= 200 ? eq(v) : null }
+  const [file, subject, chapter, id] = ['file', 'subject', 'chapter', 'id'].map(ok)
+  if (file) return `file=eq.${file}`
+  if (subject && chapter) return `live=eq.true&subject=eq.${subject}&chapter=eq.${chapter}`
+  if (id) return `id=eq.${id}`
+  return null
+}
+
+/** One page (<=1000 rows, `offset` from the caller) of questions as this viewer may see them, streamed straight from Supabase.
+ * The database decides what is locked (questions_for in schema.sql): trial and admin see everything, buyers see their exams in full,
+ * everything else comes back as stubs. Nothing is parsed here, so a big chapter costs almost no CPU. */
+async function content(url: URL, env: Env, who: Who) {
+  const filter = contentFilter(url.searchParams)
+  if (!filter) return json({ error: 'Bad request.' }, 400)
+  const offset = Math.max(0, parseInt(url.searchParams.get('offset') ?? '0', 10) || 0)
+  const [trial, owned] = await Promise.all([
+    read<{ ends_at: string }>(env, `trials?uid=eq.${eq(who.uid)}&select=ends_at`),
+    read<{ exam: string }>(env, `entitlements?uid=eq.${eq(who.uid)}&select=exam`),
+  ])
+  const everything = who.admin || (!!trial[0] && Date.parse(trial[0].ends_at) > Date.now())
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/questions_for?select=doc&${filter}&order=seq&limit=1000&offset=${offset}`, {
+    method: 'POST', headers: headers(env), body: JSON.stringify({ owned: owned.map((o) => o.exam), everything }),
+  })
+  if (!r.ok) throw new Error(`questions_for failed (${r.status})`)
+  return new Response(r.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url), { pathname } = url
+    try {
+      if (pathname === '/api/razorpay-webhook' && req.method === 'POST') return await webhook(req, env)
+      const route = { '/api/me': 'GET', '/api/content': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST' }[pathname]
+      if (!route) return json({ error: 'Not found.' }, 404)
+      if (req.method !== route) return json({ error: 'Method not allowed.' }, 405)
+      const who = await whoIs(req, env)
+      if (!who) return json({ error: 'Sign in first.' }, 401)
+      if (pathname === '/api/content') return await content(url, env, who)
+      return pathname === '/api/me' ? await me(env, who) : pathname === '/api/checkout' ? await checkout(req, env, who) : await verify(req, env, who)
+    } catch (e) {
+      console.error(pathname, e)
+      return json({ error: 'Something went wrong. Try again.' }, 500)
+    }
+  },
+}

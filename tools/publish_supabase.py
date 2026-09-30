@@ -5,19 +5,24 @@ Git stays the source of truth; run after tools/build_all.py (and `npm run conten
   python3 tools/publish_supabase.py --dry-run   build rows offline and check them against web/public/content/chapters (no network)
   python3 tools/publish_supabase.py --db        upsert papers+questions, then delete rows from older publishes
   python3 tools/publish_supabase.py --images    upload missing/changed content/img/** to S3 (needs boto3: python3 -m venv .venv && .venv/bin/pip install boto3)
-  python3 tools/publish_supabase.py --verify    read every chapter/paper back from Supabase and compare with the built shards
+  python3 tools/publish_supabase.py --verify    read every chapter/paper back from Supabase and compare with the built shards,
+                                                then test with the PUBLIC key that locked questions are closed (needs SUPABASE_ANON_KEY)
 No flag = --db --images. Config: env vars or repo-root .env.publish (git-ignored):
   SUPABASE_URL, SUPABASE_SERVICE_KEY (write), SUPABASE_ANON_KEY (optional, --verify uses it to test the public path)
   S3_BUCKET, S3_REGION (default ap-south-1), S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY (an IAM user limited to this bucket)
 """
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
 SHARDS = REPO / "web" / "public" / "content" / "chapters"
 PAGE = 1000  # Supabase caps a response at 1000 rows
+# Free preview. MUST equal FREE_MOCKS_PER_EXAM / FREE_QUESTIONS_PER_CHAPTER in web/src/lib/paywall.ts (no shared source; change both).
+FREE_MOCKS_PER_EXAM = 2
+FREE_QUESTIONS_PER_CHAPTER = 2
 
 
 def load_env():
@@ -58,7 +63,48 @@ def build_rows(build_id):
                 questions.append({"id": q["id"], "file": file, "seq": len(questions), "subject": q["subject"], "chapter": q["chapter"],
                                   "exams": [meta["exam"]] if meta.get("exam") else q.get("exam_tags") or [],  # same rule as examsOf() in content.ts
                                   "live": live, "doc": norm({**q, "file": file}), "build": build_id})
+    free_flags(papers, questions)
     return papers, questions
+
+
+def paper_day(meta):
+    """paperDate() in paywall.ts: the paper's date, else 1 Jan of its year (only the order matters)."""
+    return date.fromisoformat(meta.get("date") or f"{meta['year']}-01-01").toordinal()
+
+
+def free_flags(papers, questions):
+    """Sets row['free'] and row['free_mock'] by the same rules as freeMockFiles / freeQuestionIds in web/src/lib/paywall.ts.
+    free_mock: the question is in one of the exam's oldest FREE_MOCKS_PER_EXAM papers (ties: file name, like the site's index order).
+    free: among the first FREE_QUESTIONS_PER_CHAPTER live questions (seq order) of its subject/chapter that count for some exam."""
+    by_exam = {}
+    for p in papers:
+        if p["meta"].get("exam"):
+            by_exam.setdefault(p["meta"]["exam"], []).append(p)
+    free_files = {p["file"] for ps in by_exam.values() for p in sorted(ps, key=lambda p: (paper_day(p["meta"]), p["file"]))[:FREE_MOCKS_PER_EXAM]}
+    taken = {}
+    for r in questions:
+        r["free_mock"], r["free"] = r["file"] in free_files, False
+        if not r["live"]:
+            continue
+        for e in r["exams"]:
+            k = (e, r["subject"], r["chapter"])
+            if taken.get(k, 0) < FREE_QUESTIONS_PER_CHAPTER:
+                r["free"], taken[k] = True, taken.get(k, 0) + 1
+
+
+def free_report(questions):
+    """Per-exam split for --dry-run: how many questions are free preview / in a free mock / locked."""
+    per = {}
+    for r in questions:
+        for e in r["exams"] or ["(none)"]:
+            c = per.setdefault(e, [0, 0, 0, 0])
+            c[0] += 1
+            c[1] += r["free"]
+            c[2] += r["free_mock"]
+            c[3] += not (r["free"] or r["free_mock"])
+    print("exam: total | free preview | in free mock | fully locked")
+    for e, c in sorted(per.items()):
+        print(f"  {e}: {c[0]} | {c[1]} | {c[2]} | {c[3]}")
 
 
 def norm(x):
@@ -160,8 +206,39 @@ def publish_db():
     print(f"published {len(papers)} papers, {len(questions)} questions (build {build_id})")
 
 
+def check_public(local):
+    """The security boundary, tested for real with the public (anon) key. Returns the number of failures."""
+    anon = os.environ.get("SUPABASE_ANON_KEY")
+    if not anon:
+        print("[public] SKIPPED: set SUPABASE_ANON_KEY to test what the public key can read")
+        return 1
+    bad = 0
+    body, _ = rest("GET", "questions?select=id&limit=1", anon)
+    if json.loads(body):
+        print("[public] FAIL: the anon key can still read the questions table (run supabase/lock_questions.sql)")
+        bad += 1
+    locked = [r for r in local if not (r["free"] or r["free_mock"])]
+    _, hdr = rest("GET", "questions_public?select=id&doc->>locked=eq.true&limit=1", anon, prefer="count=exact")
+    n = int(hdr["Content-Range"].split("/")[1])
+    if n != len(locked):
+        print(f"[public] FAIL: {n} locked stubs in questions_public, expected {len(locked)}")
+        bad += 1
+    for r in locked[:3]:  # a locked question must reveal nothing but the stub
+        doc = json.loads(rest("GET", f"questions_public?select=doc&id=eq.{urllib.parse.quote(r['id'])}", anon)[0])[0]["doc"]
+        if set(doc) - {"id", "number", "section", "subject", "chapter", "subtopic", "type", "exam_tags", "file", "verified", "source_label", "stem", "locked"} or doc.get("stem") == r["doc"].get("stem"):
+            print(f"[public] FAIL: locked question {r['id']} leaks fields: {sorted(doc)}")
+            bad += 1
+    for r in [r for r in local if r["free"] and not r["free_mock"]][:3]:  # free preview: no written solution
+        doc = json.loads(rest("GET", f"questions_public?select=doc&id=eq.{urllib.parse.quote(r['id'])}", anon)[0])[0]["doc"]
+        if "solution" in doc:
+            print(f"[public] FAIL: free-preview question {r['id']} still carries its solution")
+            bad += 1
+    print(f"[public] {len(locked)} locked stubs checked, {bad} failures")
+    return bad
+
+
 def verify_db():
-    key = os.environ.get("SUPABASE_ANON_KEY") or need("SUPABASE_SERVICE_KEY")[0]
+    key = need("SUPABASE_SERVICE_KEY")[0]  # full docs: the questions table is closed to the public key
     q = "select=doc&order=seq"
     _, hdr = rest("GET", f"questions?select=id&live=eq.true&limit=1", key, prefer="count=exact")
     db_live = int(hdr["Content-Range"].split("/")[1])
@@ -185,6 +262,7 @@ def verify_db():
             print(f"[db files] MISMATCH {file}: local {len(want)} vs {len(have)}")
             bad += 1
     print(f"[db files] {len(by_file)} files compared")
+    bad += check_public(local)
     sys.exit(1 if bad else 0)
 
 
@@ -221,6 +299,7 @@ if __name__ == "__main__":
         papers, questions = build_rows("dry")
         print(f"{len(papers)} papers, {len(questions)} questions, {sum(r['live'] for r in questions)} live")
         bad = compare_shards(shard_docs(questions), "dry-run", {p["file"]: p["meta"] for p in papers})
+        free_report(questions)
         publish_images(dry=True)
         sys.exit(1 if bad else 0)
     if "--verify" in a:

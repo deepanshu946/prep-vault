@@ -1,0 +1,120 @@
+/// <reference types="node" />
+import { createHmac } from 'node:crypto'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import worker, { captured, contentFilter, hmacOk, type Env } from './index'
+
+const env: Env = {
+  ASSETS: { fetch: async () => new Response('{}') }, FIREBASE_PROJECT_ID: 'p', SUPABASE_URL: 'https://sb.test', SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_x',
+  RAZORPAY_KEY_ID: 'rzp_test_x', RAZORPAY_KEY_SECRET: 'keysecret', RAZORPAY_WEBHOOK_SECRET: 'whsecret',
+}
+const sign = (secret: string, msg: string) => createHmac('sha256', secret).update(msg).digest('hex')
+
+/** Fakes Supabase: `payments` lookups return one 499-rupee order; every call is recorded. */
+function fakeSupabase() {
+  const calls: string[] = []
+  vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+    calls.push(`${init?.method ?? 'GET'} ${url.replace('https://sb.test/rest/v1/', '').split('?')[0]}`)
+    return Response.json(url.includes('payments?') && !init?.method ? [{ uid: 'u1', exam: 'x', amount: 49900 }] : [])
+  }))
+  return calls
+}
+const hook = (body: object, secret = env.RAZORPAY_WEBHOOK_SECRET) => {
+  const raw = JSON.stringify(body)
+  return new Request('https://site.test/api/razorpay-webhook', { method: 'POST', body: raw, headers: { 'X-Razorpay-Signature': sign(secret, raw) } })
+}
+const capturedEvent = (amount: number) => ({ event: 'payment.captured', payload: { payment: { entity: { id: 'pay_1', order_id: 'order_1', amount } } } })
+
+afterEach(() => vi.unstubAllGlobals())
+
+describe('hmacOk', () => {
+  it('accepts the right signature only', async () => {
+    const good = sign('keysecret', 'order_1|pay_1')
+    expect(await hmacOk('keysecret', 'order_1|pay_1', good)).toBe(true)
+    expect(await hmacOk('keysecret', 'order_1|pay_2', good)).toBe(false)
+    expect(await hmacOk('other', 'order_1|pay_1', good)).toBe(false)
+    expect(await hmacOk('keysecret', 'order_1|pay_1', 'not-hex')).toBe(false)
+  })
+})
+
+describe('captured', () => {
+  /** Fakes Razorpay's payments API: a payment in `status`; POST .../capture flips it to captured. */
+  function fakeRazorpay(status: string, over: object = {}) {
+    const calls: string[] = []
+    const pay = { id: 'pay_1', order_id: 'order_1', amount: 49900, currency: 'INR', status, ...over }
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      calls.push(`${init?.method ?? 'GET'} ${url.replace('https://api.razorpay.com/v1/payments/', '')}`)
+      if (init?.method === 'POST') pay.status = 'captured'
+      return Response.json(pay)
+    }))
+    return calls
+  }
+  it('already captured: true, nothing to capture', async () => {
+    const calls = fakeRazorpay('captured')
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(true)
+    expect(calls).toEqual(['GET pay_1'])
+  })
+  it('only authorized: we capture it ourselves', async () => {
+    const calls = fakeRazorpay('authorized')
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(true)
+    expect(calls).toEqual(['GET pay_1', 'POST pay_1/capture'])
+  })
+  it('wrong order or wrong amount: false and nothing captured', async () => {
+    let calls = fakeRazorpay('authorized', { order_id: 'order_other' })
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(false)
+    expect(calls).toEqual(['GET pay_1'])
+    calls = fakeRazorpay('authorized', { amount: 100 })
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(false)
+    expect(calls).toEqual(['GET pay_1'])
+  })
+  it('failed payment: false', async () => {
+    fakeRazorpay('failed')
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(false)
+  })
+})
+
+describe('contentFilter', () => {
+  const f = (q: string) => contentFilter(new URLSearchParams(q))
+  it('allows exactly the three request shapes', () => {
+    expect(f('file=pyq/x/2020.json')).toBe('file=eq.pyq%2Fx%2F2020.json')
+    expect(f('subject=phy&chapter=mech')).toBe('live=eq.true&subject=eq.phy&chapter=eq.mech')
+    expect(f('id=q1')).toBe('id=eq.q1')
+  })
+  it('refuses anything else, and cannot smuggle extra filters into a value', () => {
+    expect(f('')).toBeNull()
+    expect(f('subject=phy')).toBeNull()
+    expect(f('select=*&limit=5')).toBeNull()
+    expect(f('file=' + 'a'.repeat(201))).toBeNull()
+    expect(f('id=x&live=eq.false')).toBe('id=eq.x') // extra params are simply dropped
+    expect(f('id=x%26select%3D*')).toBe('id=eq.x%26select%3D*') // an encoded & stays inside the value
+  })
+})
+
+describe('api', () => {
+  it('content needs a sign-in too', async () => {
+    expect((await worker.fetch(new Request('https://site.test/api/content?id=q1'), env)).status).toBe(401)
+  })
+  it('needs a sign-in', async () => {
+    expect((await worker.fetch(new Request('https://site.test/api/me'), env)).status).toBe(401)
+    expect((await worker.fetch(new Request('https://site.test/api/checkout', { method: 'POST', body: '{}' }), env)).status).toBe(401)
+  })
+  it('webhook: bad signature is refused and writes nothing', async () => {
+    const calls = fakeSupabase()
+    expect((await worker.fetch(hook(capturedEvent(49900), 'wrong'), env)).status).toBe(401)
+    expect(calls).toEqual([])
+  })
+  it('webhook: captured payment for the right amount grants the exam', async () => {
+    const calls = fakeSupabase()
+    expect((await worker.fetch(hook(capturedEvent(49900)), env)).status).toBe(200)
+    expect(calls).toEqual(['GET payments', 'PATCH payments', 'POST entitlements'])
+  })
+  it('webhook: wrong amount grants nothing', async () => {
+    const calls = fakeSupabase()
+    expect((await worker.fetch(hook(capturedEvent(100)), env)).status).toBe(200)
+    expect(calls).toEqual(['GET payments'])
+  })
+  it('webhook: other events are ignored', async () => {
+    const calls = fakeSupabase()
+    expect((await worker.fetch(hook({ event: 'payment.failed', payload: {} }), env)).status).toBe(200)
+    expect(calls).toEqual([])
+  })
+})

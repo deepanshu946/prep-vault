@@ -38,6 +38,8 @@ export interface Question {
   /** Web question-bank items: the page they came from, and whether chapter/subtopic were assigned by keyword rules. */
   source_url?: string; source_label?: string; auto_tag?: boolean
   file?: string; meta?: Meta
+  /** The server sent a stub instead of the question (not free, not unlocked): no stem/options/answer, only enough to draw a locked row. */
+  locked?: boolean
 }
 
 export interface ContentFile { meta: Meta; questions: Question[] }
@@ -80,9 +82,10 @@ export interface MockSession {
   answers: Record<string, Response>; marked: string[]; visited: string[]; timeMs: Record<string, number>; cur: number
   submittedAt?: number; result?: MockResult
 }
-/** Exams the user has paid for (dummy purchase for now; same field a real payment webhook will write). */
-export interface Profile { name: string; targets: string[]; entitlements: string[] }
+export interface Profile { name: string; targets: string[] }
+/** What the viewer may open, as decided by the server (GET /api/me): exams they bought, and when their free trial ends (ms, 0 = none). */
+export interface Access { exams: string[]; trialEndsAt: number }
 /** Running totals kept on users/{uid}: per "subject/chapter/subtopic" counts, plus every day (YYYY-MM-DD) with an attempt. */
 export interface Stats { sub: Record<string, { n: number; correct: number; ms: number }>; days: string[] }
 export interface UserData { profile: Profile; stats: Stats; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }
-export interface User { uid: string; name: string; email?: string; local?: boolean }
+export interface User { uid: string; name: string; email?: string; local?: boolean; verified?: boolean }

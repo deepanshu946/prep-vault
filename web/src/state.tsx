@@ -1,15 +1,20 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { backend, migrateGuestData, type Backend } from './lib/data'
-import { loadIndex } from './lib/content'
+import { loadIndex, setContentAuth } from './lib/content'
+import { fetchAccess } from './lib/api'
+import { NO_ACCESS } from './lib/paywall'
 import { foldStats } from './lib/stats'
-import type { Attempt, Bookmark, ContentIndex, MockSession, User, UserData } from './lib/types'
+import type { Access, Attempt, Bookmark, ContentIndex, MockSession, User, UserData } from './lib/types'
 
 interface App {
   be: Backend | null; user: User | null | undefined; data: UserData | null; index: ContentIndex | null; error: string
+  /** Server-decided: bought exams + trial end. null until loaded for a signed-in user (guests: the free preview, NO_ACCESS). */
+  access: Access | null
+  /** Re-ask the server (after paying, or after the email got verified). `force` re-mints the ID token first. */
+  refreshAccess(force?: boolean): Promise<void>
+  /** "I've verified my email": re-reads the account, then refreshes access so the trial can start. */
+  recheckEmail(): Promise<void>
   setTargets(t: string[]): void
-  /** Dummy purchase for now: grants the exam and persists exactly like any other profile field. A real payment
-   * webhook will call the same `saveProfile` path once it exists — nothing downstream needs to change. */
-  buyExam(exam: string): void
   addAttempts(list: Attempt[]): void
   toggleBookmark(b: Bookmark): void
   /** Updates state now; persists at most every 20 s with Firebase (flush=true writes now: start, section change, submit). */
@@ -25,6 +30,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<UserData | null>(null)
   const [index, setIndex] = useState<ContentIndex | null>(null)
   const [error, setError] = useState('')
+  const [access, setAccess] = useState<Access | null>(null)
   const timers = useRef<Record<string, number>>({})
   const pendingMocks = useRef<Record<string, MockSession>>({})
   const writeMock = (id: string) => {
@@ -44,8 +50,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     backend.then((b) => {
       setBe(b)
       off = b.onUser(async (u) => {
-        setUser(u); setData(null)
-        if (u) {
+        setContentAuth(u && !u.local ? () => b.idToken() : null) // before anything loads: signed-in users read through the Worker, guests the public view
+        setUser(u); setData(null); setAccess(null)
+        if (u?.local) setAccess(NO_ACCESS)
+        else if (u) {
+          fetchAccess(await b.idToken()).then(setAccess)
           try {
             await migrateGuestData(b, u.uid)
             const d = await b.load(u.uid)
@@ -62,16 +71,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const uid = user?.uid ?? ''
 
   const app: App = {
-    be, user, data, index, error,
+    be, user, data, index, error, access,
+    async refreshAccess(force) { setAccess(await fetchAccess((await be?.idToken(force)) ?? null)) },
+    async recheckEmail() {
+      const u = await be?.reloadUser()
+      if (u) { setUser(u); await app.refreshAccess(true) }
+    },
     setTargets(targets) {
       if (!data) return
       const profile = { ...data.profile, targets }
-      setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
-    },
-    buyExam(exam) {
-      if (!data) return
-      const entitlements = [...new Set([...(data.profile.entitlements ?? []), exam])]
-      const profile = { ...data.profile, entitlements }
       setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
     },
     addAttempts(list) {
@@ -101,8 +109,7 @@ export function useTargets() {
   return t.length ? t : Object.keys(index?.taxonomy.exams ?? {})
 }
 
-/** Exams the user has bought (full access). Empty for a brand new user — everyone starts on the free preview. */
-export function useOwnedExams() {
-  const { data } = useApp()
-  return data?.profile.entitlements ?? []
-}
+/** What the viewer may open. Until the server answers it is the free preview. */
+export const useAccess = () => useApp().access ?? NO_ACCESS
+/** Exams the user has bought (full access). Empty for guests and for anyone who only has the trial. */
+export const useOwnedExams = () => useAccess().exams

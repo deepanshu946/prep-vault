@@ -21,20 +21,37 @@ export const get = <T,>(path: string): Promise<T> => cached(path, () => fetch(`/
   return r.json()
 }))
 
-/** All rows of a Supabase REST query, paged past its 1000-row response cap. `query` must include an `order`. */
-async function rows<T>(query: string): Promise<T[]> {
+/** Every row of a paged endpoint (responses are capped at 1000 rows; `urlAt(offset)` builds each page's URL). */
+async function paged<T>(urlAt: (offset: number) => string, headers: () => Promise<HeadersInit>): Promise<T[]> {
   const out: T[] = []
   for (;;) {
-    const r = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/${query}&limit=1000&offset=${out.length}`, {
-      headers: KEY.startsWith('eyJ') ? { apikey: KEY, Authorization: `Bearer ${KEY}` } : { apikey: KEY }, // new sb_publishable_ keys are apikey-only
-    })
+    const r = await fetch(urlAt(out.length), { headers: await headers() })
     if (!r.ok) throw new Error(`Could not load questions (${r.status})`)
     const page: T[] = await r.json()
     out.push(...page)
     if (page.length < 1000) return out
   }
 }
+const anonHeaders = async (): Promise<HeadersInit> => (KEY.startsWith('eyJ') ? { apikey: KEY, Authorization: `Bearer ${KEY}` } : { apikey: KEY }) // new sb_publishable_ keys are apikey-only
+/** All rows of a Supabase REST query with the public key. `query` must include an `order`. */
+const rows = <T,>(query: string) => paged<T>((o) => `${env.VITE_SUPABASE_URL}/rest/v1/${query}&limit=1000&offset=${o}`, anonHeaders)
 const eq = encodeURIComponent
+
+/** Who is reading. Signed-in viewers go through the Worker (/api/content), which knows what they unlocked; guests read the public
+ * view `questions_public`, where everything they have not unlocked is a stub (`locked: true`, no stem/options/answer). Set by state.tsx
+ * before any content loads; switching clears the cache so an upgrade (trial started, exam bought) refetches. */
+let token: (() => Promise<string | null>) | null = null
+export function setContentAuth(getToken: (() => Promise<string | null>) | null) { token = getToken; cache.clear() }
+
+type Where = { file: string } | { subject: string; chapter: string } | { id: string }
+const publicFilter = (w: Where) => ('file' in w ? `file=eq.${eq(w.file)}` : 'id' in w ? `id=eq.${eq(w.id)}` : `live=eq.true&subject=eq.${eq(w.subject)}&chapter=eq.${eq(w.chapter)}`)
+async function questionDocs(w: Where): Promise<Question[]> {
+  const t = token
+  const got = t
+    ? await paged<{ doc: Question }>((o) => `/api/content?${new URLSearchParams({ ...w, offset: String(o) })}`, async () => ({ Authorization: `Bearer ${await t()}` }))
+    : await rows<{ doc: Question }>(`questions_public?select=doc&${publicFilter(w)}&order=seq`)
+  return got.map((r) => r.doc)
+}
 /** file -> meta for every paper (a couple hundred small rows, fetched once). */
 const metas = () => cached('sb:metas', async () => Object.fromEntries((await rows<{ file: string; meta: Meta }>('papers?select=file,meta&order=file')).map((r) => [r.file, r.meta])))
 
@@ -45,7 +62,7 @@ export async function loadFile(file: string): Promise<ContentFile> {
   const doc = await (SB
     ? cached(`sb:${file}`, async () => ({
         meta: (await metas())[file],
-        questions: (await rows<{ doc: Question }>(`questions?select=doc&file=eq.${eq(file)}&order=seq`)).map((r) => r.doc),
+        questions: await questionDocs({ file }),
       }))
     : get<ContentFile>(file))
   for (const q of doc.questions) { q.file = file; q.meta = doc.meta }
@@ -55,8 +72,7 @@ export async function loadFile(file: string): Promise<ContentFile> {
 /** All live questions of one chapter across sources (one prebuilt file per chapter). */
 export async function loadChapter(subject: string, chapter: string): Promise<Question[]> {
   if (SB) {
-    const qs = await cached(`sb:${subject}/${chapter}`, async () =>
-      (await rows<{ doc: Question }>(`questions?select=doc&live=eq.true&subject=eq.${eq(subject)}&chapter=eq.${eq(chapter)}&order=seq`)).map((r) => r.doc))
+    const qs = await cached(`sb:${subject}/${chapter}`, () => questionDocs({ subject, chapter }))
     const m = await metas()
     for (const q of qs) q.meta = m[q.file!]
     return qs
@@ -69,7 +85,7 @@ export async function loadChapter(subject: string, chapter: string): Promise<Que
 /** One question by id (admin reports page). Static shards can't look up by id, so outside Supabase mode this is null. */
 export async function loadQuestion(id: string): Promise<Question | null> {
   if (!SB) return null
-  const q = (await rows<{ doc: Question }>(`questions?select=doc&id=eq.${eq(id)}&order=seq`))[0]?.doc
+  const q = (await questionDocs({ id }))[0]
   if (q?.file) q.meta = (await metas())[q.file]
   return q ?? null
 }

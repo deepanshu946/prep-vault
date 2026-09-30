@@ -22,10 +22,72 @@ create index if not exists questions_chapter on questions (subject, chapter, seq
 create index if not exists questions_exams on questions using gin (exams);
 create index if not exists questions_file on questions (file, seq);
 
--- Public read-only; writes need the service-role key (bypasses RLS).
+-- Free preview, computed at publish time by tools/publish_supabase.py (free_flags); keep it in step with web/src/lib/paywall.ts.
+--   free      : one of the first FREE_QUESTIONS_PER_CHAPTER questions of its chapter for some exam -> readable by everyone, minus its written solution
+--   free_mock : belongs to one of the FREE_MOCKS_PER_EXAM oldest papers of its exam -> readable by everyone in full (a free mock shows solutions)
+alter table questions add column if not exists free      boolean not null default false;
+alter table questions add column if not exists free_mock boolean not null default false;
+
+-- papers: metadata only, public. questions: NOT readable with the public key at all; the public goes through the view below.
 alter table papers enable row level security;
 alter table questions enable row level security;
 drop policy if exists "public read" on papers;
-drop policy if exists "public read" on questions;
+-- NOTE: there is deliberately no policy on `questions`, so a fresh install has it closed. On a project that already served the old site
+-- (which read `questions` directly) the old "public read" policy is still there after running this file; supabase/lock_questions.sql
+-- removes it, and must be run LAST (see "Paywall rollout" in supabase/README.md) or the old site goes blank.
 create policy "public read" on papers for select using (true);
-create policy "public read" on questions for select using (true);
+
+-- What a viewer who has not unlocked a question gets instead of it: just enough to draw a locked row (id, type, number, tags). No stem, options, answer or solution.
+create or replace function public_doc(doc jsonb, free boolean, free_mock boolean) returns jsonb language sql immutable as $$
+  select case
+    when free_mock then doc
+    when free      then doc - 'solution'
+    else jsonb_strip_nulls(jsonb_build_object(
+      'id', doc->'id', 'number', doc->'number', 'section', doc->'section', 'subject', doc->'subject', 'chapter', doc->'chapter',
+      'subtopic', doc->'subtopic', 'type', doc->'type', 'exam_tags', doc->'exam_tags', 'file', doc->'file', 'verified', doc->'verified',
+      'source_label', doc->'source_label', 'stem', 'Locked. Unlock this exam to see the question.', 'locked', true))
+  end
+$$;
+
+-- Guests (anon key): every question row, but locked ones come back as stubs. The view runs with its owner's rights, so it can read the closed table.
+create or replace view questions_public as
+  select id, file, seq, subject, chapter, exams, live, public_doc(doc, free, free_mock) as doc from questions;
+grant select on questions_public to anon;
+
+-- Signed-in viewers: the Worker calls this with the service-role key. `everything` = trial or admin; otherwise the exams they bought come back in full.
+create or replace function questions_for(owned text[], everything boolean default false)
+returns table (id text, file text, seq int, subject text, chapter text, exams text[], live boolean, doc jsonb)
+language sql stable security definer set search_path = public as $$
+  select q.id, q.file, q.seq, q.subject, q.chapter, q.exams, q.live,
+         case when everything or q.exams && owned then q.doc else public_doc(q.doc, q.free, q.free_mock) end
+  from questions q
+$$;
+revoke execute on function questions_for(text[], boolean) from public, anon, authenticated;
+grant execute on function questions_for(text[], boolean) to service_role;
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- Payments + access (written and read only by the Worker, web/worker/index.ts, with the service-role key).
+-- RLS is on with no policies, so the public anon key cannot see or change any of these. uid = Firebase uid.
+create table if not exists trials (
+  uid     text primary key,
+  ends_at timestamptz not null        -- set once, on a verified account's first /api/me call
+);
+create table if not exists payments (  -- one row per Razorpay order we created; the ledger
+  order_id   text primary key,
+  uid        text not null,
+  exam       text not null,
+  amount     int  not null,           -- paise, exactly what we asked Razorpay to charge
+  status     text not null default 'created',  -- created -> paid
+  payment_id text,
+  created_at timestamptz not null default now()
+);
+create table if not exists entitlements (  -- exams a user bought: full access forever
+  uid        text not null,
+  exam       text not null,
+  order_id   text not null,
+  created_at timestamptz not null default now(),
+  primary key (uid, exam)
+);
+alter table trials enable row level security;
+alter table payments enable row level security;
+alter table entitlements enable row level security;
