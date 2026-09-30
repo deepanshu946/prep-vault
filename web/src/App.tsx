@@ -6,6 +6,7 @@ import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { UpsellModal } from './components/UpsellModal'
 import { UnlockGateProvider } from './components/UnlockGate'
 import { Login } from './pages/Login'
+import { FaqPage } from './pages/FaqPage'
 import { Home } from './pages/Home'
 import { Mocks } from './pages/Mocks'
 import { ExamDetail, ExamsCatalog } from './pages/Exams'
@@ -32,6 +33,7 @@ export function App() {
             <Route path="/mock/:exam/:paper" element={<Mock />} />
             <Route element={<Shell />}>
               <Route index element={<Home />} />
+              <Route path="/faq" element={<FaqPage />} />
               <Route path="/exams" element={<ExamsCatalog />} />
               <Route path="/exams/:id" element={<ExamDetail />} />
               <Route path="/exams/:id/unlock" element={<ExamUnlock />} />
@@ -277,6 +279,7 @@ function SiteFooter() {
         <div className="foot-note">
           <h3>Content</h3>
           <p>Official question papers and answer keys, reproduced for education; solutions written by us. Open-licensed sources keep their licence. Answers are checked against the official key and an independent re-solve.</p>
+          <p><Link to="/faq">FAQ</Link> · <a href="mailto:support@prepvault.online">support@prepvault.online</a></p>
         </div>
       </div>
       <div className="app-foot-bar">

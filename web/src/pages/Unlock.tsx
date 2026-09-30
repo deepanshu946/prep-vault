@@ -4,6 +4,7 @@ import { useApp, useOwnedExams } from '../state'
 import { shortName } from '../components/ui'
 import { chapterOf } from '../lib/content'
 import { examFacts, weightage } from '../lib/examFacts'
+import { Faq } from '../components/Faq'
 import { PackPicker } from '../components/PackPicker'
 import { PACK_PRICE_INR, TRIAL_DAYS, UNLOCK_PRICE_INR, onTrial, trialDaysLeft } from '../lib/paywall'
 import { hasPractice } from '../lib/exams'
@@ -17,12 +18,6 @@ const ROADMAP = [
   { t: 'Mistake notebook', d: 'Every question you got wrong or bookmarked in one place, with your own notes, brought back for revision.' },
   { t: 'Formula sheets & quick notes', d: 'One-page chapter summaries and formula sheets for last-minute revision.' },
 ]
-const FAQ = [
-  { q: 'Which devices can I use?', a: 'Any browser on your phone, tablet or laptop. Sign in and your progress, bookmarks and mock history follow you across devices.' },
-  { q: 'What happens when my free trial ends?', a: 'Every exam drops back to its free preview until you unlock it. Your progress, history and bookmarks are kept, so nothing you did is lost.' },
-  { q: 'Are the answers reliable?', a: 'Each answer is checked against the official key and an independent re-solve. If a published key is wrong we correct it and mark the question "answer corrected"; you can report any question from the practice screen.' },
-]
-
 /** /exams/:id/unlock: a full sales page for one exam. Every number comes from the content index; roadmap items are labelled as such.
  * A guest is asked to sign in (new accounts get a free trial), a signed-in user pays through Razorpay. */
 export function ExamUnlock() {
@@ -150,8 +145,8 @@ export function ExamUnlock() {
           </section>
 
           <section>
-            <h2 className="usec">Questions</h2>
-            <div className="faq">{FAQ.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
+            <h2 className="usec">FAQ</h2>
+            <Faq />
           </section>
         </div>
         <div className="buy-col">{buyCard}</div>
