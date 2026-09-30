@@ -15,8 +15,11 @@ export const FREE_MOCKS_PER_EXAM = 2
 export const FREE_QUESTIONS_PER_CHAPTER = 2
 /** Every new verified account gets full access to every exam for this long. */
 export const TRIAL_DAYS = 7
-/** ponytail: placeholder price, same for every exam — replace with a real per-exam price once pricing is decided. */
-export const UNLOCK_PRICE_INR = 499
+/** Price in rupees by how many exams one payment unlocks. Only these pack sizes are sold. Display only: the server
+ * (PACK_PRICE_INR in worker/index.ts) sets the real amount, so keep the two identical. */
+export const PACK_PRICE_INR: Record<number, number> = { 1: 99, 2: 149, 4: 199 }
+export const PACK_SIZES = [1, 2, 4]
+export const UNLOCK_PRICE_INR = PACK_PRICE_INR[1]
 
 const paperDate = (p: PaperEntry) => Date.parse(p.date ?? `${p.year}-01-01`) || p.year
 
@@ -65,4 +68,14 @@ export function isQuestionUnlocked(q: Question, access: Access, freeIdsByExam: M
 export function unlockExamFor(q: Question, contextExam?: string): string | undefined {
   const exams = examsOf(q)
   return (contextExam && exams.includes(contextExam) ? contextExam : exams[0])
+}
+
+/** The trial ran and is over, and this exam wasn't bought: locked content here should explain that, not just redirect. */
+export const trialEndedFor = (a: Access, exam: string, now = Date.now()) => a.trialEndsAt > 0 && !onTrial(a, now) && !a.exams.includes(exam)
+
+export const UPSELL_KEY = 'qb:upsell-shown'
+const UPSELL_EVERY_MS = 86400000
+/** The trial-ended popup: once the trial is over and the student's exam isn't bought, at most once every 24 hours. */
+export function shouldShowUpsell(access: Access, exam: string | null, lastShown: number, now = Date.now()): boolean {
+  return !!exam && trialEndedFor(access, exam, now) && now - lastShown >= UPSELL_EVERY_MS
 }

@@ -1,4 +1,4 @@
-import type { Attempt, Stats } from './types'
+import type { Attempt, MockSession, Stats } from './types'
 
 export const dayKey = (ts: number) => new Date(ts).toLocaleDateString('en-CA') // YYYY-MM-DD, local time
 export const DAY = 86400000
@@ -62,4 +62,35 @@ export function weakSubtopics(attempts: Attempt[], min = 3, below = 55) {
     .map(([k, list]) => ({ k, subject: list[0].subject, chapter: list[0].chapter, subtopic: list[0].subtopic, n: list.length, a: acc(list)! }))
     .filter((x) => x.n >= min && x.a < below)
     .sort((x, y) => x.a - y.a)
+}
+
+/** One row per exam the student has touched: questions solved (latest attempt per question), accuracy, time, last activity, mean mock score as % of max. */
+export function examBreakdown(attempts: Attempt[], mocks: MockSession[]) {
+  const exams = new Set(attempts.flatMap((a) => a.exams))
+  return [...exams].map((exam) => {
+    const mine = attempts.filter((a) => a.exams.includes(exam))
+    const scored = mocks.filter((m) => m.exam === exam && m.result && m.submittedAt)
+    return {
+      exam, solved: latestByQ(mine).size, accuracy: acc(mine), ms: mine.reduce((s, a) => s + a.ms, 0), last: Math.max(...mine.map((a) => a.at)),
+      mocks: scored.length, mockPct: scored.length ? scored.reduce((s, m) => s + (100 * m.result!.score) / m.result!.total, 0) / scored.length : null,
+    }
+  }).sort((a, b) => b.last - a.last)
+}
+
+/** When the student studies: per hour of day (0-23) and per weekday (0 = Sunday), in local time. `n` = questions, `ms` = time, `ok` = correct. */
+export function studyPatterns(attempts: Attempt[]) {
+  const z = () => ({ n: 0, ok: 0, ms: 0 })
+  const hours = Array.from({ length: 24 }, z), weekdays = Array.from({ length: 7 }, z)
+  for (const a of attempts) {
+    const d = new Date(a.at)
+    for (const b of [hours[d.getHours()], weekdays[d.getDay()]]) { b.n++; b.ok += a.ok ? 1 : 0; b.ms += a.ms }
+  }
+  return { hours, weekdays }
+}
+
+/** Time and accuracy per subject id, most time first. */
+export function timeBySubject(attempts: Attempt[]) {
+  return [...groupBy(attempts, (a) => a.subject)]
+    .map(([subject, list]) => ({ subject, n: list.length, ms: list.reduce((s, a) => s + a.ms, 0), a: acc(list) }))
+    .sort((x, y) => y.ms - x.ms)
 }

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { useApp, useOwnedExams, useTargets } from '../state'
+import { useActiveExam, useApp, useFocus, useOwnedExams } from '../state'
+import { Catalog } from '../components/Catalog'
 import { Bar, examSections, shortName } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, weakSubtopics } from '../lib/stats'
-import { FREE_MOCKS_PER_EXAM, freeMockFiles } from '../lib/paywall'
+import { FREE_MOCKS_PER_EXAM, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
 import { loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import type { PaperEntry } from '../lib/types'
 
@@ -65,25 +66,17 @@ const SAMPLES: Sample[] = [
 ]
 
 export function Home() {
-  const { data, index, setTargets } = useApp()
-  const owned = useOwnedExams()
+  const { data, index } = useApp()
+  const focus = useFocus()
   if (!data || !index) return null
-  const hasBought = owned.length > 0
-  return hasBought ? <ReturningHome /> : <NewHome data={data} index={index} setTargets={setTargets} />
+  return focus.length ? <FocusHome /> : <NewHome index={index} />
 }
 
-// ============================== new / unentitled visitor ==============================
+// ============================== nobody has picked an exam yet ==============================
 
-function NewHome({ data, index, setTargets }: { data: NonNullable<ReturnType<typeof useApp>['data']>; index: NonNullable<ReturnType<typeof useApp>['index']>; setTargets: (t: string[]) => void }) {
+function NewHome({ index }: { index: NonNullable<ReturnType<typeof useApp>['index']> }) {
+  const { user } = useApp()
   const tax = index.taxonomy
-  const picked = data.profile.targets
-  // Single-select here: this picker drives "free right now for X" below, so picking a new exam replaces the
-  // old pick instead of adding to it (multi-select target lists are a returning-user thing, see ReturningHome).
-  const toggle = (e: string) => setTargets(picked.length === 1 && picked[0] === e ? [] : [e])
-  const hasContent = (e: string) => index.papers.some((p) => p.exam === e) || Object.values(index.counts[e] ?? {}).some((c) => c.n > 0)
-  // prefer a picked exam that actually has content to preview; fall back to any exam that does, so the free-preview
-  // section never shows an empty "unlock" card for an exam with nothing built yet
-  const focusExam = [...picked, ...Object.keys(tax.exams)].find(hasContent)
   const [catalogCount, setCatalogCount] = useState<number | null>(null)
   useEffect(() => { loadExamsCatalog().then((c) => setCatalogCount(c.exams.length)) }, [])
   // rotates on its own every few seconds — never repeats the one just shown
@@ -99,12 +92,7 @@ function NewHome({ data, index, setTargets }: { data: NonNullable<ReturnType<typ
     }, 3500)
     return () => clearInterval(t)
   }, [])
-
-  const freeMocks = focusExam
-    ? [...freeMockFiles(index.papers, focusExam)].map((f) => index.papers.find((p) => p.file === f)).filter((p): p is PaperEntry => !!p)
-      .sort((a, b) => (a.date ?? String(a.year)).localeCompare(b.date ?? String(b.year)))
-    : []
-  const freeQCount = focusExam ? Object.values(index.counts[focusExam] ?? {}).reduce((s, c) => s + c.n, 0) : 0
+  const signedIn = !!user && !user.local
 
   return (
     <div>
@@ -114,8 +102,8 @@ function NewHome({ data, index, setTargets }: { data: NonNullable<ReturnType<typ
           <h1>Practice like it's the real exam.</h1>
           <p className="lede">Past papers, chapter-wise practice and full-length timed mocks for {catalogCount ?? Object.keys(tax.exams).length} competitive exams. Try real questions and a couple of full mocks free — unlock an exam fully when you're ready.</p>
           <div className="hero-cta">
-            <Link className="btn primary lg" to="/practice">Start practicing free →</Link>
-            <Link className="btn lg" to="/exams">See what's included</Link>
+            <a className="btn primary lg" href="#find-exam">Find your exam ↓</a>
+            <Link className="btn lg" to="/practice">Start practicing free</Link>
           </div>
           <p className="hero-note">Answers checked against the official key and an independent re-solve. Every question credits its source.</p>
         </div>
@@ -137,20 +125,39 @@ function NewHome({ data, index, setTargets }: { data: NonNullable<ReturnType<typ
         </figure>
       </div>
 
-      <div className="card pick-exam pad">
-        <h3>Which exam are you preparing for?</h3>
-        <p>Pick one or more — we'll tailor practice, syllabus and free mocks to your picks.</p>
-        <div className="pick-grid">
-          {Object.entries(tax.exams).map(([id, name]) => (
-            <button key={id} className={picked.includes(id) ? 'on' : ''} aria-pressed={picked.includes(id)} onClick={() => toggle(id)}><b>{shortName(tax, id)}</b><span>{name}</span></button>
-          ))}
+      <section id="find-exam" className="find-exam">
+        <div className="page-head">
+          <span className="eyebrow">Your exam</span>
+          <h2>Which exam are you preparing for?</h2>
+          <p>{signedIn ? "Add your exam and the whole site follows it: practice, mocks and your dashboard. Your free trial covers every exam, so you can add more than one." : "Browse by field, add your exam and the site is built around it. Try free questions and mocks before you pay anything."}</p>
         </div>
-      </div>
+        <Catalog tiles />
+      </section>
+    </div>
+  )
+}
 
-      {focusExam && (
-        <>
-          <div className="sec-title" style={{ marginTop: 8 }}>Free right now for {shortName(tax, focusExam)}</div>
-          <div className="free-row">
+/** What this viewer has right now for one exam, and what's free if they have nothing: drives the "keep it" nudge on FocusHome. */
+function AccessCard({ exam, index }: { exam: string; index: NonNullable<ReturnType<typeof useApp>['index']> }) {
+  const { access } = useApp()
+  const owned = useOwnedExams()
+  const tax = index.taxonomy, name = shortName(tax, exam)
+  if (owned.includes(exam)) return null
+  const trial = !!access && onTrial(access)
+  const freeMocks = [...freeMockFiles(index.papers, exam)].map((f) => index.papers.find((p) => p.file === f)).filter((p): p is PaperEntry => !!p)
+    .sort((a, b) => (a.date ?? String(a.year)).localeCompare(b.date ?? String(b.year)))
+  const freeQCount = Object.values(index.counts[exam] ?? {}).reduce((s, c) => s + c.n, 0)
+  return (
+    <div>
+      <div className="sec-title">{trial ? `Your free trial · ${name}` : `Free right now for ${name}`}</div>
+      <div className="free-row">
+        {trial ? (
+          <div className="free-card">
+            <div className="row" style={{ gap: 8 }}><span className="pill ok">Trial</span><span className="yr">{trialDaysLeft(access!)}d</span></div>
+            <span className="meta">Every paper, every chapter and every solution is open for {trialDaysLeft(access!)} more day{trialDaysLeft(access!) === 1 ? '' : 's'}.</span>
+          </div>
+        ) : (
+          <>
             {freeMocks.slice(0, FREE_MOCKS_PER_EXAM).map((p) => (
               <div className="free-card" key={p.file}>
                 <div className="row" style={{ gap: 8 }}><span className="pill ok">Free mock</span><span className="yr">{p.year}</span></div>
@@ -162,28 +169,16 @@ function NewHome({ data, index, setTargets }: { data: NonNullable<ReturnType<typ
               <div className="free-card">
                 <div className="row" style={{ gap: 8 }}><span className="pill ok">Free practice</span><span className="yr">{freeQCount.toLocaleString()}</span></div>
                 <span className="meta">chapter-wise questions, a share of every chapter free to try</span>
-                <Link className="btn sm" to={`/practice/${focusExam}`}>Practice now</Link>
+                <Link className="btn sm" to={`/practice/${exam}`}>Practice now</Link>
               </div>
             )}
-            <div className="free-card unlock">
-              <b>Unlock {shortName(tax, focusExam)} fully</b>
-              <span>Every past paper, every chapter, no ads.</span>
-              <Link className="btn primary sm" style={{ marginTop: 6 }} to={`/exams/${focusExam}/unlock`}>See pricing</Link>
-            </div>
-          </div>
-        </>
-      )}
-
-      <div className="entry3">
-        <Link to="/practice"><span className="eyebrow">Practice</span><h3>Question bank by exam</h3><span className="muted" style={{ fontSize: 13.5 }}>Chapter-wise, filterable by subtopic and what you got wrong.</span><span className="go">Choose an exam →</span></Link>
-        <Link to="/mocks"><span className="eyebrow">PYQ mock tests</span><h3>Full papers, real timer</h3><span className="muted" style={{ fontSize: 13.5 }}>{index.papers.length} past papers with section tabs and negative marking.</span><span className="go">Pick a paper →</span></Link>
-        <Link to="/exams"><span className="eyebrow">Exams</span><h3>Syllabus, pattern &amp; dates</h3><span className="muted" style={{ fontSize: 13.5 }}>Everything about {catalogCount ?? Object.keys(tax.exams).length} competitive exams in one place.</span><span className="go">Browse exams →</span></Link>
-      </div>
-
-      <div className="card cov-strip">
-        <span className="n">{catalogCount ?? Object.keys(tax.exams).length}</span>
-        <span className="muted">exams catalogued, from JEE and NEET to GATE, JAM, CAT and CLAT.</span>
-        <Link to="/exams" className="btn sm" style={{ marginLeft: 'auto' }}>Browse all exams →</Link>
+          </>
+        )}
+        <div className="free-card unlock">
+          <b>{trial ? `Keep ${name} after the trial` : `Unlock ${name} fully`}</b>
+          <span>Every past paper, every chapter, every solution. One-time, from ₹{UNLOCK_PRICE_INR}.</span>
+          <Link className="btn primary sm" style={{ marginTop: 6 }} to={`/exams/${exam}/unlock`}>See what's included</Link>
+        </div>
       </div>
     </div>
   )
@@ -221,16 +216,16 @@ function useReadiness(targets: string[]) {
   return infos
 }
 
-function ReturningHome() {
-  const { data, index, setTargets } = useApp()
-  const targets = useTargets()
-  if (!data || !index) return null
-  const tax = index.taxonomy, picked = data.profile.targets
+function FocusHome() {
+  const { data, index, access, setActive } = useApp()
+  const focus = useFocus(), exam = useActiveExam(), owned = useOwnedExams()
+  if (!data || !index || !exam) return null
+  const targets = [exam] // the whole page is about one exam; the chips below switch it
+  const tax = index.taxonomy
   const mine = data.attempts.filter((a) => a.exams.some((e) => targets.includes(e)))
   const latest = latestByQ(mine)
-  const lastPr = [...data.attempts].reverse().find((a) => a.mode === 'practice')
-  const active = data.mocks.filter((m) => !m.submittedAt).sort((a, b) => b.startedAt - a.startedAt)[0]
-  const toggle = (e: string) => setTargets(picked.includes(e) ? picked.filter((x) => x !== e) : [...picked, e])
+  const lastPr = [...data.attempts].reverse().find((a) => a.mode === 'practice' && a.exams.includes(exam))
+  const active = data.mocks.filter((m) => !m.submittedAt && m.exam === exam).sort((a, b) => b.startedAt - a.startedAt)[0]
   const weak = weakSubtopics(mine)
   const whatsNew = useWhatsNew(index, targets)
   const readiness = useReadiness(targets)
@@ -278,12 +273,18 @@ function ReturningHome() {
           <h2 className="h-page">{greet()}, {data.profile.name.split(' ')[0]}</h2>
           <span className="eyebrow">Preparing for</span>
           <div className="target">
-            {Object.entries(tax.exams).map(([id, name]) => (
-              <button key={id} className={`chip ${picked.includes(id) ? 'on' : ''}`} aria-pressed={picked.includes(id)} onClick={() => toggle(id)}>{name}</button>
+            {focus.map((id) => (
+              <button key={id} className={`chip ${id === exam ? 'on' : ''}`} aria-pressed={id === exam} onClick={() => setActive(id)}>{tax.exams[id]}</button>
             ))}
+            <Link className="chip" to="/exams">+ Add exam</Link>
           </div>
-          {!picked.length && <p className="fine">Pick one or more exams to filter practice, syllabus and stats. Showing all for now.</p>}
+          <div className="row" style={{ gap: 8 }}>
+            <span className={`pill ${owned.includes(exam) ? 'ok' : access && onTrial(access) ? 'warnp' : ''}`}>{owned.includes(exam) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)} day${trialDaysLeft(access) === 1 ? '' : 's'} left` : 'Free preview'}</span>
+            <Link className="fine" to={`/exams/${exam}`}>Syllabus, pattern &amp; dates →</Link>
+          </div>
         </div>
+
+        <AccessCard exam={exam} index={index} />
 
         {(cont || active) && (
           <div>
@@ -348,11 +349,10 @@ function ReturningHome() {
           </div>
         </div>
 
-        <div className="entry3">
-          <Link to="/practice"><span className="eyebrow">Practice</span><h3>Question bank by exam</h3><span className="muted" style={{ fontSize: 14 }}>Each exam's syllabus, section by section: {targets.map((e) => shortName(tax, e)).join(', ')}.</span><span className="go">Choose an exam →</span></Link>
-          <Link to="/mocks"><span className="eyebrow">PYQ mock tests</span><h3>Full papers, real timer</h3><span className="muted" style={{ fontSize: 14 }}>{index.papers.length} past papers with section tabs, palette and each exam's negative marking.</span><span className="go">Pick a paper →</span></Link>
-          <Link to="/exams"><span className="eyebrow">Exams</span><h3>Syllabus, pattern &amp; dates</h3><span className="muted" style={{ fontSize: 14 }}>Everything about your exams, in one place.</span><span className="go">Browse exams →</span></Link>
-        </div>
+        <details className="explore-other">
+          <summary><b>Explore other exams</b><span className="muted">Browse all {Object.keys(tax.exams).length}+ by field, anytime</span></summary>
+          <Catalog compact tiles />
+        </details>
       </div>
 
       <aside className="grid" style={{ alignContent: 'start' }}>

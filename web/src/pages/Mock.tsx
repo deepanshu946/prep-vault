@@ -83,11 +83,11 @@ export function Mock() {
   if (!paper) return <Navigate to="/mocks" replace />
   // MockCard never links here for a locked paper, but a direct/old URL, or a mock started during the trial, can still land on one.
   // No exception for "already started": access is what you have now (bought exam, trial, free mock), not what you once had.
-  if (!unlocked) return <Navigate to={`/exams/${paper.exam}/unlock`} replace />
+  if (!unlocked) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />
   if (err) return <div className="app-body err">{err}</div>
   if (!doc) return <Loading what="Loading paper" />
   // The server withheld this paper (e.g. the trial ended mid-mock): the client's prediction above can be stale, this is the truth.
-  if (doc.questions.some((q) => q.locked)) return <Navigate to={`/exams/${paper.exam}/unlock`} replace />
+  if (doc.questions.some((q) => q.locked)) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />
   const meta = doc.meta, secs = meta.sections?.length ? meta.sections : [{ id: '', name: 'All questions', type: 'mcq' as const }]
   const title = `${index.taxonomy.exams[paper.exam] ?? paper.exam} ${paperTitle(paper)}`, jee = meta.interface === 'jee'
 

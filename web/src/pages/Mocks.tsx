@@ -1,6 +1,7 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
-import { useAccess, useApp, useTargets } from '../state'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { useAccess, useActiveExam, useApp, useTargets } from '../state'
+import { useUnlockGate } from '../components/gateContext'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
 import { mockPath, paperTitle } from '../lib/content'
 import { fmtMarks } from '../lib/scoring'
@@ -10,13 +11,20 @@ import type { PaperEntry } from '../lib/types'
 
 export function Mocks() {
   const { index, data } = useApp()
+  const gate = useUnlockGate()
+  const loc = useLocation(), nav = useNavigate()
+  // Sent here from a locked mock's direct link: explain why (or go to the unlock page), once.
+  useEffect(() => {
+    const exam = (loc.state as { locked?: string } | null)?.locked
+    if (exam) { nav('.', { replace: true, state: null }); gate(exam) }
+  }, [])
   const access = useAccess()
   const targets = useTargets()
-  const [tab, setTab] = useState('all')
+  const [tab, setTab] = useState(useActiveExam() ?? 'all') // opens on the focus exam; "All exams" shows the rest of your exams
   if (!index || !data) return null
   const tax = index.taxonomy
   const exams = targets.filter((e) => index.papers.some((p) => p.exam === e))
-  const shown = tab === 'all' ? exams : exams.filter((e) => e === tab)
+  const shown = exams.includes(tab) ? exams.filter((e) => e === tab) : exams
   const papers = index.papers.filter((p) => exams.includes(p.exam))
   const done = data.mocks.filter((m) => m.submittedAt && m.result)
   const attempted = new Set(done.map((m) => m.file)).size
@@ -40,7 +48,7 @@ export function Mocks() {
           </div>
           {isMockUnlocked(index.papers, runPaper.exam, runPaper.file, access)
             ? <Link className="btn primary" to={mockPath(running)}>Resume mock</Link>
-            : <Link className="btn primary" to={`/exams/${runPaper.exam}/unlock`}>Unlock to resume</Link>}
+            : <button className="btn primary" onClick={() => gate(runPaper.exam)}>Unlock to resume</button>}
         </div>
       )}
 
@@ -53,7 +61,7 @@ export function Mocks() {
 
       {exams.length > 1 && (
         <div className="tabs" role="tablist">
-          <button role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'on' : ''} onClick={() => setTab('all')}>All exams</button>
+          <button role="tab" aria-selected={!exams.includes(tab)} className={!exams.includes(tab) ? 'on' : ''} onClick={() => setTab('all')}>All exams</button>
           {exams.map((e) => (
             <button key={e} role="tab" aria-selected={tab === e} className={tab === e ? 'on' : ''} onClick={() => setTab(e)}>{shortName(tax, e)}</button>
           ))}
@@ -100,6 +108,7 @@ export function Mocks() {
 function MockCard({ p }: { p: PaperEntry }) {
   const { index, data } = useApp()
   const access = useAccess()
+  const gate = useUnlockGate()
   const to = mockPath(p)
   const act = data && activeMock(data.mocks, p.file)
   const last = data && lastResult(data.mocks, p.file)
@@ -128,7 +137,7 @@ function MockCard({ p }: { p: PaperEntry }) {
         <div className="mc-state" />
       )}
       <div className="mc-act">
-        {!unlocked ? <Link className="btn primary sm" to={`/exams/${p.exam}/unlock`}>Unlock to start →</Link>
+        {!unlocked ? <button className="btn primary sm" onClick={() => gate(p.exam)}>Unlock to start →</button>
           : act ? <Link className="btn primary sm" to={to}>Resume</Link>
           : last?.result ? <><Link className="btn sm" to={`/result/${last.id}`}>Review</Link><Link className="btn ghost sm" to={to}>Retake</Link></>
             : <Link className="btn primary sm" to={to}>Start mock</Link>}

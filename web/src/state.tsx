@@ -15,6 +15,9 @@ interface App {
   /** "I've verified my email": re-reads the account, then refreshes access so the trial can start. */
   recheckEmail(): Promise<void>
   setTargets(t: string[]): void
+  /** The exam the whole site is currently focused on (Home, Dashboard, Practice). Remembered per browser; see `useActiveExam`. */
+  active: string | null
+  setActive(e: string): void
   addAttempts(list: Attempt[]): void
   toggleBookmark(b: Bookmark): void
   /** Updates state now; persists at most every 20 s with Firebase (flush=true writes now: start, section change, submit). */
@@ -31,6 +34,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState<ContentIndex | null>(null)
   const [error, setError] = useState('')
   const [access, setAccess] = useState<Access | null>(null)
+  const [active, setActiveState] = useState<string | null>(() => { try { return localStorage.getItem('qb-active-exam') } catch { return null } })
   const timers = useRef<Record<string, number>>({})
   const pendingMocks = useRef<Record<string, MockSession>>({})
   const writeMock = (id: string) => {
@@ -71,7 +75,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const uid = user?.uid ?? ''
 
   const app: App = {
-    be, user, data, index, error, access,
+    be, user, data, index, error, access, active,
+    setActive(e) { setActiveState(e); try { localStorage.setItem('qb-active-exam', e) } catch { /* private mode: just won't persist */ } },
     async refreshAccess(force) {
       const a = await fetchAccess((await be?.idToken(force)) ?? null)
       if (!a) return false // keep what we had: a failed refresh must not downgrade a paying user to "locked"
@@ -108,14 +113,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={app}>{children}</Ctx.Provider>
 }
 
-/** Target exams, or all exams when none picked. */
+/** The exams Practice and Mocks show: the student's focus exams (bought + picked), or every exam until they pick one. */
 export function useTargets() {
-  const { data, index } = useApp()
-  const t = data?.profile.targets ?? []
-  return t.length ? t : Object.keys(index?.taxonomy.exams ?? {})
+  const { index } = useApp()
+  const focus = useFocus()
+  return focus.length ? focus : Object.keys(index?.taxonomy.exams ?? {})
 }
 
 /** What the viewer may open. Until the server answers it is the free preview. */
 export const useAccess = () => useApp().access ?? NO_ACCESS
 /** Exams the user has bought (full access). Empty for guests and for anyone who only has the trial. */
 export const useOwnedExams = () => useAccess().exams
+
+/** The student's exams: the ones they bought, then the ones they picked (during the trial, or alongside a purchase). Empty until they pick. */
+export function useFocus() {
+  const { data, index } = useApp()
+  const owned = useOwnedExams()
+  const known = index?.taxonomy.exams ?? {}
+  return [...new Set([...owned, ...(data?.profile.targets ?? [])])].filter((e) => e in known)
+}
+/** The one focus exam shown right now: the remembered choice if it is still a focus exam, else the first. null = nothing picked. */
+export function useActiveExam() {
+  const { active } = useApp()
+  const focus = useFocus()
+  return active && focus.includes(active) ? active : focus[0] ?? null
+}

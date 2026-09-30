@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { createHmac } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import worker, { captured, contentArgs, hmacOk, type Env } from './index'
+import worker, { PACK_PRICE_INR, captured, contentArgs, hmacOk, packFromBody, type Env } from './index'
 
 const env: Env = {
   ASSETS: { fetch: async () => new Response('{}') }, FIREBASE_PROJECT_ID: 'p', SUPABASE_URL: 'https://sb.test', SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_x',
@@ -9,12 +9,12 @@ const env: Env = {
 }
 const sign = (secret: string, msg: string) => createHmac('sha256', secret).update(msg).digest('hex')
 
-/** Fakes Supabase: `payments` lookups return one 499-rupee order; every call is recorded. */
+/** Fakes Supabase: `payments` lookups return one 99-rupee order; every call is recorded. */
 function fakeSupabase() {
   const calls: string[] = []
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
     calls.push(`${init?.method ?? 'GET'} ${url.replace('https://sb.test/rest/v1/', '').split('?')[0]}`)
-    return Response.json(url.includes('payments?') && !init?.method ? [{ uid: 'u1', exam: 'x', amount: 49900 }] : [])
+    return Response.json(url.includes('payments?') && !init?.method ? [{ uid: 'u1', exam: 'x', amount: 9900 }] : [])
   }))
   return calls
 }
@@ -89,6 +89,19 @@ describe('contentArgs', () => {
   })
 })
 
+describe('packs', () => {
+  it('only packs of 1, 2 and 4 exams are sold, at 99 / 149 / 199 rupees', () => {
+    expect(PACK_PRICE_INR).toEqual({ 1: 99, 2: 149, 4: 199 })
+    expect(PACK_PRICE_INR[3]).toBeUndefined()
+  })
+  it('packFromBody: old single exam, de-duplicated and sorted, junk dropped', () => {
+    expect(packFromBody({ exam: 'jee_main' })).toEqual(['jee_main'])
+    expect(packFromBody({ exams: ['neet_ug', 'jee_main', 'neet_ug'] })).toEqual(['jee_main', 'neet_ug'])
+    expect(packFromBody({ exams: ['ok', 5, 'a,b', 'X y', ''] })).toEqual(['ok'])
+    expect(packFromBody({})).toEqual([])
+  })
+})
+
 describe('api', () => {
   it('content needs a sign-in too', async () => {
     expect((await worker.fetch(new Request('https://site.test/api/content?id=q1'), env)).status).toBe(401)
@@ -99,13 +112,22 @@ describe('api', () => {
   })
   it('webhook: bad signature is refused and writes nothing', async () => {
     const calls = fakeSupabase()
-    expect((await worker.fetch(hook(capturedEvent(49900), 'wrong'), env)).status).toBe(401)
+    expect((await worker.fetch(hook(capturedEvent(9900), 'wrong'), env)).status).toBe(401)
     expect(calls).toEqual([])
   })
   it('webhook: captured payment for the right amount grants the exam', async () => {
     const calls = fakeSupabase()
-    expect((await worker.fetch(hook(capturedEvent(49900)), env)).status).toBe(200)
+    expect((await worker.fetch(hook(capturedEvent(9900)), env)).status).toBe(200)
     expect(calls).toEqual(['GET payments', 'PATCH payments', 'POST entitlements'])
+  })
+  it('webhook: a paid 2-exam pack grants both exams in one write', async () => {
+    const writes: { url: string; body: unknown }[] = []
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') writes.push({ url, body: JSON.parse(String(init.body)) })
+      return Response.json(url.includes('payments?') && !init?.method ? [{ uid: 'u1', exam: 'jee_main,neet_ug', amount: 14900 }] : [])
+    }))
+    expect((await worker.fetch(hook(capturedEvent(14900)), env)).status).toBe(200)
+    expect(writes[0].body).toEqual([{ uid: 'u1', exam: 'jee_main', order_id: 'order_1' }, { uid: 'u1', exam: 'neet_ug', order_id: 'order_1' }])
   })
   it('webhook: wrong amount grants nothing', async () => {
     const calls = fakeSupabase()

@@ -56,10 +56,12 @@ for (const kind of ['pyq', 'bank']) {
         k.sub[q.subtopic] = (k.sub[q.subtopic] ?? 0) + 1
       }
     }
+    const chapter_n = {} // live questions per chapter in this paper: drives the topic-weightage view on the unlock page
+    for (const q of live) { const k = `${q.subject}/${q.chapter}`; chapter_n[k] = (chapter_n[k] ?? 0) + 1 }
     const base = { file, group, name: meta.source, license: meta.license, count: qs.length, chapters }
     if (kind === 'bank') { bank.push(base); continue }
     papers.push({
-      ...base,
+      ...base, chapter_n,
       exam: meta.exam, year: meta.year, duration_min: meta.duration_min,
       paper: meta.paper, label: meta.label, date: meta.date, interface: meta.interface,
       total_marks: meta.total_marks ?? qs.filter((q) => !q.dropped).reduce((s, q) => s + (q.marks ?? 0), 0),

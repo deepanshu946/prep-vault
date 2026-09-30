@@ -127,7 +127,7 @@ export function localBackend(): Backend {
 // ---------------- Firebase ----------------
 // Layout: users/{uid} = Profile + stats; users/{uid}/months/{YYYY-MM} = {a: encoded attempts}; users/{uid}/bookmarks/{qid};
 // users/{uid}/mocks/{id}; reports/{auto}. Attempts are buffered: one batch (month doc + stats) per 10 answers / 30 s / tab hidden / sign-out.
-async function firebaseBackend(): Promise<Backend> {
+export async function firebaseBackend(): Promise<Backend> {
   const [{ initializeApp }, A, F] = await Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/firestore')])
   const app = initializeApp(config)
   const auth = A.getAuth(app), db = F.getFirestore(app)

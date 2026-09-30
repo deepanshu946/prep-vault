@@ -1,12 +1,16 @@
 import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useNavigate, useParams } from 'react-router'
-import { AppProvider, useApp, useOwnedExams } from './state'
+import { AppProvider, useActiveExam, useApp, useFocus, useOwnedExams } from './state'
 import { Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
+import { UpsellModal } from './components/UpsellModal'
+import { UnlockGateProvider } from './components/UnlockGate'
 import { Login } from './pages/Login'
+import { FaqPage } from './pages/FaqPage'
 import { Home } from './pages/Home'
 import { Mocks } from './pages/Mocks'
-import { ExamDetail, ExamUnlock, ExamsCatalog } from './pages/Exams'
+import { ExamDetail, ExamsCatalog } from './pages/Exams'
+import { ExamUnlock } from './pages/Unlock'
 import { Practice, PracticeExam, PracticeIndex, PracticeKind } from './pages/Practice'
 import { Mock } from './pages/Mock'
 import { Results } from './pages/Results'
@@ -29,6 +33,7 @@ export function App() {
             <Route path="/mock/:exam/:paper" element={<Mock />} />
             <Route element={<Shell />}>
               <Route index element={<Home />} />
+              <Route path="/faq" element={<FaqPage />} />
               <Route path="/exams" element={<ExamsCatalog />} />
               <Route path="/exams/:id" element={<ExamDetail />} />
               <Route path="/exams/:id/unlock" element={<ExamUnlock />} />
@@ -139,12 +144,43 @@ function AccountMenu() {
   )
 }
 
-/** Which exams the viewer has bought, shown next to the avatar. Nothing to show for a free-preview visitor. */
-function PlanBadge() {
-  const owned = useOwnedExams()
-  const { index } = useApp()
-  if (!owned.length) return null
-  return <span className="plan-badge" title="Unlocked exams"><span className="dot" /><span>{owned.map((e) => shortName(index?.taxonomy, e)).join(' · ')}</span></span>
+/** Header exam switcher: the exam the site is focused on, with a dot for what access it has (bought / trial / free preview). */
+function ExamSwitcher() {
+  const focus = useFocus(), active = useActiveExam(), owned = useOwnedExams()
+  const { index, access, setActive } = useApp()
+  const nav = useNavigate()
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open])
+  if (!active) return null
+  const tax = index?.taxonomy
+  const status = (e: string) => owned.includes(e) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)}d left` : 'Free preview'
+  const dot = (e: string) => owned.includes(e) ? 'ok' : access && onTrial(access) ? 'trial' : 'free'
+  return (
+    <div className="acct" ref={box}>
+      <button className="plan-badge" aria-haspopup="menu" aria-expanded={open} title="Switch exam" onClick={() => setOpen(!open)}>
+        <span className={`dot ${dot(active)}`} /><span>{shortName(tax, active)}</span><span className="caret" aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <div className="acct-menu" role="menu">
+          <div className="acct-who"><b>Your exams</b><span>The whole site follows the exam you pick</span></div>
+          {focus.map((e) => (
+            <button key={e} role="menuitemradio" aria-checked={e === active} className={`acct-item sw-item${e === active ? ' on' : ''}`} onClick={() => { setActive(e); setOpen(false); nav('/') }}>
+              <span className={`dot ${dot(e)}`} /><span className="sw-name">{tax?.exams[e] ?? e}</span><span className="sw-st">{status(e)}</span>
+            </button>
+          ))}
+          <button role="menuitem" className="acct-item sw-more" onClick={() => { setOpen(false); nav('/exams') }}>+ Add or browse exams</button>
+        </div>
+      )}
+    </div>
+  )
 }
 
 /** No separate login page: a guest sees Log in / Sign up free right in the header; a real account gets the avatar menu. */
@@ -174,15 +210,23 @@ function AccessBar() {
         <button className="linkbtn" style={{ margin: 0 }} onClick={() => recheckEmail().then(() => setMsg('Not verified yet.'))}>I've verified</button>{msg && <> · {msg}</>}
       </div>
     )
-  if (!onTrial(access)) return null
+  if (!onTrial(access)) return <TrialEndedBar />
   const left = trialDaysLeft(access)
   return <div className="localbar">Free trial: full access to every exam · {left} day{left === 1 ? '' : 's'} left. <Link to="/exams" style={{ color: 'var(--accent)' }}>Keep an exam forever →</Link></div>
+}
+
+/** After the trial: a quiet reminder that the current exam is back on the free preview, unless it was bought. */
+function TrialEndedBar() {
+  const { access, index } = useApp()
+  const exam = useActiveExam()
+  if (!access || !access.trialEndsAt || !exam || access.exams.includes(exam)) return null
+  return <div className="localbar">Your free trial has ended — {shortName(index?.taxonomy, exam)} is on the free preview. <Link to={`/exams/${exam}/unlock`} style={{ color: 'var(--accent)' }}>Unlock it →</Link></div>
 }
 
 function Shell() {
   const { user } = useApp()
   return (
-    <>
+    <UnlockGateProvider>
       <header className="app-top">
         <div className="app-top-in">
           <NavLink to="/" className="brand"><Logo /><span className="brand-name">Prep Vault</span></NavLink>
@@ -195,7 +239,7 @@ function Shell() {
           </nav>
           <div className="app-top-act">
             <ThemeButton />
-            <PlanBadge />
+            <ExamSwitcher />
             <AccountArea />
           </div>
         </div>
@@ -204,9 +248,10 @@ function Shell() {
         ? <div className="localbar">Guest mode — progress is saved in this browser only. <button className="linkbtn" style={{ margin: 0 }} onClick={() => setGuest(false)}>Sign in to sync it across devices</button></div>
         : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
       <AccessBar />
+      <UpsellModal />
       <main className="app-body"><Outlet /></main>
       <SiteFooter />
-    </>
+    </UnlockGateProvider>
   )
 }
 
@@ -234,6 +279,7 @@ function SiteFooter() {
         <div className="foot-note">
           <h3>Content</h3>
           <p>Official question papers and answer keys, reproduced for education; solutions written by us. Open-licensed sources keep their licence. Answers are checked against the official key and an independent re-solve.</p>
+          <p><Link to="/faq">FAQ</Link> · <a href="mailto:support@prepvault.online">support@prepvault.online</a></p>
         </div>
       </div>
       <div className="app-foot-bar">

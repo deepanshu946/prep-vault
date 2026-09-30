@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { Md } from './Md'
 import { I } from './ui'
+import { useUnlockGate } from './gateContext'
 import { evaluate, fmtMarks, isAttempted, keyText, labelsOf, marksOf, negOf, signed } from '../lib/scoring'
 import { kindOf, licenseBadge } from '../lib/content'
 import type { Question as Q, Response } from '../lib/types'
@@ -45,6 +45,7 @@ export interface QuestionProps {
 }
 
 export function Question({ q, label, mode, response, onResponse, onCheck, crumbs, marked, locked, bookmarked, onBookmark, onReport, solutionLocked }: QuestionProps) {
+  const gate = useUnlockGate()
   const [checked, setChecked] = useState(false)
   const [sol, setSol] = useState(mode === 'review')
   const [report, setReport] = useState<'closed' | 'open' | 'sent'>('closed')
@@ -160,7 +161,7 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
               <div className="sol sol-locked">
                 <h4>Solution</h4>
                 <p>🔒 Unlock {solutionLocked.examName} to see the detailed step-by-step solution for every question.</p>
-                <Link className="btn primary sm" to={`/exams/${solutionLocked.exam}/unlock`}>Unlock {solutionLocked.examName} →</Link>
+                <button className="btn primary sm" onClick={() => gate(solutionLocked.exam)}>Unlock {solutionLocked.examName} →</button>
               </div>
             ) : (
               <div className="sol">

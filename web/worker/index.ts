@@ -6,7 +6,7 @@
  *
  *   GET  /api/me                 -> { exams, trialEndsAt }  (starts the trial on a verified account's first call)
  *   GET  /api/content?...        -> questions as this viewer may see them (locked ones as stubs); signed-in viewers only, guests use the public view
- *   POST /api/checkout {exam}    -> creates a Razorpay order, price set here
+ *   POST /api/checkout {exams}   -> creates a Razorpay order for a pack of 1, 2 or 4 exams, price set here ({exam} = a pack of one)
  *   POST /api/verify {...}       -> checks Razorpay's signature for the payment the browser just made, grants the exam
  *   POST /api/razorpay-webhook   -> same grant, straight from Razorpay (covers a closed tab)
  */
@@ -22,10 +22,17 @@ export interface Env {
   RAZORPAY_WEBHOOK_SECRET: string
 }
 
-// Keep in sync with web/src/lib/paywall.ts (TRIAL_DAYS, UNLOCK_PRICE_INR), which only *displays* them.
+// Keep in sync with web/src/lib/paywall.ts (TRIAL_DAYS, PACK_PRICE_INR), which only *displays* them.
 const TRIAL_DAYS = 7
-const PRICE_INR = 499
+/** Price in rupees by how many exams one order unlocks. These three pack sizes are the only ones sold. */
+export const PACK_PRICE_INR: Record<number, number> = { 1: 99, 2: 149, 4: 199 }
 const DAY = 86400000
+
+/** The exam ids an /api/checkout body asks for: `exams` (or the old single `exam`), de-duplicated and sorted so the same pack always has the same key. */
+export function packFromBody(b: { exam?: unknown; exams?: unknown }): string[] {
+  const raw = Array.isArray(b.exams) ? b.exams : b.exam !== undefined ? [b.exam] : []
+  return [...new Set(raw.filter((e): e is string => typeof e === 'string' && /^[a-z0-9_]{1,40}$/.test(e)))].sort()
+}
 
 const jwks = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'))
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -85,7 +92,7 @@ export async function captured(env: Env, paymentId: string, orderId: string, amo
   return p.status === 'captured'
 }
 
-/** Marks an order paid and gives its user the exam. Safe to run twice (verify and webhook both call it).
+/** Marks an order paid and gives its user every exam in the pack (`payments.exam` holds them comma-joined). Safe to run twice (verify and webhook both call it).
  * `uid`: when set, the order must belong to that user. `amount`: when set, must equal what we asked for.
  * `confirm`: ask Razorpay whether the money is really collected first (the browser path; the webhook already says so). */
 async function grant(env: Env, orderId: string, paymentId: string, check: { uid?: string; amount?: number; confirm?: boolean } = {}): Promise<boolean> {
@@ -93,7 +100,7 @@ async function grant(env: Env, orderId: string, paymentId: string, check: { uid?
   if (!p || (check.uid && p.uid !== check.uid) || (check.amount !== undefined && check.amount !== p.amount)) return false
   if (check.confirm && !(await captured(env, paymentId, orderId, p.amount))) return false
   await write(env, `payments?order_id=eq.${eq(orderId)}`, 'PATCH', { status: 'paid', payment_id: paymentId })
-  await write(env, 'entitlements?on_conflict=uid,exam', 'POST', { uid: p.uid, exam: p.exam, order_id: orderId }, 'resolution=ignore-duplicates,return=minimal')
+  await write(env, 'entitlements?on_conflict=uid,exam', 'POST', p.exam.split(',').map((exam) => ({ uid: p.uid, exam, order_id: orderId })), 'resolution=ignore-duplicates,return=minimal')
   return true
 }
 
@@ -120,22 +127,29 @@ async function me(env: Env, who: Who) {
 }
 
 async function checkout(req: Request, env: Env, who: Who) {
-  const { exam } = (await req.json().catch(() => ({}))) as { exam?: string }
-  if (!exam || !(await knownExams(env, req)).has(exam)) return json({ error: 'Unknown exam.' }, 400)
-  if ((await read(env, `entitlements?uid=eq.${eq(who.uid)}&exam=eq.${eq(exam)}&select=exam`)).length) return json({ error: 'You already own this exam.' }, 409)
-  // Double-click / two tabs: reuse this user's unpaid order for this exam from the last 30 minutes instead of opening a second one.
+  const body = (await req.json().catch(() => ({}))) as { exam?: unknown; exams?: unknown }
+  const pack = packFromBody(body)
+  const asked = Array.isArray(body.exams) ? body.exams.length : body.exam !== undefined ? 1 : 0
+  if (pack.length !== asked || !PACK_PRICE_INR[pack.length]) return json({ error: 'Choose 1, 2 or 4 different exams.' }, 400)
+  const known = await knownExams(env, req)
+  if (!pack.every((e) => known.has(e))) return json({ error: 'Unknown exam.' }, 400)
+  const owned = await read<{ exam: string }>(env, `entitlements?uid=eq.${eq(who.uid)}&exam=in.(${pack.map(eq).join(',')})&select=exam`)
+  if (owned.length) return json({ error: owned.length === pack.length && pack.length === 1 ? 'You already own this exam.' : `You already own ${owned.map((o) => o.exam).join(', ')}. Pick other exams.` }, 409)
+  // A pack is stored as its exam ids joined with commas (sorted), so one payments row = one order, whatever the pack size.
+  const key = pack.join(',')
+  // Double-click / two tabs: reuse this user's unpaid order for this pack from the last 30 minutes instead of opening a second one.
   // Razorpay refuses a second payment on an already-paid order, so two windows can never charge the same person twice.
   const since = new Date(Date.now() - 30 * 60000).toISOString()
-  const [open] = await read<{ order_id: string; amount: number }>(env, `payments?uid=eq.${eq(who.uid)}&exam=eq.${eq(exam)}&status=eq.created&created_at=gte.${eq(since)}&order=created_at.desc&limit=1&select=order_id,amount`)
+  const [open] = await read<{ order_id: string; amount: number }>(env, `payments?uid=eq.${eq(who.uid)}&exam=eq.${eq(key)}&status=eq.created&created_at=gte.${eq(since)}&order=created_at.desc&limit=1&select=order_id,amount`)
   if (open) return json({ orderId: open.order_id, keyId: env.RAZORPAY_KEY_ID, amount: open.amount, currency: 'INR' })
   const r = await fetch('https://api.razorpay.com/v1/orders', {
     method: 'POST',
     headers: { Authorization: `Basic ${btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`)}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ amount: PRICE_INR * 100, currency: 'INR', receipt: `pv_${crypto.randomUUID().slice(0, 12)}`, notes: { uid: who.uid, exam } }),
+    body: JSON.stringify({ amount: PACK_PRICE_INR[pack.length] * 100, currency: 'INR', receipt: `pv_${crypto.randomUUID().slice(0, 12)}`, notes: { uid: who.uid, exam: key } }),
   })
   if (!r.ok) { console.error('Razorpay order failed', r.status, await r.text()); return json({ error: 'Could not start the payment. Try again in a moment.' }, 502) }
   const order = (await r.json()) as { id: string; amount: number; currency: string }
-  await write(env, 'payments', 'POST', { order_id: order.id, uid: who.uid, exam, amount: order.amount })
+  await write(env, 'payments', 'POST', { order_id: order.id, uid: who.uid, exam: key, amount: order.amount })
   return json({ orderId: order.id, keyId: env.RAZORPAY_KEY_ID, amount: order.amount, currency: order.currency })
 }
 
