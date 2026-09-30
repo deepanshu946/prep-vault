@@ -178,7 +178,9 @@ async function content(url: URL, env: Env, who: Who) {
     read<{ ends_at: string }>(env, `trials?uid=eq.${eq(who.uid)}&select=ends_at`),
     read<{ exam: string }>(env, `entitlements?uid=eq.${eq(who.uid)}&select=exam`),
   ])
-  const everything = who.admin || (!!trial[0] && Date.parse(trial[0].ends_at) > Date.now())
+  // Admin sees everything only when looking up ONE question by id (the reports page). For chapters and papers the admin is treated like
+  // anyone else (trial / bought exams), so the paywall can be tested honestly with the admin's own account.
+  const everything = (who.admin && 'p_id' in args) || (!!trial[0] && Date.parse(trial[0].ends_at) > Date.now())
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/content_for`, {
     method: 'POST', headers: headers(env), body: JSON.stringify({ owned: owned.map((o) => o.exam), everything, p_offset: offset, ...args }),
   })

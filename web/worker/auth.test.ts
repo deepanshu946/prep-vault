@@ -130,7 +130,15 @@ describe('/api/content', () => {
     await get('/api/content?file=pyq/x/2020.json', await token())
     expect(rpc(calls).body).toEqual({ owned: [], everything: false, p_offset: 0, p_file: 'pyq/x/2020.json' })
   })
-  it('admin (verified admin email) sees everything; an unverified one does not', async () => {
+  it('admin looking at a chapter or paper is treated like anyone else (so the paywall can be tested with the admin account)', async () => {
+    let calls = network({ supabase: as(undefined) })
+    await get('/api/content?subject=phy&chapter=mech', await token({ email: 'deepanshuagarwal946@gmail.com' }))
+    expect(rpc(calls).body.everything).toBe(false)
+    calls = network({ supabase: as(undefined) })
+    await get('/api/content?file=pyq/x/2020.json', await token({ email: 'deepanshuagarwal946@gmail.com' }))
+    expect(rpc(calls).body.everything).toBe(false)
+  })
+  it('admin (verified admin email) sees everything for one question by id; an unverified one does not', async () => {
     let calls = network({ supabase: as(undefined) })
     await get('/api/content?id=q1', await token({ email: 'deepanshuagarwal946@gmail.com' }))
     expect(rpc(calls).body.everything).toBe(true)
