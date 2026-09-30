@@ -15,6 +15,8 @@ interface App {
   /** "I've verified my email": re-reads the account, then refreshes access so the trial can start. */
   recheckEmail(): Promise<void>
   setTargets(t: string[]): void
+  /** Daily question goal (0 clears it). */
+  setGoal(n: number): void
   /** The exam the whole site is currently focused on (Home, Dashboard, Practice). Remembered per browser; see `useActiveExam`. */
   active: string | null
   setActive(e: string): void
@@ -91,6 +93,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setTargets(targets) {
       if (!data) return
       const profile = { ...data.profile, targets }
+      setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
+    },
+    setGoal(n) {
+      if (!data) return
+      const profile = { ...data.profile, goal: Math.max(0, Math.min(Math.round(n) || 0, 500)) } // 0 = none: Firestore merges would keep an old value if the field were dropped
       setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
     },
     addAttempts(list) {

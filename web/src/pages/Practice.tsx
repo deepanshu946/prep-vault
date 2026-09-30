@@ -8,6 +8,7 @@ import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName } 
 import { chapterOf, examsOf, kindOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, latestByQ, pct } from '../lib/stats'
+import { revisionQueue } from '../lib/revision'
 import { freeQuestionIds, hasFullAccess, isQuestionUnlocked, unlockExamFor } from '../lib/paywall'
 import type { Kind, Question as Q, Response } from '../lib/types'
 
@@ -127,7 +128,7 @@ export function PracticeKind({ kind }: { kind: Kind }) {
 /** Rows rendered per page in the question list; each row parses markdown+KaTeX, so long lists (chapters/sections can
  * run into the thousands) render this many at a time instead of freezing the tab on navigation. "Load more" grows it. */
 const PAGE_SIZE = 100
-const STATUS = ['all', 'unsolved', 'wrong', 'bookmarked'] as const
+const STATUS = ['all', 'unsolved', 'wrong', 'bookmarked', 'due'] as const
 const TYPES = ['mcq', 'msq', 'nat'] as const
 const csv = (s: string | null) => (s ? s.split(',').filter(Boolean) : [])
 
@@ -241,6 +242,8 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   }, [qs, inScope])
   const isUnlocked = (q: Q) => isQuestionUnlocked(q, access, freeIdsByExam)
   const bms = new Set(data?.bookmarks.map((b) => b.qid))
+  // questions due for revision right now (see lib/revision.ts): the "Due" filter and the Revise cards on Home and the Dashboard open this
+  const dueIds = useMemo(() => new Set(revisionQueue(data?.attempts ?? [], data?.bookmarks ?? []).filter((d) => d.dueAt <= Date.now()).map((d) => d.qid)), [data?.attempts, data?.bookmarks])
   const f = { ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), verified: sp.get('verified') === '1', q: sp.get('q') }
   const chKey = (q: Q) => `${q.subject}/${q.chapter}`
   // subtopic ids repeat across chapters, so in a section they are qualified by chapter
@@ -260,7 +263,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const list = inScope.filter((q) => {
     const st = latest.get(q.id)
     return (!f.ch.length || f.ch.includes(chKey(q))) && (!f.sub.length || f.sub.includes(subKey(q))) && (!f.type.length || f.type.includes(q.type)) && (!f.verified || !!q.verified) &&
-      (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)))
+      (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)) || (f.status === 'due' && dueIds.has(q.id)))
   })
   // reset how many rows are rendered whenever the scope or filters change, so a new list always starts on page one
   const filterKey = `${scopeKey}|${exam ?? ''}|${kind ?? ''}|${f.ch.join()}|${f.sub.join()}|${f.status}|${f.type.join()}|${f.verified}`
@@ -300,7 +303,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const a = acc(solved.map((q) => latest.get(q.id)!))
   const count = (pred: (q: Q) => boolean) => inScope.filter(pred).length
   const idx = open ? list.findIndex((q) => q.id === open.id) : -1
-  const next = list[idx + 1]
+  const next = list[idx + 1], prev = idx > 0 ? list[idx - 1] : undefined
   // stepping past the loaded page with "Next question" grows it so the list scrolls into view instead of going blank
   const goNext = () => {
     if (!next) return
@@ -308,6 +311,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     setVisible((v) => (idx + 2 > v ? Math.ceil((idx + 2) / PAGE_SIZE) * PAGE_SIZE : v))
   }
 
+  const goPrev = () => { if (prev) set('q', prev.id) }
   const check = () => {
     if (!open) return
     if (!f.q) set('q', open.id) // keep it open even if the status filter would now hide it
@@ -409,7 +413,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               {isUnlocked(open) ? (
                 <Question key={open.id} q={open} mode="practice" label={open.number ? `Q.${open.number}` : `#${idx + 1}`}
                   crumbs={`${kindOf(open) === 'pyq' ? `${sourceTag(open)} · ` : ''}${chOf(open)?.subj?.name} › ${chOf(open)?.ch.name} › ${chOf(open)?.ch.subtopics[open.subtopic] ?? open.subtopic}`}
-                  response={resp} onResponse={setResp} onCheck={check}
+                  response={resp} onResponse={setResp} onCheck={check} nav={{ next: next ? goNext : undefined, prev: prev ? goPrev : undefined }}
                   bookmarked={bms.has(open.id)}
                   onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: kindOf(open) === 'pyq' ? sourceTag(open) : (chOf(open)?.ch.name ?? 'Bank'), at: Date.now() })}
                   onReport={(reason, text) => report({ qid: open.id, reason, text })}
@@ -421,7 +425,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
                 <LockedTeaser exam={unlockExamFor(open, exam ?? undefined) ?? ''} examName={shortName(index.taxonomy, unlockExamFor(open, exam ?? undefined) ?? '')} />
               )}
               <div className="row between">
-                <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}</span>
+                <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}<span className="kbd-hint"> · press <kbd>?</kbd> for keyboard shortcuts</span></span>
                 {next && <button className="btn" onClick={goNext}>Next question →</button>}
               </div>
             </div>

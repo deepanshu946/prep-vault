@@ -251,7 +251,8 @@ export function Mock() {
       <div className="mock-main">
         <div className="mock-q">
           <Question key={cur.id} q={cur} mode="mock" label={`Q.${cur.number ?? s.cur + 1}`} response={s.answers[cur.id]} onResponse={setAnswer}
-            marked={s.marked.includes(cur.id)} locked={lockMsg} />
+            marked={s.marked.includes(cur.id)} locked={lockMsg}
+            nav={{ next: () => go(s.cur + 1), prev: s.cur > 0 ? () => go(s.cur - 1) : undefined, mark: () => update({ marked: s.marked.includes(cur.id) ? s.marked.filter((x) => x !== cur.id) : [...s.marked, cur.id] }) }} />
           <div className="mock-btns">
             <button className="btn" onClick={() => go(s.cur + 1, { marked: s.marked.includes(cur.id) ? s.marked : [...s.marked, cur.id] })}>Mark for review &amp; next</button>
             {s.marked.includes(cur.id) && <button className="btn ghost" onClick={() => update({ marked: s.marked.filter((x) => x !== cur.id) })}>Unmark</button>}

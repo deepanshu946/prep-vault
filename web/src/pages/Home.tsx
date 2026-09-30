@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useActiveExam, useApp, useFocus, useOwnedExams } from '../state'
 import { Catalog } from '../components/Catalog'
+import { GoalCard, RevisionCard } from '../components/StudyCards'
 import { Bar, examSections, shortName } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, weakSubtopics } from '../lib/stats'
@@ -285,6 +286,8 @@ function FocusHome() {
         </div>
 
         <AccessCard exam={exam} index={index} />
+
+        <div className="cont"><GoalCard /><RevisionCard exam={exam} /></div>
 
         {(cont || active) && (
           <div>

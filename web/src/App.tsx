@@ -6,6 +6,7 @@ import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { UpsellModal } from './components/UpsellModal'
 import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { ShortcutsHelp } from './components/ShortcutsHelp'
 import { Home } from './pages/Home'
 import { ADMIN_PATH } from './lib/admin'
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
@@ -97,7 +98,7 @@ function Gate() {
   if (error) return <div className="app-body"><ErrorState message={error} /></div>
   if (user === null) return <Loading />
   if (!user || !data || !index || !access) return <Loading /> // access: wait for the server's answer so a trial user never sees a lock flash
-  return <Outlet />
+  return <><Outlet /><ShortcutsHelp /></>
 }
 
 const isDark = () => {

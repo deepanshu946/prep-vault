@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Md } from './Md'
 import { I } from './ui'
 import { useUnlockGate } from './gateContext'
+import { useShortcuts } from '../lib/shortcuts'
 import { evaluate, fmtMarks, isAttempted, keyText, labelsOf, marksOf, negOf, signed } from '../lib/scoring'
 import { kindOf, licenseBadge } from '../lib/content'
 import type { Question as Q, Response } from '../lib/types'
@@ -42,9 +43,11 @@ export interface QuestionProps {
   /** practice, free-preview question (unlocked by quota, not owned): the written solution is a paid perk —
    * correctness feedback (verdict, correct-option highlight) still shows, only the explanation is upsold. */
   solutionLocked?: { exam: string; examName: string }
+  /** Keyboard: what the arrow keys / Enter (after checking) / M do on this screen. Practice and mocks pass these; review leaves shortcuts off. */
+  nav?: { next?: () => void; prev?: () => void; mark?: () => void }
 }
 
-export function Question({ q, label, mode, response, onResponse, onCheck, crumbs, marked, locked, bookmarked, onBookmark, onReport, solutionLocked }: QuestionProps) {
+export function Question({ q, label, mode, response, onResponse, onCheck, crumbs, marked, locked, bookmarked, onBookmark, onReport, solutionLocked, nav }: QuestionProps) {
   const gate = useUnlockGate()
   const [checked, setChecked] = useState(false)
   const [sol, setSol] = useState(mode === 'review')
@@ -73,6 +76,20 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
       onResponse(cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i].sort((a, b) => a - b))
     } else onResponse(response === i ? null : i)
   }
+  useShortcuts((a) => {
+    switch (a.type) {
+      case 'opt': if (a.i < opts.length && !disabled) { pick(a.i); return true } return false
+      case 'enter':
+        if (mock) { nav?.next?.(); return !!nav?.next }
+        if (!done) { if (!attempted) return false; setChecked(true); onCheck?.(); return true }
+        nav?.next?.(); return !!nav?.next
+      case 'next': nav?.next?.(); return !!nav?.next
+      case 'prev': nav?.prev?.(); return !!nav?.prev
+      case 'solution': if (mock) return false; setSol((x) => !x); return true
+      case 'bookmark': onBookmark?.(); return !!onBookmark
+      case 'mark': nav?.mark?.(); return !!nav?.mark
+    }
+  }, mode !== 'review' && !locked)
   const isSel = (i: number) => (Array.isArray(response) ? response.includes(i) : response === i)
   const keys = new Set<number>(q.answer == null || q.type === 'nat' ? [] : Array.isArray(q.answer) ? q.answer : [q.answer as number])
 

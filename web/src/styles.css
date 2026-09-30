@@ -979,3 +979,18 @@ span.et-add.done{background:transparent;border-color:var(--line);color:var(--mut
 .errstate h2{font:600 24px var(--serif)}
 .errstate p{color:var(--muted);line-height:1.55}
 .localbar.offline{background:var(--bad-soft,var(--warn-soft))}
+
+/* ---------- keyboard shortcuts ---------- */
+kbd{font:600 11.5px var(--mono);padding:1px 6px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;background:var(--surface-2);color:var(--ink)}
+.kb-list{margin:0;display:flex;flex-direction:column;gap:10px}
+.kb-list>div{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;font-size:13.5px}
+.kb-list dt,.kb-list dd{margin:0}
+.kbd-hint{display:none}
+@media (hover:hover) and (min-width:900px){.kbd-hint{display:inline}}
+
+/* ---------- daily goal ---------- */
+.goal-card h3{font:600 17px var(--serif)}
+.goal-row{display:flex;gap:16px;align-items:center;margin-top:8px}
+.ring{width:72px;height:72px;flex:none}
+.ring-t{font:600 15px var(--mono);fill:var(--ink)}
+.goal-pick{display:flex;flex-direction:column;gap:10px;margin-top:10px}

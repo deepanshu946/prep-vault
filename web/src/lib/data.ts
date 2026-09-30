@@ -215,6 +215,7 @@ export async function migrateGuestData(b: Backend, uid: string): Promise<void> {
   await b.saveProfile(uid, {
     name: existing.profile.name,
     targets: [...new Set([...existing.profile.targets, ...guest.profile.targets])],
+    goal: existing.profile.goal ?? guest.profile.goal,
   })
   if (guest.attempts.length) await b.addAttempts(uid, guest.attempts)
   for (const bm of guest.bookmarks) await b.setBookmark(uid, bm, true)
