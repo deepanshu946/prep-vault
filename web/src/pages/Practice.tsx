@@ -164,10 +164,11 @@ function useStopwatch(qid: string) {
   const [hidden, setHidden] = useState(() => { try { return localStorage.getItem(TIMER_KEY) === '1' } catch { return false } })
   const [running, setRunning] = useState(true)
   const [ms, setMs] = useState(0)
+  const [frozen, setFrozen] = useState(false) // the answer was submitted: the time is final
   const elapsed = useRef(0)   // ms banked while paused; refs update synchronously, state does not
   const from = useRef(Date.now())
 
-  useEffect(() => { elapsed.current = 0; from.current = Date.now(); setMs(0); setRunning(true) }, [qid])
+  useEffect(() => { elapsed.current = 0; from.current = Date.now(); setMs(0); setRunning(true); setFrozen(false) }, [qid])
   useEffect(() => {
     if (!running) return
     from.current = Date.now() - elapsed.current
@@ -176,10 +177,17 @@ function useStopwatch(qid: string) {
   }, [running, qid])
 
   return {
-    ms, running, hidden,
+    ms, running, hidden, frozen,
+    /** Submitting the answer stops the clock for good on this question. */
+    freeze() {
+      if (frozen) return
+      elapsed.current = running ? Date.now() - from.current : elapsed.current
+      setMs(elapsed.current); setRunning(false); setFrozen(true)
+    },
     /** exact elapsed time right now, without waiting for the next tick */
     read: () => (running ? Date.now() - from.current : elapsed.current),
     toggleRun() {
+      if (frozen) return
       if (running) { elapsed.current = Date.now() - from.current; setMs(elapsed.current) }
       setRunning(!running)
     },
@@ -193,9 +201,9 @@ function useStopwatch(qid: string) {
 
 function TimerChip({ sw }: { sw: ReturnType<typeof useStopwatch> }) {
   return (
-    <span className={`tchip${sw.running ? '' : ' paused'}`} title={sw.hidden ? 'Timer is running, but hidden' : 'Time on this question'}>
+    <span className={`tchip${sw.running ? '' : ' paused'}${sw.frozen ? ' frozen' : ''}`} title={sw.frozen ? 'Answer submitted: this is your time' : sw.hidden ? 'Timer is running, but hidden' : 'Time on this question'}>
       <span className="tval">{sw.hidden ? '\u2022\u2022:\u2022\u2022' : mmss(sw.ms)}</span>
-      <button className="ibtn sm" onClick={sw.toggleRun} aria-label={sw.running ? 'Pause timer' : 'Start timer'}>{sw.running ? ICON.pause : ICON.play}</button>
+      <button className="ibtn sm" onClick={sw.toggleRun} disabled={sw.frozen} aria-label={sw.frozen ? 'Timer stopped, answer submitted' : sw.running ? 'Pause timer' : 'Start timer'}>{sw.running ? ICON.pause : ICON.play}</button>
       <button className="ibtn sm" onClick={sw.toggleHidden} aria-label={sw.hidden ? 'Show timer' : 'Hide timer'} aria-pressed={sw.hidden}>{sw.hidden ? ICON.eyeOff : ICON.eye}</button>
     </span>
   )
@@ -374,6 +382,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     if (!open) return
     if (!f.q) set('q', open.id) // keep it open even if the status filter would now hide it
     addAttempts([{ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, subtopic: open.subtopic, exams: examsOf(open), ok: isCorrect(open, resp), at: Date.now(), ms: Math.min(sw.read(), 600000), mode: 'practice' }])
+    sw.freeze()
   }
 
   // ---- toolbar: quick presets, active-filter chips, session recap ----
