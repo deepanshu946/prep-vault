@@ -261,6 +261,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const [summary, setSummary] = useState(false)
   const sessionStart = useRef(Date.now()) // the recap covers what was answered since this page opened
   const pane = useRef<HTMLDivElement>(null)
+  const workspace = useRef<HTMLDivElement>(null)
   const sec = index && section ? examSections(index.taxonomy, sectionExam).find((x) => x.id === section) : undefined
   const chs = useMemo(() => {
     if (!index) return []
@@ -336,6 +337,21 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   useEffect(() => { setVisible(PAGE_SIZE) }, [filterKey])
   const shown = list.slice(0, visible)
   const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list.find(isUnlocked) ?? list[0]
+  // The three columns are sticky with their own scrollbars. Before they dock under the header their bottoms sit below the screen,
+  // so the end of a column would be out of sight. The first scroll inside any column therefore brings the workspace up under the
+  // header; when a column reaches its end, further scrolling carries on to the page as usual.
+  useEffect(() => {
+    const ws = workspace.current
+    if (!ws) return
+    let last = 0
+    const dock = () => {
+      if (!matchMedia('(min-width:1101px)').matches || focus) return
+      const top = ws.getBoundingClientRect().top
+      if (top > 92 && Date.now() - last > 600) { last = Date.now(); window.scrollBy({ top: top - 84, behavior: 'smooth' }) }
+    }
+    ws.addEventListener('wheel', dock, { passive: true })
+    return () => ws.removeEventListener('wheel', dock)
+  }, [focus, !!qs])
   const sw = useStopwatch(open?.id ?? '')   // declared here: needs `open`, and must stay above the early returns
   // Esc leaves focus mode, F enters/leaves it (ignored while typing in a field)
   useEffect(() => {
@@ -458,7 +474,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           </div>
         )}
       </div>
-      <div className="practice">
+      <div className="practice" ref={workspace}>
         <div className={`filters card ${showFilters ? 'show' : ''}`}>
           {multi && <FGroup title="Chapter" n={f.ch.length}><div className="cks">
             <label><input type="checkbox" checked={!f.ch.length} onChange={() => { const n = new URLSearchParams(sp); n.delete('ch'); n.delete('sub'); setSp(n, { replace: true }) }} /> All <small>{inScope.length}</small></label>
