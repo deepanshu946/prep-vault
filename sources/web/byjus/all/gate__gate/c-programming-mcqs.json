@@ -1,0 +1,383 @@
+{
+"url": "https://byjus.com/gate/c-programming-mcqs/",
+"title": "c-programming-mcqs",
+"course": "gate/gate",
+"group": "gate/gate",
+"fetched": "2026-09-30",
+"questions": [
+{
+"n": 1,
+"stem": "Determine the output of the C code mentioned below: #include <stdio.h> int main() { float q = ‘a’; printf(“%f”, q); return 0; }",
+"options": [
+"run time error",
+"a",
+"97.000000",
+"a.0000000"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 2,
+"stem": "Which of these is NOT a relational or logical operator?",
+"options": [
+"=",
+"||",
+"==",
+"!="
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 3,
+"stem": "What will be the output of the following C code? #include<stdio.h> int main() { int p = 1, q = 2, r = 3, s = 4, x; e = r + s = q * p; printf(“%d, %d\\n”, x, s); }",
+"options": [
+"Syntax error",
+"5, 2",
+"7, 2",
+"7, 4"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 4,
+"stem": "Out of the following, which one is not valid as an if-else statement?",
+"options": [
+"if ((char) x){}",
+"if (x){}",
+"if (func1 (x)){}",
+"if (if (x == 1)){}"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 5,
+"stem": "We cannot use the keyword ‘break’ simply within _________.",
+"options": [
+"while",
+"for",
+"if-else",
+"do-while"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 7,
+"stem": "The global variables are ____________.",
+"options": [
+"External",
+"Internal",
+"Both External and Internal",
+"None of the above"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 8,
+"stem": "Out of the following operations, which one is not possible in the case of a register variable?",
+"options": [
+"Global declaration of the register variable",
+"Copying the value from the memory variable",
+"Reading any value into the register variable",
+"All of the above"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 9,
+"stem": "The #include <stdio.h> is a ______________.",
+"options": [
+"Inclusion directive",
+"File inclusion directive",
+"Preprocessor directive",
+"None of the above"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 10,
+"stem": "Which of these properties of #define is false?",
+"options": [
+"These always obey the scope rules",
+"We can make use of a pointer to #define",
+"The #define can be externally available",
+"All of the above"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 11,
+"stem": "The correct format of declaring a function is:",
+"options": [
+"type_of_return name_of_function (argument type);",
+"type_of_return name_of_function (argument type){}",
+"type_of_return (argument type) name_of_function;",
+"all of the above"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 13,
+"stem": "Comment on the C statement given below: int (*p)[5];",
+"options": [
+"A ragged array",
+"An array “p” of pointers",
+"A pointer “p” to an array",
+"None of the above"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 15,
+"stem": "We can test the presence of a loop in a linked list by ________.",
+"options": [
+"Comparing the node’s address with the address of all the other nodes",
+"Travelling the list. In case we encounter the NULL, then no loop exists",
+"Comparing the stored values of a node with the values present in all the other nodes",
+"None of the above"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 16,
+"stem": "Determine what’s true for x, if we define x as “int *x[10];”?",
+"options": [
+"This definition will only allocate 10 pointers but will not initialize them",
+"The initialization must be explicitly performed",
+"The definition will only allocate 10 pointers but will not initialize them. Also, the initialization has to be explicitly performed",
+"Error"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 17,
+"stem": "Which of these is the correct initialization method for the following: typedef char *string;",
+"options": [
+"More than a single space shouldn’t be given when we are using typedef",
+"*string p = ‘A’;",
+"string p = “Hello”;",
+"*string *p = “Hello”;"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 18,
+"stem": "We can determine the size of a union with the help of the size of __________.",
+"options": [
+"The sum of all the members’ sizes",
+"The biggest member of the union",
+"The last member of the union",
+"The first member of the union"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 19,
+"stem": "How much percentage of memory will be saved if we use bit-fields for the given C structure as compared to when we don’t use bit-fields for this very structure? (Assume the size of int to be 4). struct temp { int m : 1; int n : 2; int o : 4; int p : 4; }s;",
+"options": [
+"33.3%",
+"75%",
+"25%",
+"50%"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 20,
+"stem": "Out of the following snippet, which one will generate random numbers effectively?",
+"options": [
+"rand(time(NULL));",
+"rand(10);",
+"rand();",
+"all of the above"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 21,
+"stem": "We can achieve the modulus for float by:",
+"options": [
+"x % y",
+"modulus(x, y);",
+"fmod(x, y);",
+"mod(x, y);"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 22,
+"stem": "__________ tells a compiler that the data would be deﬁned somewhere and it would be connected to the linker.",
+"options": [
+"variable",
+"yvals",
+"errno",
+"extern"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 23,
+"stem": "The definition of the function abort() is in which header file?",
+"options": [
+"stdlib.h",
+"assert.h",
+"stdio.h",
+"stdarg.h"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 24,
+"stem": "What is the primary purpose of the preprocessor directive #error?",
+"options": [
+"Rectifies the first error occuring in the code",
+"Rectifies the errors present in a code",
+"Causes a preprocessor to ignore any error",
+"Causes a preprocessor to report some fatal error"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 25,
+"stem": "_____________ is a condition in which the memory is dynamically reserved but isn’t accessible to any program.",
+"options": [
+"Pointer Leak",
+"Frozen Memory",
+"Dangling Pointer",
+"Memory Leak"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+}
+]
+}

@@ -1,0 +1,349 @@
+{
+"url": "https://byjus.com/gate/compiler-design-mcqs/",
+"title": "compiler-design-mcqs",
+"course": "gate/gate",
+"group": "gate/gate",
+"fetched": "2026-09-30",
+"questions": [
+{
+"n": 1,
+"stem": "In the compilers, the keywords of any language can be recognized during the:",
+"options": [
+"code generation",
+"program’s parsing",
+"dataflow analysis",
+"program’s lexical analysis"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 2,
+"stem": "Which of these is a top-down parser?",
+"options": [
+"An LALR(k) parser",
+"An LR(k) parser",
+"Operator precedence parser",
+"Recursive descent parser"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 3,
+"stem": "Look at the grammar A → AA | (A) | ε It is not suitable for the process of predictive-parsing since the grammar is:",
+"options": [
+"an operator-grammar",
+"right-recursive",
+"left-recursive",
+"ambiguous"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 4,
+"stem": "Which grammar rule violates an operator grammar’s requirements? Here, P, Q, R are nonterminals, while r, s, t are terminals. I. P → Q R II. P → Q s R III. P → ε IV. P → Q t R r",
+"options": [
+"I only",
+"I and III only",
+"II and III only",
+"III and IV only"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 5,
+"stem": "In the case of a bottom-up evaluation of a definition that is syntax-directed, the inherited attributes can:",
+"options": [
+"never be evaluated",
+"only be evaluated when the definition consists of synthesized attributes",
+"only be evaluated when the definition is L-­attributed",
+"always be evaluated"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 6,
+"stem": "Which derivation uses a top-down parser while parsing some input strings? Assume that the input is scanned in the order of left to right.",
+"options": [
+"The rightmost derivation that is traced out in reverse",
+"The rightmost derivation",
+"The leftmost derivation that is traced out in reverse",
+"The leftmost derivation"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 7,
+"stem": "Choose the statement that is false.",
+"options": [
+"The unambiguous grammars have the same rightmost and leftmost derivation",
+"The LL(1) parsers are top-down parsers",
+"The LALR is comparatively more powerful than the SLR",
+"The ambiguous grammars can never be LR(k) for a k"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 8,
+"stem": "Consider a certain program X consisting of two source modules A1 and A2 that are contained in two separate files. In case A1 consists of a reference to the function that is defined in A2, then the reference will be resolved during the:",
+"options": [
+"Compile-time",
+"Edit-time",
+"Load-time",
+"Link-time"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 9,
+"stem": "A lexical analyzer’s output is:",
+"options": [
+"Intermediate code",
+"A parse tree",
+"A stream of tokens",
+"Machine code"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 10,
+"stem": "The total number of tokens that are present in the following statement in C is: printf(“i=%d, &i=%x”, i&i);",
+"options": [
+"6",
+"10",
+"9",
+"13"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 11,
+"stem": "In case we detect an error within a statement, then the type that is assigned to this statement is:",
+"options": [
+"Type error",
+"Error type",
+"Type expression",
+"Type constructor"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 12,
+"stem": "What technique do we use for the process of parameter passing in an in-line expansion?",
+"options": [
+"Call-by name",
+"Call-by address",
+"Call-by reference",
+"Call-by value"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 13,
+"stem": "The access time is the minimum to access the symbol table that makes use of:",
+"options": [
+"Linear",
+"Self-organizing list",
+"Search tree",
+"Hash table"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 14,
+"stem": "The technique of live variable analysis is used for:",
+"options": [
+"Type checking",
+"Code generation",
+"Code optimization",
+"Parsing"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 15,
+"stem": "What would be the E val for the string 1 * 0?",
+"options": [
+"4",
+"8",
+"12",
+"6"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 16,
+"stem": "Look at the following code segment: x = u – t; y = x * v; x = y + w; y = t – z; y = x * y; What would be the minimum number of variables required for the conversion of this code segment to the static single assignment form?",
+"options": [
+"10",
+"9",
+"8",
+"6"
+],
+"site_answer": [
+0
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 17,
+"stem": "The maximum reduce moves that a bottom-up parser can take for grammar without epsilon and the unit-production (of type A -> є as well as A -> a) for parsing the strings with n tokens would be:",
+"options": [
+"2^n",
+"2n-1",
+"n-1",
+"n/2"
+],
+"site_answer": [
+2
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 18,
+"stem": "The total number of bits that are present are in the “tag” that is filed in the cache are:",
+"options": [
+"5",
+"6",
+"7",
+"8"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 19,
+"stem": "Consider the following grammar expression: E -> E * F | F + E | F F -> F – F | id Choose the statement that is true.",
+"options": [
+"The precedence of * is higher as compared to +",
+"The precedence of – is higher as compared to *",
+"+ and — have the very same precedence",
+"The precedence of + is higher as compared to *"
+],
+"site_answer": [
+1
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+},
+{
+"n": 20,
+"stem": "The lexical analysis of various modern computer languages like Java requires the power of which of these machine models in a sufficient and necessary sense?",
+"options": [
+"Turing Machine",
+"Pushdown Automata (Non-Deterministic)",
+"Pushdown Automata (Deterministic)",
+"Finite State Automata"
+],
+"site_answer": [
+3
+],
+"images": [],
+"stem_imgs": [],
+"opt_imgs": [],
+"explanation": ""
+}
+]
+}
