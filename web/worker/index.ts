@@ -148,32 +148,33 @@ async function webhook(req: Request, env: Env) {
   return json({ ok: true })
 }
 
-/** PostgREST filter for one of exactly three request shapes (?file= | ?subject=&chapter= | ?id=), or null. No free-form queries get through. */
-export function contentFilter(p: URLSearchParams): string | null {
-  const ok = (k: string) => { const v = p.get(k); return v && v.length <= 200 ? eq(v) : null }
+/** Arguments of content_for (schema.sql) for one of exactly three request shapes (?file= | ?subject=&chapter= | ?id=), or null.
+ * Values travel as JSON arguments, never inside a query string, so nothing a caller sends can change what is asked. */
+export function contentArgs(p: URLSearchParams): Record<string, string> | null {
+  const ok = (k: string) => { const v = p.get(k); return v && v.length <= 200 ? v : null }
   const [file, subject, chapter, id] = ['file', 'subject', 'chapter', 'id'].map(ok)
-  if (file) return `file=eq.${file}`
-  if (subject && chapter) return `live=eq.true&subject=eq.${subject}&chapter=eq.${chapter}`
-  if (id) return `id=eq.${id}`
+  if (file) return { p_file: file }
+  if (subject && chapter) return { p_subject: subject, p_chapter: chapter }
+  if (id) return { p_id: id }
   return null
 }
 
 /** One page (<=1000 rows, `offset` from the caller) of questions as this viewer may see them, streamed straight from Supabase.
- * The database decides what is locked (questions_for in schema.sql): trial and admin see everything, buyers see their exams in full,
+ * The database decides what is locked (content_for in schema.sql): trial and admin see everything, buyers see their exams in full,
  * everything else comes back as stubs. Nothing is parsed here, so a big chapter costs almost no CPU. */
 async function content(url: URL, env: Env, who: Who) {
-  const filter = contentFilter(url.searchParams)
-  if (!filter) return json({ error: 'Bad request.' }, 400)
+  const args = contentArgs(url.searchParams)
+  if (!args) return json({ error: 'Bad request.' }, 400)
   const offset = Math.max(0, parseInt(url.searchParams.get('offset') ?? '0', 10) || 0)
   const [trial, owned] = await Promise.all([
     read<{ ends_at: string }>(env, `trials?uid=eq.${eq(who.uid)}&select=ends_at`),
     read<{ exam: string }>(env, `entitlements?uid=eq.${eq(who.uid)}&select=exam`),
   ])
   const everything = who.admin || (!!trial[0] && Date.parse(trial[0].ends_at) > Date.now())
-  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/questions_for?select=doc&${filter}&order=seq&limit=1000&offset=${offset}`, {
-    method: 'POST', headers: headers(env), body: JSON.stringify({ owned: owned.map((o) => o.exam), everything }),
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/content_for`, {
+    method: 'POST', headers: headers(env), body: JSON.stringify({ owned: owned.map((o) => o.exam), everything, p_offset: offset, ...args }),
   })
-  if (!r.ok) throw new Error(`questions_for failed (${r.status})`)
+  if (!r.ok) throw new Error(`content_for failed (${r.status}): ${(await r.text()).slice(0, 300)}`) // PostgREST's error text holds no secrets and is what we needed last time
   return new Response(r.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
 }
 
@@ -190,7 +191,7 @@ export default {
       if (pathname === '/api/content') return await content(url, env, who)
       return pathname === '/api/me' ? await me(env, who) : pathname === '/api/checkout' ? await checkout(req, env, who) : await verify(req, env, who)
     } catch (e) {
-      console.error(pathname, e)
+      console.error(pathname, (e as Error)?.message ?? e) // the message itself: Cloudflare's log view shows only the stack frames for an Error object
       return json({ error: 'Something went wrong. Try again.' }, 500)
     }
   },

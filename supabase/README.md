@@ -29,7 +29,7 @@ Draft papers (`meta.draft`) are not published, same as the static build.
 
 ## Paywall rollout (payments + locked content), order matters
 Full walkthrough with the reasoning: `supabase/PAYMENTS_GUIDE.md`. Short version, on a project that already serves the old site:
-1. Run `schema.sql` (adds `free`/`free_mock`, the `questions_public` view, `questions_for`, and the payment tables; the old site keeps
+1. Run `schema.sql` (adds `free`/`free_mock`, the `questions_public` view, `content_for`, and the payment tables; the old site keeps
    working, it is safe to paste whole).
 2. `python3 tools/publish_supabase.py --dry-run`, then `--db` (fills the free flags; needs the new columns, so step 1 first).
 3. Set the Worker variables/secrets, deploy, test payments in Razorpay test mode.
