@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useApp } from '../state'
 import { chapterOf } from '../lib/content'
@@ -7,7 +7,9 @@ import { DAY } from '../lib/stats'
 import { dueByChapter, inExam, revisionQueue } from '../lib/revision'
 
 /** Daily question goal: a progress ring for today, the goal streak, and a quick way to set or change the number. */
-export function GoalCard() {
+export function GoalCard({ plain = false }: { plain?: boolean }) {
+  const Wrap = ({ children }: { children: ReactNode }) => (plain ? <div className="goal-card">{children}</div> : <div className="card pad goal-card">{children}</div>)
+  const eyebrow = plain ? null : <span className="eyebrow">Daily goal</span>
   const { data, setGoal } = useApp()
   const [editing, setEditing] = useState(false)
   const [custom, setCustom] = useState('')
@@ -26,17 +28,17 @@ export function GoalCard() {
     </div>
   )
   if (!goal || editing) return (
-    <div className="card pad goal-card">
-      <span className="eyebrow">Daily goal</span>
+    <Wrap>
+      {eyebrow}
       <h3>{goal ? 'Change your daily goal' : 'How many questions a day?'}</h3>
       <p className="muted" style={{ fontSize: 13.5 }}>A small daily target builds the habit. You have answered <b>{done}</b> today.</p>
       {picker}
-    </div>
+    </Wrap>
   )
   const frac = Math.min(1, done / goal), R = 30, C = 2 * Math.PI * R, streak = goalStreak(data.attempts, goal)
   return (
-    <div className="card pad goal-card">
-      <span className="eyebrow">Daily goal</span>
+    <Wrap>
+      {eyebrow}
       <div className="goal-row">
         <svg viewBox="0 0 72 72" className="ring" role="img" aria-label={`${done} of ${goal} questions today`}>
           <circle cx="36" cy="36" r={R} fill="none" stroke="var(--surface-2)" strokeWidth="7" />
@@ -49,7 +51,7 @@ export function GoalCard() {
           <div className="fine" style={{ marginTop: 4 }}>{streak ? `${streak}-day goal streak` : 'Hit your goal today to start a streak'} · <button className="linkbtn" style={{ margin: 0 }} onClick={() => setEditing(true)}>Change</button></div>
         </div>
       </div>
-    </div>
+    </Wrap>
   )
 }
 

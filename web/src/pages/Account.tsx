@@ -12,11 +12,15 @@ import { onTrial, trialDaysLeft } from '../lib/paywall'
 const rupees = (paise: number) => `₹${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`
 const fmtDate = (t: number) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 
-/** Shared frame of the account pages: title, the two tabs, and a sign-in prompt for guests (they have no account to manage). */
+const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || '?'
+const icon = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', viewBox: '0 0 24 24', 'aria-hidden': true } as const
+
+/** Shared frame of the account pages: a profile card and navigation on the left, the page itself on the right, all centred on the page.
+ * Guests have no account to manage, so they get a sign-in prompt instead. */
 function Frame({ title, children }: { title: string; children: ReactNode }) {
-  const { user } = useApp()
+  const { user, be } = useApp()
   if (!user || user.local) return (
-    <div className="card pad" style={{ maxWidth: 520 }}>
+    <div className="card pad acct-guest">
       <span className="eyebrow">Account</span>
       <h3>Sign in to manage your account</h3>
       <p className="muted">Settings, purchases and receipts belong to an account. Guest progress lives in this browser only.</p>
@@ -24,19 +28,39 @@ function Frame({ title, children }: { title: string; children: ReactNode }) {
     </div>
   )
   return (
-    <div className="grid" style={{ gap: 18, maxWidth: 820 }}>
-      <div className="page-head no-print"><span className="eyebrow">Account</span><h2>{title}</h2></div>
-      <nav className="tabs no-print" aria-label="Account">
-        <NavLink to="/account" end>Settings</NavLink>
-        <NavLink to="/account/purchases">My purchases</NavLink>
-      </nav>
-      {children}
+    <div className="acct-page">
+      <header className="acct-head no-print"><h2>Your account</h2><p>Manage your profile, exams and purchases.</p></header>
+      <div className="acct-layout">
+        <aside className="acct-side no-print">
+          <div className="acct-me">
+            <span className="acct-av" aria-hidden="true">{initials(user.name)}</span>
+            <div><b>{user.name}</b><span>{user.email ?? 'Signed in'}</span></div>
+          </div>
+          <nav aria-label="Account">
+            <NavLink to="/account" end><svg {...icon}><circle cx="12" cy="8" r="3.6" /><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4" /></svg>Settings</NavLink>
+            <NavLink to="/account/purchases"><svg {...icon}><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5" /></svg>My purchases</NavLink>
+          </nav>
+          <button className="acct-out" onClick={() => be?.signOut().then(() => { location.href = '/login' })}>Sign out</button>
+        </aside>
+        <div className="acct-main">
+          <h3 className="acct-title no-print">{title}</h3>
+          {children}
+        </div>
+      </div>
     </div>
   )
 }
 
+/** A settings card: a heading, then rows separated by hairlines. */
 const Section = ({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) => (
-  <section className="card pad acct-sec"><h3>{title}</h3>{hint && <p className="muted" style={{ fontSize: 13.5 }}>{hint}</p>}{children}</section>
+  <section className="card acct-sec">
+    <header><h3>{title}</h3>{hint && <p>{hint}</p>}</header>
+    <div className="acct-body">{children}</div>
+  </section>
+)
+/** One setting: what it is on the left, the control on the right. */
+const SetRow = ({ title, desc, children }: { title: string; desc?: ReactNode; children?: ReactNode }) => (
+  <div className="set-row"><div className="set-txt"><b>{title}</b>{desc && <span>{desc}</span>}</div>{children && <div className="set-ctl">{children}</div>}</div>
 )
 
 /** /account: who you are, how the site looks, which exams you follow, and what to do with your data. */
@@ -51,6 +75,7 @@ export function Account() {
   useEffect(() => { if (data) setNameText(data.profile.name) }, [data?.profile.name])
   if (!user || !data || !index) return <Frame title="Settings"><Loading /></Frame>
   const tax = index.taxonomy
+  const status = (e: string) => owned.includes(e) ? { cls: 'ok', text: 'Unlocked' } : access && onTrial(access) ? { cls: 'warnp', text: `Trial · ${trialDaysLeft(access)}d left` } : { cls: '', text: 'Free preview' }
 
   const wipe = async () => {
     setBusy(true); setErr('')
@@ -60,71 +85,71 @@ export function Account() {
   return (
     <Frame title="Settings">
       <Section title="Profile">
-        <form className="acct-row" onSubmit={(e) => { e.preventDefault(); setName(name); setMsg('Saved.') }}>
-          <label className="lbl" htmlFor="ac-name">Name</label>
-          <input className="input" id="ac-name" value={name} maxLength={60} onChange={(e) => { setNameText(e.target.value); setMsg('') }} />
-          <button className="btn sm" disabled={!name.trim() || name.trim() === data.profile.name}>Save</button>
-          {msg && <span className="fine" style={{ color: 'var(--ok)' }}>{msg}</span>}
-        </form>
-        <div className="acct-row"><span className="lbl">Email</span><span>{user.email ?? '—'}</span>
-          <span className={`pill ${user.verified ? 'ok' : 'warnp'}`}>{user.verified ? 'Verified' : 'Not verified'}</span></div>
-        {user.verified === false && (
-          <p className="fine">Verify your email to start your free trial. <button className="linkbtn" style={{ margin: 0 }} onClick={() => be?.sendVerification().then(() => setMsg('Verification email sent.'), (e) => setMsg(String(e?.message ?? e)))}>Resend the link</button>{' · '}
-            <button className="linkbtn" style={{ margin: 0 }} onClick={() => recheckEmail().then(() => setMsg('Checked.'))}>I've verified</button></p>
-        )}
+        <SetRow title="Name" desc="Shown on Home and on your receipts">
+          <form className="inline-form" onSubmit={(e) => { e.preventDefault(); setName(name); setMsg('Saved') }}>
+            <input className="input" aria-label="Name" value={name} maxLength={60} onChange={(e) => { setNameText(e.target.value); setMsg('') }} />
+            <button className="btn primary sm" disabled={!name.trim() || name.trim() === data.profile.name}>Save</button>
+          </form>
+          {msg && <span className="fine ok-note">{msg}</span>}
+        </SetRow>
+        <SetRow title="Email" desc={user.verified === false ? (
+          <>Verify it to start your free trial. <button className="linkbtn" style={{ margin: 0 }} onClick={() => be?.sendVerification().then(() => setMsg('Verification email sent'), (e) => setMsg(String(e?.message ?? e)))}>Resend the link</button>{' · '}
+            <button className="linkbtn" style={{ margin: 0 }} onClick={() => recheckEmail().then(() => setMsg('Checked'))}>I've verified</button></>
+        ) : undefined}>
+          <span className="set-val">{user.email ?? '—'}</span>
+          <span className={`pill ${user.verified ? 'ok' : 'warnp'}`}>{user.verified ? 'Verified' : 'Not verified'}</span>
+        </SetRow>
       </Section>
 
       <Section title="Appearance">
-        <div className="seg" role="radiogroup" aria-label="Theme" style={{ maxWidth: 260 }}>
-          <button type="button" role="radio" aria-checked={!dark} className={dark ? '' : 'on'} onClick={() => { setTheme(false); setDark(false) }}>Light</button>
-          <button type="button" role="radio" aria-checked={dark} className={dark ? 'on' : ''} onClick={() => { setTheme(true); setDark(true) }}>Dark</button>
-        </div>
+        <SetRow title="Theme" desc="How Prep Vault looks on this device">
+          <div className="seg" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" aria-checked={!dark} className={dark ? '' : 'on'} onClick={() => { setTheme(false); setDark(false) }}>Light</button>
+            <button type="button" role="radio" aria-checked={dark} className={dark ? 'on' : ''} onClick={() => { setTheme(true); setDark(true) }}>Dark</button>
+          </div>
+        </SetRow>
       </Section>
 
-      <Section title="My exams" hint="The exams the site is built around. Unlocked exams stay here for good.">
-        <div className="acct-exams">
-          {focus.map((e) => (
-            <div key={e} className="acct-exam">
-              <Link to={`/exams/${e}`}><b>{tax.exams[e]}</b></Link>
-              <span className="fine">{owned.includes(e) ? 'Unlocked' : access && onTrial(access) ? `Free trial · ${trialDaysLeft(access)} days left` : 'Free preview'}</span>
-              {owned.includes(e)
-                ? <span className="pill ok">Unlocked</span>
-                : <button className="btn ghost sm" onClick={() => setTargets(data.profile.targets.filter((x) => x !== e))} aria-label={`Remove ${shortName(tax, e)}`}>Remove</button>}
-            </div>
-          ))}
-          {!focus.length && <p className="muted">You haven't picked an exam yet.</p>}
-        </div>
-        <Link className="btn sm" to="/exams" style={{ alignSelf: 'flex-start' }}>+ Add or browse exams</Link>
+      <Section title="My exams" hint="The site is built around these. Unlocked exams stay here for good.">
+        {focus.map((e) => (
+          <div key={e} className="exam-line">
+            <Link to={`/exams/${e}`}><b>{tax.exams[e]}</b></Link>
+            <span className={`pill ${status(e).cls}`}>{status(e).text}</span>
+            {owned.includes(e)
+              ? <span className="exam-line-x" />
+              : <button className="btn ghost sm" onClick={() => setTargets(data.profile.targets.filter((x) => x !== e))} aria-label={`Remove ${shortName(tax, e)}`}>Remove</button>}
+          </div>
+        ))}
+        {!focus.length && <div className="set-row"><span className="muted">You haven't picked an exam yet.</span></div>}
+        <div className="set-row"><span className="muted" style={{ fontSize: 13.5 }}>Looking for another exam?</span><Link className="btn sm" to="/exams">+ Add or browse exams</Link></div>
       </Section>
 
-      <GoalCard />
-
-      <Section title="Password">
-        {user.password ? (
-          <>
-            <p className="muted" style={{ fontSize: 13.5 }}>We'll email a link to {user.email} so you can choose a new password.</p>
-            <div className="row"><button className="btn sm" disabled={!user.email} onClick={() => be!.resetPassword(user.email!).then(() => setPwMsg('Reset link sent. Check your inbox.'), (e) => setPwMsg(String(e?.message ?? e)))}>Send reset link</button>{pwMsg && <span className="fine">{pwMsg}</span>}</div>
-          </>
-        ) : <p className="muted">You sign in with Google, so your password is managed by Google.</p>}
+      <Section title="Daily goal" hint="A small daily target builds the habit.">
+        <div className="set-row"><GoalCard plain /></div>
       </Section>
 
-      <Section title="Your data" hint="Your practice history, bookmarks, mock results and daily goal live in your account.">
-        {!confirm ? (
-          <button className="btn sm danger" onClick={() => setConfirm(true)}>Delete my progress data…</button>
-        ) : (
-          <div className="warnbox">
-            <b>This cannot be undone.</b> It erases every answer, bookmark, mock result and your goal. Your login, name, chosen exams and everything you bought stay as they are.
+      <Section title="Security">
+        <SetRow title="Password" desc={user.password ? `We'll email a reset link to ${user.email}` : 'You sign in with Google, so Google manages your password.'}>
+          {user.password && <><button className="btn sm" disabled={!user.email} onClick={() => be!.resetPassword(user.email!).then(() => setPwMsg('Link sent. Check your inbox.'), (e) => setPwMsg(String(e?.message ?? e)))}>Send reset link</button>{pwMsg && <span className="fine ok-note">{pwMsg}</span>}</>}
+        </SetRow>
+      </Section>
+
+      <Section title="Your data">
+        <SetRow title="Delete my progress" desc="Erases your answers, bookmarks, mock results and goal. Your login, exams and purchases are kept.">
+          {!confirm && <button className="btn sm danger" onClick={() => setConfirm(true)}>Delete…</button>}
+        </SetRow>
+        {confirm && (
+          <div className="set-row"><div className="warnbox" style={{ width: '100%' }}>
+            <b>This cannot be undone.</b> Every answer, bookmark, mock result and your daily goal will be erased.
             <div className="row" style={{ marginTop: 10 }}>
               <button className="btn sm danger" disabled={busy} onClick={wipe}>{busy ? 'Deleting…' : 'Yes, delete my data'}</button>
               <button className="btn ghost sm" disabled={busy} onClick={() => setConfirm(false)}>Cancel</button>
             </div>
             {err && <div className="err" role="alert" style={{ marginTop: 8 }}>{err}</div>}
-          </div>
+          </div></div>
         )}
-        <p className="fine">To delete the account itself, email <a href="mailto:support@prepvault.online">support@prepvault.online</a> from your account email.</p>
+        <div className="set-row"><span className="fine">To delete the account itself, email <a href="mailto:support@prepvault.online">support@prepvault.online</a> from your account email.</span></div>
       </Section>
-
-      <div className="row"><button className="btn" onClick={() => be?.signOut().then(() => { location.href = '/login' })}>Sign out</button></div>
     </Frame>
   )
 }
