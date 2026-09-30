@@ -1,16 +1,24 @@
-import { Link } from 'react-router'
-import { useApp, useTargets } from '../state'
+import { Link, useSearchParams } from 'react-router'
+import { useActiveExam, useApp, useFocus } from '../state'
 import { LineChart, SHORT } from '../components/ui'
 import { chapterOf } from '../lib/content'
-import { DAY, acc, accCls, dayKey, fmtDur, groupBy, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
+import { DAY, acc, accCls, ago, dayKey, examBreakdown, fmtDur, groupBy, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 
 const COLORS = ['var(--accent)', 'var(--eosin)', 'var(--ok)', 'var(--warn)']
 
 export function Dashboard() {
   const { data, index } = useApp()
-  const targets = useTargets()
+  const focus = useFocus(), activeExam = useActiveExam()
+  const [sp, setSp] = useSearchParams()
   if (!data || !index) return null
   const tax = index.taxonomy, now = Date.now()
+  // view: 'all' or one exam id. ?exam= wins, else the focus exam, else everything.
+  const param = sp.get('exam')
+  const view = param === 'all' ? 'all' : param && param in tax.exams ? param : activeExam ?? 'all'
+  const targets = view === 'all' ? Object.keys(tax.exams) : [view]
+  const breakdown = examBreakdown(data.attempts, data.mocks)
+  const others = breakdown.map((r) => r.exam).filter((e) => !focus.includes(e) && e in tax.exams)
+  const viewName = view === 'all' ? 'All exams' : SHORT[view] ?? tax.exams[view]
   const mine = data.attempts.filter((a) => a.exams.some((e) => targets.includes(e)))
   const latest = latestByQ(mine), solved = [...latest.values()]
   const a30 = acc(mine.filter((a) => a.at > now - 30 * DAY)), aPrev = acc(mine.filter((a) => a.at <= now - 30 * DAY && a.at > now - 60 * DAY))
@@ -50,12 +58,26 @@ export function Dashboard() {
   ].sort((a, b) => b.at - a.at).slice(0, 7)
   const when = (t: number) => (dayKey(t) === dayKey(now) ? 'Today' : dayKey(t) === dayKey(now - DAY) ? 'Yesterday' : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))
 
+  const tabs = (
+    <div className="dash-tabs" role="tablist" aria-label="Dashboard exam">
+      <button role="tab" aria-selected={view === 'all'} className={`chip ${view === 'all' ? 'on' : ''}`} onClick={() => setSp({ exam: 'all' })}>All exams</button>
+      {focus.map((e) => <button key={e} role="tab" aria-selected={view === e} className={`chip ${view === e ? 'on' : ''}`} onClick={() => setSp({ exam: e })}>{SHORT[e] ?? tax.exams[e]}</button>)}
+      {others.length > 0 && (
+        <select className="chip" aria-label="Other exams" value={others.includes(view) ? view : ''} onChange={(ev) => ev.target.value && setSp({ exam: ev.target.value })}>
+          <option value="">+ {others.length} more</option>
+          {others.map((e) => <option key={e} value={e}>{SHORT[e] ?? tax.exams[e]}</option>)}
+        </select>
+      )}
+    </div>
+  )
+
   if (!mine.length && !data.mocks.some((m) => m.submittedAt)) return (
     <div className="grid" style={{ gap: 16 }}>
       <div className="page-head"><span className="eyebrow">Dashboard</span><h2>Your progress</h2></div>
+      {tabs}
       <div className="card pad empty-dash">
         <h3>Nothing to chart yet</h3>
-        <p>Once you answer questions, this page shows your accuracy by chapter, the subtopics to revise, your daily activity and your mock scores for {targets.map((t) => SHORT[t] ?? t).join(', ')}.</p>
+        <p>Once you answer questions, this page shows your accuracy by chapter, the subtopics to revise, your daily activity and your mock scores for {viewName}.</p>
         <div className="row"><Link className="btn primary" to="/practice">Start practising</Link><Link className="btn" to="/mocks">Take a mock test</Link></div>
       </div>
     </div>
@@ -65,14 +87,32 @@ export function Dashboard() {
     <div>
       <div className="row between" style={{ marginBottom: 14 }}>
         <div className="page-head"><span className="eyebrow">Dashboard</span><h2>Your progress</h2></div>
-        <span className="fine">Filtered by target exams: {targets.map((t) => SHORT[t] ?? t).join(', ')} (change on Home)</span>
+        <span className="fine">Showing: {viewName}</span>
       </div>
+      {tabs}
       <div className="kpis">
         <div className="card kpi"><div className="eyebrow">Questions solved</div><div className="v">{solved.length.toLocaleString()}</div><div className="d"><span className="up">+{solved.filter((a) => a.at > now - 7 * DAY).length}</span> this week</div></div>
         <div className="card kpi"><div className="eyebrow">Accuracy · 30 days</div><div className="v">{pct(a30)}</div><div className="d">{a30 != null && aPrev != null ? <><span className={a30 >= aPrev ? 'up' : 'down'}>{a30 >= aPrev ? '+' : '−'}{Math.abs(a30 - aPrev).toFixed(1)} pts</span> vs previous 30 d</> : 'all attempts, practice + mocks'}</div></div>
         <div className="card kpi"><div className="eyebrow">Streak</div><div className="v">{st.current} day{st.current === 1 ? '' : 's'}</div><div className="d">best {st.best} · any attempt counts as a day</div></div>
         <div className="card kpi"><div className="eyebrow">Time spent</div><div className="v">{fmtDur(ms)}</div><div className="d">{fmtDur(msMonth)} this month · {mine.length ? fmtDur(ms / mine.length) : '—'} per question</div></div>
       </div>
+      {view === 'all' && breakdown.length > 0 && (
+        <div className="card pad" style={{ marginBottom: 14 }}>
+          <div className="sec-title"><span>By exam</span></div>
+          <div className="tscroll">
+            <table className="pattern breakdown">
+              <thead><tr><th>Exam</th><th>Solved</th><th>Accuracy</th><th>Time</th><th>Mocks</th><th>Last active</th></tr></thead>
+              <tbody>{breakdown.map((r) => (
+                <tr key={r.exam}>
+                  <td><Link to={`/dashboard?exam=${r.exam}`}>{SHORT[r.exam] ?? tax.exams[r.exam] ?? r.exam}</Link></td>
+                  <td>{r.solved.toLocaleString()}</td><td><b className={`acc ${accCls(r.accuracy)}`}>{pct(r.accuracy)}</b></td><td>{fmtDur(r.ms)}</td>
+                  <td>{r.mocks ? `${r.mocks} · avg ${Math.round(r.mockPct!)}%` : '—'}</td><td>{ago(r.last)}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </div>
+      )}
       <div className="dash">
         <div className="card pad c7">
           <div className="sec-title"><span>Chapter strength</span><span className="band-legend"><span><i style={{ background: 'var(--bad)' }} />&lt;55%</span><span><i style={{ background: 'var(--warn)' }} />55–70%</span><span><i style={{ background: 'var(--ok)' }} />≥70%</span></span></div>

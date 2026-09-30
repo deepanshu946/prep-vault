@@ -882,3 +882,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .explore-other>summary::-webkit-details-marker{display:none}
 .explore-other>summary::before{content:'▸';color:var(--muted);font-size:12px}
 .explore-other[open]>summary::before{content:'▾'}
+
+.dash-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.dash-tabs select.chip{appearance:auto;padding-right:8px}
+.breakdown td,.breakdown th{white-space:nowrap}
