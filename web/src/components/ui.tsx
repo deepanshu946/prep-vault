@@ -30,7 +30,28 @@ export const Logo = () => (
   </span>
 )
 
-export const Loading = ({ what = 'Loading' }: { what?: string }) => <div className="app-body muted">{what}…</div>
+/** Grey placeholder blocks that shimmer while a page loads (instead of the word "Loading"). `rows`: how many card-shaped blocks. */
+export const Loading = ({ what = 'Loading', rows = 3 }: { what?: string; rows?: number }) => (
+  <div className="app-body skel-page" role="status" aria-busy="true" aria-label={`${what}…`}>
+    <div className="skel skel-title" /><div className="skel skel-line" style={{ width: '46%' }} />
+    <div className="skel-grid">{Array.from({ length: rows }, (_, i) => <div key={i} className="skel skel-card" />)}</div>
+  </div>
+)
+
+/** A friendly failure: what happened in plain words, and the way out. `onRetry` defaults to reloading the page. */
+export function ErrorState({ title = 'Something went wrong', message, onRetry, home = true }: { title?: string; message?: string; onRetry?: () => void; home?: boolean }) {
+  return (
+    <div className="errstate" role="alert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5h.01" /></svg>
+      <h2>{title}</h2>
+      {message && <p>{message}</p>}
+      <div className="row" style={{ justifyContent: 'center' }}>
+        <button className="btn primary" onClick={onRetry ?? (() => location.reload())}>Try again</button>
+        {home && <Link className="btn" to="/">Go to Home</Link>}
+      </div>
+    </div>
+  )
+}
 
 /** A locked question: a blurred silhouette instead of the real content, with a CTA to that exam's unlock page.
  * Shown only as a fallback (the default open question when nothing in the list is unlocked, or a deep link to a

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useAccess, useApp } from '../state'
 import { Question } from '../components/Question'
-import { activeMock, lastResult, Loading } from '../components/ui'
+import { ErrorState, activeMock, lastResult, Loading } from '../components/ui'
 import { examsOf, loadFile, paperTitle } from '../lib/content'
 import { fmtMarks, isAttempted, marksOf, negOf, scorePaper } from '../lib/scoring'
 import { clock } from '../lib/stats'
@@ -84,7 +84,7 @@ export function Mock() {
   // older paper gets backfilled) — nobody should lose access to a mock they already attempted.
   const alreadyAttempted = data.mocks.some((m) => m.file === paper.file)
   if (!alreadyAttempted && !isMockUnlocked(index.papers, paper.exam, paper.file, access)) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />
-  if (err) return <div className="app-body err">{err}</div>
+  if (err) return <div className="app-body"><ErrorState title="This paper didn't load" message={err} onRetry={() => { setErr(''); loadFile(paper.file).then(setDoc, (e) => setErr(e.message)) }} /></div>
   if (!doc) return <Loading what="Loading paper" />
   // The server withheld this paper (e.g. the trial ended mid-mock): the client's prediction above can be stale, this is the truth.
   if (doc.questions.some((q) => q.locked)) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />

@@ -1,23 +1,28 @@
-import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useNavigate, useParams } from 'react-router'
+import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
 import { AppProvider, useActiveExam, useApp, useFocus, useOwnedExams } from './state'
-import { Loading, Logo, shortName } from './components/ui'
+import { ErrorState, Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { UpsellModal } from './components/UpsellModal'
 import { UnlockGateProvider } from './components/UnlockGate'
-import { Login } from './pages/Login'
-import { FaqPage } from './pages/FaqPage'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { Home } from './pages/Home'
-import { Mocks } from './pages/Mocks'
-import { ExamDetail, ExamsCatalog } from './pages/Exams'
-import { ExamUnlock } from './pages/Unlock'
-import { Practice, PracticeExam, PracticeIndex, PracticeKind } from './pages/Practice'
-import { Mock } from './pages/Mock'
-import { Results } from './pages/Results'
-import { Dashboard } from './pages/Dashboard'
-import { AdminReports } from './pages/AdminReports'
 import { ADMIN_PATH } from './lib/admin'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
+
+// Pages load on demand: the first screen no longer downloads the question renderer (KaTeX, markdown), charts or Firebase-only pages.
+// Loaders are named so they can also be fetched in the background once the first screen is up.
+const L = {
+  login: () => import('./pages/Login'), mocks: () => import('./pages/Mocks'), exams: () => import('./pages/Exams'),
+  unlock: () => import('./pages/Unlock'), practice: () => import('./pages/Practice'), mock: () => import('./pages/Mock'), results: () => import('./pages/Results'),
+  dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'),
+}
+const page = <M extends Record<string, unknown>, K extends keyof M>(load: () => Promise<M>, name: K) =>
+  lazy(() => load().then((m) => ({ default: m[name] as ComponentType<any> })))
+const Login = page(L.login, 'Login'), Mocks = page(L.mocks, 'Mocks'), ExamsCatalog = page(L.exams, 'ExamsCatalog'), ExamDetail = page(L.exams, 'ExamDetail')
+const ExamUnlock = page(L.unlock, 'ExamUnlock'), Practice = page(L.practice, 'Practice'), PracticeExam = page(L.practice, 'PracticeExam')
+const PracticeIndex = page(L.practice, 'PracticeIndex'), PracticeKind = page(L.practice, 'PracticeKind'), Mock = page(L.mock, 'Mock')
+const Results = page(L.results, 'Results'), Dashboard = page(L.dashboard, 'Dashboard'), AdminReports = page(L.reports, 'AdminReports'), FaqPage = page(L.faq, 'FaqPage')
 
 // Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
 const AdminReview = import.meta.env.DEV ? lazy(() => import('./pages/AdminReview')) : null
@@ -26,6 +31,8 @@ export function App() {
   return (
     <AppProvider>
       <BrowserRouter>
+        <ErrorBoundary>
+        <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/login" element={<Login />} />
           {AdminReview && <Route path="/admin/review" element={<Suspense><AdminReview /></Suspense>} />}
@@ -50,13 +57,29 @@ export function App() {
               <Route path="/result/:sid" element={<Results />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path={ADMIN_PATH} element={<AdminReports />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Route>
         </Routes>
+        </Suspense>
+        </ErrorBoundary>
+        <PrefetchPages />
       </BrowserRouter>
     </AppProvider>
   )
+}
+
+/** Once the first screen is up, fetch the pages a student is most likely to open next, so clicking them is instant. */
+function PrefetchPages() {
+  useEffect(() => {
+    const idle: (f: () => void) => void = (window as any).requestIdleCallback ?? ((f) => setTimeout(f, 2500))
+    idle(() => { for (const load of [L.practice, L.mocks, L.dashboard, L.exams]) load().catch(() => {}) })
+  }, [])
+  return null
+}
+
+function NotFound() {
+  return <ErrorState title="We couldn't find that page" message="The link may be old or mistyped. Head back to Home, or browse all exams." home />
 }
 
 /** Old /exam/:id links (bookmarks, external references) land on the new merged exam page. */
@@ -71,7 +94,7 @@ function OldExamRedirect() {
 function Gate() {
   const { user, data, index, error, access } = useApp()
   useEffect(() => { if (user === null && !isGuest) setGuest(true) }, [user])
-  if (error) return <div className="app-body"><p className="err">{error}</p></div>
+  if (error) return <div className="app-body"><ErrorState message={error} /></div>
   if (user === null) return <Loading />
   if (!user || !data || !index || !access) return <Loading /> // access: wait for the server's answer so a trial user never sees a lock flash
   return <Outlet />
@@ -215,6 +238,17 @@ function AccessBar() {
   return <div className="localbar">Free trial: full access to every exam · {left} day{left === 1 ? '' : 's'} left. <Link to="/exams" style={{ color: 'var(--accent)' }}>Keep an exam forever →</Link></div>
 }
 
+/** Shown while the browser has no connection. Answers are already kept on this device and sent when it is back. */
+function OfflineBar() {
+  const [online, setOnline] = useState(navigator.onLine)
+  useEffect(() => {
+    const on = () => setOnline(true), off = () => setOnline(false)
+    window.addEventListener('online', on); window.addEventListener('offline', off)
+    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off) }
+  }, [])
+  return online ? null : <div className="localbar offline" role="status">You're offline. Pages you haven't opened yet won't load, and your answers are kept on this device and saved when you're back online.</div>
+}
+
 /** After the trial: a quiet reminder that the current exam is back on the free preview, unless it was bought. */
 function TrialEndedBar() {
   const { access, index } = useApp()
@@ -225,6 +259,7 @@ function TrialEndedBar() {
 
 function Shell() {
   const { user } = useApp()
+  const { pathname } = useLocation()
   return (
     <UnlockGateProvider>
       <header className="app-top">
@@ -247,9 +282,10 @@ function Shell() {
       {user?.local && (firebaseConfigured
         ? <div className="localbar">Guest mode — progress is saved in this browser only. <button className="linkbtn" style={{ margin: 0 }} onClick={() => setGuest(false)}>Sign in to sync it across devices</button></div>
         : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
+      <OfflineBar />
       <AccessBar />
       <UpsellModal />
-      <main className="app-body"><Outlet /></main>
+      <main className="app-body"><ErrorBoundary resetKey={pathname}><Suspense fallback={<Loading />}><Outlet /></Suspense></ErrorBoundary></main>
       <SiteFooter />
     </UnlockGateProvider>
   )

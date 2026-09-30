@@ -4,7 +4,7 @@ import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { useUnlockGate } from '../components/gateContext'
 import { Question } from '../components/Question'
 import { Md } from '../components/Md'
-import { Bar, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
+import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
 import { chapterOf, examsOf, kindOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, latestByQ, pct } from '../lib/stats'
@@ -368,8 +368,8 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           </div></div>
         </div>
         <div className="card qlist">
-          {err && <p className="err pad">{err}</p>}
-          {!qs && !err && <p className="muted pad">Loading questions…</p>}
+          {err && <ErrorState title="Questions didn't load" message={err} home={false} />}
+          {!qs && !err && <div className="pad" role="status" aria-busy="true" aria-label="Loading questions…">{Array.from({ length: 6 }, (_, i) => <div key={i} className="skel skel-row" />)}</div>}
           {qs && !list.length && <p className="muted pad">No questions match these filters{inScope.length ? '' : ' for your target exams'}.</p>}
           {shown.map((q) => {
             const st = latest.get(q.id)

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { useApp, useOwnedExams } from '../state'
-import { PaperList, SyllabusTree, shortName } from '../components/ui'
+import { Loading, PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
 import { hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import { Catalog } from '../components/Catalog'
@@ -11,7 +11,7 @@ export function ExamsCatalog() {
   const { index } = useApp()
   const [count, setCount] = useState<number | null>(null)
   useEffect(() => { loadExamsCatalog().then((c) => setCount(c.exams.length)) }, [])
-  if (!index) return <p className="muted app-body">Loading exams…</p>
+  if (!index) return <Loading what="Loading exams" />
   return (
     <div className="grid" style={{ gap: 18 }}>
       <div className="page-head">
@@ -39,7 +39,7 @@ export function ExamDetail() {
 
   if (!index) return null
   if (notFound) return <Navigate to="/exams" replace />
-  if (!info) return <p className="muted app-body">Loading…</p>
+  if (!info) return <Loading what="Loading exam" />
 
   const live = hasPractice(index, id)
   const papers = index.papers.filter((p) => p.exam === id)
