@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 
 export interface Option { value: string; label: string; hint?: string }
@@ -27,31 +27,37 @@ export function Select({ value, options, onChange, label, placeholder, prefix, v
   const list = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const [cur, setCur] = useState(0)                 // highlighted option while open
-  const [pos, setPos] = useState<CSSProperties>({})
+  const [pos, setPos] = useState<CSSProperties | null>(null)
   const typed = useRef({ s: '', t: 0 })
+  const reposition = () => { const p = place(); if (p) setPos(p) }
   const selected = options.findIndex((o) => o.value === value)
 
-  const place = () => {
+  /** Where the popover goes, worked out before it is drawn, so it never appears in the wrong place first. */
+  const place = (): CSSProperties | null => {
     const b = btn.current?.getBoundingClientRect()
-    if (!b) return
+    if (!b) return null
     const room = window.innerHeight - b.bottom, need = Math.min(320, options.length * 38 + 12)
     const up = room < need + 12 && b.top > room
     const right = b.left + Math.max(b.width, 200) > window.innerWidth - 8 // keep it on screen near the right edge
-    setPos({ position: 'fixed', minWidth: Math.max(b.width, 180), ...(right ? { right: window.innerWidth - b.right } : { left: b.left }), ...(up ? { bottom: window.innerHeight - b.top + 6 } : { top: b.bottom + 6 }), maxHeight: Math.min(320, (up ? b.top : room) - 16) })
+    return { position: 'fixed', minWidth: Math.max(b.width, 180), ...(right ? { right: window.innerWidth - b.right } : { left: b.left }), ...(up ? { bottom: window.innerHeight - b.top + 6 } : { top: b.bottom + 6 }), maxHeight: Math.min(320, (up ? b.top : room) - 16) }
   }
-  useLayoutEffect(() => { if (open) place() }, [open])
   useEffect(() => {
     if (!open) return
     const close = (e: Event) => { if (!(e.target instanceof Node) || (!list.current?.contains(e.target) && !btn.current?.contains(e.target))) setOpen(false) }
     const onScroll = (e: Event) => { if (!(e.target instanceof Node) || !list.current?.contains(e.target)) setOpen(false) } // page scrolled: the anchor moved
     document.addEventListener('mousedown', close)
     window.addEventListener('scroll', onScroll, true)
-    window.addEventListener('resize', place)
-    return () => { document.removeEventListener('mousedown', close); window.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', place) }
+    window.addEventListener('resize', reposition)
+    return () => { document.removeEventListener('mousedown', close); window.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', reposition) }
   }, [open])
-  useEffect(() => { if (open) list.current?.querySelector<HTMLElement>(`[data-i="${cur}"]`)?.scrollIntoView({ block: 'nearest' }) }, [cur, open])
+  useEffect(() => { // keep the highlighted option in view by scrolling the list itself; scrollIntoView could also scroll the page
+    const box = list.current, o = box?.querySelector<HTMLElement>(`[data-i="${cur}"]`)
+    if (!box || !o) return
+    if (o.offsetTop < box.scrollTop) box.scrollTop = o.offsetTop - 4
+    else if (o.offsetTop + o.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = o.offsetTop + o.offsetHeight - box.clientHeight + 4
+  }, [cur, open])
 
-  const show = () => { setCur(selected >= 0 ? selected : 0); setOpen(true) }
+  const show = () => { const p = place(); if (!p) return; setPos(p); setCur(selected >= 0 ? selected : 0); setOpen(true) }
   const choose = (i: number) => { const o = options[i]; if (o) onChange(o.value); setOpen(false); btn.current?.focus() }
   const onKey = (e: React.KeyboardEvent) => {
     if (!open) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); show() } return }
@@ -79,7 +85,7 @@ export function Select({ value, options, onChange, label, placeholder, prefix, v
         <span className="sel-value">{current}</span>
         <svg className="sel-caret" viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" /></svg>
       </button>
-      {open && createPortal(
+      {open && pos && createPortal(
         <div ref={list} id={id} className="sel-pop" role="listbox" aria-label={label} style={pos} tabIndex={-1} onKeyDown={onKey}>
           {options.map((o, i) => (
             <div key={o.value} id={`${id}-${i}`} data-i={i} role="option" aria-selected={i === selected} className={`sel-opt${i === cur ? ' cur' : ''}${i === selected ? ' on' : ''}`}
