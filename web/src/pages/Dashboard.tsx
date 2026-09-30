@@ -120,7 +120,8 @@ export function Dashboard() {
         </div>
       )}
       <div className="dash">
-        <div className="card pad c7">
+        <div className="c7 grid" style={{ alignContent: 'start' }}>
+        <div className="card pad">
           <div className="sec-title"><span>Chapter strength</span><span className="band-legend"><span><i style={{ background: 'var(--bad)' }} />&lt;55%</span><span><i style={{ background: 'var(--warn)' }} />55–70%</span><span><i style={{ background: 'var(--ok)' }} />≥70%</span></span></div>
           <div className="strength">
             {chapters.map((c) => (
@@ -134,6 +135,8 @@ export function Dashboard() {
             {!chapters.length && <p className="muted">Practise some questions to see chapter strength.</p>}
           </div>
           <p className="fine" style={{ marginTop: 10 }}>Bar = accuracy over all attempts; right column = solved / total. Faded bars have fewer than 20 attempts, so read them as provisional.</p>
+        </div>
+          <RevisionCard exam={view === 'all' ? null : view} showEmpty />
         </div>
         <div className="c5 grid" style={{ alignContent: 'start' }}>
           <div className="card pad">
@@ -161,7 +164,6 @@ export function Dashboard() {
           <div className="sec-title"><span>Mock score history · % of max</span><span className="lg">{mExams.map((e, i) => <span key={e}><i style={{ background: COLORS[i % COLORS.length] }} />{SHORT[e] ?? e}</span>)}</span></div>
           {done.length ? <LineChart series={series} labels={done.map((m) => new Date(m.submittedAt!).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))} min={-20} max={100} ticks={[0, 25, 50, 75, 100]} fmt={(v) => `${v}`} /> : <p className="muted">Finish a mock to start the history. <Link to="/mocks">Pick a paper →</Link></p>}
         </div>
-        <div className="c6"><RevisionCard exam={view === 'all' ? null : view} showEmpty /></div>
         <MockAnalysis mocks={done} />
         <StudyPatterns attempts={mine} tax={tax} />
         <div className="card pad c6">

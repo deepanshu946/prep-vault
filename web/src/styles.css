@@ -1235,7 +1235,7 @@ button.chip:hover{transform:translateY(-1px)}
 @media (max-width:860px){.intro-grid{grid-template-columns:1fr}.intro-side{position:static;order:-1}.intro-hero h1{font-size:26px}}
 
 .timer .btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
-.calc{position:fixed;right:20px;bottom:20px;z-index:70;width:292px;padding:12px;background:var(--surface);border:1px solid var(--line-2);border-radius:16px;box-shadow:var(--sh-2);display:flex;flex-direction:column;gap:10px}
+.calc{position:fixed;left:24px;bottom:24px;z-index:70;width:292px;padding:12px;background:var(--surface);border:1px solid var(--line-2);border-radius:16px;box-shadow:var(--sh-2);display:flex;flex-direction:column;gap:10px}
 .calc-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:0 4px}
 .calc-screen{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:10px;background:var(--surface-2)}
 .calc-screen input{border:0;background:transparent;outline:none;font:500 17px var(--mono);text-align:right;width:100%}
@@ -1247,6 +1247,7 @@ button.chip:hover{transform:translateY(-1px)}
 .calc-k.eq{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .calc-k[aria-pressed="true"]{background:var(--accent-soft)}
 @media (max-width:560px){.calc{right:8px;left:8px;width:auto;bottom:8px}}
+@media (min-width:861px){.calc{left:auto;right:auto;left:24px}}
 
 /* ---------- results: comparison, by topic, time by section ---------- */
 .res-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}

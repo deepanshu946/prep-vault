@@ -5,6 +5,7 @@ import { Loading, PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
 import { hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import { Catalog } from '../components/Catalog'
+import { paperTitle } from '../lib/content'
 import { examFaq } from '../lib/examFaq'
 import { useTitle } from '../lib/useTitle'
 
@@ -90,7 +91,7 @@ export function ExamDetail() {
           {live && latest ? (
             <div className="dsec">
               <h2>Pattern &amp; marking</h2>
-              <p className="fine" style={{ marginBottom: 8 }}>From the {latest.label ? `${latest.year} · ${latest.label}` : latest.year} paper on this site.</p>
+              <p className="fine" style={{ marginBottom: 8 }}>From the {paperTitle(latest)} paper on this site.</p>
               <div className="tscroll">
                 <table className="pattern">
                   <thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Marks each</th><th>Negative</th></tr></thead>
