@@ -113,11 +113,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={app}>{children}</Ctx.Provider>
 }
 
-/** Target exams, or all exams when none picked. */
+/** The exams Practice and Mocks show: the student's focus exams (bought + picked), or every exam until they pick one. */
 export function useTargets() {
-  const { data, index } = useApp()
-  const t = data?.profile.targets ?? []
-  return t.length ? t : Object.keys(index?.taxonomy.exams ?? {})
+  const { index } = useApp()
+  const focus = useFocus()
+  return focus.length ? focus : Object.keys(index?.taxonomy.exams ?? {})
 }
 
 /** What the viewer may open. Until the server answers it is the free preview. */

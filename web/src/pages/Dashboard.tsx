@@ -20,6 +20,7 @@ export function Dashboard() {
   const targets = view === 'all' ? Object.keys(tax.exams) : [view]
   const breakdown = examBreakdown(data.attempts, data.mocks)
   const others = breakdown.map((r) => r.exam).filter((e) => !focus.includes(e) && e in tax.exams)
+  const ex = view === 'all' ? '' : `?exam=${view}` // practice links stay inside the exam being viewed, even if it is not one of your focus exams
   const viewName = view === 'all' ? 'All exams' : SHORT[view] ?? tax.exams[view]
   const mine = data.attempts.filter((a) => a.exams.some((e) => targets.includes(e)))
   const latest = latestByQ(mine), solved = [...latest.values()]
@@ -120,7 +121,7 @@ export function Dashboard() {
           <div className="sec-title"><span>Chapter strength</span><span className="band-legend"><span><i style={{ background: 'var(--bad)' }} />&lt;55%</span><span><i style={{ background: 'var(--warn)' }} />55–70%</span><span><i style={{ background: 'var(--ok)' }} />≥70%</span></span></div>
           <div className="strength">
             {chapters.map((c) => (
-              <Link className="srow" key={c.k} to={`/practice/${c.s}/${c.c}`}>
+              <Link className="srow" key={c.k} to={`/practice/${c.s}/${c.c}${ex}`}>
                 <span className="clamp1" title={c.name}>{c.name}</span>
                 <span className="track"><i style={{ width: `${c.a}%`, background: `var(--${c.a >= 70 ? 'ok' : c.a >= 55 ? 'warn' : 'bad'})`, opacity: c.n < 20 ? 0.4 : 1 }} /></span>
                 <span className={`acc ${accCls(c.a)}`}>{pct(c.a)}</span>
@@ -137,7 +138,7 @@ export function Dashboard() {
             <div className="weak">
               {weak.slice(0, 6).map((w) => {
                 const ch = chapterOf(tax, w.subject, w.chapter).chapter
-                return <div key={w.k}><span><div className="t">{ch?.subtopics[w.subtopic] ?? w.subtopic}</div><div className="s">{ch?.name} · {w.n} attempts</div></span><span className={`acc ${accCls(w.a)}`}>{pct(w.a)}</span><Link className="btn sm" to={`/practice/${w.subject}/${w.chapter}?sub=${w.subtopic}&status=wrong`}>Revise</Link></div>
+                return <div key={w.k}><span><div className="t">{ch?.subtopics[w.subtopic] ?? w.subtopic}</div><div className="s">{ch?.name} · {w.n} attempts</div></span><span className={`acc ${accCls(w.a)}`}>{pct(w.a)}</span><Link className="btn sm" to={`/practice/${w.subject}/${w.chapter}?sub=${w.subtopic}&status=wrong${ex.replace('?', '&')}`}>Revise</Link></div>
               })}
               {!weak.length && <p className="muted">None yet.</p>}
             </div>

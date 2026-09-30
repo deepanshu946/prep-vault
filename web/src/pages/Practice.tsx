@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
-import { useAccess, useApp, useTargets } from '../state'
+import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { Question } from '../components/Question'
 import { Md } from '../components/Md'
 import { Bar, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
@@ -14,8 +14,9 @@ import type { Kind, Question as Q, Response } from '../lib/types'
 export function PracticeIndex() {
   const { index, data } = useApp()
   const targets = useTargets()
+  const active = useActiveExam() // with an exam picked, /practice opens it straight away; the tabs there switch between your exams
   if (!index || !data) return null
-  if (targets.length === 1) return <Navigate to={`/practice/${targets[0]}`} replace />
+  if (active) return <Navigate to={`/practice/${active}`} replace />
   return (
     <div className="grid" style={{ gap: 18 }}>
       <div className="page-head"><span className="eyebrow">Practice</span><h2>Choose an exam</h2>
@@ -62,6 +63,7 @@ function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
       {tabs.length > 1 && (
         <nav className="tabs" aria-label="Your exams">
           {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={kind ? `/practice/${e}/${kind}` : `/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
+          <Link to="/exams">+ More exams</Link>
         </nav>
       )}
     </>
