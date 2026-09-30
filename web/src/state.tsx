@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { backend, migrateGuestData, type Backend } from './lib/data'
-import { loadIndex, setContentAuth } from './lib/content'
+import { clearContentCache, loadIndex, setContentAuth } from './lib/content'
 import { fetchAccess } from './lib/api'
 import { NO_ACCESS } from './lib/paywall'
 import { foldStats } from './lib/stats'
@@ -11,7 +11,7 @@ interface App {
   /** Server-decided: bought exams + trial end. null until loaded for a signed-in user (guests: the free preview, NO_ACCESS). */
   access: Access | null
   /** Re-ask the server (after paying, or after the email got verified). `force` re-mints the ID token first. */
-  refreshAccess(force?: boolean): Promise<void>
+  refreshAccess(force?: boolean): Promise<boolean>
   /** "I've verified my email": re-reads the account, then refreshes access so the trial can start. */
   recheckEmail(): Promise<void>
   setTargets(t: string[]): void
@@ -54,7 +54,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setUser(u); setData(null); setAccess(u?.local ? NO_ACCESS : null) // a guest has no purchases and no trial: the free preview
         if (u) {
           // Not awaited: a slow or failed token/access lookup must never hold up loading the user's own data below.
-          if (!u.local) b.idToken().catch(() => null).then(fetchAccess).then(setAccess)
+          if (!u.local) b.idToken().catch(() => null).then(fetchAccess).then((a) => setAccess(a ?? NO_ACCESS))
           try {
             await migrateGuestData(b, u.uid)
             const d = await b.load(u.uid)
@@ -72,7 +72,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const app: App = {
     be, user, data, index, error, access,
-    async refreshAccess(force) { setAccess(await fetchAccess((await be?.idToken(force)) ?? null)) },
+    async refreshAccess(force) {
+      const a = await fetchAccess((await be?.idToken(force)) ?? null)
+      if (!a) return false // keep what we had: a failed refresh must not downgrade a paying user to "locked"
+      clearContentCache() // chapters already loaded were fetched under the old access (stubs); fetch them again
+      setAccess(a)
+      return true
+    },
     async recheckEmail() {
       const u = await be?.reloadUser()
       if (u) { setUser(u); await app.refreshAccess(true) }

@@ -97,10 +97,13 @@ async function grant(env: Env, orderId: string, paymentId: string, check: { uid?
   return true
 }
 
-// Exam ids come from the same index.json the site ships, so /api/checkout can't be asked to sell an exam that doesn't exist.
+// Exams that can be sold: in the catalog AND with at least one question. Same index.json the site ships, so /api/checkout can't be asked
+// to take money for an exam that doesn't exist or is still empty (the catalog lists exams whose content hasn't been published yet).
 let examIds: Promise<Set<string>> | undefined
 const knownExams = (env: Env, req: Request) => (examIds ??= env.ASSETS.fetch(new Request(new URL('/content/index.json', req.url)))
-  .then((r) => r.json() as Promise<{ taxonomy: { exams: Record<string, unknown> } }>).then((i) => new Set(Object.keys(i.taxonomy.exams))).catch((e) => { examIds = undefined; throw e }))
+  .then((r) => r.json() as Promise<{ taxonomy: { exams: Record<string, unknown> }; counts?: Record<string, Record<string, { n: number }>> }>)
+  .then((i) => new Set(Object.keys(i.taxonomy.exams).filter((e) => Object.values(i.counts?.[e] ?? {}).some((c) => c.n > 0))))
+  .catch((e) => { examIds = undefined; throw e }))
 
 // ---------------- routes ----------------
 async function me(env: Env, who: Who) {
@@ -120,6 +123,11 @@ async function checkout(req: Request, env: Env, who: Who) {
   const { exam } = (await req.json().catch(() => ({}))) as { exam?: string }
   if (!exam || !(await knownExams(env, req)).has(exam)) return json({ error: 'Unknown exam.' }, 400)
   if ((await read(env, `entitlements?uid=eq.${eq(who.uid)}&exam=eq.${eq(exam)}&select=exam`)).length) return json({ error: 'You already own this exam.' }, 409)
+  // Double-click / two tabs: reuse this user's unpaid order for this exam from the last 30 minutes instead of opening a second one.
+  // Razorpay refuses a second payment on an already-paid order, so two windows can never charge the same person twice.
+  const since = new Date(Date.now() - 30 * 60000).toISOString()
+  const [open] = await read<{ order_id: string; amount: number }>(env, `payments?uid=eq.${eq(who.uid)}&exam=eq.${eq(exam)}&status=eq.created&created_at=gte.${eq(since)}&order=created_at.desc&limit=1&select=order_id,amount`)
+  if (open) return json({ orderId: open.order_id, keyId: env.RAZORPAY_KEY_ID, amount: open.amount, currency: 'INR' })
   const r = await fetch('https://api.razorpay.com/v1/orders', {
     method: 'POST',
     headers: { Authorization: `Basic ${btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`)}`, 'Content-Type': 'application/json' },

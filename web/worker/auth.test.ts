@@ -9,7 +9,7 @@ import worker, { type Env } from './index'
 const PROJECT = 'test-project'
 const DAY = 86400000
 const env: Env = {
-  ASSETS: { fetch: async () => Response.json({ taxonomy: { exams: { jam_bt: {}, neet_ug: {} } } }) },
+  ASSETS: { fetch: async () => Response.json({ taxonomy: { exams: { jam_bt: {}, neet_ug: {}, empty_exam: {} } }, counts: { jam_bt: { c1: { n: 5 } }, neet_ug: { c1: { n: 1 } }, empty_exam: {} } }) },
   FIREBASE_PROJECT_ID: PROJECT, SUPABASE_URL: 'https://sb.test', SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_x',
   RAZORPAY_KEY_ID: 'rzp_test_x', RAZORPAY_KEY_SECRET: 'keysecret', RAZORPAY_WEBHOOK_SECRET: 'whsecret',
 }
@@ -26,7 +26,7 @@ const token = (claims: Record<string, unknown> = {}, o: { aud?: string; iss?: st
     .setProtectedHeader({ alg: 'RS256', kid: 'k1' }).setSubject('uid1').setIssuedAt()
     .setIssuer(o.iss ?? `https://securetoken.google.com/${PROJECT}`).setAudience(o.aud ?? PROJECT).setExpirationTime(o.exp ?? '1h').sign(key)
 
-interface Call { method: string; url: string; body?: any }
+interface Call { method: string; url: string; body?: any; prefer?: string }
 /** Fakes the network: Google's key endpoint (real public key for our test signer), Supabase and Razorpay via per-test handlers
  * (a handler may return a Response to simulate an error status). */
 function network(h: { supabase?: (c: Call) => unknown; razorpay?: (c: Call) => unknown } = {}) {
@@ -34,7 +34,7 @@ function network(h: { supabase?: (c: Call) => unknown; razorpay?: (c: Call) => u
   vi.stubGlobal('fetch', vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
     const u = String(url instanceof Request ? url.url : url)
     if (u.includes('securetoken@system.gserviceaccount.com')) return Response.json({ keys: [jwk] })
-    const c: Call = { method: init?.method ?? 'GET', url: u, body: init?.body ? JSON.parse(String(init.body)) : undefined }
+    const c: Call = { method: init?.method ?? 'GET', url: u, body: init?.body ? JSON.parse(String(init.body)) : undefined, prefer: (init?.headers as Record<string, string> | undefined)?.Prefer }
     calls.push(c)
     const out = u.startsWith('https://sb.test/') ? (h.supabase?.(c) ?? []) : u.startsWith('https://api.razorpay.com/') ? (h.razorpay?.(c) ?? {}) : undefined
     if (out instanceof Response) return out
@@ -87,6 +87,12 @@ describe('/api/me', () => {
     expect(body.trialEndsAt).toBeGreaterThan(Date.now() + 6.9 * DAY)
     expect(body.trialEndsAt).toBeLessThan(Date.now() + 7.1 * DAY)
     expect(calls.filter((c) => c.method === 'POST' && c.url.includes('trials'))).toHaveLength(1)
+  })
+  it('LIFELONG: a finished trial never takes away an exam that was bought', async () => {
+    network({ supabase: (c) => (c.url.includes('trials?uid') ? [{ ends_at: new Date(Date.now() - 400 * DAY).toISOString() }] : c.url.includes('entitlements?uid') ? [{ exam: 'jam_bt' }] : []) })
+    const body = await (await get('/api/me', await token())).json() as { exams: string[]; trialEndsAt: number }
+    expect(body.exams).toEqual(['jam_bt'])
+    expect(body.trialEndsAt).toBeLessThan(Date.now()) // trial long over, purchase still there
   })
   it('unverified email: no trial is started', async () => {
     const calls = network({ supabase: db() })
@@ -154,6 +160,18 @@ describe('/api/checkout', () => {
     expect(calls.find((c) => c.url.includes('razorpay.com/v1/orders'))!.body).toMatchObject({ amount: 49900, currency: 'INR', notes: { uid: 'uid1', exam: 'jam_bt' } })
     expect(calls.find((c) => c.url.includes('/rest/v1/payments') && c.method === 'POST')!.body).toEqual({ order_id: 'order_9', uid: 'uid1', exam: 'jam_bt', amount: 49900 })
   })
+  it('does not sell an exam that has no questions yet, even though the catalog lists it', async () => {
+    const calls = network({ razorpay })
+    expect((await post('/api/checkout', { exam: 'empty_exam' }, await token())).status).toBe(400)
+    expect(calls.some((c) => c.url.includes('razorpay') || c.url.includes('/rest/v1/payments'))).toBe(false)
+  })
+  it('reuses the open order of the last 30 minutes instead of creating a second charge', async () => {
+    const calls = network({ razorpay, supabase: (c) => (c.url.includes('payments?uid') ? [{ order_id: 'order_open', amount: 49900 }] : []) })
+    const r = await post('/api/checkout', { exam: 'jam_bt' }, await token())
+    expect(await r.json()).toEqual({ orderId: 'order_open', keyId: 'rzp_test_x', amount: 49900, currency: 'INR' })
+    expect(calls.some((c) => c.url.includes('razorpay.com'))).toBe(false)
+    expect(calls.some((c) => c.method === 'POST')).toBe(false)
+  })
   it('refuses an unknown exam, and an exam the user already owns', async () => {
     let calls = network({ razorpay })
     expect((await post('/api/checkout', { exam: 'nope' }, await token())).status).toBe(400)
@@ -174,7 +192,10 @@ describe('/api/verify', () => {
     const calls = network({ razorpay, supabase: order('uid1') })
     const r = await post('/api/verify', paid, await token())
     expect(r.status).toBe(200)
-    expect(calls.find((c) => c.url.includes('entitlements') && c.method === 'POST')!.body).toEqual({ uid: 'uid1', exam: 'jam_bt', order_id: 'order_9' })
+    const grant = calls.find((c) => c.url.includes('entitlements') && c.method === 'POST')!
+    expect(grant.body).toEqual({ uid: 'uid1', exam: 'jam_bt', order_id: 'order_9' })
+    expect(grant.url).toContain('on_conflict=uid,exam') // one row per (user, exam) ...
+    expect(grant.prefer).toContain('ignore-duplicates') // ... so verify + webhook + a retry can never duplicate or fail
   })
   it("someone else's order, a forged signature, or an unpaid payment grant nothing", async () => {
     let calls = network({ razorpay, supabase: order('someone-else') })
