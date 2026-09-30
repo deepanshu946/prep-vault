@@ -1704,5 +1704,19 @@
    "bank/web_byjus/neet_ug.json"
   ],
   "status": "live"
+ },
+ "bank_byjus_other": {
+  "kind": "web_bank",
+  "name": "BYJU'S · KCET, WBJEE, GATE CS, GATE EC practice questions",
+  "paper_url": "https://byjus.com/",
+  "license": "Questions from BYJU'S pages listed for each exam (per-question source_url); answer key as published there",
+  "builder": "tools/papers/bank_web_byjus.py",
+  "files": [
+   "bank/web_byjus/kcet.json",
+   "bank/web_byjus/wbjee.json",
+   "bank/web_byjus/gate_cs.json",
+   "bank/web_byjus/gate_ec.json"
+  ],
+  "status": "live"
  }
 }

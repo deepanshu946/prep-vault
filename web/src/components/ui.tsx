@@ -53,6 +53,7 @@ export function LockedTeaser({ exam, examName }: { exam: string; examName: strin
 export const SHORT: Record<string, string> = {
   tifr: 'TIFR', gate_xl: 'GATE XL', jam_bt: 'JAM BT', jam_ph: 'JAM PH', jam_cy: 'JAM CY', jam_ma: 'JAM MA', jam_ms: 'JAM MS', jam_gg: 'JAM GG', jam_en: 'JAM EN', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Advanced', neet_ug: 'NEET UG', neet_pg: 'NEET PG',
   gate_cs: 'GATE CS', gate_ec: 'GATE EC', gate_ce: 'GATE CE', gate_da: 'GATE DA', gate_ee: 'GATE EE', gate_me: 'GATE ME',
+  kcet: 'KCET', wbjee: 'WBJEE',
 }
 /** Short exam label; new exams get theirs from taxonomy.exam_syllabus[exam].short. */
 export const shortName = (tax: Taxonomy | undefined, e: string) => tax?.exam_syllabus?.[e]?.short ?? SHORT[e] ?? e

@@ -35,7 +35,7 @@ def _main_checkout():
 VLM_PY = _main_checkout() / ".venv-vlm" / "bin" / "python"
 
 
-def classify(exam, items, work_dir=None):
+def classify(exam, items, work_dir=None, extra_gold=()):
     """items: [(key, subject, text)]. Returns {} if the embedding env isn't set up (caller falls back)."""
     if not VLM_PY.exists():
         return {}
@@ -47,6 +47,7 @@ def classify(exam, items, work_dir=None):
         if r.tag and r.confident:
             s, c, sub = r.tag.split("/")
             gold.append([text, s, c, sub])
+    gold += [list(g) for g in extra_gold]  # e.g. a sibling exam's human-tagged questions for the chapters both share
     work = Path(work_dir) if work_dir else REPO / "reports" / "embed_tag_work" / exam
     work.mkdir(parents=True, exist_ok=True)
     (work / "in.json").write_text(json.dumps({"exam": exam, "gold": gold,
