@@ -80,7 +80,10 @@ def free_flags(papers, questions):
     for p in papers:
         if p["meta"].get("exam"):
             by_exam.setdefault(p["meta"]["exam"], []).append(p)
-    free_files = {p["file"] for ps in by_exam.values() for p in sorted(ps, key=lambda p: (paper_day(p["meta"]), p["file"]))[:FREE_MOCKS_PER_EXAM]}
+    # never give away ALL of an exam's papers: an exam with 1-2 papers would otherwise be 100% free, nothing left to sell.
+    # MUST equal freeMockFiles in web/src/lib/paywall.ts.
+    free_files = {p["file"] for ps in by_exam.values()
+                  for p in sorted(ps, key=lambda p: (paper_day(p["meta"]), p["file"]))[:max(0, min(FREE_MOCKS_PER_EXAM, len(ps) - 1))]}
     taken = {}
     for r in questions:
         r["free_mock"], r["free"] = r["file"] in free_files, False
@@ -90,6 +93,44 @@ def free_flags(papers, questions):
             k = (e, r["subject"], r["chapter"])
             if taken.get(k, 0) < FREE_QUESTIONS_PER_CHAPTER:
                 r["free"], taken[k] = True, taken.get(k, 0) + 1
+
+
+MAX_OPEN_SHARE = 0.5  # no exam may have more than this share of its live questions open to non-payers
+
+
+def policy_violations(questions, allow=frozenset()):
+    """LOCKED BY DEFAULT guard. Returns human-readable problems; publishing refuses to run while any remain.
+    (1) every live question must name an exam (exams = meta.exam or exam_tags): an untagged question belongs to no exam, so no purchase unlocks it;
+    (2) no exam may be more than MAX_OPEN_SHARE open (free preview + free mocks): a new exam with very few papers/questions per chapter would
+        otherwise be almost or entirely free. `allow` = exams the owner deliberately lets exceed it (--allow-open=exam1,exam2)."""
+    out, per, untagged = [], {}, []
+    for r in questions:
+        if not r["live"]:
+            continue
+        if not r["exams"]:
+            untagged.append(r["id"])
+        for e in r["exams"]:
+            c = per.setdefault(e, [0, 0])
+            c[0] += 1
+            c[1] += bool(r["free"] or r["free_mock"])
+    if untagged:
+        out.append(f"{len(untagged)} live question(s) have no exam tag (first: {', '.join(untagged[:3])}): set meta.exam on the paper or exam_tags on the bank item")
+    for e, (total, opn) in sorted(per.items()):
+        if e not in allow and opn / total > MAX_OPEN_SHARE:
+            out.append(f"exam '{e}' would be {100 * opn / total:.0f}% open to non-payers ({opn} of {total} live questions; limit {MAX_OPEN_SHARE:.0%}): "
+                       "add more content, or if free is intended pass --allow-open=" + e)
+    return out
+
+
+def enforce_policy(questions):
+    allow = {x for a in sys.argv[1:] if a.startswith("--allow-open=") for x in a.split("=", 1)[1].split(",") if x}
+    problems = policy_violations(questions, allow)
+    if problems:
+        print("\nREFUSING: new content must be locked by default.")
+        for x in problems:
+            print("  -", x)
+        sys.exit(1)
+    print("locked-by-default check: OK (every live question has an exam; no exam is over", f"{MAX_OPEN_SHARE:.0%} open)")
 
 
 def free_report(questions):
@@ -194,6 +235,7 @@ def publish_db():
     key = need("SUPABASE_SERVICE_KEY")[0]
     build_id = time.strftime("%Y%m%dT%H%M%S")
     papers, questions = build_rows(build_id)
+    enforce_policy(questions)  # before any write: new exams are locked by default, or nothing is published
     up = "resolution=merge-duplicates,return=minimal"
     rest("POST", "papers?on_conflict=file", key, papers, up)
     for i in range(0, len(questions), 400):
@@ -300,6 +342,7 @@ if __name__ == "__main__":
         print(f"{len(papers)} papers, {len(questions)} questions, {sum(r['live'] for r in questions)} live")
         bad = compare_shards(shard_docs(questions), "dry-run", {p["file"]: p["meta"] for p in papers})
         free_report(questions)
+        enforce_policy(questions)
         publish_images(dry=True)
         sys.exit(1 if bad else 0)
     if "--verify" in a:

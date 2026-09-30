@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { NO_ACCESS, hasFullAccess, isMockUnlocked, onTrial, trialDaysLeft } from './paywall'
+import { NO_ACCESS, freeMockFiles, hasFullAccess, isMockUnlocked, onTrial, trialDaysLeft } from './paywall'
 import type { PaperEntry } from './types'
 
 const DAY = 86400000
@@ -16,6 +16,13 @@ describe('access', () => {
     expect(trialDaysLeft(t)).toBe(3)
     expect(hasFullAccess({ exams: ['x'], trialEndsAt: 0 }, 'x')).toBe(true)
     expect(hasFullAccess({ exams: ['x'], trialEndsAt: 0 }, 'y')).toBe(false)
+  })
+  it('an exam never gives away ALL its papers: 1 paper -> none free, 2 -> the older one, 3+ -> the two oldest', () => {
+    const exam = (n: number) => Array.from({ length: n }, (_, i) => ({ exam: 'y', year: 2020 + i, file: `pyq/y/${2020 + i}.json` }) as PaperEntry)
+    expect(freeMockFiles(exam(1), 'y').size).toBe(0)
+    expect([...freeMockFiles(exam(2), 'y')]).toEqual(['pyq/y/2020.json'])
+    expect(freeMockFiles(exam(3), 'y').size).toBe(2)
+    expect(freeMockFiles(exam(9), 'y').size).toBe(2)
   })
   it('mocks: two oldest are free, the rest need access', () => {
     expect(isMockUnlocked(papers, 'x', papers[1].file, NO_ACCESS)).toBe(true)

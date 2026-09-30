@@ -23,7 +23,8 @@ const paperDate = (p: PaperEntry) => Date.parse(p.date ?? `${p.year}-01-01`) || 
 /** Which papers of one exam are free mocks (file -> true). */
 export function freeMockFiles(papers: PaperEntry[], exam: string): Set<string> {
   const own = papers.filter((p) => p.exam === exam).sort((a, b) => paperDate(a) - paperDate(b))
-  return new Set(own.slice(0, FREE_MOCKS_PER_EXAM).map((p) => p.file))
+  // never give away ALL of an exam's papers (an exam with 1-2 papers would be 100% free). MUST equal free_flags in tools/publish_supabase.py.
+  return new Set(own.slice(0, Math.max(0, Math.min(FREE_MOCKS_PER_EXAM, own.length - 1))).map((p) => p.file))
 }
 
 export const NO_ACCESS: Access = { exams: [], trialEndsAt: 0 }
