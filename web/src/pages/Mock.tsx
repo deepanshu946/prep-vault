@@ -41,11 +41,13 @@ export function Mock() {
   const since = useRef(Date.now())
   const submitting = useRef(false)
 
-  useEffect(() => { if (paper) loadFile(paper.file).then(setDoc, (e) => setErr(e.message)) }, [paper?.file])
+  const unlocked = !!paper && isMockUnlocked(index?.papers ?? [], paper.exam, paper.file, access)
+  useEffect(() => { if (paper && unlocked) loadFile(paper.file).then(setDoc, (e) => setErr(e.message)) }, [paper?.file, unlocked])
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
 
   const s = paper && data ? activeMock(data.mocks, paper.file) : undefined
   const qs = doc?.questions ?? []
+  const stubbed = qs.some((q) => q.locked) // the server withheld this paper: its questions are placeholders and must never be scored
   const left = s ? s.endsAt - now : 0
 
   const withTime = (m: MockSession): MockSession => {
@@ -54,7 +56,7 @@ export function Mock() {
     return q ? { ...m, timeMs: { ...m.timeMs, [q.id]: (m.timeMs[q.id] ?? 0) + t } } : m
   }
   const submit = async () => {
-    if (!s || !doc || submitting.current) return
+    if (!s || !doc || stubbed || submitting.current) return
     submitting.current = true
     const m = withTime(s)
     const { total, per } = scorePaper(qs, m.answers, doc.meta.negative_fraction ?? {})
@@ -70,20 +72,18 @@ export function Mock() {
     nav(`/result/${done.id}`, { replace: true })
   }
   // time up (also covers resuming after the end time passed)
-  useEffect(() => { if (s && doc && left <= 0) submit() }, [s?.id, doc, left <= 0])
+  useEffect(() => { if (s && doc && !stubbed && left <= 0) submit() }, [s?.id, doc, stubbed, left <= 0])
   useEffect(() => {
-    if (!s) return
+    if (!s || stubbed) return
     const q = qs[s.cur]
     if (q && !s.visited.includes(q.id)) saveMock({ ...s, visited: [...s.visited, q.id] })
   }, [s?.cur, doc])
 
   if (!index || !data) return <Loading />
   if (!paper) return <Navigate to="/mocks" replace />
-  // Defensive: MockCard never links here for a locked paper, but a direct/old URL could still land on one.
-  // Once legitimately started/finished, a paper stays reachable even if the free-mock set later shifts (e.g. an
-  // older paper gets backfilled) — nobody should lose access to a mock they already attempted.
-  const alreadyAttempted = data.mocks.some((m) => m.file === paper.file)
-  if (!alreadyAttempted && !isMockUnlocked(index.papers, paper.exam, paper.file, access)) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />
+  // MockCard never links here for a locked paper, but a direct/old URL, or a mock started during the trial, can still land on one.
+  // No exception for "already started": access is what you have now (bought exam, trial, free mock), not what you once had.
+  if (!unlocked) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />
   if (err) return <div className="app-body"><ErrorState title="This paper didn't load" message={err} onRetry={() => { setErr(''); loadFile(paper.file).then(setDoc, (e) => setErr(e.message)) }} /></div>
   if (!doc) return <Loading what="Loading paper" />
   // The server withheld this paper (e.g. the trial ended mid-mock): the client's prediction above can be stale, this is the truth.
