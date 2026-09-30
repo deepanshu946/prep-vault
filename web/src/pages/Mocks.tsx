@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { useApp, useOwnedExams, useTargets } from '../state'
+import { useAccess, useApp, useTargets } from '../state'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
 import { mockPath, paperTitle } from '../lib/content'
 import { fmtMarks } from '../lib/scoring'
@@ -96,12 +96,12 @@ export function Mocks() {
 /** One paper: year, pattern, and what you did with it last time — locked (with an unlock CTA) if it's neither owned nor a free-preview mock. */
 function MockCard({ p }: { p: PaperEntry }) {
   const { index, data } = useApp()
-  const owned = useOwnedExams()
+  const access = useAccess()
   const to = mockPath(p)
   const act = data && activeMock(data.mocks, p.file)
   const last = data && lastResult(data.mocks, p.file)
   const pctScore = last?.result ? Math.max(0, (100 * last.result.score) / last.result.total) : null
-  const unlocked = index ? isMockUnlocked(index.papers, p.exam, p.file, owned) : true
+  const unlocked = index ? isMockUnlocked(index.papers, p.exam, p.file, access) : true
 
   return (
     <article className={`mock-card${act ? ' live' : ''}${unlocked ? '' : ' locked'}`}>

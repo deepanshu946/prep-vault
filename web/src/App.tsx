@@ -2,6 +2,7 @@ import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useNavig
 import { AppProvider, useApp, useOwnedExams } from './state'
 import { Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
+import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { Login } from './pages/Login'
 import { Home } from './pages/Home'
 import { Mocks } from './pages/Mocks'
@@ -63,11 +64,11 @@ function OldExamRedirect() {
  * guest) is silently dropped into guest mode so Home can show them the free-preview experience right away.
  * `setGuest(true)` reloads once; every visit after that resolves `user` immediately. */
 function Gate() {
-  const { user, data, index, error } = useApp()
+  const { user, data, index, error, access } = useApp()
   useEffect(() => { if (user === null && !isGuest) setGuest(true) }, [user])
   if (error) return <div className="app-body"><p className="err">{error}</p></div>
   if (user === null) return <Loading />
-  if (!user || !data || !index) return <Loading />
+  if (!user || !data || !index || !access) return <Loading /> // access: wait for the server's answer so a trial user never sees a lock flash
   return <Outlet />
 }
 
@@ -160,6 +161,24 @@ function AccountArea() {
   return <AccountMenu />
 }
 
+/** A signed-in account's status line: verify your email to start the trial, or how long the trial has left. */
+function AccessBar() {
+  const { user, access, be, recheckEmail } = useApp()
+  const [msg, setMsg] = useState('')
+  if (!user || user.local || !access) return null
+  if (user.verified === false && !access.trialEndsAt)
+    return (
+      <div className="localbar">
+        Verify your email to start your free {TRIAL_DAYS}-day trial of every exam. We sent a link to {user.email}.{' '}
+        <button className="linkbtn" style={{ margin: 0 }} onClick={() => be?.sendVerification().then(() => setMsg('Sent again.'), (e) => setMsg(String(e?.message ?? e)))}>Resend</button>{' · '}
+        <button className="linkbtn" style={{ margin: 0 }} onClick={() => recheckEmail().then(() => setMsg('Not verified yet.'))}>I've verified</button>{msg && <> · {msg}</>}
+      </div>
+    )
+  if (!onTrial(access)) return null
+  const left = trialDaysLeft(access)
+  return <div className="localbar">Free trial: full access to every exam · {left} day{left === 1 ? '' : 's'} left. <Link to="/exams" style={{ color: 'var(--accent)' }}>Keep an exam forever →</Link></div>
+}
+
 function Shell() {
   const { user } = useApp()
   return (
@@ -184,6 +203,7 @@ function Shell() {
       {user?.local && (firebaseConfigured
         ? <div className="localbar">Guest mode — progress is saved in this browser only. <button className="linkbtn" style={{ margin: 0 }} onClick={() => setGuest(false)}>Sign in to sync it across devices</button></div>
         : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
+      <AccessBar />
       <main className="app-body"><Outlet /></main>
       <SiteFooter />
     </>

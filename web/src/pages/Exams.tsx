@@ -4,7 +4,9 @@ import { useApp, useOwnedExams } from '../state'
 import { PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
 import { loadExamInfo, loadExamsCatalog, nextEvent, type ExamCatalogEntry, type ExamInfo } from '../lib/exams'
-import { FREE_MOCKS_PER_EXAM, FREE_QUESTIONS_PER_CHAPTER, UNLOCK_PRICE_INR, freeMockFiles } from '../lib/paywall'
+import { FREE_MOCKS_PER_EXAM, FREE_QUESTIONS_PER_CHAPTER, TRIAL_DAYS, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
+import { firebaseConfigured, setGuest } from '../lib/data'
+import { startCheckout } from '../lib/checkout'
 
 /** Does this exam have anything to practise yet? Computed live from the content index, not a static flag —
  * so an exam automatically shows as available the moment its first paper or bank question ships. */
@@ -267,13 +269,15 @@ export function ExamDetail() {
   )
 }
 
-/** /exams/:id/unlock: what full access includes, with real, exam-specific numbers — and the (for now dummy) buy flow. */
+/** /exams/:id/unlock: what full access includes, with real, exam-specific numbers. A guest is asked to sign in (new
+ * accounts get a free trial), a signed-in user pays through Razorpay. */
 export function ExamUnlock() {
   const { id = '' } = useParams()
-  const { index, buyExam } = useApp()
+  const { index, user, access, be, refreshAccess } = useApp()
   const owned = useOwnedExams()
   const nav = useNavigate()
   const [buying, setBuying] = useState(false)
+  const [err, setErr] = useState('')
 
   if (!index) return null
   const name = index.taxonomy.exams[id] ?? id
@@ -286,12 +290,15 @@ export function ExamUnlock() {
   const qCount = Object.values(index.counts[id] ?? {}).reduce((s, c) => s + c.n, 0)
   const freeQCount = Math.min(qCount, chapterCount * FREE_QUESTIONS_PER_CHAPTER)
 
-  const buy = () => {
-    setBuying(true)
-    // Dummy purchase for now — grants the entitlement through the exact same profile write a real payment
-    // webhook will use later, so nothing downstream (Practice, Mocks, this same check above) has to change.
-    buyExam(id)
-    setTimeout(() => nav(`/practice/${id}`, { state: { justUnlocked: shortName(index.taxonomy, id) } }), 700)
+  const guest = !user || user.local
+  const buy = async () => {
+    setBuying(true); setErr('')
+    try {
+      if (await startCheckout(id, name, (await be?.idToken()) ?? null, user!)) {
+        await refreshAccess(true)
+        nav(`/practice/${id}`, { state: { justUnlocked: shortName(index.taxonomy, id) } })
+      }
+    } catch (e: any) { setErr(e.message ?? String(e)) } finally { setBuying(false) }
   }
 
   return (
@@ -312,12 +319,23 @@ export function ExamUnlock() {
             <tr><td>Progress dashboard</td><td className="muted">Basic</td><td><b>Full, per chapter</b></td></tr>
           </tbody>
         </table>
-        <div className="buy-card card pad">
-          <div className="buy-price">₹{UNLOCK_PRICE_INR}</div>
-          <div className="muted" style={{ fontSize: 13, marginBottom: 16 }}>one-time · lifetime access to {name}</div>
-          <button className="btn primary lg" style={{ width: '100%' }} disabled={buying} onClick={buy}>{buying ? 'Processing…' : 'Buy now'}</button>
-          <p className="fine">Secure checkout · instant access</p>
-        </div>
+        {guest ? (
+          <div className="buy-card card pad">
+            <div className="buy-price">{TRIAL_DAYS} days free</div>
+            <div className="muted" style={{ fontSize: 13, marginBottom: 16 }}>full access to every exam, then ₹{UNLOCK_PRICE_INR} one-time per exam</div>
+            <button className="btn primary lg" style={{ width: '100%' }} disabled={!firebaseConfigured} onClick={() => setGuest(false, `/exams/${id}/unlock`)}>Sign in to unlock</button>
+            <p className="fine">{firebaseConfigured ? 'New accounts start the free trial automatically. No card needed.' : 'Accounts need Firebase to be configured.'}</p>
+          </div>
+        ) : (
+          <div className="buy-card card pad">
+            {access && onTrial(access) && <p className="fine" style={{ marginTop: 0, marginBottom: 12 }}>Your free trial covers every exam for {trialDaysLeft(access)} more day{trialDaysLeft(access) === 1 ? '' : 's'}. Buy to keep {name} after it ends.</p>}
+            <div className="buy-price">₹{UNLOCK_PRICE_INR}</div>
+            <div className="muted" style={{ fontSize: 13, marginBottom: 16 }}>one-time · lifetime access to {name}</div>
+            <button className="btn primary lg" style={{ width: '100%' }} disabled={buying} onClick={buy}>{buying ? 'Processing…' : 'Buy now'}</button>
+            {err && <div className="err" style={{ marginTop: 8 }} role="alert">{err}</div>}
+            <p className="fine">Secure checkout by Razorpay · instant access</p>
+          </div>
+        )}
       </div>
     </div>
   )

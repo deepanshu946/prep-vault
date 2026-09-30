@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { useApp, useTargets } from '../state'
+import { useApp, useOwnedExams, useTargets } from '../state'
 import { Bar, examSections, shortName } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, weakSubtopics } from '../lib/stats'
@@ -66,8 +66,9 @@ const SAMPLES: Sample[] = [
 
 export function Home() {
   const { data, index, setTargets } = useApp()
+  const owned = useOwnedExams()
   if (!data || !index) return null
-  const hasBought = data.profile.entitlements.length > 0
+  const hasBought = owned.length > 0
   return hasBought ? <ReturningHome /> : <NewHome data={data} index={index} setTargets={setTargets} />
 }
 

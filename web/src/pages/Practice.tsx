@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
-import { useApp, useOwnedExams, useTargets } from '../state'
+import { useAccess, useApp, useTargets } from '../state'
 import { Question } from '../components/Question'
 import { Md } from '../components/Md'
 import { Bar, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
 import { chapterOf, examsOf, kindOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, latestByQ, pct } from '../lib/stats'
-import { freeQuestionIds, isQuestionUnlocked, unlockExamFor } from '../lib/paywall'
+import { freeQuestionIds, hasFullAccess, isQuestionUnlocked, unlockExamFor } from '../lib/paywall'
 import type { Kind, Question as Q, Response } from '../lib/types'
 
 /** /practice: pick one of your exams. Each exam has its own sections (see PracticeExam). */
@@ -226,7 +226,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const scope = exam ? [exam] : targets
   const inScope = useMemo(() => (qs ?? []).filter((q) => examsOf(q).some((e) => scope.includes(e)) && (!kind || kindOf(q) === kind)), [qs, scope.join(), kind])
   const latest = useMemo(() => latestByQ(data?.attempts ?? []), [data?.attempts])
-  const owned = useOwnedExams()
+  const access = useAccess()
   const nav = useNavigate()
   // Free preview is computed per exam over what's actually shown in this view (respects the pyq/bank kind filter),
   // so it adapts automatically as chapters/exams gain content — no backend flag needed for Phase 1.
@@ -235,7 +235,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     for (const e of new Set(inScope.flatMap(examsOf))) m.set(e, freeQuestionIds(inScope, e))
     return m
   }, [inScope])
-  const isUnlocked = (q: Q) => isQuestionUnlocked(q, owned, freeIdsByExam)
+  const isUnlocked = (q: Q) => isQuestionUnlocked(q, access, freeIdsByExam)
   const bms = new Set(data?.bookmarks.map((b) => b.qid))
   const f = { ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), verified: sp.get('verified') === '1', q: sp.get('q') }
   const chKey = (q: Q) => `${q.subject}/${q.chapter}`
@@ -409,7 +409,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
                   bookmarked={bms.has(open.id)}
                   onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: kindOf(open) === 'pyq' ? sourceTag(open) : (chOf(open)?.ch.name ?? 'Bank'), at: Date.now() })}
                   onReport={(reason, text) => report({ qid: open.id, reason, text })}
-                  solutionLocked={examsOf(open).some((e) => owned.includes(e)) ? undefined : (() => {
+                  solutionLocked={examsOf(open).some((e) => hasFullAccess(access, e)) ? undefined : (() => {
                     const ex = unlockExamFor(open, exam ?? undefined) ?? ''
                     return { exam: ex, examName: shortName(index.taxonomy, ex) }
                   })()} />
