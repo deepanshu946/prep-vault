@@ -42,6 +42,9 @@ const eq = encodeURIComponent
  * before any content loads; switching clears the cache so an upgrade (trial started, exam bought) refetches. */
 let token: (() => Promise<string | null>) | null = null
 export function setContentAuth(getToken: (() => Promise<string | null>) | null) { token = getToken; cache.clear() }
+/** Forget every loaded chapter/paper: what a viewer may see just changed (bought an exam, trial started), so a chapter fetched
+ * as locked stubs must be fetched again. */
+export const clearContentCache = () => cache.clear()
 
 type Where = { file: string } | { subject: string; chapter: string } | { id: string }
 const publicFilter = (w: Where) => ('file' in w ? `file=eq.${eq(w.file)}` : 'id' in w ? `id=eq.${eq(w.id)}` : `live=eq.true&subject=eq.${eq(w.subject)}&chapter=eq.${eq(w.chapter)}`)

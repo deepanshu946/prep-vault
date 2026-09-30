@@ -1,5 +1,4 @@
 /** Client for the Worker API (worker/index.ts): what the viewer may open, and checkout. Every call carries the Firebase ID token. */
-import { NO_ACCESS } from './paywall'
 import type { Access } from './types'
 
 export async function call<T>(path: string, token: string | null, body?: unknown): Promise<T> {
@@ -12,8 +11,9 @@ export async function call<T>(path: string, token: string | null, body?: unknown
   return r.json()
 }
 
-/** Never throws: if the API is down the viewer just sees the free preview until the next refresh. */
-export async function fetchAccess(token: string | null): Promise<Access> {
-  if (!token) return NO_ACCESS
-  try { return await call<Access>('/api/me', token) } catch (e) { console.error('Could not load your access', e); return NO_ACCESS }
+/** Never throws. null = could not find out (API down, no token): callers decide what that means, because treating it as
+ * "owns nothing" would lock a paying customer out of what they bought. */
+export async function fetchAccess(token: string | null): Promise<Access | null> {
+  if (!token) return null
+  try { return await call<Access>('/api/me', token) } catch (e) { console.error('Could not load your access', e); return null }
 }

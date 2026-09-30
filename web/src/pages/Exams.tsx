@@ -295,7 +295,7 @@ export function ExamUnlock() {
     setBuying(true); setErr('')
     try {
       if (await startCheckout(id, name, (await be?.idToken()) ?? null, user!)) {
-        await refreshAccess(true)
+        if (!(await refreshAccess(true))) throw new Error('Your payment went through, but we could not refresh your access just now. Reload this page in a few seconds; if the exam is still locked, contact us with your payment email.')
         nav(`/practice/${id}`, { state: { justUnlocked: shortName(index.taxonomy, id) } })
       }
     } catch (e: any) { setErr(e.message ?? String(e)) } finally { setBuying(false) }

@@ -56,6 +56,17 @@ describe('supabase content source', () => {
     expect(worker.every(([, init]) => (init?.headers as Record<string, string>).Authorization === 'Bearer tok')).toBe(true)
   })
 
+  it('clearContentCache makes the next load fetch again (after buying, chapters fetched as locked must be re-fetched)', async () => {
+    const { loadChapter, clearContentCache } = await load()
+    await loadChapter('bio', 'genetics')
+    const first = calls.filter((c) => c.includes('/questions_public?')).length
+    await loadChapter('bio', 'genetics') // cached: no new request
+    expect(calls.filter((c) => c.includes('/questions_public?')).length).toBe(first)
+    clearContentCache()
+    await loadChapter('bio', 'genetics')
+    expect(calls.filter((c) => c.includes('/questions_public?')).length).toBe(first * 2)
+  })
+
   it('loadFile returns every question of the paper including dropped ones', async () => {
     const { loadFile } = await load()
     const doc = await loadFile('pyq/jam_bt/2023.json')
