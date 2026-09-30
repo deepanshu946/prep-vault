@@ -18,6 +18,7 @@ export function Mocks() {
     const exam = (loc.state as { locked?: string } | null)?.locked
     if (exam) { nav('.', { replace: true, state: null }); gate(exam) }
   }, [])
+  const access = useAccess()
   const targets = useTargets()
   const [tab, setTab] = useState(useActiveExam() ?? 'all') // opens on the focus exam; "All exams" shows the rest of your exams
   if (!index || !data) return null
@@ -45,7 +46,9 @@ export function Mocks() {
             <h3>{running.title}</h3>
             <span className="mono fine">{Object.keys(running.answers).length} of {runPaper.count} answered · {running.endsAt > Date.now() ? `${clock(running.endsAt - Date.now())} left` : 'time up'}</span>
           </div>
-          <Link className="btn primary" to={mockPath(running)}>Resume mock</Link>
+          {isMockUnlocked(index.papers, runPaper.exam, runPaper.file, access)
+            ? <Link className="btn primary" to={mockPath(running)}>Resume mock</Link>
+            : <button className="btn primary" onClick={() => gate(runPaper.exam)}>Unlock to resume</button>}
         </div>
       )}
 
