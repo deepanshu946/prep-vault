@@ -11,6 +11,12 @@
   // keep_vars: without it, every `wrangler deploy` (i.e. every Workers Builds run) replaces the dashboard's plain-text variables with the
   // ones in this file, which has none, so FIREBASE_PROJECT_ID / SUPABASE_URL / RAZORPAY_KEY_ID would vanish after each merge (secrets survive).
   "keep_vars": true,
+  // Everything else the dashboard holds is ALSO overwritten by a deploy (keep_vars covers variables only), and the Workers Builds log warns
+  // "Uploading the Worker will override the remote configuration with your local one". So what must survive is declared here:
+  //  - the custom domain (it was in the dashboard only; declaring what already exists is a no-op, leaving it out risks dropping it);
+  //  - Workers Logs (it was on in the dashboard; a config without `observability` turned it off on the last deploy).
+  "routes": [{ "pattern": "prepvault.online", "custom_domain": true }],
+  "observability": { "enabled": true },
   "name": "prep-vault",
   "main": "worker/index.ts",
   "compatibility_date": "2026-09-20",
