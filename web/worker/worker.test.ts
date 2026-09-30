@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { createHmac } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import worker, { contentFilter, hmacOk, type Env } from './index'
+import worker, { captured, contentFilter, hmacOk, type Env } from './index'
 
 const env: Env = {
   ASSETS: { fetch: async () => new Response('{}') }, FIREBASE_PROJECT_ID: 'p', SUPABASE_URL: 'https://sb.test', SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_x',
@@ -22,7 +22,7 @@ const hook = (body: object, secret = env.RAZORPAY_WEBHOOK_SECRET) => {
   const raw = JSON.stringify(body)
   return new Request('https://site.test/api/razorpay-webhook', { method: 'POST', body: raw, headers: { 'X-Razorpay-Signature': sign(secret, raw) } })
 }
-const captured = (amount: number) => ({ event: 'payment.captured', payload: { payment: { entity: { id: 'pay_1', order_id: 'order_1', amount } } } })
+const capturedEvent = (amount: number) => ({ event: 'payment.captured', payload: { payment: { entity: { id: 'pay_1', order_id: 'order_1', amount } } } })
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -33,6 +33,42 @@ describe('hmacOk', () => {
     expect(await hmacOk('keysecret', 'order_1|pay_2', good)).toBe(false)
     expect(await hmacOk('other', 'order_1|pay_1', good)).toBe(false)
     expect(await hmacOk('keysecret', 'order_1|pay_1', 'not-hex')).toBe(false)
+  })
+})
+
+describe('captured', () => {
+  /** Fakes Razorpay's payments API: a payment in `status`; POST .../capture flips it to captured. */
+  function fakeRazorpay(status: string, over: object = {}) {
+    const calls: string[] = []
+    const pay = { id: 'pay_1', order_id: 'order_1', amount: 49900, currency: 'INR', status, ...over }
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      calls.push(`${init?.method ?? 'GET'} ${url.replace('https://api.razorpay.com/v1/payments/', '')}`)
+      if (init?.method === 'POST') pay.status = 'captured'
+      return Response.json(pay)
+    }))
+    return calls
+  }
+  it('already captured: true, nothing to capture', async () => {
+    const calls = fakeRazorpay('captured')
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(true)
+    expect(calls).toEqual(['GET pay_1'])
+  })
+  it('only authorized: we capture it ourselves', async () => {
+    const calls = fakeRazorpay('authorized')
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(true)
+    expect(calls).toEqual(['GET pay_1', 'POST pay_1/capture'])
+  })
+  it('wrong order or wrong amount: false and nothing captured', async () => {
+    let calls = fakeRazorpay('authorized', { order_id: 'order_other' })
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(false)
+    expect(calls).toEqual(['GET pay_1'])
+    calls = fakeRazorpay('authorized', { amount: 100 })
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(false)
+    expect(calls).toEqual(['GET pay_1'])
+  })
+  it('failed payment: false', async () => {
+    fakeRazorpay('failed')
+    expect(await captured(env, 'pay_1', 'order_1', 49900)).toBe(false)
   })
 })
 
@@ -63,17 +99,17 @@ describe('api', () => {
   })
   it('webhook: bad signature is refused and writes nothing', async () => {
     const calls = fakeSupabase()
-    expect((await worker.fetch(hook(captured(49900), 'wrong'), env)).status).toBe(401)
+    expect((await worker.fetch(hook(capturedEvent(49900), 'wrong'), env)).status).toBe(401)
     expect(calls).toEqual([])
   })
   it('webhook: captured payment for the right amount grants the exam', async () => {
     const calls = fakeSupabase()
-    expect((await worker.fetch(hook(captured(49900)), env)).status).toBe(200)
+    expect((await worker.fetch(hook(capturedEvent(49900)), env)).status).toBe(200)
     expect(calls).toEqual(['GET payments', 'PATCH payments', 'POST entitlements'])
   })
   it('webhook: wrong amount grants nothing', async () => {
     const calls = fakeSupabase()
-    expect((await worker.fetch(hook(captured(100)), env)).status).toBe(200)
+    expect((await worker.fetch(hook(capturedEvent(100)), env)).status).toBe(200)
     expect(calls).toEqual(['GET payments'])
   })
   it('webhook: other events are ignored', async () => {

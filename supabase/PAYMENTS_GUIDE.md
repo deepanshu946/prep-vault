@@ -85,15 +85,17 @@ table directly, so it would go blank if you did it early.
 1. Create/login at dashboard.razorpay.com. Make sure the **Test Mode** toggle (top of the dashboard) is ON.
 2. **Account & Settings → API Keys → Generate Test Key.** Copy the **Key ID** (`rzp_test_...`) and **Key Secret**. The secret is shown
    once; store it in a password manager. Never paste it into chat, git, or a `VITE_` variable.
-3. **Payment Capture → Automatic** (under Settings → Configuration, names shift a little between dashboard versions). Reason: Part 1, "Capture".
+3. **Capture setting (optional check):** **Account & Settings → Capture and refund settings** (Payments and refunds section). "Automatic
+   capture" is Razorpay's default, so you normally change nothing; only the account owner can edit it. You don't *need* to find it:
+   `/api/verify` asks Razorpay whether the payment is captured and captures it itself if it is only authorized (Part 1, "Capture").
 4. Leave webhooks for step 3.5 (we need the deployed URL first).
 
 You can work in test mode with no KYC. Live mode needs account activation (business details, bank account); start that early, it takes days.
 
 ### 3.2 Supabase
-1. **SQL editor**: paste `supabase/schema.sql` and run it, **but first delete or comment out the line under `-- LOCK:`** (the
-   `drop policy ... on questions`). This is safe on the live project: it adds columns, the view, the function and the payment tables;
-   the old site keeps working.
+1. **SQL editor**: paste the whole of `supabase/schema.sql` and run it. This is safe on the live project: it adds columns, the view, the
+   function and the payment tables, and the old site keeps working. (The dangerous "close the table" statement is in a separate file,
+   `supabase/lock_questions.sql`, which you run last, in 3.7.)
 2. **Project Settings → API**: copy the **service-role / secret key**. This bypasses all protection; treat it like a password.
 3. Publish so every question gets its `free` flags:
    ```
@@ -135,11 +137,8 @@ Nothing to install. Check **Authentication → Settings → Authorized domains**
 verification uses Firebase's default email template; you can restyle it under Authentication → Templates.
 
 ### 3.7 Test (Part 4), then LOCK
-After every Part 4 test passes, run the **LOCK** line from `schema.sql` in the SQL editor:
-```sql
-drop policy if exists "public read" on questions;
-```
-Then run `python3 tools/publish_supabase.py --verify` (with `SUPABASE_ANON_KEY` in `.env.publish`). It fails loudly if the public
+After every Part 4 test passes, paste and run `supabase/lock_questions.sql` in the SQL editor (it is one statement:
+`drop policy if exists "public read" on questions;`). Then run `python3 tools/publish_supabase.py --verify` (with `SUPABASE_ANON_KEY` in `.env.publish`). It fails loudly if the public
 key can still read locked questions; that check **is** the security boundary.
 
 ### 3.8 Go live

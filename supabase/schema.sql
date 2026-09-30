@@ -32,9 +32,9 @@ alter table questions add column if not exists free_mock boolean not null defaul
 alter table papers enable row level security;
 alter table questions enable row level security;
 drop policy if exists "public read" on papers;
--- LOCK: this line is what closes the questions table to the public key. On the LIVE project, run it LAST (see "Paywall rollout" in
--- supabase/README.md): the site deployed before the paywall still reads `questions` directly and would go blank the moment this runs.
-drop policy if exists "public read" on questions;
+-- NOTE: there is deliberately no policy on `questions`, so a fresh install has it closed. On a project that already served the old site
+-- (which read `questions` directly) the old "public read" policy is still there after running this file; supabase/lock_questions.sql
+-- removes it, and must be run LAST (see "Paywall rollout" in supabase/README.md) or the old site goes blank.
 create policy "public read" on papers for select using (true);
 
 -- What a viewer who has not unlocked a question gets instead of it: just enough to draw a locked row (id, type, number, tags). No stem, options, answer or solution.

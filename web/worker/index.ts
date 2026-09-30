@@ -69,11 +69,25 @@ export async function hmacOk(secret: string, message: string, signatureHex: stri
   return crypto.subtle.verify('HMAC', key, hex(signatureHex), new TextEncoder().encode(message))
 }
 
+/** Asks Razorpay itself (not the browser) whether this payment is real, for this order and amount, and has the money collected.
+ * A payment that is only "authorized" (the dashboard's capture setting is manual, or delayed) is captured here, so access never
+ * depends on that setting. The HMAC alone proves Razorpay issued the ids, not that the amount is right or the money moved. */
+export async function captured(env: Env, paymentId: string, orderId: string, amount: number): Promise<boolean> {
+  const h = { Authorization: `Basic ${btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`)}`, 'Content-Type': 'application/json' }
+  const call = async (path: string, init?: RequestInit) => (await fetch(`https://api.razorpay.com/v1/payments/${eq(paymentId)}${path}`, { ...init, headers: h })).json() as Promise<{ status?: string; order_id?: string; amount?: number; currency?: string }>
+  let p = await call('')
+  if (p.order_id !== orderId || p.amount !== amount) return false
+  if (p.status === 'authorized') p = await call('/capture', { method: 'POST', body: JSON.stringify({ amount: p.amount, currency: p.currency }) })
+  return p.status === 'captured'
+}
+
 /** Marks an order paid and gives its user the exam. Safe to run twice (verify and webhook both call it).
- * `uid`: when set, the order must belong to that user. `amount`: when set, must equal what we asked for. */
-async function grant(env: Env, orderId: string, paymentId: string, check: { uid?: string; amount?: number } = {}): Promise<boolean> {
+ * `uid`: when set, the order must belong to that user. `amount`: when set, must equal what we asked for.
+ * `confirm`: ask Razorpay whether the money is really collected first (the browser path; the webhook already says so). */
+async function grant(env: Env, orderId: string, paymentId: string, check: { uid?: string; amount?: number; confirm?: boolean } = {}): Promise<boolean> {
   const [p] = await read<{ uid: string; exam: string; amount: number }>(env, `payments?order_id=eq.${eq(orderId)}&select=uid,exam,amount`)
   if (!p || (check.uid && p.uid !== check.uid) || (check.amount !== undefined && check.amount !== p.amount)) return false
+  if (check.confirm && !(await captured(env, paymentId, orderId, p.amount))) return false
   await write(env, `payments?order_id=eq.${eq(orderId)}`, 'PATCH', { status: 'paid', payment_id: paymentId })
   await write(env, 'entitlements?on_conflict=uid,exam', 'POST', { uid: p.uid, exam: p.exam, order_id: orderId }, 'resolution=ignore-duplicates,return=minimal')
   return true
@@ -117,7 +131,7 @@ async function verify(req: Request, env: Env, who: Who) {
   const b = (await req.json().catch(() => ({}))) as { razorpay_order_id?: string; razorpay_payment_id?: string; razorpay_signature?: string }
   if (!b.razorpay_order_id || !b.razorpay_payment_id || !b.razorpay_signature) return json({ error: 'Bad request.' }, 400)
   if (!(await hmacOk(env.RAZORPAY_KEY_SECRET, `${b.razorpay_order_id}|${b.razorpay_payment_id}`, b.razorpay_signature))) return json({ error: 'Payment signature did not match.' }, 400)
-  return (await grant(env, b.razorpay_order_id, b.razorpay_payment_id, { uid: who.uid })) ? json({ ok: true }) : json({ error: 'Unknown order.' }, 404)
+  return (await grant(env, b.razorpay_order_id, b.razorpay_payment_id, { uid: who.uid, confirm: true })) ? json({ ok: true }) : json({ error: 'We could not confirm this payment yet.' }, 404)
 }
 
 async function webhook(req: Request, env: Env) {

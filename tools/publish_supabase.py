@@ -215,7 +215,7 @@ def check_public(local):
     bad = 0
     body, _ = rest("GET", "questions?select=id&limit=1", anon)
     if json.loads(body):
-        print("[public] FAIL: the anon key can still read the questions table (run the LOCK line in supabase/schema.sql)")
+        print("[public] FAIL: the anon key can still read the questions table (run supabase/lock_questions.sql)")
         bad += 1
     locked = [r for r in local if not (r["free"] or r["free_mock"])]
     _, hdr = rest("GET", "questions_public?select=id&doc->>locked=eq.true&limit=1", anon, prefer="count=exact")
