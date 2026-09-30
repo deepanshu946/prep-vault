@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import type { ReactNode } from 'react'
 import { useApp } from '../state'
+import { useUnlockGate } from './gateContext'
 import { acc, accCls, latestByQ, pct } from '../lib/stats'
 import { mockPath } from '../lib/content'
 import type { Kind, MockSession, PaperEntry, Taxonomy } from '../lib/types'
@@ -35,6 +36,7 @@ export const Loading = ({ what = 'Loading' }: { what?: string }) => <div classNa
  * Shown only as a fallback (the default open question when nothing in the list is unlocked, or a deep link to a
  * locked question) — clicking a locked row in a list navigates straight to the unlock page instead. */
 export function LockedTeaser({ exam, examName }: { exam: string; examName: string }) {
+  const gate = useUnlockGate()
   return (
     <div className="q locked-teaser">
       <div className="lt-blur" aria-hidden="true">
@@ -44,7 +46,7 @@ export function LockedTeaser({ exam, examName }: { exam: string; examName: strin
       <div className="lt-cta">
         <span className="lt-lock" aria-hidden="true">🔒</span>
         <p>Unlock {examName} to see this question and everything else.</p>
-        <Link className="btn primary" to={`/exams/${exam}/unlock`}>Unlock {examName} →</Link>
+        <button className="btn primary" onClick={() => gate(exam)}>Unlock {examName} →</button>
       </div>
     </div>
   )

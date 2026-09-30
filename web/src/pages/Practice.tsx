@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
+import { useUnlockGate } from '../components/gateContext'
 import { Question } from '../components/Question'
 import { Md } from '../components/Md'
 import { Bar, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
@@ -230,6 +231,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const latest = useMemo(() => latestByQ(data?.attempts ?? []), [data?.attempts])
   const access = useAccess()
   const nav = useNavigate()
+  const gate = useUnlockGate()
   // Free preview is computed per exam over the WHOLE loaded chapter, not the filtered view: the server decides it once per
   // chapter (free_flags in tools/publish_supabase.py), so the pyq/bank filters must not change which questions count as free.
   const freeIdsByExam = useMemo(() => {
@@ -372,7 +374,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           {shown.map((q) => {
             const st = latest.get(q.id)
             const unlocked = isUnlocked(q)
-            const go = () => unlocked ? set('q', q.id) : nav(`/exams/${unlockExamFor(q, exam ?? undefined)}/unlock`)
+            const go = () => unlocked ? set('q', q.id) : gate(unlockExamFor(q, exam ?? undefined) ?? '')
             return (
               <button key={q.id} className={`qrow ${open?.id === q.id ? 'cur' : ''}${unlocked ? '' : ' locked'}`} onClick={go}>
                 {unlocked

@@ -69,9 +69,12 @@ export function unlockExamFor(q: Question, contextExam?: string): string | undef
   return (contextExam && exams.includes(contextExam) ? contextExam : exams[0])
 }
 
+/** The trial ran and is over, and this exam wasn't bought: locked content here should explain that, not just redirect. */
+export const trialEndedFor = (a: Access, exam: string, now = Date.now()) => a.trialEndsAt > 0 && !onTrial(a, now) && !a.exams.includes(exam)
+
 export const UPSELL_KEY = 'qb:upsell-shown'
 const UPSELL_EVERY_MS = 86400000
 /** The trial-ended popup: once the trial is over and the student's exam isn't bought, at most once every 24 hours. */
 export function shouldShowUpsell(access: Access, exam: string | null, lastShown: number, now = Date.now()): boolean {
-  return !!exam && access.trialEndsAt > 0 && !onTrial(access, now) && !access.exams.includes(exam) && now - lastShown >= UPSELL_EVERY_MS
+  return !!exam && trialEndedFor(access, exam, now) && now - lastShown >= UPSELL_EVERY_MS
 }

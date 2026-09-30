@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { NO_ACCESS, PACK_PRICE_INR, PACK_SIZES, shouldShowUpsell, hasFullAccess, isMockUnlocked, onTrial, trialDaysLeft } from './paywall'
+import { NO_ACCESS, PACK_PRICE_INR, PACK_SIZES, shouldShowUpsell, trialEndedFor, hasFullAccess, isMockUnlocked, onTrial, trialDaysLeft } from './paywall'
 import type { PaperEntry } from './types'
 
 const DAY = 86400000
@@ -47,5 +47,15 @@ describe('trial-ended popup', () => {
     const now = Date.now()
     expect(shouldShowUpsell(over, 'x', now - 3600000, now)).toBe(false)
     expect(shouldShowUpsell(over, 'x', now - DAY, now)).toBe(true)
+  })
+})
+
+describe('trialEndedFor', () => {
+  it('only after a trial that ran, for an exam not bought', () => {
+    const over = { exams: ['b'], trialEndsAt: Date.now() - 1000 }
+    expect(trialEndedFor(over, 'a')).toBe(true)
+    expect(trialEndedFor(over, 'b')).toBe(false)
+    expect(trialEndedFor(NO_ACCESS, 'a')).toBe(false) // guest / never had a trial: straight to the unlock page
+    expect(trialEndedFor({ exams: [], trialEndsAt: Date.now() + DAY }, 'a')).toBe(false)
   })
 })

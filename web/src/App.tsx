@@ -4,6 +4,7 @@ import { Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { UpsellModal } from './components/UpsellModal'
+import { UnlockGateProvider } from './components/UnlockGate'
 import { Login } from './pages/Login'
 import { Home } from './pages/Home'
 import { Mocks } from './pages/Mocks'
@@ -223,7 +224,7 @@ function TrialEndedBar() {
 function Shell() {
   const { user } = useApp()
   return (
-    <>
+    <UnlockGateProvider>
       <header className="app-top">
         <div className="app-top-in">
           <NavLink to="/" className="brand"><Logo /><span className="brand-name">Prep Vault</span></NavLink>
@@ -248,7 +249,7 @@ function Shell() {
       <UpsellModal />
       <main className="app-body"><Outlet /></main>
       <SiteFooter />
-    </>
+    </UnlockGateProvider>
   )
 }
 
