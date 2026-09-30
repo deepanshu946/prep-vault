@@ -76,3 +76,21 @@ export function examBreakdown(attempts: Attempt[], mocks: MockSession[]) {
     }
   }).sort((a, b) => b.last - a.last)
 }
+
+/** When the student studies: per hour of day (0-23) and per weekday (0 = Sunday), in local time. `n` = questions, `ms` = time, `ok` = correct. */
+export function studyPatterns(attempts: Attempt[]) {
+  const z = () => ({ n: 0, ok: 0, ms: 0 })
+  const hours = Array.from({ length: 24 }, z), weekdays = Array.from({ length: 7 }, z)
+  for (const a of attempts) {
+    const d = new Date(a.at)
+    for (const b of [hours[d.getHours()], weekdays[d.getDay()]]) { b.n++; b.ok += a.ok ? 1 : 0; b.ms += a.ms }
+  }
+  return { hours, weekdays }
+}
+
+/** Time and accuracy per subject id, most time first. */
+export function timeBySubject(attempts: Attempt[]) {
+  return [...groupBy(attempts, (a) => a.subject)]
+    .map(([subject, list]) => ({ subject, n: list.length, ms: list.reduce((s, a) => s + a.ms, 0), a: acc(list) }))
+    .sort((x, y) => y.ms - x.ms)
+}

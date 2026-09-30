@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { LineChart, SHORT } from '../components/ui'
 import { MockAnalysis } from '../components/MockAnalysis'
+import { StudyPatterns } from '../components/StudyPatterns'
 import { chapterOf } from '../lib/content'
 import { DAY, acc, accCls, ago, dayKey, examBreakdown, fmtDur, groupBy, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 
@@ -157,6 +158,7 @@ export function Dashboard() {
           {done.length ? <LineChart series={series} labels={done.map((m) => new Date(m.submittedAt!).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))} min={-20} max={100} ticks={[0, 25, 50, 75, 100]} fmt={(v) => `${v}`} /> : <p className="muted">Finish a mock to start the history. <Link to="/mocks">Pick a paper →</Link></p>}
         </div>
         <MockAnalysis mocks={done} />
+        <StudyPatterns attempts={mine} tax={tax} />
         <div className="card pad c6">
           <div className="sec-title"><span>Recent activity</span></div>
           <div className="feed">{feed.map((f) => <div key={f.k}><span className="when">{when(f.at)}</span><span>{f.text}</span></div>)}{!feed.length && <p className="muted">Nothing yet.</p>}</div>
