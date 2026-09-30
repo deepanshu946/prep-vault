@@ -157,7 +157,6 @@ export function ExamDetail() {
                   </details>
                 ))}
               </div>
-              {info.syllabus_source && <p className="fine" style={{ marginTop: 8 }}>Source: {info.syllabus_source}</p>}
             </div>
           ) : null}
 

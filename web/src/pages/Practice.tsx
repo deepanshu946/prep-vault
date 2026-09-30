@@ -59,12 +59,10 @@ function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
   const targets = useTargets()
   if (!index) return null
   const tabs = targets.includes(exam) ? targets : [...targets, exam]
-  const syl = index.taxonomy.exam_syllabus?.[exam]
   return (
     <>
       {kind && <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">Practice</Link> › <Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link> › <b>{KINDS[kind].name}</b></div>}
-      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h2>{index.taxonomy.exams[exam]}</h2>
-        {syl?.source && <p>{kind ? `${KINDS[kind].name} follow` : 'Sections follow'} the {syl.source}.</p>}</div>
+      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h2>{index.taxonomy.exams[exam]}</h2></div>
       {tabs.length > 1 && (
         <nav className="tabs" aria-label="Your exams">
           {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={kind ? `/practice/${e}/${kind}` : `/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
