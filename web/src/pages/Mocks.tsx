@@ -10,6 +10,7 @@ import type { PaperEntry } from '../lib/types'
 
 export function Mocks() {
   const { index, data } = useApp()
+  const access = useAccess()
   const targets = useTargets()
   const [tab, setTab] = useState('all')
   if (!index || !data) return null
@@ -37,7 +38,9 @@ export function Mocks() {
             <h3>{running.title}</h3>
             <span className="mono fine">{Object.keys(running.answers).length} of {runPaper.count} answered · {running.endsAt > Date.now() ? `${clock(running.endsAt - Date.now())} left` : 'time up'}</span>
           </div>
-          <Link className="btn primary" to={mockPath(running)}>Resume mock</Link>
+          {isMockUnlocked(index.papers, runPaper.exam, runPaper.file, access)
+            ? <Link className="btn primary" to={mockPath(running)}>Resume mock</Link>
+            : <Link className="btn primary" to={`/exams/${runPaper.exam}/unlock`}>Unlock to resume</Link>}
         </div>
       )}
 
