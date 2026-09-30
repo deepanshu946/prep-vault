@@ -4,7 +4,9 @@ import { useActiveExam, useApp, useFocus } from '../state'
 import { LineChart, SHORT } from '../components/ui'
 import { MockAnalysis } from '../components/MockAnalysis'
 import { StudyPatterns } from '../components/StudyPatterns'
-import { RevisionCard } from '../components/StudyCards'
+import { GoalCard, RevisionCard } from '../components/StudyCards'
+import { BookmarksCard } from '../components/BookmarksCard'
+import { ReadinessCard } from '../components/Readiness'
 import { chapterOf } from '../lib/content'
 import { DAY, acc, accCls, ago, dayKey, examBreakdown, fmtDur, groupBy, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 
@@ -155,6 +157,8 @@ export function Dashboard() {
             <div className="heat">{days.map((d) => { const n = perDay.get(dayKey(d)) ?? 0; return <i key={d} className={lvl(n) ? `l${lvl(n)}` : ''} title={`${dayKey(d)}: ${n} questions`} style={d > now ? { visibility: 'hidden' } : undefined} /> })}</div>
             <div className="row" style={{ gap: 4, fontSize: 11, color: 'var(--faint)', marginTop: 6 }}>less <span className="heat" style={{ gridTemplateRows: '1fr', display: 'inline-grid' }}><i /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /></span> more</div>
           </div>
+          <GoalCard />
+          <ReadinessCard exams={view === 'all' ? focus.slice(0, 3) : [view]} />
         </div>
         <div className="card pad c6 chart">
           <div className="sec-title"><span>Accuracy trend · weekly</span><span className="lg"><span><i style={{ background: 'var(--accent)' }} />weekly</span><span><i style={{ background: 'var(--faint)' }} />70% goal</span></span></div>
@@ -170,13 +174,7 @@ export function Dashboard() {
           <div className="sec-title"><span>Recent activity</span></div>
           <div className="feed">{feed.map((f) => <div key={f.k}><span className="when">{when(f.at)}</span><span>{f.text}</span></div>)}{!feed.length && <p className="muted">Nothing yet.</p>}</div>
         </div>
-        <div className="card pad c6">
-          <div className="sec-title"><span>Bookmarks</span><span className="fine">{data.bookmarks.length}</span></div>
-          <div className="feed">
-            {[...data.bookmarks].reverse().map((b) => <div key={b.qid}><span className="pill">{b.tag}</span><Link to={`/practice/${b.subject}/${b.chapter}?q=${encodeURIComponent(b.qid)}`}>{b.label}</Link></div>)}
-            {!data.bookmarks.length && <p className="muted">No bookmarks yet.</p>}
-          </div>
-        </div>
+        <div className="c6"><BookmarksCard limit={5} /></div>
       </div>
     </div>
   )

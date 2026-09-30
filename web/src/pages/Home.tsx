@@ -4,6 +4,7 @@ import { useActiveExam, useApp, useFocus, useOwnedExams } from '../state'
 import { Catalog } from '../components/Catalog'
 import { GoalCard, RevisionCard } from '../components/StudyCards'
 import { Empty } from '../components/Illustrations'
+import { BookmarksCard } from '../components/BookmarksCard'
 import { Bar, examSections, shortName } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
@@ -376,15 +377,7 @@ function FocusHome() {
             {!weak.length && <div className="muted">Nothing weak yet — practise a few chapters and weak subtopics show up here.</div>}
           </div>
         </div>
-        <div className="card pad">
-          <div className="sec-title">Bookmarked <Link to="/dashboard">{data.bookmarks.length}</Link></div>
-          <div className="side-list" style={{ fontSize: 13.5 }}>
-            {data.bookmarks.slice(-4).reverse().map((b) => (
-              <div key={b.qid}><Link to={`/practice/${b.subject}/${b.chapter}?q=${encodeURIComponent(b.qid)}`} className="clamp1">{b.label}</Link><span className="pill">{b.tag}</span></div>
-            ))}
-            {!data.bookmarks.length && <Empty kind="bookmark" title="Nothing saved yet">Tap the ribbon on any question to keep it here.</Empty>}
-          </div>
-        </div>
+        <BookmarksCard limit={4} />
         <GoalCard />
       </aside>
     </div>

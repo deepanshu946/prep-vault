@@ -18,7 +18,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 
 const L = {
   login: () => import('./pages/Login'), mocks: () => import('./pages/Mocks'), exams: () => import('./pages/Exams'),
   unlock: () => import('./pages/Unlock'), practice: () => import('./pages/Practice'), mock: () => import('./pages/Mock'), results: () => import('./pages/Results'),
-  dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'), account: () => import('./pages/Account'),
+  dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'), account: () => import('./pages/Account'), bookmarks: () => import('./pages/Bookmarks'),
 }
 const page = <M extends Record<string, unknown>, K extends keyof M>(load: () => Promise<M>, name: K) =>
   lazy(() => load().then((m) => ({ default: m[name] as ComponentType<any> })))
@@ -26,7 +26,7 @@ const Login = page(L.login, 'Login'), Mocks = page(L.mocks, 'Mocks'), ExamsCatal
 const ExamUnlock = page(L.unlock, 'ExamUnlock'), Practice = page(L.practice, 'Practice'), PracticeExam = page(L.practice, 'PracticeExam')
 const PracticeIndex = page(L.practice, 'PracticeIndex'), PracticeKind = page(L.practice, 'PracticeKind'), Mock = page(L.mock, 'Mock')
 const Results = page(L.results, 'Results'), Dashboard = page(L.dashboard, 'Dashboard'), AdminReports = page(L.reports, 'AdminReports'), FaqPage = page(L.faq, 'FaqPage')
-const Account = page(L.account, 'Account'), Purchases = page(L.account, 'Purchases'), Receipt = page(L.account, 'Receipt')
+const Bookmarks = page(L.bookmarks, 'Bookmarks'), Account = page(L.account, 'Account'), Purchases = page(L.account, 'Purchases'), Receipt = page(L.account, 'Receipt')
 
 // Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
 const AdminReview = import.meta.env.DEV ? lazy(() => import('./pages/AdminReview')) : null
@@ -45,6 +45,7 @@ export function App() {
             <Route element={<Shell />}>
               <Route index element={<Home />} />
               <Route path="/faq" element={<FaqPage />} />
+              <Route path="/bookmarks" element={<Bookmarks />} />
               <Route path="/account" element={<Account />} />
               <Route path="/account/purchases" element={<Purchases />} />
               <Route path="/account/purchases/:order" element={<Receipt />} />
@@ -307,6 +308,7 @@ function SiteFooter() {
           <Link to="/practice">Question bank</Link>
           <Link to="/mocks">PYQ mock tests</Link>
           <Link to="/dashboard">Your progress</Link>
+          <Link to="/bookmarks">Bookmarks</Link>
         </nav>
         <nav aria-label="Popular exams">
           <h3>Popular exams</h3>
