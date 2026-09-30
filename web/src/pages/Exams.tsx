@@ -3,73 +3,26 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useApp, useOwnedExams } from '../state'
 import { PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
-import { loadExamInfo, loadExamsCatalog, nextEvent, type ExamCatalogEntry, type ExamInfo } from '../lib/exams'
+import { hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
+import { Catalog } from '../components/Catalog'
 import { FREE_MOCKS_PER_EXAM, FREE_QUESTIONS_PER_CHAPTER, TRIAL_DAYS, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
 import { firebaseConfigured, setGuest } from '../lib/data'
 import { startCheckout } from '../lib/checkout'
 
-/** Does this exam have anything to practise yet? Computed live from the content index, not a static flag —
- * so an exam automatically shows as available the moment its first paper or bank question ships. */
-function hasPractice(index: ReturnType<typeof useApp>['index'], id: string) {
-  if (!index || !index.taxonomy.exams[id]) return false
-  if (index.papers.some((p) => p.exam === id)) return true
-  return Object.values(index.counts[id] ?? {}).some((c) => c.n > 0)
-}
-
-/** /exams: every exam we track, on-site or not, filterable by category. */
+/** /exams: every exam we track, grouped by field, on-site or not. */
 export function ExamsCatalog() {
   const { index } = useApp()
-  const [cat, setCat] = useState<ExamCatalogEntry[] | null>(null)
-  const [categories, setCategories] = useState<string[]>([])
-  const [active, setActive] = useState('All')
-  const [q, setQ] = useState('')
-  const [onlyPractice, setOnlyPractice] = useState(false)
-
-  useEffect(() => { loadExamsCatalog().then((c) => { setCat(c.exams); setCategories(c.categories) }) }, [])
-
-  if (!cat || !index) return <p className="muted app-body">Loading exams…</p>
-
-  const shown = cat.filter((e) =>
-    (active === 'All' || e.category === active) &&
-    (!q || e.name.toLowerCase().includes(q.toLowerCase()) || e.category.toLowerCase().includes(q.toLowerCase())) &&
-    (!onlyPractice || hasPractice(index, e.id)))
-    // practice-available exams first, info-only after (stable sort keeps each group's original order)
-    .map((e) => ({ e, live: hasPractice(index, e.id) }))
-    .sort((a, b) => Number(b.live) - Number(a.live))
-    .map(({ e }) => e)
-
+  const [count, setCount] = useState<number | null>(null)
+  useEffect(() => { loadExamsCatalog().then((c) => setCount(c.exams.length)) }, [])
+  if (!index) return <p className="muted app-body">Loading exams…</p>
   return (
     <div className="grid" style={{ gap: 18 }}>
       <div className="page-head">
         <span className="eyebrow">Exams</span>
         <h2>Every exam we cover</h2>
-        <p>Syllabus, pattern, dates and eligibility for {cat.length} competitive exams — with practice and full mocks wherever we've built them.</p>
+        <p>Syllabus, pattern, dates and eligibility for {count ?? 'all'} competitive exams — with practice and full mocks wherever we've built them.</p>
       </div>
-      <div className="excat-bar">
-        <input className="excat-search input" placeholder="Search exams — “GATE”, “law”, “medical”…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <button className={`chip ${onlyPractice ? 'on' : ''}`} aria-pressed={onlyPractice} onClick={() => setOnlyPractice(!onlyPractice)}>Practice available only</button>
-      </div>
-      <div className="excat-cats">
-        <button className={`chip ${active === 'All' ? 'on' : ''}`} onClick={() => setActive('All')}>All {cat.length}</button>
-        {categories.map((c) => <button key={c} className={`chip ${active === c ? 'on' : ''}`} onClick={() => setActive(c)}>{c}</button>)}
-      </div>
-      <div className="excat-grid">
-        {shown.map((e) => {
-          const live = hasPractice(index, e.id)
-          const papers = index.papers.filter((p) => p.exam === e.id).length
-          const qCount = Object.values(index.counts[e.id] ?? {}).reduce((s, c) => s + c.n, 0)
-          return (
-            <Link key={e.id} to={`/exams/${e.id}`} className="excat-card">
-              <div className="excat-top">
-                <div><h3>{e.name}</h3><div className="full">{e.category}</div></div>
-                <span className={`pill ${live ? 'ok' : 'warnp'}`}>{live ? 'Practice' : 'Info only'}</span>
-              </div>
-              {live && <div className="excat-facts"><span>{papers} paper{papers === 1 ? '' : 's'} · {qCount.toLocaleString()} question{qCount === 1 ? '' : 's'}</span></div>}
-            </Link>
-          )
-        })}
-        {!shown.length && <p className="muted">No exams match these filters.</p>}
-      </div>
+      <Catalog />
     </div>
   )
 }

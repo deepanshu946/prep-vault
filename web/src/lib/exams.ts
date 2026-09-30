@@ -1,6 +1,7 @@
 /** The exam catalog (content/exams/*.json): editorial info about every exam we track, on-site or not.
  * Always static (never Supabase) — it's reference data, not question content. New files just show up here. */
 import { get } from './content'
+import type { ContentIndex } from './types'
 
 export interface ExamCatalogEntry { id: string; name: string; category: string; on_site: boolean }
 export interface ExamsCatalogIndex { categories: string[]; exams: ExamCatalogEntry[] }
@@ -36,4 +37,12 @@ export function nextEvent(info: ExamInfo | null | undefined): { label: string; d
   const upcoming = events.filter((e) => Date.parse(e.date) >= now).sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
   const e = upcoming[0] ?? events.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0]
   return { label: e.event, date: e.date }
+}
+
+/** Does this exam have anything to practise yet? Computed live from the content index, not a static flag:
+ * an exam shows as available the moment its first paper or bank question ships. */
+export function hasPractice(index: ContentIndex | null, id: string) {
+  if (!index || !index.taxonomy.exams[id]) return false
+  if (index.papers.some((p) => p.exam === id)) return true
+  return Object.values(index.counts[id] ?? {}).some((c) => c.n > 0)
 }
