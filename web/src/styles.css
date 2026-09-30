@@ -357,7 +357,7 @@ math{font-size:1.08em}
 @media (max-width:700px){.revlist .rr{grid-template-columns:44px minmax(0,1fr) 60px 56px}.revlist .rr>:nth-child(2),.revlist .rr>:nth-child(4),.revlist .rr>:nth-child(5){display:none}}
 
 /* ---------- dashboard ---------- */
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
 @media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
 .kpi{padding:14px 16px}
 .kpi .v{font:600 28px/1.1 var(--mono);letter-spacing:-.02em;margin-top:6px}

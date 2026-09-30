@@ -103,7 +103,7 @@ export function Dashboard() {
         <div className="card kpi"><div className="eyebrow">Time spent</div><div className="v">{fmtDur(ms)}</div><div className="d">{fmtDur(msMonth)} this month · {mine.length ? fmtDur(ms / mine.length) : '—'} per question</div></div>
       </div>
       {view === 'all' && breakdown.length > 0 && (
-        <div className="card pad" style={{ marginBottom: 14 }}>
+        <div className="card pad" style={{ marginBottom: 16 }}>
           <div className="sec-title"><span>By exam</span></div>
           <div className="tscroll">
             <table className="pattern breakdown">
@@ -164,7 +164,7 @@ export function Dashboard() {
         </div>
         <div className="card pad c6 chart">
           <div className="sec-title"><span>Mock score history · % of max</span><span className="lg">{mExams.map((e, i) => <span key={e}><i style={{ background: COLORS[i % COLORS.length] }} />{SHORT[e] ?? e}</span>)}</span></div>
-          {done.length ? <LineChart series={series} labels={done.map((m) => new Date(m.submittedAt!).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))} min={-20} max={100} ticks={[0, 25, 50, 75, 100]} fmt={(v) => `${v}`} /> : <p className="muted">Finish a mock to start the history. <Link to="/mocks">Pick a paper →</Link></p>}
+          {done.length ? <LineChart series={series} labels={[]} xs={done.map((m) => m.submittedAt!)} min={-20} max={100} ticks={[0, 25, 50, 75, 100]} fmt={(v) => `${v}`} /> : <p className="muted">Finish a mock to start the history. <Link to="/mocks">Pick a paper →</Link></p>}
         </div>
         <MockAnalysis mocks={done} />
         <StudyPatterns attempts={mine} tax={tax} />

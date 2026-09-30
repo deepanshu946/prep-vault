@@ -10,3 +10,13 @@ export function pickLabels(labels: string[], max: number): Set<number> {
   for (const i of [...new Set(keep)]) { if (labels[i] !== prev) { out.add(i); prev = labels[i] } }
   return out
 }
+
+/** Evenly spaced date ticks for a time axis from `t0` to `t1`: `n` of them (at least 2), the first at `t0` and the last at `t1`.
+ * The year is added to a label when the span is longer than about ten months. */
+export function timeTicks(t0: number, t1: number, n: number) {
+  const count = Math.max(2, n), span = t1 - t0, long = span > 300 * 86400000
+  return Array.from({ length: count }, (_, k) => {
+    const t = t0 + (span * k) / (count - 1)
+    return { t, label: new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(long ? { year: '2-digit' } : {}) }) }
+  })
+}

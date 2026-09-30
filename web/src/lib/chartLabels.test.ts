@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pickLabels } from './chartLabels'
+import { pickLabels, timeTicks } from './chartLabels'
 
 describe('pickLabels', () => {
   it('keeps everything when it fits', () => {
@@ -15,5 +15,19 @@ describe('pickLabels', () => {
   it('respects blanks from callers that already label sparsely, and drops repeated dates', () => {
     expect([...pickLabels(['a', '', '', 'b', '', 'c'], 9)]).toEqual([0, 3, 5])
     expect([...pickLabels(['1 Oct', '1 Oct', '2 Oct'], 9)]).toEqual([0, 2])
+  })
+})
+
+describe('timeTicks', () => {
+  const D = 86400000, t0 = Date.UTC(2026, 8, 19, 12)
+  it('spaces ticks evenly in time, from the first to the last date', () => {
+    const t = timeTicks(t0, t0 + 12 * D, 5)
+    expect(t.map((x) => x.t - t0)).toEqual([0, 3 * D, 6 * D, 9 * D, 12 * D])
+    expect(t[0].label).toBe('19 Sept')
+    expect(t[4].label).toBe('1 Oct')
+  })
+  it('adds the year for long spans, and always returns at least two ticks', () => {
+    expect(timeTicks(t0, t0 + 400 * D, 3)[0].label).toMatch(/26$/)
+    expect(timeTicks(t0, t0, 1)).toHaveLength(2)
   })
 })
