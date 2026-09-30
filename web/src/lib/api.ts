@@ -17,3 +17,10 @@ export async function fetchAccess(token: string | null): Promise<Access | null> 
   if (!token) return null
   try { return await call<Access>('/api/me', token) } catch (e) { console.error('Could not load your access', e); return null }
 }
+
+export interface Purchase { orderId: string; paymentId: string | null; exams: string[]; amountPaise: number; at: number }
+/** The signed-in user's paid orders (newest first). Throws with a readable message when the server can't be reached. */
+export async function fetchPurchases(token: string | null): Promise<Purchase[]> {
+  if (!token) throw new Error('Sign in to see your purchases.')
+  return (await call<{ purchases: Purchase[] }>('/api/purchases', token)).purchases
+}

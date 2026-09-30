@@ -90,4 +90,4 @@ export interface Access { exams: string[]; trialEndsAt: number }
 /** Running totals kept on users/{uid}: per "subject/chapter/subtopic" counts, plus every day (YYYY-MM-DD) with an attempt. */
 export interface Stats { sub: Record<string, { n: number; correct: number; ms: number }>; days: string[] }
 export interface UserData { profile: Profile; stats: Stats; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }
-export interface User { uid: string; name: string; email?: string; local?: boolean; verified?: boolean }
+export interface User { uid: string; name: string; email?: string; local?: boolean; verified?: boolean; /** Signs in with an email + password (so a reset link makes sense); false for Google-only accounts. */ password?: boolean }

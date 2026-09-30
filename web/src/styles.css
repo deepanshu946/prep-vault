@@ -994,3 +994,25 @@ kbd{font:600 11.5px var(--mono);padding:1px 6px;border:1px solid var(--line-2);b
 .ring{width:72px;height:72px;flex:none}
 .ring-t{font:600 15px var(--mono);fill:var(--ink)}
 .goal-pick{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+
+/* ---------- account pages ---------- */
+.acct-sec{display:flex;flex-direction:column;gap:12px}
+.acct-sec h3{font:600 18px var(--serif)}
+.acct-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.acct-row .lbl{width:64px;margin:0}
+.acct-row .input{flex:1;min-width:160px;max-width:320px}
+.acct-exams{display:flex;flex-direction:column}
+.acct-exam{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.acct-exam:first-child{border-top:0}
+.acct-exam>a{flex:1;min-width:0;color:inherit;text-decoration:none}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger:hover:not([disabled]){background:var(--bad);color:#fff}
+.purchase{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center}
+.receipt{display:flex;flex-direction:column;gap:18px}
+.receipt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0}
+.receipt-grid dt{font-size:12px;color:var(--muted)}.receipt-grid dd{margin:2px 0 0;font-size:14px;word-break:break-all}
+@media print{
+  .app-top,.app-foot,.localbar,.no-print,.tabbar,.modal-back{display:none!important}
+  body{background:#fff!important;padding:0!important}
+  .receipt{border:0;box-shadow:none}
+}

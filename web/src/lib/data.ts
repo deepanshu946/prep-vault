@@ -22,6 +22,8 @@ export interface Backend {
   signOut(): Promise<void>
   load(uid: string): Promise<UserData>
   saveProfile(uid: string, p: Profile): Promise<void>
+  /** Wipes this user's attempts, bookmarks, mocks, stats and goal. Keeps the login, name and exam picks (and purchases, which live on the server). */
+  deleteMyData(uid: string, keep: Profile): Promise<void>
   addAttempts(uid: string, list: Attempt[]): Promise<void>
   setBookmark(uid: string, b: Bookmark, on: boolean): Promise<void>
   saveMock(uid: string, m: MockSession): Promise<void>
@@ -115,6 +117,11 @@ export function localBackend(): Backend {
       return { ...read(uid), attempts: months.flatMap((k) => get(k, []).map(decodeAttempt)) }
     },
     async saveProfile(uid, p) { write(uid, (d) => { d.profile = p }) },
+    async deleteMyData(uid, keep) {
+      for (const k of Object.keys(localStorage)) if (k.startsWith(mkey(uid, ''))) localStorage.removeItem(k)
+      const { attempts: _, ...d } = emptyData(keep.name)
+      set(key(uid), { ...d, profile: { name: keep.name, targets: keep.targets } })
+    },
     addAttempts,
     async setBookmark(uid, b, on) { write(uid, (d) => { d.bookmarks = d.bookmarks.filter((x) => x.qid !== b.qid).concat(on ? [b] : []) }) },
     async saveMock(uid, m) { write(uid, (d) => { d.mocks = d.mocks.filter((x) => x.id !== m.id).concat([clean(m)]) }) },
@@ -131,7 +138,7 @@ export async function firebaseBackend(): Promise<Backend> {
   const [{ initializeApp }, A, F] = await Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/firestore')])
   const app = initializeApp(config)
   const auth = A.getAuth(app), db = F.getFirestore(app)
-  const toUser = (u: import('firebase/auth').User): User => ({ uid: u.uid, name: u.displayName || u.email?.split('@')[0] || 'Student', email: u.email ?? undefined, verified: u.emailVerified })
+  const toUser = (u: import('firebase/auth').User): User => ({ uid: u.uid, name: u.displayName || u.email?.split('@')[0] || 'Student', email: u.email ?? undefined, verified: u.emailVerified, password: u.providerData.some((p) => p.providerId === 'password') })
   const col = (uid: string, name: string) => F.collection(db, 'users', uid, name)
   const all = async <T,>(uid: string, name: string) => (await F.getDocs(col(uid, name))).docs.map((d) => d.data() as T)
   // Unsaved answers are mirrored to localStorage, so a crash or killed tab loses nothing: they are re-sent at the next sign-in.
@@ -183,6 +190,15 @@ export async function firebaseBackend(): Promise<Backend> {
       return { profile: { ...d.profile, ...profile }, stats: { ...d.stats, ...stats }, attempts, bookmarks, mocks }
     },
     saveProfile: (uid, p) => F.setDoc(F.doc(db, 'users', uid), clean(p), { merge: true }),
+    async deleteMyData(uid, keep) {
+      await buf.flush().catch(() => {}) // anything still buffered must not reappear after the wipe
+      try { localStorage.removeItem(pendingKey(uid)) } catch {}
+      for (const name of ['months', 'bookmarks', 'mocks']) {
+        const docs = (await F.getDocs(col(uid, name))).docs
+        for (let i = 0; i < docs.length; i += 400) { const b = F.writeBatch(db); docs.slice(i, i + 400).forEach((d) => b.delete(d.ref)); await b.commit() }
+      }
+      await F.setDoc(F.doc(db, 'users', uid), clean({ name: keep.name, targets: keep.targets, goal: 0, stats: emptyStats() })) // no merge: replaces the old stats
+    },
     async addAttempts(uid, list) {
       if (bufUid && bufUid !== uid) await buf.flush()
       bufUid = uid

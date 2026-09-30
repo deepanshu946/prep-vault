@@ -15,6 +15,8 @@ interface App {
   /** "I've verified my email": re-reads the account, then refreshes access so the trial can start. */
   recheckEmail(): Promise<void>
   setTargets(t: string[]): void
+  /** Display name (shown on Home and receipts). */
+  setName(n: string): void
   /** Daily question goal (0 clears it). */
   setGoal(n: number): void
   /** The exam the whole site is currently focused on (Home, Dashboard, Practice). Remembered per browser; see `useActiveExam`. */
@@ -93,6 +95,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setTargets(targets) {
       if (!data) return
       const profile = { ...data.profile, targets }
+      setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
+    },
+    setName(n) {
+      if (!data || !n.trim()) return
+      const profile = { ...data.profile, name: n.trim().slice(0, 60) }
       setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
     },
     setGoal(n) {

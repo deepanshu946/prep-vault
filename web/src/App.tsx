@@ -6,6 +6,7 @@ import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { UpsellModal } from './components/UpsellModal'
 import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { isDark, setTheme } from './lib/theme'
 import { ShortcutsHelp } from './components/ShortcutsHelp'
 import { Home } from './pages/Home'
 import { ADMIN_PATH } from './lib/admin'
@@ -16,7 +17,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 
 const L = {
   login: () => import('./pages/Login'), mocks: () => import('./pages/Mocks'), exams: () => import('./pages/Exams'),
   unlock: () => import('./pages/Unlock'), practice: () => import('./pages/Practice'), mock: () => import('./pages/Mock'), results: () => import('./pages/Results'),
-  dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'),
+  dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'), account: () => import('./pages/Account'),
 }
 const page = <M extends Record<string, unknown>, K extends keyof M>(load: () => Promise<M>, name: K) =>
   lazy(() => load().then((m) => ({ default: m[name] as ComponentType<any> })))
@@ -24,6 +25,7 @@ const Login = page(L.login, 'Login'), Mocks = page(L.mocks, 'Mocks'), ExamsCatal
 const ExamUnlock = page(L.unlock, 'ExamUnlock'), Practice = page(L.practice, 'Practice'), PracticeExam = page(L.practice, 'PracticeExam')
 const PracticeIndex = page(L.practice, 'PracticeIndex'), PracticeKind = page(L.practice, 'PracticeKind'), Mock = page(L.mock, 'Mock')
 const Results = page(L.results, 'Results'), Dashboard = page(L.dashboard, 'Dashboard'), AdminReports = page(L.reports, 'AdminReports'), FaqPage = page(L.faq, 'FaqPage')
+const Account = page(L.account, 'Account'), Purchases = page(L.account, 'Purchases'), Receipt = page(L.account, 'Receipt')
 
 // Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
 const AdminReview = import.meta.env.DEV ? lazy(() => import('./pages/AdminReview')) : null
@@ -42,6 +44,9 @@ export function App() {
             <Route element={<Shell />}>
               <Route index element={<Home />} />
               <Route path="/faq" element={<FaqPage />} />
+              <Route path="/account" element={<Account />} />
+              <Route path="/account/purchases" element={<Purchases />} />
+              <Route path="/account/purchases/:order" element={<Receipt />} />
               <Route path="/exams" element={<ExamsCatalog />} />
               <Route path="/exams/:id" element={<ExamDetail />} />
               <Route path="/exams/:id/unlock" element={<ExamUnlock />} />
@@ -101,16 +106,6 @@ function Gate() {
   return <><Outlet /><ShortcutsHelp /></>
 }
 
-const isDark = () => {
-  const r = document.documentElement
-  return r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-}
-function setTheme(dark: boolean) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  try { localStorage.setItem('qb-theme', dark ? 'dark' : 'light') } catch {}
-}
-try { const t = localStorage.getItem('qb-theme'); if (t) document.documentElement.dataset.theme = t } catch {}
-
 function ThemeButton() {
   const [dark, setDark] = useState(isDark)
   return (
@@ -160,7 +155,11 @@ function AccountMenu() {
               {!firebaseConfigured && <p className="acct-note">Accounts need Firebase — see the README.</p>}
             </>
           ) : (
-            <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); be?.signOut().then(() => nav('/login')) }}>Sign out</button>
+            <>
+              <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); nav('/account') }}>Settings</button>
+              <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); nav('/account/purchases') }}>My purchases</button>
+              <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); be?.signOut().then(() => nav('/login')) }}>Sign out</button>
+            </>
           )}
         </div>
       )}

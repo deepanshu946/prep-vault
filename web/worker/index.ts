@@ -6,6 +6,7 @@
  *
  *   GET  /api/me                 -> { exams, trialEndsAt }  (starts the trial on a verified account's first call)
  *   GET  /api/content?...        -> questions as this viewer may see them (locked ones as stubs); signed-in viewers only, guests use the public view
+ *   GET  /api/purchases          -> the signed-in user's own paid orders (for the receipts page)
  *   POST /api/checkout {exams}   -> creates a Razorpay order for a pack of 1, 2 or 4 exams, price set here ({exam} = a pack of one)
  *   POST /api/verify {...}       -> checks Razorpay's signature for the payment the browser just made, grants the exam
  *   POST /api/razorpay-webhook   -> same grant, straight from Razorpay (covers a closed tab)
@@ -126,6 +127,13 @@ async function me(env: Env, who: Who) {
   return json({ exams: owned.map((r) => r.exam), trialEndsAt: ends ? Date.parse(ends) : 0 })
 }
 
+/** This user's paid orders, newest first. `payments.created_at` is when the order was opened (there is no separate paid-at column), seconds to minutes before payment. */
+async function purchases(env: Env, who: Who) {
+  const rows = await read<{ order_id: string; payment_id: string | null; exam: string; amount: number; created_at: string }>(env,
+    `payments?uid=eq.${eq(who.uid)}&status=eq.paid&order=created_at.desc&select=order_id,payment_id,exam,amount,created_at`)
+  return json({ purchases: rows.map((r) => ({ orderId: r.order_id, paymentId: r.payment_id, exams: r.exam.split(','), amountPaise: r.amount, at: Date.parse(r.created_at) })) })
+}
+
 async function checkout(req: Request, env: Env, who: Who) {
   const body = (await req.json().catch(() => ({}))) as { exam?: unknown; exams?: unknown }
   const pack = packFromBody(body)
@@ -207,12 +215,13 @@ export default {
     const url = new URL(req.url), { pathname } = url
     try {
       if (pathname === '/api/razorpay-webhook' && req.method === 'POST') return await webhook(req, env)
-      const route = { '/api/me': 'GET', '/api/content': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST' }[pathname]
+      const route = { '/api/me': 'GET', '/api/purchases': 'GET', '/api/content': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST' }[pathname]
       if (!route) return json({ error: 'Not found.' }, 404)
       if (req.method !== route) return json({ error: 'Method not allowed.' }, 405)
       const who = await whoIs(req, env)
       if (!who) return json({ error: 'Sign in first.' }, 401)
       if (pathname === '/api/content') return await content(url, env, who)
+      if (pathname === '/api/purchases') return await purchases(env, who)
       return pathname === '/api/me' ? await me(env, who) : pathname === '/api/checkout' ? await checkout(req, env, who) : await verify(req, env, who)
     } catch (e) {
       console.error(pathname, (e as Error)?.message ?? e) // the message itself: Cloudflare's log view shows only the stack frames for an Error object
