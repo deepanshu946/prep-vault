@@ -1361,3 +1361,24 @@ html.ws-lock .app-body{padding-bottom:0}
   html.ws-lock .practice-page:not(.focus) .practice>.pv{padding-right:2px}
 }
 html.ws-lock .practice-page:not(.focus) .pv-next{position:sticky;bottom:0;z-index:2;padding:10px 0 4px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+
+/* ---------- custom dropdown (components/Select.tsx) ---------- */
+.sel{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);font:600 13px var(--ui);transition:border-color .15s,background .15s,box-shadow .15s}
+.sel-ctl{height:var(--ctl-h);padding:0 11px 0 13px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}
+.sel-ctl:hover{border-color:var(--ink)}
+.sel-chip{padding:5px 10px 5px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-weight:500}
+.sel-chip:hover{border-color:var(--line-2)}
+.sel-chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+.sel.open{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.sel-prefix{color:var(--faint);font-weight:500}
+.sel-value{white-space:nowrap}
+.sel-caret{width:11px;height:8px;color:var(--faint);flex:none;transition:transform .2s var(--ease)}
+.sel.open .sel-caret{transform:rotate(180deg)}
+.sel-pop{z-index:90;overflow-y:auto;padding:5px;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;box-shadow:var(--sh-2);outline:none;animation:selin .14s var(--ease);scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+@keyframes selin{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.sel-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 10px;border-radius:8px;font:500 13.5px var(--ui);color:var(--ink);cursor:pointer;white-space:nowrap}
+.sel-opt.cur{background:var(--surface-2)}
+.sel-opt.on{color:var(--accent-2);font-weight:600}
+.sel-opt.on.cur{background:var(--accent-soft)}
+.sel-opt svg{width:15px;height:15px;flex:none;color:var(--accent)}
+.sel-opt small{display:block;color:var(--faint);font-weight:400;font-size:11.5px;margin-top:1px}

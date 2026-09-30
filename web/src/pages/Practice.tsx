@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } 
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { useUnlockGate } from '../components/gateContext'
 import { Question } from '../components/Question'
+import { Select } from '../components/Select'
 import { Md } from '../components/Md'
 import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
 import { chapterOf, examsOf, kindOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
@@ -464,9 +465,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
             {PRESETS.map(([k, label, n]) => <button key={k} className={`chip ${f.status === k ? 'on' : ''}`} aria-pressed={f.status === k} onClick={() => set('status', k === 'all' ? null : k)}>{label}<small className="mono">{n}</small></button>)}
           </div>
           <div className="ptool-right">
-            <select className="psort" aria-label="Sort questions" value={f.sort} onChange={(e) => set('sort', e.target.value === 'default' ? null : e.target.value)}>
-              {(Object.keys(SORT_LABELS) as SortMode[]).map((m) => <option key={m} value={m}>{SORT_LABELS[m]}</option>)}
-            </select>
+            <Select label="Sort questions" prefix="Sort" value={f.sort} onChange={(v) => set('sort', v === 'default' ? null : v)} options={(Object.keys(SORT_LABELS) as SortMode[]).map((m) => ({ value: m, label: SORT_LABELS[m] }))} />
             {f.sort === 'shuffle' && <button className="btn ghost sm" onClick={() => set('seed', Math.random().toString(36).slice(2, 7))}>Reshuffle</button>}
             <button className="btn sm only-mobile" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}>Filters{activeChips.length ? ` · ${activeChips.length}` : ''}</button>
             <button className="btn sm" onClick={() => setSummary(true)} disabled={!sessionAttempts.length} title={sessionAttempts.length ? 'Recap of what you practised this visit' : 'Answer a question first'}>Session recap{sessionAttempts.length ? ` · ${sessionAttempts.length}` : ''}</button>

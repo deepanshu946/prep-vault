@@ -3,6 +3,7 @@ import { useTitle } from '../lib/useTitle'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { useUnlockGate } from '../components/gateContext'
+import { Select } from '../components/Select'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
 import { mockPath, paperTitle } from '../lib/content'
 import { fmtMarks } from '../lib/scoring'
@@ -86,8 +87,8 @@ export function Mocks() {
             {(['', 'new', 'progress', 'done', 'locked'] as const).map((k) => <button key={k || 'all'} className={`chip ${status === k ? 'on' : ''}`} aria-pressed={status === k} onClick={() => setStatus(k)}>{k ? STATUS_LABELS[k] : 'All'}</button>)}
           </div>
           <div className="ptool-right">
-            {years.length > 1 && <select className="psort" aria-label="Year" value={year} onChange={(e) => setYear(e.target.value)}><option value="">All years</option>{years.map((y) => <option key={y} value={String(y)}>{y}</option>)}</select>}
-            <select className="psort" aria-label="Sort papers" value={sort} onChange={(e) => setSort(e.target.value as MockSort)}>{(Object.keys(MOCK_SORT_LABELS) as MockSort[]).map((m) => <option key={m} value={m}>{MOCK_SORT_LABELS[m]}</option>)}</select>
+            {years.length > 1 && <Select label="Year" value={year} onChange={setYear} options={[{ value: '', label: 'All years' }, ...years.map((y) => ({ value: String(y), label: String(y) }))]} />}
+            <Select label="Sort papers" prefix="Sort" value={sort} onChange={(v) => setSort(v as MockSort)} options={(Object.keys(MOCK_SORT_LABELS) as MockSort[]).map((m) => ({ value: m, label: MOCK_SORT_LABELS[m] }))} />
           </div>
         </div>
         {nActive > 0 && <div className="pactive"><span className="pcount">Filters on</span><button className="linkbtn" style={{ margin: 0 }} onClick={() => { setFind(''); setStatus(''); setYear('') }}>Clear all</button></div>}

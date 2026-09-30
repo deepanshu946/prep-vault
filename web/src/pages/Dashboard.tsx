@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { LineChart, SHORT } from '../components/ui'
+import { Select } from '../components/Select'
 import { MockAnalysis } from '../components/MockAnalysis'
 import { StudyPatterns } from '../components/StudyPatterns'
 import { GoalCard, RevisionCard } from '../components/StudyCards'
@@ -71,10 +72,7 @@ export function Dashboard() {
       <button role="tab" aria-selected={view === 'all'} className={`chip ${view === 'all' ? 'on' : ''}`} onClick={() => setSp({ exam: 'all' })}>All exams</button>
       {focus.map((e) => <button key={e} role="tab" aria-selected={view === e} className={`chip ${view === e ? 'on' : ''}`} onClick={() => setSp({ exam: e })}>{SHORT[e] ?? tax.exams[e]}</button>)}
       {others.length > 0 && (
-        <select className="chip" aria-label="Other exams" value={others.includes(view) ? view : ''} onChange={(ev) => ev.target.value && setSp({ exam: ev.target.value })}>
-          <option value="">+ {others.length} more</option>
-          {others.map((e) => <option key={e} value={e}>{SHORT[e] ?? tax.exams[e]}</option>)}
-        </select>
+        <Select variant="chip" label="Other exams" placeholder={`+ ${others.length} more`} active={others.includes(view)} value={others.includes(view) ? view : ''} onChange={(v) => v && setSp({ exam: v })} options={others.map((e) => ({ value: e, label: SHORT[e] ?? tax.exams[e] }))} />
       )}
     </div>
   )

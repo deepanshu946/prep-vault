@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { useAccess, useApp } from '../state'
 import { useUnlockGate } from '../components/gateContext'
 import { Question } from '../components/Question'
+import { Select } from '../components/Select'
 import { Md } from '../components/Md'
 import { Empty } from '../components/Illustrations'
 import { ErrorState, shortName } from '../components/ui'
@@ -78,8 +79,8 @@ export function Bookmarks() {
                 <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search your bookmarks…" aria-label="Search bookmarks" />
               </label>
               <div className="ptool-right">
-                {sources.length > 1 && <select className="psort" aria-label="Source" value={src} onChange={(e) => setSrc(e.target.value)}><option value="">All sources</option>{sources.map((t) => <option key={t} value={t}>{t}</option>)}</select>}
-                <select className="psort" aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as 'new' | 'old')}><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+                {sources.length > 1 && <Select label="Source" value={src} onChange={setSrc} options={[{ value: '', label: 'All sources' }, ...sources.map((t) => ({ value: t, label: t }))]} />}
+                <Select label="Sort" prefix="Sort" value={sort} onChange={(v) => setSort(v as 'new' | 'old')} options={[{ value: 'new', label: 'Newest first' }, { value: 'old', label: 'Oldest first' }]} />
               </div>
             </div>
             {(find.trim() || src) && <div className="pactive"><span className="pcount">Showing <b>{list.length}</b> of {data.bookmarks.length}</span><button className="linkbtn" style={{ margin: 0 }} onClick={() => { setFind(''); setSrc('') }}>Clear all</button></div>}
