@@ -75,10 +75,13 @@ def seed_layer(paper, d, keys):
     pj = d / "read" / "paddle.json"
     done = json.loads(pj.read_text()) if pj.exists() else {}
     for k, t in json.loads(f.read_text()).items():
-        if k in keys and k not in done:
-            done[k] = {"raw": t, "sec": 0, "layer": True}
+        if k in keys and not done.get(k, {}).get("layer"):  # exact sheet text replaces an earlier OCR read (kept as "ocr" for comparison)
+            done[k] = {"raw": t, "sec": 0, "layer": True, **({"ocr": done[k]["raw"]} if k in done else {})}
     pj.parent.mkdir(parents=True, exist_ok=True)
     pj.write_text(json.dumps(done, ensure_ascii=False, indent=1))
+    ff, mf = f.with_suffix(".figs.json"), d / "marks.json"
+    if ff.exists() and not mf.exists():  # suggested chart/table boxes: a starting point for the reviewer (never overwrites marks already made)
+        mf.write_text(json.dumps({"marks": {k: [{"box": b, "part": "stem"} for b in v] for k, v in json.loads(ff.read_text()).items() if k in keys}, "status": {}, "edits": {}}))
 
 
 def prep(paper_id):
@@ -101,7 +104,7 @@ def prep(paper_id):
     reads = G.read_local(items, d / "read", "paddle", labels)  # resumable; {k: {stem, options}}
     raw = json.loads((d / "read" / "paddle.json").read_text())
     kinds = kinds_of(qs, exam)
-    reads = {k: G.paddle_entry(raw[k]["raw"], labels, **kinds[k]["split"]) for k in reads}
+    reads = {k: G.paddle_entry(raw[k]["raw"], labels, layer=raw[k].get("layer", False), **kinds[k]["split"]) for k in reads}
     strings = [s for k, _ in items for s in [reads[k]["stem"]] + reads[k]["options"]]
     norm = iter(G.norm(strings))  # None = KaTeX cannot render it
     rendered = render({k: reads[k] for k, _ in items})
@@ -150,7 +153,8 @@ def build_entry(read, boxes, q):
     for b in boxes:
         figs.append(b["box"])
         if b["part"] == "stem":
-            stem += f"\n\n{{fig{len(figs)}}}"
+            if f"{{fig{len(figs)}}}" not in stem:  # CAT layer text already holds the placeholder where the chart/table sits
+                stem += f"\n\n{{fig{len(figs)}}}"
         else:
             i = int(b["part"].split(":")[1]) - 1
             if i < len(opts):
@@ -226,7 +230,9 @@ def finalize(paper_id):
     doc = json.loads(J.paper_file(exam, paper).read_text())
     byk = {J.key_of(q): q for q in doc["questions"]}
     kinds = kinds_of(doc["questions"], exam)
-    reads = {k: G.paddle_entry(v["raw"], labels_of(exam), **kinds[k]["split"]) for k, v in json.loads((d / "read" / "paddle.json").read_text()).items()}
+    praw = json.loads((d / "read" / "paddle.json").read_text())
+    layer_keys = {k for k, v in praw.items() if v.get("layer")}
+    reads = {k: G.paddle_entry(v["raw"], labels_of(exam), layer=v.get("layer", False), **kinds[k]["split"]) for k, v in praw.items()}
     for k, e in edits.items():  # text the reviewer edited on the site replaces what the reader extracted
         reads[k] = {"stem": e["stem"], "options": [o for o in e["options"]]}
     tf = J.TEXT / exam / f"{paper}.json"
@@ -237,6 +243,8 @@ def finalize(paper_id):
             rejected.append(k)
         elif s == "approved":
             e = build_entry(reads[k], marks.get(k, []), byk[k])
+            if layer_keys and k in layer_keys and not e.get("figs"):
+                e["no_figure"] = True  # exact sheet text of a question with no image/figure/table (tools/cat.py layer_text): a word like "figure" in a passage is no figure
             errs = J.check_entry(byk[k], e) + [f"option {i + 1} is empty" for i, o in enumerate(e["options"]) if not o.strip()]
             if k in edits and any(x is None for x in G.norm([e["stem"]] + e["options"])):
                 errs.append("the edited text has LaTeX that does not render")

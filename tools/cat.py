@@ -226,16 +226,69 @@ def render(doc, q, path):
     return J.write_png(path, [bytes(x) for x in rows], width)
 
 
+def figure_rects(doc, q):
+    """[(piece index, Rect)] of the charts and tables in a question. A chart/photo = an embedded image at least 150 x 100 pt (a formula stem is smaller);
+    a table = a cluster of at least 6 drawn lines/cells inside the question's own frame."""
+    out = []
+    x0c, x1c = q["xr"]
+    for i, (pn, y0, y1) in enumerate(q["pieces"]):
+        page = doc[pn]
+        region = pymupdf.Rect(x0c, y0, x1c, y1)
+        found = []
+        for im in page.get_image_info():
+            r = pymupdf.Rect(im["bbox"])
+            if r.width >= 150 and r.height >= 100 and region.intersects(r) and im["width"] > 2 and 0.4 <= (im["width"] / im["height"]) / (r.width / r.height) <= 2.5:
+                found.append(r & region)
+        draws = page.get_drawings()
+        tall = [d["rect"] for d in draws if d["rect"].height > 300 and d["rect"].x0 > 5 and d["rect"].width < page.rect.width - 10]
+        fl, fr = (max(r.x0 for r in tall), min(r.x1 for r in tall)) if tall else (0, page.rect.width)
+        cells = sorted((d["rect"] & region for d in draws if d["rect"].x0 > fl + 12 and d["rect"].x1 < fr - 12 and d["rect"].intersects(region) and (d["rect"].width > 6 or d["rect"].height > 6)
+                        and not (d["type"] == "f" and d.get("fill") in ((1.0, 1.0, 1.0), None))), key=lambda r: r.y0)
+        cells = [c for c in cells if not any(f.contains(c) for f in found)]
+        cluster = []
+        for c in cells:  # a table = drawn cells that touch/overlap (gap < 14 pt); a new cluster after a bigger vertical gap
+            if cluster and c.y0 - max(x.y1 for x in cluster) > 14:
+                if len(cluster) >= 6:
+                    found.append(pymupdf.Rect(min(x.x0 for x in cluster), min(x.y0 for x in cluster), max(x.x1 for x in cluster), max(x.y1 for x in cluster)))
+                cluster = []
+            cluster.append(c)
+        if len(cluster) >= 6:
+            found.append(pymupdf.Rect(min(x.x0 for x in cluster), min(x.y0 for x in cluster), max(x.x1 for x in cluster), max(x.y1 for x in cluster)))
+        out += [(i, r) for r in sorted(found, key=lambda r: r.y0)]  # figure N = N-th from the top (the {figN} placeholders of layer_text and the suggested boxes agree on it)
+    return out
+
+
+def figure_boxes(doc, q):
+    """Boxes [x0, y0, x1, y1] in the question PNG's pixels of the charts and tables (for the review site to start from; the reviewer confirms or corrects them)."""
+    s = DPI / 72
+    x0c, x1c = q["xr"]
+    offs, yoff = [], 0
+    for pn, y0, y1 in q["pieces"]:
+        offs.append(yoff)
+        yoff += doc[pn].get_pixmap(matrix=pymupdf.Matrix(s, s), clip=pymupdf.Rect(x0c, y0, x1c, y1), colorspace=pymupdf.csGRAY, alpha=False).height
+    out = []
+    for i, r in figure_rects(doc, q):
+        y0 = q["pieces"][i][1]
+        out.append([max(0, int((r.x0 - x0c) * s) - 2), max(0, int(offs[i] + (r.y0 - y0) * s) - 2), int((r.x1 - x0c) * s) + 2, int(offs[i] + (r.y1 - y0) * s) + 2])
+    return out
+
+
 LIG = str.maketrans({"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl", " ": " "})
 
 
 def layer_text(doc, q):
     """The question's exact text from the PDF text layer (paragraphs one per line, options as "1. text" lines), or None when it holds anything the layer cannot carry:
-    an image (math, figure), vector graphics (table), sub/superscripts (flattened in the layer) or vertical text. Those are read by PaddleOCR from the image."""
+    an image that is not a chart/table (math), vector graphics that are not a table, sub/superscripts (flattened in the layer) or vertical text. Charts and tables are
+    left out (their box is suggested to the reviewer, see figure_boxes); everything else is read by PaddleOCR from the image."""
     paras, sizes = [], []
-    for pn, y0, y1 in q["pieces"]:
+    figs = figure_rects(doc, q)
+    for i, (pn, y0, y1) in enumerate(q["pieces"]):
         page = doc[pn]
-        for b in page.get_text("dict")["blocks"]:
+        boxes = [r for j, r in figs if j == i]
+        first = sum(1 for j, _ in figs if j < i)  # figure numbers continue over the pieces of a question
+        todo = list(enumerate(boxes, first + 1))  # (figure number, rect) still to be placed in the text, top first
+        inside = lambda r: any(b.intersects(r) and abs((b & r).get_area()) > 0.5 * abs(r.get_area()) for b in boxes)  # mostly inside a chart/table box
+        for b in sorted(page.get_text("dict")["blocks"], key=lambda b: (b["bbox"][1], b["bbox"][0])):
             r = pymupdf.Rect(b["bbox"])
             if not (y0 <= (r.y0 + r.y1) / 2 <= y1) or r.y1 < TOP or r.y0 > page.rect.height - 27:
                 continue
@@ -244,24 +297,31 @@ def layer_text(doc, q):
                     continue
                 if r.width > 150 and r.height > 150 and (b["width"] <= 2 or not 0.4 <= (b["width"] / b["height"]) / (r.width / r.height) <= 2.5):  # the watermark (deleted or rotated)
                     continue
+                if inside(r):
+                    continue
                 return None
-            lines = ["".join(s["text"] for s in l["spans"]).strip() for l in b["lines"]]
+            keep = [l for l in b["lines"] if not inside(pymupdf.Rect(l["bbox"]))]
+            lines = ["".join(s["text"] for s in l["spans"]).strip() for l in keep]
             if sum(len(t) <= 1 for t in lines) >= 3:
                 return None  # vertical text in a narrow cell
-            sizes += [(s["size"], len(s["text"].strip())) for l in b["lines"] for s in l["spans"] if s["text"].strip()]
+            sizes += [(s["size"], len(s["text"].strip())) for l in keep for s in l["spans"] if s["text"].strip()]
             text = ""
             for t in lines:
                 text += t if not text or text.endswith("-") else " " + t
             if text and not re.fullmatch(r"\s*careers360\s*", text, re.I):  # the host's watermark is text in some sheets
+                top_y = min(pymupdf.Rect(l["bbox"]).y0 for l in keep)
+                while todo and todo[0][1].y0 <= top_y:  # the chart/table sits above this paragraph: its place in the text
+                    paras.append("{fig%d}" % todo.pop(0)[0])
                 paras.append(text.translate(LIG))
+        paras += ["{fig%d}" % n for n, _ in todo]  # a figure below the last paragraph of the piece
         draws = page.get_drawings()
         tall = [d["rect"] for d in draws if d["rect"].height > 300 and d["rect"].x0 > 5 and d["rect"].width < page.rect.width - 10]  # the page frame / table container lines (not the page background)
         fl, fr = (max(r.x0 for r in tall), min(r.x1 for r in tall)) if tall else (0, page.rect.width)  # the innermost frame
         if any(d["rect"].x0 > fl + 12 and d["rect"].x1 < fr - 12 and (d["rect"].width > 22 or d["rect"].height > 22) and d["rect"].intersects(pymupdf.Rect(0, y0, page.rect.width, y1))
-               and not (d["type"] == "f" and d.get("fill") in ((1.0, 1.0, 1.0), None)) for d in draws):
-            return None  # vector graphics inside the question (table lines, chart)
+               and not (d["type"] == "f" and d.get("fill") in ((1.0, 1.0, 1.0), None)) and not inside(d["rect"]) for d in draws):
+            return None  # vector graphics inside the question that are no table
     med = sorted(s for s, n in sizes for _ in range(n))[sum(n for _, n in sizes) // 2] if sizes else 0
-    if any(s < 0.8 * med for s, n in sizes) or any(ord(c) >= 0xE000 and ord(c) <= 0xF8FF or c == "�" for p in paras for c in p):
+    if any(s < 0.8 * med for s, n in sizes) or any(ord(c) >= 0xE000 and ord(c) <= 0xF8FF or c == "\ufffd" for p in paras for c in p):
         return None  # sub/superscripts or private-use glyphs: the layer flattens math
     return "\n".join(paras)
 
@@ -307,11 +367,14 @@ def build_paper(sid, entry):
     imgdir = J.CONTENT / "img/cat" / slug
     for old in imgdir.glob("q*.png") if imgdir.exists() else []:
         old.unlink()
-    out, nokey, layer = [], 0, {}
+    out, nokey, layer, figs = [], 0, {}, {}
     for i, q in enumerate(qs, 1):
         text = layer_text(doc, q)
         if text:
             layer[f"q{i:02d}"] = text
+        fb = figure_boxes(doc, q)
+        if fb:
+            figs[f"q{i:02d}"] = fb
         size = render(doc, q, imgdir / f"q{i:02d}.png")
         if size > 200_000:
             raise SheetError(f"{sid} q{i}: image {size // 1000} KB (limit 200 KB)")
@@ -339,6 +402,7 @@ def build_paper(sid, entry):
     lp = REPO / "tools/cat_layer" / f"{slug}.json"  # exact text of the questions the review does not need PaddleOCR for (ingestion/review.py prep seeds it)
     lp.parent.mkdir(parents=True, exist_ok=True)
     lp.write_text(json.dumps(layer, indent=1, ensure_ascii=False))
+    lp.with_suffix(".figs.json").write_text(json.dumps(figs, indent=1))  # suggested figure/table boxes (px of the question image) for the review site
     path = J.CONTENT / "pyq/cat" / f"{slug}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"meta": meta, "questions": out}, indent=1, ensure_ascii=False))
@@ -364,9 +428,31 @@ def register():
     print("registered", [k for k in reg if k.startswith("cat_")])
 
 
+def figs_only(sid, entry):
+    """Rewrite only tools/cat_layer/<paper>.figs.json (suggested figure boxes), leaving the question images alone."""
+    doc = open_sheet(RAW / Path(entry["file"]).name, entry.get("time"))
+    qs = read_questions(doc)
+    figs, layer = {}, {}
+    for i, q in enumerate(qs, 1):
+        text = layer_text(doc, q)
+        if text:
+            layer[f"q{i:02d}"] = text
+        fb = figure_boxes(doc, q)
+        if fb:
+            figs[f"q{i:02d}"] = fb
+    lp = REPO / "tools/cat_layer" / f"{slug_of(entry['date'], entry['slot'])}.json"
+    lp.write_text(json.dumps(layer, indent=1, ensure_ascii=False))
+    lp.with_suffix(".figs.json").write_text(json.dumps(figs, indent=1))
+    print(sid, f"{len(layer)}/{len(qs)} questions with exact layer text,", len(figs), "with suggested figure boxes")
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--register"]:
         sys.exit(register())
+    if sys.argv[1:2] == ["--figs"]:
+        for sid in sys.argv[2:]:
+            figs_only(sid, manifest()[sid])
+        sys.exit()
     m = manifest()
     for sid in sys.argv[1:]:
         if m[sid].get("hold"):

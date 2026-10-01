@@ -45,14 +45,40 @@ PAPERS = [
 # papers that are NOT built, and why (tools/cat.py refuses them)
 HOLD = {
     "2021s2": "the sheet is a locally saved HTML page whose images did not load (broken-image icons instead of formulas, tables, options): look for another copy of 2021 slot 2",
+    "2021s3": "DUPLICATE of 2021s1: all 66 official question ids are shared (the file name said slot 3, the paper is slot 1); no second real 2021 sheet found",
     "2022s3": "pages are images with an OCR layer (no geometry, ticks only as pixels): needs its own reader",
     "2018s1": "no ticks and no possible answers in the sheet: there is no official key to build from (Hitbullseye's key cannot be checked against anything official)",
     "2018s2": "no official key (as 2018s1) and the sheet is incomplete (86 of 100 questions found)",
 }
 
 
+# Hitbullseye "Actual CAT" papers and answer keys: NOT official (their own copies of the papers; the key is their answer table), used only as an independent
+# cross-check of the official keys printed in the response sheets (tools/cat_crosscheck.py). 2020 and earlier: one file = paper + key.
+HB = "https://mba.hitbullseye.com/pdf/"
+HB_FILES = {}
+for y, n in {2024: 3, 2022: 3, 2021: 3, 2020: 3, 2019: 2, 2018: 2}.items():
+    for s in range(1, n + 1):
+        r = "I" * s if s < 4 else "IV"
+        HB_FILES[f"{y}s{s}"] = (f"Actual-CAT-{y}-Slot-{r}.pdf", f"Actual-CAT-{y}-Slot-{r}-(Answer-Keys).pdf" if y >= 2021 else None)
+
+
+def fetch_hb():
+    from urllib.parse import quote
+    (ROOT / "hb").mkdir(parents=True, exist_ok=True)
+    for k, (paper, key) in HB_FILES.items():
+        for name, suffix in ((paper, "paper"), (key, "key")):
+            if not name:
+                continue
+            f = ROOT / "hb" / f"{k}_{suffix}.pdf"
+            if not f.exists():
+                subprocess.run(["curl", "-sL", "-m", "180", "-A", "Mozilla/5.0 (Macintosh) Safari/605.1.15", "-o", str(f), HB + quote(name)], check=True)
+            print("hb", k, suffix, f.stat().st_size // 1000, "kB", file=sys.stderr)
+
+
 def main():
     (ROOT / "raw").mkdir(parents=True, exist_ok=True)
+    if "--hb" in sys.argv:
+        return fetch_hb()
     for k, url in FILES.items():
         f = ROOT / "raw" / f"{k}.pdf"
         if not f.exists():
