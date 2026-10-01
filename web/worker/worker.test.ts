@@ -74,10 +74,17 @@ describe('captured', () => {
 
 describe('contentArgs', () => {
   const f = (q: string) => contentArgs(new URLSearchParams(q))
-  it('allows exactly the three request shapes', () => {
+  it('allows exactly the four request shapes', () => {
     expect(f('file=pyq/x/2020.json')).toEqual({ p_file: 'pyq/x/2020.json' })
     expect(f('subject=phy&chapter=mech')).toEqual({ p_subject: 'phy', p_chapter: 'mech' })
     expect(f('id=q1')).toEqual({ p_id: 'q1' })
+    expect(f('ids=q1,q2,q1')).toEqual({ p_ids: ['q1', 'q2'] }) // a list of ids (one Test series test), duplicates dropped
+  })
+  it('limits an id list', () => {
+    expect(f('ids=')).toBeNull()
+    expect(f('ids=' + Array.from({ length: 200 }, (_, i) => `q${i}`).join(','))?.p_ids).toHaveLength(200)
+    expect(f('ids=' + Array.from({ length: 201 }, (_, i) => `q${i}`).join(','))).toBeNull()
+    expect(f('ids=ok,' + 'a'.repeat(201))).toBeNull()
   })
   it('refuses anything else, and ignores extra parameters', () => {
     expect(f('')).toBeNull()

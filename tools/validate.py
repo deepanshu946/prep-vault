@@ -84,7 +84,7 @@ def check(q, where, is_pyq, exam):
 
 for f in sorted(ROOT.glob("*/**/*.json")):
     rel = f.relative_to(ROOT)
-    if rel.parts[0] == "exams":  # exam catalog metadata (content/exams/*.json), not question content
+    if rel.parts[0] in ("exams", "tests"):  # exam catalog metadata (content/exams/*.json) and the generated Test series (content/tests/*.json), not question content
         continue
     doc = json.loads(f.read_text())
     meta = doc.get("meta", {})

@@ -178,14 +178,19 @@ async function webhook(req: Request, env: Env) {
   return json({ ok: true })
 }
 
-/** Arguments of content_for (schema.sql) for one of exactly three request shapes (?file= | ?subject=&chapter= | ?id=), or null.
+/** Most question ids one `?ids=` request may carry (a full-length test is at most 180 questions). */
+export const MAX_IDS = 200
+
+/** Arguments of content_for (schema.sql) for one of exactly four request shapes (?file= | ?subject=&chapter= | ?id= | ?ids=a,b,c), or null.
  * Values travel as JSON arguments, never inside a query string, so nothing a caller sends can change what is asked. */
-export function contentArgs(p: URLSearchParams): Record<string, string> | null {
+export function contentArgs(p: URLSearchParams): Record<string, string | string[]> | null {
   const ok = (k: string) => { const v = p.get(k); return v && v.length <= 200 ? v : null }
   const [file, subject, chapter, id] = ['file', 'subject', 'chapter', 'id'].map(ok)
   if (file) return { p_file: file }
   if (subject && chapter) return { p_subject: subject, p_chapter: chapter }
   if (id) return { p_id: id }
+  const ids = (p.get('ids') ?? '').split(',').filter(Boolean)
+  if (ids.length && ids.length <= MAX_IDS && ids.every((x) => x.length <= 200)) return { p_ids: [...new Set(ids)] }
   return null
 }
 
