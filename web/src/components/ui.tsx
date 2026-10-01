@@ -119,6 +119,14 @@ export function SyllabusTree({ exam, kind }: { exam: string; kind?: Kind }) {
   const all = [...latestByQ(data.attempts.filter((a) => a.exams.includes(exam) && (!kind || (a.file.startsWith('pyq/') ? 'pyq' : 'bank') === kind))).values()]
   const counts = kind ? index.counts_by?.[kind] ?? {} : index.counts
   const total = (key: string, st?: string) => { const c = counts[exam]?.[key]; return c ? (st ? c.sub[st] ?? 0 : c.n) : 0 }
+  // attempts grouped once by chapter and by subtopic, so a row looks its attempts up instead of scanning all of them
+  const byChap = new Map<string, typeof all>(), bySub = new Map<string, typeof all>()
+  for (const x of all) {
+    const k = `${x.subject}/${x.chapter}`
+    ;(byChap.get(k) ?? byChap.set(k, []).get(k)!).push(x)
+    const ks = `${k}/${x.subtopic}`
+    ;(bySub.get(ks) ?? bySub.set(ks, []).get(ks)!).push(x)
+  }
   const base = kind ? `/practice/${exam}/${kind}` : `/practice/${exam}`
   return (
     <div className="tree">
@@ -128,7 +136,7 @@ export function SyllabusTree({ exam, kind }: { exam: string; kind?: Kind }) {
           <details className="subj" key={sec.id} open={opened.has(sid)} onToggle={onToggle(sid)}>
             {(() => {
               const keys = new Set(sec.chapters.map(({ subject, ch }) => `${subject}/${ch.id}`))
-              const mine = all.filter((a) => keys.has(`${a.subject}/${a.chapter}`)), n = [...keys].reduce((t, k) => t + total(k), 0), a = acc(mine)
+              const mine = [...keys].flatMap((k) => byChap.get(k) ?? []), n = [...keys].reduce((t, k) => t + total(k), 0), a = acc(mine)
               return (
                 <summary>
                   <span className="car">▸</span>
@@ -139,7 +147,7 @@ export function SyllabusTree({ exam, kind }: { exam: string; kind?: Kind }) {
               )
             })()}
             {sec.chapters.map(({ subject, ch: c }) => {
-              const key = `${subject}/${c.id}`, cid = `${sid}:${key}`, mine = all.filter((a) => `${a.subject}/${a.chapter}` === key)
+              const key = `${subject}/${c.id}`, cid = `${sid}:${key}`, mine = byChap.get(key) ?? []
               const n = total(key), a = acc(mine), to = `/practice/${subject}/${c.id}?exam=${exam}${kind ? `&kind=${kind}` : ''}`
               return (
                 <details className="chap" key={key} open={opened.has(cid)} onToggle={onToggle(cid)}>
@@ -150,7 +158,7 @@ export function SyllabusTree({ exam, kind }: { exam: string; kind?: Kind }) {
                     <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
                   </summary>
                   {Object.entries(c.subtopics).map(([id, name]) => {
-                    const sm = mine.filter((x) => x.subtopic === id), sn = total(key, id), sa = acc(sm)
+                    const sm = bySub.get(`${key}/${id}`) ?? [], sn = total(key, id), sa = acc(sm)
                     return (
                       <Link className="st" key={id} to={`${to}&sub=${id}`}>
                         <span>{name}</span>
