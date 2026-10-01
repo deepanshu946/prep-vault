@@ -1,23 +1,35 @@
-import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useNavigate, useParams } from 'react-router'
+import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
 import { AppProvider, useActiveExam, useApp, useFocus, useOwnedExams } from './state'
-import { Loading, Logo, shortName } from './components/ui'
+import { ErrorState, Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { UpsellModal } from './components/UpsellModal'
 import { UnlockGateProvider } from './components/UnlockGate'
-import { Login } from './pages/Login'
-import { FaqPage } from './pages/FaqPage'
+import { ErrorBoundary } from './components/ErrorBoundary'
+import { SiteFooter } from './components/SiteFooter'
+import { isDark, setTheme } from './lib/theme'
+import { ShortcutsHelp } from './components/ShortcutsHelp'
+import { Celebration } from './components/Celebration'
+import { Toast } from './components/Toast'
 import { Home } from './pages/Home'
-import { Mocks } from './pages/Mocks'
-import { ExamDetail, ExamsCatalog } from './pages/Exams'
-import { ExamUnlock } from './pages/Unlock'
-import { Practice, PracticeExam, PracticeIndex, PracticeKind } from './pages/Practice'
-import { Mock } from './pages/Mock'
-import { Results } from './pages/Results'
-import { Dashboard } from './pages/Dashboard'
-import { AdminReports } from './pages/AdminReports'
 import { ADMIN_PATH } from './lib/admin'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
+
+// Pages load on demand: the first screen no longer downloads the question renderer (KaTeX, markdown), charts or Firebase-only pages.
+// Loaders are named so they can also be fetched in the background once the first screen is up.
+const L = {
+  login: () => import('./pages/Login'), mocks: () => import('./pages/Mocks'), exams: () => import('./pages/Exams'),
+  unlock: () => import('./pages/Unlock'), practice: () => import('./pages/Practice'), mock: () => import('./pages/Mock'), results: () => import('./pages/Results'),
+  dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'), account: () => import('./pages/Account'), policy: () => import('./pages/Policy'), bookmarks: () => import('./pages/Bookmarks'),
+}
+const page = <M extends Record<string, unknown>, K extends keyof M>(load: () => Promise<M>, name: K) =>
+  lazy(() => load().then((m) => ({ default: m[name] as ComponentType<any> })))
+const Login = page(L.login, 'Login'), Mocks = page(L.mocks, 'Mocks'), ExamsCatalog = page(L.exams, 'ExamsCatalog'), ExamDetail = page(L.exams, 'ExamDetail')
+const ExamUnlock = page(L.unlock, 'ExamUnlock'), Practice = page(L.practice, 'Practice'), PracticeExam = page(L.practice, 'PracticeExam')
+const PracticeIndex = page(L.practice, 'PracticeIndex'), PracticeKind = page(L.practice, 'PracticeKind'), Mock = page(L.mock, 'Mock')
+const Results = page(L.results, 'Results'), Dashboard = page(L.dashboard, 'Dashboard'), AdminReports = page(L.reports, 'AdminReports'), FaqPage = page(L.faq, 'FaqPage')
+const Privacy = page(L.policy, 'Privacy'), Terms = page(L.policy, 'Terms'), Refunds = page(L.policy, 'Refunds'), Contact = page(L.policy, 'Contact'), Delivery = page(L.policy, 'Delivery')
+const Bookmarks = page(L.bookmarks, 'Bookmarks'), Account = page(L.account, 'Account'), Purchases = page(L.account, 'Purchases'), Receipt = page(L.account, 'Receipt')
 
 // Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
 const AdminReview = import.meta.env.DEV ? lazy(() => import('./pages/AdminReview')) : null
@@ -26,14 +38,26 @@ export function App() {
   return (
     <AppProvider>
       <BrowserRouter>
+        <ErrorBoundary>
+        <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/login" element={<Login />} />
+          {/* public policy pages: outside the sign-in gate, readable by anyone without an account */}
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/refunds" element={<Refunds />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/delivery" element={<Delivery />} />
           {AdminReview && <Route path="/admin/review" element={<Suspense><AdminReview /></Suspense>} />}
           <Route element={<Gate />}>
             <Route path="/mock/:exam/:paper" element={<Mock />} />
             <Route element={<Shell />}>
               <Route index element={<Home />} />
               <Route path="/faq" element={<FaqPage />} />
+              <Route path="/bookmarks" element={<Bookmarks />} />
+              <Route path="/account" element={<Account />} />
+              <Route path="/account/purchases" element={<Purchases />} />
+              <Route path="/account/purchases/:order" element={<Receipt />} />
               <Route path="/exams" element={<ExamsCatalog />} />
               <Route path="/exams/:id" element={<ExamDetail />} />
               <Route path="/exams/:id/unlock" element={<ExamUnlock />} />
@@ -50,13 +74,29 @@ export function App() {
               <Route path="/result/:sid" element={<Results />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path={ADMIN_PATH} element={<AdminReports />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Route>
         </Routes>
+        </Suspense>
+        </ErrorBoundary>
+        <PrefetchPages />
       </BrowserRouter>
     </AppProvider>
   )
+}
+
+/** Once the first screen is up, fetch the pages a student is most likely to open next, so clicking them is instant. */
+function PrefetchPages() {
+  useEffect(() => {
+    const idle: (f: () => void) => void = (window as any).requestIdleCallback ?? ((f) => setTimeout(f, 2500))
+    idle(() => { for (const load of [L.practice, L.mocks, L.dashboard, L.exams]) load().catch(() => {}) })
+  }, [])
+  return null
+}
+
+function NotFound() {
+  return <ErrorState art="lost" title="We couldn't find that page" message="The link may be old or mistyped. Head back to Home, or browse all exams." home />
 }
 
 /** Old /exam/:id links (bookmarks, external references) land on the new merged exam page. */
@@ -71,21 +111,11 @@ function OldExamRedirect() {
 function Gate() {
   const { user, data, index, error, access } = useApp()
   useEffect(() => { if (user === null && !isGuest) setGuest(true) }, [user])
-  if (error) return <div className="app-body"><p className="err">{error}</p></div>
+  if (error) return <div className="app-body"><ErrorState message={error} /></div>
   if (user === null) return <Loading />
   if (!user || !data || !index || !access) return <Loading /> // access: wait for the server's answer so a trial user never sees a lock flash
-  return <Outlet />
+  return <><Outlet /><ShortcutsHelp /><Celebration /><Toast /></>
 }
-
-const isDark = () => {
-  const r = document.documentElement
-  return r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-}
-function setTheme(dark: boolean) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  try { localStorage.setItem('qb-theme', dark ? 'dark' : 'light') } catch {}
-}
-try { const t = localStorage.getItem('qb-theme'); if (t) document.documentElement.dataset.theme = t } catch {}
 
 function ThemeButton() {
   const [dark, setDark] = useState(isDark)
@@ -136,7 +166,11 @@ function AccountMenu() {
               {!firebaseConfigured && <p className="acct-note">Accounts need Firebase — see the README.</p>}
             </>
           ) : (
-            <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); be?.signOut().then(() => nav('/login')) }}>Sign out</button>
+            <>
+              <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); nav('/account') }}>Settings</button>
+              <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); nav('/account/purchases') }}>My purchases</button>
+              <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); be?.signOut().then(() => nav('/login')) }}>Sign out</button>
+            </>
           )}
         </div>
       )}
@@ -215,6 +249,31 @@ function AccessBar() {
   return <div className="localbar">Free trial: full access to every exam · {left} day{left === 1 ? '' : 's'} left. <Link to="/exams" style={{ color: 'var(--accent)' }}>Keep an exam forever →</Link></div>
 }
 
+const ti = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', viewBox: '0 0 24 24', 'aria-hidden': true } as const
+/** Phone navigation: the header has no room for five links, so the same destinations sit in a bottom tab bar (hidden on wider screens). */
+function TabBar() {
+  return (
+    <nav className="tabbar" aria-label="Main">
+      <NavLink to="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></NavLink>
+      <NavLink to="/practice"><svg {...ti}><path d="M5 4h11l3 3v13H5zM9 11h6M9 15h6" /></svg><span>Practice</span></NavLink>
+      <NavLink to="/mocks"><svg {...ti}><circle cx="12" cy="13" r="7" /><path d="M12 9v4l2.5 2M9.5 3h5" /></svg><span>Mocks</span></NavLink>
+      <NavLink to="/exams"><svg {...ti}><path d="M3 8l9-4 9 4-9 4zM7 10.5V15c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.5" /></svg><span>Exams</span></NavLink>
+      <NavLink to="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></NavLink>
+    </nav>
+  )
+}
+
+/** Shown while the browser has no connection. Answers are already kept on this device and sent when it is back. */
+function OfflineBar() {
+  const [online, setOnline] = useState(navigator.onLine)
+  useEffect(() => {
+    const on = () => setOnline(true), off = () => setOnline(false)
+    window.addEventListener('online', on); window.addEventListener('offline', off)
+    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off) }
+  }, [])
+  return online ? null : <div className="localbar offline" role="status">You're offline. Pages you haven't opened yet won't load, and your answers are kept on this device and saved when you're back online.</div>
+}
+
 /** After the trial: a quiet reminder that the current exam is back on the free preview, unless it was bought. */
 function TrialEndedBar() {
   const { access, index } = useApp()
@@ -225,6 +284,7 @@ function TrialEndedBar() {
 
 function Shell() {
   const { user } = useApp()
+  const { pathname } = useLocation()
   return (
     <UnlockGateProvider>
       <header className="app-top">
@@ -247,45 +307,12 @@ function Shell() {
       {user?.local && (firebaseConfigured
         ? <div className="localbar">Guest mode — progress is saved in this browser only. <button className="linkbtn" style={{ margin: 0 }} onClick={() => setGuest(false)}>Sign in to sync it across devices</button></div>
         : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
+      <OfflineBar />
       <AccessBar />
       <UpsellModal />
-      <main className="app-body"><Outlet /></main>
+      <main className="app-body"><ErrorBoundary resetKey={pathname}><Suspense fallback={<Loading />}><Outlet /></Suspense></ErrorBoundary></main>
       <SiteFooter />
+      <TabBar />
     </UnlockGateProvider>
-  )
-}
-
-function SiteFooter() {
-  const { index } = useApp()
-  const tax = index?.taxonomy
-  return (
-    <footer className="app-foot">
-      <div className="app-foot-in">
-        <div className="foot-brand">
-          <span className="brand"><Logo /><span className="brand-name">Prep Vault</span></span>
-          <p>Past papers, chapter-wise practice and full-length timed mocks for competitive exams. Free, no ads, and every question credits its source.</p>
-        </div>
-        <nav aria-label="Practise">
-          <h3>Practise</h3>
-          <Link to="/practice">Question bank</Link>
-          <Link to="/mocks">PYQ mock tests</Link>
-          <Link to="/dashboard">Your progress</Link>
-        </nav>
-        <nav aria-label="Popular exams">
-          <h3>Popular exams</h3>
-          {Object.keys(tax?.exams ?? {}).slice(0, 5).map((e) => <Link key={e} to={`/exams/${e}`}>{tax ? shortName(tax, e) : e}</Link>)}
-          <Link to="/exams" className="foot-more">Browse all exams →</Link>
-        </nav>
-        <div className="foot-note">
-          <h3>Content</h3>
-          <p>Official question papers and answer keys, reproduced for education; solutions written by us. Open-licensed sources keep their licence. Answers are checked against the official key and an independent re-solve.</p>
-          <p><Link to="/faq">FAQ</Link> · <a href="mailto:support@prepvault.online">support@prepvault.online</a></p>
-        </div>
-      </div>
-      <div className="app-foot-bar">
-        <span>© {new Date().getFullYear()} Prep Vault</span>
-        <span>{index ? `${index.papers.length} past papers · ${Object.keys(index.taxonomy.exams).length} exams` : ''}</span>
-      </div>
-    </footer>
   )
 }

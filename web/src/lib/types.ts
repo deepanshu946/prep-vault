@@ -75,6 +75,9 @@ export interface Attempt {
   exams: string[]; ok: boolean; at: number; ms: number; mode: 'practice' | 'mock'
 }
 export interface Bookmark { qid: string; file: string; subject: string; chapter: string; label: string; tag: string; at: number }
+/** A private note and/or self-tags on one question. */
+export type QTag = 'confused' | 'revisit'
+export interface Note { qid: string; subject: string; chapter: string; note: string; tags: QTag[]; at: number }
 export interface MockResult { score: number; total: number; earned: number; negative: number; correct: number; wrong: number; unattempted: number }
 export interface MockSession {
   id: string; file: string; exam: string; year: number; title: string
@@ -84,10 +87,10 @@ export interface MockSession {
   answers: Record<string, Response>; marked: string[]; visited: string[]; timeMs: Record<string, number>; cur: number
   submittedAt?: number; result?: MockResult
 }
-export interface Profile { name: string; targets: string[] }
+export interface Profile { name: string; targets: string[]; /** Daily question goal; absent until the student sets one. */ goal?: number }
 /** What the viewer may open, as decided by the server (GET /api/me): exams they bought, and when their free trial ends (ms, 0 = none). */
 export interface Access { exams: string[]; trialEndsAt: number }
 /** Running totals kept on users/{uid}: per "subject/chapter/subtopic" counts, plus every day (YYYY-MM-DD) with an attempt. */
 export interface Stats { sub: Record<string, { n: number; correct: number; ms: number }>; days: string[] }
-export interface UserData { profile: Profile; stats: Stats; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[] }
-export interface User { uid: string; name: string; email?: string; local?: boolean; verified?: boolean }
+export interface UserData { profile: Profile; stats: Stats; attempts: Attempt[]; bookmarks: Bookmark[]; mocks: MockSession[]; notes: Note[] }
+export interface User { uid: string; name: string; email?: string; local?: boolean; verified?: boolean; /** Signs in with an email + password (so a reset link makes sense); false for Google-only accounts. */ password?: boolean }

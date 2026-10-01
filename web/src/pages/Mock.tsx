@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useAccess, useApp } from '../state'
 import { Question } from '../components/Question'
-import { activeMock, lastResult, Loading } from '../components/ui'
+import { ErrorState, activeMock, lastResult, Loading } from '../components/ui'
 import { examsOf, loadFile, paperTitle } from '../lib/content'
 import { fmtMarks, isAttempted, marksOf, negOf, scorePaper } from '../lib/scoring'
 import { clock } from '../lib/stats'
 import { isMockUnlocked } from '../lib/paywall'
+import { Calculator } from '../components/Calculator'
+import { hasCalculator } from '../lib/calculator'
 import type { ContentFile, MockSession, Question as Q, Response } from '../lib/types'
 
 type PB = 'nv' | 'na' | 'an' | 'mr' | 'am'
@@ -34,6 +36,9 @@ export function Mock() {
   const paper = index?.papers.find((p) => p.exam === exam && (p.paper ?? String(p.year)) === paperKey)
   const [doc, setDoc] = useState<ContentFile | null>(null)
   const [err, setErr] = useState('')
+  const [calcOpen, setCalcOpen] = useState(false)
+  const [fullscreen, setFullscreen] = useState(() => { try { return localStorage.getItem('qb:mock-fullscreen') === '1' } catch { return false } })
+  useEffect(() => () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}) }, []) // leaving the mock leaves full screen
   const [now, setNow] = useState(Date.now())
   const [confirm, setConfirm] = useState(false)
   const [sheet, setSheet] = useState(false)
@@ -84,7 +89,7 @@ export function Mock() {
   // MockCard never links here for a locked paper, but a direct/old URL, or a mock started during the trial, can still land on one.
   // No exception for "already started": access is what you have now (bought exam, trial, free mock), not what you once had.
   if (!unlocked) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />
-  if (err) return <div className="app-body err">{err}</div>
+  if (err) return <div className="app-body"><ErrorState title="This paper didn't load" message={err} onRetry={() => { setErr(''); loadFile(paper.file).then(setDoc, (e) => setErr(e.message)) }} /></div>
   if (!doc) return <Loading what="Loading paper" />
   // The server withheld this paper (e.g. the trial ended mid-mock): the client's prediction above can be stale, this is the truth.
   if (doc.questions.some((q) => q.locked)) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />
@@ -94,6 +99,8 @@ export function Mock() {
   if (!s) {
     const last = lastResult(data.mocks, paper.file)
     const start = () => {
+      try { localStorage.setItem('qb:mock-fullscreen', fullscreen ? '1' : '0') } catch { /* preference only */ }
+      if (fullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
       const t = Date.now()
       since.current = t
       saveMock({ id: `${paper.exam}-${paper.paper ?? paper.year}-${t}`, file: paper.file, exam: paper.exam, year: paper.year, paper: paper.paper, title, startedAt: t, endsAt: t + (meta.duration_min ?? 180) * 60000, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0 }, true)
@@ -136,26 +143,55 @@ export function Mock() {
         </div>
       )
     }
+    const mins = meta.duration_min ?? 180, dur = mins % 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins / 60}h`
+    const rules: [string, string][] = [
+      ['Fixed clock', "The timer runs to a fixed end time. Refreshing, closing the tab or switching devices doesn't pause it, and the paper submits itself at zero."],
+      ['Saved as you go', 'Every answer saves automatically, so a dropped connection never loses your work.'],
+      ['Marked for review', '"Answered & marked" questions are evaluated; marked without an answer are not.'],
+      ['Dropped questions', 'Questions the exam body dropped are shown but not scored.'],
+    ]
     return (
-      <div className="mock-intro">
+      <div className="mock-intro pro">
         <Link to="/mocks" className="back">← All mock tests</Link>
-        <div className="card pad grid" style={{ gap: 14 }}>
-          <div className="page-head"><span className="eyebrow">{meta.source}</span><h2>Full-length PYQ mock</h2></div>
-          <p className="mono muted">{qs.length} questions · {paper.total_marks} marks · {meta.duration_min} min</p>
-          <div className="tscroll"><table className="pattern">
-            <thead><tr><th>Section</th><th>Questions</th><th>Negative</th></tr></thead>
-            <tbody>{secs.map((x) => {
-              const f = meta.negative_fraction?.[x.type] ?? 0
-              return <tr key={x.id}><td>{x.name}{x.attempt_limit ? ` · attempt any ${x.attempt_limit}` : ''}</td><td>{qs.filter((q) => (q.section ?? '') === x.id).length}</td><td className={f ? 'neg' : 'zero'}>{f ? `−${fmtMarks(f)} × marks` : '0'}</td></tr>
-            })}</tbody>
-          </table></div>
-          <ul className="muted" style={{ margin: 0, paddingLeft: 18, fontSize: 14 }}>
-            <li>The clock runs from a fixed end time: refreshing, closing the tab or switching devices doesn't pause it.</li>
-            <li>Answers save automatically. "Answered &amp; marked" questions are evaluated; marked without an answer are not.</li>
-            <li>Dropped questions are shown but not scored.</li>
-          </ul>
-          <div className="row"><button className="btn primary" onClick={start}>Start mock</button><Link className="btn ghost" to={`/exams/${paper.exam}`}>Exam page</Link>
-            {last && <Link className="btn ghost" to={`/result/${last.id}`}>Last result</Link>}</div>
+        <header className="intro-hero">
+          <span className="eyebrow">Full-length past-year mock</span>
+          <h1>{meta.source ?? title}</h1>
+          <div className="intro-facts">
+            <div><b>{qs.length}</b><span>questions</span></div>
+            <div><b>{paper.total_marks}</b><span>marks</span></div>
+            <div><b>{dur}</b><span>duration</span></div>
+            <div><b>{secs.length}</b><span>section{secs.length === 1 ? '' : 's'}</span></div>
+          </div>
+        </header>
+        <div className="intro-grid">
+          <div className="grid" style={{ gap: 16 }}>
+            <section className="card intro-card">
+              <h3>Sections and marking</h3>
+              <div className="tscroll"><table className="pattern">
+                <thead><tr><th>Section</th><th>Questions</th><th>Negative marking</th></tr></thead>
+                <tbody>{secs.map((x) => {
+                  const f = meta.negative_fraction?.[x.type] ?? 0
+                  return <tr key={x.id}><td>{x.name}{x.attempt_limit ? ` · attempt any ${x.attempt_limit}` : ''}</td><td>{qs.filter((q) => (q.section ?? '') === x.id).length}</td><td className={f ? 'neg' : 'zero'}>{f ? `−${fmtMarks(f)} × marks` : 'None'}</td></tr>
+                })}</tbody>
+              </table></div>
+            </section>
+            <section className="card intro-card">
+              <h3>Before you begin</h3>
+              <ul className="intro-rules">{rules.map(([t, d]) => <li key={t}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span><b>{t}.</b> {d}</span></li>)}</ul>
+            </section>
+          </div>
+          <aside className="card intro-side">
+            <div>
+              <span className="eyebrow">Ready?</span>
+              <h3>{dur} on the clock</h3>
+              <p className="muted" style={{ fontSize: 13.5 }}>The timer starts the moment you press Start.</p>
+            </div>
+            {last?.result && <div className="intro-last"><span className="fine">Last attempt</span><b className="mono">{last.result.score.toFixed(2)} / {last.result.total}</b><Link to={`/result/${last.id}`}>Review it →</Link></div>}
+            {hasCalculator(paper.exam) && <p className="fine">A scientific calculator is available during the test, as in the real exam.</p>}
+            <label className="fs-opt"><input type="checkbox" checked={fullscreen} onChange={(e) => setFullscreen(e.target.checked)} /> Start in full screen</label>
+            <button className="btn primary lg" onClick={start}>Start mock</button>
+            <Link className="btn ghost" to={`/exams/${paper.exam}`}>Exam page</Link>
+          </aside>
         </div>
       </div>
     )
@@ -221,6 +257,7 @@ export function Mock() {
         <div>{jee ? <><div className="eyebrow">Computer based test</div><h3>{title}</h3></> : <><div className="eyebrow">{meta.source}</div><h3>Full-length PYQ mock</h3></>}</div>
         {jee && user && <div className="cand"><span className="fine">Candidate</span><b>{user.name}</b></div>}
         <div className="timer">
+          {hasCalculator(paper.exam) && <button className={`btn sm${calcOpen ? ' on' : ''}`} onClick={() => setCalcOpen(!calcOpen)} aria-pressed={calcOpen}>Calculator</button>}
           <span className="fine">Time left</span>
           <span className={`t mono ${left < 300000 ? 'low' : ''}`} role="timer">{clock(left)}</span>
           <button className="btn primary sm" onClick={() => setConfirm(true)}>Submit</button>
@@ -251,7 +288,8 @@ export function Mock() {
       <div className="mock-main">
         <div className="mock-q">
           <Question key={cur.id} q={cur} mode="mock" label={`Q.${cur.number ?? s.cur + 1}`} response={s.answers[cur.id]} onResponse={setAnswer}
-            marked={s.marked.includes(cur.id)} locked={lockMsg} />
+            marked={s.marked.includes(cur.id)} locked={lockMsg}
+            nav={{ next: () => go(s.cur + 1), prev: s.cur > 0 ? () => go(s.cur - 1) : undefined, mark: () => update({ marked: s.marked.includes(cur.id) ? s.marked.filter((x) => x !== cur.id) : [...s.marked, cur.id] }) }} />
           <div className="mock-btns">
             <button className="btn" onClick={() => go(s.cur + 1, { marked: s.marked.includes(cur.id) ? s.marked : [...s.marked, cur.id] })}>Mark for review &amp; next</button>
             {s.marked.includes(cur.id) && <button className="btn ghost" onClick={() => update({ marked: s.marked.filter((x) => x !== cur.id) })}>Unmark</button>}
@@ -266,6 +304,7 @@ export function Mock() {
         </div>
         {palette}
       </div>
+      {calcOpen && <Calculator onClose={() => setCalcOpen(false)} />}
       {confirm && (
         <div className="modal-back" onClick={(e) => e.target === e.currentTarget && setConfirm(false)}>
           <div className="modal" role="dialog" aria-modal="true" aria-labelledby="sub-t">

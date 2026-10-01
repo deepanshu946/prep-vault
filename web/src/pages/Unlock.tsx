@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTitle } from '../lib/useTitle'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useApp, useOwnedExams } from '../state'
 import { shortName } from '../components/ui'
@@ -23,6 +24,7 @@ const ROADMAP = [
 export function ExamUnlock() {
   const { id = '' } = useParams()
   const { index, user, access, be, refreshAccess } = useApp()
+  useTitle(index?.taxonomy.exams[id] ? `Unlock ${index.taxonomy.exams[id]}` : 'Unlock')
   const owned = useOwnedExams()
   const nav = useNavigate()
   const [buying, setBuying] = useState(false)

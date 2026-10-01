@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useActiveExam, useApp, useFocus, useOwnedExams } from '../state'
 import { Catalog } from '../components/Catalog'
+import { GoalCard, RevisionCard } from '../components/StudyCards'
+import { Empty } from '../components/Illustrations'
+import { BookmarksCard } from '../components/BookmarksCard'
 import { Bar, examSections, shortName } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
-import { DAY, acc, accCls, ago, clock, latestByQ, pct, weakSubtopics } from '../lib/stats'
+import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 import { FREE_MOCKS_PER_EXAM, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
 import { loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import type { PaperEntry } from '../lib/types'
@@ -269,22 +272,31 @@ function FocusHome() {
   return (
     <div className="home">
       <div className="grid" style={{ gap: 22 }}>
-        <div className="hello grid" style={{ gap: 10 }}>
-          <h2 className="h-page">{greet()}, {data.profile.name.split(' ')[0]}</h2>
-          <span className="eyebrow">Preparing for</span>
-          <div className="target">
-            {focus.map((id) => (
-              <button key={id} className={`chip ${id === exam ? 'on' : ''}`} aria-pressed={id === exam} onClick={() => setActive(id)}>{tax.exams[id]}</button>
-            ))}
-            <Link className="chip" to="/exams">+ Add exam</Link>
+        <div className="hello-card">
+          <div className="hello-main">
+            <span className="eyebrow">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+            <h1 className="h-page">{greet()}, {data.profile.name.split(' ')[0]}</h1>
+            <div className="target">
+              {focus.map((id) => (
+                <button key={id} className={`chip ${id === exam ? 'on' : ''}`} aria-pressed={id === exam} onClick={() => setActive(id)}>{tax.exams[id]}</button>
+              ))}
+              <Link className="chip" to="/exams">+ Add exam</Link>
+            </div>
+            <div className="row" style={{ gap: 10 }}>
+              <span className={`pill ${owned.includes(exam) ? 'ok' : access && onTrial(access) ? 'warnp' : ''}`}>{owned.includes(exam) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)} day${trialDaysLeft(access) === 1 ? '' : 's'} left` : 'Free preview'}</span>
+              <Link className="fine" to={`/exams/${exam}`}>Syllabus, pattern &amp; dates →</Link>
+            </div>
           </div>
-          <div className="row" style={{ gap: 8 }}>
-            <span className={`pill ${owned.includes(exam) ? 'ok' : access && onTrial(access) ? 'warnp' : ''}`}>{owned.includes(exam) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)} day${trialDaysLeft(access) === 1 ? '' : 's'} left` : 'Free preview'}</span>
-            <Link className="fine" to={`/exams/${exam}`}>Syllabus, pattern &amp; dates →</Link>
+          <div className="hello-stats">
+            <div><b>{streak(data.attempts).current}</b><span>day streak</span></div>
+            <div><b>{data.attempts.filter((a) => a.at > Date.now() - 7 * DAY).length}</b><span>answers this week</span></div>
+            <div><b>{latest.size}</b><span>solved in {shortName(tax, exam)}</span></div>
           </div>
         </div>
 
         <AccessCard exam={exam} index={index} />
+
+        <RevisionCard exam={exam} />
 
         {(cont || active) && (
           <div>
@@ -323,7 +335,7 @@ function FocusHome() {
             {targets.slice(0, 2).map((e) => {
               const info = readiness[e]
               const next = nextEvent(info)
-              const days = next ? Math.max(0, Math.ceil((Date.parse(next.date) - Date.now()) / DAY)) : null
+              const days = next?.upcoming ? Math.ceil((next.ts - Date.now()) / DAY) : null // a date that has passed is not "0 days to go"
               const secs = examSections(tax, e)
               const totalCh = secs.reduce((s, sec) => s + sec.chapters.length, 0)
               const doneCh = new Set(data.attempts.filter((a) => a.exams.includes(e)).map((a) => `${a.subject}/${a.chapter}`)).size
@@ -365,15 +377,8 @@ function FocusHome() {
             {!weak.length && <div className="muted">Nothing weak yet — practise a few chapters and weak subtopics show up here.</div>}
           </div>
         </div>
-        <div className="card pad">
-          <div className="sec-title">Bookmarked <Link to="/dashboard">{data.bookmarks.length}</Link></div>
-          <div className="side-list" style={{ fontSize: 13.5 }}>
-            {data.bookmarks.slice(-4).reverse().map((b) => (
-              <div key={b.qid}><Link to={`/practice/${b.subject}/${b.chapter}?q=${encodeURIComponent(b.qid)}`} className="clamp1">{b.label}</Link><span className="pill">{b.tag}</span></div>
-            ))}
-            {!data.bookmarks.length && <div className="muted">Bookmark questions with the ribbon icon.</div>}
-          </div>
-        </div>
+        <BookmarksCard limit={4} />
+        <GoalCard />
       </aside>
     </div>
   )

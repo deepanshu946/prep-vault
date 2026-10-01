@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest'
+import { calc, fmt, hasCalculator } from './calculator'
+
+describe('calc', () => {
+  it('order of operations, powers, unary minus, implicit multiplication', () => {
+    expect(calc('2+3*4')).toBe(14)
+    expect(calc('(2+3)*4')).toBe(20)
+    expect(calc('2^3^2')).toBe(512) // right-associative
+    expect(calc('-2^2')).toBe(-4)
+    expect(calc('2(3+1)')).toBe(8)
+    expect(calc('10/4')).toBe(2.5)
+  })
+  it('functions in degrees and radians, constants, factorial, percent', () => {
+    expect(calc('sin(30)', 'deg')).toBeCloseTo(0.5)
+    expect(calc('sin(pi/2)', 'rad')).toBeCloseTo(1)
+    expect(calc('asin(1)', 'deg')).toBeCloseTo(90)
+    expect(calc('log(1000)')).toBeCloseTo(3)
+    expect(calc('ln(e)')).toBeCloseTo(1)
+    expect(calc('sqrt(16)+5!')).toBe(124)
+    expect(calc('50%')).toBe(0.5)
+    expect(calc('1.5e3')).toBe(1500)
+  })
+  it('maths errors come back as non-finite; unreadable input throws', () => {
+    expect(Number.isFinite(calc('1/0'))).toBe(false)
+    expect(Number.isNaN(calc('sqrt(-1)'))).toBe(true)
+    expect(() => calc('2+*')).toThrow()
+    expect(() => calc('(2+3')).toThrow()
+    expect(() => calc('foo(2)')).toThrow()
+  })
+  it('formats, and only GATE and JAM get a calculator', () => {
+    expect(fmt(0.1 + 0.2)).toBe('0.3')
+    expect(fmt(1 / 0)).toBe('Error')
+    expect(fmt(1e15)).toBe('1e+15')
+    expect(hasCalculator('gate_cs')).toBe(true); expect(hasCalculator('jam_ph')).toBe(true); expect(hasCalculator('jee_main')).toBe(false)
+  })
+})

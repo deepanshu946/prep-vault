@@ -29,14 +29,17 @@ export interface ExamInfo {
 export const loadExamsCatalog = () => get<ExamsCatalogIndex>('exams/index.json')
 export const loadExamInfo = (id: string) => get<ExamInfo>(`exams/${id}.json`)
 
-/** Next upcoming (or most recent) event date from an exam's timeline, for a "days to go" readiness stat. */
-export function nextEvent(info: ExamInfo | null | undefined): { label: string; date: string } | null {
-  const events = (info?.timeline?.events ?? []).filter((e): e is { event: string; date: string } => !!e.date)
+/** First calendar date in a timeline string as a timestamp. Timelines hold "2026-01-21", ranges like "2026-01-21 to 2026-01-30" and
+ * loose text like "Mid Feb 2027"; only the first full ISO date is used, anything else is NaN. */
+export const eventTime = (d: string) => { const m = /\d{4}-\d{2}-\d{2}/.exec(d); return m ? Date.parse(m[0]) : NaN }
+
+/** Next upcoming (or most recent) event from an exam's timeline. `ts` is its date as a timestamp; `upcoming` is false when it already happened. */
+export function nextEvent(info: ExamInfo | null | undefined, now = Date.now()): { label: string; date: string; ts: number; upcoming: boolean } | null {
+  const events = (info?.timeline?.events ?? []).flatMap((e) => (e.date && !Number.isNaN(eventTime(e.date)) ? [{ event: e.event, date: e.date, ts: eventTime(e.date) }] : []))
   if (!events.length) return null
-  const now = Date.now()
-  const upcoming = events.filter((e) => Date.parse(e.date) >= now).sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
-  const e = upcoming[0] ?? events.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0]
-  return { label: e.event, date: e.date }
+  const upcoming = events.filter((e) => e.ts >= now).sort((a, b) => a.ts - b.ts)[0]
+  const e = upcoming ?? events.sort((a, b) => b.ts - a.ts)[0]
+  return { label: e.event, date: e.date, ts: e.ts, upcoming: !!upcoming }
 }
 
 /** Does this exam have anything to practise yet? Computed live from the content index, not a static flag:

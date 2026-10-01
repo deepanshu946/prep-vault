@@ -159,6 +159,21 @@ describe('/api/content', () => {
   })
 })
 
+describe('/api/purchases', () => {
+  it('needs a sign-in', async () => {
+    network()
+    expect((await get('/api/purchases')).status).toBe(401)
+  })
+  it("returns only this user's paid orders, with packs split into exams", async () => {
+    const calls = network({ supabase: (c) => (c.url.includes('/rest/v1/payments') ? [{ order_id: 'order_1', payment_id: 'pay_1', exam: 'jam_bt,neet_ug', amount: 14900, created_at: '2026-10-01T10:00:00Z' }] : []) })
+    const r = await get('/api/purchases', await token())
+    expect(await r.json()).toEqual({ purchases: [{ orderId: 'order_1', paymentId: 'pay_1', exams: ['jam_bt', 'neet_ug'], amountPaise: 14900, at: Date.parse('2026-10-01T10:00:00Z') }] })
+    const q = calls.find((c) => c.url.includes('/rest/v1/payments'))!.url
+    expect(q).toContain('uid=eq.uid1')
+    expect(q).toContain('status=eq.paid') // unpaid (abandoned) orders are not purchases
+  })
+})
+
 describe('/api/checkout', () => {
   const razorpay = (c: Call) => ({ id: 'order_9', amount: c.body?.amount, currency: 'INR' })
   it('creates the order at the server price and records it for this user', async () => {

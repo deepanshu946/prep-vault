@@ -2,6 +2,8 @@ import { Link } from 'react-router'
 import type { ReactNode } from 'react'
 import { useApp } from '../state'
 import { useUnlockGate } from './gateContext'
+import { Spot, type SpotKind } from './Illustrations'
+import { pickLabels, timeTicks } from '../lib/chartLabels'
 import { acc, accCls, latestByQ, pct } from '../lib/stats'
 import { mockPath } from '../lib/content'
 import type { Kind, MockSession, PaperEntry, Taxonomy } from '../lib/types'
@@ -30,7 +32,28 @@ export const Logo = () => (
   </span>
 )
 
-export const Loading = ({ what = 'Loading' }: { what?: string }) => <div className="app-body muted">{what}…</div>
+/** Grey placeholder blocks that shimmer while a page loads (instead of the word "Loading"). `rows`: how many card-shaped blocks. */
+export const Loading = ({ what = 'Loading', rows = 3 }: { what?: string; rows?: number }) => (
+  <div className="app-body skel-page" role="status" aria-busy="true" aria-label={`${what}…`}>
+    <div className="skel skel-title" /><div className="skel skel-line" style={{ width: '46%' }} />
+    <div className="skel-grid">{Array.from({ length: rows }, (_, i) => <div key={i} className="skel skel-card" />)}</div>
+  </div>
+)
+
+/** A friendly failure: what happened in plain words, and the way out. `onRetry` defaults to reloading the page. */
+export function ErrorState({ title = 'Something went wrong', message, onRetry, home = true, art }: { title?: string; message?: string; onRetry?: () => void; home?: boolean; art?: SpotKind }) {
+  return (
+    <div className="errstate" role="alert">
+      {art ? <Spot kind={art} /> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5h.01" /></svg>}
+      <h2>{title}</h2>
+      {message && <p>{message}</p>}
+      <div className="row" style={{ justifyContent: 'center' }}>
+        <button className="btn primary" onClick={onRetry ?? (() => location.reload())}>Try again</button>
+        {home && <Link className="btn" to="/">Go to Home</Link>}
+      </div>
+    </div>
+  )
+}
 
 /** A locked question: a blurred silhouette instead of the real content, with a CTA to that exam's unlock page.
  * Shown only as a fallback (the default open question when nothing in the list is unlocked, or a deep link to a
@@ -178,15 +201,22 @@ export function PaperList({ papers }: { papers: PaperEntry[] }) {
 }
 
 /** Minimal SVG line chart; series values may contain nulls (gaps). */
-export function LineChart({ series, labels, min, max, ticks, goal, fmt = (v) => String(v) }: {
+export function LineChart({ series, labels, xs, min, max, ticks, goal, fmt = (v) => String(v) }: {
   series: { v: (number | null)[]; c: string; area?: boolean }[]; labels: string[]; min: number; max: number; ticks: number[]; goal?: number; fmt?: (v: number) => string
+  /** A timestamp per point: the x-axis is then a real time axis (points sit where their date is, labels are evenly spaced dates). Without it points are evenly spaced. */
+  xs?: number[]
 }) {
   const W = 560, H = 210, L = 36, R = 12, T = 12, B = 28, n = Math.max(2, labels.length)
-  const x = (i: number) => L + (i * (W - L - R)) / (n - 1), y = (v: number) => H - B - ((v - min) / (max - min)) * (H - B - T)
+  const shown = pickLabels(labels, Math.floor((W - L - R) / 76)) // about one label per 76 units: they cannot overlap
+  const t0 = xs && xs.length ? Math.min(...xs) : 0, t1 = xs && xs.length ? Math.max(...xs) : 0
+  const span = Math.max(t1 - t0, 86400000) // one day at least, so a single date still has a place
+  const dateTicks = xs && xs.length ? timeTicks(t0, t0 + span, Math.floor((W - L - R) / 76)) : []
+  const x = (i: number) => (xs && xs.length ? L + (((xs[i] - t0) / span) * (W - L - R)) : L + (i * (W - L - R)) / (n - 1)), y = (v: number) => H - B - ((v - min) / (max - min)) * (H - B - T)
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img">
       {ticks.map((v) => <g key={v}><line className="gl" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text className="ax" x={L - 6} y={y(v) + 4} textAnchor="end">{fmt(v)}</text></g>)}
-      {labels.map((l, i) => l && <text key={i} className="ax" x={x(i)} y={H - 8} textAnchor="middle">{l}</text>)}
+      {dateTicks.map((d, k) => { const px = L + (((d.t - t0) / span) * (W - L - R)); return <g key={k}><line className="gl" x1={px} x2={px} y1={H - B} y2={H - B + 4} /><text className="ax" x={px} y={H - 8} textAnchor={k === 0 ? 'start' : k === dateTicks.length - 1 ? 'end' : 'middle'}>{d.label}</text></g> })}
+      {!xs && labels.map((l, i) => l && shown.has(i) && <text key={i} className="ax" x={x(i)} y={H - 8} textAnchor={i === 0 ? 'start' : i === labels.length - 1 ? 'end' : 'middle'}>{l}</text>)}
       {goal != null && <line x1={L} x2={W - R} y1={y(goal)} y2={y(goal)} stroke="var(--faint)" strokeDasharray="4 4" />}
       {series.map(({ v, c, area }, si) => {
         const pts = v.map((d, i) => (d == null ? null : ([x(i), y(d), d] as const))).filter(Boolean) as (readonly [number, number, number])[]

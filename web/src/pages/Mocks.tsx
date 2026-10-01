@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
+import { useTitle } from '../lib/useTitle'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { useUnlockGate } from '../components/gateContext'
+import { Select } from '../components/Select'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
 import { mockPath, paperTitle } from '../lib/content'
 import { fmtMarks } from '../lib/scoring'
 import { clock } from '../lib/stats'
 import { isMockUnlocked } from '../lib/paywall'
+import { MOCK_SORT_LABELS, STATUS_LABELS, filterPapers, paperState, type MockSort, type MockStatus } from '../lib/mockList'
 import type { PaperEntry } from '../lib/types'
 
 export function Mocks() {
+  useTitle('Mock tests')
   const { index, data } = useApp()
   const gate = useUnlockGate()
   const loc = useLocation(), nav = useNavigate()
@@ -20,6 +24,7 @@ export function Mocks() {
   }, [])
   const access = useAccess()
   const targets = useTargets()
+  const [find, setFind] = useState(''), [status, setStatus] = useState<MockStatus | 'locked' | ''>(''), [year, setYear] = useState(''), [sort, setSort] = useState<MockSort>('newest')
   const [tab, setTab] = useState(useActiveExam() ?? 'all') // opens on the focus exam; "All exams" shows the rest of your exams
   if (!index || !data) return null
   const tax = index.taxonomy
@@ -28,6 +33,10 @@ export function Mocks() {
   const papers = index.papers.filter((p) => exams.includes(p.exam))
   const done = data.mocks.filter((m) => m.submittedAt && m.result)
   const attempted = new Set(done.map((m) => m.file)).size
+  const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a)
+  const query = { q: find, status, year, sort }
+  const isLocked = (p: PaperEntry) => !isMockUnlocked(index.papers, p.exam, p.file, access)
+  const nActive = [find.trim(), status, year].filter(Boolean).length
   const running = data.mocks.filter((m) => !m.submittedAt).sort((a, b) => b.startedAt - a.startedAt)[0]
   const runPaper = running && index.papers.find((p) => p.file === running.file)
 
@@ -35,7 +44,7 @@ export function Mocks() {
     <div className="grid" style={{ gap: 18 }}>
       <div className="page-head">
         <span className="eyebrow">PYQ mock tests</span>
-        <h2>Full papers, real timer</h2>
+        <h1>Full papers, real timer</h1>
         <p>Every paper runs with its own clock, section pattern and negative marking, exactly as the exam does. Answers save as you go, and the paper is scored the moment you submit.</p>
       </div>
 
@@ -68,23 +77,41 @@ export function Mocks() {
         </div>
       )}
 
+      <div className="ptool card">
+        <div className="ptool-row">
+          <label className="psearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+            <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search by year or shift…" aria-label="Search papers" />
+          </label>
+          <div className="presets" role="group" aria-label="Status">
+            {(['', 'new', 'progress', 'done', 'locked'] as const).map((k) => <button key={k || 'all'} className={`chip ${status === k ? 'on' : ''}`} aria-pressed={status === k} onClick={() => setStatus(k)}>{k ? STATUS_LABELS[k] : 'All'}</button>)}
+          </div>
+          <div className="ptool-right">
+            {years.length > 1 && <Select label="Year" value={year} onChange={setYear} options={[{ value: '', label: 'All years' }, ...years.map((y) => ({ value: String(y), label: String(y) }))]} />}
+            <Select label="Sort papers" prefix="Sort" value={sort} onChange={(v) => setSort(v as MockSort)} options={(Object.keys(MOCK_SORT_LABELS) as MockSort[]).map((m) => ({ value: m, label: MOCK_SORT_LABELS[m] }))} />
+          </div>
+        </div>
+        {nActive > 0 && <div className="pactive"><span className="pcount">Filters on</span><button className="linkbtn" style={{ margin: 0 }} onClick={() => { setFind(''); setStatus(''); setYear('') }}>Clear all</button></div>}
+      </div>
+
       {shown.map((e) => {
-        const list = index.papers.filter((p) => p.exam === e)
-        const neg = list[0]?.negative_fraction ?? {}
+        const all = index.papers.filter((p) => p.exam === e)
+        const list = filterPapers(all, query, data.mocks, isLocked)
+        const neg = all[0]?.negative_fraction ?? {}
         const negText = Object.entries(neg).filter(([, f]) => f).map(([t, f]) => `${t.toUpperCase()} −${fmtMarks(f as number)} × marks`).join(' · ')
         return (
           <section key={e} className="grid" style={{ gap: 10 }}>
             <div className="sec-title">
-              <span>{tax.exams[e]} <span className="h-sub">{list.length} papers{negText ? ` · ${negText}` : ''}</span></span>
+              <span>{tax.exams[e]} <span className="h-sub">{list.length === all.length ? `${all.length} papers` : `${list.length} of ${all.length} papers`}{negText ? ` · ${negText}` : ''}</span></span>
               <Link to={`/exams/${e}`}>Exam page →</Link>
             </div>
             {/* exams with many papers per year (JEE shifts) get a heading per year and their own grid row so
                 same-year shifts cluster together; one-paper-per-year exams share a single grid so every
                 year's card wraps neatly side by side instead of one card per row */}
-            {list.some((p) => p.label) ? (
+            {!list.length ? <p className="muted">No papers match these filters.</p> : list.some((p) => list.some((o) => o !== p && o.year === p.year)) && sort !== 'score' ? (
               [...new Set(list.map((p) => p.year))].map((y) => (
                 <div key={y} className="grid" style={{ gap: 8 }}>
-                  <h4 className="yr-head">{y}<span className="fine"> · {list.filter((p) => p.year === y).length} papers</span></h4>
+                  <h4 className="yr-head">{y}<span className="fine"> · {list.filter((p) => p.year === y).length} paper{list.filter((p) => p.year === y).length === 1 ? '' : 's'}</span></h4>
                   <div className="mock-grid">
                     {list.filter((p) => p.year === y).map((p) => <MockCard key={p.file} p={p} />)}
                   </div>
@@ -125,7 +152,7 @@ function MockCard({ p }: { p: PaperEntry }) {
       </div>
       <div className="mc-meta mono">{p.count} Q · {p.total_marks} marks{p.duration_min ? ` · ${p.duration_min / 60} h` : ''}</div>
       {!unlocked ? (
-        <div className="mc-state muted">Unlock {p.exam} for the full paper</div>
+        <div className="mc-state muted">Unlock {shortName(index?.taxonomy, p.exam)} for the full paper</div>
       ) : act ? (
         <div className="mc-state"><span><b>{Object.keys(act.answers).length}</b> of {p.count} answered · {act.endsAt > Date.now() ? `${clock(act.endsAt - Date.now())} left` : 'time up'}</span></div>
       ) : last?.result ? (

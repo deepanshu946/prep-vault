@@ -9,6 +9,7 @@
     "dev": "vite",
     "prebuild": "npm run content",
     "build": "tsc --noEmit && vite build",
+    "postbuild": "node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "export-users": "node scripts/export-users.mjs"

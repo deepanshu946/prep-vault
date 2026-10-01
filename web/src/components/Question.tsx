@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { Md } from './Md'
 import { I } from './ui'
 import { useUnlockGate } from './gateContext'
+import { useShortcuts } from '../lib/shortcuts'
 import { evaluate, fmtMarks, isAttempted, keyText, labelsOf, marksOf, negOf, signed } from '../lib/scoring'
 import { kindOf, licenseBadge } from '../lib/content'
-import type { Question as Q, Response } from '../lib/types'
+import type { Note, QTag, Question as Q, Response } from '../lib/types'
 
 /** NTA-style on-screen numeric keypad (JEE mocks: the answer box is filled from here, not the keyboard). */
 function Keypad({ value, onChange, disabled }: { value: string; onChange: (v: string) => void; disabled: boolean }) {
@@ -42,9 +43,16 @@ export interface QuestionProps {
   /** practice, free-preview question (unlocked by quota, not owned): the written solution is a paid perk —
    * correctness feedback (verdict, correct-option highlight) still shows, only the explanation is upsold. */
   solutionLocked?: { exam: string; examName: string }
+  /** Keyboard: what the arrow keys / Enter (after checking) / M do on this screen. Practice and mocks pass these; review leaves shortcuts off. */
+  /** Practice only: this question's private note and tags, and how to save a change. */
+  note?: Note
+  onNote?: (n: { note: string; tags: QTag[] }) => void
+  nav?: { next?: () => void; prev?: () => void; mark?: () => void }
 }
 
-export function Question({ q, label, mode, response, onResponse, onCheck, crumbs, marked, locked, bookmarked, onBookmark, onReport, solutionLocked }: QuestionProps) {
+export function Question({ q, label, mode, response, onResponse, onCheck, crumbs, marked, locked, bookmarked, onBookmark, onReport, solutionLocked, nav, note, onNote }: QuestionProps) {
+  const [noteOpen, setNoteOpen] = useState(false)
+  const [draft, setDraft] = useState(note?.note ?? '')
   const gate = useUnlockGate()
   const [checked, setChecked] = useState(false)
   const [sol, setSol] = useState(mode === 'review')
@@ -73,6 +81,20 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
       onResponse(cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i].sort((a, b) => a - b))
     } else onResponse(response === i ? null : i)
   }
+  useShortcuts((a) => {
+    switch (a.type) {
+      case 'opt': if (a.i < opts.length && !disabled) { pick(a.i); return true } return false
+      case 'enter':
+        if (mock) { nav?.next?.(); return !!nav?.next }
+        if (!done) { if (!attempted) return false; setChecked(true); onCheck?.(); return true }
+        nav?.next?.(); return !!nav?.next
+      case 'next': nav?.next?.(); return !!nav?.next
+      case 'prev': nav?.prev?.(); return !!nav?.prev
+      case 'solution': if (mock) return false; setSol((x) => !x); return true
+      case 'bookmark': onBookmark?.(); return !!onBookmark
+      case 'mark': nav?.mark?.(); return !!nav?.mark
+    }
+  }, mode !== 'review' && !locked)
   const isSel = (i: number) => (Array.isArray(response) ? response.includes(i) : response === i)
   const keys = new Set<number>(q.answer == null || q.type === 'nat' ? [] : Array.isArray(q.answer) ? q.answer : [q.answer as number])
 
@@ -169,6 +191,21 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
                 {q.solution ? <Md>{q.solution}</Md> : <p className="muted">No written solution yet.</p>}
               </div>
             )
+          )}
+          {onNote && (
+            <div className="q-notes">
+              <div className="q-tags">
+                {(['confused', 'revisit'] as QTag[]).map((t) => {
+                  const on = !!note?.tags.includes(t)
+                  return <button key={t} type="button" className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => onNote({ note: note?.note ?? draft, tags: on ? (note?.tags ?? []).filter((x) => x !== t) : [...(note?.tags ?? []), t] })}>{t === 'confused' ? 'Confused' : 'Revisit'}</button>
+                })}
+                {!noteOpen && !note?.note && <button type="button" className="chip" onClick={() => setNoteOpen(true)}>+ Add a note</button>}
+              </div>
+              {(noteOpen || !!note?.note) && (
+                <textarea className="input q-note" rows={3} maxLength={2000} placeholder="Your private note: a trick, a formula, why you slipped…" aria-label="Private note" value={draft}
+                  onChange={(e) => setDraft(e.target.value)} onBlur={() => { if (draft !== (note?.note ?? '')) onNote({ note: draft, tags: note?.tags ?? [] }) }} />
+              )}
+            </div>
           )}
           {report !== 'closed' && onReport && (
             <div className="report">

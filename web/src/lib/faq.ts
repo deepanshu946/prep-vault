@@ -1,4 +1,4 @@
-import { FREE_MOCKS_PER_EXAM, FREE_QUESTIONS_PER_CHAPTER, TRIAL_DAYS } from './paywall'
+import { FREE_MOCKS_PER_EXAM, FREE_QUESTIONS_PER_CHAPTER, PACK_PRICE_INR, TRIAL_DAYS } from './paywall'
 
 export const SUPPORT_EMAIL = 'support@prepvault.online'
 
@@ -10,6 +10,10 @@ export const FAQ: { title: string; items: { q: string; a: string }[] }[] = [
     { q: 'What is in the free preview?', a: `${FREE_QUESTIONS_PER_CHAPTER} questions in every chapter and ${FREE_MOCKS_PER_EXAM} full past-paper mocks for each exam. Step-by-step solutions and the rest of the question bank need the exam unlocked.` },
     { q: 'Do I need an account to try it?', a: 'No. You can open the free preview as a guest, and your progress is saved in that browser. Sign in to keep it across devices and to start the free trial.' },
     { q: 'What happens when my free trial ends?', a: 'Every exam drops back to its free preview until you unlock it. Your progress, history and bookmarks are kept, so nothing you did is lost.' },
+  ] },
+  { title: 'Pricing', items: [
+    { q: 'How much does it cost?', a: `Unlocking an exam is ₹${PACK_PRICE_INR[1]} for one exam, ₹${PACK_PRICE_INR[2]} for a pack of two exams or ₹${PACK_PRICE_INR[4]} for a pack of four. Prices are in Indian rupees (INR) and you pay once. You can try every exam first, free: a preview of ${FREE_QUESTIONS_PER_CHAPTER} questions per chapter and ${FREE_MOCKS_PER_EXAM} mocks, and a ${TRIAL_DAYS}-day free trial of everything.` },
+    { q: 'What do I get when I unlock an exam?', a: 'Lifetime access to that exam: every past paper as a timed mock, the full chapter-wise question bank, step-by-step solutions, and the dashboard for that exam. "Lifetime" means for as long as Prep Vault is operated. Features we add later for that exam are included.' },
   ] },
   { title: 'Payments', items: [
     { q: 'Is it a subscription?', a: 'No. It is a one-time payment per exam (or per pack of exams), with no renewals. You keep access for as long as Prep Vault runs.' },

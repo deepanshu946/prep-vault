@@ -6,6 +6,7 @@ import { Loading } from '../components/ui'
 import { chapterOf, loadFile, mockPath, plain, sourceTag } from '../lib/content'
 import { fmtMarks, keyText, negOf, responseText, scorePaper, signed, type Status } from '../lib/scoring'
 import { fmtDur } from '../lib/stats'
+import { byTopic, previousAttempt, sectionTime } from '../lib/resultAnalysis'
 import type { ContentFile } from '../lib/types'
 
 const f2 = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(2)}` : v.toFixed(2))
@@ -33,6 +34,10 @@ export function Results() {
   const nth = data.mocks.filter((m) => m.file === s.file && m.submittedAt && m.submittedAt <= s.submittedAt!).length
   const t = (id: string) => s.timeMs[id] ?? 0
   const avg = per.length ? per.reduce((a, p) => a + t(p.q.id), 0) / per.length : 0
+  const prev = previousAttempt(data.mocks, s)
+  const prevAcc = prev?.result && prev.result.correct + prev.result.wrong > 0 ? (100 * prev.result.correct) / (prev.result.correct + prev.result.wrong) : null
+  const topics = byTopic(per)
+  const secTimes = sectionTime(per, secs.map((x) => ({ id: x.id, name: x.name })), s.timeMs, doc.meta.duration_min ?? 0)
   const wrongNeg = per.filter((p) => p.marks < 0).length
   const shown = per.filter((p) => filter === 'all' || (filter === 'marked' ? s.marked.includes(p.q.id) : p.status === filter))
   const openP = per.find((p) => p.q.id === open)
@@ -81,6 +86,61 @@ export function Results() {
           <tfoot><tr><td>Total</td><td>{total.attempted} / {total.count - total.dropped}</td><td>{total.correct}</td><td>{total.wrong}</td><td>+{total.earned.toFixed(2)}</td><td className="n">{f2(total.negative)}</td><td>{total.score.toFixed(2)} / {total.max}</td><td>{fmtDur(avg)}</td></tr></tfoot>
         </table></div>
       </div>
+
+      {(prev || topics.length > 0) && (
+        <div className="res-two">
+          {prev && (
+            <div className="card pad">
+              <div className="sec-title"><span>Compared with your last attempt</span></div>
+              <div className="cmp">
+                {([
+                  ['Score', `${(s.result?.score ?? total.score).toFixed(1)}`, (s.result?.score ?? total.score) - prev.result!.score, (d: number) => `${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(1)}`],
+                  ['Accuracy', total.attempted ? `${Math.round((100 * total.correct) / total.attempted)}%` : '—', prevAcc != null && total.attempted ? (100 * total.correct) / total.attempted - prevAcc : null, (d: number) => `${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(0)} pts`],
+                  ['Time used', fmtDur(used), -(used - (prev.submittedAt! - prev.startedAt)), (d: number) => `${d >= 0 ? '' : '+'}${fmtDur(Math.abs(d))} ${d >= 0 ? 'faster' : 'slower'}`],
+                ] as [string, string, number | null, (d: number) => string][]).map(([label, val, d, fmtD]) => (
+                  <div key={label}><span className="fine">{label}</span><b className="mono">{val}</b>{d != null && <span className={`delta ${d >= 0 ? 'up' : 'down'}`}>{d >= 0 ? '▲' : '▼'} {fmtD(d)}</span>}</div>
+                ))}
+              </div>
+              <p className="fine" style={{ marginTop: 8 }}>Last attempt: {prev.result!.score.toFixed(1)} / {prev.result!.total} on {new Date(prev.submittedAt!).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}. <Link to={`/result/${prev.id}`}>Open it</Link></p>
+            </div>
+          )}
+          {topics.length > 0 && (
+            <div className="card pad">
+              <div className="sec-title"><span>By topic</span><span className="fine">weakest first</span></div>
+              <div className="strength">
+                {topics.slice(0, 8).map((r) => (
+                  <Link key={`${r.subject}/${r.chapter}`} className="srow wide" to={`/practice/${r.subject}/${r.chapter}?status=wrong`} title="Practise this chapter's mistakes">
+                    <span className="clamp1">{chapterOf(index.taxonomy, r.subject, r.chapter).chapter?.name ?? r.chapter}</span>
+                    <span className="track"><i style={{ width: `${(r.acc ?? 0) * 100}%`, background: `var(--${r.acc == null ? 'nv' : r.acc >= 0.7 ? 'ok' : r.acc >= 0.5 ? 'warn' : 'bad'})` }} /></span>
+                    <span className={`acc ${r.acc == null ? 'na' : r.acc >= 0.7 ? 'hi' : r.acc >= 0.5 ? 'mid' : 'lo'}`}>{r.acc == null ? '—' : `${Math.round(r.acc * 100)}%`}</span>
+                    <span className="cov">{r.right}✓ {r.wrong}✗ {r.skipped}–</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {secTimes.length > 1 && (
+        <div className="card pad">
+          <div className="sec-title"><span>Time by section</span><span className="fine">used vs a fair share of {doc.meta.duration_min} min</span></div>
+          <div className="strength">
+            {secTimes.map((r) => {
+              const max = Math.max(...secTimes.map((x) => Math.max(x.usedMs, x.fairMs)), 1)
+              return (
+                <div className="srow wide" key={r.id}>
+                  <span className="clamp1">{r.name}</span>
+                  <span className="track dual"><i className="fair" style={{ width: `${(100 * r.fairMs) / max}%` }} /><i style={{ width: `${(100 * r.usedMs) / max}%`, background: r.usedMs > r.fairMs * 1.15 ? 'var(--warn)' : 'var(--accent)' }} /></span>
+                  <span className="acc na" />
+                  <span className="cov">{fmtDur(r.usedMs)} / {fmtDur(r.fairMs)}</span>
+                </div>
+              )
+            })}
+          </div>
+          <p className="fine" style={{ marginTop: 8 }}>The pale bar is a fair share of the clock for that section, by its marks. Orange means you spent over 15% more than that.</p>
+        </div>
+      )}
 
       <div className="card pad chart">
         <div className="sec-title"><span>Time per question</span>

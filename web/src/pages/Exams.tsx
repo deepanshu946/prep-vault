@@ -1,22 +1,27 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { useApp, useOwnedExams } from '../state'
-import { PaperList, SyllabusTree, shortName } from '../components/ui'
+import { Loading, PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
 import { hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import { Catalog } from '../components/Catalog'
+import { paperTitle } from '../lib/content'
+import { PACK_PRICE_INR, TRIAL_DAYS } from '../lib/paywall'
+import { examFaq } from '../lib/examFaq'
+import { useTitle } from '../lib/useTitle'
 
 /** /exams: every exam we track, grouped by field, on-site or not. */
 export function ExamsCatalog() {
+  useTitle('All exams: syllabus, pattern & practice')
   const { index } = useApp()
   const [count, setCount] = useState<number | null>(null)
   useEffect(() => { loadExamsCatalog().then((c) => setCount(c.exams.length)) }, [])
-  if (!index) return <p className="muted app-body">Loading exams…</p>
+  if (!index) return <Loading what="Loading exams" />
   return (
     <div className="grid" style={{ gap: 18 }}>
       <div className="page-head">
         <span className="eyebrow">Exams</span>
-        <h2>Every exam we cover</h2>
+        <h1>Every exam we cover</h1>
         <p>Syllabus, pattern, dates and eligibility for {count ?? 'all'} competitive exams — with practice and full mocks wherever we've built them.</p>
       </div>
       <Catalog />
@@ -31,6 +36,7 @@ export function ExamDetail() {
   const owned = useOwnedExams()
   const [info, setInfo] = useState<ExamInfo | null>(null)
   const [notFound, setNotFound] = useState(false)
+  useTitle(info ? `${info.name} syllabus, pattern & practice` : undefined)
 
   useEffect(() => {
     setInfo(null); setNotFound(false)
@@ -39,7 +45,7 @@ export function ExamDetail() {
 
   if (!index) return null
   if (notFound) return <Navigate to="/exams" replace />
-  if (!info) return <p className="muted app-body">Loading…</p>
+  if (!info) return <Loading what="Loading exam" />
 
   const live = hasPractice(index, id)
   const papers = index.papers.filter((p) => p.exam === id)
@@ -47,6 +53,7 @@ export function ExamDetail() {
   const qCount = Object.values(index.counts[id] ?? {}).reduce((s, c) => s + c.n, 0)
   const isOwned = owned.includes(id)
   const next = nextEvent(info)
+  const faq = examFaq(info)
   const neg = (m: number[], f = 0) => (f ? m.map((x) => `−${fmtMarks(x * f)}`).join(' or ') : '0')
 
   return (
@@ -66,6 +73,7 @@ export function ExamDetail() {
           <div className="detail-cta">
             <Link className="btn primary lg" to={`/practice/${id}`}>Start free practice →</Link>
             {!isOwned && <Link className="btn lg" to={`/exams/${id}/unlock`}>Unlock full exam</Link>}
+            {!isOwned && <p className="price-note">Full access <b>₹{PACK_PRICE_INR[1]}</b> one-time, lifetime. 2 exams ₹{PACK_PRICE_INR[2]} · 4 exams ₹{PACK_PRICE_INR[4]}. Every exam has a free preview and a {TRIAL_DAYS}-day free trial.</p>}
           </div>
         )}
       </div>
@@ -85,7 +93,7 @@ export function ExamDetail() {
           {live && latest ? (
             <div className="dsec">
               <h2>Pattern &amp; marking</h2>
-              <p className="fine" style={{ marginBottom: 8 }}>From the {latest.label ? `${latest.year} · ${latest.label}` : latest.year} paper on this site.</p>
+              <p className="fine" style={{ marginBottom: 8 }}>From the {paperTitle(latest)} paper on this site.</p>
               <div className="tscroll">
                 <table className="pattern">
                   <thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Marks each</th><th>Negative</th></tr></thead>
@@ -149,7 +157,6 @@ export function ExamDetail() {
                   </details>
                 ))}
               </div>
-              {info.syllabus_source && <p className="fine" style={{ marginTop: 8 }}>Source: {info.syllabus_source}</p>}
             </div>
           ) : null}
 
@@ -167,6 +174,13 @@ export function ExamDetail() {
             <div className="dsec">
               <div className="sec-title"><span>Practice on Prep Vault</span><Link to="/mocks">See all mocks →</Link></div>
               <PaperList papers={papers.slice(0, 6)} />
+            </div>
+          )}
+
+          {faq.length > 0 && (
+            <div className="dsec">
+              <h2>Frequently asked questions</h2>
+              <div className="faq">{faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
             </div>
           )}
         </div>

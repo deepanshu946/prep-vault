@@ -1,14 +1,20 @@
 import { Link, useSearchParams } from 'react-router'
+import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { LineChart, SHORT } from '../components/ui'
+import { Select } from '../components/Select'
 import { MockAnalysis } from '../components/MockAnalysis'
 import { StudyPatterns } from '../components/StudyPatterns'
+import { GoalCard, RevisionCard } from '../components/StudyCards'
+import { BookmarksCard } from '../components/BookmarksCard'
+import { ReadinessCard } from '../components/Readiness'
 import { chapterOf } from '../lib/content'
 import { DAY, acc, accCls, ago, dayKey, examBreakdown, fmtDur, groupBy, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 
 const COLORS = ['var(--accent)', 'var(--eosin)', 'var(--ok)', 'var(--warn)']
 
 export function Dashboard() {
+  useTitle('Your progress')
   const { data, index } = useApp()
   const focus = useFocus(), activeExam = useActiveExam()
   const [sp, setSp] = useSearchParams()
@@ -66,17 +72,14 @@ export function Dashboard() {
       <button role="tab" aria-selected={view === 'all'} className={`chip ${view === 'all' ? 'on' : ''}`} onClick={() => setSp({ exam: 'all' })}>All exams</button>
       {focus.map((e) => <button key={e} role="tab" aria-selected={view === e} className={`chip ${view === e ? 'on' : ''}`} onClick={() => setSp({ exam: e })}>{SHORT[e] ?? tax.exams[e]}</button>)}
       {others.length > 0 && (
-        <select className="chip" aria-label="Other exams" value={others.includes(view) ? view : ''} onChange={(ev) => ev.target.value && setSp({ exam: ev.target.value })}>
-          <option value="">+ {others.length} more</option>
-          {others.map((e) => <option key={e} value={e}>{SHORT[e] ?? tax.exams[e]}</option>)}
-        </select>
+        <Select variant="chip" label="Other exams" placeholder={`+ ${others.length} more`} active={others.includes(view)} value={others.includes(view) ? view : ''} onChange={(v) => v && setSp({ exam: v })} options={others.map((e) => ({ value: e, label: SHORT[e] ?? tax.exams[e] }))} />
       )}
     </div>
   )
 
   if (!mine.length && !data.mocks.some((m) => m.submittedAt)) return (
     <div className="grid" style={{ gap: 16 }}>
-      <div className="page-head"><span className="eyebrow">Dashboard</span><h2>Your progress</h2></div>
+      <div className="page-head"><span className="eyebrow">Dashboard</span><h1>Your progress</h1></div>
       {tabs}
       <div className="card pad empty-dash">
         <h3>Nothing to chart yet</h3>
@@ -89,7 +92,7 @@ export function Dashboard() {
   return (
     <div>
       <div className="row between" style={{ marginBottom: 14 }}>
-        <div className="page-head"><span className="eyebrow">Dashboard</span><h2>Your progress</h2></div>
+        <div className="page-head"><span className="eyebrow">Dashboard</span><h1>Your progress</h1></div>
         <span className="fine">Showing: {viewName}</span>
       </div>
       {tabs}
@@ -100,7 +103,7 @@ export function Dashboard() {
         <div className="card kpi"><div className="eyebrow">Time spent</div><div className="v">{fmtDur(ms)}</div><div className="d">{fmtDur(msMonth)} this month · {mine.length ? fmtDur(ms / mine.length) : '—'} per question</div></div>
       </div>
       {view === 'all' && breakdown.length > 0 && (
-        <div className="card pad" style={{ marginBottom: 14 }}>
+        <div className="card pad" style={{ marginBottom: 16 }}>
           <div className="sec-title"><span>By exam</span></div>
           <div className="tscroll">
             <table className="pattern breakdown">
@@ -117,7 +120,8 @@ export function Dashboard() {
         </div>
       )}
       <div className="dash">
-        <div className="card pad c7">
+        <div className="c7 grid" style={{ alignContent: 'start' }}>
+        <div className="card pad">
           <div className="sec-title"><span>Chapter strength</span><span className="band-legend"><span><i style={{ background: 'var(--bad)' }} />&lt;55%</span><span><i style={{ background: 'var(--warn)' }} />55–70%</span><span><i style={{ background: 'var(--ok)' }} />≥70%</span></span></div>
           <div className="strength">
             {chapters.map((c) => (
@@ -131,6 +135,8 @@ export function Dashboard() {
             {!chapters.length && <p className="muted">Practise some questions to see chapter strength.</p>}
           </div>
           <p className="fine" style={{ marginTop: 10 }}>Bar = accuracy over all attempts; right column = solved / total. Faded bars have fewer than 20 attempts, so read them as provisional.</p>
+        </div>
+          <RevisionCard exam={view === 'all' ? null : view} showEmpty />
         </div>
         <div className="c5 grid" style={{ alignContent: 'start' }}>
           <div className="card pad">
@@ -149,6 +155,8 @@ export function Dashboard() {
             <div className="heat">{days.map((d) => { const n = perDay.get(dayKey(d)) ?? 0; return <i key={d} className={lvl(n) ? `l${lvl(n)}` : ''} title={`${dayKey(d)}: ${n} questions`} style={d > now ? { visibility: 'hidden' } : undefined} /> })}</div>
             <div className="row" style={{ gap: 4, fontSize: 11, color: 'var(--faint)', marginTop: 6 }}>less <span className="heat" style={{ gridTemplateRows: '1fr', display: 'inline-grid' }}><i /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /></span> more</div>
           </div>
+          <GoalCard />
+          <ReadinessCard exams={view === 'all' ? focus.slice(0, 3) : [view]} />
         </div>
         <div className="card pad c6 chart">
           <div className="sec-title"><span>Accuracy trend · weekly</span><span className="lg"><span><i style={{ background: 'var(--accent)' }} />weekly</span><span><i style={{ background: 'var(--faint)' }} />70% goal</span></span></div>
@@ -156,7 +164,7 @@ export function Dashboard() {
         </div>
         <div className="card pad c6 chart">
           <div className="sec-title"><span>Mock score history · % of max</span><span className="lg">{mExams.map((e, i) => <span key={e}><i style={{ background: COLORS[i % COLORS.length] }} />{SHORT[e] ?? e}</span>)}</span></div>
-          {done.length ? <LineChart series={series} labels={done.map((m) => new Date(m.submittedAt!).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))} min={-20} max={100} ticks={[0, 25, 50, 75, 100]} fmt={(v) => `${v}`} /> : <p className="muted">Finish a mock to start the history. <Link to="/mocks">Pick a paper →</Link></p>}
+          {done.length ? <LineChart series={series} labels={[]} xs={done.map((m) => m.submittedAt!)} min={-20} max={100} ticks={[0, 25, 50, 75, 100]} fmt={(v) => `${v}`} /> : <p className="muted">Finish a mock to start the history. <Link to="/mocks">Pick a paper →</Link></p>}
         </div>
         <MockAnalysis mocks={done} />
         <StudyPatterns attempts={mine} tax={tax} />
@@ -164,13 +172,7 @@ export function Dashboard() {
           <div className="sec-title"><span>Recent activity</span></div>
           <div className="feed">{feed.map((f) => <div key={f.k}><span className="when">{when(f.at)}</span><span>{f.text}</span></div>)}{!feed.length && <p className="muted">Nothing yet.</p>}</div>
         </div>
-        <div className="card pad c6">
-          <div className="sec-title"><span>Bookmarks</span><span className="fine">{data.bookmarks.length}</span></div>
-          <div className="feed">
-            {[...data.bookmarks].reverse().map((b) => <div key={b.qid}><span className="pill">{b.tag}</span><Link to={`/practice/${b.subject}/${b.chapter}?q=${encodeURIComponent(b.qid)}`}>{b.label}</Link></div>)}
-            {!data.bookmarks.length && <p className="muted">No bookmarks yet.</p>}
-          </div>
-        </div>
+        <div className="c6"><BookmarksCard limit={5} /></div>
       </div>
     </div>
   )

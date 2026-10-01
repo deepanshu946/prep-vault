@@ -100,7 +100,7 @@ export const contentUrl = (u: string) => (/^img\//.test(u) ? `${SB && IMG ? IMG 
 /** Route of a paper's mock. JEE has many papers (shifts) per year, so those carry their own slug. */
 export const mockPath = (p: { exam: string; year: number; paper?: string }) => `/mock/${p.exam}/${p.paper ?? p.year}`
 /** "2026 · 21 Jan, Shift 1" for multi-paper exams, plain year otherwise. */
-export const paperTitle = (p: { year: number; label?: string }) => (p.label ? `${p.year} · ${p.label}` : String(p.year))
+export const paperTitle = (p: { year: number; label?: string }) => (p.label && p.label !== String(p.year) ? `${p.year} · ${p.label}` : String(p.year))
 
 export const examsOf = (q: Question) => (q.meta?.exam ? [q.meta.exam] : q.exam_tags ?? [])
 

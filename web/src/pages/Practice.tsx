@@ -1,15 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { useUnlockGate } from '../components/gateContext'
 import { Question } from '../components/Question'
+import { Select } from '../components/Select'
 import { Md } from '../components/Md'
-import { Bar, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
+import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
 import { chapterOf, examsOf, kindOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
-import { acc, latestByQ, pct } from '../lib/stats'
+import { acc, fmtDur, latestByQ, pct } from '../lib/stats'
+import { revisionQueue } from '../lib/revision'
+import { ATT_LABELS, SORT_LABELS, attemptInfo, matchesAtt, sortQuestions, yearOf, type AttFilter, type SortMode } from '../lib/practiceFilters'
+import type { Note, QTag } from '../lib/types'
 import { freeQuestionIds, hasFullAccess, isQuestionUnlocked, unlockExamFor } from '../lib/paywall'
-import type { Kind, Question as Q, Response } from '../lib/types'
+import type { Attempt, Kind, Question as Q, Response } from '../lib/types'
 
 /** /practice: pick one of your exams. Each exam has its own sections (see PracticeExam). */
 export function PracticeIndex() {
@@ -20,7 +24,7 @@ export function PracticeIndex() {
   if (active) return <Navigate to={`/practice/${active}`} replace />
   return (
     <div className="grid" style={{ gap: 18 }}>
-      <div className="page-head"><span className="eyebrow">Practice</span><h2>Choose an exam</h2>
+      <div className="page-head"><span className="eyebrow">Practice</span><h1>Choose an exam</h1>
         <p>For each exam, practise previous year papers or the question bank, both organised by that exam's syllabus. Change your exams on <Link to="/">Home</Link>.</p></div>
       <div className="grid g-2">
         {targets.map((e) => {
@@ -55,12 +59,10 @@ function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
   const targets = useTargets()
   if (!index) return null
   const tabs = targets.includes(exam) ? targets : [...targets, exam]
-  const syl = index.taxonomy.exam_syllabus?.[exam]
   return (
     <>
       {kind && <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">Practice</Link> › <Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link> › <b>{KINDS[kind].name}</b></div>}
-      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h2>{index.taxonomy.exams[exam]}</h2>
-        {syl?.source && <p>{kind ? `${KINDS[kind].name} follow` : 'Sections follow'} the {syl.source}.</p>}</div>
+      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h1>{index.taxonomy.exams[exam]}</h1></div>
       {tabs.length > 1 && (
         <nav className="tabs" aria-label="Your exams">
           {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={kind ? `/practice/${e}/${kind}` : `/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
@@ -127,8 +129,13 @@ export function PracticeKind({ kind }: { kind: Kind }) {
 /** Rows rendered per page in the question list; each row parses markdown+KaTeX, so long lists (chapters/sections can
  * run into the thousands) render this many at a time instead of freezing the tab on navigation. "Load more" grows it. */
 const PAGE_SIZE = 100
-const STATUS = ['all', 'unsolved', 'wrong', 'bookmarked'] as const
 const TYPES = ['mcq', 'msq', 'nat'] as const
+const TAG_FILTERS: [string, string][] = [['confused', 'Confused'], ['revisit', 'Revisit'], ['note', 'Has a note']]
+
+/** A collapsible group in the filter panel; the badge shows how many of its filters are on. */
+function FGroup({ title, n, children }: { title: string; n: number; children: React.ReactNode }) {
+  return <details className="fgroup" open><summary><span>{title}</span>{n > 0 && <b className="fbadge">{n}</b>}</summary><div className="fbody">{children}</div></details>
+}
 const csv = (s: string | null) => (s ? s.split(',').filter(Boolean) : [])
 
 /** Practice list for one chapter (/practice/:subject/:chapter) or a whole exam section (/practice/:exam/s/:section). */
@@ -156,10 +163,11 @@ function useStopwatch(qid: string) {
   const [hidden, setHidden] = useState(() => { try { return localStorage.getItem(TIMER_KEY) === '1' } catch { return false } })
   const [running, setRunning] = useState(true)
   const [ms, setMs] = useState(0)
+  const [frozen, setFrozen] = useState(false) // the answer was submitted: the time is final
   const elapsed = useRef(0)   // ms banked while paused; refs update synchronously, state does not
   const from = useRef(Date.now())
 
-  useEffect(() => { elapsed.current = 0; from.current = Date.now(); setMs(0); setRunning(true) }, [qid])
+  useEffect(() => { elapsed.current = 0; from.current = Date.now(); setMs(0); setRunning(true); setFrozen(false) }, [qid])
   useEffect(() => {
     if (!running) return
     from.current = Date.now() - elapsed.current
@@ -168,10 +176,17 @@ function useStopwatch(qid: string) {
   }, [running, qid])
 
   return {
-    ms, running, hidden,
+    ms, running, hidden, frozen,
+    /** Submitting the answer stops the clock for good on this question. */
+    freeze() {
+      if (frozen) return
+      elapsed.current = running ? Date.now() - from.current : elapsed.current
+      setMs(elapsed.current); setRunning(false); setFrozen(true)
+    },
     /** exact elapsed time right now, without waiting for the next tick */
     read: () => (running ? Date.now() - from.current : elapsed.current),
     toggleRun() {
+      if (frozen) return
       if (running) { elapsed.current = Date.now() - from.current; setMs(elapsed.current) }
       setRunning(!running)
     },
@@ -185,18 +200,56 @@ function useStopwatch(qid: string) {
 
 function TimerChip({ sw }: { sw: ReturnType<typeof useStopwatch> }) {
   return (
-    <span className={`tchip${sw.running ? '' : ' paused'}`} title={sw.hidden ? 'Timer is running, but hidden' : 'Time on this question'}>
+    <span className={`tchip${sw.running ? '' : ' paused'}${sw.frozen ? ' frozen' : ''}`} title={sw.frozen ? 'Answer submitted: this is your time' : sw.hidden ? 'Timer is running, but hidden' : 'Time on this question'}>
       <span className="tval">{sw.hidden ? '\u2022\u2022:\u2022\u2022' : mmss(sw.ms)}</span>
-      <button className="ibtn sm" onClick={sw.toggleRun} aria-label={sw.running ? 'Pause timer' : 'Start timer'}>{sw.running ? ICON.pause : ICON.play}</button>
+      <button className="ibtn sm" onClick={sw.toggleRun} disabled={sw.frozen} aria-label={sw.frozen ? 'Timer stopped, answer submitted' : sw.running ? 'Pause timer' : 'Start timer'}>{sw.running ? ICON.pause : ICON.play}</button>
       <button className="ibtn sm" onClick={sw.toggleHidden} aria-label={sw.hidden ? 'Show timer' : 'Hide timer'} aria-pressed={sw.hidden}>{sw.hidden ? ICON.eyeOff : ICON.eye}</button>
     </span>
+  )
+}
+
+/** A recap of this visit: how many you answered, how well, how long, and the ones you missed (with a one-tap "add to revisit"). */
+function SessionSummary({ attempts, qs, onClose, onOpen, onRevisit }: { attempts: Attempt[]; qs: Q[]; onClose: () => void; onOpen: (qid: string) => void; onRevisit: (ids: string[]) => void }) {
+  const n = attempts.length, ok = attempts.filter((a) => a.ok).length, ms = attempts.reduce((t, a) => t + a.ms, 0)
+  const missed = [...latestByQ(attempts).values()].filter((a) => !a.ok)
+  const byId = new Map(qs.map((q) => [q.id, q]))
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', h)
+    return () => document.removeEventListener('keydown', h)
+  }, [onClose])
+  return (
+    <div className="modal-back" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
+      <div className="modal recap" role="dialog" aria-modal="true" aria-labelledby="recap-h">
+        <div className="row between"><h3 id="recap-h">Session recap</h3><button className="ibtn" aria-label="Close" onClick={onClose}>×</button></div>
+        <div className="recap-stats">
+          <div><b>{n}</b><span>answered</span></div>
+          <div><b>{n ? Math.round((100 * ok) / n) : 0}%</b><span>correct</span></div>
+          <div><b>{fmtDur(ms)}</b><span>time spent</span></div>
+          <div><b>{n ? fmtDur(ms / n) : '—'}</b><span>per question</span></div>
+        </div>
+        {missed.length ? (
+          <>
+            <h4>Missed ({missed.length})</h4>
+            <div className="recap-list">
+              {missed.slice(0, 8).map((a) => { const q = byId.get(a.qid); return q ? <button key={a.qid} onClick={() => { onOpen(a.qid); onClose() }}><Md inline className="stem">{stemPreview(q.stem)}</Md><span className="fine">Open</span></button> : null })}
+              {missed.length > 8 && <span className="fine">+ {missed.length - 8} more</span>}
+            </div>
+          </>
+        ) : <p className="muted">{n ? 'No mistakes this session. Nicely done.' : ''}</p>}
+        <div className="row" style={{ justifyContent: 'flex-end' }}>
+          {missed.length > 0 && <button className="btn" onClick={() => { onRevisit(missed.map((a) => a.qid)); onClose() }}>Add {missed.length} to revisit</button>}
+          <button className="btn primary" onClick={onClose}>Keep practising</button>
+        </div>
+      </div>
+    </div>
   )
 }
 
 export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const { subject = '', chapter = '', exam: sectionExam = '', section = '' } = useParams()
   const [sp, setSp] = useSearchParams()
-  const { index, data, addAttempts, toggleBookmark, report } = useApp()
+  const { index, data, addAttempts, toggleBookmark, saveNote, report } = useApp()
   const targets = useTargets()
   const [qs, setQs] = useState<Q[] | null>(null)
   const [err, setErr] = useState('')
@@ -204,7 +257,10 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const [showFilters, setShowFilters] = useState(false)
   const [focus, setFocus] = useState(false)
   const [visible, setVisible] = useState(PAGE_SIZE)
+  const [summary, setSummary] = useState(false)
+  const sessionStart = useRef(Date.now()) // the recap covers what was answered since this page opened
   const pane = useRef<HTMLDivElement>(null)
+  const [pageEl, setPageEl] = useState<HTMLDivElement | null>(null)
   const sec = index && section ? examSections(index.taxonomy, sectionExam).find((x) => x.id === section) : undefined
   const chs = useMemo(() => {
     if (!index) return []
@@ -241,7 +297,15 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   }, [qs, inScope])
   const isUnlocked = (q: Q) => isQuestionUnlocked(q, access, freeIdsByExam)
   const bms = new Set(data?.bookmarks.map((b) => b.qid))
-  const f = { ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), verified: sp.get('verified') === '1', q: sp.get('q') }
+  // questions due for revision right now (see lib/revision.ts): the "Due" filter and the Revise cards on Home and the Dashboard open this
+  const dueIds = useMemo(() => new Set(revisionQueue(data?.attempts ?? [], data?.bookmarks ?? [], data?.notes ?? []).filter((d) => d.dueAt <= Date.now()).map((d) => d.qid)), [data?.attempts, data?.bookmarks, data?.notes])
+  const { info: qInfo, avgMs } = useMemo(() => attemptInfo(data?.attempts ?? []), [data?.attempts])
+  const noteOf = useMemo(() => new Map((data?.notes ?? []).map((n) => [n.qid, n])), [data?.notes])
+  const f = {
+    ch: csv(sp.get('ch')), sub: csv(sp.get('sub')), status: sp.get('status') ?? 'all', type: csv(sp.get('type')), verified: sp.get('verified') === '1', q: sp.get('q'),
+    yr: csv(sp.get('yr')), att: csv(sp.get('att')) as AttFilter[], tag: csv(sp.get('tag')), find: sp.get('find') ?? '', sort: (sp.get('sort') ?? 'default') as SortMode, seed: sp.get('seed') ?? '1',
+  }
+  const yKey = (q: Q) => String(yearOf(q) ?? 'bank')
   const chKey = (q: Q) => `${q.subject}/${q.chapter}`
   // subtopic ids repeat across chapters, so in a section they are qualified by chapter
   const subKey = (q: Q) => (multi ? `${q.chapter}.${q.subtopic}` : q.subtopic)
@@ -251,22 +315,48 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     setSp(n, { replace: true })
   }
   // empty list = everything selected
-  const toggleIn = (k: 'ch' | 'sub' | 'type', v: string, all: string[] = []) => {
-    const cur = f[k].length ? f[k] : all
+  const toggleIn = (k: 'ch' | 'sub' | 'type' | 'yr' | 'att' | 'tag', v: string, all: string[] = []) => {
+    const cur = (f[k] as string[]).length ? (f[k] as string[]) : all
     const nxt = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]
     set(k, all.length && nxt.length === all.length ? null : nxt)
   }
 
-  const list = inScope.filter((q) => {
+  const tagOk = (q: Q, t: string) => { const n = noteOf.get(q.id); return t === 'note' ? !!n?.note.trim() : !!n?.tags.includes(t as QTag) }
+  const needle = f.find.trim().toLowerCase()
+  const filtered = inScope.filter((q) => {
     const st = latest.get(q.id)
     return (!f.ch.length || f.ch.includes(chKey(q))) && (!f.sub.length || f.sub.includes(subKey(q))) && (!f.type.length || f.type.includes(q.type)) && (!f.verified || !!q.verified) &&
-      (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)))
+      (f.status === 'all' || (f.status === 'unsolved' && !st) || (f.status === 'wrong' && st && !st.ok) || (f.status === 'bookmarked' && bms.has(q.id)) || (f.status === 'due' && dueIds.has(q.id))) &&
+      (!f.yr.length || f.yr.includes(yKey(q))) && (!f.att.length || f.att.some((a) => matchesAtt(q, a, qInfo, avgMs))) && (!f.tag.length || f.tag.some((t) => tagOk(q, t))) &&
+      (!needle || q.stem.toLowerCase().includes(needle))
   })
+  const list = useMemo(() => sortQuestions(filtered, f.sort, qInfo, avgMs, f.seed), [filtered.map((q) => q.id).join(), f.sort, f.seed, qInfo, avgMs])
   // reset how many rows are rendered whenever the scope or filters change, so a new list always starts on page one
-  const filterKey = `${scopeKey}|${exam ?? ''}|${kind ?? ''}|${f.ch.join()}|${f.sub.join()}|${f.status}|${f.type.join()}|${f.verified}`
+  const filterKey = `${scopeKey}|${exam ?? ''}|${kind ?? ''}|${f.ch.join()}|${f.sub.join()}|${f.status}|${f.type.join()}|${f.verified}|${f.yr.join()}|${f.att.join()}|${f.tag.join()}|${f.find}|${f.sort}|${f.seed}`
   useEffect(() => { setVisible(PAGE_SIZE) }, [filterKey])
   const shown = list.slice(0, visible)
   const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list.find(isUnlocked) ?? list[0]
+  // Workspace layout (desktop): the page itself does not scroll. The practice area is sized to exactly the space under the
+  // header and toolbar, and the filters, question list and question pane each scroll inside their own box, so the end of
+  // every column is always on screen and scrolling one never moves another. Phones and tablets keep the normal page flow.
+  useLayoutEffect(() => {
+    const el = pageEl
+    if (!el) return
+    const mq = matchMedia('(min-width:1101px)')
+    const root = document.documentElement
+    const fit = () => {
+      if (!mq.matches || focus) { el.style.height = ''; root.classList.remove('ws-lock'); return }
+      root.classList.add('ws-lock')
+      window.scrollTo(0, 0)
+      el.style.height = `${Math.max(440, window.innerHeight - el.getBoundingClientRect().top - 14)}px`
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    mq.addEventListener('change', fit)
+    const ro = new ResizeObserver(fit) // banners above (guest, trial, offline) can appear or go away
+    ro.observe(document.body)
+    return () => { window.removeEventListener('resize', fit); mq.removeEventListener('change', fit); ro.disconnect(); el.style.height = ''; root.classList.remove('ws-lock') }
+  }, [pageEl, focus])
   const sw = useStopwatch(open?.id ?? '')   // declared here: needs `open`, and must stay above the early returns
   // Esc leaves focus mode, F enters/leaves it (ignored while typing in a field)
   useEffect(() => {
@@ -300,7 +390,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const a = acc(solved.map((q) => latest.get(q.id)!))
   const count = (pred: (q: Q) => boolean) => inScope.filter(pred).length
   const idx = open ? list.findIndex((q) => q.id === open.id) : -1
-  const next = list[idx + 1]
+  const next = list[idx + 1], prev = idx > 0 ? list[idx - 1] : undefined
   // stepping past the loaded page with "Next question" grows it so the list scrolls into view instead of going blank
   const goNext = () => {
     if (!next) return
@@ -308,14 +398,43 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     setVisible((v) => (idx + 2 > v ? Math.ceil((idx + 2) / PAGE_SIZE) * PAGE_SIZE : v))
   }
 
+  const goPrev = () => { if (prev) set('q', prev.id) }
   const check = () => {
     if (!open) return
     if (!f.q) set('q', open.id) // keep it open even if the status filter would now hide it
     addAttempts([{ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, subtopic: open.subtopic, exams: examsOf(open), ok: isCorrect(open, resp), at: Date.now(), ms: Math.min(sw.read(), 600000), mode: 'practice' }])
+    sw.freeze()
   }
 
+  // ---- toolbar: quick presets, active-filter chips, session recap ----
+  const PRESETS: [string, string, number][] = [
+    ['all', 'All', inScope.length], ['unsolved', 'Unsolved', count((q) => !latest.has(q.id))], ['wrong', 'My mistakes', count((q) => { const st = latest.get(q.id); return !!st && !st.ok })],
+    ['due', 'Due', count((q) => dueIds.has(q.id))], ['bookmarked', 'Bookmarked', count((q) => bms.has(q.id))],
+  ]
+  const yearOpts = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const q of inScope) m.set(yKey(q), (m.get(yKey(q)) ?? 0) + 1)
+    return [...m].sort((x, y) => (x[0] === 'bank' ? 1 : y[0] === 'bank' ? -1 : Number(y[0]) - Number(x[0])))
+  }, [inScope])
+  const subNames = new Map(chs.flatMap((c) => Object.entries(c.ch.subtopics).map(([id, name]) => [multi ? `${c.ch.id}.${id}` : id, name] as const)))
+  const without = (k: 'ch' | 'sub' | 'yr' | 'att' | 'tag' | 'type', v: string) => set(k, (f[k] as string[]).filter((x) => x !== v))
+  const activeChips: { key: string; label: string; remove: () => void }[] = [
+    ...f.ch.map((c) => ({ key: `ch${c}`, label: chs.find((x) => `${x.subject}/${x.ch.id}` === c)?.ch.name ?? c, remove: () => without('ch', c) })),
+    ...f.sub.map((x) => ({ key: `sub${x}`, label: subNames.get(x) ?? x, remove: () => without('sub', x) })),
+    ...f.yr.map((y) => ({ key: `yr${y}`, label: y === 'bank' ? 'Question bank' : y, remove: () => without('yr', y) })),
+    ...f.att.map((a) => ({ key: `att${a}`, label: ATT_LABELS[a] ?? a, remove: () => without('att', a) })),
+    ...f.tag.map((t) => ({ key: `tag${t}`, label: TAG_FILTERS.find((x) => x[0] === t)?.[1] ?? t, remove: () => without('tag', t) })),
+    ...f.type.map((t) => ({ key: `type${t}`, label: t.toUpperCase(), remove: () => without('type', t) })),
+    ...(f.status !== 'all' ? [{ key: 'status', label: PRESETS.find((x) => x[0] === f.status)?.[1] ?? f.status, remove: () => set('status', null) }] : []),
+    ...(f.verified ? [{ key: 'ver', label: 'Verified key', remove: () => set('verified', null) }] : []),
+    ...(needle ? [{ key: 'find', label: `“${f.find.trim()}”`, remove: () => set('find', null) }] : []),
+  ]
+  const clearAll = () => { const n = new URLSearchParams(); for (const k of ['q', 'sort', 'seed']) if (sp.get(k)) n.set(k, sp.get(k)!); setSp(n, { replace: true }) }
+  const sessionAttempts = (data?.attempts ?? []).filter((x) => x.mode === 'practice' && x.at >= sessionStart.current)
+  const revisitAll = (ids: string[]) => { for (const id of ids) { const q = inScope.find((x) => x.id === id); if (q) { const n = noteOf.get(id); saveNote({ qid: id, subject: q.subject, chapter: q.chapter, note: n?.note ?? '', tags: [...new Set([...(n?.tags ?? []), 'revisit' as QTag])], at: Date.now() }) } } }
+
   return (
-    <div className={`practice-page${focus ? ' focus' : ''}`}>
+    <div className={`practice-page${focus ? ' focus' : ''}`} ref={setPageEl}>
       {focus && (
         <div className="focus-bar">
           <span className="fb-title">{title}</span>
@@ -330,24 +449,44 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
       <div className="ph-head">
         <div className="crumbs" style={{ padding: 0, fontSize: 13 }}>{exam ? <><Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link>{kind && <> › <Link to={`/practice/${exam}/${kind}`}>{KINDS[kind].short}</Link></>}</> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
         <div className="row between" style={{ marginTop: 4 }}>
-          <h2 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h2>
+          <h1 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h1>
           <span className="mono muted" style={{ fontSize: 13 }}>{solved.length} / {inScope.length} solved · {pct(a)}</span>
         </div>
       </div>
-      <div className="mobile-filter row" style={{ overflowX: 'auto', flexWrap: 'nowrap' }}>
-        <button className={`chip ${showFilters ? 'on' : ''}`} onClick={() => setShowFilters(!showFilters)}>Filters ▾</button>
-        {STATUS.map((s) => <button key={s} className={`chip ${f.status === s ? 'on' : ''}`} onClick={() => set('status', s === 'all' ? null : s)}>{s[0].toUpperCase() + s.slice(1)}</button>)}
+      <div className="ptool card">
+        <div className="ptool-row">
+          <label className="psearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+            <input type="search" value={f.find} onChange={(e) => set('find', e.target.value || null)} placeholder="Search in questions…" aria-label="Search in questions" />
+          </label>
+          <div className="presets" role="group" aria-label="Quick filters">
+            {PRESETS.map(([k, label, n]) => <button key={k} className={`chip ${f.status === k ? 'on' : ''}`} aria-pressed={f.status === k} onClick={() => set('status', k === 'all' ? null : k)}>{label}<small className="mono">{n}</small></button>)}
+          </div>
+          <div className="ptool-right">
+            <Select label="Sort questions" prefix="Sort" value={f.sort} onChange={(v) => set('sort', v === 'default' ? null : v)} options={(Object.keys(SORT_LABELS) as SortMode[]).map((m) => ({ value: m, label: SORT_LABELS[m] }))} />
+            {f.sort === 'shuffle' && <button className="btn ghost sm" onClick={() => set('seed', Math.random().toString(36).slice(2, 7))}>Reshuffle</button>}
+            <button className="btn sm only-mobile" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}>Filters{activeChips.length ? ` · ${activeChips.length}` : ''}</button>
+            <button className="btn sm" onClick={() => setSummary(true)} disabled={!sessionAttempts.length} title={sessionAttempts.length ? 'Recap of what you practised this visit' : 'Answer a question first'}>Session recap{sessionAttempts.length ? ` · ${sessionAttempts.length}` : ''}</button>
+          </div>
+        </div>
+        {activeChips.length > 0 && (
+          <div className="pactive">
+            <span className="pcount">Showing <b>{list.length.toLocaleString()}</b> of {inScope.length.toLocaleString()}</span>
+            {activeChips.map((c) => <button key={c.key} className="achip" onClick={c.remove} aria-label={`Remove filter ${c.label}`}>{c.label}<span aria-hidden="true">×</span></button>)}
+            <button className="linkbtn" style={{ margin: 0 }} onClick={clearAll}>Clear all</button>
+          </div>
+        )}
       </div>
       <div className="practice">
-        <div className={`filters card pad ${showFilters ? 'show' : ''}`}>
-          {multi && <div><h5>Chapter</h5><div className="cks">
+        <div className={`filters card ${showFilters ? 'show' : ''}`}>
+          {multi && <FGroup title="Chapter" n={f.ch.length}><div className="cks">
             <label><input type="checkbox" checked={!f.ch.length} onChange={() => { const n = new URLSearchParams(sp); n.delete('ch'); n.delete('sub'); setSp(n, { replace: true }) }} /> All <small>{inScope.length}</small></label>
             {chs.map((c) => {
               const k = `${c.subject}/${c.ch.id}`, n = count((q) => chKey(q) === k)
               return <label key={k} className={n ? '' : 'none'}><input type="checkbox" checked={f.ch.includes(k)} disabled={!n} onChange={() => toggleIn('ch', k)} /> {c.ch.name} <small>{n}</small></label>
             })}
-          </div></div>}
-          <div><h5>Subtopic</h5><div className="cks">
+          </div></FGroup>}
+          <FGroup title="Subtopic" n={f.sub.length}><div className="cks">
             <label><input type="checkbox" checked={!f.sub.length} onChange={() => set('sub', null)} /> All <small>{inScope.filter((q) => !f.ch.length || f.ch.includes(chKey(q))).length}</small></label>
             {inCh.map((c) => {
               const rows = Object.entries(c.ch.subtopics).map(([id, name]) => {
@@ -356,20 +495,26 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               }).filter(Boolean)
               return rows.length ? <div key={c.ch.id} className="cks">{inCh.length > 1 && <span className="subgrp">{c.ch.name}</span>}{rows}</div> : null
             })}
-          </div></div>
-          <div><h5>Status</h5><div className="row" style={{ gap: 6 }}>
-            {STATUS.map((s) => <button key={s} className={`chip ${f.status === s ? 'on' : ''}`} onClick={() => set('status', s === 'all' ? null : s)}>{s[0].toUpperCase() + s.slice(1)}</button>)}
-          </div></div>
-          <div><h5>Type</h5><div className="row" style={{ gap: 6 }}>
+          </div></FGroup>
+          {yearOpts.length > 1 && <FGroup title="Year / paper" n={f.yr.length}><div className="chipgrid">
+            {yearOpts.map(([y, n]) => <button key={y} className={`chip ${f.yr.includes(y) ? 'on' : ''}`} aria-pressed={f.yr.includes(y)} onClick={() => toggleIn('yr', y)}>{y === 'bank' ? 'Question bank' : y}<small className="mono">{n}</small></button>)}
+          </div></FGroup>}
+          <FGroup title="My attempts" n={f.att.length}><div className="chipgrid">
+            {(Object.keys(ATT_LABELS) as AttFilter[]).map((a) => <button key={a} className={`chip ${f.att.includes(a) ? 'on' : ''}`} aria-pressed={f.att.includes(a)} onClick={() => toggleIn('att', a)}>{ATT_LABELS[a]}<small className="mono">{count((q) => matchesAtt(q, a, qInfo, avgMs))}</small></button>)}
+          </div></FGroup>
+          <FGroup title="My tags" n={f.tag.length}><div className="chipgrid">
+            {TAG_FILTERS.map(([t, label]) => <button key={t} className={`chip ${f.tag.includes(t) ? 'on' : ''}`} aria-pressed={f.tag.includes(t)} onClick={() => toggleIn('tag', t)}>{label}<small className="mono">{count((q) => tagOk(q, t))}</small></button>)}
+          </div></FGroup>
+          <FGroup title="Type" n={f.type.length}><div className="chipgrid">
             {TYPES.map((t) => <button key={t} className={`chip ${!f.type.length || f.type.includes(t) ? 'on' : ''}`} aria-pressed={!f.type.length || f.type.includes(t)} onClick={() => toggleIn('type', t, [...TYPES])}>{t.toUpperCase()} <small className="mono">{count((q) => q.type === t)}</small></button>)}
-          </div></div>
-          <div><h5>Answer key</h5><div className="cks">
+          </div></FGroup>
+          <FGroup title="Answer key" n={f.verified ? 1 : 0}><div className="cks">
             <label><input type="checkbox" checked={f.verified} onChange={() => set('verified', f.verified ? null : '1')} /> Verified only <small>{count((q) => !!q.verified)}</small></label>
-          </div></div>
+          </div></FGroup>
         </div>
         <div className="card qlist">
-          {err && <p className="err pad">{err}</p>}
-          {!qs && !err && <p className="muted pad">Loading questions…</p>}
+          {err && <ErrorState title="Questions didn't load" message={err} home={false} />}
+          {!qs && !err && <div className="pad" role="status" aria-busy="true" aria-label="Loading questions…">{Array.from({ length: 6 }, (_, i) => <div key={i} className="skel skel-row" />)}</div>}
           {qs && !list.length && <p className="muted pad">No questions match these filters{inScope.length ? '' : ' for your target exams'}.</p>}
           {shown.map((q) => {
             const st = latest.get(q.id)
@@ -382,7 +527,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
                   : <span className="sdot lock" aria-label="locked">🔒</span>}
                 <span>
                   <Md inline className="stem">{stemPreview(q.stem)}</Md>
-                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span>{kindOf(q) === 'pyq' && <span>{sourceTag(q)}</span>}{q.number ? <span>· Q.{q.number}</span> : null}{!unlocked ? <span className="qflag">· locked</span> : q.corrected ? <span className="qflag fixed">· answer corrected</span> : q.flag && !q.dropped ? <span className="qflag">· under review</span> : null}{bms.has(q.id) && <span>· bookmarked</span>}</span>
+                  <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span>{kindOf(q) === 'pyq' && <span>{sourceTag(q)}</span>}{q.number ? <span>· Q.{q.number}</span> : null}{!unlocked ? <span className="qflag">· locked</span> : q.corrected ? <span className="qflag fixed">· answer corrected</span> : q.flag && !q.dropped ? <span className="qflag">· under review</span> : null}{bms.has(q.id) && <span>· bookmarked</span>}{noteOf.get(q.id)?.tags.map((t) => <span key={t}>· {t}</span>)}{noteOf.get(q.id)?.note.trim() && <span>· note</span>}</span>
                 </span>
               </button>
             )
@@ -409,8 +554,9 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               {isUnlocked(open) ? (
                 <Question key={open.id} q={open} mode="practice" label={open.number ? `Q.${open.number}` : `#${idx + 1}`}
                   crumbs={`${kindOf(open) === 'pyq' ? `${sourceTag(open)} · ` : ''}${chOf(open)?.subj?.name} › ${chOf(open)?.ch.name} › ${chOf(open)?.ch.subtopics[open.subtopic] ?? open.subtopic}`}
-                  response={resp} onResponse={setResp} onCheck={check}
-                  bookmarked={bms.has(open.id)}
+                  response={resp} onResponse={setResp} onCheck={check} nav={{ next: next ? goNext : undefined, prev: prev ? goPrev : undefined }}
+                  bookmarked={bms.has(open.id)} note={noteOf.get(open.id)}
+                  onNote={(n) => saveNote({ qid: open.id, subject: open.subject, chapter: open.chapter, note: n.note, tags: n.tags, at: Date.now() })}
                   onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: kindOf(open) === 'pyq' ? sourceTag(open) : (chOf(open)?.ch.name ?? 'Bank'), at: Date.now() })}
                   onReport={(reason, text) => report({ qid: open.id, reason, text })}
                   solutionLocked={examsOf(open).some((e) => hasFullAccess(access, e)) ? undefined : (() => {
@@ -420,14 +566,15 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               ) : (
                 <LockedTeaser exam={unlockExamFor(open, exam ?? undefined) ?? ''} examName={shortName(index.taxonomy, unlockExamFor(open, exam ?? undefined) ?? '')} />
               )}
-              <div className="row between">
-                <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}</span>
+              <div className="row between pv-next">
+                <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}<span className="kbd-hint"> · press <kbd>?</kbd> for keyboard shortcuts</span></span>
                 {next && <button className="btn" onClick={goNext}>Next question →</button>}
               </div>
             </div>
           )}
         </div>
       </div>
+      {summary && <SessionSummary attempts={sessionAttempts} qs={qs ?? []} onClose={() => setSummary(false)} onOpen={(id) => set('q', id)} onRevisit={revisitAll} />}
     </div>
   )
 }
