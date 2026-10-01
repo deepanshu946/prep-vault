@@ -83,6 +83,11 @@ def seed_layer(paper, d, keys):
     for k, t in json.loads(f.read_text()).items():
         if k in keys and not done.get(k, {}).get("layer"):  # exact sheet text replaces an earlier OCR read (kept as "ocr" for comparison)
             done[k] = {"raw": t, "sec": 0, "layer": True, **({"ocr": done[k]["raw"]} if k in done else {})}
+    mf0 = f.with_suffix(".manual.json")  # questions PaddleOCR could not read: transcribed from the image by Claude (the reviewer is told to check them)
+    if mf0.exists():
+        for k, t in json.loads(mf0.read_text()).items():
+            if k in keys and not done.get(k, {}).get("layer"):
+                done[k] = {"raw": t, "sec": 0, "manual": True, **({"ocr": done[k]["raw"]} if k in done and not done[k].get("manual") else {})}
     pj.parent.mkdir(parents=True, exist_ok=True)
     pj.write_text(json.dumps(done, ensure_ascii=False, indent=1))
     ff, mf = f.with_suffix(".figs.json"), d / "marks.json"
@@ -115,11 +120,17 @@ def prep(paper_id):
     norm = iter(G.norm(strings))  # None = KaTeX cannot render it
     rendered = render({k: reads[k] for k, _ in items})
     results = {}
+    mfile = d / "marks.json"
+    seeded = json.loads(mfile.read_text()).get("marks", {}) if mfile.exists() else {}
     for q in qs:
         k = J.key_of(q)
         e, n = reads[k], len(q.get("options") or [])
         fails = sum(next(norm) is None for _ in range(1 + len(e["options"])))
         flags = []
+        if raw[k].get("layer"):
+            fails = 0  # exact sheet text: its "$" are currency signs, the LaTeX checker would misread them
+        if raw[k].get("manual"):
+            flags.append("PaddleOCR could not read this one: transcribed by Claude from the image, check it against the image")
         if q["type"] in ("mcq", "msq") and len(e["options"]) != n:
             flags.append(f"read {len(e['options'])} options, the paper has {n}")
         if q["type"] == "nat" and e["options"]:
@@ -138,13 +149,14 @@ def prep(paper_id):
         empty = [i + 1 for i, o in enumerate(e["options"]) if not o.strip()]
         if empty:
             flags.append(f"empty option(s) {empty}: picture options?")
+        flags = [x for x in flags if not (x.startswith("table in the image") and k in seeded)]  # a table box was pre-filled from the sheet
         ans = q.get("answer")
         key = "no key" if ans is None else ("option " + ", ".join(f"({labels[a]})" for a in (ans if isinstance(ans, list) else [ans]))) if q["type"] != "nat" else \
             (f"answer {ans['min']} to {ans['max']}" if isinstance(ans, dict) else f"answer {ans}")
         results[k] = {"panels": [
             {"title": "How it will look on the website (final text, after the \\( \\) → $ $ fix)", "kind": "html", "body": card(rendered[k], labels)},
             {"title": f"Answer on the site ({'official final key' if exam == 'jee_adv' or exam.startswith('jam_') else 'official key printed in the response sheet' if exam == 'cat' else 'MathonGo key'}): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
-            {"title": "Text layer of the response sheet (exact, no OCR)" if raw[k].get("layer") else f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
+            {"title": "Text layer of the response sheet (exact, no OCR)" if raw[k].get("layer") else "Transcribed by Claude from the image (check it)" if raw[k].get("manual") else f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
             "flags": flags, "meta": {"type": q["type"], "options": n, "figwords": bool(FIGWORDS.search(e["stem"]))}}
     (d / "results.json").write_text(json.dumps(results, ensure_ascii=False))
     (d / "paper.json").write_text(json.dumps({"id": paper_id, "label": doc["meta"].get("source", paper_id), "count": len(qs), "options": max([len(q.get('options') or []) for q in qs] + [4]), "labels": labels, "kinds": {k: v["split"] for k, v in kinds.items()}}))
