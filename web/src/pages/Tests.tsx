@@ -78,11 +78,20 @@ export function Tests() {
   const open = (d: TestDef) => (locked ? gate(exam) : nav(`/tests/${exam}/${d.id}`))
   const build = <Link className="btn primary lg" to={`/tests/${exam}/new`}>Build a test</Link>
 
+  const canBuild = facts.bank + facts.pyq > 0 // an exam with no questions has nothing to build from
   const head = (
-    <div className="page-head">
-      <span className="eyebrow">Test series · {tax.exams[exam] ?? short}</span>
-      <h1>Timed tests for {short}</h1>
-      <p>Ready-made full-length and topic tests built from our practice questions, plus a builder for your own. Every test runs on a real clock, with the exam's own marking, and is scored the moment you submit.</p>
+    <div className="head-row">
+      <div className="page-head">
+        <span className="eyebrow">Test series · {tax.exams[exam] ?? short}</span>
+        <h1>Timed tests for {short}</h1>
+        <p>Ready-made full-length and topic tests built from our practice questions, plus a builder for your own. Every test runs on a real clock, with the exam's own marking, and is scored the moment you submit.</p>
+      </div>
+      {canBuild && (
+        <Link className="btn primary lg" to={`/tests/${exam}/new`}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          Build your own test
+        </Link>
+      )}
     </div>
   )
   const tabs = targets.length > 1 && (
@@ -250,8 +259,6 @@ export function Tests() {
           </div>
         </section>
       )}
-
-      {buildCard('Pick the topics, how many questions, the time limit and the sections. Use bank questions, past-paper questions, or both.')}
 
       {runs.length > 0 && (
         <section>
