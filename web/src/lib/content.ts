@@ -1,4 +1,5 @@
-import type { ContentFile, ContentIndex, Meta, Question } from './types'
+import { allQids, buildDoc, type TestDoc } from './customTest'
+import type { ContentFile, ContentIndex, CustomRun, Meta, PoolFile, Question, TestFile } from './types'
 
 const env = import.meta.env
 /** 'supabase': questions from Supabase, images from R2 (see tools/publish_supabase.py). Default: static files under /content. */
@@ -46,12 +47,12 @@ export function setContentAuth(getToken: (() => Promise<string | null>) | null) 
  * as locked stubs must be fetched again. */
 export const clearContentCache = () => cache.clear()
 
-type Where = { file: string } | { subject: string; chapter: string } | { id: string }
-const publicFilter = (w: Where) => ('file' in w ? `file=eq.${eq(w.file)}` : 'id' in w ? `id=eq.${eq(w.id)}` : `live=eq.true&subject=eq.${eq(w.subject)}&chapter=eq.${eq(w.chapter)}`)
+type Where = { file: string } | { subject: string; chapter: string } | { id: string } | { ids: string[] }
+const publicFilter = (w: Where) => ('file' in w ? `file=eq.${eq(w.file)}` : 'ids' in w ? `id=in.(${w.ids.map((i) => eq(`"${i}"`)).join(',')})` : 'id' in w ? `id=eq.${eq(w.id)}` : `live=eq.true&subject=eq.${eq(w.subject)}&chapter=eq.${eq(w.chapter)}`)
 async function questionDocs(w: Where): Promise<Question[]> {
   const t = token
   const got = t
-    ? await paged<{ doc: Question }>((o) => `/api/content?${new URLSearchParams({ ...w, offset: String(o) })}`, async () => ({ Authorization: `Bearer ${await t()}` }))
+    ? await paged<{ doc: Question }>((o) => `/api/content?${new URLSearchParams({ ...('ids' in w ? { ids: w.ids.join(',') } : w), offset: String(o) })}`, async () => ({ Authorization: `Bearer ${await t()}` }))
     : await rows<{ doc: Question }>(`questions_public?select=doc&${publicFilter(w)}&order=seq`)
   return got.map((r) => r.doc)
 }
@@ -84,6 +85,31 @@ export async function loadChapter(subject: string, chapter: string): Promise<Que
   for (const q of doc.questions) q.meta = doc.metas[q.file!]
   return doc.questions
 }
+
+/** Most ids one request carries (the Worker allows 200; a long list is fetched in parts, in parallel). */
+const IDS_PER_REQUEST = 150
+
+/** The questions of a Test series test, by id (any order, ids that no longer exist are simply absent). `chapters` ("subject/chapter") is only
+ * used by a build that has no database: it loads those chapter files and picks the ids out of them. */
+export async function loadByIds(ids: string[], chapters: string[] = []): Promise<Question[]> {
+  if (!SB) {
+    const want = new Set(ids)
+    return (await Promise.all(chapters.map((c) => loadChapter(c.split('/')[0], c.split('/')[1])))).flat().filter((q) => want.has(q.id))
+  }
+  const parts = Array.from({ length: Math.ceil(ids.length / IDS_PER_REQUEST) }, (_, i) => ids.slice(i * IDS_PER_REQUEST, (i + 1) * IDS_PER_REQUEST))
+  const qs = (await Promise.all(parts.map((p) => cached(`sb:ids:${p.join(',')}`, () => questionDocs({ ids: p }))))).flat()
+  const m = await metas()
+  for (const q of qs) q.meta = m[q.file!]
+  return qs
+}
+/** The document the mock player runs for a Test series attempt: its stored questions, fetched and placed in the test's sections. */
+export async function loadTestDoc(exam: string, run: CustomRun, title: string): Promise<TestDoc> {
+  return buildDoc(exam, run, await loadByIds(allQids(run), run.chapters), title)
+}
+/** An exam's ready-made tests (content/tests/<exam>.json). Exams with none (no question bank yet) give null. */
+export const loadTests = (exam: string) => get<TestFile>(`tests/${exam}.json`).catch(() => null)
+/** The questions the Test series builder can choose from for one exam, per chapter. */
+export const loadPool = (exam: string) => get<PoolFile>(`pool/${exam}.json`).catch(() => ({}) as PoolFile)
 
 /** One question by id (admin reports page). Static shards can't look up by id, so outside Supabase mode this is null. */
 export async function loadQuestion(id: string): Promise<Question | null> {

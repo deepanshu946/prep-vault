@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { useApp } from '../state'
 import { Question } from '../components/Question'
 import { Loading } from '../components/ui'
-import { chapterOf, loadFile, mockPath, plain, sourceTag } from '../lib/content'
+import { chapterOf, loadFile, loadTestDoc, mockPath, plain, sourceTag } from '../lib/content'
+import { KIND_LABEL, newSession, retryRun } from '../lib/customTest'
 import { fmtMarks, keyText, negOf, responseText, scorePaper, signed, type Status } from '../lib/scoring'
 import { fmtDur } from '../lib/stats'
 import { byTopic, previousAttempt, sectionTime } from '../lib/resultAnalysis'
@@ -14,15 +15,20 @@ const COLOR: Record<Status, string> = { correct: 'var(--ok)', partial: 'var(--ok
 
 export function Results() {
   const { sid } = useParams()
-  const { data, index, toggleBookmark, report } = useApp()
+  const { data, index, toggleBookmark, report, saveMock } = useApp()
+  const nav = useNavigate()
   const s = data?.mocks.find((m) => m.id === sid)
   const [doc, setDoc] = useState<ContentFile | null>(null)
+  const [missing, setMissing] = useState(0) // Test series: questions removed from the bank since the test was taken
   const [filter, setFilter] = useState<'all' | 'wrong' | 'unattempted' | 'marked'>('all')
   const [open, setOpen] = useState<string | null>(null)
-  useEffect(() => { if (s) loadFile(s.file).then(setDoc) }, [s?.file])
+  useEffect(() => {
+    if (s?.custom) loadTestDoc(s.exam, s.custom, s.title).then((r) => { setDoc(r.doc); setMissing(r.missing) })
+    else if (s) loadFile(s.file).then(setDoc)
+  }, [s?.id])
 
   if (!data || !index) return null
-  if (!s || !s.submittedAt) return <p className="muted">Result not found. <Link to="/mocks">Back to mock tests</Link></p>
+  if (!s || !s.submittedAt) return <p className="muted">Result not found. <Link to="/mocks">Back to mock tests</Link> or <Link to="/tests">the test series</Link></p>
   if (!doc) return <Loading what="Scoring" />
   if (doc.questions.some((q) => q.locked)) // the trial ended or this paper was never bought: the server sends stubs, so there is nothing to score or review
     return <div className="card pad"><h3>This paper is locked</h3><p className="muted">Unlock {s.exam} to review your answers and solutions for {s.title}.</p><Link className="btn primary" to={`/exams/${s.exam}/unlock`}>Unlock {s.exam} →</Link></div>
@@ -42,6 +48,13 @@ export function Results() {
   const shown = per.filter((p) => filter === 'all' || (filter === 'marked' ? s.marked.includes(p.q.id) : p.status === filter))
   const openP = per.find((p) => p.q.id === open)
   const bms = new Set(data.bookmarks.map((b) => b.qid))
+  // Test series: one tap to turn the questions you got wrong or skipped into a new test (same sections, same marking)
+  const mistakes = new Set(per.filter((p) => p.status === 'wrong' || p.status === 'unattempted').map((p) => p.q.id))
+  const startRun = async (run: NonNullable<typeof s.custom>, title: string) => {
+    const n = newSession(s.exam, run, title)
+    await saveMock(n, true)
+    nav(`/test/${n.id}`)
+  }
   // papers that number per subject (JEE Advanced) repeat Q.1, Q.2, ...: name the subject then
   const perSubject = new Set(doc.questions.map((q) => q.number)).size < doc.questions.length
   const qLabel = (q: { number?: number; section?: string }) => {
@@ -58,10 +71,16 @@ export function Results() {
     <div className="grid" style={{ gap: 22 }}>
       <div className="res-hero">
         <div>
-          <div className="eyebrow">{s.title} · submitted {new Date(s.submittedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</div>
+          <div className="eyebrow">{s.custom && <span className="pill acc" style={{ marginRight: 8 }}>{s.custom.kind === 'own' ? 'Test series · own test' : `Test series · ${KIND_LABEL[s.custom.kind]}`}</span>}{s.title} · submitted {new Date(s.submittedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</div>
           <div className="bigscore" style={{ marginTop: 8 }}>{total.score.toFixed(2)}<small> / {total.max}</small></div>
           <div className="fine" style={{ marginTop: 6 }}>{fmtDur(used)} of {fmtDur((doc.meta.duration_min ?? 0) * 60000)} used · attempt #{nth}{total.dropped ? ` · ${total.dropped} dropped question${total.dropped > 1 ? 's' : ''} not scored` : ''}</div>
-          <div className="row" style={{ marginTop: 10 }}><Link className="btn sm" to={mockPath(s)}>Retake</Link><Link className="btn ghost sm" to={`/exams/${s.exam}`}>Exam page</Link></div>
+          <div className="row" style={{ marginTop: 10 }}>
+            {!s.custom ? <Link className="btn sm" to={mockPath(s)}>Retake</Link>
+              : s.custom.testId ? <Link className="btn sm" to={`/tests/${s.exam}/${s.custom.testId}`}>Retake</Link>
+              : <button className="btn sm" onClick={() => startRun({ ...s.custom!, testId: undefined }, s.title)}>Retake</button>}
+            {s.custom && mistakes.size > 0 && <button className="btn sm" title="A new test of the questions you got wrong or skipped here" onClick={() => startRun(retryRun(s.custom!, mistakes), `Retry · ${s.title}`)}>Retry my {mistakes.size} mistake{mistakes.size === 1 ? '' : 's'}</button>}
+            {s.custom ? <Link className="btn ghost sm" to="/tests">All tests</Link> : <Link className="btn ghost sm" to={`/exams/${s.exam}`}>Exam page</Link>}
+          </div>
         </div>
         <div className="ledger">
           <div><div className="v pos">+{total.earned.toFixed(2)}</div><div className="l">marks earned ({total.correct} correct)</div></div>
@@ -71,6 +90,7 @@ export function Results() {
         </div>
       </div>
 
+      {missing > 0 && <div className="note warn" role="status">{missing} question{missing === 1 ? ' was' : 's were'} removed from the question bank after you took this test, so {missing === 1 ? 'it is' : 'they are'} not shown or scored here.</div>}
       <div className="card pad">
         <div className="sec-title">Section-wise</div>
         <div className="tscroll"><table className="sect">

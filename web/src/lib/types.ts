@@ -79,8 +79,31 @@ export interface Bookmark { qid: string; file: string; subject: string; chapter:
 export type QTag = 'confused' | 'revisit'
 export interface Note { qid: string; subject: string; chapter: string; note: string; tags: QTag[]; at: number }
 export interface MockResult { score: number; total: number; earned: number; negative: number; correct: number; wrong: number; unattempted: number }
+/** One section of a Test series test: its question ids in order, and the marking (one value for the section, or one per question). */
+export interface TestSection { id: string; name: string; type: QType; group?: string; attempt_limit?: number; qids: string[]; marks: number | number[]; negative: number | number[] }
+/** full / mini = full-length (or scaled-down) mock; topic = one chapter; mix = small chapters of a subject together; own = built by the student. */
+export type TestKind = 'full' | 'mini' | 'topic' | 'mix' | 'own'
+/** A ready-made test from content/tests/<exam>.json (written by tools/build_tests.py, append-only). */
+export interface TestDef {
+  id: string; kind: TestKind; title: string; added: string; duration_min: number; n: number; sections: TestSection[]
+  /** "subject/chapter" ids the questions come from (lets a build without a database load just those chapter files). */
+  chapters: string[]; subject?: string; chapter?: string
+  pattern?: 'paper' | 'practice' | 'mini'; interface?: 'jee'; option_labels?: string
+}
+export interface TestFile { exam: string; pattern: 'paper' | 'practice'; tests: TestDef[] }
+/** What a Test series attempt is made of. Stored on the session, so Resume, Results and Retake always show the same questions. */
+export interface CustomRun {
+  kind: TestKind; /** id in the exam's test list; absent for a student's own test. */ testId?: string
+  sections: TestSection[]; duration_min: number; /** the exam-style test screen */ interface?: 'jee'; option_labels?: string; chapters: string[]
+  /** how the marking was decided, shown on the intro: 'paper' = copied from the exam, 'practice' = +1 / no negative */ marking?: 'paper' | 'practice'
+}
+/** Per exam, per chapter: the bank / past-paper questions the builder can pick from (pool/<exam>.json). [id, type 0-2 (mcq, msq, nat), kind 0-1 (bank, pyq), year]. */
+export type PoolRow = [string, 0 | 1 | 2, 0 | 1, number]
+export type PoolFile = Record<string, PoolRow[]>
 export interface MockSession {
   id: string; file: string; exam: string; year: number; title: string
+  /** Test series attempts only: the exact test taken (a PYQ mock leaves this out). */
+  custom?: CustomRun
   /** slug of the paper within the exam (JEE shifts); absent for one-paper-per-year exams */
   paper?: string
   startedAt: number; endsAt: number

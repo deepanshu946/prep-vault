@@ -8,18 +8,22 @@ import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SiteFooter } from './components/SiteFooter'
 import { isDark, setTheme } from './lib/theme'
+import { usePhone } from './lib/viewport'
+import { InstallBar, InstallHowTo, InstallItem } from './components/InstallPrompt'
 import { ShortcutsHelp } from './components/ShortcutsHelp'
 import { Celebration } from './components/Celebration'
 import { Toast } from './components/Toast'
 import { Home } from './pages/Home'
 import { ADMIN_PATH } from './lib/admin'
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 
 // Pages load on demand: the first screen no longer downloads the question renderer (KaTeX, markdown), charts or Firebase-only pages.
 // Loaders are named so they can also be fetched in the background once the first screen is up.
 const L = {
   login: () => import('./pages/Login'), mocks: () => import('./pages/Mocks'), exams: () => import('./pages/Exams'),
   unlock: () => import('./pages/Unlock'), practice: () => import('./pages/Practice'), mock: () => import('./pages/Mock'), results: () => import('./pages/Results'),
+  tests: () => import('./pages/Tests'), builder: () => import('./pages/TestBuilder'),
   dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'), account: () => import('./pages/Account'), policy: () => import('./pages/Policy'), bookmarks: () => import('./pages/Bookmarks'),
 }
 const page = <M extends Record<string, unknown>, K extends keyof M>(load: () => Promise<M>, name: K) =>
@@ -29,6 +33,7 @@ const ExamUnlock = page(L.unlock, 'ExamUnlock'), Practice = page(L.practice, 'Pr
 const PracticeIndex = page(L.practice, 'PracticeIndex'), PracticeKind = page(L.practice, 'PracticeKind'), Mock = page(L.mock, 'Mock')
 const Results = page(L.results, 'Results'), Dashboard = page(L.dashboard, 'Dashboard'), AdminReports = page(L.reports, 'AdminReports'), FaqPage = page(L.faq, 'FaqPage')
 const Privacy = page(L.policy, 'Privacy'), Terms = page(L.policy, 'Terms'), Refunds = page(L.policy, 'Refunds'), Contact = page(L.policy, 'Contact'), Delivery = page(L.policy, 'Delivery')
+const Tests = page(L.tests, 'Tests'), TestIntro = page(L.tests, 'TestIntro'), TestBuilder = page(L.builder, 'TestBuilder')
 const Bookmarks = page(L.bookmarks, 'Bookmarks'), Account = page(L.account, 'Account'), Purchases = page(L.account, 'Purchases'), Receipt = page(L.account, 'Receipt')
 
 // Dev only: import.meta.env.DEV is false in `vite build`, so the page and its route are dropped from production.
@@ -51,6 +56,7 @@ export function App() {
           {AdminReview && <Route path="/admin/review" element={<Suspense><AdminReview /></Suspense>} />}
           <Route element={<Gate />}>
             <Route path="/mock/:exam/:paper" element={<Mock />} />
+            <Route path="/test/:sid" element={<Mock />} />
             <Route element={<Shell />}>
               <Route index element={<Home />} />
               <Route path="/faq" element={<FaqPage />} />
@@ -71,6 +77,9 @@ export function App() {
               <Route path="/practice/:exam/s/:section" element={<Practice />} />
               <Route path="/practice/:subject/:chapter" element={<Practice />} />
               <Route path="/mocks" element={<Mocks />} />
+              <Route path="/tests" element={<Tests />} />
+              <Route path="/tests/:exam/new" element={<TestBuilder />} />
+              <Route path="/tests/:exam/:test" element={<TestIntro />} />
               <Route path="/result/:sid" element={<Results />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path={ADMIN_PATH} element={<AdminReports />} />
@@ -90,7 +99,7 @@ export function App() {
 function PrefetchPages() {
   useEffect(() => {
     const idle: (f: () => void) => void = (window as any).requestIdleCallback ?? ((f) => setTimeout(f, 2500))
-    idle(() => { for (const load of [L.practice, L.mocks, L.dashboard, L.exams]) load().catch(() => {}) })
+    idle(() => { for (const load of [L.practice, L.mocks, L.tests, L.dashboard, L.exams]) load().catch(() => {}) })
   }, [])
   return null
 }
@@ -117,6 +126,24 @@ function Gate() {
   return <><Outlet /><ShortcutsHelp /><Celebration /><Toast /></>
 }
 
+/** Closes a header dropdown on an outside press or Escape. Phones show the menu as a bottom sheet whose backdrop closes it, so only desktop needs this. */
+function useDismiss(open: boolean, close: () => void, box: React.RefObject<HTMLElement | null>, active: boolean) {
+  useEffect(() => {
+    if (!open || !active) return
+    const onDown = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) close() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open, active])
+}
+
+/** A header menu: a popover under its button on desktop, a bottom sheet with a backdrop on phones (portalled out of the frosted header, which would otherwise trap it). */
+function Menu({ phone, close, children }: { phone: boolean; close: () => void; children: ReactNode }) {
+  const menu = <div className={`acct-menu${phone ? ' as-sheet' : ''}`} role="menu">{children}</div>
+  return phone ? createPortal(<><div className="sheet-back" onClick={close} />{menu}</>, document.body) : menu
+}
+
 function ThemeButton() {
   const [dark, setDark] = useState(isDark)
   return (
@@ -135,17 +162,11 @@ function AccountMenu() {
   const nav = useNavigate()
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
+  const phone = usePhone()
   const guest = !!user?.local
   const initials = (user?.name ?? '?').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
 
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('mousedown', onDown)
-    document.addEventListener('keydown', onKey)
-    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey) }
-  }, [open])
+  useDismiss(open, () => setOpen(false), box, !phone)
 
   return (
     <div className="acct" ref={box}>
@@ -153,7 +174,7 @@ function AccountMenu() {
         title={guest ? 'Guest — progress is saved in this browser only' : `Signed in as ${user?.email ?? user?.name}`}
         onClick={() => setOpen(!open)}>{initials}</button>
       {open && (
-        <div className="acct-menu" role="menu">
+        <Menu phone={phone} close={() => setOpen(false)}>
           <div className="acct-who">
             <b>{guest ? 'Guest' : user?.name}</b>
             <span>{guest ? 'Progress is saved in this browser only' : user?.email ?? 'Signed in'}</span>
@@ -172,7 +193,9 @@ function AccountMenu() {
               <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); be?.signOut().then(() => nav('/login')) }}>Sign out</button>
             </>
           )}
-        </div>
+          <InstallItem done={() => setOpen(false)} />
+          <button role="menuitem" className="acct-item only-phone" onClick={() => { setTheme(!isDark()); setOpen(false) }}>{isDark() ? 'Switch to light theme' : 'Switch to dark theme'}</button>
+        </Menu>
       )}
     </div>
   )
@@ -185,14 +208,8 @@ function ExamSwitcher() {
   const nav = useNavigate()
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('mousedown', onDown)
-    document.addEventListener('keydown', onKey)
-    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey) }
-  }, [open])
+  const phone = usePhone()
+  useDismiss(open, () => setOpen(false), box, !phone)
   if (!active) return null
   const tax = index?.taxonomy
   const status = (e: string) => owned.includes(e) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)}d left` : 'Free preview'
@@ -203,7 +220,7 @@ function ExamSwitcher() {
         <span className={`dot ${dot(active)}`} /><span>{shortName(tax, active)}</span><span className="caret" aria-hidden="true">▾</span>
       </button>
       {open && (
-        <div className="acct-menu" role="menu">
+        <Menu phone={phone} close={() => setOpen(false)}>
           <div className="acct-who"><b>Your exams</b><span>The whole site follows the exam you pick</span></div>
           {focus.map((e) => (
             <button key={e} role="menuitemradio" aria-checked={e === active} className={`acct-item sw-item${e === active ? ' on' : ''}`} onClick={() => { setActive(e); setOpen(false); nav('/') }}>
@@ -211,7 +228,7 @@ function ExamSwitcher() {
             </button>
           ))}
           <button role="menuitem" className="acct-item sw-more" onClick={() => { setOpen(false); nav('/exams') }}>+ Add or browse exams</button>
-        </div>
+        </Menu>
       )}
     </div>
   )
@@ -224,7 +241,7 @@ function AccountArea() {
     return (
       <div className="row" style={{ gap: 8, flexWrap: 'nowrap' }}>
         <Link className="btn sm" to="/login">Log in</Link>
-        <Link className="btn primary sm" to="/login?mode=signup">Sign up free</Link>
+        <Link className="btn primary sm hide-phone" to="/login?mode=signup">Sign up free</Link>
       </div>
     )
   }
@@ -250,14 +267,14 @@ function AccessBar() {
 }
 
 const ti = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', viewBox: '0 0 24 24', 'aria-hidden': true } as const
-/** Phone navigation: the header has no room for five links, so the same destinations sit in a bottom tab bar (hidden on wider screens). */
+/** Phone navigation: the header has no room for the links, so the main destinations sit in a bottom tab bar (Exams is reached from the exam switcher) (hidden on wider screens). */
 function TabBar() {
   return (
     <nav className="tabbar" aria-label="Main">
       <NavLink to="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></NavLink>
       <NavLink to="/practice"><svg {...ti}><path d="M5 4h11l3 3v13H5zM9 11h6M9 15h6" /></svg><span>Practice</span></NavLink>
       <NavLink to="/mocks"><svg {...ti}><circle cx="12" cy="13" r="7" /><path d="M12 9v4l2.5 2M9.5 3h5" /></svg><span>Mocks</span></NavLink>
-      <NavLink to="/exams"><svg {...ti}><path d="M3 8l9-4 9 4-9 4zM7 10.5V15c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.5" /></svg><span>Exams</span></NavLink>
+      <NavLink to="/tests"><svg {...ti}><path d="M9 3h6l1 3h3v14H5V6h3zM9 12l2 2 4-4" /></svg><span>Series</span></NavLink>
       <NavLink to="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></NavLink>
     </nav>
   )
@@ -294,11 +311,12 @@ function Shell() {
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/practice">Practice</NavLink>
             <NavLink to="/mocks">Mock tests</NavLink>
+            <NavLink to="/tests">Test series</NavLink>
             <NavLink to="/exams">Exams</NavLink>
             <NavLink to="/dashboard">Dashboard</NavLink>
           </nav>
           <div className="app-top-act">
-            <ThemeButton />
+            <span className="hide-phone"><ThemeButton /></span>
             <ExamSwitcher />
             <AccountArea />
           </div>
@@ -309,6 +327,8 @@ function Shell() {
         : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
       <OfflineBar />
       <AccessBar />
+      {pathname === '/' && <InstallBar />}
+      <InstallHowTo />
       <UpsellModal />
       <main className="app-body"><ErrorBoundary resetKey={pathname}><Suspense fallback={<Loading />}><Outlet /></Suspense></ErrorBoundary></main>
       <SiteFooter />

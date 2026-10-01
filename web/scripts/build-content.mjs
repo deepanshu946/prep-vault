@@ -25,6 +25,8 @@ const collectImgs = (v) => {
 
 const taxonomy = JSON.parse(fs.readFileSync(path.join(SRC, 'taxonomy.json'), 'utf8'))
 const papers = [], bank = [], counts = {}, shards = {}
+const pool = {} // pool/<exam>.json for the Test series builder: per chapter, [id, type, kind, year] of every live question that has an answer key
+const TYPE_IDX = { mcq: 0, msq: 1, nat: 2 }
 const counts_by = { pyq: {}, bank: {} } // same shape as counts, split by kind for the PYQ / question-bank sections
 const jsonFiles = (dir) => fs.existsSync(dir)
   ? fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.json')).map((f) => path.join(dir, f)).sort()
@@ -48,6 +50,7 @@ for (const kind of ['pyq', 'bank']) {
       sh.metas[file] = meta
       sh.questions.push({ ...q, file })
       for (const ex of kind === 'pyq' ? [meta.exam] : (q.exam_tags ?? [])) {
+        if (q.answer != null && !q.chapter.endsWith('-unsorted')) ((pool[ex] ??= {})[`${q.subject}/${q.chapter}`] ??= []).push([q.id, TYPE_IDX[q.type] ?? 0, kind === 'pyq' ? 1 : 0, meta.year ?? 0])
         const c = ((counts[ex] ??= {})[`${q.subject}/${q.chapter}`] ??= { n: 0, sub: {} })
         c.n++
         c.sub[q.subtopic] = (c.sub[q.subtopic] ?? 0) + 1
@@ -90,5 +93,7 @@ for (const [key, doc] of SLIM ? [] : Object.entries(shards)) {
   fs.mkdirSync(path.join(DST, 'chapters', key.split('/')[0]), { recursive: true })
   fs.writeFileSync(path.join(DST, 'chapters', `${key}.json`), JSON.stringify(doc))
 }
+fs.mkdirSync(path.join(DST, 'pool'), { recursive: true })
+for (const [ex, p] of Object.entries(pool)) fs.writeFileSync(path.join(DST, 'pool', `${ex}.json`), JSON.stringify(p))
 fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify({ taxonomy, papers, bank, counts, counts_by, built: new Date().toISOString() }))
-console.log(`content: ${papers.length} papers, ${bank.length} bank files, ${Object.keys(shards).length} chapter files${SLIM ? ' (slim: questions + images served from Supabase/R2)' : ''}`)
+console.log(`content: ${Object.keys(pool).length} exam pools, ${papers.length} papers, ${bank.length} bank files, ${Object.keys(shards).length} chapter files${SLIM ? ' (slim: questions + images served from Supabase/R2)' : ''}`)
