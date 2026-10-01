@@ -35,13 +35,13 @@ def _main_checkout():
 VLM_PY = _main_checkout() / ".venv-vlm" / "bin" / "python"
 
 
-def classify(exam, items, work_dir=None, extra_gold=()):
+def classify(exam, items, work_dir=None, extra_gold=(), bootstrap=True):
     """items: [(key, subject, text)]. Returns {} if the embedding env isn't set up (caller falls back)."""
     if not VLM_PY.exists():
         return {}
     t = Tagger(exam)
     gold = []
-    for _, subject, text in items:
+    for _, subject, text in (items if bootstrap else ()):  # bootstrap=False: real labelled examples exist, don't dilute them with zero-shot guesses
         stem, _, opts = text.partition("\n")
         r = t.tag(stem, opts.split("\n") if opts else (), subject=subject)
         if r.tag and r.confident:
