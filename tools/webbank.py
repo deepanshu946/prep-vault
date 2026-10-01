@@ -312,7 +312,8 @@ def _clean_subjects(exam, items, folds=5, fixed=frozenset()):
         gold = [(t, "all", s, "x") for i, (k, s, t) in enumerate(items) if i % folds != f and s != "?"]
         res = embed_classify(exam, [(k, "all", t) for k, _, t in test], extra_gold=gold)
         for k, _, _ in test:
-            if k.startswith("medmcqa#") and k not in fixed and res.get(k, {}).get("chapter"):  # sources with true subjects (EduRev topic labels) stay as they are
+            # only "?" hints are replaced: on 694 hand-checked questions the raw MedMCQA subject is right 75.6% of the time, the kNN smoothing only 65%
+            if k.startswith("medmcqa#") and k not in fixed and out[k] == "?" and res.get(k, {}).get("chapter"):  # sources with true subjects (EduRev topic labels) stay as they are
                 out[k] = res[k]["chapter"]
     changed = sum(out[k] != s for k, s, _ in items)
     print(f"{exam}: subject smoothing changed {changed} of {len(items)} hints", file=sys.stderr)

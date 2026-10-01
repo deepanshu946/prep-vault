@@ -9,7 +9,7 @@ Chapter score = kNN vote (MiniLM embeddings, K=10, sim^3) + softmax regression o
 Subtopic = the nearest gold question inside the chosen chapter.
 Leave-one-paper-out on 1,385 tagged JEE questions: 75.4 % chapters; margin >= 1.15 covers 49 % of questions at 96 % precision (see tagger.py).
 """
-import hashlib, json, re, sys
+import hashlib, json, os, re, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools" / "inges
 from mlx_embeddings import generate, load  # noqa: E402
 from tag import Tagger  # noqa: E402
 
-MODEL, K = "sentence-transformers/all-MiniLM-L6-v2", 10
+MODEL, K = os.environ.get("TAG_MODEL", "sentence-transformers/all-MiniLM-L6-v2"), 10  # TAG_MODEL: e.g. BAAI/bge-base-en-v1.5 (use a separate cache dir per model)
 clean = lambda t: re.sub(r"\{fig\d+\}|!\[[^\]]*\]\([^)]*\)", "[figure]", t)[:1200]
 
 
