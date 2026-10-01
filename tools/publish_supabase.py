@@ -131,6 +131,12 @@ def enforce_policy(questions):
             print("  -", x)
         sys.exit(1)
     print("locked-by-default check: OK (every live question has an exam; no exam is over", f"{MAX_OPEN_SHARE:.0%} open)")
+    multi = {}
+    for r in questions:
+        if r["live"] and len(r["exams"]) > 1:
+            multi[tuple(sorted(r["exams"]))] = multi.get(tuple(sorted(r["exams"])), 0) + 1
+    for k, n in sorted(multi.items(), key=lambda kv: -kv[1]):  # content_for unlocks a question for anyone who owns ANY of its exams
+        print(f"  note: {n} question(s) are tagged for {' + '.join(k)}: buying any one of those exams unlocks them in all (intended only for exams sold as one syllabus)")
 
 
 def free_report(questions):

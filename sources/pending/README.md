@@ -1,6 +1,6 @@
-# content/pending: built but NOT ready to publish
+# sources/pending: built but NOT ready to publish
 
-Files here are generated like `content/bank/**` but are kept out of it on purpose: `tools/publish_supabase.py` and `tools/validate.py` read `content/bank/**` only.
+Files here are generated like `content/bank/**` but are kept out of it on purpose: `tools/publish_supabase.py` reads `content/**` and `tools/validate.py` checks every file under it, so unfinished builds live outside it, in `sources/`.
 
 ## web_medmcqa/neet_pg.json (9,382 questions, NEET PG)
 - Extraction is sound: MedMCQA (Apache-2.0) records that still contain "rt" (the other 91% lost every "rt" and are corrupted); single answer, four options; answer key as published.

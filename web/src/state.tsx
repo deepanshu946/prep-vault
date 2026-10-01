@@ -3,6 +3,7 @@ import { backend, migrateGuestData, type Backend } from './lib/data'
 import { clearContentCache, loadIndex, setContentAuth } from './lib/content'
 import { fetchAccess } from './lib/api'
 import { NO_ACCESS } from './lib/paywall'
+import { hasPractice } from './lib/exams'
 import { foldStats } from './lib/stats'
 import { todayCount } from './lib/goal'
 import type { Access, Attempt, Bookmark, ContentIndex, MockSession, Note, User, UserData } from './lib/types'
@@ -156,7 +157,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 export function useTargets() {
   const { index } = useApp()
   const focus = useFocus()
-  return focus.length ? focus : Object.keys(index?.taxonomy.exams ?? {})
+  return focus.length ? focus : Object.keys(index?.taxonomy.exams ?? {}).filter((e) => hasPractice(index, e))
 }
 
 /** What the viewer may open. Until the server answers it is the free preview. */

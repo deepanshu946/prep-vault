@@ -81,7 +81,9 @@ export const SHORT: Record<string, string> = {
   kcet: 'KCET', wbjee: 'WBJEE',
 }
 /** Short exam label; new exams get theirs from taxonomy.exam_syllabus[exam].short. */
-export const shortName = (tax: Taxonomy | undefined, e: string) => tax?.exam_syllabus?.[e]?.short ?? SHORT[e] ?? e
+/** No code change is needed for a new exam: its label comes from taxonomy.exam_syllabus[exam].short, else this fallback (cuet_ug -> CUET UG). */
+export const prettyExam = (e: string) => e.replace(/_/g, ' ').toUpperCase()
+export const shortName = (tax: Taxonomy | undefined, e: string) => tax?.exam_syllabus?.[e]?.short ?? SHORT[e] ?? prettyExam(e)
 
 export function Bar({ v, color }: { v: number; color?: string }) {
   return <span className="bar"><i style={{ width: `${Math.min(100, v)}%`, background: color }} /></span>
