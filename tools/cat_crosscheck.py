@@ -33,17 +33,25 @@ def norm(s):
 
 def same(a, b):
     a, b = norm(a), norm(b)
-    return bool(a) and bool(b) and (a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.92)
+    if not a or not b:
+        return False
+    short, long_ = sorted((a, b), key=len)
+    if len(short) >= 18 and long_.startswith(short):  # an option cut at a page break in one of the two sources
+        return True
+    return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.92
 
 
-def pdf_text(path):
-    return subprocess.run(["pdftotext", str(path), "-"], capture_output=True, text=True, check=True).stdout
+def pdf_text(path, layout=False):
+    return subprocess.run(["pdftotext", *(["-layout"] if layout else []), str(path), "-"], capture_output=True, text=True, check=True).stdout
 
 
 def hb_questions(text):
     """{n: {"text": block, "options": {"A": ...}}} from "Question No. : n" blocks (the answer/explanation part after the last question is cut)."""
     text = text.split("QNo:-")[0]
-    text = re.sub(r"Actual CAT 20\d\d\s+Slot [IV]+", " ", text)
+    text = re.sub(r"Actual CAT 20\d\d\s+Slot\s*-?\s*[IV]+", " ", text)
+    if not re.search(r"Question No\.\s*:", text):  # 2024 layout: "1." alone on a line, the question below, options "A. .." (their lettering)
+        text = re.sub(r"(?m)^\s*(\d{1,2})\.\s*$", lambda m: f"\nQuestion No. : {m.group(1)}\n", text)
+        text = re.sub(r"(?<![A-Za-z0-9])([A-D])\.(?=\s)", lambda m: f"{m.group(1)})", text)  # also inline ("A. 40%  B. 36%  C. ..."): the chain logic below keeps only the last run A, B, C, D
     parts = re.split(r"Question No\.\s*:\s*(\d+)", text)
     out = {}
     for i in range(1, len(parts), 2):
@@ -71,7 +79,11 @@ def hb_questions(text):
 
 def hb_key(text):
     """{n: "A".."D" | number string} from 'QNo:- 12 ,Correct Answer:- B'."""
-    return {int(n): v.strip() for n, v in re.findall(r"QNo:-\s*(\d+)\s*,\s*Correct Answer:-\s*([^\s]+)", text)}
+    key = {int(n): v.strip() for n, v in re.findall(r"QNo:-\s*(\d+)\s*,\s*Correct Answer:-\s*([^\s]+)", text)}
+    if not key:  # 2024 layout: a table "Q. No  Key" (three column pairs) before the explanations
+        table = re.split(r"Explanation", text)[0]
+        key = {int(n): v for n, v in re.findall(r"(?m)(?:^|\s)(\d{1,2})\.\s+([A-D]|\d+(?:\.\d+)?)(?=\s|$)", table)}
+    return key
 
 
 def ours(slug):
@@ -101,14 +113,9 @@ def score(a, b):
     return len(A & B) / min(len(A), len(B)) if A and B else 0.0
 
 
-def check(slug, hb_id):
-    o = ours(slug)
-    qf = HB / f"{hb_id}_paper.pdf"
-    kf = HB / f"{hb_id}_key.pdf"
-    hq = hb_questions(pdf_text(qf))
-    hk = hb_key(pdf_text(kf if kf.exists() else qf))
-    print(f"  {slug}: Hitbullseye {hb_id}: {len(hq)} questions, {len(hk)} keys parsed")
-    # similarity of every pair, greedy best-first with a margin
+def match_questions(o, hq):
+    """{our key: (Hitbullseye number, score)} for the clear matches only: a high score AND clearly better than the runner-up (sets repeat near-identical questions),
+    and each Hitbullseye question claimed once."""
     best = {}  # our key -> [(score, hb number)] best first
     for k, q in o.items():
         mine = question_part(q["stem"]) + " " + " ".join(q["options"])
@@ -116,14 +123,24 @@ def check(slug, hb_id):
             continue
         best[k] = sorted(((score(mine, h["stem"] + " " + " ".join(h["options"].values())), n) for n, h in hq.items()), reverse=True)[:2]
     claims = {}
-    for k, ranked in best.items():  # a match must be clear: a high score AND clearly better than the runner-up (sets repeat near-identical questions)
+    for k, ranked in best.items():
         if not ranked:
             continue
         s, n = ranked[0]
         second = ranked[1][0] if len(ranked) > 1 else 0.0
         if s >= 0.85 and s - second >= 0.08:
             claims.setdefault(n, []).append((k, s))
-    match = {k: (n, round(s, 2)) for n, ks in claims.items() if len(ks) == 1 for k, s in ks}  # and the Hitbullseye question must be claimed once
+    return {k: (n, round(s, 2)) for n, ks in claims.items() if len(ks) == 1 for k, s in ks}
+
+
+def check(slug, hb_id):
+    o = ours(slug)
+    qf = HB / f"{hb_id}_paper.pdf"
+    kf = HB / f"{hb_id}_key.pdf"
+    hq = hb_questions(pdf_text(qf))
+    hk = hb_key(pdf_text(kf if kf.exists() else qf, layout=True))
+    print(f"  {slug}: Hitbullseye {hb_id}: {len(hq)} questions, {len(hk)} keys parsed")
+    match = match_questions(o, hq)
     agree, disagree, unmatched, inconclusive = [], [], [], []
     for k, q in o.items():
         if k not in match:
@@ -145,6 +162,9 @@ def check(slug, hb_id):
         else:
             mine = q["options"][q["answer"]] if q["answer"] is not None and q["answer"] < len(q["options"]) else ""
             theirs = h["options"].get(key, "")
+            if key not in "ABCD" or len(key) != 1:  # not a valid option letter: their key table is wrong or garbled here
+                inconclusive.append({"q": k, "why": f"Hitbullseye's key {key!r} is not an option letter", "hb_n": n})
+                continue
             if same(mine, theirs):
                 agree.append({"q": k, "match": s, "hb_n": n})
             else:
@@ -175,3 +195,11 @@ if __name__ == "__main__":
     out = REPO / "reports/cat_crosscheck.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    if not args:  # a full run: the real disagreements become review flags on the questions (tools/cat_solutions.py apply() puts them into the content)
+        flags = {}
+        for r in res:
+            for d in r["disagree"]:
+                flags[f"cat-{r['paper']}-{d['q']}"] = (f"Official key printed in the response sheet: \"{d['ours']}\". Hitbullseye's answer key picks another option (its key {d['hb_key']}; the sheet's option is its "
+                                                         f"{'/'.join(d['hb_letter_with_our_text'])}). The sheet's key may be the provisional one, or Hitbullseye is wrong: check against the final IIM key.")
+        (REPO / "tools/cat_flags.json").write_text(json.dumps(flags, indent=1, ensure_ascii=False))
+        print(f"{len(flags)} disagreements flagged -> tools/cat_flags.json")

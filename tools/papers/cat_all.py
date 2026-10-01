@@ -22,3 +22,5 @@ def main(year):
         import cat  # needs PyMuPDF
         cat.build_paper(r["id"], r)
         print(f"cat {slug}: built")
+    import cat_solutions  # stored Hitbullseye explanations + review flags -> content (plain JSON work, no PyMuPDF)
+    cat_solutions.apply()
