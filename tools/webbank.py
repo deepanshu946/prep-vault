@@ -216,7 +216,7 @@ def select(exam):
     unk = [e for e in pool if not subject_of(e[0], e[1])]
     if unk and gold:  # mixed-subject tests (mock series): infer each question's subject from the PYQs, keep only confident ones
         sg = [(t, "all", sub, "x") for t, sub, _, _ in gold]
-        inf = embed_classify(exam, [(f"{e[0]}#{e[1]}", "all", e[2]["stem"] + "\n" + "\n".join(e[2]["options"] or [])) for e in unk], extra_gold=sg)
+        inf = embed_classify(exam, [(f"{e[0]}#{e[1]}", "all", e[2]["stem"] + "\n" + "\n".join(e[2]["options"] or [])) for e in unk], extra_gold=sg, bootstrap=False)
         for e in unk:
             r = inf.get(f"{e[0]}#{e[1]}")
             if r and r.get("chapter"):  # always assigned; held-out JEE PYQs: 97.7% right overall, 99.8% at margin >= 1.2
@@ -241,8 +241,11 @@ def select(exam):
         items = [(k, sm[k], t) for k, _, t in items]
         smap = {k: s for k, s, _ in items}
         subject_of = (lambda f: lambda site, k: smap.get(f"{site}#{k}") or f(site, k))(subject_of)
-    embedded = embed_classify(exam, items, extra_gold=gold) if all(s for _, s, _ in items) else {}
-    if exam in SELF_TRAIN and embedded:
+    # With >= 500 real labelled examples (JEE: ~4.4k text PYQs) the classifier trains on those alone: adding its own zero-shot guesses as gold or
+    # retraining on its own tags LOWERED held-out chapter accuracy (81.7% -> 68.6% -> 68.0%). Without real labels (CUET, NEET PG) it bootstraps and self-trains.
+    strong = len(gold) >= 500
+    embedded = embed_classify(exam, items, extra_gold=gold, bootstrap=not strong) if all(s for _, s, _ in items) else {}
+    if exam in SELF_TRAIN and embedded and not strong:
         embedded = _self_train(exam, items, gold, embedded)
     tagged = []
     for site, k, q in pool:
