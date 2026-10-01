@@ -491,7 +491,7 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 .qflag{color:var(--warn)}
 .qflag.fixed{color:var(--accent)}
 /* phones: keep the top bar on one line; the nav scrolls sideways if needed */
-@media (max-width:560px){.app-top-in{flex-wrap:nowrap}.app-top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.app-top nav::-webkit-scrollbar{display:none}.app-top nav a{padding:7px 9px}}
+@media (max-width:560px){.app-top-in{flex-wrap:nowrap}}
 .app-top nav a{white-space:nowrap}
 /* section practice */
 .h-sub{font:500 13px var(--ui);color:var(--faint);margin-left:10px;vertical-align:3px}
@@ -1392,3 +1392,39 @@ html.ws-lock .practice-page:not(.focus) .pv-next{position:sticky;bottom:0;z-inde
 .ts-row:first-child{border-top:0} .ts-row:hover .ma-title{color:var(--accent)}
 .ts-row .ma-title{font-weight:600;display:flex;align-items:center;min-width:0}
 @media (max-width:700px){.ts-row{grid-template-columns:1fr auto}.ts-row .ma-det{grid-column:1/-1}}
+
+/* =====================================================================================================================
+   Mobile web. Everything below sits inside a phone / touch media query, or changes nothing on a desktop with a mouse.
+   ===================================================================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,label,[role="button"],[role="option"],.qrow,.opt,.pb{touch-action:manipulation}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+/* dynamic viewport units: 100vh is taller than the visible area while a phone's address bar is showing */
+@supports (height:100dvh){
+  body,#root,.login,.login-solo,.mock{min-height:100dvh}
+}
+@media (min-width:701px){@supports (height:100dvh){.qlist{max-height:calc(100dvh - 220px)}}}
+.stem-t,.md,.opt,.sol{overflow-wrap:anywhere}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+/* a pull-down on the test screen must not reload the page and lose the student's place */
+html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
+
+/* touch screens: no sticky hover lift after a tap, 16px fields (iOS zooms the page into anything smaller), thumb-sized targets */
+@media (hover:none){
+  .btn:hover,button.chip:hover,.card-link:hover,.free-card:hover,.excat-card:hover,.exam-tile:hover,.feat:not(.soon):hover,.entry3 a:hover,.dot-btn:hover{transform:none}
+}
+@media (pointer:coarse){
+  :root{--ctl-h:44px}
+  .input,.psearch input,.q-note,.stepper .stepin,.dot-input,textarea,select{font-size:16px}
+  .ibtn{width:44px;height:44px}
+  .ibtn.sm{width:36px;height:36px}
+  .iconbtn{width:40px;height:40px}
+  .btn.sm{min-height:40px;padding:8px 14px}
+  .chip{min-height:36px}
+  .tt{min-height:40px;min-width:44px}
+  .stepper button,.stepper .stepin{height:40px}
+  .stepper button{width:40px}
+  .pw-toggle{padding:10px 12px}
+  .linkbtn{padding:8px 4px}
+  .seg button{padding:10px 14px}
+}
