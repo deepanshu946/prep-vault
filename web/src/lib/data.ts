@@ -5,6 +5,7 @@
  * profile + stats summary, attempts as compact strings grouped by month, bookmarks, mocks.
  */
 import { foldStats } from './stats'
+import { isIosStandalone } from './install'
 import type { Attempt, Bookmark, MockSession, Note, Profile, Stats, User, UserData } from './types'
 
 export interface Backend {
@@ -163,7 +164,8 @@ export async function firebaseBackend(): Promise<Backend> {
   return {
     mode: 'firebase',
     onUser: (cb) => A.onAuthStateChanged(auth, (u) => cb(u ? toUser(u) : null)),
-    async signInGoogle() { await A.signInWithPopup(auth, new A.GoogleAuthProvider()) },
+    // An iPhone home-screen app cannot complete a popup sign-in, so it goes through a full-page redirect and onUser picks the session up on return.
+    async signInGoogle() { const g = new A.GoogleAuthProvider(); await (isIosStandalone() ? A.signInWithRedirect(auth, g) : A.signInWithPopup(auth, g)) },
     async signInEmail(e, p) { await A.signInWithEmailAndPassword(auth, e, p) },
     async signUpEmail(name, e, p) {
       const c = await A.createUserWithEmailAndPassword(auth, e, p)

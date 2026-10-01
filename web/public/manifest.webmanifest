@@ -1,0 +1,21 @@
+{
+  "name": "Prep Vault",
+  "short_name": "Prep Vault",
+  "description": "Past papers, chapter-wise practice and timed mocks for competitive exams.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F3EE",
+  "theme_color": "#F5F3EE",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Practice", "url": "/practice", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mock tests", "url": "/mocks", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

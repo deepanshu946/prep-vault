@@ -9,6 +9,7 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { SiteFooter } from './components/SiteFooter'
 import { isDark, setTheme } from './lib/theme'
 import { usePhone } from './lib/viewport'
+import { InstallBar, InstallHowTo, InstallItem } from './components/InstallPrompt'
 import { ShortcutsHelp } from './components/ShortcutsHelp'
 import { Celebration } from './components/Celebration'
 import { Toast } from './components/Toast'
@@ -192,6 +193,7 @@ function AccountMenu() {
               <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); be?.signOut().then(() => nav('/login')) }}>Sign out</button>
             </>
           )}
+          <InstallItem done={() => setOpen(false)} />
           <button role="menuitem" className="acct-item only-phone" onClick={() => { setTheme(!isDark()); setOpen(false) }}>{isDark() ? 'Switch to light theme' : 'Switch to dark theme'}</button>
         </Menu>
       )}
@@ -325,6 +327,8 @@ function Shell() {
         : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
       <OfflineBar />
       <AccessBar />
+      {pathname === '/' && <InstallBar />}
+      <InstallHowTo />
       <UpsellModal />
       <main className="app-body"><ErrorBoundary resetKey={pathname}><Suspense fallback={<Loading />}><Outlet /></Suspense></ErrorBoundary></main>
       <SiteFooter />
