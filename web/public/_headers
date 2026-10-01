@@ -8,3 +8,11 @@
 
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# The service worker and manifest must always revalidate, or an old copy could outlive a deploy.
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+/manifest.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
+/offline.html
+  Cache-Control: public, max-age=0, must-revalidate
