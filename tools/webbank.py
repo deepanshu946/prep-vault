@@ -37,7 +37,7 @@ TARGET = {"jam_bt": 5000, "gate_xl": 5000, "tifr": 5000, "jam_ph": 5000, "jam_cy
           "jee_main": 10 ** 6, "jee_adv": 10 ** 6, "neet_pg": 10 ** 6, "cuet_ug": 10 ** 6}  # no cap: take everything usable
 FIG = re.compile(r"\b(figure|diagram|graph|pedigree|picture|image|shown below|as shown|the above|table (below|given)|in the table|following (structure|scheme|curve|plot|table|reaction)|plot)\b", re.I)
 SUBJECT_MARGIN = 1.2
-STRICT = {"jee_main": 0.8, "jee_adv": 0.8, "neet_pg": 0.8, "cuet_ug": 0.8}  # chapter-margin floor per exam (no zero-shot fallback)
+SELF_TRAIN = {"jee_main", "jee_adv", "neet_pg", "cuet_ug"}  # every question gets a tag: classify, retrain on its own most confident tags, repeat; tag_margin is kept per question
 EMBED_MARGIN = 0.1  # low bar (not the 1.15 96%-precision JEE calibration): prioritize volume over strictness per user direction
 OFF_SYLLABUS = {  # source-test title patterns that are NOT this exam's syllabus at all, per exam - exclusion only
     "jam_ma": [r"Trigonometric", r"Dimensional Geometry", r"Probability and Statistics", r"Vector Calculus"],
@@ -200,7 +200,7 @@ def select(exam):
         if site == "ebc":
             return "bio"
         lab = label_of(site, k)
-        return default_subject or (lab.split("/")[0] if lab else None) or subj_map.get(site, {}).get(k.split("#")[0]) or inferred.get(f"{site}#{k}")
+        return default_subject or (lab.split("/")[0] if lab else None) or subj_map.get(site, {}).get(k) or subj_map.get(site, {}).get(k.split("#")[0]) or inferred.get(f"{site}#{k}")
 
     pyq = corpus()  # a bank question must not repeat any PYQ we show (check_pyq_overlap.py fails the build otherwise)
 
@@ -225,9 +225,17 @@ def select(exam):
         t0 = _label_tag(lab, None) if lab else None
         if t0:
             gold.append((q["stem"] + "\n" + "\n".join(q["options"] or []), *t0.split("/")))
+    gold_subjects = {g[1] for g in gold}
     items = [(f"{site}#{k}", subject_of(site, k), q["stem"] + "\n" + "\n".join(q["options"] or []))
              for site, k, q in pool]
+    if exam in SELF_TRAIN and any(site == "medmcqa" for site, _, _ in pool):
+        sm = _clean_subjects(exam, items)  # MedMCQA's own subject label is a noisy hint
+        items = [(k, sm[k], t) for k, _, t in items]
+        smap = {k: s for k, s, _ in items}
+        subject_of = (lambda f: lambda site, k: smap.get(f"{site}#{k}") or f(site, k))(subject_of)
     embedded = embed_classify(exam, items, extra_gold=gold) if all(s for _, s, _ in items) else {}
+    if exam in SELF_TRAIN and embedded:
+        embedded = _self_train(exam, items, gold, embedded)
     tagged = []
     for site, k, q in pool:
         key = f"{site}#{k}"
@@ -236,10 +244,11 @@ def select(exam):
         lab = label_of(site, k)
         if lab and _label_tag(lab, e):
             t = _label_tag(lab, e)
-        elif e and e.get("chapter") and e.get("margin", 0) >= STRICT.get(exam, EMBED_MARGIN):
+        elif exam in SELF_TRAIN and e and e.get("chapter"):  # always the classifier's best chapter; its margin travels with the question
+            t = _full_tag(subject, e["chapter"], e.get("subtopic")) or (f"{subject}/{e['chapter']}/{_first_sub(subject, e['chapter'])}" if _first_sub(subject, e["chapter"]) else None)
+            q = dict(q, _margin=e.get("margin", 0))
+        elif e and e.get("chapter") and e.get("margin", 0) >= EMBED_MARGIN:
             t = _full_tag(subject, e["chapter"], e["subtopic"])
-        elif exam in STRICT:  # no guessing: below the margin a question is not published (held-out PYQs: margin >= 0.8 -> 94% right)
-            t = None
         else:
             t = zs.tag(q["stem"], q["options"], subject=subject).tag
         if t and t in SUBS:
@@ -267,6 +276,38 @@ def select(exam):
         per[ch] = per.get(ch, 0) + 1
         chosen.append((site, k, q, t, curated[k][2] if cur else clean(q.get("explanation", "")), not cur))
     return chosen
+
+
+def _first_sub(subject, chapter):
+    return next((t.split("/")[2] for t in SUBS_LIST if t.startswith(f"{subject}/{chapter}/")), None)
+
+
+def _clean_subjects(exam, items, folds=5):
+    """Cross-fitted subject smoothing for items whose subject is only a noisy hint (MedMCQA's subject_name): each fold is re-classified by the
+    embedding classifier trained on the OTHER folds' hints, so a mislabelled question follows its neighbours' majority instead of its own label."""
+    out = {k: s for k, s, _ in items}
+    for f in range(folds):
+        test = [it for i, it in enumerate(items) if i % folds == f]
+        gold = [(t, "all", s, "x") for i, (k, s, t) in enumerate(items) if i % folds != f]
+        res = embed_classify(exam, [(k, "all", t) for k, _, t in test], extra_gold=gold)
+        for k, _, _ in test:
+            if k.startswith("medmcqa#") and res.get(k, {}).get("chapter"):  # sources with true subjects (EduRev topic labels) stay as they are
+                out[k] = res[k]["chapter"]
+    changed = sum(out[k] != s for k, s, _ in items)
+    print(f"{exam}: subject smoothing changed {changed} of {len(items)} hints", file=sys.stderr)
+    return out
+
+
+def _self_train(exam, items, gold, res, rounds=(0.5, 0.75, 0.9)):
+    """Retrain on the classifier's own most confident tags and re-classify everything; each round promotes a larger share (by margin)."""
+    text, subj = {k: t for k, _, t in items}, {k: s for k, s, _ in items}
+    for frac in rounds:
+        ranked = sorted((k for k in text if res.get(k, {}).get("chapter")), key=lambda k: -res[k].get("margin", 0))[:int(len(text) * frac)]
+        g2 = list(gold) + [(text[k], subj[k], res[k]["chapter"], res[k].get("subtopic") or _first_sub(subj[k], res[k]["chapter"]))
+                           for k in ranked if (res[k].get("subtopic") or _first_sub(subj[k], res[k]["chapter"]))]
+        res = embed_classify(exam, items, extra_gold=g2)
+        print(f"{exam}: self-training round promoting {frac:.0%}: {len(g2)} examples", file=sys.stderr)
+    return res
 
 
 def _label_tag(lab, e):
@@ -301,6 +342,8 @@ def write(site, exam):
              "source_url": q["url"], "source_label": f"{SITES[site]} · {q['title']}"}
         if auto:
             d["auto_tag"] = True
+        if "_margin" in q:
+            d["tag_margin"] = round(q["_margin"], 3)  # classifier confidence; held-out JEE PYQs: >= 0.8 -> 94% right chapter, < 0.3 -> about half
         qs.append(d)
     out = REPO / "content/bank" / f"web_{site}" / f"{exam}.json"
     out.parent.mkdir(parents=True, exist_ok=True)

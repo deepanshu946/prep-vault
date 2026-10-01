@@ -13,6 +13,11 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
+SUBJECT = {"Anatomy": "pg-anatomy", "Physiology": "pg-physiology", "Biochemistry": "pg-biochemistry", "Pathology": "pg-pathology",
+           "Pharmacology": "pg-pharmacology", "Microbiology": "pg-microbiology", "Forensic Medicine": "pg-fmt", "Social & Preventive Medicine": "pg-psm",
+           "Medicine": "pg-medicine", "Surgery": "pg-surgery", "Gynaecology & Obstetrics": "pg-obgyn", "Pediatrics": "pg-paediatrics",
+           "Orthopaedics": "pg-orthopaedics", "ENT": "pg-ent", "Ophthalmology": "pg-ophthalmology", "Skin": "pg-dermatology",
+           "Psychiatry": "pg-psychiatry", "Anaesthesia": "pg-anaesthesia", "Radiology": "pg-radiology"}  # MedMCQA's subject_name (a noisy hint)
 OUT = Path(__file__).resolve().parent.parent / "sources/web/medmcqa/neet_pg"
 URL = "https://huggingface.co/datasets/openlifescienceai/medmcqa"
 
@@ -31,12 +36,17 @@ def main(path):
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("*.json"):
         f.unlink()
+    hint = {}
     for k in range(0, len(keep), 100):
         qs = [{"n": i + 1, "stem": x["question"].strip(), "options": [o.strip() for o in (x["opa"], x["opb"], x["opc"], x["opd"])],
-               "site_answer": [x["cop"] + 1], "images": [], "explanation": (x["exp"] or "").strip(), "src_id": x["id"]}
+               "site_answer": [x["cop"]], "images": [], "explanation": (x["exp"] or "").strip(), "src_id": x["id"]}
               for i, x in enumerate(keep[k:k + 100])]
+        for i, x in enumerate(keep[k:k + 100]):
+            if x["subject_name"] in SUBJECT:
+                hint[f"mm{k // 100:03d}#{i + 1}"] = SUBJECT[x["subject_name"]]
         (OUT / f"mm{k // 100:03d}.json").write_text(json.dumps({"url": URL, "title": "MedMCQA practice set", "course": "MedMCQA",
                                                                   "fetched": time.strftime("%Y-%m-%d"), "questions": qs}, ensure_ascii=False))
+    (OUT.parent / "neet_pg.subjects.json").write_text(json.dumps(hint))
     print(len(rows), "records ->", len(keep), "intact single-answer questions")
 
 
