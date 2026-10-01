@@ -97,7 +97,7 @@ def main(src, dst, cache=None):
         best = cs[order[0]]
         inch = np.where(m & (gc == best))[0]
         sub = gst[inch[np.argmax(G[inch] @ q)]] if len(inch) else None
-        out[it["key"]] = {"chapter": best, "subtopic": sub, "margin": float(score[order[0]] - score[order[1]]),
+        out[it["key"]] = {"chapter": best, "subtopic": sub, "margin": float(score[order[0]] - (score[order[1]] if len(order) > 1 else 0.0)),  # a subject with one gold chapter has no runner-up
                           "top": [[cs[i], round(float(score[i]), 3)] for i in order[:3]]}
     Path(dst).write_text(json.dumps(out))
 

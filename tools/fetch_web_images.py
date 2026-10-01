@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the figures of scraped EduRev questions -> content/img/web_edurev/<test>/q<NN>s<i>.<ext> (stem) and q<NN><a-e>.<ext> (options).
 Idempotent. Files over 200 KB (validator limit) are shrunk with macOS `sips`; if still too big they are removed and the question is skipped by the builder.
-Usage: python3 tools/fetch_web_images.py"""
+Usage: python3 tools/fetch_web_images.py [k/n]   (k/n = shard k of n, run n in parallel)"""
 import glob, json, subprocess, sys, time, urllib.request
 from pathlib import Path
 
@@ -26,8 +26,9 @@ def jobs():
 
 if __name__ == "__main__":
     got = big = 0
-    for path, url in jobs():
-        if path.exists():
+    k, n = (int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "0/1").split("/"))  # shard k of n (parallel runs)
+    for i, (path, url) in enumerate(jobs()):
+        if i % n != k or path.exists():
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         try:

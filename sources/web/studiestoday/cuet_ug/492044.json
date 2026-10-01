@@ -1,0 +1,996 @@
+{
+ "url": "https://www.studiestoday.com/mcq-computer-science-cuet-computer-science-mcqs-chapter-1-database-query-using-sql-492044.html",
+ "title": "CUET Computer Science MCQs Chapter 1 Database Query using SQL",
+ "course": "CUET › Computer Science",
+ "fetched": "2026-10-01",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the full form of SQL?",
+   "options": [
+    "Structured Query Language",
+    "Structured Query List",
+    "Simple Query Language",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following store data in the form of rows and columns?",
+   "options": [
+    "Form",
+    "Report",
+    "Table",
+    "Query"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 3,
+   "stem": "In SQL, which command(s) is(are) used to change a table’s storage characteristics?",
+   "options": [
+    "ALTER TABLE",
+    "MODIFY TABLE",
+    "CHANGE TABLE",
+    "All of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following field referred to the primary key of another table?",
+   "options": [
+    "Alternate Key",
+    "Primary Key",
+    "Candidate Key",
+    "Foreign Key"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 5,
+   "stem": "A command that lets you change one or more fields in a record is",
+   "options": [
+    "Insert",
+    "Modify",
+    "Look-up",
+    "All of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following is not the DDL commands?",
+   "options": [
+    "Alter",
+    "Create",
+    "Drop",
+    "Select"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 7,
+   "stem": "Which SQL keyword is used to retrieve a maximum value?",
+   "options": [
+    "MAXIMUM",
+    "MOST",
+    "UPPER",
+    "MAX"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "DML stands for __________",
+   "options": [
+    "Data Manipulation Language",
+    "Database Manipulation Language",
+    "Digital Manipulation Lesson",
+    "Digital Manipulation Language"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "Which SQL keyword is used to sort the result-set?",
+   "options": [
+    "SORT BY",
+    "ORDER",
+    "ORDER BY",
+    "SORT"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 10,
+   "stem": "Aman wants to create a database in MySQL. Help him to identify the suitable command from the following:",
+   "options": [
+    "Insert",
+    "Create",
+    "Update",
+    "Alter"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 11,
+   "stem": "Which command is used for cleaning up the environment (sql with Python)?",
+   "options": [
+    "my.close",
+    "is.close",
+    "con.close",
+    "mycon.close"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "A field which uniquely identifies each and every record in a table is called ________",
+   "options": [
+    "Foreign Key",
+    "Alternate Key",
+    "Composite Key",
+    "Primary Key"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "Name the host name used for signing in the database.",
+   "options": [
+    "localhost",
+    "localpost",
+    "localcost",
+    "none of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 14,
+   "stem": "SQL allows us to write statements for defining, modifying and deleting relation schemas. These are part of _____________.",
+   "options": [
+    "DDL",
+    "DML",
+    "TCL",
+    "GCL"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "Consider following SQL statement. What type of statement is this?\nSELECT * FROM employee",
+   "options": [
+    "DML",
+    "DDL",
+    "DCL",
+    "Integrity constraint"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 16,
+   "stem": "Write query for the following:\nDisplay all the details of those employees whose dept_id is D12 and whose salary is more than 5000.",
+   "options": [
+    "Select * from employee where dept_id = “D12” and Salary > 5000;",
+    "Select * from employee where dept_id = D12 and Salary > 5000;",
+    "Select * from employee where dept_id = “D12” and Salary is more than 5000;",
+    "Select * employee where dept_id = “D12” and Salary > 5000;"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 17,
+   "stem": "In SQL, which command is used to SELECT only one copy of each set of duplicable rows",
+   "options": [
+    "SELECT DISTINCT",
+    "SELECT UNIQUE",
+    "SELECT DIFFERENT",
+    "All of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 18,
+   "stem": "______ clause is used to display data in an ordered form with respect to a specified column.",
+   "options": [
+    "FROM",
+    "WHERE",
+    "GROUP BY",
+    "ORDER BY"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 19,
+   "stem": "Which of the following is not a legal method for fetching records from database from within Python?",
+   "options": [
+    "fetchone()",
+    "fetchtwo()",
+    "fetchall()",
+    "fetchmany()"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 20,
+   "stem": "Which of the following wild character (use with Like) represent exactly single character?",
+   "options": [
+    "*",
+    "%",
+    "_(underscore)",
+    "?"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 21,
+   "stem": "What SQL statement do we use to display the record of all students whose last name contains 5 letters ending with “A”?",
+   "options": [
+    "SELECT * FROM STUDENTS WHERE LNAME LIKE ‘_ _ _ _A’;",
+    "SELECT * FROM STUDENTS WHERE LNAME LIKE ‘ _ _ _ _ _’;",
+    "SELECT * FROM STUDENTS WHERE LNAME LIKE ‘ ????A’;",
+    "SELECT * FROM STUDENTS WHERE LNAME LIKE ‘*A’;"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 22,
+   "stem": "Write a query to display names of all employees containing ‘se’ as a substring in name.",
+   "options": [
+    "Select * from employee where ename like “%se%”",
+    "Select * from employee where ename like %”se”%",
+    "Select * from employee where ename = “%se%”",
+    "Select * from employee where ename like “_ _ _ _se”"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 23,
+   "stem": "With SQL, how do you select all the records from a table named “Students” where the value of the column “FirstName” ends with an “a”?",
+   "options": [
+    "SELECT * FROM Students WHERE FirstName =’a’",
+    "SELECT * FROM Students WHERE FirstName LIKE ‘a%’",
+    "SELECT * FROM Students WHERE FirstName LIKE ‘%a’",
+    "SELECT * FROM Students WHERE FirstName =’%a%’"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 24,
+   "stem": "Which of the following is not the type of function in MySQL?",
+   "options": [
+    "Single row function",
+    "Multiple row function",
+    "Aggregate function",
+    "Half row function"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 25,
+   "stem": "Which connector is used for linking the database with Python code?",
+   "options": [
+    "MySQL-connector",
+    "YesSQL: connector",
+    "PostSQL: connector",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 26,
+   "stem": "Identify the odd one out.",
+   "options": [
+    "Max()",
+    "Min()",
+    "Count()",
+    "Upper()"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 27,
+   "stem": "What is the meaning of “HAVING” clause is SELECT query?",
+   "options": [
+    "To filter out the summary groups",
+    "To filter out the column groups",
+    "To filter out the row and column values",
+    "None of the mentioned"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 28,
+   "stem": "________ function returns the number of records in a table.",
+   "options": [
+    "Count(column)",
+    "Count(*)",
+    "Select()",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 29,
+   "stem": "Which SQL function is used to count the number of rows in a SQL query?",
+   "options": [
+    "COUNT ()",
+    "NUMBER ()",
+    "SUM ()",
+    "COUNT (*)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 30,
+   "stem": "The horizontal lines of table are called ______",
+   "options": [
+    "Rows",
+    "Record",
+    "Both of the above",
+    "Attributes"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 31,
+   "stem": "What will be the order of the data being sorted after the execution of given query\nSELECT * FROM STUDENT ORDER BY ROLL_NO;\na.Custom Sort",
+   "options": [
+    "Descending",
+    "Ascending",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 32,
+   "stem": "Which of the following statement is not correct in reference to MySQL?",
+   "options": [
+    "It is an Open Source.",
+    "It is an RDBMS.",
+    "It is Case Sensitive.",
+    "It is ideal for both small and large applications."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 33,
+   "stem": "The pattern ‘- – – ’ matches any string of ________ three character. ‘- – – %’ matches any string of ____ three characters.",
+   "options": [
+    "Atleast, Exactly",
+    "Exactly, Atleast",
+    "Atleast, All",
+    "All, Exactly"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 34,
+   "stem": "Name the command used to change the existing data of the table.",
+   "options": [
+    "Alter",
+    "Update",
+    "Create",
+    "Modify"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 35,
+   "stem": "Which is the subset of SQL commands used to manipulate Oracle Database structures, including tables?",
+   "options": [
+    "Data Definition Language(DDL)",
+    "Data Manipulation Language(DML)",
+    "Both of above",
+    "None"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 36,
+   "stem": "When we create a table, we can specify that a column should not contain a Null value by using _________ constraint.",
+   "options": [
+    "Not Null",
+    "Default",
+    "Not Empty",
+    "Null"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 37,
+   "stem": "Which of the SQL statements is correct?",
+   "options": [
+    "SELECT Username AND Password FROM Users",
+    "SELECT Username, Password FROM Users",
+    "SELECT Username, Password WHERE Username = ‘user1’",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 38,
+   "stem": "Which command will delete the database from the system?",
+   "options": [
+    "Drop",
+    "Delete",
+    "Remove",
+    "Clear"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 39,
+   "stem": "Which of the following SQL commands is used to retrieve data?",
+   "options": [
+    "DELETE",
+    "INSERT",
+    "SELECT",
+    "JOIN"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 40,
+   "stem": "Write command to show all the records of table “document”",
+   "options": [
+    "Select all from document;",
+    "Select * from document;",
+    "Display all from document;",
+    "Select all data from document;"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 41,
+   "stem": "The data types CHAR (n) and VARCHAR (n) are used to create _______ and _______ types of string/text fields in a database.",
+   "options": [
+    "Fixed, equal",
+    "Equal, variable",
+    "Fixed, variable",
+    "Variable, equal"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 42,
+   "stem": "Write a command to associate NOT NULL constraint with attribute SName of table STUDENT.",
+   "options": [
+    "Alter table student add SName Varchar(20) Not Null;",
+    "Alter table student modify SName Varchar(20) Not Null;",
+    "Alter table modify SName Varchar(20) Not Null;",
+    "Alter table student change SName Varchar(20) Not Null;"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 43,
+   "stem": "Name the method which is used for displaying only one resultset.",
+   "options": [
+    "fetchmany",
+    "fetchno",
+    "fetchall",
+    "fetchone"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 44,
+   "stem": "Pick the correct username used for logging in database (sql with Python).",
+   "options": [
+    "root",
+    "local",
+    "directory",
+    "host"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 45,
+   "stem": "Write a query to display details of all employees who have been given a salary (i.e., salary is not null) and works in the department D1.",
+   "options": [
+    "Select * from employee where salary = not null and dept_id = “D1”;",
+    "Select * from employee where salary is not null and dept_id = “D1”;",
+    "Select * from employee where salary = “not null” and dept_id = “D1”;",
+    "Select * from employee where salary is not null or dept_id = “D1”;"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 46,
+   "stem": "An attribute in a relation is foreign key if it is the _________key in any other relation.",
+   "options": [
+    "Candidate",
+    "Primary",
+    "Super",
+    "Sub"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 47,
+   "stem": "Write a query to display details of all those employees whose name ends with ‘L’.",
+   "options": [
+    "Select * from Employee where ename like “_ _ _ _ L”;",
+    "Select * from Employee where ename like “L%”;",
+    "Select * from Employee where ename = “L%”;",
+    "Select * from Employee where ename like “%L”;"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 48,
+   "stem": "Which of the following will you use in the following query to display the unique values of the column dept_name?\nSELECT _____________ dept_name FROM Company;\na.All",
+   "options": [
+    "From",
+    "Distinct",
+    "Name"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 49,
+   "stem": "Which clause is used with “aggregate functions”?",
+   "options": [
+    "GROUP BY",
+    "SELECT",
+    "WHERE",
+    "Both (a. and (b."
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 50,
+   "stem": "Which of the following functions returns one result per row?",
+   "options": [
+    "Multiple Row Functions",
+    "Group Functions",
+    "Single Row Functions",
+    "Aggregate Functions"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 51,
+   "stem": "Which of the following queries contains an error?",
+   "options": [
+    "Select * from emp where empid = 10003;",
+    "Select empid from emp where empid=10006;",
+    "Select empid from emp;",
+    "Select empid where empid=1009 and lastname=’GUPTA’;"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 52,
+   "stem": "Which function returns the sum of the values for the specified column?",
+   "options": [
+    "Sum()",
+    "Add()",
+    "All()",
+    "Count()"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 53,
+   "stem": "Which of the following is not an aggregate function?",
+   "options": [
+    "Avg",
+    "Sum",
+    "With",
+    "Min"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 54,
+   "stem": "The operation whose result contains all pairs of tuples from the two relations, regardless of whether their attribute values match.",
+   "options": [
+    "Join",
+    "Cartesian product",
+    "Intersection",
+    "Set difference"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 55,
+   "stem": "The vertical lines of table are called ______",
+   "options": [
+    "Rows",
+    "Record",
+    "Both of the above",
+    "Attributes"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 56,
+   "stem": "The FROM SQL clause is used to…",
+   "options": [
+    "specify what table we are selecting or deleting data FROM",
+    "specify range for search condition",
+    "specify search condition",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 57,
+   "stem": "Which command is used to change the structure of the table in MySQL?",
+   "options": [
+    "Delete",
+    "Alter",
+    "Update",
+    "Modify"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 58,
+   "stem": "Which of the following group functions ignore NULL values?",
+   "options": [
+    "MAX",
+    "COUNT",
+    "SUM",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 59,
+   "stem": "_____________ command is used to open the existing database.",
+   "options": [
+    "Open",
+    "Use",
+    "New",
+    "Create"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 60,
+   "stem": "What is the full form of DDL?",
+   "options": [
+    "Dynamic Data Language",
+    "Detailed Data Language",
+    "Data Definition Language",
+    "Data Derivation Language"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 61,
+   "stem": "Command to view the structure of table is ____________",
+   "options": [
+    "Desc",
+    "Display",
+    "Select",
+    "View"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 62,
+   "stem": "Aggregate functions can be used in the select list or the _____ clause of a select statement. They cannot be used in a ______ clause.",
+   "options": [
+    "Where, having",
+    "Having, where",
+    "Group by, having",
+    "Group by, where"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 63,
+   "stem": "Which of the following sublanguages of SQL is used to query information from the data base and to insert tuples into, delete tuples from, and modify tuples in the database?",
+   "options": [
+    "DML (Data Manipulation Language)",
+    "DDL (Data Definition Language)",
+    "Query",
+    "Relational Schema"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 64,
+   "stem": "Write a query to display details of all the employees except those whose dept_id number is D01 or D02.",
+   "options": [
+    "Select * from employee where dept_id != (“D01”, “D02”);",
+    "Select * from employee where dept_id in (“D01”, “D02”);",
+    "Select * from employee where dept_id not in (“D01”, “D02”);",
+    "Select * from employee where dept_id is (“D01”, “D02”);"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 65,
+   "stem": "If column “Marks” contains the data set {25, 35, 25, 35, 38}, what will be the output after the execution of the given query?\nSELECT MARKS (DISTINCT) FROM STUDENTS;",
+   "options": [
+    "25, 35, 25, 35, 38",
+    "25, 25, 35, 35",
+    "25, 35, 38",
+    "25, 25, 35, 35"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 66,
+   "stem": "Which of the following wild character (use with Like) represent multiple characters?",
+   "options": [
+    "*",
+    "%",
+    "_(underscore)",
+    "?"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  }
+ ]
+}
