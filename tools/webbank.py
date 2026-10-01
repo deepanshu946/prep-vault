@@ -129,12 +129,20 @@ def local_imgs(site, q):
     return None if "⟦" in out[0] or any("⟦" in o for o in out[2]) else out  # a leftover token = an image we could not place: skip, never publish half
 
 
+def _clean_text(t):
+    """nbsp/doubled spaces out; "[..](x)" in chemistry text ("[Co(NH3)5](NO3)3") must not become a markdown link, so its "](" is escaped,
+    but real image markdown ("![eq](img/..)", already placed by an earlier build) is left alone: escaping it breaks the image."""
+    t = re.sub(r"[ \t\xa0]+", " ", t).strip()
+    parts = re.split(r"(!\[[^\]]*\]\([^)]*\))", t)
+    return "".join(p if i % 2 else re.sub(r"\](?=\()", r"\\]", p) for i, p in enumerate(parts))
+
+
 def entries(site, exam):
     """Quality-filtered candidates for one site, untagged (tagging happens once in bulk in select())."""
     off = OFF_SYLLABUS.get(exam, [])
     out = []
     for k, q in candidates(site, exam):
-        sp = lambda t: re.sub(r"\](?=\()", r"\\]", re.sub(r"[ \t\xa0]+", " ", t).strip())  # nbsp/doubled spaces; "[..](x)" in chemistry text must not become a markdown link
+        sp = _clean_text
         q = dict(q, stem=sp(q["stem"]), options=[sp(o) for o in q["options"]])
         if off and any(re.search(rx, q["title"], re.I) for rx in off):
             continue
@@ -171,7 +179,8 @@ def _site_map(exam, kind):
 def _pyq_gold(exam):
     """Human-tagged PYQs of the same exam as extra training examples for the embedding tagger (JEE: ~4.5k)."""
     gold = []
-    for f in sorted((REPO / "content/pyq" / exam).glob("*.json")) if (REPO / "content/pyq" / exam).exists() else []:
+    srcs = [exam] + (["jee_main"] if exam == "jee_adv" else [])  # same physics/chemistry/maths chapters
+    for f in sorted(f for e in srcs for f in ((REPO / "content/pyq" / e).glob("*.json") if (REPO / "content/pyq" / e).exists() else [])):
         for q in json.loads(f.read_text())["questions"]:
             if q.get("subject") and q.get("chapter") and q.get("subtopic") and "unsorted" not in q["chapter"] and len(re.sub(r"!\[[^\]]*\]\([^)]*\)", "", q.get("stem", "")).strip()) > 25:
                 gold.append((q["stem"] + "\n" + "\n".join(map(str, q.get("options") or [])), q["subject"], q["chapter"], q["subtopic"]))
@@ -349,8 +358,9 @@ def _full_tag(subject, chapter, subtopic):
 
 
 def exam_tags(exam, q):
-    """A source labelled "JEE Main & Advanced" lists the question for both exams (same syllabus chapters)."""
-    return [exam] + (["jee_adv"] if exam == "jee_main" and "Advanced" in (q.get("label") or "") + q["title"] else [])
+    """Exactly the exam whose source listed the question. Never a second exam: content_for unlocks a question for anyone who owns ANY exam in
+    its tags, so a "JEE Main & Advanced" course tagged for both made JEE Main buyers see JEE Advanced's bank for free."""
+    return [exam]
 
 
 def write(site, exam):
