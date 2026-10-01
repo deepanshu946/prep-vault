@@ -1268,11 +1268,11 @@ button.chip:hover{transform:translateY(-1px)}
 .tabbar{display:none}
 @media (max-width:700px){
   .app-top nav{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;color:var(--muted);text-decoration:none;font-size:10.5px;font-weight:600;border-radius:var(--r-md)}
-  .tabbar svg{width:22px;height:22px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 0;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600;border-radius:var(--r-md)}
+  .tabbar svg{width:24px;height:24px}
   .tabbar a.active{color:var(--accent-2);background:var(--accent-soft)}
-  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   .calc{bottom:76px}
   .celebrate{padding-bottom:92px}
 }
@@ -1427,4 +1427,31 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .pw-toggle{padding:10px 12px}
   .linkbtn{padding:8px 4px}
   .seg button{padding:10px 14px}
+}
+
+/* ---------- phone: header, bottom sheets, banners, footer ---------- */
+.only-phone{display:none}
+.sheet-back{position:fixed;inset:0;z-index:70;background:rgba(20,19,18,.5);animation:fadein .15s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes sheetup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:700px){
+  .hide-phone{display:none!important}
+  .only-phone{display:block}
+  /* the frosted header would trap position:fixed children; phones use a plain bar */
+  .app-top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)}
+  .app-top-in{gap:10px}
+  .plan-badge{max-width:56vw}
+  .plan-badge span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acct-menu.as-sheet,.sel-pop.as-sheet{position:fixed;inset:auto 0 0 0;z-index:71;width:auto;min-width:0;max-height:78dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;border-width:1px 0 0;padding:8px 10px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px -12px rgba(0,0,0,.45);animation:sheetup .22s var(--ease) both}
+  .as-sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line-2);margin:2px auto 10px}
+  .as-sheet .acct-item{min-height:48px;padding:13px 12px;font-size:15px}
+  .as-sheet .acct-who{padding:6px 12px 12px}
+  .as-sheet .sw-st{font-size:12px}
+  .sel-pop.as-sheet .sel-opt{min-height:48px;padding:12px;font-size:15px;white-space:normal}
+  .localbar{text-align:left;font-size:12px;line-height:1.45;padding:8px var(--page-pad)}
+  /* footer: two link columns instead of one long stack */
+  .app-foot{margin-top:32px}
+  .app-foot-in{grid-template-columns:1fr 1fr;gap:20px 16px;padding-top:24px}
+  .foot-brand,.foot-note{grid-column:1/-1}
+  .app-foot-bar{flex-direction:column;gap:4px}
 }
