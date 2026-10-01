@@ -434,7 +434,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const revisitAll = (ids: string[]) => { for (const id of ids) { const q = inScope.find((x) => x.id === id); if (q) { const n = noteOf.get(id); saveNote({ qid: id, subject: q.subject, chapter: q.chapter, note: n?.note ?? '', tags: [...new Set([...(n?.tags ?? []), 'revisit' as QTag])], at: Date.now() }) } } }
 
   return (
-    <div className={`practice-page${focus ? ' focus' : ''}`} ref={setPageEl}>
+    <div className={`practice-page${focus ? ' focus' : ''}${f.q ? ' phone-detail' : ''}`} ref={setPageEl}>
       {focus && (
         <div className="focus-bar">
           <span className="fb-title">{title}</span>
@@ -478,6 +478,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
         )}
       </div>
       <div className="practice">
+        {showFilters && <div className="sheet-back filters-back" onClick={() => setShowFilters(false)} />}
         <div className={`filters card ${showFilters ? 'show' : ''}`}>
           {multi && <FGroup title="Chapter" n={f.ch.length}><div className="cks">
             <label><input type="checkbox" checked={!f.ch.length} onChange={() => { const n = new URLSearchParams(sp); n.delete('ch'); n.delete('sub'); setSp(n, { replace: true }) }} /> All <small>{inScope.length}</small></label>
@@ -511,6 +512,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           <FGroup title="Answer key" n={f.verified ? 1 : 0}><div className="cks">
             <label><input type="checkbox" checked={f.verified} onChange={() => set('verified', f.verified ? null : '1')} /> Verified only <small>{count((q) => !!q.verified)}</small></label>
           </div></FGroup>
+          <div className="filters-done"><button className="btn primary lg" onClick={() => setShowFilters(false)}>Show {list.length.toLocaleString()} question{list.length === 1 ? '' : 's'}</button></div>
         </div>
         <div className="card qlist">
           {err && <ErrorState title="Questions didn't load" message={err} home={false} />}
@@ -521,7 +523,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
             const unlocked = isUnlocked(q)
             const go = () => unlocked ? set('q', q.id) : gate(unlockExamFor(q, exam ?? undefined) ?? '')
             return (
-              <button key={q.id} className={`qrow ${open?.id === q.id ? 'cur' : ''}${unlocked ? '' : ' locked'}`} onClick={go}>
+              <button key={q.id} id={`qr-${q.id}`} className={`qrow ${open?.id === q.id ? 'cur' : ''}${unlocked ? '' : ' locked'}`} onClick={go}>
                 {unlocked
                   ? <span className={`sdot ${st ? (st.ok ? 'ok' : 'bad') : 'new'}`} aria-label={st ? (st.ok ? 'correct' : 'wrong') : 'unsolved'}>{st ? (st.ok ? '✓' : '✗') : ''}</span>
                   : <span className="sdot lock" aria-label="locked">🔒</span>}
@@ -547,8 +549,9 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
             <div className="grid" style={{ gap: 10 }}>
               {!focus && (
                 <div className="pv-bar">
+                  <button className="btn sm phone-only" onClick={() => { const id = open.id; set('q', null); setTimeout(() => document.getElementById(`qr-${id}`)?.scrollIntoView({ block: 'center' }), 60) }}>← Questions</button>
                   <TimerChip sw={sw} />
-                  <button className="ibtn" onClick={() => setFocus(true)} aria-label="Focus mode" title="Focus mode — question and list only (F)">{ICON.expand}</button>
+                  <button className="ibtn hide-phone" onClick={() => setFocus(true)} aria-label="Focus mode" title="Focus mode — question and list only (F)">{ICON.expand}</button>
                 </div>
               )}
               {isUnlocked(open) ? (
@@ -567,6 +570,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
                 <LockedTeaser exam={unlockExamFor(open, exam ?? undefined) ?? ''} examName={shortName(index.taxonomy, unlockExamFor(open, exam ?? undefined) ?? '')} />
               )}
               <div className="row between pv-next">
+                <button className="btn phone-only" onClick={goPrev} disabled={!prev}>← Prev</button>
                 <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}<span className="kbd-hint"> · press <kbd>?</kbd> for keyboard shortcuts</span></span>
                 {next && <button className="btn" onClick={goNext}>Next question →</button>}
               </div>
