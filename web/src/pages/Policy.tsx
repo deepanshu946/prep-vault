@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Logo } from '../components/ui'
 import { SiteFooter } from '../components/SiteFooter'
-import { BUSINESS, POLICY_UPDATED, ownerFill } from '../lib/business'
+import { BUSINESS, POLICY_UPDATED } from '../lib/business'
 import { FREE_MOCKS_PER_EXAM, FREE_QUESTIONS_PER_CHAPTER, PACK_PRICE_INR, TRIAL_DAYS } from '../lib/paywall'
 import { useTitle } from '../lib/useTitle'
 
@@ -11,7 +11,7 @@ const mail = <a href={`mailto:${B.supportEmail}`}>{B.supportEmail}</a>
 const PRICES = `₹${PACK_PRICE_INR[1]} for one exam, ₹${PACK_PRICE_INR[2]} for a pack of two exams, or ₹${PACK_PRICE_INR[4]} for a pack of four exams`
 
 /** The public policy pages live outside the sign-in gate: anyone can read them without an account, and they do not wait for any data to load. */
-function PolicyPage({ title, intro, children, draft }: { title: string; intro?: string; children: ReactNode; draft?: boolean }) {
+function PolicyPage({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   useTitle(title)
   return (
     <>
@@ -25,7 +25,6 @@ function PolicyPage({ title, intro, children, draft }: { title: string; intro?: 
         <article>
           <h1>{title}</h1>
           <p className="policy-meta">Last updated {POLICY_UPDATED}</p>
-          {draft && <div className="warnbox" role="note"><b>Draft for the owner to confirm.</b> Parts of this page are placeholders or proposals and must be checked and filled in before this site is reviewed by Razorpay.</div>}
           {intro && <p className="policy-intro">{intro}</p>}
           {children}
         </article>
@@ -91,16 +90,16 @@ export function Terms() {
       <h2>Keeping the service running</h2>
       <p>We may change, pause or improve the site, and we may suspend an account that breaks these terms or abuses the service. To the extent the law allows, the service is provided as it is, and we are not liable for losses that come from relying on it.</p>
       <h2>Governing law</h2>
-      <p>These terms are governed by the laws of India. Disputes will be handled by the courts at {ownerFill(B.jurisdiction, 'city / state')}.</p>
+      <p>These terms are governed by the laws of India.</p>
       <h2>Contact</h2>
-      <p>{B.legalName ? `${B.legalName}. ` : ''}Questions about these terms: {mail}. See also <Link to="/contact">Contact us</Link>.</p>
+      <p>Questions about these terms: {mail}. See also <Link to="/contact">Contact us</Link>.</p>
     </PolicyPage>
   )
 }
 
 export function Refunds() {
   return (
-    <PolicyPage title="Cancellation & Refund Policy" draft={B.draft.refunds}
+    <PolicyPage title="Cancellation & Refund Policy"
       intro={`${B.siteName} is a digital product with instant access. Every exam has a free preview and a ${TRIAL_DAYS}-day free trial, so you can see exactly what you are getting before you pay.`}>
       <h2>Cancellation</h2>
       <p>Buying an exam is a one-time payment. There is no subscription and no renewal, so there is nothing to cancel.</p>
@@ -123,16 +122,14 @@ export function Refunds() {
 
 export function Contact() {
   return (
-    <PolicyPage title="Contact Us" draft={B.draft.contact} intro="The fastest way to reach us is email. Please include the email address of your account so we can find you quickly.">
+    <PolicyPage title="Contact Us" intro="The fastest way to reach us is email. Please include the email address of your account so we can find you quickly.">
       <h2>Support</h2>
-      <p>Email: {mail}<br />Reply time: within {B.responseTime}.</p>
+      <p>Write to {mail} and we will reply within {B.responseTime}.</p>
       <p>For a payment question, please add your payment ID (you can find it in <Link to="/account/purchases">My purchases</Link> or in Razorpay's email receipt).</p>
-      <h2>Business details</h2>
+      <h2>Details</h2>
       <dl className="policy-dl">
-        <div><dt>Name</dt><dd>{ownerFill(B.legalName, 'registered or trading name')}</dd></div>
-        <div><dt>Address</dt><dd>{ownerFill(B.address, 'postal address')}</dd></div>
-        <div><dt>Phone</dt><dd>{ownerFill(B.phone, 'phone number')}</dd></div>
-        <div><dt>Website</dt><dd>{B.domain}</dd></div>
+        <div><dt>Website</dt><dd>{B.siteName} ({B.domain})</dd></div>
+        <div><dt>Support email</dt><dd>{mail}</dd></div>
       </dl>
       <h2>More</h2>
       <p>Answers to common questions are in the <Link to="/faq">FAQ</Link>. See also our <Link to="/privacy">Privacy Policy</Link>, <Link to="/terms">Terms</Link> and <Link to="/refunds">Refund Policy</Link>.</p>
