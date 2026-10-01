@@ -6,7 +6,7 @@ Writes sources/web/edurev/<exam>/<id>.json = {url, title, course, questions: [{n
 Only tests whose title/course names the exam are kept (the site must list the question for that exam).
 Raw site data only: EduRev's explanations are NOT stored; our builders re-solve every item.
 """
-import html, json, re, sys, time, urllib.request
+import html, json, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "sources/web/edurev"
@@ -16,19 +16,34 @@ LABEL = {"jam_bt": r"JAM\s*Biotech|IIT JAM Biotechnology", "gate_xl": r"GATE Lif
          "jam_ma": r"IIT\s*JAM\s*Math(?:ematics|s)\b(?!\s*al)", "jam_ms": r"IIT\s*JAM\s*Mathematical\s*Statistics|JAM\s*MS\b",
          "jam_gg": r"IIT\s*JAM\s*Geology\b", "jam_en": r"IIT\s*JAM\s*Economics\b",
          "gate_cs": r"GATE\s*(Computer Science|CS\b|CSE\b)", "gate_ec": r"Electronics\s*(and|&)\s*Communication\s*Engineering|\bECE\b|Engineering Mathematics",
-         "jee_main": r"JEE\s*Main\b", "jee_adv": r"JEE\s*Advanced\b"}
+         "jee_main": r"JEE\s*Main\b", "jee_adv": r"JEE\s*Advanced\b",
+         "neet_pg": r"NEET[\s-]*PG\b", "cuet_ug": r"CUET"}
 
 
-def text(h):
-    h = re.sub(r"<sup>(.*?)</sup>", r"^\1", h, flags=re.S)
-    h = re.sub(r"<sub>(.*?)</sub>", r"_\1", h, flags=re.S)
+def text(h, tokens=True):
+    """HTML -> plain text. <img> tags become ⟦i⟧ (i = order within this field, matching the stem_imgs/opt_imgs lists) so the builder can put each
+    image back where it sat in the sentence (inline formulas are images on EduRev); without this a stem reads "an angle of with the horizontal"."""
+    if tokens:
+        n = iter(range(10 ** 4))
+        h = re.sub(r"<img[^>]*src=[\"'][^\"']+[\"'][^>]*>", lambda m: f" ⟦{next(n)}⟧ ", h)
+    # <sup>/<sub> -> inline LaTeX the site renders (NH$_3$, x$^{25}$); plain "NH_3" / "x^25" showed as typed and "[..](NO_3)" even parsed as a markdown link
+    sc = lambda c: lambda m: f"${c}{{{re.sub(r'<[^>]+>|[{}$]', '', m[1]).strip()}}}$" if re.sub(r"<[^>]+>", "", m[1]).strip() else ""
+    h = re.sub(r"<sup[^>]*>(.*?)</sup>", sc("^"), h, flags=re.S)
+    h = re.sub(r"<sub[^>]*>(.*?)</sub>", sc("_"), h, flags=re.S)
     h = re.sub(r"<br\s*/?>|</p>|</li>", "\n", h)
     return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
 
 
 def scrape(tid):
     url = f"https://edurev.in/test/{tid}"
-    s = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode()
+    for wait in (20, 40, 80, 160, 320, 600, None):  # EduRev answers 403/429 when hit too fast: back off instead of dropping the test
+        try:
+            s = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429, 500, 502, 503) or wait is None:
+                raise
+            time.sleep(wait)
     quiz, course = None, ""
     for b in re.findall(r'<script type="?application/ld\+json"?>(.*?)</script>', s, re.S):
         for x in (lambda d: d if isinstance(d, list) else [d])(json.loads(b)):
@@ -48,7 +63,7 @@ def scrape(tid):
         stem_imgs, opt_imgs = im(q["text"]), [im(o) for o in opts]
         expl = (q.get("answerExplanation") or {}).get("text", "")
         row = {"n": i, "stem": text(q["text"]), "options": [text(o) for o in opts],
-               "site_answer": [a.get("position") for a in acc], "images": imgs, "stem_imgs": stem_imgs, "opt_imgs": opt_imgs, "explanation": text(expl)}
+               "site_answer": [a.get("position") for a in acc], "images": imgs, "stem_imgs": stem_imgs, "opt_imgs": opt_imgs, "explanation": text(expl, tokens=False)}
         if not opts:  # NAT (Numerical Answer Type): no options, the number is stated in the explanation
             m = re.search(r"correct answer is:?\s*(-?\d+\.?\d*)\s*(?:to\s*(-?\d+\.?\d*))?", expl, re.I)
             if m:

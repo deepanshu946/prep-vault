@@ -1,0 +1,428 @@
+{
+ "url": "https://www.studiestoday.com/mcq-computer-science-cuet-computer-science-mcqs-chapter-3-queue-491724.html",
+ "title": "CUET Computer Science MCQs Chapter 3 Queue",
+ "course": "CUET › Computer Science",
+ "fetched": "2026-10-01",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Following is C like pseudo-code of a function that takes a Queue as an argument, and uses a stack S to do processing.\nvoid fun(Queue *Q)\n{\nStack S; // Say it creates an empty stack S\n// Run while Q is not empty\nwhile (!isEmpty(Q))\n{\n// deQueue an item from Q and push the dequeued item to S\npush(&S, deQueue(Q));\n}\n// Run while Stack S is not empty\nwhile (!isEmpty(&S))\n{\n// Pop an item from S and enqueue the popped item to Q\nenQueue(Q, pop(&S));\n}\n}\nWhat does the above function do in general?",
+   "options": [
+    "Removes the last from Q",
+    "Keeps the Q same as it was before the call",
+    "Makes Q empty",
+    "Reverses the Q"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is true about linked list implementation of queue?",
+   "options": [
+    "In push operation, if new nodes are inserted at the beginning of linked list, then in pop operation, nodes must be removed from end.",
+    "In push operation, if new nodes are inserted at the end, then in pop operation, nodes must be removed from the beginning.",
+    "Both of the above",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following is NOT a common operation in a queue data structure?",
+   "options": [
+    "Enqueue",
+    "Dequeue",
+    "Peek",
+    "Shuffle"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 4,
+   "stem": "Suppose you are given an implementation of a queue of integers. The operations that can be performed on the queue are: \ni. isEmpty (Q) — returns true if the queue is empty, false otherwise.\nii. delete (Q) — deletes the element at the front of the queue and returns its value.\niii. insert (Q, i) — inserts the integer i at the rear of the queue.\nConsider the following function:\nvoid f (queue Q) {\nint i ;\nif (!isEmpty(Q)) {\ni = delete(Q);\nf(Q);\ninsert(Q, i);\n}\n}\nWhat operation is performed by the above function f ?",
+   "options": [
+    "Leaves the queue Q unchanged",
+    "Reverses the order of the elements in the queue Q",
+    "Deletes the element at the front of the queue Q and inserts it at the rear keeping the other elements in the same order",
+    "Empties the queue Q"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 5,
+   "stem": "Which one of the following is an application of Queue Data Structure?",
+   "options": [
+    "When a resource is shared among multiple consumers.",
+    "When data is transferred asynchronously (data not necessarily received at same rate as sent) between two processes",
+    "Load Balancing",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 6,
+   "stem": "The minimum number of stacks needed to implement a queue is",
+   "options": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 7,
+   "stem": "Consider the below program, and identify what the function is doing.\nvoid function(Node* root)\n{\nif (root == NULL)\nreturn;\nqueue<Node*> q;\nq.push(root);\nwhile (q.empty() == false) {\nNode* node = q.front();\ncout << node->data << \" \";\nq.pop();\nif (node->left != NULL)\nq.push(node->left);\nif (node->right != NULL)\nq.push(node->right);\n}\n}",
+   "options": [
+    "In order traversal of a tree",
+    "Normal traversal of a tree",
+    "Level order traversal of a tree",
+    "None"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "Given a queue with a linked list implementation. the Rear pointer points to the rear node of the queue. and the front node of the queue points to the front node of the queue, Which of the following operations is impossible to do in O(1) time?",
+   "options": [
+    "Delete the front item from the list.",
+    "Delete the rear from the list.",
+    "insert at the front of the list.",
+    "None"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "How many stacks are needed to implement a queue. Consider the situation where no other data structure like arrays, linked list is available to you.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 10,
+   "stem": "A Priority-Queue is implemented as a Max-Heap. Initially, it has 5 elements. The level-order traversal of the heap is given below: 10, 8, 5, 3, 2 Two new elements ”1‘ and ”7‘ are inserted in the heap in that order. The level-order traversal of the heap after the insertion of the elements is:",
+   "options": [
+    "10, 8, 7, 5, 3, 2, 1",
+    "10, 8, 7, 2, 3, 1, 5",
+    "10, 8, 7, 1, 2, 3, 5",
+    "10, 8, 7, 3, 2, 1, 5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 11,
+   "stem": "Suppose a stack implementation supports an instruction REVERSE, which reverses the order of elements on the stack, in addition to the PUSH and POP instructions. Which one of the following statements is TRUE with respect to this modified stack?",
+   "options": [
+    "A queue cannot be implemented using this stack.",
+    "A queue can be implemented where ENQUEUE takes a single instruction and DEQUEUE takes a sequence of two instructions.",
+    "A queue can be implemented where ENQUEUE takes a sequence of three instructions and DEQUEUE takes a single instruction.",
+    "A queue can be implemented where both ENQUEUE and DEQUEUE take a single instruction each."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "Consider a standard Circular Queue \\'q\\' implementation (which has the same condition for Queue Full and Queue Empty) whose size is 11 and the elements of the queue are q[0], q[1], q[2].....,q[10]. The front and rear pointers are initialized to point at q[2] . In which position will the ninth element be added?",
+   "options": [
+    "q[0]",
+    "q[1]",
+    "q[9]",
+    "q[10]"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "Consider the following statements:\ni. First-in-first out types of computations are efficiently supported by STACKS.\nii. Implementing LISTS on linked lists is more efficient than implementing LISTS on an array for almost all the basic LIST operations.\niii. Implementing QUEUES on a circular array is more efficient than implementing QUEUES on a linear array with two indices.\niv. Last-in-first-out type of computations are efficiently supported by QUEUES.\nWhich of the following is correct?",
+   "options": [
+    "(ii) is true",
+    "(i) and (ii) are true",
+    "(iii) is true",
+    "(ii) and (iv) are true"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following is/are advantages of circular Queue?",
+   "options": [
+    "Memory Management",
+    "Traffic system",
+    "CPU Scheduling",
+    "All of the above"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "What is wrong in the below code of printing Right View of a binary tree using the Queue data structure?\nvoid printRightView(Node* root)\n{\nif (root == NULL)\nreturn;\nqueue<Node*> q;\nwhile (!q.empty()) {\nint n = q.size();\nwhile (n--) {\nNode* x = q.front();\nq.pop();\nif (n == 0) {\ncout << x->data << \" \";\n}\nif (x->left)\nq.push(x->left);\nif (x->right)\nq.push(x->right);\n}\n}\n}",
+   "options": [
+    "We have not initialized anything in the Queue",
+    "Queue will never be empty.",
+    "left and right nodes of the tree are null.",
+    "None"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 16,
+   "stem": "An implementation of a queue Q, using two stacks S1 and S2, is given below:\nvoid insert(Q, x) {\npush (S1, x);\n}\nvoid delete(Q){\nif(stack-empty(S2)) then\nif(stack-empty(S1)) then {\nprint(“Q is empty”);\nreturn;\n}\nelse while (!(stack-empty(S1))){\nx=pop(S1);\npush(S2,x);\n}\nx=pop(S2);\n}\nLet n insert and m (<=n) delete operations be performed in an arbitrary order on an empty queue Q. Let x and y be the number of push and pop operations performed respectively in the process. Which one of the following is true for all m and n?",
+   "options": [
+    "n+m <= x < 2n and 2m <= y <= n+m",
+    "n+m <= x < 2n and 2m<= y <= 2n",
+    "2m <= x < 2n and 2m <= y <= n+m",
+    "2m <= x <2n and 2m <= y <= 2n"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 17,
+   "stem": "A queue is implemented using an array such that ENQUEUE and DEQUEUE operations are performed efficiently. Which one of the following statements is CORRECT (n refers to the number of items in the queue)?",
+   "options": [
+    "Both operations can be performed in O(1) time",
+    "At most one operation can be performed in O(1) time but the worst case time for the other operation will be Ω(n)",
+    "The worst case time complexity for both operations will be Ω(n)",
+    "Worst case time complexity for both operations will be Ω(log n)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 18,
+   "stem": "A queue is implemented using a non-circular singly linked list. The queue has a head pointer and a tail pointer, as shown in the figure. Let n denote the number of nodes in the queue. Let \\'enqueue\\' be implemented by inserting a new node at the head, and \\'dequeue\\' be implemented by deletion of a node from the tail.\nhead->1->2->3->tail.\nWhich one of the following is the time complexity of the most time-efficient implementation of \\'enqueue\\' and \\'dequeue, respectively, for this data structure?",
+   "options": [
+    "Θ(1), Θ(1)",
+    "Θ(1), Θ(n)",
+    "Θ(n), Θ(1)",
+    "Θ(n), Θ(n)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 19,
+   "stem": "The deque which stores elements in strictly increasing order or in strictly decreasing order is called ------.",
+   "options": [
+    "Priority Queue",
+    "Double ended Queue",
+    "Monotonic Deque",
+    "None"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 20,
+   "stem": "Which of the following is the type of priority Queue?",
+   "options": [
+    "Ascending Order Priority Queue",
+    "Descending order Priority Queue",
+    "Deque",
+    "Both A and B."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 21,
+   "stem": "A priority queue can efficiently implemented using which of the following data structures? Assume that the number of insert and peek (operation to see the current highest priority item) and extraction (remove the highest priority item) operations are almost same.",
+   "options": [
+    "Array",
+    "Linked List",
+    "Heap Data Structures like Binary Heap, Fibonacci Heap",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 22,
+   "stem": "Let Q denote a queue containing sixteen numbers and S be an empty stack. Head(Q) returns the element at the head of the queue Q without removing it from Q. Similarly Top(S) returns the element at the top of S without removing it from S. Consider the algorithm given below. \\\"gtcs7\\\" The maximum possible number of iterations of the while loop in the algorithm is______ [This Question was originally a Fill-in-the-Blanks question]",
+   "options": [
+    "16",
+    "32",
+    "256",
+    "64"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 23,
+   "stem": "Suppose a circular queue of capacity (n – 1) elements is implemented with an array of n elements. Assume that the insertion and deletion operation are carried out using REAR and FRONT as array index variables, respectively. Initially, REAR = FRONT = 0. The conditions to detect queue full and queue empty are",
+   "options": [
+    "Full: (REAR+1) mod n == FRONT, empty: REAR == FRONT",
+    "Full: (REAR+1) mod n == FRONT, empty: (FRONT+1) mod n == REAR",
+    "Full: REAR == FRONT, empty: (REAR+1) mod n == FRONT",
+    "Full: (FRONT+1) mod n == REAR, empty: REAR == FRONT"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 24,
+   "stem": "which data structure is used to implement deque?",
+   "options": [
+    "Stack",
+    "Doubly linked list",
+    "circular array",
+    "Both B and C"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 25,
+   "stem": "Consider the following pseudo code. Assume that IntQueue is an integer queue. What does the function fun do?\nvoid fun(int n)\n{\nIntQueue q = new IntQueue();\nq.enqueue(0);\nq.enqueue(1);\nfor (int i = 0; i < n; i++)\n{\nint a = q.dequeue();\nint b = q.dequeue();\nq.enqueue(b);\nq.enqueue(a + b);\nprint(a);\n}\n}",
+   "options": [
+    "Prints numbers from 0 to n-1",
+    "Prints numbers from n-1 to 0",
+    "Prints first n Fibonacci numbers",
+    "Prints first n Fibonacci numbers in reverse order."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 26,
+   "stem": "Circular queue is also called -----.",
+   "options": [
+    "Ring Buffer",
+    "Rectangular Buffer",
+    "Square Buffer",
+    "None"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 27,
+   "stem": "Which of the following option is not correct?",
+   "options": [
+    "If the queue is implemented with a linked list, keeping track of a front pointer, Only rear pointer s will change during an insertion into an non-empty queue.",
+    "Queue data structure can be used to implement least recently used (LRU) page fault algorithm and Quick short algorithm.",
+    "Queue data structure can be used to implement Quick short algorithm but not least recently used (LRU) page fault algorithm.",
+    "Both (A) and (C)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 28,
+   "stem": "Which data structure is commonly used to implement the event-driven simulation of complex systems, such as in computer network simulations or traffic simulations?",
+   "options": [
+    "Stack",
+    "Tree",
+    "Array",
+    "Queue"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  }
+ ]
+}

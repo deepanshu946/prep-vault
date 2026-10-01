@@ -1,0 +1,398 @@
+{
+ "url": "https://www.studiestoday.com/mcq-computer-science-cuet-computer-science-mcqs-chapter-4-searching-491929.html",
+ "title": "CUET Computer Science MCQs Chapter 4 Searching",
+ "course": "CUET › Computer Science",
+ "fetched": "2026-10-01",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Linear search is also called------",
+   "options": [
+    "Random Search",
+    "Sequential search",
+    "Perfect search",
+    "None"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is the correct recurrence for the worst case of Ternary Search?",
+   "options": [
+    "T(n) = T(n/3) + 4, T(1) = 1",
+    "T(n) = T(n/2) + 2, T(1) = 1",
+    "T(n) = T(n + 2) + 2, T(1) = 1",
+    "T(n) = T(n - 2) + 2, T(1) = 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 3,
+   "stem": "Consider the C function given below. Assume that the array listA contains n (> 0) elements, sorted in ascending order.\nint ProcessArray(int *listA, int x, int n)\n{\nint i, j, k;\ni = 0;\nj = n-1;\ndo\n{\nk = (i+j)/2;\nif (x <= listA[k])\nj = k-1;\nif (listA[k] <= x)\ni = k+1;\n}\nwhile (i <= j);\nif (listA[k] == x)\nreturn(k);\nelse\nreturn -1;\n}\nWhich one of the following statements about the function ProcessArray is CORRECT?",
+   "options": [
+    "It will run into an infinite loop when x is not in listA.",
+    "It is an implementation of binary search.",
+    "It will always find the maximum element in listA.",
+    "It will return −1 even when x is present in listA."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 4,
+   "stem": "What is wrong with the below algorithm for searching the missing number from 1 to n?\nint getMissingNo(int a[], int n)\n{\nint i, total;\ntotal = (n + 1) * (n + 2) / 2;\nfor (i = 0; i < n; i++)\ntotal += a[i];\nreturn total;\n}",
+   "options": [
+    "variable 'total' can not be modified.",
+    "Infinite loop",
+    "Run time error",
+    "we are using Add(\"+\") operation instead of subtraction(\"-\")."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 5,
+   "stem": "The time taken by binary search algorithm to search a key in a sorted array of n elements is",
+   "options": [
+    "O ( log2n )",
+    "O ( n )",
+    "O ( n log2n )",
+    "O ( n^2)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 6,
+   "stem": "Consider the following C program that attempts to locate an element x in an array Y[] using binary search. The program is erroneous. \n1. f(int Y[10], int x) {\n2. int i, j, k;\n3. i = 0; j = 9;\n4. do {\n5. k = (i + j) /2;\n6. if( Y[k] < x) i = k; else j = k;\n7. } while(Y[k] != x && i < j);\n8. if(Y[k] == x) printf (\\\"x is in the array \\\") ;\n9. else printf (\\\" x is not in the array \\\") ;\n10. }\nOn which of the following contents of Y and x does the program fail?",
+   "options": [
+    "Y is [1 2 3 4 5 6 7 8 9 10] and x < 10",
+    "Y is [1 3 5 7 9 11 13 15 17 19] and x < 1",
+    "Y is [2 2 2 2 2 2 2 2 2 2] and x > 2",
+    "Y is [2 4 6 8 10 12 14 16 18 20] and 2 < x < 20 and x is even"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 7,
+   "stem": "How many comparisons are required in the worst case a traditional linear search utilizes?",
+   "options": [
+    "N",
+    "N + 1",
+    "2N",
+    "N + 2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "what is the output of the below code if the input array is [12, 34, 56, 29, 78]. and the X= 21?\nint fun(int arr[], int N, int x)\n{\nfor (int i = 0; i < N; i++)\nif (arr[i] == x)\nreturn i;\nreturn -1;\n}",
+   "options": [
+    "0",
+    "1",
+    "-1",
+    "None"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following is correct recurrence for worst case of Binary Search?",
+   "options": [
+    "T(n) = 2T(n/2) + O(1) and T(1) = T(0) = O(1)",
+    "T(n) = T(n-1) + O(1) and T(1) = T(0) = O(1)",
+    "T(n) = T(n/2) + O(1) and T(1) = T(0) = O(1)",
+    "T(n) = T(n-2) + O(1) and T(1) = T(0) = O(1)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 10,
+   "stem": "The increasing order of performance of the searching algorithms are:",
+   "options": [
+    "linear search < jump search < binary search",
+    "linear search > jump search < binary search",
+    "linear search < jump search > binary search",
+    "linear search > jump search > binary search"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 11,
+   "stem": "Consider the following program that attempts to locate an element x in a sorted array a[ ] using binary search. Assume N>1. The program is erroneous. Under what conditions does the program fail?\nvar i,j,k: integer; x: integer;\na: array; [1....N] of integer;\nbegin i:= 1; j:= N;\nrepeat \nk:(i+j) div 2;\nif a[k] < x then i:= k \nelse j:= k \nuntil (a[k] = x) or (i >= j);\nif (a[k] = x) then\nwriteln (\\'x is in the array\\')\nelse\nwriteln (\\'x is not in the array\\')\nend;",
+   "options": [
+    "x is the last element of the array a[]",
+    "x is greater than all elements of the array a[]",
+    "Both of the Above",
+    "x is less than the last element of the array a[]"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "What is sentinel value in Sentinel Linear Search?",
+   "options": [
+    "The middle element",
+    "The second element",
+    "The last element",
+    "None"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "Given a sorted array of integers, what can be the minimum worst-case time complexity to find ceiling of a number x in given array? The ceiling of an element x is the smallest element present in array which is greater than or equal to x. Ceiling is not present if x is greater than the maximum element present in array. For example, if the given array is {12, 67, 90, 100, 300, 399} and x = 95, then the output should be 100.",
+   "options": [
+    "O(loglogn)",
+    "O(n)",
+    "O(log(n))",
+    "O(log(n) * log(n))"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 14,
+   "stem": "The average case occurs in the Linear Search Algorithm when:",
+   "options": [
+    "The item to be searched is in some where middle of the Array",
+    "The item to be searched is not in the array",
+    "The item to be searched is in the last of the array",
+    "The item to be searched is either in the last or not in the array"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "Suppose there are 11 items in sorted order in an array. How many searches are required on the average, if binary search is employed and all searches are successful in finding the item?",
+   "options": [
+    "3.00",
+    "3.46",
+    "2.81",
+    "3.33"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 16,
+   "stem": "what is the name of the below searching Algorithm?\nint function(vector<int> arr,int x){\nint n = arr.size();\nif(n == 0)\nreturn -1;\n// Find range for binary search by repeatedly doubling i\nint i = 1;\nwhile(i < n and arr[i] < x)\ni *= 2;\n// Perform binary search on the range [i/2, min(i, n-1)]\nint left = i /2;\nint right = min(i, n-1);\nwhile(left <= right){\nint mid = (left + right)/2;\nif(arr[mid] == x) return mid;\nelse if(arr[mid] < x) left = mid + 1;\nelse right = mid - 1;\n}\nreturn -1;\n}",
+   "options": [
+    "Linear Search",
+    "Sequential Search",
+    "Jump Search",
+    "Exponential Search"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 17,
+   "stem": "What are the advantages of Linear Search Over Binary Search?",
+   "options": [
+    "The array is ordered.",
+    "Less number of comparison",
+    "less time and space complexity",
+    "Linear search can be used irrespective of whether the array is sorted or not"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 18,
+   "stem": "1. f(int Y[10], int x) {\n2. int i, j, k;\n3. i = 0; j = 9;\n4. do {\n5. k = (i + j) /2;\n6. if( Y[k] < x) i = k; else j = k;\n7. } while(Y[k] != x && i < j);\n8. if(Y[k] == x) printf (\"x is in the array \") ;\n9. else printf (\" x is not in the array \") ;\n10. }\nIn the above question, the correction needed in the program to make it work properly is",
+   "options": [
+    "Change line 6 to: if (Y[k] < x) i = k + 1; else j = k-1;",
+    "Change line 6 to: if (Y[k] < x) i = k - 1; else j = k+1;",
+    "Change line 6 to: if (Y[k] <= x) i = k; else j = k;",
+    "Change line 7 to: } while ((Y[k] == x) && (i < j));"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 19,
+   "stem": "The average number of key comparisons done in a successful sequential search in a list of length n is",
+   "options": [
+    "log n",
+    "(n-1)/2",
+    "n/2",
+    "(n+1)/2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 20,
+   "stem": "Which of the following statements is true for Branch - and - Bound search?",
+   "options": [
+    "Underestimates of remaining distance may cause deviation from optimal path.",
+    "Overestimates can\\'t cause right path to be overlooked.",
+    "Dynamic programming principle can be used to discard redundant partial paths.",
+    "All of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 21,
+   "stem": "The necessary condition for using binary search in an array is :-",
+   "options": [
+    "The array should not be too long",
+    "The array should of more size",
+    "The array should be sorted",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 22,
+   "stem": "What is the time complexity for performing Jump search?",
+   "options": [
+    "O(LogN)",
+    "O(N)",
+    "O(N^2)",
+    "O(√N)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 23,
+   "stem": "Consider a sorted array of n numbers and a number x. What would be the time complexity of the best known algorithm to find a triplet with sum equal to x. For example, arr[] = {1, 5, 10, 15, 20, 30}, x = 40. Then there is a triplet {5, 15, 20} with sum 40.",
+   "options": [
+    "O(n)",
+    "O(n^2)",
+    "O(n Log n)",
+    "O(n^3)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 24,
+   "stem": "Number of comparisons required for an unsuccessful search of an element in a sequential search, organized, fixed length, symbol table of length L is",
+   "options": [
+    "L",
+    "L/2",
+    "(L+1)/2",
+    "2L"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 25,
+   "stem": "The recurrence relation that arises in relation with the complexity of binary search is:",
+   "options": [
+    "T(n) = 2T(n/ 2) + k , where k is constant",
+    "T(n) = T(n / 2) + k , where k is constant",
+    "T(n) = T(n / 2) + log n",
+    "T(n) = T(n / 2) + n"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": ""
+  },
+  {
+   "n": 26,
+   "stem": "In the worst case, (for instance where the numerical values of the keys increase exponentially) the interpolation search technique will take how many comparisons.?",
+   "options": [
+    "O(N)",
+    "O(logN)",
+    "O(loglogN)",
+    "None"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": ""
+  }
+ ]
+}
