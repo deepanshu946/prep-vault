@@ -403,7 +403,7 @@ def build_paper(sid, entry):
     if order != [s for s in SECTIONS if s in order]:
         raise SheetError(f"{sid}: section order {order}")
     imgdir = J.CONTENT / "img/cat" / slug
-    for old in imgdir.glob("q*.png") if imgdir.exists() else []:
+    for old in imgdir.glob("q[0-9][0-9].png") if imgdir.exists() else []:  # the question images only (qNN-fK = review figure crops, qNN-sK = explanation images stay)
         old.unlink()
     out, nokey, layer, figs = [], 0, {}, {}
     for i, q in enumerate(qs, 1):
