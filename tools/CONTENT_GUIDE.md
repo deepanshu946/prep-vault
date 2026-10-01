@@ -58,3 +58,12 @@ Suggested order (pilot → scale; confirm with the user): 1–2 more years per e
 
 ## Coordination
 Another chat owns the web app (`web/`) and build tooling (`build_all.py`, `apply_verification.py`, admin review). The content chat edits `content/`, `tools/papers/`, `tools/paperlib.py`, `tools/draft_text.py`, `sources/`. Don't edit the other chat's files mid-task. Commit only your own finished files. Deployment to Cloudflare Pages is deferred until content, Firebase login and the UI are done.
+
+## Web bank pipeline for JEE / NEET PG / CUET UG (2026-10-01)
+Sources land in `sources/web/<site>/<exam>/*.json` (schema: `url, title, course, questions[{n, stem, options, site_answer (0-based), images, explanation}]`), then `python3 tools/papers/bank_web_<site>_<exam>.py` (-> `tools/webbank.py`) tags and writes `content/bank/web_<site>/<exam>.json`. Source keys are trusted (no re-solving).
+- Scrapers: `tools/scrape_edurev.py` (EduRev; inline images become `⟦i⟧` tokens, sub/superscripts become LaTeX; **backs off on 403** - EduRev IP-blocked us after ~8 parallel workers, run at most 3-4), `tools/scrape_studiestoday.py` (chapter MCQ pages), `tools/medmcqa_to_sources.py` (MedMCQA: only records that still contain "rt"; the rest lost every "rt" - 91% of the data).
+- Subjects per test/page: `tools/edurev_subjects.py` (EduRev group pages), `tools/st_subjects.py` / `tools/add_cuet_ug.py` (StudiesToday breadcrumbs). Mixed-subject tests: embedding subject inference (webbank, margin >= 1.2).
+- Chapter labels the source itself assigns (beat any classifier): `tools/edurev_labels.py` (EduRev subject courses -> `<exam>.labels.json`), `tools/title_labels.py` (page titles; pages outside the syllabus are excluded, never filed under the nearest chapter).
+- New exams' taxonomy: `tools/add_cuet_ug.py` (official NTA 2026 syllabus text in `sources/syllabus/cuet_ug/`), `tools/add_neet_pg.py` (EduRev topic tree). Run order for CUET: `add_cuet_ug.py` then `title_labels.py studiestoday cuet_ug`.
+- Tag quality gates (webbank `STRICT`): embedding chapter margin >= 0.8 (94% right on held-out JEE PYQs), below that the question is dropped, not guessed. JEE PYQs with real text train the classifier (most PYQ stems are image refs - filtered).
+- Known source risks: StudiesToday contains wrong keys and typos (e.g. biology "Yeastsans" keyed to "Bacteria"); EduRev "NAT" items without options/key are dropped.
