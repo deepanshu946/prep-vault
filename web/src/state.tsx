@@ -5,6 +5,7 @@ import { fetchAccess } from './lib/api'
 import { NO_ACCESS } from './lib/paywall'
 import { hasPractice } from './lib/exams'
 import { foldStats } from './lib/stats'
+import { clearSnaps, readSnap, reconcile, writeSnap } from './lib/snapshot'
 import { todayCount } from './lib/goal'
 import type { Access, Attempt, Bookmark, ContentIndex, MockSession, Note, User, UserData } from './lib/types'
 
@@ -53,6 +54,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<{ id: number; msg: string; undo?: () => void } | null>(null)
   const [active, setActiveState] = useState<string | null>(() => { try { return localStorage.getItem('qb-active-exam') } catch { return null } })
   const timers = useRef<Record<string, number>>({})
+  // While a saved copy of the user's data is on screen and the real data is still loading: what they did meanwhile, merged in when it arrives.
+  const stale = useRef({ on: false, added: [] as Attempt[], other: false })
   const pendingMocks = useRef<Record<string, MockSession>>({})
   const writeMock = (id: string) => {
     const m = pendingMocks.current[id]
@@ -72,22 +75,35 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setBe(b)
       off = b.onUser(async (u) => {
         setContentAuth(u && !u.local ? () => b.idToken() : null) // before anything loads: signed-in users read through the Worker, guests the public view
-        setUser(u); setData(null); setAccess(u?.local ? NO_ACCESS : null) // a guest has no purchases and no trial: the free preview
+        // A returning visitor sees their last-known data at once and the real data replaces it as soon as it arrives (lib/snapshot.ts).
+        const snap = u && !u.local ? readSnap(u.uid) : null
+        clearSnaps(u && !u.local ? u.uid : undefined) // nobody else's progress stays in this browser after a sign-out or account switch
+        stale.current = { on: !!snap, added: [], other: false }
+        setUser(u); setData(snap?.data ?? null); setAccess(u?.local ? NO_ACCESS : snap?.access ?? null) // a guest has no purchases and no trial: the free preview
         if (u) {
           // Not awaited: a slow or failed token/access lookup must never hold up loading the user's own data below.
-          if (!u.local) b.idToken().catch(() => null).then(fetchAccess).then((a) => setAccess(a ?? NO_ACCESS))
+          if (!u.local) b.idToken().catch(() => null).then(fetchAccess).then((a) => setAccess(a ?? snap?.access ?? NO_ACCESS))
           try {
             await migrateGuestData(b, u.uid)
             const d = await b.load(u.uid)
             if (!d.profile.name || d.profile.name === 'Student') d.profile.name = u.name
-            setData(d)
-          } catch (e: any) { setError(`Could not load your progress: ${e.message ?? e}`) }
+            const s = stale.current
+            stale.current = { on: false, added: [], other: false }
+            setData((cur) => (snap && cur ? reconcile(d, cur, s.added, s.other) : d))
+          } catch (e: any) { if (!snap) setError(`Could not load your progress: ${e.message ?? e}`) } // with a saved copy on screen a failed refresh is not worth an error page
         }
       })
     }, (e) => setError(`Backend failed to start: ${e.message ?? e}`))
     return () => off()
   }, [])
 
+  // Keep the saved copy current (not while it is still the stale one: that would write the old data back).
+  useEffect(() => {
+    if (!user || user.local || !data || !access || stale.current.on) return
+    const t = window.setTimeout(() => writeSnap(user.uid, data, access), 3000)
+    return () => clearTimeout(t)
+  }, [data, access, user])
+  const edited = () => { if (stale.current.on) stale.current.other = true }
   const persist = (p: Promise<unknown> | undefined) => p?.catch((e) => setError(`Save failed: ${e.message ?? e}`))
   const uid = user?.uid ?? ''
 
@@ -108,27 +124,32 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     setTargets(targets) {
       if (!data) return
+      edited()
       const profile = { ...data.profile, targets }
       setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
     },
     setName(n) {
       if (!data || !n.trim()) return
+      edited()
       const profile = { ...data.profile, name: n.trim().slice(0, 60) }
       setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
     },
     setGoal(n) {
       if (!data) return
+      edited()
       const profile = { ...data.profile, goal: Math.max(0, Math.min(Math.round(n) || 0, 500)) } // 0 = none: Firestore merges would keep an old value if the field were dropped
       setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
       app.notify(profile.goal ? `Daily goal set to ${profile.goal} questions` : 'Daily goal removed')
     },
     addAttempts(list) {
+      if (stale.current.on) stale.current.added.push(...list)
       const goal = data?.profile.goal ?? 0, before = todayCount(data?.attempts ?? [])
       if (goal > 0 && before < goal && before + list.length >= goal) setCelebrate(true)
       setData((d) => d && { ...d, stats: foldStats(d.stats, list), attempts: [...d.attempts, ...list] }); persist(be?.addAttempts(uid, list))
     },
     toggleBookmark(b) {
       const apply = (on: boolean) => {
+        edited()
         setData((d) => d && { ...d, bookmarks: d.bookmarks.filter((x) => x.qid !== b.qid).concat(on ? [b] : []) })
         persist(be?.setBookmark(uid, b, on))
       }
@@ -137,11 +158,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       app.notify(on ? 'Bookmarked' : 'Bookmark removed', on ? undefined : () => apply(true)) // Undo puts it back
     },
     saveNote(n) {
+      edited()
       setData((d) => d && { ...d, notes: (d.notes ?? []).filter((x) => x.qid !== n.qid).concat(n.note.trim() || n.tags.length ? [n] : []) })
       persist(be?.setNote(uid, n))
       app.notify('Saved')
     },
     saveMock(m, flush) {
+      edited()
       setData((d) => d && { ...d, mocks: d.mocks.filter((x) => x.id !== m.id).concat([m]) })
       pendingMocks.current[m.id] = m
       if (flush) return (writeMock(m.id) ?? Promise.resolve()) as Promise<void>
