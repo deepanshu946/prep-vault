@@ -1,3 +1,4 @@
+import { isCustom } from './customTest'
 import type { Attempt, MockSession, Stats } from './types'
 
 export const dayKey = (ts: number) => new Date(ts).toLocaleDateString('en-CA') // YYYY-MM-DD, local time
@@ -64,15 +65,18 @@ export function weakSubtopics(attempts: Attempt[], min = 3, below = 55) {
     .sort((x, y) => x.a - y.a)
 }
 
-/** One row per exam the student has touched: questions solved (latest attempt per question), accuracy, time, last activity, mean mock score as % of max. */
+/** One row per exam the student has touched: questions solved (latest attempt per question), accuracy, time, last activity, mean past-paper mock score as % of max, and the same for Test series tests. */
 export function examBreakdown(attempts: Attempt[], mocks: MockSession[]) {
   const exams = new Set(attempts.flatMap((a) => a.exams))
   return [...exams].map((exam) => {
     const mine = attempts.filter((a) => a.exams.includes(exam))
-    const scored = mocks.filter((m) => m.exam === exam && m.result && m.submittedAt)
+    const scored = mocks.filter((m) => m.exam === exam && m.result && m.submittedAt && !isCustom(m)) // past-paper mocks
+    const tested = mocks.filter((m) => m.exam === exam && m.result && m.submittedAt && isCustom(m)) // Test series
+    const mean = (xs: MockSession[]) => (xs.length ? xs.reduce((s, m) => s + (100 * Math.max(0, m.result!.score)) / m.result!.total, 0) / xs.length : null)
     return {
       exam, solved: latestByQ(mine).size, accuracy: acc(mine), ms: mine.reduce((s, a) => s + a.ms, 0), last: Math.max(...mine.map((a) => a.at)),
       mocks: scored.length, mockPct: scored.length ? scored.reduce((s, m) => s + (100 * m.result!.score) / m.result!.total, 0) / scored.length : null,
+      tests: tested.length, testPct: mean(tested),
     }
   }).sort((a, b) => b.last - a.last)
 }

@@ -4,11 +4,14 @@ import { useActiveExam, useApp, useFocus } from '../state'
 import { LineChart, SHORT } from '../components/ui'
 import { Select } from '../components/Select'
 import { MockAnalysis } from '../components/MockAnalysis'
+import { TestSeriesAnalysis } from '../components/TestSeriesAnalysis'
 import { StudyPatterns } from '../components/StudyPatterns'
 import { GoalCard, RevisionCard } from '../components/StudyCards'
 import { BookmarksCard } from '../components/BookmarksCard'
 import { ReadinessCard } from '../components/Readiness'
 import { chapterOf } from '../lib/content'
+import { isCustom } from '../lib/customTest'
+import { doneRuns } from '../lib/testSeries'
 import { DAY, acc, accCls, ago, dayKey, examBreakdown, fmtDur, groupBy, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 
 const COLORS = ['var(--accent)', 'var(--eosin)', 'var(--ok)', 'var(--warn)']
@@ -54,7 +57,8 @@ export function Dashboard() {
   const wl = weeks.map((w, i) => (i % 3 === 0 || i === 11 ? new Date(w).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''))
 
   // mock history as % of max marks, one series per exam
-  const done = data.mocks.filter((m) => m.submittedAt && m.result && targets.includes(m.exam)).sort((a, b) => a.submittedAt! - b.submittedAt!)
+  const done = data.mocks.filter((m) => m.submittedAt && m.result && !isCustom(m) && targets.includes(m.exam)).sort((a, b) => a.submittedAt! - b.submittedAt!) // past-paper mocks only
+  const testRuns = doneRuns(data.mocks).filter((m) => targets.includes(m.exam)) // Test series: shown in their own section below
   const mExams = [...new Set(done.map((m) => m.exam))]
   const series = mExams.map((e, i) => ({ c: COLORS[i % COLORS.length], v: done.map((m) => (m.exam === e ? +((100 * m.result!.score) / m.result!.total).toFixed(1) : null)) }))
 
@@ -64,6 +68,7 @@ export function Dashboard() {
       at: Math.max(...l.map((a) => a.at)), text: <>Practised <b>{chapterOf(tax, l[0].subject, l[0].chapter).chapter?.name}</b> · {l.length} Q · {l.filter((a) => a.ok).length} correct</>, k,
     })),
     ...done.map((m) => ({ at: m.submittedAt!, text: <>Mock <Link to={`/result/${m.id}`}><b>{m.title}</b></Link> · {m.result!.score.toFixed(2)} / {m.result!.total} · {fmtDur(m.submittedAt! - m.startedAt)}</>, k: m.id })),
+    ...testRuns.map((m) => ({ at: m.submittedAt!, text: <><span className="pill acc" style={{ marginRight: 6 }}>Test series</span><Link to={`/result/${m.id}`}><b>{m.title}</b></Link> · {m.result!.score.toFixed(2)} / {m.result!.total} · {fmtDur(m.submittedAt! - m.startedAt)}</>, k: m.id })),
   ].sort((a, b) => b.at - a.at).slice(0, 7)
   const when = (t: number) => (dayKey(t) === dayKey(now) ? 'Today' : dayKey(t) === dayKey(now - DAY) ? 'Yesterday' : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))
 
@@ -107,12 +112,12 @@ export function Dashboard() {
           <div className="sec-title"><span>By exam</span></div>
           <div className="tscroll">
             <table className="pattern breakdown">
-              <thead><tr><th>Exam</th><th>Solved</th><th>Accuracy</th><th>Time</th><th>Mocks</th><th>Last active</th></tr></thead>
+              <thead><tr><th>Exam</th><th>Solved</th><th>Accuracy</th><th>Time</th><th title="Full past-paper mocks">Mocks</th><th title="Test series: ready-made and your own tests">Tests</th><th>Last active</th></tr></thead>
               <tbody>{breakdown.map((r) => (
                 <tr key={r.exam}>
                   <td><Link to={`/dashboard?exam=${r.exam}`}>{SHORT[r.exam] ?? tax.exams[r.exam] ?? r.exam}</Link></td>
                   <td>{r.solved.toLocaleString()}</td><td><b className={`acc ${accCls(r.accuracy)}`}>{pct(r.accuracy)}</b></td><td>{fmtDur(r.ms)}</td>
-                  <td>{r.mocks ? `${r.mocks} · avg ${Math.round(r.mockPct!)}%` : '—'}</td><td>{ago(r.last)}</td>
+                  <td>{r.mocks ? `${r.mocks} · avg ${Math.round(r.mockPct!)}%` : '—'}</td><td>{r.tests ? `${r.tests} · avg ${Math.round(r.testPct!)}%` : '—'}</td><td>{ago(r.last)}</td>
                 </tr>
               ))}</tbody>
             </table>
@@ -163,10 +168,11 @@ export function Dashboard() {
           {trend.some((v) => v != null) ? <LineChart series={[{ v: trend, c: 'var(--accent)', area: true }]} labels={wl} min={0} max={100} ticks={[0, 25, 50, 75, 100]} goal={70} fmt={(v) => `${Math.round(v)}%`} /> : <p className="muted">No attempts in the last 12 weeks.</p>}
         </div>
         <div className="card pad c6 chart">
-          <div className="sec-title"><span>Mock score history · % of max</span><span className="lg">{mExams.map((e, i) => <span key={e}><i style={{ background: COLORS[i % COLORS.length] }} />{SHORT[e] ?? e}</span>)}</span></div>
+          <div className="sec-title"><span>Mock score history · % of max<span className="h-sub">past papers</span></span><span className="lg">{mExams.map((e, i) => <span key={e}><i style={{ background: COLORS[i % COLORS.length] }} />{SHORT[e] ?? e}</span>)}</span></div>
           {done.length ? <LineChart series={series} labels={[]} xs={done.map((m) => m.submittedAt!)} min={-20} max={100} ticks={[0, 25, 50, 75, 100]} fmt={(v) => `${v}`} /> : <p className="muted">Finish a mock to start the history. <Link to="/mocks">Pick a paper →</Link></p>}
         </div>
         <MockAnalysis mocks={done} />
+        <TestSeriesAnalysis runs={testRuns} attempts={mine} tax={tax} exam={view === 'all' ? '' : view} />
         <StudyPatterns attempts={mine} tax={tax} />
         <div className="card pad c6">
           <div className="sec-title"><span>Recent activity</span></div>

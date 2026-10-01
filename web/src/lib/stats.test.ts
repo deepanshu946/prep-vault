@@ -18,6 +18,12 @@ describe('examBreakdown', () => {
     const m = (score: number): MockSession => ({ id: String(score), file: 'f', exam: 'a', year: 1, title: 't', startedAt: 0, endsAt: 0, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0, submittedAt: 1, result: { score, total: 100, earned: 0, negative: 0, correct: 0, wrong: 0, unattempted: 0 } })
     expect(examBreakdown([at('q1', ['a'], true, 1)], [m(40), m(60)])[0].mockPct).toBe(50)
   })
+  it('keeps Test series tests out of the past-paper mock numbers and counts them in their own columns', () => {
+    const m = (score: number, file: string): MockSession => ({ id: file + score, file, exam: 'a', year: 1, title: 't', startedAt: 0, endsAt: 0, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0, submittedAt: 1, result: { score, total: 100, earned: 0, negative: 0, correct: 0, wrong: 0, unattempted: 0 } })
+    const row = examBreakdown([at('q1', ['a'], true, 1)], [m(40, 'pyq/a/2020.json'), m(90, 'custom/a/full-1'), m(70, 'custom/a/topic-x-1')])[0]
+    expect(row.mocks).toBe(1); expect(row.mockPct).toBe(40)
+    expect(row.tests).toBe(2); expect(row.testPct).toBe(80)
+  })
 })
 
 describe('study patterns', () => {

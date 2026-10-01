@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useAccess, useApp } from '../state'
 import { Question } from '../components/Question'
 import { ErrorState, activeMock, lastResult, Loading } from '../components/ui'
-import { examsOf, loadFile, paperTitle } from '../lib/content'
+import { examsOf, loadFile, loadTestDoc, paperTitle } from '../lib/content'
 import { fmtMarks, isAttempted, marksOf, negOf, scorePaper } from '../lib/scoring'
 import { clock } from '../lib/stats'
 import { isMockUnlocked } from '../lib/paywall'
@@ -28,13 +28,17 @@ function ruleOf(qs: Q[]) {
   }
 }
 
+/** One player for both kinds of timed test: a past-paper mock (/mock/:exam/:paper) and a Test series attempt (/test/:sid), whose questions are stored on the session. */
 export function Mock() {
-  const { exam, paper: paperKey } = useParams()
+  const { exam, paper: paperKey, sid } = useParams()
   const { index, data, user, saveMock, addAttempts } = useApp()
   const access = useAccess()
   const nav = useNavigate()
-  const paper = index?.papers.find((p) => p.exam === exam && (p.paper ?? String(p.year)) === paperKey)
+  const run = sid ? data?.mocks.find((m) => m.id === sid) : undefined // Test series attempt
+  const custom = !!sid
+  const paper = custom ? undefined : index?.papers.find((p) => p.exam === exam && (p.paper ?? String(p.year)) === paperKey)
   const [doc, setDoc] = useState<ContentFile | null>(null)
+  const [missing, setMissing] = useState(0) // Test series: questions removed from the bank after the test was made (skipped)
   const [err, setErr] = useState('')
   const [calcOpen, setCalcOpen] = useState(false)
   const [fullscreen, setFullscreen] = useState(() => { try { return localStorage.getItem('qb:mock-fullscreen') === '1' } catch { return false } })
@@ -46,11 +50,15 @@ export function Mock() {
   const since = useRef(Date.now())
   const submitting = useRef(false)
 
-  const unlocked = !!paper && isMockUnlocked(index?.papers ?? [], paper.exam, paper.file, access)
-  useEffect(() => { if (paper && unlocked) loadFile(paper.file).then(setDoc, (e) => setErr(e.message)) }, [paper?.file, unlocked])
+  const unlocked = custom || (!!paper && isMockUnlocked(index?.papers ?? [], paper.exam, paper.file, access)) // a Test series attempt is checked after loading: locked questions arrive as stubs
+  const load = () => {
+    if (custom && run?.custom) loadTestDoc(run.exam, run.custom, run.title).then((r) => { setDoc(r.doc); setMissing(r.missing) }, (e) => setErr(e.message))
+    else if (paper && unlocked) loadFile(paper.file).then(setDoc, (e) => setErr(e.message))
+  }
+  useEffect(load, [paper?.file, run?.id, unlocked])
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
 
-  const s = paper && data ? activeMock(data.mocks, paper.file) : undefined
+  const s = custom ? run : paper && data ? activeMock(data.mocks, paper.file) : undefined
   const qs = doc?.questions ?? []
   const stubbed = qs.some((q) => q.locked) // the server withheld this paper: its questions are placeholders and must never be scored
   const left = s ? s.endsAt - now : 0
@@ -85,18 +93,23 @@ export function Mock() {
   }, [s?.cur, doc])
 
   if (!index || !data) return <Loading />
-  if (!paper) return <Navigate to="/mocks" replace />
+  if (custom && !run?.custom) return <Navigate to="/tests" replace /> // an old or mistyped link
+  if (custom && run?.submittedAt) return <Navigate to={`/result/${run.id}`} replace />
+  if (!custom && !paper) return <Navigate to="/mocks" replace />
+  const examId = (custom ? run!.exam : paper!.exam)
   // MockCard never links here for a locked paper, but a direct/old URL, or a mock started during the trial, can still land on one.
   // No exception for "already started": access is what you have now (bought exam, trial, free mock), not what you once had.
-  if (!unlocked) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />
-  if (err) return <div className="app-body"><ErrorState title="This paper didn't load" message={err} onRetry={() => { setErr(''); loadFile(paper.file).then(setDoc, (e) => setErr(e.message)) }} /></div>
-  if (!doc) return <Loading what="Loading paper" />
+  if (!unlocked) return <Navigate to="/mocks" state={{ locked: examId }} replace />
+  if (err) return <div className="app-body"><ErrorState title={custom ? "This test didn't load" : "This paper didn't load"} message={err} onRetry={() => { setErr(''); load() }} /></div>
+  if (!doc) return <Loading what={custom ? 'Loading test' : 'Loading paper'} />
   // The server withheld this paper (e.g. the trial ended mid-mock): the client's prediction above can be stale, this is the truth.
-  if (doc.questions.some((q) => q.locked)) return <Navigate to="/mocks" state={{ locked: paper.exam }} replace />
+  if (doc.questions.some((q) => q.locked)) return <Navigate to={custom ? '/tests' : '/mocks'} state={{ locked: examId }} replace />
+  if (!doc.questions.length) return <div className="app-body"><ErrorState title="This test has no questions left" message="Its questions were removed from the question bank. Go back to the test series and pick another test." onRetry={() => nav('/tests')} /></div>
   const meta = doc.meta, secs = meta.sections?.length ? meta.sections : [{ id: '', name: 'All questions', type: 'mcq' as const }]
-  const title = `${index.taxonomy.exams[paper.exam] ?? paper.exam} ${paperTitle(paper)}`, jee = meta.interface === 'jee'
+  const title = custom ? run!.title : `${index.taxonomy.exams[paper!.exam] ?? paper!.exam} ${paperTitle(paper!)}`, jee = meta.interface === 'jee'
 
-  if (!s) {
+  if (!s || !paper) {
+    if (!paper) return null // unreachable: a Test series attempt always has its session
     const last = lastResult(data.mocks, paper.file)
     const start = () => {
       try { localStorage.setItem('qb:mock-fullscreen', fullscreen ? '1' : '0') } catch { /* preference only */ }
@@ -254,10 +267,10 @@ export function Mock() {
   return (
     <div className={`mock ${jee ? 'jee' : ''}`}>
       <div className="mock-top">
-        <div>{jee ? <><div className="eyebrow">Computer based test</div><h3>{title}</h3></> : <><div className="eyebrow">{meta.source}</div><h3>Full-length PYQ mock</h3></>}</div>
+        <div>{custom ? <><div className="eyebrow">Test series{jee ? ' · Computer based test' : ''}</div><h3>{title}</h3></> : jee ? <><div className="eyebrow">Computer based test</div><h3>{title}</h3></> : <><div className="eyebrow">{meta.source}</div><h3>Full-length PYQ mock</h3></>}</div>
         {jee && user && <div className="cand"><span className="fine">Candidate</span><b>{user.name}</b></div>}
         <div className="timer">
-          {hasCalculator(paper.exam) && <button className={`btn sm${calcOpen ? ' on' : ''}`} onClick={() => setCalcOpen(!calcOpen)} aria-pressed={calcOpen}>Calculator</button>}
+          {hasCalculator(examId) && <button className={`btn sm${calcOpen ? ' on' : ''}`} onClick={() => setCalcOpen(!calcOpen)} aria-pressed={calcOpen}>Calculator</button>}
           <span className="fine">Time left</span>
           <span className={`t mono ${left < 300000 ? 'low' : ''}`} role="timer">{clock(left)}</span>
           <button className="btn primary sm" onClick={() => setConfirm(true)}>Submit</button>
@@ -285,6 +298,7 @@ export function Mock() {
           ) : null
         })}
       </div>
+      {missing > 0 && <div className="localbar" role="status">{missing} question{missing === 1 ? '' : 's'} of this test {missing === 1 ? "was" : "were"} removed from the question bank after the test was made, so {missing === 1 ? "it is" : "they are"} left out.</div>}
       <div className="mock-main">
         <div className="mock-q">
           <Question key={cur.id} q={cur} mode="mock" label={`Q.${cur.number ?? s.cur + 1}`} response={s.answers[cur.id]} onResponse={setAnswer}
@@ -300,7 +314,7 @@ export function Mock() {
               <button className="btn primary" onClick={() => go(s.cur + 1)} disabled={s.cur === qs.length - 1}>Save &amp; next</button>
             </div>
           </div>
-          <Link className="fine" to={`/exams/${paper.exam}`}>Leave (answers are saved, the clock keeps running)</Link>
+          <Link className="fine" to={custom ? '/tests' : `/exams/${examId}`}>Leave (answers are saved, the clock keeps running)</Link>
         </div>
         {palette}
       </div>

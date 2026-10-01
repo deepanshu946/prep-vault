@@ -305,13 +305,13 @@ function FocusHome() {
               {cont}
               {active && (
                 <div className="card">
-                  <span className="eyebrow">Mock in progress</span>
+                  <span className="eyebrow">{active.custom ? 'Test in progress' : 'Mock in progress'}</span>
                   <h3>{active.title}</h3>
                   <div className="row between muted" style={{ fontSize: 13 }}>
                     <span className="mono">{Object.keys(active.answers).length} answered</span>
                     <span className="mono">{active.endsAt > Date.now() ? `${clock(active.endsAt - Date.now())} left` : 'time up'}</span>
                   </div>
-                  <div className="row"><Link className="btn sm" to={mockPath(active)}>Resume mock</Link><span className="fine">The timer keeps running while you're away</span></div>
+                  <div className="row"><Link className="btn sm" to={active.custom ? `/test/${active.id}` : mockPath(active)}>{active.custom ? 'Resume test' : 'Resume mock'}</Link><span className="fine">The timer keeps running while you're away</span></div>
                 </div>
               )}
             </div>

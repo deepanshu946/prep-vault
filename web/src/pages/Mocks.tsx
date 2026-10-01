@@ -6,6 +6,7 @@ import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
 import { mockPath, paperTitle } from '../lib/content'
+import { isCustom } from '../lib/customTest'
 import { fmtMarks } from '../lib/scoring'
 import { clock } from '../lib/stats'
 import { isMockUnlocked } from '../lib/paywall'
@@ -31,13 +32,13 @@ export function Mocks() {
   const exams = targets.filter((e) => index.papers.some((p) => p.exam === e))
   const shown = exams.includes(tab) ? exams.filter((e) => e === tab) : exams
   const papers = index.papers.filter((p) => exams.includes(p.exam))
-  const done = data.mocks.filter((m) => m.submittedAt && m.result)
+  const done = data.mocks.filter((m) => m.submittedAt && m.result && !isCustom(m)) // Test series attempts have their own page
   const attempted = new Set(done.map((m) => m.file)).size
   const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a)
   const query = { q: find, status, year, sort }
   const isLocked = (p: PaperEntry) => !isMockUnlocked(index.papers, p.exam, p.file, access)
   const nActive = [find.trim(), status, year].filter(Boolean).length
-  const running = data.mocks.filter((m) => !m.submittedAt).sort((a, b) => b.startedAt - a.startedAt)[0]
+  const running = data.mocks.filter((m) => !m.submittedAt && !isCustom(m)).sort((a, b) => b.startedAt - a.startedAt)[0]
   const runPaper = running && index.papers.find((p) => p.file === running.file)
 
   return (
