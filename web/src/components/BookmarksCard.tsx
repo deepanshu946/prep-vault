@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router'
 import { useApp } from '../state'
+import { bookmarkTag } from '../lib/content'
 import { Empty } from './Illustrations'
 
 /** The latest few bookmarks, short, with "View all" to the bookmarks page. The whole card opens that page; the question links open the question in Practice. */
@@ -16,7 +17,7 @@ export function BookmarksCard({ limit = 5 }: { limit?: number }) {
           {all.slice(0, limit).map((b) => (
             <div key={b.qid}>
               <Link to={`/practice/${b.subject}/${b.chapter}?q=${encodeURIComponent(b.qid)}`} className="clamp1">{b.label}</Link>
-              <span className="pill">{b.tag}</span>
+              <span className="pill">{bookmarkTag(b)}</span>
             </div>
           ))}
         </div>
