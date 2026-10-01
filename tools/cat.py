@@ -226,6 +226,31 @@ def render(doc, q, path):
     return J.write_png(path, [bytes(x) for x in rows], width)
 
 
+def _has_rules(page, r):
+    """True when the image at r has at least three separate long horizontal rules (a table, grid or chart frame); a formula or a line of text has none."""
+    pm = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=r, colorspace=pymupdf.csGRAY, alpha=False)
+    w, h, sm = pm.width, pm.height, pm.samples
+    groups, prev = 0, False
+    for y in range(h):
+        row = sm[y * pm.stride:y * pm.stride + w]
+        dark = sum(1 for v in row if v < 130) > 0.55 * w
+        if dark and not prev:
+            groups += 1
+        prev = dark
+    return groups >= 3
+
+
+def _frame(page, draws):
+    """(left, right) x of the question container: the innermost tall rectangle, or - when the frame is drawn as two thin vertical lines - the outer pair."""
+    tall = [d["rect"] for d in draws if d["rect"].height > 300 and d["rect"].x0 > 5 and d["rect"].width < page.rect.width - 10]
+    wide = [r for r in tall if r.width > 100]
+    if wide:
+        return max(r.x0 for r in wide), min(r.x1 for r in wide)
+    if len(tall) >= 2 and min(r.x0 for r in tall) < max(r.x1 for r in tall) - 100:
+        return min(r.x0 for r in tall), max(r.x1 for r in tall)
+    return 0, page.rect.width
+
+
 def figure_rects(doc, q):
     """[(piece index, Rect)] of the charts and tables in a question. A chart/photo = an embedded image at least 150 x 100 pt (a formula stem is smaller);
     a table = a cluster of at least 6 drawn lines/cells inside the question's own frame."""
@@ -237,14 +262,18 @@ def figure_rects(doc, q):
         found = []
         for im in page.get_image_info():
             r = pymupdf.Rect(im["bbox"])
-            if r.width >= 150 and r.height >= 100 and region.intersects(r) and im["width"] > 2 and 0.4 <= (im["width"] / im["height"]) / (r.width / r.height) <= 2.5:
+            ok = im["width"] > 2 and 0.4 <= (im["width"] / im["height"]) / (r.width / r.height) <= 2.5 and region.intersects(r)
+            if ok and ((r.width >= 150 and r.height >= 100) or (r.width >= 90 and r.height >= 40 and _has_rules(page, r))):
                 found.append(r & region)
         draws = page.get_drawings()
-        tall = [d["rect"] for d in draws if d["rect"].height > 300 and d["rect"].x0 > 5 and d["rect"].width < page.rect.width - 10]
-        fl, fr = (max(r.x0 for r in tall), min(r.x1 for r in tall)) if tall else (0, page.rect.width)
-        cells = sorted((d["rect"] & region for d in draws if d["rect"].x0 > fl + 12 and d["rect"].x1 < fr - 12 and d["rect"].intersects(region) and (d["rect"].width > 6 or d["rect"].height > 6)
+        fl, fr = _frame(page, draws)
+        cells = sorted(((pymupdf.Rect(d["rect"]) + (-0.6, -0.6, 0.6, 0.6)) & region for d in draws if d["rect"].x0 > fl + 4 and d["rect"].x1 < fr - 4 and d["rect"].intersects(region) and (d["rect"].width > 6 or d["rect"].height > 6) and d["rect"].width < (fr - fl) - 80 and d["rect"].height < max(250, 0.8 * region.height)
                         and not (d["type"] == "f" and d.get("fill") in ((1.0, 1.0, 1.0), None))), key=lambda r: r.y0)
         cells = [c for c in cells if not any(f.contains(c) for f in found)]
+        lines = [pymupdf.Rect(l["bbox"]) for b in page.get_text("dict", clip=region)["blocks"] if b["type"] == 0 for l in b["lines"]]
+        big = [c for c in cells if c.width >= 120 and c.width < (fr - fl) - 24 and 30 <= c.height <= 600 and sum(1 for l in lines if c.contains(l)) >= 4]  # a table drawn as one big rectangle with its text inside
+        found += big
+        cells = [c for c in cells if not any(b.contains(c) for b in big)]
         cluster = []
         for c in cells:  # a table = drawn cells that touch/overlap (gap < 14 pt); a new cluster after a bigger vertical gap
             if cluster and c.y0 - max(x.y1 for x in cluster) > 14:
@@ -254,6 +283,11 @@ def figure_rects(doc, q):
             cluster.append(c)
         if len(cluster) >= 6:
             found.append(pymupdf.Rect(min(x.x0 for x in cluster), min(x.y0 for x in cluster), max(x.x1 for x in cluster), max(x.y1 for x in cluster)))
+        def prose(r):  # a "table" that holds running text (3+ long lines) is no table: the cluster ran over a paragraph between two tables
+            ls = [t for t in (page.get_text("text", clip=pymupdf.Rect(r)).split("\n")) if t.strip()]
+            return len(ls) >= 3 and sum(len(t) for t in ls) / len(ls) > 55
+        found = [r for r in found if not prose(r) or any(abs((r & f).get_area()) > 0.9 * abs(r.get_area()) and f != r and f.get_area() > r.get_area() for f in found)]
+        found = [r for k, r in enumerate(found) if not any(k != m and (o + (-3, -3, 3, 3)).contains(r) and (o.get_area() > r.get_area() or (o.get_area() == r.get_area() and m < k)) for m, o in enumerate(found))]  # a table found twice (header row + whole): keep the outer box
         out += [(i, r) for r in sorted(found, key=lambda r: r.y0)]  # figure N = N-th from the top (the {figN} placeholders of layer_text and the suggested boxes agree on it)
     return out
 
@@ -269,7 +303,7 @@ def figure_boxes(doc, q):
     out = []
     for i, r in figure_rects(doc, q):
         y0 = q["pieces"][i][1]
-        out.append([max(0, int((r.x0 - x0c) * s) - 2), max(0, int(offs[i] + (r.y0 - y0) * s) - 2), int((r.x1 - x0c) * s) + 2, int(offs[i] + (r.y1 - y0) * s) + 2])
+        out.append([max(0, int((r.x0 - x0c) * s) - 2), max(0, int(offs[i] + (r.y0 - y0) * s) - 2), int((r.x1 - x0c) * s) + 2, int(offs[i] + (r.y1 - y0) * s)])
     return out
 
 
@@ -315,10 +349,10 @@ def layer_text(doc, q):
                 paras.append(text.translate(LIG))
         paras += ["{fig%d}" % n for n, _ in todo]  # a figure below the last paragraph of the piece
         draws = page.get_drawings()
-        tall = [d["rect"] for d in draws if d["rect"].height > 300 and d["rect"].x0 > 5 and d["rect"].width < page.rect.width - 10]  # the page frame / table container lines (not the page background)
-        fl, fr = (max(r.x0 for r in tall), min(r.x1 for r in tall)) if tall else (0, page.rect.width)  # the innermost frame
+        fl, fr = _frame(page, draws)
         if any(d["rect"].x0 > fl + 12 and d["rect"].x1 < fr - 12 and (d["rect"].width > 22 or d["rect"].height > 22) and d["rect"].intersects(pymupdf.Rect(0, y0, page.rect.width, y1))
-               and not (d["type"] == "f" and d.get("fill") in ((1.0, 1.0, 1.0), None)) and not inside(d["rect"]) for d in draws):
+               and not (d["type"] == "f" and d.get("fill") in ((1.0, 1.0, 1.0), None)) and not inside(d["rect"])
+               and not (min(d["rect"].width, d["rect"].height) <= 2.5 and max(d["rect"].width, d["rect"].height) >= 200) for d in draws):  # (a long hairline is a cell border, not a graphic)
             return None  # vector graphics inside the question that are no table
     med = sorted(s for s, n in sizes for _ in range(n))[sum(n for _, n in sizes) // 2] if sizes else 0
     if any(s < 0.8 * med for s, n in sizes) or any(ord(c) >= 0xE000 and ord(c) <= 0xF8FF or c == "\ufffd" for p in paras for c in p):
