@@ -42,8 +42,7 @@ def main(path):
                "site_answer": [x["cop"]], "images": [], "explanation": (x["exp"] or "").strip(), "src_id": x["id"]}
               for i, x in enumerate(keep[k:k + 100])]
         for i, x in enumerate(keep[k:k + 100]):
-            if x["subject_name"] in SUBJECT:
-                hint[f"mm{k // 100:03d}#{i + 1}"] = SUBJECT[x["subject_name"]]
+            hint[f"mm{k // 100:03d}#{i + 1}"] = SUBJECT.get(x["subject_name"], "?")  # "?" (Unknown subject) is predicted, not trusted
         (OUT / f"mm{k // 100:03d}.json").write_text(json.dumps({"url": URL, "title": "MedMCQA practice set", "course": "MedMCQA",
                                                                   "fetched": time.strftime("%Y-%m-%d"), "questions": qs}, ensure_ascii=False))
     (OUT.parent / "neet_pg.subjects.json").write_text(json.dumps(hint))

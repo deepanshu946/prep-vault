@@ -148,7 +148,7 @@ def entries(site, exam):
             if not li:
                 continue
             q = dict(q, stem=li[0], images=li[1], options=li[2])
-        elif not all(o.strip() for o in q["options"]) or len(q["stem"]) < 20 or FIG.search(q["stem"]):
+        elif not all(o.strip() for o in q["options"]) or len(q["stem"]) < 20 or (FIG.search(q["stem"]) and "![" not in q["stem"]):  # inline figure = already placed
             continue
         out.append((site, k, q))
     return out
@@ -196,9 +196,13 @@ def select(exam):
     def label_of(site, k):  # the source's own "subject/chapter" for this test, if it has one
         return labels.get(site, {}).get(k.split("#")[0])
 
+    seed = _seed(exam)
+
     def subject_of(site, k):
         if site == "ebc":
             return "bio"
+        if f"{site}#{k}" in seed:
+            return seed[f"{site}#{k}"].split("/")[0]
         lab = label_of(site, k)
         return default_subject or (lab.split("/")[0] if lab else None) or subj_map.get(site, {}).get(k) or subj_map.get(site, {}).get(k.split("#")[0]) or inferred.get(f"{site}#{k}")
 
@@ -215,9 +219,9 @@ def select(exam):
         inf = embed_classify(exam, [(f"{e[0]}#{e[1]}", "all", e[2]["stem"] + "\n" + "\n".join(e[2]["options"] or [])) for e in unk], extra_gold=sg)
         for e in unk:
             r = inf.get(f"{e[0]}#{e[1]}")
-            if r and r["margin"] >= SUBJECT_MARGIN:  # 99.8% precise on held-out JEE PYQs (margin >= 1.2: 543/544)
+            if r and r.get("chapter"):  # always assigned; held-out JEE PYQs: 97.7% right overall, 99.8% at margin >= 1.2
                 inferred[f"{e[0]}#{e[1]}"] = r["chapter"]
-    pool = [e for e in pool if label_of(e[0], e[1]) != "" and subject_of(e[0], e[1]) and not repeats_pyq(e[2])]  # label "" = page outside the syllabus  # unknown subject / PYQ repeat: not tagged, not published
+    pool = [e for e in pool if subject_of(e[0], e[1]) and not repeats_pyq(e[2])]  # label "" = page outside the syllabus: kept, flagged off_syllabus  # unknown subject / PYQ repeat: not tagged, not published
     print(f"{exam}: {len(pool)} candidates after subject + PYQ filters", file=sys.stderr)
     # questions of a test the source itself files under a chapter are gold for the classifier (human labels beat any guess)
     for site, k, q in pool:
@@ -225,11 +229,15 @@ def select(exam):
         t0 = _label_tag(lab, None) if lab else None
         if t0:
             gold.append((q["stem"] + "\n" + "\n".join(q["options"] or []), *t0.split("/")))
+    for site, k, q in pool:  # seed labels: training examples (subtopic = the chapter's first one, the classifier refines only chapter)
+        sl = seed.get(f"{site}#{k}")
+        if sl and _first_sub(*sl.split("/")):
+            gold.append((q["stem"] + "\n" + "\n".join(q["options"] or []), *sl.split("/"), _first_sub(*sl.split("/"))))
     gold_subjects = {g[1] for g in gold}
     items = [(f"{site}#{k}", subject_of(site, k), q["stem"] + "\n" + "\n".join(q["options"] or []))
              for site, k, q in pool]
     if exam in SELF_TRAIN and any(site == "medmcqa" for site, _, _ in pool):
-        sm = _clean_subjects(exam, items)  # MedMCQA's own subject label is a noisy hint
+        sm = _clean_subjects(exam, items, fixed={f"{site}#{k}" for site, k, _ in pool if f"{site}#{k}" in seed})  # MedMCQA's own subject label is a noisy hint
         items = [(k, sm[k], t) for k, _, t in items]
         smap = {k: s for k, s, _ in items}
         subject_of = (lambda f: lambda site, k: smap.get(f"{site}#{k}") or f(site, k))(subject_of)
@@ -242,6 +250,12 @@ def select(exam):
         subject = subject_of(site, k)
         e = embedded.get(key)
         lab = label_of(site, k)
+        sl = seed.get(f"{site}#{k}")
+        if sl and _first_sub(*sl.split("/")):  # hand-checked: final
+            tagged.append((site, k, dict(q, _seed=True), f"{sl}/{_first_sub(*sl.split('/'))}"))
+            continue
+        if lab == "":
+            q = dict(q, _off=True)
         if lab and _label_tag(lab, e):
             t = _label_tag(lab, e)
         elif exam in SELF_TRAIN and e and e.get("chapter"):  # always the classifier's best chapter; its margin travels with the question
@@ -270,7 +284,7 @@ def select(exam):
         g = gset(q)
         if len(chosen) >= TARGET[exam] or (per.get(ch, 0) >= cap and not cur):
             continue
-        if any(len(g & h) / max(1, min(len(g), len(h))) >= 0.6 for h in seen):
+        if any(len(g & h) / max(1, min(len(g), len(h))) >= 0.9 for h in seen):  # near-identical copy of a kept question
             continue
         seen.append(g)
         per[ch] = per.get(ch, 0) + 1
@@ -278,20 +292,27 @@ def select(exam):
     return chosen
 
 
+def _seed(exam):
+    """Hand-checked seed labels {"<site>#<file>#<n>": "subject/chapter"} (sources/seed/<exam>.json): the classifier's training examples when a source
+    has no chapter labels of its own (NEET PG / MedMCQA). Their subject is trusted over any hint, and their tag is final."""
+    f = REPO / f"sources/seed/{exam}.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def _first_sub(subject, chapter):
     return next((t.split("/")[2] for t in SUBS_LIST if t.startswith(f"{subject}/{chapter}/")), None)
 
 
-def _clean_subjects(exam, items, folds=5):
+def _clean_subjects(exam, items, folds=5, fixed=frozenset()):
     """Cross-fitted subject smoothing for items whose subject is only a noisy hint (MedMCQA's subject_name): each fold is re-classified by the
     embedding classifier trained on the OTHER folds' hints, so a mislabelled question follows its neighbours' majority instead of its own label."""
     out = {k: s for k, s, _ in items}
     for f in range(folds):
         test = [it for i, it in enumerate(items) if i % folds == f]
-        gold = [(t, "all", s, "x") for i, (k, s, t) in enumerate(items) if i % folds != f]
+        gold = [(t, "all", s, "x") for i, (k, s, t) in enumerate(items) if i % folds != f and s != "?"]
         res = embed_classify(exam, [(k, "all", t) for k, _, t in test], extra_gold=gold)
         for k, _, _ in test:
-            if k.startswith("medmcqa#") and res.get(k, {}).get("chapter"):  # sources with true subjects (EduRev topic labels) stay as they are
+            if k.startswith("medmcqa#") and k not in fixed and res.get(k, {}).get("chapter"):  # sources with true subjects (EduRev topic labels) stay as they are
                 out[k] = res[k]["chapter"]
     changed = sum(out[k] != s for k, s, _ in items)
     print(f"{exam}: subject smoothing changed {changed} of {len(items)} hints", file=sys.stderr)
@@ -342,6 +363,10 @@ def write(site, exam):
              "source_url": q["url"], "source_label": f"{SITES[site]} · {q['title']}"}
         if auto:
             d["auto_tag"] = True
+        if q.get("_seed"):
+            d["tag_checked"] = True  # chapter confirmed by hand (seed labels), not predicted
+        if q.get("_off"):
+            d["off_syllabus"] = True  # the source page covers a unit NTA dropped from the current syllabus; chapter = nearest
         if "_margin" in q:
             d["tag_margin"] = round(q["_margin"], 3)  # classifier confidence; held-out JEE PYQs: >= 0.8 -> 94% right chapter, < 0.3 -> about half
         qs.append(d)
