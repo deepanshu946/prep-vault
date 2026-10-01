@@ -25,7 +25,7 @@ FIGWORDS = re.compile(r"\b(figure|fig\.|diagram|graph|circuit|shown|arrangement|
 
 def labels_of(exam):
     """Option labels printed in the question images: JEE Main (1)-(4), JEE Advanced/IIT JAM/GATE (A)-(D)."""
-    return "ABCD" if exam == "jee_adv" or exam.startswith(("jam_", "gate_")) else "1234"
+    return "ABCD" if exam == "jee_adv" or exam.startswith(("jam_", "gate_")) else "1234." if exam == "cat" else "1234"  # "1234.": CAT prints "1. text" (no brackets)
 
 
 def locked(fn):
@@ -58,6 +58,29 @@ def card(r, labels="1234"):
     return f'<div class="qcard">{r["stem"]}<div class="opts">{o}</div></div>'
 
 
+def kinds_of(qs, exam):
+    """{key: {"split": paddle_entry kwargs}}. CAT only: a numerical question has no options (its numbered facts stay in the stem); an MCQ has exactly as many as the paper says.
+    Other exams keep the old behaviour (last run of markers)."""
+    if exam != "cat":
+        return {J.key_of(q): {"split": {}} for q in qs}
+    return {J.key_of(q): {"split": {"split": q["type"] != "nat", "n": len(q.get("options") or []) or None}} for q in qs}
+
+
+def seed_layer(paper, d, keys):
+    """CAT: the response sheet's own text layer is exact for questions without math images/figures/tables (tools/cat.py writes tools/cat_layer/<paper>.json):
+    store it as the 'read' so only the other questions go to PaddleOCR."""
+    f = REPO / "tools" / "cat_layer" / f"{paper}.json"
+    if not f.exists():
+        return
+    pj = d / "read" / "paddle.json"
+    done = json.loads(pj.read_text()) if pj.exists() else {}
+    for k, t in json.loads(f.read_text()).items():
+        if k in keys and k not in done:
+            done[k] = {"raw": t, "sec": 0, "layer": True}
+    pj.parent.mkdir(parents=True, exist_ok=True)
+    pj.write_text(json.dumps(done, ensure_ascii=False, indent=1))
+
+
 def prep(paper_id):
     exam, paper, d = _split(paper_id)
     doc = json.loads(J.paper_file(exam, paper).read_text())
@@ -73,8 +96,12 @@ def prep(paper_id):
             link.symlink_to(CONTENT / J.scan_of(q))
         items.append((k, link))
     labels = labels_of(exam)
+    if exam == "cat":
+        seed_layer(paper, d, {k for k, _ in items})
     reads = G.read_local(items, d / "read", "paddle", labels)  # resumable; {k: {stem, options}}
     raw = json.loads((d / "read" / "paddle.json").read_text())
+    kinds = kinds_of(qs, exam)
+    reads = {k: G.paddle_entry(raw[k]["raw"], labels, **kinds[k]["split"]) for k in reads}
     strings = [s for k, _ in items for s in [reads[k]["stem"]] + reads[k]["options"]]
     norm = iter(G.norm(strings))  # None = KaTeX cannot render it
     rendered = render({k: reads[k] for k, _ in items})
@@ -107,11 +134,11 @@ def prep(paper_id):
             (f"answer {ans['min']} to {ans['max']}" if isinstance(ans, dict) else f"answer {ans}")
         results[k] = {"panels": [
             {"title": "How it will look on the website (final text, after the \\( \\) → $ $ fix)", "kind": "html", "body": card(rendered[k], labels)},
-            {"title": f"Answer on the site ({'official final key' if exam == 'jee_adv' or exam.startswith('jam_') else 'MathonGo key'}): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
-            {"title": f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
+            {"title": f"Answer on the site ({'official final key' if exam == 'jee_adv' or exam.startswith('jam_') else 'official key printed in the response sheet' if exam == 'cat' else 'MathonGo key'}): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
+            {"title": "Text layer of the response sheet (exact, no OCR)" if raw[k].get("layer") else f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
             "flags": flags, "meta": {"type": q["type"], "options": n, "figwords": bool(FIGWORDS.search(e["stem"]))}}
     (d / "results.json").write_text(json.dumps(results, ensure_ascii=False))
-    (d / "paper.json").write_text(json.dumps({"id": paper_id, "label": doc["meta"].get("source", paper_id), "count": len(qs), "options": max([len(q.get('options') or []) for q in qs] + [4]), "labels": labels}))
+    (d / "paper.json").write_text(json.dumps({"id": paper_id, "label": doc["meta"].get("source", paper_id), "count": len(qs), "options": max([len(q.get('options') or []) for q in qs] + [4]), "labels": labels, "kinds": {k: v["split"] for k, v in kinds.items()}}))
     print(f"{paper_id}: {len(qs)} questions read -> {d}; {sum(bool(r['flags']) for r in results.values())} flagged")
 
 
@@ -196,11 +223,12 @@ def finalize(paper_id):
     exam, paper, d = _split(paper_id)
     st = json.loads((d / "marks.json").read_text()) if (d / "marks.json").exists() else {}
     status, marks, edits = st.get("status", {}), st.get("marks", {}), st.get("edits", {})
-    reads = {k: G.paddle_entry(v["raw"], labels_of(exam)) for k, v in json.loads((d / "read" / "paddle.json").read_text()).items()}
-    for k, e in edits.items():  # text the reviewer edited on the site replaces what the reader extracted
-        reads[k] = {"stem": e["stem"], "options": [o for o in e["options"]]}
     doc = json.loads(J.paper_file(exam, paper).read_text())
     byk = {J.key_of(q): q for q in doc["questions"]}
+    kinds = kinds_of(doc["questions"], exam)
+    reads = {k: G.paddle_entry(v["raw"], labels_of(exam), **kinds[k]["split"]) for k, v in json.loads((d / "read" / "paddle.json").read_text()).items()}
+    for k, e in edits.items():  # text the reviewer edited on the site replaces what the reader extracted
+        reads[k] = {"stem": e["stem"], "options": [o for o in e["options"]]}
     tf = J.TEXT / exam / f"{paper}.json"
     entries = json.loads(tf.read_text()) if tf.exists() else {}
     written, problems, rejected = [], {}, []

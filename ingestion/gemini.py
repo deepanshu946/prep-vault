@@ -143,26 +143,30 @@ def fix_math(t):
     return re.sub(r"\\\(\s*(.+?)\s*\\\)", lambda m: "$" + m[1] + "$", t, flags=re.S)
 
 
+MARK_DOT = re.compile(r"(?:(?<=\n)|^)[ \t]*([1-9])\.[ \t]+")  # CAT: "1. text" at the start of a line (labels="1234.")
 MARK_ABCD = re.compile(r"(?<![A-Za-z0-9])[(〈<]\s*([A-D])\s*[)〉>]")  # JEE Advanced: (A) .. (D); its match lists use (P) (Q) / (1) (2) and stay in the stem
 
 
-def split_options(raw, labels="1234"):
+def split_options(raw, labels="1234", n=None):
     """PaddleOCR gives one text: stem, then "(1) ..", "(2) .." on separate lines or side by side ("(1) a (2) b"). Takes the LAST run of markers
     1, 2, 3.. in order (stem lists like "(1) .. (2) .." stay in the stem). labels="ABCD": the same with (A) (B) (C) (D).
+    n = the number of options the paper has: the last run with at least n markers wins and is cut to n (a numbered fact list before the options is no option).
     -> (stem, [options]); fewer than two markers -> (raw, [])."""
     t = raw.strip()
     masked = re.sub(r"\$\$.+?\$\$|\$[^$]+?\$", lambda m: "\0" * len(m[0]), t, flags=re.S)  # markers inside math (f'(1), f''(2)) are not options
-    mark, num = (MARK_ABCD, lambda s: ord(s) - 64) if labels == "ABCD" else (MARK, int)
+    mark, num = (MARK_ABCD, lambda s: ord(s) - 64) if labels == "ABCD" else (MARK_DOT, int) if labels == "1234." else (MARK, int)
     ms = [(m.start(), m.end(), num(m[1])) for m in mark.finditer(masked)]
-    for i in reversed([j for j, m in enumerate(ms) if m[2] == 1]):
-        chain, want = [ms[i]], 2
-        for m in ms[i + 1:]:
-            if m[2] == want:
-                chain.append(m)
-                want += 1
-        if len(chain) >= 2:
-            ends = [c[0] for c in chain[1:]] + [len(t)]
-            return t[:chain[0][0]].strip(), [t[c[1]:e].strip() for c, e in zip(chain, ends)]
+    for need in ([n, 2] if n and n > 2 else [2]):
+        for i in reversed([j for j, m in enumerate(ms) if m[2] == 1]):
+            chain, want = [ms[i]], 2
+            for m in ms[i + 1:]:
+                if m[2] == want:
+                    chain.append(m)
+                    want += 1
+            if len(chain) >= need:
+                chain = chain[:n] if n and len(chain) > n else chain
+                ends = [c[0] for c in chain[1:]] + [len(t)]
+                return t[:chain[0][0]].strip(), [t[c[1]:e].strip() for c, e in zip(chain, ends)]
     return t, []
 
 
@@ -209,14 +213,18 @@ def strip_watermark(text):
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
-def paddle_entry(raw, labels="1234"):
+def paddle_entry(raw, labels="1234", split=True, n=None):
     """Raw PaddleOCR-VL text -> {"stem", "options"} in the site's format ($..$ math). Not passed through repair(): that one turns \\n into newlines."""
     raw, _ = cut_loops(raw)  # a picture the reader kept repeating (older reads may still contain it)
     raw = strip_watermark(raw)
     if re.search(r"\\hat\{[jk]\}", raw):  # the reader takes the unit vector i-hat for t-hat; a "t-hat" next to j-hat/k-hat is i-hat
         raw = re.sub(r"\\hat\{t\}", r"\\hat{i}", raw)
     raw, _ = drop_tables(raw)  # table rows are not kept as text: the reviewer draws a figure box around the table
-    stem, opts = split_options(fix_math(raw), labels)
+    if labels == "1234.":  # CAT response-sheet screen text: "SubQuestion No : 3", the "Ans" label, the "Comprehension:" heading
+        raw = re.sub(r"^[ \t]*SubQuestion No\s*:\s*\d+[ \t]*$\n?|^[ \t]*Comprehension\s*:[ \t]*$\n?", "", raw, flags=re.M | re.I)
+        raw = re.sub(r"^[ \t]*Ans[ \t]*\n|^[ \t]*Ans[ \t]+(?=1\.)", "", raw, flags=re.M)
+        raw = re.sub(r"^[ \t]*Q\.\d+[ \t]*", "", raw, flags=re.M)  # "Q.6" label of a set question, after the shared passage
+    stem, opts = split_options(fix_math(raw), labels, n) if split else (fix_math(raw).strip(), [])
     stem = re.sub(r"^\s*Q\s*\.?\s*\d+(?:\s*[.:)]|(?=\s))\s*", "", stem)  # the image's own "Q39." / "Q.7" label
     flat = lambda t: re.sub(r"\s+", " ", t)
     opts = [o[:flat(o).find(flat(stem)[:40])].strip() if len(flat(stem)) > 30 and flat(stem)[:40] in flat(o) else o for o in opts]  # an option that repeats the stem (the reader read the next line twice)

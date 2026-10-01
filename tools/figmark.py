@@ -40,7 +40,8 @@ def texts_of(paper):
         return {}
     sys.path.insert(0, str(REPO))
     from ingestion.gemini import paddle_entry
-    return {k: paddle_entry(v["raw"], labels_of(paper)) for k, v in raw.items()}
+    kinds = read_json(paper["meta"], {}).get("kinds", {}) if paper["meta"] else {}  # per question: {"split": bool, "n": options} (CAT: numerical questions have no options)
+    return {k: paddle_entry(v["raw"], labels_of(paper), **kinds.get(k, {})) for k, v in raw.items()}
 
 
 def labels_of(paper):
