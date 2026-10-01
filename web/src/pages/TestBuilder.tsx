@@ -61,7 +61,7 @@ export function TestBuilder() {
   if (!facts!.bank && !facts!.pyq)
     return (
       <div className="grid" style={{ gap: 16 }}>
-        <Head exam={exam} short={short} />
+        <Head short={short} />
         <div className="card empty-dash">
           <span className="pill">No questions yet</span><h3>There is nothing to build a test from yet</h3>
           <p>{short} has no past papers or practice questions on Prep Vault. The builder opens as soon as questions are added.</p>
@@ -133,7 +133,7 @@ export function TestBuilder() {
 
   return (
     <div className="grid" style={{ gap: 16 }}>
-      <Head exam={exam} short={short} />
+      <Head short={short} />
       {targets.length > 1 && (
         <div className="tabs" role="tablist" aria-label="Exam">
           {targets.map((e) => <button key={e} role="tab" aria-selected={e === exam} className={e === exam ? 'on' : ''} onClick={() => { setActive(e); nav(`/tests/${e}/new`, { replace: true }) }}>{shortName(tax, e)}</button>)}
@@ -196,7 +196,7 @@ export function TestBuilder() {
                 </div>
               </div>
               {secDefs.length ? (
-                <div className="tscroll"><table>
+                <div className="tscroll"><table className="pattern breakdown">
                   <thead><tr><th>Section</th><th>Topics</th><th>Question types</th><th>Available</th><th>Questions</th></tr></thead>
                   <tbody>{secDefs.map((d, i) => {
                     const tc = typeCounts[i], multi = tc.filter((x) => x.n > 0).length > 1
@@ -255,8 +255,7 @@ export function TestBuilder() {
   )
 }
 
-function Head({ exam, short }: { exam: string; short: string }) {
-  void exam
+function Head({ short }: { short: string }) {
   return (
     <div className="page-head">
       <Link to="/tests" className="back">← Test series</Link>

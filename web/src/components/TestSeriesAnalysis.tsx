@@ -51,7 +51,7 @@ export function TestSeriesAnalysis({ runs, attempts, tax, exam }: { runs: MockSe
             </div>
             <div className="card pad">
               <div className="sec-title">How each kind of test is going</div>
-              <div className="tscroll"><table>
+              <div className="tscroll"><table className="pattern breakdown">
                 <thead><tr><th>Kind</th><th>Taken</th><th>Average</th><th>Best</th><th>Accuracy</th></tr></thead>
                 <tbody>{groups.map((g) => (
                   <tr key={g.group}><td><span className={`pill ${PILL[g.group]}`}>{GROUP_LABEL[g.group]}</span></td><td className="mono">{g.taken}</td><td className="mono">{pct(g.avg)}</td><td className="mono">{pct(g.best)}</td><td><b className={`acc ${accCls(g.accuracy)}`}>{pct(g.accuracy)}</b></td></tr>

@@ -36,6 +36,11 @@ Full walkthrough with the reasoning: `supabase/PAYMENTS_GUIDE.md`. Short version
 4. **Last:** run `supabase/lock_questions.sql`, then `python3 tools/publish_supabase.py --verify`. Doing 4 earlier blanks
    the previously deployed site, which reads `questions` directly. Rolling back = `create policy "public read" on questions for select using (true);`.
 
+## Test series: fetch questions by id (one-time migration)
+The Test series tab loads a test's exact questions with `/api/content?ids=a,b,c` (up to 200). Re-run `schema.sql` in the SQL editor first (it drops the old
+`content_for` and creates one with a `p_ids` argument; safe to paste whole), **then** deploy the Worker. Order matters only in that direction: the old Worker
+keeps working against the new function, but the new Worker needs the new function for `?ids=`.
+
 ## Switch the site over
 Set in the Cloudflare build environment: `VITE_CONTENT_SOURCE=supabase`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
 (the anon key is public by design; after the LOCK step it can read only the `questions_public` view, where locked questions are stubs),

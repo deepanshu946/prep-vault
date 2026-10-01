@@ -108,7 +108,7 @@ export function Mock() {
   const meta = doc.meta, secs = meta.sections?.length ? meta.sections : [{ id: '', name: 'All questions', type: 'mcq' as const }]
   const title = custom ? run!.title : `${index.taxonomy.exams[paper!.exam] ?? paper!.exam} ${paperTitle(paper!)}`, jee = meta.interface === 'jee'
 
-  if (!s || !paper) {
+  if (!s) {
     if (!paper) return null // unreachable: a Test series attempt always has its session
     const last = lastResult(data.mocks, paper.file)
     const start = () => {

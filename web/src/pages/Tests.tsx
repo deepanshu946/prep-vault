@@ -16,7 +16,8 @@ import { hasCalculator } from '../lib/calculator'
 import type { MockSession, TestDef, TestFile } from '../lib/types'
 
 const NEW_DAYS = 14
-const isNew = (d: TestDef) => Date.now() - Date.parse(d.added) < NEW_DAYS * 86400000
+/** Added in the last two weeks, and not part of the very first batch (when every test is new, none of them is worth flagging). */
+const isNew = (d: TestDef, all: TestDef[]) => Date.now() - Date.parse(d.added) < NEW_DAYS * 86400000 && all.some((x) => x.added < d.added)
 export const dur = (min: number) => (min % 60 ? (min >= 60 ? `${Math.floor(min / 60)}h ${min % 60}m` : `${min} min`) : `${min / 60} h`)
 const day = (ts: number) => new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 const pct = (v: number | null) => (v == null ? '—' : `${Math.round(v)}%`)
@@ -226,7 +227,7 @@ export function Tests() {
             {small ? 'A mini mock is a 30-question cut of the real paper.' : "Each test follows the real paper's sections, marking and time limit."} The questions come from our practice-question bank, never from past papers, and a test always has the same questions.
           </p>
           {shownFull.length
-            ? <div className="mock-grid">{shownFull.map((d) => <TestCard key={d.id} def={d} exam={exam} locked={locked} />)}</div>
+            ? <div className="mock-grid">{shownFull.map((d) => <TestCard key={d.id} def={d} exam={exam} locked={locked} all={full} />)}</div>
             : <p className="muted">No tests match these filters.</p>}
         </section>
       )}
@@ -255,7 +256,7 @@ export function Tests() {
       {runs.length > 0 && (
         <section>
           <div className="sec-title"><span>Your tests</span><span className="h-sub">newest first</span></div>
-          <div className="card"><div className="tscroll"><table>
+          <div className="card"><div className="tscroll"><table className="pattern breakdown">
             <thead><tr><th>Date</th><th>Test</th><th>Type</th><th>Score</th><th>Accuracy</th><th>Time</th><th></th></tr></thead>
             <tbody>{[...runs].reverse().slice(0, 12).map((m) => {
               const r = m.result!, a = r.correct + r.wrong
@@ -279,7 +280,7 @@ const countAnswered = (m: MockSession) => `${Object.keys(m.answers).length} of $
 const clockLeft = (ms: number) => fmtDur(ms)
 
 /** One full-length or mini test, laid out like a past-paper mock card. */
-function TestCard({ def, exam, locked }: { def: TestDef; exam: string; locked: boolean }) {
+function TestCard({ def, exam, locked, all }: { def: TestDef; exam: string; locked: boolean; all: TestDef[] }) {
   const { data } = useApp()
   const gate = useUnlockGate()
   const file = testFile(exam, def.id)
@@ -290,7 +291,7 @@ function TestCard({ def, exam, locked }: { def: TestDef; exam: string; locked: b
     <article className={`mock-card${act ? ' live' : ''}${locked ? ' locked' : ''}`}>
       <div className="mc-top">
         <span className="mc-yr">{def.title}</span>
-        {locked ? <span className="pill">🔒 Locked</span> : act ? <span className="pill warnp">In progress</span> : last?.result ? <span className="pill ok">Attempted</span> : isNew(def) ? <span className="pill new">New</span> : def.kind === 'mini' ? <span className="pill acc">Mini</span> : null}
+        {locked ? <span className="pill">🔒 Locked</span> : act ? <span className="pill warnp">In progress</span> : last?.result ? <span className="pill ok">Attempted</span> : isNew(def, all) ? <span className="pill new">New</span> : def.kind === 'mini' ? <span className="pill acc">Mini</span> : null}
       </div>
       <div className="mc-meta mono">{def.n} Q · {+marks.toFixed(2)} marks · {dur(def.duration_min)}</div>
       {locked ? <div className="mc-state muted">Unlock this exam for every test</div>

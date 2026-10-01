@@ -71,7 +71,7 @@ export function Results() {
     <div className="grid" style={{ gap: 22 }}>
       <div className="res-hero">
         <div>
-          <div className="eyebrow">{s.custom && <span className="pill acc" style={{ marginRight: 8 }}>{s.custom.kind === 'own' ? 'Test series · own test' : `Test series · ${KIND_LABEL[s.custom.kind].toLowerCase()}`}</span>}{s.title} · submitted {new Date(s.submittedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</div>
+          <div className="eyebrow">{s.custom && <span className="pill acc" style={{ marginRight: 8 }}>{s.custom.kind === 'own' ? 'Test series · own test' : `Test series · ${KIND_LABEL[s.custom.kind]}`}</span>}{s.title} · submitted {new Date(s.submittedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</div>
           <div className="bigscore" style={{ marginTop: 8 }}>{total.score.toFixed(2)}<small> / {total.max}</small></div>
           <div className="fine" style={{ marginTop: 6 }}>{fmtDur(used)} of {fmtDur((doc.meta.duration_min ?? 0) * 60000)} used · attempt #{nth}{total.dropped ? ` · ${total.dropped} dropped question${total.dropped > 1 ? 's' : ''} not scored` : ''}</div>
           <div className="row" style={{ marginTop: 10 }}>

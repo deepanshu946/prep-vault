@@ -256,7 +256,7 @@ function AccessBar() {
 }
 
 const ti = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', viewBox: '0 0 24 24', 'aria-hidden': true } as const
-/** Phone navigation: the header has no room for five links, so the same destinations sit in a bottom tab bar (hidden on wider screens). */
+/** Phone navigation: the header has no room for six links, so the same destinations sit in a bottom tab bar (hidden on wider screens). */
 function TabBar() {
   return (
     <nav className="tabbar" aria-label="Main">
