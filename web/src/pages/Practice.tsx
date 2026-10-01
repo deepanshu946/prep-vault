@@ -24,7 +24,7 @@ export function PracticeIndex() {
   if (active) return <Navigate to={`/practice/${active}`} replace />
   return (
     <div className="grid" style={{ gap: 18 }}>
-      <div className="page-head"><span className="eyebrow">Practice</span><h2>Choose an exam</h2>
+      <div className="page-head"><span className="eyebrow">Practice</span><h1>Choose an exam</h1>
         <p>For each exam, practise previous year papers or the question bank, both organised by that exam's syllabus. Change your exams on <Link to="/">Home</Link>.</p></div>
       <div className="grid g-2">
         {targets.map((e) => {
@@ -62,7 +62,7 @@ function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
   return (
     <>
       {kind && <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">Practice</Link> › <Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link> › <b>{KINDS[kind].name}</b></div>}
-      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h2>{index.taxonomy.exams[exam]}</h2></div>
+      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h1>{index.taxonomy.exams[exam]}</h1></div>
       {tabs.length > 1 && (
         <nav className="tabs" aria-label="Your exams">
           {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={kind ? `/practice/${e}/${kind}` : `/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
@@ -449,7 +449,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
       <div className="ph-head">
         <div className="crumbs" style={{ padding: 0, fontSize: 13 }}>{exam ? <><Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link>{kind && <> › <Link to={`/practice/${exam}/${kind}`}>{KINDS[kind].short}</Link></>}</> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
         <div className="row between" style={{ marginTop: 4 }}>
-          <h2 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h2>
+          <h1 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h1>
           <span className="mono muted" style={{ fontSize: 13 }}>{solved.length} / {inScope.length} solved · {pct(a)}</span>
         </div>
       </div>

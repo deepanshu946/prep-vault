@@ -275,7 +275,7 @@ function FocusHome() {
         <div className="hello-card">
           <div className="hello-main">
             <span className="eyebrow">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
-            <h2 className="h-page">{greet()}, {data.profile.name.split(' ')[0]}</h2>
+            <h1 className="h-page">{greet()}, {data.profile.name.split(' ')[0]}</h1>
             <div className="target">
               {focus.map((id) => (
                 <button key={id} className={`chip ${id === exam ? 'on' : ''}`} aria-pressed={id === exam} onClick={() => setActive(id)}>{tax.exams[id]}</button>

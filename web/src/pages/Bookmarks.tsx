@@ -65,7 +65,7 @@ export function Bookmarks() {
     <div className="bm-page">
       <div className="page-head">
         <span className="eyebrow">Saved for later</span>
-        <h2>Bookmarks <span className="h-sub">{data.bookmarks.length}</span></h2>
+        <h1>Bookmarks <span className="h-sub">{data.bookmarks.length}</span></h1>
         <p>Attempt a saved question right here, or open it in Practice to work through its whole chapter.</p>
       </div>
       {!data.bookmarks.length ? (

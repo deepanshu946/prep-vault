@@ -21,7 +21,7 @@ export function ExamsCatalog() {
     <div className="grid" style={{ gap: 18 }}>
       <div className="page-head">
         <span className="eyebrow">Exams</span>
-        <h2>Every exam we cover</h2>
+        <h1>Every exam we cover</h1>
         <p>Syllabus, pattern, dates and eligibility for {count ?? 'all'} competitive exams — with practice and full mocks wherever we've built them.</p>
       </div>
       <Catalog />

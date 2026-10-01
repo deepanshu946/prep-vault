@@ -79,7 +79,7 @@ export function Dashboard() {
 
   if (!mine.length && !data.mocks.some((m) => m.submittedAt)) return (
     <div className="grid" style={{ gap: 16 }}>
-      <div className="page-head"><span className="eyebrow">Dashboard</span><h2>Your progress</h2></div>
+      <div className="page-head"><span className="eyebrow">Dashboard</span><h1>Your progress</h1></div>
       {tabs}
       <div className="card pad empty-dash">
         <h3>Nothing to chart yet</h3>
@@ -92,7 +92,7 @@ export function Dashboard() {
   return (
     <div>
       <div className="row between" style={{ marginBottom: 14 }}>
-        <div className="page-head"><span className="eyebrow">Dashboard</span><h2>Your progress</h2></div>
+        <div className="page-head"><span className="eyebrow">Dashboard</span><h1>Your progress</h1></div>
         <span className="fine">Showing: {viewName}</span>
       </div>
       {tabs}

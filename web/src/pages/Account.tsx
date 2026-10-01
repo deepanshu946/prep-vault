@@ -30,7 +30,7 @@ function Frame({ title, children }: { title: string; children: ReactNode }) {
   )
   return (
     <div className="acct-page">
-      <header className="acct-head no-print"><h2>Your account</h2><p>Manage your profile, exams and purchases.</p></header>
+      <header className="acct-head no-print"><h1>Your account</h1><p>Manage your profile, exams and purchases.</p></header>
       <div className="acct-layout">
         <aside className="acct-side no-print">
           <div className="acct-me">

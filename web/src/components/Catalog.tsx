@@ -33,7 +33,7 @@ export function Catalog({ compact = false, tiles = false }: { compact?: boolean;
   return (
     <div className="catalog">
       <div className="excat-bar">
-        <input className="excat-search input" placeholder="Search exams — “GATE”, “law”, “medical”…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="excat-search input" aria-label="Search exams" placeholder="Search exams — “GATE”, “law”, “medical”…" value={q} onChange={(e) => setQ(e.target.value)} />
         <button className={`chip ${onlyPractice ? 'on' : ''}`} aria-pressed={onlyPractice} onClick={() => setOnlyPractice(!onlyPractice)}>Practice available only</button>
       </div>
       <div className="excat-cats">

@@ -44,7 +44,7 @@ export function Mocks() {
     <div className="grid" style={{ gap: 18 }}>
       <div className="page-head">
         <span className="eyebrow">PYQ mock tests</span>
-        <h2>Full papers, real timer</h2>
+        <h1>Full papers, real timer</h1>
         <p>Every paper runs with its own clock, section pattern and negative marking, exactly as the exam does. Answers save as you go, and the paper is scored the moment you submit.</p>
       </div>
 

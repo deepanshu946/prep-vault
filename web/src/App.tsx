@@ -10,6 +10,7 @@ import { SiteFooter } from './components/SiteFooter'
 import { isDark, setTheme } from './lib/theme'
 import { ShortcutsHelp } from './components/ShortcutsHelp'
 import { Celebration } from './components/Celebration'
+import { Toast } from './components/Toast'
 import { Home } from './pages/Home'
 import { ADMIN_PATH } from './lib/admin'
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
@@ -113,7 +114,7 @@ function Gate() {
   if (error) return <div className="app-body"><ErrorState message={error} /></div>
   if (user === null) return <Loading />
   if (!user || !data || !index || !access) return <Loading /> // access: wait for the server's answer so a trial user never sees a lock flash
-  return <><Outlet /><ShortcutsHelp /><Celebration /></>
+  return <><Outlet /><ShortcutsHelp /><Celebration /><Toast /></>
 }
 
 function ThemeButton() {
