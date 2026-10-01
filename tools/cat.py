@@ -129,13 +129,17 @@ def read_questions(doc):
         H = page.rect.height
         events = sorted([(b.y0, "end", b) for b in _boxes(page, lines)] + [(r.y0, "sec", (r, HEAD.match(t).group(1))) for r, t in lines if HEAD.match(t)], key=lambda e: e[0])
         top = TOP
-        if out and out[-1]["qid"] is None:  # the previous question's info box was cut by the page break: its Question ID / Status / Chosen Option lines open this page
-            cont = [(r, t) for r, t in lines if r.y0 < TOP + 110 and re.match(r"^(Question ID|Status|Chosen Option|Given Answer)", t)]
+        # the previous question's info box can run over the page break: its remaining lines (Question ID / Status / Chosen Option / Given Answer, "Marked For Review") open this page.
+        # They are the candidate's response data: they never belong to the next question, so they are skipped, and a missing Question ID is read from them.
+        own = _boxes(page, lines)  # this page's own info boxes (their lines are not a continuation)
+        cont = [(r, t) for r, t in lines if r.y0 < TOP + 110 and not any(b.intersects(r) for b in own) and re.match(r"^(Question ID|Question Type|Status|Chosen Option|Given Answer|Marked For Review|Not Attempted|Not Answered|Answered)\b", t)]
+        if out and out[-1]["qid"] is None:
             mi = [re.search(r"Question ID\s*:\s*(\d+)", t) for r, t in cont]
             mi = [m for m in mi if m]
             if not mi:
                 raise SheetError(f"p{page.number + 1}: the info box of the last question of the previous page has no Question ID here")
             out[-1]["qid"] = mi[0].group(1)
+        if cont:
             top = max(r.y1 for r, t in cont) + 4
         for _, kind, val in events:
             if kind == "sec":

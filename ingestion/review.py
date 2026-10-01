@@ -58,6 +58,12 @@ def card(r, labels="1234"):
     return f'<div class="qcard">{r["stem"]}<div class="opts">{o}</div></div>'
 
 
+def preset_tags(exam, paper):
+    """CAT: tags decided in advance (tools/cat_tags_build.py -> tools/cat_tags/<paper>.json). They are attached when a question's reviewed text is stored, so tags and text arrive together."""
+    f = REPO / "tools" / "cat_tags" / f"{paper}.json"
+    return json.loads(f.read_text()) if exam == "cat" and f.exists() else {}
+
+
 def kinds_of(qs, exam):
     """{key: {"split": paddle_entry kwargs}}. CAT only: a numerical question has no options (its numbered facts stay in the stem); an MCQ has exactly as many as the paper says.
     Other exams keep the old behaviour (last run of markers)."""
@@ -199,6 +205,7 @@ def resolve(path):
         tf = J.TEXT / exam / f"{paper}.json"
         entries = json.loads(tf.read_text()) if tf.exists() else {}
         problems, ok = {}, []
+        preset = preset_tags(exam, paper)
         for k, e in new.items():
             e = {"stem": e["stem"], "options": e.get("options", []), "figs": e.get("figs", []), **({"boxes_checked": True} if e.get("figs") else {}), **({"fig_labels": e["fig_labels"]} if e.get("fig_labels") else {})}
             errs = J.check_entry(byk[k], e) + [f"option {i + 1} is empty" for i, o in enumerate(e["options"]) if not o.strip()]
@@ -208,6 +215,8 @@ def resolve(path):
             else:
                 keep = {x: entries[k][x] for x in ("subject", "chapter", "subtopic", "tagged_by") if k in entries and entries[k].get(x)}  # a text fix keeps the tag
                 entries[k] = {**keep, **e}
+                if k in preset and not keep.get("chapter"):
+                    entries[k].update({**preset[k], "tagged_by": "claude"})
                 ok.append(k)
         problems.update(_store(exam, paper, entries, ok))
         ok = [k for k in ok if k not in problems]
@@ -238,6 +247,7 @@ def finalize(paper_id):
     tf = J.TEXT / exam / f"{paper}.json"
     entries = json.loads(tf.read_text()) if tf.exists() else {}
     written, problems, rejected = [], {}, []
+    preset = preset_tags(exam, paper)
     for k, s in status.items():
         if s == "rejected":
             rejected.append(k)
@@ -253,6 +263,8 @@ def finalize(paper_id):
             else:
                 keep = {x: entries[k][x] for x in ("subject", "chapter", "subtopic", "tagged_by") if k in entries and entries[k].get(x)}  # a re-Finalize (e.g. to see another question's error) must not drop an already-tagged question's tag
                 entries[k] = {**keep, **e}
+                if k in preset and not keep.get("chapter"):
+                    entries[k].update({**preset[k], "tagged_by": "claude"})
                 written.append(k)
     for k, errs in _store(exam, paper, entries, written).items():
         problems[k] = errs

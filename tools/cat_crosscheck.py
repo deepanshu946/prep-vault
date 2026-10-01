@@ -86,6 +86,14 @@ def hb_key(text):
     return key
 
 
+def qtext(raw):
+    """The question itself, from the sheet's own "Q.n" label to the options (a passage, if any, is above the label)."""
+    parts = re.split(r"(?m)^[ \t]*Q\.\d+[ \t]*", raw)
+    t = parts[-1] if len(parts) > 1 else raw
+    t = re.split(r"(?m)^[ \t]*An?s?:?[ \t]*(?=1\.)|^[ \t]*1\.[ \t]", t)[0]
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def ours(slug):
     """{key: {"stem", "options", "type", "answer"}} for one paper, from its review read."""
     doc = json.loads((REPO / f"content/pyq/cat/{slug}.json").read_text())
@@ -97,7 +105,7 @@ def ours(slug):
         if k not in raw:
             continue
         e = G.paddle_entry(raw[k]["raw"], "1234.", split=q["type"] != "nat", n=len(q.get("options") or []) or None, layer=raw[k].get("layer", False))
-        out[k] = {"stem": e["stem"], "options": e["options"], "type": q["type"], "answer": q["answer"], "section": q["section"], "number": q["number"]}
+        out[k] = {"stem": e["stem"], "options": e["options"], "type": q["type"], "answer": q["answer"], "section": q["section"], "number": q["number"], "qtext": qtext(raw[k]["raw"])}
     return out
 
 
