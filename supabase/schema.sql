@@ -55,15 +55,17 @@ create or replace view questions_public as
 grant select on questions_public to anon;
 
 -- Signed-in viewers: the Worker calls this with the service-role key (web/worker/index.ts, /api/content). `everything` = trial or admin;
--- otherwise the exams they bought (`owned`) come back in full and the rest as stubs. One page (<=1000 rows, from p_offset) of ONE of three
--- shapes: a paper file, one question id, or one live chapter (subject + chapter). Returns a single jsonb array [{"doc": ...}, ...] in seq order.
+-- otherwise the exams they bought (`owned`) come back in full and the rest as stubs. One page (<=1000 rows, from p_offset) of ONE of four
+-- shapes: a paper file, one question id, a list of question ids (Test series: the exact questions of one test), or one live chapter
+-- (subject + chapter). Returns a single jsonb array [{"doc": ...}, ...] in seq order.
 -- It returns jsonb, not a table, on purpose: PostgREST cannot filter/sort the output of a table-returning function here
 -- ("column record.seq does not exist", which made every signed-in content request a 500), and there is nothing left to filter.
 drop function if exists questions_for(text[], boolean);  -- the first, broken version
+drop function if exists content_for(text[], boolean, text, text, text, text, int);  -- before p_ids (a second overload would make every call ambiguous)
 create or replace function content_for(
   owned text[], everything boolean,
   p_file text default null, p_subject text default null, p_chapter text default null, p_id text default null,
-  p_offset int default 0)
+  p_offset int default 0, p_ids text[] default null)
 returns jsonb language sql stable security definer set search_path = public as $$
   select coalesce(jsonb_agg(jsonb_build_object('doc', page.doc) order by page.seq), '[]'::jsonb)
   from (
@@ -72,13 +74,14 @@ returns jsonb language sql stable security definer set search_path = public as $
     from questions q
     where (p_file is not null and q.file = p_file)
        or (p_id is not null and q.id = p_id)
+       or (p_ids is not null and q.id = any(p_ids))
        or (p_subject is not null and p_chapter is not null and q.live and q.subject = p_subject and q.chapter = p_chapter)
     order by q.seq
     limit 1000 offset p_offset
   ) page
 $$;
-revoke execute on function content_for(text[], boolean, text, text, text, text, int) from public, anon, authenticated;
-grant execute on function content_for(text[], boolean, text, text, text, text, int) to service_role;
+revoke execute on function content_for(text[], boolean, text, text, text, text, int, text[]) from public, anon, authenticated;
+grant execute on function content_for(text[], boolean, text, text, text, text, int, text[]) to service_role;
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- Payments + access (written and read only by the Worker, web/worker/index.ts, with the service-role key).

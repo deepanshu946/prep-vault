@@ -40,7 +40,7 @@ export function MockAnalysis({ mocks }: { mocks: MockSession[] }) {
   const lost = list.reduce((s, m) => s + Math.abs(m.result!.negative), 0)
   return (
     <div className="card pad c12 mock-analysis">
-      <div className="sec-title"><span>Mock analysis</span><Link to="/mocks">Take another →</Link></div>
+      <div className="sec-title"><span>Mock analysis<span className="h-sub">past-paper mocks</span></span><Link to="/mocks">Take another →</Link></div>
       <div className="ma-sum">
         <div><b>{list.length}</b><span>mock{list.length === 1 ? '' : 's'} taken</span></div>
         <div><b>{Math.round(avg)}%</b><span>average score</span></div>
