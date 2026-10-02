@@ -1,0 +1,98 @@
+{
+ "url": "https://edurev.in/test/66511",
+ "title": "12 Minute Test: Seating Arrangement",
+ "course": "CAT Exam › CAT Tests › Logical Reasoning (LR) & Data Interpretation (DI) › 12 Minute Test: Seating Arrangement - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "How many houses are vacant in Block XX?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "[Note: There might be discrepancy in one of the questions of this set. We will update the solution once the objections window closes and answers are updated by IIM Lucknow.]Price of a house = (base price)  + 5 × (road adjacency value) + 3 × (neighbor count)Block XX:\nMaximum price of a house in XX is 24\n∴ 24 = (10 or 12)  + 5 × (0 or 1 or 2) + 3 × (0 or 1 or 2 or 3)\nThis is only possible when: \nbase price = 10 lakhs, road adjacency = 1 and neighbor count = 3.\n⇒ Only house B2 satisfies the given criteria i.e., road adjacency = 1 and neighbor count = 3.\n∴ B2 is vacant and its price is 24 lakhs.⇒ A2, B1 and C2 are occupied houses.There is only one occupied house in Row 1 and block XX.\nSince B1 is occupied, ⇒ A1 and C1 are vacant.\n\nBlock YY:\nBoth E1 and E2 are vacant and one of them costs 15 lakhs.Let us focus on E1\nFor E1 neighbor count = 1 (exactly one of D1 or F1 is occupied)\nFor E1 road adjacency = 0\n∴ Cost of E1 = (10 or 12) + 5 × 0 + 3 × 1 = 13 or 15 lakhsSince 15 lakhs is the least cost of a house in block YY, E1 must cost 15 lakhs.\n⇒ E1 is the only house in YY which has a parking space.Given, Row-1 has two occupied houses, one in each block.\n∴ Exactly one of D1 or F1 is occupied.If F1 is vacant, let’s calculate its price.\nIt should not have parking space as only 1 house has parking space in block YY. Hence, it’s base price is 10 lakhs. Now even if F2 is occupied, F1’s price will be 10 + 0 + 3 = 13 lakhs.\nThis is not possible as least price for a house in YY is 15 lakhs.\n∴ F1 should be occupied.\n⇒ D1 is vacant.Also, at least one house in column D is occupied, hence D2 must be occupied.Now, F2 may be vacant or occupied, both cases are possible.\n\n∴ 3 houses are vacant in block XX.\nHence, 3."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following houses is definitely occupied?\n [Two options are correct in this question and both were accepted as correct answer by IIM Lucknow]",
+   "options": [
+    "D2",
+    "F2",
+    "B1",
+    "A1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider the solution to first question of this set.\nB1 and D2 are definitely occupied.\n[Two options are correct in this question and both were accepted as correct answer by IIM Lucknow]\nHence, option (a) and (c)."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following options best describes the number of vacant houses in Row-2?",
+   "options": [
+    "Exactly 3",
+    "Exactly 2",
+    "Either 3 or 4",
+    "Either 2 or 3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider the solution to first question of this set.\nIn row 2, B2 and E2 are definitely vacant.\nOut of D2 and F2, at least one is occupied, hence either 1 is vacant or 0 are vacant.\nCase 1: One of D2 or F2 is vacant.\n∴ We have B2, F2 and (D2 or F2), i.e., 3 houses vacant in row 2.\nCase 2: None of D2 or F2 is vacant.\n∴ We have B2 and F2, i.e., 2 houses vacant in row 2.\n∴ In row 2, either only 2 houses are vacant or 3 houses are vacant.\nHence, option (d)."
+  },
+  {
+   "n": 4,
+   "stem": "What is the maximum possible quoted price (in lakhs of Rs.) for a vacant house in Column-E?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Consider the solution to first question of this set.E1 costs 15 laks.\nLet us calculate the maximum possible price of E2.\nE2's base price is 10 lakh as it cannot have a parking space. (Only 1 house in YY i.e., E1 has a parking space.)\nRoad adjancecy for E2 = 1 and maximum neighbor count of E2 will be 2 (Both D2 and F2 are occupied and E1 is vacant)\n∴ E2's price = 10 + 5 × 1 + 3 × 2 = 21 lakhs\nHence, 21."
+  },
+  {
+   "n": 5,
+   "stem": "Which house in Block YY has parking space?",
+   "options": [
+    "F2",
+    "E2",
+    "E1",
+    "F1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Consider the solution to first question of this set.\nOnly 1 house in YY i.e., E1 has a parking space.\nHence, option (c)."
+  }
+ ]
+}

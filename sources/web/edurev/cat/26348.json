@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/26348",
+ "title": "Test Level 3: Permutation & Combination - 1",
+ "course": "CAT Exam › CAT Tests › Level-wise Tests for CAT › Test Level 3: Permutation & Combination - 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "How many ways are there to pick two different cards from a deck of 52 cards such that the first card is\n (a) an ace and the second is not a queen\n (b) a spade and the second is not a queen",
+   "options": [
+    "188, 612",
+    "47, 162",
+    "47, 612",
+    "188, 564"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(a) First card, i.e. an ace can be drawn in 4 ways. Second card i.e. not a queen can be drawn in 51 – 4 i.e. 47 ways.\nTherefore, the total number of ways = 4 × 47, i.e. 188 ways\n(b) Case 1: Let the first card be a spade queen. Total number of ways = 1 × 48 = 48\nCase 2: Let the first card be a spade card but not a queen. Total number of ways = 12 × 47 = 564\nTherefore, the answer is 48 + 564 = 612."
+  },
+  {
+   "n": 2,
+   "stem": "How many 4-digit numbers can be formed by using the digits 0, 2, 3, 5 and 8 (without repetition), such that each number is not divisible by 4?",
+   "options": [
+    "32",
+    "68",
+    "30",
+    "66"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total 4-digit numbers that can be formed = 4 × 4 × 3 × 2 = 96\nIf a number is divisible by 4, then the number formed by the last 2 digits should be divisible by 4.\nSo, 08, 20, 28, 32, 52 or 80 should be the last 2 digits.\nIf the last 2 digits are either 20, 80 or 08, the remaining two digits can be filled in 3 × 2 = 6 ways. Therefore, 6 x 3 = 18 ways.\nIf the last 2 digits are 28, 32 or 52, the remaining two digits can be filled in 4 ways. Therefore, 4 x 3 = 12 ways.\nSo, the required number of 4-digit numbers = 96 - (18 + 12) = 96 - 30 = 66"
+  },
+  {
+   "n": 3,
+   "stem": "In how many ways can 4 cards be drawn randomly from a pack of 52 cards such that there are at least 2 kings and at least 1 queen among them?",
+   "options": [
+    "1108",
+    "1296",
+    "729",
+    "256"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The different possibilities are:\n2 kings and 1 queen and 1 other card\nOr, 3 kings and 1 queen\nOr, 2 kings and 2 queens\nTotal ways possible = $^{4}$C$_{2}$ × $^{4}$C$_{1}$ × $^{44}$C$_{1}$ + $^{4}$C$_{3}$ × $^{4}$C$_{1}$ + $^{4}$C$_{2}$ × $^{4}$C$_{2}$\n= 1056 + 16 + 36\n= 1108\nTotal ways possible = 1108"
+  },
+  {
+   "n": 4,
+   "stem": "The manager of a football team of eleven players wants to take photographs of his team, six players at a time. He can choose any one out of four renowned photographers to take the photographs. In how many ways can the photographs be taken, if the Captain and the Vice-Captain of the team are always included in the photographs? Also, find out the number of ways in which the photographs can be taken, if the Captain and the Vice-Captain of the team are never included in the photographs.",
+   "options": [
+    "($^{9}$C$_{4}$ × 6! × 4); ($^{9}$C$_{6}$ × 4)",
+    "($^{11}$C$_{6}$ × 4); ($^{9}$P$_{6}$ × 4)",
+    "($^{9}$P$_{4}$ × 6! × 4); ($^{9}$C$_{6}$ × 4)",
+    "($^{9}$C$_{4}$ × 6! × 4); ($^{9}$P$_{6}$ × 4)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If the Captain and the Vice-Captain are always included, the number of ways is $^{9}$C$_{4}$ × 6!. But, these photographs can be taken by the photographers in 4 different ways. So, the required number of ways is $^{9}$C$_{4}$ × 6! × 4.\nIf the Captain and the Vice-Captain are never included, the number of ways is $^{9}$C$_{6}$ × 6!. But, these photographs can be taken by the photographers in 4 different ways. So, the required number of ways is $^{9}$C$_{6}$ × 6! × 4 = $^{9}$P$_{6}$ × 4."
+  },
+  {
+   "n": 5,
+   "stem": "A 6-character code is made of only 0s and 1s, such that the number of 0's is always greater than the number of 1's. How many such codes exist?",
+   "options": [
+    "22",
+    "21",
+    "30",
+    "36"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If the number of 0's is greater than the number of 1's, then the cases are:\ni. Six 0's and no 1's. There is only one possibility that the code is 000000. So, number of codes = 1\nii. Five 0s and one 1s. The number of possibilities is: 6!/5! = 6 (5! is divided as 0 repeats 5 times)\niii. Four 0s and two 1s. The number of possibilities is:  = 15 (4! is divided as 0 repeats 4 times and 2! is divided as 1 repeats two times)\nTherefore, total number of codes = 1 + 6 + 15 = 22"
+  },
+  {
+   "n": 6,
+   "stem": "A club has 15 members; 12 of them being married couples and 3 being unmarried. These members have decided to form a leadership board in the club which consists of 4 members: President, Vice-president, Public Relations Officer and General Manager. The Public Relations Officer is to be selected from the unmarried members. For all the other positions, the member selected has to be married. However, one couple decides that they both together will not be a part of the leadership board. In how many ways can the board be formed?",
+   "options": [
+    "3 × (2 × $^{10}$C$_{2}$ × 3! + $^{10}$C$_{3}$ × 3!)",
+    "3 × (2 × $^{10}$C$_{2}$ × 3!)",
+    "⟦0⟧",
+    "None of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/af42ab42-7201-40a6-a419-b9201b5f9903_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/af42ab42-7201-40a6-a419-b9201b5f9903_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "For the selection of the Public Relations Officer, the number of possibilities is 3.\nNow, for the selection of the other members, cases have to be considered for the one couple which together won't be a part of the board.\nIf the husband is a part, from the 10 remaining married members, two more have to be selected and then positions have to be given to all three selected. Number of cases = $^{10}$C$_{2}$ × 3!\nIf the wife is a part, Number of cases = $^{10}$C$_{2}$ × 3!\nIf none of them is a part = $^{10}$C$_{3}$ × 3!\nTotal = 3 × (2 × $^{10}$C$_{2}$ × 3! + $^{10}$C$_{3}$ × 3!)"
+  },
+  {
+   "n": 7,
+   "stem": "Six cards are to be selected from a deck of cards. At least 1 card is to be selected from each suit. In how many different ways can this be done?",
+   "options": [
+    "$^{4}$C$_{1}$ × $^{13}$C$_{3}$ × ($^{13}$C$_{1}$)$^{3}$",
+    "($^{4}$C$_{2}$) × ($^{13}$C$_{2}$)$^{2}$ × ($^{13}$C$_{1}$)2",
+    "$^{4}$C$_{1}$ × $^{13}$C$_{3}$ × ($^{13}$C$_{1}$)$^{3}$ + $^{4}$C$_{2}$ × ($^{13}$C$_{2}$)$^{2}$ × ($^{13}$C$_{1}$)$^{2}$",
+    "$^{4}$C$_{1}$ × $^{13}$C$_{3}$ × ($^{13}$C$_{1}$)$^{3}$ + ($^{4}$C$_{2}$ ÷ 2) × ($^{13}$C$_{2}$)$^{2}$ × ($^{13}$C$_{1}$)$^{2}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The possible card distribution for different suits:\n(1, 1, 1, 3); (1, 1, 2, 2)\nNumber of cases for (1, 1, 1, 3) = $^{4}$C$_{1}$ × $^{13}$C$_{3}$ × ($^{13}$C$_{1}$)$^{3}$ ($^{4}$C$_{1}$ is done to select the suit from which three cards will be selected. Let's say this is clubs. Now, 3 cards from clubs are to be selected, which can be done in $^{13}$C$_{3}$ ways.\nFurther, 1 card each is to be selected from all the other suits. This can be done in $^{13}$C$_{1}$ ways for each of the other suits.)\nNumber of cases for (1, 1, 2, 2) = $^{4}$C$_{2}$ × ($^{13}$C$_{2}$)$^{2}$ × ($^{13}$C$_{1}$)$^{2}$\n(Two suits are to be selected from the four suits, this can be done in $^{4}$C$_{2}$ ways and further selections can be done like the above case.)\nTotal number of cases = $^{4}$C$_{1}$ × $^{13}$C$_{3}$ × ($^{13}$C$_{1}$)$^{3}$ + $^{4}$C$_{2}$ × ($^{13}$C$_{2}$)$^{2}$ × ($^{13}$C$_{1}$)$^{2}$"
+  },
+  {
+   "n": 8,
+   "stem": "Two groups are to be formed from 10 different boys of a class. The groups may or may not be of the same size. In how many different ways can this be done?",
+   "options": [
+    "$^{10}$C$_{1}$ + $^{10}$C$_{2}$ + $^{10}$C$_{3}$ + $^{10}$C$_{4}$ + $^{10}$C$_{5}$",
+    "10!/2!",
+    "$^{10}$C$_{1}$ + $^{10}$C$_{2}$ + $^{10}$C$_{3}$ + $^{10}$C$_{4}$ + ($^{10}$C$_{5}$ ÷ 2)",
+    "5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The groups can be: (1, 9); (2, 8); (3, 7); (4, 6); (5, 5).\nNumber of ways to form group (1, 9) = $^{10}$C$_{1}$\nNumber of ways to form group (2, 8) = $^{10}$C$_{2}$\nNumber of ways to form group (3, 7) = $^{10}$C$_{3}$\nNumber of ways to form group (4, 6) = $^{10}$C$_{4}$\nNumber of ways to form group (5, 5) = $^{10}$C$_{5}$ ÷ 2 (Suppose A, B, C, D, E, F, G, H, I and J are the names of the 10 boys. In selecting 5 of them, let's say A, B, C, H and J are selected, the other 5 left are D, E, F, G and I. So, we have two groups of 5 each. Now, if D, E, F, G and I are selected, then the other left boys are A, B, C, H and J. These two groups are the same group as formed above. So, we need to divide 10C5 by 2, because the groups formed are identical.)\nTotal number of ways = $^{10}$C$_{1}$ + $^{10}$C$_{2}$ + $^{10}$C$_{3}$ + $^{10}$C$_{4}$ + ($^{10}$C$_{5}$ ÷ 2)"
+  },
+  {
+   "n": 9,
+   "stem": "Some tennis balls are to be put into 7 boxes such that each box contains at least one ball. At the most, 3 of the boxes are to contain the same number of balls, and no two of the remaining boxes are to contain an equal number of balls. What is the least possible number of tennis balls needed for the boxes?",
+   "options": [
+    "7",
+    "13",
+    "17",
+    "19"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since at the most, 3 of the boxes are to contain the same number of balls, to minimise the number of balls in each box, suppose each box contains just 1 ball. Next, we are told that no two of the remaining 4 boxes should contain an equal number of balls. So, they should contain 2, 3, 4 and 5 balls each (also minimum possible).\nTotal = 1 + 1 + 1 + 2 + 3 + 4 + 5 = 17\nRequired number of balls = 17"
+  },
+  {
+   "n": 10,
+   "stem": "In how many ways can 9 blocks of 3 different colours and 3 different sizes, where all blocks of a particular colour have different sizes, be arranged in a straight line such that blocks of the same colour sit together, and at the point where the colour changes, the adjoining blocks are the same size?",
+   "options": [
+    "24",
+    "36",
+    "72",
+    "144"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the colours be green (G), white (W) and blue (B) and the sizes be 1, 2 and 3. So, we have to arrange the 9 blocks: G1, G2, G3, W1, W2, W3, B1, B2, B3.First, the colours G, W and B can be arranged in 3! ways.\nLet one such arrangement be G, W, B. Among green blocks, we have to arrange G1, G2 and G3.\nWe can select one size to be placed next to the first white block.\nThis can be done in $^{3}$C$_{1}$ ways and the remaining sizes can be arranged in 2 ways.\nLet one such arrangement be G1, G2, G3.\nThen, W3 must come in fourth position, and we have to arrange W1 and W2 in fifth and sixth positions in any order. \nThis can be done in 2 ways.\nLet the arrangement obtained so far be G1, G2, G3, W3, W1, W2.\nThen, B2 must come in seventh position, and B1 and B3 can be arranged in 2 ways.\nTotal number of ways = 3! x $^{3}$C$_{1}$ x 2 x 2 x 2 = 144"
+  }
+ ]
+}

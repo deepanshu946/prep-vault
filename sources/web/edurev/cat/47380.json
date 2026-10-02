@@ -1,0 +1,188 @@
+{
+ "url": "https://edurev.in/test/47380",
+ "title": "CAT Previous Year Questions: Number Series- 1 (June 5)",
+ "course": "CAT Exam › CAT Tests › Daily Test for CAT Preparation › CAT Previous Year Questions: Number Series- 1 (June 5) - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Let n be the least positive integer such that 168 is a factor of 1134n. If m is the least positive integer such that 1134n is a factor of 168m, then m + n equals        [2023]",
+   "options": [
+    "12",
+    "9",
+    "15",
+    "24"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The prime factorizations of 168 and 1134 are as follows:\n168 = 2$^{3}$ × 3 × 7\n1134 = 2 × 3$^{4}$ × 7\nClearly, the smallest positive integral value of n, such that 168 is a factor of 1134$^{n}$ is 3.\n1134$^{n}$ = 1134$^{3}$ = 2$^{3}$ × 3$^{12}$ × 7$^{3}$\nClearly, the smallest positive integral value of m, such that 1134$^{3}$ is a factor of 168$^{m}$ is 12.\nTherefore, m + n = 12 + 3 = 15"
+  },
+  {
+   "n": 2,
+   "stem": "The number of all natural numbers up to 1000 with non-repeating digits is       [2023]",
+   "options": [
+    "585",
+    "504",
+    "648",
+    "738"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Single digit numbers with non-repeating digits = 9\n(The unit’s digit is non-zero)\nTwo digit numbers with non-repeating digits = 9 × 9\n(The tenth’s digit is non-zero and the unit digit can be any digit except the tenth’s digit.)\nThree digit numbers with non-repeating digits = 9 × 9 × 8\n(The hundred’s digit is non-zero and the tenth’s digit can be any digit except the hundred’s digit and the unit digit can be any digit except the tenth’s digit.)\nSo, totally there are (9 + 9 × 9 + 9 × 9 × 8) = 738 natural numbers up to 1000 with non-repeating digits."
+  },
+  {
+   "n": 3,
+   "stem": "For any natural numbers m, n, and k, such that k divides both m + 2n and 3m + 4n, k must be a common divisor of       [2023]",
+   "options": [
+    "2m and 3n",
+    "m and 2n",
+    "2m and n",
+    "m and n"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "k divides m + 2n\nSo, k also divides 2(m + 2n) = 2m + 4n\nIt is given that k divides 3m + 4n\nWhich means, k should also divide (3m + 4n) – (2m + 4n)\n∴k divides m\nSince k divides m and m + 2n\nk should also divide (m + 2n) – m = 2n\nTherefore, k divides m and 2n."
+  },
+  {
+   "n": 4,
+   "stem": "The number of positive integers less than 50, having exactly two distinct factors other than 1 and itself, is       [2023]",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "A positive integer less than 50, having exactly two distinct factors other than 1 and itself, is either a perfect cube below 50 or an integer that is a product of exactly two distinct primes.\nCase i)\nPerfect cubes below 50 are 2$^{3}$ and 3$^{3}$. So, two numbers here\nCase ii)\nFor the product of two primes to be below 50, the individual primes should be below 25.\n(Because, the smallest prime is 2 and multiplying 2 with anything greater than or equal to 25 yields a number greater than or equal to 50.)\n2, 3, 5, 7, 11, 13, 17, 19, 23 are prime numbers less than 25. \n2, 3, 5, 7 are the primes less than √50\n, any product of two numbers among them yields a product less than 50.\nSo, there are 4C$_{2}$$^{ }$= 6\n pairs here.\n11, 13, 17, 19, 23 are the primes greater than √50\n, any product of two numbers among them yields a product greater than 50.\nSo, there are 0 pairs here.\nBetween the two lists 11 and 13 can pair with 2 and 3, while 17, 19, and 23 can only pair with 2.\nSo, there are 7 pairs here.\nSo, totally, there are 2 + 6 + 0 + 7 = 15 such numbers."
+  },
+  {
+   "n": 5,
+   "stem": "A school has less than 5000 students and if the students are divided equally into teams of either 9 or 10 or 12 or 25 each, exactly 4 are always left out. However, if they are divided into teams of 11 each, no one is left out. The maximum number of teams of 12 each that can be formed out of the students in the school is       [2022]",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Since the total number of students, when divided by either 9 or 10 or 12 or 25 each, gives a remainder of 4, the number will be in the form of LCM(9,10,12,25)k + 4 = 900k + 4.\nIt is given that the value of 900k + 4 is less than 5000.\nAlso, it is given that 900k + 4 is divided by 11.\nIt is only possible when k = 2 and total students = 1804.\nSo, the number of 12 students group = 1800/12 = 150."
+  },
+  {
+   "n": 6,
+   "stem": "Consider six distinct natural numbers such that the average of the two smallest numbers is 14, and the average of the two largest numbers is 28. Then, the maximum possible value of the average of these six numbers is       [2022]",
+   "options": [
+    "23",
+    "24",
+    "23.5",
+    "22.5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the six numbers be a, b, c, d, e, f in ascending order\na + b = 28\ne + f =  56\nIf we want to maximise the average then we have to maximise the value of c and d and maximise e and minimise f\ne + f = 56\nAs e and f are distinct natural numbers so possible values are 27 and 29\nTherefore c and d will be 25 and 26 respecitively\nSo average ="
+  },
+  {
+   "n": 7,
+   "stem": "For some natural number n, assume that (15,000)! is divisible by (n!)!. The largest possible value of n is        [2022]",
+   "options": [
+    "4",
+    "7",
+    "6",
+    "5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the largest possible value of n, we need to find the value of n such that n! is less than 15000.\n7! = 5040\n8! = 40320 > 15000\nThis implies 15000! is not divisible by 40320!\nTherefore, maximum value n can take is 7.\nThe answer is option B."
+  },
+  {
+   "n": 8,
+   "stem": "How many 3-digit numbers are there, for which the product of their digits is more than 2 but less than 7?       [2020]",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let the number be ‘abc’. Then, 2 < a × b × c < 7. The product can be 3, 4, 5, 6.\nWe can obtain each of these as products with the combination 1,1, x where x = 3, 4, 5, 6.\nEach number can be arranged in 3 ways, and we have 4 such numbers: hence, a total of 12 numbers fulfilling the criteria.\nWe can factories 4 as 2 x 2 and the combination 2,2,1 can be used to form 3 more distinct numbers.\nWe can factorize 6 as 2 x 3 and the combination 1,2,3 can be used to form 6 additional distinct numbers.\nThus a total of 12 + 3 + 6 = 21 such numbers can be formed."
+  },
+  {
+   "n": 9,
+   "stem": "The mean of all 4-digit even natural numbers of the form ‘aabb’,where a > 0, is       [2020]",
+   "options": [
+    "4466",
+    "5050",
+    "4864",
+    "5544"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The four digit even numbers will be of form:\n1100, 1122, 1144 … 1188, 2200, 2222, 2244 … 9900, 9922, 9944, 9966, 9988\nTheir sum ‘S’ will be (1100 + 1100 + 22 + 1100 + 44 + 1100 + 66 + 1100 + 88) + (2200 + 2200 + 22 + 2200 + 44 +…)….+ (9900 + 9900 + 22 + 9900 + 44 + 9900 + 66 + 9900 + 88)\n⇒ S=1100*5 + (22+44+66+88)+2200*5+(22 + 44 + 66 + 88)….+ 9900*5 + (22 + 44 + 66 + 88)\n⇒ S=5*1100(1 + 2 + 3 + …9)+9(22 + 44 + 66 + 88)\n⇒ S=5*1100*9*10/2 + 9*11*20\nTotal number of numbers are 9*5=45\n∴ Mean will be S/45 = 5*1100 + 44 = 5544."
+  },
+  {
+   "n": 10,
+   "stem": "How many 4-digit numbers, each greater than 1000 and each having all four digits distinct, are there with 7 coming before 3?       [2020]",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Here there are two cases possible\nCase 1: When 7 is at the left extreme\nIn that case 3 can occupy any of the three remaining places and the remaining two places can be taken by (0,1,2,4,5,6,8,9)\nSo total ways 3(8)(7)= 168\nCase 2: When 7 is not at the extremes\nHere there are 3 cases possible. And the remaining two places can be filled in 7(7) ways.(Remember 0 can’t come on the extreme left)\nHence in total 3(7)(7)=147 ways\nTotal ways 168+147=315 ways"
+  }
+ ]
+}

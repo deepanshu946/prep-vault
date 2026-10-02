@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/46965",
+ "title": "Test: Permutation & Combination- 1 (May 6)",
+ "course": "CAT Exam › CAT Tests › Daily Test for CAT Preparation › Test: Permutation & Combination- 1 (May 6) - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A bag contains 2 white balls, 3 black balls and 4 red balls. In how many ways can 3 balls be drawn from the bag, if at least one black ball is to be included in the draw?",
+   "options": [
+    "64",
+    "128",
+    "32",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The bag contains 2 White, 3 Black and 4 Red balls.\nSo, total 9 balls are there in the bag; among them 3 are Black and 6 are non-Black balls.\nThree balls can randomly be drawn in (9C3) = 84 ways.\n1 Black and 2 non-Black balls can be drawn in (3C1)*(6C2) = 45 ways.\n1 non-Black and 2 Black balls can be drawn in (6C1)*(3C2) = 18 ways.\n3 Black balls can be drawn in (3C3) = 1 way.\nSo, three balls drawn in (45 + 18 + 1) = 64 ways will have at least one Black ball among the drawn ones."
+  },
+  {
+   "n": 2,
+   "stem": "A seven-digit number comprises of only 2's and 3's. How many of these are multiples of 12?",
+   "options": [
+    "10",
+    "22",
+    "12",
+    "11"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number should be a multiple of 3 and 4. So, the sum of the digits should be a multiple of 3. We can either have all seven digits as 3, or have three 2's and four 3's, or six 2's and a 3.\n(The number of 2's should be a multiple of 3).\n\nFor the number to be a multiple of 4, the last 2 digits should be 32. Now, let us combine these two.\nAll seven 3's - No possibility.\n\nThree 2's and four 3's - The first 5 digits should have two 2's and three 3's in some order.\nNo of possibilities = 5!3!2!5!3!2! = 10\n\nSix 2's and one 3 - The first 5 digits should all be 2's. So, there is only one number 2222232.\nSo, there are a total of 10 + 1 = 11 solutions.\nHence the answer is \"11\"\nChoice D is the correct answer."
+  },
+  {
+   "n": 3,
+   "stem": "A coin is tossed 3 times. Find out the number of possible outcomes.",
+   "options": [
+    "1",
+    "8",
+    "2",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For any multiple independent event, there are n$^{m}$\ntotal possible outcomes, where n is the number of outcomes per event, and m is the number of such events.\nSo for a coin, discounting the unlikely event of landing on its side, there are two possible outcomes per event, heads or tails. And it is stated that there are 3 such events. So n$^{m}$=2$^{3}$=8\n."
+  },
+  {
+   "n": 4,
+   "stem": "How many 3 digit numbers can be formed from the digits 2, 3, 5, 6, 7 and 9 which are divisible by 5 and none of the digits is repeated?",
+   "options": [
+    "20",
+    "16",
+    "8",
+    "24"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since each desired number is divisible by 5, so we must have 5 at the unit place. So, there is 1 way of doing it.\nThe tens place can now be filled by any of the remaining 5 digits (2, 3, 6, 7, 9). So, there are 5 ways of filling the tens place.\nThe hundreds place can now be filled by any of the remaining 4 digits. So, there are 4 ways of filling it.\n∴ Required number of numbers = (1 x 5 x 4) = 20."
+  },
+  {
+   "n": 5,
+   "stem": "If we listed all numbers from 100 to 10,000, how many times would the digit 3 be printed?",
+   "options": [
+    "3600",
+    "3768",
+    "3980",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Three-digit numbers: A B C. 3 can be printed in the 100’s place or 10’s place or units place.\n\n=> 100’s place: 3 B C. B can take values 0 to 9, C can take values 0 to 9. So, 3 gets printed in the 100’s place 100 times\n=> 10’s place: A 3 C. A can take values 1 to 9, C can take values 0 to 9. So, 3 gets printed in the 10’s place 90 times\n=> Unit’s place: A B 3. A can take values 1 to 9, B can take values 0 to 9. So, 3 gets printed in the unit’s place 90 times\n\nSo, 3 gets printed 280 times in 3-digit numbers\nFour-digit numbers: A B C D. 3 can be printed in the 1000’s place, 100’s place or 10’s place or units place.\n=> 1000’s place: 3 B C D. B can take values 0 to 9, C can take values 0 to 9, D can take values 0 to 9. So, 3 gets printed in the 100’s place 1000 times.\n=> 100’s place: A 3 C D. A can take values 1 to 9, C & D can take values 0 to 9. So, 3 gets printed in the 100’s place 900 times.\n=> 10’s place: A B 3 D. A can take values 1 to 9, B & D can take values 0 to 9. So, 3 gets printed in the 10’s place 900 times.\n=> Unit’s place: A B C 3. A can take values 1 to 9, B & C can take values 0 to 9. So, 3 gets printed in the unit’s place 900 times.\n\n3 gets printed 3700 times in 4-digit numbers.\nSo, there are totally 3700 + 280 = 3980 numbers.\nHence the answer is \"3980\", Choice C is the correct answer."
+  },
+  {
+   "n": 6,
+   "stem": "In how many different ways can the letters of the word 'JUDGE' be arranged such that the vowels always come together?",
+   "options": [
+    "64",
+    "48",
+    "32",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given word contains 5 different letters.\nKeeping the vowels UE together, we suppose them as 1 letter.\nThen, we have to arrange the letters JDG (UE).\nNow, we have to arrange in 4! = 24 ways.\nThe vowels (UE) can be arranged among themselves in 2 ways.\n∴ Required number of ways = (24 × 2) = 48"
+  },
+  {
+   "n": 7,
+   "stem": "How many words with or without meaning, can be formed by using all the letters of the word, 'DELHI' using each letter exactly once?",
+   "options": [
+    "720",
+    "24",
+    "120",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Explanation :\nThe word 'DELHI' has 5 letters and all these letters are different.\n\nTotal words (with or without meaning) formed by using all these\n5 letters using each letter exactly once\n= Number of arrangements of 5 letters taken all at a time\n= $^{5}$P$_{5}$ = 5! = 5 x 4 x 3 x 2 x 1 = 120"
+  },
+  {
+   "n": 8,
+   "stem": "How many arrangements can be made out of the letters of the word 'ENGINEERING' ?",
+   "options": [
+    "924000",
+    "277200",
+    "182000",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of arrangements of the word ENGINEERING is 277200.\nENGINEERING word has 3 times of 3, three times of N, 2 times of G and 2 times of I. Then, the total letter is 11.\n\nSo, the number of arrangements of the word ENGINEERING = 11!/[3! * 3! * 2! * 2!] = 39916800/[6 * 6 * 2 * 2] = 277200\n\nHence, the number of arrangements of the word ENGINEERING is 277200."
+  },
+  {
+   "n": 9,
+   "stem": "2a + 5b = 103. How many pairs of positive integer values can a, b take such that a > b?",
+   "options": [
+    "12",
+    "9",
+    "7",
+    "8"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us find the one pair of values for a, b.\na = 4, b = 19 satisfies this equation.\n2*4 + 5*19 = 103.\n\nNow, if we increase ‘a’ by 5 and decrease ‘b’ by 2 we should get the next set of numbers. We can keep repeating this to get all values.\nLet us think about why we increase ‘a’ by 5 and decrease b by 2.\na = 4, b = 19 works.\n\nLet us say, we increase ‘a’ by n, then the increase would be 2n.\nThis has to be offset by a corresponding decrease in b.\nLet us say we decrease b by ‘m’.\nThis would result in a net drop of 5m.\nIn order for the total to be same, 2n should be equal to 5m.\nThe smallest value of m, n for this to work would be 2, 5.\n\na = 4, b = 19\na = 9, b = 17\na = 14, b = 15\n..\nAnd so on till\na = 49, b = 1\nWe are also told that ‘a’ should be greater than ‘b’, then we have all combinations from (19, 13) … (49, 1).\n7 pairs totally.\nHence the answer is \"7\"\nChoice C is the correct answer."
+  },
+  {
+   "n": 10,
+   "stem": "In how many different ways can the letters of the word 'DETAIL' be arranged such that the vowels must occupy only the odd positions?",
+   "options": [
+    "36",
+    "64",
+    "120",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are 6 letters in the given word, out of which there are 3 vowels and 3 consonants.\nLet us mark these positions as under: \n                                                      (1) (2) (3) (4) (5) (6) \nNow, 3 vowels can be placed at any of the three places out 4, marked 1, 3, 5.  \nNumber of ways of arranging the vowels = 3P3\n = 3! = 6.\nAlso, the 3 consonants can be arranged at the remaining 3 positions. \nNumber of ways of these arrangements = 3P3\n = 3! = 6. \nTotal number of ways = (6 x 6) = 36."
+  }
+ ]
+}

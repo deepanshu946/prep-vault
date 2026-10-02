@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/55108",
+ "title": "Practice Test: Averages - 1",
+ "course": "CAT Exam › CAT Tests › Quantitative Aptitude (Quant) › Practice Test: Averages - 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In an examination, the average score of students in class A is 72, in class B is 78, and in class C is 84. The overall average score of students in classes A and B is 74, while the overall average score of students in classes B and C is 81. What is the overall average score of all the students in classes A, B, and C combined?",
+   "options": [
+    "75.5",
+    "76.2",
+    "76.5",
+    "77.5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the number of students in classes A, B, and C be n$_{a}$, n$_{b}$, and n$_{c}$ respectively.\nThe overall average score of classes A and B is 74:\n(72n$_{a}$ + 78n$_{b}$) / (n$_{a}$ + n$_{b}$) = 74\n72n$_{a}$ + 78n$_{b}$ = 74n$_{a}$ + 74n$_{b}$\n4n$_{b}$ = 2n$_{a}$ ⇒ n$_{a}$ / n$_{b}$ = 2 / 1\nThe overall average score of classes B and C is 81:\n(78n$_{b}$ + 84n$_{c}$) / (n$_{b}$ + n$_{c}$) = 81\n78n$_{b}$ + 84n$_{c}$ = 81n$_{b}$ + 81n$_{c}$\n3n$_{c}$ = 3n$_{b}$ ⇒ n$_{b}$ / n$_{c}$ = 1 / 1\nCombining the ratios, we get n$_{a}$ : n$_{b}$ : n$_{c}$ = 2 : 1 : 1.\nLet n$_{b}$ = k, then n$_{c}$ = k and n$_{a}$ = 2k.\nThe overall average score of all three classes combined is:\n= (72n$_{a}$ + 78n$_{b}$ + 84n$_{c}$) / (n$_{a}$ + n$_{b}$ + n$_{c}$)\n= (72(2k) + 78(k) + 84(k)) / (2k + k + k)\n= (144k + 78k + 84k) / 4k\n= 306k / 4k = 76.5\nHence, the overall average score is 76.5."
+  },
+  {
+   "n": 2,
+   "stem": "The average weight of a group of 20 students increases by 1.5 kg when a student weighing 40 kg is replaced by a new student. A few months later, this new student is replaced by another student whose weight is 15 kg less than his. What is the difference between the final average weight and the initial average weight of the group?",
+   "options": [
+    "0.5 kg",
+    "0.75 kg",
+    "1.25 kg",
+    "1.5 kg"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the initial average weight of the 20 students be A kg.\nTotal initial weight = 20A\nWhen a 40 kg student is replaced by the first new student (let's call his weight W₁), the average increases by 1.5 kg.\nNew total weight = 20A - 40 + W₁\nNew average = A + 1.5\nEquating the two forms of the new total weight:\n20(A + 1.5) = 20A - 40 + W₁\n20A + 30 = 20A - 40 + W₁\nW₁ = 70 kg\nA few months later, this new student is replaced by a second new student (weight W₂) who is 15 kg lighter.\nW₂ = W₁ - 15 = 70 - 15 = 55 kg\nNow, the final total weight of the group becomes:\n(20A + 30) - W₁ + W₂\n= (20A + 30) - 70 + 55 = 20A + 15\nThe final average weight is:\n(20A + 15) / 20 = A + 0.75\nDifference between final average and initial average:\n= (A + 0.75) - A = 0.75 kg\nHence, the correct option is (B)."
+  },
+  {
+   "n": 3,
+   "stem": "The average of 11 distinct positive integers is 25. The average of the largest 6 integers among them is 32. What is the maximum possible value of the smallest integer?",
+   "options": [
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the 11 distinct positive integers be arranged in ascending order: x₁ < x₂ < x₃ < ... < x₁₁.\nThe sum of all 11 integers is:\n11 × 25 = 275\nThe average of the largest 6 integers (x₆, x₇, x₈, x₉, x₁₀, x₁₁) is 32.\nSum of the largest 6 integers = 6 × 32 = 192\nThe sum of the smallest 5 integers is:\nx₁ + x₂ + x₃ + x₄ + x₅ = 275 - 192 = 83\nTo find the maximum possible value for the smallest integer x₁, we need to make x₂, x₃, x₄, and x₅ as small as possible relative to x₁. Since the integers must be distinct, we take:\nx₂ ≥ x₁ + 1\nx₃ ≥ x₁ + 2\nx₄ ≥ x₁ + 3\nx₅ ≥ x₁ + 4\nSubstituting these minimums into the sum equation:\nx₁ + (x₁ + 1) + (x₁ + 2) + (x₁ + 3) + (x₁ + 4) ≤ 83\n5x₁ + 10 ≤ 83\n5x₁ ≤ 73\nx₁ ≤ 14.6\nSince x₁ must be an integer, its maximum possible value is 14.\nLet's verify if x₁ = 14 is possible:\nIf x₁ = 14, then the minimum values for the next four are 15, 16, 17, and 18. Their sum is 14 + 15 + 16 + 17 + 18 = 80. The remaining 3 can be added to x₅, making it 21.\nSince the 6 largest integers must sum to 192, and the smallest possible sum for 6 distinct integers greater than 21 is (22 + 23 + 24 + 25 + 26 + 27 = 147), which is well below 192, a valid configuration definitely exists.\nTherefore, the maximum possible value of the smallest integer is 14."
+  },
+  {
+   "n": 4,
+   "stem": "A batsman's average score for a certain number of innings was 52. In his next three innings, he scored 20, 24, and 28 runs respectively, reducing his overall average to 50. He now wants to raise his average back to 52. If the maximum runs he can score in any single inning is 120, what is the minimum number of additional innings he needs to play to achieve this?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the initial number of innings be n.\nTotal runs scored initially = 52n\nIn the next three innings, the batsman scores 20, 24, and 28 runs.\nTotal runs added = 20 + 24 + 28 = 72\nTotal innings played = n + 3\nThe new average becomes 50:\n(52n + 72) / (n + 3) = 50\n52n + 72 = 50(n + 3)\n52n + 72 = 50n + 150\n2n = 78 ⇒ n = 39\nSo, the total number of innings played so far is 39 + 3 = 42.\nTotal runs scored so far = 42 × 50 = 2100\nThe batsman wants to raise his average back to 52. Let the number of additional innings required be k.\nNew total innings = 42 + k\nNew target total runs = 52 × (42 + k) = 2184 + 52k\nRuns required in the next k innings = (2184 + 52k) - 2100 = 84 + 52k\nSince the maximum score in any single inning is 120 runs, the maximum runs he can score in k innings is 120k.\nTherefore, the required runs must be less than or equal to the maximum possible runs:\n84 + 52k ≤ 120k\n84 ≤ 68k\nk ≥ 84 / 68 ⇒ k ≥ 1.23\nSince the number of innings k must be a whole number, the minimum value for k is 2.\nHence, the minimum number of additional innings needed is 2."
+  },
+  {
+   "n": 5,
+   "stem": "A merchant sells three types of rice: Type A at ₹40/kg, Type B at ₹55/kg, and Type C at ₹70/kg. He mixes Type A and Type B in the ratio 3:2 to form a mixture M1. He then mixes Type B and Type C in the ratio 1:4 to form a mixture M2. Finally, he mixes M1 and M2 in the ratio 1:2 to form mixture M3. What is the average cost of mixture M3 per kg?",
+   "options": [
+    "₹56",
+    "₹58",
+    "₹60",
+    "₹62"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the prices of the three types of rice:\nType A = ₹40/kg\nType B = ₹55/kg\nType C = ₹70/kg\nStep 1: Calculate the average cost of mixture M1\nMixture M1 contains Type A and Type B in the ratio 3:2.\nCost of M1 = (3 × 40 + 2 × 55) / (3 + 2)\n= (120 + 110) / 5\n= 230 / 5 = ₹46/kg\nStep 2: Calculate the average cost of mixture M2\nMixture M2 contains Type B and Type C in the ratio 1:4.\nCost of M2 = (1 × 55 + 4 × 70) / (1 + 4)\n= (55 + 280) / 5\n= 335 / 5 = ₹67/kg\nStep 3: Calculate the average cost of mixture M3\nMixture M3 contains M1 and M2 in the ratio 1:2.\nCost of M3 = (1 × 46 + 2 × 67) / (1 + 2)\n= (46 + 134) / 3\n= 180 / 3 = ₹60/kg\nTherefore, the average cost of mixture M3 is ₹60/kg."
+  },
+  {
+   "n": 6,
+   "stem": "There are three persons A, B and C in a room. If a person D joins the room, the average weight of the persons in the room reduces by x kg. Instead of D, if person E joins the room, the average weight of the persons in the room increases by 2x kg. If the weight of E is 12 kg more than that of D, then the value of x is",
+   "options": [
+    "2",
+    "0.5",
+    "1",
+    "1.5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us assume that A, B, C, D, and E weights are a, b, c, d, and e.\n1st condition\n\n2nd condition\n\nAdding both the equations, we get:\n\nGiven that 12x = 12 ⇒ x = 1."
+  },
+  {
+   "n": 7,
+   "stem": "The average number of runs scored by Virat Kohli in four innings is 48. In the fifth inning, Kohli scores some runs such that his average now becomes 60. In the 6th innings he scores 12 runs more than his fifth innings and now the average of his last five innings becomes 78. How many runs did he score in his first innings? (He does not remain not out in any of the innings)",
+   "options": [
+    "30",
+    "50",
+    "70",
+    "90"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Runs scored by Kohli in first 4 innings = 48*4 = 192\nAverage of 5 innings is 60, so total runs scored after 5 innings = 60*5 = 300\nHence runs scored by Kohli in fifth inning = 300 – 192 = 108\nIt is given that in 6th innings he scores 12 runs more than this, so he must score 120 in the sixth inning. Hence total runs scored in 6 innings = 300+120 = 420\nNow average of last five innings is 78, so runs scored in last innings = 390\nHence runs scored in first inning = 420 – 390 = 30."
+  },
+  {
+   "n": 8,
+   "stem": "The average age of a group of friends is 24 years. When three new friends with an average age of 28 years join the group, the overall average age becomes 25 years. Next, two of the original members of the group, whose ages are in the ratio 4:5, leave the group. If the average age of the remaining members now becomes 24.6 years, what is the age of the older member who left?",
+   "options": [
+    "28 years",
+    "30 years",
+    "32 years",
+    "35 years"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the original number of friends in the group be n.\nTotal age of the original group = 24n\nThree new friends with an average age of 28 years join.\nTotal age added = 3 × 28 = 84 years\nThe new average of the (n + 3) members becomes 25 years.\n(24n + 84) / (n + 3) = 25\n24n + 84 = 25n + 75\nn = 9\nSo, originally there were 9 members. After the 3 members joined, the group has 12 members.\nTotal age of these 12 members = 12 × 25 = 300 years\nNext, two original members leave. Let their ages be 4x and 5x (since their ages are in the ratio 4:5).\nNumber of members remaining = 12 - 2 = 10\nThe new average age of the remaining 10 members is 24.6 years.\nTotal age of the remaining 10 members = 10 × 24.6 = 246 years\nThe sum of the ages of the two members who left is the difference in total ages:\n4x + 5x = 300 - 246\n9x = 54\nx = 6\nThe ages of the two members who left are 4(6) = 24 years and 5(6) = 30 years.\nThe older member who left is 30 years old.\nHence, the correct option is (B)."
+  },
+  {
+   "n": 9,
+   "stem": "Five years ago, the average age of a family of five members was 25 years. Since then, two children have been born into the family. The present average age of the family is 22 years. If the difference between the ages of the two children is 2 years, what is the present age of the younger child?",
+   "options": [
+    "3 years",
+    "2 years",
+    "4 years",
+    "1 year"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Five years ago, the average age of the 5 family members was 25 years.\nTotal age of the 5 members five years ago = 5 × 25 = 125 years.\nPresent total age of those same 5 members = 125 + (5 × 5) = 150 years.\nSince then, two children have been born, making the total number of family members 7.\nThe present average age of the 7 members is 22 years.\nPresent total age of all 7 members = 7 × 22 = 154 years.\nThe sum of the present ages of the two children is:\n154 - 150 = 4 years.\nLet the ages of the two children be x and y (where x > y).\nWe know:\nx + y = 4 (sum of their ages)\nx - y = 2 (difference of their ages)\nAdding the two equations:\n2x = 6 ⇒ x = 3 years (age of the older child)\nSubstitute x in the first equation:\n3 + y = 4 ⇒ y = 1 year (age of the younger child)\nTherefore, the present age of the younger child is 1 year."
+  },
+  {
+   "n": 10,
+   "stem": "The average age of a family of 5 members is 20 years. If the age of the youngest member is 10 years, what was the average age of the family at the birth of the youngest member?",
+   "options": [
+    "18.75",
+    "15.25",
+    "21.25",
+    "12.50"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "At present the total age of the family = 5 × 20 =100\nThe total age of the family at the time of the birth of the youngest member,\n= 100 - 10 - (10 × 4)\n= 50\nTherefore, average age of the family at the time of birth of the youngest member,\n= 50/4 =12.5"
+  },
+  {
+   "n": 11,
+   "stem": "The average monthly salary of a group of 15 employees is ₹40,000. Three employees, whose average monthly salary is ₹35,000, leave the company, and are replaced by two new employees. If the new average salary of the group becomes ₹42,000, and one of the new employees earns ₹15,000 more than the other, what is the monthly salary of the higher-earning new employee?",
+   "options": [
+    "₹54,000",
+    "₹51,500",
+    "₹56,000",
+    "₹60,000"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Initial group consists of 15 employees with an average monthly salary of ₹40,000.\nInitial total salary = 15 × 40,000 = ₹6,00,000\nThree employees with an average salary of ₹35,000 leave.\nTotal salary of the leaving employees = 3 × 35,000 = ₹1,05,000\nTotal salary of the remaining 12 employees:\n= 6,00,000 - 1,05,000 = ₹4,95,000\nTwo new employees join, bringing the total number of employees to 14 (12 + 2).\nThe new average salary is ₹42,000.\nNew total salary = 14 × 42,000 = ₹5,88,000\nTotal salary of the two new employees:\n= 5,88,000 - 4,95,000 = ₹93,000\nLet the salary of the lower-earning new employee be x.\nThe higher-earning new employee earns x + 15,000.\nx + (x + 15,000) = 93,000\n2x + 15,000 = 93,000\n2x = 78,000\nx = 39,000\nSalary of the higher-earning new employee:\n= 39,000 + 15,000 = ₹54,000\nTherefore, the monthly salary of the higher-earning new employee is ₹54,000."
+  },
+  {
+   "n": 12,
+   "stem": "The average weight of a class is 54 kg. A student, whose weight is 145 kg, joined the class and the average weight of the class now becomes a prime number less than 72. Find the total number of students in the class now.",
+   "options": [
+    "7",
+    "13",
+    "15",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the original number of students in the class be N.\nTotal weight of the class = 54N\nNew total weight of the class = 54N + 145\nNew average weight of the class = (54N + 145)/(N+1) = (54N + 54)/(N+1) + 91/(N+1) = 54 + 91/(N+1).\nSince the new average is an integer, (N+1) should be a factor of 91.\nIf N+1 = 7, the new average becomes 54 + 91/7 = 54 + 13 = 67\nand if N+1 = 13, then the new average becomes 54 + 91/13 = 54 + 7 = 61\nBoth 67 and 61 are prime numbers less than 72. So, we cannot uniquely determine the number of students in the class."
+  },
+  {
+   "n": 13,
+   "stem": "A shipping clerk has five boxes of different but unknown weights each weighing less than 100 kg. The clerk weighs the boxes in pairs. The weights obtained are 110, 112, 113, 114, 115, 116, 117, 118, 120 and 121 kg. What is the weight of the heaviest box?",
+   "options": [
+    "60 kg",
+    "64 kg",
+    "62 kg",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If each box is to be weighed with every other box (in pairs), there would be ten different weight combinations. option is the best way to answer the question.\nThe maximum weight can't be 60 kg because the combined weight of two boxes should be 121 kg, which means that the other should be 61 kg. Again, if the maximum weight is 64 kg, the next box weight should be 57 kg for a total weight of 121 kg and 63 kg for a total weight of 120 kg. Now, if we add the weights of the two boxes, which are 63 kg and 64 kg, we get 127, which is not in the question. But if we say the maximum weight is 62 kg, then the other boxes weigh 59 kg, 54 kg, 58 kg, and 5 kg. So, 62 kg would be the most you could weigh."
+  },
+  {
+   "n": 14,
+   "stem": "Consider a class of 40 students whose average weight is 40 kgs. m new students join this class whose average weight is n kgs. If it is known that m + n = 50, what is the maximum possible average weight of the class now?",
+   "options": [
+    "40.18 Kgs",
+    "40.56 Kgs",
+    "40.67 Kgs",
+    "40.49 Kgs"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the maximum possible average weight of the class after new students join, let's break down the problem step by step.\nInitial Class Details:\nNumber of Students: 40\nAverage Weight: 40 kg\nTotal Weight: 40 students * 40 kg/student = 1600 kg\n\nNew Students Joining:\nNumber of New Students: m\nAverage Weight of New Students: n kg\nGiven Constraint: m + n = 50\n\nTotal Class After New Students Join:\nTotal Number of Students: 40 + m\nTotal Weight: 1600 kg + (m * n) kg\n\nCombined Average Weight Formula:\n\n\nGiven the constraint m + n = 50, we can express n as (50 - m).\n\nSubstituting n in the Formula:\n\n\nFinding the Maximum Average: We aim to find the value of m (and consequently n) that maximizes the combined average. We'll evaluate this for integer values of m from 1 to 49 (since n has to be at least 1).\nCalculating a few values:\nWhen m = 5:\nn = 50 - 5 = 45\nTotal Weight = 1600 + (5 * 45) = 1600 + 225 = 1825 kg\nTotal Students = 40 + 5 = 45\nCombined Average = 1825 kg / 45 students ≈ 40.5556 kg\n\nWhen m = 4:\nCombined Average ≈ 40.5455 kg\n\nWhen m = 6:\nCombined Average ≈ 40.5217 kg\n\nObserving these calculations, the maximum average occurs when m = 5.\n\nConclusion:\nNumber of New Students: 5\nAverage Weight of New Students: 45 kg\nCombined Average Weight: Approximately 40.5556 kg"
+  },
+  {
+   "n": 15,
+   "stem": "The average weight of 3 men A, B and C is 84 kg. Another man D joins the group and the average now becomes 80 kg. If another man E, whose weight is 3 kg more than that of D, replaces A, then the average weight of B, C, D and E becomes 79 kg. The weight of A is",
+   "options": [
+    "70 kg",
+    "72 kg",
+    "75 kg",
+    "80 kg"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

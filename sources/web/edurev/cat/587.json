@@ -1,0 +1,178 @@
+{
+ "url": "https://edurev.in/test/587",
+ "title": "Practice Test: Permutation & Combination - 1",
+ "course": "UPSC Exam › UPSC Tests › CSAT Preparation › Practice Test: Permutation & Combination - 1 - UPSC MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If 2a + 5b = 103, how many pairs of positive integer values can a and b take such that a > b?",
+   "options": [
+    "12",
+    "9",
+    "7",
+    "8"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given equation: 2a + 5b = 103\nSince a and b are positive integers, 2a is always an even number. For the sum 2a + 5b to be 103 (which is an odd number), 5b must be an odd number. This means b must be an odd positive integer.\nAlso, since a is a positive integer (a ≥ 1):\n2a ≥ 2\n103 - 5b ≥ 2\n5b ≤ 101\nb ≤ 20.2\nThe possible odd integer values for b are: 1, 3, 5, 7, 9, 11, 13, 15, 17, 19.\nLet us check the values of a for each of these and find where a > b:\nIf b = 1: 2a = 103 - 5(1) = 98 ⇒ a = 49 (49 > 1, valid)\nIf b = 3: 2a = 103 - 5(3) = 88 ⇒ a = 44 (44 > 3, valid)\nIf b = 5: 2a = 103 - 5(5) = 78 ⇒ a = 39 (39 > 5, valid)\nIf b = 7: 2a = 103 - 5(7) = 68 ⇒ a = 34 (34 > 7, valid)\nIf b = 9: 2a = 103 - 5(9) = 58 ⇒ a = 29 (29 > 9, valid)\nIf b = 11: 2a = 103 - 5(11) = 48 ⇒ a = 24 (24 > 11, valid)\nIf b = 13: 2a = 103 - 5(13) = 38 ⇒ a = 19 (19 > 13, valid)\nIf b = 15: 2a = 103 - 5(15) = 28 ⇒ a = 14 (14 < 15, invalid)\nAs we increase b further (17, 19), a will continue to decrease, so a will never be greater than b for those values.\nThus, there are exactly 7 pairs of (a, b) that satisfy both conditions."
+  },
+  {
+   "n": 2,
+   "stem": "A seven-digit number comprises of only 2's and 3's. How many of these are multiples of 12?",
+   "options": [
+    "10",
+    "22",
+    "12",
+    "11"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number should be a multiple of 3 and 4. So, the sum of the digits should be a multiple of 3. We can either have all seven digits as 3, or have three 2's and four 3's, or six 2's and a 3.\n(The number of 2's should be a multiple of 3).\n\nFor the number to be a multiple of 4, the last 2 digits should be 32. Now, let us combine these two.\nAll seven 3's - No possibility.\n\nThree 2's and four 3's - The first 5 digits should have two 2's and three 3's in some order.\nNo of possibilities = 5!3!2!5!3!2! = 10\n\nSix 2's and one 3 - The first 5 digits should all be 2's. So, there is only one number 2222232.\nSo, there are a total of 10 + 1 = 11 solutions.\nHence the answer is \"11\"\nChoice D is the correct answer."
+  },
+  {
+   "n": 3,
+   "stem": "In a test, there are 34 multiple-choice questions. A correct answer fetches +3, and a wrong answer fetches -1. There is no penalty for unattempted questions. In how many ways can a student achieve 67 marks in this test?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let us assume that the student answers all the questions.\nIf he has answered all of the questions correctly, he gets a total of 34 x 3 = 102 marks.\nNow, for every wrong answer, there is a subtraction of 4 marks, so for n incorrect answers, marks achieved = 102 - 4n\nNow, we need to equate this to 67, which is the actual marks achieved. But this is not possible, because 67 is odd, and 102-4n is even\nSimilarly, we can assume he had attempted 33 questions, with n wrong answers,\n33 x 3 - 4n = 67\n99 - 4n = 67\n4n = 32, n = 8. This is possible.\nFor 32 attempted questions also,\n32 x 3 - 4n = 67 is not possible because left side is even and right side is odd.\nFor 31 attempted questions,\n31 x 3 - 4n = 67\n93 - 4n = 67\n4n = 26, not possible\nSimilarly, 30 attempted questions is not possible.\nFor 29 attempted questions,\n29 x 3 - 4n = 67\n87 - 4n = 67\nn = 5. This is possible.\nAgain for 28, 27, 26 attempted questions, it is not possible.\nFor 25 questions attempted,\n25 x 3 - 4n = 67\n75 - 4n = 67\nn = 2\nIt is not possible for any other combination.\nHence, it is possible in 3 different ways."
+  },
+  {
+   "n": 4,
+   "stem": "What is the number of integers in the domain of $^{(15−2x) C}$ (x+3) ?",
+   "options": [
+    "9",
+    "7",
+    "8",
+    "6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The domain of $^{n}$C$_{r}$ is such that r > 0 and n > r.\nSo, x+3 ≥ 0  and 15-2x≥x+3 are the only two conditions which needs to be satisfied.\nx > -3 and 12> 3x x > -3 x < 4  are the two conditions.\n.'. The possible integer values of x are -3, -2, -1, 0, 1, 2, 3 and 4."
+  },
+  {
+   "n": 5,
+   "stem": "A five digit number divisible by 3 is to be formed using numerals 0, 1, 2, 3, 4 and 5 without any repetition. The total number of ways in which this can be done is",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The sum of 0, 1, 2, 3, 4 and 5 is 15. For the numbers to be divisible by 3, the sum of the digits should be a multiple of 3. We can have five-digits numbers by removing either 0 or 3 so that the number is divisible by 3. If we remove 0, we can have 5! = 120 five-digit numbers without repetitions. If we remove 3, we can have 4! ×4 = 96 five-digit numbers. So the total numbers possible = 120 + 96 = 216."
+  },
+  {
+   "n": 6,
+   "stem": "The number of groups of three or more distinct numbers that can be chosen from 1, 2, 3, 4, 5, 6, 7 and 8 so that the groups always include 3 and 5, while 7 and 8 are never included together is",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The possible arrangements are of the form35 _ Can be chosen in 6 ways.\n35 _ _ We can choose 2 out of the remaining 6 in $^{6}$C$_{2}$ = 15 ways. We remove 1 case where 7 and 8 are together to get 14 ways.\n35 _ _ _We can choose 3 out of the remaining 6 in $^{6}$C$_{3}$ = 20 ways. We remove 4 cases where 7 and 8 are together to get 16 ways.\n35 _ _ _ _We can choose 4 out of the remaining 6 in $^{6}$C$_{4}$ = 15 ways. We remove 6 case where 7 and 8 are together to get 9 ways.\n35 _ _ _ _ _ We choose 1 out of 7 and 8 and all the remaining others in 2 ways.\nThus, total number of cases = 6+14+16+9+2 = 47.\nAlternatively,\nThe arrangement requires a selection of 3 or more numbers while including 3 and 5 and 7, 8 are never included together. We have cases including a selection of only 7, only 8 and neither 7 nor 8.\nConsidering the cases, only 7 is selected.\nWe can select a maximum of 7 digit numbers. We must select 3, 5, and 7.\nHence we must have ( 3, 5, 7) for the remaining 4 numbers we have\nEach of the numbers can either be selected or not selected and we have 4 numbers :\nHence we have _ _ _ _ and 2 possibilities for each and hence a total of 2*2*2*2 = 16 possibilities.\nSImilarly, including only 8, we have 16 more possibilities.\nCases including neither 7 nor 8.\nWe must have 3 and 5 in the group but there must be no 7 and 8 in the group.\nHence we have 3 5 _ _ _ _.\nFor the 4 blanks, we can have 2 possibilities for either placing a number or not among 1, 2, 4, 6. = 16 possibilities But we must remove the case where neither of the 4 numbers are placed because the number becomes a two-digit number.\nHence 16 - 1 = 15 cases.\nTotal = 16+15+16 = 47 possibilities"
+  },
+  {
+   "n": 7,
+   "stem": "There are seven points on a piece of paper. Exactly four of these points are on a straight line. No other line contains more than two of these points. Three of these seven points are selected to form the vertices of a triangle. How many triangles are possible?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "There are three cases to consider corresponding to zero vertices, one vertex or two vertices on the given lineCase 1 'zero vertices on the given line'Since there are exactly three points not on the line, there can only be one triangle formed with these three points.\nCase 2 'one vertex on the given line'There are four choices for the point on the line and for each of these four points there are three ways of selecting the pair of vertices not on the line. Thus, there are 3 × 4 or 12 possible triangles\nCase 3 '2 vertices on the given line'There are six ways of choosing the pair of points on the line and for each of these six pairs there are three ways of selecting the vertex not on the line giving a total of 6 × 3 or 18 possibilities.\nIn total there are 1+12+18 or 31 triangles"
+  },
+  {
+   "n": 8,
+   "stem": "Let AB, CD, EF, GH, and JK be five diameters of a circle with center at 0. In how many ways can three points be chosen out of A, B, C, D, E, F, G, H, J, K, and O so as to form a triangle?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The total number of given points are 11. (10 on circumference and 1 is the center)So total possible triangles = 11C3 = 165.\nHowever, AOB, COD, EOF, GOH, JOK lie on a straight line. Hence, these 5 triangles are not possible. Thus, the required number of triangles = 165 - 5 = 160"
+  },
+  {
+   "n": 9,
+   "stem": "The number of integers greater than 2000 that can be formed with the digits 0, 1, 2, 3, 4, 5, using each digit at most once, is",
+   "options": [
+    "1200",
+    "1440",
+    "1420",
+    "1480"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "The number of all natural numbers up to 1000 with non-repeating digits is",
+   "options": [
+    "585",
+    "504",
+    "648",
+    "738"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Single digit numbers with non-repeating digits = 9\n(The unit’s digit is non-zero)\nTwo digit numbers with non-repeating digits = 9 × 9\n(The tenth’s digit is non-zero and the unit digit can be any digit except the tenth’s digit.)\nThree digit numbers with non-repeating digits = 9 × 9 × 8\n(The hundred’s digit is non-zero and the tenth’s digit can be any digit except the hundred’s digit and the unit digit can be any digit except the tenth’s digit.)\nSo, totally there are (9 + 9 × 9 + 9 × 9 × 8) = 738 natural numbers up to 1000 with non-repeating digits."
+  }
+ ]
+}

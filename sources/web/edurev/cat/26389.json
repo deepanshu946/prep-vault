@@ -1,0 +1,496 @@
+{
+ "url": "https://edurev.in/test/26389",
+ "title": "Test Level 2: Functions - 2",
+ "course": "CAT Exam › CAT Tests › Level-wise Tests for CAT › Test Level 2: Functions - 2 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If f ⟦0⟧ f(-x) = 2x, what is the value of f(2)?",
+   "options": [
+    "2.5",
+    "3",
+    "3.5",
+    "4.5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ef24819c-b283-4e1f-9584-601a7975fe9f_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/ef24819c-b283-4e1f-9584-601a7975fe9f_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Putting x = 1/2,\nWe get f(2) + 2f(-1/2) = 1\nOr, f(2) = 1 - 2f(-1/2)........(i)\nPutting x = -2,\nWe get f(-1/2) - (1/2)f(2) = -4\nOr, f(-1/2) = -4 + (1/2)f(2).........(ii)\nPutting (ii) in (i),\nWe get f(2) = 1 - 2 (-4 + (1/2)f(2))\nOr, f(2) = 1 + 8 - f(2) \nOr, 2f(2) = 9\nOr, f(2) = 9/2 = 4.5"
+  },
+  {
+   "n": 2,
+   "stem": "Let f(x) = 7x$^{3}$ + 23x + 18. If the value of f(x + 8) - f(x + 7) - f(x + 6) + f(x + 5) - f(x + 4) + f(x + 3) + f(x + 2) - f(x + 1) is a constant, then find that value.",
+   "options": [
+    "7",
+    "18",
+    "42",
+    "336"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If the answer is a constant, this implies that the answer does not depend on the variable i.e. x.\nThus, if we take only constant terms that we would get after writing all the functions, we will get the required answer.\nThus, 7(8$^{3}$ - 7$^{3}$ - 6$^{3}$ + 5$^{3}$ - 4$^{3}$ + 3$^{3}$ + 2$^{3}$ - 1$^{3}$) + 18(1 - 1 - 1 + 1 - 1 + 1 + 1 - 1) + 23(8 - 7 - 6 + 5 - 4 + 3 + 2 - 1) = 336.\nHence, option d is correct."
+  },
+  {
+   "n": 3,
+   "stem": "Let f(x) = x$^{5}$ + ax$^{4}$ + bx$^{3}$ + cx$^{2}$ + dx + e and f(1) = f(2) = f(3) = f(4) = f(5). Then a is equal to",
+   "options": [
+    "- 8",
+    "10",
+    "- 15",
+    "22"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let A be the common value of f(1), f(2), f(3), f(4), and f(5).\nThen f(x) - A has the roots 1, 2, 3, 4, and 5.\nSince f(x) - A = x$^{5}$ + ax$^{4}$ + bx$^{3}$ + cx$^{2}$ + dx + (e - A), f(x) - A is a polynomial of degree 5 and, hence, the five numbers 1, 2, 3, 4, and 5 must be the five roots of f(x).\nIt follows that the sum of the roots of f(x) is 1 + 2 + 3 + 4 + 5 = 15.\nSince in general the sum of the n roots of a polynomial a$_{n}$x$^{n}$ + a$_{n}$ - 1$^{xn - 1}$ + …….. + a$_{1}$x + a$_{0}$ of degree n is , we get that the sum of the roots of f(x) - A is - a.\nThus, - a = 15 so that a = - 15.\n(Comment: When we say that in general the sum of the n roots above is, we mean that the polynomial may have \"multiple\" roots and we are to count the roots with multiplicity. For example, (x - 1)$^{2}$ (x - 2)$^{3}$ = x$^{5}$ - 8x$^{4}$ + …. Where 8 represents the sum of the roots counting 1 twice and 2 thrice.)"
+  },
+  {
+   "n": 4,
+   "stem": "If f(x) = (x$^{5}$ - 1) (x$^{3}$ + 1), g(x) = (x$^{2}$ - 1) (x$^{2}$ - x + 1) and h(x) is a polynomial such that f(x) = g(x)h(x), what is the value of h(1)?",
+   "options": [
+    "0",
+    "2",
+    "3",
+    "5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since h(x) = \nh(x) = \nh(1) == 5.\n(Observe that (x + 1) (x$^{2}$ - x + 1) = x$^{3}$ + 1, so h(x) = x$^{4}$ + x$^{3}$ + x2 + x + 1. Computing h(x) is not necessary, but it is certainly a reasonable thing to do.)"
+  },
+  {
+   "n": 5,
+   "stem": "Consider a recursive function C defined by: \n C(n, 0) = n + 1\n C(0, i) = C(1, i - 1) for i > 0\n C(n, i) = C(C(n -1, i), ( i - 1)) for n > 0 and i > 0\n Compute C(1, 2) from the above definition.",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "C(n, 0) = n + 1 ……….. (1)\nC(0, i) = C(1, i - 1)  ……….. (2)\nC(n, i) = C(C (n - 1, i), (i - 1)) ……….. (3)\nFrom (3), put n = 1 and i = 2\nC(1, 2) = C[C(0, 2), 1]  ……….. (4)\nFrom (2), \nC(0, 2) = C(1, 1) ……….. (5)\nFrom (3) and (5),           \nC(1, 1) = C[C(0, 1), 0] ……….. (6)\nNow, C(0, 1) = C(1, 0) [From (2)]\nAlso, C(1, 0) = 1 + 1 = 2 [From (1)]\nPut this in (6)\nC(1, 1) = C(2, 0) = 2 + 1 = 3 [From (1)]\nPut this value in (5)\nC(0, 2) = 3\nPut this value in (4)\nC(1, 2) = C(3, 1) ……….. (7)\nNow, from (3),\nC(3, 1) = C[C(2, 1), 0] ……….. (8)\nC(2, 1) = C[C(1, 1), 0]\n= C(3, 0) = 4\nPut in (8)\nC(3, 1) = C(4, 0) = 5 ………. (9)\nFrom (7) to (9),\nC(1, 2) = 5."
+  },
+  {
+   "n": 6,
+   "stem": "Let f and g be functions and f(g(x)) = x + 2 and f(s) =  ⟦0⟧  . What is the value of g(t)?",
+   "options": [
+    "g(t) = f(t) + 2",
+    "g(t) = f(t) - 2",
+    "g(t) =  ⟦0⟧",
+    "g(t) = ⟦0⟧"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/922392ff-ca39-49b2-93b2-6e3f8d03493b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/88cd1c78-b9c8-4223-b2c8-1e297ad32c0c_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/54d3d3cd-0a1f-4772-8d55-662693f0c6e6_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/922392ff-ca39-49b2-93b2-6e3f8d03493b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/88cd1c78-b9c8-4223-b2c8-1e297ad32c0c_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/54d3d3cd-0a1f-4772-8d55-662693f0c6e6_lg.jpg"
+    ]
+   ],
+   "explanation": "f(g(x)) = x + 2\nAlso f(g(x)) = \nxg(x) + x + 2g(x) + 2 = 4 - g(x)\ng(x) =\ng(t) =\ng(t) ="
+  },
+  {
+   "n": 7,
+   "stem": "Let f(x) = 1 - ⟦0⟧ Find f(f(f(…f(4)..))), when there are 1997 f's in the composition.",
+   "options": [
+    "4",
+    "4/3",
+    "3/4",
+    "1/4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/45c2f4c0-cf24-46de-8cfc-0a025390872e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/45c2f4c0-cf24-46de-8cfc-0a025390872e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f(x) = 1 - \nf(4) = 1 - \nf(f(4)) = f = 1 -= 4.\nf(f(4)) = 4\nf(f(f(4))) = f(4) = 4/3\nSo, if there even no. of f's in the composition, output is 4, otherwise 4/3.\nAs there are 1997 f's in the composition, answer is 4/3."
+  },
+  {
+   "n": 8,
+   "stem": "The value of the function f(n) is 35/16 which is represented as f(n) =  ⟦0⟧ Find the value of x(Answer upto one decimal place).",
+   "options": [
+    "3/7",
+    "1/5",
+    "1/3",
+    "3/5",
+    "1/4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/71da7085-b9ac-4205-96df-0344b9c113cb_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/71da7085-b9ac-4205-96df-0344b9c113cb_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f(n) = 1 + 4x + 7x$^{2}$ + 10x$^{3}$ + …..(1)\nxf(n) = x + 4x$^{2}$ + 7x$^{3}$ + 10x$^{4}$ + ……∝ …(2)\nSubtracting (1) and (2), we get\n(1 - x) f(n) = 1 + 3x + 3x$^{2}$ + 3x$^{3}$ +......\n⇒ (1 - x) f(n) = 1 + 3x/1-x\n⇒ (1 - x) × 35 x 16 = 1 + 2x/1 - x\n⇒ 35(1 - x)$^{2}$ = 16 + 32x\n⇒ 35x$^{2}$ - 102x + 19 = 0\n⇒ (7x - 19)(5x - 1) = 0\nx ≠ 19/7 (∴ For infinity series, common ratio < 1)\n∴ x = 1/5"
+  },
+  {
+   "n": 9,
+   "stem": "If f(x + y) = f(x) + f(y) and f(1) + f(2) + f(3) … f(10) = 1, find the value of f(1).",
+   "options": [
+    "0",
+    "1/55",
+    "1",
+    "1/45"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given: f(x + y) = f(x) + f(y)\nf(1 + 1) = f(2) = f(1) + f(1) = 2f(1)\nf(2 + 1) = f(3) = f(2) + f(1) = 3f(1)\nSimilarly, f(4) = 4f(1), f(5) = 5f(1) … f(10) = 10f(1)\nGiven expression: \nf(1) + f(2) + f(3) … f(10) = 1\nf(1) + 2f(1) + 3f(1) + ... + 10f(1) = 1\nf(1)(1 + 2 + 3 + ... + 10) = 1\nf(1) = 1/55"
+  },
+  {
+   "n": 10,
+   "stem": "If f is a function such that f(0) = 2, f(1) = 3 and f(x + 2) = 2f(x) - f(x + 1), then f(5) is equal to",
+   "options": [
+    "7",
+    "13",
+    "-7",
+    "-3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f(x + 2) = 2f(x) - f(x + 1) ... (i)\nPut x = 0 in (i),\nf(2) = 2f(0) - f(1) = 2 × 2 - 3 = 1\nPut x = 1 in (i),\nf(3) = 2f(1) - f(2) = 2 × 3 - 1 = 5\nPut x = 2 in (i),\nf(4) = 2f(2) - f(3) = 2 × 1 - 5 = -3\nPut x = 3 in (i),\nf(5) = 2f(3) - f(4) = 2 × 5 - (-3) = 13"
+  },
+  {
+   "n": 11,
+   "stem": "If the graph of y = f(x) is transformed to the graph of 2y - 6 = -4f(x - 3), point (a, b) on the graph of y = f(x) becomes point (A, B) on the graph of 2y - 6 = -4f(x - 3), where A and B are given by:",
+   "options": [
+    "A = a + 3, B = -2b + 3",
+    "A = a + 3, B = -2b",
+    "A = a - 3, B = b",
+    "A = a + 3, B = b"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "y = f(x) is transformed to the graph of 2y - 6 = -4f(x - 3). \n(A, B) = ?\n2y - 6 = -4f(x - 3)\n2y = -4f(x - 3) + 6\ny = -2f(x - 3) + 3\nThe graph of y = -2f(x - 3) + 3 is that of y = f(x) shifted 3 units to the right, stretched vertically by a factor of 2, reflected on the x-axis and shifted up by 3 units. A point of y = f(x) will undergo the same transformation. Hence, point (a, b) on the graph of y = f(x) becomes:\n(a + 3, b) on the graph of y = f(x - 3) (shifted 3 units to the right)\n(a + 3, 2b) on the graph of y = 2f(x - 3) (stretched vertically by 2)\n(a + 3, -2b) on the graph of y = -2f(x - 3) (reflected on the x-axis)\n(a + 3, -2b + 3) on the graph of y = -2f(x - 3) + 3 (shifted up 3 units)"
+  },
+  {
+   "n": 12,
+   "stem": "Given below is a graph made up of line segments shown as thick lines. Which of the following options is correct?\n ⟦0⟧",
+   "options": [
+    "f(x) + f(-x) = 0",
+    "f(x) - f(-x) = 0",
+    "f(x) + 3f(-x) = 0",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/16a4c297-7efd-4e8d-822b-60829df722f1_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/16a4c297-7efd-4e8d-822b-60829df722f1_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The following table shows the values of the graph of the functions f(x) and f(-x) at different values of x:\n\nFrom the above table, we get\nf(x) = f(-x)\nf(x) - f(-x) = 0"
+  },
+  {
+   "n": 13,
+   "stem": "The graphs of f(x) and g(x) are shown below:\n ⟦0⟧ \n  Find (fog)(-1).",
+   "options": [
+    "-3",
+    "3",
+    "2",
+    "0",
+    "8"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5d200e1c-9575-4026-999a-8a56e0575470_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5d200e1c-9575-4026-999a-8a56e0575470_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First note that (fog)(-1) = f(g(- 1)).\nThis means that you first need to find g(-1).\nSo, look at the graph of g(x) and find x = -1.\nTracing up to the graph of g(x), you get x = -1, y = 3, i.e. the point (-1, 3) is on the graph of g(x).\nSo, g(-1) = 3. Now, plug this value into f(x).\nTo do this, look at the graph of f(x) and find x = 3.\nTracing up to the graph of f(x), you will get x = 3, y = 3, i.e. the point (3, 3) is on the graph of f(x).\nSo, f(3) = 3. Then, (fog)(-1) = f(g(- 1)) = f(3) = 3"
+  },
+  {
+   "n": 14,
+   "stem": "A sphere's radius is increasing at the rate of 4.2 cm/sec. Find the rate at which its area of surface changes when the radius is 100 cm.",
+   "options": [
+    "10,550 cm$^{2}$/sec",
+    "10,960 cm$^{2}$/sec",
+    "23,569 cm$^{2}$/sec",
+    "10,560 cm$^{2}$/sec",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "= 10,560 cm$^{2}$/s"
+  },
+  {
+   "n": 15,
+   "stem": "A cube's edge is changing at the rate of 2.61 cm/sec. The rate of change of its longest diagonal will be (approx.)",
+   "options": [
+    "5.9 cm/sec",
+    "4.5 cm/sec",
+    "3.3 cm/sec",
+    "7.6 cm/sec",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Longest diagonal of a cube = D = √3  a, where a is the length of each side."
+  },
+  {
+   "n": 16,
+   "stem": "A large company intends to maximise its profits using calculus. Its unit sales price is Rs. 500 and cost of production = 100 + 5X$^{2}$, where X is the total units sold or produced. Find the most profitable production level.",
+   "options": [
+    "100 units",
+    "39 units",
+    "50 units",
+    "78 units",
+    "60 units"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Profit = P = Total SP - Total CP\n= 500 X - (100 + 5X$^{2}$) = - 5X$^{2}$ + 500X - 100\nHere, X = Production level\n dP/dX = 0\n 500 - 10X = 0  X = 50 units\nThe most profitable production level is 50 units."
+  },
+  {
+   "n": 17,
+   "stem": "A company sells its products at Rs. 155 per kg and its cost of manufacture is given by Rs. (X$^{2}$+ 5) per kg. Find the production level for maximum profit, if X = production level.",
+   "options": [
+    "50 kg",
+    "7.07 kg",
+    "28.39 kg",
+    "25 kg",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let X kg be the most profitable level. \n⇒ Profit = P = Total SP - Total CP = 155X - (X$^{2}$+ 5) x ⇒ dP/dX = 0 ⇒ 155 - 3X$^{2}$ - 5 = 0\n⇒ x = √50 kg"
+  },
+  {
+   "n": 18,
+   "stem": "In Indore, Annapurna area has 2000 telephone subscribers and government collects fixed charges of Rs. 280 per month from each subscriber. The government proposes to increase the tariff and if it is forecasted for each rupee increase, there will be an equivalent amount of subscribers discontinuing. So, what increase will bring maximum revenue to the government?",
+   "options": [
+    "Rs. 1140",
+    "Rs. 860",
+    "Rs. 1720",
+    "Rs. 1000",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "F(x) = (2000 - x)(280 + x)\nF`(x) = (2000 - x) + (280 + x)(-1)\n= 2000 - x - 280 - x = 1720 - 2x\nF\"(x) = -2 (which is negative)\nSo,\n1720 - 2x = 0\n1720 = 2x\nx = 860\n x = Rs. 860"
+  },
+  {
+   "n": 19,
+   "stem": "The maximum area of a rectangle with perimeter equal to 12 units will be",
+   "options": [
+    "9 sq. units",
+    "15 sq. units",
+    "16 sq. units",
+    "36 sq. units",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Area will be maximum if it is a square of edge = 12/4 = 3 or area = 3$^{2}$ = 9 sq. units."
+  },
+  {
+   "n": 20,
+   "stem": "Let f$_{1}$(n) = n - 28  n  6\n       f$_{2}$(m) = m - 16 ≤ m  - 1 \n       f(x) = f(m) + f(n)\n What is the value of f$_{max}$(x) and f$_{min}$(x)?",
+   "options": [
+    "- 10, - 29",
+    "5, - 44",
+    "5, - 29",
+    "- 10, - 44",
+    "44, - 44"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Put m = 0 and n = 0, the least value of f(x) = n - 28 + m - 16  = - 28 + (- 16) = - 44 and the greatest value of f(x) = 6 - 1 = 5."
+  }
+ ]
+}

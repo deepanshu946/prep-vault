@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/4767",
+ "title": "Test: Permutation & Combination- 3",
+ "course": "CAT Exam › CAT Tests › CAT Mock Test Series and 500+ Practice Tests 2026 › Test: Permutation & Combination- 3 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The total number of 9-digit numbers which have all different digits is",
+   "options": [
+    "10 (9!)",
+    "8 (9!)",
+    "9 x (9!)",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number is to be of 9 digits\nThe first place can be filled in 9 ways only (as 0 can not be in the left most position )\nHaving filled up the first place the remaining 8 places can be filled in 9×8×7×...×1=9! ways\nHence total number of 9 digit numbers with distinct digits is =9×9!"
+  },
+  {
+   "n": 2,
+   "stem": "Find the number of non-negative integral solutions to the system of equations x + y + z + u + t = 20 and x + y + z = 5.",
+   "options": [
+    "220",
+    "336",
+    "44",
+    "528"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, x+y+z+u+t=20...........(1)\nand x+y+z=5................(2)\nThe given system of equations can be written as\nu+t=15........(3)\nx+y+z=5.............(4)\nNo. of non-negative integral solutions of (4) are $^{n+r−1​}$C$_{r​}$=$^{3+5−1}$​C$_{5​}$=$^{7​}$C$_{5}$​\nNo. of non-negative integral solutions of (3) are $^{n+r−1}$​C$_{r}$​=$^{2+15−1}$​C$_{15}$​=$^{16}$​C$_{15}$​\nSo, required numbers =$^{16​}$C$_{15}$​×$^{7}$C$_{5}$​=336"
+  },
+  {
+   "n": 3,
+   "stem": "Ateacher takes 3 children from her class to the zoo at a time as often as she can, but she does not take the same three children to the zoo more than once. She finds that she goes to the zoo 84 times more than a particular child goes to the zoo. The number of children in her class is",
+   "options": [
+    "12",
+    "10",
+    "60",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "$^{n}$C$_{3}$ - $^{n-1}$C$_{2}$ = 84, where n is the number of students. Now use options."
+  },
+  {
+   "n": 4,
+   "stem": "If x, y, and z are integers and x ≥ 0, y ≥ 1, z ≥ 2, x+y + z= 15 then the number of values of the ordered triplet (x, y, z) is",
+   "options": [
+    "91",
+    "455",
+    "$^{17}$C$_{15}$",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "H ere, Since x ≥ 0 , y ≥ l , z ≥ 2\nNow, x can get any number of things, y should get a minimum of 1 thing and z should get a minimum of 2 things. So, let us give these to y and z.\nNow , total things left = 12\nNow use the formula n identical things can be distributed among r persons in $^{n+x-1}$C$_{x-1}$ \nWhere n = 12, r = 3"
+  },
+  {
+   "n": 5,
+   "stem": "In an examination, the question paper contains three different sections A, B and C containing 4, 5 and 6 questions respectively. In how many ways, a candidate can make a selection of 7 questions, selecting at least two questions from each section?",
+   "options": [
+    "890",
+    "1420",
+    "2700",
+    "3140"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Various ways of doing this is as follows:\n\nNow do the selections.\nNo of ways of selecting 7 questions such that at least 2 questions are selected from each selection = $^{4}$C$_{3 }$x $^{5}$C$_{2}$ x $^{6}$C$_{2  + }$$^{4}$C$_{2}$ x $^{5}$C$_{3 }$x $^{6}$C$_{2}$ + $^{4}$C$_{2}$ x $^{5}$C$_{2}$$_{ }$x $^{6}$C$_{3}$\nOn solving this, we get 600 + 900 + 1200  = 2700"
+  },
+  {
+   "n": 6,
+   "stem": "The number of parallelograms that can be formed from a set of four parallel lines intersecting another set of three parallel lines, is",
+   "options": [
+    "6",
+    "18",
+    "12",
+    "9"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is nothing but $^{4}$C$_{2}$ x $^{3}$C$_{2}$."
+  },
+  {
+   "n": 7,
+   "stem": "A lady gives a dinner party to 5 guests to be selected from nine friends. The number of ways of forming the party of 5, given that two particular friends A and B will not attend the party together is",
+   "options": [
+    "56",
+    "126",
+    "91",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This can be done in three ways:\ni. A is selected but B is not selected - A has already been selected, rest 4 is to be selected from 7 persons = $^{7}$C$_{4}$ = 35\nii. B is selected but A is not selected - $^{7}$C$_{4}$ = 35\niii. Neither A nor B is selected - $^{7}$C$_{5}$ = 21 Total = 91"
+  },
+  {
+   "n": 8,
+   "stem": "If a denotes the number of permutations of x + 2 things taking all at a time, b the number of permutations of x things taking 11 at a time and c the number of permutations of x - 11 things taking all at a time such that a = 182be, then the value of x is",
+   "options": [
+    "15",
+    "12",
+    "10",
+    "18"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "How many 10 digits numbers can be written by using the digits 1 and 2",
+   "options": [
+    "$^{10}$C$_{1}$ + $^{9}$C$_{2}$",
+    "2$^{10}$",
+    "$^{10}$C$_{2}$",
+    "10!"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 ."
+  },
+  {
+   "n": 10,
+   "stem": "In a room there are 2 green chairs, 3 yellow chairs and 4 blue chairs. In how many ways can Raj choose 3 chairs so that at least one yellow chair is included? ​",
+   "options": [
+    "3",
+    "30",
+    "64",
+    "84"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 11,
+   "stem": "Find the number of non-congruent rectangles that can be found on a chessboard normal 8 x 8 chessboard,",
+   "options": [
+    "24",
+    "36",
+    "48",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A chess board is in the shape of a square divided into 8*8 smaller squares of equal dimensions. \nIf a rectangle formed has one side length 1, then following (length, breadth) combinations possible:- \n(1,1), (1, 2), (1, 3), (1, 4), 1,5), (1, 6), (1, 7), (1, 8) \nTotal 8 non - congruent rectangles. \nSimilarly with one side as 2 following non - congruent triangles possible:- \n(2, 2), (2, 3),.......(2, 8) . \nTotal 7 non - congurent rectangles. \nSimilarly for 3,4,5,6,7,8  we get 6,5,4,3,2,1  non - congurent rectangles respectively. \nSo, total no. Of rectangles will be:- \n=> 8+7+6+5+4+3+2+1 \n=> 36"
+  },
+  {
+   "n": 12,
+   "stem": "Find the number of integral solutions of equation:\n x + y + z + t = 29, when x ≥ 1,y ≥ 2, z ≥ 3 and t ≥ 0 is.",
+   "options": [
+    "$^{27}$C$_{3}$",
+    "$^{28}$C$_{3}$",
+    "2600",
+    "$^{29}$C$_{4}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "There is a regular decagon. Triangles are formed by joining the vertices of the polygon. What is the number of triangles which have no side common with any of the sides of the polygon?",
+   "options": [
+    "50",
+    "300",
+    "44",
+    "294"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ". 1. As the first step, let calculate how many triangles can we have connecting all vertices of the decagon. The number of these triangles is exactly equal to the number of combinations of 10 items (vertices) taken 3 at a time  = 10*3*4 = 120.\n2. Now let exclude from this amount those triangles that have ONLY ONE side of the decagon as their side. The number of excluded triangles is equal to 10*6 = 60 (10 sides of the decagon, and each side may go with one of (10-2-2) = 6 opposite vertices).\n3. Last step is to exclude those triangles from 120 of the n.1, that have TWO SIDES of the decagon as their sides. The number of such triangles is 10 (exactly as the number of the decagon's vertices).\n4. So, final answer is 120 - 60 - 10 = 50 triangles."
+  },
+  {
+   "n": 14,
+   "stem": "The number of positive integral solution of abc = 30 is:",
+   "options": [
+    "24",
+    "81",
+    "27",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of the integral solution for abc=30 are:\n1×3×10⇒Permutation=3!\n15×2×1⇒Permutation=3!\n5×3×2⇒Permutation=3!\n5×6×1⇒Permutation=3!\n30×1×1⇒Permutation= 3!/2!\nTotal solutions =(3!×4)+3=27"
+  },
+  {
+   "n": 15,
+   "stem": "A dinner menu is to be designed out of 5 different starters, 6 identical main courses and 4 distinct desserts. In how many ways menu be designed such that there is atleast one of each of the starters, main courses and desserts?",
+   "options": [
+    "31 x 6 x 15",
+    "32 x 6 x 16",
+    "31 x 7 x 15",
+    "5 x 6 x 4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Calculating the number of ways to design the menu\n\n Number of ways to choose at least one starter out of 5: 2^5 - 1 = 31 ways\n\n Number of ways to choose 6 main courses: 1 way since they are identical\n\n Number of ways to choose 4 desserts: 4! = 24 ways\n\n\nTotal number of ways to design the menu\n\n Total number of ways = Number of ways to choose starters x Number of ways to choose main courses x Number of ways to choose desserts\n\n Total number of ways = 31 x 1 x 24 = 31 x 24 = 744 ways\n\n\nFinal answer\n\n Therefore, the correct answer is A: 31 x 6 x 15"
+  }
+ ]
+}

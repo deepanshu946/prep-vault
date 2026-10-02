@@ -1,0 +1,240 @@
+{
+ "url": "https://edurev.in/test/26366",
+ "title": "Test Level 3: Set Theory",
+ "course": "CAT Exam › CAT Tests › Level-wise Tests for CAT › Test Level 3: Set Theory - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a survey of 200 students of a higher secondary school, it was found that 120 studied Mathematics, 90 studied Physics, 70 studied Chemistry, 40 studied Mathematics and Physics, 30 studied Physics and Chemistry, 50 studied Chemistry and Mathematics and 20 studied none of these subjects. Find the number of students who studied all the three subjects.",
+   "options": [
+    "10",
+    "20",
+    "40",
+    "120"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of students studying one of the three subjects = 200 - 20\ni.e. n(M ∪ P ∪ C) = 180\nNow, n(M ∪ P ∪ C) = n(M) + n(P) + n(C) - n(M ∩ P) - n(P ∩ C) - n(M ∩ C) + n(M ∩ P ∩ C)\n∴ 180 = 120 + 90 + 70 - 40 - 30 - 50 + n(M ∩ P ∩ C)\n∴ n(M ∩ P ∩ C) = 20"
+  },
+  {
+   "n": 2,
+   "stem": "In a survey conducted among 60 managers, it was found that 25 read Business India, 30 read Business World and 24 read Business Today; 10 read both Business India and Business World, 9 read both Business India and Business Today and 12 read both Business World and Business Today. If 5 managers read all three newspapers, then how many managers read only one newspaper?",
+   "options": [
+    "25",
+    "35",
+    "32",
+    "42"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let BI, BW and BT represent the readers of the three newspapers Business India, Business World and Business Today, respectively.\nNow, 5 read all three, so let us put 5 at the centre.\nSince 10 read both BI and BW, we shall put 5 more in BI ∩ BW.\nBW ∩ BT = 12 = 5 + 7. So, put 7 more in BT ∩ BW.\nBI ∩ BT = 9 = 5 + 4, so put 4 more in BT ∩ BI.\nSince we know that 25 read BI, only 25 - (5 + 5 + 4) = 11 read BI alone.\nSimilarly, only 13 read BW alone and only 8 read BT alone.\nThe required number = 11 + 13 + 8 = 32"
+  },
+  {
+   "n": 3,
+   "stem": "In a class of 33 students, 20 play cricket, 25 play football and 18 play volleyball. 15 play both cricket and football, 12 play both football and volleyball and 10 play both cricket and volleyball. If each student plays at least one game, find the number of students who play only cricket.",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let C, F and V denote the sets of number of students who play cricket, football and volleyball, respectively.\nn(C) = 20, n(F) = 25 and n(V) = 18\nn(C ∩ F) = 15, n(F ∩ V) = 12, n(C ∩ V) = 10\nLet 'x' be the number of students who play all the 3 games.\nNumber of students who play both cricket and football, but not volleyball = (15 - x)\nSimilarly, number of students who play both football and volleyball, but not cricket = (12 - x)\nNumber of students who play both cricket and volleyball, but not football = (10 - x)\nNow, we can find the number of students who play cricket only, football only and volleyball only as follows:\nn(C) only = 20 - (15 - x + x + 10 - x) = x - 5\nn(V) only = 18 - (10 - x + x + 12 - x) = x - 4\nAnd n(F) only = 25 - (15 - x + x + 12 - x) = x - 2\n33 = (x - 5) + (15 - x) + x + (10 - x) + (12 - x) + (x - 4) + (x - 2)\n33 = x + 26\nx = 7\nNumber of students who play only cricket = 7 - 5 = 2"
+  },
+  {
+   "n": 4,
+   "stem": "In a class of 33 students, 20 play cricket, 25 play football and 18 play volleyball. 15 play both cricket and football, 12 play both football and volleyball and 10 play both cricket and volleyball. If each student plays at least one game, then find the number of students who play any two games.",
+   "options": [
+    "16",
+    "18",
+    "7",
+    "14"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let C, F and V denote the sets of number of students who play cricket, football and volleyball, respectively.\nn(C) = 20, n(F) = 25 and n(V) = 18\nn(C ∩ F) = 15, n(F ∩ V) = 12 and n(C ∩ V) = 10\nLet 'x' be the number of students who play all the 3 games.\nThe number of students who play cricket and football, but not volleyball = (15 – x)\nSimilarly, the number of students who play football and volleyball, but not cricket = (12 – x)\nThe number of students who play cricket and volleyball, but not football = (10 – x)\nNow, we can find the number of students who play cricket only, football only and volleyball only.\nn(C) only = 20 – (15 – x + x + 10 – x) = x – 5\nn(V) only = 18 – (10 – x + x + 12 – x) = x – 4\nn(F) only = 25 – (15 – x + x + 12 – x) = x – 2\n33 = (x – 5) + 15 – x + x + 10 – x + 12 – x + x – 4 + x – 2\n33 = x + 26\nx = 7\nNumber of students who play any 2 games = Total - [Students who play all 3 games + Students who play only 1 game]\n= 33 - [7 + 2 + 5 + 3] = 33 - 17 = 16"
+  },
+  {
+   "n": 5,
+   "stem": "Directions: Study the given information and answer the following question.\n In a survey of 500 customers, the numbers of customers who buy different grades of rice are given below:\n ⟦0⟧ \n The ratio of frequency of 'B only' to that of 'Both A and C, but not B' is",
+   "options": [
+    "2 : 1",
+    "1 : 1",
+    "1 : 4",
+    "3 : 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a69c1378-eea2-4eb0-a55f-af9619eb6b29_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a69c1378-eea2-4eb0-a55f-af9619eb6b29_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "B only = 50\nBoth A and C, but not B = 25\nRequired ratio = 50 : 25 = 2 : 1"
+  },
+  {
+   "n": 6,
+   "stem": "In a town of 10000 families, it was found that 40% families buy newspaper A, 20% families buy newspaper B and 10% families buy newspaper C, 5% families buy A and B, 3% buy B and C and 4% buy A and C. If 2% families buy all the three newspapers, then the number of families that buy A only is",
+   "options": [
+    "3100",
+    "3300",
+    "2900",
+    "1400"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let A, B and C denote the sets of families buying newspapers A, B and C, respectively.\nn(A) = 4000, n(B) = 2000 and n(C) = 1000\nAlso, n(A ∩ B) = 500, n(B ∩ C) = 300 and n(C ∩ A) = 400\nn(A ∩ B ∩ C) = 200\nNumber of families who buy A only = Number of families who buy A - (Number of families who buy A and B, A and C and (A and B and C))\n= 4000 - (300 + 200 + 200) = 3300\nAlternative method:\nWe have, N = 10000, n(A) = 40% of 10000 = 4000, n(B) = 2000, n(C) = 1000, n(A ∩ B) = 500, n(B ∩ C) = 300, n(C ∩ A) = 400, n(A ∩ B ∩ C) = 200\nWe have to find\n\n= n(A) - n((A ∩ B) ∪ (A ∩ C))\n= n(A) - {n(A ∩ B) + n(A ∩ C) - n(A ∩ B ∩ C)}\n= 4000 - (500 + 400 - 200) = 3300"
+  },
+  {
+   "n": 7,
+   "stem": "Directions: The following question is based on the Venn diagram given below:\n ⟦0⟧ \n This Venn diagram represents four sets of TV viewers who watch the programmes Mahabharata, Ramayana, Chitrahaar and Hindi films. M, R, C and H respectively represent the number of viewers who watch Mahabharata, Ramayana, Chitrahaar and Hindi films; and M$^{1}$, R$^{1}$, C$^{1}$ and H$^{1}$ represent respectively the viewers who do not watch them. For example, MR$^{1}$ and CH$^{1}$ represent the viewers who watch Mahabharata and Chitrahaar but not Ramayana and Hindi films. (The numbers given are in 10,000).\n Q. What is the approximate difference in percentage between people who watch Hindi films and those who watch Chitrahaar? (Assume the TV viewers to be 13.5 million)",
+   "options": [
+    "15",
+    "7.5",
+    "8.5",
+    "11"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/59946432-3604-43f4-a8b4-c7ff93e2acae_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/59946432-3604-43f4-a8b4-c7ff93e2acae_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Percentage of people who watch Chitrahaar\n\nPercentage of people who watch Hindi films \n\nRequired difference = 27% - 16% = 11%"
+  },
+  {
+   "n": 8,
+   "stem": "In a class of 33 students, 20 play cricket, 25 play football, 18 play volleyball, 15 play both cricket and football, 12 play football and volleyball and 10 play cricket and volleyball. If each student plays at least one game, find the number of students who play all the three games.",
+   "options": [
+    "8",
+    "7",
+    "4",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let C, F and V denote the sets of number of students who play cricket, football and volleyball, respectively.\nn(C) = 20, n(F) = 25 and n(V) = 18\nn(C ∩ F) = 15, n(F ∩ V) = 12 and n(C ∩ V) = 10\nLet 'x' be the number of students who play all the 3 games.\nThe number of students who play cricket and football, but not volleyball = (15 – x)\nSimilarly, the number of students who play football and volleyball, but not cricket = (12 – x)\nThe number of students who play cricket and volleyball, but not football = (10 – x)\nNow, we can find the number of students who play cricket only, football only and volleyball only.\nn(C) only = 20 – (15 – x + x + 10 – x) = x – 5\nn(V) only = 18 – (10 – x + x + 12 – x) = x – 4\nn(F) only = 25 – (15 – x + x + 12 – x) = x – 2\n33 = (x – 5) + 15 – x + x + 10 – x + 12 – x + x – 4 + x – 2\n33 = x + 26\nx = 7\nThe number of students who play all the 3 games = 7"
+  },
+  {
+   "n": 9,
+   "stem": "In a class of 33 students, 20 play cricket, 25 play football and 18 play volleyball. 15 play both cricket and football, 12 play both football and volleyball and 10 play both cricket and volleyball. If each student plays at least one game, then find the number of students who play only one game.",
+   "options": [
+    "18",
+    "16",
+    "13",
+    "10"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let C, F and V denote the sets of number of students who play cricket, football and volleyball, respectively.\nn(C) = 20, n(F) = 25 and n(V) = 18\nn(C ∩ F) = 15, n(F ∩ V) = 12 and n(C ∩ V) = 10\nLet 'x' be the number of students who play all the 3 games.\nThe number of students who play cricket and football, but not volleyball = (15 – x)\nSimilarly, the number of students who play football and volleyball, but not cricket = (12 – x)\nThe number of students who play cricket and volleyball, but not football = (10 – x)\nNow, we can find the number of students who play cricket only, football only and volleyball only.\nn(C) only = 20 – (15 – x + x + 10 – x) = x – 5\nn(V) only = 18 – (10 – x + x + 12 – x) = x – 4\nn(F) only = 25 – (15 – x + x + 12 – x) = x – 2\n33 = (x – 5) + 15 – x + x + 10 – x + 12 – x + x – 4 + x – 2\n33 = x + 26\nx = 7\nNumber of students who play only one game = Number who play (C only + V only + F only) = 2 + 3 + 5 = 10"
+  },
+  {
+   "n": 10,
+   "stem": "Three rugs have a combined area of 200 m$^{2}$. When partially overlapped, the rugs cover a floor area of 140 m$^{2}$ and the area covered by exactly two layers of rug is 24 m$^{2}$. What area of the floor is covered by all three layers of rug?\n ⟦0⟧",
+   "options": [
+    "8 m$^{2}$",
+    "18 m$^{2}$",
+    "24 m$^{2}$",
+    "36 m$^{2}$"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8f513842-1d6c-429b-ad01-c1962ca5030a_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/8f513842-1d6c-429b-ad01-c1962ca5030a_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Draw the rugs in the above manner, where a + b + c represents the total area of the floor covered by exactly two rugs and k represents the area of the floor covered by all three rugs. We are told that a + b + c = 24 m$^{2}$.\nSince the total area of the floor covered when the rugs do not overlap is 200 m$^{2}$ and the total area covered when they do overlap is 140 m$^{2}$, 60 m$^{2}$ of rug is either double or triple layered.\nThus, a + b + c + 2k = 60 m$^{2}$\n2k = 36 or k = 18\nThus, the area of the floor covered by all three layers of rug is 18 m$^{2}$."
+  }
+ ]
+}

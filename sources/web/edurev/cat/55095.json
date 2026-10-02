@@ -1,0 +1,452 @@
+{
+ "url": "https://edurev.in/test/55095",
+ "title": "Practice Test: Number System- 1",
+ "course": "CAT Exam › CAT Tests › Quantitative Aptitude (Quant) › Practice Test: Number System- 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A student was asked to multiply a two-digit integer N by another two-digit number M. By mistake, she reversed the digits of the multiplier M and obtained a product which was 1296 more than the correct product. If the sum of the digits of M is 10 and N is the largest possible two-digit integer satisfying these conditions, what was the correct product the student was supposed to obtain?",
+   "options": [
+    "3312",
+    "1332",
+    "4608",
+    "864"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the two-digit integer be N and the multiplier be M.\nLet the digits of M be a (tens) and b (units), so M = 10a + b.\nIt is given that the sum of the digits of M is 10, so a + b = 10.\nWhen the digits of M are reversed, the new number is M' = 10b + a.\nAccording to the problem, the product with the reversed multiplier is 1296 more than the correct product:\nN × M' − N × M = 1296\nN × (10b + a − (10a + b)) = 1296\nN × (9b − 9a) = 1296\nN × 9(b − a) = 1296\nN × (b − a) = 144\nSince a and b are digits summing to 10, let's test possible values for (a, b) and see if N is a valid two-digit integer:\nIf a = 1, b = 9, then b − a = 8. N = 144 ÷ 8 = 18. (Valid)\nIf a = 2, b = 8, then b − a = 6. N = 144 ÷ 6 = 24. (Valid)\nIf a = 3, b = 7, then b − a = 4. N = 144 ÷ 4 = 36. (Valid)\nIf a = 4, b = 6, then b − a = 2. N = 144 ÷ 2 = 72. (Valid)\nIf a = 5, b = 5, then b − a = 0. (Not possible, as division by zero is undefined)\nSince we want the largest possible two-digit integer N, we select N = 72.\nFor this value, a = 4 and b = 6, which gives the original multiplier M = 46.\nThe correct product the student was supposed to obtain is:\nN × M = 72 × 46 = 3312."
+  },
+  {
+   "n": 2,
+   "stem": "Two signal lights are programmed to flash at regular intervals. Light A is scheduled to flash every 12 seconds, and Light B is scheduled to flash every 15 seconds. However, due to a technical glitch, Light A fails to flash on every 4th scheduled time (i.e., it skips the 4th, 8th, 12th, etc., scheduled flashes) and Light B fails to flash on every 5th scheduled time (i.e., it skips the 5th, 10th, 15th, etc., scheduled flashes). If both lights flash together at 10:00:00 AM, how many times will they flash together simultaneously in the next one hour (up to and including 11:00:00 AM)?",
+   "options": [
+    "36",
+    "30",
+    "24",
+    "42"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Light A is scheduled to flash every 12 seconds, so its scheduled times are at 12k seconds (where k = 1, 2, 3...).\nIt skips the 4th, 8th, 12th scheduled flashes, meaning it flashes only if k is not a multiple of 4.\nLight B is scheduled to flash every 15 seconds, so its scheduled times are at 15m seconds (where m = 1, 2, 3...).\nIt skips the 5th, 10th, 15th scheduled flashes, meaning it flashes only if m is not a multiple of 5.\nFor the lights to flash together, their scheduled times must be equal:\n12k = 15m ⇒ 4k = 5m.\nSince 4 and 5 are coprime, k must be a multiple of 5, and m must be a multiple of 4.\nLet k = 5n and m = 4n for some positive integer n.\nThe time they are scheduled to flash together is t = 12(5n) = 60n seconds.\nSo, they are scheduled to flash together every 60 seconds.\nHowever, for an actual simultaneous flash at t = 60n, neither light can skip:\n1. Light A's schedule index is k = 5n. For 5n not to be a multiple of 4, n must not be a multiple of 4.\n2. Light B's schedule index is m = 4n. For 4n not to be a multiple of 5, n must not be a multiple of 5.\nWe are analyzing the next 1 hour, which is 3600 seconds.\nSince t = 60n and t ≤ 3600, we have 1 ≤ n ≤ 60.\nWe need to count how many values of n from 1 to 60 are neither multiples of 4 nor multiples of 5.\nTotal possible values of n = 60.\nMultiples of 4: 60 ÷ 4 = 15.\nMultiples of 5: 60 ÷ 5 = 12.\nMultiples of both 4 and 5 (multiples of 20): 60 ÷ 20 = 3.\nUsing the inclusion-exclusion principle, the number of values divisible by either 4 or 5 is:\n15 + 12 − 3 = 24.\nTherefore, the number of valid values of n (neither divisible by 4 nor 5) is:\n60 − 24 = 36.\nThe lights will flash together 36 times."
+  },
+  {
+   "n": 3,
+   "stem": "Let S be the product of all two-digit integers that can be expressed as the sum of exactly four consecutive positive integers. What is the number of trailing zeroes in the value of S?",
+   "options": [
+    "5",
+    "6",
+    "11",
+    "23"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the four consecutive positive integers be x, x+1, x+2, and x+3 (where x ≥ 1).\nTheir sum is: x + (x+1) + (x+2) + (x+3) = 4x + 6.\nWe need to find all two-digit integers of the form 4x + 6:\n4x + 6 ≥ 10 ⇒ 4x ≥ 4 ⇒ x ≥ 1\n4x + 6 ≤ 99 ⇒ 4x ≤ 93 ⇒ x ≤ 23\nThe set of numbers is generated for x = 1, 2, 3, ..., 23.\nThese numbers form an arithmetic progression: 10, 14, 18, 22, 26, ..., 98.\nTo find the number of trailing zeroes in the product S of all these numbers, we must count the pairs of prime factors (2 and 5) in the prime factorization of S.\nSince all 23 numbers in the sequence are even, there are plenty of 2s (well over 20). The number of trailing zeroes will thus be entirely determined by the highest power of 5 that divides S.\nLet's determine which numbers in the sequence are multiples of 5:\nA number 4x + 6 is a multiple of 5 if it ends in 0 (since they are all even).\nFor 4x + 6 to end in 0, 4x must end in 4. This happens when x ends in 1 or 6; so within our range, x = 1, 6, 11, 16, 21.\nLet's evaluate these specific numbers and count their factors of 5:\nFor x = 1: 4(1) + 6 = 10 = 2 × 5 (One factor of 5)\nFor x = 6: 4(6) + 6 = 30 = 6 × 5 (One factor of 5)\nFor x = 11: 4(11) + 6 = 50 = 2 × 5² (Two factors of 5)\nFor x = 16: 4(16) + 6 = 70 = 14 × 5 (One factor of 5)\nFor x = 21: 4(21) + 6 = 90 = 18 × 5 (One factor of 5)\nTotal number of 5s in the prime factorization of the product S is:\n1 + 1 + 2 + 1 + 1 = 6.\nBecause there are at least six 2s available, we can form exactly 6 pairs of (2 × 5).\nTherefore, the product ends with exactly 6 trailing zeroes."
+  },
+  {
+   "n": 4,
+   "stem": "The LCM of two positive integers A and B is 5940 and their HCF is 33. How many unordered pairs (A, B) are possible?",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the Highest Common Factor (HCF) is 33, we can represent the two integers as:\nA = 33x and B = 33y, where x and y are coprime positive integers.\nThe relationship between LCM, HCF, and the two numbers is given by the formula:\nLCM = HCF × x × y\n5940 = 33 × x × y\nx × y = 5940 ÷ 33 = 180.\nNow, we find the prime factorization of 180:\n180 = 18 × 10 = 2² × 3² × 5¹.\nSince x and y must be coprime, they cannot share any prime factors. This means that for each distinct prime base, its highest power (i.e., the entire block of 2², 3², or 5¹) must fully belong to either x or y.\nThere are 3 distinct prime factors (2, 3, and 5). The number of ways to distribute these 3 prime blocks into two numbers (to form ordered pairs) is:\n2³ = 8 ways.\nThese 8 combinations represent the ordered pairs (x, y). However, the question asks for unordered pairs (A, B). This means the pair (A, B) is treated identically to (B, A).\nTo find the number of unordered pairs, we simply divide the total ordered pairs by 2:\n8 ÷ 2 = 4.\nTherefore, exactly 4 unordered pairs (A, B) are possible."
+  },
+  {
+   "n": 5,
+   "stem": "How many 4-digit numbers contain exactly one pair of consecutive identical digits? (For example, 1123, 4225, and 7887 are valid, but 1112 and 1122 are not).",
+   "options": [
+    "2187",
+    "2439",
+    "2160",
+    "2800"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the 4-digit number be represented by the digits a b c d, where a ≠ 0.\nThe condition specifies exactly one pair of consecutive identical digits. We can split this into three distinct, mutually exclusive cases based on where the identical pair is located:\nCase 1: The first two digits are identical (a = b).\nTo ensure exactly one pair, the next digit must be different from the pair (b ≠ c), and the last digit must be different from the previous one (c ≠ d).\n- a can be any digit from 1 to 9 (9 choices).\n- b must be equal to a (1 choice).\n- c can be any digit from 0 to 9 except b (9 choices).\n- d can be any digit from 0 to 9 except c (9 choices).\nTotal for Case 1 = 9 × 1 × 9 × 9 = 729.\nCase 2: The middle two digits are identical (b = c).\nHere, a ≠ b and d ≠ c. We split this based on whether the pair digit is 0 or non-zero, because the leading digit a cannot be 0:\n- If b = 0 (so c = 0): a can be any digit 1-9 (9 choices), and d can be any digit 1-9 (9 choices). Total = 9 × 1 × 1 × 9 = 81.\n- If b ≠ 0 (9 choices, 1-9): c = b. a can be any digit 1-9 except b (8 choices). d can be any digit 0-9 except c (9 choices). Total = 8 × 9 × 1 × 9 = 648.\nTotal for Case 2 = 81 + 648 = 729.\nCase 3: The last two digits are identical (c = d).\nHere, b ≠ c and a ≠ b. We can build this from right to left, splitting based on b:\n- If b = 0: c can be 1-9 (9 choices), and d = c. a can be any digit 1-9 (9 choices). Total = 9 (for a) × 1 (for b) × 9 (for c) × 1 (for d) = 81.\n- If b ≠ 0: b has 9 choices. For each, c has 9 choices (any digit except b), and d = c. a has 8 choices (1-9 except b). Total = 8 × 9 × 9 × 1 = 648.\nTotal for Case 3 = 81 + 648 = 729.\nSince these cases tightly restrict the location of the matching pair and explicitly prevent adjacent matches outside that pair, there is no overlap between them.\nTotal number of valid 4-digit numbers = 729 + 729 + 729 = 2187."
+  },
+  {
+   "n": 6,
+   "stem": "For a positive integer n, let P$_{n }$denote the product of the digits of n, and S$_{n }$denote the sum of the digits of n. The number of integers between 10 and 1000 for which P$_{n}$ + S$_{n}$ = n is",
+   "options": [
+    "81",
+    "16",
+    "18",
+    "9"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let n can be a 2 digit or a 3 digit number.\nFirst let n be a 2 digit number.\nSo n = 10x + y and Pn = xy and Sn = x + y Now, Pn + Sn = n Therefore, xy + x + y = 10x + y , we have y = 9 .\nHence there are 9 numbers 19, 29,.. ,99, so 9 cases .\nNow if n is a 3 digit number.\nLet n = 100x + 10y + z So Pn = xyz and Sn = x + y + z Now, for Pn + Sn = n ; xyz + x + y + z = 100x + 10y + z ; so. xyz = 99x + 9y .\nFor above equation there is no value for which the above equation have an integer (single digit) value.\nHence option D."
+  },
+  {
+   "n": 7,
+   "stem": "The integers 34041 and 32506 when divided by a three-digit integer n leave the same remainder. What is n?",
+   "options": [
+    "289",
+    "367",
+    "453",
+    "307"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the common remainder be x.\n32506 – x is divisible by n.\n34041 – x is divisible by n.\nDifference of (32506 – x) and (34041 – x) = (32506 – x) – (34041 – x)\n⇒ 32506 – x – 34041 + x\n⇒ 32506 – 34041\n⇒ 1535 \nFactors of 1535 = 1 × 5 × 307 × 1535\n3-digit number = 307\n⇒ n = 307\n∴ The value of n is 307.\nQuick verification shortcut:Difference = 1535. Among options, check divisibility:1535 ÷ 307 = 5 exactly. So n = 307."
+  },
+  {
+   "n": 8,
+   "stem": "The numbers 1, 2, 3, ..., n are written on a blackboard. In each operation, a student erases any two numbers a and b, and replaces them with either their sum (a + b) or their absolute difference |a - b|. After n - 1 operations, the only number left on the board is 0. Which of the following CANNOT be the value of n?",
+   "options": [
+    "63",
+    "64",
+    "65",
+    "67"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let's analyze how the sum of all the numbers on the blackboard changes after each operation.\nInitially, the sum of all numbers is: S = 1 + 2 + 3 + ... + n = n(n + 1)/2.\nIn each operation, we select two numbers a and b, and erase them.\nThe sum temporarily decreases by (a + b).\nThen we replace them with either (a + b) or |a − b|.\n- If they are replaced by (a + b), the new sum is: S − (a + b) + (a + b) = S.\n- If they are replaced by |a − b|, assuming a ≥ b, the new sum is: S − a − b + (a − b) = S − 2b.\nIn both scenarios, the total sum of the numbers on the board changes by an even integer (0 or −2b). This means the parity (odd or even nature) of the total sum remains unchanged throughout the entire sequence of operations.\nWe are given that after all operations, the final remaining number on the board is 0. The sum of a single 0 is 0, which is an even number.\nBecause the parity is conserved, the initial sum of the numbers must also have been even.\nTherefore, n(n + 1)/2 must be an even integer.\nLet's test the given options for the value of n:\nIf n = 63: Sum = (63 × 64) / 2 = 63 × 32 = 2016 (Even).\nIf n = 64: Sum = (64 × 65) / 2 = 32 × 65 = 2080 (Even).\nIf n = 65: Sum = (65 × 66) / 2 = 65 × 33 = 2145 (Odd).\nIf n = 67: Sum = (67 × 68) / 2 = 67 × 34 = 2278 (Even).\nSince n = 65 results in an odd initial sum, the parity invariant dictates that the final number on the board must also be odd. Thus, it can never equal 0.\nTherefore, 65 CANNOT be the value of n."
+  },
+  {
+   "n": 9,
+   "stem": "How many three-digit numbers are there such that the sum of their digits is an even number, and the tens digit is the arithmetic mean of the hundreds and the units digits?",
+   "options": [
+    "20",
+    "22",
+    "24",
+    "25",
+    "18"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the three-digit number be abc, where a is the hundreds digit (a ≠ 0), b is the tens digit, and c is the units digit.\nWe are given two conditions:\n1. The sum of the digits (a + b + c) is an even number.\n2. The tens digit is the arithmetic mean of the hundreds and units digits: b = (a + c)/2 ⇒ a + c = 2b.\nSubstituting the second condition into the first, we get:\nSum of digits = a + b + c = (a + c) + b = 2b + b = 3b.\nFor the sum 3b to be an even number, b must be an even digit. So, b ∈ {0, 2, 4, 6, 8}.\nSince a + c = 2b, the sum of a and c must be 0, 4, 8, 12, or 16.\nLet's count the possible pairs of (a, c) for each valid sum. Remember that a ∈ {1, 2, ..., 9} and c ∈ {0, 1, ..., 9}:\nIf b = 0: a + c = 0. Since a ≥ 1, there are 0 pairs.\nIf b = 2: a + c = 4. The possible pairs for (a, c) are (1,3), (2,2), (3,1), (4,0). There are 4 pairs.\nIf b = 4: a + c = 8. The possible pairs for (a, c) are (1,7), (2,6), (3,5), (4,4), (5,3), (6,2), (7,1), (8,0). There are 8 pairs.\nIf b = 6: a + c = 12. The possible pairs for (a, c) are (3,9), (4,8), (5,7), (6,6), (7,5), (8,4), (9,3). There are 7 pairs.\nIf b = 8: a + c = 16. The possible pairs for (a, c) are (7,9), (8,8), (9,7). There are 3 pairs.\nTotal number of such three-digit numbers = 0 + 4 + 8 + 7 + 3 = 22."
+  },
+  {
+   "n": 10,
+   "stem": "A two-digit number N is greater than the number obtained by reversing its digits. The sum of N and its reverse is a perfect square, and the difference between N and its reverse is a perfect cube. What is the original number N?",
+   "options": [
+    "65",
+    "74",
+    "83",
+    "92",
+    "38"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the original two-digit number be N = 10a + b, where a and b are its digits (a ≠ 0).\nThe number obtained by reversing its digits is N' = 10b + a.\nSince N > N', we must have a > b.\nCondition 1: The sum is a perfect square\nSum = N + N' = (10a + b) + (10b + a) = 11(a + b).\nFor 11(a + b) to be a perfect square, the factor (a + b) must be a multiple of 11.\nSince a and b are single digits, the maximum possible value of a + b is 9 + 9 = 18.\nThe only multiple of 11 between 1 and 18 is 11. Therefore, a + b = 11.\nCondition 2: The difference is a perfect cube\nDifference = N − N' = (10a + b) − (10b + a) = 9(a − b).\nSince a > b, the maximum possible difference a − b is 9 − 0 = 9.\nFor 9(a − b) to be a perfect cube, we can test possible values of a − b (from 1 to 9):\n- If a − b = 1, diff = 9 × 1 = 9 (not a cube)\n- If a − b = 2, diff = 9 × 2 = 18 (not a cube)\n- If a − b = 3, diff = 9 × 3 = 27 = 3³ (Perfect cube!)\nNo other value up to 9 yields a perfect cube (the next perfect cube is 64, which is not a multiple of 9).\nSo, a − b = 3.\nSolving for a and b:\nWe have a system of two linear equations:\n1) a + b = 11\n2) a − b = 3\nAdding the two equations:\n2a = 14 ⇒ a = 7.\nSubstituting a back into the first equation:\n7 + b = 11 ⇒ b = 4.\nThe original number N is 74."
+  },
+  {
+   "n": 11,
+   "stem": "A gardener has 363 apple trees, 429 mango trees, and 693 orange trees. He wants to plant them in rows such that each row has the same number of trees and each row contains only one type of tree. He wishes to do this using the minimum possible number of rows. If the cost of planting is ₹100 per row plus ₹5 for each tree planted, what will be the total cost of planting all the trees?",
+   "options": [
+    "₹11,925",
+    "₹12,450",
+    "₹8,755",
+    "₹10,850"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given 363 apple trees, 429 mango trees, and 693 orange trees.\nThe gardener wants to plant them such that each row has the same number of trees, and each row has only one type of tree. To minimize the total number of rows, we must maximize the number of trees in each row.\nThe maximum number of trees per row is the Highest Common Factor (HCF) of the tree counts.\nLet's find the HCF of 363, 429, and 693 by factoring:\n363 = 3 × 11²\n429 = 3 × 11 × 13\n693 = 3² × 7 × 11\nThe common prime factors are 3 and 11.\nHCF = 3 × 11 = 33.\nSo, each row will contain exactly 33 trees.\nNow, let's calculate the number of rows required for each type of tree:\nRows of apple trees = 363 ÷ 33 = 11\nRows of mango trees = 429 ÷ 33 = 13\nRows of orange trees = 693 ÷ 33 = 21\nTotal number of rows = 11 + 13 + 21 = 45 rows.\nTotal number of trees = 363 + 429 + 693 = 1485 trees.\nThe cost of planting is given as ₹100 per row plus ₹5 for each tree planted.\nTotal Cost = (Cost per row × Number of rows) + (Cost per tree × Number of trees)\nTotal Cost = (45 × 100) + (1485 × 5)\nTotal Cost = 4500 + 7425 = ₹11,925."
+  },
+  {
+   "n": 12,
+   "stem": "How many rational numbers of the form p/q (where p and q are coprime positive integers) exist such that the value of the rational number is strictly between 0 and 1, and the product of p and q is 420?",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "12"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are looking for rational numbers in the form p/q where:\n1. p and q are coprime positive integers.\n2. 0 < p/q < 1, which implies p < q.\n3. The product p × q = 420.\nFirst, we find the prime factorization of 420:\n420 = 42 × 10 = (2 × 3 × 7) × (2 × 5) = 2² × 3¹ × 5¹ × 7¹.\nSince p and q must be coprime, they cannot share any prime factors. This means each distinct prime power from the factorization of 420 (which are 4, 3, 5, and 7) must be assigned entirely to p or entirely to q.\nThere are 4 distinct prime factors. The number of ways to distribute these factors into two numbers p and q (temporarily ignoring the p < q condition) is:\n2$^{4}$ = 16 ways.\nThis gives 16 ordered pairs of (p, q) such that they are coprime and multiply to 420.\nNotice that 420 is not a perfect square, so p can never be equal to q. For every pair (p, q), exactly one of the two numbers will be smaller than the other.\nBy symmetry, exactly half of these 16 combinations will have p < q, and the other half will have p > q.\nTherefore, the number of pairs satisfying p < q is:\n16 ÷ 2 = 8.\nThere are exactly 8 such rational numbers."
+  },
+  {
+   "n": 13,
+   "stem": "Of 128 boxes of oranges, each box contains at least 120 and at most 144 oranges. X is the maximum number of boxes containing the same number of oranges. What is the minimum value of X?",
+   "options": [
+    "5",
+    "103",
+    "6",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Possible valuesEach box can contain between 120 and 144 oranges.So there are 25 possible values (120, 121, …, 144).\nStep 2: Distribute boxesWe have 128 boxes.\nIf each of the 25 values appears in 5 boxes, that accounts for 25 × 5 = 125 boxes.\n\nAfter that, 3 boxes remain.\n\nStep 3: Placement of remaining boxesThose 3 boxes must also take values from 120 to 144.\nAlready, each number is used 5 times.\n\nDistributing the last 3 boxes means at least one number will appear a 6th time.\n\nThus, the maximum frequency of boxes with the same number of oranges is at least 6.Therefore, the minimum value of X = 6.\nQuick VerificationIf each value appears 5 times, that covers 125 boxes.\n\n3 boxes are left → at least one value will appear the 6th time.So minimum X = 6."
+  },
+  {
+   "n": 14,
+   "stem": "Let n be the number of different five-digit numbers, divisible by 4 with the digits 1, 2, 3, 4, 5 and 6, no digit being repeated in the numbers. What is the value of n?",
+   "options": [
+    "144",
+    "168",
+    "192",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Divisibility rule for 4A number is divisible by 4 if its last two digits form a number divisible by 4.Example: 312 ends with 12, and 12 is divisible by 4, so 312 is divisible by 4.\nSo our task = find all valid last two digits from {1–6}.\nStep 2: Which 2-digit endings (from digits 1–6) are divisible by 4?Check systematically:\nNumbers ending with 2: 12, 32, 52 (divisible by 4).\n\nNumbers ending with 6: 16, 36, 56 (divisible by 4).\n\nNumbers ending with 4: 24, 64 (divisible by 4).\n\nSo valid endings = {12, 16, 24, 32, 36, 52, 56, 64}.Total = 8 endings.\nStep 3: Build the 5-digit numberWe fix the last 2 digits first (e.g., take 12).Now 2 digits are used → 4 digits left from the set.\nWe need only 3 of them (because total number length = 5).\nNumber of ways to arrange 3 digits in the first 3 places = 4 × 3 × 2 = 24.\nSo for each valid ending, there are 24 numbers.\nStep 4: MultiplyValid endings = 8.Each gives 24 numbers.So total = 8 × 24 = 192."
+  },
+  {
+   "n": 15,
+   "stem": "After the division of a number successively by 3, 4 and 7, the remainders obtained are 2, 1 and 4 respectively. What will be the remainder if 84 divides the same number?",
+   "options": [
+    "80",
+    "75",
+    "41",
+    "53"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are told:\nFirst divide the number by 3 → remainder 2.\n\nThen divide that quotient by 4 → remainder 1.\n\nThen divide that quotient by 7 → remainder 4.\n\nWe need the remainder when the original number is divided by 84.\nStep 1: Start from the last divisionQuotient after dividing by 3 and 4 is divided by 7 → remainder = 4.So this quotient = 7k + 4.\nStep 2: One step backThat quotient came from division by 4.So, quotient after dividing by 3 = 4(7k + 4) + 1 = 28k + 17.\nStep 3: Go to the original numberOriginal number = 3 × (28k + 17) + 2 = 84k + 53.\nStep 4: Divide by 84So the number always looks like 84k + 53.That means remainder on dividing by 84 is 53."
+  },
+  {
+   "n": 16,
+   "stem": "In a certain base n number system, the product of the numbers 15 and 16 is equal to 312. What is the value of the base n?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "12"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the base of the number system be n. We convert the given numbers from base n to decimal (base 10) to form an algebraic equation.\n(15)$_{n}$ = 1 × n¹ + 5 × n&sup0; = n + 5\n(16)$_{n}$ = 1 × n¹ + 6 × n&sup0; = n + 6\n(312)$_{n}$ = 3 × n² + 1 × n¹ + 2 × n&sup0; = 3n² + n + 2\nAccording to the problem, the product of 15 and 16 is 312 in this base. We can write this in base 10 as:\n(n + 5)(n + 6) = 3n² + n + 2\nNow, expand the left side and solve for n:\nn² + 6n + 5n + 30 = 3n² + n + 2\nn² + 11n + 30 = 3n² + n + 2\nRearranging all terms to one side to form a quadratic equation:\n3n² − n² + n − 11n + 2 − 30 = 0\n2n² − 10n − 28 = 0\nDivide the entire equation by 2:\nn² − 5n − 14 = 0\nFactorizing the quadratic equation:\nn² − 7n + 2n − 14 = 0\nn(n − 7) + 2(n − 7) = 0\n(n − 7)(n + 2) = 0\nThis gives n = 7 or n = −2.\nSince a base must be a positive integer greater than the digits used in the numbers, n = 7.\nNote: Checking base 7, the maximum digit used in 15, 16, and 312 is 6, which is strictly less than the base 7. Thus, 7 is a valid base."
+  },
+  {
+   "n": 17,
+   "stem": "Find the highest power of 24 that perfectly divides 150!",
+   "options": [
+    "46",
+    "47",
+    "48",
+    "49"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the highest power of 24 that divides 150!, we first find the prime factorization of 24.\n24 = 2³ × 3.\nThis means we need to find the highest power of 8 (which is 2³) and the highest power of 3 in 150!. The limiting factor between the two will give us the maximum power of 24.\nStep 1: Find the highest power of 2 in 150!\nUsing Legendre's formula, we continuously divide 150 by powers of 2 and sum the integer quotients (ignoring remainders):\nPower of 2 = [150/2] + [150/4] + [150/8] + [150/16] + [150/32] + [150/64] + [150/128]\nPower of 2 = 75 + 37 + 18 + 9 + 4 + 2 + 1 = 146.\nSince 8 = 2³, the highest power of 8 in 150! is the highest power of 2 divided by 3:\nPower of 8 = [146 / 3] = 48.\nStep 2: Find the highest power of 3 in 150!\nSimilarly, we continuously divide 150 by powers of 3:\nPower of 3 = [150/3] + [150/9] + [150/27] + [150/81]\nPower of 3 = 50 + 16 + 5 + 1 = 72.\nStep 3: Find the highest power of 24\nWe have 48 available powers of 8, and 72 available powers of 3.\nTo form 24, we need one power of 8 and one power of 3. We are limited by the smaller availability.\nMaximum power of 24 = min(48, 72) = 48."
+  },
+  {
+   "n": 18,
+   "stem": "If a three digit number ‘abc’ has 2 factors (where a, b, c are digits), how many factors does the 6-digit number ‘abcabc’ have?",
+   "options": [
+    "16",
+    "24",
+    "18",
+    "30"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct option is A\n16\n'abc' has 2 factors.\nThis means 'abc' is a prime number (Only a prime number can have exactly 2 factors).\nNow, 'abcabc' = 'abc'×1001\n'abcabc' = 'abc' × 7 × 11 × 13\nSince 'abc' is prime we can write 'abcabc' as - p$^{1}$×7$^{1}$×11$^{1}$×13$^{1}$\nNo. of factors = (1+1) (1+1) (1+1) (1+1) = 16 factors."
+  },
+  {
+   "n": 19,
+   "stem": "A student was asked to find the sum of all positive rational numbers in their simplest form such that their denominator is 60 and their value is strictly between 0 and 1. What is the correct answer the student should obtain?",
+   "options": [
+    "8",
+    "16",
+    "12",
+    "30"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are asked to find the sum of all positive rational numbers in their simplest form such that their denominator is 60 and they lie strictly between 0 and 1.\nA rational number between 0 and 1 with denominator 60 can be written as p / 60, where 1 ≤ p < 60.\nFor the fraction to be in its simplest form, the numerator p and the denominator 60 must be coprime, meaning their greatest common divisor is 1: gcd(p, 60) = 1.\nFirst, let's find how many such numbers exist. This is given by Euler's Totient function, φ(60).\nPrime factorization of 60 = 2² × 3 × 5.\nφ(60) = 60 × (1 − 1/2) × (1 − 1/3) × (1 − 1/5)\nφ(60) = 60 × (1/2) × (2/3) × (4/5) = 16.\nThere are exactly 16 such numerators p that are coprime to 60.\nNow, notice a symmetry property: if a number p is coprime to 60, then (60 − p) is also coprime to 60.\nThis allows us to pair each valid fraction p / 60 with (60 − p) / 60.\nThe sum of each pair is:\np / 60 + (60 − p) / 60 = 60 / 60 = 1.\nSince there are 16 numbers in total, they can be grouped into exactly 16 ÷ 2 = 8 pairs.\nBecause each of the 8 pairs sums to 1, the total sum of all these rational numbers is:\n8 × 1 = 8."
+  },
+  {
+   "n": 20,
+   "stem": "Find the smallest four-digit number which when divided by 8, 9, 12, and 15 leaves a remainder of 3 in each case, but is completely divisible by 11.",
+   "options": [
+    "4323",
+    "1083",
+    "8283",
+    "3963"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the required number be N.\nWe are given that N leaves a remainder of 3 when divided by 8, 9, 12, and 15.\nThis means that (N − 3) must be completely divisible by each of these numbers, and hence divisible by their Lowest Common Multiple (LCM).\nStep 1: Find the LCM of 8, 9, 12, and 15\n- 8 = 2³\n- 9 = 3²\n- 12 = 2² × 3\n- 15 = 3 × 5\nLCM = 2³ × 3² × 5 = 8 × 9 × 5 = 360.\nSo, the general form of the number is N = 360k + 3, where k is an integer.\nStep 2: Use the divisibility condition for 11\nWe are given that N is completely divisible by 11. Therefore:\n360k + 3 ≡ 0 (mod 11)\nLet's simplify 360 modulo 11:\n360 = 330 + 22 + 8 = 11 × 32 + 8.\nSo, 360 ≡ 8 (mod 11).\nThe equation becomes:\n8k + 3 ≡ 0 (mod 11)\n8k ≡ −3 (mod 11)\nSince −3 is congruent to 8 modulo 11 (because 11 − 3 = 8), we can write:\n8k ≡ 8 (mod 11)\nDividing by 8 (since 8 and 11 are coprime), we get:\nk ≡ 1 (mod 11).\nSo, the possible values for k are 1, 12, 23, 34, etc.\nStep 3: Ensure N is a four-digit number\nWe need N to be the smallest four-digit number, meaning N ≥ 1000.\n- If k = 1: N = 360(1) + 3 = 363. (Not a four-digit number)\n- If k = 12: N = 360(12) + 3 = 4320 + 3 = 4323.\n4323 is a four-digit number. We can quickly verify its divisibility by 11 by checking the alternating sum of its digits:\n4 − 3 + 2 − 3 = 0, which is divisible by 11.\nTherefore, the smallest four-digit number satisfying all conditions is 4323."
+  }
+ ]
+}

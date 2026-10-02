@@ -1,0 +1,242 @@
+{
+ "url": "https://edurev.in/test/16315",
+ "title": "Test: Permutation, Combination & Probability",
+ "course": "CAT Exam › CAT Tests › CAT Preparation Course for Working Professionals › Test: Permutation, Combination & Probability - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "How many numbers with two or more digits can be formed with the digits 1,2,3,4,5,6,7,8,9, so that in every such number, each digit is used at most once and the digits appear in the ascending order?\n (2018)",
+   "options": [
+    "500",
+    "502",
+    "501",
+    "504"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As the digits appear in ascending order in the numbers, number of ways of forming a n-digit number using the 9 digits = $^{9}$C$_{n}$\nNumber of possible two-digit numbers which can be formed\n= $^{9}$C$_{2}$ + $^{9}$C$_{3}$ + $^{9}$C$_{4}$ + $^{9}$C$_{5}$ + $^{9}$C$_{6}$ + $^{9}$C$_{7}$ + $^{9}$C$_{8}$ + $^{9}$C$_{9}$\n= (1 + 1)$^{9}$ – ($^{9}$C$_{0}$ + $^{9}$C$_{1}$) = 2$^{9}$ – ($^{9}$C$_{0}$ + $^{9}$C$_{1}$) = 512 – (1 + 9) = 502"
+  },
+  {
+   "n": 2,
+   "stem": "The first n natural numbers, 1 to n, have to be arranged in a row from left to right. The n numbers are arranged such that there are an odd number of numbers between any two even numbers as well as between any two odd numbers. If the number of ways in which this can be done is 72, then find the value of n.\n (2016)",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "More than 8"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If n is even, i.e., say n =  2 m then the number of ways is 2 × m! × m!, i.e., m odd numbers in alternate places and m even numbers in alternate places.\nIf n is odd, i.e., say n = 2m + 1, then the number of ways = m!(m + 1)!\nHence, either 2(m!)$^{2}$ = 72 or m! (m + 1)! = 72 If 2(m!)$^{2}$ = 72 ⇒ m! = 6 ⇒ m = 3\nfor m!(m + 1)! = 72, there is no solution.\nHence m = 3, and n = 2m = 6."
+  },
+  {
+   "n": 3,
+   "stem": "If we arrange the letters of the word ‘KAKA’ in all possible ways, what is the probability that vowels will not be together in an arrangement?\n (2015)",
+   "options": [
+    "2/3",
+    "1/3",
+    "1/2",
+    "5/6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Letters of the word 'KAKA' can be arranged in\n\nIf we will take all vowels are together, then arrangements are\n 3 arrangements.\nSo, (6 – 3) = 3 arrangements, where vowels are not together.\nSo, required probability ="
+  },
+  {
+   "n": 4,
+   "stem": "Three persons - A, B and C - are playing the game of death. 3 bullets are placed randomly in a revolver having 6 chambers. Each one has to shoot himself by pulling the trigger once after which the revolver passes to the next person. This process continues till two of them are dead and the survivor of the game becomes the winner. What is the probability that B is the winner if A starts the game and A, B and C take turns in that order.\n (2015)",
+   "options": [
+    "0.33",
+    "0.3",
+    "0.25",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of the cases = $^{6}$C$_{3}$ = 20.\nThe favourable cases for B surviving are:\n\nRequired  probability = 6/20 = 0.3."
+  },
+  {
+   "n": 5,
+   "stem": "Amar, Akbar and Antony are three students in a class of 9 students. A class photo is taken. The number of ways in which it can be taken such that no two of Amar, Akbar and Antony are sitting together is:\n (2014)",
+   "options": [
+    "151200",
+    "120960",
+    "181440",
+    "241920"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First let the 6 other students be seated in 6 chairs.\nThe number of spaces between the 6 students = 7.\n∴ Amar, Akbar and Anthony can be seated in the 7 places in $^{7}$C$_{3}$ ways.\nThus, the number of ways in the class photo can be taken such that no two of Amar, Akbar and Anthony are sitting together is\n= $^{7}$C$_{3}$ × 3! × 6! = 151200."
+  },
+  {
+   "n": 6,
+   "stem": "If p is the probability of head turning up in the toss of a coin (not necessarily fair) and q is the probability of a tail turning up. Find the minimum possible value of  ⟦0⟧ \n (2014)",
+   "options": [
+    "4.25",
+    "2√5",
+    "2None of these",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/aaec064a-47e4-4754-8323-f75629c62b12_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/aaec064a-47e4-4754-8323-f75629c62b12_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "p + q = 1, i.e. q = 1 – p (0 = p, q = 1)\nNow when the sum of two variables is a constant then their multiplication is the maximum when they are equal.\nSo, pq will be maximum and   the\nminimum when p = q = 1/2.\nThus, the minimum value of X  = 0.25 + 4 = 4.25."
+  },
+  {
+   "n": 7,
+   "stem": "There are exactly sixty chairs around a circular table. There are some people sitting on these chairs in such a way that the next person to be seated around the table will have to sit next to someone. What is the least possible number of people sitting around the table currently?\n (2014)",
+   "options": [
+    "10",
+    "20",
+    "30",
+    "40"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If there are 60 chairs around a circular table, consider a scenario wherein there ae two chairs vacant between every two consecutive people. Thus, there will be exactly 20 people sitting and exactly 40 vacant seats between them and in such a scenario, next person coming to sit will have to sit next to someone."
+  },
+  {
+   "n": 8,
+   "stem": "In how many ways can 18 identical candies be distributed among 8 children such that the number of candies received by each child is a prime number?\n (2013)",
+   "options": [
+    "4",
+    "8",
+    "28",
+    "12"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since the number of candies received by each child must get at least 2 candies.\nOnce each child has received 2 candies, the remaining 2 candies should be distributed in such a maniner that the number of candies with any child after the distribution remains a prime number.\nThe remaining 2 candies are given to exactly two children in such a way that both the children receive one candy each.\nHence, the number of ways of distribution = $^{8}$C$_{2}$ = 28."
+  },
+  {
+   "n": 9,
+   "stem": "What is the probability that the product of two integers chosen at random has the same unit digit as the two integers?\n (2012)",
+   "options": [
+    "3/10",
+    "1/25",
+    "4/15",
+    "7/15"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An integer can end with any of ten digits = (0, 1, 2, ......9) but (0, 1, 5, 6) has same unit of ten product of two integers.\nSo, the probability of an integer ending with 0 or 1 or 5 or 6.\n\nand the probability of 2nd integer = 1/10\n∴  Required probability ="
+  },
+  {
+   "n": 10,
+   "stem": "A box contains five yellow and five green balls. A ball is picked from the box and is replaced by a ball of the other colour. For instance, if a green ball is picked then it is replaced by a yellow ball and vice-versa. The process is repeated ten times and then a ball is picked from the box. What is the probability that this ball is yellow?\n (2011)",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/570780da-ccf9-46cb-bd15-a2dcf64c5093_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/c42b06d4-e7be-4b28-8b7e-e9df9ea8b630_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/06eca2d5-39b5-4a98-8bee-e0867f218466_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/570780da-ccf9-46cb-bd15-a2dcf64c5093_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c42b06d4-e7be-4b28-8b7e-e9df9ea8b630_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/06eca2d5-39b5-4a98-8bee-e0867f218466_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": "The number of yellow balls initially in the box is the same as the number of green balls. None of the ten operations involved after this favour any particular colour between the two. So the probability of the final ball picked being yellow (p(Y)) must be the same as that of being green (p(G)).\nThus, p(Y) = p(G) and the ball picked should be either yellow or green, which means that p(Y) + p(G) = 1.\nHence, p(Y) = p(G) = 1/2"
+  }
+ ]
+}

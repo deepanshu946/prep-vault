@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/55104",
+ "title": "Important Questions Test: Number Series- 1",
+ "course": "CAT Exam › CAT Tests › Logical Reasoning (LR) & Data Interpretation (DI) › Important Questions Test: Number Series- 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A sequence is defined as a₁ = 2, a₂ = 1, and aₙ = aₙ₋₁ / aₙ₋₂ for n > 2. What is the value of a₂₀₂₆?",
+   "options": [
+    "1/2",
+    "1",
+    "2",
+    "1/4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the value of a₂₀₂₆, let us write down the first few terms of the sequence to identify any pattern.\nGiven:\na₁ = 2\na₂ = 1\nUsing the recurrence relation aₙ = aₙ₋₁ / aₙ₋₂ for n > 2:\na₃ = a₂ / a₁ = 1 / 2\na₄ = a₃ / a₂ = (1/2) / 1 = 1/2\na₅ = a₄ / a₃ = (1/2) / (1/2) = 1\na₆ = a₅ / a₄ = 1 / (1/2) = 2\na₇ = a₆ / a₅ = 2 / 1 = 2\na₈ = a₇ / a₆ = 2 / 2 = 1\nWe can see that a₇ = a₁ and a₈ = a₂. The terms start repeating in the exact same order.\nTherefore, the sequence is periodic with a period of 6.\nTo find a₂₀₂₆, we divide 2026 by the period 6:\n2026 = 6 × 337 + 4\nThe remainder is 4. This means the 2026th term is the same as the 4th term of the sequence.\na₂₀₂₆ = a₄ = 1/2"
+  },
+  {
+   "n": 2,
+   "stem": "A sequence is defined as T₁ = 7, T₂ₖ = T₂ₖ₋₁ + 3, and T₂ₖ₊₁ = T₂ₖ - 2 for all natural numbers k ≥ 1. What is the sum of the first 100 terms of this sequence?",
+   "options": [
+    "3300",
+    "3250",
+    "3400",
+    "3150"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us write down the first few terms of the sequence using the given rules:\nT₁ = 7\nT₂ = T₁ + 3 = 10\nT₃ = T₂ - 2 = 8\nT₄ = T₃ + 3 = 11\nT₅ = T₄ - 2 = 9\nT₆ = T₅ + 3 = 12\nWe need to find the sum of the first 100 terms. This sequence can be grouped into 50 pairs of consecutive terms: (T₁ + T₂), (T₃ + T₄), (T₅ + T₆), ..., (T₉₉ + T₁₀₀).\nLet's find the sum of each pair:\nPair 1: T₁ + T₂ = 7 + 10 = 17\nPair 2: T₃ + T₄ = 8 + 11 = 19\nPair 3: T₅ + T₆ = 9 + 12 = 21\nThe sums of the pairs form an Arithmetic Progression (AP): 17, 19, 21, ...\nIn this AP:\nFirst term (a) = 17\nCommon difference (d) = 2\nNumber of terms (n) = 50\nThe sum of an AP is given by Sₙ = (n / 2) × [2a + (n - 1)d].\nS₅₀ = (50 / 2) × [2(17) + (50 - 1)2]\nS₅₀ = 25 × [34 + 49 × 2]\nS₅₀ = 25 × [34 + 98]\nS₅₀ = 25 × 132 = 3300"
+  },
+  {
+   "n": 3,
+   "stem": "A sequence is defined as a₁ = a₂ = 53, and aₙ = aₙ₋₂ - 13 for all n ≥ 3. Let Sₙ be the sum of the first n terms of this sequence. Find the maximum possible value of Sₙ.",
+   "options": [
+    "260",
+    "269",
+    "270",
+    "271"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us write down the terms of the sequence given a₁ = a₂ = 53 and aₙ = aₙ₋₂ - 13 for n ≥ 3:\na₁ = 53\na₂ = 53\na₃ = a₁ - 13 = 40\na₄ = a₂ - 13 = 40\na₅ = a₃ - 13 = 27\na₆ = a₄ - 13 = 27\na₇ = a₅ - 13 = 14\na₈ = a₆ - 13 = 14\na₉ = a₇ - 13 = 1\na₁₀ = a₈ - 13 = 1\na₁₁ = a₉ - 13 = -12\na₁₂ = a₁₀ - 13 = -12\nThe sequence is: 53, 53, 40, 40, 27, 27, 14, 14, 1, 1, -12, -12, ...\nWe are asked to find the maximum possible value of the sum Sₙ.\nSₙ increases as long as we add positive terms. Once we start adding negative terms (from a₁₁ onwards), the sum will decrease.\nTherefore, to maximize the sum, we must add all the positive terms up to the 10th term.\nMax Sₙ = S₁₀ = a₁ + a₂ + a₃ + a₄ + a₅ + a₆ + a₇ + a₈ + a₉ + a₁₀\nS₁₀ = 2 × (53 + 40 + 27 + 14 + 1)\nS₁₀ = 2 × 135 = 270"
+  },
+  {
+   "n": 4,
+   "stem": "The n-th term of a sequence is given by Tₙ. If T₁ = 2, T₂ = 15, T₃ = 41, T₄ = 80, and the sequence of differences (Tₙ - Tₙ₋₁) forms an arithmetic progression, find the value of T₂₀.",
+   "options": [
+    "2472",
+    "2470",
+    "2362",
+    "2542"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the differences between consecutive terms be Dₙ = Tₙ₊₁ - Tₙ.\nGiven the first few terms:\nT₁ = 2\nT₂ = 15 (Difference D₁ = 15 - 2 = 13)\nT₃ = 41 (Difference D₂ = 41 - 15 = 26)\nT₄ = 80 (Difference D₃ = 80 - 41 = 39)\nThe sequence of differences is 13, 26, 39, ..., which is an Arithmetic Progression (AP) whose k-th term is 13k.\nWe can express the n-th term Tₙ as the sum of the first term and the first (n - 1) differences:\nTₙ = T₁ + (D₁ + D₂ + ... + Dₙ₋₁)\nTₙ = 2 + (13 × 1 + 13 × 2 + ... + 13 × (n - 1))\nTₙ = 2 + 13 × [1 + 2 + ... + (n - 1)]\nUsing the sum of the first (n - 1) natural numbers, the formula for Tₙ becomes:\nTₙ = 2 + 13 × [(n - 1)n / 2]\nTo find T₂₀, we substitute n = 20:\nT₂₀ = 2 + 13 × [(19 × 20) / 2]\nT₂₀ = 2 + 13 × 190\nT₂₀ = 2 + 2470 = 2472"
+  },
+  {
+   "n": 5,
+   "stem": "The first five terms of a sequence are 6, 11, 21, 36, and 56. Assuming the established pattern continues, what is the sum of the first 20 terms of this sequence?",
+   "options": [
+    "6550",
+    "6650",
+    "6770",
+    "6890"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us examine the difference between consecutive terms in the given sequence:\n6, 11, 21, 36, 56, ...\n11 - 6 = 5\n21 - 11 = 10\n36 - 21 = 15\n56 - 36 = 20\nThe differences form an arithmetic progression: 5, 10, 15, 20, ..., which can be written as 5k.\nThe n-th term of the sequence can be obtained by adding the sum of the first (n-1) differences to the first term:\nTₙ = T₁ + 5 × [1 + 2 + 3 + ... + (n - 1)]\nTₙ = 6 + 5 × [(n - 1)n / 2] = 6 + 2.5(n² - n)\nWe need to find the sum of the first 20 terms (S₂₀):\nS₂₀ = ∑ (from n=1 to 20) Tₙ\nS₂₀ = ∑ [6 + 2.5(n² - n)] = 20 × 6 + 2.5 × [∑n² - ∑n]\nUsing the summation formulas for the first 20 natural numbers:\n∑n = 20 × 21 / 2 = 210\n∑n² = 20 × 21 × 41 / 6 = 2870\nSubstitute these values into the sum equation:\nS₂₀ = 120 + 2.5 × [2870 - 210]\nS₂₀ = 120 + 2.5 × 2660\nS₂₀ = 120 + 6650 = 6770"
+  },
+  {
+   "n": 6,
+   "stem": "The first five terms of a sequence are T₁ = 1, T₂ = 4, T₃ = 10, T₄ = 22, and T₅ = 46. Assuming the pattern continues, how many among the first 100 terms of this sequence are exactly divisible by 5?",
+   "options": [
+    "20",
+    "24",
+    "25",
+    "30"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us analyze the differences between consecutive terms:\nT₂ - T₁ = 4 - 1 = 3\nT₃ - T₂ = 10 - 4 = 6\nT₄ - T₃ = 22 - 10 = 12\nT₅ - T₄ = 46 - 22 = 24\nThe differences form a geometric progression: 3, 6, 12, 24, ... where the first term is 3 and the common ratio is 2.\nThe k-th difference is 3 × 2ᵏ⁻¹.\nThe n-th term of the sequence Tₙ can be written as:\nTₙ = T₁ + (Sum of the first n-1 differences)\nTₙ = 1 + [3 × (2⁰ + 2¹ + 2² + ... + 2ⁿ⁻²)]\nUsing the sum formula for a geometric progression, the sum inside the bracket is (2ⁿ⁻¹ - 1) / (2 - 1) = 2ⁿ⁻¹ - 1.\nTₙ = 1 + 3(2ⁿ⁻¹ - 1) = 3 × 2ⁿ⁻¹ - 2.\nWe need to find how many terms Tₙ are divisible by 5, meaning Tₙ ≡ 0 (mod 5).\n3 × 2ⁿ⁻¹ - 2 ≡ 0 (mod 5)\n3 × 2ⁿ⁻¹ ≡ 2 (mod 5)\nMultiply both sides by 2 (since 2 × 3 = 6 ≡ 1 mod 5):\n2ⁿ⁻¹ ≡ 4 (mod 5)\nLet us observe the powers of 2 modulo 5:\n2⁰ = 1 ≡ 1\n2¹ = 2 ≡ 2\n2² = 4 ≡ 4\n2³ = 8 ≡ 3\n2⁴ = 16 ≡ 1 (the cycle repeats every 4 powers)\nThus, 2ⁿ⁻¹ ≡ 4 (mod 5) happens when the exponent (n - 1) leaves a remainder of 2 when divided by 4.\nn - 1 = 4k + 2 ⇒ n = 4k + 3, where k = 0, 1, 2, ...\nThe values of n are 3, 7, 11, 15, ..., up to the largest such value ≤ 100.\nThis forms an AP with the first term 3 and common difference 4. To find the number of terms up to 99:\n99 = 3 + (N - 1) × 4\n96 = (N - 1) × 4\nN - 1 = 24 ⇒ N = 25"
+  },
+  {
+   "n": 7,
+   "stem": "Let Pₙ represent the n-th prime number, where P₁ = 2, P₂ = 3, and so on. A sequence Sₙ is defined as Sₙ = Pₙ₊₁ - Pₙ for all positive integers n. Which of the following numbers can never appear in the sequence Sₙ?",
+   "options": [
+    "1",
+    "6",
+    "7",
+    "14"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The sequence Pₙ represents the prime numbers: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, ...\nThe sequence Sₙ represents the difference between consecutive prime numbers: Sₙ = Pₙ₊₁ - Pₙ.\nLet us analyze the parity (even or odd nature) of the primes.\nThe first prime P₁ = 2 is the only even prime. All other prime numbers (P₂, P₃, P₄, ...) are odd numbers.\nFor n = 1:\nS₁ = P₂ - P₁ = 3 - 2 = 1.\nFor any n > 1:\nBoth Pₙ₊₁ and Pₙ will be odd primes. The difference between any two odd numbers is always an even number.\nTherefore, for n > 1, Sₙ must be an even number. This implies that no odd number other than 1 can ever appear in the sequence Sₙ.\nChecking the options, 7 is an odd number and thus can never be a value of Sₙ.\nNote: Even numbers like 6 (e.g., 29 - 23) and 14 (e.g., 127 - 113) do regularly appear in Sₙ."
+  },
+  {
+   "n": 8,
+   "stem": "Consider an arithmetic progression with the first term 9 and common difference 7. If the sequence is extended indefinitely, what is the arithmetic mean of the first 34 terms in the sequence that are perfectly divisible by 3?",
+   "options": [
+    "345.5",
+    "355.5",
+    "360",
+    "365.5"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given sequence is an arithmetic progression (AP) with:\nFirst term (a) = 9\nCommon difference (d) = 7\nThe n-th term of this sequence is Aₙ = 9 + (n - 1) × 7.\nWe are looking for terms that are perfectly divisible by 3, which means Aₙ ≡ 0 (mod 3).\n9 + 7(n - 1) ≡ 0 (mod 3)\nSince 9 ≡ 0 (mod 3) and 7 ≡ 1 (mod 3), the congruence simplifies to:\nn - 1 ≡ 0 (mod 3) ⇒ n = 3k - 2 (for k = 1, 2, 3, ...)\nThis means the 1st, 4th, 7th, 10th... terms of the original AP are divisible by 3.\nLet us find the first few such terms to form a new sequence:\nFor k = 1 (n = 1): Term = 9\nFor k = 2 (n = 4): Term = 9 + 3 × 7 = 30\nFor k = 3 (n = 7): Term = 9 + 6 × 7 = 51\nThis new sequence of terms divisible by 3 is also an AP with:\nFirst term (A) = 9\nCommon difference (D) = 21\nWe need the arithmetic mean of the first 34 terms of this new AP. For an AP, the arithmetic mean of the first N terms is simply the average of the 1st term and the N-th term:\nMean = [A + A₃₄] / 2 = [A + {A + (34 - 1)D}] / 2\nMean = A + (33 / 2)D\nMean = 9 + 16.5 × 21\nMean = 9 + 346.5 = 355.5"
+  },
+  {
+   "n": 9,
+   "stem": "Sequence X is an arithmetic progression with the first term 2 and a common difference of 6. Sequence Y is an arithmetic progression with the first term 4 and a common difference of 7. What is the sum of the first 20 terms that are common to both sequences?",
+   "options": [
+    "8460",
+    "8520",
+    "8620",
+    "8740"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let's write down the first few terms of both Arithmetic Progressions (APs) to find their common terms.\nSequence X (first term = 2, common difference = 6):\n2, 8, 14, 20, 26, 32, 38, 44, 50, ...\nSequence Y (first term = 4, common difference = 7):\n4, 11, 18, 25, 32, 39, 46, 53, ...\nThe first term common to both sequences is 32.\nThe sequence of common terms will also form an AP. Its common difference will be the Least Common Multiple (LCM) of the common differences of the two original sequences.\nLCM(6, 7) = 42.\nThus, the common terms form a new AP with:\nFirst term (a) = 32\nCommon difference (d) = 42\nWe need to find the sum of the first 20 terms (S₂₀) of this new AP.\nSₙ = (n / 2) × [2a + (n - 1)d]\nS₂₀ = (20 / 2) × [2(32) + (20 - 1)42]\nS₂₀ = 10 × [64 + 19 × 42]\nS₂₀ = 10 × [64 + 798]\nS₂₀ = 10 × 862 = 8620"
+  },
+  {
+   "n": 10,
+   "stem": "A sequence is given by the formula Tₙ = (25 - n)² for all natural numbers n. What is the sum of all the unique values generated by Tₙ as n varies from 1 to 49?",
+   "options": [
+    "4900",
+    "9800",
+    "4800",
+    "9600"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The sequence is given by the formula Tₙ = (25 - n)² for n ranging from 1 to 49.\nLet's find the values generated by this formula:\nFor n = 1: T₁ = (25 - 1)² = 24²\nFor n = 2: T₂ = (25 - 2)² = 23²\n...\nFor n = 24: T₂₄ = (25 - 24)² = 1²\nFor n = 25: T₂₅ = (25 - 25)² = 0²\nFor n = 26: T₂₆ = (25 - 26)² = (-1)² = 1²\n...\nFor n = 49: T₄₉ = (25 - 49)² = (-24)² = 24²\nNotice that the sequence produces perfect squares decreasing from 24² down to 0², and then increasing back up to 24².\nThe question asks for the sum of all the unique values generated. The set of unique values is {0², 1², 2², 3², ..., 24²}.\nWe need to calculate the sum of the squares of the first 24 natural numbers (since 0² = 0, it doesn't affect the sum).\nThe formula for the sum of the squares of the first k natural numbers is:\nSum = k(k + 1)(2k + 1) / 6\nFor k = 24:\nSum = 24 × 25 × [2(24) + 1] / 6\nSum = 24 × 25 × 49 / 6\nSum = 4 × 25 × 49\nSum = 100 × 49 = 4900"
+  }
+ ]
+}

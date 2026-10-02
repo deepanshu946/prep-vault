@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/4768",
+ "title": "Test: Permutation & Combination- 4",
+ "course": "CAT Exam › CAT Tests › CAT Mock Test Series and 500+ Practice Tests 2026 › Test: Permutation & Combination- 4 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Direction for questions 1 to 2 : Read passage below and solve the questions based on it.\n Tn a horticultural show, a participant arranged a total of 1000 fruits of four types in a long straight line He first placed one apple, then two mangoes, three oranges, four custard apples, five apples, six mangoes, seven oranges, eight custard apples and so on (with apples followed by mangoes, oranges, custard apples in that order) uplo the 1000th fruit.\n What was the 1000th fruit?",
+   "options": [
+    "Apple",
+    "Mango",
+    "Orange",
+    "Custard apple"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the type of the 1000th fruit, let's analyze the pattern of fruit placement:\nSequence of Fruits: The fruits are placed in the following repeating order:\nApples\nMangoes\nOranges\nCustard apples\n\nNumber of Fruits Placed: The number of fruits increases by one with each placement:\n1 fruit, then 2 fruits, then 3 fruits, and so on.\n\nSteps and Cumulative Fruits:\nStep 1: 1 Apple (Total fruits: 1)\nStep 2: 2 Mangoes (Total fruits: 3)\nStep 3: 3 Oranges (Total fruits: 6)\nStep 4: 4 Custard apples (Total fruits: 10)\nStep 5: 5 Apples (Total fruits: 15)\n...\nThe cumulative total of fruits after each step is calculated using the formula Sn=n(n+1)2S_n = \\frac{n(n+1)}{2}Sn​=2n(n+1)​, where nnn is the step number.\n\nFinding the Step Containing the 1000th Fruit:\nCalculate cumulative totals until reaching or surpassing 1000:Step 44: Total fruits = 990\nStep 45: Total fruits = 1035\n\nThe 1000th fruit falls within Step 45.\n\nDetermining the Fruit Type at Step 45:\nThe fruit types repeat every 4 steps:If nmod  4=1n \\mod 4 = 1nmod4=1: Apples\nIf nmod  4=2n \\mod 4 = 2nmod4=2: Mangoes\nIf nmod  4=3n \\mod 4 = 3nmod4=3: Oranges\nIf nmod  4=0n \\mod 4 = 0nmod4=0: Custard apples\n\nFor Step 45, 45mod  4=145 \\mod 4 = 145mod4=1, so the fruit is Apples.\n\nCalculating the Position of the 1000th Fruit in Step 45:\nFruits from 991 to 1035 are placed in Step 45.\nThe 1000th fruit is the 10th apple placed in this step."
+  },
+  {
+   "n": 2,
+   "stem": "Direction for questions 1 to 2: Read passage below and solve the questions based on it.\n In a horticultural show, a participant arranged a total of 1000 fruits of four types in a long straight line He first placed one apple, then two mangoes, three oranges, four custard apples, five apples, six mangoes, seven oranges, eight custard apples and so on (with apples followed by mangoes, oranges, custard apples in that order) uplo the 1000th fruit.\n Q.\n What was the position of the 100th Mango?",
+   "options": [
+    "387",
+    "437",
+    "417",
+    "363"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Fruits are ordered like 1. Apple 2. Mangoes 3 Oranges 4. Custard apple Fruits arc being pul up first one. then two, then three, then four and so oil.\nMangoes will come like 2, 6, 10, 14 etc. 100th mango will come 2 + 6 + 10 + 14 + 18 + 22 + 26 + 2= 100\n100th mango will come in its 8th turn.\nBefore that apple must have got its 8th turn, orange and custard apple must have got their 7th turn.\nTotal apples displayed till now = 1 + 5 + 9 + ... + 29= 120\nTotal oranges displayed till now = 3 + 7+11 + ... +27=105\nTotal custard apples displayed till now = 4 + 8+ 12 + ... +28= 112\nSo, total fruits displayed till now (other than mangoes) = 337\nSo, the position of the 100th mango = 437"
+  },
+  {
+   "n": 3,
+   "stem": "Consider S = (1, 2, 3,... 10). In how many ways two numbers from S can be selected so that the sum of the numbers selected is a double digit number?",
+   "options": [
+    "36",
+    "16",
+    "29",
+    "$^{9}$C$_{2}$ - $^{5}$C$_{2}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, S=(1, 2, 3, …,10).\nTwo numbers from S are to be selected, such that the sum of the numbers selected is a double-digit number.\nIf one of the selected number is 10, then, the other number can be any one of 1, 2, 3, ..., 9. So, the number of ways =9.\nIf one of the selected number is 9, then, the other number can be any one of 1, 2, 3, ..., 8. So, the number of ways =8.\nIf one of the selected number is 8, then, the other number can be any one of 2, 3, ..., 7. So, the number of ways =6.\nIf one of the selected number is 7, then, the other number can be any one of 3, 4, ..., 6. So, the number of ways =4.\nIf one of the selected number is 6, then, the other number can be any one of 4, 5. So, the number of ways =2.\n⇒ Total number of ways =9+8+6+4+2=29\nHence, the correct answer is 29."
+  },
+  {
+   "n": 4,
+   "stem": "Find the number of non-negative integer solutions to the system of equations a + b + c + d + e = 20 and a + b + c = 5 is",
+   "options": [
+    "240",
+    "336",
+    "672",
+    "1008"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given a + b + c + d+ e = 20 ...(1)\na + b + c = 5 ... (2)\nGiven, system of equations is equivalent to a + b + c = 5 ...(3)\nand d+ e = 15\nNumber non-negative integral solutions of equation (3)"
+  },
+  {
+   "n": 5,
+   "stem": "In a test of 10 multiple choice questions of one correct answer, each having 4 alternative answers, then the number of ways to put ticks at random for the answers to all the questions is",
+   "options": [
+    "4$^{10}$",
+    "10$^{4}$",
+    "4$^{10}$-4",
+    "10$^{4}$-10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Each of the questions can be answered in 4 ways. So, 10 questions can be answered in 4$^{10}$ ways."
+  },
+  {
+   "n": 6,
+   "stem": "IfN be an element of the set A= {1,2,3,5,6,10,15,30} and P, Q and R are integers such that PQR = N, then the number of positive integral solutions of PQR = N, is",
+   "options": [
+    "32",
+    "64",
+    "96",
+    "128"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is nothing but the application of the concept of number of factors (see Number System)."
+  },
+  {
+   "n": 7,
+   "stem": "Number of ways in which n distinct things can be distributed among n persons so that atleast one person does not get anything is 232. Find n.",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "n$^{n}$ - n! = 232. Use options now."
+  },
+  {
+   "n": 8,
+   "stem": "The number of employees in a nationalised bank in a small town is 10, out of which 4 are female and the rest male. A committee of 5 is to be formed. If m be the number of ways to form such a committee in which there is atleast one female employee and n be the number of ways to form such a committee whichincludes at least two male employees, then find the ratio m:n.",
+   "options": [
+    "3:2",
+    "5:1",
+    "1:1",
+    "0.8:0.9"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Now take different cases to fulfill the conditions given."
+  },
+  {
+   "n": 9,
+   "stem": "In how many ways 4 men and 4 women can be seated in a row so that men and women are alternate?",
+   "options": [
+    "28",
+    "36",
+    "4!.4!",
+    "2.4!.4!"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 10,
+   "stem": "There were two women participating in a chess tournament. Every participant played two games with the other participates. The number of games that the men played among themselves proved to exceed by 66 number of games that the men played with the women. The number of participants is",
+   "options": [
+    "6",
+    "11",
+    "16",
+    "13"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let there be n men participants. \nThen the number of games that the men play between themselves is 2×nC2​ and the number of games that the men played with the women is 2×(2n).\n∴2×nC2​−2×2n=66 (by hypothesis)\nor n2−5n−66=0 or n=11\nHence, the number of participants is 11 men + 2 women =13."
+  },
+  {
+   "n": 11,
+   "stem": "A tea party is arranged for 16 people along the two sides of a long table with 8 chairs on each side. Four men wish to sit on one particular side and two on the other side. In how many ways can they be seated?",
+   "options": [
+    "10C$^{4}$x 8!",
+    "$^{10}$P$_{4}$x (8!)$^{2}$",
+    "10C4 x (8!)$^{2}$",
+    "4! x 2! x (8!)$^{2}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Four persons have chosen to sit on one particular side (assume side A) and two persons on the other side (assume side B). So, we are supposed to select four persons for side A from the remaining 10 persons and remaining six persons will be sitting on side B. Number of ways 4 persons can be selected from 10 persons = $^{10}$C$_{4}$\n$_{Number of ways 6 persons can be selected from the remaining 6 persons = ^6C6}$\n$_{Number of ways 8 persons can be arranged on side A = 8!Number of ways 8 persons can be arranged on side B = 8!Total number of ways = ^10C4 x ^6C6 x 8! x 8!}$"
+  },
+  {
+   "n": 12,
+   "stem": "There are 12 intermediate stations between two places A and B. In how many ways can a train be made to stop at 4 of these 12 intermediate stations that no two stations are consecutive?",
+   "options": [
+    "$^{15}$C$_{3}$",
+    "$^{11}$C$_{3}$",
+    "$^{9}$C$_{4}$",
+    "$^{9}$C$_{3}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "L et S 1, S2, . . . , S8 denote the stations w here the train does not stop. The four stations where the train stops should be at any four of the nine places indicated by cross."
+  },
+  {
+   "n": 13,
+   "stem": "If the number of ways in which n different things can be distributed among n persons so that at least one person does not get any thing is 232 then what is the value of vfl",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of ways in which n things are distributed among n persons such that every person gets one thing is n!\nThe total number of ways of distributing n things among n people where each person can get any number of things is n$^{n}$\nTherefore, the total number of ways in which n things are distributed among n persons such that at least one person gets nothing is n$^{n}$−n!\n∴n$^{n}$−n!=232\nThere is no general method of solving this equation. By trial and error\n2$^{2}$−2!=2\n3$^{3}$−3!=21\n4$^{4}$−4!=232\n∴n=4"
+  },
+  {
+   "n": 14,
+   "stem": "How many three-digit numbers with distinct digits can be formed such that the product of the digits is the cube of a positive integer?",
+   "options": [
+    "21",
+    "24",
+    "36",
+    "30"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "In how many ways is it possible to choose a white square and a black square on a chessboard so that the squares must not lie in the same row or column?",
+   "options": [
+    "56",
+    "896",
+    "60",
+    "768"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First a black square can be selected in 32 ways. Out of remaining rows and columns, 24 white squares remain. 1 white square can them be chosen in 24 ways. So total no. of ways of selection is 32*24 = 768"
+  }
+ ]
+}

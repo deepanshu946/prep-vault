@@ -1,0 +1,236 @@
+{
+ "url": "https://edurev.in/test/1801",
+ "title": "Test: Functions- 1",
+ "course": "CAT Exam › CAT Tests › Quantitative Aptitude (Quant) › Test: Functions- 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "f (x*y) = f(x) + f(y)\n f(2401) = 10/3 and f(729) = 18\n then f(343 * √3) = ?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, f(2401) = 10/3\n⇒ f(49*49) = 10/3 \n⇒ f(49) + f(49) = 10/3 \n⇒ 2 * f(49) = 10/3\n⇒ 2 * f(7*7) = 10/3 \n⇒ 2 * [f(7) + f(7)] = 10/3  \n⇒ 4 * f(7) = 10/3\n⇒ f(7) = 5/6\nAlso given that, f(729) = 18\n⇒ f(3$^{6}$) = 18  \n⇒ f((√3)$^{12}$) = 18\nf(√3)$^{12}$) can be re-written as:   f [(√3)$^{6}$ * (√3)$^{6}$)] = f [(√3)$^{6}$]+ f [(√3)$^{6}$]\nf [(√3)$^{6}$)] can be re-written as: f [(√3)$^{3}$ * (√3)$^{3}$] = f [(√3)$^{3}$)] + f [(√3)$^{3}$] \nf((√3)$^{3}$) can be re-written as: f [(√3)$^{2}$ * √3)] = f((√3)$^{2}$) + f((√3))\nf(√3)$^{2 }$can be re-written as: f(√3 * √3) =  f(√3) + f(√3)\nSo, f(√3)$^{12}$) can also be expressed as: \nf(√3) + f(√3) + f(√3) + f(√3) + ... upto 12 terms = 12 * f(√3)\nSo, 12 * f(√3) = 18\n⇒ f(√3) = 3/2\nSo, f(343 * √3) =  f(343) + f(√3)\n = f(7$^{3}$) + f(√3)\n= 3*f(7) + f(√3)\n= 3 * 5/6 + 3/2 \n= 4"
+  },
+  {
+   "n": 2,
+   "stem": "If f(x) = 2x+2 what is f(f(3))?",
+   "options": [
+    "18",
+    "20",
+    "22",
+    "24"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is very simple :\nf(x) = 2x+2 \nf(3) = 2*3+2=8\nf(f(3))= 2*f(3)+2\n       = 2*8+2\n       = 18\nHence (A) is the answer"
+  },
+  {
+   "n": 3,
+   "stem": "A certain function f satisfies the equation f(x)+2*f(6-x) = x for all real numbers x. The value of f(1) is",
+   "options": [
+    "3",
+    "5",
+    "0",
+    "-3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here's the Solution :\nf(1)+2*f(6-1)=1......... (1)\nf(5)+2*f(6-5)=5......... (2)\nSubstituting we have (2) in (1) we have :-\n-3f(1)=-9,\nHence answer f(1)=3.\nHence (A) is the correct answer."
+  },
+  {
+   "n": 4,
+   "stem": "Let f(x) be a function satisfying f(x) f(y) = f (xy) for all real x, y. If f (2) = 4, then what is the value of f (1/2)?",
+   "options": [
+    "0",
+    "1/4",
+    "1/2",
+    "1",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find f(1/2).\nAccording to the question, f(x) * f(y) = f(xy).\nSo, f(2) * f(1/2) = f(2*1/2) = f(1).                        ----------------(i)\nBut we do not know f(1).\nUsing the same formula, f(1)*f(2) = f(1*2) ;\ni.e. f(1)*f(2) = f(2)  f(1) = 1.\nSubstituting for f(1) in (i), we get f(2) * f(1/2) = 1.\nf(2) = 4, so f(1/2) = 1/4."
+  },
+  {
+   "n": 5,
+   "stem": "For two positive integers a and b define the function h(a,b) as the greatest common factor (G.C.F) of a, b. Let A be a set of n positive integers. G(A), the G.C.F of the elements of set A is computed by repeatedly using the function h. The minimum number of times h is required to be used to compute G is",
+   "options": [
+    "n/2",
+    "n-1",
+    "n",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let A = { a$_{1}$, a$_{2}$, a$_{3}$, a$_{4}$, ................, a$_{n }$}\nInitially, the function 'h' is applied to a1 and a2 and obtain a G.C.F.\nNow, the function 'h' is applied to the HCF of a$_{1}$ and a$_{2}$ and the next number a$_{3}$. This process is continued till the last number.\n\nThe final G.C.F is the G.C.F of the set A and the number of times we used the function 'h' is 1 [for a1 & a2 ] + (n-2) [for the rest of the values] i.e n-1."
+  },
+  {
+   "n": 6,
+   "stem": "Let f (x) = max (2x + 1, 3 − 4x), where x is any real number. Then the minimum possible value of f(x) is :-",
+   "options": [
+    "1/3",
+    "1/2",
+    "2/3",
+    "4/3",
+    "5/3"
+   ],
+   "site_answer": [
+    4
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f(x) is the maximum value of 2x + 1 and 3 – 4x.\nHere, we see that in 1 place, x is added to something else, while in the other equation (3 – 4x), x is subtracted from something else.\nSo, in the 1st equation, as x goes higher, f(x) will become bigger, while in the second case, when x goes bigger, the value of f(x) goes smaller, and it will be vice-versa when x goes lower.\nSo, we need to find an optimum solution, which we can obtain by equating both the equations.\n2x + 1 = 3 – 4x. On solving, we get x = 1/3 and f(x) = 5/3.\nIf we put any value more than 1/3, 2x + 1 becomes high, and f(x) increases.\nIf we put any value less than 1/3, 3 – 4x becomes high, and f(x) increases.\nSo, for x = 1/3, f(x) = 5/3 is the minimum possible value."
+  },
+  {
+   "n": 7,
+   "stem": "A quadratic function f(x) attains a maximum of 3 at x = 1. The value of the function at x = 0 is 1. What is the value of f(x) at x = 10 ?",
+   "options": [
+    "-119",
+    "-159",
+    "-110",
+    "-180",
+    "-105"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let, the quadratic equation be ax$^{2}$ + bx + c. So, f(x) = ax$^{2}$ + bx + c\nAt x = 0, the value of function is 1.\nx = 0, f(x) = 1\nax$^{2}$ + bx + c = a * 0 + b * 0 + c = c\nc = 1.\nAt x = 1, f(x) = 3\nx = 1, f(x) = 3\na *1 + b * 1 + c = 3\nSince c = 1, a + b = 2.\nAlso, we know that f(x) is maximum when x = 1. If f(x) is maximum, (dx/dt)(f(x)) = 0 \nDifferentiating f(x), we have d/dt (ax$^{2}$ + bx + c) = 2ax + b\nAt x = 1, 2ax + b = 0.\n2a + b = 0.\nb = -2a.\nSubstituting we have a + b = 2, or a + -2a = 2.  a = -2. So, b = 4.\nSo the equation is -2x$^{2}$ + 4x + 1. \nAt x = 10, the value is -2 * 100 + 4 * 10 + 1 i.e -159."
+  },
+  {
+   "n": 8,
+   "stem": "A function f(x) satisfies f(1) = 3600, and f(1) + f(2) +...+ f(n) = n² f(n), for all positive integers n > 1. What is the value of f(9) ?",
+   "options": [
+    "80",
+    "240",
+    "200",
+    "100",
+    "120"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f(1) = 3600 ,  f(1) + f(2) = 4 * f(2).  \nf(2) = f(1)/3.   We can write this as f(2) = f(1) * 1/3.\nNow, f(1) + f(2) + f(3) = 9 * f(3).\nf(3) = f(1) + f(2) / 8. We know f(2) = f(1) / 3.\nSo, f(3) = f(1) + (f(1)/3) / 8.\nWe can write this as f(3) = f(1) *1/3 * 2/4. Since we already have f(1) * 1/3, we write it in such a way that the equation has f(1) * 1/3 and then what comes rest, so that we can generalize\nCalculating similarly for f(4), we get f(4) = f(1) * 1/3 * 2/4 * 3/5.\nSo, f(9) will be f(1) * 1/3 * 2/4 * 3/5 * 4/6 * 5/7 *6/8 * 7/9 * 8/10.\n=> f(9) = (f(1) * 1 * 2) / (9 *10).\n=> f(9) = 3600 * 2/ 9 * 10 = 80."
+  },
+  {
+   "n": 9,
+   "stem": "Let g (x) be a function such that g (x + 1) + g (x – l) = g (x) for every real x. Then for what value of p is the relation g (x + p) = g (x) necessarily true for every real x ?",
+   "options": [
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, g (x+1) = g (x) – g (x-1)\nLet g (x) = p and g (x-1) = q.\nThen,  g (x+1) =  g (x) – g (x-1)  =  p – q\ng (x+2) = g (x+1) – g (x)  =  p – q – p = -q\ng (x+3) = g (x+2) – g (x+1) = -q-p + q  = -p\ng (x+4) = g (x+3) – g (x+2)  = q - p\ng (x+5) = g (x+4) – g (x+3)  = q –p +p  = q = g (x-1)\nSo, we see g (x+5) = g (x-1).\nThus, entry repeats after 6 times i.e p = 6."
+  },
+  {
+   "n": 10,
+   "stem": "Let f(x) = x$^{2 }$+ ax + b and g(x) = f(x + 1) − f(x - 1). If f(x) ≥ 0 for all real x and g(20) = 72, then the smallest possible value of b is",
+   "options": [
+    "16",
+    "4",
+    "1",
+    "0"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

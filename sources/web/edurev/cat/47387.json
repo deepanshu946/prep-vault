@@ -1,0 +1,198 @@
+{
+ "url": "https://edurev.in/test/47387",
+ "title": "CAT Previous Year Questions: Arrangements (June 12)",
+ "course": "CAT Exam › CAT Tests › Daily Test for CAT Preparation › CAT Previous Year Questions: Arrangements (June 12) - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the total number of coins in all the boxes in the 3rd row?",
+   "options": [
+    "36",
+    "30",
+    "15",
+    "45"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Each box has three sacks. We will consider three values for each sacks representing the number of coins in each sack in ascending order.\nTable 1: Medians of C1R2, C1R3, C2R1 and C3R1 are given. If numbers of coins in each sack is written in ascending order for all boxes, these medians will be the middle value.\nMedian for C2R1 is 9, hence the third value must be 9.\n\nTable 2: \nThe number given represents the number of sacks having more than 5 coins. We can represent this information as follows:\n\nC2R1: The sum of coins so far is 9 + 9 = 18.\n*Exactly one condition is satisfied i.e., highest number coins in a sack is 9.\nThe first sack should have coins less than 5 and the average should be an integer.\nThis is possible only when the first sack has 3 coins.\n∴ Average number of coins/sack = (3 + 9 + 9)/3 = 7\nC2R3: Median has to be greater than 5, hence condition 2 cannot be satisfied, hence conditions 1 and 3 have to be satisfied.\nThe first and third sacks have 1 and 9 coins respectively.\nThe second sack has more than 5 coins, such that the average is an integer. This is only possible when it has 8 coins.\n∴ Average number of coins/sack = (1 + 8 + 9)/3 = 6\nC2R2: If median is one, then first sack will also have 1 coin which would satisfy 2 of the given conditions, hence median cannot be 1.\nSince all the values are less than or equal to 5, condition 3 cannot be satisfied.\nHence, the only condition that can be satisfied is the first condition that lowest number of coins is 1.\nC1R2: **At least 2 conditions should be satisfied.\nThe median cannot be 1, hence the conditions to be satisfied are 1st and 3rd.\n∴ Frist sack has 1 coin and third sack has 9 coins.\n∴ Average number of coins/sack = (1 + 2 + 9)/3 = 4\nC1R3: All sacks have more than 5 coins, hence condition 1 and 2 cannot be satisfied.\nHence, the only condition that can be satisfied is that the third sack has 9 coins.\nNow, the two sacks have combined 8 + 9 = 17 coins.\nThe total should be a multiple of 3 (average is an integer), and the first sack has more than 5 coins. This is possible only when the third sack has 7 coins.\n∴ Average number of coins/sack = (7 + 8 + 9)/3 = 8\nC1R1: Since 2 conditions need to be satisfied and the average has to be an integer, this is possible when number of coins is 1, 1, 7 or 1, 5, 9\n\nCase 1: C1R1 has 1, 5, 9 coins.\nTotal coins in C1 = 1 + 5 + 9 + 1 + 2 +9 + 7 + 8 + 9 = 51\nNow C2 so far has = 3 + 9 + 9 + 1 + 1 + 8 + 9 = 40 coins\n∴ C2 needs 51 – 40 = 11 more coins from two sacks in C2R2 block. This is not possible since these blocks have less than or equal to 5 coins each in them.\nHence, this case is rejected.\nCase 2: C1R1 has 1, 1, 7 coins.\nTotal coins in C1 = 1 + 1 + 7 + 1 + 2 + 9 + 7 + 8 + 9 = 45\n∴ Number of coins in the two sacks in C2R2 = 45 – 40 = 5 coins.\n⇒ Number of coins in each column = 45.\nC2R2: Since first condition is satisfied, no other condition should be satisfied. Also, the sum of coins in second and third sack is 5. This is possible when the number of coins in them is 2 and 3 respectively.\n\nC3R3: All sacks have ≤ 5 coins hence condition 3 cannot be satisfied. Hence, the first two conditions should be satisfied.\n⇒ The first and the second sacks have 1 coin each.\nSince the average has to be an integer, the third sack can be 1 or 4 coins.\nWith 4 coins the average will become (1 + 1 + 4)/3 = 2 which cannot be the case since C2R1 already have average of 2 and all blocks have distinct averages.\n∴ Third sack has 1 coin.\n∴ Average number of coins/sack = (1 + 1 + 1)/3 = 1\n\nThe averages so far have been, 1, 2, 3, 4, 6, 7, and 8. So C3R1 and C3R2 will have average 6 or 9 in any order.For average to be 9, all sacks must have exactly 9 coins. This is possible only for C3R2.\n∴ Average for C3R2 is 9 and that for C3R1 is 5.\nC3R1: will have a total of 5 × 3 = 15 coins.\nSecond sack has 6 coins, hence the other 2 sacks will have 15 – 6 = 9 coins.\nSince exactly one condition has to be satisfied, this is possible when first sack has 1 coin and third sack has 8 coins.Hence, we get the following final table.\n\nTotal coins in third row = 7 + 8 + 9 + 1 + 8 + 9 + 1 + 1 + 1 = 45\nHence, option (d)"
+  },
+  {
+   "n": 2,
+   "stem": "How many boxes have at least one sack containing 9 coins?",
+   "options": [
+    "3",
+    "8",
+    "5",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Each box has three sacks. We will consider three values for each sacks representing the number of coins in each sack in ascending order.\nTable 1: Medians of C1R2, C1R3, C2R1 and C3R1 are given. If numbers of coins in each sack is written in ascending order for all boxes, these medians will be the middle value.\nMedian for C2R1 is 9, hence the third value must be 9.\n\nTable 2: \nThe number given represents the number of sacks having more than 5 coins. We can represent this information as follows:\n\nC2R1: The sum of coins so far is 9 + 9 = 18.\n*Exactly one condition is satisfied i.e., highest number coins in a sack is 9.\nThe first sack should have coins less than 5 and the average should be an integer.\nThis is possible only when the first sack has 3 coins.\n∴ Average number of coins/sack = (3 + 9 + 9)/3 = 7\nC2R3: Median has to be greater than 5, hence condition 2 cannot be satisfied, hence conditions 1 and 3 have to be satisfied.\nThe first and third sacks have 1 and 9 coins respectively.\nThe second sack has more than 5 coins, such that the average is an integer. This is only possible when it has 8 coins.\n∴ Average number of coins/sack = (1 + 8 + 9)/3 = 6\nC2R2: If median is one, then first sack will also have 1 coin which would satisfy 2 of the given conditions, hence median cannot be 1.\nSince all the values are less than or equal to 5, condition 3 cannot be satisfied.\nHence, the only condition that can be satisfied is the first condition that lowest number of coins is 1.\nC1R2: **At least 2 conditions should be satisfied.\nThe median cannot be 1, hence the conditions to be satisfied are 1st and 3rd.\n∴ Frist sack has 1 coin and third sack has 9 coins.\n∴ Average number of coins/sack = (1 + 2 + 9)/3 = 4\nC1R3: All sacks have more than 5 coins, hence condition 1 and 2 cannot be satisfied.\nHence, the only condition that can be satisfied is that the third sack has 9 coins.\nNow, the two sacks have combined 8 + 9 = 17 coins.\nThe total should be a multiple of 3 (average is an integer), and the first sack has more than 5 coins. This is possible only when the third sack has 7 coins.\n∴ Average number of coins/sack = (7 + 8 + 9)/3 = 8\nC1R1: Since 2 conditions need to be satisfied and the average has to be an integer, this is possible when number of coins is 1, 1, 7 or 1, 5, 9\n\nCase 1: C1R1 has 1, 5, 9 coins.\nTotal coins in C1 = 1 + 5 + 9 + 1 + 2 +9 + 7 + 8 + 9 = 51\nNow C2 so far has = 3 + 9 + 9 + 1 + 1 + 8 + 9 = 40 coins\n∴ C2 needs 51 – 40 = 11 more coins from two sacks in C2R2 block. This is not possible since these blocks have less than or equal to 5 coins each in them.\nHence, this case is rejected.\nCase 2: C1R1 has 1, 1, 7 coins.\nTotal coins in C1 = 1 + 1 + 7 + 1 + 2 + 9 + 7 + 8 + 9 = 45\n∴ Number of coins in the two sacks in C2R2 = 45 – 40 = 5 coins.\n⇒ Number of coins in each column = 45.\nC2R2: Since first condition is satisfied, no other condition should be satisfied. Also, the sum of coins in second and third sack is 5. This is possible when the number of coins in them is 2 and 3 respectively.\n\nC3R3: All sacks have ≤ 5 coins hence condition 3 cannot be satisfied. Hence, the first two conditions should be satisfied.\n⇒ The first and the second sacks have 1 coin each.\nSince the average has to be an integer, the third sack can be 1 or 4 coins.\nWith 4 coins the average will become (1 + 1 + 4)/3 = 2 which cannot be the case since C2R1 already have average of 2 and all blocks have distinct averages.\n∴ Third sack has 1 coin.\n∴ Average number of coins/sack = (1 + 1 + 1)/3 = 1\n\nThe averages so far have been, 1, 2, 3, 4, 6, 7, and 8. So C3R1 and C3R2 will have average 6 or 9 in any order.For average to be 9, all sacks must have exactly 9 coins. This is possible only for C3R2.\n∴ Average for C3R2 is 9 and that for C3R1 is 5.\nC3R1: will have a total of 5 × 3 = 15 coins.\nSecond sack has 6 coins, hence the other 2 sacks will have 15 – 6 = 9 coins.\nSince exactly one condition has to be satisfied, this is possible when first sack has 1 coin and third sack has 8 coins.Hence, we get the following final table.\n\nC1R2, C1R3, C2R1, C2R3 and C3R2 i.e., 5 blocks have at least one sack containing 9 coins.\nHence, option (c)."
+  },
+  {
+   "n": 3,
+   "stem": "For how many boxes are the average and median of the numbers of coins contained in the three sacks in that box the same?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Each box has three sacks. We will consider three values for each sacks representing the number of coins in each sack in ascending order.\nTable 1: Medians of C1R2, C1R3, C2R1 and C3R1 are given. If numbers of coins in each sack is written in ascending order for all boxes, these medians will be the middle value.\nMedian for C2R1 is 9, hence the third value must be 9.\n\nTable 2: \nThe number given represents the number of sacks having more than 5 coins. We can represent this information as follows:\n\nC2R1: The sum of coins so far is 9 + 9 = 18.\n*Exactly one condition is satisfied i.e., highest number coins in a sack is 9.\nThe first sack should have coins less than 5 and the average should be an integer.\nThis is possible only when the first sack has 3 coins.\n∴ Average number of coins/sack = (3 + 9 + 9)/3 = 7\nC2R3: Median has to be greater than 5, hence condition 2 cannot be satisfied, hence conditions 1 and 3 have to be satisfied.\nThe first and third sacks have 1 and 9 coins respectively.\nThe second sack has more than 5 coins, such that the average is an integer. This is only possible when it has 8 coins.\n∴ Average number of coins/sack = (1 + 8 + 9)/3 = 6\nC2R2: If median is one, then first sack will also have 1 coin which would satisfy 2 of the given conditions, hence median cannot be 1.\nSince all the values are less than or equal to 5, condition 3 cannot be satisfied.\nHence, the only condition that can be satisfied is the first condition that lowest number of coins is 1.\nC1R2: **At least 2 conditions should be satisfied.\nThe median cannot be 1, hence the conditions to be satisfied are 1st and 3rd.\n∴ Frist sack has 1 coin and third sack has 9 coins.\n∴ Average number of coins/sack = (1 + 2 + 9)/3 = 4\nC1R3: All sacks have more than 5 coins, hence condition 1 and 2 cannot be satisfied.\nHence, the only condition that can be satisfied is that the third sack has 9 coins.\nNow, the two sacks have combined 8 + 9 = 17 coins.\nThe total should be a multiple of 3 (average is an integer), and the first sack has more than 5 coins. This is possible only when the third sack has 7 coins.\n∴ Average number of coins/sack = (7 + 8 + 9)/3 = 8\nC1R1: Since 2 conditions need to be satisfied and the average has to be an integer, this is possible when number of coins is 1, 1, 7 or 1, 5, 9\n\nCase 1: C1R1 has 1, 5, 9 coins.\nTotal coins in C1 = 1 + 5 + 9 + 1 + 2 +9 + 7 + 8 + 9 = 51\nNow C2 so far has = 3 + 9 + 9 + 1 + 1 + 8 + 9 = 40 coins\n∴ C2 needs 51 – 40 = 11 more coins from two sacks in C2R2 block. This is not possible since these blocks have less than or equal to 5 coins each in them.\nHence, this case is rejected.\nCase 2: C1R1 has 1, 1, 7 coins.\nTotal coins in C1 = 1 + 1 + 7 + 1 + 2 + 9 + 7 + 8 + 9 = 45\n∴ Number of coins in the two sacks in C2R2 = 45 – 40 = 5 coins.\n⇒ Number of coins in each column = 45.\nC2R2: Since first condition is satisfied, no other condition should be satisfied. Also, the sum of coins in second and third sack is 5. This is possible when the number of coins in them is 2 and 3 respectively.\n\nC3R3: All sacks have ≤ 5 coins hence condition 3 cannot be satisfied. Hence, the first two conditions should be satisfied.\n⇒ The first and the second sacks have 1 coin each.\nSince the average has to be an integer, the third sack can be 1 or 4 coins.\nWith 4 coins the average will become (1 + 1 + 4)/3 = 2 which cannot be the case since C2R1 already have average of 2 and all blocks have distinct averages.\n∴ Third sack has 1 coin.\n∴ Average number of coins/sack = (1 + 1 + 1)/3 = 1\n\nThe averages so far have been, 1, 2, 3, 4, 6, 7, and 8. So C3R1 and C3R2 will have average 6 or 9 in any order.For average to be 9, all sacks must have exactly 9 coins. This is possible only for C3R2.\n∴ Average for C3R2 is 9 and that for C3R1 is 5.\nC3R1: will have a total of 5 × 3 = 15 coins.\nSecond sack has 6 coins, hence the other 2 sacks will have 15 – 6 = 9 coins.\nSince exactly one condition has to be satisfied, this is possible when first sack has 1 coin and third sack has 8 coins.Hence, we get the following final table.\n\nAverage and median is same for C1R3, C2R2, C3R2 and C3R3 i.e., 4 blocks.\nHence, 4."
+  },
+  {
+   "n": 4,
+   "stem": "How many sacks have exactly one coin?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Each box has three sacks. We will consider three values for each sacks representing the number of coins in each sack in ascending order.\nTable 1: Medians of C1R2, C1R3, C2R1 and C3R1 are given. If numbers of coins in each sack is written in ascending order for all boxes, these medians will be the middle value.\nMedian for C2R1 is 9, hence the third value must be 9.\n\nTable 2: \nThe number given represents the number of sacks having more than 5 coins. We can represent this information as follows:\n\nC2R1: The sum of coins so far is 9 + 9 = 18.\n*Exactly one condition is satisfied i.e., highest number coins in a sack is 9.\nThe first sack should have coins less than 5 and the average should be an integer.\nThis is possible only when the first sack has 3 coins.\n∴ Average number of coins/sack = (3 + 9 + 9)/3 = 7\nC2R3: Median has to be greater than 5, hence condition 2 cannot be satisfied, hence conditions 1 and 3 have to be satisfied.\nThe first and third sacks have 1 and 9 coins respectively.\nThe second sack has more than 5 coins, such that the average is an integer. This is only possible when it has 8 coins.\n∴ Average number of coins/sack = (1 + 8 + 9)/3 = 6\nC2R2: If median is one, then first sack will also have 1 coin which would satisfy 2 of the given conditions, hence median cannot be 1.\nSince all the values are less than or equal to 5, condition 3 cannot be satisfied.\nHence, the only condition that can be satisfied is the first condition that lowest number of coins is 1.\nC1R2: **At least 2 conditions should be satisfied.\nThe median cannot be 1, hence the conditions to be satisfied are 1st and 3rd.\n∴ Frist sack has 1 coin and third sack has 9 coins.\n∴ Average number of coins/sack = (1 + 2 + 9)/3 = 4\nC1R3: All sacks have more than 5 coins, hence condition 1 and 2 cannot be satisfied.\nHence, the only condition that can be satisfied is that the third sack has 9 coins.\nNow, the two sacks have combined 8 + 9 = 17 coins.\nThe total should be a multiple of 3 (average is an integer), and the first sack has more than 5 coins. This is possible only when the third sack has 7 coins.\n∴ Average number of coins/sack = (7 + 8 + 9)/3 = 8\nC1R1: Since 2 conditions need to be satisfied and the average has to be an integer, this is possible when number of coins is 1, 1, 7 or 1, 5, 9\n\nCase 1: C1R1 has 1, 5, 9 coins.\nTotal coins in C1 = 1 + 5 + 9 + 1 + 2 +9 + 7 + 8 + 9 = 51\nNow C2 so far has = 3 + 9 + 9 + 1 + 1 + 8 + 9 = 40 coins\n∴ C2 needs 51 – 40 = 11 more coins from two sacks in C2R2 block. This is not possible since these blocks have less than or equal to 5 coins each in them.\nHence, this case is rejected.\nCase 2: C1R1 has 1, 1, 7 coins.\nTotal coins in C1 = 1 + 1 + 7 + 1 + 2 + 9 + 7 + 8 + 9 = 45\n∴ Number of coins in the two sacks in C2R2 = 45 – 40 = 5 coins.\n⇒ Number of coins in each column = 45.\nC2R2: Since first condition is satisfied, no other condition should be satisfied. Also, the sum of coins in second and third sack is 5. This is possible when the number of coins in them is 2 and 3 respectively.\n\nC3R3: All sacks have ≤ 5 coins hence condition 3 cannot be satisfied. Hence, the first two conditions should be satisfied.\n⇒ The first and the second sacks have 1 coin each.\nSince the average has to be an integer, the third sack can be 1 or 4 coins.\nWith 4 coins the average will become (1 + 1 + 4)/3 = 2 which cannot be the case since C2R1 already have average of 2 and all blocks have distinct averages.\n∴ Third sack has 1 coin.\n∴ Average number of coins/sack = (1 + 1 + 1)/3 = 1\n\nThe averages so far have been, 1, 2, 3, 4, 6, 7, and 8. So C3R1 and C3R2 will have average 6 or 9 in any order.For average to be 9, all sacks must have exactly 9 coins. This is possible only for C3R2.\n∴ Average for C3R2 is 9 and that for C3R1 is 5.\nC3R1: will have a total of 5 × 3 = 15 coins.\nSecond sack has 6 coins, hence the other 2 sacks will have 15 – 6 = 9 coins.\nSince exactly one condition has to be satisfied, this is possible when first sack has 1 coin and third sack has 8 coins.Hence, we get the following final table.\n\n9 sacks have exactly 1 coin.\nHence, 9."
+  },
+  {
+   "n": 5,
+   "stem": "In how many boxes do all three sacks contain different numbers of coins?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Each box has three sacks. We will consider three values for each sacks representing the number of coins in each sack in ascending order.\nTable 1: Medians of C1R2, C1R3, C2R1 and C3R1 are given. If numbers of coins in each sack is written in ascending order for all boxes, these medians will be the middle value.\nMedian for C2R1 is 9, hence the third value must be 9.\n\nTable 2: \nThe number given represents the number of sacks having more than 5 coins. We can represent this information as follows:\n\nC2R1: The sum of coins so far is 9 + 9 = 18.\n*Exactly one condition is satisfied i.e., highest number coins in a sack is 9.\nThe first sack should have coins less than 5 and the average should be an integer.\nThis is possible only when the first sack has 3 coins.\n∴ Average number of coins/sack = (3 + 9 + 9)/3 = 7\nC2R3: Median has to be greater than 5, hence condition 2 cannot be satisfied, hence conditions 1 and 3 have to be satisfied.\nThe first and third sacks have 1 and 9 coins respectively.\nThe second sack has more than 5 coins, such that the average is an integer. This is only possible when it has 8 coins.\n∴ Average number of coins/sack = (1 + 8 + 9)/3 = 6\nC2R2: If median is one, then first sack will also have 1 coin which would satisfy 2 of the given conditions, hence median cannot be 1.\nSince all the values are less than or equal to 5, condition 3 cannot be satisfied.\nHence, the only condition that can be satisfied is the first condition that lowest number of coins is 1.\nC1R2: **At least 2 conditions should be satisfied.\nThe median cannot be 1, hence the conditions to be satisfied are 1st and 3rd.\n∴ Frist sack has 1 coin and third sack has 9 coins.\n∴ Average number of coins/sack = (1 + 2 + 9)/3 = 4\nC1R3: All sacks have more than 5 coins, hence condition 1 and 2 cannot be satisfied.\nHence, the only condition that can be satisfied is that the third sack has 9 coins.\nNow, the two sacks have combined 8 + 9 = 17 coins.\nThe total should be a multiple of 3 (average is an integer), and the first sack has more than 5 coins. This is possible only when the third sack has 7 coins.\n∴ Average number of coins/sack = (7 + 8 + 9)/3 = 8\nC1R1: Since 2 conditions need to be satisfied and the average has to be an integer, this is possible when number of coins is 1, 1, 7 or 1, 5, 9\n\nCase 1: C1R1 has 1, 5, 9 coins.\nTotal coins in C1 = 1 + 5 + 9 + 1 + 2 +9 + 7 + 8 + 9 = 51\nNow C2 so far has = 3 + 9 + 9 + 1 + 1 + 8 + 9 = 40 coins\n∴ C2 needs 51 – 40 = 11 more coins from two sacks in C2R2 block. This is not possible since these blocks have less than or equal to 5 coins each in them.\nHence, this case is rejected.\nCase 2: C1R1 has 1, 1, 7 coins.\nTotal coins in C1 = 1 + 1 + 7 + 1 + 2 + 9 + 7 + 8 + 9 = 45\n∴ Number of coins in the two sacks in C2R2 = 45 – 40 = 5 coins.\n⇒ Number of coins in each column = 45.\nC2R2: Since first condition is satisfied, no other condition should be satisfied. Also, the sum of coins in second and third sack is 5. This is possible when the number of coins in them is 2 and 3 respectively.\n\nC3R3: All sacks have ≤ 5 coins hence condition 3 cannot be satisfied. Hence, the first two conditions should be satisfied.\n⇒ The first and the second sacks have 1 coin each.\nSince the average has to be an integer, the third sack can be 1 or 4 coins.\nWith 4 coins the average will become (1 + 1 + 4)/3 = 2 which cannot be the case since C2R1 already have average of 2 and all blocks have distinct averages.\n∴ Third sack has 1 coin.\n∴ Average number of coins/sack = (1 + 1 + 1)/3 = 1\n\nThe averages so far have been, 1, 2, 3, 4, 6, 7, and 8. So C3R1 and C3R2 will have average 6 or 9 in any order.For average to be 9, all sacks must have exactly 9 coins. This is possible only for C3R2.\n∴ Average for C3R2 is 9 and that for C3R1 is 5.\nC3R1: will have a total of 5 × 3 = 15 coins.\nSecond sack has 6 coins, hence the other 2 sacks will have 15 – 6 = 9 coins.\nSince exactly one condition has to be satisfied, this is possible when first sack has 1 coin and third sack has 8 coins.Hence, we get the following final table.\n\nC1R2, C1R3, C2R2, C2R3 and C3R1 i.e., 5 blocks all sacks containing different number of coins.\nHence, 5."
+  },
+  {
+   "n": 6,
+   "stem": "What BEST can be concluded about the total number of new cases in the city on Day 2?",
+   "options": [
+    "Exactly 7",
+    "Either 7 or 8",
+    "Either 6 or 7",
+    "Exactly 8"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can make the following table:\n1. There was at least one new case in every neighborhood on Day 1.\n2. On each of the five days, there were more new cases in Kitmisto than in Pesmisto. \n3. The number of new cases in the city in a day kept increasing during the five-day period. The number of new cases on Day 3 was exactly one more than that on Day 2.\n5. Kitmisto is the only place to have 3 new cases on Day 2.\n\nFrom (6): The total numbers of new cases in Levmisto, Tyhrmisto, Pesmisto and Kitmisto over the five-day period were 12, 12, 5 and 14 respectively.\nTotal cases during the 5 days = 12 + 12 + 5 + 14 = 43\nOn day 5, neighborhoods L, T and K can have maximum 3 cases each, while P can have maximum 2 cases. Hence, maximum possible total cases on day 5 = 3 + 2 + 3 + 3 = 11.\n⇒ Maximum possible cases on day 4 = 10.\n∴ Maximum possible cases on day 4 + day 5 = 10 + 11 = 21.\nSince on day 1 there will be at least 5 cases in the city and every day total cases increase, hence on day 2 total cases must be 6 or more.\nCase 1: Total cases on Day 2 = 6\n⇒ Total cases on Day 3 = 7\n⇒ Total cases on Day 1 = 5\n∴ Total cases on day 4 + day 5 = 43 – (5 + 6 + 7) = 25\nThis is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 2: Total cases on Day 2 = 7\n⇒ Total cases on Day 3 = 8⇒ Total cases on Day 1 = 5 or 6\n∴ Total cases on day 4 + day 5 = 43 – (5/6 + 7 + 8) = 23 or 22This is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 3: Total cases on Day 2 = 8\n⇒ Total cases on Day 3 = 9\nSince total cases on day 4 cannot be more than 10, hence total cases on day 4 = 10.\nSince total cases on day 5 cannot be more than 11, hence total cases on day 5 = 11.⇒ Total cases on Day 1 = 43 – (8 + 9 + 10 + 11) = 5\n\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 2, K – 3.\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 1, K – 3.\n[Note: There is only 1 day when Pesmisto had 2 cases. On remaining days P will have less than 2 cases.]\nTotal cases in Kitmisto is 14. This is possible when there are 3 cases on 4 days each and 2 cases on the remaining 5th day.\n\nLevmisto and Tyhrmisto have total 12 cases. \nTotal cases on day 2 + day 3 for these two neighborhoods = 12 – (1 + 3 + 3) = 5\n5 cases in 2 days are possible when there are 2 and 3 cases in these 2 days.On day 2 only Kitmisto had 3 cases, hence we can fill the table accordingly.\n\nNow the remaining 2 slots can be filled.\n\n∴ The total number of new cases in the city on Day 2 = 8\nHence, option (d)."
+  },
+  {
+   "n": 7,
+   "stem": "What BEST can be concluded about the number of new cases in Levmisto on Day 3?",
+   "options": [
+    "Either 2 or 3",
+    "Exactly 3",
+    "Either 0 or 1",
+    "Exactly 2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can make the following table:\n1. There was at least one new case in every neighborhood on Day 1.\n2. On each of the five days, there were more new cases in Kitmisto than in Pesmisto. \n3. The number of new cases in the city in a day kept increasing during the five-day period. The number of new cases on Day 3 was exactly one more than that on Day 2.\n5. Kitmisto is the only place to have 3 new cases on Day 2.\n\nFrom (6): The total numbers of new cases in Levmisto, Tyhrmisto, Pesmisto and Kitmisto over the five-day period were 12, 12, 5 and 14 respectively.\nTotal cases during the 5 days = 12 + 12 + 5 + 14 = 43\nOn day 5, neighborhoods L, T and K can have maximum 3 cases each, while P can have maximum 2 cases. Hence, maximum possible total cases on day 5 = 3 + 2 + 3 + 3 = 11.\n⇒ Maximum possible cases on day 4 = 10.\n∴ Maximum possible cases on day 4 + day 5 = 10 + 11 = 21.\nSince on day 1 there will be at least 5 cases in the city and every day total cases increase, hence on day 2 total cases must be 6 or more.\nCase 1: Total cases on Day 2 = 6\n⇒ Total cases on Day 3 = 7\n⇒ Total cases on Day 1 = 5\n∴ Total cases on day 4 + day 5 = 43 – (5 + 6 + 7) = 25\nThis is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 2: Total cases on Day 2 = 7\n⇒ Total cases on Day 3 = 8⇒ Total cases on Day 1 = 5 or 6\n∴ Total cases on day 4 + day 5 = 43 – (5/6 + 7 + 8) = 23 or 22This is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 3: Total cases on Day 2 = 8\n⇒ Total cases on Day 3 = 9\nSince total cases on day 4 cannot be more than 10, hence total cases on day 4 = 10.\nSince total cases on day 5 cannot be more than 11, hence total cases on day 5 = 11.⇒ Total cases on Day 1 = 43 – (8 + 9 + 10 + 11) = 5\n\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 2, K – 3.\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 1, K – 3.\n[Note: There is only 1 day when Pesmisto had 2 cases. On remaining days P will have less than 2 cases.]\nTotal cases in Kitmisto is 14. This is possible when there are 3 cases on 4 days each and 2 cases on the remaining 5th day.\n\nLevmisto and Tyhrmisto have total 12 cases. \nTotal cases on day 2 + day 3 for these two neighborhoods = 12 – (1 + 3 + 3) = 5\n5 cases in 2 days are possible when there are 2 and 3 cases in these 2 days.On day 2 only Kitmisto had 3 cases, hence we can fill the table accordingly.\n\nNow the remaining 2 slots can be filled.\n\n∴ The number of new cases in Levmisto on Day 3 = 3.\nHence, option (b)."
+  },
+  {
+   "n": 8,
+   "stem": "On which day(s) did Pesmisto not have any new case?",
+   "options": [
+    "Both Day 2 and Day 3",
+    "Only Day 2",
+    "Only Day 3",
+    "Both Day 2 and Day 4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can make the following table:\n1. There was at least one new case in every neighborhood on Day 1.\n2. On each of the five days, there were more new cases in Kitmisto than in Pesmisto. \n3. The number of new cases in the city in a day kept increasing during the five-day period. The number of new cases on Day 3 was exactly one more than that on Day 2.\n5. Kitmisto is the only place to have 3 new cases on Day 2.\n\nFrom (6): The total numbers of new cases in Levmisto, Tyhrmisto, Pesmisto and Kitmisto over the five-day period were 12, 12, 5 and 14 respectively.\nTotal cases during the 5 days = 12 + 12 + 5 + 14 = 43\nOn day 5, neighborhoods L, T and K can have maximum 3 cases each, while P can have maximum 2 cases. Hence, maximum possible total cases on day 5 = 3 + 2 + 3 + 3 = 11.\n⇒ Maximum possible cases on day 4 = 10.\n∴ Maximum possible cases on day 4 + day 5 = 10 + 11 = 21.\nSince on day 1 there will be at least 5 cases in the city and every day total cases increase, hence on day 2 total cases must be 6 or more.\nCase 1: Total cases on Day 2 = 6\n⇒ Total cases on Day 3 = 7\n⇒ Total cases on Day 1 = 5\n∴ Total cases on day 4 + day 5 = 43 – (5 + 6 + 7) = 25\nThis is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 2: Total cases on Day 2 = 7\n⇒ Total cases on Day 3 = 8⇒ Total cases on Day 1 = 5 or 6\n∴ Total cases on day 4 + day 5 = 43 – (5/6 + 7 + 8) = 23 or 22This is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 3: Total cases on Day 2 = 8\n⇒ Total cases on Day 3 = 9\nSince total cases on day 4 cannot be more than 10, hence total cases on day 4 = 10.\nSince total cases on day 5 cannot be more than 11, hence total cases on day 5 = 11.⇒ Total cases on Day 1 = 43 – (8 + 9 + 10 + 11) = 5\n\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 2, K – 3.\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 1, K – 3.\n[Note: There is only 1 day when Pesmisto had 2 cases. On remaining days P will have less than 2 cases.]\nTotal cases in Kitmisto is 14. This is possible when there are 3 cases on 4 days each and 2 cases on the remaining 5th day.\n\nLevmisto and Tyhrmisto have total 12 cases. \nTotal cases on day 2 + day 3 for these two neighborhoods = 12 – (1 + 3 + 3) = 5\n5 cases in 2 days are possible when there are 2 and 3 cases in these 2 days.On day 2 only Kitmisto had 3 cases, hence we can fill the table accordingly.\n\nNow the remaining 2 slots can be filled.\n\n∴ The number of new cases in Levmisto on Day 3 = 3.\nHence, option (b)."
+  },
+  {
+   "n": 9,
+   "stem": "Which of the two statements below is/are necessarily false? \n Statement A: There were 2 new cases in Tyhrmisto on Day 3. \n Statement B: There were no new cases in Pesmisto on Day 2.",
+   "options": [
+    "Statement B only",
+    "Statement A only",
+    "Both Statement A and Statement B",
+    "Neither Statement A nor Statement B"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can make the following table:\n1. There was at least one new case in every neighborhood on Day 1.\n2. On each of the five days, there were more new cases in Kitmisto than in Pesmisto. \n3. The number of new cases in the city in a day kept increasing during the five-day period. The number of new cases on Day 3 was exactly one more than that on Day 2.\n5. Kitmisto is the only place to have 3 new cases on Day 2.\n\nFrom (6): The total numbers of new cases in Levmisto, Tyhrmisto, Pesmisto and Kitmisto over the five-day period were 12, 12, 5 and 14 respectively.\nTotal cases during the 5 days = 12 + 12 + 5 + 14 = 43\nOn day 5, neighborhoods L, T and K can have maximum 3 cases each, while P can have maximum 2 cases. Hence, maximum possible total cases on day 5 = 3 + 2 + 3 + 3 = 11.\n⇒ Maximum possible cases on day 4 = 10.\n∴ Maximum possible cases on day 4 + day 5 = 10 + 11 = 21.\nSince on day 1 there will be at least 5 cases in the city and every day total cases increase, hence on day 2 total cases must be 6 or more.\nCase 1: Total cases on Day 2 = 6\n⇒ Total cases on Day 3 = 7\n⇒ Total cases on Day 1 = 5\n∴ Total cases on day 4 + day 5 = 43 – (5 + 6 + 7) = 25\nThis is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 2: Total cases on Day 2 = 7\n⇒ Total cases on Day 3 = 8⇒ Total cases on Day 1 = 5 or 6\n∴ Total cases on day 4 + day 5 = 43 – (5/6 + 7 + 8) = 23 or 22This is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 3: Total cases on Day 2 = 8\n⇒ Total cases on Day 3 = 9\nSince total cases on day 4 cannot be more than 10, hence total cases on day 4 = 10.\nSince total cases on day 5 cannot be more than 11, hence total cases on day 5 = 11.⇒ Total cases on Day 1 = 43 – (8 + 9 + 10 + 11) = 5\n\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 2, K – 3.\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 1, K – 3.\n[Note: There is only 1 day when Pesmisto had 2 cases. On remaining days P will have less than 2 cases.]\nTotal cases in Kitmisto is 14. This is possible when there are 3 cases on 4 days each and 2 cases on the remaining 5th day.\n\nLevmisto and Tyhrmisto have total 12 cases. \nTotal cases on day 2 + day 3 for these two neighborhoods = 12 – (1 + 3 + 3) = 5\n5 cases in 2 days are possible when there are 2 and 3 cases in these 2 days.On day 2 only Kitmisto had 3 cases, hence we can fill the table accordingly.\n\nNow the remaining 2 slots can be filled.\n\nConsider the solution to first question of this set.\nBoth Statement A and Statement B are false.\nHence, option (c)."
+  },
+  {
+   "n": 10,
+   "stem": "On how many days did Levmisto and Tyhrmisto have the same number of new cases?",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can make the following table:\n1. There was at least one new case in every neighborhood on Day 1.\n2. On each of the five days, there were more new cases in Kitmisto than in Pesmisto. \n3. The number of new cases in the city in a day kept increasing during the five-day period. The number of new cases on Day 3 was exactly one more than that on Day 2.\n5. Kitmisto is the only place to have 3 new cases on Day 2.\n\nFrom (6): The total numbers of new cases in Levmisto, Tyhrmisto, Pesmisto and Kitmisto over the five-day period were 12, 12, 5 and 14 respectively.\nTotal cases during the 5 days = 12 + 12 + 5 + 14 = 43\nOn day 5, neighborhoods L, T and K can have maximum 3 cases each, while P can have maximum 2 cases. Hence, maximum possible total cases on day 5 = 3 + 2 + 3 + 3 = 11.\n⇒ Maximum possible cases on day 4 = 10.\n∴ Maximum possible cases on day 4 + day 5 = 10 + 11 = 21.\nSince on day 1 there will be at least 5 cases in the city and every day total cases increase, hence on day 2 total cases must be 6 or more.\nCase 1: Total cases on Day 2 = 6\n⇒ Total cases on Day 3 = 7\n⇒ Total cases on Day 1 = 5\n∴ Total cases on day 4 + day 5 = 43 – (5 + 6 + 7) = 25\nThis is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 2: Total cases on Day 2 = 7\n⇒ Total cases on Day 3 = 8⇒ Total cases on Day 1 = 5 or 6\n∴ Total cases on day 4 + day 5 = 43 – (5/6 + 7 + 8) = 23 or 22This is not possible as maximum cases possible on day 4 + day 5 is 21.\nCase 3: Total cases on Day 2 = 8\n⇒ Total cases on Day 3 = 9\nSince total cases on day 4 cannot be more than 10, hence total cases on day 4 = 10.\nSince total cases on day 5 cannot be more than 11, hence total cases on day 5 = 11.⇒ Total cases on Day 1 = 43 – (8 + 9 + 10 + 11) = 5\n\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 2, K – 3.\nOnly possibility for total cases of 11 on day 5 is: L – 3, T – 3, P – 1, K – 3.\n[Note: There is only 1 day when Pesmisto had 2 cases. On remaining days P will have less than 2 cases.]\nTotal cases in Kitmisto is 14. This is possible when there are 3 cases on 4 days each and 2 cases on the remaining 5th day.\n\nLevmisto and Tyhrmisto have total 12 cases. \nTotal cases on day 2 + day 3 for these two neighborhoods = 12 – (1 + 3 + 3) = 5\n5 cases in 2 days are possible when there are 2 and 3 cases in these 2 days.On day 2 only Kitmisto had 3 cases, hence we can fill the table accordingly.\n\nNow the remaining 2 slots can be filled.\n\nConsider the solution to first question of this set.\nLevmisto and Tyhrmisto have the same number of new cases on all 5 days.\nHence, option (c)."
+  }
+ ]
+}

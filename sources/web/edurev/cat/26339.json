@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/26339",
+ "title": "Test Level 3: Probability - 1",
+ "course": "CAT Exam › CAT Tests › Level-wise Tests for CAT › Test Level 3: Probability - 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Two dice are rolled once. What is the probability of getting an even number on the first die or a total of 8?",
+   "options": [
+    "5/9",
+    "7/216",
+    "5/36",
+    "1/4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P(even number on I$^{st}$ die or a total of 8) = P(even number on Ist die) + P(total of 8) – P(even number on Ist die and total of 8)\nNow, P(even number of Ist die) = 18/36\nOrdered pairs showing a total of 8 = {(6, 2), (5, 3), (4, 4), (3, 5), (2, 6)} = 5\n∴ P(total of 8) = 5/36\nP(even number of Ist die and total of 8) = 3/36"
+  },
+  {
+   "n": 2,
+   "stem": "If four coins are tossed, then what are the chances of getting two heads and two tails?",
+   "options": [
+    "5/16",
+    "1/4",
+    "3/16",
+    "3/8"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of outcomes = 2$^{4}$ = 16\nNumber of favourable outcomes = (HHTT), (HTHT), (HTTH), (TTHH), (THTH) and (THHT) = 6\nProbability = 6/16 = 3/8"
+  },
+  {
+   "n": 3,
+   "stem": "Four robbers went to a safe place after a robbery. At midnight, each robber randomly chose one of the other three robbers and shot him. What is the probability that exactly two robbers were shot?",
+   "options": [
+    "1/2",
+    "1/3",
+    "1/4",
+    "8/27"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the 4 robbers be A, B, C and D.\nNow, A can choose any one out of the 3 robbers to shoot.\nSame applies to B, C and D as well.\nThus, total number of ways in which the robbers can shoot each other = 3 × 3 × 3 × 3 = 3$^{4}$\nNow, suppose B and C are shot.\nSo, A can shoot B or C, B can shoot C, C can shoot B, and D again can shoot B or C.\nThus, B and C can be shot in 2 × 2 = 4 ways.\nAny two robbers who are selected can be shot in 4 ways.\nAlso, the number of ways in which the two robbers who are shot can be selected = $^{4}$C$_{2}$\nHence, the total number of ways = $^{4}$C$_{2}$ × 4/3$^{4}$ = 8/27\nThus, answer option 4 is correct."
+  },
+  {
+   "n": 4,
+   "stem": "In a dice game, if a player rolls two dice, then his score will be the larger of the two numbers on the dice and if he rolls a doublet, his score will be the same number as the number in doublet. For example, if he rolls 4 and 6, his score will be 6 and if he rolls a doublet, e.g. 3 and 3, then his score will be 3. What is the probability that his score is 4 or more?",
+   "options": [
+    "1/4",
+    "7/36",
+    "5/36",
+    "3/4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "When a player rolls two dice, there are 6 possibilities for the outcome on each dice.\nSo, there are 36 possibilities for the outcomes when two dice are rolled.\nThe possibilities that give a score of 3 or less are:\n1 and 1, 1 and 2, 1 and 3, 2 and 1, 2 and 2, 2 and 3, 3 and 1, 3 and 2, 3 and 3.\nSo, 9 of the 36 possibilities give a score of 3 or less and the probability of getting 3 or less = 9/36 = 1/4\nThus, probability of getting 4 or more"
+  },
+  {
+   "n": 5,
+   "stem": "Tickets are numbered 1 to 10. Two tickets are drawn one after the other at random. Find the probability that the number on one of the tickets is a multiple of 5 and the other is a multiple of 4.",
+   "options": [
+    "4/45",
+    "1/5",
+    "2/15",
+    "3/55"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "No. of tickets numbered from 1 to 10 divisible by 4 = 2\nNo. of tickets numbered from 1 to 10 divisible by 5 = 2\nLet,\nEvent (A) : No. on one ticket is multiple of 5 and other multiple of 4\nP(A) = (First ticket is multiple of 4 and other one of 5) + (First tickets is multiple of 5 and other one of 4)"
+  },
+  {
+   "n": 6,
+   "stem": "Suppose that 5% of men and 0.25% of women have brown hair. A brown haired person is picked at random. What is the probability of this person being a male? Assume that there are equal number of men and women.",
+   "options": [
+    "20/21",
+    "19/20",
+    "4/5",
+    "1/20"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "E1 = Person selected is a man.\nE2 = person selected is a woman.\nA = Person selected is brown haired.\nP(E1) = P(E2) = 1/2.\nP(A/E1) = 5/100 = 1/20.\nP(A/E2) = 1/400."
+  },
+  {
+   "n": 7,
+   "stem": "A pack of playing cards contains 51 cards instead of 52 cards. The first 13 cards which were examined were all black, the probability that the missing card is red is",
+   "options": [
+    "3/4",
+    "1/2",
+    "2/3",
+    "5/6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let A be the event that the 1st 13 cards drawn are all black.\nLet B be the event that the missing card is Red.\nLet C be the event that the missing card is Black.\nBy applying Baye's theorem,\n\nNow, when the missing card is Red, we have 26 Black cards and 25 Red cards with 51 cards in total."
+  },
+  {
+   "n": 8,
+   "stem": "Directions: Study the following information and answer the given question.\n Three friends A, B and C do air rifle shooting as a hobby and compete against each other in friendly competitions. On a Sunday morning, they go to an empty tract of land along with their air rifles to shoot at clay practice targets from the distances of 100 m and 200 m. A hits his target 95% of the times from a distance of 100 m and 70% times from a distance of 200 m. The same figures for B are 85% and 80%, respectively. The same figures for C are 90% and 75%, respectively. They put in numbered chits (1, 2 and 3) to be drawn to decide the order of shooting and then each of them shoots at the targets turn-wise according to the chit number, first from 100 m and then from 200 m. They decide on a point system with 1 point for hitting the target from a distance of 100 m and 2 points for hitting it from a distance of 200 m with the winner getting a round of drinks paid by the other two.\n Q. What is the probability that A will win the competition, given that all three of them manage to shoot at their targets from 100 m?",
+   "options": [
+    "0.025",
+    "0.026",
+    "0.030",
+    "0.035"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A will win the competition if A manages to shoot from 200 m and B and C are unable to do so.\nThus, required probability = 0.70(1 - 0.80)(1 - 0.75) = 0.035"
+  },
+  {
+   "n": 9,
+   "stem": "Two cards are drawn at random from a pack of 52 cards. What is the probability that either both are red or both are jacks?",
+   "options": [
+    "330/1225",
+    "1/1326",
+    "332/1326",
+    "55/221"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "S = Sample space.\nn(S) = $^{52}$C$_{2}$ = 1326.\nA = event of getting both red cards and B = event of getting both jacks.\n(A ∩ B) = event of getting jacks of red cards.\nn(A) = $^{26}$C$_{2}$ = 325.\nn(B) = $^{4}$C$_{2}$ = 6.\nn(A ∩ B) = $^{2}$C$_{2}$ = 1.\nP(A) = 325/1326.\nP(B) = 6/1326.\nP(A ∩ B) = 1/1326.\nP(A ∩ B) = P(A) + P(B) – P(A ∩ B) = 330/1326 = 55/221"
+  },
+  {
+   "n": 10,
+   "stem": "Directions: Read the given information and answer the following:\n Two friends A and B play a game of chance. A person tosses a coin and if the coin shows a heads, he rolls a die. He does this twice and the score is the total of the numbers that the die throws up in both the rolls, if at all. If a person ends up with a tails on tossing the coin, he does not roll the die and his score is entered as 0. The winner of the game is the person whose score is the maximum.\n Q. What is the probability that B will win with the maximum possible score and A scores 0?",
+   "options": [
+    "1/576",
+    "3/576",
+    "5/576",
+    "7/576"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There shall be one case for the condition in the question to occur:\nB scores 6 in both throws and A scores 0.\nThe probability for this is"
+  }
+ ]
+}
