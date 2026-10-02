@@ -6,5 +6,22 @@
 /content/*
   Cache-Control: public, max-age=0, must-revalidate
 
+# The small startup files (index, taxonomy, exam catalog) change only at deploy: show the cached copy at once and refresh it in the
+# background, so opening the site does not wait on a revalidation round trip. A deploy reaches visitors on their next visit.
+/content/index.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/content/taxonomy.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/content/exams/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
 /index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# The service worker and manifest must always revalidate, or an old copy could outlive a deploy.
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+/manifest.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
+/offline.html
   Cache-Control: public, max-age=0, must-revalidate

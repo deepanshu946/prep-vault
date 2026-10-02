@@ -399,6 +399,7 @@ a.srow{color:inherit;text-decoration:none}a.srow:hover{background:var(--surface-
 .md th,.md td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left}
 .md th{font-weight:600;color:var(--muted);font-size:12.5px}
 .md img{display:block;max-height:420px;margin:6px 0;border-radius:6px;background:#fff}
+.md img.eq{display:inline;vertical-align:middle;max-height:2.6em;margin:0 2px;border-radius:0}
 .sol .md{font-family:var(--serif);font-size:15.5px}
 .opt .md{min-width:0}
 .opts.img .opt .md{grid-column:1/-1}
@@ -491,7 +492,7 @@ a.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent
 .qflag{color:var(--warn)}
 .qflag.fixed{color:var(--accent)}
 /* phones: keep the top bar on one line; the nav scrolls sideways if needed */
-@media (max-width:560px){.app-top-in{flex-wrap:nowrap}.app-top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.app-top nav::-webkit-scrollbar{display:none}.app-top nav a{padding:7px 9px}}
+@media (max-width:560px){.app-top-in{flex-wrap:nowrap}}
 .app-top nav a{white-space:nowrap}
 /* section practice */
 .h-sub{font:500 13px var(--ui);color:var(--faint);margin-left:10px;vertical-align:3px}
@@ -1268,11 +1269,11 @@ button.chip:hover{transform:translateY(-1px)}
 .tabbar{display:none}
 @media (max-width:700px){
   .app-top nav{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;color:var(--muted);text-decoration:none;font-size:10.5px;font-weight:600;border-radius:var(--r-md)}
-  .tabbar svg{width:22px;height:22px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 0;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600;border-radius:var(--r-md)}
+  .tabbar svg{width:24px;height:24px}
   .tabbar a.active{color:var(--accent-2);background:var(--accent-soft)}
-  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   .calc{bottom:76px}
   .celebrate{padding-bottom:92px}
 }
@@ -1391,4 +1392,175 @@ html.ws-lock .practice-page:not(.focus) .pv-next{position:sticky;bottom:0;z-inde
 .ts-row{display:grid;grid-template-columns:minmax(120px,2fr) auto auto 3fr;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;color:inherit;text-decoration:none}
 .ts-row:first-child{border-top:0} .ts-row:hover .ma-title{color:var(--accent)}
 .ts-row .ma-title{font-weight:600;display:flex;align-items:center;min-width:0}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
+.head-row .page-head{flex:1 1 420px;min-width:0} .head-row>.btn{flex:none}
+@media (max-width:640px){.head-row>.btn{width:100%}}
 @media (max-width:700px){.ts-row{grid-template-columns:1fr auto}.ts-row .ma-det{grid-column:1/-1}}
+
+/* =====================================================================================================================
+   Mobile web. Everything below sits inside a phone / touch media query, or changes nothing on a desktop with a mouse.
+   ===================================================================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,label,[role="button"],[role="option"],.qrow,.opt,.pb{touch-action:manipulation}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+/* dynamic viewport units: 100vh is taller than the visible area while a phone's address bar is showing */
+@supports (height:100dvh){
+  body,#root,.login,.login-solo,.mock{min-height:100dvh}
+}
+@media (min-width:701px){@supports (height:100dvh){.qlist{max-height:calc(100dvh - 220px)}}}
+.stem-t,.md,.opt,.sol{overflow-wrap:anywhere}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+/* a pull-down on the test screen must not reload the page and lose the student's place */
+html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
+
+/* touch screens: no sticky hover lift after a tap, 16px fields (iOS zooms the page into anything smaller), thumb-sized targets */
+@media (hover:none){
+  .btn:hover,button.chip:hover,.card-link:hover,.free-card:hover,.excat-card:hover,.exam-tile:hover,.feat:not(.soon):hover,.entry3 a:hover,.dot-btn:hover{transform:none}
+}
+@media (pointer:coarse){
+  :root{--ctl-h:44px}
+  .input,.psearch input,.q-note,.stepper .stepin,.dot-input,textarea,select{font-size:16px}
+  .ibtn{width:44px;height:44px}
+  .ibtn.sm{width:36px;height:36px}
+  .iconbtn{width:40px;height:40px}
+  .btn.sm{min-height:40px;padding:8px 14px}
+  .chip{min-height:36px}
+  .tt{min-height:40px;min-width:44px}
+  .stepper button,.stepper .stepin{height:40px}
+  .stepper button{width:40px}
+  .pw-toggle{padding:10px 12px}
+  .linkbtn{padding:8px 4px}
+  .seg button{padding:10px 14px}
+}
+
+/* ---------- phone: header, bottom sheets, banners, footer ---------- */
+.only-phone{display:none}
+.sheet-back{position:fixed;inset:0;z-index:70;background:rgba(20,19,18,.5);animation:fadein .15s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes sheetup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:700px){
+  .hide-phone{display:none!important}
+  .only-phone{display:block}
+  /* the frosted header would trap position:fixed children; phones use a plain bar */
+  .app-top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)}
+  .app-top-in{gap:10px}
+  .plan-badge{max-width:56vw}
+  .plan-badge span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acct-menu.as-sheet,.sel-pop.as-sheet{position:fixed;inset:auto 0 0 0;z-index:71;width:auto;min-width:0;max-height:78dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;border-width:1px 0 0;padding:8px 10px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px -12px rgba(0,0,0,.45);animation:sheetup .22s var(--ease) both}
+  .as-sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line-2);margin:2px auto 10px}
+  .as-sheet .acct-item{min-height:48px;padding:13px 12px;font-size:15px}
+  .as-sheet .acct-who{padding:6px 12px 12px}
+  .as-sheet .sw-st{font-size:12px}
+  .sel-pop.as-sheet .sel-opt{min-height:48px;padding:12px;font-size:15px;white-space:normal}
+  .localbar{text-align:left;font-size:12px;line-height:1.45;padding:8px var(--page-pad)}
+  /* footer: two link columns instead of one long stack */
+  .app-foot{margin-top:32px}
+  .app-foot-in{grid-template-columns:1fr 1fr;gap:20px 16px;padding-top:24px}
+  .foot-brand,.foot-note{grid-column:1/-1}
+  .app-foot-bar{flex-direction:column;gap:4px}
+}
+
+/* ---------- phone: mock test console ---------- */
+.calc-short,.pal-back{display:none}
+@media (max-width:860px){
+  .pal-back{display:block}
+  .palette{z-index:75}
+  .palette .pal{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+  /* the clock and Submit stay in view while the question scrolls */
+  .mock-top{position:sticky;top:0;z-index:25;flex-wrap:nowrap;gap:10px;padding:8px 12px}
+  .mock-top>div:first-child{min-width:0;flex:1}
+  .mock-top .eyebrow,.mock-top .cand{display:none}
+  .mock-top h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .timer{margin-left:0;gap:8px;flex:none}
+  .timer .t{font-size:18px;padding:4px 8px}
+  .mock-q{padding:14px 12px}
+  /* Previous / Save & next / palette stay under the thumb */
+  .mock-btns{position:sticky;bottom:0;z-index:30;margin:0 -12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 20px -14px rgba(0,0,0,.35)}
+  .mock-btns .btn{min-height:44px}
+  .mock-btns>.btn:first-child{flex:1}
+  .mock-btns .right{width:100%;margin:0;display:flex;gap:8px}
+  .mock-btns .right .btn:not(.primary):not(.palbtn){flex:1}
+  .mock-btns .palbtn{flex:none;gap:6px;padding:0 12px}
+  .keypad{grid-template-columns:repeat(3,minmax(0,76px))}
+  .mock-intro,.mock-intro.pro{padding-left:var(--page-pad);padding-right:var(--page-pad)}
+}
+@media (max-width:700px){
+  .calc-long{display:none}.calc-short{display:inline}
+  body:has(.mock){padding-bottom:0}
+  .mock .calc{bottom:calc(136px + env(safe-area-inset-bottom));max-height:60dvh}
+  .calc-k{height:44px}
+  .jee-intro .row .btn,.mock-intro .row .btn{flex:1}
+}
+/* dialogs sit at the bottom of a phone screen, where the thumb is */
+@media (max-width:560px){
+  .modal-back{place-items:end center;padding:0}
+  .modal{max-width:none;max-height:90dvh;overflow-y:auto;border-radius:18px 18px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));animation:sheetup .22s var(--ease) both}
+  .modal .row .btn{flex:1}
+  .modal th,.modal td{padding:7px 4px;font-size:12.5px}
+}
+
+/* ---------- phone: practice is a list, and tapping a question opens it full screen ---------- */
+.phone-only,.filters-done,.filters-back{display:none}
+@media (max-width:700px){
+  .phone-only{display:inline-flex}
+  .practice-page:not(.phone-detail) .pv,.practice-page.phone-detail .ptool,.practice-page.phone-detail .ph-head,.practice-page.phone-detail .qlist{display:none}
+  .practice-page.phone-detail .practice>.filters-back,.practice-page.phone-detail .practice>.filters{display:none}
+  .practice-page:not(.phone-detail) .qrow.cur{background:transparent}
+  .practice{gap:12px}
+  .qrow{padding:14px 12px;min-height:56px}
+  .qrow .stem{font-size:15.5px}
+  .opt{min-height:52px;padding:12px}
+  /* toolbar: full-width search, quick filters scroll sideways, sort / filters / recap share one row */
+  .ptool-row{padding:10px 12px;gap:8px}
+  .psearch{flex:1 1 100%;max-width:none}
+  .presets{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 24px);margin:0 -12px;padding:0 12px 2px;scrollbar-width:none}
+  .presets::-webkit-scrollbar{display:none}
+  .presets .chip{flex:none}
+  .ptool-right{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .ptool-right>*,.ptool-right .sel{width:100%;justify-content:center}
+  .ptool-right .btn.sm{padding:8px 6px;font-size:13px}
+  .pactive{padding:10px 12px}
+  /* filters become a bottom sheet */
+  .filters-back.sheet-back{display:block}
+  .filters.card.show{position:fixed;inset:auto 0 0 0;z-index:75;display:flex;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;border-width:1px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.45);animation:sheetup .22s var(--ease) both}
+  .filters.card.show::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line-2);margin:10px auto 2px;flex:none}
+  .filters.show .filters-done{display:block;position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+  .filters.show .filters-done .btn{width:100%}
+  .fgroup>summary{min-height:48px}
+  .filters label{min-height:40px}
+  /* Prev / Next stay above the tab bar while a question is open */
+  .pv-next{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));z-index:5;margin:0 calc(-1 * var(--page-pad));padding:10px var(--page-pad);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 20px -14px rgba(0,0,0,.35);flex-wrap:nowrap}
+  .pv-next .btn{min-height:44px}
+  .pv-next .fine{flex:1;text-align:center}
+  .kbd-hint{display:none}
+}
+
+/* ---------- install bar (Home, touch devices only) and the iPhone how-to ---------- */
+.install-bar{display:flex;align-items:center;gap:12px;padding:10px var(--page-pad);background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.install-bar img{border-radius:10px;flex:none}
+.install-bar>div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.install-bar b{font-size:14px}.install-bar span{font-size:12.5px;color:var(--muted)}
+.install-bar .iconbtn{border:0;background:transparent;font-size:22px;line-height:1}
+.ih-ic{width:18px;height:18px;vertical-align:-4px}
+
+/* ---------- phone: remaining pages (headings, cards, charts) ---------- */
+@media (max-width:560px){
+  .hero-new{gap:20px;padding:12px 0 24px}
+  .hero-new h1{font-size:30px}
+  .hero-cta .btn{flex:1}
+  .unlock-hero h1{font-size:26px}
+  .policy{padding-top:20px}
+  .policy h1{font-size:28px}
+  .acct-head h1,.acct-head h2,.hello-main h1,.hello-main h2{font-size:26px}
+  .acct-sec>header{padding:16px 16px 12px}
+  .set-row{padding:14px 16px}
+  .exam-line{padding:12px 16px}
+  .purchase{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}
+  .step{padding:16px}
+  .detail-cta{width:100%}
+  /* the line charts draw in a 560-unit box, so on a phone their text is scaled down to ~6px; draw it bigger */
+  .chart>svg .ax{font-size:16px}
+}
+@media (pointer:coarse){
+  .tabs a,.tabs button{padding:13px 14px}
+}

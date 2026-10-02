@@ -132,14 +132,18 @@ export const examsOf = (q: Question) => (q.meta?.exam ? [q.meta.exam] : q.exam_t
 
 /** Short source tag, e.g. "JAM 26", "TIFR 25", "NPTEL". */
 export function sourceTag(q: Question): string {
+  if (kindOf(q) === 'bank') return 'Bank' // bank questions never reveal where they were scraped from
   const m = q.meta
-  if (m?.exam && m.year) return `${({ jam_bt: 'JAM', jam_ph: 'JAM PH', jam_cy: 'JAM CY', jam_ma: 'JAM MA', jam_ms: 'JAM MS', jam_gg: 'JAM GG', jam_en: 'JAM EN', tifr: 'TIFR', gate_xl: 'GATE', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Adv', neet_ug: 'NEET UG', neet_pg: 'NEET PG' } as Record<string, string>)[m.exam] ?? m.exam} ${String(m.year).slice(-2)}`
+  if (m?.exam && m.year) return `${({ jam_bt: 'JAM', jam_ph: 'JAM PH', jam_cy: 'JAM CY', jam_ma: 'JAM MA', jam_ms: 'JAM MS', jam_gg: 'JAM GG', jam_en: 'JAM EN', tifr: 'TIFR', gate_xl: 'GATE', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Adv', neet_ug: 'NEET UG', neet_pg: 'NEET PG' } as Record<string, string>)[m.exam] ?? m.exam.replace(/_/g, ' ').toUpperCase()} ${String(m.year).slice(-2)}`
   if (q.source_label) return q.source_label.split(' · ')[0]
   return (q.file?.split('/')[1] ?? 'bank').toUpperCase()
 }
 
 /** Which section a question belongs to: previous-year papers or the question bank. */
 export const kindOf = (q: Question): 'pyq' | 'bank' => (q.file?.startsWith('pyq/') ? 'pyq' : 'bank')
+
+/** Tag shown for a saved bookmark; old bookmarks stored the scrape source (e.g. "EduRev") for bank questions. */
+export const bookmarkTag = (b: { file: string; tag: string }) => (b.file?.startsWith('pyq/') ? b.tag : 'Bank')
 
 /** Short licence badge: "Official paper", "CC BY-SA 4.0", "Apache 2.0". */
 export function licenseBadge(license = ''): string {

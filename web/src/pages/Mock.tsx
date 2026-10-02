@@ -201,7 +201,7 @@ export function Mock() {
             </div>
             {last?.result && <div className="intro-last"><span className="fine">Last attempt</span><b className="mono">{last.result.score.toFixed(2)} / {last.result.total}</b><Link to={`/result/${last.id}`}>Review it →</Link></div>}
             {hasCalculator(paper.exam) && <p className="fine">A scientific calculator is available during the test, as in the real exam.</p>}
-            <label className="fs-opt"><input type="checkbox" checked={fullscreen} onChange={(e) => setFullscreen(e.target.checked)} /> Start in full screen</label>
+            {typeof document.documentElement.requestFullscreen === 'function' && <label className="fs-opt"><input type="checkbox" checked={fullscreen} onChange={(e) => setFullscreen(e.target.checked)} /> Start in full screen</label>}
             <button className="btn primary lg" onClick={start}>Start mock</button>
             <Link className="btn ghost" to={`/exams/${paper.exam}`}>Exam page</Link>
           </aside>
@@ -270,7 +270,7 @@ export function Mock() {
         <div>{custom ? <><div className="eyebrow">Test series{jee ? ' · Computer based test' : ''}</div><h3>{title}</h3></> : jee ? <><div className="eyebrow">Computer based test</div><h3>{title}</h3></> : <><div className="eyebrow">{meta.source}</div><h3>Full-length PYQ mock</h3></>}</div>
         {jee && user && <div className="cand"><span className="fine">Candidate</span><b>{user.name}</b></div>}
         <div className="timer">
-          {hasCalculator(examId) && <button className={`btn sm${calcOpen ? ' on' : ''}`} onClick={() => setCalcOpen(!calcOpen)} aria-pressed={calcOpen}>Calculator</button>}
+          {hasCalculator(examId) && <button className={`btn sm${calcOpen ? ' on' : ''}`} onClick={() => setCalcOpen(!calcOpen)} aria-pressed={calcOpen} aria-label="Calculator"><span className="calc-long">Calculator</span><span className="calc-short" aria-hidden="true">Calc</span></button>}
           <span className="fine">Time left</span>
           <span className={`t mono ${left < 300000 ? 'low' : ''}`} role="timer">{clock(left)}</span>
           <button className="btn primary sm" onClick={() => setConfirm(true)}>Submit</button>
@@ -309,13 +309,14 @@ export function Mock() {
             {s.marked.includes(cur.id) && <button className="btn ghost" onClick={() => update({ marked: s.marked.filter((x) => x !== cur.id) })}>Unmark</button>}
             <button className="btn ghost" onClick={() => setAnswer(null)} disabled={!answered(cur)}>Clear response</button>
             <div className="right">
-              <button className="btn palbtn" onClick={() => setSheet(true)} aria-label="Question palette">▦</button>
+              <button className="btn palbtn" onClick={() => setSheet(true)} aria-label={`Question palette, ${qs.filter(answered).length} of ${qs.length} answered`}>▦ <span className="mono">{qs.filter(answered).length}/{qs.length}</span></button>
               <button className="btn" onClick={() => go(s.cur - 1)} disabled={s.cur === 0}>← Previous</button>
               <button className="btn primary" onClick={() => go(s.cur + 1)} disabled={s.cur === qs.length - 1}>Save &amp; next</button>
             </div>
           </div>
           <Link className="fine" to={custom ? '/tests' : `/exams/${examId}`}>Leave (answers are saved, the clock keeps running)</Link>
         </div>
+        {sheet && <div className="sheet-back pal-back" onClick={() => setSheet(false)} />}
         {palette}
       </div>
       {calcOpen && <Calculator onClose={() => setCalcOpen(false)} />}

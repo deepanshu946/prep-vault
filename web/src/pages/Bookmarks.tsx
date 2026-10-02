@@ -7,7 +7,7 @@ import { Select } from '../components/Select'
 import { Md } from '../components/Md'
 import { Empty } from '../components/Illustrations'
 import { ErrorState, shortName } from '../components/ui'
-import { chapterOf, examsOf, loadChapter, sourceTag } from '../lib/content'
+import { bookmarkTag, chapterOf, examsOf, loadChapter, sourceTag } from '../lib/content'
 import { hasFullAccess, unlockExamFor } from '../lib/paywall'
 import { isCorrect } from '../lib/scoring'
 import { useTitle } from '../lib/useTitle'
@@ -55,10 +55,10 @@ export function Bookmarks() {
   const [open, setOpen] = useState<string | null>(null)
   if (!data || !index) return null
   const tax = index.taxonomy
-  const sources = [...new Set(data.bookmarks.map((b) => b.tag))].sort()
+  const sources = [...new Set(data.bookmarks.map(bookmarkTag))].sort()
   const needle = find.trim().toLowerCase()
   const list = data.bookmarks
-    .filter((b) => (!src || b.tag === src) && (!needle || b.label.toLowerCase().includes(needle) || b.tag.toLowerCase().includes(needle)))
+    .filter((b) => (!src || bookmarkTag(b) === src) && (!needle || b.label.toLowerCase().includes(needle) || bookmarkTag(b).toLowerCase().includes(needle)))
     .sort((a, b) => (sort === 'new' ? b.at - a.at : a.at - b.at))
 
   return (
@@ -93,7 +93,7 @@ export function Bookmarks() {
                 <article key={b.qid} className={`bm-row card${isOpen ? ' open' : ''}`}>
                   <div className="bm-head">
                     <div className="bm-main">
-                      <div className="bm-meta"><span className="pill">{b.tag}</span><span className="fine">{ch?.name ?? b.chapter} · saved {new Date(b.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></div>
+                      <div className="bm-meta"><span className="pill">{bookmarkTag(b)}</span><span className="fine">{ch?.name ?? b.chapter} · saved {new Date(b.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></div>
                       <Link to={link} className="bm-stem" title="Open in Practice"><Md inline>{b.label}</Md></Link>
                     </div>
                     <div className="bm-act">

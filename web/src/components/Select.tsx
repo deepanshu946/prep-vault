@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
+import { usePhone } from '../lib/viewport'
 
 export interface Option { value: string; label: string; hint?: string }
 
@@ -23,6 +24,7 @@ interface Props {
  * with overflow:hidden never clip it, and it flips above the button when there is no room below. */
 export function Select({ value, options, onChange, label, placeholder, prefix, variant = 'ctl', active }: Props) {
   const id = useId()
+  const phone = usePhone() // phones get a bottom sheet with a backdrop instead of a popover under the button
   const btn = useRef<HTMLButtonElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
@@ -45,10 +47,10 @@ export function Select({ value, options, onChange, label, placeholder, prefix, v
     if (!open) return
     const close = (e: Event) => { if (!(e.target instanceof Node) || (!list.current?.contains(e.target) && !btn.current?.contains(e.target))) setOpen(false) }
     const onScroll = (e: Event) => { if (!(e.target instanceof Node) || !list.current?.contains(e.target)) setOpen(false) } // page scrolled: the anchor moved
-    document.addEventListener('mousedown', close)
+    document.addEventListener('pointerdown', close)
     window.addEventListener('scroll', onScroll, true)
     window.addEventListener('resize', reposition)
-    return () => { document.removeEventListener('mousedown', close); window.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', reposition) }
+    return () => { document.removeEventListener('pointerdown', close); window.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', reposition) }
   }, [open])
   useEffect(() => { // keep the highlighted option in view by scrolling the list itself; scrollIntoView could also scroll the page
     const box = list.current, o = box?.querySelector<HTMLElement>(`[data-i="${cur}"]`)
@@ -85,8 +87,9 @@ export function Select({ value, options, onChange, label, placeholder, prefix, v
         <span className="sel-value">{current}</span>
         <svg className="sel-caret" viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" /></svg>
       </button>
-      {open && pos && createPortal(
-        <div ref={list} id={id} className="sel-pop" role="listbox" aria-label={label} style={pos} tabIndex={-1} onKeyDown={onKey}>
+      {open && pos && createPortal(<>
+        {phone && <div className="sheet-back" onClick={() => setOpen(false)} />}
+        <div ref={list} id={id} className={`sel-pop${phone ? ' as-sheet' : ''}`} role="listbox" aria-label={label} style={phone ? undefined : pos} tabIndex={-1} onKeyDown={onKey}>
           {options.map((o, i) => (
             <div key={o.value} id={`${id}-${i}`} data-i={i} role="option" aria-selected={i === selected} className={`sel-opt${i === cur ? ' cur' : ''}${i === selected ? ' on' : ''}`}
               onMouseEnter={() => setCur(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => choose(i)}>
@@ -94,7 +97,7 @@ export function Select({ value, options, onChange, label, placeholder, prefix, v
               {i === selected && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
             </div>
           ))}
-        </div>, document.body)}
+        </div></>, document.body)}
     </>
   )
 }

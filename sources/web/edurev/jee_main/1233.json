@@ -1,0 +1,608 @@
+{
+ "url": "https://edurev.in/test/1233",
+ "title": "Test: Complex Numbers ",
+ "course": "JEE Exam › JEE Tests › Mathematics (Maths) for JEE Main & Advanced › Test: Complex Numbers  - JEE MCQ",
+ "fetched": "2026-10-01",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Let z = ((1+i)/(1-i))^3 - ((1-i)/(1+i))^3. Find the conjugate of z.",
+   "options": [
+    "2i",
+    "-2i",
+    "2",
+    "-2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First, simplify the terms inside the brackets.\nLet w₁ = (1 + i) / (1 - i)\nw₁ = (1 + i)² / ((1 - i)(1 + i)) = (1 + i² + 2i) / (1² + 1²) = (1 - 1 + 2i) / 2 = 2i / 2 = i\nSimilarly, let w₂ = (1 - i) / (1 + i)\nw₂ = (1 - i)² / ((1 + i)(1 - i)) = (1 + i² - 2i) / 2 = (1 - 1 - 2i) / 2 = -2i / 2 = -i\nNow, substitute these back into the expression for z:\nz = w₁³ - w₂³\nz = (i)³ - (-i)³\nSince i³ = -i and (-i)³ = - (i³) = - (-i) = i,\nz = -i - i = -2i\nThe conjugate of z, denoted by z̅, is the complex conjugate of -2i.\nz̅ = 2i\nTherefore, the conjugate of z is 2i."
+  },
+  {
+   "n": 2,
+   "stem": "Find the modulus of z = ((1+i)^4 (4+2i)) / ((1-i)^3 (1-2i)).",
+   "options": [
+    "4",
+    "2",
+    "4√2",
+    "2√2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We know that the modulus of a complex number z = z₁z₂ / (z₃z₄) is given by |z| = (|z₁| × |z₂|) / (|z₃| × |z₄|).\nGiven z = ((1 + i)⁴ (4 + 2i)) / ((1 - i)³ (1 - 2i))\nApplying the modulus property:\n|z| = ( |1 + i|⁴ × |4 + 2i| ) / ( |1 - i|³ × |1 - 2i| )\nNow, let's find the modulus of each term:\n|1 + i| = √(1² + 1²) = √2\n|4 + 2i| = √(4² + 2²) = √(16 + 4) = √20 = 2√5\n|1 - i| = √(1² + (-1)²) = √2\n|1 - 2i| = √(1² + (-2)²) = √(1 + 4) = √5\nSubstituting these values back into the equation:\n|z| = ( (√2)⁴ × 2√5 ) / ( (√2)³ × √5 )\n|z| = ( 4 × 2√5 ) / ( 2√2 × √5 )\n|z| = 8√5 / 2√10 = 4 / √2 = 2√2\nTherefore, the modulus of z is 2√2."
+  },
+  {
+   "n": 3,
+   "stem": "⟦0⟧",
+   "options": [
+    "0",
+    "1",
+    "-1",
+    "2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/65500795-c52e-4820-88e6-bf6d6f37e140_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/65500795-c52e-4820-88e6-bf6d6f37e140_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option: C\nLet a = 1 + √2 and z = (a + i)/(a - i).\nMultiply numerator and denominator by (a + i) to obtain z = (a + i)$^{2}$ / (a$^{2}$ + 1).\nCalculate a$^{2}$ = 3 + 2√2, so a$^{2}$ - 1 = 2 + 2√2 = 2(1 + √2) and a$^{2}$ + 1 = 4 + 2√2 = 2(2 + √2).\nThus the real and imaginary parts are equal and z = x + ix with x = (1 + √2)/(2 + √2).\nSimplify x by multiplying numerator and denominator by 2 - √2: this gives x = √2/2 = 1/√2.\nTherefore z = (1/√2)(1 + i), which has modulus 1 and argument π/4, so z = e$^{iπ/4}$.\nHence z$^{4}$ = e$^{iπ}$ = -1.\nThus the value is -1, so the correct choice is option C."
+  },
+  {
+   "n": 4,
+   "stem": "The principal argument of the complex number z = (1+7i)/(2-i)^2 is:",
+   "options": [
+    "3π/4",
+    "-3π/4",
+    "π/4",
+    "-π/4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First, simplify the denominator of the given complex number z.\nz = (1 + 7i) / (2 - i)²\n(2 - i)² = 4 + i² - 4i = 4 - 1 - 4i = 3 - 4i\nSo, z = (1 + 7i) / (3 - 4i)\nTo express z in the standard form a + ib, multiply the numerator and denominator by the conjugate of the denominator, which is 3 + 4i:\nz = [ (1 + 7i)(3 + 4i) ] / [ (3 - 4i)(3 + 4i) ]\nz = (3 + 4i + 21i + 28i²) / (3² - (4i)²)\nz = (3 + 25i - 28) / (9 + 16)\nz = (-25 + 25i) / 25 = -1 + i\nNow, we need to find the principal argument of z = -1 + i.\nHere, the real part x = -1 and the imaginary part y = 1. Since x < 0 and y > 0, the complex number lies in the second quadrant.\nLet α be the acute angle such that tan α = |y / x| = |1 / -1| = 1. So, α = π/4.\nThe principal argument for a complex number in the second quadrant is given by θ = π - α.\nθ = π - π/4 = 3π/4"
+  },
+  {
+   "n": 5,
+   "stem": "⟦0⟧",
+   "options": [
+    "Straight line",
+    "Circle",
+    "Parabola",
+    "hyperbola"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0a67d9be-b02a-42d2-89b7-aac0566919e5_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0a67d9be-b02a-42d2-89b7-aac0566919e5_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 6,
+   "stem": "Let z = x + iy be a complex number satisfying the equations (1+i)z + (1-i)z̅ = 10 and z z̅ = 13. The value of 5x$_{max}$, where x$_{max}$ is the maximum possible real part of z, is:",
+   "options": [
+    "11",
+    "13",
+    "14",
+    "15"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let z = x + iy. Then its conjugate is z̅ = x - iy.\nWe are given the equation: (1 + i)z + (1 - i)z̅ = 10\nSubstitute z and z̅ into the equation:\n(1 + i)(x + iy) + (1 - i)(x - iy) = 10\n(x + iy + ix - y) + (x - iy - ix - y) = 10\nCombine the real and imaginary parts:\n(x - y) + i(x + y) + (x - y) - i(x + y) = 10\n2(x - y) = 10\nx - y = 5 ⇒ y = x - 5\nWe are also given that z z̅ = 13, which means |z|² = 13, so x² + y² = 13.\nSubstitute y = x - 5 into this equation:\nx² + (x - 5)² = 13\nx² + x² - 10x + 25 = 13\n2x² - 10x + 12 = 0\nDividing by 2:\nx² - 5x + 6 = 0\n(x - 2)(x - 3) = 0\nSo, x = 2 or x = 3.\nThe maximum possible real part of z is x$_{max}$ = 3.\nTherefore, the value of 5x$_{max}$ = 5 × 3 = 15."
+  },
+  {
+   "n": 7,
+   "stem": "If z is a complex number satisfying the equation 2z̅ - z = -2 + 6i, then z is equal to:",
+   "options": [
+    "-2+2i",
+    "-2-2i",
+    "2-2i",
+    "2+2i"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the complex number be z = x + iy. Then its complex conjugate is z̅ = x - iy.\nGiven the equation: 2z̅ - z = -2 + 6i\nSubstitute z and z̅ into the equation:\n2(x - iy) - (x + iy) = -2 + 6i\n2x - 2iy - x - iy = -2 + 6i\n(2x - x) - i(2y + y) = -2 + 6i\nx - 3iy = -2 + 6i\nNow, equate the real and imaginary parts from both sides:\nReal part: x = -2\nImaginary part: -3y = 6 ⇒ y = -2\nTherefore, the complex number is z = -2 - 2i."
+  },
+  {
+   "n": 8,
+   "stem": "⟦0⟧",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7cf2fc6a-2302-41d5-8362-0a1f73380f5e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9a2a2f68-7082-4312-9edb-7c9e77d66a9d_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/f139ce82-5705-4d57-84d2-5a85cb3332da_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e726825b-6d82-4aa4-924e-9b005f33d842_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/7cf2fc6a-2302-41d5-8362-0a1f73380f5e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/9a2a2f68-7082-4312-9edb-7c9e77d66a9d_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/f139ce82-5705-4d57-84d2-5a85cb3332da_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/e726825b-6d82-4aa4-924e-9b005f33d842_lg.jpg"
+    ],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following is one of the values of (cos θ + i sin θ)^(4/5)?",
+   "options": [
+    "cos(4θ/5) + i sin(4θ/5)",
+    "cos(5θ/4) + i sin(5θ/4)",
+    "cos θ + i sin θ",
+    "cos(4θ) + i sin(4θ)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "By De Moivre's Theorem, for any real number θ and any rational number n, one of the values of (cos θ + i sin θ)ⁿ is cos(nθ) + i sin(nθ).\nGiven the expression (cos θ + i sin θ)$^{4/5}$\nHere, n = 4/5.\nApplying De Moivre's Theorem, one of the values is:\ncos((4/5)θ) + i sin((4/5)θ)\n= cos(4θ/5) + i sin(4θ/5)"
+  },
+  {
+   "n": 10,
+   "stem": "The number of the integer solutions of x$^{2}$ + 9 < (x + 3)$^{2}$ < 8x + 25 is",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 11,
+   "stem": "Let a > 0, b > 0 and c > 0. Then both the roots of the equation ax$^{2}$ + bx + c = 0",
+   "options": [
+    "Are real and negative",
+    "Have negative real parts",
+    "Are rational numbers",
+    "Have positive real parts"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 12,
+   "stem": "The set of all solutions of the inequality  ⟦0⟧  < 1/4 contains the set",
+   "options": [
+    "(–∞, 0)",
+    "(–∞, 1)",
+    "(1, ∞)",
+    "(3, ∞)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/edurev_content_assets/Class%2011/Mathematics/Theory%20and%20MCQ/Quadratic%20Equation/QuaOE170.JPG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/edurev_content_assets/Class%2011/Mathematics/Theory%20and%20MCQ/Quadratic%20Equation/QuaOE170.JPG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(1/2)$^{(x2 - 2x)}$ < (1/4) \n(1/2)$^{(x2 - 2x)}$ < (1/2)$^{2}$\nx$^{2}$− 2x > 2......(as after multiplicative inverse sign of inequality changes)\nx$^{2}$ − 2x − 2 > 0\nx$^{2}$  -  2x + 1 - 3  >\n(x-1)$^{2}$  - 3  > 0\n(x-1)$^{2}$  > 3 \nSo for the above to hold good both the expression must be positive or both must be negative. After finding the solution the range of the solution will be\neither x > 3\n(3,¥)"
+  },
+  {
+   "n": 13,
+   "stem": "Consider y = ⟦0⟧ , where x is real, then the range of expression y$^{2}$ + y – 2 is",
+   "options": [
+    "[–1, 1]",
+    "[0, 1]",
+    "[–9/4, 0]",
+    "[–9/4, 1]"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/edurev_content_assets/Class%2011/Mathematics/Theory%20and%20MCQ/Quadratic%20Equation/QuaOE171.JPG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/edurev_content_assets/Class%2011/Mathematics/Theory%20and%20MCQ/Quadratic%20Equation/QuaOE171.JPG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 14,
+   "stem": "The values of k, for which the equation x$^{2}$ + 2(k – 1) x + k + 5 = 0 possess atleast one positive root, are",
+   "options": [
+    "[4, ∞)",
+    "(∞, – 1] ∪ [4, ∞)",
+    "[–1, 4]",
+    "(–∞, – 1]"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 15,
+   "stem": "If  ⟦0⟧  <= 4, then least and the highest values of 4x$^{2}$ are",
+   "options": [
+    "0 & 81",
+    "9 & 81",
+    "36 & 81",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/edurev_content_assets/Class%2011/Mathematics/Theory%20and%20MCQ/Quadratic%20Equation/QuaOE172.JPG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/edurev_content_assets/Class%2011/Mathematics/Theory%20and%20MCQ/Quadratic%20Equation/QuaOE172.JPG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 16,
+   "stem": "If coefficients of the equation ax$^{2}$ + bx + c = 0, a < 0 are real and roots of the equation are non–real complex and a + c + b < 0, then",
+   "options": [
+    "4a + c < 2b",
+    "4a + c> 2b",
+    "4a + c = 2b",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Puting x=-1\na-b+c\nbut\na+c<b or a+c-b<0\nhence f(x)<0 for all real values of x\ntherefore\nputting x=-2\nwe get f(X)=4a+c-2b<0\nor 4a+c<2b"
+  },
+  {
+   "n": 17,
+   "stem": "If the roots of the equation x$^{2}$ + 2ax + b = 0 are real and distinct and they differ by at most 2m, then b lies in the interval",
+   "options": [
+    "(a$^{2}$ – m$^{2}$, a$^{2}$)",
+    "[a$^{2}$ – m$^{2}$, a$^{2}$)",
+    "(a$^{2}$, a$^{2}$ + m$^{2}$)",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 18,
+   "stem": "If (1 – p) is root of quadratic equation x$^{2}$ + px + (1 – p) = 0, then its roots are",
+   "options": [
+    "0, 1",
+    "–1, 1",
+    "0, –1",
+    "–1, 2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "As (1 – p) is root of the equation: x$^{2}$ + px + (1 – p) = 0\n(1 – p)$^{2}$ + p(1 – p) + (1 – p) = 0\n(1 – p)[1 – p + p + 1] = 0\n(1 – p) = 0\np = 1\nTherefore, given equation now becomes\nx$^{2}$ + x = 0\nx(x + 1) = 0\nx = 0, -1"
+  },
+  {
+   "n": 19,
+   "stem": "If the area of the triangle on the complex plane formed by the points z,iz and z+iz is 200 square units, then |z| is",
+   "options": [
+    "5",
+    "20",
+    "15",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The triangle formed is an isosceles right angled triangle\nTherefore it has an area\n\nHence\n⇒|z|=20 units."
+  },
+  {
+   "n": 20,
+   "stem": "For what value of a and b the equation x$^{4}$ – 4x$^{3}$ + ax$^{2}$ + bx + 1 = 0 has four real positive roots ?",
+   "options": [
+    "(–6, –4)",
+    "(–6, 5)",
+    "(–6, 4)",
+    "(6, –4)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since all roots are positive,\ncoeff. of x shld be negatuve i.e., b is negative\nlet roots be m(>0), n(>0), p(>0), q(>0)\nm+n+p+q = 4\nmn+np+pq+mp+mq+nq = a\nmnp+mnq+npq+mpq = -b\nmnpq = 1\nFor the objective case,\nput m=n=p=q =1\nso a = 1+1+1+1+1+1 = 6\n    -b = 1+1+1+1 =4\nso, a = 6 and b = -4"
+  },
+  {
+   "n": 21,
+   "stem": "If k + |k + z$^{2}$| = |z|$^{2}$ where k is real, then a possible argument of z is",
+   "options": [
+    "0",
+    "π",
+    "π/2",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "k+|k+z$^{2}$|=|z|$^{2 }$\nHence k and ∣∣z$^{2}$∣∣ are collinear.\nNow k∈R$^{− }$\nSince, k and z$^{2}$ is collinear, then z$^{2}$ has to be purely real.\nThus, arg(z$^{2}$)=(2n−1)π\nNow z=re$^{iθ }$\nz$^{2 }$= r$^{2}$e$^{2iθ}$=me$^{2iθ}$\nHence arg(z$^{2}$)=2arg(z)\nTherefore, arg(z)=1/2arg(z$^{2}$)"
+  },
+  {
+   "n": 22,
+   "stem": "Let z = a(cos π/5 + i sin π/5),a ∈ R,|a| < 1, then S = z$^{2015}$ + z$^{2016}$ + z$^{2017}$ + … equals",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a7009dd-016a-4c46-a3b9-bc8e3a8fb37a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/bda3b1d1-c7fe-4d21-b564-e077e1c02084_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/33c4d1f2-e291-416f-9e5c-8dd5a99f7501_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3b411c8f-9c3d-4a8b-92f7-4436a1d61414_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/1a7009dd-016a-4c46-a3b9-bc8e3a8fb37a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/bda3b1d1-c7fe-4d21-b564-e077e1c02084_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/33c4d1f2-e291-416f-9e5c-8dd5a99f7501_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3b411c8f-9c3d-4a8b-92f7-4436a1d61414_lg.jpg"
+    ]
+   ],
+   "explanation": "We have |z|=|a|<1, thus\n\nBut z$^{2015}$ = a$^{2015}$[cos(403π) + isin(403π)]=−a$^{2015 }$"
+  },
+  {
+   "n": 23,
+   "stem": "Let z₁ = 2+i and z₂ = 1+3i. If z = z₁ + αz₂ satisfies |z|^2 = 25, where α is a positive real number, then the value of α is:",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given z₁ = 2 + i and z₂ = 1 + 3i.\nAlso given that z = z₁ + αz₂\nSubstituting the values of z₁ and z₂:\nz = (2 + i) + α(1 + 3i)\nz = (2 + α) + i(1 + 3α)\nWe are given that |z|² = 25. The square of the modulus of a complex number x + iy is x² + y².\n(2 + α)² + (1 + 3α)² = 25\n(4 + 4α + α²) + (1 + 6α + 9α²) = 25\n10α² + 10α + 5 = 25\n10α² + 10α - 20 = 0\nDividing the equation by 10:\nα² + α - 2 = 0\n(α + 2)(α - 1) = 0\nSo, α = -2 or α = 1.\nSince it is given that α is a positive real number, we take α = 1."
+  },
+  {
+   "n": 24,
+   "stem": "If S is the set of all real x such that  ⟦0⟧  is positive, then S contains",
+   "options": [
+    "(– ∞, –3/2)",
+    "(–3/2, 1/4)",
+    "(–1/4, 1/2)",
+    "(–1/2, 3)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/edurev_content_assets/Class%2011/Mathematics/Theory%20and%20MCQ/Quadratic%20Equation/QuaOE178.JPG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/edurev_content_assets/Class%2011/Mathematics/Theory%20and%20MCQ/Quadratic%20Equation/QuaOE178.JPG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 25,
+   "stem": "Let z be a complex number satisfying z + 2iz̅ = 2 - 2i. Find the conjugate of z.",
+   "options": [
+    "-2-2i",
+    "-2+2i",
+    "i-1",
+    "2+2i"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the complex number be z = x + iy. Then its conjugate is z̅ = x - iy.\nGiven the equation: z + 2iz̅ = 2 - 2i\nSubstitute z and z̅ into the equation:\n(x + iy) + 2i(x - iy) = 2 - 2i\nx + iy + 2ix - 2i²y = 2 - 2i\nSince i² = -1, the equation becomes:\nx + iy + 2ix + 2y = 2 - 2i\nGrouping the real and imaginary parts:\n(x + 2y) + i(2x + y) = 2 - 2i\nEquating the real and imaginary parts from both sides:\nx + 2y = 2 ... (Equation 1)\n2x + y = -2 ... (Equation 2)\nFrom Equation 1, we have x = 2 - 2y. Substitute this into Equation 2:\n2(2 - 2y) + y = -2\n4 - 4y + y = -2\n-3y = -6 ⇒ y = 2\nSubstitute y = 2 back into Equation 1:\nx + 2(2) = 2 ⇒ x + 4 = 2 ⇒ x = -2\nSo, the complex number is z = -2 + 2i.\nThe question asks for the conjugate of z, which is z̅.\nz̅ = -2 - 2i"
+  }
+ ]
+}

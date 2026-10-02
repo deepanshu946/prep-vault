@@ -1,0 +1,530 @@
+{
+ "url": "https://edurev.in/test/1284",
+ "title": "JEE Advanced Level Test: Matrices and Determinants",
+ "course": "JEE Exam › JEE Tests › Chapter-wise Tests for JEE Main & Advanced › JEE Advanced Level Test: Matrices and Determinants - JEE MCQ",
+ "fetched": "2026-10-01",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If B is a non–singular matrix and A is a square matrix, then det (B$^{–1}$ AB) is equal to",
+   "options": [
+    "det (A$^{–1}$)",
+    "det (B$^{–1}$)",
+    "Det (A)",
+    "Det (B)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A is a square matrix and B is non-singular matrix, so B is invertible and a square matrix.\n \ndet(B$^{−1}$ AB)\n \n=det(B$^{−1}$ BA)\n \n=det(I$_{n}$A)  (where I$_{n}$ is an identity matrix of order n )\n \n=det(A)"
+  },
+  {
+   "n": 2,
+   "stem": "If the system of equations x + 2y + 3z = 4, x + λy + 2z = 3, x + 4y + μz = 3 has an infinite anumber of solutions then",
+   "options": [
+    "λ = 2, μ = 3",
+    "λ = 2, μ = 4",
+    "3λ = 2 μ",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct Answer :- d\nExplanation : x+2y+3z=4\nx+py+2z=3\nx+4y+z=3\nx = Δx/Δ, y = Δy/Δ, z = Δz/Δ\nΔ = 0, Δx = Δy = Δz = 0\nAs we know that Δy = 0\nA = {(1,4,3) (1,3,2) (1,3,μ)} = 0\n3μ + 9 + 8 - 9 - 6 - 4μ = 0\n=> μ = 2\nAs Δz = 0\n= {(1,2,4) (1,p,3) (1,4,3)} = 0\n=> 3p + 16 - 6 - 4p - 12 -6 = 0\n=> p = 4"
+  },
+  {
+   "n": 3,
+   "stem": "If a, b, c are non zeros, then the system of equations (α + a) x + αy + αz = 0\n αx + (α + b)y + αz = 0\n  αx + αy + (α + c) z = 0\n has a non–trivial solution if",
+   "options": [
+    "α $^{–1}$ = – (a$^{–1}$ + b$^{–1}$ + c$^{–1}$)",
+    "a$^{–1}$ = a + b + c",
+    "α + a + b + c = 1",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For non trival solution, D = 0\n{(α + a, α, α)(α, α + b, α)(α, α, α + c)} = 0\nR1→ R1 - R2,  R2 → R2 - R3\n{(a, -b ,0)(0, b ,-c)(α, α, α + c)}\nabα + abc + acα + bcα = 0\n⇒ abc = −α(ab + bc + ca)\n⇒ 1/α = −(1/c+ 1 / a + 1 / b)\nα$^{−1}$ = −(a$^{−1}$+b$^{−1}$+c$^{−1}$)"
+  },
+  {
+   "n": 4,
+   "stem": "Let  ⟦0⟧  and  ⟦1⟧ . If B is the inverse of matrix A, then α is",
+   "options": [
+    "–2",
+    "–1",
+    "2",
+    "5"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6dd5e434-4102-4d16-8736-03f9d189bc15_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/cb9fa1d7-66d3-4123-9ef0-1141826d398e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/6dd5e434-4102-4d16-8736-03f9d189bc15_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/cb9fa1d7-66d3-4123-9ef0-1141826d398e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since, B is the inverse of matrix A.\nSo, 10A$^{−1}$ = {(4,2,2) (-5,0,α) (1,-2,3)}\n⇒ 10A$^{-1}$ . A = {(4,2,2) (-5,0,α) (1,-2,3)} . {(1,-1,1) (2,1,-3) (1,1,1)}\n⇒ 10I = {(10,0,0) (-5+α, 5+α, -5+α) (0,0,10)}\n⇒ {(10,0,0) (0,10,0) (0,0,10)} = {(10,0,0) (-5+α, 5+α, -5+α) (0,0,10)}\n−5+α=0\n⇒ α=5"
+  },
+  {
+   "n": 5,
+   "stem": "The value of a for which system of equations,\n a$^{3}$x + (a + 1)$^{3}$ y + (a + 2)$^{3}$z = 0,\n ax + (a + 1) y + (a + 2) z = 0,\n x + y + z = 0, has a non–zero solution is",
+   "options": [
+    "–1",
+    "0",
+    "1",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "Two matrices A and B are multiplied to get AB, if",
+   "options": [
+    "No of rows of A is equal to no of columns of B",
+    "no of columns of A is equal to rows of B",
+    "both are rectangular",
+    "both have same order"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Two matrices A and B are multiplied to get AB if the number of columns of matrix A is equals to the number of rows of matrix B. \nThe product of two matrices A and B is defined if the number of columns of matrix A is equal to number of rows of matrix B. Let A = [a$_{ij}$] be an mxn matrix & B = [b$_{jk}$] be an nxp matrix. Then the product of A and B is order of mxp. \nHence, the answer is no of columns of A is equal to rows of B."
+  },
+  {
+   "n": 7,
+   "stem": "Let  ⟦0⟧ , then A$^{-1 }$exists if",
+   "options": [
+    "x ≌ 0",
+    "λ≌ 0",
+    "3x + λ≌ 0, λ≌ 0",
+    "x ≌ 0, λ≌ 0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5ee316a6-6a68-4ee1-a1ca-c17f836964d5_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5ee316a6-6a68-4ee1-a1ca-c17f836964d5_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 8,
+   "stem": "Let  ⟦0⟧  where 0 ≤ θ < 2π, then",
+   "options": [
+    "Det (A) = 0",
+    "Det A ∈ (0, ∞)",
+    "Det (A) ∈ [2, 4]",
+    "Det A ∈ [2, ∞)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4fd37a7b-90df-4bba-824c-82671ff1b26a_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/4fd37a7b-90df-4bba-824c-82671ff1b26a_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "⟦0⟧",
+   "options": [
+    "a = 1, c = –1",
+    "⟦0⟧",
+    "a = –1, c = 1",
+    "⟦0⟧"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_0d3d476c-222a-4453-be25-e40caffeedbc_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_712e6e4b-4f9f-4d6b-b171-4ba0aaf75bc5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_88e60d5a-1fda-4d69-a6ce-ebf995fb2dc6_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_0d3d476c-222a-4453-be25-e40caffeedbc_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_712e6e4b-4f9f-4d6b-b171-4ba0aaf75bc5_lg.PNG"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_88e60d5a-1fda-4d69-a6ce-ebf995fb2dc6_lg.PNG"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "⟦0⟧ then which one of the following holds for all n ≥ 1, by the principle of mathematical induction ?",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_40798ef5-fc7e-4f02-a6f8-29820e422564_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_dacbe75a-fad5-46dd-9cc3-c1ecb6f288a0_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_eb9eacf5-2b67-437d-8305-da615d350d45_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_8d11b784-af06-4591-855f-70233512f67f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_e579d67a-af2c-45c4-b36f-4aaa8e03efea_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_40798ef5-fc7e-4f02-a6f8-29820e422564_lg.PNG"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_dacbe75a-fad5-46dd-9cc3-c1ecb6f288a0_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_eb9eacf5-2b67-437d-8305-da615d350d45_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_8d11b784-af06-4591-855f-70233512f67f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/485050_e579d67a-af2c-45c4-b36f-4aaa8e03efea_lg.PNG"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "⟦0⟧ is the unit matrix of order 2 and a, b are arbitrary constants, then  ⟦1⟧ is equal to",
+   "options": [
+    "a$^{2}$I + b$^{2}$A",
+    "a$^{2}$I + abA",
+    "a$^{2}$I + 2 abA",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_46ed8c02-216b-45e2-8d33-bcb9f2d0e83f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_105ecafe-2d44-4e66-b4fb-8d3bfa84e992_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_46ed8c02-216b-45e2-8d33-bcb9f2d0e83f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_105ecafe-2d44-4e66-b4fb-8d3bfa84e992_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "Identity the correct statement(s)",
+   "options": [
+    "If system of n simultaneous linear equationshas a unique solution, then coefficient matrix is singular",
+    "If system of n simultaneous linear equations has a unique solution, then coefficient matrix is non–singular",
+    "If A$^{–1}$ exists, (adj A)$^{–1}$ may or may not exist",
+    "⟦0⟧ , then F(x). F(y) = F(x- y)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/61de36fb-8157-40a4-8519-c6b2c49a2fa4_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/61de36fb-8157-40a4-8519-c6b2c49a2fa4_lg.jpg"
+    ]
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 13,
+   "stem": "If a, b, c > 0 & x, y, z ∈ R then the determinant\n ⟦0⟧",
+   "options": [
+    "a$^{x}$b$^{y}$c$^{z}$",
+    "a$^{–x}$b$^{–y}$c$^{–z}$",
+    "a$^{2x}$b$^{2y}$c2$^{z}$",
+    "Zero"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_b0188b8b-8875-49b9-b831-160a2b8c1b22_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/485050_b0188b8b-8875-49b9-b831-160a2b8c1b22_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 14,
+   "stem": "IF x, y , z ∈ R Δ =  ⟦0⟧  = -16 then value of x is",
+   "options": [
+    "–2",
+    "–3",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/19fb1f4f-a4aa-4115-a0cd-dcf3c59b341c_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/19fb1f4f-a4aa-4115-a0cd-dcf3c59b341c_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 15,
+   "stem": "The determinant  ⟦0⟧  is",
+   "options": [
+    "0",
+    "independent of θ",
+    "independent of (∅)",
+    "independent of θ & (∅) both"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/399ad43c-86c3-4117-b420-bcae3aea5c6e_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/399ad43c-86c3-4117-b420-bcae3aea5c6e_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 16,
+   "stem": "If A, B, C are angles of a triangle ABC, then\n ⟦0⟧ \n is less than or equal to",
+   "options": [
+    "3√3 / 8",
+    "1/8",
+    "2√2",
+    "2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a13640ba-c679-4ea6-b92c-d592fe780d66_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a13640ba-c679-4ea6-b92c-d592fe780d66_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "ANSWER :- b\nSolution :- sin(A+B+C) = cos(A+B+C)/2 = 0\nHence, sinA/2 sinB/2 sinC/2 ≤ 1/8"
+  },
+  {
+   "n": 17,
+   "stem": "Let f(x) =  ⟦0⟧  then the maximum value of f(x) is",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "12"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/43107f69-d9db-448f-979f-bec532ebe5a2_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/43107f69-d9db-448f-979f-bec532ebe5a2_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 18,
+   "stem": "Value of the D =  ⟦0⟧  is",
+   "options": [
+    "0",
+    "(a$^{3}$ – 1) (a$^{6}$– 1) (a$^{9}$  – 1)",
+    "(a$^{3}$ + 1) (a$^{6}$+ 1) (a$^{9}$+ 1)",
+    "a$^{15}$ – 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/360527c4-c290-4d78-9371-d51ce108cd82_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/360527c4-c290-4d78-9371-d51ce108cd82_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 19,
+   "stem": "If f(x) =  ⟦0⟧ ,  then",
+   "options": [
+    "f(x) – f(– x) = 0",
+    "f(x) . f(–x) = 0",
+    "f(x) + f(–x) = 0",
+    "f(x) = f(–x) = 0"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0e1da66e-b6cb-4c6d-a04c-e71b29781b42_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0e1da66e-b6cb-4c6d-a04c-e71b29781b42_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f(x) ={(a$^{-x}$, e$^{x/na}$, x^2) (a$^{-3x}$, e$^{3x}$/na, x$^{4}$) (a$^{-5x}$, e$^{5x/na}$, 1)}\nf(-x) = - {(a$^{-x}$, e$^{x/na}$, x$^{2}$) (a$^{-3x}$, e$^{3x/na}$, x$^{4}$) (a$^{-5x}$, e^5x/na, 1)}\nAdding (1) and (2) we get\nf(x) + f(-x) = 0"
+  },
+  {
+   "n": 20,
+   "stem": "D =  ⟦0⟧  is (where a, b, c are the sides opposite to angles A, B, C respectively in a triangle)",
+   "options": [
+    "(1/2)cos 2A",
+    "0",
+    "(1/2) sin 2A",
+    "(1/2)(cos$^{2}$A + cos$^{2}$B)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3ec49ed3-52c6-44e5-ab65-37f7cbe6a410_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3ec49ed3-52c6-44e5-ab65-37f7cbe6a410_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "a/sinA = b/sinB = c/sinC = 2R\nA = 2RsinA,   b = 2RsinB,   c = 2RsinC\n{(1, 4sinB/b, cosA) (2a, 8sinA, 1) (3a, 12sinA, cosB)}\n= {(1, 4sinB/(2RsinB), cosA) (4RsinA, BsinA, 1) (6RsinA, 12sinA, cosB)}\n= 1(8sinAcosB- 12sinA) - 2/R(4RsinAcosB - 6RsinA) + cosA(48Rsin^2A - 48Rsin^2A)\n= 8sinAcosB - 12sinA -8sinAcosB + 12sinA\n= 0"
+  }
+ ]
+}
