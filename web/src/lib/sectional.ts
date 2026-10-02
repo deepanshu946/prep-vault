@@ -1,0 +1,21 @@
+/** Sectional timing (CAT: 40 min per section, no going back). A paper or test has it when EVERY section carries `duration_min`.
+ * Nothing extra is stored: the sections run one after the other from the session's start, so which one is open follows from the clock. Pure, tested in sectional.test.ts. */
+export interface Slot { id: string; start: number; end: number } // minutes after the start
+
+export function sectionalPlan(secs: { id: string; duration_min?: number }[]): Slot[] | null {
+  if (secs.length < 2 || secs.some((s) => !((s.duration_min ?? 0) > 0))) return null
+  let t = 0
+  return secs.map((s) => ({ id: s.id, start: t, end: (t += s.duration_min!) }))
+}
+
+/** Length of the whole test in minutes: the sum of the section times, or `fallback` for a test with one clock. */
+export const totalMinutes = (secs: { id: string; duration_min?: number }[], fallback: number) => { const p = sectionalPlan(secs); return p ? p[p.length - 1].end : fallback }
+
+/** Index of the section open at `now`; the last one once the time is over. */
+export function openSection(plan: Slot[], startedAt: number, now: number): number {
+  const i = plan.findIndex((p) => (now - startedAt) / 60000 < p.end)
+  return i < 0 ? plan.length - 1 : i
+}
+
+/** When section `i` closes (ms). */
+export const sectionEndsAt = (plan: Slot[], i: number, startedAt: number) => startedAt + plan[i].end * 60000

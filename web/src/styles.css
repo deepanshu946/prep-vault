@@ -265,6 +265,7 @@ math{font-size:1.08em}
 .sectabs button{border:0;background:none;padding:10px 14px;font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap}
 .sectabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .sectabs small{font:500 11.5px var(--mono);color:var(--faint);margin-left:6px}
+.sectabs button:disabled{opacity:.5;cursor:not-allowed}
 .mock-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:520px}
 @media (max-width:860px){.mock-main{grid-template-columns:1fr}}
 .mock-q{padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}

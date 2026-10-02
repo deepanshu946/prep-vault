@@ -144,3 +144,16 @@ describe('retry my mistakes', () => {
     expect(r.duration_min).toBe(10) // 2 of 5 questions of a 30-minute test, in 5-minute steps
   })
 })
+
+describe('sectional timing (CAT)', () => {
+  const timed: CustomRun = { ...run, duration_min: 999, sections: run.sections.map((s) => ({ ...s, duration_min: 20 })) }
+  it('a test whose sections all have a time runs for the sum of them', () => {
+    expect(newSession('cat', timed, 'Test 1', 1000).endsAt).toBe(1000 + 40 * 60000)
+    expect(newSession('cat', run, 'Test 1', 1000).endsAt).toBe(1000 + 30 * 60000) // no section times: one clock
+  })
+  it('the section times reach the player, a retry has one clock again', () => {
+    const { doc } = buildDoc('cat', timed, [q('a'), q('b'), q('c'), q('d', 'nat', 5), q('e', 'nat', 7)])
+    expect(doc.meta.sections?.map((s) => s.duration_min)).toEqual([20, 20])
+    expect(retryRun(timed, new Set(['b', 'e'])).sections.map((s) => s.duration_min)).toEqual([undefined, undefined])
+  })
+})
