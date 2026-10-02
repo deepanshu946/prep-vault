@@ -5,6 +5,7 @@
  */
 import { matchesAtt, type AttFilter, type QInfo } from './practiceFilters'
 import { fmtMarks } from './scoring'
+import { totalMinutes } from './sectional'
 import type { ContentFile, CustomRun, MockSession, PaperEntry, PoolFile, PoolRow, QType, Question, Section, TestDef, TestKind, TestSection } from './types'
 
 export const isCustom = (m: { file: string }) => m.file.startsWith('custom/')
@@ -40,7 +41,7 @@ export function newSession(exam: string, run: CustomRun, title: string, now = Da
   const name = run.testId ?? `own-${now}`
   return {
     id: `${exam}-${name}-${now}`, file: `custom/${exam}/${name}`, exam, year: new Date(now).getFullYear(), title,
-    startedAt: now, endsAt: now + run.duration_min * 60000, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0, custom: run,
+    startedAt: now, endsAt: now + totalMinutes(run.sections.filter((s) => s.qids.length), run.duration_min) * 60000, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0, custom: run,
   }
 }
 
@@ -51,7 +52,7 @@ export interface TestDoc { doc: ContentFile; missing: number }
 export function buildDoc(exam: string, run: CustomRun, fetched: Question[], title = 'Test series'): TestDoc {
   const byId = new Map(fetched.map((q) => [q.id, q]))
   const sections: Section[] = run.sections.map((s) => ({
-    id: s.id, name: s.name, type: s.type, ...(s.group ? { group: s.group } : {}), ...(s.attempt_limit ? { attempt_limit: s.attempt_limit } : {}), count: s.qids.length,
+    id: s.id, name: s.name, type: s.type, ...(s.group ? { group: s.group } : {}), ...(s.attempt_limit ? { attempt_limit: s.attempt_limit } : {}), ...(s.duration_min ? { duration_min: s.duration_min } : {}), count: s.qids.length,
   }))
   const meta = { source: title, exam, duration_min: run.duration_min, total_marks: totalMarks(run.sections), sections, negative_fraction: {}, ...(run.interface ? { interface: run.interface } : {}), ...(run.option_labels ? { option_labels: run.option_labels } : {}) }
   const questions: Question[] = []
@@ -155,7 +156,7 @@ export function buildRun(spec: BuildSpec, picks: PoolQ[][], marking: Marking, mi
 export function retryRun(run: CustomRun, ids: Set<string>): CustomRun {
   const sections = run.sections.map((s) => {
     const keep = s.qids.map((id, i) => [id, i] as const).filter(([id]) => ids.has(id))
-    return { ...s, id: s.id, attempt_limit: undefined, qids: keep.map(([id]) => id), marks: keep.map(([, i]) => marksAt(s, i)), negative: keep.map(([, i]) => negAt(s, i)) }
+    return { ...s, id: s.id, attempt_limit: undefined, duration_min: undefined, qids: keep.map(([id]) => id), marks: keep.map(([, i]) => marksAt(s, i)), negative: keep.map(([, i]) => negAt(s, i)) }
   }).filter((s) => s.qids.length)
   return { kind: 'own', sections, duration_min: Math.max(5, Math.round((run.duration_min * countOf(sections)) / Math.max(1, countOf(run.sections)) / 5) * 5), interface: run.interface, option_labels: run.option_labels, chapters: run.chapters }
 }
