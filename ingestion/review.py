@@ -25,7 +25,7 @@ FIGWORDS = re.compile(r"\b(figure|fig\.|diagram|graph|circuit|shown|arrangement|
 
 def labels_of(exam):
     """Option labels printed in the question images: JEE Main (1)-(4), JEE Advanced/IIT JAM/GATE (A)-(D)."""
-    return "ABCD" if exam == "jee_adv" or exam.startswith(("jam_", "gate_")) else "1234"
+    return "ABCD" if exam == "jee_adv" or exam.startswith(("jam_", "gate_")) else "1234." if exam == "cat" else "1234"  # "1234.": CAT prints "1. text" (no brackets)
 
 
 def locked(fn):
@@ -58,6 +58,43 @@ def card(r, labels="1234"):
     return f'<div class="qcard">{r["stem"]}<div class="opts">{o}</div></div>'
 
 
+def preset_tags(exam, paper):
+    """CAT: tags decided in advance (tools/cat_tags_build.py -> tools/cat_tags/<paper>.json). They are attached when a question's reviewed text is stored, so tags and text arrive together."""
+    f = REPO / "tools" / "cat_tags" / f"{paper}.json"
+    return json.loads(f.read_text()) if exam == "cat" and f.exists() else {}
+
+
+def kinds_of(qs, exam):
+    """{key: {"split": paddle_entry kwargs}}. CAT only: a numerical question has no options (its numbered facts stay in the stem); an MCQ has exactly as many as the paper says.
+    Other exams keep the old behaviour (last run of markers)."""
+    if exam != "cat":
+        return {J.key_of(q): {"split": {}} for q in qs}
+    return {J.key_of(q): {"split": {"split": q["type"] != "nat", "n": len(q.get("options") or []) or None}} for q in qs}
+
+
+def seed_layer(paper, d, keys):
+    """CAT: the response sheet's own text layer is exact for questions without math images/figures/tables (tools/cat.py writes tools/cat_layer/<paper>.json):
+    store it as the 'read' so only the other questions go to PaddleOCR."""
+    f = REPO / "tools" / "cat_layer" / f"{paper}.json"
+    if not f.exists():
+        return
+    pj = d / "read" / "paddle.json"
+    done = json.loads(pj.read_text()) if pj.exists() else {}
+    for k, t in json.loads(f.read_text()).items():
+        if k in keys and not done.get(k, {}).get("layer"):  # exact sheet text replaces an earlier OCR read (kept as "ocr" for comparison)
+            done[k] = {"raw": t, "sec": 0, "layer": True, **({"ocr": done[k]["raw"]} if k in done else {})}
+    mf0 = f.with_suffix(".manual.json")  # questions PaddleOCR could not read: transcribed from the image by Claude (the reviewer is told to check them)
+    if mf0.exists():
+        for k, t in json.loads(mf0.read_text()).items():
+            if k in keys and not done.get(k, {}).get("layer"):
+                done[k] = {"raw": t, "sec": 0, "manual": True, **({"ocr": done[k]["raw"]} if k in done and not done[k].get("manual") else {})}
+    pj.parent.mkdir(parents=True, exist_ok=True)
+    pj.write_text(json.dumps(done, ensure_ascii=False, indent=1))
+    ff, mf = f.with_suffix(".figs.json"), d / "marks.json"
+    if ff.exists() and not mf.exists():  # suggested chart/table boxes: a starting point for the reviewer (never overwrites marks already made)
+        mf.write_text(json.dumps({"marks": {k: [{"box": b, "part": "stem"} for b in v] for k, v in json.loads(ff.read_text()).items() if k in keys}, "status": {}, "edits": {}}))
+
+
 def prep(paper_id):
     exam, paper, d = _split(paper_id)
     doc = json.loads(J.paper_file(exam, paper).read_text())
@@ -73,17 +110,29 @@ def prep(paper_id):
             link.symlink_to(CONTENT / J.scan_of(q))
         items.append((k, link))
     labels = labels_of(exam)
+    if exam == "cat":
+        seed_layer(paper, d, {k for k, _ in items})
     reads = G.read_local(items, d / "read", "paddle", labels)  # resumable; {k: {stem, options}}
     raw = json.loads((d / "read" / "paddle.json").read_text())
+    kinds = kinds_of(qs, exam)
+    reads = {k: G.paddle_entry(raw[k]["raw"], labels, layer=raw[k].get("layer", False), **kinds[k]["split"]) for k in reads}
     strings = [s for k, _ in items for s in [reads[k]["stem"]] + reads[k]["options"]]
     norm = iter(G.norm(strings))  # None = KaTeX cannot render it
     rendered = render({k: reads[k] for k, _ in items})
     results = {}
+    mfile = d / "marks.json"
+    seeded = json.loads(mfile.read_text()).get("marks", {}) if mfile.exists() else {}
+    cf = REPO / "tools" / "cat_layer" / f"{paper}.checked.json"  # CAT: questions whose flags were checked by hand against the sheet image (nothing left to review there)
+    checked = set(json.loads(cf.read_text())) if exam == "cat" and cf.exists() else set()
     for q in qs:
         k = J.key_of(q)
         e, n = reads[k], len(q.get("options") or [])
         fails = sum(next(norm) is None for _ in range(1 + len(e["options"])))
         flags = []
+        if raw[k].get("layer"):
+            fails = 0  # exact sheet text: its "$" are currency signs, the LaTeX checker would misread them
+        if raw[k].get("manual"):
+            flags.append("PaddleOCR could not read this one: transcribed by Claude from the image, check it against the image")
         if q["type"] in ("mcq", "msq") and len(e["options"]) != n:
             flags.append(f"read {len(e['options'])} options, the paper has {n}")
         if q["type"] == "nat" and e["options"]:
@@ -102,16 +151,19 @@ def prep(paper_id):
         empty = [i + 1 for i, o in enumerate(e["options"]) if not o.strip()]
         if empty:
             flags.append(f"empty option(s) {empty}: picture options?")
+        flags = [x for x in flags if not (x.startswith("table in the image") and k in seeded)]  # a table box was pre-filled from the sheet
+        if k in checked:
+            flags = []
         ans = q.get("answer")
         key = "no key" if ans is None else ("option " + ", ".join(f"({labels[a]})" for a in (ans if isinstance(ans, list) else [ans]))) if q["type"] != "nat" else \
             (f"answer {ans['min']} to {ans['max']}" if isinstance(ans, dict) else f"answer {ans}")
         results[k] = {"panels": [
             {"title": "How it will look on the website (final text, after the \\( \\) → $ $ fix)", "kind": "html", "body": card(rendered[k], labels)},
-            {"title": f"Answer on the site ({'official final key' if exam == 'jee_adv' or exam.startswith('jam_') else 'MathonGo key'}): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
-            {"title": f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
+            {"title": f"Answer on the site ({'official final key' if exam == 'jee_adv' or exam.startswith('jam_') else 'official key printed in the response sheet' if exam == 'cat' else 'MathonGo key'}): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
+            {"title": "Text layer of the response sheet (exact, no OCR)" if raw[k].get("layer") else "Transcribed by Claude from the image (checked against the image)" if raw[k].get("manual") and k in checked else "Transcribed by Claude from the image (check it)" if raw[k].get("manual") else f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
             "flags": flags, "meta": {"type": q["type"], "options": n, "figwords": bool(FIGWORDS.search(e["stem"]))}}
     (d / "results.json").write_text(json.dumps(results, ensure_ascii=False))
-    (d / "paper.json").write_text(json.dumps({"id": paper_id, "label": doc["meta"].get("source", paper_id), "count": len(qs), "options": max([len(q.get('options') or []) for q in qs] + [4]), "labels": labels}))
+    (d / "paper.json").write_text(json.dumps({"id": paper_id, "label": doc["meta"].get("source", paper_id), "count": len(qs), "options": max([len(q.get('options') or []) for q in qs] + [4]), "labels": labels, "kinds": {k: v["split"] for k, v in kinds.items()}}))
     print(f"{paper_id}: {len(qs)} questions read -> {d}; {sum(bool(r['flags']) for r in results.values())} flagged")
 
 
@@ -123,7 +175,8 @@ def build_entry(read, boxes, q):
     for b in boxes:
         figs.append(b["box"])
         if b["part"] == "stem":
-            stem += f"\n\n{{fig{len(figs)}}}"
+            if f"{{fig{len(figs)}}}" not in stem:  # CAT layer text already holds the placeholder where the chart/table sits
+                stem += f"\n\n{{fig{len(figs)}}}"
         else:
             i = int(b["part"].split(":")[1]) - 1
             if i < len(opts):
@@ -168,6 +221,7 @@ def resolve(path):
         tf = J.TEXT / exam / f"{paper}.json"
         entries = json.loads(tf.read_text()) if tf.exists() else {}
         problems, ok = {}, []
+        preset = preset_tags(exam, paper)
         for k, e in new.items():
             e = {"stem": e["stem"], "options": e.get("options", []), "figs": e.get("figs", []), **({"boxes_checked": True} if e.get("figs") else {}), **({"fig_labels": e["fig_labels"]} if e.get("fig_labels") else {})}
             errs = J.check_entry(byk[k], e) + [f"option {i + 1} is empty" for i, o in enumerate(e["options"]) if not o.strip()]
@@ -177,6 +231,8 @@ def resolve(path):
             else:
                 keep = {x: entries[k][x] for x in ("subject", "chapter", "subtopic", "tagged_by") if k in entries and entries[k].get(x)}  # a text fix keeps the tag
                 entries[k] = {**keep, **e}
+                if k in preset and not keep.get("chapter"):
+                    entries[k].update({**preset[k], "tagged_by": "claude"})
                 ok.append(k)
         problems.update(_store(exam, paper, entries, ok))
         ok = [k for k in ok if k not in problems]
@@ -196,19 +252,25 @@ def finalize(paper_id):
     exam, paper, d = _split(paper_id)
     st = json.loads((d / "marks.json").read_text()) if (d / "marks.json").exists() else {}
     status, marks, edits = st.get("status", {}), st.get("marks", {}), st.get("edits", {})
-    reads = {k: G.paddle_entry(v["raw"], labels_of(exam)) for k, v in json.loads((d / "read" / "paddle.json").read_text()).items()}
-    for k, e in edits.items():  # text the reviewer edited on the site replaces what the reader extracted
-        reads[k] = {"stem": e["stem"], "options": [o for o in e["options"]]}
     doc = json.loads(J.paper_file(exam, paper).read_text())
     byk = {J.key_of(q): q for q in doc["questions"]}
+    kinds = kinds_of(doc["questions"], exam)
+    praw = json.loads((d / "read" / "paddle.json").read_text())
+    layer_keys = {k for k, v in praw.items() if v.get("layer")}
+    reads = {k: G.paddle_entry(v["raw"], labels_of(exam), layer=v.get("layer", False), **kinds[k]["split"]) for k, v in praw.items()}
+    for k, e in edits.items():  # text the reviewer edited on the site replaces what the reader extracted
+        reads[k] = {"stem": e["stem"], "options": [o for o in e["options"]]}
     tf = J.TEXT / exam / f"{paper}.json"
     entries = json.loads(tf.read_text()) if tf.exists() else {}
     written, problems, rejected = [], {}, []
+    preset = preset_tags(exam, paper)
     for k, s in status.items():
         if s == "rejected":
             rejected.append(k)
         elif s == "approved":
             e = build_entry(reads[k], marks.get(k, []), byk[k])
+            if layer_keys and k in layer_keys and not e.get("figs"):
+                e["no_figure"] = True  # exact sheet text of a question with no image/figure/table (tools/cat.py layer_text): a word like "figure" in a passage is no figure
             errs = J.check_entry(byk[k], e) + [f"option {i + 1} is empty" for i, o in enumerate(e["options"]) if not o.strip()]
             if k in edits and any(x is None for x in G.norm([e["stem"]] + e["options"])):
                 errs.append("the edited text has LaTeX that does not render")
@@ -217,6 +279,8 @@ def finalize(paper_id):
             else:
                 keep = {x: entries[k][x] for x in ("subject", "chapter", "subtopic", "tagged_by") if k in entries and entries[k].get(x)}  # a re-Finalize (e.g. to see another question's error) must not drop an already-tagged question's tag
                 entries[k] = {**keep, **e}
+                if k in preset and not keep.get("chapter"):
+                    entries[k].update({**preset[k], "tagged_by": "claude"})
                 written.append(k)
     for k, errs in _store(exam, paper, entries, written).items():
         problems[k] = errs

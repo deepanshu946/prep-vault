@@ -286,7 +286,7 @@ def apply(verbose=True):
         live = [q for q in doc["questions"] if not q.get("retired")]
         # practice mode needs every question to have text AND a chapter (untagged text stays mock-only)
         doc["meta"]["practice"] = done == len(live) and all(q.get("chapter") != unsorted(exam) for q in live)
-        if exam.startswith("jam_"):  # a JAM paper is published only when every question is reviewed text and tagged
+        if exam.startswith("jam_") or exam == "cat":  # a JAM / CAT paper is published only when every question is reviewed text and tagged (CAT's response-sheet images give the key away by their layout)
             doc["meta"]["draft"] = not doc["meta"]["practice"]
         path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
         if verbose:
