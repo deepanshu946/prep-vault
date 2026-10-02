@@ -32,7 +32,7 @@ Real papers only (no memory-based sets); candidate response sheets accepted; the
 only as cross-check / explanations (it matched 99.6 %, not 100 %); the user does NOT mark figures/tables (the agent does); explanations (with tables) go into the solution tab.
 
 ## Open items
-- **Sectional timing**: CAT is 3 x 40 min with no switching; `meta.sections[].duration_min` is stored but the web mock only has the 120 min total (web change not made).
+- **Sectional timing** (done): CAT is 3 x 40 min with no going back. Any paper/test whose sections ALL carry `duration_min` runs sectionally (`web/src/lib/sectional.ts`, used by `pages/Mock.tsx` and the Test series intro in `pages/Tests.tsx`); the open section follows from the session start, nothing extra is stored. `tools/build_tests.py` copies the section clocks into new full tests and scales them for mini mocks. Only CAT has them today.
 - 2022 s3 (page-image sheet), 2021 s2 (broken copy), 2018 (no key), 2025/2023/2017 and earlier (no public sheet): see the README.
 - 194 questions without a Hitbullseye explanation (math-heavy questions the text match cannot place: a position-aware parser for Hitbullseye's 2024 paper layout would add ~15).
 - Hitbullseye 2024 files: question/option text is scrambled by `pdftotext` for short numeric options; matching there is weaker (44/59 agree, 14 inconclusive).

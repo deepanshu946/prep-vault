@@ -4,7 +4,8 @@ export type Key = number | number[] | NatKey | null
 
 /** `group` puts sections under one top-level tab (JEE: the subject). `negative`/`partial` are derived from the questions by the index builder. */
 /** `optional`: a choose-one-of-N section (e.g. GATE XL's XL-Q/R/S/T/U) — these sections have no single `type`. */
-export interface Section { id: string; name: string; type: QType; group?: string; attempt_limit?: number; count?: number; marks?: number[]; negative?: number[]; partial?: boolean; optional?: boolean }
+/** `duration_min` on every section = sectional timing (CAT): each section has its own clock and closes for good when it runs out (lib/sectional.ts). */
+export interface Section { id: string; name: string; type: QType; group?: string; attempt_limit?: number; count?: number; marks?: number[]; negative?: number[]; partial?: boolean; optional?: boolean; duration_min?: number }
 export type NegFrac = Partial<Record<QType, number>>
 
 export interface Meta {
@@ -80,7 +81,7 @@ export type QTag = 'confused' | 'revisit'
 export interface Note { qid: string; subject: string; chapter: string; note: string; tags: QTag[]; at: number }
 export interface MockResult { score: number; total: number; earned: number; negative: number; correct: number; wrong: number; unattempted: number }
 /** One section of a Test series test: its question ids in order, and the marking (one value for the section, or one per question). */
-export interface TestSection { id: string; name: string; type: QType; group?: string; attempt_limit?: number; qids: string[]; marks: number | number[]; negative: number | number[] }
+export interface TestSection { id: string; name: string; type: QType; group?: string; attempt_limit?: number; duration_min?: number; qids: string[]; marks: number | number[]; negative: number | number[] }
 /** full / mini = full-length (or scaled-down) mock; topic = one chapter; mix = small chapters of a subject together; own = built by the student. */
 export type TestKind = 'full' | 'mini' | 'topic' | 'mix' | 'own'
 /** A ready-made test from content/tests/<exam>.json (written by tools/build_tests.py, append-only). */

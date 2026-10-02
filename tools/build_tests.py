@@ -94,6 +94,7 @@ def paper_template(meta, qs):
             slots[(q["subject"], q["type"], marks, neg, bool(q.get("partial")))] += 1
         s = secs.get(sid, {})
         out.append({"id": sid or "all", "name": s.get("name") or "All questions", "group": s.get("group"), "attempt_limit": s.get("attempt_limit"),
+                    "duration_min": s.get("duration_min"),  # sectional timing (CAT): the section's own clock, copied to the test
                     "slots": [{"subject": k[0], "type": k[1], "marks": k[2], "negative": k[3], "partial": k[4], "count": n} for k, n in sorted(slots.items())]})
     return {"pattern": "paper", "duration_min": meta.get("duration_min") or 180, "interface": meta.get("interface"), "option_labels": meta.get("option_labels"), "sections": out}
 
@@ -151,8 +152,10 @@ def scale(tpl, size):
     for i, s in enumerate(tpl["sections"]):
         slots = [{**x, "count": got[(i, j)]} for j, x in enumerate(s["slots"]) if got[(i, j)]]
         if slots:
-            secs.append({**s, "slots": slots, "attempt_limit": None})
-    return {**tpl, "sections": secs, "duration_min": max(10, round(tpl["duration_min"] * size / max(1, size_of(tpl)) / 5) * 5)}
+            d = s.get("duration_min")  # a sectional paper keeps its sections' clocks, each scaled by the section's share of the questions
+            secs.append({**s, "slots": slots, "attempt_limit": None, "duration_min": max(5, round(d * sum(x["count"] for x in slots) / max(1, sum(x["count"] for x in s["slots"])))) if d else None})
+    total = sum(s["duration_min"] for s in secs) if secs and all(s.get("duration_min") for s in secs) else max(10, round(tpl["duration_min"] * size / max(1, size_of(tpl)) / 5) * 5)
+    return {**tpl, "sections": secs, "duration_min": total}
 
 
 def modal_marking(tpl):
@@ -177,8 +180,11 @@ def make_test(kind, tid, title, tpl_sections, picks, added, duration, extra=None
             name = name[: label.start()]
         secs.append({"id": s["id"], "name": name, **({"group": s["group"]} if s.get("group") else {}),
                      **({"attempt_limit": s["attempt_limit"]} if s.get("attempt_limit") else {}),
+                     **({"duration_min": s["duration_min"]} if s.get("duration_min") else {}),
                      "type": main,
                      "qids": [x[0] for x in qs], "marks": marks[0] if len(set(marks)) == 1 else marks, "negative": negs[0] if len(set(negs)) == 1 else negs})
+    if secs and all(x.get("duration_min") for x in secs):  # sectional timing: the test lasts as long as its sections (a section the bank could not fill is gone with its time)
+        duration = sum(x["duration_min"] for x in secs)
     t = {"id": tid, "kind": kind, "title": title, "added": added, "duration_min": duration,
          "n": sum(len(s["qids"]) for s in secs), "sections": secs, **(extra or {})}
     t["sha"] = sha_of(secs)

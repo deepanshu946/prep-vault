@@ -10,6 +10,7 @@ import { KIND_LABEL, countOf, isCustom, latestPaper, newSession, runFromDef, sec
 import { examFacts } from '../lib/examFacts'
 import { STATUS_LABELS, paperState, type MockStatus } from '../lib/mockList'
 import { hasFullAccess } from '../lib/paywall'
+import { sectionalPlan } from '../lib/sectional'
 import { fmtDur } from '../lib/stats'
 import { TEST_SORT_LABELS, doneRuns, filterTests, nextUp, progressOf, questionsForFirstFullTest, scorePct, seriesStats, testFile, type TestSort } from '../lib/testSeries'
 import { hasCalculator } from '../lib/calculator'
@@ -379,7 +380,9 @@ export function TestIntro() {
     await saveMock(s, true)
     nav(`/test/${s.id}`, { replace: true })
   }
+  const sectional = !!sectionalPlan(def.sections.filter((s) => s.qids.length)) // CAT: every section has its own clock
   const rules: [string, string][] = [
+    ...(sectional ? [['Sectional timing', "Each section has its own clock. When it runs out the next section opens by itself, and you cannot go back to a section that has closed, so use each section's time well."] as [string, string]] : []),
     ['Fixed clock', "The timer runs to a fixed end time. Refreshing, closing the tab or switching devices doesn't pause it, and the test submits itself at zero."],
     ['Saved as you go', 'Every answer saves automatically, so a dropped connection never loses your work.'],
     ['Marked for review', '"Answered & marked" questions are evaluated; marked without an answer are not.'],
@@ -403,11 +406,11 @@ export function TestIntro() {
           <section className="card intro-card">
             <h3>Sections and marking</h3>
             <div className="tscroll"><table className="pattern">
-              <thead><tr><th>Section</th><th>Questions</th><th>Correct</th><th>Wrong</th></tr></thead>
+              <thead><tr><th>Section</th><th>Questions</th>{sectional && <th>Time</th>}<th>Correct</th><th>Wrong</th></tr></thead>
               <tbody>{def.sections.map((s) => { const r = sectionRule(s); return (
                 <tr key={s.id}>
                   <td>{s.name}{s.attempt_limit ? <small className="fine"><br />attempt any {s.attempt_limit}</small> : null}</td>
-                  <td>{s.qids.length}</td><td className="mono">{r.correct}</td><td className={`mono ${r.wrong === '0' ? 'zero' : 'neg'}`}>{r.wrong}</td>
+                  <td>{s.qids.length}</td>{sectional && <td className="mono">{s.duration_min} min</td>}<td className="mono">{r.correct}</td><td className={`mono ${r.wrong === '0' ? 'zero' : 'neg'}`}>{r.wrong}</td>
                 </tr>) })}</tbody>
             </table></div>
             {def.pattern === 'practice' && <p className="fine" style={{ marginTop: 10 }}>{short}'s own marking scheme isn't on the site yet, so this test uses +1 for a correct answer and no negative marking.</p>}
