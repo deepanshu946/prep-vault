@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/26351",
+ "title": "Test Level 3: Permutation & Combination - 2",
+ "course": "CAT Exam › CAT Tests › Level-wise Tests for CAT › Test Level 3: Permutation & Combination - 2 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A married couple invites two other married couples for a round-table dinner party. In how many ways can they be seated if each one sits diametrically opposite to his/her spouse?",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The first possibility is that all the three males are sitting together.\nIn this arrangement ,all the females will then be sitting together opposite their husbands.\nNumber of ways = 3 x 2 = 6.\nThe 2nd possibility is that a male and a female are sitting alternately.\nThere are 2 such ways. \nThe number of ways is as shown in the diagrams below."
+  },
+  {
+   "n": 2,
+   "stem": "There are 3 ways from a town A to reach town B, 4 ways from town B to reach town C, and 2 ways from town A to reach town C directly. In how many ways can a person go from town A to town C and then return to A, if he does not take the way already taken?",
+   "options": [
+    "48",
+    "96",
+    "122",
+    "144"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Case i:\nPerson goes directly:\nNumber of ways = 2\nIf he returns either directly without taking the same path or through B, then number of ways = 1 + 3 x 4 = 13\nTotal number of ways = 2 x 13 = 26\nCase ii:\nPerson goes through B:\nNumber of ways = 3 x 4 = 12\nIf he returns either directly or through B without taking the same path, then number of ways = 2 + 2 x 3 = 8\nTotal number of ways = 12 x 8 = 96\nHence, total number of ways in both cases = 26 + 96 = 122"
+  },
+  {
+   "n": 3,
+   "stem": "Four departments in an engineering college (ME, PE, CE and EE) contain 4 faculty members each, i.e. an HOD, an Associate Professor, an Assistant Professor and a Lecturer. Each department also has 5 student coordinators. A panel of 4 members is to be constituted for a conference such that 1 faculty member is selected from each department, so that the final committee has an HOD, an Associate Professor, an Assistant Professor and a Lecturer. Also, 10 student coordinators have to be selected and no restrictions exist for the selection of the student coordinators. In how many ways can the panel be constituted including the selection of the student coordinators?",
+   "options": [
+    "4$^{4}$ + $^{20}$C$_{10}$",
+    "4$^{4}$ × $^{20}$C$_{10}$",
+    "4! × $^{20}$C$_{10}$",
+    "None of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An HOD can be selected in four ways. Further, an Associate Professor can be selected in three ways, then an Assistant Professor can be selected in 2 ways and then there is only one way for the selection of a Lecturer.\nNumber of ways of selecting the faculty members = 4 × 3 × 2 × 1 = 4! = 24\n\nFor selection of student coordinators, the number of ways is $^{20}$C$_{10}$.\nTherefore, total number of ways to select a panel including the student coordinators = 4! × $^{20}$C$_{10}$"
+  },
+  {
+   "n": 4,
+   "stem": "From the 7 HODs of seven departments of an engineering college, one is to be promoted to be the principal of the college. Further, the position which is now vacant for the HOD is to be filled by an Associate Professor being promoted as an HOD. And further, one Assistant Professor is to be promoted to be an Associate Professor. No further promotions are made. The number of Associate Professors in the college is 4, 5, 3, 5, 2, 1 and 4 and that of Assistant Professors is 8, 9, 12, 5, 6, 7 and 6 for the departments of Mechanical, Electrical, Electronics, Civil, Chemical, Computer Science and Production Engineering, respectively. In how many different ways can the changes occur?",
+   "options": [
+    "1267",
+    "181",
+    "212",
+    "None of the above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If the HOD of Mechanical department is promoted to be the principal, the number of possibilities for the new HOD is 4 and the number of possibilities for the new Associate Professor is 8.\nSo, the total number of possibilities of changes in this case is 4 × 8 = 32.\nSimilarly, for Electrical department, Number of cases = 5 × 9 = 45\nFor Electronics department, Number of cases = 3 × 12 = 36\nFor Civil department, Number of cases = 5 × 5 = 25\nFor Chemical department, Number of cases = 2 × 6 = 12\nFor Computer Science department, Number of cases = 1× 7 = 7\nFor Production department, Number of cases = 4 × 6 = 24\nTherefore, Total number of changes possible = 32 + 45 + 36 + 25 + 12 + 7 + 24 = 181"
+  },
+  {
+   "n": 5,
+   "stem": "In a game, a person has to select three cards from a deck of cards. If he selects a face card, then the other two cards also have to be face cards. If a number card is selected, then all the other cards have to of the same number. In how many different ways can the selection be made?",
+   "options": [
+    "$^{12}$C$_{3}$ + 9 × $^{4}$C$_{3}$",
+    "$^{12}$C$_{3}$ + $^{40}$C$_{3}$",
+    "$^{13}$C$_{3}$ + $^{4}$C$_{3}$",
+    "$^{12}$C$_{3}$ + 9 × 4!"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First Case: All three cards are face cards; Number of possible cases = $^{12}$C$_{3}$\nSecond Case: First, a number has to be selected; this can be done in 9 ways. Now, three cards of this number have to be selected, which can be done in $^{4}$C$_{3}$ ways.\nTherefore, number of cases = 9 × $^{4}$C$_{3}$\nTherefore, total number of cases = $^{12}$C$_{3}$ + 9 × $^{4}$C$_{3}$"
+  },
+  {
+   "n": 6,
+   "stem": "On a plane paper, 11 dots are marked. Out of these dots, only 5 lie in a straight line. Rest of them are haphazardly spread out throughout the paper. How many unique triangles can be formed by joining them?",
+   "options": [
+    "155",
+    "150",
+    "105",
+    "91"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A triangle can be formed by joining 3 non-linear dots, so $^{11}$C$_{3}$ triangles would have been formed if no dots were in a straight line. But 5 dots, which are in a straight line, instead of giving $^{5}$C$_{3}$ triangles, gives no triangle. Therefore, required number of triangles = $^{11}$C$_{3}$ – $^{5}$C$_{3}$ = (11 x 10 x 9 x 8!/(3!8!)) – (5 x 4 x 3!/(3!2!)) = 165 – 10 = 155"
+  },
+  {
+   "n": 7,
+   "stem": "How many different kinds of necklaces can be made containing 3 beads each from 3 white beads, 3 black beads and 3 red beads?",
+   "options": [
+    "7",
+    "22",
+    "12",
+    "15"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Case i: All of same colour WWW, BBB, RRR\nIn this case, total number of necklaces = 3\nCase ii: 2 of same colour and 1 of other colour.\n2 of same colour and 1 unique will have 6 cases.\nThese can be arranged in 6 × 3 = 18\nCase iii: All different coloured beads in a necklace\nThe arrangements WBR, WRB, BRW, BWR, RWB and RBW will be considered as only one arrangement.\nIn this case, total number of necklaces = 1\nSo, total number of necklaces = 3 + 18 + 1 = 22"
+  },
+  {
+   "n": 8,
+   "stem": "A married couple invites 6 other couples for a dinner party. They are seated around a long table with one seat each at the short ends of the table and 6 seats each at either long side. In how many ways can they be seated if the hosts sit at the short ends and the other guests are free to sit anywhere?",
+   "options": [
+    "12!",
+    "2 (12!)",
+    "4 (12!)",
+    "(12!)/(6!)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The hosts can take the seats at the short ends in 2! ways.\nNote that the number of ways in which mn different items can be divided equally into m groups, each containing n objects and where the order of the groups is not important is given by:\nNumber of ways \n\n12 guests can be divided into 2 groups of 6 each in (12!)/[(6!)$^{2}$ (2!)] ways, (m = 2, n = 6).\nThey can then be assigned to either side of the long table in 2! x (12!)/[(6!)$^{2}$ (2!)] = (12!)/(6!)$^{2}$ ways.\nNext on each side, 6 people can sit in 6! ways.\nHence, total number of ways = 2! x (6!)$^{2}$ x (12!)/(6!)$^{2}$ = 2(12!)"
+  },
+  {
+   "n": 9,
+   "stem": "The number of words formed by arranging all the letters in the word EDUCATION, such that the letters CAT appear in the same place as in the given word and no vowels come together, is",
+   "options": [
+    "64",
+    "54",
+    "60",
+    "48"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since the letters CAT appear in the same place as in the word EDUCATION, the numbers of vowels (E, U, I, O) and consonants (D, N) that we need to arrange are 4 and 2, respectively.\nSince no vowels are supposed to come together, the vowels can take 1st, 3rd, 7th or 9th places and the remaining places can be filled by consonants.\nSo, the required number of ways = 4! x 2! = 48"
+  },
+  {
+   "n": 10,
+   "stem": "If w represents the cube root of unity, then the number of values of (p, q, r), such that w$^{p}$ + w$^{q}$ + w$^{r}$ = 0, where p, q and r are positive integers less than 9, is",
+   "options": [
+    "18",
+    "27",
+    "108",
+    "162"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "p, q and r can take values 1, 2, 3, ..., 8.\nWe know that 1 + w + w2 = 0, w3 = w6 = 1, w$^{2}$ = w$^{5}$ = w$^{8}$ and w = w$^{4}$ = w$^{7}$.\nThus, a selection has to be made by choosing exactly one digit from each of the brackets: (3, 6), (2, 5, 8) and (1, 4, 7).\nThis can be done in 2 x 3 x 3 = 18 ways."
+  }
+ ]
+}

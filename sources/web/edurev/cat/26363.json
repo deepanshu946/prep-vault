@@ -1,0 +1,460 @@
+{
+ "url": "https://edurev.in/test/26363",
+ "title": "Test Level 2: Set Theory - 2",
+ "course": "CAT Exam › CAT Tests › Level-wise Tests for CAT › Test Level 2: Set Theory - 2 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a school, 100 students were offered Hindi as an optional subject and 70 students were offered French and Sanskrit each. Out of these, 63 were offered Hindi only, 47 were offered French only, 12 were offered Hindi and French only and 6 were offered French and Sanskrit only. The total number of students in the school is",
+   "options": [
+    "194",
+    "192",
+    "182",
+    "132"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of students = n(H ∪ S ∪ F)\n= n(H) + n(S) + n(F) - n(H ∪ S) - n(S ∪ F) - n(H ∪ F) + n(H ∩ S ∩ F)\n= 100 + 70 + 70 - 17 - 25 - 11 + 5 = 192\nOr adding the various numbers in different regions in the Venn diagram, total number of students\n= 63 + 12 + 47 + 25 + 6 + 39 = 192"
+  },
+  {
+   "n": 2,
+   "stem": "In a group of 1000 people, 750 people can speak Hindi and 400 people can speak English. In the group, all the people speak at least one out of the two languages. How many people can speak only Hindi?",
+   "options": [
+    "600",
+    "500",
+    "650",
+    "700"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Venn diagram for the situation is as shown above.\nIn the Venn diagram, H denotes the set of people who speak Hindi and E denotes the set of people who speak English.\nSo, a + x = 750 ... (i)\nx + b = 400 ... (ii)\nAdding equations (i) and (ii), we get a + x + b + x = 1150 ... (iii)\nBut a + x + b = 1000 ... (iv)\nPutting this value of a + x + b from equation (iv) into equation (iii), we get\n1000 + x = 1150\nOr x = 150 ... (v)\nPutting this value of x from equation (v) into equation (i) and solving for a, we get"
+  },
+  {
+   "n": 3,
+   "stem": "The shaded area in the given diagram represents\n ⟦0⟧",
+   "options": [
+    "A ∩ C",
+    "(A ∩ B) – C",
+    "(A – C) ∩ B",
+    "(A ∩ C) – B"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/954d5f0f-ec0a-46ef-8b4a-3b73006c640b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/954d5f0f-ec0a-46ef-8b4a-3b73006c640b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 4,
+   "stem": "Out of 100 students in Holy Christ School of Science, 40 study Physics and 70 study Mathematics. If there are at least 20 students who study neither Mathematics nor Physics, what is the possible range of students who study both Mathematics and Physics?",
+   "options": [
+    "20 to 30",
+    "30 to 40",
+    "30 to 50",
+    "20 to 40"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total students = Physics + Mathematics – Both 'Mathematics' and 'Physics' + Neither 'Mathematics' nor 'Physics'\nHere's what we know:\nTotal = 100\nPhysics = 40\nMathematics = 70\nBoth (B) = Unknown\nNeither (N) = Unknown\nor we have\n100 = 40 + 70 - Both + Neither\n100 = 110 - B + N (Let's isolate 'B' since we are solving for possible values of 'B')\nB = N + 10\nNow, the minimum value of N is 20 and the maximum value can be 30.\nThus, the minimum value of B is 30 and the maximum value of B is 40."
+  },
+  {
+   "n": 5,
+   "stem": "In a survey of population of 450 people, it is found that 205 people can speak English, 210 people can speak Hindi and 120 people can speak Tamil. If 100 people can speak both English and Hindi, 80 people can speak both English and Tamil, 35 people can speak Hindi and Tamil, and 20 people can speak all the three languages, then find the number of people who cannot speak English, Hindi, or Tamil.",
+   "options": [
+    "45",
+    "105",
+    "110",
+    "125"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "n(E ∪ H ∪ T) = n(E) + n(H) + n(T) - n(E ∩ H) - n(E ∩ T) - n(H ∩ T) + n(E ∩ H ∩ T)\n= 205 + 210 + 120 - 100 - 80 - 35 + 20\n= 340\nNumber of people who cannot speak English, Hindi, or Tamil = 450 - 340 = 110"
+  },
+  {
+   "n": 6,
+   "stem": "Each of 435 bags contains at least one of the following three items: raisins, almonds, and peanuts; 210 bags contain almonds. The number of bags that contain only raisins is 10 times the number of bags that contain only peanuts. The number of bags that contain only almonds is 20 times the number of bags that contain only raisins and peanuts. The number of bags that contain only peanuts is one-fifth the number of bags that contain only almonds. How many bags contain only one kind of item?",
+   "options": [
+    "256",
+    "260",
+    "316",
+    "320"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are a total of 435 bags and 210 bags contain almonds.\nFrom the diagram,\n20y = 5x\ny = x/4\nNow, 435 = {Almonds} + 10x + y + x\n435 = 210 + 10x + (x/4) + x\nx = 20\nHence, number of bags that contain only one kind of item = 10x + x + 5x = 16x\n= 320"
+  },
+  {
+   "n": 7,
+   "stem": "A merchant surveyed 400 people to determine the way they learned about an upcoming sale. The survey showed that 180 learned about the sale from radio, 190 from television, 190 from newspaper, 80 from radio and television, 90 from radio and newspaper, 50 from television and newspaper and 30 from all the three. How many people did not come to know about the sale from any of these sources?",
+   "options": [
+    "30",
+    "60",
+    "0",
+    "40"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can calculate by using the formula,\nn(a) + n(b) + n(c) - n(a ∩ b) - n(b ∩ c) - n(c ∩ a) + n(a ∩ b ∩ c)\nn(a ∪ b ∪ c) = 180 + 190 + 190 - 80 - 90 - 50 + 30 = 370\nNumber of People did not come to know about the sale from any of these sources = (400 - 370) = 30\nThus, 30 people did not come to know about the sale from any of these sources."
+  },
+  {
+   "n": 8,
+   "stem": "In a survey at Massachusetts Institute of Technology, 80 students were asked whether they used laptop or desktop or both. Of these, 50 students said they used desktop and 70 said they used laptop. What could be the respective minimum and maximum numbers of students who used both desktop and laptop?",
+   "options": [
+    "40, 50",
+    "50, 60",
+    "30, 40",
+    "10, 20"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "n (A ∩ B) = n(A) + n(B) - n (A ∪ B)\n\nFor min n (A ∩ B), n (A ∪ B) should be maximum, which is 80.\nHence, n(A ∩ B) min = 50 + 70 - 80 = 40\nAlso, A ∩ B is maximum when all desktop users are also laptop users. Hence, 50."
+  },
+  {
+   "n": 9,
+   "stem": "An investigator interviewed 100 students to determine their preferences for the three drinks: milk (M), coffee (C) and tea (T). He reported the following: 10 students liked M, C and T, 20 liked M and C only, 30 liked C and T, 25 liked M and T, 12 liked M only, 5 liked C only and 8 liked T only. How many did not like any of the three drinks?",
+   "options": [
+    "10",
+    "20",
+    "25",
+    "28"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of people who liked at least one drink = 12 + 15 + 20 + 10 + 20 + 5 + 8 = 90\nNumber of people who liked none of the drinks = 100 - 90 = 10"
+  },
+  {
+   "n": 10,
+   "stem": "The result of an exam is given below.\n Out of 1000 students who appeared- \n (i) 658 failed in Physics\n (ii) 166 failed in Physics and Chemistry\n (iii) 372 failed in Chemistry and 434 failed in Physics and Maths\n (iv) 590 failed in Maths and 126 failed in Maths and Chemistry\n Find the number of students who failed in Physics but not in Chemistry or Maths.",
+   "options": [
+    "164",
+    "228",
+    "196",
+    "244"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let number of students who failed in all the subjects be x.\n1000 = 658 + 372 + 590 - 166 - 126 - 434 + x\nx = 106\nNumber of students who failed in Physics but not in Chemistry or Maths = 658 - 60 - 106 - 328 = 164"
+  },
+  {
+   "n": 11,
+   "stem": "A survey was conducted to know the number of households who owned either car or bike or both car and bike. It was determined that out of 200 households that were surveyed, 80 used neither bike nor car, 60 used only bike, and for every household that used both car and bike, 3 used only car. How many of the 200 households surveyed used both car and bike?\"",
+   "options": [
+    "15",
+    "25",
+    "30",
+    "40"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total = 200\nNeither having car nor bike = 80\nOnly bike = 60\nOnly car = 3 (using both car and bike)\nOnly bike + Only car + Neither of both + Both car and bike = Total\n60 + 3 x {Both car and bike} + 80 + {Both car and bike} = 200\n4 x {Both car and bike} = 60\nTherefore, having both car and bike = 15"
+  },
+  {
+   "n": 12,
+   "stem": "Visitors to a modern art museum who watched a certain Picasso painting were asked to fill in a short questionnaire, indicating whether they had enjoyed looking at the picture, and whether they felt they had understood it. According to the results of the survey, all 120 visitors who did not enjoy the painting also did not feel they had understood the painting, and the number of visitors who enjoyed the painting was equal to the number of visitors who felt they had understood the painting. If 3/4th of the visitors who answered the questionnaire both enjoyed the painting and felt they had understood the painting, how many visitors answered the questionnaire?",
+   "options": [
+    "90",
+    "200",
+    "120",
+    "480"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the total number of people who filled the questionnaire be x. \nIf 120 didn't enjoy; then x - 120 enjoyed. \nAlso (3x/4) = those who enjoyed and understood \nTotal = x - 120 + x - 120 - (3x/4) + 120 = x \n⇒ (5x/4) - 120 = x \n⇒ (x/4) = 120 \n⇒ x = 480"
+  },
+  {
+   "n": 13,
+   "stem": "In a survey of 100 people about their movie-going habits, it was found that 55 people had seen movie X, 45 people had seen movie Y, 50 people had seen movie Z, 10 people had not seen any of the movies and 20 people had seen all the three movies (X, Y and Z). How many people had seen only two of the movies?",
+   "options": [
+    "20",
+    "14",
+    "12",
+    "10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "{Total} = {Movie X} + {Movie Y} + {Movie Z} - {Exactly 2 movies} - 2 × {All 3 movies} + {No movies}\nLet 'n' denote the number of people who had seen only two of the movies.\nTherefore,\n100 = 55 + 45 + 50 - n - (2 × 20) + 10\nOr, n = 20\nThus, number of people who had seen only two of the movies is 20."
+  },
+  {
+   "n": 14,
+   "stem": "In a survey, 500 people were asked two questions. They were simply to answer 'yes' or 'no'. Of these, 410 people said yes to the first question and 220 people said yes to the second. What is the least number that said yes to both?",
+   "options": [
+    "90",
+    "110",
+    "130",
+    "190"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "n(A ∩ B) = n(A) + n(B) - n(A ∪ B)\n= 410 + 220 - n(A ∪ B)\nTo minimise intersection, we need to maximise union, which could be most 500. Putting the value,\nWe get n(A ∩ B) = 410 + 220 - 500 = 130"
+  },
+  {
+   "n": 15,
+   "stem": "Every student of a certain school must take one and only one elective course. Last year, 1/2 of the students took biology as an elective subject, 1/3 of the students took chemistry, and the rest took physics. This year, 1/3 of the students who took biology and 1/4 of the students who took chemistry left school. No other student left and no fresh student was admitted. What fraction of all students took biology and chemistry?",
+   "options": [
+    "7/9",
+    "6/7",
+    "5/7",
+    "4/9"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If total = 1, then:\nLast year\nB = 1/2\nC = 1/3\nP = 1/6\nThis year\nB = (1/2) x (2/3) = 1/3\nC = (1/3) x (3/4) = 1/4\nTotal = (1/3) + (1/4) = 7/12\nStudents left this year:\nB = (1/2) x (1/3) = (1/6)\nC = (1/3) x (1/4) = (1/12)\nTotal = (1/6 + 1/12) = (1/4)\nStudents at the school this year\n= Number of students last year - Number of students left this year\n= 1 - (1/4)\n= (3/4)\nFraction of all students who took biology and chemistry = (7/12) ÷ (3/4) = 7/9"
+  },
+  {
+   "n": 16,
+   "stem": "In a survey on political preference, 78% of those asked were in favour of at least one of the proposals I, II and III. 50% of those asked favoured proposal I, 30% of them favoured proposal II, and 20% of them favoured proposal III. If 5% of them favoured all three proposals, then what percentage of those asked favoured more than one of the three proposals?",
+   "options": [
+    "10",
+    "12",
+    "24",
+    "17"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the total number of people surveyed be 100.\nNumber of people in favour of at least one proposal = 78\nFrom Venn diagram:\nNumber of people in favour of exactly two proposals = x + y + z\nNumber of people in favour of all three proposals = 5\nNumber of people in favour of only proposal I = 50 - (x + y + 5)\nNumber of people in favour of only proposal II = 30 - (y + z + 5)\nNumber of people in favour of only proposal III = 20 - (x + z + 5)\nAccording to the question:\n78 = 50 - (x + y + 5) + 30 - (y + z + 5) + 20 - (x + z + 5) + (x + y + z) + (5)\n⇒ 78 = 100 - (x + y + z) - 10\n⇒ (x + y + z) = 12\nNumber of people who favoured more than one proposal = Number of people in favour of exactly two proposals +\nNumber of people in favour of all three proposals\n= x + y + z + 5\n= 12 + 5 = 17\nRequired percentage = 17%"
+  },
+  {
+   "n": 17,
+   "stem": "If X = {8$^{n}$ - 7n - 1 : n ∈ N} and Y = {49(n - 1) : n ∈ N}, then",
+   "options": [
+    "X ⊂ Y",
+    "Y ⊂ X",
+    "X = Y",
+    "X ≠ Y"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have: 8$^{n}$ - 7n - 1 = (7 + 1)$^{n}$ - 7n - 1 = ($^{n}$C$_{2}$ 72 + $^{n}$C$_{3}$ 7$^{3}$ + … $^{n}$C$_{n}$ 7$^{n}$)\n= 49($^{n}$C$_{2}$ + $^{n}$C$_{3}$ 7 + … + $^{n}$C$_{n}$ 7$^{n - 2}$) for n ≥ 2. For n = 1, 8n - 7n - 1 = 0.\nThus, 8$^{n}$ - 7n - 1 is a multiple of 49 for n ≥ 2 and 0 for n = 1.\nHence, X consists of all positive integral multiples of 49 of the form 49 K$_{n}$, where K$_{n}$ = $^{n}$C$_{2}$ + $^{n}$C$_{3}$ 7 + … + $^{n}$C$_{n}$ 7$^{n - 2}$ together with zero.\nAlso, Y consists of all positive integral multiple of 49, including zero. Therefore, X ⊂ Y."
+  },
+  {
+   "n": 18,
+   "stem": "Directions: Study the given information and answer the following question.\n In a survey of 500 customers, the numbers of customers who buy different grades of rice are given below:\n ⟦0⟧ \n Calculate the approximate percentage of customers who buy all three grades of rice.",
+   "options": [
+    "14%",
+    "23%",
+    "3%",
+    "46%"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9be1dc76-091c-4862-bf94-6c62b5513d49_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9be1dc76-091c-4862-bf94-6c62b5513d49_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Venn diagram for the same is as shown.\nPercentage of consumers who buy all the 3 grades"
+  },
+  {
+   "n": 19,
+   "stem": "Directions: Study the given information and answer the following question.\n In a survey of 500 customers, the numbers of customers who buy different grades of rice are given below:\n ⟦0⟧ \n The number of customers who buy A or B, but not C, is",
+   "options": [
+    "105",
+    "155",
+    "65",
+    "140"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9c9cf53a-9e61-4858-b9b1-7dafdd01885b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9c9cf53a-9e61-4858-b9b1-7dafdd01885b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of customers who buy A or B, but not C = 90 + 50 + 0 = 140"
+  },
+  {
+   "n": 20,
+   "stem": "Directions: Read the given information and answer the following question. \n Ghosh Babu is staying at Ghosh Housing Society, Aghosh Colony, Dighoshpur, Kolkata. In Ghosh Housing Society, 6 persons daily read Ganashakti and 4 persons read Anand Bazar Patrika. In this society, there is no person who reads both the newspapers. The total numbers of persons who read these two newspapers in Aghosh Colony and in Dighoshpur are 52 and 200, respectively. The numbers of persons who read Ganashakti in Aghosh Colony and in Dighoshpur are 33 and 121, respectively, while the numbers of persons who read Anand Bazar Patrika in Aghosh Colony and in Dighoshpur are 32 and 117, respectively.\n Q. The number of persons in Dighoshpur who read only Ganashakti is",
+   "options": [
+    "121",
+    "83",
+    "79",
+    "127"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Ganashakti ∩ Anand Bazar Patrika = Ganashakti + Anand Bazar Patrika - [Ganashakti ∩ Anand Bazar Patrika]\nGanashakti ∩ Anand Bazar Patrika = 121 + 117 - 200 = 38\n\nGanashakti ∩ Anand Bazar Patrika = Ganashakti + Anand Bazar Patrika - [Ganashakti ∩ Anand Bazar Patrika]\nGanashakti ∩ Anand Bazar Patrika = 33 + 32 - 52 = 13\nSo, the number of persons in Dighoshpur who read only Ganashakti = 83"
+  }
+ ]
+}

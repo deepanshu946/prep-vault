@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/1794",
+ "title": "Test: Progression (AP And GP)- 1 ",
+ "course": "UPSC Exam › UPSC Tests › CSAT Preparation › Test: Progression (AP And GP)- 1  - UPSC MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Consider two arithmetic progressions: S₁ = 20, 25, 30, ..., containing 100 terms, and S₂ = 22, 26, 30, ..., containing 100 terms. How many terms are common to both progressions?",
+   "options": [
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the first arithmetic progression be S$_{1}$ and the second be S$_{2}$.\nFor S$_{1}$: First term (a$_{1}$) = 20, Common difference (d$_{1}$) = 25 - 20 = 5.\nSince S$_{1}$ has 100 terms, its last term = 20 + (100 - 1) × 5 = 20 + 495 = 515.\nFor S$_{2}$: First term (a$_{2}$) = 22, Common difference (d$_{2}$) = 26 - 22 = 4.\nSince S$_{2}$ has 100 terms, its last term = 22 + (100 - 1) × 4 = 22 + 396 = 418.\nThe common terms of both progressions will form a new arithmetic progression.\nBy observing the terms:\nS$_{1}$ = 20, 25, 30, 35, 40, ...\nS$_{2}$ = 22, 26, 30, 34, 38, ...\nThe first common term (a) = 30.\nThe common difference of this new progression is the Least Common Multiple (LCM) of d$_{1}$ and d$_{2}$.\nd = LCM(5, 4) = 20.\nThe common terms must not exceed the smaller of the two last terms, which is 418.\nLet there be n common terms. Then the nth term of the common AP must be ≤ 418.\na + (n - 1)d ≤ 418\n30 + (n - 1)20 ≤ 418\n(n - 1)20 ≤ 388\nn - 1 ≤ 19.4\nn ≤ 20.4\nSince n must be an integer, the maximum possible value for n is 20.\nThus, there are 20 common terms."
+  },
+  {
+   "n": 2,
+   "stem": "In an arithmetic progression, the ratio of the sum of the first 8 terms to the sum of the first 12 terms is 4:9. If the 5th term is 18, what is the first term of the progression?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the first term of the arithmetic progression be a and the common difference be d.\nThe sum of the first n terms of an AP is given by: S$_{n}$ = (n/2)[2a + (n - 1)d].\nGiven the ratio of the sum of the first 8 terms to the sum of the first 12 terms is 4:9:\nS$_{8}$ / S$_{12}$ = 4 / 9\nSubstitute the formula into the ratio:\n[ (8/2)(2a + 7d) ] / [ (12/2)(2a + 11d) ] = 4 / 9\n[ 4(2a + 7d) ] / [ 6(2a + 11d) ] = 4 / 9\n[ 2(2a + 7d) ] / [ 3(2a + 11d) ] = 4 / 9\nCross-multiplying yields:\n18(2a + 7d) = 12(2a + 11d)\n36a + 126d = 24a + 132d\n12a = 6d\nd = 2a\nWe are also given that the 5th term is 18:\na$_{5}$ = a + 4d = 18\nSubstitute d = 2a into this equation:\na + 4(2a) = 18\na + 8a = 18\n9a = 18\na = 2\nTherefore, the first term of the progression is 2."
+  },
+  {
+   "n": 3,
+   "stem": "An arithmetic progression consists of 15 terms. The sum of the first 8 terms is 76, and the sum of the last 8 terms is -92. Find the 15th term of the sequence.",
+   "options": [
+    "-22",
+    "-25",
+    "-19",
+    "-28"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the first term of the AP be a and the common difference be d.\nThe sum of the first 8 terms is 76:\nS$_{8}$ = (8/2) [2a + (8 - 1)d] = 76\n4(2a + 7d) = 76\n2a + 7d = 19 ... (Equation 1)\nThe sum of the last 8 terms (from the 8th term to the 15th term) is -92. Notice that the 8th term is included in both the first 8 terms and the last 8 terms since there are exactly 15 terms in total.\nSum of the last 8 terms = (8/2) [a$_{8}$ + a$_{15}$] = -92\n4 [ (a + 7d) + (a + 14d) ] = -92\n(2a + 21d) = -23 ... (Equation 2)\nNow, subtract Equation 1 from Equation 2:\n(2a + 21d) - (2a + 7d) = -23 - 19\n14d = -42\nd = -3\nSubstitute d = -3 back into Equation 1:\n2a + 7(-3) = 19\n2a - 21 = 19\n2a = 40\na = 20\nWe need to find the 15th term:\na$_{15}$ = a + 14d\na$_{15}$ = 20 + 14(-3)\na$_{15}$ = 20 - 42 = -22."
+  },
+  {
+   "n": 4,
+   "stem": "In an arithmetic progression, the sum of the first n terms is in the form of pn² + qn, where p and q are constants. If the first term of the progression is 5 and the third term is 17, what is the sum of the first 16 terms?",
+   "options": [
+    "768",
+    "800",
+    "816",
+    "832"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the first term of the arithmetic progression be a and the common difference be d.\nGiven the first term is 5: a = 5.\nGiven the third term is 17:\na$_{3}$ = a + 2d = 17\n5 + 2d = 17\n2d = 12\nd = 6.\nWe need to find the sum of the first 16 terms (S$_{16}$).\nThe formula for the sum of the first n terms is:\nS$_{n}$ = (n/2) [2a + (n - 1)d]\nSubstitute n = 16, a = 5, and d = 6:\nS$_{16}$ = (16/2) [2(5) + (16 - 1)6]\nS$_{16}$ = 8 [10 + 15 × 6]\nS$_{16}$ = 8 [10 + 90]\nS$_{16}$ = 8 × 100 = 800.\nAlternative approach using the sum formula:\nThe sum of the first n terms is given as S$_{n}$ = pn² + qn.\nFor n = 1: S$_{1}$ = p(1)² + q(1) = p + q. Since the sum of the first term is just the first term itself, p + q = 5.\nFor n = 2: S$_{2}$ = p(2)² + q(2) = 4p + 2q. The second term a$_{2}$ = S$_{2}$ - S$_{1}$ = (4p + 2q) - (p + q) = 3p + q.\nFor n = 3: S$_{3}$ = p(3)² + q(3) = 9p + 3q. The third term a$_{3}$ = S$_{3}$ - S$_{2}$ = (9p + 3q) - (4p + 2q) = 5p + q.\nWe are given a$_{3}$ = 17, so 5p + q = 17.\nSubtracting (p + q = 5) from (5p + q = 17) gives 4p = 12, so p = 3. Consequently, q = 2.\nThe sum formula is S$_{n}$ = 3n² + 2n.\nFor n = 16: S$_{16}$ = 3(16)² + 2(16) = 3(256) + 32 = 768 + 32 = 800."
+  },
+  {
+   "n": 5,
+   "stem": "In a geometric progression with a positive common ratio, the sum of the first 2 terms is 25 and the sum of the first 4 terms is 425. How many terms of this progression are required to make the sum equal to 27305?",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the first term of the geometric progression be a and the common ratio be r.\nThe sum of the first 2 terms is 25:\na + ar = 25\na(1 + r) = 25 ... (Equation 1)\nThe sum of the first 4 terms is 425:\na + ar + ar$^{2}$ + ar$^{3}$ = 425\na(1 + r + r$^{2}$ + r$^{3}$) = 425\na(1 + r)(1 + r$^{2}$) = 425 ... (Equation 2)\nDividing Equation 2 by Equation 1:\n[a(1 + r)(1 + r$^{2}$)] / [a(1 + r)] = 425 / 25\n1 + r$^{2}$ = 17\nr$^{2}$ = 16\nSince the problem states the common ratio is positive, r = 4.\nSubstitute r = 4 into Equation 1:\na(1 + 4) = 25\n5a = 25\na = 5.\nNow, we need to find the number of terms n required to make the sum equal to 27,305.\nThe sum of the first n terms of a GP is given by S$_{n}$ = a(r$^{n}$ - 1) / (r - 1).\n5(4$^{n}$ - 1) / (4 - 1) = 27305\n5(4$^{n}$ - 1) / 3 = 27305\n4$^{n}$ - 1 = (27305 × 3) / 5\n4$^{n}$ - 1 = 5461 × 3\n4$^{n}$ - 1 = 16383\n4$^{n}$ = 16384\nWe know that 4$^{5}$ = 1024, 4$^{6}$ = 4096, and 4$^{7}$ = 16384.\nThus, n = 7."
+  },
+  {
+   "n": 6,
+   "stem": "A person starts a savings plan where he saves ₹1 on the first day, ₹2 on the second day, ₹4 on the third day, and so on, doubling the amount he saves every day. What is the minimum number of days required for his total cumulative savings to exceed ₹1 crore (₹10,000,000)?",
+   "options": [
+    "23",
+    "24",
+    "25",
+    "26"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The daily savings form a geometric progression:\nDay 1: ₹1\nDay 2: ₹2\nDay 3: ₹4\nAnd so on, where the first term a = 1 and the common ratio r = 2.\nThe cumulative savings after n days is the sum of the first n terms of this GP:\nS$_{n}$ = a(r$^{n}$ - 1) / (r - 1)\nS$_{n}$ = 1(2$^{n}$ - 1) / (2 - 1) = 2$^{n}$ - 1.\nWe need the total savings to exceed ₹1 crore (10,000,000):\n2$^{n}$ - 1 > 10,000,000\n2$^{n}$ > 10,000,001.\nWe can determine the value of n by calculating the powers of 2:\n2$^{10}$ = 1,024\n2$^{20}$ = (2$^{10}$)$^{2}$ = 1,024 × 1,024 = 1,048,576\n2$^{23}$ = 2$^{20}$ × 2$^{3}$ = 1,048,576 × 8 = 8,388,608\n2$^{24}$ = 2$^{23}$ × 2 = 8,388,608 × 2 = 16,777,216.\nSince 8,388,608 < 10,000,001 < 16,777,216, it means that 23 days are not enough, but on the 24th day, the savings will exceed ₹1 crore.\nTherefore, the minimum number of days required is 24."
+  },
+  {
+   "n": 7,
+   "stem": "In a geometric progression, the sum of the first and third terms is 50, and the sum of the second and fourth terms is 150. What is the fifth term of this progression?",
+   "options": [
+    "135",
+    "405",
+    "450",
+    "1215"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the first term of the geometric progression be a and the common ratio be r.\nThe terms of the GP are a, ar, ar$^{2}$, ar$^{3}$, ar$^{4}$, ...\nWe are given that the sum of the first and third terms is 50:\na + ar$^{2}$ = 50\na(1 + r$^{2}$) = 50 ... (Equation 1)\nWe are also given that the sum of the second and fourth terms is 150:\nar + ar$^{3}$ = 150\nar(1 + r$^{2}$) = 150 ... (Equation 2)\nTo find the common ratio r, divide Equation 2 by Equation 1:\n[ar(1 + r$^{2}$)] / [a(1 + r$^{2}$)] = 150 / 50\nr = 3\nNow, substitute r = 3 back into Equation 1 to find a:\na(1 + 3$^{2}$) = 50\na(1 + 9) = 50\n10a = 50\na = 5\nWe need to find the fifth term of the progression, which is given by ar$^{4}$:\n5th term = a × r$^{4}$\n5th term = 5 × (3)$^{4}$\n5th term = 5 × 81 = 405."
+  },
+  {
+   "n": 8,
+   "stem": "In an arithmetic progression, 7 times the 7th term is equal to 11 times the 11th term. What is the value of the 18th term?",
+   "options": [
+    "0",
+    "1",
+    "4",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the first term of the arithmetic progression be a and the common difference be d.\nThe n-th term of an AP is given by the formula:\na$_{n}$ = a + (n - 1)d\nAccording to the problem, 7 times the 7th term is equal to 11 times the 11th term:\n7 × a$_{7}$ = 11 × a$_{11}$\nSubstitute the general formula for the 7th and 11th terms:\n7[a + (7 - 1)d] = 11[a + (11 - 1)d]\n7(a + 6d) = 11(a + 10d)\nExpand both sides of the equation:\n7a + 42d = 11a + 110d\nRearrange the terms to group a and d together:\n7a - 11a = 110d - 42d\n-4a = 68d\na = -17d\na + 17d = 0\nWe are asked to find the value of the 18th term, which is represented by:\na$_{18}$ = a + (18 - 1)d\na$_{18}$ = a + 17d\nSince we have already found that a + 17d = 0, the 18th term is 0."
+  },
+  {
+   "n": 9,
+   "stem": "An equilateral triangle has a side length of 24 cm. A second triangle is formed by joining the midpoints of the sides of the first triangle. A third triangle is formed by joining the midpoints of the sides of the second triangle, and this process is repeated infinitely. What is the sum of the areas of all such triangles formed (in sq. cm)?",
+   "options": [
+    "192√3",
+    "144√3",
+    "256√3",
+    "288√3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the first equilateral triangle be T$_{1}$ with side length a$_{1}$ = 24 cm.\nThe area of an equilateral triangle with side a is given by A = (√3 / 4)a$^{2}$.\nThe area of the first triangle is:\nA$_{1}$ = (√3 / 4) × (24)$^{2}$\nA$_{1}$ = (√3 / 4) × 576 = 144√3 sq. cm.\nA second triangle T$_{2}$ is formed by joining the midpoints of T$_{1}$. According to the midpoint theorem, the side length of T$_{2}$ will be half of T$_{1}$, so a$_{2}$ = 12 cm.\nThe area of the second triangle is:\nA$_{2}$ = (√3 / 4) × (12)$^{2}$ = (√3 / 4) × 144 = 36√3 sq. cm.\nNotice that A$_{2}$ is exactly 1/4th of A$_{1}$. This pattern continues infinitely, forming a geometric progression of areas:\nA$_{1}$, A$_{2}$, A$_{3}$, ...\n144√3, 36√3, 9√3, ...\nThis is an infinite geometric progression with the first term a = 144√3 and common ratio r = 1/4.\nThe sum of an infinite geometric progression is given by S$_{∞}$ = a / (1 - r).\nSum = 144√3 / (1 - 1/4)\nSum = 144√3 / (3/4)\nSum = 144√3 × (4/3)\nSum = 48√3 × 4 = 192√3 sq. cm."
+  },
+  {
+   "n": 10,
+   "stem": "What is the sum of the first 50 terms of the series: 1/(1 × 3) + 1/(3 × 5) + 1/(5 × 7) + ... ?",
+   "options": [
+    "49/100",
+    "50/101",
+    "50/99",
+    "100/101"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The given series is: 1/(1 × 3) + 1/(3 × 5) + 1/(5 × 7) + ... up to 50 terms.\nWe can find the n-th term of the series as:\nT$_{n}$ = 1 / [(2n - 1)(2n + 1)]\nWe can rewrite the n-th term using partial fractions. Since the difference between the factors in the denominator is 2, we multiply and divide by 2:\nT$_{n}$ = (1/2) × [2 / ((2n - 1)(2n + 1))]\nT$_{n}$ = (1/2) × [(2n + 1 - (2n - 1)) / ((2n - 1)(2n + 1))]\nT$_{n}$ = (1/2) × [1/(2n - 1) - 1/(2n + 1)]\nNow, let's write out the first few terms up to the 50th term:\nFor n = 1: T$_{1}$ = (1/2) × [1/1 - 1/3]\nFor n = 2: T$_{2}$ = (1/2) × [1/3 - 1/5]\nFor n = 3: T$_{3}$ = (1/2) × [1/5 - 1/7]\n...\nFor n = 50: T$_{50}$ = (1/2) × [1/99 - 1/101]\nTo find the sum of the first 50 terms (S$_{50}$), we add these terms together. Notice that this is a telescoping series, where all intermediate terms cancel each other out:\nS$_{50}$ = T$_{1}$ + T$_{2}$ + T$_{3}$ + ... + T$_{50}$\nS$_{50}$ = (1/2) × [ (1/1 - 1/3) + (1/3 - 1/5) + (1/5 - 1/7) + ... + (1/99 - 1/101) ]\nS$_{50}$ = (1/2) × [ 1 - 1/101 ]\nS$_{50}$ = (1/2) × [ (101 - 1) / 101 ]\nS$_{50}$ = (1/2) × [ 100 / 101 ]\nS$_{50}$ = 50 / 101."
+  }
+ ]
+}

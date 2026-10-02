@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/46966",
+ "title": "Test: Permutation & Combination- 2 (May 7)",
+ "course": "CAT Exam › CAT Tests › Daily Test for CAT Preparation › Test: Permutation & Combination- 2 (May 7) - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "From a group of 7 men and 6 women, five persons are to be selected to form a committee so that at least 3 men are there on the committee. In how many ways can it be done?",
+   "options": [
+    "624",
+    "702",
+    "756",
+    "812"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have to consider the 3 possible ways to accomplish this :\n5 men & 0 women\n4 men & 1 women\n3 men & 2 women\nHence the required number is\nC(7,5).C(6,0) + C(7,4).C(6,1) + C(7,3).C(6,2)\n=21x1 + 35x6 + 35x15\n=21+210+525 = 756"
+  },
+  {
+   "n": 2,
+   "stem": "MCQ (Multiple Choice Questions) with solution are available for Practice, which would help you prepare for Permutation and Combination under Quantitative Aptitude. You can practice these practice quizzes as per your speed and improvise the topic. The same topic is covered under various competitive examinations like - CAT, GMAT, Bank PO, SSC and other competitive examinations.\n Q. Out of 7 consonants and 4 vowels, how many words of 3 consonants and 2 vowels can be formed?",
+   "options": [
+    "24400",
+    "21300",
+    "210",
+    "25200"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of groups, each having 3 consonants and 2 vowels = 210. Required number of ways = (210 x 120) = 25200."
+  },
+  {
+   "n": 3,
+   "stem": "In a group of 6 boys and 4 girls, four children are to be selected. In how many different ways can they be selected such that at least one boy should be there?",
+   "options": [
+    "159",
+    "209",
+    "201",
+    "212"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The total number of ways to select 4 children out of 10 total children is (104)=10∗9∗8∗74∗3∗2∗1=210. However, because at least one boy must be in the group, we have to subtract 1 to account for the case where all four children are girls (There is (44)=1 such case). The answer is 210−1=209."
+  },
+  {
+   "n": 4,
+   "stem": "In how many different ways can the letters of the word 'OPTICAL' be arranged so that the vowels always come together?",
+   "options": [
+    "610",
+    "720",
+    "825",
+    "920"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'OPTICAL' contains 7 different letters. When the vowels OIA are always together, they can be supposed to form one letter. Then, we have to arrange the letters PTCL (OIA). Now, 5 letters can be arranged in 5!=120 ways. The vowels (OIA) can be arranged among themselves in 3!=6 ways. Required number of ways =(120∗6)=720."
+  },
+  {
+   "n": 5,
+   "stem": "In how many different ways can the letters of the word 'MATHEMATICS' be arranged such that the vowels must always come together?",
+   "options": [
+    "9800",
+    "100020",
+    "120960",
+    "140020"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the word 'MATHEMATICS', we'll consider all the vowels AEAI together as one letter.\nThus, we have MTHMTCS (AEAI).\nNow, we have to arrange 8 letters, out of which M occurs twice, T occurs twice\n Number of ways of arranging these letters =8! / ((2!)(2!))= 10080.\n\nNow, AEAI has 4 letters in which A occurs 2 times and the rest are different.\nNumber of ways of arranging these letters =4! / 2!= 12.\n\n Required number of words = (10080 x 12) = 120960"
+  },
+  {
+   "n": 6,
+   "stem": "In how many different ways can the letters of the word 'CORPORATION' be arranged so that the vowels always come together?",
+   "options": [
+    "47200",
+    "48000",
+    "42000",
+    "50400"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Vowels in the word \"CORPORATION\" are O,O,A,I,O\nLets make it as CRPRTN(OOAIO)\nThis has 7 lettes, where R is twice so value = 7!/2!\n= 2520\nVowel O is 3 times, so vowels can be arranged = 5!/3!\n= 20\nTotal number of words = 2520 * 20 = 50400"
+  },
+  {
+   "n": 7,
+   "stem": "In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women?",
+   "options": [
+    "1",
+    "126",
+    "63",
+    "64"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "5 men can be chosen out of 7 men in $^{7}$C$_{5}$ = $^{7}$C$_{2}$ = 21 ways.\n2 women out of 3 women in $^{3}$C$_{2}$ = $^{3}$C$_{1}$ = 3 ways.\nHence by fundamental counting principle, group of 5 men and 2 women can be chosen from 7 men and 3 women in (21)(3) = 63 ways"
+  },
+  {
+   "n": 8,
+   "stem": "In how many different ways can the letters of the word 'LEADING' be arranged such that the vowels should always come together?",
+   "options": [
+    "122",
+    "720",
+    "420",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'LEADING' has 7 different letters.\nWhen the vowels EAI are always together, they can be supposed to form one letter.\nThen, we have to arrange the letters LNDG (EAI).\nNow, 5 (4 + 1) letters can be arranged in 5! = 120 ways.\nThe vowels (EAI) can be arranged among themselves in 3! = 6 ways.\nRequired number of ways = (120 x 6) = 720."
+  },
+  {
+   "n": 9,
+   "stem": "How many 3-letter words with or without meaning, can be formed out of the letters of the word, 'LOGARITHMS', if repetition of letters is not allowed?",
+   "options": [
+    "720",
+    "420",
+    "5040",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'LOGARITHMS' has 10 different letters.\nHence, the number of 3-letter words(with or without meaning) formed by using these letters \n= $^{10}$P$_{3}$\n= 10 x 9 x 8\n= 720"
+  },
+  {
+   "n": 10,
+   "stem": "There are 8 men and 10 women and you need to form a committee of 5 men and 6 women. In how many ways can the committee be formed?",
+   "options": [
+    "10420",
+    "11",
+    "11760",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Required number of ways= ($^{8}$C$_{5}$ x $^{10}$C$_{6}$)\n= ($^{8}$C$_{3}$ x $^{10}$C$_{4}$)\n= (8 x 7 x 6 /3 x 2 x 1)  x  (10 x 9 x 8 x 7 / 4 x 3 x 2 x 1)\n= 11760."
+  }
+ ]
+}

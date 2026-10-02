@@ -34,7 +34,7 @@ from weblib import SITES, candidates, gset  # noqa: E402
 
 TARGET = {"jam_bt": 5000, "gate_xl": 5000, "tifr": 5000, "jam_ph": 5000, "jam_cy": 5000, "jam_ma": 5000,
           "jam_ms": 5000, "jam_gg": 5000, "jam_en": 5000, "gate_cs": 5000, "gate_ec": 5000, "gatb": 5000,
-          "jee_main": 10 ** 6, "jee_adv": 10 ** 6, "neet_pg": 10 ** 6, "cuet_ug": 10 ** 6}  # no cap: take everything usable
+          "jee_main": 10 ** 6, "jee_adv": 10 ** 6, "neet_pg": 10 ** 6, "cuet_ug": 10 ** 6, "cat": 10 ** 6}  # no cap: take everything usable
 FIG = re.compile(r"\b(figure|diagram|graph|pedigree|picture|image|shown below|as shown|the above|table (below|given)|in the table|following (structure|scheme|curve|plot|table|reaction)|plot)\b", re.I)
 SUBJECT_MARGIN = 1.2
 SELF_TRAIN = {"jee_main", "jee_adv", "neet_pg", "cuet_ug"}  # every question gets a tag: classify, retrain on its own most confident tags, repeat; tag_margin is kept per question
@@ -151,6 +151,8 @@ def entries(site, exam):
         is_nat = not q["options"]
         if not is_nat and (not 2 <= len(q["options"]) <= 5 or (not isinstance(q["key"], list) and not expl_ok(q))):
             continue
+        if not is_nat and not isinstance(q["key"], list) and not 0 <= q["key"] < len(q["options"]):  # key points past the parsed options (an option was lost in the scrape)
+            continue
         if q["images"]:  # figure question: needs its downloaded images
             li = local_imgs(site, q)
             if not li:
@@ -223,8 +225,10 @@ def select(exam):
 
     gold = _pyq_gold(exam)
     unk = [e for e in pool if not subject_of(e[0], e[1])]
-    if unk and gold:  # mixed-subject tests (mock series): infer each question's subject from the PYQs, keep only confident ones
-        sg = [(t, "all", sub, "x") for t, sub, _, _ in gold]
+    # no usable PYQ gold (CAT PYQs are sheet images): the questions whose subject the source states (test title) train the subject inference instead
+    known = [] if gold else [(q["stem"] + "\n" + "\n".join(q["options"] or []), subject_of(s, k)) for s, k, q in pool if subject_of(s, k)]
+    if unk and (gold or known):  # mixed-subject tests (mock series): infer each question's subject from the PYQs, keep only confident ones
+        sg = [(t, "all", sub, "x") for t, sub, _, _ in gold] + [(t, "all", sub, "x") for t, sub in known]
         inf = embed_classify(exam, [(f"{e[0]}#{e[1]}", "all", e[2]["stem"] + "\n" + "\n".join(e[2]["options"] or [])) for e in unk], extra_gold=sg, bootstrap=False)
         for e in unk:
             r = inf.get(f"{e[0]}#{e[1]}")
@@ -277,9 +281,15 @@ def select(exam):
             t = _full_tag(subject, e["chapter"], e["subtopic"])
         else:
             t = zs.tag(q["stem"], q["options"], subject=subject).tag
+        if exam == "cat" and t and lab not in SUBS:  # chapter is fixed (title label / embedding): subtopic from the keyword rules of that chapter only
+            t = _refine_sub(exam, t, q)
         if t and t in SUBS:
             tagged.append((site, k, q, t))
 
+    if exam == "cat":
+        n0 = len(tagged)
+        tagged = [e for e in tagged if not _dangling(e[3], e[2])]
+        print(f"cat: {n0 - len(tagged)} set-child questions dropped (passage/data of their set is not in the scraped test)", file=sys.stderr)
     tagged.sort(key=lambda e: (e[1] not in curated or e[0] != "edurev",))  # curated first, stable otherwise
     chosen, per, cap, seen = [], {}, 10 ** 9, []
     by_key, rank = {}, {}
@@ -302,6 +312,38 @@ def select(exam):
         per[ch] = per.get(ch, 0) + 1
         chosen.append((site, k, q, t, curated[k][2] if cur else clean(q.get("explanation", "")), not cur))
     return chosen
+
+
+_IMG_MD = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_PASSAGE_REF = re.compile(r"\b(the|this) (passage|author|paragraph|writer|article|text|excerpt)\b|according to the (author|passage|writer)|\b(in|from) the passage\b", re.I)
+_SELF = re.compile(r"jumbled|sentences|summary|labell?ed|\bstatements?:|conclusions?", re.I)  # prompts that carry their own text
+_SET_CHAPTERS = {"dilr/data-interpretation", "dilr/arrangements", "dilr/games-tournaments", "dilr/networks-routes", "dilr/sets-venn", "dilr/puzzles-logic"}
+
+
+def _dangling(t, q):
+    """CAT: EduRev puts a set's passage/table/conditions only in the first question's page (not in the scraped quiz), so the later questions of an RC or
+    DILR set read "Who is from Pakistan?" / "According to the author...". Heuristic, favours dropping: an RC stem citing the passage without carrying one,
+    or a short image-free stem of a set-type chapter."""
+    s = _IMG_MD.sub("", q["stem"]).strip()
+    if _PASSAGE_REF.search(s) and len(s) < 450 and not _SELF.search(s):
+        return True
+    ch = t.rsplit("/", 1)[0]
+    return ch in _SET_CHAPTERS and "![" not in q["stem"] and len(s) < (140 if ch == "dilr/puzzles-logic" else 200) and not re.search(r"\bstatements?:|conclusions?:", s, re.I)
+
+
+_CH_TAGGERS = {}
+
+
+def _refine_sub(exam, t, q):
+    """'subject/chapter/subtopic' whose chapter is trusted -> same chapter, subtopic from the zero-shot Tagger restricted to that chapter
+    (keyword rules in tools/ingest/keywords.json + subtopic names); kept as is when no rule scores."""
+    ch = t.rsplit("/", 1)[0]
+    if sum(1 for s in SUBS_LIST if s.startswith(ch + "/")) < 2:
+        return t
+    if ch not in _CH_TAGGERS:
+        _CH_TAGGERS[ch] = Tagger(exam, chapters=[ch])
+    r = _CH_TAGGERS[ch].tag(q["stem"], q["options"], subject=ch.split("/")[0])
+    return r.tag if r.tag in SUBS else t
 
 
 def _seed(exam):
@@ -345,7 +387,10 @@ def _self_train(exam, items, gold, res, rounds=(0.5, 0.75, 0.9)):
 
 
 def _label_tag(lab, e):
-    """Source-assigned 'subject/chapter' -> full tag: the classifier's subtopic if it picked the same chapter, else the chapter's first subtopic."""
+    """Source-assigned 'subject/chapter' -> full tag: the classifier's subtopic if it picked the same chapter, else the chapter's first subtopic.
+    A label that already names a subtopic ('varc/grammar/tenses', CAT titles) is final."""
+    if lab in SUBS:
+        return lab
     if e and e.get("chapter") and f"{lab.split('/')[0]}/{e['chapter']}" == lab and f"{lab}/{e.get('subtopic')}" in SUBS:
         return f"{lab}/{e['subtopic']}"
     return next((t for t in SUBS_LIST if t.startswith(lab + "/")), None)

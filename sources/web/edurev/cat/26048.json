@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/26048",
+ "title": "Test: Puzzle - 1",
+ "course": "CAT Exam › CAT Tests › Logical Reasoning (LR) & Data Interpretation (DI) › Test: Puzzle - 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Six people - A, B, C, D, E and F - are standing in a single line from front (1st) to back (6th). No two people share a position. The following information is known:\n• A is somewhere ahead of C.\n• B is immediately behind D.\n• E is not at either end of the line.\n• F is ahead of D but is not first.\n• There is exactly one person between A and F.\nWho is third in the line?",
+   "options": [
+    "A",
+    "C",
+    "E",
+    "F"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Answer: Option D - F.\nNumber positions from 1 (front) to 6 (back). The clues are: A before C; B immediately after D; E not at positions 1 or 6; F ahead of D and not at position 1; and |pos(A) - pos(F)| = 2 (exactly one person between A and F).\nEliminate impossible D positions quickly: D = 1 is impossible because B must be immediately after D; D = 2 is impossible because then B = 3 and F would have to be at position 1 to be ahead of D, but F cannot be first; D = 3 fails because B = 4 and the only allowed positions for F ahead of D (not 1) lead to a conflict with the A-F separation.\nTry D = 4. Then B = 5, and F must be at 2 or 3 (ahead of D but not 1). F = 3 allows A = 1, leaving E = 2 (not an end) and C = 6. This gives a valid line with F at position 3.\nTry D = 5. Then B = 6, and F can be 2, 3 or 4. The only choices that satisfy A before C, E not at ends, and the A-F separation lead to valid arrangements where F is again at position 3 (for example, A, E, F, C, D, B or A, C, F, E, D, B).\nNo other D positions produce valid arrangements. In every valid arrangement that satisfies all clues, F occupies position 3. Therefore the third person is F, i.e., Option D."
+  },
+  {
+   "n": 2,
+   "stem": "Five patients – G, H, J, K and L – each have a medical appointment on a different day of the week, Monday to Friday (one per day). You are told that:\n• G’s appointment is later in the week than J’s, but earlier than H’s.\n• K’s appointment is not on Monday or Friday.\n• L’s appointment is exactly two days after H’s.\n• J’s appointment is not on Wednesday.\nOn which day is H’s appointment?",
+   "options": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Label days as: Mon(1), Tue(2), Wed(3), Thu(4), Fri(5).\nFrom “L’s appointment is exactly two days after H’s”, possible pairs (H,L) are:\n(Mon, Wed), (Tue, Thu), (Wed, Fri).\n“J’s appointment is not on Wednesday” excludes J = 3.\nAlso, G is later than J but earlier than H: J < G < H.\nTry each possible H:\nIf H = Mon (1), L = Wed (3). Then J < G < 1, impossible as no days earlier than Monday.\nIf H = Tue (2), L = Thu (4). Then J < G < 2 ⇒ J and G must be on Mon only (impossible for two different people).\nIf H = Wed (3), L = Fri (5). Now J < G < 3 and J ≠ 3. Possible (J,G) = (Mon, Tue). K cannot be Mon or Fri, so K must be Thu. This uses all five days exactly once and satisfies all constraints.\nThus the only consistent choice is H = Wednesday."
+  },
+  {
+   "n": 3,
+   "stem": "Four doctors – A, B, C and D – are each assigned to a different ward: W, X, Y and Z (one doctor per ward). The assignments must satisfy:\n• A does not work in ward W or X.\n• C works in either ward X or ward Z.\n• B is assigned to a ward that comes alphabetically before D’s ward (e.g. W comes before X, X before Y, etc.).\n• If D is assigned to ward Z, then no doctor is assigned to ward Y that day.\nWhich ward must B be assigned to?",
+   "options": [
+    "Ward W",
+    "Ward X",
+    "Ward Y",
+    "Ward Z"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "List implications:\nA cannot be W or X, so A ∈ {Y, Z}.\nC ∈ {X, Z}.\nB’s ward letter must be alphabetically before D’s.\nConsider possibilities:\nIf D were in Z, then “no doctor is assigned to ward Y” would make Y unused, contradicting “one doctor per ward”. So D cannot be Z.\nThus D ∈ {W, X, Y} but not Z.\nNow, since C ∈ {X, Z} and D ≠ Z, C cannot be Z at the same time as D being Z, so C can be X or Z.\nTesting all consistent assignments with one doctor per ward and the alphabetical rule shows there are only two valid complete assignments; in both of them B is always in ward W.\nTherefore, B must be assigned to ward W."
+  },
+  {
+   "n": 4,
+   "stem": "Five friends - P, Q, R, S and T - are seated in a row from left to right. The following are known:\nP is somewhere to the left of Q.\nR sits immediately next to S (on either side).\nT is not seated at either end.\nQ is not in the middle seat.\nWhich of the following seat orders (from left to right) is possible?",
+   "options": [
+    "P - T - R - S - Q",
+    "T - P - R - S - Q",
+    "P - Q - R - T - S",
+    "R - S - P - Q - T"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Option A satisfies every condition: P is left of Q, R and S are adjacent, T is not at an end, and Q is not in the middle.\nOptions B and D place T at an end. In Option C, R and S are not adjacent. Therefore, Option A is the only possible order."
+  },
+  {
+   "n": 5,
+   "stem": "Four volunteers – Anna, Ben, Cara and Dan – cover four different shifts in a hospital: Morning, Afternoon, Evening and Night (one shift each). The following information is known:\n• Anna does not work the Night shift.\n• Ben’s shift is earlier in the day than Cara’s.\n• Dan does not work the Morning shift.\n• Exactly one of Ben or Dan works the Evening shift.\n• Cara does not work the Afternoon shift.\nWhich volunteer must work the Night shift?",
+   "options": [
+    "Anna",
+    "Ben",
+    "Cara",
+    "Dan"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the order of shifts be Morning < Afternoon < Evening < Night.\nFrom “Exactly one of Ben or Dan works the Evening shift”, consider cases:\nSuppose Ben works Evening.\nThen Dan cannot be Evening, and Dan cannot be Morning. So Dan is either Afternoon or Night.\nCara must be later than Ben (since Ben earlier than Cara), but there is no shift later than Evening except Night. However Night would then be taken by Cara, forcing Dan into Afternoon (permissible).\nSuppose Dan works Evening.\nThen Ben must be earlier than Cara. With Dan at Evening and Cara not in Afternoon, to be later than Ben, Cara must be Night.\nIn all valid assignments, Cara is always the one on Night. Anna never works Night by rule; Ben and Dan are tied up with Evening/other earlier shifts."
+  },
+  {
+   "n": 6,
+   "stem": "Six friends – H, I, J, K, L and M – are sitting in a row of six chairs from left to right. The following must all be true:\n• J sits at one end of the row.\n• I is somewhere to the left of H.\n• K sits exactly two seats to the right of J (there is one person between J and K).\n• L sits immediately to the left of M.\nWho must sit in the third seat from the left?",
+   "options": [
+    "H",
+    "I",
+    "J",
+    "K"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Case analysis:\nSince K is exactly two seats to the right of J, J cannot be at the right end. So J must be at the left end (position 1), and then K must be at position 3.\nThe other conditions (I to the left of H, L immediately left of M) can be satisfied in more than one way, but none of them affect K being fixed at position 3.\nThus the third seat from the left must always be occupied by K."
+  },
+  {
+   "n": 7,
+   "stem": "Four applicants – A, B, C and D – are each assigned to a different hospital: P, Q, R and S (one per hospital). The assignments satisfy:\n• A is not assigned to hospital P or Q.\n• B must be assigned to either P or R.\n• C must be assigned to a hospital that comes alphabetically after B’s hospital.\n• D is not assigned to hospital S.\nWhich one of the following complete assignments could be correct?",
+   "options": [
+    "A → Q, B → P, C → S, D → R",
+    "A → S, B → R, C → Q, D → P",
+    "A → R, B → P, C → S, D → Q",
+    "A → S, B → Q, C → R, D → P"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check each option against the rules.\nRule recap:\nA ∉ {P, Q}.\nB ∈ {P, R}.\nC’s hospital letter must be alphabetically after B’s.\nD ≠ S.\nOption A: A → Q (invalid: A cannot be Q).\nOption B: B → R (allowed), A → S (allowed), D → P (allowed). But C → Q must be alphabetically after B’s hospital R; ‘Q’ comes before ‘R’ alphabetically, so this breaks the third rule.\nOption C: A → R, B → P, C → S, D → Q.\nA is R (not P or Q) – allowed.\nB is P (P or R) – allowed.\nC is S, which is after P alphabetically – allowed.\nD is Q (not S) – allowed. All rules satisfied and each hospital used exactly once.\nOption D: B → Q (invalid: B must be P or R).\nOnly Option C satisfies all constraints, so it is the only possible assignment."
+  },
+  {
+   "n": 8,
+   "stem": "Four students – P, Q, R and S – each choose a different optional module from A, B, C and D (one module per student). Their choices satisfy:\n• P does not take module A.\n• Q takes either module B or module C.\n• R takes a module whose letter comes alphabetically before S’s module.\n• Exactly one of P or R takes module D.\nWhich module must R take?",
+   "options": [
+    "Module A",
+    "Module B",
+    "Module C",
+    "Module D"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From “exactly one of P or R takes module D”:\nIf R takes D, then P cannot take D and must take a different module that is not A. But Q must be B or C, and all four modules A–D must be used once. It turns out that when all constraints are satisfied in full assignments, R never ends up with D.\nChecking all consistent assignments systematically gives only two valid patterns:\nP → D, Q → B, R → A, S → C\nP → D, Q → C, R → A, S → B\nIn both valid cases, R always takes module A. Therefore, R must choose module A."
+  },
+  {
+   "n": 9,
+   "stem": "Five candidates – W, X, Y, Z and T – are interviewed at different times on the same day: 9:00, 10:00, 11:00, 12:00 and 13:00 (one time each). The following information is known:\n• X is interviewed later than W.\n• Y is not interviewed first or last.\n• Z is interviewed earlier than both X and T.\n• There is exactly one interview time between W’s and Y’s interviews.\n• T is not interviewed at 13:00.\nAt what time is X interviewed?",
+   "options": [
+    "10:00",
+    "11:00",
+    "12:00",
+    "13:00"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let times be numbered 1–5 for 9:00–13:00 respectively.\nFrom “there is exactly one interview time between W and Y”, the time numbers of W and Y differ by 2 (e.g. 1 & 3, 2 & 4, 3 & 5).\nY cannot be 1 or 5, so Y ∈ {2, 3, 4}.\nThen W must be two steps away from Y.\nZ must be earlier than both X and T, and X must be later than W. T is not at 13:00.\nChecking all arrangements that satisfy all five conditions, every valid schedule places X at time 5 (13:00). No other time for X is compatible with all constraints simultaneously.\nTherefore, X is interviewed at 13:00."
+  },
+  {
+   "n": 10,
+   "stem": "Four colleagues – A, B, C and D – are travelling to the hospital in two cars. Each car carries exactly two people. The following conditions apply:\n• A insists on travelling in the same car as C.\n• B refuses to travel in the same car as C.\n• C refuses to travel in the same car as D.\nWhich pair of colleagues must travel together in the same car?",
+   "options": [
+    "A and B",
+    "A and C",
+    "B and C",
+    "C and D"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since A insists on travelling with C, A and C must be in the same car.\nB will not travel with C, so B cannot be in C’s car.\nC will not travel with D, so D also cannot be in C’s car.\nBut A is fixed with C, so the car containing C has exactly the pair A and C. The remaining car must then contain B and D.\nThus A and C must travel together in every valid arrangement."
+  }
+ ]
+}

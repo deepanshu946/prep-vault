@@ -1,0 +1,342 @@
+{
+ "url": "https://edurev.in/test/4794",
+ "title": "Test: Permutation & Combination- 5",
+ "course": "CAT Exam › CAT Tests › CAT Mock Test Series and 500+ Practice Tests 2026 › Test: Permutation & Combination- 5 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In how many ways can the letters of the word DELHI be arranged?",
+   "options": [
+    "119",
+    "120",
+    "60",
+    "24"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A and B can occupy the first and the ninth places, the second and the tenth places, the third and the eleventh place and so on... This can be done in 18 ways.\nA and B can be arranged in 2 ways.\nAll the other 24 alphabets can be arranged in 24! ways.\nHence the required answer = 2 x 18 x 24!"
+  },
+  {
+   "n": 2,
+   "stem": "How many numbers between 200 and 1200 can be formed with the digits 0, 1, 2, 3 (repetition of digits not allowed?",
+   "options": [
+    "6",
+    "18",
+    "2",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The numbers between 200 and 1200 can be formed in the following ways:\n\n1) Numbers with 3 digits: The hundreds place can be filled with 2 or 3, so there are 2 ways. The tens place can be filled with any of the remaining 3 digits, so there are 3 ways. The units place can be filled with any of the remaining 2 digits, so there are 2 ways. Therefore, there are 2*3*2 = 12 such numbers.\n\n2) Numbers with 4 digits: The thousands place can only be filled with 1, so there is 1 way. The hundreds place can be filled with any of the remaining 3 digits (not including 0), so there are 3 ways. The tens place can be filled with any of the remaining 2 digits, so there are 2 ways. The units place can be filled with the remaining 1 digit, so there is 1 way. Therefore, there are 1*3*2*1 = 6 such numbers.\n\nTherefore, a total of 12 + 6 = 18 numbers between 200 and 1200 can be formed with the digits 0, 1, 2, 3 with no repetition of digits. So, option 2 is correct."
+  },
+  {
+   "n": 3,
+   "stem": "⟦0⟧",
+   "options": [
+    "10",
+    "11",
+    "7",
+    "9"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/476627_fd4f1284-a470-4340-9b1c-69b6a75a26a1_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/476627_fd4f1284-a470-4340-9b1c-69b6a75a26a1_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "$^{28}$C$_{2r}$/$^{24}$C$_{2r-4}$ = 225/11\n⇒ 28!/2r!(28-2r)! * [(2r-4)!(28-2r)!]/24! = 225/11\n⇒ (28*27*26*25)/[2r*(2r-1)*(2r-2)*(2r-3)] = 225/11\n⇒ 2r*(2r-1)*(2r-2)*(2r-3) = (28*27*26*25*11)/225\n⇒ 2r*(2r-1)*(2r-2)*(2r-3) = 28*3*26*11\n⇒ 2r*(2r-1)*(2r-2)*(2r-3) = 4*7*3*13*2*11\n⇒ 2r*(2r-1)*(2r-2)*(2r-3) = (2*7)*13*(3*4)*11\n⇒ 2r*(2r-1)*(2r-2)*(2r-3) = 14*13*12*11\n⇒ 2r = 14\n⇒ r = 7"
+  },
+  {
+   "n": 4,
+   "stem": "In how many ways can 10 identical presents be distributed among 6 children so that each child gets at least one present?",
+   "options": [
+    "$^{15}$C$_{5}$",
+    "$^{16}$C$_{6}$",
+    "$^{9}$C$_{5}$",
+    "6$^{10}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have to count natural numbers which have a maximum of 4 digits. The required answer will be given by: Number of single digit numbers + Number of two digit numbers + Number of three digit numbers + Number of four digit numbers."
+  },
+  {
+   "n": 5,
+   "stem": "A captain and a vice-captain are to be chosen out of a team having eleven players. How many ways are there to achieve this?",
+   "options": [
+    "10.9",
+    "$^{11}$C$_{2}$",
+    "110",
+    "10.9!"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Explaination: out of 11 player 1 captain can be choose 11 ways, Now remaining 10 player,wise captain can be choose in 10 ways Therefore total number of ways =11*10=110 ways"
+  },
+  {
+   "n": 6,
+   "stem": "In how many ways can Ram choose a vowel and a consonant from the letters of the word ALLAHABAD?",
+   "options": [
+    "4",
+    "6",
+    "9",
+    "5"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the ALLAHABAD :-\nonly 1 vowel available for selection (A).\nA is available 4 times .\nthere are 4 consonants available – L, H, B, D\nThen the number of ways of selecting a vowel and a consonant would be 1 × $^{4}$C$_{1}$ = 4."
+  },
+  {
+   "n": 7,
+   "stem": "How many motor vehicle registration number of 4 digits can be formed with the digits 0, 1,2, 3, 4, 5? (No digit being repeated.)",
+   "options": [
+    "1080",
+    "120",
+    "300",
+    "360"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct option is Option D.\nSince motor registration can start with zero as first digit from left and there are six different digits (0,1,2,3,4,5) including zero.\nTherefore, different registration numbers that can be formed using these six digits = $^{6}$P$_{4}$ = 360"
+  },
+  {
+   "n": 8,
+   "stem": "There are ten subjects in the school day at St.Vincent’s High School but the sixth standard students have only 5 periods in a day. In how many ways can we form a time table for the day for the sixth standard students if no subject is repeated?",
+   "options": [
+    "510",
+    "105",
+    "252",
+    "30240"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are 10 subjects and 5 periods\nI st period can be filled with any 10 subjects\n2nd period can be filled with remaining 9 subjects (1 subject is already filled)\n3 rd period can be filled with remaining 8 subjects (2 subjects are already filled)\n4 th period can be filled with remaining 7 subjects (3 subjects are already filled)\n5 rd period can be filled with remaining 6 subjects (4 subjects are already filled)\nso total no fo ways we can arrange = 10*9*8*7*6\n= 30240 ways"
+  },
+  {
+   "n": 9,
+   "stem": "How many batting orders are possible for the Indian cricket team if there is a squad of 15 to choose from such that Sachin Tendulkar is always chosen?",
+   "options": [
+    "1001.11!",
+    "364.11!",
+    "11!",
+    "15.11!"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The selection of the II player team can be done in $^{14}$C$_{10}$ ways. This results in the team of 11 players be-ing completely chosen. The arrangements of these 11 players can be done in 11!.\nTotal batting orders = $^{14}$C$_{10}$ x 11! = 1001 x 11!\n(Note: Arrangement is required here because we are talking about forming batting orders)."
+  },
+  {
+   "n": 10,
+   "stem": "How many distinct words can be formed out of the word PROWLING which start with R & end with W?",
+   "options": [
+    "8!/2!",
+    "6!2!",
+    "6!",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word PROWLING consists of 8 letters, 2 of which are to be fixed (R at the beginning and W at the end).\nThis leaves us with 6 letters (P, O, L, I, N, G) to arrange in the remaining 6 places, and all of these letters are different.\n\nThe number of ways to arrange n different items is given by n factorial (n!).\n\nTherefore, the number of distinct words that can be formed is 6! = 720."
+  },
+  {
+   "n": 11,
+   "stem": "How many even numbers of four digits can be formed with the digits 1, 2, 3, 4, 5, 6 (repetitions of digits are allowed)?",
+   "options": [
+    "648",
+    "180",
+    "1296",
+    "600"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "for an even number, the ones place number should be even i.e it could be either one of 2,4,6\nso number of ways to select ones place number is $^{3}$C$_{1}$ = 3\nsince repetetion is allowed, and all numbers are whole numbers.\nso number of ways to select any of the three remaining numbers = $^{6}$C$_{1}$ =6\nNumber of 4 digit number possible = 6 x 6 x 6 x 3\n= 648"
+  },
+  {
+   "n": 12,
+   "stem": "On a shelf, 2 books of Geology, 2 books of Sociology and 5 of Economics are to be arranged in such a way that the books of any subject are to be together. Find in how many ways can this be done?",
+   "options": [
+    "3846",
+    "2880",
+    "900",
+    "1200"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First, we consider each subject as one group. So, we have 3 groups to arrange. The number of ways to arrange these groups is 3!.\nWithin each group, the books can also be arranged. The number of ways to arrange 2 Geology books is 2!, the number of ways to arrange 2 Sociology books is 2!, and the number of ways to arrange 5 Economics books is 5!.\nSo the total number of ways to arrange the books is 3! * 2! * 2! * 5! = 6 * 2 * 2 * 120 = 2880 ways."
+  },
+  {
+   "n": 13,
+   "stem": "In how many ways can the letters of the word ‘EQUATION’ be arranged so that all the vowels come together?",
+   "options": [
+    "$^{9}$C$_{4}$ . $^{9}$C$_{5}$",
+    "4!.5!",
+    "9!/5!",
+    "9!-4!5!"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct option is Option B.\nThe word equation has 8 letters of which 5 are vowels and 3 are consonants. Bunch up the 5 vowels to assume them as one letter. Thus the total number of letters is 4 which can be arranged in  4!=24 . And for each of these arrangements the 5 vowels can be arranged among themselves in  5!=120  ways. Thus, the total arrangements of the letters with the vowels always appearing together is  24∗120=2880 ."
+  },
+  {
+   "n": 14,
+   "stem": "How many quadrilateral can be formed from 25 points out of which 7 are collinear",
+   "options": [
+    "5206",
+    "2603",
+    "13015",
+    "11985"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "otal number of quadrilateral combination possible if none of the points are collinear = $^{25}$C$_{4}$ = 12650\nIf we form a geometry by joining any three points out of seven collinear points and one point from 18 non collinear points, it will give us a triangle instead of quadrilateral. So we have to eliminate number of combinations which can be formed in this way, which is $^{7}$C$_{3}$ x $^{18}$C$_{1}$ = 35 x 18 = 630\nWe also can't form quadrilateral if we choose all four vertices of quadrilateral to be any 4 points from 7 collinear points. It will come out to be a straight line. So we have to eliminate such combinations also. Which is $^{7}$C$_{4}$ = 35\nSo net number of possible quadrilaterals = 12650 - 630 - 35 = 11985"
+  },
+  {
+   "n": 15,
+   "stem": "In how many ways a committee consisting of 5 men and 3 women, can be chosen from 9 men and 12 women.",
+   "options": [
+    "12459",
+    "75200",
+    "27720",
+    "18920"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Choose 5 men out of 9 men = $^{9}$C$_{5}$ ways = 126 ways\nChoose 3 women out of 12 women = $^{12}$C$_{3}$ ways = 220 ways\nThe committee can be chosen in 27720 ways"
+  }
+ ]
+}

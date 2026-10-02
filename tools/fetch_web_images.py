@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the figures of scraped EduRev questions -> content/img/web_edurev/<test>/q<NN>s<i>.<ext> (stem) and q<NN><a-e>.<ext> (options).
 Idempotent. Files over 200 KB (validator limit) are shrunk with macOS `sips`; if still too big they are removed and the question is skipped by the builder.
-Usage: python3 tools/fetch_web_images.py [k/n]   (k/n = shard k of n, run n in parallel)"""
+Usage: python3 tools/fetch_web_images.py [k/n] [exam]   (k/n = shard k of n, run n in parallel; exam = only sources/web/edurev/<exam>)"""
 import glob, json, subprocess, sys, time, urllib.request
 from pathlib import Path
 
@@ -13,8 +13,8 @@ def target(test, n, part, url):
     return REPO / "content/img/web_edurev" / test / f"q{n:02d}{part}{ext if ext in ('.jpg', '.jpeg', '.png', '.gif') else '.jpg'}"
 
 
-def jobs():
-    for f in sorted(glob.glob(str(REPO / "sources/web/edurev/*/*.json"))):
+def jobs(exam="*"):
+    for f in sorted(glob.glob(str(REPO / "sources/web/edurev" / exam / "*.json"))):
         d, test = json.load(open(f)), Path(f).stem
         for q in d["questions"]:
             for i, u in enumerate(q.get("stem_imgs") or []):
@@ -27,7 +27,7 @@ def jobs():
 if __name__ == "__main__":
     got = big = 0
     k, n = (int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "0/1").split("/"))  # shard k of n (parallel runs)
-    for i, (path, url) in enumerate(jobs()):
+    for i, (path, url) in enumerate(jobs(sys.argv[2] if len(sys.argv) > 2 else "*")):
         if i % n != k or path.exists():
             continue
         path.parent.mkdir(parents=True, exist_ok=True)

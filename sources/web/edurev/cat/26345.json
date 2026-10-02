@@ -1,0 +1,462 @@
+{
+ "url": "https://edurev.in/test/26345",
+ "title": "Test Level 2: Permutation & Combination - 2",
+ "course": "CAT Exam › CAT Tests › Level-wise Tests for CAT › Test Level 2: Permutation & Combination - 2 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "There are four rooms in a lodge: one single, one double, one for three persons and one for four persons. In how many ways can 10 persons be placed in these rooms?",
+   "options": [
+    "⟦0⟧",
+    "10!",
+    "⟦0⟧",
+    "⟦0⟧"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/291add67-1ece-42d8-b53c-29e5e292f9e8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3266c265-2880-4168-995a-2b4003d323b4_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/43aa4a05-640a-4924-9a03-2acc989f91fe_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/291add67-1ece-42d8-b53c-29e5e292f9e8_lg.jpg"
+    ],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3266c265-2880-4168-995a-2b4003d323b4_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/43aa4a05-640a-4924-9a03-2acc989f91fe_lg.jpg"
+    ]
+   ],
+   "explanation": "10 persons can be arranged in 10! ways.\nif 1 person is placed in a room for single person = 10!/1!\nIf 2 persons are placed in room for double person, then the arrangements = 10!/2!\nIf 3 persons are placed in the room for three persons then number of arrangements = 10!/3!\nIf 4 persons are placed in a room for four people, then number of arrangements = 10!/4!\nSo, total number of arrangements = 10!/2!3!4!"
+  },
+  {
+   "n": 2,
+   "stem": "There are 5 letters and 5 directed envelopes. The number of ways in which all the letters can be put in a wrong envelope are",
+   "options": [
+    "119",
+    "44",
+    "59",
+    "40"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of ways in which 'n' objects can be placed on 'n' positions in such a manner that none of them is correct is given by the dearrangement formula.\nDearrangement (n) = n!(1/0! - 1/1! + 1/2! - 1/3!.... 1/n!)\nNumber of ways"
+  },
+  {
+   "n": 3,
+   "stem": "A five-digit number is formed by the digits 1, 2, 3, 4 and 5 without repetition. Find the probability that the number is divisible by 4.",
+   "options": [
+    "1/5",
+    "1/3",
+    "4/5",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of five-digit numbers formed by the digits 1, 2, 3, 4 and 5 is 5!.\nTherefore, exhaustive number of cases = 5! = 120\nA number is divisible by 4, if the number formed by the last two digits is divisible by 4.\nTherefore, the last two digits can be 12, 24, 32 or 52. The last two digits can be filled in 4 ways.\nCorresponding to each of these ways, there are 3! = 6 ways of filling the remaining three places.\n∴ The total number of five-digit numbers formed by the digits 1, 2, 3, 4 and 5 and divisible by 4 is 4 × 6 = 24\nTherefore, favourable number of cases = 24\nSo, required probability = 24/120 = 1/5"
+  },
+  {
+   "n": 4,
+   "stem": "How many five-digit numbers can be formed that are the same when the order of their digits is reversed?",
+   "options": [
+    "8500",
+    "8100",
+    "2700",
+    "900"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We require that the 1st and the 5th numbers are the same and the 2nd and the 4th numbers are the same. If the 1st and the 2nd numbers are chosen, the 5th and the 4th numbers will also have been chosen. As the 1st number cannot be 0, it can be chosen in 9 ways. The 2nd and the 3rd numbers can be chosen in 10 ways each. Therefore, the total number of ways is (9 × 10$^{2}$) = 900."
+  },
+  {
+   "n": 5,
+   "stem": "A committee of four men and three women is to be formed from among six men and four women. If a particular woman, W1, refuses to be in the committee with another woman, W2, then in how many ways can the committee be formed?",
+   "options": [
+    "60",
+    "30",
+    "24",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "4 men can be chosen from among 6 in $^{6}$C$_{4}$ ways and 3 women from among 4 can be chosen in $^{4}$C$_{3}$ ways, i.e. 60 ways.\nIf 2 women, W1 and W2, are in the same committee, then the 3rd woman can be chosen in 2 ways.\nIn this case, the number of ways will be $^{6}$C$_{4}$ × 2 ways.\nTherefore, the number of ways of forming the committee if W1 and W2 are never in the same committee = 60 - 30 = 30"
+  },
+  {
+   "n": 6,
+   "stem": "A code is of the format XXXXYYYY, where X can be a letter from A-H and Y can be a digit from 0-9 such that no repetition of any letter or digit occurs (e.g. ABHE0387). How many such codes exist?",
+   "options": [
+    "$^{18}$C$_{8}$ × 8!",
+    "$^{8}$C$_{4}$ × $^{10}$C$_{4}$ × 8!",
+    "$^{8}$C$_{4}$ × $^{10}$C$_{4}$ × 4! × 4!",
+    "($^{8}$C$_{4}$ × 4!) + ($^{10}$C$_{4}$ × 4!)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The code is formed by 4 letters and 4 digits. The 4 letters are first to be selected and then to be arranged, and the same has to be done for digits.\nNumber of ways to select and arrange the letters = $^{8}$C$_{4}$ × 4!\nNumber of ways to select and arrange the digits = $^{10}$C$_{4}$ × 4!\nThe code is formed by both letters and digits, so total number of cases = ($^{8}$C$_{4}$ × 4!) × ($^{10}$C$_{4}$ × 4!)"
+  },
+  {
+   "n": 7,
+   "stem": "In an ice-cream store, one can pick from six flavours - Mango, Chocolate, Blueberry, Strawberry, Cherry and Vanilla. Further, one may also choose some topping from Choco-chip, Almond, Cashew, Pistachio and Coconut. One can even combine some or all of these toppings. How many different ice-creams are possible, if ice-cream of only one flavour can be chosen?",
+   "options": [
+    "5 × 2$^{3}$",
+    "6 × 2$^{5}$",
+    "6 × 2$^{6}$",
+    "6 × 5$^{5}$"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Ice-creams with no topping = 6\nIce creams with one topping = 6 × 5 = 30\nIce-creams with two toppings = 6 × $^{5}$C$_{2}$ = 60\nIce-creams with three toppings = 6 × $^{5}$C$_{3}$ = 60\nIce-creams with four toppings = 6 × $^{5}$C$_{4}$ = 30\nIce-creams with five toppings = 6 × $^{5}$C$_{5}$ = 6\nSo, total number of different ice-creams possible = 6 + 30 + 60 + 60 + 30 + 6 = 192 = 6 × 2$^{5}$"
+  },
+  {
+   "n": 8,
+   "stem": "⟦0⟧ \n Then, n is",
+   "options": [
+    "7",
+    "8",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d825952d-b74f-4796-8e48-984192fa4455_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d825952d-b74f-4796-8e48-984192fa4455_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For n > 3, take n = 4."
+  },
+  {
+   "n": 9,
+   "stem": "A city having eight hotels gets five tourists. In how many ways can these tourists stay in these hotels, if at least two tourists have to stay together?",
+   "options": [
+    "32,768",
+    "7!",
+    "26,048",
+    "32,440"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The total number of ways in which five tourists can stay in eight hotels is (8)$^{5}$. The number of ways in which no two tourists stay together = 8 × 7 × 6 × 5 × 4 = 6720. Therefore, the number of ways in which at least two tourists stay together = (8)$^{5}$ – 6720 = 32,768 - 6720 = 26,048"
+  },
+  {
+   "n": 10,
+   "stem": "How many five digit numbers contain exactly one 3?",
+   "options": [
+    "29889",
+    "30889",
+    "25890",
+    "31889"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since we require that there is exactly one 3, this digit could occupy any of the five places. If the number does not start with 3, the first digit must necessarily be a digit other than 3 and 0. In such a case, the first digit can be chosen in eight ways and the remaining digits can be chosen in 9 ways each. The numbers will be of the following forms: 3XXXX, X3XXX, XX3XX, XXX3X and XXXX3. Correspondingly, the total number of ways is (9$^{4}$) + (4 × 8 × 9$^{3}$) = 29889."
+  },
+  {
+   "n": 11,
+   "stem": "There are 3 piles of identical red, blue and green balls and each pile contains at least 10 balls. The number of ways of selecting 10 balls, if twice as many red balls as green balls are to be selected, is",
+   "options": [
+    "3",
+    "4",
+    "6",
+    "8"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the number of green balls be x.\nThen, the number of red balls is 2x. Let the number of blue balls be y.\nThen, x + 2x + y = 10\n⇒ 3x + y = 10\n⇒ y = 10 - 3x\nClearly, x can take values 0, 1, 2 and 3. The corresponding values of y are 10, 7, 4 and 1.\nThus, the possibilities are (0, 10, 0), (2, 7, 1), (4, 4, 2) and (6, 1, 3), where (r, b, g) denotes the numbers of red, blue and green balls.\nSo, the answer is Option (2)."
+  },
+  {
+   "n": 12,
+   "stem": "Seven distinct academic prizes are to be given to some students from a class of 50 students. Four prizes out of these are to be given to 4 distinct students. The rest three prizes can be given to any student even if he has won any other prize before. In how many ways can this be done?",
+   "options": [
+    "$^{50}$C$_{4}$ × (50)$^{3}$",
+    "$^{50}$C$_{4}$ + (50)$^{3}$",
+    "$^{50}$C$_{4}$ × (3)$^{50}$",
+    "$^{50}$C$_{4}$ + (3)$^{50}$"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For the first 4 prizes, four students have to be selected. Number of ways to do this = $^{50}$C$_{4}$.\nFurther, 3 prizes can be given to anyone. So, the possibility for each prize is 50.\nTherefore, total number of possibilities = $^{50}$C$_{4}$ × (50)$^{3}$"
+  },
+  {
+   "n": 13,
+   "stem": "The letters of the word RANDOM are written in all possible orders and the words so obtained are arranged in a dictionary order. In this list, the rank of the word RANDOM is",
+   "options": [
+    "613",
+    "614",
+    "615",
+    "616"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Letters will occur in the order A, D, M, N, O and R.\nThe number of words which begin with A are $^{5}$P$_{5}$ = 120.\nSimilarly, there are 120 words which begin with D, 120 words which begin with M, 120 words which begin with N and 120 words which begin with O.\nSo, 601st word begins with R.\nThere are $^{3}$P$_{3}$ = 6 words which have RAD as the first three letters and $^{3}$P$_{3}$ = 6 words which have RAM as the first three letters.\nSo, after 600 + 6 + 6 = 612 words, we have the words which have RAN as first three letters.\n613rd word is RANDMO and 614th word is RANDOM.\nSo, the answer is option (2)."
+  },
+  {
+   "n": 14,
+   "stem": "How many four-letter words can be formed if the first and the last letters are vowels (if repetition is allowed)?",
+   "options": [
+    "8400",
+    "10,500",
+    "16,900",
+    "17,200"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The first and the last letters can be filled in five ways each.\nThe remaining letters can be filled in 26 ways each.\nTherefore, the total number of ways in which a four-letter word can be formed is 5 × 26 × 26 × 5 = 16,900."
+  },
+  {
+   "n": 15,
+   "stem": "In how many ways can two unit squares, 1 white and 1 black, be selected from an 8 x 8 chessboard such that they don't lie in the same row or column?",
+   "options": [
+    "768",
+    "6584",
+    "1600",
+    "800"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "White can be selected in 32 ways (because in a chessboard, there are 32 white and 32 black squares). There are 4 black squares in any row and 4 in any column. So, black can be selected in (32 - 8) = 24 ways.\nThus, total ways of selecting 1 white and 1 black = 32 x 24 = 768"
+  },
+  {
+   "n": 16,
+   "stem": "In an eating competition, Mr. Bhima has to eat 10 different sweets (one at a time) named A to J. In how many different ways can he eat all the sweets, such that he has to eat A before B and B before C?",
+   "options": [
+    "10!",
+    "5,040",
+    "1,000",
+    "604,800"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If 'n' things are there out of which 'r' has to follow an order, then the total number of arrangements = n!/r!\nSo, different ways in which Mr. Bhima can eat all the sweets, such that he has to eat A before B and B before C = 10!/3! = 604,800"
+  },
+  {
+   "n": 17,
+   "stem": "How many four-lettered palindromes (same in both the directions), with or without meaning can be formed using the English alphabet?",
+   "options": [
+    "26",
+    "26$^{2}$",
+    "263",
+    "26 x 27"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "4-lettered palindrome means the first and the last, and the 2$^{nd}$ and the 3$^{rd}$ letters should be the same.\nThe first letters can be any out of 26.\nSimilarly, the second letters also can be any out of 26.\nSo, the required number of palindromes is 26 × 26 = 262"
+  },
+  {
+   "n": 18,
+   "stem": "There are 20 families with 4 members each, living in a 20-storey building. The families mutually decide to form a welfare committee for the well-being of all the residents. The committee will be of 10 members. Each family's only senior two members are eligible for membership in the committee and no more than 1 member from any family can be a part of the committee. In how many different ways can the committee be constituted?",
+   "options": [
+    "($^{20}$C$_{10}$)$^{2}$",
+    "$^{20}$C$_{10}$",
+    "$^{20}$C$_{10}$ + 2$^{10}$",
+    "$^{20}$C$_{10}$ × 2$^{10}$"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Ten members in the committee means 1 member each from 10 different families.\nThe number of ways to select 10 families from 20 families is $^{20}$C$_{10}$.\nNow, for each family, there are two different possibilities for the selection of members. Therefore, the number of ways in which this can be done for the 10 families is 2$^{10}$.\nThese two conditions co-exist. So, total number of cases = $^{20}$C$_{10}$ × 2$^{10}$"
+  },
+  {
+   "n": 19,
+   "stem": "How many 4-digit numbers divisible by 6 can be formed from the digits 1, 2, 3, 4, 5 and 6 without repetition?",
+   "options": [
+    "48",
+    "42",
+    "60",
+    "54"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If the number is divisible by 6, it has to be divisible by both 2 and 3.\nIf it has to be divisible by 2, it has to be even.\nIf it is divisible by 3, then the sum of the digits has to be divisible by 3.\nPossible 4-digit combinations are: (1, 2, 3, 6); (1, 2, 4, 5); (2, 3, 4, 6); (1, 3, 5, 6); (3, 4, 5, 6)\nNumber of cases for (1, 2, 3, 6) = 3 × 2 × 1 × 2 = 12\nNumber of cases for (1, 2, 4, 5) = 3 × 2 × 1 × 2 = 12\nNumber of cases for (2, 3, 4, 6) = 3 × 2 × 1 × 3 = 18\nNumber of cases for (1, 3, 5, 6) = 3 × 2 × 1 × 1 = 6\nNumber of cases for (3, 4, 5, 6) = 3 × 2 × 1 × 2 = 12\nTotal number of cases = 12 + 12 + 18 + 6 + 12 = 60"
+  },
+  {
+   "n": 20,
+   "stem": "How many natural numbers greater than 7,00,000 can be formed by using the digits 0, 3, 5, 6, 7, 8, if repetition is not allowed?",
+   "options": [
+    "720",
+    "1024",
+    "7280",
+    "240"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First digit should be 7 or 8 as the number should be greater than\n7,00,000, so number of ways arranging that is 2.\nWays of arranging rest of the 5 digits will be 5!.\nSo, required number of natural numbers = 2 × 5! = 240"
+  }
+ ]
+}

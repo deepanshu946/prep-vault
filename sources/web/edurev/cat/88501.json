@@ -1,0 +1,344 @@
+{
+ "url": "https://edurev.in/test/88501",
+ "title": "CAT Practice: Routes & Network",
+ "course": "CAT Exam › CAT Tests › Logical Reasoning (LR) & Data Interpretation (DI) › CAT Practice: Routes & Network - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If the last location visited is Ahmednagar, then what is the total distance covered in the route (in km)?",
+   "options": [
+    "35",
+    "37",
+    "38",
+    "40"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the given question key points to be noted are:\n1)  The supplier starts from the warehouse (W). The travel route is determined by the demand at each location, visiting locations in decreasing order of demand. In case of a tie in demand values, the supplier chooses the closest location.\n2) The supplier can choose between a direct path or a path via the warehouse. The supplier will always choose the path with the minimum distance.\n3) For each combination, determine the sequence of locations to visit based on the descending order of demand. Resolve ties by choosing the closest location.\n4) For the given question, we will refer to  Ahmednagar, Bikrampore, Chitrachak, and Deccan Park as A,B,C and D resp.\nNow it is given that, \"If the last location visited is Ahmednagar, then what is the total distance covered in the route (in km)?\"\n⇒ Ahmednagar is the last location, thus the demand in A must be 50, because if it were demand in B and D would be less than A and we won't visit A last.\n\nNext, we can deduce that 1st city to be travelled will be C because even when demanding 70 it is higher than other cities.\n\n∴ Distance (W-C) = 12\nNext city to be travelled will be B because it will have a demand of 60 ( demand ≠ 40 because demand of A = 50).\n(shortest route will be direct.)  \nThus, the 3rd city to be visited will be D. \ntravelling from B to D only route will be through the warehouse. \n\n∴ Distance (W-C-B-W-D) = 12 + 4 + 10 + 2\ntravelling from D to A : we will have two routes direct (8km) and through warehouse (2+5=7km). we will take the shortest path.\n\n∴  Final Distance (W-C-B-W-D-W-A) = 12 + 4 + 10 + 2 + 5 = 35"
+  },
+  {
+   "n": 2,
+   "stem": "If the total number of widgets delivered in a day is 250 units, then what is the total distance covered in the route (in km)?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the given question key points to be noted are:\n1)  The supplier starts from the warehouse (W). The travel route is determined by the demand at each location, visiting locations in decreasing order of demand. In case of a tie in demand values, the supplier chooses the closest location.\n2) The supplier can choose between a direct path or a path via the warehouse. The supplier will always choose the path with the minimum distance.\n3) For each combination, determine the sequence of locations to visit based on the descending order of demand. Resolve ties by choosing the closest location.\n4) For the given question, we will refer to  Ahmednagar, Bikrampore, Chitrachak, and Deccan Park as A,B,C and D resp.\nNow, it has been given that \"If the total number of widgets delivered in a day is 250 units, then what is the total distance covered in the route (in km)?\"\nthe maximum number of widgets that the warehouse can deliver = 70(A) + 60(B) + 100(C) + 50(D) = 280 \nAnd we according to the question 250 widgets will be delivered i.e. 30 less widgets that the maximum output.\n⇒ This 30 can be decreased from C only, because the difference in demand at other locations is 20.\nThus, the number of widgets to be delivered at A , B , C and D will be 70 , 60 , 70 , 50 respectively.\nA and C have the highest demand but the distance between W-A is shorter than W-C. so, the first city to visited will be A followed by C.\naccording to decreasing demand the sequence will be become:\n\n∴  Final Distance (W-A-W-C-B-W-D) = 5 + 5 + 12 + 4 + 10 + 2 = 38km"
+  },
+  {
+   "n": 3,
+   "stem": "What is the chance that the total number of widgets delivered in a day is 260 units and the route ends at Bikrampore?",
+   "options": [
+    "7.56%",
+    "17.64%",
+    "10.80%",
+    "33.33%"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the given question key points to be noted are:\n 1)  The supplier starts from the warehouse (W). The travel route is determined by the demand at each location, visiting locations in decreasing order of demand. In case of a tie in demand values, the supplier chooses the closest location.\n2) The supplier can choose between a direct path or a path via the warehouse. The supplier will always choose the path with the minimum distance.\n3) For each combination, determine the sequence of locations to visit based on the descending order of demand. Resolve ties by choosing the closest location.\n4) For the given question, we will refer to  Ahmednagar, Bikrampore, Chitrachak, and Deccan Park as A,B,C and D resp.\nNow, it has been given that \"What is the chance that the total number of widgets delivered in a day is 260 units and the route ends at Bikrampore?\"\nthe maximum number of widgets that the warehouse can deliver = 70(A) + 60(B) + 100(C) + 50(D) = 280 \nAnd we according to the question 260 widgets will be delivered i.e. 20 less widgets that the maximum output, and B is the last city to visited i.e. least demand.\n⇒ This 20 can be decreased from B because that would make the total widgets delivered 260 and D the least demanding city.\nThus, the number of widgets to be delivered at A , B , C and D will be 70 , 40 , 100 , 50 respectively.\n⇒ The sequence will be in decreasing order of demand: C-A-B-D\n⇒ The probability of this A, B, C and D having demands 70, 40, 100 and 50 resp. ⇒ P(A)=0.6 P(B)=0.3 P(C)=0.7 P(D)=0.6\n∴ P(C-A-B-D) = (0.6)(0.3)(0.7)(0.6) = 0.0756 = 7.56%"
+  },
+  {
+   "n": 4,
+   "stem": "If the first location visited from the warehouse is Ahmednagar, then what is the chance that the total distance covered in the route is 40 km?",
+   "options": [
+    "18%",
+    "5.4%",
+    "30%",
+    "3.24%"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the given question key points to be noted are:\n1)  The supplier starts from the warehouse (W). The travel route is determined by the demand at each location, visiting locations in decreasing order of demand. In case of a tie in demand values, the supplier chooses the closest location.\n2) The supplier can choose between a direct path or a path via the warehouse. The supplier will always choose the path with the minimum distance.\n3) For each combination, determine the sequence of locations to visit based on the descending order of demand. Resolve ties by choosing the closest location.\n4) For the given question, we will refer to  Ahmednagar, Bikrampore, Chitrachak, and Deccan Park as A,B,C and D resp.\nNow, it has been given that \"If the first location visited from the warehouse is Ahmednagar, then what is the chance that the total distance covered in the route is 40 km?\"\nHere, it has been given that first city to be visited is A, thus it has the highest demand i.e. 70 and this makes the demand of C ≤ A ⇒ C = 70\nthe first two cities visited will be A followed by C, thus the possible sequences can be:\n1) W-A-W-C-B-W-D : in this case, B and D will have demands of 60 and 50 resp.\n⇒ Total Distance = 5 + 5 + 12 + 4 +10 + 2 = 38\n2) W-A-W-C-D-W-B : in this case, D and B will have demands 50 and 40 resp.\n⇒ Total Distance = 5 + 5+ 12 + 6 + 10 + 2 = 40\n∴ Case 2 will fulfill the situation. \n⇒ Probability of sequence W-A-W-C-D-W-B = (0.6)(0.3) = 0.18 =18%"
+  },
+  {
+   "n": 5,
+   "stem": "Which team patrols the street connecting Stations D and E at 10:15 hrs?",
+   "options": [
+    "Team 4",
+    "Team 1",
+    "Team 3",
+    "Team 2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 6,
+   "stem": "How many times do the teams pass through Station B in a day?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "Which one among the following stations is visited the largest number of times?",
+   "options": [
+    "Station F",
+    "Station D",
+    "Station E",
+    "Station C"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 8,
+   "stem": "How many times does Team 4 pass through Station E in a day?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "How many teams pass through Station C in a day?",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "If Hari is ready to board a train at 8:05 am from station M, then when is the earliest that he can reach station N?",
+   "options": [
+    "9:01 am",
+    "9:11 am",
+    "9:13 am",
+    "9:06 am"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the east-west direction, a train starts from station M every 10 minutes.\nNow the first train leaving station M is at 6:00 am.\nSince every 10 minutes trains are available in east-west direction, the train timings leaving from M will be like 6:10 am, 6:20 am, 6:30 am and so on.\nGiven, Hari has reached station M by 8:05 am.\nSo the earliest by which Hari can catch a train from station M is 8:10 am.\nNow there are 19 stations between M and n, out of which two stations are junctions.\nTime taken to travel between two stations in the east-west direction is 2 minutes.\nTherefore, the time for which the train was running between M and N (excluding the stoppage time) = \n20×2=40 minutes\nStoppage time at a junction is 2 minutes, while at the rest of the stations, it is 1 minute each.\nStoppage time for the train running between M and N = \n(17×1)+(2×2)= 21 minutes\nTherefore, total travel time = 40+21 = 61 minutes.\nSo the time by which Hari reaches N is 8:10 am + 61 minutes = 9:11 am"
+  },
+  {
+   "n": 11,
+   "stem": "If Priya is ready to board a train at 10:25 am from station T, then when is the earliest that she can reach station S?",
+   "options": [
+    "11:12 am",
+    "11:07 am",
+    "11:22 am",
+    "11:28 am"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Priya can reach S from T via R or V.\nCase 1:- T-V-S\nIn the east-west direction, the first train from P arrives at T at time = 6 am + (4×2)+(3×1)= 11 minutes = 6:11 am\nSince T is a junction so this train will halt for 2 minutes at T and leave at 6:13.\nPriya boards a east-west train then Priya will board a train for V from T at 10:33 am.\nThere are 9 stations between T and V\nTravelling time between T and V = (10×2)+(9×1)=29  minutes\nTherefore, Priya will reach V latest by 10:33 am + 29 minutes = 11:02 am\nIn the north-south direction, the first train from D arrives at V at time = 6 am + (3×3)+(2×1)= 11 minutes = 6:11 am\nSince V is a junction so this train will halt for 2 minutes at V and leave at 6:13.\nSince every 15 minutes, a train starts from D in the north-south direction, so the latest by which Priya will be able to board such a train from V is at 11:13 am.\nThere are 3 stations between V and S\nTravelling time between R and S = (4×3)+((3×1))= 15 minutes\nTime by which she reaches S = 11:13 +15 minutes = 11:28 am\nCase 2:- T-R-S\nIn the north-south direction, the first train from B arrives at T at time = 6 am + (3×3)+(2×1)= 11 minutes = 6:11 am\nSince T is a junction so this train will halt for 2 minutes at T and leave at 6:13.\nSince every 15 minutes a train starts from P in the east-west direction so the latest by which Priya will be able to board such a train is at 10:28 am.\nNow since she will be able to board a north-south train earlier than the east-west train so Priya will board a train for R from T at 10:28 am.\nThere are 3 stations between T and R\nTravelling time between T and R = (4×3)+((3×1))= 15 minutes\nTherefore, Priya will reach R latest by 10:43 am\nIn the east-west direction, the first train from M arrives at R at time = 6 am + (4×2)+(3×1)= 11 minutes = 6:11 am\nSince R is a junction so this train will halt for 2 minutes at R and leave at 6:13.\nSince every 10 minutes, a train starts from M in the east-west direction, so the latest by which Priya will be able to board such a train is at 10:43 am.\nThere are 9 stations between R and S\nTravelling time between R and S = (10×2)+(9×1)=29  minutes\nTime by which she reaches S = 10:43 +29 minutes = 11:12 am\nWe are getting shorter time in case 2. So 11:12 am is the answer"
+  },
+  {
+   "n": 12,
+   "stem": "What is the minimum number of trains that are required to provide the service on the AB line (considering both north and south directions)?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Travel time between A and B = (10×3)+(7×1)+(2×2)=41 minutes\nAfter completing a journey, a train must rest for 15 minutes at least before starting again.\nSo if a train starts from 6 am from A to B, then the latest by which that train will start from B to A will be at 7 am, as in the north-south direction, a train starts from A and B every 15 minutes.\nSo the total no. of trains required ="
+  },
+  {
+   "n": 13,
+   "stem": "Haripriya is expected to reach station S late. What is the latest time by which she must be ready to board at station S if she must reach station B before 1 am via station R?",
+   "options": [
+    "11:35 pm",
+    "11:43 pm",
+    "11:49 am",
+    "11:39 pm"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Travelling time between S and R =  (10×2)+(9×1)=29  minutes\nThere is a stoppage of 2 minutes at R \nTravelling time between R and B =  (7×3)+(1×2)+(5×1)=28 minutes\nIn the north-south direction, the first train from A arrives at R at time = 6 am + (3×3)+(2×1) = 6:11 am.\nSince R is a junction so this train will halt for 2 minutes at R and leave at 6:13.\nEvery 15 minutes, a train starts from A in the north-south direction.\nThe last train that leaves A will be at 12:00 am and it will leave R at 12:13 am, so Haripriya must reach R till 12:13 am.\nTravelling time between S and R = (10×2)+(9×1)=29  minutes\nSo Haripriya must board the train at S by 11:44 pm\nIn the east-west direction, the first train from N arrives at S at time = 6 am + (6×2)+(5×1) = 6:17 am.\nSince S is a junction so this train will halt for 2 minutes at S and leave at 6:19.\nEvery 10 minutes, a train starts from N in the east-west direction.\nTherefore, Haripriya should board the train which leaves S at 11:39."
+  },
+  {
+   "n": 14,
+   "stem": "What is the minimum number of trains that are required to provide the service in this city?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Travel time between A and B = (10×3)+(7×1)+(2×2)=41 minutes\nAfter completing a journey, a train must rest for 15 minutes at least before starting again.\nSo if a train starts from 6 am from A to B, then the latest by which that train will start from B to A will be at 7 am, as in the north-south direction, a train starts from A and B every 15 minutes.\nSo the total no. of trains required for the north-south lines = \nTravel time between M and N = (20×2)+(17×1)+(2×2)=61 minutes\nAfter completing a journey, a train must rest for 15 minutes at least before starting again.\nSo if a train starts from 6 am from M to N, then the latest by which that train will start from N to M will be at 7:20 am, as in the east-west direction, a train starts from M and N every 15 minutes.\nSo the total no. of trains required for the east-west lines=  \nTotal no. of trains required to service the city = 16+32 = 48"
+  },
+  {
+   "n": 15,
+   "stem": "One person enters the gated area and decides to walk as much as possible before leaving the area without walking along any path more than once and always walking next to one of the lakes. Note that he may cross a point multiple times. How much distance (in m) will he walk within the gated area?",
+   "options": [
+    "3200",
+    "3800",
+    "2800",
+    "3000"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The maximum distance, in this case, is nothing but the sum of the perimeters of all the lakes i.e. 1000+ 1400+ 1400 = 3800"
+  },
+  {
+   "n": 16,
+   "stem": "One resident takes a walk within the gated area starting from A and returning to A without going through any point (other than A) more than once. What is the maximum distance (in m) she can walk in this way?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The maximum distance, in this case is 5100 meters."
+  },
+  {
+   "n": 17,
+   "stem": "Visitors coming for morning walks are allowed to enter as long as they do not pass by any of the residences and do not cross any point (except C) more than once. What is the maximum distance (in m) that such a visitor can walk within the gated area?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The maximum distance can be covered by using the path C-B-G-J-I-P-O-N-K-F-E-D-C. So the total distance = 300+ 400+ 200+ 150+ 400+ 150+ 300+ 400+ 200+ 300+ 400+ 300 = 3500 meters."
+  },
+  {
+   "n": 18,
+   "stem": "One resident whose house is located at L, needs to visit the post office as well as the bank. What is the minimum distance (in m) he has to walk starting from his residence and returning to his residence after visiting both the post office and the bank?",
+   "options": [
+    "3000",
+    "2700",
+    "3100",
+    "3200"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The path that the resident can take to minimize the distance is L-E-D-C-B-G-I-P-O-K-L, So the total distance = 200+ 400+ 300+ 300+400+250+400+150+500+300 = 3200 meters"
+  }
+ ]
+}

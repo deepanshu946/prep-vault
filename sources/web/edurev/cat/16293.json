@@ -1,0 +1,668 @@
+{
+ "url": "https://edurev.in/test/16293",
+ "title": "Test: Number System - 1",
+ "course": "CAT Exam › CAT Tests › CAT Preparation Course for Working Professionals › Test: Number System - 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "How many factors of 2$^{4}$ × 3$^{5}$ × 10$^{4}$ are perfect squares which are greater than 1?\n [2019]",
+   "options": [
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "2$^{4}$ × 3$^{5}$ × 10$^{4}$ = 2$^{8}$ × 3$^{5}$ × 5$^{4}$\nFor perfect squares, we have to take only even powers of the prime factors of the number\nThe number of ways 2’s can be used is 5 i.e. 2$^{0}$, 2$^{2}$, 2$^{4}$, 2$^{6}$, 2$^{8}$\nThe number of ways 3’s can be used is 3 i.e. 3$^{0}$, 3$^{2}$, 3$^{4}$\nThe number of ways 5’s can be used is 3 i.e. 5$^{0}$, 5$^{2}$, 5$^{4}$\nTherefore, the total number of factors which are perfect squares = 5 × 3 × 3 = 45\nBut this also includes the number 1.\nHence excluding 1, the required number is 45 – 1 = 44."
+  },
+  {
+   "n": 2,
+   "stem": "How many pairs (m, n) of positive integers satisfy the equation m$^{2}$ +105 = n$^{2}$?\n [2019]",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "m$^{2}$ + 105 = n$^{2}$ ⇒ n$^{2}$ – m$^{2}$ = 105\n⇒ (n – m) (n + m) = 105\nSince m an d n are positive integers (n – m) < (n + m), then by splitting 105 in two factors, we get\n⇒ (n – m) (n + m) = 1 × 105\nFor (n – m) = 1 and (n + m) = 105, (m, n) = (52, 53)\n⇒ (n – m) (n + m) =  3 × 35\nFor (n – m) = 3 and (n + m) = 35 (m, n) = (16, 19)\n⇒ (n – m) (n + m) =  5 × 21\nFor (n – m) = 5 and (n + m) = 21 (m, n) = (8, 13)\n⇒ (n – m) (n + m) =  7 × 15\nFor (n – m) = 7 and (n + m) = 15, (m, n) = (4, 11)\nHence, there are four required pairs.\nShortcut approach :\nNumber of pairs = \n105 = 3 × 5 × 7\nFactors of 105 are 1, 3, 5, 7, 15, 21, 35 and 105\nNumber of factors of 105 = 8\nHence, required number of pairs = 8 / 2 = 4"
+  },
+  {
+   "n": 3,
+   "stem": "In a six-digit number, the sixth, that is, the rightmost, digit is the sum of the first three digits, the fifth digit is the sum of first two digits, the third digit is equal to the first digit, the second digit is twice the first digit and the fourth digit is the sum of fifth and sixth digits. Then, the largest possible value of the fourth digit is\n [2019]",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "3"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the number be ABCDEF, where A, B, C, D, E and F be the digits\nNow, C =  A, B = 2A\nF = A + B + C = A + 2A + A = 4A, E = A + B = A + 2A = 3A\nand D =  E + F = 3A + 4A = 7A\nSince A an d D both are digit, the maximum possible value of A = 1. Therefore, the maximum value of D = 7"
+  },
+  {
+   "n": 4,
+   "stem": "The number of common terms in the two sequences: 15, 19, 23, 27, . . ., 415 and 14, 19, 24, 29, . . ., 464 is\n [2019]",
+   "options": [
+    "18",
+    "21",
+    "20",
+    "19"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both the given sequences are A.P.\nThe common difference for the first sequence, d$_{1}$ = 4\nThe common difference for the second sequence, d$_{2}$ = 5\nThe first common term in the two given A.P. is 19.\nThe common terms will also be in arithmetic progression with common difference\nLCM (d$_{1}$, d$_{2}$) = LCM (4, 5) = 20\nLet there be ‘n’ terms in this sequence, then the last term would be ≤ 415\nHence for A.P. of common terms\na + (n – 1) d ≤ 415\n⇒ 19 + (n – 1) × 20 ≤ 415\n⇒ (n – 1) × 20 ≤ 396 \n⇒ (n – 1) = [396 / 20] where [396 / 20] is the greatest integer\n⇒ (n –1) = 19\n∴ n = 20"
+  },
+  {
+   "n": 5,
+   "stem": "In an examination, the score of A was 10% less than that of B, the score of B was 25% more than that of C, and the score of C was 20% less than that of D. If A scored 72, then the score of D was\n [2019]",
+   "options": [
+    "80",
+    "70",
+    "60",
+    "50"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let score of A, B, C and D are a, b, c and d respectively.\nScore of A = 72,\n∴ a = 72\nAlso a = 0 .9 × b ⇒ b = a/0.9 = 72 / 0.9 = 80\nand b = 1 .25 × c ⇒ c = b / 1.25 = 80 / 1.25 = 64\nand e = 0.8 × d ⇒ d = c / 0.8 = 64 / 0.8 = 80\nHence score of D = 80"
+  },
+  {
+   "n": 6,
+   "stem": "If m and n are integers such that (√2)$^{19}$ 3$^{4}$ 4$^{2}$ 9$^{m}$ 8$^{n}$ = 3$^{n}$ 16$^{m }$(∜64) then m is\n [2019]",
+   "options": [
+    "-16",
+    "-20",
+    "-12",
+    "-24"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(√2)$^{19}$ 3$^{4}$ 4$^{2}$ 9$^{m}$ 8$^{n}$ = 3$^{n}$ 16$^{m }$(∜64)\n⇒ 2$^{19/2}$ × 3$^{4}$ × 2$^{4}$ × 3$^{2}$m × 2$^{3}$n = 3n × 2$^{4}$m × 2$^{3/2}$\n⇒ 2$^{(19/2 + 4 + 3}$n) × 3$^{(4 + 2}$m) = \nOn comparing the powers of same bases from both side, we get\n19 / 2 + 4 + 3n = 4m + 3 / 2\n⇒ 3n = 4m + - 4\n⇒ 3n = 4m + \n⇒ n = \n⇒ n =   ...(i)\n4 + 2m = n   ...(ii)\nFrom equation (i) and (ii), we get\n\n⇒ 2m = –24\n∴ m = –12"
+  },
+  {
+   "n": 7,
+   "stem": "The product of two positive numbers is 616. If the ratio of the difference of their cubes to the cube of their difference is 157 : 3, then the sum of the two numbers is\n [2019]",
+   "options": [
+    "58",
+    "95",
+    "85",
+    "50"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the two numbers be x and y\n∴ x × y = 616\nand \nNow, let x$^{3}$ – y$^{3}$ = 157k and (x – y)$^{3}$ = 3k\nSince, (x – y)$^{3}$ = x$^{3}$ – y$^{3}$ – 3xy(x – y)\n∴ 3k = 157k – 3 × 616(3k)$^{1/3}$\n⇒ 154k = 3 × 616 × (3k)$^{1/3}$ ⇒ k =\n⇒ k = 12 × (3k)$^{1/3}$ ⇒ k$^{3}$= 12$^{3}$ × 3 × k\n⇒ k(k$^{2}$ – 12$^{3}$ × 3) = 0\n∵ k ≠ 0\n∴ k$^{2}$ = 3 × 12$^{3}$\n∴ k = 72\n⇒ x – y = (3k)$^{1/3}$ = (3 × 72)$^{1/3}$ = 6\n∵ (x + y)$^{2}$ = (x – y)$^{2}$ + 4xy\n∴ (x + y)$^{2}$ = 62 + 4 × 616 = 2500\n⇒ x + y = 50\nHence, sum of the two numbers = 50"
+  },
+  {
+   "n": 8,
+   "stem": "If (5.55)$^{x}$ = (0.555)$^{y}$ = 1000, then the value of 1/x - 1/y is\n [2019]",
+   "options": [
+    "2 / 3",
+    "1 / 3",
+    "1",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, (5.55)x = 1000 ⇒ (5.55)x = 10$^{3}$\nTaking log both the sides, we get\nx log10(5.55) = 3 ⇒ log10(5.55) = 3 / x\n⇒ log10(10 × 0.555) = 3 / x\n⇒ log10(0.555) + 1 = 3 / x  ...(i)\nAlso given, (0.555)y = 1000\nTaking log both the sides, we get\ny log10(0.555) = 3 ⇒ log10(0.555) = 3 / y  ...(ii)\nFrom (i) and (ii), we get"
+  },
+  {
+   "n": 9,
+   "stem": "The number of integers x such that 0.25 < 2$^{x}$ < 200, and 2$^{x}$ + 2 is perfectly divisible by either 3 or 4, is\n [2018]",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "0.25 < 2$^{x}$ < 200\nPossible values of x satisfying the above inequality are –2, –1, 0, 1, 2, 3, 4, 5, 6, 7. When x = 0, 1, 2, 4 and 6, 2$^{x}$ + 2 is divisible by 3 or 4.\nHence, required number of values of x is 5."
+  },
+  {
+   "n": 10,
+   "stem": "While multiplying three real numbers, Ashok took one of the numbers as 73 instead of 37. As a result, the product went up by 720. Then the minimum possible value of the sum of squares of the other two numbers is\n [2018]",
+   "options": [
+    "40",
+    "20",
+    "30",
+    "10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the other two numbers be y and z.\n73yz – 37yz = 720\nyz = 20\nMinimum possible sum of the squares of the other two numbers would occur when y = z\nIf y = z, then y$^{2}$ = 20 = z$^{2}$\nHence, y$^{2}$ + z$^{2}$ = 40"
+  },
+  {
+   "n": 11,
+   "stem": "The number of girls appearing for an admission test is twice the number of boys. If 30% of the girls and 45% of the boys get admission, the percentage of candidates who do not get admission is\n [2017]",
+   "options": [
+    "35",
+    "50",
+    "60",
+    "65"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the number of girls be 2x and number of boys be x.\nGirls getting admission = 0.6 x\nBoys getting admission = 0.45 x\nNumber of students not getting admission = 3x – 0.6x – 0.45x = 1.95x\n\nAlternatively,\nLet the no. of boys appearing for the admission test be b % of candidates who get admission."
+  },
+  {
+   "n": 12,
+   "stem": "A natural number n is such that 120 ≤ n ≤ 240. If HCF of n and 240 is 1, how many values of n are possible?\n (2016)",
+   "options": [
+    "24",
+    "32",
+    "36",
+    "40"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here, 120 ≤ n ≤ 240.\n120 = 2$^{3}$ (3)(5) and 240 = 2$^{4}$ (3)(5)\nSo, the prime factors involved in 120 and 240 are the same.\nSo, number of co-primes of 240 lying between 120 and 240 = φ(240) – φ(120)."
+  },
+  {
+   "n": 13,
+   "stem": "If N = 888…up to 100 digits, what is the remainder when N is divided by 625?\n (2016)",
+   "options": [
+    "128",
+    "138",
+    "338",
+    "388"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Remainder [N/625]"
+  },
+  {
+   "n": 14,
+   "stem": "A sequence of 4 digits, when considered as a number in base 10 is four times the number it represents in base 6. What is the sum of the digits of the sequence?\n (2016)",
+   "options": [
+    "7",
+    "6",
+    "9",
+    "8"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the 4-digit sequence be abcd.\nIn base 6, this represents 216a + 36b + 6c + d and each of a, b, c, d is less than 6.\nIn base 10, it represents 1000a + 100b + 10c + d.\nGiven 4(216a + 36b + 6c + d)\n= 1000a + 100b + 10c + d\n⇒ 136a = 44b + 14c + 3d ...(A)\nBy trial a = 1, b = 2, c = 3, d = 2\nIf a = 2, the LHS = 272\n[If we consider b = 5, we need 272 – 220 or 52 from 14c + 3d (c, d)=(2, 8) but 8 is not a proper digit in base 6.\nIf a= 3, the LHS = 408, while 44b + 14c + 3d can at the most be (44 + 14 + 3) 5 or 305.\n∴ There are no other possible values that satisfy (A)]\n∴ abcd = 1232 and a + b + c + d = 8"
+  },
+  {
+   "n": 15,
+   "stem": "What is the remainder when 7$^{700}$ is divided by 100?\n (2016)",
+   "options": [
+    "1",
+    "61",
+    "41",
+    "21"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here, 7$^{4}$ = 2401\n∴ 7$^{700}$ = (7$^{4}$)$^{175}$ = (2401)$^{175}$\nAny power of 2401 will end with 1 as the units digit and 0 as the tens digit.\n∴ When it is divided by 100, the remainder is 1."
+  },
+  {
+   "n": 16,
+   "stem": "How many ordered triplets (a, b, c) exist such that LCM (a, b) = 1000, LCM (b, c) = 2000, LCM (c, a) = 2000 and HCF (a, b) = k × 125?\n (2015)",
+   "options": [
+    "32",
+    "28",
+    "24",
+    "20"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1000 = 2$^{3}$ × 5$^{3}$ and 2000 = 2$^{4}$ × 5$^{3}$\nSince LCM (c, a) and LCM (b, c) is 2$^{4}$× 5$^{3}$ and LCM (a, b) = 2$^{3}$ × 5$^{3}$, so the factor 2$^{4}$ must be present in c.\nHence c = 2$^{4}$× 5$^{x}$, where x ranges from 0 to 3 Therefore, there are four possible values of C.\nSince, HCF of (a, b) = K × 5$^{3}$, it means\na = 2$^{y}$ × 5$^{3}$\nb = 2$^{z}$ × 5$^{3}$\nx = 0 to 3, y = 0, then z = 3 → 4 cases.\nx = 0 to 3, y = 1, then z = 3 → 4 cases.\nx = 0 to 3, y = 2, then z = 3 → 4 cases.\nx = 0 to 3, y = 3, then z = 3 → 4 cases.\nx = 0 to 3, y = 3, then z = 2 → 4 cases.\nx = 0 to 3, y = 3, then z = 1 → 4 cases.\nx = 0 to 3, y = 3, then z = 0 → 4 cases.\nHence, total cases = 28."
+  },
+  {
+   "n": 17,
+   "stem": "Which of the following will completely divide (106$^{90}$ – 49$^{90}$)?\n (2015)",
+   "options": [
+    "589",
+    "186",
+    "124",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "x = 106$^{90}$ – 49$^{90}$\n∵ (x$^{n}$ – a$^{n}$) is divisible by both (x – a) and (x + a) whenever n is even\n⇒ (106$^{90}$ – 49$^{90}$) is divisible by both 57 and 155\n57 = 19 × 3\n155 = 31 × 5\nTherefore, (106$^{90}$ – 49$^{90}$) will be divisible by (19 × 31) = 589 as well.\nAlso, note that (106$^{90}$– 49$^{90}$) will be odd and options (b) and (c) are even. Hence, they can be rejected."
+  },
+  {
+   "n": 18,
+   "stem": "Let P be the set of all odd positive integers such that every element in P satisfies the following conditions.\n I. 100 ≤ n < 1000\n II. The digit at the hundred’s place is never greater than the digit at tens place and also never less than the digit at units place.\n How many elements are there in P?\n (2015)",
+   "options": [
+    "93",
+    "94",
+    "95",
+    "96"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let n be xyz and since n is odd z can take only odd values i.e. 1, 3, 5 and 9 Now, x ≤ y and x ≥ z\n\n∴ Total number of elemenls in P = 95."
+  },
+  {
+   "n": 19,
+   "stem": "A four-digit number is divisible by the sum of its digits. Also, the sum of these four digits equals the product of the digits. What could be the product of the digits of such a number?\n (2015)",
+   "options": [
+    "6",
+    "8",
+    "10",
+    "12"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Solve by option.\nOption (a): If the product of the digits is 6. then the factors of 6 are 1,2, 3 and 6. This combination of digits is not suitable. So it is not the answer.\nOption (b): If the product of the digits is 8, then the factors of 8 are 1, 2, 4 and 8. So only possible combination is 1, 1, 2, 4.\nHence, the number is 4112. It is suitable for answer.\nSimilarly, we can check options (c) and (d)."
+  },
+  {
+   "n": 20,
+   "stem": "P is the product of the first 100 multiples of 15 and Q is the product of the first 50 multiples of 25$^{20}$. Find the number of consecutive zeroes at the end of P$^{2}$/Q × 10$^{1767}$ \n (2015)",
+   "options": [
+    "1968",
+    "1914",
+    "3",
+    "2024"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "P = 15$^{100}$ (1 × 2 × 3 × .... × 100)\n= 15$^{100}$ × 100!\nHighest power of 2 in P = 97 (2 will be deciding factor for number of zeroes because number of lives will be greater than number of zeroes in this number) Q = 25$^{20×50}$ (1 × 2 × 3x .... × 50) = 5$^{2000}$ × 50!\nHighest power of 2 in θ = 47\nSo Highest power of 2 in\nP$^{2}$/Q × 10$^{1767}$ = 2 × 97 + 1767 – 47 = 1914\nHence, number of zeroes = 1914."
+  },
+  {
+   "n": 21,
+   "stem": "x is the smallest positive integer such that when it is divided by 7, 8 and 9 leaves remainder as 4, 5 and 6 respectively. Find the remainder when x$^{3}$ + 2x$^{2}$ – x – 3 is divided by 132.\n (2015)",
+   "options": [
+    "49",
+    "76",
+    "94",
+    "15"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "x = L.C.M. of (7, 8, 9) – 3 = 504 – 3 = 501\nx$^{3}$ + 2x$^{2}$ + x – 3 = (x – 1) (x + 1) (x + 2) –1\n= 500 × 502 × 503 – 1\nRemainder when 500 × 502 × 503 – 1 is divided by:\n11 = 4\n3 = 0\n4 = 3\nRequired remainder = least possible number which when divided by 11, 3 and 4 leavs remainder 4, 0 and 3 respectively.\nSuch least no. is 15."
+  },
+  {
+   "n": 22,
+   "stem": "‘P’ is the product of ten consecutive two-digit natural numbers. If 2$^{a}$ is one of the factors of P, then the maximum value that ‘a’ can assume is\n (2014)",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In order to maximize the power of 2 in the product, one of the ten numbers has to be 64 as this is the highest two–digit number of the form 2$^{k}$, where k is a natural number.\nThere has to be maximum number of multiples of 8 among the ten numbers. In a set of ten consecutive natural numbers, there can be a maximum of two numbers that will be a multiple of 8.\nThe possible sets of ten consecutive natural numbers that satisfy the aforementioned conditions are 55 to 64, 56 to 65, 63 to 72 and 64 to 73. The highest power of 2 in the product of any of these sets of ten numbers will be 13."
+  },
+  {
+   "n": 23,
+   "stem": "If 7$^{a}$ = 26 and 343$^{b}$ = 676 then what is the relation between a and b?\n (2014)",
+   "options": [
+    "a = b",
+    "a = 2b",
+    "2a = 3b",
+    "3a = 2b"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here, 343$^{b}$ = 676\n⇒ 7$^{3b}$ = 26$^{2}$\nNow,7$^{a}$ = 26\n⇒ 7$^{3b}$ = (7$^{a}$)$^{2}$\n⇒ 2a = 3b"
+  },
+  {
+   "n": 24,
+   "stem": "A set ‘P’ is formed from the set of first ‘N’ natural numbers by deleting all the perfect squares and all the perfect cubes. If the numbers are arranged in an ascending order then, what is the 476th number of the set ‘P’?\n (2014)",
+   "options": [
+    "500",
+    "501",
+    "502",
+    "503"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here, we take the 1st option, a delete all perfect squares and perfect cubes, then a total of 22 perfect square will be deleted (1$^{2}$, 2$^{2}$ ........ 22$^{2}$) and a total of 7 perfect cubes will be deleted (1$^{3}$ 2$^{3}$,.... 7$^{3}$) and Two numbers are common in between them viz. 1$^{6}$ and 2$^{6}$ which are perfect squares as well as perfect cubes Thus, 500 is the (500 – 22 – 7 + 2) = 473 rd term.\nSo, 476th term = 500 + 3 = 503."
+  },
+  {
+   "n": 25,
+   "stem": "Find the number of ways in which a batsman can score 100 runs by scoring runs in 2’s, 4’s and 6’s, such that he hits at least one double, one boundary and one six.\n (2014)",
+   "options": [
+    "184",
+    "185",
+    "192",
+    "208"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the batsman scored a 2's, b 4's and c 6's.\n⇒ 2a + 4b + 6c = 100\n⇒ a + 2b + 3c = 50. ...(i)\nWhen c = 1, (i) becomes a + 2b = 47\n⇒ a = 47 – 2b ....(ii)\nSince a ≥ 1 and b ≥ 1, the number of solutions of (ii) is 23.\nWhen c = 2, (i) becomes a + 2b = 44\n⇒ a = 44 – 2b ...(iii)\nSince a ≥ 1 and b ≥ 1, the number of solutions of (iii) is 21.\nWhen c = 3, (i) becomes a + 2b = 41\n⇒ a = 41 – 2b ...(iv)\nSince a ≥ 1 and b ≥ 1, the number of solutions of (iv) is 20.\nWhen c = 4, (i) becomes a + 2b = 38\n⇒  a = 38 –2b ...(v)\nSince a ≥ 1 and b ≥ 1, the number of solutions of (v) is 18.\nThus, we see a pattern emerging.\n∴ The total number of ways\n= 23 + 21 + 20 + 18 + ... + 3 + 2 = 184."
+  },
+  {
+   "n": 26,
+   "stem": "The sequence P$_{1}$, P$_{2}$, P$_{3}$, ..... is defined by P$_{1}$ = 211, P$_{2}$ = 375, P$_{3}$ = 420, P$_{4}$= 523, and P$_{n}$ = P$_{n-1}$ – P$_{n- 2}$ + P$_{n - 3}$ – P$_{n - 4}$ for all n$^{3}$ 5. What will be the value of P$_{531}$ + P$_{753}$ + P$_{975}$?\n (2014)",
+   "options": [
+    "898",
+    "631",
+    "364",
+    "544"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Put n = 5, in the given relation then, P$_{5}$ = 267 Again,\nP$_{6}$ = P$_{5}$ – P$_{4}$ + P$_{3}$ – P$_{2}$\n⇒ P$_{6}$ = – P$_{1}$\nP$_{7}$ = – P$_{2}$,\nSimilarly, P$_{8}$ = – P$_{3}$\nP$_{9}$ = – P$_{4}$\nP$_{10}$ = – P$_{5}$\nThe sequence repeats its terms after every 10 terms.\nHere, we observe following pattern\nP$_{531}$ = P$_{(530 + 1)}$ = P$_{1}$ = 211\nP$_{753}$ = P$_{(750 + 3)}$ = P$_{3}$ = 420\nP$_{975}$ = P$_{(970 + 5)}$ = P$_{5}$ = 267\nSo, P$_{531}$ + P$_{753}$ + P$_{975}$ = 211 + 420 + 267 = 898."
+  },
+  {
+   "n": 27,
+   "stem": "The ratio of two numbers whose sum is 600 is 7 : 8. What is the LCM of the given two numbers?\n (2014)",
+   "options": [
+    "1120",
+    "560",
+    "2240",
+    "1152"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the two numbers be x and y according to question,\nx + y = 600 and x/y = 7/8\n∵ x + y = 600 ...(i)\nx/y = 7/8 ⇒ 8x - 7y = 0 .....(ii) \nFrom equation (i) and (ii)\nx = 280 and y = 320\n∴ LCM of 280 and 320 = 2240"
+  },
+  {
+   "n": 28,
+   "stem": "The number of APs with 5 distinct terms that can be formed from the first 50 natural numbers is\n (2014)",
+   "options": [
+    "325",
+    "300",
+    "375",
+    "288"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For d = 1, Total = 46\n(1, 2, 3, 4, 5), (2, 3, 4, 5, 6) ............(46, 47, 48, 49, 50)\nFor d = 2, total = 42\n(1, 3, 5, 7, 9), (2, 4,6, 8, 10)......... (42, 44, 46, 48, 50)\nFor d = 3, total = 38\n(1, 4, 7, 10, 13) (2, 5, 8, 11, 14) ........ (38, 41, 44, 47, 50)\nFor d = 12, total = 2\n(1, 13, 25, 37, 49) (2, 14, 26, 38, 50)\nSo total = 46 + 42 + 38 ..........2\nPossible APs = 12/2 (2 + 46) = 288."
+  },
+  {
+   "n": 29,
+   "stem": "If f(n) = 1$^{4}$ + 2$^{4}$ + 3$^{4}$ + ... + n$^{4}$, then how can 1$^{4}$ + 3$^{4}$ + 5$^{4}$ + ... + (2n – 1)$^{4}$ be expressed?\n (2014)",
+   "options": [
+    "f(2n – 1) – 16 × f(n)",
+    "f(2n – 1) – 8 × f(n)",
+    "f(2n) – 16 × f(n)",
+    "f(2n) – 8 × f(n)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "∵ f(2n) = 1$^{4}$ + 2$^{4}$ + 3$^{4}$ + 4$^{4}$ + 5$^{4}$ +.... + (2n)$^{4}$\n⇒ f(2n) = (1$^{4}$ + 3$^{4}$ + 5$^{4}$ + .... + (2n – 1)$^{4}$) + (2$^{4}$ + 4$^{4}$ + 6$^{4}$ + .... + (2n)$^{4}$)\n∴ 1$^{4}$ + 3$^{4}$ + 5$^{4}$ + ..... + (2n – 1)$^{4}$\n= f(2n) – (2$^{4}$ + 4$^{4}$ + 6$^{4}$ + .... + (2n)$^{4}$)\n= f(2n) – 2$^{4}$ × (1$^{4}$ + 2$^{4}$ + 3$^{4}$+ .... + n$^{4}$)\n= f(2n) – 16 × f(n)"
+  },
+  {
+   "n": 30,
+   "stem": "How many natural numbers divide exactly one out of 1080 and 1800, but not both?\n (2013)",
+   "options": [
+    "20",
+    "42",
+    "24",
+    "36"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1080 = 2$^{3}$ × 3$^{3}$ × 5$^{1}$\n(where N = a$^{p}$b$^{q}$c$^{r}$\n∴ No. of factors (p + 1) (q + 1) (r + 1)\n∴ No. of factors of 1080 (3 + 1) (3 + 1) (1 + 1) = 4 × 4 × 2 = 32\n1800 = 2$^{3}$ × 3$^{2}$ × 5$^{2}$\n(where N =  a$^{p}$b$^{q}$c$^{r}$\n∴ No. of factor (p + 1) (q + 1) (r + 1)\n∴ Number of factor of 1800 = (3 + 1)(2 + 1)(2 +1)\n= 4 × 3 × 3 = 36\n∴  HCF of 1080 and 1800 = 2$^{3}$ × 3$^{2}$ × 5\nwhere N = a$^{p}$, b$^{q}$, c$^{r}$\nNo. of factors HCl = (p + 1)(q + 1)(r +1)\n∴ No. of factors HCF of two numbers = (3 + 1) (2 + 1) (1 + 1)\n= 4 × 3 × 2 = 24\nSo, the required number of divisors\n= (32 + 36) – 2 × 24 = 20"
+  }
+ ]
+}
