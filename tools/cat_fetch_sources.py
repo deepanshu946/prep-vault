@@ -46,7 +46,7 @@ PAPERS = [
 HOLD = {
     "2021s2": "the sheet is a locally saved HTML page whose images did not load (broken-image icons instead of formulas, tables, options): look for another copy of 2021 slot 2",
     "2021s3": "DUPLICATE of 2021s1: all 66 official question ids are shared (the file name said slot 3, the paper is slot 1); no second real 2021 sheet found",
-    "2022s3": "pages are images with an OCR layer (no geometry, ticks only as pixels): needs its own reader",
+    "2022s3": "pages are images with an OCR layer: tools/cat.py now reads it (pixel-based options), but the paper is not finished (figure boxes for its DILR sets, tags, explanations, key check: only 12 of its 66 answers could be matched to Hitbullseye); remove this hold when it is",
     "2018s1": "no ticks and no possible answers in the sheet: there is no official key to build from (Hitbullseye's key cannot be checked against anything official)",
     "2018s2": "no official key (as 2018s1) and the sheet is incomplete (86 of 100 questions found)",
 }

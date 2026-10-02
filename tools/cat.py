@@ -31,6 +31,53 @@ class SheetError(SystemExit):
     pass
 
 
+def _img_page(page):
+    """A page that is one big picture with an OCR text layer (2022 slot 3): the layer is not exact and the ticks exist only as pixels."""
+    return any(pymupdf.Rect(im["bbox"]).width > page.rect.width * 0.9 and pymupdf.Rect(im["bbox"]).height > page.rect.height * 0.9 for im in page.get_image_info())
+
+
+def _img_options(page, y0, y1):
+    """Options of a question on an OCR'd picture page, from pixels. Every option is printed in colour (green = the key, red = wrong); a line that starts right of the
+    left margin (x >= 74: the X/tick icon or the label) starts an option, a line that starts at the margin (71) continues the previous one.
+    -> [(icon Rect, green)] top to bottom."""
+    ans = [pymupdf.Rect(w[:4]) for w in page.get_text("words") if re.fullmatch(r"A[nsr]{0,2}", w[4]) and w[0] < 73 and y0 - 2 <= w[1] <= y1]
+    top = max(a.y0 for a in ans) - 4 if ans else y0  # (the OCR sometimes misses "Ans"; the stem is black, so it adds nothing)
+    sc = 2
+    pm = page.get_pixmap(matrix=pymupdf.Matrix(sc, sc), clip=pymupdf.Rect(70, top, 420, y1), colorspace=pymupdf.csRGB, alpha=False)
+    w, h, sm, n = pm.width, pm.height, pm.samples, pm.n
+    left, rs, gs = [None] * h, [0] * h, [0] * h
+    for y in range(h):
+        for x in range(w):
+            i = y * pm.stride + x * n
+            r, g, b = sm[i], sm[i + 1], sm[i + 2]
+            if r > g + 60 and r > b + 60:
+                rs[y] += 1
+            elif g > r + 40 and g > b + 30:
+                gs[y] += 1
+            else:
+                continue
+            if left[y] is None:
+                left[y] = x
+    bands, start, gap = [], None, 0
+    for y in range(h):
+        if left[y] is not None:
+            start = y if start is None else start
+            gap, last = 0, y
+        elif start is not None:
+            gap += 1
+            if gap >= 2 * sc:
+                bands.append((start, last))
+                start = None
+    if start is not None:
+        bands.append((start, last))
+    out = []
+    for a, b in bands:
+        if b - a < 3 * sc or min(left[y] for y in range(a, b + 1) if left[y] is not None) < 4 * sc:
+            continue  # speck, or a continuation line
+        out.append((pymupdf.Rect(74, top + a / sc - 2, 98, top + b / sc + 2), sum(gs[a:b + 1]) > sum(rs[a:b + 1])))
+    return out
+
+
 def _icon_green(page, rect):
     """True for a green tick, False for a red cross, None when there is no coloured icon in rect."""
     pm = page.get_pixmap(matrix=pymupdf.Matrix(4, 4), clip=rect)
@@ -182,21 +229,34 @@ def read_questions(doc):
                  "icons": [], "nopts": 0, "possible": possible}
             if typ == "MCQ":
                 labs = []  # (page, rect, k) of every "k." line of the question, in reading order; the options are the last run 1, 2, 3..
-                for pn, y0, y1 in pieces:
-                    pg = doc[pn]
-                    labs += [(pn, r, int(OPT.match(t).group(1))) for r, t in _lines(pg) if y0 - 4 <= (r.y0 + r.y1) / 2 <= y1 + 4 and OPT.match(t) and r.x0 < pg.rect.width * 0.5]
-                run = []
-                for lab in labs:
-                    run = run + [lab] if run and lab[2] == run[-1][2] + 1 else [lab] if lab[2] == 1 else run
-                if len(run) < 2:
-                    raise SheetError(f"{section} Q.{q['n']} (page {pieces[-1][0] + 1}): options not found, labels {[k for _, _, k in labs]}")
-                q["nopts"] = len(run)
-                for pn, r, k in run:  # a tick (green) or cross (red, in some sheets plain grey) sits just left of each "k." label, as an image or a drawing
-                    ic = pymupdf.Rect(r.x0 - 32, r.y0 - 3, r.x0 - 1, r.y1 + 3)
-                    g = _icon_green(doc[pn], ic)
-                    q["icons"].append((pn, ic, g, k))
-                    if g is not None:
-                        doc[pn].draw_rect(ic + (-1, -1, 1, 1), color=None, fill=(1, 1, 1), overlay=True)
+                imgp = any(_img_page(doc[pn]) for pn, _, _ in pieces)
+                if imgp:  # OCR'd picture page: the options come from pixels
+                    k = 0
+                    for pn, y0, y1 in pieces:
+                        for ic, g in _img_options(doc[pn], y0, y1):
+                            k += 1
+                            q["icons"].append((pn, ic, g, k))
+                            doc[pn].draw_rect(ic + (-1, -1, 1, 1), color=None, fill=(1, 1, 1), overlay=True)
+                    if k != 4:
+                        raise SheetError(f"{section} Q.{q['n']} (page {pieces[-1][0] + 1}): no options found in the picture")
+                    q["nopts"] = k
+                else:
+                    for pn, y0, y1 in pieces:
+                        pg = doc[pn]
+                        labs += [(pn, r, int(OPT.match(t).group(1))) for r, t in _lines(pg) if y0 - 4 <= (r.y0 + r.y1) / 2 <= y1 + 4 and OPT.match(t) and r.x0 < pg.rect.width * 0.5]
+                    run = []
+                    for lab in labs:
+                        run = run + [lab] if run and lab[2] == run[-1][2] + 1 else [lab] if lab[2] == 1 else run
+                    if len(run) < 2:
+                        raise SheetError(f"{section} Q.{q['n']} (page {pieces[-1][0] + 1}): options not found, labels {[k for _, _, k in labs]}")
+                    q["nopts"] = len(run)
+                    for pn, r, k in run:  # a tick (green) or cross (red, in some sheets plain grey) sits just left of each "k." label, as an image or a drawing
+                        ic = pymupdf.Rect(r.x0 - 32, r.y0 - 3, r.x0 - 1, r.y1 + 3)
+                        g = _icon_green(doc[pn], ic)
+                        q["icons"].append((pn, ic, g, k))
+                        if g is not None:
+                            doc[pn].draw_rect(ic + (-1, -1, 1, 1), color=None, fill=(1, 1, 1), overlay=True)
+
             out.append(q)
             open_, top = [], box.y1 + 2
         has = any(r.y0 >= top and t for r, t in lines) or any(pymupdf.Rect(im["bbox"]).y0 >= top and pymupdf.Rect(im["bbox"]).y1 <= H - 27 for im in page.get_image_info())
@@ -318,6 +378,8 @@ def layer_text(doc, q):
     """The question's exact text from the PDF text layer (paragraphs one per line, options as "1. text" lines), or None when it holds anything the layer cannot carry:
     an image that is not a chart/table (math), vector graphics that are not a table, sub/superscripts (flattened in the layer) or vertical text. Charts and tables are
     left out (their box is suggested to the reviewer, see figure_boxes); everything else is read by PaddleOCR from the image."""
+    if any(_img_page(doc[pn]) for pn, _, _ in q["pieces"]):
+        return None  # an OCR layer is not exact text
     paras, sizes = [], []
     figs = figure_rects(doc, q)
     for i, (pn, y0, y1) in enumerate(q["pieces"]):

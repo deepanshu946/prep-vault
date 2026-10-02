@@ -207,6 +207,10 @@ if __name__ == "__main__":
         flags = {}
         for r in res:
             for d in r["disagree"]:
+                if "hb_key" not in d:  # a TITA: a different number
+                    flags[f"cat-{r['paper']}-{d['q']}"] = (f"Official answer printed in the response sheet: {d['ours']}. Hitbullseye's answer key says {d['hb']}. "
+                                                             "The sheet's answer may be the provisional one, or Hitbullseye is wrong: check against the final IIM key.")
+                    continue
                 flags[f"cat-{r['paper']}-{d['q']}"] = (f"Official key printed in the response sheet: \"{d['ours']}\". Hitbullseye's answer key picks another option (its key {d['hb_key']}; the sheet's option is its "
                                                          f"{'/'.join(d['hb_letter_with_our_text'])}). The sheet's key may be the provisional one, or Hitbullseye is wrong: check against the final IIM key.")
         (REPO / "tools/cat_flags.json").write_text(json.dumps(flags, indent=1, ensure_ascii=False))

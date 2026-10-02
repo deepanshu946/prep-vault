@@ -122,6 +122,8 @@ def prep(paper_id):
     results = {}
     mfile = d / "marks.json"
     seeded = json.loads(mfile.read_text()).get("marks", {}) if mfile.exists() else {}
+    cf = REPO / "tools" / "cat_layer" / f"{paper}.checked.json"  # CAT: questions whose flags were checked by hand against the sheet image (nothing left to review there)
+    checked = set(json.loads(cf.read_text())) if exam == "cat" and cf.exists() else set()
     for q in qs:
         k = J.key_of(q)
         e, n = reads[k], len(q.get("options") or [])
@@ -150,13 +152,15 @@ def prep(paper_id):
         if empty:
             flags.append(f"empty option(s) {empty}: picture options?")
         flags = [x for x in flags if not (x.startswith("table in the image") and k in seeded)]  # a table box was pre-filled from the sheet
+        if k in checked:
+            flags = []
         ans = q.get("answer")
         key = "no key" if ans is None else ("option " + ", ".join(f"({labels[a]})" for a in (ans if isinstance(ans, list) else [ans]))) if q["type"] != "nat" else \
             (f"answer {ans['min']} to {ans['max']}" if isinstance(ans, dict) else f"answer {ans}")
         results[k] = {"panels": [
             {"title": "How it will look on the website (final text, after the \\( \\) → $ $ fix)", "kind": "html", "body": card(rendered[k], labels)},
             {"title": f"Answer on the site ({'official final key' if exam == 'jee_adv' or exam.startswith('jam_') else 'official key printed in the response sheet' if exam == 'cat' else 'MathonGo key'}): {key}", "kind": "text", "body": f"{q['type']} · {q.get('section')} · marks {q.get('marks')}"},
-            {"title": "Text layer of the response sheet (exact, no OCR)" if raw[k].get("layer") else "Transcribed by Claude from the image (check it)" if raw[k].get("manual") else f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
+            {"title": "Text layer of the response sheet (exact, no OCR)" if raw[k].get("layer") else "Transcribed by Claude from the image (checked against the image)" if raw[k].get("manual") and k in checked else "Transcribed by Claude from the image (check it)" if raw[k].get("manual") else f"PaddleOCR-VL raw output ({raw[k]['sec']} s)", "kind": "text", "body": raw[k]["raw"], "open": False}],
             "flags": flags, "meta": {"type": q["type"], "options": n, "figwords": bool(FIGWORDS.search(e["stem"]))}}
     (d / "results.json").write_text(json.dumps(results, ensure_ascii=False))
     (d / "paper.json").write_text(json.dumps({"id": paper_id, "label": doc["meta"].get("source", paper_id), "count": len(qs), "options": max([len(q.get('options') or []) for q in qs] + [4]), "labels": labels, "kinds": {k: v["split"] for k, v in kinds.items()}}))
