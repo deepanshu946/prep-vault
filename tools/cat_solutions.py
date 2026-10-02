@@ -285,6 +285,8 @@ def apply():
             if q["id"] in flags:  # official key vs Hitbullseye's key disagree: goes to the review queue
                 q["flag"], q["verification"] = flags[q["id"]], "flagged"
                 q.pop("solution", None)
+        if not doc["meta"].get("practice"):  # same rule as tools/jee_text.py apply after Finalize: a CAT paper is published only when every question is reviewed text + tagged (the sheet images give the key away by their layout)
+            doc["meta"]["draft"] = True
         doc["meta"]["solution_source"] = "Explanations: Hitbullseye 'Actual CAT' answer keys (not official), attached only where their key agrees with the official key."
         path.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
         print(f"cat solutions {f.stem}: {n}/{len(doc['questions'])}")
