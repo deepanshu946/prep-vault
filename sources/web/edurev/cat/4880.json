@@ -1,0 +1,338 @@
+{
+ "url": "https://edurev.in/test/4880",
+ "title": "Test: Set Theory- 3",
+ "course": "CAT Exam › CAT Tests › Quantitative Aptitude (Quant) › Test: Set Theory- 3 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "A survey on a sample of 25 new cars being sold at a local auto dealer was conducted to see which of the three popular options—air conditioning, radio and power windows—were already installed. The survey found:\n 15 had air conditioning\n 2 had air conditioning and power windows but no radios\n 12 had radio\n 6 had air conditioning and radio but no power windows\n 11 had power windows\n 4 had radio and power windows\n 3 had all three options\n What is the number of cars that had none of the options?",
+   "options": [
+    "4",
+    "3",
+    "1",
+    "2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "According to the question, it is given that there was a survey on a sample of 25 new cars being sold at a local auto dealer was conducted to see which of the three popular options- air-conditioning, radio, and power windows- were already installed.\n15 cars had to air-condition. This doesn’t mean that it only had to air-condition. It can also have a radio, or power-windows, or both.\n2 cars had air-conditioning and power windows but no radios.\n12 cars had power windows. This doesn’t mean that it only had power windows. It can also have a radio, or air-conditioning, or both.\n6 cars had air-conditioning and radio but no power windows.\n11 cars had a radio. This doesn’t mean that it only had a radio. It can also have power-windows, or air-conditioning, or both.\n4 cars had radio and power windows. It may or may not have to air-condition.\n3 cars had all three options.\n\nNow, on drawing Venn diagram, we get\n\nWhen we add all the values, we get a total of 23 cars. \nSo, 2 cars don’t have the air conditioning or the radio, or the power windows."
+  },
+  {
+   "n": 2,
+   "stem": "How many numbers from 1 to 100 are not divisible by either 2 or 4 or 5?",
+   "options": [
+    "30",
+    "40",
+    "25",
+    "45"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us first understand the meaning of the statement given in the question—\nIt is given that the numbers are from 1 to 100, so while counting we will include both the limits, i.e., 1 and 100. Had this been “How many numbers in between 1 to 100 are...\" then we would not have included either 1 or 100.\nNow to solve this question, we will first find out the number of numbers from 1 to 100 which are divisible by either 2 or 5 (since all the numbers which are not divisible by 2 will not be divisible by 4 also, so we do not need to find the numbers divisible by 4). And then we will subtract this from the total number of numbers i.e., 100. It can be seen below:\nTotal number of numbers = numbers which are divisible + numbers which are not divisible\nSo, n(2U5) = n(2) + n(5) - n (2∩5)\nNow, n(2) = 50 \nn(5) = 20 \nn(2∩5) = 10\nn(2U5) = 50 + 20 - 10 = 60\nNumbers which are not divisible = total number of numbers-numbers which are divisible\n=100 - 60 = 40"
+  },
+  {
+   "n": 3,
+   "stem": "In a class of 50 students, 70% students pass in QA and 60% pass in RC. What is the minimum percentage of students who pass in both the papers?",
+   "options": [
+    "30%",
+    "40%",
+    "25%",
+    "50%"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We know that n (A∪B ) = n(A ) + n(B) - n(A∩B) \nAssuming that n(Q) = number of students passing QA and n(R) = number of students passing RC.\nHence, n(Q∪R ) = n(Q) + n(R) - n(Q∩R)\nOr, n(Q∩R) = n(Q) + n(R) - n(Q∪R) = 70% + 60% - n(Q∪R)\nNow the minimum value of n(Q∩R) will occur for the maximum value of n(Q∪R).\nThe maximum possible value of n(Q∪R) = 100%\nSo, the minimum value of n(Q∩R) = 30%"
+  },
+  {
+   "n": 4,
+   "stem": "In a class of 50 students, 70% students pass in QA, 90% pass in EU, 85% pass in DI and 60% pass in RC. What is the minimum percentage of students who pass in all the papers?",
+   "options": [
+    "3%",
+    "4%",
+    "5%",
+    "8%"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This question is just the extension of the earlier question.\nThe minimum value of EU and (QA∩RC) = 90% + 30% - 100% = 20%\nThe minimum value of DI and EU and  (QA∩RC) = 20% +85% - 100% = 5%"
+  },
+  {
+   "n": 5,
+   "stem": "In a class of 50 students, 70% students pass in QA, 90% pass in EU and 60% pass in RC. What is the minimum percentage of students who pass in all the papers?",
+   "options": [
+    "15%",
+    "30%",
+    "40%",
+    "20%"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We can do this question by using either the formula for three sets, or we can simply keep on applying the formula for two sets required a number of times.\nWe know that n(A∪B) = n (A ) + n(B) - n(A∩B)\nAssuming that n(Q) = number of students passing QA, n(E) = number of students passing EU and n(R) = number of students passing RC\nHence, n(Q∪R) = n(Q) + n(R) - n(Q∩R).\nOr, n(Q∩R) = n(Q) + n(R) - n(QuR) = 70% + 60% - n(Q∪R)\nNow the minimum value of n(Q∩R) will occur for the maximum value of n(Q∪R). The maximum possible value of n(Q∪R) =100%\nSo, the minimum value of n(Q∩R) = 30%\nNow, the minimum value of EU, QA and RC will be obtained by finding the minimum of EU and (QA∩RC).\nThe minimum value of EU and (QA∩RC) = 90% + 30% - 100% = 20%"
+  },
+  {
+   "n": 6,
+   "stem": "At    the    birthday    party    of    Sherry,    a    baby    boy,    40    persons    chose    to    kiss   him    and    25    chose    to    shake    hands with    him.    10    persons    chose    to    both   kiss    him    and    shake    hands    with    him.    How    many    persons    turned    out    at the    party?",
+   "options": [
+    "35",
+    "75",
+    "55",
+    "25"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From the figure, it is clear that the number of  people at  the party were 30+10+15 = 55.\nwe can of course solve this mathematically as below:\nLet  n(A) = No. of  persons    who kissed Sherry = 40\nn(B) = No. of  persons  who    shake hands with Sherry  =  25\nand n(A « B) = No. of   persons who shook  hands    with Sherry and kissed him    both =10\nThen using  the formula, n(A    »B) = n(A) + n(B) -n(A « B)\nn(A »B) =40 + 25  -10 = 55"
+  },
+  {
+   "n": 7,
+   "stem": "In the Mindworkzz club all the members participate either in the Tambola or the Fete. 320 participate in the Fete, 350 participate in the Tambola and 220 participate in both. How many members does the club have?",
+   "options": [
+    "410",
+    "550",
+    "440",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The total number of peoples = 100 + 220+130 = 450\nSo, Option D is correct"
+  },
+  {
+   "n": 8,
+   "stem": "There are 20000 people living in Defence colony,  Gurgaon. Out  of  them 9000  subscribe  to Star TV Network and 12000 to Zee TV Network. If  4000 subscribe to both,how many do not  subscribe  to any of the  two?",
+   "options": [
+    "3000",
+    "2000",
+    "1000",
+    "4000"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The required answer would be = 20000 - 4000 - 5000 - 8000 = 3000"
+  },
+  {
+   "n": 9,
+   "stem": "In a group of 120  athletes, the number of athletes who can  play Tennis, Badminton, Squash and Table Tennis is 70, 50, 60 and 30 respectively. What is the maximum number   of athletes who can play none of the games",
+   "options": [
+    "40",
+    "50",
+    "60",
+    "70"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In order to think of the maximum   number of  athletes who can play   none of  the games, we can think   of  the fact that since there  are 70 athletes who play tennis, fundamentally there are a maximum of 50 athletes who would be possibly in the can play none of the games’.\nNo other constraint in the problem necessitates a reduction of this number and hence the answer to this question is 50."
+  },
+  {
+   "n": 10,
+   "stem": "Directions for Questions 1 to 3:    \n Refer to the data  below and answer  the questions that  follow.\n Last year, there were 3 sections in the Catalyst, a mock CAT paper. Out of them 33  students cleared the cut-off in Section 1, 34 students cleared the cut-off in Section 2 and 32 cleared the cut-off in Section 3. 10 students cleared the cut-off in Section 1 and Section 2, 9 cleared the cut-off in Section 2 and Section 3, 8 cleared the cut-off in Section 1 and Section 3. The number of people who cleared each section alone wasequal and was 21 for each section.\n How many cleared all the three sections?",
+   "options": [
+    "3",
+    "6",
+    "5",
+    "7"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "since x = 6 , the figure becomes:\n\nThe answer would be :\n6. option (B) is correct"
+  },
+  {
+   "n": 11,
+   "stem": "Last year, there were 3 sections in the Catalyst, a mock CAT paper. Out of them 33  students cleared the cut-off in Section 1, 34 students cleared the cut-off in Section 2 and 32 cleared the cut-off in Section 3. 10 students cleared the cut-off in Section 1 and Section 2, 9 cleared the cut-off in Section 2 and Section 3, 8 cleared the cut-off in Section 1 and Section 3. The numberof people who cleared each section alone wasequal and was 21 for each section.\n How many cleared only one of the three sections ?",
+   "options": [
+    "21",
+    "63",
+    "42",
+    "52"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "21 + 21 +21 = 63\nOption (B) is correct"
+  },
+  {
+   "n": 12,
+   "stem": "Last year, there were 3 sections in the Catalyst, a mock CAT paper. Out of them 33  students cleared the cut-off in Section 1, 34 students cleared the cut-off in Section 2 and 32 cleared the cut-off in Section 3. 10 students cleared the cut-off in Section 1 and Section 2, 9 cleared the cut-off in Section 2 and Section 3, 8 cleared the cut-off in Section 1 and Section 3. The numberof people who cleared each section alone wasequal and was 21 for each section.\n The ratio of  the number of students clearing then cut-off in one or  more of  the sections to     the number of  students clearing the cutoff  in Section 1 alone is?",
+   "options": [
+    "78/21",
+    "3",
+    "73/21",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(21+ 21 +21 +6+4+3+2)/21 = 78/21\nOption (A) is correct"
+  },
+  {
+   "n": 13,
+   "stem": "Directions: \n In a locality having 1500  households, 1000 watch Zee TV, 300 watch NDTV and 750 watch Star Plus.\n Based on this information answer the questions that follow:\n The minimum number of households watching Zee TV and Star Plus is:",
+   "options": [
+    "300",
+    "250",
+    "275",
+    "350"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we try to consider each of the households watching Zee TV and   StarPlus as independent of  each   other, we would get a total of 1000 + 750 = 1750 households.However, wehave a totalof only1500 householdsi the locality and hence, there has to be a minimum interference of atleast 250 households whowould  be watching both Zee TV and Star Plus. Hence, the answer to this question is 250."
+  },
+  {
+   "n": 14,
+   "stem": "Directions: \n In a locality having 1500  households, 1000 watch Zee TV, 300 watch NDTV and 750 watch Star Plus.\n Based on this information answer the questions that follow:\n The minimum number of  households watching both Zee TV and NDTV is:",
+   "options": [
+    "250",
+    "300",
+    "450",
+    "0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In this case,the number of households watching ZeeTV and NDTV can be separate from each other since there is no interference required between the households     watching ZeeTV and the households watching NDTV  as their individual sum(1000 +300) is smaller than the 1500 available householdsin the locality.Hence,the answer in this question is 0."
+  },
+  {
+   "n": 15,
+   "stem": "Directions: \n In a locality having 1500  households, 1000 watch Zee TV, 300 watch NDTV and 750 watch Star Plus.\n Based on this information answer the questions that follow:\n The maximum number of  households who watch neither of the three channels is:",
+   "options": [
+    "600",
+    "450",
+    "500",
+    "400"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For this  to occur  the following situation would give us the required solution:\n\nAs you can clearly see from the figure, all the requirements of each category of viewers is fulfilled by the given allocation of 1000 households. In this situation,the maximum number of households who do not watch any of the three channels is visible as 1500 –1000 = 500."
+  }
+ ]
+}

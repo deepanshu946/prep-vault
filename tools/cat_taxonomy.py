@@ -23,6 +23,13 @@ SUBJECTS = {
         ("para-summary", "Paragraph Summary", S(**{"summary": "Choose the best summary"})),
         ("odd-sentence-out", "Odd Sentence Out", S(**{"odd-one": "Identify the odd sentence (TITA)"})),
         ("sentence-placement", "Sentence Placement & Paragraph Completion", S(**{"placement": "Where does the sentence fit", "completion": "Complete the paragraph"})),
+        # coaching syllabi list grammar + vocabulary under CAT verbal ability although recent papers rarely ask them directly (owner decision: keep them)
+        ("grammar", "English Grammar & Usage", S(**{
+            "tenses": "Tenses & verb forms", "parts-of-speech": "Nouns, pronouns, adjectives, adverbs & articles", "prepositions-conjunctions": "Prepositions & conjunctions",
+            "voice-speech": "Active/passive voice & direct/indirect speech", "error-spotting": "Spotting errors & sentence correction", "punctuation": "Punctuation"})),
+        ("vocabulary", "Vocabulary & Verbal Usage", S(**{
+            "synonyms-antonyms": "Synonyms & antonyms", "idioms-phrases": "Idioms, proverbs & one-word substitutes", "spelling-words": "Spellings & word usage",
+            "cloze": "Cloze test & fill in the blanks", "word-ordering": "Ordering of words & sentence improvement"})),
     ]),
     "dilr": ("Data Interpretation & Logical Reasoning", [
         ("data-interpretation", "Data Interpretation", S(**{
@@ -37,6 +44,9 @@ SUBJECTS = {
             "allocation": "Allocation & distribution", "binary-logic": "Binary & yes/no logic"})),
         ("networks-routes", "Networks & Routes", S(**{"routes": "Routes & paths", "flow": "Flows, nodes & connections"})),
         ("sets-venn", "Sets & Venn Diagrams", S(**{"venn": "Venn diagrams & overlapping sets"})),
+        ("verbal-reasoning", "Verbal & Coding Reasoning", S(**{
+            "blood-relations": "Blood relations & directions", "series-coding": "Number/letter series, coding-decoding & analogy", "classification-odd": "Classification & odd one out",
+            "cause-effect": "Cause & effect, logical sequence & statements", "data-sufficiency": "Data sufficiency", "calendar-clock-dice": "Calendars, clocks, dice & cubes"})),
     ]),
     "qa": ("Quantitative Ability", [
         ("arithmetic", "Arithmetic", S(**{

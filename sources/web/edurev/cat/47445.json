@@ -1,0 +1,208 @@
+{
+ "url": "https://edurev.in/test/47445",
+ "title": "CAT Previous Year Questions: Arrangements (July 10)",
+ "course": "CAT Exam › CAT Tests › Daily Test for CAT Preparation › CAT Previous Year Questions: Arrangements (July 10) - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "How many houses are vacant in Block XX?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "It is given that some of the houses are occupied. The remaining ones are vacant and are the only ones available for sale. \nThe base price of a vacant house is Rs. 10 lakhs if the house does not have a parking space, and Rs. 12 lakhs if it does. The quoted price (in lakhs of Rs.) of a vacant house is calculated as (base price) + 5 × (road adjacency value) + 3 × (neighbor count).\nIt is also known that the maximum quoted price of a house in Block XX is Rs. 24 lakhs\nHence, there can be two cases for the maximum quoted price of a house in block XX. \nCase 1: House with parking space:\n=> 12+5a+3b = 24 => 5a+3b = 12 ( a = road adjacency value, b= neighbor count)\nThe only value for which the equation satisfies is (a = 0, and b=4). But the value of b can't be 4 because the maximum neighbor count can be at most 3.\nHence, case 1 is invalid.\nCase 2: House without parking space:\n=> 10+5a+3b = 24 => 5a+3b = 14\n=> (a, b) = (1, 3)\nHence, the house must have 3 neighbors and 1 road connected to it. Hence, the only possible case is B2. Therefore, the neighbor houses of B2, which are (B1, A2, and C2) are also occupied. \nIt is known that Row 1 has two occupied houses, one in each block. Since B1 is already occupied, it implies A1, and C1 are vacant. \nHence, the configuration of block XX is given below: (Where U = Unoccupied/ Vacant, and U = Occupied)\n\nNow for block YY, we know that both houses in Column E are vacant. Each of Column-D and Column-F has at least one occupied house.  There is only one house with parking space in Block YY. \nIt is also known that the minimum quoted price of a house in block YY is Rs. 15 lakhs, and one such house is in Column E.\nCase 1: The minimum quoted house is E2:\nWe know that the road adjacency of E2 is 1, hence we can calculate whether the house has parking space or not, and the neighbor count (b)\nIf the house has parking space, then: 12+5*1+3*b = 15 => 3b = -2 (which is not possible)\nHence, the house has no parking space => 10+5*1+3b = 15 => b = 0 \nb = 0 implies all the neighbor house of E2 is vacant, which are (E1, D2, and F2).\nIt is known that each of Column-D and Column-F has at least one occupied house, which implies D1, and F1 must be occupied. \nBut D1 and F1 can't be occupied together since the total number of occupied houses in Row 1 is 2 (one in each block).\nHence, This case is invalid.\nCase 2: The minimum quoted house is E1:\nWe know that the road adjacency of E1 is 0, hence we can calculate whether the house has parking space or not, and the neighbor count (b).\ni) If the house has no working space, then: 10+5*0+3b = 15 => b = 5/3 (this is not possible since b has to be an integer value)\nHence, the house has parking space => 12+5*0+3b = 15 => b = 1 => One neighbor house is occupied among D1 and F1.\nWe already know that E2 is vacant. Among the houses D2, and F2, at least one must be occupied since each of Column-D and Column-F has at least one occupied house.\nTherefore, the final diagram is given below:\n\nFrom the diagram, we can see that 3 houses are vacant in block XX."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following houses is definitely occupied?",
+   "options": [
+    "A1",
+    "D2",
+    "B1",
+    "F2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is given that some of the houses are occupied. The remaining ones are vacant and are the only ones available for sale.\nThe base price of a vacant house is Rs. 10 lakhs if the house does not have a parking space, and Rs. 12 lakhs if it does. The quoted price (in lakhs of Rs.) of a vacant house is calculated as (base price) + 5 × (road adjacency value) + 3 × (neighbor count).\nIt is also known that the maximum quoted price of a house in Block XX is Rs. 24 lakhs\nHence, there can be two cases for the maximum quoted price of a house in block XX.\nCase 1: House with parking space:\n=> 12+5a+3b = 24 => 5a+3b = 12 ( a = road adjacency value, b= neighbor count)\nThe only value for which the equation satisfies is (a = 0, and b=4). But the value of b can't be 4 because the maximum neighbor count can be at most 3.\nHence, case 1 is invalid.\nCase 2: House without parking space:\n=> 10+5a+3b = 24 => 5a+3b = 14\n=> (a, b) = (1, 3)\nHence, the house must have 3 neighbors and 1 road connected to it. Hence, the only possible case is B2. Therefore, the neighbor houses of B2, which are (B1, A2, and C2) are also occupied.\nIt is known that Row 1 has two occupied houses, one in each block. Since B1 is already occupied, it implies A1, and C1 are vacant.\nHence, the configuration of block XX is given below: (Where U = Unoccupied/ Vacant, and U = Occupied)\n\nNow for block YY, we know that both houses in Column E are vacant. Each of Column-D and Column-F has at least one occupied house. There is only one house with parking space in Block YY.\nIt is also known that the minimum quoted price of a house in block YY is Rs. 15 lakhs, and one such house is in Column E.\nCase 1: The minimum quoted house is E2:\nWe know that the road adjacency of E2 is 1, hence we can calculate whether the house has parking space or not, and the neighbor count (b)\nIf the house has parking space, then: 12+5*1+3*b = 15 => 3b = -2 (which is not possible)\nHence, the house has no parking space => 10+5*1+3b = 15 => b = 0\nb = 0 implies all the neighbor house of E2 is vacant, which are (E1, D2, and F2).\nIt is known that each of Column-D and Column-F has at least one occupied house, which implies D1, and F1 must be occupied.\nBut D1 and F1 can't be occupied together since the total number of occupied houses in Row 1 is 2 (one in each block).\nHence, This case is invalid.\nCase 2: The minimum quoted house is E1:\nWe know that the road adjacency of E1 is 0, hence we can calculate whether the house has parking space or not, and the neighbor count (b).\ni) If the house has no working space, then: 10+5*0+3b = 15 => b = 5/3 (this is not possible since b has to be an integer value)\nHence, the house has parking space => 12+5*0+3b = 15 => b = 1 => One neighbor house is occupied among D1 and F1.\nWe already know that E2 is vacant. Among the houses D2, and F2, at least one must be occupied since each of Column-D and Column-F has at least one occupied house.\nTherefore, the final diagram is given below:\n\nFrom the diagram, we can see that B1 is definitely occupied. The rest opinions are not definitely correct.\nThe correct option is C"
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following options best describes the number of vacant houses in Row-2?",
+   "options": [
+    "Either 3 or 4",
+    "Either 2 or 3",
+    "Exactly 3",
+    "Exactly 2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is given that some of the houses are occupied. The remaining ones are vacant and are the only ones available for sale.\nThe base price of a vacant house is Rs. 10 lakhs if the house does not have a parking space, and Rs. 12 lakhs if it does. The quoted price (in lakhs of Rs.) of a vacant house is calculated as (base price) + 5 × (road adjacency value) + 3 × (neighbor count).\nIt is also known that the maximum quoted price of a house in Block XX is Rs. 24 lakhs\nHence, there can be two cases for the maximum quoted price of a house in block XX.\nCase 1: House with parking space:\n=> 12+5a+3b = 24 => 5a+3b = 12 ( a = road adjacency value, b= neighbor count)\nThe only value for which the equation satisfies is (a = 0, and b=4). But the value of b can't be 4 because the maximum neighbor count can be at most 3.\nHence, case 1 is invalid.\nCase 2: House without parking space:\n=> 10+5a+3b = 24 => 5a+3b = 14\n=> (a, b) = (1, 3)\nHence, the house must have 3 neighbors and 1 road connected to it. Hence, the only possible case is B2. Therefore, the neighbor houses of B2, which are (B1, A2, and C2) are occupied.\nIt is known that Row 1 has two occupied houses, one in each block. Since B1 is already occupied, it implies A1, and C1 are vacant.\nHence, the configuration of block XX is given below: (Where U = Unoccupied/ Vacant, and U = Occupied)\n\nNow for block YY, we know that both houses in Column E are vacant. Each of Column-D and Column-F has at least one occupied house. There is only one house with parking space in Block YY.\nIt is also known that the minimum quoted price of a house in block YY is Rs. 15 lakhs, and one such house is in Column E.\nCase 1: The minimum quoted house is E2:\nWe know that the road adjacency of E2 is 1, hence we can calculate whether the house has parking space or not, and the neighbor count (b)\nIf the house has parking space, then: 12+5*1+3*b = 15 => 3b = -2 (which is not possible)\nHence, the house has no parking space => 10+5*1+3b = 15 => b = 0\nb = 0 implies all the neighbor house of E2 is vacant, which are (E1, D2, and F2).\nIt is known that each of Column-D and Column-F has at least one occupied house, which implies D1, and F1 must be occupied.\nBut D1 and F1 can't be occupied together since the total number of occupied houses in Row 1 is 2 (one in each block).\nHence, This case is invalid.\nCase 2: The minimum quoted house is E1:\nWe know that the road adjacency of E1 is 0, hence we can calculate whether the house has parking space or not, and the neighbor count (b).\ni) If the house has no working space, then: 10+5*0+3b = 15 => b = 5/3 (this is not possible since b has to be an integer value)\nHence, the house has parking space => 12+5*0+3b = 15 => b = 1 => One neighbor house is occupied among D1 and F1.\nLet's take the case that house D1 is occupied and F1 is empty. In that case, the value of house F1 would be 10(there is no parking space)+ (5*0) + (3*the number of neighbours)\nHere, even if we take the number of neighbours to be 1, which is maximum for F1 in this case, the value of F1 would be a maximum of 13. This is lower than the lowest value house in block YY. Therefore, F1 cannot be empty. \nLet us see the other scenario of D1 being unoccupied. \nHere, the value of D1 can be 15 or 18 depending on if D2 is unoccupied or occupied respectively. \nWe do not know the status of houses D2 and F2. \nTherefore, the final diagram is given below:\n\nFrom the diagram, we can say that the number of vacant houses in Row 2 in Block XX is 1, and the number of vacant houses in Row 2 in Block YY is either 1 or 2.\nHence, the total number of vacant houses is either 2 or 3\nThe correct option is D"
+  },
+  {
+   "n": 4,
+   "stem": "What is the maximum possible quoted price (in lakhs of Rs.) for a vacant house in Column-E?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "It is given that some of the houses are occupied. The remaining ones are vacant and are the only ones available for sale.\nThe base price of a vacant house is Rs. 10 lakhs if the house does not have a parking space, and Rs. 12 lakhs if it does. The quoted price (in lakhs of Rs.) of a vacant house is calculated as (base price) + 5 × (road adjacency value) + 3 × (neighbor count).\nIt is also known that the maximum quoted price of a house in Block XX is Rs. 24 lakhs\nHence, there can be two cases for the maximum quoted price of a house in block XX.\nCase 1: House with parking space:\n=> 12+5a+3b = 24 => 5a+3b = 12 ( a = road adjacency value, b= neighbor count)\nThe only value for which the equation satisfies is (a = 0, and b=4). But the value of b can't be 4 because the maximum neighbor count can be at most 3.\nHence, case 1 is invalid.\nCase 2: House without parking space:\n=> 10+5a+3b = 24 => 5a+3b = 14\n=> (a, b) = (1, 3)\nHence, the house must have 3 neighbors and 1 road connected to it. Hence, the only possible case is B2. Therefore, the neighbor houses of B2, which are (B1, A2, and C2) are also occupied.\nIt is known that Row 1 has two occupied houses, one in each block. Since B1 is already occupied, it implies A1, and C1 are vacant.\nHence, the configuration of block XX is given below: (Where U = Unoccupied/ Vacant, and U = Occupied)\n\nNow for block YY, we know that both houses in Column E are vacant. Each of Column-D and Column-F has at least one occupied house. There is only one house with parking space in Block YY.\nIt is also known that the minimum quoted price of a house in block YY is Rs. 15 lakhs, and one such house is in Column E.\nCase 1: The minimum quoted house is E2:\nWe know that the road adjacency of E2 is 1, hence we can calculate whether the house has parking space or not, and the neighbor count (b)\nIf the house has parking space, then: 12+5*1+3*b = 15 => 3b = -2 (which is not possible)\nHence, the house has no parking space => 10+5*1+3b = 15 => b = 0\nb = 0 implies all the neighbor house of E2 is vacant, which are (E1, D2, and F2).\nIt is known that each of Column-D and Column-F has at least one occupied house, which implies D1, and F1 must be occupied.\nBut D1 and F1 can't be occupied together since the total number of occupied houses in Row 1 is 2 (one in each block).\nHence, This case is invalid.\nCase 2: The minimum quoted house is E1:\nWe know that the road adjacency of E1 is 0, hence we can calculate whether the house has parking space or not, and the neighbor count (b).\ni) If the house has no working space, then: 10+5*0+3b = 15 => b = 5/3 (this is not possible since b has to be an integer value)\nHence, the house has parking space => 12+5*0+3b = 15 => b = 1 => One neighbor house is occupied among D1 and F1.\nWe already know that E2 is vacant. Among the houses D2, and F2, at least one must be occupied since each of Column-D and Column-F has at least one occupied house.\nTherefore, the final diagram is given below:\n\nFrom the diagram, the vacant house with the maximum possible quoted price in column E is E2 when both D2 and F2 are occupied.\nThe maximum possible quoted price of E2 is 10+5*1+3*2 = 21 Lacs. ( E2 has no parking space because E1 has the parking space and it is given that there is only one house with parking space in Block YY.)"
+  },
+  {
+   "n": 5,
+   "stem": "Which house in Block YY has parking space?",
+   "options": [
+    "E1",
+    "F2",
+    "E2",
+    "F1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It is given that some of the houses are occupied. The remaining ones are vacant and are the only ones available for sale.\nThe base price of a vacant house is Rs. 10 lakhs if the house does not have a parking space, and Rs. 12 lakhs if it does. The quoted price (in lakhs of Rs.) of a vacant house is calculated as (base price) + 5 × (road adjacency value) + 3 × (neighbor count).\nIt is also known that the maximum quoted price of a house in Block XX is Rs. 24 lakhs\nHence, there can be two cases for the maximum quoted price of a house in block XX.\nCase 1: House with parking space:\n=> 12+5a+3b = 24 => 5a+3b = 12 ( a = road adjacency value, b= neighbor count)\nThe only value for which the equation satisfies is (a = 0, and b=4). But the value of b can't be 4 because the maximum neighbor count can be at most 3.\nHence, case 1 is invalid.\nCase 2: House without parking space:\n=> 10+5a+3b = 24 => 5a+3b = 14\n=> (a, b) = (1, 3)\nHence, the house must have 3 neighbors and 1 road connected to it. Hence, the only possible case is B2. Therefore, the neighbor houses of B2, which are (B1, A2, and C2) are also occupied.\nIt is known that Row 1 has two occupied houses, one in each block. Since B1 is already occupied, it implies A1, and C1 are vacant.\nHence, the configuration of block XX is given below: (Where U = Unoccupied/ Vacant, and U = Occupied)\n\nNow for block YY, we know that both houses in Column E are vacant. Each of Column-D and Column-F has at least one occupied house. There is only one house with parking space in Block YY.\nIt is also known that the minimum quoted price of a house in block YY is Rs. 15 lakhs, and one such house is in Column E.\nCase 1: The minimum quoted house is E2:\nWe know that the road adjacency of E2 is 1, hence we can calculate whether the house has parking space or not, and the neighbor count (b)\nIf the house has parking space, then: 12+5*1+3*b = 15 => 3b = -2 (which is not possible)\nHence, the house has no parking space => 10+5*1+3b = 15 => b = 0\nb = 0 implies all the neighbor house of E2 is vacant, which are (E1, D2, and F2).\nIt is known that each of Column-D and Column-F has at least one occupied house, which implies D1, and F1 must be occupied.\nBut D1 and F1 can't be occupied together since the total number of occupied houses in Row 1 is 2 (one in each block).\nHence, This case is invalid.\nCase 2: The minimum quoted house is E1:\nWe know that the road adjacency of E1 is 0, hence we can calculate whether the house has parking space or not, and the neighbor count (b).\ni) If the house has no working space, then: 10+5*0+3b = 15 => b = 5/3 (this is not possible since b has to be an integer value)\nHence, the house has parking space => 12+5*0+3b = 15 => b = 1 => One neighbor house is occupied among D1 and F1.\nWe already know that E2 is vacant. Among the houses D2, and F2, at least one must be occupied since each of Column-D and Column-F has at least one occupied house.\nTherefore, the final diagram is given below:\n\nFrom the diagram, we can see that E1 has the parking space (case 2).\nThe correct option is A"
+  },
+  {
+   "n": 6,
+   "stem": "Who among the following was DEFINITELY NOT ranked first in his/her group?",
+   "options": [
+    "Dipen",
+    "Aruna",
+    "Brij",
+    "Chitra"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Group A :\nSince Aruna played 3 games if she belongs to rank 2 or rank 3 in her group she must have reached the semifinals and lost in the semifinals. But for this case, she must play against rank 1 and rank 3 in her group. But she did not play against Arif from her group.\nHence Aruna was ranked 1 in her group, Among Azul and Arif one of them was ranked 2 and the other was ranked 3. Azul defeated Arif in the first round and in the second round lost to Aruna. Aruna played her first round with Azul and won the round and played against the winner from group B and defeated them and moved to the finals.\nGroup B :\nBrij did not play against Brinda. Biju played three games, Brij and Brinda played one game each.\nSince Brij and Brinda played only one game each one of them was ranked 1 and the other was ranked 2 and 3. Brij did not play against Brinda. We are aware that Aruna reached finals and hence the person from Group B did not reach the finals. Biju played three games and hence must have played with Brij/Brinda in the first round and won the round. Plays with Brij/ Brinda and wins the second round. Plays with Aruna and loses the third round.\n\nGroup - C :\nChitra played 2 matches and Chetan played 2 matches. For Chitra to play 2 matches if she is rank 2 or rank 3 in her group. She must at least reach the semifinals. But in this case, Chetan will be defeated in his first round. So Chitra must be ranked 1 in her group and Chetan must be ranked 2 or rank 3 in his group. He defeats Chhavi in his first round and loses to Chitra in his second round. Chitra plays Chetan in her first round, wins over the winner of group D in her second round, and loses in the final against Aruna as per condition 1.\nGroup -D :\nThe person from Group D did not reach the finals because Chitra reached the finals. In order for Dipen to play 3 matches before his finals. Dipen must be ranked 2 or rank 3 in his group and plays Deb and Donna in the first two rounds in any order and wins over both of them. Dipen loses to Chitra in his third round.\n\nAruna plays Chitra in the finals and wins the final round.\nDipen was ranked 2 or 3 in his group"
+  },
+  {
+   "n": 7,
+   "stem": "Who won the championship?",
+   "options": [
+    "Chitra",
+    "Aruna",
+    "Brij",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Group A :\nSince Aruna played 3 games if she belongs to rank 2 or rank 3 in her group she must have reached the semifinals and lost in the semifinals. But for this case, she must play against rank 1 and rank 3 in her group. But she did not play against Arif from her group.\nHence Aruna was ranked 1 in her group, Among Azul and Arif one of them was ranked 2 and the other was ranked 3. Azul defeated Arif in the first round and in the second round lost to Aruna. Aruna played her first round with Azul and won the round and played against the winner from group B and defeated them and moved to the finals.\nGroup B :\nBrij did not play against Brinda. Biju played three games, Brij and Brinda played one game each.\nSince Brij and Brinda played only one game each one of them was ranked 1 and the other was ranked 2 and 3. Brij did not play against Brinda. We are aware that Aruna reached finals and hence the person from Group B did not reach the finals. Biju played three games and hence must have played with Brij/Brinda in the first round and won the round. Plays with Brij/ Brinda and wins the second round. Plays with Aruna and loses the third round.\n\nGroup - C :\nChitra played 2 matches and Chetan played 2 matches. For Chitra to play 2 matches if she is rank 2 or rank 3 in her group. She must at least reach the semifinals. But in this case, Chetan will be defeated in his first round. So Chitra must be ranked 1 in her group and Chetan must be ranked 2 or rank 3 in his group. He defeats Chhavi in his first round and loses to Chitra in his second round. Chitra plays Chetan in her first round, wins over the winner of group D in her second round, and loses in the final against Aruna as per condition 1.\nGroup -D :\nThe person from Group D did not reach the finals because Chitra reached the finals. In order for Dipen to play 3 matches before his finals. Dipen must be ranked 2 or rank 3 in his group and plays Deb and Donna in the first two rounds in any order and wins over both of them. Dipen loses to Chitra in his third round.\n\nAruna plays Chitra in the finals and wins the final round.\nAruna is the winner."
+  },
+  {
+   "n": 8,
+   "stem": "Which of the following pairs must have played against each other in the championship?",
+   "options": [
+    "Deb, Donna",
+    "Azul, Biju",
+    "Donna, Chetan",
+    "Chitra, Dipen"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Group A :\nSince Aruna played 3 games if she belongs to rank 2 or rank 3 in her group she must have reached the semifinals and lost in the semifinals. But for this case, she must play against rank 1 and rank 3 in her group. But she did not play against Arif from her group.\nHence Aruna was ranked 1 in her group, Among Azul and Arif one of them was ranked 2 and the other was ranked 3. Azul defeated Arif in the first round and in the second round lost to Aruna. Aruna played her first round with Azul and won the round and played against the winner from group B and defeated them and moved to the finals.\nGroup B :\nBrij did not play against Brinda. Biju played three games, Brij and Brinda played one game each.\nSince Brij and Brinda played only one game each one of them was ranked 1 and the other was ranked 2 and 3. Brij did not play against Brinda. We are aware that Aruna reached finals and hence the person from Group B did not reach the finals. Biju played three games and hence must have played with Brij/Brinda in the first round and won the round. Plays with Brij/ Brinda and wins the second round. Plays with Aruna and loses the third round.\n\nGroup - C :\nChitra played 2 matches and Chetan played 2 matches. For Chitra to play 2 matches if she is rank 2 or rank 3 in her group. She must at least reach the semifinals. But in this case, Chetan will be defeated in his first round. So Chitra must be ranked 1 in her group and Chetan must be ranked 2 or rank 3 in his group. He defeats Chhavi in his first round and loses to Chitra in his second round. Chitra plays Chetan in her first round, wins over the winner of group D in her second round, and loses in the final against Aruna as per condition 1.\nGroup -D :\nThe person from Group D did not reach the finals because Chitra reached the finals. In order for Dipen to play 3 matches before his finals. Dipen must be ranked 2 or rank 3 in his group and plays Deb and Donna in the first two rounds in any order and wins over both of them. Dipen loses to Chitra in his third round.\n\nAruna plays Chitra in the finals and wins the final round.\nChitra and Dipen played in the semifinals"
+  },
+  {
+   "n": 9,
+   "stem": "Who among the following did NOT play against Chitra in the championship?",
+   "options": [
+    "Aruna",
+    "Chetan",
+    "Dipen",
+    "Biju"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Group A :\nSince Aruna played 3 games if she belongs to rank 2 or rank 3 in her group she must have reached the semifinals and lost in the semifinals. But for this case, she must play against rank 1 and rank 3 in her group. But she did not play against Arif from her group.\nHence Aruna was ranked 1 in her group, Among Azul and Arif one of them was ranked 2 and the other was ranked 3. Azul defeated Arif in the first round and in the second round lost to Aruna. Aruna played her first round with Azul and won the round and played against the winner from group B and defeated them and moved to the finals.\nGroup B :\nBrij did not play against Brinda. Biju played three games, Brij and Brinda played one game each.\nSince Brij and Brinda played only one game each one of them was ranked 1 and the other was ranked 2 and 3. Brij did not play against Brinda. We are aware that Aruna reached finals and hence the person from Group B did not reach the finals. Biju played three games and hence must have played with Brij/Brinda in the first round and won the round. Plays with Brij/ Brinda and wins the second round. Plays with Aruna and loses the third round.\n\nGroup - C :\nChitra played 2 matches and Chetan played 2 matches. For Chitra to play 2 matches if she is rank 2 or rank 3 in her group. She must at least reach the semifinals. But in this case, Chetan will be defeated in his first round. So Chitra must be ranked 1 in her group and Chetan must be ranked 2 or rank 3 in his group. He defeats Chhavi in his first round and loses to Chitra in his second round. Chitra plays Chetan in her first round, wins over the winner of group D in her second round, and loses in the final against Aruna as per condition 1.\nGroup -D :\nThe person from Group D did not reach the finals because Chitra reached the finals. In order for Dipen to play 3 matches before his finals. Dipen must be ranked 2 or rank 3 in his group and plays Deb and Donna in the first two rounds in any order and wins over both of them. Dipen loses to Chitra in his third round.\n\nAruna plays Chitra in the finals and wins the final round.\nBrij was the player from group B who played Chitra. Aruna played in finals, Chetan in round 2, and Dipen in semi finals"
+  },
+  {
+   "n": 10,
+   "stem": "The total sales (in ₹ million) in 2019 from products in office supplies category is closest to",
+   "options": [
+    "18.0",
+    "16.5",
+    "13.5",
+    "12.5"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The total sales from products in the office supply category in 2019 is :\nSum of sales of :\nBinders: 3.6 million\nArt : 0.4 million.\nAppliances:  1.9 million\nEnvelops: 0.3 million\nFasteners: 0.1 million\nLabels: 0.2 million\nPaper = 1.5 million.\nStorage: 4.3 million.\nSupplies: 1.1 million.\nThe sum of sales of these products = 3.6+0.4+1.9+0.3+0.1+0.2+1.5+4.3+1.1 = 13.4 million.\nThe closest among the option is 13.5 million."
+  }
+ ]
+}

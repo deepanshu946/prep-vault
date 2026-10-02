@@ -1,0 +1,448 @@
+{
+ "url": "https://edurev.in/test/26342",
+ "title": "Test Level 1: Permutation & Combination - 2",
+ "course": "CAT Exam › CAT Tests › Level-wise Tests for CAT › Test Level 1: Permutation & Combination - 2 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The number of squares in a board having 10 rows and 9 columns is",
+   "options": [
+    "$^{10}$P$_{2}$ × $^{9}$C$_{2}$",
+    "$^{10}$P$_{2}$ × $^{9}$P$_{2}$",
+    "330",
+    "460"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of squares in a board having m rows and n columns (m ≥ n) = m × n + (m - 1) × (n - 1) + (m - 2) × (n - 2) ... (m - n + 1) × 1\nHere, m = 10 and n = 9\nNumber of squares = 10 × 9 + 9 × 8 + 8 × 7 + 7 × 6 + 6 × 5 + 5 × 4 + 4 × 3 + 3 × 2 + 2 × 1\n= 90 + 72 + 56 + 42 + 30 + 20 + 12 + 6 + 2 = 330"
+  },
+  {
+   "n": 2,
+   "stem": "Find the last digit of the sum 1! + 2! + 3! + ………… + 100!.",
+   "options": [
+    "1",
+    "0",
+    "3",
+    "2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1! = 1\n2! = 2\n3! = 6\n4! = 24\n5! = 120\n6! = 6 x 5! = shall always have 0 in the unit's place.\nAnd the same is the case for 7!, 8! and the succeeding factorials.\nHence, unit's digit shall be the unit's digit in 1 + 2 + 6 + 24 + 0 = 3."
+  },
+  {
+   "n": 3,
+   "stem": "Two packs of 52 cards are shuffled together. The number of ways in which a man can be dealt 26 cards, so that he does not get two cards of the same suit and same denominations is",
+   "options": [
+    "$^{52}$C$_{26}$ . 2$^{26}$",
+    "$^{104}$C$_{26}$",
+    "$^{52}$C$_{26}$",
+    "2 $^{52}$C$_{26}$"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "26 cards can be chosen out of 52 cards in $^{52}$C$_{26}$ ways. There are two ways in which each card can be dealt, either from the first pack or from the second.\nTotal number of ways = $^{52}$C$_{26}$ . 2$^{26}$"
+  },
+  {
+   "n": 4,
+   "stem": "In how many ways will a particular person be found among those six if six persons are to be selected out of ten?",
+   "options": [
+    "$^{9}$P$_{5}$",
+    "$^{10}$P$_{6}$",
+    "$^{10}$C$_{5}$",
+    "None of these"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We require that the particular person is found in every group of 6 people out of a total of 10. As this person is common to all groups of 6, we will have to consider the number of ways of choosing the remaining 5 persons out of the other 9. This can be done in $^{9}$C$_{5}$ ways = 126 ways."
+  },
+  {
+   "n": 5,
+   "stem": "A 7-character code is such that only even digits occur at even places and only odd digits occur at odd places, e.g. 1436789. How many such codes can be made from digits 1-9, if repetition of digits is allowed?",
+   "options": [
+    "(5)$^{4}$ × (5)$^{3}$",
+    "(4)$^{4}$ × (5)$^{3}$",
+    "(5)$^{4}$ × (4)$^{3}$",
+    "(5)$^{4}$ × (4)$^{5}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Odd digits: 1, 3, 5, 7, and 9\nEven digits: 2, 4, 6, and 8\nNumber of ways to fill an odd place = 5\nNumber of ways to fill an even place = 4\n\nTherefore,\nTotal number of cases = (5)$^{4}$ × (4)$^{3}$"
+  },
+  {
+   "n": 6,
+   "stem": "Five boxes are numbered from 1 to 5. A ball is to be placed in each box and balls of three different colours Red, Blue and Green are available. After this, a code is generated as *****, where the first * represents the first letter of colour of the ball in that box, and so on so forth (e.g. RBBGR and RBBRG are two different codes). How many different codes will result?",
+   "options": [
+    "15",
+    "53",
+    "3$^{5}$",
+    "5!"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For every box, we have three different possibilities of colours.\nTherefore, total number of possibilities = 3 × 3 × 3 × 3 × 3"
+  },
+  {
+   "n": 7,
+   "stem": "If $^{10}$P$_{5}$ × $^{4}$P$_{3}$ = $^{6}$P$_{5}$ × X × 2, then X is",
+   "options": [
+    "$^{8}$P$_{2}$",
+    "$^{8}$P$_{3}$",
+    "$^{9}$P$_{3}$",
+    "$^{9}$P$_{2}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "$^{10}$P$_{5}$ × $^{4}$P$_{3}$ = $^{6}$P$_{5}$ × X × 2\n10 × 9 × 8 × 7 × 6 × 4 × 3 × 2 = 6 × 5 × 4 × 3 × 2 × X × 2\n9 × 8 × 7 = X then X = $^{9}$P$_{3}$"
+  },
+  {
+   "n": 8,
+   "stem": "What is the difference between total number of arrangements when 10 members are arranged in a row and in a circle?",
+   "options": [
+    "8 × 9!",
+    "10 × 9!",
+    "9 × 9!",
+    "9 × 8!"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of arrangements when n members are arranged in a row = n!\nTotal number of arrangements when n members are arranged in a circle = (n - 1)!\nDifference = n! - (n - 1)!\nDifference = 10! - 9!"
+  },
+  {
+   "n": 9,
+   "stem": "How many numbers lying between 600 and 700 can be formed with the digits 0-9, where 7 occurs at exactly one of the positions (repetition is allowed)?",
+   "options": [
+    "18",
+    "63",
+    "16",
+    "54"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let 7 occur in the units place. So, the units digit can be placed in 1 way. The tens digit can be placed by the rest of 9 numbers. The hundreds digit can be placed by 6 only, i.e. one way.\nAs the numbers are between 600 and 700, number of ways = 1 × 9 × 1 = 9\nNow, let 7 occur in the tens place. The units place can be filled by any of the numbers from 0-9 except 7.\nThe hundreds place can be filled in one way (by only 6). So, total 9 ways. 7 can't occur in the hundreds place.\n∴ Total number of ways in which numbers can be formed = 9 + 9 = 18"
+  },
+  {
+   "n": 10,
+   "stem": "In how many ways can 6 awards be distributed among 9 actors, if each actor can get any number of awards?",
+   "options": [
+    "6$^{9}$",
+    "9$^{6}$",
+    "$^{9}$P$_{6}$",
+    "6!"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For 1st award: We have 9 options to distribute.\nAnd for 2nd award: Again we have 9 options to distribute (Any actor can get any number of award)\nSimilarly for each others we have 9 options.\nTotal number of ways when repetition is allowed = 9 × 9 × 9 × 9 × 9 × 9 = 9$^{6}$\nSo, total number of ways of distributing the awards = 9$^{6}$"
+  },
+  {
+   "n": 11,
+   "stem": "There are 6 black balls and 4 white balls in a box. In how many ways can 4 balls be selected, in which there is at least one white ball?",
+   "options": [
+    "195",
+    "190",
+    "180",
+    "185"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Selecting 4 balls out of 10 balls having at least 1 white ball = Selecting 4 balls out of 10 balls - Selecting 4 balls out of 10 balls having no white ball\n= $^{10}$C$_{4}$ - $^{6}$C$_{4}$   \n\n= 210 - 15 = 195"
+  },
+  {
+   "n": 12,
+   "stem": "An apparel shop has 15 different shades of T-shirts and 35 different shades of shorts. In how many different ways can one buy two items containing only one shade of T-shirt and one shade of shorts?",
+   "options": [
+    "50",
+    "125",
+    "425",
+    "525"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For every single shade of a T-shirt, one can make 35 distinct pairs with differently shaded shorts. Since there are 15 shades of T-shirts, number of ways = 15 × 35 = 525"
+  },
+  {
+   "n": 13,
+   "stem": "How many numbers of 3 digits can be formed with the digits 1, 2, 3, 4, 5 (repetition of digits not allowed)?",
+   "options": [
+    "125",
+    "120",
+    "60",
+    "150"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct option is C 60\nThree digits can be formed in\n$^{5}$P$_{3}$ ways that is\n5!/(5-3)! = 60"
+  },
+  {
+   "n": 14,
+   "stem": "In how many ways can a person send invitation cards to 6 of his friends if he has four servants to distribute the cards?",
+   "options": [
+    "6$^{4}$",
+    "4$^{6}$",
+    "24",
+    "120"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Each invitation card can be sent in 4 ways. Thus, 4 × 4 × 4 × 4 × 4 × 4 = 4$^{6}$."
+  },
+  {
+   "n": 15,
+   "stem": "In how many ways can 7 Indians, 5 Pakistanis and 6 Dutch be seated in a row so that all persons of the same nationality sit together?",
+   "options": [
+    "3!",
+    "7!5!6!",
+    "3!.7!.5!.6!",
+    "182"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to assume that the 7 Indians are 1 person, so also for the 6 Dutch and the 5 Pakistanis. These 3 groups of people can be arranged amongst themselves in 3! ways. Also, within themselves the 7 Indians the 6 Dutch and the 5 Pakistanis can be arranged in 7!, 6! And 5! ways respectively. Thus, the answer is 3! × 7! × 6! × 5!."
+  },
+  {
+   "n": 16,
+   "stem": "There are 4 qualifying examinations to enter into Oxford University: RAT, BAT, SAT, and PAT. An Engineer cannot go to Oxford University through BAT or SAT. A CA on the other hand can go to the Oxford University through the RAT, BAT & PAT but not through SAT. Further there are 3 ways to become a CA(viz., Foundation, Inter & Final). Find the ratio of number of ways in which an Engineer can make it to Oxford University to the number of ways a CA can make it to Oxford University.",
+   "options": [
+    "3:2",
+    "2:3",
+    "2:9",
+    "9:2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "An engineer can make it through in 2 ways, while a CA can make it through in 3 ways. Required ratio is 2:3. Option (b) is correct."
+  },
+  {
+   "n": 17,
+   "stem": "If $^{n}$C$_{3}$ = $^{n}$C$_{8}$, find n.",
+   "options": [
+    "11",
+    "12",
+    "14",
+    "10"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Use the property $^{n}$C$_{r}$ = $^{n}$C$_{n-r}$ to see that the two values would be equal at n = 11 since $^{11}$C$_{3}$ = $^{11}$C$_{8}$."
+  },
+  {
+   "n": 18,
+   "stem": "In how many ways can the letters of the word PATNA be rearranged?",
+   "options": [
+    "60",
+    "120",
+    "119",
+    "59"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Rearrangements do not count the original arrangements. Thus, 5!/2! – 1 = 59 ways of rearranging the letters of PATNA."
+  },
+  {
+   "n": 19,
+   "stem": "If $^{10}$P$_{r}$ = 720, find r.",
+   "options": [
+    "4",
+    "5",
+    "3",
+    "6"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "$^{10}$P$_{3}$ would satisfy the value given as $^{10}$P$_{3}$ = 10 × 9 × 8 = 720."
+  },
+  {
+   "n": 20,
+   "stem": "How many numbers of four digits can be formed with the digits 0, 1, 2, 3 (repetition of digits being allowed?",
+   "options": [
+    "12",
+    "108",
+    "256",
+    "192"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "3 × 4 × 4 × 4 = 192"
+  }
+ ]
+}

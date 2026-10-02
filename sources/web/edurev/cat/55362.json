@@ -1,0 +1,232 @@
+{
+ "url": "https://edurev.in/test/55362",
+ "title": "Test: Logarithm- 1",
+ "course": "CAT Exam › CAT Tests › Quantitative Aptitude (Quant) › Test: Logarithm- 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If log$_{2}$ x + log$_{x}$ 16 = 5, what is the sum of all possible values of x?",
+   "options": [
+    "16",
+    "18",
+    "20",
+    "24"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given equation:\nlog₂ x + logₓ 16 = 5\nUsing the property logₐ(bⁿ) = n logₐ b, we can write logₓ 16 as logₓ(2⁴) = 4 logₓ 2.\nSo, the equation becomes:\nlog₂ x + 4 logₓ 2 = 5\nUsing the base change formula, logₓ 2 = 1 / log₂ x. The equation transforms to:\nlog₂ x + 4 / (log₂ x) = 5\nLet log₂ x = t. Then the equation is:\nt + 4/t = 5\nMultiplying both sides by t (where t ≠ 0):\nt² + 4 = 5t\nt² - 5t + 4 = 0\nFactoring the quadratic equation:\n(t - 1)(t - 4) = 0\nThus, t = 1 or t = 4.\nCase 1: If t = 1\nlog₂ x = 1 ⇒ x = 2¹ = 2\nCase 2: If t = 4\nlog₂ x = 4 ⇒ x = 2⁴ = 16\nBoth x = 2 and x = 16 satisfy the conditions for the base and argument of the logarithms (x > 0 and x ≠ 1).\nThe sum of all possible values of x is:\n2 + 16 = 18"
+  },
+  {
+   "n": 2,
+   "stem": "Find the sum of all possible values of x that satisfy the equation log$_{x}$(2) × log$_{x/16}$(2) = log$_{x/64}$(2).",
+   "options": [
+    "10",
+    "14",
+    "12",
+    "16"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given equation:\nlogₓ(2) × log_{x/16}(2) = log_{x/64}(2)\nUsing the base change property logₐ b = 1 / log_b a, we can rewrite each term:\n[1 / log₂(x)] × [1 / log₂(x/16)] = 1 / log₂(x/64)\nUsing the division property of logarithms log₂(a/b) = log₂ a - log₂ b:\nlog₂(x/16) = log₂ x - log₂ 16 = log₂ x - 4\nlog₂(x/64) = log₂ x - log₂ 64 = log₂ x - 6\nSubstitute these back into the equation:\n1 / [log₂ x × (log₂ x - 4)] = 1 / (log₂ x - 6)\nLet t = log₂ x. The equation becomes:\n1 / [t(t - 4)] = 1 / (t - 6)\nEquating the denominators (since both numerators are 1):\nt(t - 4) = t - 6\nt² - 4t = t - 6\nt² - 5t + 6 = 0\nFactoring the quadratic equation:\n(t - 2)(t - 3) = 0\nThus, t = 2 or t = 3.\nCase 1: t = 2\nlog₂ x = 2 ⇒ x = 2² = 4\nCase 2: t = 3\nlog₂ x = 3 ⇒ x = 2³ = 8\nBoth values x = 4 and x = 8 are valid because they satisfy x > 0, x ≠ 1, x/16 ≠ 1, and x/64 ≠ 1.\nThe sum of all possible values of x is:\n4 + 8 = 12"
+  },
+  {
+   "n": 3,
+   "stem": "If x and y are positive real numbers such that log$_{5}$(x + y) + log$_{5}$(x - y) = 3 and log$_{2}$ y - log$_{2}$ x = 1 - log$_{2}$ 3, then what is the value of x + y?",
+   "options": [
+    "15",
+    "25",
+    "30",
+    "125"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the first equation:\nlog₅(x + y) + log₅(x - y) = 3\nUsing the property logₐ m + logₐ n = logₐ(mn), we can combine the terms:\nlog₅[(x + y)(x - y)] = 3\nlog₅(x² - y²) = 3\nConverting to exponential form:\nx² - y² = 5³\nx² - y² = 125   ... (Equation 1)\nNow, given the second equation:\nlog₂ y - log₂ x = 1 - log₂ 3\nUsing the property logₐ m - logₐ n = logₐ(m/n), and recognizing that 1 = log₂ 2:\nlog₂(y/x) = log₂ 2 - log₂ 3\nlog₂(y/x) = log₂(2/3)\nSince the logarithmic function is one-to-one, we have:\ny/x = 2/3 ⇒ y = 2x/3\nSubstitute y = 2x/3 into Equation 1:\nx² - (2x/3)² = 125\nx² - 4x²/9 = 125\n(9x² - 4x²) / 9 = 125\n5x² / 9 = 125\nx² = 125 × (9/5)\nx² = 25 × 9 = 225\nSince x is a positive real number, x = 15.\nNow substitute x = 15 back to find y:\ny = 2(15)/3 = 10\nWe need to find the value of x + y:\nx + y = 15 + 10 = 25"
+  },
+  {
+   "n": 4,
+   "stem": "If log$_{3}$ x + log$_{9}$ x + log$_{27}$ x + log$_{81}$ x = 25/4, what is the value of x?",
+   "options": [
+    "9",
+    "81",
+    "27",
+    "243"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given equation:\nlog₃ x + log₉ x + log₂₇ x + log₈₁ x = 25/4\nWe can express all bases as powers of 3: 9 = 3², 27 = 3³, and 81 = 3⁴.\nUsing the base power property log_{aⁿ} x = (1/n) logₐ x, we rewrite each term:\nlog₃ x + log_{3²} x + log_{3³} x + log_{3⁴} x = 25/4\nlog₃ x + (1/2)log₃ x + (1/3)log₃ x + (1/4)log₃ x = 25/4\nFactor out log₃ x:\n(1 + 1/2 + 1/3 + 1/4) log₃ x = 25/4\nTo add the fractions, find a common denominator, which is 12:\n(12/12 + 6/12 + 4/12 + 3/12) log₃ x = 25/4\n(25/12) log₃ x = 25/4\nMultiply both sides by 12/25:\nlog₃ x = (25/4) × (12/25)\nlog₃ x = 12/4\nlog₃ x = 3\nConverting to exponential form:\nx = 3³ = 27"
+  },
+  {
+   "n": 5,
+   "stem": "If x and y are real numbers such that 2 log(2y - 3x) = log x + log y, find the value of x/y.",
+   "options": [
+    "1",
+    "9/4",
+    "4/9",
+    "2/3"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given equation:\n2 log(2y - 3x) = log x + log y\nUsing the property m log a = log(a²), we can write:\nlog((2y - 3x)²) = log(xy)\nSince the logarithmic function is one-to-one, we equate the arguments:\n(2y - 3x)² = xy\nExpanding the left side:\n4y² - 12xy + 9x² = xy\n9x² - 13xy + 4y² = 0\nSince y > 0 (for log y to be defined), we can divide the entire equation by y²:\n9(x/y)² - 13(x/y) + 4 = 0\nLet x/y = t:\n9t² - 13t + 4 = 0\n9t² - 9t - 4t + 4 = 0\n9t(t - 1) - 4(t - 1) = 0\n(9t - 4)(t - 1) = 0\nThus, t = 4/9 or t = 1, meaning x/y = 4/9 or x/y = 1.\nCase 1: If x/y = 1, then x = y.\nSubstitute x = y into the argument of the logarithm in the original equation: 2y - 3x = 2x - 3x = -x.\nFor the logarithm to be defined, we must have -x > 0, which implies x < 0.\nHowever, the original equation also contains log x, which requires x > 0.\nThis is a contradiction, so x cannot be equal to y. Therefore, x/y = 1 is rejected.\nCase 2: x/y = 4/9.\nHence, the value of x/y is 4/9."
+  },
+  {
+   "n": 6,
+   "stem": "If log$_{a}$(ab) = x, then what is the value of log$_{b}$(ab) in terms of x, given that a and b are positive real numbers other than 1?",
+   "options": [
+    "x / (x - 1)",
+    "(x - 1) / x",
+    "x / (x + 1)",
+    "(x + 1) / x"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given equation:\nlogₐ(ab) = x\nUsing the product property of logarithms log(mn) = log m + log n, we expand the left side:\nlogₐ(a) + logₐ(b) = x\nSince logₐ(a) = 1, we have:\n1 + logₐ(b) = x\nlogₐ(b) = x - 1\nUsing the base change property log_b(a) = 1 / logₐ(b), we get:\nlog_b(a) = 1 / (x - 1)\nWe are asked to find the value of log_b(ab). Expand it similarly:\nlog_b(ab) = log_b(a) + log_b(b)\nSince log_b(b) = 1, this becomes:\nlog_b(ab) = log_b(a) + 1\nSubstitute the expression for log_b(a) that we found:\nlog_b(ab) = 1 / (x - 1) + 1\nTo add these terms, find a common denominator:\nlog_b(ab) = 1 / (x - 1) + (x - 1) / (x - 1)\nlog_b(ab) = (1 + x - 1) / (x - 1)\nlog_b(ab) = x / (x - 1)"
+  },
+  {
+   "n": 7,
+   "stem": "How many integer values of x satisfy the inequality log$_{3}$(x$^{2}$ - 7x + 12) < 1?",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given inequality:\nlog₃(x² - 7x + 12) < 1\nFor the logarithm to be valid, its argument must be strictly positive. Also, since the base 3 is greater than 1, raising both sides to the power of 3 preserves the inequality sign.\nThis gives us a compound inequality:\n0 < x² - 7x + 12 < 3¹\nLet's split this into two parts and solve them separately.\nPart 1: The argument must be positive\nx² - 7x + 12 > 0\n(x - 3)(x - 4) > 0\nThe solution to this quadratic inequality is x < 3 or x > 4.\nPart 2: The logarithmic inequality\nx² - 7x + 12 < 3\nx² - 7x + 9 < 0\nWe find the roots of the equation x² - 7x + 9 = 0 using the quadratic formula:\nx = [7 ± √(49 - 36)] / 2 = (7 ± √13) / 2\nSince √13 is approximately 3.6, the roots are roughly:\n(7 - 3.6) / 2 ≈ 1.7\n(7 + 3.6) / 2 ≈ 5.3\nSo, the solution to this inequality is:\n(7 - √13)/2 < x < (7 + √13)/2\nOr approximately: 1.7 < x < 5.3\nCombining the conditions:\nWe need to find values of x that satisfy both conditions:\n1) x < 3 or x > 4\n2) 1.7 < x < 5.3\nThe intersection of these ranges gives two valid intervals for x:\n1.7 < x < 3   OR   4 < x < 5.3\nSince we are looking for integer values of x:\nIn the interval (1.7, 3), the only integer is x = 2.\nIn the interval (4, 5.3), the only integer is x = 5.\nThus, there are exactly 2 integer values of x that satisfy the inequality."
+  },
+  {
+   "n": 8,
+   "stem": "If log$_{2}$(5 + log$_{3}$ a) = 3 and log$_{5}$(4a + 12 + log$_{2}$ b) = 3, what is the value of a + b?",
+   "options": [
+    "41",
+    "51",
+    "59",
+    "67"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the first equation:\nlog₂(5 + log₃ a) = 3\nConverting from logarithmic to exponential form:\n5 + log₃ a = 2³\n5 + log₃ a = 8\nlog₃ a = 3\na = 3³ = 27\nNow, given the second equation:\nlog₅(4a + 12 + log₂ b) = 3\nConverting from logarithmic to exponential form:\n4a + 12 + log₂ b = 5³\n4a + 12 + log₂ b = 125\nSubstitute the value of a = 27 into this equation:\n4(27) + 12 + log₂ b = 125\n108 + 12 + log₂ b = 125\n120 + log₂ b = 125\nlog₂ b = 5\nb = 2⁵ = 32\nWe need to find the value of a + b:\na + b = 27 + 32 = 59"
+  },
+  {
+   "n": 9,
+   "stem": "If x and y are positive real numbers such that log$_{x}$ (x$^{2}$ + 12) = 4 and 3log$_{y}$ x = 1, then x + y equals?",
+   "options": [
+    "11",
+    "68",
+    "20",
+    "10"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, log$_{x}$ (x$^{2}$ + 12) = 4\n⇒ x$^{2}$ + 12 = x$^{4}$ \n⇒ a + 12 = a$^{2}$     [Take x$^{2}$ = a]\n⇒ a$^{2}$ – a – 12 = 0\n⇒ (a – 4)(a + 3) = 0\n⇒ a = -3 or 4.        [a = x$^{2}$ cannot be negative hence -3 is rejected]\n⇒ x$^{2}$ = 4 \n⇒ x = ± 2        [x = -2 is rejected as log is not defined for negative numbers]\n⇒ x = 2\nAlso, 3log$_{y}$ x = 1\n⇒ 3log$_{y}$ 2 = 1\n⇒ log$_{y}$ 2$^{3}$ = 1\n⇒ 2$^{3}$ = y$^{1}$ \n⇒ y = 8\n∴ x + y = 2 + 8 = 10\nHence, option (d)."
+  },
+  {
+   "n": 10,
+   "stem": "For a real number x, ⟦0⟧  are in arithmetic progression, then the common difference is",
+   "options": [
+    "log$_{4 }$(3/2)",
+    "log$_{4 }$(7/2)",
+    "log$_{4}$ 7",
+    "log$_{4}$(23/2)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/73a40eed-d005-44e9-81bd-6f430d16cc08_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/73a40eed-d005-44e9-81bd-6f430d16cc08_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given, \n⇒ 1/2, log$_{4 }$(2$^{x}$ - 9) and log$_{4}$ (2$^{x}$ + 17/2) are in AP\n⇒ 2 × log$_{4}$ (2$^{x}$ - 9) = 1/2 + log$_{4}$ (2$^{x}$ + 17/2)\n⇒ log$_{4}$ (2$^{x}$ - 9)$^{2}$ = log$_{4}$ 2 + log$_{4}$ (2$^{x}$ + 17/2)\n⇒ log$_{4}$ (2$^{x}$ - 9)$^{2}$ = log$_{4}$ 2 + log$_{4}$ (2$^{x}$ + 17/2)\n⇒ log$_{4}$ (2$^{x}$ - 9)$^{2}$ = log$_{4}$ 2 × (2$^{x}$ + 17/2)\n⇒ (2$^{x}$ - 9)$^{2}$ = 2 × (2$^{x}$ + 17/2)\n⇒ (a - 9)$^{2}$ = 2a + 17    [Assuming 2$^{x}$ = a]\n⇒ a$^{2}$ - 18a + 81 = 2a + 17\n⇒ a$^{2}$ - 20a + 64 = 0\n⇒ (a - 16)(a - 4) = 0\n⇒ a = 2$^{x}$ = 16   [4 is rejected as (a - 9) cannot be negative]\nNow the first term of the AP = 1/2 and\nsecond term of the AP = log$_{4 }$(2$^{x}$ - 9) = log$_{4 }$(16 - 9) = log$_{4 }$7\nCommon difference = log$_{4 }$7 - 1/2 = log$_{4 }$7 - log$_{4 }$2 = log$_{4 }$7/2\nHence, option (a)."
+  }
+ ]
+}

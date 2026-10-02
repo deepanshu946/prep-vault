@@ -1,0 +1,448 @@
+{
+ "url": "https://edurev.in/test/4762",
+ "title": "Practice Test: Number System- 2",
+ "course": "UPSC Exam › UPSC Tests › CSAT Preparation › Practice Test: Number System- 2 - UPSC MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The HCF of two numbers is 11 and their LCM is 616. If one of the numbers is 77, find the other number.",
+   "options": [
+    "81",
+    "89",
+    "88",
+    "45"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Calculation:\nLet the second number be m.\nUsing the relationship between HCF, LCM, and the numbers, we have:\n m × 77 = 11 × 616\n Solving for m: m = 616 / 7\n m = 88\nTherefore, the second number is 88."
+  },
+  {
+   "n": 2,
+   "stem": "What is the total number of 3-digit numbers that have two or more consecutive identical digits?",
+   "options": [
+    "171",
+    "170",
+    "90",
+    "180"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The total number of 3 digit numbers which have two or more consecutive digits identical is:\nTo find the count of three-digit numbers with identical consecutive digits, consider the following:\n In each set of 100 numbers, there are 10 numbers where the tens and unit digits are the same.\n Additionally, there are 10 numbers where the hundreds and tens digits are the same.\n However, one number in each set (like 111, 222, etc.) has all three digits identical.\nThis means there are exactly (10 + 10 - 1) = 19 numbers in each set of 100.\nSince there are 9 such sets of numbers (from 100 to 999), the total is:\n19 × 9 = 171\nAlternatively:\nUse the formula:\n9 × 10 × 10 - 9 × 9 × 9 = 900 - 729 = 171"
+  },
+  {
+   "n": 3,
+   "stem": "What is the remainder when 2$^{100}$ is divided by 7?",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "6"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the remainder when 2$^{100}$ is divided by 7, we can use the pattern of powers of 2 modulo 7.\nLet's check the first few powers of 2 modulo 7:\n 2$^{1}$ ≡ 2 (mod 7)\n 2$^{2}$ ≡ 4 (mod 7)\n 2$^{3}$ ≡ 8 ≡ 1 (mod 7)\nSince 2$^{3}$ ≡ 1 (mod 7), the remainders repeat in a cycle of 3.\nWe can write the exponent 100 as a multiple of 3 plus a remainder:\n100 = 3 × 33 + 1\nTherefore, we can rewrite 2$^{100}$ as:\n2$^{100}$ = 2$^{3 × 33 + 1}$ = (2$^{3}$)$^{33}$ × 2$^{1}$\nSubstitute 2$^{3}$ ≡ 1 (mod 7):\n2$^{100}$ ≡ (1)$^{33}$ × 2 (mod 7)\n2$^{100}$ ≡ 1 × 2 ≡ 2 (mod 7)\nThus, the remainder is 2."
+  },
+  {
+   "n": 4,
+   "stem": "Two players A and B are playing a game where they place '+' and '-' signs between any two consecutive integers from 1 to 100. Player A starts by placing a '+' sign anywhere between two integers. They take turns placing either a '+' or '-' sign until all positions are filled. If the final result of the expression is even, A wins; if odd, B wins. Who will win at the end?",
+   "options": [
+    "The result will always be an odd integer.",
+    "B",
+    "Either A or B",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A and B are playing a game with integers from 1 to 100, placing signs between them. A starts by putting a plus sign. The result is determined by whether the final sum is even or odd. If even, A wins; if odd, B wins.\nThe analysis of the game is as follows:\n All numbers from 1 to 100 include 50 odd numbers.\n Adding any two odd numbers results in an even number.\n The sum of 50 odd numbers will also be even.\nTherefore, no matter how the signs are placed, the result will always be even. Thus, A will always win the game."
+  },
+  {
+   "n": 5,
+   "stem": "How many divisors of 10$^{5}$ will have at least one zero at their end?",
+   "options": [
+    "9",
+    "12",
+    "15",
+    "25"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the number of divisors of 10$^{5}$ that have at least one zero at their end, we first express 10$^{5}$ in its prime factorization.\nStep 1: Prime factorization of 10$^{5}$\n10$^{5}$ = (2 × 5)$^{5}$ = 2$^{5}$ × 5$^{5}$\nAny divisor of 10$^{5}$ must be of the form 2$^{a}$ × 5$^{b}$, where 0 ≤ a ≤ 5 and 0 ≤ b ≤ 5.\nStep 2: Condition for ending with at least one zero\nA number ends with at least one zero if it is a multiple of 10. To be a multiple of 10, the divisor must have at least one factor of 2 and at least one factor of 5 in its prime factorization.\nTherefore, for the divisor 2$^{a}$ × 5$^{b}$ to end in at least one zero, we must have:\n a ≥ 1 (which means a can be 1, 2, 3, 4, or 5)\n b ≥ 1 (which means b can be 1, 2, 3, 4, or 5)\nStep 3: Count the combinations\nThere are 5 possible choices for a and 5 possible choices for b.\nTotal number of such divisors = 5 × 5 = 25."
+  },
+  {
+   "n": 6,
+   "stem": "Find the remainder when 4$^{96}$ is divided by 6.",
+   "options": [
+    "0",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Find the remainder when 4$^{96}$ is divided by 6.\nTo solve this, we can express the calculation in a different form:\n Rewrite as (6 - 2)$^{96}$ / 6.\n The remainder depends only on the powers of -2.\n This simplifies to (-2)$^{96}$ / 6.\n Further, this is the same as ([-2]$^{4}$)$^{24}$ / 6, which equals (16)$^{24}$ / 6.\nNext, we consider:\n (16 * 16 * 16 * ... * 16) (24 times) / 6.\n Dividing each 16 by 6 always gives a remainder of 4.\nThus, we can express it as:\n (4 * 4 * 4 * ... * 4) (24 times) / 6.\nTherefore, the required remainder is 4.\nNOTE: When 4 has an even number of powers, it will always give a remainder of 4 when divided by 6."
+  },
+  {
+   "n": 7,
+   "stem": "Tatto, Tappo, and Bubbly were solving problems from a problem book. Each solved exactly 60 problems, but they solved only 100 problems altogether. Any problem is known as \"easy\" if it was solved by all of them, and \"difficult\" if it was solved by only one of them. What is the difference between the number of \"difficult\" problems and the number of \"easy\" problems?",
+   "options": [
+    "20",
+    "50",
+    "30",
+    "40"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let:\nE = number of problems solved by all 3 (easy problems),\nM = number of problems solved by exactly 2 of them,\nD = number of problems solved by exactly 1 of them (difficult problems).\n\nBecause there are 100 distinct problems total: E + M + D = 100.\n\nEach person solved 60 problems, so the total number of “solves” is 3 × 60 = 180.\nEach easy problem (solved by all 3) contributes 3 “solves.”\nEach problem solved by exactly 2 people contributes 2 “solves.”\nEach difficult problem (solved by exactly 1) contributes 1 “solve.”\nHence: 3E + 2M + D = 180.\n\nFrom E + M + D = 100, we can write M = 100 − E − D.Substitute into 3E + 2M + D = 180:\n3E + 2(100 − E − D) + D = 1803E + 200 − 2E − 2D + D = 180(3E − 2E) + (−2D + D) + 200 = 180E − D + 200 = 180E − D = −20D − E = 20.\n\nSo, the difference between the number of difficult problems and easy problems (D − E) is 20."
+  },
+  {
+   "n": 8,
+   "stem": "There are 50 integers a1, a2, ..., a50, not all of them necessarily different. Let the greatest integer of these 50 integers be referred to as G, and the smallest integer be referred to as L. The integers a1 through a24 form sequence S1, and the rest form sequence S2. Each member of S1 is less than or equal to each member of S2. Every element of S1 is made greater than or equal to every element of S2 by adding an integer x to each element of S1. What is the minimum value that x can take?",
+   "options": [
+    "210",
+    "the smallest value of S2",
+    "the largest value of S2",
+    "(G - L)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The smallest integer in the series is 1 and the greatest is 50. To ensure that every element of S1 is greater than or equal to each element of S2, we need to add a number x to each element of S1. The minimum value of x must be:\n Calculated as follows: the smallest element 1 plus the difference between the greatest and smallest integers, which is (G - L).\n This results in 49 since 50 - 1 = 49.\nTherefore, the correct answer is (G - L).\nFor example, if the integers from a1 to a50 are 1, 2, 3, ... , 50:\n S1 consists of 1, 2, 3, ..., 24,\n S2 consists of 25, 26, ..., 50."
+  },
+  {
+   "n": 9,
+   "stem": "Srini wrote his class 10th board examination this year. When the result came out, he searched for his hall ticket to see his roll number but could not trace it. He could remember only the first three digits of the 6-digit number as 267. His father, however, remembered that the number was divisible by 11. His mother gave the information that the number was also divisible by 13. They tried to recollect the number when all of a sudden Srini told that the number was a multiple of 7. What was the unit digit of the number?",
+   "options": [
+    "5",
+    "7",
+    "2",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "His roll number must meet specific criteria: it starts with 267 and is divisible by both 11 and 13, as well as being a multiple of 7.\nTo find the unit digit of this number, we can follow these steps:\n The full roll number can be expressed as 267xxx, where xxx represents the last three digits.\n The number 267xxx must be divisible by 1001 (since 1001 = 7 × 11 × 13).\n Next, we check the multiples of 1001 that start with 267:\nCalculating the first few multiples of 1001:\n 1001 × 267 = 267267\n 1001 × 268 = 268268\nOnly 267267 fits the criteria of starting with 267.\nFinally, the unit digit of 267267 is 7."
+  },
+  {
+   "n": 10,
+   "stem": "When 7179 and 9699 are divided by another natural number N , remainder obtained is same. How many values of N will be ending with one or more than one zeroes?",
+   "options": [
+    "24",
+    "124",
+    "18",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given that when 7179 and 9699 are divided by a natural number N, the remainder obtained is the same. This means that 7179 - 9699 must be divisible by N.\nFirst, calculate the difference between 9699 and 7179:\n9699 - 7179 = 2520\nNow, we need to find the divisors of 2520 that end with one or more zeros. ie multiples of 10.\nStep 1: Find the divisors of 2520.\n2520 = 2^3 × 3^2 × 5 × 7\nl number of divisors is given by the product of one plus each of the exponents in the prime factorization:\n(3 + 1) × (2 + 1) × (1 + 1) × (1 + 1) = 4 × 3 × 2 × 2 = 48\nSo, 2520 has 48 divisors in total.\nStep 2: Find divisors of 2520 that are multiples of 10\n.To be a multiple of 10, the divisor must include at least one factor of 2 and one factor of 5.\nFrom the prime factorization of 2520, we know that there are 3 factors of 2 and 1 factor of 5, so the divisors of 2520 that are multiples of 10 must include at least one 2 and one 5.\nthe remaining factors after we take out one factor of 2 and one factor of 5 from the prime factorization of 2520:\n2520 / 10 = 2^2 × 3^2 × 7\nThe number of divisors of 2^2 × 3^2 × 7 is:\n(2 + 1) × (2 + 1) × (1 + 1) = 3 × 3 × 2 = 18\nSo, there are 18 divisors of 2520 that are multiples of 10.\nStep 3: Conclusion The number of values of N that end with one or more zeros is 18.\nThus, the correct answer is:\nc) 18."
+  },
+  {
+   "n": 11,
+   "stem": "If the product of two numbers is 180 and the sum of their squares is 369, then what is the sum of the numbers?",
+   "options": [
+    "32",
+    "28",
+    "27",
+    "More than one of the above"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the sum of two numbers given their product and the sum of their squares:\nLet the two numbers be x and y.\nThe product of the numbers: xy = 180\nThe sum of their squares: x$^{2}$ + y$^{2}$ = 369\nWe can use the identity:\nx$^{2}$ + y$^{2}$ = (x + y)$^{2}$ - 2xy\nSubstituting the known values:\n369 = (x + y)$^{2}$ - 2(180)\n369 = (x + y)$^{2}$ - 360\nRearranging gives:\n(x + y)$^{2}$ = 369 + 360\n(x + y)$^{2}$ = 729\nTaking the square root:\nx + y = 27"
+  },
+  {
+   "n": 12,
+   "stem": "Find the remainder when 73 * 75 * 78 * 57 * 197 * 37 is divided by 34.",
+   "options": [
+    "32",
+    "30",
+    "15",
+    "28"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Remainder,\nTo find the remainder when 73 * 75 * 78 * 57 * 197 * 37 is divided by 34, we can calculate the individual remainders:\n 73 mod 34 = 5\n 75 mod 34 = 7\n 78 mod 34 = 10\n 57 mod 34 = 23\n 197 mod 34 = 27\n 37 mod 34 = 3\nNow, we multiply these remainders:\n(5 * 7 * 10 * 23 * 27 * 3) mod 34\nCalculating step-by-step:\n 5 * 7 = 35 mod 34 = 1\n 1 * 10 = 10\n 10 * 23 = 230 mod 34 = 28\n 28 * 27 = 756 mod 34 = 6\n 6 * 3 = 18\nFinally, we find:\n18 mod 34 = 18\nHowever, we need to recalculate to ensure accuracy.\nUsing the simplified method:\n Remainders: 5, 7, 10, 23, 27, 3\n Product: (1 * -4 * -11 * -7) mod 34\n Calculating gives us: 66 mod 34 = 32\nThus, the required remainder is 32."
+  },
+  {
+   "n": 13,
+   "stem": "Three distinct prime numbers, less than 10, are selected, and all the numbers that can be formed by arranging the digits are considered. The difference between the largest and the smallest number formed is equal to 495. It is also given that the sum of the digits exceeds 13. What is the product of these prime numbers?",
+   "options": [
+    "30",
+    "70",
+    "105",
+    "315"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Prime numbers less than 10 are 2, 3, 5, and 7.\nIf the difference between the largest and smallest number ends in 5, the prime numbers must be 7 and 2 in the last positions.\nThe smallest and largest numbers can be arranged as:\n Smallest: 257\n Largest: 752\nSince the sum of the digits must be greater than 13, x must be 5.\nVerifying:\n 752 - 257 = 495\nThus, the answer is option (B).\nThe product of the numbers is:\n 7 × 5 × 2 = 70"
+  },
+  {
+   "n": 14,
+   "stem": "What is the remainder when the number formed by writing the two-digit number '12' consecutively 300 times (i.e., 121212... up to 600 digits) is divided by 99?",
+   "options": [
+    "18",
+    "81",
+    "54",
+    "36"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to find the remainder when a 600-digit number N = 121212...12 (where \"12\" is written 300 times) is divided by 99.\nStep 1: Use the divisibility rule for 99\nThe divisibility rule for 99 states that a number is divisible by 99 if the sum of its two-digit blocks (taken from right to left) is divisible by 99. To find the remainder when a number is divided by 99, we can simply find the remainder when the sum of its two-digit blocks is divided by 99.\nStep 2: Calculate the sum of the two-digit blocks\nThe given number N consists of the two-digit block \"12\" repeated 300 times.\nSum of the two-digit blocks = 12 + 12 + 12 + ... (300 times)\nSum = 12 × 300 = 3600\nStep 3: Find the remainder when the sum is divided by 99\nNow, we divide 3600 by 99 to find the remainder.\nSince 3600 is also a large number, we can apply the divisibility rule of 99 again to the sum itself:\nTwo-digit blocks of 3600 are 36 and 00.\nSum of these blocks = 36 + 00 = 36.\nAlternatively, by direct division: 3600 = 99 × 36 + 36, which leaves a remainder of 36.\nThus, the required remainder is 36."
+  },
+  {
+   "n": 15,
+   "stem": "Which of the following would always divide a six-digit number of the form ababab?",
+   "options": [
+    "10,101",
+    "11,111",
+    "10,001",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number: ababab\nThis can be represented as:\n abab = ab × 10000 + ab × 100 + ab\n Which simplifies to: ab (10000 + 100 + 1)\n Thus, it becomes: ab × 10101\nSince ab is a common factor, every six-digit number of the form ababab is divisible by 10,101."
+  },
+  {
+   "n": 16,
+   "stem": "Find the unit digit of (76476756749)$^{8754874878}$.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct Answer: A\nExplanation: The unit digit of a number is determined by its last digit.\nFor the number 76476756749, the last digit is 9. We can observe the pattern of the unit digits of powers of 9:\n 9$^{1}$ = 9\n 9$^{2}$ = 81 (unit digit is 1)\n 9$^{3}$ = 729 (unit digit is 9)\n 9$^{4}$ = 6561 (unit digit is 1)\nThe unit digit alternates between 9 and 1. Since 8754874878 is an even number, the unit digit will be 1.\nThus, the correct option is A."
+  },
+  {
+   "n": 17,
+   "stem": "What is the unit digit in the expansion of 17$^{19 × 13}$?",
+   "options": [
+    "2",
+    "3",
+    "7",
+    "9"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the unit digit of 17$^{19 × 13}$, we need to find the unit digit of the base (17) raised to the evaluated power.\nStep 1: Simplify the exponent\nFirst, calculate the product in the exponent: 19 × 13 = 247.\nSo, the expression simplifies to 17$^{247}$.\nStep 2: Use the unit digit cyclicity\nThe unit digit of 17$^{247}$ depends only on the unit digit of its base, which is 7. So, we just need to find the unit digit of 7$^{247}$.\nThe powers of 7 follow a cycle of 4 for their unit digits:\n 7$^{1}$ ends in 7\n 7$^{2}$ ends in 9\n 7$^{3}$ ends in 3\n 7$^{4}$ ends in 1\nStep 3: Find the position in the cycle\nDivide the exponent 247 by the cycle length (4) to find the remainder:\n247 ÷ 4 gives a quotient of 61 and a remainder of 3.\nSince the remainder is 3, the unit digit will be the same as the unit digit of 7$^{3}$.\nAs seen from the cycle, 7$^{3}$ ends in 3.\nTherefore, the unit digit in the expansion of 17$^{19 × 13}$ is 3."
+  },
+  {
+   "n": 18,
+   "stem": "When a number is successively divided by 7, 5, and 4, it leaves remainders of 4, 2, and 3 respectively. What will be the respective remainders when the smallest such number is successively divided by 8, 5, and 6?",
+   "options": [
+    "3, 0, 3",
+    "2, 2, 4",
+    "5, 0, 3",
+    "2, 4, 2"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number can be expressed in the form of (7X + 4), since dividing by 7 yields a remainder of 4.\nUsing a trial and error method, we can determine the number:\n Let X = 17.\n Then, 7X + 4 = 7 × 17 + 4 = 119 + 4 = 123.\nNow, let's check the conditions:\n Dividing 123 by 7: Quotient = 17, Remainder = 4.\n Dividing 17 by 5: Quotient = 3, Remainder = 2.\n Dividing 3 by 4: Remainder = 3.\nAll conditions are satisfied.\nNow, let's find the remainders when 123 is divided by the new numbers:\n Dividing 123 by 8: Quotient = 15, Remainder = 3.\n Dividing 15 by 5: Quotient = 3, Remainder = 0.\n Dividing 3 by 6: Remainder = 3."
+  },
+  {
+   "n": 19,
+   "stem": "Four bells ring together and ring at intervals of 12 seconds, 15 seconds, 20 seconds, and 30 seconds respectively. How many times will they ring together in 8 hours?",
+   "options": [
+    "481",
+    "480",
+    "482",
+    "483"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Four bells ringing together and ring at an interval of 12 sec, 15 sec, 20 sec, and 30 sec respectively. How many times will they ring together in 8 hours?\nThe bells ring at the following intervals:\n 12 seconds\n 15 seconds\n 20 seconds\n 30 seconds\nTo find out how many times they ring together in 8 hours, we first calculate the least common multiple (LCM) of their intervals:\nLCM of (12, 15, 20, 30) = 60 seconds\nThis means the bells ring together once every 60 seconds, or once per minute.\nNow, we can calculate the number of times the bells ring together:\n In 1 minute: 1 time\n In 1 hour (60 minutes): 1 x 60 = 60 times\n In 8 hours: 8 x 60 = 480 times\nWe must also include the initial instance when all the bells first ring together:\nSo, the total number of times they ring together is:\n 480 + 1 = 481\nTherefore, the bells will ring together 481 times in 8 hours."
+  },
+  {
+   "n": 20,
+   "stem": "What is the greatest number that divides 14, 20, and 32 leaving the same remainder?",
+   "options": [
+    "3",
+    "6",
+    "12",
+    "14"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The greatest number that divides 14, 20, and 32 leaving the same remainder is determined as follows:\nTo find this number, we use the concept of the highest common factor (HCF).\nThe required number is the HCF of the differences between the numbers:\n 20 - 14 = 6\n 32 - 20 = 12\n 32 - 14 = 18\nNow, we calculate the HCF of these differences:\n HCF(6, 12, 18) = 6\nThus, the greatest number that divides 14, 20, and 32, leaving the same remainder, is 6."
+  }
+ ]
+}

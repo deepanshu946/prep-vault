@@ -1,0 +1,398 @@
+{
+ "url": "https://edurev.in/test/21650",
+ "title": "Test: CAT Logical Reasoning & Data Interpretation- 3",
+ "course": "CAT Exam › CAT Tests › CAT Mock Test Series 2026 › Test: CAT Logical Reasoning & Data Interpretation- 3 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Which of the following is the least number of wins that the winner of the world championship can have?",
+   "options": [
+    "11",
+    "10",
+    "9",
+    "7"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To win the world championship, a player must win all the five matches in that tournament.\nIn the four preceding tournaments there are 128 players.\nSo in an individual tournament.\n64 will win 0 match.\n32 will win 1 match.\n16 will win 2 matches.\n8 will win 3 matches.\n4 will win 4 matches\n2 will win 5 matches.\n1 (finalist) will win 6 matches.\n1 (champion) will win 7 matches.\nThere are 31 places which are already confirmed and 97 players are for the 32nd position.\nWe must maximize the number of matches won by the other 31 players\n⇒ remaining 97 players must win least number of matches.\nIn the first tounament\nThus for 97 players, 64 will win 0 matches 32 will win 1 match and the remaining 1 player will win 2 matches. \nn the first tournament total number of matches won by these 97 players= 64x0+32x1+1x2= 34 wins\nIn all the 4 tournaments total number of wins will be 4x34=136\nThere are 97 players, so they will distribute victories among themselves. As 136/97=1.402 some players can have 2 wins and others will have 1 win. \nSuppose X players win 2 matches and Y win only 1 match.\nSo X+Y=97\n2X+Y=136\nX= 39\nY=58\nSo 39 players have 2 wins, and 58 players will have 1 win.\nAmong these players one will be selected for the world championship based on certain criteria.\nHence minimum number of wins required = 5 + 2 = 7"
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following is the maximum number of wins that a player could have had and still not be selected for the world championship tournament?",
+   "options": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To get the maximum number, we need to take the case where 33 players won maximum number of matches, of which exactly 32 were selected for the World Championship based on certain criteria.\nConsider these 33 players. Say each of them won at least n matches each.\nIn every tournament, 64 players win at least one match. Suppose the same set of 64 win the first round of each tournament. Our set of 33 goes on to win more than one match on average in the 4 tournaments.\nHence, 64 - 33 = 31 players win exactly one match.\nHence, players 1-33 win >= n matches, 34 - 64 win exactly one match and 65-128 win no matches.\nTotal number of wins in 4 tournaments = 4 * 127 = 508\nWins accounted for by players 34-64 = 31 * 4 = 124\nWins remaining = 508 - 124 = 384. These 384 wins need to be distributed over the remaining 33 players in the most equal way possible i.e difference in wins of player 1 and player 33 is the minimum possible.\nThe largest multiple of 33 <=384 is 33*11 i.e. 363. Suppose the first 33 players have 11 wins each. This accounts for 33*11 = 363 wins.\nHence, number of wins left = 384 - 363 = 21. Let these 21 wins go to the first 21 players.\nHence, players 1-21 win 12 matches, 22 - 33 win 11 matches, 34-64 win 1 match and 65 -128 win 0 matches.\nThus, the maximum number of wins a player can have and still not be selected is 11 wins."
+  },
+  {
+   "n": 3,
+   "stem": "Which of the following is the least number of wins one needs to enter the world championship?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To minimize the number of matches won by that player, we must maximize the number of matches won by the other 31 players => remaining 97 players must win least number of matches\nIn every round, 64 players win at least one match and 64 players win 0 matches.\nLet the person who entered the world championship with least number of wins be X.\nIn the first tournament, of the 64 members who win at least one match, 32 players win exactly 1 match, 31 players win more than won match and X wins 2 matches.\nFrom the second tournament to the fourth tournament, different 32 players win exactly 1 match and X won 0 matches.\nFrom this we can say that after all the four tournaments, 31 players won maximum number of matches, and a few others, along with X, won exactly 2 matches.\nOf these people who won exactly 2 matches, X was selected for the world championship based on certain criteria."
+  },
+  {
+   "n": 4,
+   "stem": "After all the five tournaments, a table was made of the players in the descending order of their wins in all the five tournaments combined. What is the maximum number of wins the top four players could have got if no player among the 128 participants won more than one tournament?",
+   "options": [
+    "92",
+    "104",
+    "107",
+    "112"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Maximum number of wins is possible if these four players are the semifinalists in all the four tournaments and each of them won exactly one tournament.\nWins in each tournament = 5 + 5 + 6 + 7 = 23\nWins in all four tournaments = 23 * 4 = 92\nSo, none of these four players can win the World Championship.\n⇒ All four are quarterfinalists, 3 are semifinalists and 1 is a finalist\n⇒ Matches won in World\nChampionship = 2 + 3 + 3 + 4 = 12\nTotal wins = 92 + 12 = 104"
+  },
+  {
+   "n": 5,
+   "stem": "If they start from Paris at 8:00 PM, what is the average time taken by them to travel from Paris to Luxembourg in their first 80 trips?",
+   "options": [
+    "17.5 hours",
+    "16 hours",
+    "19 hours",
+    "18.5 hours"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let’s solve this set by converting the times into 24-hour format.\nIf they start at 8, 9, 10 hours, they will take 18 hours. If they start at 19, 20, 21 hours, they will take 20 hours. Else, they take 15 hours.\n They start at 20:00 hours from Paris, they’ll reach Luxembourg at 16:00 hours.\nLet’s continuously represent their journeys:\n20:00 (P) - 16:00 (L) = 20 hours\n17:00 (L) - 08:00 (P) = 15 hours\n9:00 (P) - 3:00 (L) = 18 hours\n4:00 (L) - 19:00 (P) = 15 hours\n20:00 (P) -\nNow, this cycle will continue.\nIn 80 trips, there will be 20 such cycles. 40 trips from Paris to Luxembourg.\n2 trips each of 20 and 18 hours from Paris to Luxembourg.\nThus, average time from Paris to Luxembourg = 20*(20 + 18)/40​ = 19 hours."
+  },
+  {
+   "n": 6,
+   "stem": "If they start at 6:00 AM from Luxembourg, what is the average time per trip for their first 25 trips?",
+   "options": [
+    "15 hours",
+    "16.5 hours",
+    "17.5 hours",
+    "18.5 hours"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let’s solve this set by converting the times into 24-hour format.\nIf they start at 8, 9, 10 hours, they will take 18 hours. If they start at 19, 20, 21 hours, they will take 20 hours. Else, they take 15 hours.\nThey start at 6:00 hours from Luxembourg. They’ll reach Paris at 21:00 hours.\nLet’s represent their trips -\n6:00 (P) - 21:00 (L) = 15 hours\n22:00 (L) - 13:00 (P) = 15 hours\n14:00 (P) - 5:00 (L) = 15 hours\n6:00 (L) - 21:00(P) = 15 hours\n22:00 (P) - 13:00 (L) = 15 hours\n14:00 (L) - 5:00 (P) = 15 hours\n6:00(P) -\nNow, this cycle will repeat. Since all the trips take 15 hours, the average trip time will also be 15 hours."
+  },
+  {
+   "n": 7,
+   "stem": "If they start at 4:00 AM from Paris, after a minimum of how many trips (including the first one) will they start from Luxembourg at 8:00 AM?",
+   "options": [
+    "10",
+    "11",
+    "2",
+    "Never"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let’s solve this set by converting the times into 24-hour format.\nIf they start at 8, 9, 10 hours, they will take 18 hours. If they start at 19, 20, 21 hours, they will take 20 hours. Else, they take 15 hours.\nThey start at 4:00 hours from Paris. They’ll reach at 19:00 hours in Luxembourg.\nLet’s represent the bus journey:\n4:00 (P) - 19:00 (L)\n20:00 (L) - 16:00 (P)\n17:00(P) - 8:00 (L)\n9:00(L) - 3:00 (P)\n4:00(P) - 19:00 (L)\nThis cycle will repeat.\nThey’ll never start at 8:00 AM from Luxembourg."
+  },
+  {
+   "n": 8,
+   "stem": "If they start at 2: 00 PM from Luxembourg, how many times will they start between 1:00 PM and 11:00 PM from Paris in their first 100 trips?",
+   "options": [
+    "48",
+    "33",
+    "50",
+    "32"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let’s solve this set by converting the times into 24-hour format.\nIf they start at 8, 9, 10 hours, they will take 18 hours. If they start at 19, 20, 21 hours, they will take 20 hours. Else, they take 15 hours.\nLet’s compute their trip times.\n14:00 (L) - 5: 00 (P)\n6: 00 (P) - 21: 00 (L)\n22:00 (L) - 13:00 (P)\n14:00 (P) - 5:00 (L)\n6:00 (L) - 21:00 (P)\n22:00(P) - 13:00 (L)\nThis cycle will repeat itself.\nIn each cycle they will start twice between 1:00 PM and 11:00 PM from Paris.\nThe cycle will repeat 16 times. Thus, 32 times they will start between the given times.\nFurther, in the next 4 trips, they’ll start once. Thus, they’ll start 33 times."
+  },
+  {
+   "n": 9,
+   "stem": "From which club did maximum number of people leave for the dramatics club?",
+   "options": [
+    "Literary club",
+    "Sports club",
+    "Quiz club",
+    "More than one of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us start by tabulating the data available.\nWe have no information about the number of persons in each club. \nThe sports-sports cell in the table represents the number of persons from sports club who stayed in sports club. Since we do not have this information (we have information only regarding the movement from one club to another), let us mark all such cells with X. \nThe cell sports-dramatics (row-column) represents the number of students from sports club who left for dramatics club. Therefore, the cell sports-total will provide the number of students who left the sports club and the cell total-sports will provide the number of students who left other clubs for the sports club. \nThe number of persons who moved from dramatics club to the sports club is the same as the number of persons who moved from the sports club to the dramatics club. The same is the case with sports club and literary club as well. Let us use ‘a’ to denote the number of persons who moved from the dramatics club to the sports club and ‘b’ to denote the number of persons who moved from sports club to literary club. The number of persons who moved out of sports and quiz clubs is the same. Let us denote it by ‘c’. \n A total of 21 students left one club for another. No person moved from the quiz club to sports club (quiz-sports = 0).\n\nThe number of persons who moved to the literary club is one more than the number of persons who moved to the sports club. Let the number of persons who moved to the literary club be ‘d+1’ and the number of persons who moved to the sports club be ‘d’.\nThe number of persons who left the quiz club for the dramatics club and the literary club is the same. Let us denote the number of persons who left the quiz club for dramatics club by ‘e’.  4 students moved out of dramatics club and 5 students moved out of literary club.\n\nAs we can see from the table, c+c+4+5 =21\n⇒ c = 6 \nThe number of students who left other clubs for dramatics club is 4 more than the number of students who left other clubs for the quiz club.\nLet the number of students who left other clubs for quiz club be ‘f’.\n⇒ Number of students who left other clubs for dramatics club = f + 4.\nThe number of students who joined sports club is exactly half the number of students who left it. We know that 6 students left the sports club. Therefore, 3 students should have joined the sports club.  ⇒ d = 3\nWe can see from the table that e + e = 6 \n⇒ e = 3 \nLet us fill the vacant cells with variables from g to k. We get the following table. \n\nf + f + 4 + 3 + 4 = 21\n⇒ 2f = 10\nf = 5\na+b = 3\na+b+i = 6\n⇒ i = 3\na+h+j = 4 --------------(1)\nb+h = 1 ----------------(2)\na+b = 3 ----------------(3)\nb+g+k = 5 -------------(4)\nj + k = 2 --------------(5)\na+g = 6 ---------------(6)\nLet us rewrite every variable in terms of 'a'.\nb = 3-a\ng =6-a\nSubstituting these values in (4), we get,\n3-a+6-a+k = 5\n9-2a+k = 5\nk = 2a-4\nSubstituting the value of 'k' in (5), we get,\nj+2a-4 = 2\nj = 6-2a\n(1)⇒ a+h+j = 4\na + h + 6 - 2a = 4\n⇒ h = a - 2\nIt has been given that at least one student moved from Sports to Literary club. Therefore, the value of 'a' cannot be 3.\nWe know that k=2a-4. Therefore, the value of 'a' should be at least 2. \n2 is the only value that falls within the range.\nSolving the equations using a=2, we get the following table:\n\nMaximum number of people left literary club for dramatics club. Therefore, option A is the right answer."
+  },
+  {
+   "n": 10,
+   "stem": "How many persons moved from the sports club to quiz club?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us start by tabulating the data available.\nWe have no information about the number of persons in each club. \nThe sports-sports cell in the table represents the number of persons from sports club who stayed in sports club. Since we do not have this information (we have information only regarding the movement from one club to another), let us mark all such cells with X. \nThe cell sports-dramatics (row-column) represents the number of students from sports club who left for dramatics club. Therefore, the cell sports-total will provide the number of students who left the sports club and the cell total-sports will provide the number of students who left other clubs for the sports club. \nThe number of persons who moved from dramatics club to the sports club is the same as the number of persons who moved from the sports club to the dramatics club. The same is the case with sports club and literary club as well. Let us use ‘a’ to denote the number of persons who moved from the dramatics club to the sports club and ‘b’ to denote the number of persons who moved from sports club to literary club. The number of persons who moved out of sports and quiz clubs is the same. Let us denote it by ‘c’. \n A total of 21 students left one club for another. No person moved from the quiz club to sports club (quiz-sports = 0).\n\nThe number of persons who moved to the literary club is one more than the number of persons who moved to the sports club. Let the number of persons who moved to the literary club be ‘d+1’ and the number of persons who moved to the sports club be ‘d’.\nThe number of persons who left the quiz club for the dramatics club and the literary club is the same. Let us denote the number of persons who left the quiz club for dramatics club by ‘e’.  4 students moved out of dramatics club and 5 students moved out of literary club.\n\nAs we can see from the table, c+c+4+5 =21\n⇒ c = 6 \nThe number of students who left other clubs for dramatics club is 4 more than the number of students who left other clubs for the quiz club.\nLet the number of students who left other clubs for quiz club be ‘f’.\n⇒ Number of students who left other clubs for dramatics club = f + 4.\nThe number of students who joined sports club is exactly half the number of students who left it. We know that 6 students left the sports club. Therefore, 3 students should have joined the sports club.  ⇒ d = 3\nWe can see from the table that e + e = 6 \n⇒ e = 3 \nLet us fill the vacant cells with variables from g to k. We get the following table. \n\nf + f + 4 + 3 + 4 = 21\n⇒ 2f = 10\nf = 5\na+b = 3\na+b+i = 6\n⇒ i = 3\na+h+j = 4 --------------(1)\nb+h = 1 ----------------(2)\na+b = 3 ----------------(3)\nb+g+k = 5 -------------(4)\nj + k = 2 --------------(5)\na+g = 6 ---------------(6)\nLet us rewrite every variable in terms of 'a'.\nb = 3-a\ng =6-a\nSubstituting these values in (4), we get,\n3-a+6-a+k = 5\n9-2a+k = 5\nk = 2a-4\nSubstituting the value of 'k' in (5), we get,\nj+2a-4 = 2\nj = 6-2a\n(1)⇒ a+h+j = 4\na + h + 6 - 2a = 4\n⇒ h = a - 2\nIt has been given that at least one student moved from Sports to Literary club. Therefore, the value of 'a' cannot be 3.\nWe know that k=2a-4. Therefore, the value of 'a' should be at least 2. \n2 is the only value that falls within the range.\nSolving the equations using a=2, we get the following table:\n\n3 persons have moved from sports club to quiz club. Therefore, option D is the right answer."
+  },
+  {
+   "n": 11,
+   "stem": "What is the absolute difference between the number of students who joined literary club and the number of students who left it?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let us start by tabulating the data available.\nWe have no information about the number of persons in each club. \nThe sports-sports cell in the table represents the number of persons from sports club who stayed in sports club. Since we do not have this information (we have information only regarding the movement from one club to another), let us mark all such cells with X. \nThe cell sports-dramatics (row-column) represents the number of students from sports club who left for dramatics club. Therefore, the cell sports-total will provide the number of students who left the sports club and the cell total-sports will provide the number of students who left other clubs for the sports club. \nThe number of persons who moved from dramatics club to the sports club is the same as the number of persons who moved from the sports club to the dramatics club. The same is the case with sports club and literary club as well. Let us use ‘a’ to denote the number of persons who moved from the dramatics club to the sports club and ‘b’ to denote the number of persons who moved from sports club to literary club. The number of persons who moved out of sports and quiz clubs is the same. Let us denote it by ‘c’. \n A total of 21 students left one club for another. No person moved from the quiz club to sports club (quiz-sports = 0).\n\nThe number of persons who moved to the literary club is one more than the number of persons who moved to the sports club. Let the number of persons who moved to the literary club be ‘d+1’ and the number of persons who moved to the sports club be ‘d’.\nThe number of persons who left the quiz club for the dramatics club and the literary club is the same. Let us denote the number of persons who left the quiz club for dramatics club by ‘e’.  4 students moved out of dramatics club and 5 students moved out of literary club.\n\nAs we can see from the table, c+c+4+5 =21\n⇒ c = 6 \nThe number of students who left other clubs for dramatics club is 4 more than the number of students who left other clubs for the quiz club.\nLet the number of students who left other clubs for quiz club be ‘f’.\n⇒ Number of students who left other clubs for dramatics club = f + 4.\nThe number of students who joined sports club is exactly half the number of students who left it. We know that 6 students left the sports club. Therefore, 3 students should have joined the sports club.  ⇒ d = 3\nWe can see from the table that e + e = 6 \n⇒ e = 3 \nLet us fill the vacant cells with variables from g to k. We get the following table. \n\nf + f + 4 + 3 + 4 = 21\n⇒ 2f = 10\nf = 5\na+b = 3\na+b+i = 6\n⇒ i = 3\na+h+j = 4 --------------(1)\nb+h = 1 ----------------(2)\na+b = 3 ----------------(3)\nb+g+k = 5 -------------(4)\nj + k = 2 --------------(5)\na+g = 6 ---------------(6)\nLet us rewrite every variable in terms of 'a'.\nb = 3-a\ng =6-a\nSubstituting these values in (4), we get,\n3-a+6-a+k = 5\n9-2a+k = 5\nk = 2a-4\nSubstituting the value of 'k' in (5), we get,\nj+2a-4 = 2\nj = 6-2a\n(1)⇒ a+h+j = 4\na + h + 6 - 2a = 4\n⇒ h = a - 2\nIt has been given that at least one student moved from Sports to Literary club. Therefore, the value of 'a' cannot be 3.\nWe know that k=2a-4. Therefore, the value of 'a' should be at least 2. \n2 is the only value that falls within the range.\nSolving the equations using a=2, we get the following table:\n\nNumber of persons who joined literary club = 4\nNumber of persons who left literary club = 5\nTherefore, the required difference is 5-4 = 1."
+  },
+  {
+   "n": 12,
+   "stem": "The strength of which club decreased the most after the change?",
+   "options": [
+    "Literary",
+    "Quiz",
+    "Sports",
+    "Dramatic"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us start by tabulating the data available.\nWe have no information about the number of persons in each club. \nThe sports-sports cell in the table represents the number of persons from sports club who stayed in sports club. Since we do not have this information (we have information only regarding the movement from one club to another), let us mark all such cells with X. \nThe cell sports-dramatics (row-column) represents the number of students from sports club who left for dramatics club. Therefore, the cell sports-total will provide the number of students who left the sports club and the cell total-sports will provide the number of students who left other clubs for the sports club. \nThe number of persons who moved from dramatics club to the sports club is the same as the number of persons who moved from the sports club to the dramatics club. The same is the case with sports club and literary club as well. Let us use ‘a’ to denote the number of persons who moved from the dramatics club to the sports club and ‘b’ to denote the number of persons who moved from sports club to literary club. The number of persons who moved out of sports and quiz clubs is the same. Let us denote it by ‘c’. \n A total of 21 students left one club for another. No person moved from the quiz club to sports club (quiz-sports = 0).\n\nThe number of persons who moved to the literary club is one more than the number of persons who moved to the sports club. Let the number of persons who moved to the literary club be ‘d+1’ and the number of persons who moved to the sports club be ‘d’.\nThe number of persons who left the quiz club for the dramatics club and the literary club is the same. Let us denote the number of persons who left the quiz club for dramatics club by ‘e’.  4 students moved out of dramatics club and 5 students moved out of literary club.\n\nAs we can see from the table, c+c+4+5 =21\n⇒ c = 6 \nThe number of students who left other clubs for dramatics club is 4 more than the number of students who left other clubs for the quiz club.\nLet the number of students who left other clubs for quiz club be ‘f’.\n⇒ Number of students who left other clubs for dramatics club = f + 4.\nThe number of students who joined sports club is exactly half the number of students who left it. We know that 6 students left the sports club. Therefore, 3 students should have joined the sports club.  ⇒ d = 3\nWe can see from the table that e + e = 6 \n⇒ e = 3 \nLet us fill the vacant cells with variables from g to k. We get the following table. \n\nf + f + 4 + 3 + 4 = 21\n⇒ 2f = 10\nf = 5\na+b = 3\na+b+i = 6\n⇒ i = 3\na+h+j = 4 --------------(1)\nb+h = 1 ----------------(2)\na+b = 3 ----------------(3)\nb+g+k = 5 -------------(4)\nj + k = 2 --------------(5)\na+g = 6 ---------------(6)\nLet us rewrite every variable in terms of 'a'.\nb = 3-a\ng =6-a\nSubstituting these values in (4), we get,\n3-a+6-a+k = 5\n9-2a+k = 5\nk = 2a-4\nSubstituting the value of 'k' in (5), we get,\nj+2a-4 = 2\nj = 6-2a\n(1)⇒ a+h+j = 4\na + h + 6 - 2a = 4\n⇒ h = a - 2\nIt has been given that at least one student moved from Sports to Literary club. Therefore, the value of 'a' cannot be 3.\nWe know that k=2a-4. Therefore, the value of 'a' should be at least 2. \n2 is the only value that falls within the range.\nSolving the equations using a=2, we get the following table:\n\nNumber of members lost by sports club = 6 - 3 = 3.\nNumber of members gained by dramatics club = 9 - 4 = 5.\nNumber of members lost by literary club = 5 - 4 =1\nNumber of members lost by quiz club = 6 - 5 = 1.\nAs we can see, sports club lost the highest number of members.\nTherefore, option C is the right answer."
+  },
+  {
+   "n": 13,
+   "stem": "How many codes are possible if all the digits from A to H are greater than 4?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Since AB is a multiple of 11, and both A and B are greater than 4, they must be at least 5. So, the possible values for AB are:\n55\n66\n77\n88\n99\nNow, for each of the given values of AB, let us find out all possible values of C and D. Since any other multiple of AB in each case is a number having more than 2 digits, the only multiple is AB itself:\n5555\n6666\n7777\n8888\n9999\nThe same is true for EF,\n555555\n666666\n777777\n888888\n999999\nNow for each of the values of ABCDEF, we can have 4 values of GH, 56, 67, 78, 89.\nHence, total number of possible cases = 4 x 5 = 20."
+  },
+  {
+   "n": 14,
+   "stem": "Which of the following statements cannot be true?",
+   "options": [
+    "If Meet was the lead vocalist of Axis, then Ali was the lead vocalist of Boom.",
+    "If Meet was the lead vocalist of Dhoom, then Bony was the lead vocalist of Axis.",
+    "If Bony was the lead vocalist of Dhoom, then Meet was the lead vocalist of Axis.",
+    "If Bony was the lead vocalist of Axis, then Meet was the lead vocalist of Boom."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The festival began on the Monday evening and ended on the Sunday evening. Each day, only one band performed. Each band performed only once. The seven bands are - Cactus, Axis, Enigma, Boom, Fish, Dhoom and Bodhi Tree.\nBodhi Tree didn't precede any performance; so it performed on Sunday. Sid, the lead vocalist of the rock band Cactus, would perform only on Monday. Rupam of a fusion band with Fish performed on Wednesday. Angelina with Enigma refused to perform after Thursday and she didn't perform before Meet. So, Meet of a rock band performed on Tuesday and Angelina performed on Thursday. We can tabulate the results as follows :\n\nRupam is the only male among the lead vocalists of the fusion band, so the other two are females; hence, they should be Angelina and Bony.\nFusion band was performing on Wednesday and Thursday [Rupam, Angelina], so definitely it should be followed by a rock band [since all the three bands of the same genre were not allowed to perform consecutively]. So, rock band performed on Friday and fusion band performed on Saturday [by Bony]. So, Ali performed on Friday. Boom (a rock band) refused to perform immediately before or after Fish. So, it had to perform on Friday. The final arrangement is as follows:\n\nIf Bony was the lead vocalist of Axis, then Meet was the lead vocalist of Dhoom but not Boom."
+  },
+  {
+   "n": 15,
+   "stem": "What is the absolute difference between the number of valid codes and invalid codes among the ones given below?\n 22666689\n 33996656\n 99999912\n 22469234\n 55555556\n 44848434\n 22489667\n 33333332\n 44888845",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "22666689 - right\n33996656 - wrong - EF is not a multiple of CD\n99999912 - wrong - 1 is not allowed\n22469234 - right\n55555556 - right\n44848434 - right\n22489667 - right\n33333332 - wrong - G should be less than H\n44888845 - right\n|3 - 6| = 3."
+  },
+  {
+   "n": 16,
+   "stem": "Which of the following must be true?",
+   "options": [
+    "Ali performed on Saturday and Enigma performed on Thursday.",
+    "Dhoom performed on Thursday and Angelina performed on Tuesday.",
+    "Boom performed on Friday and Meet performed on Tuesday.",
+    "Ali performed on Friday and Enigma performed on Tuesday."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The festival began on the Monday evening and ended on the Sunday evening. Each day, only one band performed. Each band performed only once. The seven bands are - Cactus, Axis, Enigma, Boom, Fish, Dhoom and Bodhi Tree.\nBodhi Tree didn't precede any performance; so it performed on Sunday. Sid, the lead vocalist of the rock band Cactus, would perform only on Monday. Rupam of a fusion band with Fish performed on Wednesday. Angelina with Enigma refused to perform after Thursday and she didn't perform before Meet. So, Meet of a rock band performed on Tuesday and Angelina performed on Thursday. We can tabulate the results as follows :\n\nRupam is the only male among the lead vocalists of the fusion band, so the other two are females; hence, they should be Angelina and Bony.\nFusion band was performing on Wednesday and Thursday [Rupam, Angelina], so definitely it should be followed by a rock band [since all the three bands of the same genre were not allowed to perform consecutively]. So, rock band performed on Friday and fusion band performed on Saturday [by Bony]. So, Ali performed on Friday. Boom (a rock band) refused to perform immediately before or after Fish. So, it had to perform on Friday. The final arrangement is as follows:\n\nBoom performed on Friday and Meet performed on Tuesday."
+  },
+  {
+   "n": 17,
+   "stem": "How many codes are possible such that each digit from A to H is necessarily prime?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Since we can use only prime digits, GH can only be 23.\nAB can be 22, 33, 55, 77.\nWhen AB is 22, ABCDEFGH can be 22222223\nWhen AB is 33, ABCDEFGH can be 33333323\nWhen AB is 55, ABCDEFGH can be 55555523\nWhen AB is 77, ABCDEFGH can be 77777723\nHence, only 4 codes."
+  },
+  {
+   "n": 18,
+   "stem": "Which of the following is a plausible performance sequence?",
+   "options": [
+    "Cactus, Enigma, Fish, Dhoom, Boom, Axis",
+    "Cactus, Dhoom, Fish, Boom, Enigma, Axis",
+    "Cactus, Axis, Fish, Boom, Enigma, Dhoom",
+    "Cactus, Axis, Fish, Enigma, Boom, Dhoom"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The festival began on the Monday evening and ended on the Sunday evening. Each day, only one band performed. Each band performed only once. The seven bands are - Cactus, Axis, Enigma, Boom, Fish, Dhoom and Bodhi Tree.\nBodhi Tree didn't precede any performance; so it performed on Sunday. Sid, the lead vocalist of the rock band Cactus, would perform only on Monday. Rupam of a fusion band with Fish performed on Wednesday. Angelina with Enigma refused to perform after Thursday and she didn't perform before Meet. So, Meet of a rock band performed on Tuesday and Angelina performed on Thursday. We can tabulate the results as follows :\n\nRupam is the only male among the lead vocalists of the fusion band, so the other two are females; hence, they should be Angelina and Bony.\nFusion band was performing on Wednesday and Thursday [Rupam, Angelina], so definitely it should be followed by a rock band [since all the three bands of the same genre were not allowed to perform consecutively]. So, rock band performed on Friday and fusion band performed on Saturday [by Bony]. So, Ali performed on Friday. Boom (a rock band) refused to perform immediately before or after Fish. So, it had to perform on Friday. The final arrangement is as follows:\n\n'Cactus, Axis/Dhoom, Fish, Enigma, Boom, Dhoom/Axis' is a possible performance sequence."
+  },
+  {
+   "n": 19,
+   "stem": "How many codes are possible?",
+   "options": [
+    "216",
+    "378",
+    "384",
+    "224"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "AB = 22, Possible values of CD are 22, 24, 26, 28, 42, 44, 46, 48, 62, 64, 66, 68, 82, 84, 86, 88.\nAB = 33, Possible values of CD are 33, 36, 39, 63, 66, 69, 93, 96, 99.\nAB = 44, Possible values of CD are 44, 48, 84, 88.\nAB = 55, Possible values of CD are 55.\nAB = 66, Possible values of CD are 66.\nAB = 77, Possible values of CD are 77.\nAB = 88, Possible values of CD are 88.\nAB = 99, Possible values of CD are 99.\nFor the following values of ABCD, we get these values of EF.\nABCD = 2222, EF = 22, 44, 66, 88\nABCD = 2224, EF = 24, 48, 72, 96\nABCD = 2226, EF = 26, 52, 78\nABCD = 2228, EF = 28, 56, 84\nABCD = 2242, EF = 42, 84\nABCD = 2244, EF = 44, 88\nABCD = 2246, EF = 46, 92\nABCD = 2248, EF = 48, 96\nABCD = 2262, EF = 62\nABCD = 2264, EF = 64\nABCD = 2266, EF = 66\nABCD = 2268, EF = 68\nABCD = 2282, EF = 82\nABCD = 2284, EF = 84\nABCD = 2286, EF = 86\nABCD = 2288, EF = 88\nABCD = 3333, EF = 33, 66, 99\nABCD = 3336, EF = 36, 72\nABCD = 3339, EF = 39, 78\nABCD = 3363, EF = 63\nABCD = 3366, EF = 66\nABCD = 3369, EF = 69\nABCD = 3393, EF = 93\nABCD = 3396, EF = 96\nABCD = 3399, EF = 99\nABCD = 4444, EF = 44, 88\nABCD = 4448, EF = 48, 96\nABCD = 4484, EF = 84\nABCD = 4488, EF = 88\nABCD = 5555, EF = 55\nABCD = 6666, EF = 66\nABCD = 7777, EF = 77\nABCD = 8888, EF = 88\nABCD = 9999, EF = 99\nTotal cases = 54.\nEach one will have 23, 34, 45, 56, 67, 78, 89 i.e 7 cases with it.\n54 x 7 = 378"
+  },
+  {
+   "n": 20,
+   "stem": "How many times from Monday to Saturday did the fusion band and rock band perform consecutively?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "1. Assign Fixed Performances:\nMonday: Cactus (Rock) - Sid\nWednesday: Fish (Fusion) - Rupam\nSunday: Bodhi Tree (Home band)\n2. Determine Possible Days for Remaining Bands:\nAngelina (Enigma) must perform on or before Thursday.\nMeet must perform before Angelina.\nBoom cannot perform on Tuesday or Thursday (immediately before or after Fish).\nAli (with Boom) cannot perform on Saturday.\n3. Schedule the Bands:\nTuesday: Meet's band (Rock)\nThursday: Enigma (Fusion) - Angelina\nFriday: Boom (Rock) - Ali\nSaturday: Dhoom (Fusion) - Bony\n\nCounting Fusion and Rock Band Consecutive Performances:\n\nMonday (Rock) → Tuesday (Rock): Same genre.\nTuesday (Rock) → Wednesday (Fusion): 1st Rock-Fusion transition.\nWednesday (Fusion) → Thursday (Fusion): Same genre.\nThursday (Fusion) → Friday (Rock): 2nd Fusion-Rock transition.\nFriday (Rock) → Saturday (Fusion): 3rd Rock-Fusion transition.\nTotal Transitions between Fusion and Rock bands from Monday to Saturday: 3"
+  }
+ ]
+}

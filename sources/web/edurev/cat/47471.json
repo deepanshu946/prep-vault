@@ -1,0 +1,178 @@
+{
+ "url": "https://edurev.in/test/47471",
+ "title": "CAT Previous Year Questions: Set Theory, Permutation & Combination (July 22)",
+ "course": "CAT Exam › CAT Tests › Daily Test for CAT Preparation › CAT Previous Year Questions: Set Theory, Permutation & Combination (July 22) - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "In a class of 100 students, 73 like coffee, 80 like tea and 52 like lemonade. It may be possible that some students do not like any of these three drinks. Then the difference between the maximum and minimum possible number of students who like all the three drinks is\n [2022]",
+   "options": [
+    "47",
+    "53",
+    "52",
+    "48"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let n, s, d and t be the number of students who likes none of the drinks, exactly one drink, exactly 2 drinks and all three drinks, respectively.\nIt is given, \nn + s + d + t = 100 ...... (1)\ns + 2d + 3t = 73 + 80 + 52\ns + 2d + 3t = 205 ...... (2)\n(2)-(1), we get\nd + 2t - n = 105\nMaximum value t can take is 52, i.e. t = 52, d = 1 and n = 0\nMinimum value t can take is 5, i.e. t = 5, d = 95 and n = 0 (This also satisfies equation (1))\nDifference = 52 - 5 = 47\nThe answer is option A."
+  },
+  {
+   "n": 2,
+   "stem": "Students in a college have to choose at least two subjects from chemistry, mathematics and physics. The number of students choosing all three subjects is 18, choosing mathematics as one of their subjects is 23 and choosing physics as one of their subjects is 25. The smallest possible number of students who could choose chemistry as one of their subjects is\n [2020]",
+   "options": [
+    "22",
+    "21",
+    "20",
+    "19"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Now 23 students choose maths as one of their subject.\nThis means (MPC)+ (MC) + (PC)=23 where MPC denotes students who choose all the three subjects maths, physics and chemistry and so on.\nSo MC + PM =5 Similarly we have PC+ MP =7 \nWe have to find the smallest number of students choosing chemistry\nFor that in the first equation let PM=5 and MC=0. In the second equation this PC=2\nHence minimum number of students choosing chemistry will be (18+2)=20 Since 18 students chose all the three subjects."
+  },
+  {
+   "n": 3,
+   "stem": "A club has 256 members of whom 144 can play football, 123 can play tennis, and 132 can play cricket. Moreover, 58 members can play both football and tennis, 25 can play both cricket and tennis, while 63 can play both football and cricket. If every member can play at least one game, then the number of members who can play only tennis is\n [2019]",
+   "options": [
+    "32",
+    "43",
+    "38",
+    "45"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From observing the data given, we find that it is a closed 3 set Venn diagram.\nLet the three sports be F, T and C for Football, Tennis and Cricket respectively\nn(F U T U C) = 256 , n(F) = 144, n(T) = 123, n(C) = 132, n(F ∩ T) = 58, n(C ∩ T) = 25, n(F ∩ C) = 63\n\nWe know that (AUBUC) = n(A) + n(B) +n(C) - n(A ∩ B) - n(B ∩C) - n(C ∩ A) + n(A ∩ B ∩ C)\nSo, 256 = 144 + 123 + 132 - 58 - 25 - 63 + n (F ∩ T ∩ C)\nn (F ∩ T ∩ C) = 256 - 144 + 123 +132 - 146\nn (F ∩ T ∩ C) = 256 - 253 = 3\nNow, it is easy to calculate the number of students who only play tennis using a Venn diagram.\nn (Students who play only Tennis) = 123 - (55 + 3 + 22) = 123 - 80\nn (Students who play only Tennis) = 43 students"
+  },
+  {
+   "n": 4,
+   "stem": "Each of 74 students in a class studies at least one of the three subjects H, E and P. Ten students study all three subjects, while twenty study H and E, but not P. Every student who studies P also studies H or E or both. If the number of students studying H equals that studying E, then the number of students studying H is\n [2018 TITA]",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let us draw a Three set Venn diagram from values given\nSince its given that n(H) = n(E) and n(only P) = 0\na + b + 20 + 10 = c + d + 20 + 10\na + b = c + d\nAs N = 74, a + b + 20 + 10 + c + d = 74\n2(a + b) = 44 => a + b = 22\nn(H) = a + b + 20 + 10 = 22 + 20 +10 = 52 students"
+  },
+  {
+   "n": 5,
+   "stem": "If among 200 students, 105 like pizza and 134 like burger, then the number of students who like only burger can possibly be\n [2018]",
+   "options": [
+    "26",
+    "23",
+    "96",
+    "93"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given that out of 200 students, 105 like Pizza and 134 like Burger\nIn order to find the possible number of students who like only Burger, we need to find the range between the minimum and maximum possible number of students\nMinimum possible number of Students who like only Burger:\n\nFor this, we must try to optimize the Venn diagram in such a way that it has maximum intersection\nNo of Students who like only Burger = 134 – 105= 29\nMaximum possible number of Students who like only Burger:\n\nFor this, we must optimize the Venn diagram in such a way that it has minimum intersection\nWe know that total number of Students = 200\nSo, Minimum number of students who like both = 105 + 134 – 200 = 39 students\nStudents who like Burger = 134\nMax. no of Students who like only Burger = 134 – 39 = 95\nSo range => 29 ≤ n ≤ 95\nFrom the options, only (D) 93 lies within range"
+  },
+  {
+   "n": 6,
+   "stem": "The number of groups of three or more distinct numbers that can be chosen from 1, 2, 3, 4, 5, 6, 7 and 8 so that the groups always include 3 and 5, while 7 and 8 are never included together is\n [2021]",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The possible arrangements are of the form \n35 _ Can be chosen in 6 ways.\n35 _ _ We can choose 2 out of the remaining 6 in $^{6}$C$_{2}$​ = 15ways. We remove 1 case where 7 and 8 are together to get 14 ways.\n35 _ _ _We can choose 3 out of the remaining 6 in $^{6}$C$_{3}$​ = 20ways. We remove 4 cases where 7 and 8 are together to get 16 ways.\n35 _ _ _ _We can choose 4 out of the remaining 6 in $^{6}$C$_{4}$​ = 15ways. We remove 6 case where 7 and 8 are together to get 9 ways.\n35 _ _ _ _ _ We choose 1 out of 7 and 8 and all the remaining others in 2 ways.\nThus, total number of cases = 6 + 14 + 16 + 9 + 2 = 47.\nAlternatively,\nThe arrangement requires a selection of 3 or more numbers while including 3 and 5 and 7, 8 are never included together. We have cases including a selection of only 7, only 8 and neither 7 nor 8.\nConsidering the cases, only 7 is selected.\nWe can select a maximum of 7 digit numbers. We must select 3, 5, and 7.\nHence we must have ( 3, 5, 7) for the remaining 4 numbers we have\nEach of the numbers can either be selected or not selected and we have 4 numbers :\nHence we have _ _ _ _ and 2 possibilities for each and hence a total of 2 x 2 x 2 x 2\n= 16 possibilities.\nSImilarly, including only 8, we have 16 more possibilities.\nCases including neither 7 nor 8.\nWe must have 3 and 5 in the group but there must be no 7 and 8 in the group.\nHence we have 3 5 _ _ _ _.\nFor the 4 blanks, we can have 2 possibilities for either placing a number or not among 1, 2, 4, 6.\n= 16 possibilities\nBut we must remove the case where neither of the 4 numbers are placed because the number becomes a two-digit number.\nHence 16 - 1 = 15 cases.\nTotal = 16 + 15 + 16 = 47 possibilities"
+  },
+  {
+   "n": 7,
+   "stem": "The number of ways of distributing 15 identical balloons, 6 identical pencils and 3 identical erasers among 3 children, such that each child gets at least four balloons and one pencil, is\n [2021]",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "This question is an application of the product rule in probability and combinatorics.\nIn the product rule, if two events A and B can occur in x and y ways, and for an event E, both events A and B need to take place, the number of ways that E can occur is xy. This can be expanded to 3 or more events as well.\nEvent 1: Distribution of balloons\nSince each child gets at least 4 balloons, we will initially allocate these 4 balloons to each of them. \nSo we are left with 15 - 4 x 3 = 15 - 12 = 3 balloons and 3 children. \nNow we need to distribute 3 identical balloons to 3 children. \nThis can be done in  ways, where n = 3 and r = 3. \nSo, number of ways = \nEvent 2: Distribution of pencils\nSince each child gets at least one pencil, we will allocate 1 pencil to each child. We are now left with 6 - 3 = 3 pencils.\nWe now need to distribute 3 identical pencils to 3 children\nThis can be done in  ways, where n = 3 and r = 3. \nSo, number of ways = \nEvent 3: Distribution of erasers\nWe need to distribute 3 identical erasers to 3 children.\nThis can be done in  ways, where n = 3 and r = 3. \nSo, number of ways = \nApplying the product rule, we get the total number of ways = 10 x 10 x 10 = 1000."
+  },
+  {
+   "n": 8,
+   "stem": "A four-digit number is formed by using only the digits 1, 2 and 3 such that both 2 and 3 appear at least once. The number of all such four-digit numbers is\n [2021]",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The question asks for the number of 4 digit numbers using only the digits 1, 2, and 3 such that the digits 2 and 3 appear at least once.\nThe different possibilities include :\nCase 1:The four digits are ( 2, 2, 2, 3). Since the number 2 is repeated 3 times. The total number of arrangements are :\n\nCase 2: The four digits are 2, 2, 3, 3. The total number of four-digit numbers formed using this are : \n\nCase 3: The four digits are 2, 3, 3, 3. The number of possible 4 digit numbers are: \n\nCase4: The four digits are 2, 3, 3, 1. The number of possible 4 digit numbers are :\n \nCase5: Using the digits 2, 2, 3, 1. The number of possible 4 digit numbers are :\n\nCase 6: Using the digits 2, 3, 1, 1. The number of possible 4 digit numbers are : \n\nA total of 12 + 12 + 12 + 4 + 6 + 4 = 50 possibilities."
+  },
+  {
+   "n": 9,
+   "stem": "In a tournament, there are 43 junior level and 51 senior level participants. Each pair of juniors play one match. Each pair of seniors play one match. There is no junior versus senior match. The number of girl versus girl matches in junior level is 153, while the number of boy versus boy matches in senior level is 276. The number of matches a boy plays against a girl is\n [2018 TITA]",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Given that in a tournament there are 43 junior level and 51 senior level participants, let us assume that there are n number of girls and m number of boys\nThe number of girl versus girl matches in junior level is 153\nSo $^{n}$C$_{2}$ = 153\n\nn(n − 1) / 2 = 153\nn(n - 1) = 306 = 18 × 17\nThere are 18 girls and 43 - 18 = 25 boys.\n\nSupposing that m boys in the senior level, $^{m}$C$_{2}$ = 276\nm(m − 1) / 2 = 276\nm(m-1) = 552 = 276 × 2 = 138 × 4 = 69 × 8 = 23 × 24\nIn senior level there are 24 boys and 27 girls\nThe number of matches a boy plays against a girl has to be found\n⟹ 25 × 18 + 24 × 27\n⟹ 450 + 648\n⟹ 1098\nThe number of matches a boy plays against a girl is 1098."
+  },
+  {
+   "n": 10,
+   "stem": "The number of solutions (x, y, z) to the equation x – y – z = 25, where x, y, and z are positive integers such that x ≤ 40, y ≤ 12, and z ≤ 12 is\n [2017]",
+   "options": [
+    "101",
+    "99",
+    "87",
+    "105"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We have to find the number of solutions (x, y, z) to the given equation.\nx – y – z = 25, where x, y, and z are positive integers such that x ≤ 40, y ≤ 12, and z ≤ 12.\nx – y – z = 25, so the maximum value y and z can take is 12 and x can take is 40.\nFrom 40 we can subtract some values to get 25 i.e.15 can be subtracted,\nIf x = 40 then y + z = 15\ny ≤ 12 so y can take all the corresponding values 12, 11, 10,......3 it is a set of 10 values.\nz ≤ 12, so z can take corresponding other values to get with 15 when added with x\nSimilarly,\nIf x = 39, then y + z = 14 here y can take all the value from 12, 11,...till 2\nSo there are 11 values.\nIf x = 38, then y + z = 13 here y can take all values from 12, 11, 10,....till 1\nSo there are 12 values.\nIf x = 37 then y + z = 12 here y can take 11, 10, 9,.....,1 so there are 11 values\nIf x = 36 then y + z = 11 here y can take 10, 9,......,1 so there are 10 values\nIf x = 35 then y + z = 10 here y can take 9, 8,.......,1 so there are 9 values\nIf x = 34 then y + z = 9 here y can take 8,.......,1 so there are 8 values\nIf x = 33 then y + z = 8 here y can take 7,........,1 so there are 7values\nIf x = 32 then y + z = 7 here y can take 6,........,1 so there are 6 values\nIf x = 31 then y + z = 6 here y can take 5.........,1 so there are 5 values\nIf x = 30 then y + z = 5 here y can take 4,......,1 so there are 4 values\nIf x = 29 then y + z = 4 here y can take 3,...,1 so there are 3values\nIf x = 28 then y + z = 3 here y can take 2,1 so there are 2 values\nIf x = 27 then y + z = 2 here y can take 1 so there is 1 value\nx cannot be less than 27 because it is given that y and z are positive integers so it has to be at least one cannot be less than one\nSo, 12 × 13 / 2 + 21 = 78 + 21 = 99.\nThe number of solutions (x, y, z) to the equation x – y – z = 25, where x, y, and z are positive integers such that x ≤ 40, y ≤ 12, and z ≤ 12 is 99."
+  }
+ ]
+}

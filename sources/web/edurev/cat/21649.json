@@ -1,0 +1,456 @@
+{
+ "url": "https://edurev.in/test/21649",
+ "title": "Test: CAT Quantitative Aptitude- 3",
+ "course": "CAT Exam › CAT Tests › Quantitative Aptitude (Quant) › Test: CAT Quantitative Aptitude- 3 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The average age of a group of travellers is 25 years. For a certain trip to Australia, the average age has to be a maximum of 24 years, so they included A in their group to satisfy the criteria. For a certain trip to South Africa, the average age of the group has to be a minimum of 26 years. To satisfy this, the original group (excluding A) included B in their group. What is the average of the highest possible age of A and the lowest possible age of B?",
+   "options": [
+    "20 years",
+    "24.5 years",
+    "25.5 years",
+    "25 years"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the number of people in the group be n\nFor the maximum possible age of A, \n24(n+1) = 25n + A\nA = 24 - n\nFor minimum possible age of B,\n26(n+1) = 25n + B\nB = n + 26\nHence, average = (24 - n + n + 26)/2 = 25 years\nOption (D)"
+  },
+  {
+   "n": 2,
+   "stem": "A bag contains Rs. 1, 50 p and 25 p coins. The number of 25 p coins is numerically equal to the total value of all the 50 p coins (in Rs). Aso, the total amount in the bag is equivalent to one thousand 25 p coins. The number of Rs. 1 coins is 14 less than the total value of all 25 p coins(in Rs). What is the total value of all the 50 p coins as a percentage of the total amount of money present in that bag?",
+   "options": [
+    "60.4 %",
+    "76.4 %",
+    "70.4 %",
+    "67.4 %"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the number of 50 p coin be n.\nHence value = n/2.\nNumber of 25 p coins = n/2.\nNumber of Rs 1 coins = n/8 - 14\nHence,\n\nn = 352\nHence, required percentage = 176/250 x 100 = 70.40 %"
+  },
+  {
+   "n": 3,
+   "stem": "Let x and y be positive real numbers such that x + y = 1. What is the minimum value of the expression (x + 1/x)² + (y + 1/y)²?",
+   "options": [
+    "25/4",
+    "25/2",
+    "12",
+    "10"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the given expression be E = (x + 1/x)² + (y + 1/y)².\nWe know that for any two real numbers a and b, (a - b)² ≥ 0. Expanding and rearranging this gives:\n2(a² + b²) ≥ (a + b)²  ⇒  a² + b² ≥ ½(a + b)²\nLet a = (x + 1/x) and b = (y + 1/y). Applying the inequality:\n(x + 1/x)² + (y + 1/y)² ≥ ½(x + y + 1/x + 1/y)²\nNow, let's simplify the sum inside the square:\nx + y + 1/x + 1/y = (x + y) + (x + y) / (xy)\nSince it is given that x + y = 1, the expression becomes:\n1 + 1 / (xy)\nTo find the minimum value of the entire expression, we need to minimize 1 + 1/(xy), which means we need to maximize xy.\nFor positive real numbers x and y, we can use the AM-GM inequality, or simply the fact that (x - y)² ≥ 0 ⇒ (x + y)² ≥ 4xy:\nxy ≤ ((x + y) / 2)²\nSubstituting x + y = 1:\nxy ≤ (1/2)² = 1/4\nSince the maximum value of xy is 1/4, the minimum value of 1/(xy) is 4.\nSubstituting this back into our sum:\n(x + y) + 1/x + 1/y = 1 + 1/(xy) ≥ 1 + 4 = 5\nNow, substitute this minimum sum back into the inequality derived in the first step:\n(x + 1/x)² + (y + 1/y)² ≥ ½(5)²\n(x + 1/x)² + (y + 1/y)² ≥ 25/2\nThe equality holds when x = y = 1/2.\nThus, the minimum value of the expression is 25/2."
+  },
+  {
+   "n": 4,
+   "stem": "In Cracku, 60% of the enrolled students read newspaper A, 50% of the enrolled students read newspaper B, 30% of the enrolled students read newspaper C, 40% of the enrolled students read newspaper D. While a particular student may read more than one newspaper, each student must read at least one newspaper. It is known that no one reads 2 or 3 newspapers, which of the following is a possible number of enrolled students in Cracku?",
+   "options": [
+    "30030",
+    "15015",
+    "20020",
+    "More than one of the above"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "I + II + III + IV = 100%\nI + 2 II + 3 III + 4 IV = 60 + 50 + 30 + 40 = 180%\nHence, the additional 80% should be distributed among II + 2 III + 3 IV.\nIt is mentioned that II = 0, III = 0\nHence, IV = 80/3%\nNow, IV has to be natural number since it is the number of students.\n\nHence, n must be a multiple of 15.\nBut, we have not yet considered the people who only follow one newspaper.\nPeople who only follow A = \nPeople who only follow B = \nPeople who only follow C =\nPeople who only follow D = \nHence, n must be divisible by 30 as well.\nHence, 30030 is the only possible alternative."
+  },
+  {
+   "n": 5,
+   "stem": "A function f(x) is defined as  ⟦0⟧ \n f$^{n}$ (x) is defined as f(f(...n times f(x))))\n ⟦1⟧ \n What is value of [g(12)]. [x] represents the greatest integer less than or equal to x",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/79722acd-cd77-4e41-a3f5-5cf3fe122a05_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/dafc6b44-c075-4118-805e-7809e8d83dda_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/79722acd-cd77-4e41-a3f5-5cf3fe122a05_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/dafc6b44-c075-4118-805e-7809e8d83dda_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us start by calculating\n\nWe observe that when n is odd  then \nwhen n is even  then f$^{n}$ (12) = 12\n\n[g(12)] = 13"
+  },
+  {
+   "n": 6,
+   "stem": "If a polynomial function exists such that  ⟦0⟧ what is the absolute value of f(4)?",
+   "options": [
+    "63",
+    "65",
+    "1/63",
+    "1/65"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a468f3a0-8a33-4d5d-b86d-d9d07a613af5_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/a468f3a0-8a33-4d5d-b86d-d9d07a613af5_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "then f(x) has to be of form\nthis can be written as\n\nMultiplying 1 and 2 we get\n\nAssuming f(x)-1 = g(x) gives us \nAs per the conditions \nSince f(x) is a polynomial function g(x) is a polynomial function.\ng(x) can be satisfied only by ± x$^{n}$\nHence f(x) = 1 + x$^{n}$\nf(-2) = 1 + (−2)$^{n}$ = 9 or + (−2)$^{n}$ = 8\nThus n=3 and function has to be 1 - x$^{3}$\nf(4) = 1 - 4$^{3}$ = 1 - 64 = -63\nModulus value = 63"
+  },
+  {
+   "n": 7,
+   "stem": "Let p be sum of all the values of k which satisfy the equation:\n 5{k}+2 = 2[k-1]\n What is the value of [2p-1]?\n Here {x} denotes the fractional part of x and [x] denotes the greatest integer less than or equal to x",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "5{k}+2 = 2[k-1]\n\nWe know, 0 < {k} < 1\nLeast value of [k] which satisfies is [k] = 2 at which {k} = 0. Thus k ={k}+[k] = 2.0\nWhen [k]=3,  Thus k ={k}+[k] = \nWhen [k]=4, {k} = Thus k ={k}+[k] = \nWhen [k]=5, {k} = Which is not possible\nSum of all possible value of k = 2+3.4+4.8 = 10.2 which is equal to p\n2p - 1 = 2 x 10.2 - 1 = 20.4 - 1 = 19.4\n[2p-1] = 19"
+  },
+  {
+   "n": 8,
+   "stem": "Find the minimum value of the following function:\n f(x) = max (x$^{2  }$- 5x + 6,x$^{2}$)",
+   "options": [
+    "36/25",
+    "25/16",
+    "64/25",
+    "81/16"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "f(x) = max(x$^{2}$ - 5x + 6,x$^{2}$)\nThe difference between the 2 expressions is -5x + 6.\nWhenever this part is greater than or equal to 0, f(x) is the first function, else, the second function.\n-5x + 6 >= 0\nx <= 6/5\nHence, for x <= 6/5, f(x) = x$^{2}$ - 5x + 6\nFor x > 6/5, f(x) = x$^{2}$\nSince they both are quadratic, they will have the same value at x = 6/5.\nAlso, at x < 6/5, f(x) is the left side of a U - shaped quadratic curve(part of the quadratic curve before the leftmost root)\nAt x >= 6/5, f(x) is the right side of a U - shaped quadratic curve (part of the quadratic curve after the rightmost root)\nHence, the minimum value of the function is at x = 6/5.\nValue = x$^{2}$ = 36/25"
+  },
+  {
+   "n": 9,
+   "stem": "10 spheres of radius \"R\" are melted into making right cones of radius  ⟦0⟧ and height  ⟦1⟧  What is approximate change in the curved surface area?",
+   "options": [
+    "850.12%",
+    "737.11%",
+    "811.12%",
+    "911.19%"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d74692a7-ef3b-4e88-ac97-bbfcc77b6cb6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/453f2b6a-b49e-4856-b007-5fed1859958b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/d74692a7-ef3b-4e88-ac97-bbfcc77b6cb6_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/453f2b6a-b49e-4856-b007-5fed1859958b_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Initial volume of 10 Spheres = \nLet N be the number of cones which can be made by  melting the sphere.\nVolume of a cone = \nAs per question = \n\nInitial curved surface area = 10×4πR$^{2}$ = 40πR$^{2}$ ~ 125.6R$^{2}$\nCurved surface of the cone = πrl where r is radius of the base and l is the slant height of the cone.\n\nTotal curved surface area for the Cone = \nChange in Curved Surface Area = 1270.05R$^{2}$ - 125.6R$^{2}$ =1144.45R$^{2}$"
+  },
+  {
+   "n": 10,
+   "stem": "2 circles of the same radius are on a 2-D plane that exists such that the centre of one circle lies on the circumference of another circle. A quadrilateral is constructed by taking the two points of intersection of the circles and their centres. What is the ratio of the area of the quadrilateral to the area of 1 circle?",
+   "options": [
+    "2π : 3",
+    "π : 3",
+    "√3 : 2π",
+    "1 : π"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the above figure, we need to find the Area of BO'CO\nSince B and C are on the circumference of the circle, BO=CO=BO'=CO' =r . Also OO' =r\nWe can say that BOO' and COO' are 2 equilateral triangles with sides r\nThus area of BO'CO = area BOO' + area COO'\nThus area of BO'CO \nArea of 1 circle = πr$^{2}$\nRatio ="
+  },
+  {
+   "n": 11,
+   "stem": "⟦0⟧ \n In the above figure, PT and RS are 2 parallel lines which are tangents to the circle with centre O. PQ is also a tangent to the circle \n ∠ PSO = 30$^{º}$ and PT = 6 units. What is the value of the area of PTOQ?",
+   "options": [
+    "18√2 ​sq units",
+    "18√3 sq units",
+    "36 sq units",
+    "6√2 sq units"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/37d2389d-5d16-4571-8f03-f4aa78518c4a_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/37d2389d-5d16-4571-8f03-f4aa78518c4a_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the diameter of the circle be 2r\n△SPT is a right-angle triangle.\ntan(30$^{º}$) = 6/2r\n1/√3 = 3/r\nor r = 3√3. Since PT and PQ are the tangents from same point P, PT = PQ\nArea PTOQ = Area PTO + Area PQO"
+  },
+  {
+   "n": 12,
+   "stem": "How many positive integral pairs (x, y) exists such that 4 < ∣x − 5∣ × ∣y − 7∣ < 7",
+   "options": [
+    "18",
+    "20",
+    "22",
+    "24"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since it is given that xx and yy are integers then |x - 5|×|y - 7| also needs to be an integer.\nThus |x − 5| × |y − 7| = 5 or 6\nCase I: |x − 5| × |y − 7| = 5\na) |x - 5| = 5 and |y - 7| = 1 It gives x = 0 or 10 and y = 6 or 8. (10, 6) and (10, 8) are only solution as we are given that x, yx, y are positive\nb) |x - 5| = 1 and |y - 7| = 5. It gives x = 6 or 4 and y = 12 or 2. Total of 4 such pairs are possible\nTotal 6 such pairs possible for case I\nCase II: |x − 5| × |y − 7| = 6\na) |x - 5| = 1 and |y - 7| = 6. It gives x = 4 or 6 and y = 1 or 13 Thus 4 pairs are possible\nb) |x - 5| = 2 and |y - 7| = 3. It gives x = 3 or 7 and y = 4 or 10. 4 pairs are possible\nc) |x - 5| = 3 and |y - 7| = 2. It gives x =  2 or 8 and y = 5 or 9. 4 pairs are possible\nd) |x - 5| = 6 and |y - 7| = 1. It gives x = -1 or 11 and y = 6 or 8. Here 2 pairs are possible\nTotal of 4 + 4 + 4 + 2 = 14 such pairs are possible\nOverall 6 + 14 = 20 cases are possible."
+  },
+  {
+   "n": 13,
+   "stem": "How many non-zero integer values of x satisfy the equation given below such that x <= 10.\n ⟦0⟧",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9d7782d7-a6a4-496e-862c-0093010f5862_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/9d7782d7-a6a4-496e-862c-0093010f5862_lg.jpg"
+   ],
+   "opt_imgs": [],
+   "explanation": "Therefore, factorising the numerator, we get\n\nFactorising the quadratic terms in the numerator and denominator, we get\n\nIn the denominator, x$^{2}$ + 1 > 0, hence,\n\nThe boundary points are x = -5, -1, 1, 2, 5\nFor x > 5, this inequality holds true.\nNow, we know that if the powers of the terms are odd, the inequality alternates between them.\nHence, the inequality holds true for\nx ∈ (−5, −1) U (1, 2) U (5, ∞)\nHence, integer values of variable x <= 10 satisfying the condition are -4, -3, -2, 6, 7, 8, 9, 10.\nHence, count = 8."
+  },
+  {
+   "n": 14,
+   "stem": "Cost of 1 pen, 3 pencils and 5 markers is Rs 100. Cost of 18 pencils, 2markers and 6 pens is Rs 320. What is the minimum possible cost of 1 marker, 1 pen and 1 pencils if it is given that the cost of each of the items is a natural number?",
+   "options": [
+    "40",
+    "32",
+    "58",
+    "28"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let the cost of pen be xx, a pencil be y and a markers be z\nx + 3y + 5z = 100.......(I)\n6x + 18y + 2z = 320....(II)\n6 × (I) − (II) gives us,\n28z = 280 or z = 10\nputting z = 10 in (I) we get x + 3y = 50\nWe have to get the minimum value of x + y + z. z = 10 thus we need to minimize x + y\nwhen y = 16 then x = 2 and x + y + z = 2 + 16 + 10 = 28\nWhen y = 15 then x = 5 and x + y + z = 5 + 15 + 10 = 30\nWe see that as we keep on decreasing y the sum will increase.\nMinimum possible value = 28"
+  },
+  {
+   "n": 15,
+   "stem": "If t satisfies the following equation:\n log$_{3}$ ​78 + t − 6 = log$_{3}$ ​(1 − 3$^{t−5}$)\n What is the value of |t|",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Take t-5 = k\nEquation modifies into\nlog$_{3}$ 78 + k − 1 = log$_{3}$(1 − 3k)\nTaking all the log terms to one side\n\nTaking power 3 both sides\n\nOr 26 × 3$^{k}$ = 1 − 3$^{k}$\n27 × 3$^{k}$ =1\nk = -3\nThus t - 5 = -3 or t = 2"
+  },
+  {
+   "n": 16,
+   "stem": "An entrepreneur borrows an amount of Rs 20 lakhs from a local bank for a duration of 3 years at a 20% interest rate, compounded annually. At the end of each of these 3 years, he returns a certain amount of money to the bank. The amount returned at the end of each of these 3 years is the same. At the end of 3 years, the bank additionally demanded a cheque of Rs. 1.8 lakhs to settle the loan. What was the amount he used to pay at the end of each year?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "According to the question\n2000000(1.2)$^{3}$ = x(1.2)$^{2}$ + x(1.2) + x + 180000 \n3456000 − 180000 = x(1.44 + 1.2 + 1)\n3276000 = x(1.44 + 1.2 + 1)\n3276000 = x × 3.6\n3276000/​3.64 = x\nx = 900000."
+  },
+  {
+   "n": 17,
+   "stem": "A milk merchant buys milk at Rs 50 per litre, but while selling, he marks up the price by 20% and also mixes water to the milk such that the milk-water mixture he sells has 80% milk and 20% water. Assuming that the water has zero cost price, what discount percentage should he give to the mixture such that by selling it, he earns a 10% profit?",
+   "options": [
+    "20",
+    "80/3",
+    "40/3",
+    "30"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "CP of 1 litre = 50\nMP of 1 litre = 1.2 x 50 = 60\nAlso, he mixes water to milk in the ratio of 1:4, so in 1 litre of milk, he mixes 250 mL of water.\nHence, the volume of liquid he is selling = 1.25\nMP of 1.25 litres = 60 x 1.25 = 75 Rs.\nSo, to have a 10% profit, SP = Rs 50 x 1.1 = 55 Rs.\nHence, discount percent = 20/75 x 100 = 80/3%"
+  },
+  {
+   "n": 18,
+   "stem": "Ram was asked to calculate the sum of an arithmetic progression whose first term was 2 and common difference was 7. The total number of terms was 30. He wrote down all the 30 terms in ascending order and then started adding from smallest number. After calculating the sum of first x terms correctly, Ram started taking common difference as 14 instead of 7 and ended up with sum of 3210. How many factors does x − 4 has?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let us calculate the actual sum which Ram would have got if he did not have had made the mistake.\nWe can use the formula to calculate the sum = 30/2 ​ (2(2) + (30 − 1)7)\nThus the actual sum = 15(4 + 29 × 7) = 3105\nExcess sum calculated = 3210 - 3105 = 105\nLet last n terms be the terms where the common difference was taken as 14 instead of 7\nThus 7 + 14 + ...n terms = 105\nn/2(2(7) + (n − 1)7) = 105\nn(n + 1)7 = 210\nOr 2 + n − 30 = 0 or (n + 6)(n − 5) = 0.\nSince n can not be negative, n = 5, Thus last 5 terms had incorrect common differece. x = 30 - n = 30 - 5 = 25\nx − 4 = 21 = 3 × 7\nTotal 4 factors are there."
+  },
+  {
+   "n": 19,
+   "stem": "What is the number of common terms between the following series\n A$_{1}$: 4,10,16,22,28,..........,610\n A$_{2}$ ​: 2,9,16,23,............... 632",
+   "options": [
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Both of the series are an Arithmetic Progression\nCommon difference of the Series are 6 and 7 respectively.\nUpon looking, we can see that the first common term is 16.\nThe series which will have common terms will have first term as 16 and common difference = lcm(6, 7) = 42\nLet a$_{n}$ ​be the n$^{th}$and final term of the series\na$_{n ​}$= 16 + (n − 1)42 ≤ 610\n42(n − 1) = 594\nn − 1 = 14.14 or n = 15.14. Thus their are total 15 number of common terms."
+  },
+  {
+   "n": 20,
+   "stem": "X = Highest power of 144 in 25!\n Y = Highest power of 96 in 50!\n How many of the following sentences are correct about the value Y - X?\n 1. It is a perfect square\n 2. It is a perfect cube\n 3. It is prime\n 4. It is even",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "144 = 16 x 9 = 2$^{4}$3$^{2}$\n\n\nHighest power of 16 = 5, highest power of 9 = 5.\nHence, highest power of 144 = 5.\n96 = 32 x 3 = 2$^{5}$3\n\n\nHighest power of 32 = 9, highest power of 3 = 22.\nHence, the highest power of 96 = 9.\nY - X = 4. It is a perfect square and even."
+  },
+  {
+   "n": 21,
+   "stem": "A merchant purchases goods at the rate of 14 for Rs 105, marks them at the rate of 7 for Rs 140. If he offers 2 successive discounts on the marked price, d1% and d2%, such that d1 is one-fifth the markup percentage and d2 is half that of the value of d1, what is the profit/loss made by selling 90 goods?",
+   "options": [
+    "Profit of Rs 325",
+    "Loss of Rs 325",
+    "Profit of Rs 225",
+    "Profit of Rs 250"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "CP of 1 good = 105/14 = Rs. 7.5\nMP of 1 good = 140/7 = Rs. 20\nHence, markup % = 12.5/7.5 x 100 = 500/3 %\nHence, d1 = 100/3% = 1/3\nd2 = 50/3% = 1/6\n\n\nHence, profit on 90 goods = 65 x 5 = Rs 325."
+  },
+  {
+   "n": 22,
+   "stem": "Amar drives his car for 2 hours at a speed of 70 km/h, for 3 hours at a speed of 80 km/h and for 1 hour at a speed of 40 km/h and reaches his hometown. What is his average speed (in km/h)?",
+   "options": [
+    "64",
+    "66",
+    "70",
+    "60"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given:\nAmar drives at a speed of 70 km/h = 2 hours\nAmar drives at a speed of 80 km/h = 3 hours\nAmar drives at a speed of 40 km/h = 1 hour\nFormula used:\nDistance = Speed × Time\nAverage speed = Total distance/Total time\nCalculation:\nDistance traveled at a speed of 70 km/h = (2 × 70) km = 140 km\nDistance traveled at a speed of 80 km/h = (3 × 80) km = 240 km\nDistance traveled at a speed of 40 km/h = (1 × 40) km = 40 km\nTotal time = (2 + 3 + 1) hours = 6 hours\nTotal distance (140 + 240 + 40) km = 420 km\nThe average speed = 420/6 km/h = 70 km/h\n∴ Amar's average speed (in km/h) is 70 km/h"
+  }
+ ]
+}

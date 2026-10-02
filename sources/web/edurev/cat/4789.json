@@ -1,0 +1,305 @@
+{
+ "url": "https://edurev.in/test/4789",
+ "title": "CAT Practice: Functions - 2",
+ "course": "CAT Exam › CAT Tests › Quantitative Aptitude (Quant) › CAT Practice: Functions - 2 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "It is given that \n f(a,b) = log$_{b}$​ α\n g(x) = x$^{3}$- 2x$^{2}$ + 7x + 11\n h(x) = 2x + 1\n Find the sum of values of x for which the following equality holds\n f(g(x),h(x)) = 2",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "f(g(x),h(x)) = 2\nlog$_{h(x)}$ g (x) = 2\nlog$_{2x+1}$​ x$^{3}$ − 2x$^{2}$ + 7x + 11 = 2\n(2x+1)$^{2}$= x$^{3}$ − 2x$^{2}$+ 7x + 11\n4x$^{2}$ + 4x + 1 = x$^{3 }$− 2x$^{2}$ + 7x + 11\nx$^{3}$ − 6x$^{2}$ + 3x + 10 = 0\nAlso, x = -1 satisfies the above equation. Hence, (x+1) is a factor of the expression.\nUsing algebraic division and further factorization, we get\n(x+1) (x-2) (x-5) = 0\nHence, the roots are -1, 2 and 5.\nBut if we consider -1, the base of the logarithm, 2x + 1 becomes -1, which is  not possible, hence the only possible values are 2 and 5.\nHence, sum = 7."
+  },
+  {
+   "n": 2,
+   "stem": "f(x) and g(x) are 2 polynomial functions such that f(g(x)) = x$^{2}$ + 12x + 33 and g(f(x)) = x2 + 4x + 5. it is given that f(26) = 46. What is maximum possible value of f(3)?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "We know that f(g(x)) =x$^{2}$ + 12x +33\nThus f(g(f(x))) = f(x$^{2}$) + 12f(x) + 33\nPutting g(f(x)) = x$^{2}$ + 4x + 5\nThus f(x$^{2}$ + 4x + 5) = f(x)$^{2}$ + 12f(x) + 33\nGiven f(26) = 46\nputting x$^{2}$ + 4x + 5 = 26\nOr x$^{2}$ + 4x - 21 = 0\nOr (x+7)(x-3) =0.\nPutting x = 3 in f(x$^{2}$ + 4x + 5) = f(x)$^{2}$ + 12f(x) + 33 \nf(26) = 46 = f(3)$^{2}$+12f(3)+33\nOr f(3)$^{2}$ + 12f(3) - 13 = 0\n(f(3)+13)(f(3)-1) = 0 Thus f(3) = 1 or -13\n1 > -13 so it is the answer"
+  },
+  {
+   "n": 3,
+   "stem": "A polynomial of four degree, f(x) exists such that the co-efficient of x$^{4}$ is 1. It is given that f(-2)= -6, f(2)= 6, f(3)= 9 and f(4)= 12.\n What is the value of f(5)?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "We see that the value of f(x) increases linearly w.r.t. the change in the value of x.\nf(x) feels like 3x for values -2, 2, 3 and 4. But f(x) is actually a 4 degree polynomial.\nSo, f(x)= (x-a)(x-b)(x-c)(x-d) + g(x) can be the 4th degree polynomial. And for f(x) to be linear at given points, we see that -2, 2, 3 and 4 has to be the values of a,b,c and d such that the first term becomes 0 and g(x) drives the value of f(x).\ng(x) has to be 3x as discussed before and hence f(x) is nothing but (x+2)(x-2)(x-3)(x-4)+ 3x.\nf(x)=(x+2)(x-2)(x-3)(x-4)+ 3x satisfies all the given values of x and so we will find f(5) using this.\nf(5)= (5+2)(5-2)(5-3)(5-4)+ 15= (7)(3)(2)(1)+15= 57."
+  },
+  {
+   "n": 4,
+   "stem": "The reduction in the speed of an engine is directly proportional to the square of the number of bogies attached to it. The speed of the train is 100km/hr when there are 4 bogies and 55kmph when there are 5 bogies. What is the maximum number of bogies that can be attached to the train so that it can move?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Suppose Reduction in speed is R. Speed of the engine without any bogie =knumber of bogies attached = b, proportionality constant = c, Resultant speed = s\nWe have R = cb$^{2}$ and s = k − R = k − cb$^{2}$\n100 = k − c(4)$^{2}$ or, 100 = k − 16c(i)\nand 55 = k − c(5)$^{2}$or 55 = k − 25c(ii)\nSolving (i) and (ii) we get k = 180 and c = 5. Now we have S = 180 − 5b$^{2}$. If we put b = 6, S = 0\nTherefore, at most we can attach 5 bogies to the engine."
+  },
+  {
+   "n": 5,
+   "stem": "If f(x/y) = f(x) - f(y), and it is given that f(2) = 2.4, f(3) = 3.7, f(7) = 7, then find the value of f(4536)?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "If f(x/y) = f(x) - f(y),We can see that f(x) is similar to the Log function.\ni.e. Log(x/y) = Log(x) - Log(y)\nSo we need to break 4536 into its prime factors as follows,\n4536 = 23.34.7\nLog(4536) = 3Log 2 + 4 Log 3 + Log 7\nSimilarly f(4536) = 3f(2) + 4f(3) + f(7)\n= 3 x 2.4 + 4 x 3.7 + 7\n= 29"
+  },
+  {
+   "n": 6,
+   "stem": "Let 0 ≤ a ≤ x ≤ 100 and f(x) = |x − a| + |x − 100| + |x − a − 50|.Then the maximum value of f(x) becomes 100 when a is equal to",
+   "options": [
+    "25",
+    "0",
+    "100",
+    "50"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "x>=a, so |x-a| = x-a\nx<100, so |x-100| = 100-x\nf(x) = (x-a) + (100-x) + |x-a-50| =100\nor, |x-a-50| = a\n\n \nFrom the graph we can can see that when x=a then\n|x-a-50|=a\nor, a= 50\nSimilarly when x=a+100\n|x-a-50|=a\nor, a= 50\nSo value of a is 50 when f(x) is 100."
+  },
+  {
+   "n": 7,
+   "stem": "The largest real value of a for which the equation |X + a| + |x − 1| = 2 has an infinite number of solutions for x is",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "-1"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the question, it is given that the equation ∣x + a∣ + ∣x − 1∣ = 2 has an infinite number of solutions for any value of x. This is possible when x in |x+a| and x in |x-1| cancels out.\nCase 1:\nx + a < 0, x - 1 ≥ ≥  0\n- a - x + x - 1 = 2\na = -3\nCase 2:\nx + a ≥ ≥  0 and x - 1 < 0\nx + a - x + 1 = 2\na = 1\nLargest value of a is 1."
+  },
+  {
+   "n": 8,
+   "stem": "Suppose for all integers x, there are two functions f and g such that f(x) + f(x – 1) – 1 = 0) and g(x) = x$^{2}$. f(x$^{2}$ – x) = 5, then the value of the sum f(g(5)) + g(f(5)) is",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "The minimum possible value of  ⟦0⟧",
+   "options": [
+    "-2",
+    "-(1/2)",
+    "1/2",
+    "2"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0f65d1bb-bcd3-48ca-a98a-5654d64ffe91_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/0f65d1bb-bcd3-48ca-a98a-5654d64ffe91_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "Consider two sets A = {2, 3, 5, 7, 11, 13} and B = {1, 8, 27}. Let f be a function from A to B such that for every element b in B, there is at least one element a in A such that f(a) = b. Then, the total number of such function f is",
+   "options": [
+    "667",
+    "540",
+    "665",
+    "537"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Concept: we have to distribute 6 distinct balls into three different boxes:\nCase 1 (1, 1, 4)\n\nHence, the total number of such functions = 90 + 360 + 90<br>\n= 540"
+  },
+  {
+   "n": 11,
+   "stem": "The number of distinct real values of x, satisfying the equation \n max{x, 2} - min{x, 2} = |x + 2| - |x - 2|, is",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "We have,\nmax{x, 2} – min{x, 2} = |x + 2| – |x – 2|\nCase1–> For x ≥ 2\nx – 2 = x + 2 – (x – 2)\nx – 2 = 4\nx = 6\nThus for x ≥ 2, x = 6 is a solution.\nCase 2–> For x < 2\n2 – x = (x + 2) – (2 – x)\n2 – x = 2x\nx = 2/3\nHence, 2 distinct values of x exist."
+  },
+  {
+   "n": 12,
+   "stem": "Let 3 ≤ x ≤ 6 and  [x$^{2}$] = [x]$^{2}$, where [x] is the greatest integer not exceeding x. If set S represents all feasible values of x, then a possible subset of S is",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/60f0946e-fbcc-4170-9260-e1b3e3e3c8e5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9406b1f5-da34-4012-a23f-3671aefff7c2_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6eb4c513-2e55-4390-aa25-83fa85428903_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/32e837d1-f101-4f81-9d2f-bd423cd1704b_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/60f0946e-fbcc-4170-9260-e1b3e3e3c8e5_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/9406b1f5-da34-4012-a23f-3671aefff7c2_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/6eb4c513-2e55-4390-aa25-83fa85428903_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/32e837d1-f101-4f81-9d2f-bd423cd1704b_lg.jpg"
+    ]
+   ],
+   "explanation": "For n = 3,4,5 and x ∈ [n, n + 1) we have [x] = n, so the equation\n\nOption B and C have √10 included, which is not part of the original set. And Option D has √18. So, it is not possible.\nOption A is the answer."
+  },
+  {
+   "n": 13,
+   "stem": "Let  ⟦0⟧   Then the domain of the function h(x) = f(g(x)) + g(f(x)) is all real numbers except",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3206852a-efb3-4d39-a902-902667be53d3_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/80a26bab-13be-48d5-b3d5-26a6a696268f_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/aca7ff89-f031-4d86-ac81-ba3e3e2555de_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/9c470842-5258-45e9-ab14-b9074f484a0b_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/d1d05390-359f-4777-9a64-bad9f820ff8b_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/3206852a-efb3-4d39-a902-902667be53d3_lg.jpg"
+   ],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/80a26bab-13be-48d5-b3d5-26a6a696268f_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/aca7ff89-f031-4d86-ac81-ba3e3e2555de_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/9c470842-5258-45e9-ab14-b9074f484a0b_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/d1d05390-359f-4777-9a64-bad9f820ff8b_lg.jpg"
+    ]
+   ],
+   "explanation": "We check where  or their compositions, become undefined.\nFirst, f(x) is undefined at x = 1/2 and g(x) is undefined at x=1.\nNext, for \nSince, the denominator can't be zero, x = -1 must also be excluded.\n\n⇒ x = 1 is not possible, which is already excluded.\nSo the values at which h(x) = f(g(x)) +g(f(x)) is undefined are"
+  },
+  {
+   "n": 14,
+   "stem": "If f(x) = (x$^{2 }$+ 3x)(x$^{2 }$+ 3x + 2) then the sum of all real roots of the equation  ⟦0⟧  is",
+   "options": [
+    "-6",
+    "6",
+    "3",
+    "-3"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/26329624-4f96-42ef-b8fc-eb080c71bbcb_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/26329624-4f96-42ef-b8fc-eb080c71bbcb_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let (x$^{2 }$+ 3x) be equal to k. We have, \n\n \nSince x is real, the discriminant of the above quadratic has to be greater than or equal to zero.\nWe find that 3$^{2 }$+ 4 ∗ 9700 ≥ 0 and therefore the quadratic has real roots.\nThe sum of the roots will be \nOption D is the correct answer."
+  },
+  {
+   "n": 15,
+   "stem": "The number of real-valued solutions of the equation 2$^{x}$+ 2$^{-x}$ = 2 - (x - 2)$^{2 }$is:",
+   "options": [
+    "1",
+    "2",
+    "infinite",
+    "0"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We notice that the minimum value of the term in the LHS will be greater than or equal to 2 {at x=0; LHS = 2}. However, the term in the RHS is less than or equal to 2 {at x=2; RHS = 2}. The values of x at which both the sides become 2 are distinct; hence, there are zero real-valued solutions to the above equation."
+  }
+ ]
+}

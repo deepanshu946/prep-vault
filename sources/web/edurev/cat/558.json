@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/558",
+ "title": "Test: Permutation & Combination- 2",
+ "course": "UPSC Exam › UPSC Tests › CSAT Preparation › Test: Permutation & Combination- 2 - UPSC MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Out of 7 consonants and 4 vowels, how many words of 3 consonants and 2 vowels can be formed?",
+   "options": [
+    "24400",
+    "21300",
+    "210",
+    "25200"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the total number of words that can be formed, we need to first select the consonants and vowels, and then arrange them.\nStep 1: Select 3 consonants out of 7\nThe number of ways to choose 3 consonants from 7 is given by ⁷C₃.\n⁷C₃ = 7! / (3! × 4!) = (7 × 6 × 5) / (3 × 2 × 1) = 35 ways.\nStep 2: Select 2 vowels out of 4\nThe number of ways to choose 2 vowels from 4 is given by ⁴C₂.\n⁴C₂ = 4! / (2! × 2!) = (4 × 3) / (2 × 1) = 6 ways.\nStep 3: Arrange the selected 5 letters\nThe selected 3 consonants and 2 vowels make a total of 5 distinct letters.\nThe number of ways to arrange 5 letters = 5! = 5 × 4 × 3 × 2 × 1 = 120 ways.\nTotal number of words\nTotal words = (Ways to select consonants) × (Ways to select vowels) × (Ways to arrange them)\nTotal words = 35 × 6 × 120 = 25200."
+  },
+  {
+   "n": 2,
+   "stem": "In a group of 6 boys and 4 girls, four children are to be selected. In how many different ways can they be selected such that at least one boy should be there?",
+   "options": [
+    "159",
+    "209",
+    "201",
+    "212"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The total number of ways to select 4 children out of 10 total children is (104)=10∗9∗8∗74∗3∗2∗1=210. However, because at least one boy must be in the group, we have to subtract 1 to account for the case where all four children are girls (There is (44)=1 such case). The answer is 210−1=209."
+  },
+  {
+   "n": 3,
+   "stem": "From a group of 7 men and 6 women, five persons are to be selected to form a committee so that at least 3 men are there on the committee. In how many ways can it be done?",
+   "options": [
+    "624",
+    "702",
+    "756",
+    "812"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct answer: Option C - 756\nUse the combination formula nCr = n!/(r!(n - r)!).\nCase 1: selecting 3 men and 2 women gives C(7,3) × C(6,2) = 35 × 15 = 525.\nCase 2: selecting 4 men and 1 woman gives C(7,4) × C(6,1) = 35 × 6 = 210.\nCase 3: selecting 5 men and 0 women gives C(7,5) × C(6,0) = 21 × 1 = 21.\nTotal ways = 525 + 210 + 21 = 756. Therefore the correct option is Option C."
+  },
+  {
+   "n": 4,
+   "stem": "In how many different ways can the letters of the word 'OPTICAL' be arranged so that the vowels always come together?",
+   "options": [
+    "610",
+    "720",
+    "825",
+    "920"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word OPTICAL consists of 7 distinct letters.\nStep 1: Group the vowels together\nThe vowels in the word are O, I, and A (3 vowels).\nThe consonants are P, T, C, and L (4 consonants).\nSince the vowels must always come together, we treat the group of vowels (O, I, A) as a single unit or letter.\nStep 2: Arrange the units\nNow, we have 4 consonants + 1 vowel unit = 5 units to arrange.\nThese 5 units can be arranged in 5! ways.\n5! = 5 × 4 × 3 × 2 × 1 = 120 ways.\nStep 3: Arrange the vowels among themselves\nThe 3 vowels (O, I, A) within the single unit can be arranged among themselves in 3! ways.\n3! = 3 × 2 × 1 = 6 ways.\nTotal number of arrangements\nTotal ways = (Arrangements of the units) × (Arrangements of vowels within the unit)\nTotal ways = 120 × 6 = 720."
+  },
+  {
+   "n": 5,
+   "stem": "How many 3-digit numbers can be formed from the digits 2, 3, 5, 6, 7 and 9, which are divisible by 5 and none of the digits is repeated?",
+   "options": [
+    "20",
+    "25",
+    "60",
+    "120"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given the digits 2, 3, 5, 6, 7, and 9 (a total of 6 digits) and need to form a 3-digit number divisible by 5 without repetition.\nFor a number to be divisible by 5, its unit digit must be 0 or 5.\nAmong the given digits, only 5 is available to be placed at the unit's place.\nStep 1: Fill the unit's place\nThe unit's place can only be filled by the digit 5. So, there is exactly 1 way to fill this place.\nStep 2: Fill the ten's place\nSince repetition is not allowed and 5 is already used, we have 5 digits left (2, 3, 6, 7, 9).\nThe ten's place can be filled in 5 ways.\nStep 3: Fill the hundred's place\nWith 2 digits already used, we have 4 digits left.\nThe hundred's place can be filled in 4 ways.\nTotal number of 3-digit numbers\nUsing the fundamental principle of counting:\nTotal numbers = 1 × 5 × 4 = 20."
+  },
+  {
+   "n": 6,
+   "stem": "In how many ways can a group of 5 men and 2 women be made out of a total of 7 men and 3 women?",
+   "options": [
+    "1",
+    "126",
+    "63",
+    "64"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We need to form a group of 5 men and 2 women from a total of 7 men and 3 women.\nStep 1: Select the men\nThe number of ways to select 5 men out of 7 is given by ⁷C₅.\n⁷C₅ = ⁷C₂ = (7 × 6) / (2 × 1) = 21 ways.\nStep 2: Select the women\nThe number of ways to select 2 women out of 3 is given by ³C₂.\n³C₂ = ³C₁ = 3 ways.\nStep 3: Calculate total combinations\nBy the fundamental counting principle, the total number of ways to form the group is the product of the two selections:\nTotal ways = 21 × 3 = 63 ways."
+  },
+  {
+   "n": 7,
+   "stem": "In how many different ways can the letters of the word 'MATHEMATICS' be arranged such that the vowels must always come together?",
+   "options": [
+    "9800",
+    "100020",
+    "120960",
+    "140020"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the word 'MATHEMATICS', we'll consider all the vowels AEAI together as one letter.\nThus, we have MTHMTCS (AEAI).\nNow, we have to arrange 8 letters, out of which M occurs twice, T occurs twice\n Number of ways of arranging these letters =8! / ((2!)(2!))= 10080.\n\nNow, AEAI has 4 letters in which A occurs 2 times and the rest are different.\nNumber of ways of arranging these letters =4! / 2!= 12.\n\n Required number of words = (10080 x 12) = 120960"
+  },
+  {
+   "n": 8,
+   "stem": "There are 8 men and 10 women and you need to form a committee of 5 men and 6 women. In how many ways can the committee be formed?",
+   "options": [
+    "10420",
+    "11",
+    "11760",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Required number of ways= ($^{8}$C$_{5}$ x $^{10}$C$_{6}$)\n= ($^{8}$C$_{3}$ x $^{10}$C$_{4}$)\n= (8 x 7 x 6 /3 x 2 x 1)  x  (10 x 9 x 8 x 7 / 4 x 3 x 2 x 1)\n= 11760."
+  },
+  {
+   "n": 9,
+   "stem": "How many 3-letter words with or without meaning, can be formed out of the letters of the word, 'LOGARITHMS', if repetition of letters is not allowed?",
+   "options": [
+    "720",
+    "420",
+    "5040",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'LOGARITHMS' has 10 different letters.\nHence, the number of 3-letter words(with or without meaning) formed by using these letters \n= $^{10}$P$_{3}$\n= 10 x 9 x 8\n= 720"
+  },
+  {
+   "n": 10,
+   "stem": "In how many different ways can the letters of the word 'LEADING' be arranged such that the vowels should always come together?",
+   "options": [
+    "122",
+    "720",
+    "420",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'LEADING' has 7 different letters.\nWhen the vowels EAI are always together, they can be supposed to form one letter.\nThen, we have to arrange the letters LNDG (EAI).\nNow, 5 (4 + 1) letters can be arranged in 5! = 120 ways.\nThe vowels (EAI) can be arranged among themselves in 3! = 6 ways.\nRequired number of ways = (120 x 6) = 720."
+  }
+ ]
+}

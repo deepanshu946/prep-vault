@@ -1,0 +1,676 @@
+{
+ "url": "https://edurev.in/test/55893",
+ "title": "CAT Practice Test: September 29",
+ "course": "CAT Exam › CAT Tests › Daily Test for CAT Preparation › CAT Practice Test: September 29 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The number of squares in a board having 10 rows and 9 columns is",
+   "options": [
+    "$^{10}$P$_{2}$ × $^{9}$C$_{2}$",
+    "$^{10}$P$_{2}$ × $^{9}$P$_{2}$",
+    "330",
+    "460"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of squares in a board having m rows and n columns (m ≥ n) = m × n + (m - 1) × (n - 1) + (m - 2) × (n - 2) ... (m - n + 1) × 1\nHere, m = 10 and n = 9\nNumber of squares = 10 × 9 + 9 × 8 + 8 × 7 + 7 × 6 + 6 × 5 + 5 × 4 + 4 × 3 + 3 × 2 + 2 × 1\n= 90 + 72 + 56 + 42 + 30 + 20 + 12 + 6 + 2 = 330"
+  },
+  {
+   "n": 2,
+   "stem": "Find the last digit of the sum 1! + 2! + 3! + ………… + 100!.",
+   "options": [
+    "1",
+    "0",
+    "3",
+    "2"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "1! = 1\n2! = 2\n3! = 6\n4! = 24\n5! = 120\n6! = 6 x 5! = shall always have 0 in the unit's place.\nAnd the same is the case for 7!, 8! and the succeeding factorials.\nHence, unit's digit shall be the unit's digit in 1 + 2 + 6 + 24 + 0 = 3."
+  },
+  {
+   "n": 3,
+   "stem": "Two packs of 52 cards are shuffled together. The number of ways in which a man can be dealt 26 cards, so that he does not get two cards of the same suit and same denominations is",
+   "options": [
+    "$^{52}$C$_{26}$ . 2$^{26}$",
+    "$^{104}$C$_{26}$",
+    "$^{52}$C$_{26}$",
+    "2 $^{52}$C$_{26}$"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "26 cards can be chosen out of 52 cards in $^{52}$C$_{26}$ ways. There are two ways in which each card can be dealt, either from the first pack or from the second.\nTotal number of ways = $^{52}$C$_{26}$ . 2$^{26}$"
+  },
+  {
+   "n": 4,
+   "stem": "A 7-character code is such that only even digits occur at even places and only odd digits occur at odd places, e.g. 1436789. How many such codes can be made from digits 1-9, if repetition of digits is allowed?",
+   "options": [
+    "(5)$^{4}$ × (5)$^{3}$",
+    "(4)$^{4}$ × (5)$^{3}$",
+    "(5)$^{4}$ × (4)$^{3}$",
+    "(5)$^{4}$ × (4)$^{5}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Odd digits: 1, 3, 5, 7, and 9\nEven digits: 2, 4, 6, and 8\nNumber of ways to fill an odd place = 5\nNumber of ways to fill an even place = 4\n\nTherefore,\nTotal number of cases = (5)$^{4}$ × (4)$^{3}$"
+  },
+  {
+   "n": 5,
+   "stem": "Five boxes are numbered from 1 to 5. A ball is to be placed in each box and balls of three different colours Red, Blue and Green are available. After this, a code is generated as *****, where the first * represents the first letter of colour of the ball in that box, and so on so forth (e.g. RBBGR and RBBRG are two different codes). How many different codes will result?",
+   "options": [
+    "15",
+    "53",
+    "3$^{5}$",
+    "5!"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For every box, we have three different possibilities of colours.\nTherefore, total number of possibilities = 3 × 3 × 3 × 3 × 3"
+  },
+  {
+   "n": 6,
+   "stem": "What is the difference between total number of arrangements when 10 members are arranged in a row and in a circle?",
+   "options": [
+    "8 × 9!",
+    "10 × 9!",
+    "9 × 9!",
+    "9 × 8!"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of arrangements when n members are arranged in a row = n!\nTotal number of arrangements when n members are arranged in a circle = (n - 1)!\nDifference = n! - (n - 1)!\nDifference = 10! - 9!"
+  },
+  {
+   "n": 7,
+   "stem": "How many numbers lying between 600 and 700 can be formed with the digits 0-9, where 7 occurs at exactly one of the positions (repetition is allowed)?",
+   "options": [
+    "18",
+    "63",
+    "16",
+    "54"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let 7 occur in the units place. So, the units digit can be placed in 1 way. The tens digit can be placed by the rest of 9 numbers. The hundreds digit can be placed by 6 only, i.e. one way.\nAs the numbers are between 600 and 700, number of ways = 1 × 9 × 1 = 9\nNow, let 7 occur in the tens place. The units place can be filled by any of the numbers from 0-9 except 7.\nThe hundreds place can be filled in one way (by only 6). So, total 9 ways. 7 can't occur in the hundreds place.\n∴ Total number of ways in which numbers can be formed = 9 + 9 = 18"
+  },
+  {
+   "n": 8,
+   "stem": "In how many ways can 6 awards be distributed among 9 actors, if each actor can get any number of awards?",
+   "options": [
+    "6$^{9}$",
+    "9$^{6}$",
+    "$^{9}$P$_{6}$",
+    "6!"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For 1st award: We have 9 options to distribute.\nAnd for 2nd award: Again we have 9 options to distribute (Any actor can get any number of award)\nSimilarly for each others we have 9 options.\nTotal number of ways when repetition is allowed = 9 × 9 × 9 × 9 × 9 × 9 = 9$^{6}$\nSo, total number of ways of distributing the awards = 9$^{6}$"
+  },
+  {
+   "n": 9,
+   "stem": "⟦0⟧",
+   "options": [
+    "2.689",
+    "-0.0552",
+    "2.2402",
+    "2.702"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/476627_2c0dc0a0-f4b1-486f-b060-e42f645a1bd1_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/476627_2c0dc0a0-f4b1-486f-b060-e42f645a1bd1_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 10,
+   "stem": "If log 2 = .301, find the number of digits in (125)$^{25}$.",
+   "options": [
+    "53",
+    "50",
+    "25",
+    "63"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "logy = 25 log 125\n= 25 [log 1000 - 3 log 2]\n= 25 x (2.097)\n= 52 +\nHence 53 digits."
+  },
+  {
+   "n": 11,
+   "stem": "⟦0⟧",
+   "options": [
+    "90",
+    "65",
+    "13",
+    "45"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/476627_c357ec6a-4b0b-4f39-8a71-c1c906c4d28c_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/476627_c357ec6a-4b0b-4f39-8a71-c1c906c4d28c_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "(75/35) x (49/25) x (jc/105) x (25/13) = 1 ⇒ x = 13"
+  },
+  {
+   "n": 12,
+   "stem": "Directions: A word and number arrangement machine, when given an input line of words and numbers, rearranges them following a particular rule in each step. The following is an example of input and rearrangement.\n Input: jack 35 and 80 riya 45 play 70\n Step 1: 35 jack and 80 riya 45 play 70\n Step 2: 35 45 jack and 80 riya play 70\n Step 3: 35 45 70 jack and 80 riya play\n Step 4: 35 45 70 80 jack and riya play\n Step 5: 35 45 70 80 riya jack and play\n Step 6: 35 45 70 80 riya play jack and\n Now, following the same rules, rearrange the given input of words and numbers, and answer the question given below.\n Input: jack 88 sell 70 his 87 apple 90 tree\n Q. Which step would give the following output?\n 70 87 88 90 tree jack sell his apple",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "3"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First all the numbers are arranged in ascending order, one by one, then once this is done, all the words are arranged in reverse alphabetical order one by one.\nInput: jack 88 sell 70 his 87 apple 90 tree\nStep 1: 70 jack 88 sell his 87 apple 90 tree\nStep 2: 70 87 jack 88 sell his apple 90 tree\nStep 3: 70 87 88 jack sell his apple 90 tree\nStep 4: 70 87 88 90 jack sell his apple tree\nStep 5: 70 87 88 90 tree jack sell his apple\nStep 5 gives this output."
+  },
+  {
+   "n": 13,
+   "stem": "Directions: A word and number arrangement machine, when given an input line of words and numbers, rearranges them following a particular rule in each step. The following is an example of input and rearrangement.\n Input: jack 35 and 80 riya 45 play 70\n Step 1: 35 jack and 80 riya 45 play 70\n Step 2: 35 45 jack and 80 riya play 70\n Step 3: 35 45 70 jack and 80 riya play\n Step 4: 35 45 70 80 jack and riya play\n Step 5: 35 45 70 80 riya jack and play\n Step 6: 35 45 70 80 riya play jack and\n Now, following the same rules, rearrange the given input of words and numbers, and answer the question given below.\n Input: jack 88 sell 70 his 87 apple 90 tree\n Q. How many steps would be needed to complete the arrangement?",
+   "options": [
+    "7",
+    "6",
+    "5",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "First all the numbers are arranged in ascending order, one by one, then once this is done, all the words are arranged in reverse alphabetical order one by one.\nInput: jack 88 sell 70 his 87 apple 90 tree\nStep 1: 70 jack 88 sell his 87 apple 90 tree\nStep 2: 70 87 jack 88 sell his apple 90 tree\nStep 3: 70 87 88 jack sell his apple 90 tree\nStep 4: 70 87 88 90 jack sell his apple tree\nStep 5: 70 87 88 90 tree jack sell his apple\nStep 6: 70 87 88 90 tree sell jack his apple"
+  },
+  {
+   "n": 14,
+   "stem": "Directions: Study the following information carefully and answer the question given below it.\n A word and number arrangement machine, when given an input line of words and numbers, rearranges them following a particular rule in each step. The following is an illustration of an input and the rearrangement:\n Input: past back 32 47 19 own fear 25\n Step I: 19 past back 32 47 own fear 25\n Step II: 19 past 25 back 32 47 own fear\n Step III: 19 past 25 own back 32 47 fear\n Step IV: 19 past 25 own 32 back 47 fear\n Step V: 19 past 25 own 32 fear back 47\n Step VI: 19 past 25 own 32 fear 47 back\n Step VI is the last step.\n As per the rules followed in the above steps, find out the appropriate step for the given input.\n Step II of an input is: 27 ultra open case 45 35 now 12\n Q. Which of the following is definitely the input?",
+   "options": [
+    "ultra open 27 case 45 35 now 12",
+    "open case ultra 27 45 35 now 12",
+    "open case 27 45 35 now 12 ultra",
+    "Cannot be determined"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We cannot determine input from given step. Hence, option 4 is correct"
+  },
+  {
+   "n": 15,
+   "stem": "Directions: Study the following information carefully and answer the question given below it.\n A word and number arrangement machine, when given an input line of words and numbers, rearranges them following a particular rule in each step. The following is an illustration of an input and the rearrangement:\n Input: past back 32 47 19 own fear 25\n Step I: 19 past back 32 47 own fear 25\n Step II: 19 past 25 back 32 47 own fear\n Step III: 19 past 25 own back 32 47 fear\n Step IV: 19 past 25 own 32 back 47 fear\n Step V: 19 past 25 own 32 fear back 47\n Step VI: 19 past 25 own 32 fear 47 back\n Step VI is the last step.\n As per the rules followed in the above steps, find out the appropriate step for the given input.\n Input: 83 42 bench lower 13 upper floor 37\n Q. Which of the following will be step III of the given input?",
+   "options": [
+    "13 upper 37 83 42 bench lower floor",
+    "13 upper 37 lower 83 42 bench floor",
+    "13 83 42 bench lower upper floor 37",
+    "13 upper 83 42 bench lower floor 37"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "On studying the input and steps, it is found that the numbers are written in ascending order while the words are written in reverse order of the English alphabet, alternately.\nInput: 83 42 bench lower 13 upper floor 37\nStep I: 13 83 42 bench lower upper floor 37\nStep II: 13 upper 83 42 bench lower floor 37\nStep III: 13 upper 37 83 42 bench lower floor"
+  },
+  {
+   "n": 16,
+   "stem": "Directions: Study the information below carefully.\n A number arrangement machine, when fed with an input, rearranges the numbers following a particular rule.\n The following is an illustration of input and rearrangement:\n Input: 25010 7650 432 909 850 70 100 612\n Step I: 432 25010 7650 909 850 70 100 612\n Step II: 432 612 25010 7650 909 850 70 100\n Step III: 432 612 70 25010 7650 909 850 100\n Step IV: 432 612 70 850 25010 7650 909 100\n Step V: 432 612 70 850 909 25010 7650 100\n Step VI: 432 612 70 850 909 7650 25010 100\n Step VII: 432 612 70 850 909 7650 100 25010\n Step (VII) is the last step of the rearrangement.\n Based on the above illustration, answer the questions regarding the given input:\n Input: 78050 1650 266 1001 80 701 600 121\n 121 266 80 701 1650 78050 600 1001\n Q. Which step of the arrangement yields the given output?",
+   "options": [
+    "Step V",
+    "Step VII",
+    "Step IV",
+    "There is no such step."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Input: 78050 1650 266 1001 80 701 600 121\nStep (I): 121 78050 1650 266 1001 80 701 600\nStep (II): 121 266 78050 1650 1001 80 701 600\nStep (III): 121 266 80 78050 1650 1001 701 600\nStep (IV): 121 266 80 701 78050 1650 1001 600\nStep (V): 121 266 80 701 1650 78050 1001 600\nStep (VI): 121 266 80 701 1650 600 78050 1001\nStep (VII): 121 266 80 701 1650 600 1001 78050\nNumbers are arranged according to increasing number of zeroes. If two numbers have the same number of zeroes, then they are arranged in ascending order."
+  },
+  {
+   "n": 17,
+   "stem": "In this type of questions, a statement is given followed by two courses of action numbered I and II. The candidate is required to grasp the statement, analyse the problem or policy it mentions and then decide which of the courses of action logically follows.\n Statement: A large cache of live ammunition has been found in the scrap yard of a local steel factory.\n Courses of action:\n I. The steel factory should immediately be closed down till all these ammunitions are located and shifted to safe places.\n II. The Government should immediately set up an enquiry to unearth the details and take corrective measures to avoid such incidence in future.",
+   "options": [
+    "if only I follows",
+    "if only II follows",
+    "if either I or II follows",
+    "if neither I nor II follows"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Clearly, such a finding demands a probe into the matter along with sealing of the premises for further checks to avoid any mishap. Thus, both the courses of actions I and II follows."
+  },
+  {
+   "n": 18,
+   "stem": "In this type of questions, a statement is given followed by two courses of action numbered I and II. The candidate is required to grasp the statement, analyse the problem or policy it mentions and then decide which of the courses of action logically follows.\n Statement: As stated in the recent census report the female to male ratio is alarmingly low.\n Courses of action: \n I. The government should conduct another census to verify the results.\n II. The government should immediately issue orders to all the departments to encourage people to improve the ratio.",
+   "options": [
+    "if only I follows",
+    "if only II follows",
+    "if either I or II follows",
+    "if neither I nor II follows"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A census is always conducted with the utmost precision, leaving chances of only negligible differences. So, I does not follow. Further, the ratio can be improved by creating awareness among the masses and abolishing female foeticide. Thus, only course II follow."
+  },
+  {
+   "n": 19,
+   "stem": "\"The food in this hotel is no match to what we were served at late hours in Hotel Kohinoor \" means _______________.",
+   "options": [
+    "The food in this hotel is quite good compared to what we ate at Kohinoor.",
+    "Hotel Kohinoor served us good quality food than what we get here.",
+    "Both hotels have maintained good quality of food.",
+    "Both hotels serve poor quality of food."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "From the given statement, it refers the meaning that the food provided in this hotel is not good and it didn't match with the food which we were eating in the Kohinoor hotel at the late hours.\nSo, the correct meaning of the given is \"Hotel Kohinoor served us good quality food than what we get here\"."
+  },
+  {
+   "n": 20,
+   "stem": "The weather outside was extremely pleasant and hence we decided to _______________.",
+   "options": [
+    "utilise our time in watching the television.",
+    "refrain from going out for a morning walk.",
+    "enjoy a morning ride in the open.",
+    "employ this rare opportunity for writing letters."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The weather outside was extremely pleasant and hence we decided to enjoy a morning ride in the open."
+  },
+  {
+   "n": 21,
+   "stem": "Directions: Select the word that most closely defines the given word.\n GLEAN",
+   "options": [
+    "To gather",
+    "To speak",
+    "To discover",
+    "To polish"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'glean' means 'to collect information in small amounts and often with difficulty.' 'To gather' also means 'to collect several things, often from different places or people.' So, option A is the correct answer."
+  },
+  {
+   "n": 22,
+   "stem": "Directions: Select the word that is antonymous to the given word.\n HARROW",
+   "options": [
+    "Soothe",
+    "Tax",
+    "Aerate",
+    "Dispel"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'harrow' means 'cause distress to.'\nWhereas 'soothe' means 'to bring comfort, solace, or reassurance to.'\nSo, option A is the antonym of the given word."
+  },
+  {
+   "n": 23,
+   "stem": "Directions: Select the word that most closely defines the given word.\n IRK",
+   "options": [
+    "To scold",
+    "To make a wry face",
+    "It urge",
+    "To annoy"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'irk' means 'to irritate or annoy.'\n'To annoy' also means 'to make someone a little angry; irritate.'\nSo, option D is the correct answer."
+  },
+  {
+   "n": 24,
+   "stem": "Directions: Select the word that most closely defines the given word.\n INEDIBLE",
+   "options": [
+    "Unfit for human consumption",
+    "Polluted",
+    "Vitiated",
+    "Enduring"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'inedible' means 'not fit or suitable for eating.'\n'Unfit for human consumption' also means 'unsuitable for a person to consume or eat.'\nSo, option A is the correct answer."
+  },
+  {
+   "n": 25,
+   "stem": "Directions: Select the word that most closely defines the given word.\n INCITE",
+   "options": [
+    "Deceive",
+    "Stimulate",
+    "Dissuade",
+    "Bother"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'incite' means 'urge or persuade someone to do something'. 'Stimulate' means 'to encourage or arouse interest or enthusiasm in'. Thus, they are synonyms of each other.\n'Dissuade' means 'to discourage'. Thus, it is an antonym. 'Bother' means 'to worry, disturb, or upset (someone)'. Thus, they are not synonyms of the given word."
+  },
+  {
+   "n": 26,
+   "stem": "Directions: Select the word that is antonymous to the given word.\n INUNDATE",
+   "options": [
+    "Drain",
+    "Erupt",
+    "Exist",
+    "Decelerate"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'inundate' means 'to give someone so many things that they cannot deal with it all.'\nWhereas 'drain' means 'to reduce or cause something to reduce.'\nSo, option A is the antonym of the given word."
+  },
+  {
+   "n": 27,
+   "stem": "Directions: Select the word that most closely defines the given word.\n FLAGRANT",
+   "options": [
+    "Scattered",
+    "Poisonous",
+    "Blatant",
+    "Absurd"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "'Flagrant' means '(of an action considered wrong or immoral) obviously offensive', e.g. a flagrant violation of the law. 'Blatant' means '(of bad behaviour) done openly and unashamedly'. Thus, 'blatant' is closest in meaning to 'flagrant'.\nSo, option C is the correct answer."
+  },
+  {
+   "n": 28,
+   "stem": "Directions: Select the word that is antonymous to the given word.\n FRACAS",
+   "options": [
+    "Refurbishment",
+    "Detonation",
+    "Fecundity",
+    "Ennui"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'fracas' means 'a noisy argument or fight.'\nWhereas 'ennui' means 'a feeling of being bored and mentally tired caused by having nothing interesting or exciting to do.'\nSo, option D is the antonym of the given word."
+  },
+  {
+   "n": 29,
+   "stem": "Directions: Select the word that is antonymous to the given word.\n HACKNEYED",
+   "options": [
+    "Helpful",
+    "Permissible",
+    "Decorative",
+    "original"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'hackneyed' means 'unoriginal and trite.'\nWhereas 'original' means 'not the same as anything or anyone else and therefore special and interesting.'\nSo, option D is the antonym of the given word."
+  },
+  {
+   "n": 30,
+   "stem": "Directions: Select the word that is antonymous to the given word.\n HYPERBOLE",
+   "options": [
+    "Equivocation",
+    "Criticism",
+    "Understatement",
+    "Pessimism"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The word 'hyperbole' means 'exaggerated statements or claims not meant to be taken literally.'\nWhereas 'understatement' means 'the presentation of something as being smaller or less good or important than it really is.'\nSo, option C is the antonym of the given word."
+  }
+ ]
+}

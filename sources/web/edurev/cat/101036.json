@@ -1,0 +1,168 @@
+{
+ "url": "https://edurev.in/test/101036",
+ "title": "CAT Practice: Permutation & Combination - 2",
+ "course": "CAT Exam › CAT Tests › Quantitative Aptitude (Quant) › CAT Practice: Permutation & Combination - 2 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "P, Q, R and S are four towns. One can travel between P and Q along 3 direct paths, between Q and S along 4 direct paths, and between P and R along 4 direct paths. There is no direct path between P and S, while there are few direct paths between Q and R, and between R and S. One can travel from P to S either via Q, or via R, or via Q followed by R, respectively, in exactly 62 possible ways. One can also travel from Q to R either directly, or via P, or via S, in exactly 27 possible ways. Then, the number of direct paths between Q and R is",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let's take the number of paths between Q and R to be b and the number of paths between R and S to be a\n\nWe are given the paths from P to S through R (which would be 4a), the paths from P to S through Q (which would be 12) and the paths from P to Q to R to S, which would be 3ab) is equal to 62\nGiving the relation 4a+12+3ab = 62\nOr 4a+3ab = 50\nThe paths from Q to R directly (which would be b), through P( which would be 12) and through S (which would be 4a) are 27\nGiving the relation b+12+4a = 27\nOr 4a+b = 15\nSubtracting this equation from the first one we got, we get 3ab-b=35, or b(3a-1)=35\nb can be 1, 3, 5 or 7\nSubstituting these values in the second equation, we see that it can not be 1 or 5, leaving only 3 or 7 as the possible values. \nSubstituting b as 3 in the first equation would give 13a=50, which is not true. \nSubstituting bas 7 in the first equation would give 25a= 50, which would give a=2\nWe are asked the number of paths from Q to R, which is b=7\nTherefore, 7 is the correct answer."
+  },
+  {
+   "n": 2,
+   "stem": "How many 4 digit numbers, having all distinct digits exist, such that the digits are all in ascending order?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Basically, any 4 digits chosen from 1-9, can be arranged in exactly 1 way, such that all four digits are in ascending order. Hence total number of such numbers possible is $^{9}$C$_{4}$ = 126.\nFor instance if the digits chosen are 7, 3, 4 and 8, we can arrange them in ascending order in exactly one way, as 3478.\nThus 126 such numbers are obtainable."
+  },
+  {
+   "n": 3,
+   "stem": "There are 10 train stops between Hyderabad and Vizag. How many types of tickets should be printed to service all kinds of passengers travelling either way on the train?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The two train stops can be selected in $^{12}$C$_{2}$​ways and the direction can be selected in 2 ways. So, total number of ways is 12 x 11 = 132"
+  },
+  {
+   "n": 4,
+   "stem": "How many 4-digit numbers, each greater than 1000 and each having all four digits distinct, are there with 7 coming before 3?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Here there are two cases possibleCase 1: When 7 is at the left extreme In that case 3 can occupy any of the three remaining places and the remaining two places can be taken by (0, 1, 2, 4, 5, 6, 8, 9)\nSo total ways 3(8)(7)= 168\nCase 2: When 7 is not at the extremes Here there are 3 cases possible. And the remaining two places can be filled in 7(7) ways.(Remember 0 can't come on the extreme left)\nHence in total 3(7)(7) = 147 ways\nTotal ways 168 + 147 = 315 ways"
+  },
+  {
+   "n": 5,
+   "stem": "Rohan is standing at the bottom of a staircase. He starts tossing a coin, and every time it shows Heads, he climbs up two steps, while every time it shows Tails he climbs up one step. After a while, he finds that he has climbed up a total of 8 steps. How many possible sequences of Heads and Tails could he have thrown?",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The man could have climbed 8 steps in the following possible sequences of Heads/Tails:-I. 8 consecutive Tails → 1 way\nII. 6 Tails, 1 Head → 7C1 = 7 ways\nIII. 4 Tails, 2 Head → 6C2 = 15 ways\nIV. 2 Tails, 3Head → 5C3 = 10 ways\nV. 4 consecutive Heads → 1 way\nThus total possible number of ways = (1 + 7 + 15 + 10 + 1) = 34 ways."
+  },
+  {
+   "n": 6,
+   "stem": "The number of ways of distributing 15 identical balloons, 6 identical pencils and 3 identical erasers among 3 children, such that each child gets at least four balloons and one pencil, is",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "This question is an application of the product rule in probability and combinatorics.\nIn the product rule, if two events A and B can occur in x and y ways, and for an event E, both events A and B need to take place, the number of ways that E can occur is xy. This can be expanded to 3 or more events as well.\nEvent 1: Distribution of balloons Since each child gets at least 4 balloons, we will initially allocate these 4 balloons to each of them.\nSo we are left with 15 - 4 x 3 = 15 - 12 = 3 balloons and 3 children.\nNow we need to distribute 3 identical balloons to 3 children.\n\nEvent 2: Distribution of pencils\nSince each child gets at least one pencil, we will allocate 1 pencil to each child. We are now left with 6 - 3 = 3 pencils.\nWe now need to distribute 3 identical pencils to 3 children.\n\nEvent 3: Distribution of erasers\nWe need to distribute 3 identical erasers to 3 children.\n\nApplying the product rule, we get the total number of ways = 10 x 10 x 10 = 1000."
+  },
+  {
+   "n": 7,
+   "stem": "How many 4-digit numbers have at least one 8 or at least one 9 in them, but not both?",
+   "options": [
+    "1248",
+    "8896",
+    "2248",
+    "4496"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us first calculate the number of 4-digit numbers with at least one 8 and no 9.\nWe calculate all 4-digit numbers having no 9 and subtract from it the number of 4-digit numbers with no 8 and no 9 to get the required count.\nNumber of all 4-digit numbers having no 9 = 8 x 9 x 9 x 9\nNumber of 4-digit numbers with no 8 and no 9 = 7 x 8 x 8 x 8\nHence, the required count = 8 x 9 x 9 x 9 - 7 x 8 x 8 x 8 = 2248\nTo calculate the number of 4-digit numbers with at least one 9 and no 8, we will do the same and get 2248.\nHence, total = 4496."
+  },
+  {
+   "n": 8,
+   "stem": "The sum of all the possible numbers of 4 digits formed by digits 3, 5, 5, and 6 using each digit once is",
+   "options": [
+    "64427",
+    "63327",
+    "65297",
+    "43521"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total number of different numbers of 4 digits formed by using these digits only once = 4!/2! = 12.\nThe numbers formed whose unit digit is 3 = 3\nThe number formed whose unit digit is 5 = 6\nThe number formed whose unit digit is 6 = 3\n(Same rule is applicable for 10th, 100th and 1000th units)\nSum of the total number of unit digits = 3×3+5×6 +6×3 = 57\nSum of the 10th digit number = 57×10\nSum of the 100th digit number = 57×100\nSum of the 1000th digit number = 57×1000\nSum of all the numbers formed = 57(1+10+100 + 1000) = 63327."
+  },
+  {
+   "n": 9,
+   "stem": "India and Australia player one-day international cricket series until anyone team win 4 matches. No match ended in a  draw. In how many ways can the series be won?",
+   "options": [
+    "35",
+    "70",
+    "105",
+    "140"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "So, India can win the series in 1+4+10+20 = 35 ways.\nSimilarly, Australia can win the series in 35 ways.\nHence, the total number of ways in which the series can be won is 35+35=70 ways."
+  },
+  {
+   "n": 10,
+   "stem": "What is the number of whole numbers formed on the screen of a calculator which can be recognised as numbers with (unique) correct digits when they are read inverted? The greatest number that can be formed on the screen of the calculator is 999999.",
+   "options": [
+    "100843",
+    "10843",
+    "1000843",
+    "108543"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The digits which can be recognised as unique digits when they are Inverted in a calculator are 0, 1, 2, 5, 6, and 9 Since the number cannot begin with zero all the numbers having 0 at units place should be discarded for otherwise when reed upside down the number yen begin with 3 we now :1St the different posibililities\n\nThus, the number of required numbers = 7 + 6$^{2}$ + 6$^{2}$ x 7 + .. + 6$^{2}$ x 7$^{4 }$"
+  }
+ ]
+}

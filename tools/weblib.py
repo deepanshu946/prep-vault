@@ -17,6 +17,20 @@ PYQ_PAGE = re.compile(r"previous year|past year|\bpyq\b|question paper|past pape
 SITES = {"edurev": "EduRev", "ebc": "EasyBiologyClass", "studiestoday": "StudiesToday", "medmcqa": "MedMCQA"}
 
 
+_TITA = [re.compile(p, re.I) for p in (r"(?:correct\s+)?answer\s*(?:is|=|:)\s*:?\s*(-?\d+(?:\.\d+)?)", r"(-?\d+(?:\.\d+)?)\s+is\s+the\s+(?:correct\s+)?answer")]
+
+
+def _tita_from_expl(expl):
+    """Numeric key from the END of a source explanation ("The answer is 26", "1432 is the correct answer."); anything not that explicit -> None (item dropped)."""
+    tail = re.sub(r"[\s\xa0]+", " ", expl).strip()[-80:]
+    for rx in _TITA:
+        m = [m for m in rx.finditer(tail) if re.fullmatch(r"[\s.,;!]*", tail[m.end():])]
+        if m:
+            v = float(m[-1][1])
+            return int(v) if v == int(v) else v
+    return None
+
+
 def raw(site, exam):
     out = {}
     for f in sorted((REPO / "sources/web" / site / exam).glob("*.json")):
@@ -26,7 +40,10 @@ def raw(site, exam):
         for q in d["questions"]:
             q = dict(q, file=f.stem, url=d["url"], title=d["title"], label=d.get("course") or d.get("label"))
             if not q.get("options"):  # NAT: options is empty, the answer is a number/range, not an index
-                q["key"] = {"min": q["nat_range"][0], "max": q["nat_range"][1]} if q.get("nat_range") else q.get("nat_answer")
+                nat = q.get("nat_answer")
+                if nat is None and exam == "cat":  # CAT TITA: the source states the key as the last sentence of its explanation
+                    nat = _tita_from_expl(q.get("explanation", ""))
+                q["key"] = {"min": q["nat_range"][0], "max": q["nat_range"][1]} if q.get("nat_range") else nat
                 out[f"{f.stem}#{q['n']}"] = q
                 continue
             sa = q.get("site_answer")

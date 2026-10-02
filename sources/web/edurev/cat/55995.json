@@ -1,0 +1,208 @@
+{
+ "url": "https://edurev.in/test/55995",
+ "title": "CAT Practice: Set Theory - 1",
+ "course": "CAT Exam › CAT Tests › Quantitative Aptitude (Quant) › CAT Practice: Set Theory - 1 - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "If A = {6$^{2n}$- 35n-1}, where n = 1,2,3, ... and B = {35(n-1)}, where n = 1,2,3, ... then which of the following is true?",
+   "options": [
+    "Every member of A is in B and at least one member of B is not in A",
+    "Neither every member of A is in B nor every member of B is in A",
+    "Every member of B is in A.",
+    "At least one member of A is not in B"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If we carefully observe set A, then we find that 6$^{2n}$- 35n-1 is divisible by 35. So, set A contains multiples of 35. However, not all the multiples of 35 are there in set A, for different values of n.\nFor n = 1, the value is 0, for n = 2, the value is 1225 which is the 35th multiple of 3.\nIf we observe set B, it consists of all the multiples of 35 including 0.\nSo, we can say that every member of set A will be in B while every member of set B will not necessarily be in set A."
+  },
+  {
+   "n": 2,
+   "stem": "In a class of 100 students, 73 like coffee, 80 like tea and 52 like lemonade. It may be possible that some students do not like any of these three drinks. Then the difference between the maximum and minimum possible number of students who like all the three drinks is",
+   "options": [
+    "52",
+    "53",
+    "48",
+    "47"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let n, s, d and t be the number of students who likes none of the drinks, exactly one drink, exactly 2 drinks and all three drinks, respectively.\nIt is given, \nn + s + d + t = 100 ...... (1)\ns + 2d + 3t = 73 + 80 + 52\ns + 2d + 3t = 205 ...... (2)\n(2)-(1), we get\nd + 2t - n = 105\nMaximum value t can take is 52, i.e. t = 52, d = 1 and n = 0\nMinimum value t can take is 5, i.e. t = 5, d = 95 and n = 0 (This also satisfies equation (1))\nDifference = 52 - 5 = 47"
+  },
+  {
+   "n": 3,
+   "stem": "In a group of 250 students, the percentage of girls was at least 44% and at most 60%. The rest of the students were boys. Each student opted for either swimming or running or both. If 50% of the boys and 80% of the girls opted for swimming while 70% of the boys and 60% of the girls opted for running, then the minimum and maximum possible number of students who opted for both swimming and running, are",
+   "options": [
+    "75 and 90, respectively",
+    "72 and 80, respectively",
+    "75 and 96, respectively",
+    "72 and 88, respectively"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Total students = 250\nLet’s take minimum Case-\nThe number of girls will be 44%\nSo Girls = 250 x 44/100 = 110\nBoys = 140\nIn Girls 80% opted for swimming (S) and 60% for running (R)\n\nMin number of girls doing both = 44\nIn Boys 50% opted for swimming (S) and 70% for running (R)\n\nMin number of boys doing both = 28\nSo min number of students doing both activities = 44 + 28 = 72\nLet’s take maximum Case-\nThe number of girls will be 60%\nSo Girls = 250 x 60/100 = 150\nBoys = 100\nIn Girls 80% opted for swimming (S) and 60% for running (R)\n\nMax number of girls doing both = 60\nIn Boys 50% opted for swimming (S) and 70% for running (R)\n\nMax number of boys doing both = 20\nSo max number of students doing both activities = 60 + 20 = 80\nHence, the minimum and maximum possible number of students who opted for both swimming and running, are 72 and 80, respectively."
+  },
+  {
+   "n": 4,
+   "stem": "In a class of 150 students, 75 students chose physics, 111 students chose mathematics and 40 students chose chemistry. All students chose at least one of the three subjects and at least one student chose all three subjects. The number of students who chose both physics and chemistry is equal to the number of students who chose both chemistry and mathematics, and this is half the number of students who chose both physics and mathematics. The maximum possible number of students who chose physics but not mathematics, is",
+   "options": [
+    "30",
+    "35",
+    "40",
+    "55"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Based on the information provided, we can make the following diagram;\n\nWe know that the sum of all entries in the Venn diagram should be 150. Therefore,\n111 + 75 − 2k + 40 − (k − x) − k + 0 = 150\n76 = 4k − x, where x ≥ 1\nWe must maximise the number of students who chose Physics but not Mathematics. This number is equal to 75 − 2k. To maximise this we must minimise k. \nWe have \nSince x and k are both integers, x should be divisible by 4. To minimise k, we will take the minimum value of x, which is 4.\n\nThus, the maximum possible number of students who chose physics but not mathematics, is 75 − 2 ∗ 20 = 35."
+  },
+  {
+   "n": 5,
+   "stem": "For two sets A and B, let AΔB denote the set of elements which belong to A or B but not both. If P = {1,2,3,4}, Q = {2,3,5,6}, R = {1,3,7,8,9}, S = {2,4,9,10}, then the number of elements in (PΔQ)Δ(RΔS) is",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "P = {1,2,3,4} and  Q = {2,3,5,6,}\nPΔQ = {1, 4, 5, 6}\nR = {1,3,7,8,9} and S = {2,4,9,10}\nRΔS = {1, 2, 3, 4, 7, 8, 10}\n(PΔQ)Δ(RΔS) = {2, 3, 5, 6, 7, 8, 10}\nThus, there are 7 elements in (PΔQ)Δ(RΔS) .\nhence, 7 is the correct answer."
+  },
+  {
+   "n": 6,
+   "stem": "If among 200 students, 105 like pizza and 134 like burger, then the number of students who like only burger can possibly be",
+   "options": [
+    "23",
+    "26",
+    "96",
+    "93"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "It has been given that among 200 students, 105 like pizza and 134 like burger.\nThe question asks us to find out the number of students who can be liking only burgers among the given values.\nThe least number of students who like only burger will be obtained when everyone who likes pizza likes burger too.\nIn this case, 105 students will like pizza and burger and 134-105 = 29 students will like only burger. Therefore, the number of students who like only burger cannot be less than 29.\nThe maximum number of students who like only burger will be obtained when we try to separate the 2 sets as much as possible.\nThere are 200 students in total. 105 of them like pizza. Therefore, the remaining 95 students can like only burger and 134-95 = 39 students can like both pizza and burger. As we can see, the number of students who like burger cannot exceed 95.\nThe number of students who like only burger should lie between 29 and 95 (both the values are included).\n93 is the only value among the given options that satisfies this condition and hence, option D is the right answer."
+  },
+  {
+   "n": 7,
+   "stem": "Each of 74 students in a class studies at least one of the three subjects H, E and P. Ten students study all three subjects, while twenty study H and E, but not P. Every student who studies P also studies H or E or both. If the number of students studying H equals that studying E, then the number of students studying H is",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let us draw a Venn diagram using the information present in the question.\n\nIt is given that the number of students studying H equals that studying E.\nLet ‘x’ be the total number of students who studied H, and H and P but mot E.We can also say that the same will be the number of students who studied E, and E and P but not H.Therefore,\nx + 20 + 10 + x = 74\nx = 22\nHence, the number of students studying H = 22 + 10+ 20 = 52"
+  },
+  {
+   "n": 8,
+   "stem": "In the final semester, an engineering college offers three elective courses and one mandatory course. A student has to register for exactly three courses: two electives and the mandatory course. The registration in three of the four courses is: 45, 55 and 70. What will be the number of students in the elective with the lowest registration?",
+   "options": [
+    "35",
+    "40",
+    "45",
+    "Either B or C"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of candidates registered for 3 of the 4 courses is 45, 55, and 70.\nThere are 2 cases.\n70 can be the total number of students registered in an elective or the mandatory course.\nCase (i):\n70 students have registered in an elective.\nEach student will choose 2 elective.\n=> Total number of electives chosen = 2* total number of students.\n45+55+70 = 2*number of students.\nNumber of students = 170/2 = 85.\nIn this case, at least 45 students would have selected an elective.\nCase (ii):\n70 students have registered in the mandatory class.\n=> 45+55+x = 2*70\n=> x =40.\nAs we can see, the number of students registered in an elective can be 40 or 45. Therefore, option D is the right answer."
+  },
+  {
+   "n": 9,
+   "stem": "In a class of 60, along with English as a common subject, students can opt to major in Mathematics, Physics, Biology or a combination of any two. 6 students major in both Mathematics and Physics, 15 major in both Physics and Biology, but no one majors in both Mathematics and Biology. In an English test, the average mark scored by students majoring in Mathematics is 45 and that of students majoring in Biology is 60. However, the combined average mark in English, of students of these two majors, is 50. What is the maximum possible number of students who major ONLY in Physics?",
+   "options": [
+    "30",
+    "25",
+    "20",
+    "15"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Let us note down the information given:\nNo person can major in all 3 subjects. 6 students major in both Mathematics and Physics, 15 major in both Physics and Biology, but no one majors in both Mathematics and Biology. There are 60 students in total.\n\nIt has been given that average marks scored by students majoring in Maths in English is 45.\nAverage marks scored by students majoring in Biology in English is 60.\nBut the combined average marks scored by students majoring in Maths and Biology in English is 50.\n\nTo maximize b, we have to minimize ‘a’ and ‘c’. The least value that ‘c’ can take is 0.\nThe corresponding value of a is 24.\n24+6+b+15 = 60\n=> b = 15.\nTherefore, the maximum number of students who could have majored only in physics is 15."
+  },
+  {
+   "n": 10,
+   "stem": "There are 240 second year students in a B – School. The Finance area offers 3 electives in the second year. These are Financial Derivatives, Behavioural Finance, and Security Analysis. Four students have taken all the three electives, and 48 students have taken Financial Derivatives. There are twice as many students who study Financial Derivatives and Security Analysis but not Behavioural Finance, as those who study both Financial Derivatives and Behavioural Finance but not Security Analysis, and 4 times as many who study all the three. 124 students study Security Analysis. There are 59 students who could not muster courage to take up any of these subjects. The group of students who study both Financial Derivatives and Security Analysis but not Behavioural Finance, is exactly the same as the group made up of students who study both Behavioural Finance and Security Analysis. How many students study Behavioural Finance only?",
+   "options": [
+    "29",
+    "30",
+    "32",
+    "35"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}

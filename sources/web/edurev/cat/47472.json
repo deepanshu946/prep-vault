@@ -1,0 +1,148 @@
+{
+ "url": "https://edurev.in/test/47472",
+ "title": "CAT Previous Year Questions: Probability & Combinatorics (July 23)",
+ "course": "CAT Exam › CAT Tests › Daily Test for CAT Preparation › CAT Previous Year Questions: Probability & Combinatorics (July 23) - CAT MCQ",
+ "fetched": "2026-10-02",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The number of ways of distributing 20 identical balloons among 4 children such that each child gets some balloons but no child gets an odd number of balloons, is               (2022)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let the number of balloons each child received be 2a, 2b, 2c and 2d\n2a + 2b + 2c + 2d = 20\na + b + c + d = 10\nEach of them should get more than zero balloons.\nTherefore, total number of ways ="
+  },
+  {
+   "n": 2,
+   "stem": "The arithmetic mean of all the distinct numbers that can be obtained by rearranging the digits in 1421, including itself, is                (2022)",
+   "options": [
+    "2222",
+    "2442",
+    "2592",
+    "3333"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of 4-digit numbers possible using 1,1,2, and 4 is 4! / 2! ​= 12\nNumber of 1's, 2's and 4's in units digits will be in the ratio 2:1:1, i.e. 6 1's, 3 2's and 3 4's.\nSum = 6(1) + 3(2) + 3(4) = 24\nSimilarly, in tens digit, hundreds digit and thousands digit as well.\nTherefore, sum = 24 + 24(10) + 24(100) + 24(1000) = 24(1111)\nMean = 24(1111) / 12 = 2222\nThe answer is option A."
+  },
+  {
+   "n": 3,
+   "stem": "The number of integers greater than 2000 that can be formed with the digits 0, 1, 2, 3, 4, 5, using each digit at most once, is     (2022)",
+   "options": [
+    "1440",
+    "1200",
+    "1480",
+    "1420"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Case 1: 4-digit numbers\nGiven digits - 0, 1, 2, 3, 4, 5\n_, _, _, _\nAs the numbers should be greater than 2000, first digit can be 2, 3, 4 and 5.\nFor remaining digits, we need to arrange 3 digits from the remaining 5 digits, i.e. 5*4*3 = 60 ways\nTotal number of possible 4-digit numbers = 4*60 = 240\nCase 2: 5-digit numbers\n_, _, _, _, _\nFirst digit cannot be zero.\nTherefore, total number of cases = 5*5*4*3*2 = 600\nCase 3: 6-digit numbers\n_, _, _, _, _, _\nFirst digit cannot be zero.\nTherefore, total number of cases = 5*5*4*3*2*1 = 600\nTotal number of integers possible = 600 + 600 + 240 = 1440\nThe answer is option A."
+  },
+  {
+   "n": 4,
+   "stem": "The number of ways of distributing 15 identical balloons, 6 identical pencils and 3 identical erasers among 3 children, such that each child gets at least four balloons and one pencil, is    (2021)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "This question is an application of the product rule in probability and combinatorics.\nIn the product rule, if two events A and B can occur in x and y ways, and for an event E, both events A and B need to take place, the number of ways that E can occur is xy. This can be expanded to 3 or more events as well.\nEvent 1: Distribution of balloons\nSince each child gets at least 4 balloons, we will initially allocate these 4 balloons to each of them. \nSo we are left with 15 - 4 x 3 = 15 - 12 = 3 balloons and 3 children. \nNow we need to distribute 3 identical balloons to 3 children. \nThis can be done in ​ ways, where n = 3 and r = 3. \nSo, number of ways = \nEvent 2: Distribution of pencils\nSince each child gets at least one pencil, we will allocate 1 pencil to each child. We are now left with 6 - 3 = 3 pencils.\nWe now need to distribute 3 identical pencils to 3 children.\nThis can be done in  ways, where n = 3 and r = 3.\nSo, number of ways = \nEvent 3: Distribution of erasers\nWe need to distribute 3 identical erasers to 3 children.\nThis can be done in ​ ways, where n = 3 and r = 3.\nSo, number of ways = \nApplying the product rule, we get the total number of ways = 10 x 10 x 10 = 1000."
+  },
+  {
+   "n": 5,
+   "stem": "The number of groups of three or more distinct numbers that can be chosen from 1, 2, 3, 4, 5, 6, 7 and 8 so that the groups always include 3 and 5, while 7 and 8 are never included together is    (2021)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The possible arrangements are of the form \n35 _ Can be chosen in 6 ways.\n35 _ _ We can choose 2 out of the remaining 6 in$^{ 6}$C$_{2}$ ​= 15ways. We remove 1 case where 7 and 8 are together to get 14 ways.\n35 _ _ _We can choose 3 out of the remaining 6 in$^{ 6}$C$_{3}$ = 20ways. We remove 4 cases where 7 and 8 are together to get 16 ways.\n35 _ _ _ _We can choose 4 out of the remaining 6 in $^{6}$C$_{4 }$​ = 15ways. We remove 6 case where 7 and 8 are together to get 9 ways.\n35 _ _ _ _ _ We choose 1 out of 7 and 8 and all the remaining others in 2 ways.\nThus, total number of cases = 6+14+16+9+2 = 47.\nAlternatively,\nThe arrangement requires a selection of 3 or more numbers while including 3 and 5 and 7, 8 are never included together. We have cases including a selection of only 7, only 8 and neither 7 nor 8.\nConsidering the cases, only 7 is selected.\nWe can select a maximum of 7 digit numbers. We must select 3, 5, and 7.\nHence we must have ( 3, 5, 7) for the remaining 4 numbers we have\nEach of the numbers can either be selected or not selected and we have 4 numbers :\nHence we have _ _ _ _ and 2 possibilities for each and hence a total of 2*2*2*2 = 16 possibilities.\nSImilarly, including only 8, we have 16 more possibilities.\nCases including neither 7 nor 8.\nWe must have 3 and 5 in the group but there must be no 7 and 8 in the group.\nHence we have 3 5 _ _ _ _.\nFor the 4 blanks, we can have 2 possibilities for either placing a number or not among 1, 2, 4, 6.\n= 16 possibilities\nBut we must remove the case where neither of the 4 numbers are placed because the number becomes a two-digit number.\nHence 16 - 1 = 15 cases.\nTotal = 16+15+16 = 47 possibilities"
+  },
+  {
+   "n": 6,
+   "stem": "How many three-digit numbers are greater than 100 and increase by 198 when the three digits are arranged in the reverse order?      (2021)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let the numbers be of the form 100a + 10b + c, where a, b, and c represent single digits.\nThen (100c + 10b + a)-(100a + 10b + c)=198\n99c - 99a=198\nc - a = 2.\nNow, a can take the values 1-7. a cannot be zero as the initial number has 3 digits and cannot be 8 or 9 as then c would not be a single-digit number.\nThus, there can be 7 cases.\nB can take the value of any digit from 0-9, as it does not affect the answer. Hence, the total cases will be \n7  x 10 = 70"
+  },
+  {
+   "n": 7,
+   "stem": "A four-digit number is formed by using only the digits 1, 2 and 3 such that both 2 and 3 appear at least once. The number of all such four-digit numbers is     (2021)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The question asks for the number of 4 digit numbers using only the digits 1, 2, and 3 such that the digits 2 and 3 appear at least once.\nThe different possibilities include :\nCase 1:The four digits are ( 2, 2, 2, 3). Since the number 2 is repeated 3 times. The total number of arrangements are :\n4! / 3!​ = 4.\nCase 2: The four digits are 2, 2, 3, 3. The total number of four-digit numbers formed using this are :\n4! / 2!⋅2!  ​= 6\nCase 3: The four digits are 2, 3, 3, 3. The number of possible 4 digit numbers are :\n4! / 3! = 4\nCase4: The four digits are 2, 3, 3, 1. The number of possible 4 digit numbers are :\n4! / 2! = 12\nCase5: Using the digits 2, 2, 3, 1. The number of possible 4 digit numbers are :\n4! / 2! = 12\nCase 6: Using the digits 2, 3, 1, 1. The number of possible 4 digit numbers are :\n4! / 2! = 12\nA total of 12 + 12 + 12 + 4 + 6 + 4 = 50 possibilities."
+  },
+  {
+   "n": 8,
+   "stem": "With rectangular axes of coordinates, the number of paths from (1, 1) to (8, 10) via (4, 6), where each step from any point (x, y) is either to (x, y+1) or to (x+1, y), is     (2019)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "The number of paths from (1, 1) to (8, 10) via (4, 6) = The number of paths from (1,1) to (4,6) * The number of paths from (4,6) to (8,10)\nTo calculate the number of paths from (1,1) to (4,6), 4-1 =3 steps in x-directions and 6-1=5 steps in y direction\nHence the number of paths from (1,1) to (4,6) = $^{(3+5)}$C$_{3}$​ = 56\nTo calculate the number of paths from (4,6) to (8,10), 8-4 =4 steps in x-directions and 10-6=4 steps in y direction\nHence the number of paths from (4,6) to (8,10) = $^{(4+4)}$C$_{4}$​ = 70\nThe number of paths from (1, 1) to (8, 10) via (4, 6) = 56*70=3920"
+  },
+  {
+   "n": 9,
+   "stem": "How many two-digit numbers, with a non-zero digit in the units place, are there which are more than thrice the number formed by interchanging the positions of its digits?      (2018)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "Let 'ab' be the two digit number. Where b ≠ 0.\nWe will get number 'ba' after interchanging its digit. \nIt is given that 10a+b > 3*(10b + a)\n7a > 29b\nIf b = 1, then a = {5, 6, 7, 8, 9}\nIf b = 2, then a = {9}\nIf b = 3, then no value of 'a' is possible. Hence, we can say that there are a total of 6 such numbers."
+  },
+  {
+   "n": 10,
+   "stem": "In a tournament, there are 43 junior level and 51 senior level participants. Each pair of juniors play one match. Each pair of seniors play one match. There is no junior versus senior match. The number of girl versus girl matches in junior level is 153, while the number of boy versus boy matches in senior level is 276. The number of matches a boy plays against a girl is      (2018)",
+   "options": [],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "In a tournament, there are 43 junior level and 51 senior level participants.\nLet 'n' be the number of girls on junior level. It is given that the number of girl versus girl matches in junior level is 153.\n⇒ $^{n}$C$_{2}$ = 153\n⇒ n(n-1)/2 = 153\n⇒ n(n-1) = 306\n⇒ n$^{2}$-n-306 = 0\n⇒ (n+17)(n-18)=0\n⇒ n = 18  (rejecting n=-17)\nTherefore, number of boys on junior level = 43 - 18 = 25. \nLet 'm' be the number of boys on senior level. It is given that the number of boy versus boy matches in senior level is 276.\n⇒ $^{m}$C$_{2}$ = 276\n⇒ m = 24\nTherefore, number of girls on senior level = 51 - 24 = 27. \nHence, the number of matches a boy plays against a girl  = 18 x 25 + 24 x 27 = 1098"
+  }
+ ]
+}
