@@ -9,7 +9,11 @@ const SRC = path.resolve(import.meta.dirname, '../../content')
 const DST = path.resolve(import.meta.dirname, '../public/content')
 
 // VITE_CONTENT_SOURCE=supabase: questions live in Supabase and images in R2 (tools/publish_supabase.py), so the deploy carries only index.json, taxonomy and exam info.
-const SLIM = process.env.VITE_CONTENT_SOURCE === 'supabase'
+// `npm run build` passes --production: it then falls back to web/.env.production (the same default Vite uses) when the variable is not set, so a
+// build that never saw the dashboard's variables (PR previews did not) is still the small one. `npm run dev` stays on static files.
+const fromFile = () => { try { return fs.readFileSync(path.resolve(import.meta.dirname, '../.env.production'), 'utf8').match(/^VITE_CONTENT_SOURCE=(.*)$/m)?.[1].trim() } catch { return undefined } }
+const SOURCE = process.env.VITE_CONTENT_SOURCE ?? (process.argv.includes('--production') ? fromFile() : undefined)
+const SLIM = SOURCE === 'supabase'
 fs.rmSync(DST, { recursive: true, force: true })
 const PRIVATE = ['sources.json', 'reviews.json', 'review_queue.json', 'corrections.json']
 const HEAVY = ['img', 'pyq', 'bank']
