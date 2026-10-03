@@ -377,7 +377,8 @@ img{max-width:100%;height:auto}
 .app-top{position:sticky;top:0;z-index:20;flex-wrap:wrap}
 .app-top nav a.active{color:var(--ink);font-weight:600}
 .app-top .avatar{border:0;padding:0}
-@media (max-width:560px){.app-top .brand-name{display:none}.app-top-in{gap:10px;padding:9px var(--page-pad)}.app-top nav{gap:2px}}
+@media (max-width:560px){.app-top-in{gap:10px;padding:9px var(--page-pad)}.app-top nav{gap:2px}}
+@media (max-width:359px){.app-top .brand-name{display:none}}
 .app-body{max-width:var(--page-max);margin:0 auto;padding:22px var(--page-pad) 56px}
 .localbar{background:var(--warn-soft);color:var(--ink);font-size:12.5px;padding:6px 16px;text-align:center}
 .login{min-height:100vh}
@@ -1066,7 +1067,7 @@ button.chip:hover{transform:translateY(-1px)}
 
 /* pages ease in */
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.app-body>*,.app-body .home>div>*,.acct-main>*{animation:rise .45s var(--ease) both}
+.app-body>*,.app-body .home>div>*,.acct-main>*{animation:rise .45s var(--ease) backwards} /* not "both": a filled animation keeps the element a containing block, which anchors position:fixed children (the filter sheet) to the page instead of the screen */
 .app-body>*:nth-child(2),.home>div>*:nth-child(2),.acct-main>*:nth-child(2){animation-delay:.04s}
 .app-body>*:nth-child(3),.home>div>*:nth-child(3),.acct-main>*:nth-child(3){animation-delay:.08s}
 .app-body>*:nth-child(4),.home>div>*:nth-child(4),.acct-main>*:nth-child(4){animation-delay:.12s}
@@ -1445,7 +1446,8 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   /* the frosted header would trap position:fixed children; phones use a plain bar */
   .app-top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)}
   .app-top-in{gap:10px}
-  .plan-badge{max-width:56vw}
+  .app-top-act{min-width:0}
+  .plan-badge{max-width:34vw}
   .plan-badge span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .acct-menu.as-sheet,.sel-pop.as-sheet{position:fixed;inset:auto 0 0 0;z-index:71;width:auto;min-width:0;max-height:78dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;border-width:1px 0 0;padding:8px 10px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px -12px rgba(0,0,0,.45);animation:sheetup .22s var(--ease) both}
   .as-sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line-2);margin:2px auto 10px}
@@ -1458,7 +1460,15 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .app-foot{margin-top:32px}
   .app-foot-in{grid-template-columns:1fr 1fr;gap:20px 16px;padding-top:24px}
   .foot-brand,.foot-note{grid-column:1/-1}
-  .app-foot-bar{flex-direction:column;gap:4px}
+  /* short on a phone: no blurbs, three exam links, one-line bar (the full text is on the FAQ and policy pages) */
+  .foot-brand p,.foot-note p:first-of-type,.foot-note h3{display:none}
+  .foot-note{margin-top:-6px}
+  .app-foot nav{gap:2px}
+  .app-foot nav a{padding:6px 0}
+  .app-foot nav[aria-label="Popular exams"] a:nth-of-type(n+4):not(.foot-more){display:none}
+  .app-foot-in{padding-bottom:12px}
+  .app-foot-bar{padding-top:10px;padding-bottom:14px;justify-content:center;text-align:center}
+  .app-foot-bar span:last-child{display:none}
 }
 
 /* ---------- phone: mock test console ---------- */
@@ -1502,7 +1512,7 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 
 /* ---------- phone: practice is a list, and tapping a question opens it full screen ---------- */
 .phone-only,.filters-done,.filters-back{display:none}
-@media (max-width:700px){
+@media (max-width:700px), (orientation:landscape) and (max-height:500px){
   .phone-only{display:inline-flex}
   .practice-page:not(.phone-detail) .pv,.practice-page.phone-detail .ptool,.practice-page.phone-detail .ph-head,.practice-page.phone-detail .qlist{display:none}
   .practice-page.phone-detail .practice>.filters-back,.practice-page.phone-detail .practice>.filters{display:none}
@@ -1514,9 +1524,13 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   /* toolbar: full-width search, quick filters scroll sideways, sort / filters / recap share one row */
   .ptool-row{padding:10px 12px;gap:8px}
   .psearch{flex:1 1 100%;max-width:none}
-  .presets{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 24px);margin:0 -12px;padding:0 12px 2px;scrollbar-width:none}
-  .presets::-webkit-scrollbar{display:none}
-  .presets .chip{flex:none}
+  .presets{width:100%;gap:6px}
+  .presets .chip{flex:1 1 auto;justify-content:center;padding:0 10px}
+  /* exactly five quick filters (Practice, Mocks): three on the first row, two on the second, instead of 2 + 2 + 1 */
+  .presets:has(>.chip:nth-child(5):last-child){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .presets:has(>.chip:nth-child(5):last-child) .chip{grid-column:span 2;padding:0 4px;font-size:12.5px;min-width:0}
+  .presets:has(>.chip:nth-child(5):last-child) .chip:nth-child(n+4){grid-column:span 3}
+  .presets .chip small{margin-left:4px}
   .ptool-right{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .ptool-right>*,.ptool-right .sel{width:100%;justify-content:center}
   .ptool-right .btn.sm{padding:8px 6px;font-size:13px}
@@ -1564,4 +1578,99 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 }
 @media (pointer:coarse){
   .tabs a,.tabs button{padding:13px 14px}
+}
+/* a long chapter or option name wraps inside its chip instead of pushing the page sideways */
+@media (max-width:560px){.chips .chip,.chipgrid .chip{max-width:100%;white-space:normal;text-align:left}}
+
+/* ---------- phone polish: Mocks, Test series and the Practice toolbar ---------- */
+@media (max-width:700px){
+  /* page intros: three lines at most, so the list starts on the first screen */
+  .page-head p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.5}
+  /* the four numbers share one row instead of a 2x2 block */
+  .mock-sum{grid-template-columns:repeat(4,1fr)}
+  .mock-sum>div:nth-child(n){border-left:1px solid var(--line);border-top:0;padding:10px 6px;align-items:center;text-align:center}
+  .mock-sum>div:first-child{border-left:0}
+  .mock-sum .v{font-size:19px}
+  .mock-sum .l{font-size:11px;line-height:1.25}
+  /* toolbar controls fill the row whether there are one, two or three of them, and a long value never spills out of its box */
+  .ptool-right{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .ptool-right>:last-child:nth-child(odd){grid-column:1/-1}
+  .ptool-right .sel{min-width:0;padding:0 8px 0 10px;gap:5px}
+  .ptool-right .sel-value{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  /* paper and test cards */
+  .mock-grid{gap:10px}
+  .mock-card{padding:12px 14px;gap:7px}
+  .mc-yr{font-size:21px}
+  .mc-act .btn{min-height:42px}
+  /* section headings stack: title, then its note, instead of squeezing both on one line */
+  .sec-title{flex-direction:column;align-items:flex-start;gap:2px}
+  .sec-title .h-sub{display:block;margin:2px 0 0}
+  .resume-bar{flex-direction:column;align-items:stretch;gap:10px}
+  .resume-bar .btn,.build-card .btn{width:100%;justify-content:center}
+  .build-card{padding:16px}
+  .nx .btn{width:100%;justify-content:center}
+}
+@media (max-width:340px){.presets:has(>.chip:nth-child(5):last-child) .chip{font-size:11.5px;padding:0 2px}.presets .chip small{margin-left:3px}}
+
+/* ---------- always-visible Practice search (sticks under the header) ---------- */
+.practice-search{position:sticky;top:55px;z-index:15;background:var(--bg);padding:6px 0}
+.practice-search .psearch{max-width:none;flex:none;width:100%;border:1px solid var(--line-2);height:44px}
+.psr{position:absolute;left:0;right:0;top:calc(100% - 2px);max-height:min(60vh,420px);overflow-y:auto;overscroll-behavior:contain;padding:6px;box-shadow:var(--sh-2)}
+.psr a{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+.psr a:hover,.psr a:focus-visible{background:var(--surface-2)}
+.psr a small{color:var(--muted);font-size:12.5px}
+.psr p{margin:6px 12px}
+@media (max-width:700px){.practice-search{top:63px}}
+
+/* ---------- landscape phones: a wide screen only ~350px tall, so hand the height back to the content ---------- */
+@media (orientation:landscape) and (max-height:500px){
+  /* Practice: same list-or-question mode as portrait phones (the tablet layout would park the question under a 100-row list) */
+  .practice{grid-template-columns:1fr}
+  .filters{display:none}
+  .filters.show{display:flex}
+  .qlist{max-height:none}
+  .only-mobile{display:inline-flex}
+  .pv{position:static}
+  /* the header scrolls away instead of pinning a quarter of the screen; its links stay on one row */
+  .app-top{position:static}
+  .app-top-in{flex-wrap:nowrap;padding-top:5px;padding-bottom:5px;gap:10px}
+  .app-top nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .app-top nav::-webkit-scrollbar{display:none}
+  .practice-search{top:0}
+  .app-body{padding-top:12px;padding-bottom:32px}
+  .hero-new{padding-top:8px;padding-bottom:16px}
+  .modal{max-height:94dvh;overflow-y:auto}
+  /* mock player: one slim row for Previous / Save & next / palette, and a slimmer clock bar */
+  .mock-top{padding:4px 12px}
+  .mock-btns{flex-wrap:nowrap;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .mock-btns .btn{min-height:38px}
+  .mock-btns .right{width:auto;margin-left:auto}
+  .pv-next{bottom:0}
+}
+/* landscape and still narrow enough for the bottom tab bar: make the bar a slim strip, icon beside label */
+@media (orientation:landscape) and (max-height:500px) and (max-width:700px){
+  .tabbar{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom))}
+  .tabbar a{flex-direction:row;gap:6px;min-height:38px;padding:2px 0;font-size:12px}
+  .tabbar svg{width:20px;height:20px}
+  body{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+  body:has(.mock){padding-bottom:0}
+  .pv-next{bottom:calc(46px + env(safe-area-inset-bottom))}
+  .calc{bottom:54px}
+}
+
+/* ---------- tablets (701-1100px wide, not a short landscape phone): Practice is two panes ---------- */
+/* list on the left, the open question on the right, each scrolling in its own box (the 3-column workspace needs 1101px).
+   The filters leave the layout and open as a sheet from the Filters button, as on phones. */
+@media (min-width:701px) and (max-width:1100px) and (min-height:501px){
+  .practice{grid-template-columns:minmax(260px,.8fr) minmax(0,1.3fr);gap:14px}
+  .practice .pv{grid-column:auto;position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px;scrollbar-width:thin}
+  .qlist{position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .pv-next{position:sticky;bottom:0;z-index:2;padding:10px 0 4px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+  .filters{display:none}
+  .only-mobile{display:inline-flex}
+  .filters-back.sheet-back{display:block}
+  .filters.card.show{position:fixed;inset:auto 0 0;z-index:75;display:flex;width:min(680px,100%);margin:0 auto;max-height:80dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;border-width:1px 1px 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.45);animation:sheetup .22s var(--ease) both}
+  .filters.show .filters-done{display:block;position:sticky;bottom:0;padding:12px 16px 14px;background:var(--surface);border-top:1px solid var(--line)}
+  .filters.show .filters-done .btn{width:100%}
+  .qrow{padding:12px}
 }

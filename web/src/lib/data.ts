@@ -165,7 +165,14 @@ export async function firebaseBackend(): Promise<Backend> {
     mode: 'firebase',
     onUser: (cb) => A.onAuthStateChanged(auth, (u) => cb(u ? toUser(u) : null)),
     // An iPhone home-screen app cannot complete a popup sign-in, so it goes through a full-page redirect and onUser picks the session up on return.
-    async signInGoogle() { const g = new A.GoogleAuthProvider(); await (isIosStandalone() ? A.signInWithRedirect(auth, g) : A.signInWithPopup(auth, g)) },
+    async signInGoogle() {
+      const g = new A.GoogleAuthProvider()
+      if (!isIosStandalone()) return void await A.signInWithPopup(auth, g)
+      // The page is about to be replaced, so setGuest(false) after sign-in never runs: a guest must leave guest mode now, or the app
+      // comes back from Google on the local backend and drops the sign-in.
+      try { localStorage.removeItem(GUEST) } catch {}
+      await A.signInWithRedirect(auth, g)
+    },
     async signInEmail(e, p) { await A.signInWithEmailAndPassword(auth, e, p) },
     async signUpEmail(name, e, p) {
       const c = await A.createUserWithEmailAndPassword(auth, e, p)

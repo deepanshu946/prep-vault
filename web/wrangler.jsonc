@@ -17,6 +17,9 @@
   //  - Workers Logs (it was on in the dashboard; a config without `observability` turned it off on the last deploy).
   "routes": [{ "pattern": "prepvault.online", "custom_domain": true }],
   "observability": { "enabled": true },
+  // Branch/PR builds on Cloudflare run `wrangler preview`, which refuses to run without a `previews` block (it can be empty:
+  // assets and compatibility settings come from the top level). Production builds on main use `wrangler deploy` and ignore it.
+  "previews": {},
   "name": "prep-vault",
   "main": "worker/index.ts",
   "compatibility_date": "2026-09-20",

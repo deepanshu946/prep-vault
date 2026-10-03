@@ -7,7 +7,7 @@
     "content": "node scripts/build-content.mjs",
     "predev": "npm run content",
     "dev": "vite",
-    "prebuild": "npm run content",
+    "prebuild": "node scripts/build-content.mjs --production",
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/prerender.mjs",
     "preview": "vite preview",

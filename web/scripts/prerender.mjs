@@ -24,3 +24,9 @@ write('exams/index.html', renderExamsIndex(template, catalog))
 write('sitemap.xml', renderSitemap(['/', '/exams', '/faq', '/privacy', '/terms', '/refunds', '/contact', '/delivery', ...catalog.exams.map((e) => `/exams/${e.id}`)], new Date().toISOString().slice(0, 10)))
 write('robots.txt', robotsTxt())
 console.log(`prerender: ${pages} exam pages, /exams, sitemap.xml, robots.txt`)
+
+// Cloudflare Workers accept at most 20,000 static files per deploy (free plan). With VITE_CONTENT_SOURCE=supabase the build ships ~300;
+// without it every question image and chapter file is copied (30k+) and the deploy dies at upload with a vague message. Say why, here.
+const count = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(d, e.name)) : 1), 0)
+const files = count(DIST)
+if (files > 20000) console.warn(`\n⚠️  dist/ has ${files} files; Cloudflare allows 20,000 per deploy. Is VITE_CONTENT_SOURCE=supabase set in the Cloudflare BUILD variables (Settings > Build > Variables and secrets, not the Worker's runtime variables)?\n`)

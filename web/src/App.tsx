@@ -15,7 +15,7 @@ import { Celebration } from './components/Celebration'
 import { Toast } from './components/Toast'
 import { Home } from './pages/Home'
 import { ADMIN_PATH } from './lib/admin'
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
 // Pages load on demand: the first screen no longer downloads the question renderer (KaTeX, markdown), charts or Firebase-only pages.
@@ -90,9 +90,17 @@ export function App() {
         </Suspense>
         </ErrorBoundary>
         <PrefetchPages />
+        <ScrollToTop />
       </BrowserRouter>
     </AppProvider>
   )
+}
+
+/** A new page opens at its top, not wherever the last one was scrolled to. Only the path counts: ?q= and filter changes inside a page keep their place. */
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [pathname]) // instant: the page has a smooth-scroll style that would animate down from the old position
+  return null
 }
 
 /** Once the first screen is up, fetch the pages a student is most likely to open next, so clicking them is instant. */
@@ -316,7 +324,7 @@ function Shell() {
             <NavLink to="/dashboard">Dashboard</NavLink>
           </nav>
           <div className="app-top-act">
-            <span className="hide-phone"><ThemeButton /></span>
+            <ThemeButton />
             <ExamSwitcher />
             <AccountArea />
           </div>
