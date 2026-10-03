@@ -5,6 +5,8 @@ import { useUnlockGate } from '../components/gateContext'
 import { Question } from '../components/Question'
 import { Select } from '../components/Select'
 import { Md } from '../components/Md'
+import { hasPractice } from '../lib/exams'
+import { LIST_QUERY } from '../lib/viewport'
 import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
 import { chapterOf, examsOf, kindOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
@@ -25,7 +27,8 @@ export function PracticeIndex() {
   return (
     <div className="grid" style={{ gap: 18 }}>
       <div className="page-head"><span className="eyebrow">Practice</span><h1>Choose an exam</h1>
-        <p>For each exam, practise previous year papers or the question bank, both organised by that exam's syllabus. Change your exams on <Link to="/">Home</Link>.</p></div>
+        <p>For each exam, practise previous year papers or the question bank, both organised by that exam's syllabus. Change your exams on <Link to="/">Home</Link>, or <Link to="/exams">browse all exams</Link>.</p></div>
+      <PracticeSearch />
       <div className="grid g-2">
         {targets.map((e) => {
           const n = Object.values(index.counts[e] ?? {}).reduce((t, c) => t + c.n, 0)
@@ -54,6 +57,59 @@ const KINDS: Record<Kind, { name: string; short: string; blurb: string; go: stri
 }
 const inKind = (a: { file: string }, k: Kind) => (a.file.startsWith('pyq/') ? 'pyq' : 'bank') === k
 
+/** Always-visible search on the Practice tab. Inside an exam it finds that exam's chapters and subtopics and can search question text in a
+ * section; with no exam open it finds any exam in the catalog (also ones with no questions yet) and chapters across exams, so a student who
+ * picked no focus exam can still reach everything. */
+function PracticeSearch({ exam, kind }: { exam?: string; kind?: Kind }) {
+  const { index } = useApp()
+  const [q, setQ] = useState('')
+  const needle = q.trim().toLowerCase()
+  const rows = useMemo(() => {
+    if (!index || !needle) return []
+    const tax = index.taxonomy, out: { key: string; label: string; sub: string; to: string }[] = []
+    if (exam) {
+      const counts = (kind ? index.counts_by?.[kind] : index.counts)?.[exam] ?? {}, qs = `?exam=${exam}${kind ? `&kind=${kind}` : ''}`
+      for (const sec of examSections(tax, exam)) for (const { subject, ch } of sec.chapters) {
+        const key = `${subject}/${ch.id}`, c = counts[key]
+        if (!c?.n) continue
+        if (ch.name.toLowerCase().includes(needle)) out.push({ key, label: ch.name, sub: `${sec.name} · ${c.n} questions`, to: `/practice/${key}${qs}` })
+        for (const [id, name] of Object.entries(ch.subtopics)) if (c.sub[id] && name.toLowerCase().includes(needle)) out.push({ key: `${key}/${id}`, label: name, sub: `${ch.name} · ${c.sub[id]} questions`, to: `/practice/${key}${qs}&sub=${id}` })
+      }
+    } else {
+      for (const [e, name] of Object.entries(tax.exams)) {
+        if (!`${name} ${e} ${shortName(tax, e)}`.toLowerCase().includes(needle)) continue
+        const ok = hasPractice(index, e)
+        out.push({ key: `e${e}`, label: name, sub: ok ? 'Practice' : 'Exam details · no questions yet', to: ok ? `/practice/${e}` : `/exams/${e}` })
+      }
+      for (const sj of tax.subjects) for (const c of sj.chapters) {
+        if (!c.name.toLowerCase().includes(needle)) continue
+        for (const e of c.exams) { const n = index.counts[e]?.[`${sj.id}/${c.id}`]?.n; if (n) out.push({ key: `c${sj.id}/${c.id}/${e}`, label: c.name, sub: `${shortName(tax, e)} · ${n} questions`, to: `/practice/${sj.id}/${c.id}?exam=${e}` }) }
+      }
+    }
+    return out
+  }, [index, exam, kind, needle])
+  const secs = exam && index && needle ? examSections(index.taxonomy, exam) : []
+  const find = encodeURIComponent(q.trim())
+  const done = () => setQ('')
+  return (
+    <div className="practice-search" role="search">
+      <label className="psearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && done()}
+          placeholder={exam ? 'Search chapters, topics or questions…' : 'Search exams, chapters or topics…'} aria-label="Search practice" />
+      </label>
+      {needle && (
+        <div className="psr card">
+          {rows.slice(0, 8).map((r) => <Link key={r.key} to={r.to} onClick={done}><b>{r.label}</b><small>{r.sub}</small></Link>)}
+          {rows.length > 8 && <p className="fine">{rows.length - 8} more: keep typing to narrow it down.</p>}
+          {secs.map((sec) => <Link key={sec.id} to={`${kind ? `/practice/${exam}/${kind}` : `/practice/${exam}`}/s/${sec.id}?find=${find}`} onClick={done}><b>Search questions for “{q.trim()}”</b><small>in {sec.name}</small></Link>)}
+          {!rows.length && !secs.length && <p className="muted">Nothing matches “{q.trim()}”. <Link to="/exams" onClick={done}>Browse all exams</Link></p>}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
   const { index } = useApp()
   const targets = useTargets()
@@ -63,6 +119,7 @@ function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
     <>
       {kind && <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">Practice</Link> › <Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link> › <b>{KINDS[kind].name}</b></div>}
       <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h1>{index.taxonomy.exams[exam]}</h1></div>
+      <PracticeSearch exam={exam} kind={kind} />
       {tabs.length > 1 && (
         <nav className="tabs" aria-label="Your exams">
           {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={kind ? `/practice/${e}/${kind}` : `/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
@@ -403,7 +460,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const shownKey = useRef('')
   const pushed = useRef(false) // the question was opened with its own history entry, so Back (and ← Questions) returns to the list
   useLayoutEffect(() => {
-    const phone = matchMedia('(max-width:700px)').matches
+    const phone = matchMedia(LIST_QUERY).matches
     if (f.q) {
       lastOpened.current = f.q
       const key = `${f.q}|${open?.id}`
@@ -561,7 +618,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           {shown.map((q) => {
             const st = latest.get(q.id)
             const unlocked = isUnlocked(q)
-            const go = () => { if (!unlocked) return gate(unlockExamFor(q, exam ?? undefined) ?? ''); const phone = !f.q && matchMedia('(max-width:700px)').matches; pushed.current = phone; set('q', q.id, phone) }
+            const go = () => { if (!unlocked) return gate(unlockExamFor(q, exam ?? undefined) ?? ''); const phone = !f.q && matchMedia(LIST_QUERY).matches; pushed.current = phone; set('q', q.id, phone) }
             return (
               <button key={q.id} id={`qr-${q.id}`} className={`qrow ${open?.id === q.id ? 'cur' : ''}${unlocked ? '' : ' locked'}`} onClick={go}>
                 {unlocked

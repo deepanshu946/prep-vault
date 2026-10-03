@@ -1512,7 +1512,7 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 
 /* ---------- phone: practice is a list, and tapping a question opens it full screen ---------- */
 .phone-only,.filters-done,.filters-back{display:none}
-@media (max-width:700px){
+@media (max-width:700px), (orientation:landscape) and (max-height:500px){
   .phone-only{display:inline-flex}
   .practice-page:not(.phone-detail) .pv,.practice-page.phone-detail .ptool,.practice-page.phone-detail .ph-head,.practice-page.phone-detail .qlist{display:none}
   .practice-page.phone-detail .practice>.filters-back,.practice-page.phone-detail .practice>.filters{display:none}
@@ -1611,3 +1611,49 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .nx .btn{width:100%;justify-content:center}
 }
 @media (max-width:340px){.presets:has(>.chip:nth-child(5):last-child) .chip{font-size:11.5px;padding:0 2px}.presets .chip small{margin-left:3px}}
+
+/* ---------- always-visible Practice search (sticks under the header) ---------- */
+.practice-search{position:sticky;top:55px;z-index:15;background:var(--bg);padding:6px 0}
+.practice-search .psearch{max-width:none;flex:none;width:100%;border:1px solid var(--line-2);height:44px}
+.psr{position:absolute;left:0;right:0;top:calc(100% - 2px);max-height:min(60vh,420px);overflow-y:auto;overscroll-behavior:contain;padding:6px;box-shadow:var(--sh-2)}
+.psr a{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+.psr a:hover,.psr a:focus-visible{background:var(--surface-2)}
+.psr a small{color:var(--muted);font-size:12.5px}
+.psr p{margin:6px 12px}
+@media (max-width:700px){.practice-search{top:63px}}
+
+/* ---------- landscape phones: a wide screen only ~350px tall, so hand the height back to the content ---------- */
+@media (orientation:landscape) and (max-height:500px){
+  /* Practice: same list-or-question mode as portrait phones (the tablet layout would park the question under a 100-row list) */
+  .practice{grid-template-columns:1fr}
+  .filters{display:none}
+  .filters.show{display:flex}
+  .qlist{max-height:none}
+  .only-mobile{display:inline-flex}
+  .pv{position:static}
+  /* the header scrolls away instead of pinning a quarter of the screen; its links stay on one row */
+  .app-top{position:static}
+  .app-top-in{flex-wrap:nowrap;padding-top:5px;padding-bottom:5px;gap:10px}
+  .app-top nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .app-top nav::-webkit-scrollbar{display:none}
+  .practice-search{top:0}
+  .app-body{padding-top:12px;padding-bottom:32px}
+  .hero-new{padding-top:8px;padding-bottom:16px}
+  .modal{max-height:94dvh;overflow-y:auto}
+  /* mock player: one slim row for Previous / Save & next / palette, and a slimmer clock bar */
+  .mock-top{padding:4px 12px}
+  .mock-btns{flex-wrap:nowrap;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .mock-btns .btn{min-height:38px}
+  .mock-btns .right{width:auto;margin-left:auto}
+  .pv-next{bottom:0}
+}
+/* landscape and still narrow enough for the bottom tab bar: make the bar a slim strip, icon beside label */
+@media (orientation:landscape) and (max-height:500px) and (max-width:700px){
+  .tabbar{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom))}
+  .tabbar a{flex-direction:row;gap:6px;min-height:38px;padding:2px 0;font-size:12px}
+  .tabbar svg{width:20px;height:20px}
+  body{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+  body:has(.mock){padding-bottom:0}
+  .pv-next{bottom:calc(46px + env(safe-area-inset-bottom))}
+  .calc{bottom:54px}
+}
