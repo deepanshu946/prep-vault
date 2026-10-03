@@ -1526,6 +1526,11 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .psearch{flex:1 1 100%;max-width:none}
   .presets{width:100%;gap:6px}
   .presets .chip{flex:1 1 auto;justify-content:center;padding:0 10px}
+  /* exactly five quick filters (Practice, Mocks): three on the first row, two on the second, instead of 2 + 2 + 1 */
+  .presets:has(>.chip:nth-child(5):last-child){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .presets:has(>.chip:nth-child(5):last-child) .chip{grid-column:span 2;padding:0 4px;font-size:12.5px;min-width:0}
+  .presets:has(>.chip:nth-child(5):last-child) .chip:nth-child(n+4){grid-column:span 3}
+  .presets .chip small{margin-left:4px}
   .ptool-right{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .ptool-right>*,.ptool-right .sel{width:100%;justify-content:center}
   .ptool-right .btn.sm{padding:8px 6px;font-size:13px}
@@ -1576,3 +1581,33 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 }
 /* a long chapter or option name wraps inside its chip instead of pushing the page sideways */
 @media (max-width:560px){.chips .chip,.chipgrid .chip{max-width:100%;white-space:normal;text-align:left}}
+
+/* ---------- phone polish: Mocks, Test series and the Practice toolbar ---------- */
+@media (max-width:700px){
+  /* page intros: three lines at most, so the list starts on the first screen */
+  .page-head p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.5}
+  /* the four numbers share one row instead of a 2x2 block */
+  .mock-sum{grid-template-columns:repeat(4,1fr)}
+  .mock-sum>div:nth-child(n){border-left:1px solid var(--line);border-top:0;padding:10px 6px;align-items:center;text-align:center}
+  .mock-sum>div:first-child{border-left:0}
+  .mock-sum .v{font-size:19px}
+  .mock-sum .l{font-size:11px;line-height:1.25}
+  /* toolbar controls fill the row whether there are one, two or three of them, and a long value never spills out of its box */
+  .ptool-right{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .ptool-right>:last-child:nth-child(odd){grid-column:1/-1}
+  .ptool-right .sel{min-width:0;padding:0 8px 0 10px;gap:5px}
+  .ptool-right .sel-value{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  /* paper and test cards */
+  .mock-grid{gap:10px}
+  .mock-card{padding:12px 14px;gap:7px}
+  .mc-yr{font-size:21px}
+  .mc-act .btn{min-height:42px}
+  /* section headings stack: title, then its note, instead of squeezing both on one line */
+  .sec-title{flex-direction:column;align-items:flex-start;gap:2px}
+  .sec-title .h-sub{display:block;margin:2px 0 0}
+  .resume-bar{flex-direction:column;align-items:stretch;gap:10px}
+  .resume-bar .btn,.build-card .btn{width:100%;justify-content:center}
+  .build-card{padding:16px}
+  .nx .btn{width:100%;justify-content:center}
+}
+@media (max-width:340px){.presets:has(>.chip:nth-child(5):last-child) .chip{font-size:11.5px;padding:0 2px}.presets .chip small{margin-left:3px}}
