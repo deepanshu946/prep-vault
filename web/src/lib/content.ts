@@ -22,15 +22,21 @@ export const get = <T,>(path: string): Promise<T> => cached(path, () => fetch(`/
   return r.json()
 }))
 
-/** Every row of a paged endpoint (responses are capped at 1000 rows; `urlAt(offset)` builds each page's URL). */
+/** Every row of a paged endpoint (responses are capped at 1000 rows; `urlAt(offset)` builds each page's URL). The first page decides whether
+ * there is more; after that pages are fetched four at a time, because every page costs the server a full round trip. */
 async function paged<T>(urlAt: (offset: number) => string, headers: () => Promise<HeadersInit>): Promise<T[]> {
-  const out: T[] = []
-  for (;;) {
-    const r = await fetch(urlAt(out.length), { headers: await headers() })
+  const PAGE = 1000, AHEAD = 4
+  const page = async (offset: number): Promise<T[]> => {
+    const r = await fetch(urlAt(offset), { headers: await headers() })
     if (!r.ok) throw new Error(`Could not load questions (${r.status})`)
-    const page: T[] = await r.json()
-    out.push(...page)
-    if (page.length < 1000) return out
+    return r.json()
+  }
+  const out = await page(0)
+  if (out.length < PAGE) return out
+  for (;;) {
+    const pages = await Promise.all(Array.from({ length: AHEAD }, (_, i) => page(out.length + i * PAGE)))
+    for (const p of pages) out.push(...p)
+    if (pages.some((p) => p.length < PAGE)) return out
   }
 }
 const anonHeaders = async (): Promise<HeadersInit> => (KEY.startsWith('eyJ') ? { apikey: KEY, Authorization: `Bearer ${KEY}` } : { apikey: KEY }) // new sb_publishable_ keys are apikey-only
@@ -72,6 +78,9 @@ export async function loadFile(file: string): Promise<ContentFile> {
   for (const q of doc.questions) { q.file = file; q.meta = doc.meta }
   return doc
 }
+
+/** Warms the cache for a paper the student is about to open (hover/touch on Start or Retake), so the player does not wait on the network. */
+export const prefetchFile = (file: string) => { loadFile(file).catch(() => {}) }
 
 /** All live questions of one chapter across sources (one prebuilt file per chapter). */
 export async function loadChapter(subject: string, chapter: string): Promise<Question[]> {

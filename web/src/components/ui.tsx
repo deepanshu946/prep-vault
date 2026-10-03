@@ -5,7 +5,7 @@ import { useUnlockGate } from './gateContext'
 import { Spot, type SpotKind } from './Illustrations'
 import { pickLabels, timeTicks } from '../lib/chartLabels'
 import { acc, accCls, latestByQ, pct } from '../lib/stats'
-import { mockPath } from '../lib/content'
+import { mockPath, prefetchFile } from '../lib/content'
 import type { Kind, MockSession, PaperEntry, Taxonomy } from '../lib/types'
 
 export const I = {
@@ -199,7 +199,7 @@ export function PaperList({ papers }: { papers: PaperEntry[] }) {
           btns = <><Link className="btn sm" to={`/result/${last.id}`}>Review</Link><Link className="btn ghost sm" to={to}>Retake</Link></>
         }
         return (
-          <div key={p.file}>
+          <div key={p.file} onPointerEnter={() => prefetchFile(p.file)} onTouchStart={() => prefetchFile(p.file)}>
             <span className="yr">{p.label ? p.label : p.year}</span>
             <span className="meta">{p.name}<br />{meta}</span>
             <span className="row" style={{ gap: 6 }}>{btns}</span>

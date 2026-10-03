@@ -37,9 +37,9 @@ describe('supabase content source', () => {
     expect(qs).toHaveLength(2500)
     expect(qs.map((q) => q.id)).toEqual(Array.from({ length: 2500 }, (_, i) => `q${i}`))
     expect(qs[0].meta).toEqual(meta)
-    expect(calls.filter((c) => c.includes('/questions_public?'))).toHaveLength(3)
+    expect(calls.filter((c) => c.includes('/questions_public?'))).toHaveLength(5) // first page, then a window of four (the last two come back empty)
     await loadChapter('bio', 'genetics') // cached
-    expect(calls.filter((c) => c.includes('/questions_public?'))).toHaveLength(3)
+    expect(calls.filter((c) => c.includes('/questions_public?'))).toHaveLength(5)
   })
 
   it('guests read the public view; signed-in viewers go through the Worker with their token', async () => {
@@ -49,10 +49,10 @@ describe('supabase content source', () => {
     setContentAuth(async () => 'tok') // also clears the cache, so this refetches
     calls = []
     await loadChapter('bio', 'genetics')
-    expect(calls.filter((c) => c.startsWith('/api/content?subject=bio&chapter=genetics&offset='))).toHaveLength(3)
+    expect(calls.filter((c) => c.startsWith('/api/content?subject=bio&chapter=genetics&offset='))).toHaveLength(5)
     expect(calls.some((c) => c.includes('/questions_public?'))).toBe(false)
     const worker = vi.mocked(fetch).mock.calls.filter(([u]) => String(u).startsWith('/api/content'))
-    expect(worker).toHaveLength(3)
+    expect(worker).toHaveLength(5)
     expect(worker.every(([, init]) => (init?.headers as Record<string, string>).Authorization === 'Bearer tok')).toBe(true)
   })
 

@@ -5,7 +5,7 @@ import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
-import { mockPath, paperTitle } from '../lib/content'
+import { mockPath, paperTitle, prefetchFile } from '../lib/content'
 import { isCustom } from '../lib/customTest'
 import { fmtMarks } from '../lib/scoring'
 import { clock } from '../lib/stats'
@@ -144,7 +144,7 @@ function MockCard({ p }: { p: PaperEntry }) {
   const unlocked = index ? isMockUnlocked(index.papers, p.exam, p.file, access) : true
 
   return (
-    <article className={`mock-card${act ? ' live' : ''}${unlocked ? '' : ' locked'}`}>
+    <article className={`mock-card${act ? ' live' : ''}${unlocked ? '' : ' locked'}`} onPointerEnter={unlocked ? () => prefetchFile(p.file) : undefined} onTouchStart={unlocked ? () => prefetchFile(p.file) : undefined}>
       <div className="mc-top">
         <span className="mc-yr">{paperTitle(p)}</span>
         {!unlocked ? <span className="pill">🔒 Locked</span>
