@@ -467,7 +467,6 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
       if (key === shownKey.current) return // only "Load 100 more" changed: stay where you are
       shownKey.current = key
       if (phone) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-      else if (window.innerWidth < 1100) pane.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
     }
     pushed.current = false
