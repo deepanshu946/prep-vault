@@ -125,7 +125,7 @@ export function ExamDetail() {
             {!isOwned && !signedIn && (
               <div className="trial-box">
                 <b>Sign up free: {TRIAL_DAYS}-day trial of every exam</b>
-                <span>Just log in. No card needed, no auto-pay, no strings attached.</span>
+                <span>Make a free account and every paper and solution opens. We never ask for a card, so nothing is charged unless you choose to buy.</span>
                 <Link className="btn sm primary" to="/login?mode=signup">Sign up free</Link>
               </div>
             )}
