@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clipFact, dayWord, feeRange, fmtRange, inDays, timelineRows } from './examView'
+import { clipFact, dayWord, feeRange, fmtLegacyDate, fmtRange, inDays, legacyTimelineRows, officialLinks, splitFact, timelineRows } from './examView'
 import type { ResolvedEvent } from './exams'
 
 const t = (d: string) => Date.parse(`${d}T00:00:00+05:30`)
@@ -68,5 +68,47 @@ describe('timelineRows', () => {
   it('carries the basis and the old date of a moved event', () => {
     expect(rows[2].basis).toBe('b')
     expect(rows[4].previous).toBe('21 Jan 2027')
+  })
+})
+
+describe('older exam files: dates written as text', () => {
+  const now = t('2026-10-04') + 12 * 3600e3
+  const rows = legacyTimelineRows([
+    { event: 'JAM 2026 exam', date: '2026-02-15' },
+    { event: 'Session 2 exam', date: '2026-04-02 to 2026-04-08 (schedule window 1-10 Apr)' },
+    { event: 'Applications (reported)', date: 'Mid Feb 2027' },
+    { event: 'JAM 2027 exam (announced)', date: '2027-02-14' },
+    { event: 'Interview / final result', date: null },
+  ], now)
+  it('formats the dates it can read, in date order, and leaves the rest as written, last', () => {
+    expect(rows.map((r) => r.date)).toEqual(['15 Feb', '2–8 Apr', '14 Feb', 'Mid Feb 2027'])
+    expect(rows[0]).toMatchObject({ year: 2026, past: true, status: 'plain' })
+    expect(rows[3]).toMatchObject({ year: 0, when: null })
+  })
+  it('counts down to upcoming dates and keeps the notes next to them', () => {
+    expect(rows[2].when).toBe('in 133 days')
+    expect(rows[1].detail).toBe('schedule window 1-10 Apr')
+    expect(rows[2].detail).toBe('announced')
+  })
+  it('formats a date for the side card', () => {
+    expect(fmtLegacyDate('2027-02-14')).toBe('14 Feb 2027')
+    expect(fmtLegacyDate('2026-01-21 to 2026-01-30')).toBe('21–30 Jan 2026')
+    expect(fmtLegacyDate('Mid Feb 2027')).toBe('Mid Feb 2027')
+  })
+})
+
+describe('splitFact and officialLinks', () => {
+  it('keeps the whole sentence: a headline and the rest', () => {
+    expect(splitFact('Twice a year (Jan + Apr sessions; best score counts)')).toEqual({ head: 'Twice a year', rest: 'Jan + Apr sessions; best score counts' })
+    expect(splitFact('IIT Bombay (JAM 2026); IIT Kharagpur (JAM 2027); rotates among IITs/IISc')).toEqual({ head: 'IIT Bombay', rest: 'JAM 2026); IIT Kharagpur (JAM 2027); rotates among IITs/IISc' })
+    expect(splitFact('CBT')).toEqual({ head: 'CBT', rest: '' })
+    expect(splitFact(undefined)).toEqual({ head: '', rest: '' })
+  })
+  it('turns an address field with several URLs into short links', () => {
+    expect(officialLinks('https://jam2026.iitb.ac.in (2027: https://jam.iitkgp.ac.in)')).toEqual([
+      { href: 'https://jam2026.iitb.ac.in', label: 'jam2026.iitb.ac.in' }, { href: 'https://jam.iitkgp.ac.in', label: 'jam.iitkgp.ac.in' },
+    ])
+    expect(officialLinks('https://www.upsc.gov.in/')[0]?.label).toBe('upsc.gov.in')
+    expect(officialLinks(undefined)).toEqual([])
   })
 })

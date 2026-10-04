@@ -3,8 +3,9 @@
  * Formatting rules live in lib/examView.ts. */
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import type { EventStatus, ExamInfo, ExamLive, PhaseInfo } from '../lib/exams'
-import { STATUS, clipFact, feeRange, fmtDay, fmtRange, inDays, timelineRows } from '../lib/examView'
+import { endOf, type EventStatus, type ExamInfo, type ExamLive, type PhaseInfo } from '../lib/exams'
+import { PHASE, STATUS, inWords, verifiedDay, clipFact, feeRange, fmtDay, fmtLegacyDate, fmtRange, inDays, legacyTimelineRows, officialLinks, splitFact, timelineRows, type TimelineRow } from '../lib/examView'
+import { PACK_PRICE_INR, TRIAL_DAYS } from '../lib/paywall'
 import { ok } from '../lib/examFaq'
 
 export const StatusPill = ({ s }: { s: EventStatus }) => <span className={`pill ${STATUS[s].tone}`}>{STATUS[s].label}</span>
@@ -30,7 +31,8 @@ const Checks = ({ items, tone = 'ok' }: { items?: string[]; tone?: Tone }) => (i
 function Tabs({ label, items, initial }: { label: string; items: { id: string; label: string; body: React.ReactNode }[]; initial?: string }) {
   const [cur, setCur] = useState(initial ?? items[0]?.id)
   if (!items.length) return null
-  const active = items.find((i) => i.id === cur) ?? items[0]
+  if (items.length === 1) return <div className="tabpanel"><p className="sub" style={{ marginTop: 0 }}>{items[0]!.label}</p>{items[0]!.body}</div> // one group: its label as a heading, no tab bar
+  const active = items.find((i) => i.id === cur) ?? items[0]!
   return (
     <div className="tabbed">
       <div className="tabbar"><div className="seg" role="tablist" aria-label={label}>
@@ -75,16 +77,15 @@ export function SessionCards({ live, p, onPick }: { live: ExamLive | null | unde
   )
 }
 
-export function Timeline({ p, now }: { p: PhaseInfo; now: number }) {
-  const rows = timelineRows(p.events, now)
+export function Timeline({ rows }: { rows: TimelineRow[] }) {
   return (
     <ol className="rail">
       {rows.map((r) => (
         <li key={r.id + r.date} className={`${r.status}${r.past ? ' past' : ''}${r.on ? ' on' : ''}`}>
-          <div className="r-date"><b>{r.date}</b><span>{r.year}</span></div>
+          <div className="r-date"><b>{r.date}</b>{r.year > 0 && <span>{r.year}</span>}</div>
           <div className="r-dot" />
           <div className="r-body">
-            <div className="r-top"><b>{r.title}</b>{r.status !== 'done' && <StatusPill s={r.status} />}{r.previous && <span className="pill warnp">Moved from {r.previous}</span>}{r.on && <span className="pill now">On now</span>}</div>
+            <div className="r-top"><b>{r.title}</b>{r.status !== 'done' && r.status !== 'plain' && <StatusPill s={r.status} />}{r.previous && <span className="pill warnp">Moved from {r.previous}</span>}{r.on && <span className="pill now">On now</span>}</div>
             {r.detail && <p className="r-detail">{r.detail}</p>}
             {r.basis && <details className="why"><summary>Why expected?</summary><p>{r.basis}</p></details>}
           </div>
@@ -95,13 +96,21 @@ export function Timeline({ p, now }: { p: PhaseInfo; now: number }) {
   )
 }
 
+/** Key dates for every exam: from the live timeline when it has one (statuses, sources, estimates), else from the dates in its file, formatted the same way. */
 export function DatesSection({ info, live, p, now, onPick }: { info: ExamInfo; live: ExamLive | null | undefined; p: PhaseInfo; now: number; onPick: (key: string) => void }) {
-  const verified = live?.verified_at ? fmtDay(Date.parse(`${live.verified_at}T00:00:00+05:30`)) : info.last_verified
+  const fromLive = p.events.length > 0
+  const rows = fromLive ? timelineRows(p.events, now) : legacyTimelineRows(info.timeline?.events, now)
+  if (!rows.length) return null
+  const verified = verifiedDay(live?.verified_at ?? info.last_verified)
+  const lead = fromLive
+    ? <>{live?.cycle}, checked against the organiser's own notices on {verified}. A date marked <b>Expected</b> is our estimate from past years; it is replaced when the official date is out.</>
+    : <>{info.timeline?.cycle ? `${inWords(info.timeline.cycle)}. ` : ''}Last checked {verified}. Confirm on the organiser's site before you plan around a date.</>
   return (
-    <Section id="dates" title="Key dates" lead={<>{live?.cycle ?? info.timeline?.cycle}, checked against the organiser's own notices on {verified}. A date marked <b>Expected</b> is our estimate from past years; it is replaced when the official date is out.</>}>
-      <SessionCards live={live} p={p} onPick={onPick} />
-      <Block><Timeline p={p} now={now} /></Block>
-      {p.stale && <div className="warn-line">Dates may have changed. Check the official site<a className="chip" href={info.official_website} target="_blank" rel="noreferrer">Open ↗</a></div>}
+    <Section id="dates" title="Key dates" lead={lead}>
+      {fromLive && <SessionCards live={live} p={p} onPick={onPick} />}
+      <Block><Timeline rows={rows} /></Block>
+      {!fromLive && info.timeline?.typical_months && <p className="note-box"><b>Usually:</b> {info.timeline.typical_months}</p>}
+      {p.stale && <div className="warn-line">Dates may have changed. Check the official site<a className="chip" href={info.official_website?.match(/https?:\/\/[^\s)]+/)?.[0]} target="_blank" rel="noreferrer">Open ↗</a></div>}
       {!!live?.notices?.length && (
         <Block title="Latest notices">
           <div className="feed">
@@ -116,16 +125,16 @@ export function DatesSection({ info, live, p, now, onPick }: { info: ExamInfo; l
 /** Cells of "Who can apply": only what the exam file has, so older files still get a useful section. Long text spans the full width. */
 const eligibilityRows = (info: ExamInfo) => {
   const e = info.eligibility ?? {}
-  const rows: [string, string | undefined, boolean][] = [['Education', e.education, true], ['Age', e.age, false], ['Attempts', e.attempts, false], ['Nationality', e.nationality, false], ['Selection', info.selection_process, true]]
-  if (!info.fees?.length) rows.push(['Fee', ok(info.application_fee) ? info.application_fee : undefined, false])
-  return rows.filter((r): r is [string, string, boolean] => !!r[1])
+  const rows: [string, string | undefined][] = [['Education', e.education], ['Age', e.age], ['Attempts', e.attempts], ['Nationality', e.nationality], ['Selection', info.selection_process]]
+  if (!info.fees?.length) rows.push(['Fee', ok(info.application_fee) ? info.application_fee : undefined])
+  return rows.filter((r): r is [string, string] => !!r[1])
 }
 export const hasApply = (info: ExamInfo) => eligibilityRows(info).length > 0 || !!info.fees?.length || !!info.apply?.steps?.length
 
 export function ApplySection({ info }: { info: ExamInfo }) {
   const rows = eligibilityRows(info), a = info.apply, ed = info.exam_day
   const tabs: { id: string; label: string; body: React.ReactNode }[] = []
-  if (rows.length) tabs.push({ id: 'who', label: 'Who can apply', body: <div className="facts">{rows.map(([l, v, wide]) => <div key={l} className={wide ? 'span2' : undefined}><span className="l">{l}</span><span className="v">{v}</span></div>)}</div> })
+  if (rows.length) tabs.push({ id: 'who', label: 'Who can apply', body: <div className="facts">{rows.map(([l, v]) => <div key={l}><span className="l">{l}</span><span className="v">{v}</span></div>)}</div> })
   if (info.fees?.length) tabs.push({
     id: 'fee', label: 'Fee', body: (
       <div className="tscroll">
@@ -259,7 +268,7 @@ export function CounsellingSection({ info }: { info: ExamInfo }) {
   if (!c || !(c.body || c.process)) return null
   return (
     <Section id="counselling" title="Counselling & admission" lead="What happens after the result.">
-      <div className="facts">{c.body && <div className="span2"><span className="l">Conducted by</span><span className="v">{c.body}</span></div>}{c.process && <div className="span2"><span className="l">How it works</span><span className="v">{c.process}</span></div>}</div>
+      <div className="facts">{c.body && <div><span className="l">Conducted by</span><span className="v">{c.body}</span></div>}{c.process && <div><span className="l">How it works</span><span className="v">{c.process}</span></div>}</div>
       {c.url && <p style={{ marginTop: 14 }}><a className="btn sm" href={c.url} target="_blank" rel="noreferrer">Counselling website ↗</a></p>}
     </Section>
   )
@@ -324,25 +333,29 @@ export function ResultsSection({ info }: { info: ExamInfo }) {
   )
 }
 
+export interface LegacyNext { label: string; date: string; ts: number; upcoming: boolean }
+
 /** Next up, a few facts, and the sources folded away. Long eligibility text lives in the Apply section; values here are shown in full, never cut off. */
-export function SideCard({ info, p, now, legacyNext }: { info: ExamInfo; p: PhaseInfo; now: number; legacyNext: { label: string; date: string } | null }) {
+export function SideCard({ info, p, now, legacyNext }: { info: ExamInfo; p: PhaseInfo; now: number; legacyNext: LegacyNext | null }) {
   const fee = feeRange(info.fees) ?? (ok(info.application_fee) ? clipFact(info.application_fee) : null)
   const e = info.eligibility ?? {}
   const langs = info.languages ?? []
   const official = (info.sources ?? []).filter((s) => /nic\.in|ac\.in|gov\.in|s3waas|\.org\.in/.test(s)).slice(0, 3)
   const langNode = langs.length > 3 ? <details className="langs"><summary>{langs.slice(0, 2).join(', ')} +{langs.length - 2}</summary><p>{langs.join(', ')}</p></details> : langs.join(', ')
+  const ongoing = p.events.find((x) => x.start <= now && now <= endOf(x))
+  const focus = ongoing ?? p.next
   const rows: [string, React.ReactNode][] = [
-    ['Level', info.level], ['Fee', fee], ['Mode', clipFact(info.mode)], ['Seats', clipFact(info.seats_or_vacancies)], ['Age', ok(e.age) ? e.age : null], ['Attempts', ok(e.attempts) ? e.attempts : null],
+    ['Fee', fee], ['Seats', ok(info.seats_or_vacancies) ? splitFact(info.seats_or_vacancies).head : null], ['Age', ok(e.age) ? e.age : null], ['Attempts', ok(e.attempts) ? e.attempts : null],
     ['Languages', langs.length ? langNode : null],
   ]
   return (
     <aside>
       <div className="card side-card">
         <div className="sc-sec sc-next">
-          <p className="sub">Next up</p>
-          {p.next ? (
-            <><b>{fmtRange(p.next)}</b><span>{p.next.label.split(' (')[0]} · {p.next.start <= now ? 'on now' : inDays(p.next.start, now)}</span><StatusPill s={p.next.status} /></>
-          ) : legacyNext ? <><b>{legacyNext.date}</b><span>{legacyNext.label}</span></> : <span>No date announced yet.</span>}
+          <p className="sub">{ongoing ? 'On now' : p.next || legacyNext?.upcoming ? 'Next up' : 'Latest date'}</p>
+          {focus ? (
+            <><b>{fmtRange(focus)}</b><span>{focus.label.split(' (')[0]}{ongoing ? '' : ` · ${inDays(focus.start, now)}`}</span><StatusPill s={focus.status} /></>
+          ) : legacyNext ? <><b>{fmtLegacyDate(legacyNext.date)}</b><span>{legacyNext.label.split(' (')[0]}{legacyNext.upcoming ? ` · ${inDays(legacyNext.ts, now)}` : ''}</span></> : <span>No date announced yet.</span>}
         </div>
         <div className="sc-sec">
           <p className="sub">At a glance</p>
@@ -351,11 +364,81 @@ export function SideCard({ info, p, now, legacyNext }: { info: ExamInfo; p: Phas
         <div className="sc-sec sc-src">
           <details>
             <summary>Sources &amp; verification</summary>
-            <div className="src-list">{official.map((s) => <div key={s}>{s.replace(/^https?:\/\//, '').slice(0, 52)}</div>)}<div style={{ marginTop: 4 }}>Last verified {info.last_verified}</div></div>
+            <div className="src-list">{official.map((s) => <div key={s}>{s.replace(/^https?:\/\//, '').slice(0, 52)}</div>)}<div style={{ marginTop: 4 }}>Last verified {verifiedDay(info.last_verified)}</div></div>
           </details>
         </div>
       </div>
     </aside>
+  )
+}
+
+/** Everything a student decides on, in one card: who runs the exam and what it is on the left, what they get and how to start on the right. The two columns are
+ * built to be about the same height: the identity text sits at the top, the countdown and key facts are pinned to the bottom. */
+export interface BuyInfo { id: string; owned: boolean; signedIn: boolean; trialLeft: number | null; facts: { papers: number; questions: number; chapters: number; freeMocks: number; freeQuestions: number } }
+export function ExamHero({ info, p, now, sessionLabel, hasLive, legacyNext, buy }: { info: ExamInfo; p: PhaseInfo; now: number; sessionLabel?: string; hasLive: boolean; legacyNext: LegacyNext | null; buy?: BuyInfo }) {
+  const links = officialLinks(info.official_website)
+  const strip = ([['Conducted by', info.conducting_body], ['Mode', info.mode], ['Frequency', info.frequency], ['Applicants', info.approx_applicants], ['Seats', info.seats_or_vacancies]] as [string, string | undefined][])
+    .filter(([, v]) => v && ok(v)).slice(0, 4)
+  const days = legacyNext?.upcoming ? Math.ceil((legacyNext.ts - now) / 86_400_000) : null
+  const f = buy?.facts
+  return (
+    <section className={`card xhero${buy ? ' has-buy' : ''}`} id="overview">
+      <div className="xh-main">
+        <div className="xh-top">
+          <span className="eyebrow">{info.category}</span>
+          <h1>{info.name}</h1>
+          {info.full_name && info.full_name !== info.name && <p className="xh-full">{info.full_name}</p>}
+          {info.purpose && <p className="xh-purpose">{info.purpose}</p>}
+          <div className="xh-chips">
+            {p.phase ? <span className={`pill ${PHASE[p.phase].tone}`}>{PHASE[p.phase].label}</span> : hasLive ? <span className="pill">Date not announced</span> : null}
+            {info.level && <span className="pill">{info.level}</span>}
+            <span className={`pill ${buy ? 'ok' : 'warnp'}`}>{buy ? 'Practice available' : 'Info only: practice coming soon'}</span>
+            {links.map((l) => <a key={l.href} className="xh-link" href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
+          </div>
+        </div>
+        <div className="xh-bottom">
+          {p.exam ? <CountdownTiles p={p} sessionLabel={sessionLabel} />
+            : legacyNext?.upcoming && days != null ? (
+              <div className="hello-stats cdwrap">
+                <div><b>{days}</b><span>day{days === 1 ? '' : 's'} to {legacyNext.label.split(' (')[0].toLowerCase()}</span></div>
+                <div><b className="sm">{fmtLegacyDate(legacyNext.date)}</b><span>check the official site</span></div>
+              </div>
+            ) : null}
+          {strip.length > 0 && (
+            <div className="qf">
+              {strip.map(([l, v]) => { const s = splitFact(v); return <div key={l}><div className="l">{l}</div><div className="v">{s.head}</div>{s.rest && <div className="s">{s.rest}</div>}</div> })}
+            </div>
+          )}
+        </div>
+      </div>
+      {buy && f && (
+        <aside className="buybox" aria-label="Practice this exam">
+          <div className="incl">
+            <div><b>{f.papers}</b><span>paper{f.papers === 1 ? '' : 's'}</span></div>
+            <div><b>{f.questions.toLocaleString('en-IN')}</b><span>question{f.questions === 1 ? '' : 's'}</span></div>
+            <div><b>{f.chapters}</b><span>chapter{f.chapters === 1 ? '' : 's'}</span></div>
+          </div>
+          {(f.freeMocks > 0 || f.freeQuestions > 0) && <p className="free-line">Free preview: {f.freeMocks > 0 && `${f.freeMocks} full mock${f.freeMocks === 1 ? '' : 's'}`}{f.freeMocks > 0 && f.freeQuestions > 0 && ' and '}{f.freeQuestions > 0 && `${f.freeQuestions} questions`}</p>}
+          <Link className="btn primary lg" to={`/practice/${buy.id}`}>{buy.owned ? 'Open practice →' : 'Start free practice →'}</Link>
+          {buy.owned ? <span className="pill ok" style={{ alignSelf: 'center' }}>✓ You own this exam</span> : <Link className="btn lg" to={`/exams/${buy.id}/unlock`}>Unlock full exam · ₹{PACK_PRICE_INR[1]}</Link>}
+          {/* What a visitor gets for signing up must be said plainly: the trial costs nothing and never turns into a charge. */}
+          {!buy.owned && !buy.signedIn && (
+            <div className="trial-box">
+              <b>Sign up free: {TRIAL_DAYS}-day trial of every exam</b>
+              <span>Make a free account and every paper and solution opens. We never ask for a card, so nothing is charged unless you choose to buy.</span>
+              <Link className="btn sm primary" to="/login?mode=signup">Sign up free</Link>
+            </div>
+          )}
+          {!buy.owned && buy.trialLeft != null && (
+            <div className="trial-box">
+              <b>Your free trial is on: {buy.trialLeft} day{buy.trialLeft === 1 ? '' : 's'} left</b>
+              <span>Every paper and solution is open. No card needed, nothing to cancel.</span>
+            </div>
+          )}
+          {!buy.owned && <p className="price-note">One-time, lifetime. 2 exams ₹{PACK_PRICE_INR[2]} · 4 exams ₹{PACK_PRICE_INR[4]}.</p>}
+        </aside>
+      )}
+    </section>
   )
 }
 

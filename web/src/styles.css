@@ -742,12 +742,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .excat-facts{font-size:12.5px;color:var(--muted)}
 
 /* ---------- exam detail (merged catalog + practice page) ---------- */
-.detail-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:20px 36px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.detail-hero>div:first-child{min-width:0}
-@media (max-width:860px){.detail-hero{grid-template-columns:minmax(0,1fr)}}
-.detail-cta{display:flex;flex-direction:column;gap:8px;width:300px;max-width:100%}
-@media (max-width:860px){.detail-cta{width:100%}}
-.detail-tags{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .qf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .qf>div{padding:13px 15px;border-left:1px solid var(--line)}
 .qf>div:first-child{border-left:0}
@@ -1340,7 +1334,7 @@ html.ws-lock .practice-page:not(.focus) .pv-next{position:sticky;bottom:0;z-inde
 .policy-dl>div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .policy-dl>div:first-child{border-top:0}
 .policy-dl dt{color:var(--muted);font-size:13.5px}.policy-dl dd{margin:0;font-size:15px}
-.price-note{font-size:12.5px;line-height:1.5;color:var(--muted);max-width:260px;margin-top:2px}.price-note b{color:var(--ink)}
+.price-note{font-size:12.5px;line-height:1.5;color:var(--muted);margin:0}.price-note b{color:var(--ink)}
 
 /* ---------- toast ---------- */
 .toasty{position:fixed;left:50%;bottom:28px;z-index:85;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:var(--r-md);background:var(--ink);color:var(--bg);font:500 13.5px var(--ui);box-shadow:var(--sh-2);animation:toastin .22s var(--ease) both;max-width:calc(100vw - 32px)}
@@ -1575,7 +1569,6 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .exam-line{padding:12px 16px}
   .purchase{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}
   .step{padding:16px}
-  .detail-cta{width:100%}
   /* the line charts draw in a 560-unit box, so on a phone their text is scaled down to ~6px; draw it bigger */
   .chart>svg .ax{font-size:16px}
 }
@@ -1696,6 +1689,34 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 .note-box{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--surface-2);color:var(--muted);font-size:13px;line-height:1.55;max-width:none}
 @media (max-width:560px){.dsec{padding:18px 16px}}
 
+/* exam page hero: one card, two columns of about the same height (identity on the left, what you get and how to start on the right) */
+.xhero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 36px;padding:28px 30px;background:radial-gradient(520px 220px at 100% 0,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%),var(--surface)}
+.xhero.has-buy{grid-template-columns:minmax(0,1fr) 340px}
+.xh-main{display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-width:0}
+.xh-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.xhero h1{font:600 34px/1.12 var(--serif);letter-spacing:-.015em;margin:2px 0 0;text-wrap:balance}
+.xh-full{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.xh-purpose{margin:0;font-size:14px;line-height:1.6;color:var(--muted);max-width:66ch}
+.xh-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.xh-link{font-size:12.5px;color:var(--accent);text-decoration:none;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.xh-link:hover{border-color:var(--accent)}
+.xh-bottom{display:flex;flex-direction:column;gap:14px}
+.xhero .cdwrap{margin-top:0}
+.qf{display:flex;flex-wrap:wrap}
+.qf>div{flex:1 1 150px;min-width:0;background:var(--surface);border:0;box-shadow:-1px -1px 0 0 var(--line)}
+.qf .v{line-height:1.35}
+.qf .s{font-size:12px;line-height:1.45;color:var(--muted);margin-top:4px}
+.buybox{display:flex;flex-direction:column;gap:12px;align-self:stretch;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.incl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.incl>div{padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.incl b{display:block;font:600 18px var(--mono);letter-spacing:-.02em}
+.incl span{font-size:11.5px;color:var(--muted)}
+.free-line{margin:-2px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+.buybox .trial-box{background:var(--accent-soft)}
+.buybox .price-note{text-align:center}
+@media (max-width:900px){.xhero.has-buy{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.xhero{padding:20px 18px}.xhero h1{font-size:28px}}
+
 /* tabs inside a section: the site's segmented control */
 .tabbar{overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
 .tabbar::-webkit-scrollbar{display:none}
@@ -1703,16 +1724,13 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 .tabbar .seg button{white-space:nowrap;cursor:pointer}
 .tabpanel{min-width:0}
 
-/* fact cells (same look as the .qf strip) */
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.facts>div{padding:13px 16px;border-top:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:5px;min-width:0}
-.facts>div:nth-child(-n+2){border-top:0}
-.facts>div:nth-child(odd){border-left:0}
-.facts>div.span2{grid-column:1/-1;border-left:0}
-.facts>div.span2:not(:first-child){border-top:1px solid var(--line)}
+/* facts: label in a fixed column, value beside it; every row lines up however long the text is */
+.facts{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.facts>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 20px;align-items:baseline;padding:13px 16px;border-top:1px solid var(--line);min-width:0}
+.facts>div:first-child{border-top:0}
 .facts .l{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
-.facts .v{font-size:13.5px;line-height:1.5;font-weight:500}
-@media (max-width:640px){.facts{grid-template-columns:1fr}.facts>div{border-left:0}.facts>div:nth-child(2){border-top:1px solid var(--line)}}
+.facts .v{font-size:13.5px;line-height:1.55}
+@media (max-width:640px){.facts>div{grid-template-columns:1fr}}
 
 /* numbered steps, bullet points, checklists, rows */
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:step}

@@ -4,12 +4,12 @@ import { useApp, useOwnedExams } from '../state'
 import { Loading, PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
 import { examPhase, hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
-import { PHASE, clipFact } from '../lib/examView'
+import { examFacts } from '../lib/examFacts'
 import { useExamLive } from '../lib/useExamLive'
-import { ApplySection, CounsellingSection, CountdownTiles, DatesSection, PatternSection, PrepareSection, RelatedChips, ResultsSection, Section, SectionBar, SideCard, SyllabusSection, hasApply } from '../components/ExamSections'
+import { ApplySection, CounsellingSection, DatesSection, ExamHero, PatternSection, PrepareSection, RelatedChips, ResultsSection, Section, SectionBar, SideCard, SyllabusSection, hasApply } from '../components/ExamSections'
 import { Catalog } from '../components/Catalog'
 import { paperTitle } from '../lib/content'
-import { PACK_PRICE_INR, TRIAL_DAYS, onTrial, trialDaysLeft } from '../lib/paywall'
+import { onTrial, trialDaysLeft } from '../lib/paywall'
 import { examFaq } from '../lib/examFaq'
 import { useTitle } from '../lib/useTitle'
 
@@ -104,58 +104,17 @@ export function ExamDetail() {
 
   return (
     <div className="grid" style={{ gap: 24 }}>
-      <div className="detail-hero" id="overview">
-        <div>
-          <span className="eyebrow">{info.category}{info.conducting_body ? ` · ${info.conducting_body}` : ''}</span>
-          <h1>{info.name}</h1>
-          {info.full_name && info.full_name !== info.name && <div className="full">{info.full_name}{info.purpose ? ` — ${info.purpose}` : ''}</div>}
-          <div className="detail-tags">
-            <span className={`pill ${liveP ? 'ok' : 'warnp'}`}>{liveP ? 'Practice available' : 'Info only — practice coming soon'}</span>
-            {liveP && <span className="pill">{papers.length} paper{papers.length === 1 ? '' : 's'} on site</span>}
-            {p.phase ? <span className={`pill ${PHASE[p.phase].tone}`}>{PHASE[p.phase].label}</span> : live ? <span className="pill">Date not announced</span> : null}
-            {info.official_website && <a href={info.official_website} target="_blank" rel="noreferrer">{info.official_website.replace(/^https?:\/\//, '')} ↗</a>}
-          </div>
-          {(p.exam || live) && <CountdownTiles p={p} sessionLabel={sessionLabel} />}
-        </div>
-        {liveP && (
-          <div className="detail-cta">
-            <Link className="btn primary lg" to={`/practice/${id}`}>Start free practice →</Link>
-            {!isOwned && <Link className="btn lg" to={`/exams/${id}/unlock`}>Unlock full exam</Link>}
-            {/* What a visitor gets for signing up must be said plainly: the trial costs nothing and never turns into a charge. */}
-            {!isOwned && !signedIn && (
-              <div className="trial-box">
-                <b>Sign up free: {TRIAL_DAYS}-day trial of every exam</b>
-                <span>Make a free account and every paper and solution opens. We never ask for a card, so nothing is charged unless you choose to buy.</span>
-                <Link className="btn sm primary" to="/login?mode=signup">Sign up free</Link>
-              </div>
-            )}
-            {!isOwned && onFreeTrial && (
-              <div className="trial-box">
-                <b>Your free trial is on: {trialDaysLeft(access!)} day{trialDaysLeft(access!) === 1 ? '' : 's'} left</b>
-                <span>Every paper and solution is open. No card needed, nothing to cancel.</span>
-              </div>
-            )}
-            {!isOwned && <p className="price-note">Keep it after the trial: <b>₹{PACK_PRICE_INR[1]}</b> one-time, lifetime. 2 exams ₹{PACK_PRICE_INR[2]} · 4 exams ₹{PACK_PRICE_INR[4]}.</p>}
-          </div>
-        )}
-      </div>
-
-      <div className="qf">
-        {[['Conducted by', clipFact(info.conducting_body)], ['Mode', clipFact(info.mode)], ['Frequency', clipFact(info.frequency)], ['Applicants', clipFact(info.approx_applicants)]]
-          .filter(([, v]) => v).map(([l, v]) => <div key={l}><div className="l">{l}</div><div className="v" style={{ fontSize: 13, lineHeight: 1.35 }}>{v}</div></div>)}
-      </div>
+      <ExamHero
+        info={info} p={p} now={now} sessionLabel={sessionLabel} hasLive={!!live}
+        legacyNext={legacyNext ? { label: legacyNext.label, date: legacyNext.date, ts: legacyNext.ts, upcoming: legacyNext.upcoming } : null}
+        buy={liveP ? { id, owned: isOwned, signedIn, trialLeft: onFreeTrial ? trialDaysLeft(access!) : null, facts: examFacts(index, id) } : undefined}
+      />
 
       <SectionBar items={sections} />
 
       <div className="detail-grid">
         <div className="grid" style={{ gap: 18 }}>
-          {p.events.length > 0 ? (
-            <DatesSection info={info} live={live} p={p} now={now} onPick={(k) => setSession(id, k)} />
-          ) : info.timeline?.events?.some((e) => e.date) ? (
-            <Section id="dates" title={`Timeline${info.timeline.cycle ? ` · ${info.timeline.cycle} cycle` : ''}`} lead={info.timeline.typical_months}>
-              <div className="tl">{info.timeline.events.filter((e) => e.date).map((e) => <div key={e.event}><span>{e.event}</span><span className="dt">{e.date}</span></div>)}</div>
-            </Section>
-          ) : null}
+          <DatesSection info={info} live={live} p={p} now={now} onPick={(k) => setSession(id, k)} />
 
           {hasApply(info) && <ApplySection info={info} />}
 
@@ -186,7 +145,7 @@ export function ExamDetail() {
           {!!info.related?.some((r) => names[r]) && <RelatedChips ids={info.related} names={names} />}
         </div>
 
-        <SideCard info={info} p={p} now={now} legacyNext={legacyNext ? { label: legacyNext.label, date: legacyNext.date } : null} />
+        <SideCard info={info} p={p} now={now} legacyNext={legacyNext ? { label: legacyNext.label, date: legacyNext.date, ts: legacyNext.ts, upcoming: legacyNext.upcoming } : null} />
       </div>
     </div>
   )
