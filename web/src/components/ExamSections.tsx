@@ -1,4 +1,6 @@
-/** The sections of /exams/:id that come from the exam's own data: key dates, who can apply and how, preparation, past results, the side card. Formatting rules live in lib/examView.ts. */
+/** The sections of /exams/:id that come from the exam's own data: key dates, who can apply and how, preparation, past results, the side card.
+ * Every section is one `Section` card; inside it the content is arranged as facts, tables, numbered steps, checklists and boxes, never loose lines of text.
+ * Formatting rules live in lib/examView.ts. */
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import type { EventStatus, ExamInfo, ExamLive, PhaseInfo } from '../lib/exams'
@@ -6,11 +8,37 @@ import { STATUS, clipFact, feeRange, fmtDay, fmtRange, inDays, timelineRows } fr
 import { ok } from '../lib/examFaq'
 
 export const StatusPill = ({ s }: { s: EventStatus }) => <span className={`pill ${STATUS[s].tone}`}>{STATUS[s].label}</span>
-const Sub = ({ children, first }: { children: React.ReactNode; first?: boolean }) => <p className="sub" style={first ? { marginTop: 0 } : undefined}>{children}</p>
-const Ul = ({ items, ordered }: { items?: string[]; ordered?: boolean }) => {
-  if (!items?.length) return null
-  const L = ordered ? 'ol' : 'ul'
-  return <L className="plain-list">{items.map((x) => <li key={x}>{x}</li>)}</L>
+
+/** One card per section: title, a one-line lead, then the content. `action` is a small link on the right of the title. */
+export function Section({ id, title, lead, action, children }: { id: string; title: string; lead?: React.ReactNode; action?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="card dsec" id={id}>
+      <header className="dsec-head"><div className="dsec-title"><h2>{title}</h2>{action}</div>{lead && <p className="lead">{lead}</p>}</header>
+      {children}
+    </section>
+  )
+}
+/** A group inside a section: a hairline above and a small-caps label. */
+export const Block = ({ title, children }: { title?: string; children: React.ReactNode }) => <div className="blk">{title && <p className="sub">{title}</p>}{children}</div>
+
+type Tone = 'ok' | 'bad' | 'warn'
+const Steps = ({ items }: { items?: string[] }) => (items?.length ? <ol className="steps">{items.map((x) => <li key={x}>{x}</li>)}</ol> : null)
+const Points = ({ items }: { items?: string[] }) => (items?.length ? <ul className="pts">{items.map((x) => <li key={x}>{x}</li>)}</ul> : null)
+const Checks = ({ items, tone = 'ok' }: { items?: string[]; tone?: Tone }) => (items?.length ? <ul className={`checks ${tone}`}>{items.map((x) => <li key={x}>{x}</li>)}</ul> : null)
+
+/** Tabs inside a section, in the site's segmented-control look: every group of facts stays one click away without lengthening the page. */
+function Tabs({ label, items, initial }: { label: string; items: { id: string; label: string; body: React.ReactNode }[]; initial?: string }) {
+  const [cur, setCur] = useState(initial ?? items[0]?.id)
+  if (!items.length) return null
+  const active = items.find((i) => i.id === cur) ?? items[0]
+  return (
+    <div className="tabbed">
+      <div className="tabbar"><div className="seg" role="tablist" aria-label={label}>
+        {items.map((i) => <button key={i.id} type="button" role="tab" aria-selected={i.id === active.id} className={i.id === active.id ? 'on' : ''} onClick={() => setCur(i.id)}>{i.label}</button>)}
+      </div></div>
+      <div className="tabpanel" role="tabpanel">{active.body}</div>
+    </div>
+  )
 }
 
 /** Days to the exam and its date, as the greeting-card style tiles. An estimate is always said to be one. */
@@ -30,8 +58,7 @@ export function SessionCards({ live, p, onPick }: { live: ExamLive | null | unde
   const sessions = live?.sessions ?? []
   if (sessions.length < 2) return null
   return (
-    <div>
-      <Sub first>Which session are you taking?</Sub>
+    <Block title="Which session are you taking?">
       <div className="sess-cards">
         {sessions.map((s) => {
           const exam = live!.events.find((x) => x.session === s.key && x.key === 'exam_start')
@@ -44,7 +71,7 @@ export function SessionCards({ live, p, onPick }: { live: ExamLive | null | unde
           )
         })}
       </div>
-    </div>
+    </Block>
   )
 }
 
@@ -57,19 +84,11 @@ export function Timeline({ p, now }: { p: PhaseInfo; now: number }) {
           <div className="r-date"><b>{r.date}</b><span>{r.year}</span></div>
           <div className="r-dot" />
           <div className="r-body">
-            <div className="r-top">
-              <b>{r.title}</b>
-              {r.status !== 'done' && <StatusPill s={r.status} />}
-              {r.previous && <span className="pill warnp">Moved from {r.previous}</span>}
-              {r.on && <span className="pill now">On now</span>}
-            </div>
-            <div className="r-meta">
-              {r.detail && <span>{r.detail}</span>}
-              {r.when && <span>{r.when}</span>}
-              {r.source && <a href={r.source} target="_blank" rel="noreferrer">Source ↗</a>}
-              {r.basis && <details className="why"><summary>Why expected?</summary><p>{r.basis}</p></details>}
-            </div>
+            <div className="r-top"><b>{r.title}</b>{r.status !== 'done' && <StatusPill s={r.status} />}{r.previous && <span className="pill warnp">Moved from {r.previous}</span>}{r.on && <span className="pill now">On now</span>}</div>
+            {r.detail && <p className="r-detail">{r.detail}</p>}
+            {r.basis && <details className="why"><summary>Why expected?</summary><p>{r.basis}</p></details>}
           </div>
+          <div className="r-side">{r.when && <span className="r-when">{r.when}</span>}{r.source && <a href={r.source} target="_blank" rel="noreferrer">Source ↗</a>}</div>
         </li>
       ))}
     </ol>
@@ -79,88 +98,170 @@ export function Timeline({ p, now }: { p: PhaseInfo; now: number }) {
 export function DatesSection({ info, live, p, now, onPick }: { info: ExamInfo; live: ExamLive | null | undefined; p: PhaseInfo; now: number; onPick: (key: string) => void }) {
   const verified = live?.verified_at ? fmtDay(Date.parse(`${live.verified_at}T00:00:00+05:30`)) : info.last_verified
   return (
-    <div className="dsec" id="dates">
-      <h2>Key dates</h2>
-      <p className="lead">{live?.cycle ?? info.timeline?.cycle}, checked against the organiser's own notices on {verified}. A date marked <b>Expected</b> is our estimate from past years; it is replaced when the official date is out.</p>
+    <Section id="dates" title="Key dates" lead={<>{live?.cycle ?? info.timeline?.cycle}, checked against the organiser's own notices on {verified}. A date marked <b>Expected</b> is our estimate from past years; it is replaced when the official date is out.</>}>
       <SessionCards live={live} p={p} onPick={onPick} />
-      <Timeline p={p} now={now} />
+      <Block><Timeline p={p} now={now} /></Block>
       {p.stale && <div className="warn-line">Dates may have changed. Check the official site<a className="chip" href={info.official_website} target="_blank" rel="noreferrer">Open ↗</a></div>}
       {!!live?.notices?.length && (
-        <>
-          <Sub>Latest notices</Sub>
+        <Block title="Latest notices">
           <div className="feed">
-            {live.notices.map((n) => {
-              const t = Date.parse(`${n.date}T00:00:00+05:30`)
-              return <div key={n.url}><span className="when">{fmtDay(t).slice(0, -5)}</span><span><a href={n.url} target="_blank" rel="noreferrer">{n.title}</a></span></div>
-            })}
+            {live.notices.map((n) => <div key={n.url}><span className="when">{fmtDay(Date.parse(`${n.date}T00:00:00+05:30`)).slice(0, -5)}</span><span><a href={n.url} target="_blank" rel="noreferrer">{n.title}</a></span></div>)}
           </div>
-        </>
+        </Block>
       )}
-    </div>
+    </Section>
   )
 }
 
-/** Rows of "Who can apply": only what the exam file has, so older files still get a useful section. */
+/** Cells of "Who can apply": only what the exam file has, so older files still get a useful section. Long text spans the full width. */
 const eligibilityRows = (info: ExamInfo) => {
   const e = info.eligibility ?? {}
-  const rows: [string, string | undefined][] = [['Education', e.education], ['Age', e.age], ['Attempts', e.attempts], ['Nationality', e.nationality], ['Selection', info.selection_process]]
-  if (!info.fees?.length) rows.push(['Fee', ok(info.application_fee) ? info.application_fee : undefined])
-  return rows.filter((r): r is [string, string] => !!r[1])
+  const rows: [string, string | undefined, boolean][] = [['Education', e.education, true], ['Age', e.age, false], ['Attempts', e.attempts, false], ['Nationality', e.nationality, false], ['Selection', info.selection_process, true]]
+  if (!info.fees?.length) rows.push(['Fee', ok(info.application_fee) ? info.application_fee : undefined, false])
+  return rows.filter((r): r is [string, string, boolean] => !!r[1])
 }
 export const hasApply = (info: ExamInfo) => eligibilityRows(info).length > 0 || !!info.fees?.length || !!info.apply?.steps?.length
 
 export function ApplySection({ info }: { info: ExamInfo }) {
   const rows = eligibilityRows(info), a = info.apply, ed = info.exam_day
+  const tabs: { id: string; label: string; body: React.ReactNode }[] = []
+  if (rows.length) tabs.push({ id: 'who', label: 'Who can apply', body: <div className="facts">{rows.map(([l, v, wide]) => <div key={l} className={wide ? 'span2' : undefined}><span className="l">{l}</span><span className="v">{v}</span></div>)}</div> })
+  if (info.fees?.length) tabs.push({
+    id: 'fee', label: 'Fee', body: (
+      <div className="tscroll">
+        <table className="pattern">
+          <thead><tr><th>Category</th><th className="num-r">Fee (₹)</th></tr></thead>
+          <tbody>{info.fees.map((f) => <tr key={f.category}><td>{f.category}{f.note && <span className="fine"><br />{f.note}</span>}</td><td className="num-r">{f.amount === 0 ? 'Exempt' : f.amount?.toLocaleString('en-IN') ?? '—'}</td></tr>)}</tbody>
+        </table>
+      </div>
+    ),
+  })
+  if (a?.steps?.length) tabs.push({
+    id: 'how', label: 'How to apply', body: (
+      <>
+        <div className="two"><div><p className="sub" style={{ marginTop: 0 }}>Steps</p><Steps items={a.steps} /></div><div><p className="sub" style={{ marginTop: 0 }}>Documents to keep ready</p><Checks items={a.documents} /></div></div>
+        {a.correction && <p className="note-box">{a.correction}</p>}
+        {a.url && <p style={{ marginTop: 14 }}><a className="btn sm" href={a.url} target="_blank" rel="noreferrer">Official application page ↗</a></p>}
+      </>
+    ),
+  })
+  if (ed?.allowed?.length || ed?.reporting) tabs.push({
+    id: 'day', label: 'Exam day', body: (
+      <>
+        {ed.reporting && <p className="note-box" style={{ marginTop: 0 }}>{ed.reporting}</p>}
+        <div className="two">
+          <div className="dobox"><span className="pill ok">Carry</span><Checks items={ed.allowed} /></div>
+          <div className="dobox"><span className="pill bad">Not allowed</span><Checks tone="bad" items={ed.prohibited} /></div>
+        </div>
+        {ed.notes && <p className="fine" style={{ marginTop: 10 }}>{ed.notes}</p>}
+      </>
+    ),
+  })
   return (
-    <div className="dsec" id="apply">
-      <h2>Eligibility &amp; how to apply</h2>
-      <p className="lead">Who can apply, what it costs, what to submit and what to carry on the day.</p>
-      {rows.length > 0 && <><Sub first>Who can apply</Sub><dl className="kv wide">{rows.map(([l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl></>}
-      {!!info.fees?.length && (
-        <>
-          <Sub>Fee</Sub>
-          <div className="tscroll">
-            <table className="pattern">
-              <thead><tr><th>Category</th><th className="num-r">Fee (₹)</th></tr></thead>
-              <tbody>{info.fees.map((f) => <tr key={f.category}><td>{f.category}{f.note && <span className="fine"><br />{f.note}</span>}</td><td className="num-r">{f.amount === 0 ? 'Exempt' : f.amount?.toLocaleString('en-IN') ?? '—'}</td></tr>)}</tbody>
-            </table>
-          </div>
-        </>
-      )}
-      {!!a?.steps?.length && <div className="two"><div><Sub>Steps</Sub><Ul ordered items={a.steps} /></div><div><Sub>Documents</Sub><Ul items={a.documents} /></div></div>}
-      {a?.correction && <p className="fine" style={{ marginTop: 12 }}>{a.correction}</p>}
-      {a?.url && <p style={{ marginTop: 14 }}><a className="btn sm" href={a.url} target="_blank" rel="noreferrer">Official application page ↗</a></p>}
-      {(ed?.allowed?.length || ed?.reporting) && (
-        <>
-          <Sub>On exam day</Sub>
-          {ed.reporting && <p className="muted" style={{ fontSize: 13.5, marginBottom: 12, maxWidth: '75ch', lineHeight: 1.55 }}>{ed.reporting}</p>}
-          <div className="two"><div><p className="fine" style={{ marginBottom: 6 }}>Carry</p><Ul items={ed.allowed} /></div><div><p className="fine" style={{ marginBottom: 6 }}>Not allowed</p><Ul items={ed.prohibited} /></div></div>
-          {ed.notes && <p className="fine" style={{ marginTop: 10 }}>{ed.notes}</p>}
-        </>
-      )}
-    </div>
+    <Section id="apply" title="Eligibility & how to apply" lead="Who can apply, what it costs, what to submit and what to carry on the day.">
+      <Tabs label="Eligibility and application" items={tabs} />
+    </Section>
   )
 }
 
-export function PrepareSection({ info }: { info: ExamInfo }) {
+/** The plan whose horizon fits the days left: the smallest plan that is at least that long, else the longest. */
+const planFor = (plans: { months: number }[], days?: number | null) => {
+  const sorted = [...plans].sort((a, b) => a.months - b.months)
+  return (days == null ? sorted[sorted.length - 1] : sorted.find((x) => x.months * 30 >= days) ?? sorted[sorted.length - 1])?.months
+}
+export function PrepareSection({ info, daysToExam }: { info: ExamInfo; daysToExam?: number | null }) {
   const pr = info.prep
   if (!pr) return null
+  const plans = [...(pr.plan_by_months ?? [])].sort((a, b) => b.months - a.months)
+  const pre = planFor(plans, daysToExam)
   return (
-    <div className="dsec" id="prepare">
-      <h2>How to prepare</h2>
-      <p className="lead">Built from the official pattern and marking rules.</p>
-      <Ul items={pr.strategy} />
-      {!!pr.plan_by_months?.length && (
-        <>
-          <Sub>Plan by time left</Sub>
-          <div className="free-row">{pr.plan_by_months.map((m) => <div className="free-card" key={m.months}><div className="row" style={{ gap: 8 }}><span className="pill">{m.months} months</span></div><Ul items={m.focus} /></div>)}</div>
-        </>
+    <Section id="prepare" title="How to prepare" lead="Built from the official pattern and marking rules.">
+      {!!pr.strategy?.length && <Block title="Strategy"><Points items={pr.strategy} /></Block>}
+      {!!plans.length && (
+        <Block title="Plan by time left">
+          <Tabs label="Time left" initial={String(pre)} items={plans.map((m) => ({ id: String(m.months), label: `${m.months} months left`, body: <div className="mini"><Points items={m.focus} />{daysToExam != null && m.months === pre && <p className="fine" style={{ marginTop: 10 }}>Suggested for you: about {daysToExam} days to the exam.</p>}</div> }))} />
+        </Block>
       )}
-      <div className="two" style={{ marginTop: 18 }}>
-        {!!pr.resources?.length && <div><Sub first>Resources</Sub><ul className="plain-list">{pr.resources.map((r) => <li key={r.name}>{r.name} <span className="pill">{r.type}</span></li>)}</ul></div>}
-        {!!pr.common_mistakes?.length && <div><Sub first>Common mistakes</Sub><Ul items={pr.common_mistakes} /></div>}
+      {(!!pr.resources?.length || !!pr.common_mistakes?.length) && (
+        <Block>
+          <div className="two">
+            {!!pr.resources?.length && <div><p className="sub" style={{ marginTop: 0 }}>Resources</p><ul className="rowlist">{pr.resources.map((r) => <li key={r.name}><span>{r.name}{r.note && !/^https?:/.test(r.note) && <span className="fine"><br />{r.note}</span>}</span><span className="pill">{r.type}</span></li>)}</ul></div>}
+            {!!pr.common_mistakes?.length && <div><p className="sub" style={{ marginTop: 0 }}>Common mistakes</p><Checks tone="warn" items={pr.common_mistakes} /></div>}
+          </div>
+        </Block>
+      )}
+    </Section>
+  )
+}
+
+const sign = (v: unknown) => (typeof v === 'number' ? (v > 0 ? `+${v}` : v < 0 ? `−${Math.abs(v)}` : '0') : String(v))
+/** Papers as tabs (one chip per paper) with their sections table, marking and notes. `site` is this site's own build of the paper, folded away under the tabs. */
+export function PatternSection({ info, site }: { info: ExamInfo; site?: { title: string; node: React.ReactNode } }) {
+  const papers = info.pattern?.papers ?? []
+  if (!papers.length && !site) return null
+  return (
+    <Section id="pattern" title="Pattern & marking" lead={papers.length ? "Papers, sections and marking, from the organiser's bulletin." : `From the ${site!.title} paper on this site.`}>
+      {!!info.pattern?.stages?.length && <div className="stages">{info.pattern.stages.map((s, i) => <span key={s} className="row" style={{ gap: 8 }}>{i > 0 && <span className="muted">→</span>}<span className="chip">{s}</span></span>)}</div>}
+      {papers.length > 0 && (
+        <Tabs label="Papers" items={papers.map((pp) => ({
+          id: pp.name, label: pp.name.length > 34 ? `${pp.name.slice(0, 32)}…` : pp.name, body: (
+            <div>
+              <div className="chips" style={{ marginBottom: 12 }}>
+                {pp.duration_min ? <span className="pill">{pp.duration_min} min</span> : null}{pp.total_questions ? <span className="pill">{pp.total_questions} questions</span> : null}{pp.total_marks ? <span className="pill">{pp.total_marks} marks</span> : null}
+                {pp.question_types?.map((t) => <span key={t} className="pill mcq">{t}</span>)}
+              </div>
+              {!!pp.sections?.length && (
+                <div className="tscroll"><table className="pattern">
+                  <thead><tr><th>Section</th><th className="num-r">Questions</th><th className="num-r">Marks</th></tr></thead>
+                  <tbody>{pp.sections.map((s) => <tr key={s.name}><td>{s.name}{s.notes && <span className="fine"><br />{s.notes}</span>}</td><td className="num-r">{s.questions ?? '—'}</td><td className="num-r">{s.marks ?? '—'}</td></tr>)}</tbody>
+                </table></div>
+              )}
+              {pp.marking && (pp.marking.correct != null || pp.marking.wrong != null) && (
+                // marking.correct/wrong are numbers for simple exams but free-form text for others (GATE's "1 or 2"): never assume numeric
+                <div className="marking">
+                  <span className="pill ok">Correct {sign(pp.marking.correct ?? 0)}</span><span className="pill bad">Wrong {sign(pp.marking.wrong ?? 0)}</span><span className="pill">Unattempted {sign(pp.marking.unattempted ?? 0)}</span>
+                  {pp.marking.notes && <p className="muted">{pp.marking.notes}</p>}
+                </div>
+              )}
+            </div>
+          ),
+        }))} />
+      )}
+      {info.pattern?.notes && <p className="note-box">{info.pattern.notes}</p>}
+      {site && papers.length > 0 && <details className="sitebox"><summary>How this site's {site.title} paper is set up</summary>{site.node}</details>}
+      {site && !papers.length && site.node}
+    </Section>
+  )
+}
+
+/** Syllabus by subject; a unit that lists topics opens to show them. Used for exams whose syllabus comes from their info file (the rest use the live syllabus tree). */
+export function SyllabusSection({ info }: { info: ExamInfo }) {
+  if (!info.syllabus?.length) return null
+  return (
+    <Section id="syllabus" title="Syllabus" lead="Open a subject to see its units; a unit with a count opens to its topics.">
+      <div className="tree2">
+        {info.syllabus.map((s, i) => (
+          <details key={s.section} open={i === 0}>
+            <summary>{s.section} <span className="pill">{s.units.length} units</span></summary>
+            <div className="units">{s.units.map((u) => (u.topics?.length
+              ? <details className="unit" key={u.name}><summary>{u.name} <small>{u.topics.length}</small></summary><p>{u.topics.join(' · ')}</p></details>
+              : <span key={u.name}>{u.name}</span>))}</div>
+          </details>
+        ))}
       </div>
-    </div>
+      {info.syllabus_source && <p className="fine" style={{ marginTop: 10 }}>Official syllabus: <a href={info.syllabus_source} target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>source ↗</a></p>}
+    </Section>
+  )
+}
+
+export function CounsellingSection({ info }: { info: ExamInfo }) {
+  const c = info.counselling
+  if (!c || !(c.body || c.process)) return null
+  return (
+    <Section id="counselling" title="Counselling & admission" lead="What happens after the result.">
+      <div className="facts">{c.body && <div className="span2"><span className="l">Conducted by</span><span className="v">{c.body}</span></div>}{c.process && <div className="span2"><span className="l">How it works</span><span className="v">{c.process}</span></div>}</div>
+      {c.url && <p style={{ marginTop: 14 }}><a className="btn sm" href={c.url} target="_blank" rel="noreferrer">Counselling website ↗</a></p>}
+    </Section>
   )
 }
 
@@ -174,7 +275,11 @@ function CutoffChart({ stats }: { stats: NonNullable<ExamInfo['past_stats']> }) 
   const y = (v: number) => T + ph - (v / 100) * ph
   const fill = (i: number) => (i === years.length - 1 ? 'var(--accent)' : 'var(--nv)')
   return (
-    <>
+    <div className="chart-box">
+      <div className="row between" style={{ marginBottom: 6, flexWrap: 'wrap', gap: 8 }}>
+        <span className="sub" style={{ margin: 0 }}>Qualifying percentile by category</span>
+        <span className="row" style={{ gap: 14 }}>{years.map((s, i) => <span key={s.year} className="row" style={{ gap: 6, fontSize: 12.5, color: 'var(--muted)' }}><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: fill(i) }} />{s.year}</span>)}</span>
+      </div>
       <div className="chart-wrap">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Qualifying percentile cut-off by category, by year">
           {[0, 25, 50, 75, 100].map((t) => <g key={t}><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} style={{ stroke: 'var(--line)' }} /><text x={L - 8} y={y(t) + 4} textAnchor="end" style={{ fill: 'var(--faint)', font: '11px var(--mono)' }}>{t}</text></g>)}
@@ -194,11 +299,7 @@ function CutoffChart({ stats }: { stats: NonNullable<ExamInfo['past_stats']> }) 
           })}
         </svg>
       </div>
-      <div className="row" style={{ gap: 16, marginTop: 6 }}>
-        {years.map((s, i) => <span key={s.year} className="row" style={{ gap: 6, fontSize: 12.5, color: 'var(--muted)' }}><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: fill(i) }} />{s.year}</span>)}
-        <span className="fine">Qualifying percentile</span>
-      </div>
-    </>
+    </div>
   )
 }
 
@@ -207,31 +308,32 @@ export function ResultsSection({ info }: { info: ExamInfo }) {
   if (!st?.length) return null
   const n = (v?: number | null) => (v == null ? '—' : v.toLocaleString('en-IN'))
   return (
-    <div className="dsec" id="results">
-      <h2>Results &amp; cutoffs</h2>
-      <p className="lead">Past figures from the organiser's own result notices.</p>
-      <div className="tscroll">
-        <table className="pattern">
-          <thead><tr><th>Year</th><th className="num-r">Registered</th><th className="num-r">Appeared</th><th className="num-r">Qualified</th></tr></thead>
-          <tbody>{[...st].sort((a, b) => b.year - a.year).map((s) => <tr key={s.year}><td>{s.year}{s.notes && <span className="fine"><br />{s.notes}</span>}</td><td className="num-r">{n(s.registered)}</td><td className="num-r">{n(s.appeared)}</td><td className="num-r">{n(s.qualified)}</td></tr>)}</tbody>
-        </table>
-      </div>
-      <div style={{ marginTop: 14 }}><CutoffChart stats={st} /></div>
-      {info.cutoff_notes && <p className="muted" style={{ fontSize: 13.5, marginTop: 12, maxWidth: '75ch' }}>{info.cutoff_notes}</p>}
-      <p className="fine" style={{ marginTop: 6 }}>Sources: {st.map((s, i) => <span key={s.year}>{i > 0 && ' · '}<a href={s.source} target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>{s.year} ↗</a></span>)}</p>
-    </div>
+    <Section id="results" title="Results & cutoffs" lead="Past figures from the organiser's own result notices.">
+      <Block>
+        <div className="tscroll">
+          <table className="pattern">
+            <thead><tr><th>Year</th><th className="num-r">Registered</th><th className="num-r">Appeared</th><th className="num-r">Qualified</th></tr></thead>
+            <tbody>{[...st].sort((a, b) => b.year - a.year).map((s) => <tr key={s.year}><td>{s.year}{s.notes && <span className="fine"><br />{s.notes}</span>}</td><td className="num-r">{n(s.registered)}</td><td className="num-r">{n(s.appeared)}</td><td className="num-r">{n(s.qualified)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </Block>
+      {st.some((s) => Object.keys(s.cutoffs ?? {}).length) && <Block><CutoffChart stats={st} /></Block>}
+      {info.cutoff_notes && <p className="note-box">{info.cutoff_notes}</p>}
+      <p className="fine" style={{ marginTop: 10 }}>Sources: {st.map((s, i) => <span key={s.year}>{i > 0 && ' · '}<a href={s.source} target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>{s.year} ↗</a></span>)}</p>
+    </Section>
   )
 }
 
-/** Next up, a few facts, and the sources folded away. Long eligibility text lives in the Apply section, not here. */
+/** Next up, a few facts, and the sources folded away. Long eligibility text lives in the Apply section; values here are shown in full, never cut off. */
 export function SideCard({ info, p, now, legacyNext }: { info: ExamInfo; p: PhaseInfo; now: number; legacyNext: { label: string; date: string } | null }) {
   const fee = feeRange(info.fees) ?? (ok(info.application_fee) ? clipFact(info.application_fee) : null)
   const e = info.eligibility ?? {}
   const langs = info.languages ?? []
   const official = (info.sources ?? []).filter((s) => /nic\.in|ac\.in|gov\.in|s3waas|\.org\.in/.test(s)).slice(0, 3)
-  const rows: [string, string | null | undefined, boolean?][] = [
-    ['Fee', fee], ['Mode', clipFact(info.mode)], ['Seats', clipFact(info.seats_or_vacancies)], ['Age', ok(e.age) ? e.age : null, true], ['Attempts', ok(e.attempts) ? e.attempts : null, true],
-    ['Languages', langs.length > 3 ? `${langs.slice(0, 2).join(', ')} +${langs.length - 2}` : langs.join(', ')],
+  const langNode = langs.length > 3 ? <details className="langs"><summary>{langs.slice(0, 2).join(', ')} +{langs.length - 2}</summary><p>{langs.join(', ')}</p></details> : langs.join(', ')
+  const rows: [string, React.ReactNode][] = [
+    ['Level', info.level], ['Fee', fee], ['Mode', clipFact(info.mode)], ['Seats', clipFact(info.seats_or_vacancies)], ['Age', ok(e.age) ? e.age : null], ['Attempts', ok(e.attempts) ? e.attempts : null],
+    ['Languages', langs.length ? langNode : null],
   ]
   return (
     <aside>
@@ -244,7 +346,7 @@ export function SideCard({ info, p, now, legacyNext }: { info: ExamInfo; p: Phas
         </div>
         <div className="sc-sec">
           <p className="sub">At a glance</p>
-          <dl className="kv">{rows.filter(([, v]) => v).map(([l, v, clamp]) => <div key={l}><dt>{l}</dt><dd className={clamp ? 'clamp3' : undefined} title={clamp ? v! : undefined}>{v}</dd></div>)}</dl>
+          <dl className="kv">{rows.filter(([, v]) => v).map(([l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
         </div>
         <div className="sc-sec sc-src">
           <details>
@@ -287,8 +389,7 @@ export function SectionBar({ items }: { items: { id: string; label: string }[] }
 }
 
 export const RelatedChips = ({ ids, names }: { ids: string[]; names: Record<string, string> }) => (
-  <div className="dsec" id="related">
-    <h2>Related exams</h2>
-    <div className="row" style={{ gap: 8, flexWrap: 'wrap', marginTop: 12 }}>{ids.filter((r) => names[r]).map((r) => <Link key={r} className="chip" to={`/exams/${r}`}>{names[r]}</Link>)}</div>
-  </div>
+  <Section id="related" title="Related exams">
+    <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>{ids.filter((r) => names[r]).map((r) => <Link key={r} className="chip" to={`/exams/${r}`}>{names[r]}</Link>)}</div>
+  </Section>
 )

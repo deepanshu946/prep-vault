@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { ApplySection, CountdownTiles, DatesSection, PrepareSection, ResultsSection, SideCard, hasApply } from './ExamSections'
+import { ApplySection, CounsellingSection, CountdownTiles, DatesSection, PatternSection, PrepareSection, ResultsSection, SideCard, SyllabusSection, hasApply } from './ExamSections'
 import { examPhase, type ExamInfo, type ExamLive } from '../lib/exams'
 
 const root = path.resolve(import.meta.dirname, '../../../content')
@@ -53,5 +53,45 @@ describe('exam page sections render from the real exam files', () => {
     const side = renderToStaticMarkup(<SideCard info={i} p={p} now={NOW} legacyNext={{ label: 'Prelims', date: '2026-08-30' }} />)
     expect(side).toContain('Prelims')
     expect(side).not.toContain('not verified')
+  })
+
+  it('pattern: one tab per paper with its marking, and the notes under the tabs', () => {
+    const html = renderToStaticMarkup(<PatternSection info={info('jee_main')} />)
+    expect(html).toContain('role="tablist"')
+    expect(html.match(/role="tab"/g)).toHaveLength(3)
+    expect(html).toContain('Paper 1 B.E./B.Tech')
+    expect(html).toContain('Wrong −1')
+    expect(html).toContain('75 questions')
+    expect(html).toContain('older &#x27;10 numericals') // pattern.notes is shown, not dropped
+  })
+  it("pattern: this site's own paper table is folded under the tabs when the exam has practice", () => {
+    const bare = { id: 'x', name: 'x', category: 'x' } as ExamInfo
+    const html = renderToStaticMarkup(<PatternSection info={info('jee_main')} site={{ title: 'Jan Shift 1', node: <table data-site /> }} />)
+    expect(html).toContain('paper is set up')
+    expect(renderToStaticMarkup(<PatternSection info={bare} site={{ title: 'T', node: <table data-site /> }} />)).toContain('data-site')
+    expect(renderToStaticMarkup(<PatternSection info={bare} />)).toBe('')
+  })
+  it('prepare: pre-selects the plan that fits the days left', () => {
+    const on = (days: number | null) => renderToStaticMarkup(<PrepareSection info={info('jee_main')} daysToExam={days} />).match(/aria-selected="true"[^>]*>(\d+) months left/)?.[1]
+    expect(on(110)).toBe('6')
+    expect(on(40)).toBe('3')
+    expect(on(400)).toBe('12')
+    expect(on(null)).toBe('12')
+  })
+  it('counselling: shown when the file has it', () => {
+    expect(renderToStaticMarkup(<CounsellingSection info={info('jee_main')} />)).toContain('JoSAA')
+    expect(renderToStaticMarkup(<CounsellingSection info={info('ssc_cgl')} />)).toBe('')
+  })
+  it('syllabus: units with topics open to them', () => {
+    const html = renderToStaticMarkup(<SyllabusSection info={info('ssc_cgl')} />)
+    expect(html).toContain('class="unit"')
+    expect(html).toContain('units</span>')
+  })
+  it('side card: long values are shown in full and long language lists expand', () => {
+    const i = info('jee_main')
+    const html = renderToStaticMarkup(<SideCard info={i} p={examPhase(i, live('jee_main'), NOW)} now={NOW} legacyNext={null} />)
+    expect(html).toContain(i.eligibility!.attempts!)
+    expect(html).not.toContain('…')
+    expect(html).toContain('class="langs"')
   })
 })
