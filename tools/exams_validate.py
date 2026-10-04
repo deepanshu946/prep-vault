@@ -60,7 +60,8 @@ def check_exam(f, info, ids, errs):
             if v is not None and not (isinstance(v, list) and all(isinstance(x, str) and x for x in v)):
                 bad(f"{blk}.{name} must be a list of non-empty strings")
     for p in (info.get("prep") or {}).get("plan_by_months") or []:
-        if not isinstance(p.get("months"), int) or not p.get("focus"):
+        f_ = p.get("focus")
+        if not isinstance(p.get("months"), int) or not (isinstance(f_, list) and f_ and all(isinstance(x, str) and x for x in f_)):
             bad(f"prep.plan_by_months row {p!r}: needs integer months and a focus list")
     for rel in info.get("related") or []:
         if rel not in ids or rel == info["id"]:

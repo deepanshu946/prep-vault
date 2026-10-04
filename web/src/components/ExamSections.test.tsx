@@ -50,8 +50,8 @@ describe('exam page sections render from the real exam files', () => {
   it('prepare and results appear only where the file has them', () => {
     expect(renderToStaticMarkup(<PrepareSection info={info('jee_main')} />)).toContain('How to prepare')
     expect(renderToStaticMarkup(<ResultsSection info={info('jee_main')} />)).toContain('<svg')
-    expect(renderToStaticMarkup(<ResultsSection info={info('ssc_cgl')} />)).toBe('')
-    expect(renderToStaticMarkup(<PrepareSection info={info('cat')} />)).toBe('')
+    expect(renderToStaticMarkup(<ResultsSection info={{ ...info('ssc_cgl'), past_stats: undefined }} />)).toBe('')
+    expect(renderToStaticMarkup(<PrepareSection info={{ ...info('cat'), prep: undefined }} />)).toBe('')
   })
 
   it('an older exam file without any of the new fields still gets a sensible side card and apply section', () => {

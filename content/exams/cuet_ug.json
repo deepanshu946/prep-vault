@@ -3,7 +3,7 @@
  "name": "CUET UG",
  "full_name": "Common University Entrance Test (UG)",
  "category": "Science & Research",
- "purpose": "UG admissions to central/state/deemed/private universities",
+ "purpose": "Admission to undergraduate programmes of central universities and participating state, deemed and private universities; a merit list is prepared by each university, not by NTA",
  "conducting_body": "National Testing Agency (NTA)",
  "official_website": "https://cuet.nta.nic.in",
  "level": "UG entrance",
@@ -12,341 +12,689 @@
  "languages": [
   "English",
   "Hindi",
-  "13 regional languages (varies)"
+  "Assamese",
+  "Bengali",
+  "Gujarati",
+  "Kannada",
+  "Malayalam",
+  "Marathi",
+  "Odia",
+  "Punjabi",
+  "Tamil",
+  "Telugu",
+  "Urdu"
  ],
- "approx_applicants": null,
- "seats_or_vacancies": null,
+ "approx_applicants": "15,68,867 unique candidates registered and 11,64,098 appeared (2026)",
+ "seats_or_vacancies": "No seat count: CUET (UG) is an eligibility score used by each university. 244 universities used the 2026 scores (48 central universities are listed in the 2026 bulletin).",
  "eligibility": {
-  "education": "Class 12 passed/appearing",
-  "age": "No limit",
-  "attempts": null,
-  "nationality": null
+  "education": "Passed Class 12 or equivalent, or appearing in 2026 (2026 bulletin). Programme-wise eligibility, minimum marks and subject combinations are set by each university.",
+  "age": "No age limit for CUET (UG); a university may set its own age criteria for a programme",
+  "attempts": "Bulletin states no limit on attempts; an NTA Score is valid for that academic year only (2026-27)",
+  "nationality": "Not stated as a condition in the bulletin; the exam is held in India and at overseas centres (15 international cities in 2026)"
  },
- "application_fee": "Not verified",
+ "application_fee": "Up to 3 subjects (centre in India): General (UR) Rs 1000, OBC-NCL / EWS Rs 900, SC / ST / PwD / PwBD / Third gender Rs 800; each additional subject (4th and 5th) Rs 400 / 375 / 350; centres outside India Rs 4500 for up to 3 subjects and Rs 1800 per additional subject. Bank/payment-gateway charges and GST are extra (2026 bulletin).",
  "pattern": {
   "stages": [
-   "Section I Languages",
-   "Section II Domain subjects",
-   "Section III General Test"
+   "Single computer-based test session: each candidate takes 1 to 5 subject papers (languages, domain subjects, General Aptitude Test), in multiple shifts"
   ],
   "papers": [
    {
-    "name": "Each subject paper",
+    "name": "Each subject paper (language, domain subject or General Aptitude Test)",
     "duration_min": 60,
     "total_questions": 50,
     "total_marks": 250,
     "question_types": [
-     "MCQ"
+     "MCQ (objective type, one correct answer)"
     ],
     "marking": {
      "correct": 5,
      "wrong": -1,
      "unattempted": 0,
-     "notes": "Up to 2 languages, 5 domain subjects, optional General Test"
+     "notes": "All 50 questions are compulsory. If more than one option is correct, +5 to those who marked any correct option; if no option is correct, the question is wrong or dropped, all appeared candidates get +5. PwBD candidates entitled to a scribe get 20 extra minutes per hour (2026 bulletin, clause 12.1)."
     },
     "sections": []
    }
   ],
-  "notes": null
+  "notes": "2026 bulletin: 37 test papers (13 languages, 23 domain subjects, 1 General Aptitude Test); up to 5 papers per candidate, any mix, whatever was studied in Class 12. Question paper is in English plus the medium chosen (Sanskrit is not translated). Multi-shift papers are converted to an NTA Score (Appendix VI of the bulletin). 2026 ran on 19 days and 35 shifts. Total marks per paper (250) is 50 x 5, computed from the stated scheme."
  },
  "syllabus": [
   {
-   "section": "Physics",
+   "section": "Physics (322)",
    "units": [
     {
-     "name": "Units & measurements",
+     "name": "Unit 1: Electrostatics",
+     "topics": [
+      "Electric charges, Conservation of charge, Coulomb's law-force between two- point charges, forces between multiple charges; superposition principle and continuous charge distribution, electric dipole",
+      "Electric potential, potential difference, electric potential due to a point charge, a dipole and system of charges; equipotential surfaces, electrical potential energy of a system of two- point charges and of electric dipole in an electrostatic field",
+      "Electric field, electric field lines electric field due to a point charge, electric field due to a dipole, torque on a dipole in an uniform electric field",
+      "Electric flux, statement of Gauss's theorem and its applications to find field due to infinitely long straight wire, uniformly charged infinite plane sheet and uniformly charged thin spherical shell (field inside and outside)",
+      "Conductors and insulators, free charges and bound charges inside a conductor. Dielectrics and electric polarization, capacitors and capacitance, combination of capacitors in series and in parallel, capacitance of a parallel plate capacitor with and without dielectric medium between the plates, energy stored in a capacitor"
+     ]
+    },
+    {
+     "name": "Unit 2: Current Electricity",
+     "topics": [
+      "Electric current, flow of electric charges in a metallic conductor, drift velocity, mobility and their relation with electric current; Ohm's law, V-I characteristics (linear and non- linear), electrical energy and power, electrical resistivity and conductivity, temperature dependence of resistance, Internal resistance of a cell, potential difference and emf of a cell, combination of cells in series and in parallel",
+      "Kirchhoff's rules, Wheatstone bridge"
+     ]
+    },
+    {
+     "name": "Unit 3: Magnetic Effects of Current and Magnetism",
+     "topics": [
+      "Concept of magnetic field, Oersted's experiment. Biot - Savart law and its application to the current carrying circular loop",
+      "Ampere's law and its applications to infinitely long straight wire. The solenoid, force on a moving charge in uniform magnetic and electric fields",
+      "Force on a current-carrying conductor in a uniform magnetic field, force between two parallel current-carrying conductors-definition of ampere, current loop as a magnetic dipole and its magnetic dipole moment, torque experienced by a current loop in uniform magnetic field",
+      "Moving coil galvanometer- its current sensitivity and conversion to ammeter and voltmeter",
+      "Bar magnet, bar magnet as an equivalent solenoid, magnetic field lines, magnetic field intensity due to a magnetic dipole (bar magnet) along its axis and perpendicular to its axis, torque on a magnetic dipole (bar magnet) in a uniform magnetic field",
+      "Magnetic properties of materials- Para-, dia- and ferro – magnetic substances with examples, Magnetization of materials, effect of temperature on magnetic properties"
+     ]
+    },
+    {
+     "name": "Unit 4: Electromagnetic Induction and Alternating Currents",
+     "topics": [
+      "Electromagnetic induction; Faraday's laws, induced emf and current; Lenz's Law, Self and mutual induction",
+      "Alternating currents, peak and rms value of alternating current/voltage; reactance and impedance; LCR series circuit, phasors, resonance, power in AC circuits, power factor, wattless current",
+      "AC generator, Transformer"
+     ]
+    },
+    {
+     "name": "Unit 5: Electromagnetic Waves",
+     "topics": [
+      "Concept of displacement current",
+      "Electromagnetic waves, their characteristics, and their transverse nature",
+      "Electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, and gamma rays) including elementary facts about their uses"
+     ]
+    },
+    {
+     "name": "Unit 6: Optics",
+     "topics": [
+      "Reflection of light, spherical mirrors, mirror formula, refraction of light, total internal reflection and optical fibers, refraction at spherical surfaces, lenses, thin lens formula, lens maker’s formula, magnification, power of a lens, combination of thin lenses in contact, refraction and dispersion of light through a prism",
+      "Optical instruments: Microscopes and astronomical telescopes (reflecting and refracting) and their magnifying powers",
+      "Wave front and Huygen’s principle, reflection and refraction of plane waves at a plane surface using wave fronts",
+      "Proof of laws of reflection and refraction using Huygen’s principle",
+      "Coherent sources and interference of light, Young's double slit experiment and expression for fringe width",
+      "Diffraction due to a single slit, width of central maxima"
+     ]
+    },
+    {
+     "name": "Unit 7: Dual Nature of Matter and Radiation",
+     "topics": [
+      "Matter waves-wave nature of particles, de-Broglie relation",
+      "Dual nature of radiation, Photoelectric effect, Hertz and Lenard's observations; Einstein's photoelectric equation-particle nature of light. Experimental study of photoelectric effect"
+     ]
+    },
+    {
+     "name": "Unit 8: Atoms and Nuclei",
+     "topics": [
+      "Alpha-particle scattering experiment; Rutherford's model of atom; Bohr model of hydrogen atom, Expression for radius of an orbit, velocity and energy of electron in an orbit, hydrogen line spectra (qualitative treatment only)",
+      "Composition and size of nucleus, atomic number , atomic mass number, isotopes, isobars and isotones, nuclear force, Mass-energy relation, mass defect; binding energy per nucleon and its variation with mass number; nuclear fission, nuclear fusion"
+     ]
+    },
+    {
+     "name": "Unit 9: Electronic Devices",
+     "topics": [
+      "Energy bands in conductors, semiconductors and insulators (qualitative ideas only)",
+      "Intrinsic and extrinsic semiconductors, p-type and n-type, p-n junction Semiconductor diode its I-V characteristics in forward and reverse bias",
+      "Application of junction diode -diode as a rectifier"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Chemistry (306)",
+   "units": [
+    {
+     "name": "Unit I: Solutions",
+     "topics": [
+      "Introduction to solution and its type",
+      "expressing concentration of solutions",
+      "solubility of a solid in liquid",
+      "solubility of a gas in a liquid",
+      "Henry’s Law",
+      "vapour pressure of liquid-liquid solutions",
+      "Raoult’s law Vapour Pressure of Solutions of Solids in Liquids",
+      "Ideal & Non Ideal Solutions",
+      "Azeotropes (elementary idea only)",
+      "Colligative properties and Determination of Molar Mass: Relative Lowering of Vapour Pressure",
+      "Elevation of Boiling Point",
+      "Depression of Freezing point",
+      "Osmosis and Osmotic Pressure",
+      "Reverse Osmosis & Water Purification",
+      "Abnormal Molar Masses",
+      "Van’t Hoff factor"
+     ]
+    },
+    {
+     "name": "Unit II: Electrochemistry",
+     "topics": [
+      "Electrochemical Cells",
+      "Galvanic Cells",
+      "Standard Electrode potential and its measurement",
+      "EMF of cell",
+      "Nernst Equation & its applications (calculation of equilibrium constant and Ecell calculations)",
+      "Electrochemical Cell & Gibbs Energy of the reaction",
+      "Conductance of electrolytic Solutions",
+      "Measurement of the conductivity of Ionic Solutions",
+      "Specific & Molar Conductivity",
+      "Variation of Conductivity and molar conductivity with Concentration",
+      "Kohlrausch law & its applications",
+      "Electrolytic Cells & Electrolysis",
+      "Faraday’s Laws of Electrolysis",
+      "Products of Electrolysis",
+      "Batteries- Primary & Secondary batteries",
+      "fuel cell",
+      "Corrosion"
+     ]
+    },
+    {
+     "name": "Unit III: Chemical Kinetics",
+     "topics": [
+      "Introduction to chemical kinetics",
+      "Rate of a chemical reaction (Average and instantaneous rate of reactions)",
+      "factors influencing rate of reaction: concentration",
+      "temperature",
+      "catalyst",
+      "Rate law and rate constant",
+      "order and molecularity of a reaction",
+      "integrated rate equations and half-life of a reaction (for zero and first order reactions only)",
+      "pseudo first order reactions",
+      "Arrhenius equation",
+      "activation energy",
+      "collision theory for a bimolecular elementary chemical reactions and its limitations"
+     ]
+    },
+    {
+     "name": "Unit IV: d and f Block Elements",
+     "topics": [
+      "General introduction to d and f-block elements",
+      "Position of d- and f-block elements in the periodic Table",
+      "Electronic configurations of the d- and f-block elements",
+      "general properties of the transition elements & their trends:- Physical properties",
+      "atomic & ionic sizes- lanthanoid contraction",
+      "Ionisation Enthalpies",
+      "Oxidation states",
+      "Standard electrode potential trends for M2+/M & M3+/M2+",
+      "Stability of Higher oxidation states",
+      "Chemical reactivity and E° values",
+      "Magnetic properties",
+      "Formation of coloured Ions",
+      "Formation of Complex compounds",
+      "Catalytic properties",
+      "Formation of Interstitial Compounds",
+      "Alloy Formation",
+      "Nature of Oxides & Oxanions of d-block Metals",
+      "Some important compounds of transition elements- K2Cr2O7 and KMnO4",
+      "f-block elements: Lanthanoids & actinoids: general properties",
+      "Atomic & Ionic sizes",
+      "Oxidation States",
+      "Comparison of actinoids with Lanthanoids",
+      "Applications of d-and f- Block elements"
+     ]
+    },
+    {
+     "name": "Unit V: Coordination Compounds",
+     "topics": [
+      "General Introduction to Coordination/complex compounds",
+      "Werner’s theory",
+      "double salts",
+      "Basic definitions: coordination entity",
+      "central atom/ion",
+      "Ligands",
+      "coordination number",
+      "coordination sphere",
+      "coordination polyhedron",
+      "oxidation number of central atom",
+      "homoleptic and heteroleptic complexes",
+      "IUPAC nomenclature of coordination compounds",
+      "Isomerism in coordination compounds",
+      "Bonding in coordination compounds- Valence Bond theory (VBT) and its limitations",
+      "crystal field theory (CFT): applications (magnetic properties and colour of complex compounds) and limitations",
+      "spectrochemical series",
+      "Shape and Bonding in metal carbonyls",
+      "Importance & Applications of coordination compounds"
+     ]
+    },
+    {
+     "name": "Unit VI: Haloalkanes and Haloarenes",
+     "topics": [
+      "Introduction",
+      "Classification of haloalkanes and Haloarenes",
+      "Nomenclature of Haloalkanes & Haloarenes",
+      "nature of C-X Bond",
+      "Methods of preparation of Haloalkanes & Haloarenes",
+      "Physical properties of Haloalkanes & Haloarenes (like Melting & boiling Point, Density and Solubility)",
+      "Chemical Properties of Haloalkanes and Haloarenes",
+      "Stereochemical aspects (optical activity, Chirality, retention, inversion, racemization etc) of SN- Reactions of Haloalkanes",
+      "Important Polyhalogen Compounds (CH₂Cl₂, CHCl₃,CHI₃, CCl₄, freons & DDT)"
+     ]
+    },
+    {
+     "name": "Unit VII: Alcohols, Phenols and Ethers",
+     "topics": [
+      "Classification & nomenclature of alcohols",
+      "phenols & Ethers",
+      "Structures of functional groups (alcohol, phenols & ethers)",
+      "Methods of preparation of alcohols",
+      "Phenols and Ethers",
+      "Physical properties of alcohols",
+      "phenols and Ethers (boiling point & solubility)",
+      "Chemical properties of alcohols involving cleavage of –C-OH bond & -CO-H bond",
+      "Chemical properties of phenols including oxidation & Reduction",
+      "Chemical properties of Ethers",
+      "Some Commercially important Alcohols like methanol & Ethanol"
+     ]
+    },
+    {
+     "name": "Unit VIII: Aldehydes, Ketones and Carboxylic Acids",
+     "topics": [
+      "General introduction to carbonyl compounds",
+      "Nomenclature of Aldehydes",
+      "Ketones and carboxylic acids",
+      "structure of Carbonyl group",
+      "Methods of preparation of Aldehydes & Ketones",
+      "Physical properties of aldehydes & ketones (boiling point & solubility)",
+      "Chemical properties of aldehydes & ketones",
+      "Uses of Aldehydes & Ketones",
+      "Structure of Carboxyl group",
+      "Methods of preparation of Carboxylic Acids",
+      "Physical properties (Boiling point & Solubility) and Chemical properties of carboxylic acids",
+      "Uses of Carboxylic Acids"
+     ]
+    },
+    {
+     "name": "Unit IX: Amines",
+     "topics": [
+      "General Introduction",
+      "Structure of Amines",
+      "Classification & Nomenclature of amines",
+      "Methods of preparation of Amines",
+      "Physical properties of amines (Boiling point & solubility)",
+      "Basic Character & Chemical properties of amines",
+      "Aliphatic & aromatic Diazonium salts: Method of preparation",
+      "Physical and chemical properties",
+      "Importance of Diazonium Salts in Synthesis of aromatic Compounds"
+     ]
+    },
+    {
+     "name": "Unit X: Biomolecules",
+     "topics": [
+      "Carbohydrates: Classification of carbohydrates",
+      "Methods of preparation of glucose",
+      "Structure of Glucose",
+      "D&L configuration of monosaccharides",
+      "method of preparation of fructose",
+      "structure of fructose",
+      "disaccharides: sucrose",
+      "maltose and lactose",
+      "polysaccharides: starch",
+      "cellulose and glycogen",
+      "importance of carbohydrates",
+      "amino acids and their classifications",
+      "structure and types of proteins",
+      "denaturation of proteins",
+      "enzymes",
+      "mechanism of enzyme action (elementary idea)",
+      "Vitamins: Types",
+      "sources and deficiency diseases",
+      "Nucleic acids: types",
+      "composition",
+      "structure and biological importance",
+      "Hormones: classification",
+      "biological importance and deficiency diseases"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Biology / Biological Science / Biotechnology / Biochemistry (304)",
+   "units": [
+    {
+     "name": "Unit VI: Reproduction",
+     "topics": [
+      "Sexual Reproduction in Flowering Plants: Pre-fertilisation: structure and events – stamen, microsporangium and pollen grain, pistil, megasporangium and embryo sac; Development of male (microsporogenesis) and female gametophyte (megasporogenesis); Pollination – types, agents and examples; Out breeding devices; Pollen-pistil interaction; Double fertilisation; Post fertilisation: structure and events – development of endosperm and embryo; Formation of seed and fruit and parthenocarpy; Significance of seed in angiosperms; Apomixis and polyembryony",
+      "Human Reproduction: Male and female reproductive system; Microscopic anatomy of testis and ovary; Gametogenesis – spermatogenesis and oogenesis; Menstrual cycle; Fertilisation, embryo development up to blastocyst formation, implantation; Pregnancy and embryonic development and placenta; Parturition and lactation",
+      "Reproductive Health: Problems and strategies – amniocentesis; Population stabilisation and birth control – various methods of contraception; Medical termination of pregnancy (MTP); Sexually transmitted infections (STIs); Infertility – Assisted reproductive technologies (IVF, ZIFT, GIFT, ICSI and IUI)"
+     ]
+    },
+    {
+     "name": "Unit VII: Genetics and Evolution",
+     "topics": [
+      "Principles of Inheritance and Variation: Mendel’s law of inheritance: Inheritance of one gene – Law of dominance, law of segregation (test and back cross); Deviation from Mendelism – incomplete dominance and co-dominance; Multiple alleles and inheritance of blood groups; Inheritance of two genes – law of independent assortment, dihybrid cross; Chromosomal theory of inheritance; Linkage and recombination; Polygenic inheritance; Pleiotropy; Sex determination in humans, birds and honey bee; Mutation; Genetic disorders – pedigree analysis, Mendelian disorders (colour blindness, haemophilia, sickle-cell anaemia, phenylketonuria and thalassemia), chromosomal disorders in humans (aneuploidy, polyploidy, Down's syndrome, Turner's syndrome and Klinefelter's syndrome)",
+      "Molecular Basis of Inheritance: Structure and packaging of DNA helix; Search for genetic material (transforming principle and Hershey-Chase experiment); Properties of genetic material; Replication (Meselson and Stahl’s experiment); Transcription – transcription unit and gene; RNA world – types of RNA and process of transcription; Genetic code and mutations; tRNA; Translation; Regulation of gene expression – Lac operon; Human Genome Project (goals, salient features and applications); DNA fingerprinting (polymorphism and VNTR)",
+      "Evolution: Origin of life – Miller’s experiment; Concepts of evolution (Darwin's contribution); Evidences for evolution (embryology, paleontology, comparative anatomy, divergent and convergent evolution and industrial evolution); Adaptive radiation; Biological evolution; Natural selection; Mechanism of evolution; Hardy-Weinberg principle and affecting factors (gene migration, genetic drift, mutation, recombination and natural selection); Evolution of plants and vertebrates through geological periods; Origin and evolution of man. 1"
+     ]
+    },
+    {
+     "name": "Unit VIII: Biology and Human Welfare",
+     "topics": [
+      "Human Health and Disease: Introduction about health; Common diseases in humans (typhoid, pneumonia, common cold, malaria, amoebiasis, ascariasis, filariasis and ringworms); Immunity – innate and acquired immunity, active and passive immunity, vaccination and immunisation, allergies, auto-immunity and immune system in human; AIDS; Cancer; Drugs and alcohol abuse - adolescence, addiction, effects of drug abuse, prevention and control",
+      "Microbes in Human Welfare: Microbes in household products; Microbes in industrial products – beverages, antibiotics, enzymes and bioactive molecules; Microbes in sewage treatment and production of biogas, Microbes as biocontrol agents and biofertilisers"
+     ]
+    },
+    {
+     "name": "Unit IX: Biotechnology and its Applications",
+     "topics": [
+      "Biotechnology: Principles and Processes: Principles of biotechnology; Tools of recombinant DNA technology – restriction enzymes, cloning vectors, competent host; Processes of rDNA technology – isolation, amplification of gene (PCR), insertion of rDNA in host and bioreactors; Downstream processing",
+      "Biotechnology and its Applications: Application of biotechnology in agriculture – tissue culture, genetically modified organisms, Bt cotton, RNA interference; Biotechnology in medicine – insulin, gene therapy and molecular diagnosis; Transgenic animals; Ethical issues – biopiracy and patents"
+     ]
+    },
+    {
+     "name": "Unit X: Ecology and Environment",
+     "topics": [
+      "Organisms and Populations: Population attributes – birth and death rate, age pyramids; Population growth – exponential and logistic growth; Life history variation; Population interactions – predation, competition, parasitism, commensalism, mutualism and amensalism",
+      "Ecosystem: Structure and function; Productivity; Decomposition; Energy flow – different trophic levels, food chain and food web; Ecological pyramids – pyramid of energy, biomass and number",
+      "Biodiversity and Conservation: Biodiversity – concept, patterns and importance; Causes of biodiversity loss; Biodiversity conservation – approaches (narrowly utilitarian, broadly utilitarian and ethical); Methods of biodiversity conservation – in situ (endemism, hotspots and sacred groves etc.), ex situ (Wildlife safaris, zoological parks and cryopreservation etc.)"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Mathematics / Applied Mathematics (319)",
+   "units": [
+    {
+     "name": "Section B1 Unit I: Relations and Functions",
+     "topics": [
+      "Relations and Functions",
+      "Inverse Trigonometric Functions"
+     ]
+    },
+    {
+     "name": "Section B1 Unit II: Algebra",
+     "topics": [
+      "Matrices",
+      "Determinants"
+     ]
+    },
+    {
+     "name": "Section B1 Unit III: Calculus",
+     "topics": [
+      "Continuity and Differentiability",
+      "Applications of derivatives",
+      "Integrals",
+      "Applications of the Integrals",
+      "Differential Equations"
+     ]
+    },
+    {
+     "name": "Section B1 Unit IV: Vectors and Three-dimensional Geometry",
+     "topics": [
+      "Vectors",
+      "Three-dimensional Geometry"
+     ]
+    },
+    {
+     "name": "Section B1 Unit V: Linear Programming",
      "topics": []
     },
     {
-     "name": "Kinematics",
+     "name": "Section B1 Unit VI: Probability",
+     "topics": [
+      "Conditional probability",
+      "Multiplication theorem",
+      "Independent events",
+      "Total probability",
+      "Bayes' theorem"
+     ]
+    },
+    {
+     "name": "Section B2 (Applied Mathematics) Unit I: Numbers, Quantification and Numerical Applications",
      "topics": []
     },
     {
-     "name": "Laws of motion & friction",
+     "name": "Section B2 Unit II: Algebra",
      "topics": []
     },
     {
-     "name": "Work, energy, power",
+     "name": "Section B2 Unit III: Calculus",
      "topics": []
     },
     {
-     "name": "Rotational motion",
+     "name": "Section B2 Unit IV: Probability Distributions",
      "topics": []
     },
     {
-     "name": "Gravitation",
+     "name": "Section B2 Unit V: Time Based Data",
      "topics": []
     },
     {
-     "name": "Properties of solids & fluids",
+     "name": "Section B2 Unit VI: Inferential Statistics",
      "topics": []
     },
     {
-     "name": "Thermodynamics & kinetic theory",
+     "name": "Section B2 Unit VII: Financial Mathematics",
      "topics": []
     },
     {
-     "name": "Oscillations & waves",
+     "name": "Section B2 Unit VIII: Linear Programming",
      "topics": []
     },
     {
-     "name": "Electrostatics",
-     "topics": []
-    },
-    {
-     "name": "Current electricity",
-     "topics": []
-    },
-    {
-     "name": "Magnetic effects & magnetism",
-     "topics": []
-    },
-    {
-     "name": "EMI & AC",
-     "topics": []
-    },
-    {
-     "name": "EM waves",
-     "topics": []
-    },
-    {
-     "name": "Optics",
-     "topics": []
-    },
-    {
-     "name": "Dual nature of matter",
-     "topics": []
-    },
-    {
-     "name": "Atoms & nuclei",
-     "topics": []
-    },
-    {
-     "name": "Semiconductor electronics",
+     "name": "Section A1 (basic algebra, calculus, integration, differential equations, probability, linear programming)",
      "topics": []
     }
    ]
   },
   {
-   "section": "Chemistry",
+   "section": "General Aptitude Test (501)",
    "units": [
     {
-     "name": "Some basic concepts / mole concept",
+     "name": "General Knowledge, Current Affairs",
      "topics": []
     },
     {
-     "name": "Atomic structure",
+     "name": "General Mental Ability, Numerical Ability",
      "topics": []
     },
     {
-     "name": "Chemical bonding & molecular structure",
+     "name": "Reasoning (simple application of basic mathematical concepts: quantitative arithmetic, algebra, geometry, mensuration, statistics)",
      "topics": []
     },
     {
-     "name": "Chemical thermodynamics",
+     "name": "Logical and Analytical Reasoning",
      "topics": []
     },
     {
-     "name": "Solutions",
-     "topics": []
-    },
-    {
-     "name": "Equilibrium (chemical & ionic)",
-     "topics": []
-    },
-    {
-     "name": "Redox & electrochemistry",
-     "topics": []
-    },
-    {
-     "name": "Chemical kinetics",
-     "topics": []
-    },
-    {
-     "name": "Periodic table & periodicity",
-     "topics": []
-    },
-    {
-     "name": "s-, p-, d- and f-block elements",
-     "topics": []
-    },
-    {
-     "name": "Coordination compounds",
-     "topics": []
-    },
-    {
-     "name": "Basic principles & hydrocarbons (organic)",
-     "topics": []
-    },
-    {
-     "name": "Haloalkanes/haloarenes, alcohols, phenols, ethers",
-     "topics": []
-    },
-    {
-     "name": "Aldehydes, ketones, carboxylic acids",
-     "topics": []
-    },
-    {
-     "name": "Amines & nitrogen compounds",
-     "topics": []
-    },
-    {
-     "name": "Biomolecules, polymers, everyday chemistry",
-     "topics": []
-    },
-    {
-     "name": "Practical chemistry / qualitative analysis",
+     "name": "General Science and Environment Literacy",
      "topics": []
     }
    ]
   },
   {
-   "section": "Mathematics",
+   "section": "English (101) language test",
    "units": [
     {
-     "name": "Sets, relations, functions",
+     "name": "Reading Comprehension",
+     "topics": [
+      "Factual passage",
+      "Narrative passage",
+      "Literary passage (passages of at most 300 words)"
+     ]
+    },
+    {
+     "name": "Verbal Ability",
+     "topics": [
+      "Rearranging the parts",
+      "Match the following",
+      "Choosing the correct word",
+      "Synonyms and Antonyms"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Accountancy / Book Keeping (301)",
+   "units": [
+    {
+     "name": "Unit I: Accounting for Partnership",
      "topics": []
     },
     {
-     "name": "Complex numbers & quadratic equations",
+     "name": "Unit II: Reconstitution of a Partnership firm",
      "topics": []
     },
     {
-     "name": "Matrices & determinants",
+     "name": "Unit III: Dissolution of Partnership Firm",
      "topics": []
     },
     {
-     "name": "Permutations, combinations, binomial theorem",
+     "name": "Unit IV: Company Accounts: Accounting for Share and Debenture Capital",
      "topics": []
     },
     {
-     "name": "Sequences & series",
+     "name": "Unit V: Analysis of Financial Statements",
      "topics": []
     },
     {
-     "name": "Trigonometry",
-     "topics": []
-    },
-    {
-     "name": "Limits, continuity, differentiability",
-     "topics": []
-    },
-    {
-     "name": "Differentiation applications",
-     "topics": []
-    },
-    {
-     "name": "Integral calculus",
-     "topics": []
-    },
-    {
-     "name": "Differential equations",
-     "topics": []
-    },
-    {
-     "name": "Coordinate geometry (straight line, circle, conics)",
-     "topics": []
-    },
-    {
-     "name": "3D geometry & vectors",
-     "topics": []
-    },
-    {
-     "name": "Statistics & probability",
+     "name": "Unit V: Computerised Accounting System",
      "topics": []
     }
    ]
   },
   {
-   "section": "Biology",
+   "section": "Business Studies (305)",
    "units": [
     {
-     "name": "Diversity of living world",
+     "name": "Unit I: Nature and Significance of Management",
      "topics": []
     },
     {
-     "name": "Structural organisation in plants & animals",
+     "name": "Unit II: Principles of Management",
      "topics": []
     },
     {
-     "name": "Cell structure & function",
+     "name": "Unit III: Business Environment",
      "topics": []
     },
     {
-     "name": "Plant physiology",
+     "name": "Unit IV: Planning",
      "topics": []
     },
     {
-     "name": "Human physiology",
+     "name": "Unit V: Organising",
      "topics": []
     },
     {
-     "name": "Reproduction",
+     "name": "Unit VI: Staffing",
      "topics": []
     },
     {
-     "name": "Genetics & evolution",
+     "name": "Unit VII: Directing",
      "topics": []
     },
     {
-     "name": "Biology & human welfare",
+     "name": "Unit VIII: Controlling",
      "topics": []
     },
     {
-     "name": "Biotechnology",
+     "name": "Unit IX: Business Finance",
      "topics": []
     },
     {
-     "name": "Ecology & environment",
+     "name": "Unit X: Financial Markets",
+     "topics": []
+    },
+    {
+     "name": "Unit XI: Marketing",
+     "topics": []
+    },
+    {
+     "name": "Unit XII: Consumer Protection",
      "topics": []
     }
    ]
   },
   {
-   "section": "General Test",
+   "section": "Economics / Business Economics (309)",
    "units": [
     {
-     "name": "General knowledge",
+     "name": "Unit I: Introduction, Theory of Consumer Behaviour",
      "topics": []
     },
     {
-     "name": "Current affairs",
+     "name": "Unit II: Production and Costs",
      "topics": []
     },
     {
-     "name": "Quantitative reasoning",
+     "name": "Unit III: The Theory of the firms under perfect competition",
      "topics": []
     },
     {
-     "name": "Logical & analytical reasoning",
+     "name": "Unit IV: Market Equilibrium and Simple Applications",
      "topics": []
-    }
-   ]
-  },
-  {
-   "section": "Languages",
-   "units": [
+    },
     {
-     "name": "Reading comprehension, grammar, literary aptitude",
+     "name": "Unit I: Introduction and National Income Accounting",
+     "topics": []
+    },
+    {
+     "name": "Unit II: Money and Banking",
+     "topics": []
+    },
+    {
+     "name": "Unit III: Determination of Income and Employment",
+     "topics": []
+    },
+    {
+     "name": "Unit IV: Government Budget and the Economy",
+     "topics": []
+    },
+    {
+     "name": "Unit V: Open Economy Macroeconomics",
+     "topics": []
+    },
+    {
+     "name": "Unit I: Development Policies and Experience (1947-90)",
+     "topics": []
+    },
+    {
+     "name": "Unit II Economic Reforms since 1991: Macroeconomics: Meaning",
+     "topics": []
+    },
+    {
+     "name": "Unit III: Current challenges facing the Indian Economy",
+     "topics": []
+    },
+    {
+     "name": "Unit IV: Development Experiences of India: A comparison with",
      "topics": []
     }
    ]
   }
  ],
- "syllabus_source": "https://cuet.nta.nic.in (NCERT Class 12 based)",
+ "syllabus_source": "https://cuet.nta.nic.in/cuetug-2026-syllabus/ (official per-subject PDFs, 2026; Class 12 NCERT level). Only some of the 37 subjects are listed here: the other languages and domain subjects have their own PDFs on that page.",
  "timeline": {
   "cycle": "2026",
   "events": [
    {
-    "event": "Exam window",
-    "date": "2026-05-11 to 2026-05-31"
+    "event": "Applications open",
+    "date": "2026-01-03"
+   },
+   {
+    "event": "Applications close (original 30 Jan, extended to 4 Feb, fee till 7 Feb, window re-opened 23-26 Feb)",
+    "date": "2026-02-26"
+   },
+   {
+    "event": "Subject updation window for fee-paid candidates",
+    "date": "2026-04-17 to 2026-04-19"
+   },
+   {
+    "event": "Exam (19 days, 35 shifts)",
+    "date": "2026-05-11 to 2026-06-07"
+   },
+   {
+    "event": "Provisional answer key challenge",
+    "date": "2026-06-09 to 2026-06-11"
+   },
+   {
+    "event": "Result / NTA Scores declared",
+    "date": "2026-06-23"
    }
   ],
-  "typical_months": "Registration Feb-Mar, exam May-June, result July"
+  "typical_months": "Applications Jan-Mar, exam May (June for re-scheduled candidates), result late June to early July (2025 and 2026 bulletins and notices)"
  },
- "selection_process": "Subject-wise NTA scores -> university merit lists",
- "cutoff_notes": "University-specific",
- "pyq_availability": "NTA does not publish papers publicly; login-only; coaching recollections",
+ "selection_process": "No national merit list. NTA declares subject-wise NTA Scores; each participating university sets its own eligibility, subject mapping, merit list and counselling using those scores (bulletin 12.4). NTA does not take admission-related queries.",
+ "cutoff_notes": "NTA publishes no qualifying cut-off. Admission cut-offs are published by each university and programme, not by NTA.",
+ "pyq_availability": "Question papers are not published openly: candidates see their own question paper with recorded responses and the provisional key on login for 2-3 days. NTA posts final answer keys (question ID to option ID) as a public PDF on cuet.nta.nic.in.",
  "question_bank_fit": "Class 12 science (Bio/Phy/Chem/Maths) overlap with NEET/JEE Main",
  "extraction": {
   "paper_access": "login-only",
@@ -369,11 +717,206 @@
    "Only the four science domain papers are relevant for our site"
   ]
  },
- "confidence": "medium-low",
+ "confidence": "High for pattern, marking, fees, eligibility, applicant counts and the 2026 cycle dates (official 2026 bulletin, FAQ, NTA notices and result press release read in full on 2026-10-04); weak: no CUET (UG) 2027 notice exists yet, so the 2027 exam window is only an expected pattern; the syllabus lists only 9 of the 37 papers; correction and admit-card dates of 2026 were not found in an official notice and are left out.",
  "sources": [
   "https://cuet.nta.nic.in",
-  "https://www.pw.live/cuet/exams/cuet-exam-pattern",
-  "https://www.collegedekho.com/exam/cuet/exam-pattern"
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601031633478370.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/2026011697237004.pdf",
+  "https://cuet.nta.nic.in/cuetug-2026-syllabus/",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2025/12/202512271334142557.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2025/12/20251227437950608.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2025/12/20251227553390532.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2025/12/202512271521179041.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2025/12/20251227140287889.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2025/12/20251227980877010.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/04/202604171043356395.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/05/202605241460504032.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/05/202605101692438124.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260608323708178.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260609478040431.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260623716111016.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2025/03/2025030162.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2025/05/2025050829.pdf",
+  "https://nta.ac.in/Download/Notice/Notice_20260916195948.pdf",
+  "https://nta.ac.in/"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-10-04",
+ "fees": [
+  {
+   "category": "General (UR), up to 3 subjects",
+   "amount": 1000,
+   "note": "Centre in India; 2026 bulletin. Processing charges and GST extra"
+  },
+  {
+   "category": "OBC-NCL / Gen-EWS, up to 3 subjects",
+   "amount": 900,
+   "note": null
+  },
+  {
+   "category": "SC / ST / PwD / PwBD / Third gender, up to 3 subjects",
+   "amount": 800,
+   "note": null
+  },
+  {
+   "category": "General (UR), each additional subject",
+   "amount": 400,
+   "note": "Maximum 5 subjects in all, including languages and the General Aptitude Test"
+  },
+  {
+   "category": "OBC-NCL / Gen-EWS, each additional subject",
+   "amount": 375,
+   "note": null
+  },
+  {
+   "category": "SC / ST / PwD / PwBD / Third gender, each additional subject",
+   "amount": 350,
+   "note": null
+  },
+  {
+   "category": "Centres outside India, up to 3 subjects",
+   "amount": 4500,
+   "note": "One fee for all categories"
+  },
+  {
+   "category": "Centres outside India, each additional subject",
+   "amount": 1800,
+   "note": null
+  },
+  {
+   "category": "Answer key challenge, per question challenged",
+   "amount": 200,
+   "note": "Non-refundable processing fee, paid only during the challenge window (2026 bulletin)"
+  }
+ ],
+ "past_stats": [
+  {
+   "year": 2026,
+   "registered": 1568867,
+   "appeared": 1164098,
+   "qualified": null,
+   "cutoffs": {},
+   "notes": "Unique candidates; 67,56,327 subject tests registered and 49,05,176 appeared. No qualifying cut-off exists; universities set their own. Exam held 11-31 May and 6-7 June 2026.",
+   "source": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260623716111016.pdf"
+  },
+  {
+   "year": 2025,
+   "registered": 1354699,
+   "appeared": 1071735,
+   "qualified": null,
+   "cutoffs": {},
+   "notes": "Unique candidates (2025 column of the NTA 2026 result summary); 58,18,608 subject tests registered and 44,75,444 appeared.",
+   "source": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260623716111016.pdf"
+  }
+ ],
+ "apply": {
+  "steps": [
+   "Register at https://cuet.nta.nic.in and note the system-generated application number; create a password and security question.",
+   "Fill the application form: personal details, education, universities and programmes, test papers (up to 5), exam cities (up to 4), live photograph and uploads.",
+   "Pay the fee online (net banking, credit/debit card, UPI); the fee depends on category and number of subjects.",
+   "Download the confirmation page: it is generated only after a successful payment. Keep a copy.",
+   "Use the correction window (announced later) for the few editable fields; nothing is accepted by post, e-mail, WhatsApp or by hand."
+  ],
+  "documents": [
+   "Live photograph plus recent passport-size colour photograph (JPG/JPEG, 10-200 KB, white background, 80% face)",
+   "Signature (JPG/JPEG, 10-50 KB)",
+   "Aadhaar or DigiLocker verification; scanned identity proof (JPG/JPEG, 10-200 KB) for those verified another way",
+   "PwD/PwBD disability or UDID certificate if claiming it (PDF, 50-300 KB)"
+  ],
+  "correction": "A correction window is notified after the application window (2026 bulletin planned 2-4 Feb 2026); only some fields can be edited. Name, date of birth, category, PwD status and similar particulars are final once submitted, except as the correction window allows.",
+  "url": "https://cuet.nta.nic.in"
+ },
+ "exam_day": {
+  "reporting": "The bulletin advises reaching the centre 2 hours before the exam starts; a candidate reporting after the gate closing time is not allowed in. Admit cards are released on cuet.nta.nic.in after the advance city intimation; the date, shift and centre on it cannot be changed. No re-test for a missed paper.",
+  "allowed": [
+   "Printed admit card (A4) with the self-declaration filled in",
+   "One passport-size photograph (same as in the application) to paste on the attendance sheet",
+   "One original, valid photo ID: school ID, PAN, passport, Aadhaar / e-Aadhaar with photo, Class 12 board admit card with photo, or bank passbook with photo",
+   "PwD/PwBD certificate if claiming the relaxation",
+   "A simple transparent ball-point pen",
+   "Sugar tablets or fruit (banana, apple, orange) for diabetic candidates"
+  ],
+  "prohibited": [
+   "Instrument/geometry/pencil box, handbag, purse, wallet, goggles, belt, cap",
+   "Any paper, stationery, printed or written material",
+   "Eatables and water, loose or packed (other than the diabetic items above)",
+   "Mobile phone, earphones, microphone, pager, calculator, smart or calculator watches, any watch or bracelet, camera, any metallic or electronic device",
+   "Heavy clothes with long sleeves and shoes (slippers and low-heel sandals are allowed)"
+  ],
+  "notes": "Rough work only on the rough sheets provided: write name and application number on each and hand them back. Frisking is compulsory; candidates in cultural or religious dress should reach 2 hours before the last reporting time."
+ },
+ "counselling": {
+  "body": "Each participating university or institution (NTA does not run counselling or prepare merit lists)",
+  "process": "After the NTA Score is declared, each university announces its own counselling/admission schedule and merit list based on the score and its other criteria; follow the website of every university you applied to.",
+  "url": "https://cuet.nta.nic.in/participating-universities/"
+ },
+ "prep": {
+  "strategy": [
+   "Choose papers first: the universities and programmes you want decide which of the 37 papers you need (any 5 at most). Check each programme prospectus, then fix your subject list.",
+   "The domain syllabus is Class 12 NCERT level: finish NCERT chapter by chapter, and use the unit lists on the official 2026 syllabus page as your checklist.",
+   "Every paper has 50 compulsory MCQs in 60 minutes (72 seconds each) with +5 / -1 and 0 for a blank: a guess needs only about a 1-in-6 chance of being right to break even (computed from the scheme), so do not leave questions blank when you can eliminate options.",
+   "The language and General Aptitude papers are skill based: read passages daily and practise numerical, reasoning and current-affairs sets under a timer.",
+   "Practise the CBT interface with full 60-minute papers, one after the other, because you may sit up to 5 papers across shifts."
+  ],
+  "plan_by_months": [
+   {
+    "months": 12,
+    "focus": [
+     "Pick the 3 to 5 papers needed for your target programmes",
+     "Complete Class 12 NCERT for each domain subject",
+     "Daily reading and vocabulary for the language paper"
+    ]
+   },
+   {
+    "months": 6,
+    "focus": [
+     "Second pass on weak units using the official syllabus checklist",
+     "Topic-wise MCQ practice with a 72-second-per-question limit",
+     "General Aptitude: arithmetic, reasoning sets and weekly current affairs"
+    ]
+   },
+   {
+    "months": 3,
+    "focus": [
+     "Timed 60-minute full papers for each chosen subject",
+     "Analyse mistakes by cause: concept, reading or time",
+     "Light NCERT revision; no new topics in the last 2 weeks"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "name": "CUET (UG) 2026 Information Bulletin",
+    "type": "official",
+    "note": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601031633478370.pdf"
+   },
+   {
+    "name": "Official subject-wise syllabus PDFs",
+    "type": "official",
+    "note": "https://cuet.nta.nic.in/cuetug-2026-syllabus/"
+   },
+   {
+    "name": "NCERT Class 12 textbooks for the chosen domain subjects",
+    "type": "book",
+    "note": "NTA states all questions are benchmarked at NCERT level"
+   },
+   {
+    "name": "Past CUET (UG) final answer keys",
+    "type": "official",
+    "note": "Public PDFs with question IDs only; papers are not public"
+   }
+  ],
+  "common_mistakes": [
+   "Choosing subjects without checking each target university: eligibility and subject mapping are set by the university, not NTA.",
+   "Skipping the General Aptitude or language paper preparation because it has no Class 12 textbook.",
+   "Leaving easy-to-narrow questions blank out of fear of the -1: a blank scores 0 while a wrong answer costs only 1 against +5 for a right one.",
+   "Missing the correction window or uploading a mismatched photo, signature or ID, which can block the admit card or centre entry."
+  ]
+ },
+ "related": [
+  "cuet_pg",
+  "neet_ug",
+  "jee_main",
+  "ipmat",
+  "clat"
+ ]
 }
