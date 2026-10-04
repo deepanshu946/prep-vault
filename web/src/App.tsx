@@ -96,10 +96,13 @@ export function App() {
   )
 }
 
-/** A new page opens at its top, not wherever the last one was scrolled to. Only the path counts: ?q= and filter changes inside a page keep their place. */
+/** A new page opens at its top, not wherever the last one was scrolled to. Only the path counts: ?q= and filter changes inside a page keep their place.
+ * Home is the exception: picking an exam there swaps the whole page (catalog -> exam dashboard, or one exam's dashboard -> another's) on the same path. */
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [pathname]) // instant: the page has a smooth-scroll style that would animate down from the old position
+  const active = useActiveExam(), picked = useFocus().length > 0
+  const page = pathname === '/' ? `/${picked}${active}` : pathname
+  useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [page]) // instant: the page has a smooth-scroll style that would animate down from the old position
   return null
 }
 
