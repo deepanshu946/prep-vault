@@ -241,7 +241,8 @@ def assemble():
         secs = ["bm", "lr", "stat"] if paper == 3 else ["econ"]
         qs, held = [], 0
         for n, v in sorted(d["q"].items()):
-            letters = v["answer"].split("&")
+            none = v["answer"] == "NONE"  # 'NO CORRECT OPTION': the exam body awarded the mark to every candidate
+            letters = [] if none else v["answer"].split("&")
             tag = f"{v['subject']}/{v.get('chapter')}/{v.get('subtopic')}"
             if tag not in valid:
                 tag = f"{v['subject']}/ca-unsorted/all"
@@ -250,14 +251,17 @@ def assemble():
             held += hold
             q = {"id": f"{EXAM}-{pid}-q{n}", "number": int(n), "section": SECTION[v["subject"]], "subject": v["subject"], "chapter": chapter, "subtopic": subtopic, "type": "mcq",
                  "marks": 1, "negative": 0.25, "stem": f"![Q{int(n)}](img/{EXAM}/{pid}/q{n}.png)" if hold else v["stem"], "images": [], "reviewed": False,
-                 "verification": "official_key", "options": ["", "", "", ""] if hold else v["options"], "answer": "ABCD".index(letters[0]), "verified": True,
+                 "verification": "official_key", "options": ["", "", "", ""] if hold else v["options"], "answer": None if none else "ABCD".index(letters[0]), "verified": True,
                  "tag_margin": v.get("margin", 0.0), "auto_tag": True}
+            if none:
+                q["answer"], q["dropped"], q["verified"] = None, True, False
+                q["flag"] = "No correct option: the exam body awarded one mark to all candidates who appeared (ICAI key footnote)."
             if len(letters) > 1:
                 q["alt_answers"] = ["ABCD".index(x) for x in letters[1:]]
             if not hold:
                 q["scan"] = f"img/{EXAM}/{pid}/q{n}.png"
             else:
-                q["flag"] = "Reader gate failed (" + ", ".join(v["issues"]) + "): shown as the original image."
+                q["flag"] = (q.get("flag", "") + " Reader gate failed (" + ", ".join(v["issues"]) + "): shown as the original image.").strip()
             qs.append(q)
         pdf = f"{d['attempt']}_p{paper}.pdf"
         meta = {"source": f"CA Foundation {label}", "exam": EXAM, "year": int(year), "paper": pid, "label": label, "duration_min": 120, "total_marks": 100, "option_labels": "ABCD",
@@ -274,8 +278,39 @@ def assemble():
     reg_path.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
 
 
+def audit():
+    """Answers are the product: for every built paper, the content must equal the saved official key row by row (index, alt answers, dropped); prints the answer
+    distribution and lists every special row (two accepted answers, no correct option) so the owner can look at exactly those rows of the ICAI key page."""
+    bad = 0
+    for f in sorted((CONTENT / "pyq" / EXAM).glob("*.json")):
+        d = json.loads(f.read_text())
+        att = json.loads((DATA / f.name).read_text())
+        key = json.loads((ca.SRC / "keys" / f"{att['attempt']}_p{att['paper']}.json").read_text())
+        qs = d["questions"]
+        assert len(qs) == ca.N_Q == len(key), (f.name, len(qs), len(key))
+        special, dist = [], {c: 0 for c in "ABCD"}
+        for q in qs:
+            k = key[str(q["number"])]
+            want = None if k == "NONE" else "ABCD".index(k.split("&")[0])
+            alts = [] if k == "NONE" else ["ABCD".index(x) for x in k.split("&")[1:]]
+            if q["answer"] != want or q.get("alt_answers", []) != alts or bool(q.get("dropped")) != (k == "NONE") or not re.fullmatch(r"NONE|[A-D](&[A-D])?", k):
+                print(f"  MISMATCH {f.name} q{q['number']}: key {k} vs content {q['answer']}/{q.get('alt_answers')}")
+                bad += 1
+            if k == "NONE" or "&" in k:
+                special.append(f"q{q['number']}={k}")
+            elif k in dist:
+                dist[k] += 1
+        top = max(dist.values()) / max(1, sum(dist.values()))
+        print(f"{f.stem}: 100 answers match the key; A/B/C/D = {'/'.join(str(dist[c]) for c in 'ABCD')}{' SKEWED' if top > 0.45 else ''}; special rows: {special or 'none'}")
+        bad += top > 0.45
+    print("AUDIT OK" if not bad else f"AUDIT: {bad} problem(s)")
+    return bad
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
+    if cmd == "audit":
+        sys.exit(1 if audit() else 0)
     if cmd == "process":
         process(sys.argv[2], int(sys.argv[3]))
     elif cmd == "tag":

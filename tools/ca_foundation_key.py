@@ -18,19 +18,20 @@ from jee_main import _run  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 LET = r"[A-D](?:\s*(?:&|,|/|and|or)\s*[A-D])*"
-PAIR = re.compile(rf"(?<!\d)(\d{{1,3}})\s*[.:]?\s+({LET})(?![A-Za-z])")
+PAIR = re.compile(rf"(?<!\d)(\d{{1,3}})\s*[.:]?\s+({LET}|NO\s+CORRECT\s+OPTION)(?![A-Za-z])", re.I)  # 'NO CORRECT OPTION*' (May 2026): the committee awarded the mark to all
 VARIANTS = {  # name -> (dpi, [(x0, x1, y0, y1) as fractions of the page])
     "A": (200, [(0.0, 1.0, a, b) for a, b in [(0.10, 0.38), (0.31, 0.62), (0.55, 0.86), (0.78, 1.0)]]),
     "B": (250, [(x0, x1, a, b) for x0, x1 in [(0.03, 0.52), (0.48, 0.97)] for a, b in [(0.10, 0.33), (0.26, 0.51), (0.44, 0.69), (0.62, 0.87), (0.78, 1.0)]]),
+    "C": (300, [(x0, x1, a, b) for x0, x1 in [(0.0, 0.55), (0.45, 1.0)] for a, b in [(0.08, 0.28), (0.22, 0.42), (0.36, 0.56), (0.50, 0.70), (0.64, 0.84), (0.78, 1.0)]]),  # tie-breaker, only for rows A and B disagree on
 }
 
 
 def key_pages(words):
-    """Pages that carry the key table: the words QUESTION and KEY both occur on them (the page title is 'JUMBLING LIST FOR <booklet code>')."""
+    """Pages that carry the key table: the word KEY is the header of both column pairs (2025-26 booklets add 'QUESTION NO' / 'JUMBLING LIST' in some years; May 2026 has only KEY)."""
     by = {}
     for w in words:
-        by.setdefault(w[0], set()).add(re.sub(r"\W", "", w[5]).upper())
-    return sorted(p for p, ws in by.items() if "QUESTION" in ws and "KEY" in ws)
+        by.setdefault(w[0], []).append(re.sub(r"\W", "", w[5]).upper())
+    return sorted(p for p, ws in by.items() if ws.count("KEY") >= 2 or ("QUESTION" in ws and "KEY" in ws))
 
 
 def parse(text):
@@ -38,7 +39,7 @@ def parse(text):
     out = []
     for n, a in PAIR.findall(re.sub(r"<[^>]+>", " ", text.replace("</tr>", "\n"))):
         if 1 <= int(n) <= N_Q:
-            out.append((int(n), "&".join(sorted(set(re.findall(r"[A-D]", a.upper()))))))
+            out.append((int(n), "NONE" if a.upper().startswith("NO") else "&".join(sorted(set(re.findall(r"[A-D]", a.upper()))))))
     return out
 
 
@@ -108,6 +109,17 @@ def read_key(attempt, paper, workdir=None):
             if d.get(n) is not None and d[n] in v.split("&"):
                 d[n] = v
     bad = {n: (a.get(n), b.get(n)) for n in range(1, N_Q + 1) if a.get(n) is None or a.get(n) != b.get(n)}
+    if bad:  # a third, differently cropped read decides only the rows the first two disagree on: a value needs two of the three reads
+        with tempfile.TemporaryDirectory() as tmp2:
+            c = read(crops(pdf, pages, "C", tmp2), tmp2, "C")
+        for n in list(bad):
+            votes = [v for v in (a.get(n), b.get(n), c.get(n)) if v is not None]
+            win = next((v for v in set(votes) if votes.count(v) >= 2), None)
+            if win is not None:
+                a[n] = b[n] = win
+                del bad[n]
+            else:
+                bad[n] = (a.get(n), b.get(n), c.get(n))
     bad.update({f"unplaced {t!r} page {p} y={y}": None for p, x, y, t in lost})
     return a, b, bad, pages
 
@@ -115,6 +127,15 @@ def read_key(attempt, paper, workdir=None):
 if __name__ == "__main__":
     attempt, paper = sys.argv[1], int(sys.argv[2])
     a, b, bad, pages = read_key(attempt, paper)
+    for ov in sys.argv[3:]:  # n=VALUE: a row the three reads could not settle, looked at directly (the exception path); recorded in keys/overrides.json
+        n, v = ov.split("=")
+        assert v in ("NONE", *"ABCD") or re.fullmatch(r"[A-D]&[A-D]", v), v
+        a[int(n)] = b[int(n)] = v
+        bad.pop(int(n), None)
+        f = SRC / "keys" / "overrides.json"
+        d = json.loads(f.read_text()) if f.exists() else {}
+        d.setdefault(f"{attempt}_p{paper}", {})[n] = {"value": v, "reads": [a.get(int(n)), b.get(int(n))], "how": "the three automatic reads tied; the key page row was looked at directly"}
+        f.write_text(json.dumps(d, indent=1) + "\n")
     print(f"{attempt} P{paper}: key pages {pages}; read A {len(a)}/{N_Q}, read B {len(b)}/{N_Q}, disagree/missing {len(bad)}: {bad}")
     if not bad:
         out = SRC / "keys" / f"{attempt}_p{paper}.json"
