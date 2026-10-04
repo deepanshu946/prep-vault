@@ -82,3 +82,56 @@ when only the month is known. `last_verified` = date the facts were checked.
 3. Before tagging, add the exam and any new chapters to `content/taxonomy.json` (`exams`, chapter `exams` tags, `exam_syllabus`), mapped from `syllabus` + `extraction.chapter_tagging`.
 4. Answers must be right: use the official key plus our own check, following CONTENT_GUIDE rules 1–3. For JEE-style NTA exams, also see the JEE notes in CONTENT_GUIDE / memory.
 5. When an exam's content goes live, set `on_site: true` in `index.json`.
+
+## Schema v2: live timeline + candidate facts (added with the live-update work)
+Everything below is optional per file, so exams are upgraded one at a time; `python3 tools/exams_validate.py` (run by `build_all.py`) checks only what a file declares.
+Unknown is `null`, never the words "not verified". A claim without a source does not go in.
+
+**Keyed events** (what lets the site compute "which phase is this exam in?"). Rows of `timeline.events` may add:
+`key` (one of `apply_open, apply_close, correction, admit_card, exam_start, exam_end, answer_key, result, counselling`), `date` as `YYYY-MM-DD` (first day),
+`end` (last day of a range, else omit), `status` (`confirmed | tentative | expected | postponed | done`), `session` (only for exams with several sessions; every session key must be
+declared in the live file's `sessions`), `source_url` (required when `date` is set). One cycle per file: the next cycle replaces the events, it is not appended.
+`exam_start` is what unlocks phases; without it the site shows the plain next-event line as before.
+
+**Candidate facts**
+```jsonc
+"fees": [{"category": "General (male)", "amount": 1000, "note": "B.E./B.Tech, one paper"}],     // INR, amount null if not published
+"past_stats": [{"year": 2025, "registered": 1475000, "appeared": 1380000, "qualified": 250000,
+                "cutoffs": {"general": 93.1, "obc": 79.4}, "notes": null, "source": "https://..."}],   // source mandatory
+"prep": {"strategy": ["..."], "plan_by_months": [{"months": 6, "focus": ["..."]}],
+         "resources": [{"name": "NCERT Class 11-12", "type": "book", "note": null}],
+         "section_targets": [{"section": "Physics", "target": "...", "note": null}], "common_mistakes": ["..."]},
+"apply": {"steps": ["..."], "documents": ["..."], "correction": "...", "url": "https://..."},
+"exam_day": {"reporting": "...", "allowed": ["..."], "prohibited": ["..."], "notes": null},
+"counselling": {"body": "JoSAA", "process": "...", "url": "https://..."},
+"related": ["jee_adv"]                                                                           // other catalogued exam ids
+```
+
+## Live overlay: `content/live/<exam>.json`
+The fast-changing facts for the **current cycle**. Source of truth is git; `tools/publish_exam_live.py` copies it to Supabase `exam_live`, which the site reads at
+runtime (no deploy), merging it over the exam file's keyed events (same `key` + `session` wins). The same file also ships as a static snapshot.
+```jsonc
+{
+  "exam": "jee_main",                    // = file name, a catalogued exam
+  "cycle": "JEE Main 2027",
+  "verified_at": "2026-10-04",           // when someone last checked ALL of this against the official site; > 45 days old with a date near = site warns
+  "sessions": [{"key": "s1", "label": "Session 1 (January)"}],   // omit when the exam has one sitting
+  "events": [{
+    "key": "exam_start", "label": "Session 1 exam", "session": "s1",
+    "start": "2027-01-21", "end": "2027-01-30",   // start null = not announced yet (also retracts a date from the exam file)
+    "status": "tentative",                          // confirmed | tentative | expected | postponed | done
+    "source_url": "https://...", "verified_at": "2026-10-04",   // both required once a date is set
+    "previous": null                                // set to the old date when it moves: the site shows "moved from X"
+  }],
+  "notices": [{"title": "Information bulletin released", "date": "2026-11-02", "url": "https://..."}]   // newest first, official links only
+}
+```
+Rules: a date is `confirmed` only when an official notice states it (cite that notice); a calendar/"tentative schedule" is `tentative`; coaching-site dates are never used.
+When an official date changes, put the old date in `previous` and add a notice. Publish with `python3 tools/publish_exam_live.py` (see `supabase/README.md`).
+
+**Expected dates (not yet published by the organiser).** If the exam falls in the same week/month every year, show that window until the official date is out:
+`status: "expected"`, `start`/`end` = the window, `basis` = the rule and the years it rests on ("First Sunday of May in 2023-2026"), `source_url` = official
+evidence of the past dates. Window = the span the same event covered in the last comparable years, moved into the target year (a week for weekday-fixed exams,
+the month if wider). The site always shows it as "Expected", never as a date, and it never triggers the stale warning. If timing is irregular, add **no** event
+(or `start: null`): it reads "not announced yet". `tentative` is different: the organiser published it but said it may change (e.g. NTA's calendar).
+When the official date arrives, replace the event (status `confirmed`/`tentative`, new source). Validator: `expected` needs a window and a `basis`.

@@ -27,6 +27,17 @@ python3 tools/publish_supabase.py --verify         # every chapter/paper read ba
 ```
 Draft papers (`meta.draft`) are not published, same as the static build.
 
+## Live exam dates (no deploy)
+`content/live/<exam>.json` (current cycle's dates, status, notices; format in `content/exams/SCHEMA.md`) goes to the `exam_live` table, which the site reads
+at runtime and merges over the exam file's own timeline. One-time: re-run `schema.sql` (adds the table, safe to paste whole). Then, after any change:
+```
+python3 tools/exams_validate.py                    # also part of build_all.py
+python3 tools/publish_exam_live.py --dry-run
+python3 tools/publish_exam_live.py                 # upsert one row per file, delete rows whose file is gone
+python3 tools/publish_exam_live.py --verify        # rows == files (uses SUPABASE_ANON_KEY if set, i.e. what visitors get)
+```
+Agents prepare the change and open the PR; you merge and run the publisher. If Supabase is down the site shows the copy shipped with the last deploy.
+
 ## Paywall rollout (payments + locked content), order matters
 Full walkthrough with the reasoning: `supabase/PAYMENTS_GUIDE.md`. Short version, on a project that already serves the old site:
 1. Run `schema.sql` (adds `free`/`free_mock`, the `questions_public` view, `content_for`, and the payment tables; the old site keeps

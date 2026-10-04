@@ -109,3 +109,14 @@ create table if not exists entitlements (  -- exams a user bought: full access f
 alter table trials enable row level security;
 alter table payments enable row level security;
 alter table entitlements enable row level security;
+
+-- Live exam timeline (dates, status, notices): one row per exam, the whole content/live/<exam>.json as `doc`. Reference data like `papers`, so public
+-- read and nothing to unlock. Filled by tools/publish_exam_live.py; the site falls back to the copy shipped with the last deploy if this is unreachable.
+create table if not exists exam_live (
+  exam       text primary key,                 -- same id as content/exams/<id>.json
+  doc        jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table exam_live enable row level security;
+drop policy if exists "public read" on exam_live;
+create policy "public read" on exam_live for select using (true);
