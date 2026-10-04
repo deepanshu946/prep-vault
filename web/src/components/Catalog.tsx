@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useApp, useFocus, useOwnedExams } from '../state'
 import { hasPractice, loadExamsCatalog, type ExamCatalogEntry } from '../lib/exams'
+import { tileLine } from '../lib/examSpotlight'
+import { useAllLive } from '../lib/useExamLive'
 
 /** Every exam we track, grouped by field (Engineering, Law, Banking, ...) with search. Exams we have practice for come first in each
  * group; the rest are marked "Coming soon". `tiles`: small one-line rows with an Add button on the right (Home); otherwise the big
@@ -13,6 +15,7 @@ export function Catalog({ compact = false, tiles = false }: { compact?: boolean;
   const [active, setActive] = useState('All')
   const [q, setQ] = useState('')
   const [onlyPractice, setOnlyPractice] = useState(false)
+  const allLive = useAllLive()
   useEffect(() => { loadExamsCatalog().then((c) => setCat({ exams: c.exams, categories: c.categories })) }, [])
   if (!cat || !index) return <p className="muted">Loading exams…</p>
 
@@ -48,11 +51,13 @@ export function Catalog({ compact = false, tiles = false }: { compact?: boolean;
               const isLive = live(e.id), inFocus = focus.includes(e.id), isOwned = owned.includes(e.id)
               const papers = index.papers.filter((p) => p.exam === e.id).length
               const qCount = Object.values(index.counts[e.id] ?? {}).reduce((s, x) => s + x.n, 0)
+              const next = tileLine(allLive?.[e.id], Date.now())
               if (tiles) return (
                 <div key={e.id} className={`exam-tile${inFocus ? ' mine' : ''}${isLive ? '' : ' soon'}`}>
                   <Link to={`/exams/${e.id}`} className="et-main" title={`${e.name}: syllabus, pattern and dates`}>
                     <b>{e.name}</b>
-                    <span>{isLive ? `${papers} paper${papers === 1 ? '' : 's'} · ${qCount.toLocaleString()} Q` : 'Coming soon'}</span>
+                    <span>{isLive ? `${papers} paper${papers === 1 ? '' : 's'} · ${qCount.toLocaleString()} Q` : next ?? 'Coming soon'}</span>
+                    {isLive && next && <span className="et-next">{next}</span>}
                   </Link>
                   {isLive && (isOwned
                     ? <span className="et-add done">Unlocked</span>
@@ -66,6 +71,7 @@ export function Catalog({ compact = false, tiles = false }: { compact?: boolean;
                       <h3>{e.name}</h3>
                       <span className={`pill ${isLive ? 'ok' : 'warnp'}`}>{isLive ? 'Practice' : 'Coming soon'}</span>
                     </div>
+                    {next && <div className="excat-next">{next}</div>}
                     {isLive && <div className="excat-facts">{papers} paper{papers === 1 ? '' : 's'} · {qCount.toLocaleString()} question{qCount === 1 ? '' : 's'}</div>}
                   </Link>
                   {isLive && <button className={`btn sm excat-focus${inFocus ? ' on' : ''}`} aria-pressed={inFocus} disabled={isOwned} title={isOwned ? 'You own this exam' : undefined} onClick={() => toggleFocus(e.id)}>{isOwned ? '✓ Unlocked' : inFocus ? '✓ My exam' : '+ Add to my exams'}</button>}

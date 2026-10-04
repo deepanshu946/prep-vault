@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useActiveExam, useApp, useFocus, useOwnedExams } from '../state'
 import { Catalog } from '../components/Catalog'
+import { ComingUp } from '../components/ComingUp'
 import { GoalCard, RevisionCard } from '../components/StudyCards'
 import { Empty } from '../components/Illustrations'
 import { BookmarksCard } from '../components/BookmarksCard'
@@ -128,6 +129,7 @@ function NewHome({ index }: { index: NonNullable<ReturnType<typeof useApp>['inde
         </figure>
       </div>
 
+      <div className="vhome">
       <section id="find-exam" className="find-exam">
         <div className="page-head">
           <span className="eyebrow">Your exam</span>
@@ -136,6 +138,8 @@ function NewHome({ index }: { index: NonNullable<ReturnType<typeof useApp>['inde
         </div>
         <Catalog tiles />
       </section>
+      <ComingUp />
+      </div>
     </div>
   )
 }

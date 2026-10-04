@@ -76,6 +76,17 @@ export const loadExamLive = (exam: string): Promise<ExamLive | null> => cached(`
   return get<ExamLive>(`live/${exam}.json`).catch(() => null)
 })
 
+/** Every exam's live overlay at once, exam id -> overlay: what the home page and the catalog use. The copy shipped with the deploy is the base and Supabase rows
+ * (one request) replace it exam by exam, so a half-published table cannot hide an exam. Never throws: nothing loaded is an empty object. */
+export const loadAllLive = (): Promise<Record<string, ExamLive>> => cached('live:all', async () => {
+  const snapshot = await get<Record<string, ExamLive>>('live/_all.json').catch(() => ({}) as Record<string, ExamLive>)
+  if (!SB) return snapshot
+  try {
+    const r = await rows<{ exam: string; doc: ExamLive }>('exam_live?select=exam,doc&order=exam')
+    return { ...snapshot, ...Object.fromEntries(r.map((x) => [x.exam, x.doc])) }
+  } catch { return snapshot }
+})
+
 /** file -> meta for every paper (a couple hundred small rows, fetched once). */
 const metas = () => cached('sb:metas', async () => Object.fromEntries((await rows<{ file: string; meta: Meta }>('papers?select=file,meta&order=file')).map((r) => [r.file, r.meta])))
 
