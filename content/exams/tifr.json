@@ -1,61 +1,68 @@
 {
  "id": "tifr",
- "name": "TIFR GS Biology (JGEEBILS)",
- "full_name": "TIFR Graduate School Admissions - Biology (JGEEBILS)",
- "category": "Science & Research",
- "purpose": "Integrated PhD / PhD admissions at TIFR, NCBS, etc. via Joint Graduate Entrance Examination for Biology (JGEEBILS)",
- "conducting_body": "Tata Institute of Fundamental Research (TIFR)",
- "official_website": "https://www.tifr.res.in/academics",
- "level": "PhD entrance",
- "frequency": "Once a year (Dec test, then interviews)",
- "mode": "CBT (+ subjective section)",
+ "approx_applicants": null,
+ "seats_or_vacancies": null,
+ "cutoff_notes": "Each subject board shortlists by its own score cut-off; the shortlists appear on the department or school websites.",
+ "syllabus_source": "https://www.tifr.res.in/academics/syllabus.php",
+ "pyq_availability": "TIFR lists past question papers and final answer keys on its Graduate School pages (tifr.res.in/academics).",
+ "past_stats": [],
  "languages": [
   "English"
  ],
- "approx_applicants": null,
- "seats_or_vacancies": null,
+ "name": "TIFR GS Biology (JGEEBILS)",
+ "full_name": "TIFR Graduate School Admissions - Biology (JGEEBILS)",
+ "category": "Science & Research",
+ "purpose": "PhD and Integrated PhD admissions at TIFR centres through the GS test (this page covers the Biology test, JGEEBILS; the same GS test also covers Physics, Chemistry, Mathematics, Computer Science and other subjects)",
+ "conducting_body": "Tata Institute of Fundamental Research (TIFR)",
+ "official_website": "https://www.tifr.res.in/academics/",
+ "level": "PhD entrance",
+ "frequency": "Once a year (online test in December, then interviews and/or a written test for the shortlisted)",
+ "mode": "CBT (+ subjective section)",
  "eligibility": {
-  "education": "B.Sc./M.Sc./BTech etc. in relevant science",
+  "education": "Science or engineering degree as the programme's eligibility table lists. Holders of a 4-year UG degree with at least 75% can apply directly to the PhD instead of the I-PhD.",
   "age": null,
   "attempts": null,
-  "nationality": null
+  "nationality": "Overseas applicants who cannot travel may take the test online, proctored, at the same time as in India."
  },
- "application_fee": "Not verified",
+ "application_fee": "Rs 1,000 for male applicants; Rs 500 for female, transgender and other-gender applicants; non-refundable. A fee waiver can be requested on grounds of financial distress, with one supporting document (GS-2027 advertisement).",
  "pattern": {
-  "stages": null,
+  "stages": [
+   "Online GS test",
+   "Interviews and/or an in-person written test for the shortlisted"
+  ],
   "papers": [
    {
-    "name": "Biology written test",
+    "name": "Biology (JGEEBILS) online test",
     "duration_min": 180,
-    "total_questions": null,
+    "total_questions": 65,
     "total_marks": null,
     "question_types": [
-     "MCQ",
-     "Subjective (choose 3 of 5, <=200 words)"
+     "MCQ (60)",
+     "Subjective assessment (not scored)"
     ],
     "marking": {
-     "correct": "1 (part A) / 2 (part B)",
-     "wrong": -0.5,
+     "correct": null,
+     "wrong": null,
      "unattempted": 0,
-     "notes": "From coaching-site summary: 60 MCQs + 5 subjective (answer 3). Not verified; confirm from the TIFR advertisement/ old papers"
+     "notes": "Part A MCQs carry 1 mark and the harder Part B MCQs 2 marks. Every wrong MCQ answer is penalised; the size of the penalty is not stated in the instructions. The subjective questions are not scored but are used for screening."
     },
     "sections": [
      {
-      "name": "Part A",
-      "questions": null,
+      "name": "MCQ Part A and Part B (General, Physics, Chemistry, Biology topics)",
+      "questions": 60,
       "marks": null,
-      "notes": null
+      "notes": "Four topics in each part"
      },
      {
-      "name": "Part B",
-      "questions": null,
+      "name": "Subjective assessment",
+      "questions": 5,
       "marks": null,
-      "notes": null
+      "notes": "Answer exactly one of questions 61 to 63; questions 64 and 65 are both compulsory"
      }
     ]
    }
   ],
-  "notes": null
+  "notes": "From TIFR's JGEEBILS exam instructions for the December 2025 test; the 2027 instructions were not on the site when checked."
  },
  "syllabus": [
   {
@@ -105,24 +112,25 @@
    ]
   }
  ],
- "syllabus_source": "https://www.tifr.res.in/academics/syllabus.php",
  "timeline": {
-  "cycle": "GS-2026 (test held 2025-12-14)",
+  "cycle": "GS-2027",
   "events": [
    {
-    "event": "Written test (GS-2026)",
-    "date": "2025-12-14 (2-5 pm)"
+    "event": "Fee waiver and special request deadline",
+    "date": "2026-10-11"
    },
    {
-    "event": "Interviews",
-    "date": "2026 (dates not verified)"
+    "event": "Application deadline (11 pm)",
+    "date": "2026-10-25"
+   },
+   {
+    "event": "GS-2027 test, Biology afternoon session 2 to 5 pm",
+    "date": "2026-12-13"
    }
   ],
-  "typical_months": "Applications Sep-Oct; test Dec; interviews Jan-Mar"
+  "typical_months": "Test in December, interviews after the shortlist"
  },
- "selection_process": "Written test shortlist -> interview",
- "cutoff_notes": "Shortlist cutoff per subject",
- "pyq_availability": "Old papers with answers marked on tifr.res.in (PDF is the final key). Repo: 2025 built + old 2012/13/15/16 on bank; 2010, 2011, 2014 left - see memory project-tifr-old-pyq and CONTENT_GUIDE",
+ "selection_process": "Online GS test at centres across India, then one or two interview rounds and/or an in-person written test for the shortlisted candidates; each department or school publishes its own shortlist. Scores of GATE, JEST or CSIR/DBT/ICMR/UGC JRF may be considered by individual programmes. If you take two eligible subject tests, the best score counts.",
  "question_bank_fit": "Already on site (on_site true)",
  "extraction": {
   "paper_access": "public PDFs (official)",
@@ -146,11 +154,79 @@
    "Read tools/CONTENT_GUIDE.md and project-tifr-old-pyq memory before starting"
   ]
  },
- "confidence": "medium-low",
+ "confidence": "High for dates, fee and process (GS-2027 advertisement read directly) and for the test structure (official JGEEBILS instructions of December 2025). The negative-marking amount and past statistics are not published on the pages read.",
  "sources": [
+  "https://www.tifr.res.in/academics/docs/Advertisment_GS-2027.pdf",
   "https://www.tifr.res.in/academics/gs_advertisement.php",
-  "https://www.tifr.res.in/academics/docs/GS-2026_Advertisement.pdf",
-  "https://www.collegedekho.com/exam/tifr-gs/exam-pattern"
+  "https://www.tifr.res.in/academics/gs_application_fee.php",
+  "https://www.tifr.res.in/academics/docs/Jgeebils_Instructions_2025.pdf",
+  "https://www.tifr.res.in/academics/syllabus.php"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-10-04",
+ "fees": [
+  {
+   "category": "Male applicants",
+   "amount": 1000,
+   "note": "Per test; apply and pay separately for each subject test"
+  },
+  {
+   "category": "Female, transgender and other-gender applicants",
+   "amount": 500,
+   "note": "Per test"
+  }
+ ],
+ "apply": {
+  "steps": [
+   "Apply online at tifr.res.in/academics for each subject test you want, and pay the fee for each",
+   "Tick any additional eligible programmes whose admission may use the same test score",
+   "Request a fee waiver before 11 Oct 2026 if needed, with a letter from the principal or head of department, or an EWS certificate, or an employer's letter with a salary slip",
+   "Download the hall ticket from mid-November 2026"
+  ],
+  "documents": [
+   "Fee-waiver supporting document (only if requesting a waiver)",
+   "Proof of overseas residency (only for the overseas online-proctored option)"
+  ],
+  "correction": null,
+  "url": "https://www.tifr.res.in/academics/"
+ },
+ "exam_day": {
+  "reporting": "Biology (JGEEBILS) runs 2:00 pm to 5:00 pm on Sunday 13 December 2026. Hall tickets are available from mid-November 2026.",
+  "allowed": null,
+  "prohibited": null,
+  "notes": "Some subjects sit in the morning session; confirm your subject's session on your hall ticket."
+ },
+ "prep": {
+  "strategy": [
+   "The first stage is a 3-hour online test, so practise full-length timed papers in the same format.",
+   "If two of your subjects are eligible for a programme you want, you can sit both tests (separate fee) provided the timings do not clash; the best score counts.",
+   "Shortlisted candidates face interviews or a written test, so keep your fundamentals ready beyond the multiple-choice level."
+  ],
+  "plan_by_months": [
+   {
+    "months": 6,
+    "focus": "Cover the subject syllabus and solve earlier GS papers."
+   },
+   {
+    "months": 3,
+    "focus": "Timed full-length tests and revision of weak units."
+   }
+  ],
+  "resources": [
+   {
+    "name": "TIFR GS syllabus and previous papers",
+    "type": "official",
+    "note": "tifr.res.in/academics"
+   }
+  ],
+  "common_mistakes": [
+   "Missing the 25 Oct 2026 deadline",
+   "Applying to one subject test when two are eligible and the timings allow both"
+  ]
+ },
+ "related": [
+  "jam_bt",
+  "gate_xl",
+  "csir_net",
+  "jest"
+ ]
 }
