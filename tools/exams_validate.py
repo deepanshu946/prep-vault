@@ -116,7 +116,63 @@ def check_live(f, doc, ids, errs):
             bad(f"notice {n!r}: needs title, YYYY-MM-DD date and an official url")
 
 
+def check_complete(f, info, cats, errs):
+    """What a freshly researched exam file must have (stage mode only: older files are upgraded one at a time)."""
+    def bad(msg):
+        errs.append(f"{f.name}: {msg}")
+    for k in ("id", "name", "full_name", "category", "purpose", "conducting_body", "level", "frequency", "mode", "confidence"):
+        if not info.get(k):
+            bad(f"missing {k}")
+    if info.get("category") not in cats:
+        bad(f"category {info.get('category')!r} must be one of {sorted(cats)}")
+    if not URL.match(info.get("official_website") or ""):
+        bad("official_website must be one URL")
+    if not iso_ok(info.get("last_verified")):
+        bad("last_verified must be YYYY-MM-DD")
+    if not info.get("sources"):
+        bad("sources must list every page used")
+    if not (info.get("pattern") or {}).get("papers"):
+        bad("pattern.papers is empty")
+    if not info.get("syllabus"):
+        bad("syllabus is empty")
+    if not info.get("eligibility"):
+        bad("eligibility is missing")
+    if not (info.get("fees") or info.get("application_fee")):
+        bad("needs fees (or application_fee text)")
+    for k in ("apply", "prep", "related"):
+        if not info.get(k):
+            bad(f"missing {k}")
+    if re.search(r"not verified|unverified|to be announced", json.dumps(info), re.I):
+        bad("contains 'not verified' text: use null for what is unknown")
+
+
+def stage(d):
+    """python3 tools/exams_validate.py --stage DIR : DIR is named after the exam id and holds <id>.json and (optionally) live.json."""
+    d = Path(d)
+    idx = json.loads((EXAMS / "index.json").read_text())
+    ids = {e["id"] for e in idx["exams"]} | {d.name}
+    errs = []
+    f = d / f"{d.name}.json"
+    if not f.exists():
+        sys.exit(f"missing {f}")
+    info = json.loads(f.read_text())
+    check_exam(f, info, ids, errs)
+    check_complete(f, info, set(idx["categories"]), errs)
+    if info.get("id") != d.name:
+        errs.append(f"{f.name}: id {info.get('id')!r} must equal the folder name {d.name!r}")
+    live = d / "live.json"
+    if live.exists():
+        check_live(Path(f"{d.name}.json"), json.loads(live.read_text()), ids, errs)
+    else:
+        errs.append("live.json is missing: add the current cycle's dates (events may be empty only if nothing is known)")
+    if errs:
+        sys.exit("staged exam has problems:\n" + "\n".join(f"  {e}" for e in errs))
+    print(f"staged exam ok: {d.name}")
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "--stage":
+        return stage(sys.argv[2])
     ids = {e["id"] for e in json.loads((EXAMS / "index.json").read_text())["exams"]}
     errs = []
     for f in sorted(EXAMS.glob("*.json")):
