@@ -3,8 +3,8 @@
  "name": "JEE Advanced",
  "full_name": "Joint Entrance Examination (Advanced)",
  "category": "Engineering",
- "purpose": "Admission to IITs (and some other institutes via JoSAA)",
- "conducting_body": "One of the seven zonal IITs on rotation (IIT Roorkee in 2026)",
+ "purpose": "Admission to the undergraduate programmes (B.Tech, B.S., B.Arch, dual and integrated degrees) of the IITs through JoSAA; some other institutes have also used its ranks",
+ "conducting_body": "Seven Zonal Coordinating IITs under the IIT Joint Admission Board (JAB); one IIT is the Organizing Institute each year (IIT Roorkee for 2026)",
  "official_website": "https://jeeadv.ac.in",
  "level": "UG entrance",
  "frequency": "Once a year",
@@ -13,15 +13,57 @@
   "English",
   "Hindi"
  ],
- "approx_applicants": "Not verified",
- "seats_or_vacancies": "~18,000 IIT seats (approx., not verified)",
+ "approx_applicants": "2026: 1,87,389 registered, 1,79,694 appeared in both papers, 56,880 qualified (official press release)",
+ "seats_or_vacancies": null,
  "eligibility": {
-  "education": "Top ~2.5 lakh JEE Main Paper 1 qualifiers; Class 12 passed/appearing (not before 2 years earlier)",
-  "age": "Born on/after Oct 1 (5-year relaxation SC/ST/PwD) - verify current brochure",
-  "attempts": "2 attempts in 2 consecutive years",
-  "nationality": "Indian & foreign"
+  "education": "Be among the top 2,50,000 successful candidates (all categories) in the B.E./B.Tech. paper of JEE (Main) of the same year, and have appeared in Class XII (or equivalent) for the first time in 2025 or 2026 with Physics, Chemistry and Mathematics as compulsory subjects (2026 brochure; Class XII 2024 candidates qualify only if their Board declared results on or after 18 June 2024). Foreign nationals and OCI/PIO (F) candidates register directly without JEE (Main). For admission to an IIT after qualifying: Class XII with at least 5 subjects and 75% aggregate (65% for SC/ST/PwD), or within the category-wise top 20 percentile of the board.",
+  "age": "Born on or after 1 October 2001 (2026 brochure); 5 years relaxation for SC, ST and PwD (born on or after 1 October 1996)",
+  "attempts": "Maximum 2 attempts in 2 consecutive years; not eligible if ever admitted to an IIT in a programme listed in the JoSAA Business Rules of the previous year (exceptions in the brochure)",
+  "nationality": "Indian nationals, OCI/PIO and foreign nationals (separate rules and supernumerary seats, capped at 10% per course, for foreign nationals and OCI/PIO (F))"
  },
- "application_fee": "Not verified",
+ "application_fee": "2026 brochure, centres in India: female candidates (all categories) Rs 1,600; SC, ST and PwD candidates Rs 1,600; all other candidates Rs 3,200. Payment-gateway charges are extra; the fee is non-refundable.",
+ "fees": [
+  {
+   "category": "Female (all categories)",
+   "amount": 1600,
+   "note": "Indian nationals, centre in India; JEE (Advanced) 2026 brochure clause 13"
+  },
+  {
+   "category": "SC / ST / PwD",
+   "amount": 1600,
+   "note": "Indian nationals, centre in India; male and female"
+  },
+  {
+   "category": "All other candidates (male General, Gen-EWS, OBC-NCL)",
+   "amount": 3200,
+   "note": "Indian nationals, centre in India"
+  },
+  {
+   "category": "OCI/PIO (I): female GEN and GEN-PwD, and OPEN (GEN-PwD)",
+   "amount": 1600,
+   "note": "Centre in India"
+  },
+  {
+   "category": "OCI/PIO (I): OPEN (GEN)",
+   "amount": 3200,
+   "note": "Centre in India"
+  },
+  {
+   "category": "Foreign national / OCI/PIO (F), SAARC countries",
+   "amount": null,
+   "note": "USD 100 (or equivalent in INR) as per brochure; centre in India"
+  },
+  {
+   "category": "Foreign national / OCI/PIO (F), non-SAARC countries",
+   "amount": null,
+   "note": "USD 200 (or equivalent in INR) as per brochure; centre in India"
+  },
+  {
+   "category": "Any Indian/OCI/PIO (I) candidate, centre outside India",
+   "amount": null,
+   "note": "USD 200 (or equivalent in INR); foreign nationals residing in SAARC USD 200, non-SAARC USD 300"
+  }
+ ],
  "pattern": {
   "stages": [
    "Paper 1",
@@ -31,231 +73,503 @@
    {
     "name": "Paper 1",
     "duration_min": 180,
-    "total_questions": null,
-    "total_marks": null,
+    "total_questions": 48,
+    "total_marks": 180,
     "question_types": [
      "Single-correct MCQ",
      "Multiple-correct MCQ",
-     "Numerical",
-     "Matching (some years)"
+     "Numerical value",
+     "Matching list sets"
     ],
     "marking": {
      "correct": null,
      "wrong": null,
      "unattempted": 0,
-     "notes": "Varies each year; announced only in the exam. Partial marking for multi-correct"
+     "notes": "Varies by question type (2026 paper): single-correct +3/-1; multiple-correct +4 with partial marks +3/+2/+1 and -1 for any wrong combination; numerical +4/0; matching +4/-1. A dropped question gives full marks to all candidates."
     },
     "sections": [
      {
-      "name": "Physics",
-      "questions": null,
-      "marks": null,
-      "notes": null
+      "name": "Section 1: single-correct MCQ (each subject)",
+      "questions": 4,
+      "marks": 12,
+      "notes": "+3 correct, 0 unattempted, -1 otherwise. 4 questions per subject"
      },
      {
-      "name": "Chemistry",
-      "questions": null,
-      "marks": null,
-      "notes": null
+      "name": "Section 2: multiple-correct MCQ (each subject)",
+      "questions": 4,
+      "marks": 16,
+      "notes": "One or more options correct. +4 all correct; partial +3/+2/+1 as per the paper instructions; 0 unattempted; -1 for any wrong combination. 4 questions per subject"
      },
      {
-      "name": "Mathematics",
-      "questions": null,
-      "marks": null,
-      "notes": null
+      "name": "Section 3: numerical value (each subject)",
+      "questions": 4,
+      "marks": 16,
+      "notes": "+4 correct, 0 otherwise (no negative marking); answer truncated/rounded to 2 decimals. 4 questions per subject"
+     },
+     {
+      "name": "Section 4: matching-list sets (each subject)",
+      "questions": 4,
+      "marks": 16,
+      "notes": "+4 correct combination, 0 unattempted, -1 otherwise. 4 questions per subject"
      }
     ]
    },
    {
     "name": "Paper 2",
     "duration_min": 180,
-    "total_questions": null,
-    "total_marks": null,
+    "total_questions": 54,
+    "total_marks": 180,
     "question_types": [
-     "same types"
+     "Single-correct MCQ",
+     "Multiple-correct MCQ",
+     "Numerical value",
+     "Question stems with numerical answers"
     ],
     "marking": {
      "correct": null,
      "wrong": null,
      "unattempted": 0,
-     "notes": "Both papers compulsory"
+     "notes": "Varies by question type (2026 paper): single-correct +3/-1; multiple-correct +4 with partial marks and -1 for any wrong combination; numerical +4/0; stem-based numerical +2/0."
     },
     "sections": [
      {
-      "name": "Physics",
-      "questions": null,
-      "marks": null,
-      "notes": null
+      "name": "Section 1: single-correct MCQ (each subject)",
+      "questions": 4,
+      "marks": 12,
+      "notes": "+3 correct, 0 unattempted, -1 otherwise. 4 questions per subject"
      },
      {
-      "name": "Chemistry",
-      "questions": null,
-      "marks": null,
-      "notes": null
+      "name": "Section 2: multiple-correct MCQ (each subject)",
+      "questions": 5,
+      "marks": 20,
+      "notes": "One or more options correct. +4 all correct; partial +3/+2/+1 as per the paper instructions; 0 unattempted; -1 for any wrong combination. 5 questions per subject"
      },
      {
-      "name": "Mathematics",
-      "questions": null,
-      "marks": null,
-      "notes": null
+      "name": "Section 3: numerical value (each subject)",
+      "questions": 5,
+      "marks": 20,
+      "notes": "+4 correct, 0 otherwise (no negative marking); answer truncated/rounded to 2 decimals. 5 questions per subject"
+     },
+     {
+      "name": "Section 4: question stems with numerical answers (each subject)",
+      "questions": 4,
+      "marks": 8,
+      "notes": "2 stems x 2 questions per subject; +2 per correct numerical value, 0 otherwise (no negative marking)"
      }
     ]
    }
   ],
-  "notes": "Sources conflict on 2026 total marks (one says 306 total / 183 per paper - inconsistent). Paper 1 9:00-12:00, Paper 2 14:30-17:30 on exam day. Get exact marks from IIT Roorkee brochure/paper."
+  "notes": "2026 pattern read from the Paper 1 and Paper 2 question papers (https://jeeadv.ac.in/documents/p1_english.pdf, https://jeeadv.ac.in/documents/p2_english.pdf). Each paper covers Physics, Chemistry and Mathematics (60 marks per subject per paper, 120 per subject and 360 in total). Both papers are compulsory and only candidates who appear in both are ranked. The brochure says the exact marking scheme is given in the instructions at the time of the exam and the pattern can change each year; the 2026 brochure says the pattern stays consistent with previous years. Paper 1 is 09:00-12:00 and Paper 2 is 14:30-17:30 IST on one Sunday; PwD candidates get one hour extra per paper. Questions in English and Hindi, switchable during the exam. Computer-based only."
  },
  "syllabus": [
-  {
-   "section": "Physics",
-   "units": [
-    {
-     "name": "Units & measurements",
-     "topics": []
-    },
-    {
-     "name": "Kinematics",
-     "topics": []
-    },
-    {
-     "name": "Laws of motion & friction",
-     "topics": []
-    },
-    {
-     "name": "Work, energy, power",
-     "topics": []
-    },
-    {
-     "name": "Rotational motion",
-     "topics": []
-    },
-    {
-     "name": "Gravitation",
-     "topics": []
-    },
-    {
-     "name": "Properties of solids & fluids",
-     "topics": []
-    },
-    {
-     "name": "Thermodynamics & kinetic theory",
-     "topics": []
-    },
-    {
-     "name": "Oscillations & waves",
-     "topics": []
-    },
-    {
-     "name": "Electrostatics",
-     "topics": []
-    },
-    {
-     "name": "Current electricity",
-     "topics": []
-    },
-    {
-     "name": "Magnetic effects & magnetism",
-     "topics": []
-    },
-    {
-     "name": "EMI & AC",
-     "topics": []
-    },
-    {
-     "name": "EM waves",
-     "topics": []
-    },
-    {
-     "name": "Optics",
-     "topics": []
-    },
-    {
-     "name": "Dual nature of matter",
-     "topics": []
-    },
-    {
-     "name": "Atoms & nuclei",
-     "topics": []
-    },
-    {
-     "name": "Semiconductor electronics",
-     "topics": []
-    },
-    {
-     "name": "Experimental skills",
-     "topics": []
-    }
-   ]
-  },
   {
    "section": "Chemistry",
    "units": [
     {
-     "name": "Some basic concepts / mole concept",
-     "topics": []
+     "name": "General topics",
+     "topics": [
+      "Concept of atoms and molecules",
+      "Dalton’s atomic theory",
+      "Mole concept",
+      "Chemical formulae",
+      "Balanced chemical equations",
+      "Calculations (based on mole concept and stoichiometry) involving common oxidation-reduction, neutralisation, and displacement reactions",
+      "Concentration in terms of mole fraction, molarity, molality and normality"
+     ]
     },
     {
-     "name": "Atomic structure",
-     "topics": []
+     "name": "States of Matter: Gases and Liquids",
+     "topics": [
+      "Gas laws and ideal gas equation, absolute scale of temperature",
+      "Deviation from ideality, van der Waals equation",
+      "Kinetic theory of gases, average, root mean square and most probable velocities and their relation with temperature",
+      "Law of partial pressures",
+      "Diffusion of gases",
+      "Intermolecular interactions: types, distance dependence, and their effect on properties",
+      "Liquids: vapour pressure, surface tension, viscosity"
+     ]
     },
     {
-     "name": "Chemical bonding & molecular structure",
-     "topics": []
+     "name": "Atomic Structure",
+     "topics": [
+      "Bohr model, spectrum of hydrogen atom",
+      "Wave-particle duality, de Broglie hypothesis",
+      "Uncertainty principle",
+      "Qualitative quantum mechanical picture of hydrogen atom: Energies, quantum numbers, wave function and probability density (plots only), shapes of s, p and d orbitals",
+      "Aufbau principle",
+      "Pauli’s exclusion principle and Hund’s rule"
+     ]
     },
     {
-     "name": "Chemical thermodynamics",
-     "topics": []
+     "name": "Chemical Bonding and Molecular Structure",
+     "topics": [
+      "Orbital overlap and covalent bond",
+      "Hybridisation involving s, p and d orbitals only",
+      "Molecular orbital energy diagrams for homonuclear diatomic species (up to Ne2)",
+      "Hydrogen bond",
+      "Polarity in molecules, dipole moment",
+      "VSEPR model and shapes of molecules (linear, angular, triangular, square planar, pyramidal, square pyramidal, trigonal bipyramidal, tetrahedral and octahedral)"
+     ]
+    },
+    {
+     "name": "Chemical Thermodynamics",
+     "topics": [
+      "Intensive and extensive properties, state functions, First law of thermodynamics",
+      "Internal energy, work (pressure-volume only) and heat",
+      "Enthalpy, heat capacity, standard state, Hess’s law",
+      "Enthalpy of reaction, fusion and vaporization, and lattice enthalpy",
+      "Second law of thermodynamics",
+      "Entropy",
+      "Gibbs energy",
+      "Criteria of equilibrium and spontaneity"
+     ]
+    },
+    {
+     "name": "Chemical and Ionic Equilibrium",
+     "topics": [
+      "Law of mass action",
+      "Significance of ∆𝐺 and ∆𝐺 ⊖ in chemical equilibrium",
+      "Equilibrium constant (Kp and Kc) and reaction quotient, Le Chatelier’s principle (effect of concentration, temperature and pressure)",
+      "Solubility product and its applications, common ion effect, pH and buffer solutions",
+      "Acids and bases (Brønsted and Lewis concepts)",
+      "Hydrolysis of salts"
+     ]
+    },
+    {
+     "name": "Electrochemistry",
+     "topics": [
+      "Electrochemical cells and cell reactions",
+      "Standard electrode potentials",
+      "Electrochemical work, Nernst equation",
+      "Electrochemical series, emf of galvanic cells",
+      "Faraday’s laws of electrolysis",
+      "Electrolytic conductance, specific, equivalent and molar conductivity, Kohlrausch’s law",
+      "Batteries: Primary and Secondary, fuel cells",
+      "Corrosion"
+     ]
+    },
+    {
+     "name": "Chemical Kinetics",
+     "topics": [
+      "Rates of chemical reactions",
+      "Order and molecularity of reactions",
+      "Rate law, rate constant, half-life",
+      "Differential and integrated rate expressions for zero and first order reactions",
+      "Temperature dependence of rate constant (Arrhenius equation and activation energy)",
+      "Catalysis: Homogeneous and heterogeneous, activity and selectivity of solid catalysts, enzyme catalysis and its mechanism"
+     ]
+    },
+    {
+     "name": "Solid State",
+     "topics": [
+      "Classification of solids, crystalline state, seven crystal systems (cell parameters a, b, c, α, β, γ), close packed structure of solids (cubic and hexagonal), packing in fcc, bcc and hcp lattices",
+      "Nearest neighbours, ionic radii and radius ratio, point defects"
+     ]
     },
     {
      "name": "Solutions",
-     "topics": []
+     "topics": [
+      "Henry’s law",
+      "Raoult’s law",
+      "Ideal solutions",
+      "Colligative properties: lowering of vapour pressure, elevation of boiling point, depression of freezing point, and osmotic pressure",
+      "van’t Hoff factor"
+     ]
     },
     {
-     "name": "Equilibrium (chemical & ionic)",
-     "topics": []
+     "name": "Surface Chemistry",
+     "topics": [
+      "Elementary concepts of adsorption: Physisorption and Chemisorption, Freundlich adsorption isotherm",
+      "Colloids: types, methods of preparation and general properties",
+      "Elementary ideas of emulsions, surfactants and micelles (only definitions and examples)"
+     ]
     },
     {
-     "name": "Redox & electrochemistry",
-     "topics": []
+     "name": "Classification of Elements and Periodicity in Properties",
+     "topics": [
+      "Modern periodic law and the present form of periodic table",
+      "electronic configuration of elements",
+      "periodic trends in atomic radius, ionic radius, ionization enthalpy, electron gain enthalpy, valence, oxidation states, electronegativity, and chemical reactivity"
+     ]
     },
     {
-     "name": "Chemical kinetics",
-     "topics": []
+     "name": "Hydrogen",
+     "topics": [
+      "Position of hydrogen in periodic table, occurrence, isotopes, preparation, properties and uses of hydrogen",
+      "hydrides – ionic, covalent and interstitial",
+      "physical and chemical properties of water, heavy water",
+      "hydrogen peroxide- preparation, reactions, use and structure",
+      "hydrogen as a fuel"
+     ]
     },
     {
-     "name": "Periodic table & periodicity",
-     "topics": []
+     "name": "s-Block Elements",
+     "topics": [
+      "Alkali and alkaline earth metals-reactivity towards air, water, dihydrogen, halogens, acids",
+      "their reducing nature including solutions in liquid ammonia",
+      "uses of these elements",
+      "general characteristics of their oxides, hydroxides, halides, salts of oxoacids",
+      "anomalous behaviour of lithium and beryllium",
+      "preparation, properties, and uses of compounds of sodium (sodium carbonate, sodium chloride, sodium hydroxide, sodium hydrogen carbonate) and calcium (calcium oxide, calcium hydroxide, calcium carbonate, calcium sulphate)"
+     ]
     },
     {
-     "name": "s-, p-, d- and f-block elements",
-     "topics": []
+     "name": "p-Block Elements",
+     "topics": [
+      "Oxidation state and trends in chemical reactivity of elements of groups 13-17",
+      "anomalous properties of boron, carbon, nitrogen, oxygen, and fluorine with respect to other elements in their respective groups",
+      "Group 13: Reactivity towards acids, alkalis, and halogens",
+      "preparation, properties, and uses of borax, orthoboric acid, diborane, boron trifluoride, aluminium chloride, and alums",
+      "uses of boron and aluminium",
+      "Group 14: Reactivity towards water and halogen",
+      "allotropes of carbon and uses of carbon",
+      "preparation, properties, and uses of carbon monoxide, carbon dioxide, silicon dioxide, silicones, silicates, zeolites",
+      "Group 15: Reactivity towards hydrogen, oxygen, and halogen",
+      "allotropes of phosphorous",
+      "preparation, properties, and uses of dinitrogen, ammonia, nitric acid, phosphine, phosphorus trichloride, phosphorus pentachloride",
+      "oxides of nitrogen and oxoacids of phosphorus",
+      "Group 16: Reactivity towards hydrogen, oxygen, and halogen",
+      "simple oxides",
+      "allotropes of sulphur",
+      "preparation/manufacture, properties, and uses of dioxygen, ozone, sulphur dioxide, sulfuric acid",
+      "oxoacids of sulphur",
+      "Group 17: Reactivity towards hydrogen, oxygen, and metals",
+      "preparation/manufacture, properties, and uses of chlorine, hydrogen chloride and interhalogen compounds",
+      "oxoacids of halogens, bleaching powder",
+      "Group 18: Chemical properties and uses",
+      "compounds of xenon with fluorine and oxygen"
+     ]
     },
     {
-     "name": "Coordination compounds",
-     "topics": []
+     "name": "d-Block Elements",
+     "topics": [
+      "Oxidation states and their stability",
+      "standard electrode potentials",
+      "interstitial compounds",
+      "alloys",
+      "catalytic properties",
+      "applications",
+      "preparation, structure, and reactions of oxoanions of chromium and manganese"
+     ]
     },
     {
-     "name": "Basic principles & hydrocarbons (organic)",
-     "topics": []
+     "name": "f-Block Elements",
+     "topics": [
+      "Lanthanoid and actinoid contractions",
+      "oxidation states",
+      "general characteristics"
+     ]
     },
     {
-     "name": "Haloalkanes/haloarenes, alcohols, phenols, ethers",
-     "topics": []
+     "name": "Coordination Compounds",
+     "topics": [
+      "Werner’s theory",
+      "Nomenclature, cis-trans and ionization isomerism, hybridization and geometries (linear, tetrahedral, square planar and octahedral) of mononuclear coordination compounds",
+      "Bonding [VBT and CFT (octahedral and tetrahedral fields)]",
+      "Magnetic properties (spin-only) and colour of 3d-series coordination compounds",
+      "Ligands and spectrochemical series",
+      "Stability",
+      "Importance and applications",
+      "Metal carbonyls"
+     ]
     },
     {
-     "name": "Aldehydes, ketones, carboxylic acids",
-     "topics": []
+     "name": "Isolation of Metals",
+     "topics": [
+      "Metal ores and their concentration",
+      "extraction of crude metal from concentrated ores: thermodynamic (iron, copper, zinc) and electrochemical (aluminium) principles of metallurgy",
+      "cyanide process (silver and gold)",
+      "refining"
+     ]
     },
     {
-     "name": "Amines & nitrogen compounds",
-     "topics": []
+     "name": "Principles of Qualitative Analysis",
+     "topics": [
+      "Groups I to V (only Ag+, Hg2+, Cu2+, Pb2+, Fe3+, Cr3+, Al3+, Ca2+, Ba2+, Zn2+, Mn2+ and Mg2+)",
+      "Nitrate, halides (excluding fluoride), carbonate and bicarbonate, sulphate and sulphide"
+     ]
     },
     {
-     "name": "Biomolecules, polymers, everyday chemistry",
-     "topics": []
+     "name": "Environmental Chemistry",
+     "topics": [
+      "Atmospheric pollution",
+      "water pollution",
+      "soil pollution",
+      "industrial waste",
+      "strategies to control environmental pollution",
+      "green chemistry"
+     ]
     },
     {
-     "name": "Practical chemistry / qualitative analysis",
-     "topics": []
+     "name": "Basic Principles of Organic Chemistry",
+     "topics": [
+      "Hybridisation of carbon",
+      "σ and π-bonds",
+      "Shapes of simple organic molecules",
+      "aromaticity",
+      "Structural and geometrical isomerism",
+      "Stereoisomers and stereochemical relationship (enantiomers, diastereomers, meso) of compounds containing only up to two asymmetric centres (R,S and E,Z configurations excluded)",
+      "Determination of empirical and molecular formulae of simple compounds by combustion method only",
+      "IUPAC nomenclature of organic molecules (hydrocarbons, including simple cyclic hydrocarbons and their mono- functional and bi-functional derivatives only)",
+      "Hydrogen bonding effects",
+      "Inductive, Resonance and Hyperconjugative effects",
+      "Acidity and basicity of organic compounds",
+      "Reactive intermediates produced during homolytic and heterolytic bond cleavage",
+      "Formation, structure and stability of carbocations, carbanions and free radicals"
+     ]
+    },
+    {
+     "name": "Alkanes",
+     "topics": [
+      "Homologous series",
+      "Physical properties (melting points, boiling points and density) and effect of branching on them",
+      "Conformations of ethane and butane (Newman projections only)",
+      "Preparation from alkyl halides and aliphatic carboxylic acids",
+      "Reactions: combustion, halogenation (including allylic and benzylic halogenation) and oxidation"
+     ]
+    },
+    {
+     "name": "Alkenes and Alkynes",
+     "topics": [
+      "Physical properties (boiling points, density and dipole moments)",
+      "Preparation by elimination reactions",
+      "Acid catalysed hydration (excluding the stereochemistry of addition and elimination)",
+      "Metal acetylides",
+      "Reactions of alkenes with KMnO4 and ozone",
+      "Reduction of alkenes and alkynes",
+      "Electrophilic addition reactions of alkenes with X2, HX, HOX, (X=halogen)",
+      "Effect of peroxide on addition reactions",
+      "cyclic polymerization reaction of alkynes"
+     ]
+    },
+    {
+     "name": "Benzene",
+     "topics": [
+      "Structure",
+      "Electrophilic substitution reactions: halogenation, nitration, sulphonation, Friedel-Crafts alkylation and acylation",
+      "Effect of directing groups (monosubstituted benzene) in these reactions"
+     ]
+    },
+    {
+     "name": "Phenols",
+     "topics": [
+      "Physical properties",
+      "Preparation, Electrophilic substitution reactions of phenol (halogenation, nitration, sulphonation)",
+      "Reimer-Tiemann reaction, Kolbe reaction",
+      "Esterification",
+      "Etherification",
+      "Aspirin synthesis",
+      "Oxidation and reduction reactions of phenol"
+     ]
+    },
+    {
+     "name": "Alkyl Halides",
+     "topics": [
+      "Rearrangement reactions of alkyl carbocation",
+      "Grignard reactions",
+      "Nucleophilic substitution reactions and their stereochemical aspects"
+     ]
+    },
+    {
+     "name": "Alcohols",
+     "topics": [
+      "Physical properties",
+      "Reactions: esterification, dehydration (formation of alkenes and ethers)",
+      "Reactions with: sodium, phosphorus halides, ZnCl2/concentrated HCl, thionyl chloride",
+      "Conversion of alcohols into aldehydes, ketones and carboxylic acids"
+     ]
+    },
+    {
+     "name": "Ethers",
+     "topics": [
+      "Preparation by Williamson’s synthesis",
+      "C-O bond cleavage reactions"
+     ]
+    },
+    {
+     "name": "Aldehydes and Ketones",
+     "topics": [
+      "Preparation of: aldehydes and ketones from acid chlorides and nitriles",
+      "aldehydes from esters",
+      "benzaldehyde from toluene and benzene",
+      "Reactions: oxidation, reduction, oxime and hydrazone formation",
+      "Aldol condensation, Cannizzaro reaction",
+      "Haloform reaction",
+      "Nucleophilic addition reaction with RMgX, NaHSO3, HCN, alcohol, amine"
+     ]
+    },
+    {
+     "name": "Carboxylic Acids",
+     "topics": [
+      "Physical properties",
+      "Preparation: from nitriles, Grignard reagents, hydrolysis of esters and amides",
+      "Preparation of benzoic acid from alkylbenzenes",
+      "Reactions: reduction, halogenation, formation of esters, acid chlorides and amides"
+     ]
+    },
+    {
+     "name": "Amines",
+     "topics": [
+      "Preparation from nitro compounds, nitriles and amides",
+      "Reactions: Hoffmann bromamide degradation, Gabriel phthalimide synthesis",
+      "Reaction with nitrous acid, Azo coupling reaction of diazonium salts of aromatic amines",
+      "Sandmeyer and related reactions of diazonium salts",
+      "Carbylamine reaction, Hinsberg test, Alkylation and acylation reactions"
+     ]
+    },
+    {
+     "name": "Haloarenes",
+     "topics": [
+      "Reactions: Fittig, Wurtz-Fittig",
+      "Nucleophilic aromatic substitution in haloarenes and substituted haloarenes (excluding benzyne mechanism and cine substitution)"
+     ]
+    },
+    {
+     "name": "Biomolecules",
+     "topics": [
+      "Carbohydrates: Classification",
+      "Mono- and di-saccharides (glucose and sucrose)",
+      "Oxidation",
+      "Reduction",
+      "Glycoside formation and hydrolysis of disaccharides (sucrose, maltose, lactose)",
+      "Anomers",
+      "Proteins: Amino acids",
+      "Peptide linkage",
+      "Structure of peptides (primary and secondary)",
+      "Types of proteins (fibrous and globular)",
+      "Nucleic acids: Chemical composition and structure of DNA and RNA"
+     ]
+    },
+    {
+     "name": "Polymers",
+     "topics": [
+      "Types of polymerization (addition, condensation)",
+      "Homo and copolymers",
+      "Natural rubber",
+      "Cellulose",
+      "Nylon",
+      "Teflon",
+      "Bakelite",
+      "PVC",
+      "Bio-degradable polymers",
+      "Applications of polymers"
+     ]
+    },
+    {
+     "name": "Chemistry in Everyday Life",
+     "topics": [
+      "Drug-target interaction",
+      "Therapeutic action, and examples (excluding structures), of antacids, antihistamines, tranquilizers, analgesics, antimicrobials, and antifertility drugs",
+      "Artificial sweeteners (names only)",
+      "Soaps, detergents, and cleansing action"
+     ]
+    },
+    {
+     "name": "Practical Organic Chemistry",
+     "topics": [
+      "Detection of elements (N, S, halogens)",
+      "Detection and identification of the following functional groups: hydroxyl (alcoholic and phenolic), carbonyl (aldehyde and ketone), carboxyl, amino and nitro"
+     ]
     }
    ]
   },
@@ -263,78 +577,438 @@
    "section": "Mathematics",
    "units": [
     {
-     "name": "Sets, relations, functions",
-     "topics": []
+     "name": "Sets, Relations and Functions",
+     "topics": [
+      "Sets and their representations, different kinds of sets (empty, finite and infinite), algebra of sets, intersection, complement, difference and symmetric difference of sets and their algebraic properties, De-Morgan’s laws on union, intersection, difference (for finite number of sets) and practical problems based on them",
+      "Cartesian product of finite sets, ordered pair, relations, domain and codomain of relations, equivalence relation",
+      "Function as a special case of relation, functions as mappings, domain, codomain, range of functions, invertible functions, even and odd functions, into, onto and one-to-one functions, special functions (polynomial, trigonometric, exponential, logarithmic, power, absolute value, greatest integer, etc.), sum, difference, product and composition of functions"
+     ]
     },
     {
-     "name": "Complex numbers & quadratic equations",
-     "topics": []
+     "name": "Algebra",
+     "topics": [
+      "Algebra of complex numbers, addition, multiplication, conjugation, polar representation, properties of modulus and principal argument, triangle inequality, cube roots of unity, geometric interpretations",
+      "Statement of fundamental theorem of algebra, Quadratic equations with real coefficients, relations between roots and coefficients, formation of quadratic equations with given roots, symmetric functions of roots",
+      "Arithmetic and geometric progressions, arithmetic and geometric means, sums of finite arithmetic and geometric progressions, infinite geometric series, sum of the first n natural numbers, sums of squares and cubes of the first n natural numbers",
+      "Logarithms and their properties, permutations and combinations, binomial theorem for a positive integral index, properties of binomial coefficients"
+     ]
     },
     {
-     "name": "Matrices & determinants",
-     "topics": []
+     "name": "Matrices",
+     "topics": [
+      "Matrices as a rectangular array of real numbers, equality of matrices, addition, multiplication by a scalar and product of matrices, transpose of a matrix, elementary row and column transformations, determinant of a square matrix of order up to three, adjoint of a matrix, inverse of a square matrix of order up to three, properties of these matrix operations, diagonal, symmetric and skew- symmetric matrices and their properties, solutions of simultaneous linear equations in two or three variables"
+     ]
     },
     {
-     "name": "Permutations, combinations, binomial theorem",
-     "topics": []
-    },
-    {
-     "name": "Sequences & series",
-     "topics": []
+     "name": "Probability and Statistics",
+     "topics": [
+      "Random experiment, sample space, different types of events (impossible, simple, compound), addition and multiplication rules of probability, conditional probability, independence of events, total probability, Bayes’ Theorem, computation of probability of events using permutations and combinations",
+      "Measure of central tendency and dispersion, mean, median, mode, mean deviation, standard deviation and variance of grouped and ungrouped data, analysis of the frequency distribution with same mean but different variance, random variable, mean and variance of the random variable"
+     ]
     },
     {
      "name": "Trigonometry",
-     "topics": []
+     "topics": [
+      "Trigonometric functions, their periodicity and graphs, addition and subtraction formulae, formulae involving multiple and sub-multiple angles, general solution of trigonometric equations",
+      "Inverse trigonometric functions (principal value only) and their elementary properties"
+     ]
     },
     {
-     "name": "Limits, continuity, differentiability",
-     "topics": []
+     "name": "Analytical Geometry",
+     "topics": [
+      "Two dimensions: Cartesian coordinates, distance between two points, section formulae, shift of origin",
+      "Equation of a straight line in various forms, angle between two lines, distance of a point from a line",
+      "Lines through the point of intersection of two given lines, equation of the bisector of the angle between two lines, concurrency of lines",
+      "Centroid, orthocentre, incentre and circumcentre of a triangle",
+      "Equation of a circle in various forms, equations of tangent, normal and chord",
+      "Parametric equations of a circle, intersection of a circle with a straight line or a circle, equation of a circle through the points of intersection of two circles and those of a circle and a straight line",
+      "Equations of a parabola, ellipse and hyperbola in standard form, their foci, directrices and eccentricity, parametric equations, equations of tangent and normal",
+      "Locus problems",
+      "Three dimensions: Distance between two points, direction cosines and direction ratios, equation of a straight line in space, skew lines, shortest distance between two lines, equation of a plane, distance of a point from a plane, angle between two lines, angle between two planes, angle between a line and the plane, coplanar lines"
+     ]
     },
     {
-     "name": "Differentiation applications",
-     "topics": []
+     "name": "Differential Calculus",
+     "topics": [
+      "Limit of a function at a real number, continuity of a function, limit and continuity of the sum, difference, product and quotient of two functions, L’Hospital rule of evaluation of limits of functions",
+      "Continuity of composite functions, intermediate value property of continuous functions",
+      "Derivative of a function, derivative of the sum, difference, product and quotient of two functions, chain rule, derivatives of polynomial, rational, trigonometric, inverse trigonometric, exponential and logarithmic functions",
+      "Tangents and normals, increasing and decreasing functions, derivatives of order two, maximum and minimum values of a function, Rolle’s theorem and Lagrange’s mean value theorem, geometric interpretation of the two theorems, derivatives up to order two of implicit functions, geometric interpretation of derivatives"
+     ]
     },
     {
-     "name": "Integral calculus",
-     "topics": []
+     "name": "Integral Calculus",
+     "topics": [
+      "Integration as the inverse process of differentiation, indefinite integrals of standard functions, definite integrals as the limit of sums, definite integral and their properties, fundamental theorem of integral calculus",
+      "Integration by parts, integration by the methods of substitution and partial fractions, application of definite integrals to the determination of areas bounded by simple curves",
+      "Formation of ordinary differential equations, solution of homogeneous differential equations of first order and first degree, separation of variables method, linear first order differential equations"
+     ]
     },
     {
-     "name": "Differential equations",
-     "topics": []
+     "name": "Vectors",
+     "topics": [
+      "Addition of vectors, scalar multiplication, dot and cross products, scalar and vector triple products, and their geometrical interpretations"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Physics",
+   "units": [
+    {
+     "name": "General",
+     "topics": [
+      "Units and dimensions, dimensional analysis",
+      "least count, significant figures",
+      "Methods of measurement and error analysis for physical quantities pertaining to the following experiments: Experiments based on using Vernier callipers and screw gauge (micrometre), Determination of g using simple pendulum, Young’s modulus - elasticity of the material, Surface tension of water by capillary rise and effect of detergents",
+      "Specific heat of a liquid using calorimeter, focal length of a concave mirror and a convex lens using u-v method, Speed of sound using resonance column, Verification of Ohm’s law using voltmeter and ammeter, and specific resistance of the material of a wire using meter bridge and post office box"
+     ]
     },
     {
-     "name": "Coordinate geometry (straight line, circle, conics)",
-     "topics": []
+     "name": "Mechanics",
+     "topics": [
+      "Kinematics in one and two dimensions (Cartesian coordinates only), projectiles",
+      "Uniform circular motion",
+      "Relative velocity",
+      "Newton’s laws of motion",
+      "Inertial and uniformly accelerated frames of reference",
+      "Static and dynamic friction",
+      "Kinetic and potential energy",
+      "Work and power",
+      "Conservation of linear momentum and mechanical energy",
+      "Systems of particles",
+      "Centre of mass and its motion",
+      "Impulse",
+      "Elastic and inelastic collisions",
+      "Rigid body, moment of inertia, parallel and perpendicular axes theorems, moment of inertia of uniform bodies with simple geometrical shapes",
+      "Angular momentum",
+      "Torque",
+      "Conservation of angular momentum",
+      "Dynamics of rigid bodies with fixed axis of rotation",
+      "Rolling without slipping of rings, cylinders and spheres",
+      "Equilibrium of rigid bodies",
+      "Collision of point masses with rigid bodies",
+      "Forced and damped oscillation (in one dimension), resonance",
+      "Linear and angular simple harmonic motions",
+      "Hooke’s law, Young’s modulus",
+      "Law of gravitation",
+      "Gravitational potential and field",
+      "Acceleration due to gravity",
+      "Kepler’s law, Geostationary orbits, Motion of planets and satellites in circular orbits",
+      "Escape velocity",
+      "Pressure in a fluid",
+      "Pascal’s law",
+      "Buoyancy",
+      "Surface energy and surface tension, angle of contact, drops, bubbles and capillary rise",
+      "Viscosity (Poiseuille’s equation excluded), Modulus of rigidity and bulk modulus in mechanics",
+      "Stoke’s law",
+      "Terminal velocity, Streamline flow, equation of continuity, Bernoulli’s theorem and its applications",
+      "Wave motion (plane waves only), longitudinal and transverse waves, superposition of waves",
+      "Progressive and stationary waves",
+      "Vibration of strings and air columns",
+      "Resonance",
+      "Beats",
+      "Speed of sound in gases",
+      "Doppler effect (in sound)"
+     ]
     },
     {
-     "name": "3D geometry & vectors",
-     "topics": []
+     "name": "Thermal Physics",
+     "topics": [
+      "Thermal expansion of solids, liquids and gases",
+      "Calorimetry, latent heat",
+      "Heat conduction in one dimension",
+      "Elementary concepts of convection and radiation",
+      "Newton’s law of cooling",
+      "Ideal gas laws",
+      "Specific heats (Cv and Cp for monoatomic and diatomic gases)",
+      "Isothermal and adiabatic processes, bulk modulus of gases",
+      "Equivalence of heat and work",
+      "First law of thermodynamics and its applications (only for ideal gases)",
+      "Second law of thermodynamics, reversible and irreversible processes, Carnot engine and its efficiency",
+      "Blackbody radiation: absorptive and emissive powers",
+      "Kirchhoff’s law",
+      "Wien’s displacement law, Stefan’s law"
+     ]
     },
     {
-     "name": "Statistics & probability",
-     "topics": []
+     "name": "Electricity and Magnetism",
+     "topics": [
+      "Coulomb’s law",
+      "Electric field and potential",
+      "Electrical potential energy of a system of point charges and of electrical dipoles in a uniform electrostatic field",
+      "Electric field lines",
+      "Flux of electric field",
+      "Gauss’s law and its application in simple cases, such as, to find field due to infinitely long straight wire, uniformly charged infinite plane sheet and uniformly charged thin spherical shell",
+      "Capacitance",
+      "Parallel plate capacitor with and without dielectrics",
+      "Capacitors in series and parallel",
+      "Energy stored in a capacitor",
+      "Electric current",
+      "Ohm’s law",
+      "Series and parallel arrangements of resistances and cells",
+      "Kirchhoff’s laws and simple applications",
+      "Heating effect of current",
+      "Biot–Savart’s law and Ampere’s law",
+      "Magnetic field near a current-carrying straight wire, along the axis of a circular coil and inside a long straight solenoid",
+      "Force on a moving charge and on a current-carrying wire in a uniform magnetic field",
+      "Magnetic moment of a current loop",
+      "Effect of a uniform magnetic field on a current loop",
+      "Moving coil galvanometer, voltmeter, ammeter and their conversions",
+      "Electromagnetic induction: Faraday’s law, Lenz’s law",
+      "Self and mutual inductance",
+      "RC, LR, LC and LCR (in series) circuits with d.c. and a.c. sources"
+     ]
+    },
+    {
+     "name": "Electromagnetic Waves",
+     "topics": [
+      "Electromagnetic waves and their characteristics",
+      "Electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, x-rays, gamma rays) including elementary facts about their uses"
+     ]
+    },
+    {
+     "name": "Optics",
+     "topics": [
+      "Rectilinear propagation of light",
+      "Reflection and refraction at plane and spherical surfaces",
+      "Total internal reflection",
+      "Deviation and dispersion of light by a prism",
+      "Thin lenses",
+      "Combinations of mirrors and thin lenses",
+      "Magnification",
+      "Wave nature of light: Huygen’s principle, interference limited to Young’s double slit experiment",
+      "Diffraction due to a single slit",
+      "Polarization of light, plane polarized light",
+      "Brewster's law, Polaroids"
+     ]
+    },
+    {
+     "name": "Modern Physics",
+     "topics": [
+      "Atomic nucleus",
+      "α, β and γ radiations",
+      "Law of radioactive decay",
+      "Decay constant",
+      "Half-life and mean life",
+      "Binding energy and its calculation",
+      "Fission and fusion processes",
+      "Energy calculation in these processes",
+      "Photoelectric effect",
+      "Bohr’s theory of hydrogen-like atoms",
+      "Characteristic and continuous X-rays, Moseley’s law",
+      "de Broglie wavelength of matter waves"
+     ]
     }
    ]
   }
  ],
- "syllabus_source": "https://jeeadv.ac.in (Brochure - syllabus section); deeper than JEE Main in Physics/Maths",
+ "syllabus_source": "https://jeeadv.ac.in/documents/IBEnglish_2026.pdf (Annexure-I: Syllabi)",
  "timeline": {
   "cycle": "2026",
   "events": [
    {
-    "event": "Exam",
+    "event": "Direct registration opens for foreign nationals and OCI/PIO (F)",
+    "date": "2026-04-06"
+   },
+   {
+    "event": "Registration opens (JEE Main qualified candidates)",
+    "date": "2026-04-23"
+   },
+   {
+    "event": "Registration closes (original)",
+    "date": "2026-05-02"
+   },
+   {
+    "event": "Registration closes (extended to 11:59 PM)",
+    "date": "2026-05-05"
+   },
+   {
+    "event": "Admit card available",
+    "date": "2026-05-11"
+   },
+   {
+    "event": "Exam (Paper 1 09:00-12:00, Paper 2 14:30-17:30 IST)",
     "date": "2026-05-17"
    },
    {
-    "event": "Result",
+    "event": "Candidate responses available",
+    "date": "2026-05-21"
+   },
+   {
+    "event": "Provisional answer keys",
+    "date": "2026-05-25"
+   },
+   {
+    "event": "Final answer keys and result",
     "date": "2026-06-01"
+   },
+   {
+    "event": "JoSAA 2026 registration and choice filling starts",
+    "date": "2026-06-02"
+   },
+   {
+    "event": "Architecture Aptitude Test (AAT)",
+    "date": "2026-06-04"
+   },
+   {
+    "event": "AAT result",
+    "date": "2026-06-07"
    }
   ],
-  "typical_months": "Registration late Apr, exam mid-May, result early June, JoSAA follows"
+  "typical_months": "Registration late April to early May, exam mid/late May (a Sunday), result around 1-9 June, JoSAA from early June"
  },
- "selection_process": "AIR -> JoSAA counselling; AAT for B.Arch",
- "cutoff_notes": "Category-wise cutoffs published in result",
- "pyq_availability": "IIT papers + official answer keys are published publicly on jeeadv.ac.in archive after the exam (repo has jee_adv.py, jee_adv_sources.json)",
+ "selection_process": "Rank lists (CRL and category lists) from the sum of marks in both papers, with subject-wise and aggregate minimum marks; tie-break by higher positive marks, then Mathematics, then Physics. Qualified candidates take part in JoSAA counselling for IIT seats, subject to the Class XII criterion. B.Arch (IIT (BHU) Varanasi, IIT Kharagpur, IIT Roorkee) also needs a pass in the Architecture Aptitude Test.",
+ "cutoff_notes": "Qualifying marks are announced with the result. 2026: Common Rank List minimum 8 marks in each subject and 92 of 360 aggregate (7.30% / 25.56%); OBC-NCL and GEN-EWS 7 and 82; SC, ST and PwD lists 4 and 46. The brochure states higher minimums (10% per subject and 35% aggregate for CRL) but allows them to be lowered; actual results used the lower figures. Opening/closing ranks of each IIT programme are published on the JoSAA portal.",
+ "past_stats": [
+  {
+   "year": 2026,
+   "registered": 187389,
+   "appeared": 179694,
+   "qualified": 56880,
+   "cutoffs": {
+    "crl_min_aggregate_marks": 92,
+    "crl_min_marks_per_subject": 8,
+    "obc_ncl_and_gen_ews_min_aggregate_marks": 82,
+    "obc_ncl_and_gen_ews_min_marks_per_subject": 7,
+    "sc_st_pwd_min_aggregate_marks": 46,
+    "sc_st_pwd_min_marks_per_subject": 4,
+    "preparatory_course_min_aggregate_marks": 23,
+    "preparatory_course_min_marks_per_subject": 2
+   },
+   "notes": "Marks out of 360. Appeared = appeared in both papers. 10,107 of the qualified are female. Top score 330/360.",
+   "source": "https://jeeadv.ac.in/documents/Result2026PressRelease.pdf"
+  },
+  {
+   "year": 2025,
+   "registered": 187223,
+   "appeared": 180422,
+   "qualified": 54378,
+   "cutoffs": {
+    "crl_min_aggregate_marks": 74,
+    "crl_min_marks_per_subject": 7,
+    "obc_ncl_and_gen_ews_min_aggregate_marks": 66,
+    "obc_ncl_and_gen_ews_min_marks_per_subject": 6,
+    "sc_st_pwd_min_aggregate_marks": 37,
+    "sc_st_pwd_min_marks_per_subject": 3,
+    "preparatory_course_min_aggregate_marks": 18,
+    "preparatory_course_min_marks_per_subject": 1
+   },
+   "notes": "Marks out of 360. Appeared = appeared in both papers. 9,404 of the qualified are female. Top score 332/360. Official press release published by IIT Kanpur (organising institute 2025).",
+   "source": "https://iitk.ac.in/jee-advanced-2025-results"
+  }
+ ],
+ "apply": {
+  "steps": [
+   "Qualify in the top 2,50,000 of the JEE (Main) B.E./B.Tech. paper of the same year (foreign nationals and OCI/PIO (F) register directly).",
+   "Register on the JEE (Advanced) portal (https://jeeadv.ac.in) using your JEE (Main) details; the registration window in 2026 was 23 April to 2 May, extended to 5 May.",
+   "Choose TEN exam cities/towns (compulsory) and upload the required documents and certificates.",
+   "Pay the registration fee online by the last date (4 May in 2026); registration is incomplete until the fee is paid.",
+   "Download the admit card from the portal (available 11 to 17 May in 2026) and take a printout to the exam."
+  ],
+  "documents": [
+   "Class X certificate showing date of birth, or birth certificate",
+   "Class XII (or equivalent) certificate/marksheet for candidates who appeared in 2025 or 2026 (or whose Board declared the 2023-24 result on or after 18 June 2024)",
+   "Gazette notification if the name differs from the Class X certificate",
+   "GEN-EWS / OBC-NCL certificate issued on or after 1 April 2026 (or the declaration in lieu), SC/ST certificate (or declaration), as applicable",
+   "PwD certificate (UDID or the prescribed form), dyslexia forms, compensatory-time and scribe forms, DS certificate, AIU equivalence certificate if applicable"
+  ],
+  "correction": "The brochure does not describe a correction window. Category cannot be changed (it comes from the JEE (Main) database) and change of exam city is not entertained.",
+  "url": "https://jeeadv.ac.in"
+ },
+ "exam_day": {
+  "reporting": "Centres open from 07:00 IST. The main entrance closes at 09:00 for Paper 1 and 14:30 for Paper 2; a candidate arriving after the paper starts is not allowed to take it. Candidates cannot leave before 12:00 (Paper 1) or 17:30 (Paper 2).",
+  "allowed": [
+   "Printed copy of the downloaded admit card",
+   "One original valid photo ID (Aadhaar, school/college/institute ID, driving licence, voter ID, passport, PAN card or notarized certificate with photograph)",
+   "Pens and pencils",
+   "Drinking water in a transparent bottle"
+  ],
+  "prohibited": [
+   "Watches (smart, digital, analog), mobile phones, Bluetooth devices, earphones, microphones, pagers, health bands and any electronic gadget",
+   "Printed, blank or handwritten paper, log tables, writing pads, scales, geometry/pencil boxes, pouches, calculators, pen drives",
+   "Wallets, handbags, goggles, belts, caps, camera",
+   "Metal items and ornaments (ring, bracelet, earrings, nose pin, chain, pendant, badge, brooch, hair pin) and clothes with big buttons; charm/taweez is discouraged; open footwear is advised"
+  ],
+  "notes": "All candidates are frisked. A scribble pad is given at the start of each paper (write name and roll number, sign it) and returned at the end; no extra pad. The brochure lists 'eraser' among items not allowed, while the 2026 General Guidelines say candidates should bring their own pen/pencil/eraser: follow your admit card. Both papers are compulsory. Source: 2026 brochure clause 20 and General Guidelines for Candidates."
+ },
+ "counselling": {
+  "body": "JoSAA (Joint Seat Allocation Authority, Ministry of Education)",
+  "process": "Online registration and choice filling, mock allocations, then rounds of seat allocation; in 2026 there were 5 rounds (Round 1 on 13 June, Round 5 on 16 July, the final round for IITs/IISc). For each round a candidate chooses Freeze, Float or Slide, pays the seat acceptance fee (Rs 30,000, or Rs 15,000 for SC, ST and PwD categories, both including Rs 5,000 processing charges; the rest is adjusted against admission fee) and uploads documents. IIT seats use JEE Advanced ranks; NITs, IIITs and other GFTIs use JEE Main ranks. B.Arch needs a pass in AAT. SC/ST/PwD candidates may get a one-year preparatory course if reserved seats stay vacant. JoSAA 2026 covered 138 institutes.",
+  "url": "https://josaa.nic.in"
+ },
+ "prep": {
+  "strategy": [
+   "Both papers are compulsory and ranking uses the sum of both: do not rely on one strong paper. Practise two full 3-hour papers in one day (09:00-12:00 and 14:30-17:30).",
+   "Learn the marking by question type. Single-correct, multiple-correct and matching questions carry -1 for a wrong answer; numerical-value questions carry no negative marking, so always enter an answer there.",
+   "For multiple-correct questions, partial marks (+1/+2/+3) exist only if every option you pick is correct; a single wrong option gives -1. Choose only options you are sure of.",
+   "Numerical answers are truncated or rounded to 2 decimal places: practise computing to that precision.",
+   "The syllabus is Class 11-12 level but tested for depth and reasoning; solve the official past papers (2007 to 2025 on the archive) topic by topic after finishing a unit.",
+   "The pattern and marks per section change between years, so practise from several years rather than one fixed format.",
+   "Plan for the minimum qualifying marks in each subject as well as in aggregate: a very weak subject can block the rank list even with a high total."
+  ],
+  "plan_by_months": [
+   {
+    "months": 12,
+    "focus": [
+     "Finish the Class 11 and 12 Physics, Chemistry and Mathematics syllabus from the official list",
+     "Concept-first study with chapter-wise problems, including numerical-answer and multi-correct types",
+     "Keep a formula and reaction notebook"
+    ]
+   },
+   {
+    "months": 6,
+    "focus": [
+     "Second pass on weak units against the official syllabus",
+     "Official past papers year by year with timed sections",
+     "Prepare for JEE Main too: a rank in its top 2,50,000 is the entry ticket"
+    ]
+   },
+   {
+    "months": 3,
+    "focus": [
+     "Full two-paper mocks in exam slots, then analyse errors by cause (concept, calculation, time)",
+     "Use the official practice tests on the JEE (Advanced) portal to get used to the CBT screen and virtual keypad",
+     "Revise notebooks daily; avoid starting new topics"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "name": "JEE (Advanced) 2026 Information Brochure (syllabus, eligibility, rules)",
+    "type": "official",
+    "note": "https://jeeadv.ac.in/documents/IBEnglish_2026.pdf"
+   },
+   {
+    "name": "JEE (Advanced) past question papers 2007-2025 and AAT papers",
+    "type": "official",
+    "note": "https://jeeadv.ac.in/archive.html"
+   },
+   {
+    "name": "Official CBT practice tests for Paper 1 and Paper 2",
+    "type": "official",
+    "note": "https://jeeadv.ac.in/resources.html"
+   },
+   {
+    "name": "NCERT Physics, Chemistry and Mathematics, Class 11 and 12",
+    "type": "book",
+    "note": "The syllabus is a school syllabus"
+   }
+  ],
+  "common_mistakes": [
+   "Guessing multiple-correct options: one wrong option makes the whole question -1.",
+   "Skipping numerical-value questions although they carry no negative marking.",
+   "Ignoring the JEE (Main) qualification: JEE Advanced registration needs a rank in the top 2,50,000 of the B.E./B.Tech. paper.",
+   "Checking eligibility late: Class XII appearance year, age limit and the two-attempt rule are checked at registration.",
+   "Practising only one paper: both Paper 1 and Paper 2 must be attempted, and a missed paper means no rank."
+  ]
+ },
+ "related": [
+  "jee_main",
+  "bitsat",
+  "iiser_iat"
+ ],
+ "pyq_availability": "Official question papers 2007-2025 (English and Hindi from 2019) and AAT papers are on https://jeeadv.ac.in/archive.html; the 2026 papers and final answer keys are linked from the home page (https://jeeadv.ac.in/documents/p1_english.pdf, p2_english.pdf, p1_solutions_final.pdf, p2_solutions_final.pdf). Candidate responses are available only on the candidate portal.",
  "question_bank_fit": "Already on site. Shares taxonomy with jee_main.",
  "extraction": {
   "paper_access": "public PDFs (official archive)",
@@ -369,10 +1043,21 @@
    "Check existing tools/jee_adv.py progress before starting"
   ]
  },
- "confidence": "medium: compiled from web search summaries (official site + coaching sites); re-verify against the official notice before publishing",
+ "confidence": "High: 2026 brochure (eligibility, fee, schedule, syllabus, rules), the 2026 Paper 1/2 instructions (marking), the 2026 result press release and the IIT Kanpur 2025 press release were read in full on 2026-10-04, and the JoSAA 2026 business rules and schedule for counselling. Weak: the organiser and dates of JEE Advanced 2027 are not announced (the live window is an estimate), seat counts are not stated in the brochure, and the marking scheme can change each year.",
  "sources": [
-  "https://jeeadv.ac.in",
-  "https://engineering.careers360.com/articles/jee-advanced-2026"
+  "https://jeeadv.ac.in/",
+  "https://jeeadv.ac.in/documents/IBEnglish_2026.pdf",
+  "https://jeeadv.ac.in/documents/p1_english.pdf",
+  "https://jeeadv.ac.in/documents/p2_english.pdf",
+  "https://jeeadv.ac.in/documents/General_Guidelines_for_Candidates.pdf",
+  "https://jeeadv.ac.in/documents/Result2026PressRelease.pdf",
+  "https://iitk.ac.in/jee-advanced-2025-results",
+  "https://jeeadv.ac.in/archive.html",
+  "https://jeeadv.ac.in/resources.html",
+  "https://jeeadv.ac.in/foreign.html",
+  "https://josaa.nic.in/",
+  "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+  "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606011735423571.pdf"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-10-04"
 }
