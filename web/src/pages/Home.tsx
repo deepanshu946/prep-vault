@@ -10,7 +10,10 @@ import { Bar, examSections, shortName } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 import { FREE_MOCKS_PER_EXAM, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
-import { loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
+import { examPhase, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
+import { PHASE } from '../lib/examView'
+import { arrangePlan, liveChanges, snapOf, spotlight, type LiveChange, type PlanRow } from '../lib/examSpotlight'
+import { useAllLive, useExamLive } from '../lib/useExamLive'
 import type { PaperEntry } from '../lib/types'
 
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening' }
@@ -223,9 +226,32 @@ function useReadiness(targets: string[]) {
   return infos
 }
 
+const LIVE_SEEN_KEY = 'qb:home-live-seen'
+const CHANGE_LABEL: Record<LiveChange['kind'], string> = { moved: 'Moved', announced: 'Date', confirmed: 'Confirmed', notice: 'Notice' }
+
+/** Date moves and new notices for the viewer's exams since their last visit. A first visit reports nothing (nothing to compare with). */
+function useLiveChanges(ids: string[], names: Record<string, string>) {
+  const all = useAllLive()
+  const [changes, setChanges] = useState<LiveChange[]>([])
+  const key = ids.join(',')
+  useEffect(() => {
+    if (!all) return
+    const mine = Object.fromEntries(ids.filter((i) => all[i]).map((i) => [i, all[i]!]))
+    let prev: Record<string, ReturnType<typeof snapOf>> = {}
+    try { prev = JSON.parse(localStorage.getItem(LIVE_SEEN_KEY) ?? '{}') } catch { /* ignore */ }
+    const found = liveChanges(prev, mine, names)
+    setChanges((c) => (found.length ? found : c)) // a second run of this effect (dev StrictMode) finds nothing: keep what the first run found
+    try { localStorage.setItem(LIVE_SEEN_KEY, JSON.stringify({ ...prev, ...Object.fromEntries(Object.entries(mine).map(([k, v]) => [k, snapOf(v)])) })) } catch { /* private mode: just won't persist */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [all, key])
+  return changes
+}
+
 function FocusHome() {
   const { data, index, access, setActive } = useApp()
   const focus = useFocus(), exam = useActiveExam(), owned = useOwnedExams()
+  const liveDoc = useExamLive(exam)
+  const liveChangeRows = useLiveChanges(focus, index?.taxonomy.exams ?? {})
   if (!data || !index || !exam) return null
   const targets = [exam] // the whole page is about one exam; the chips below switch it
   const tax = index.taxonomy
@@ -236,6 +262,14 @@ function FocusHome() {
   const weak = weakSubtopics(mine)
   const whatsNew = useWhatsNew(index, targets)
   const readiness = useReadiness(targets)
+  const info = readiness[exam]
+  const now = Date.now()
+  const p = examPhase(info ?? null, liveDoc ?? null, now, data.profile.sessions?.[exam])
+  const spot = info && liveDoc !== undefined ? spotlight(info, p, now) : null
+  const sessionLabel = (liveDoc?.sessions?.length ?? 0) > 1 ? liveDoc!.sessions!.find((x) => x.key === p.session)?.label : undefined
+  const ctaEl = spot?.cta && (spot.cta.href
+    ? <a className="btn sm" href={spot.cta.href} target="_blank" rel="noopener noreferrer">{spot.cta.label}</a>
+    : <Link className="btn sm" to={spot.cta.to ?? `/exams/${exam}#dates`}>{spot.cta.label}</Link>)
 
   let cont = null
   if (lastPr) {
@@ -259,19 +293,21 @@ function FocusHome() {
   const attemptedFiles = new Set(data.mocks.map((m) => m.file))
   const nextPaper = index.papers.find((p) => targets.includes(p.exam) && !attemptedFiles.has(p.file))
   const weakest = weak[0]
-  const plan: { key: string; icon: string; title: string; sub: string; go: string; to: string }[] = []
+  const rows: PlanRow[] = []
   if (lastPr) {
     const { chapter } = chapterOf(tax, lastPr.subject, lastPr.chapter)
     const key = `${lastPr.subject}/${lastPr.chapter}`
     const total = Math.max(0, ...targets.map((e) => index.counts[e]?.[key]?.n ?? 0))
     const done = [...latest.values()].filter((a) => `${a.subject}/${a.chapter}` === key).length
-    if (total > done) plan.push({ key: 'resume', icon: '1', title: `Finish ${chapter?.name ?? lastPr.chapter}`, sub: `${total - done} questions left`, go: 'Go', to: `/practice/${lastPr.subject}/${lastPr.chapter}?status=unsolved` })
+    if (total > done) rows.push({ key: 'resume', title: `Finish ${chapter?.name ?? lastPr.chapter}`, sub: `${total - done} questions left`, go: 'Go', to: `/practice/${lastPr.subject}/${lastPr.chapter}?status=unsolved` })
   }
-  if (nextPaper) plan.push({ key: 'mock', icon: String(plan.length + 1), title: `Take ${shortName(tax, nextPaper.exam)} ${paperTitle(nextPaper)} mock`, sub: `${nextPaper.count} Q · full paper, real timer`, go: 'Start', to: mockPath(nextPaper) })
+  if (nextPaper) rows.push({ key: 'mock', title: `Take ${shortName(tax, nextPaper.exam)} ${paperTitle(nextPaper)} mock`, sub: `${nextPaper.count} Q · full paper, real timer`, go: 'Start', to: mockPath(nextPaper) })
   if (weakest) {
     const { chapter } = chapterOf(tax, weakest.subject, weakest.chapter)
-    plan.push({ key: 'weak', icon: String(plan.length + 1), title: `Revise ${chapter?.subtopics[weakest.subtopic] ?? weakest.subtopic}`, sub: `your weakest topic · ${pct(weakest.a)} accuracy`, go: 'Revise', to: `/practice/${weakest.subject}/${weakest.chapter}?sub=${weakest.subtopic}&status=wrong` })
+    rows.push({ key: 'weak', title: `Revise ${chapter?.subtopics[weakest.subtopic] ?? weakest.subtopic}`, sub: `your weakest topic · ${pct(weakest.a)} accuracy`, go: 'Revise', to: `/practice/${weakest.subject}/${weakest.chapter}?sub=${weakest.subtopic}&status=wrong` })
   }
+
+  const plan = arrangePlan(rows, p.daysToExam) // in the last 30 days: mock first, then revision
 
   return (
     <div className="home">
@@ -288,15 +324,27 @@ function FocusHome() {
             </div>
             <div className="row" style={{ gap: 10 }}>
               <span className={`pill ${owned.includes(exam) ? 'ok' : access && onTrial(access) ? 'warnp' : ''}`}>{owned.includes(exam) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)} day${trialDaysLeft(access) === 1 ? '' : 's'} left` : 'Free preview'}</span>
+              {p.phase && <span className={`pill ${PHASE[p.phase].tone}`}>{PHASE[p.phase].label}</span>}
               <Link className="fine" to={`/exams/${exam}`}>Syllabus, pattern &amp; dates →</Link>
+              {sessionLabel && <Link className="fine" to={`/exams/${exam}#dates`}>{sessionLabel} · change</Link>}
             </div>
           </div>
           <div className="hello-stats">
+            {p.daysToExam != null && <div><b>{p.expected ? '~' : ''}{p.daysToExam}</b><span>days to {shortName(tax, exam)}</span></div>}
             <div><b>{streak(data.attempts).current}</b><span>day streak</span></div>
             <div><b>{data.attempts.filter((a) => a.at > Date.now() - 7 * DAY).length}</b><span>answers this week</span></div>
             <div><b>{latest.size}</b><span>solved in {shortName(tax, exam)}</span></div>
           </div>
         </div>
+
+        {spot && (
+          <div className="card pad spot">
+            <span className="eyebrow">{spot.eyebrow}</span>
+            <h3>{spot.title}</h3>
+            <p>{spot.body}</p>
+            {ctaEl && <div className="row">{ctaEl}</div>}
+          </div>
+        )}
 
         <AccessCard exam={exam} index={index} />
 
@@ -326,8 +374,8 @@ function FocusHome() {
           <div className="sec-title">Today's plan</div>
           {plan.length ? (
             <div className="plan-card card pad">
-              {plan.map((p) => (
-                <div className="plan-row" key={p.key}><span className="pc-ic">{p.icon}</span><div><b>{p.title}</b><span className="muted">{p.sub}</span></div><Link className="btn sm" to={p.to}>{p.go}</Link></div>
+              {plan.map((r, i) => (
+                <div className="plan-row" key={r.key}><span className="pc-ic">{i + 1}</span><div><b>{r.title}</b><span className="muted">{r.sub}</span></div><Link className="btn sm" to={r.to}>{r.go}</Link></div>
               ))}
             </div>
           ) : <p className="muted">Practise a few chapters and this fills up with what to do next.</p>}
@@ -337,16 +385,15 @@ function FocusHome() {
           <div className="card pad ready-card">
             <div className="sec-title" style={{ marginBottom: 0 }}>Exam readiness</div>
             {targets.slice(0, 2).map((e) => {
-              const info = readiness[e]
-              const next = nextEvent(info)
-              const days = next?.upcoming ? Math.ceil((next.ts - Date.now()) / DAY) : null // a date that has passed is not "0 days to go"
+              const next = nextEvent(readiness[e])
+              const days = p.daysToExam ?? (next?.upcoming ? Math.ceil((next.ts - Date.now()) / DAY) : null) // a date that has passed is not "0 days to go"
               const secs = examSections(tax, e)
               const totalCh = secs.reduce((s, sec) => s + sec.chapters.length, 0)
               const doneCh = new Set(data.attempts.filter((a) => a.exams.includes(e)).map((a) => `${a.subject}/${a.chapter}`)).size
               const covPct = totalCh ? Math.round((100 * doneCh) / totalCh) : 0
               return (
                 <div key={e}>
-                  <div className="ready-row"><b>{shortName(tax, e)}</b>{days != null && <span className="mono cd">{days} day{days === 1 ? '' : 's'} to go</span>}</div>
+                  <div className="ready-row"><b>{shortName(tax, e)}</b>{days != null && <span className="mono cd">{p.expected ? '~' : ''}{days} day{days === 1 ? '' : 's'} to go</span>}</div>
                   <div className="muted" style={{ fontSize: 12, margin: '2px 0 6px' }}>{next ? `${next.label} · ${next.date}` : 'Exam date not published yet'}</div>
                   <Bar v={covPct} />
                   <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>{covPct}% of syllabus attempted at least once</div>
@@ -357,8 +404,9 @@ function FocusHome() {
           </div>
           <div className="card pad">
             <div className="sec-title">What's new for you</div>
-            {whatsNew.length ? (
+            {whatsNew.length || liveChangeRows.length ? (
               <div className="feed">
+                {liveChangeRows.map((c) => <div key={`${c.exam}|${c.text}`}><span className="when">{CHANGE_LABEL[c.kind]}</span><span>{c.text}</span></div>)}
                 {whatsNew.map((w) => <div key={w.exam}><span className="when">New</span><span><b>{w.delta}</b> new paper{w.delta === 1 ? '' : 's'} added for {shortName(tax, w.exam)}</span></div>)}
               </div>
             ) : <p className="muted">You're all caught up — nothing new since your last visit.</p>}

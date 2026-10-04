@@ -1,7 +1,7 @@
 /** What the home page says about an exam's timeline, as plain data: the "This phase" card, the "Coming up" list, the catalog tile line, what changed since the last
  * visit, and the shape of today's plan near the exam. Pure and tested; the components only draw it. */
 import { endOf, examPhase, mergeEvents, type ExamInfo, type ExamLive, type PhaseInfo } from './exams'
-import { PHASE, feeRange, fmtRange, inDays } from './examView'
+import { PHASE, dayWord, feeRange, fmtRange, inDays } from './examView'
 
 const DAY = 86_400_000
 const head = (label: string) => label.split(' (')[0] ?? label
@@ -98,4 +98,21 @@ export function arrangePlan(rows: PlanRow[], daysToExam: number | null): PlanRow
   const mock = by('mock'), weak = by('weak')
   const final = [mock && { ...mock, sub: `${mock.sub} · your final-month priority` }, weak, ...rows.filter((r) => !['mock', 'weak', 'resume'].includes(r.key))].filter((r): r is PlanRow => !!r)
   return final.length ? final : rows
+}
+
+/** The one-line "N days to <exam>" note on Practice / Mocks / Tests. Null when the exam has no dated exam start (nothing honest to say). */
+export function countdownLine(p: PhaseInfo, name: string): string | null {
+  if (p.daysToExam == null || !p.phase) return null
+  const n = p.daysToExam
+  const when = p.expected ? `about ${dayWord(n)}` : n === 0 ? 'today' : dayWord(n)
+  const tail = p.expected ? ' (estimate, not announced yet)' : p.tentative ? ' (tentative date)' : ''
+  return `${name}: ${p.expected ? when : n === 0 ? 'exam day' : `${when} to go`}${tail}${n > 0 && n <= 30 ? '. Full mocks and revision matter most now.' : ''}`
+}
+
+/** Dashboard pace: chapters still untouched against the days left. Null when there is nothing left to cover or no days left. */
+export function paceLine(done: number, total: number, days: number | null): string | null {
+  const left = total - done
+  if (days == null || days <= 0 || left <= 0) return null
+  const perWeek = Math.ceil((left * 7) / days)
+  return `${left} chapter${left === 1 ? '' : 's'} left to touch: about ${perWeek} a week covers them before the exam`
 }

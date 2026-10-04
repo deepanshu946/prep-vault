@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { arrangePlan, comingUp, liveChanges, snapOf, spotlight, tileLine, type PlanRow } from './examSpotlight'
+import { arrangePlan, comingUp, countdownLine, liveChanges, paceLine, snapOf, spotlight, tileLine, type PlanRow } from './examSpotlight'
 import { examPhase, type ExamInfo, type ExamLive } from './exams'
 
 const root = path.resolve(import.meta.dirname, '../../../content')
@@ -107,5 +107,25 @@ describe('arrangePlan', () => {
   })
   it('never returns an empty plan', () => {
     expect(arrangePlan([rows[0]!], 10)).toEqual([rows[0]])
+  })
+})
+
+describe('countdownLine and paceLine', () => {
+  it('says nothing without a dated exam start', () => {
+    expect(countdownLine(examPhase(info('ibps_po'), null, NOW), 'IBPS PO')).toBeNull()
+  })
+  it('an estimate is called an estimate; a near exam gets the final-month nudge', () => {
+    const est = countdownLine(examPhase(info('neet_ug'), live('neet_ug'), NOW), 'NEET UG')!
+    expect(est).toContain('about')
+    expect(est).toContain('estimate')
+    const near = countdownLine(examPhase(info('jee_main'), live('jee_main'), at('2027-01-01')), 'JEE Main')!
+    expect(near).toContain('to go')
+    expect(near).toContain('Full mocks')
+  })
+  it('pace needs days left and chapters left', () => {
+    expect(paceLine(10, 40, 60)).toBe('30 chapters left to touch: about 4 a week covers them before the exam')
+    expect(paceLine(40, 40, 60)).toBeNull()
+    expect(paceLine(10, 40, null)).toBeNull()
+    expect(paceLine(10, 40, 0)).toBeNull()
   })
 })

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
+import { ExamCountdownNote } from '../components/ExamCountdownNote'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
@@ -86,6 +87,7 @@ export function Tests() {
         <span className="eyebrow">Test series · {tax.exams[exam] ?? short}</span>
         <h1>Timed tests for {short}</h1>
         <p>Ready-made full-length and topic tests built from our practice questions, plus a builder for your own. Every test runs on a real clock, with the exam's own marking, and is scored the moment you submit.</p>
+        <ExamCountdownNote exam={exam} />
       </div>
       {canBuild && (
         <Link className="btn primary lg" to={`/tests/${exam}/new`}>
