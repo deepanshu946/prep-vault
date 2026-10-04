@@ -1674,3 +1674,90 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .filters.show .filters-done .btn{width:100%}
   .qrow{padding:12px}
 }
+
+
+/* ---------- exam page: key dates timeline, session cards, side card, section bar (all colours are the site's tokens) ---------- */
+.pill.now{background:var(--accent-soft);color:var(--accent-2)}
+.lead{color:var(--muted);font-size:13.5px;margin:6px 0 16px;max-width:68ch;line-height:1.55}
+.dsec{padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--hdr,56px) + 58px)}
+.dsec>h2{margin:0}
+.sub{font:600 11.5px/1.2 var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:20px 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+.plain-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.5}
+.num-r{text-align:right;font-variant-numeric:tabular-nums}
+.warn-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:7px 10px;margin-top:10px}
+.chart-wrap{overflow-x:auto}
+.chart-wrap svg{display:block;min-width:520px;width:100%;height:auto}
+
+.cdwrap{margin-top:14px}
+.cdwrap b.sm{font-size:17px;letter-spacing:-.01em}
+
+.anchor-bar{position:sticky;top:var(--hdr,56px);z-index:15;background:var(--bg);padding-block:9px;border-bottom:1px solid var(--line);margin-inline:calc(-1*var(--page-pad));padding-inline:var(--page-pad)}
+.anchor-bar .dash-tabs{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.anchor-bar .dash-tabs::-webkit-scrollbar{display:none}
+
+/* timeline: date column | rail | event */
+.rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rail li{display:grid;grid-template-columns:132px 22px minmax(0,1fr);grid-template-areas:"date dot body";column-gap:12px;padding-bottom:18px;position:relative}
+.rail li:last-child{padding-bottom:0}
+.rail li::before{content:"";position:absolute;left:calc(132px + 12px + 10px);top:18px;bottom:-2px;width:2px;background:var(--line)}
+.rail li:last-child::before{display:none}
+.r-date{grid-area:date;text-align:right;padding-top:1px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.r-date b{display:block;font-size:13px;font-weight:600;color:var(--ink);line-height:1.35}
+.r-date span{font-size:11.5px;color:var(--faint)}
+.r-dot{grid-area:dot;width:14px;height:14px;border-radius:50%;margin:3px 0 0 3px;background:var(--surface);border:2px solid var(--line-2);position:relative;z-index:1}
+.rail li.confirmed .r-dot{border-color:var(--accent);background:var(--accent)}
+.rail li.tentative .r-dot{border-color:var(--warn);background:var(--warn-soft)}
+.rail li.expected .r-dot{border:2px dashed var(--line-2);background:var(--surface)}
+.rail li.done .r-dot{border-color:var(--ok);background:var(--ok)}
+.rail li.postponed .r-dot{border-color:var(--bad);background:var(--bad-soft)}
+.rail li.on .r-dot{box-shadow:0 0 0 4px var(--accent-soft)}
+.rail li.past .r-body,.rail li.past .r-date{opacity:.62}
+.r-body{grid-area:body;min-width:0;display:flex;flex-direction:column;gap:5px}
+.r-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.r-top b{font-size:14.5px;font-weight:600}
+.r-meta{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.r-meta a{color:var(--accent);text-decoration:none}
+.r-meta a:hover{text-decoration:underline}
+.why summary{cursor:pointer;color:var(--accent);list-style:none}
+.why summary::-webkit-details-marker{display:none}
+.why[open]{flex-basis:100%}
+.why p{margin:6px 0 0;max-width:62ch;color:var(--muted);font-size:12.5px;line-height:1.55}
+@media (max-width:600px){
+  .rail li{grid-template-columns:22px minmax(0,1fr);grid-template-areas:"dot date" "dot body";column-gap:10px}
+  .rail li::before{left:10px}
+  .r-date{text-align:left;display:flex;gap:6px;align-items:baseline;padding-bottom:3px}
+}
+
+/* "My session": selectable cards, the same selected look as .exam-tile.mine */
+.sess-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:0 0 20px}
+.sess-card{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
+.sess-card:hover{border-color:var(--accent)}
+.sess-card[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.sess-card .sc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.sess-card b{font-size:14px;font-weight:600}
+.sess-card .sc-win{font:600 12.5px var(--mono);color:var(--accent-2)}
+.sess-card .sc-chk{font:600 11px var(--mono);color:var(--accent-2);opacity:0}
+.sess-card[aria-pressed="true"] .sc-chk{opacity:1}
+
+/* side card: labelled groups, label/value rows */
+.side-card{padding:0;overflow:hidden;top:calc(var(--hdr,56px) + 70px)}
+.sc-sec{padding:16px 18px;border-top:1px solid var(--line)}
+.sc-sec:first-child{border-top:0}
+.sc-sec .sub{margin:0 0 10px}
+.sc-next b{display:block;font:600 17px/1.25 var(--mono);letter-spacing:-.02em;color:var(--ink)}
+.sc-next span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.sc-next .pill{display:inline-flex;margin-top:8px}
+.kv{margin:0;display:flex;flex-direction:column}
+.kv>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+.kv>div:first-child{border-top:0;padding-top:0}
+.kv dt{font-size:12px;color:var(--faint)}
+.kv dd{margin:0;font-size:13.5px;line-height:1.45}
+.kv.wide>div{grid-template-columns:110px minmax(0,1fr)}
+@media (max-width:560px){.kv.wide>div{grid-template-columns:1fr;gap:3px}}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sc-src summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.sc-src .src-list{margin-top:8px}
+@media (max-width:980px){.side-card{position:static}}
+.detail-grid>.grid>.dsec:first-child{padding-top:0;border-top:0}

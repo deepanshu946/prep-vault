@@ -3,7 +3,10 @@ import { Link, Navigate, useParams } from 'react-router'
 import { useApp, useOwnedExams } from '../state'
 import { Loading, PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
-import { hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
+import { examPhase, hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
+import { PHASE, clipFact } from '../lib/examView'
+import { useExamLive } from '../lib/useExamLive'
+import { ApplySection, CountdownTiles, DatesSection, PrepareSection, RelatedChips, ResultsSection, SectionBar, SideCard, hasApply } from '../components/ExamSections'
 import { Catalog } from '../components/Catalog'
 import { paperTitle } from '../lib/content'
 import { PACK_PRICE_INR, TRIAL_DAYS } from '../lib/paywall'
@@ -29,47 +32,66 @@ export function ExamsCatalog() {
   )
 }
 
-/** /exams/:id: full editorial info for the exam, merged with this site's live pattern/syllabus/papers when it has content. */
+/** /exams/:id: full editorial info for the exam, merged with this site's live pattern/syllabus/papers when it has content, and with the live timeline (content/live) when it has one. */
 export function ExamDetail() {
   const { id = '' } = useParams()
-  const { index } = useApp()
+  const { index, data, setSession } = useApp()
   const owned = useOwnedExams()
   const [info, setInfo] = useState<ExamInfo | null>(null)
   const [notFound, setNotFound] = useState(false)
+  const [names, setNames] = useState<Record<string, string>>({})
+  const live = useExamLive(id)
   useTitle(info ? `${info.name} syllabus, pattern & practice` : undefined)
 
   useEffect(() => {
     setInfo(null); setNotFound(false)
     loadExamInfo(id).then(setInfo, () => setNotFound(true))
   }, [id])
+  useEffect(() => { loadExamsCatalog().then((c) => setNames(Object.fromEntries(c.exams.map((e) => [e.id, e.name])))) }, [])
 
   if (!index) return null
   if (notFound) return <Navigate to="/exams" replace />
   if (!info) return <Loading what="Loading exam" />
 
-  const live = hasPractice(index, id)
-  const papers = index.papers.filter((p) => p.exam === id)
+  const now = Date.now()
+  const p = examPhase(info, live, now, data?.profile.sessions?.[id])
+  const sessionLabel = (live?.sessions?.length ?? 0) > 1 ? live!.sessions!.find((s) => s.key === p.session)?.label : undefined
+  const liveP = hasPractice(index, id)
+  const papers = index.papers.filter((x) => x.exam === id)
   const latest = papers[0]
-  const qCount = Object.values(index.counts[id] ?? {}).reduce((s, c) => s + c.n, 0)
   const isOwned = owned.includes(id)
-  const next = nextEvent(info)
+  const legacyNext = nextEvent(info)
   const faq = examFaq(info)
   const neg = (m: number[], f = 0) => (f ? m.map((x) => `−${fmtMarks(x * f)}`).join(' or ') : '0')
+  const hasDates = p.events.length > 0 || !!info.timeline?.events?.some((e) => e.date)
+  const hasPattern = (liveP && !!latest) || !!info.pattern?.papers?.length
+  const sections = [
+    { id: 'overview', label: 'Overview', show: true },
+    { id: 'dates', label: 'Dates', show: hasDates },
+    { id: 'apply', label: 'Apply', show: hasApply(info) },
+    { id: 'pattern', label: 'Pattern', show: hasPattern },
+    { id: 'syllabus', label: 'Syllabus', show: liveP || !!info.syllabus?.length },
+    { id: 'prepare', label: 'Prepare', show: !!info.prep },
+    { id: 'results', label: 'Results & cutoffs', show: !!info.past_stats?.length },
+    { id: 'practice', label: 'Practice', show: liveP && papers.length > 0 },
+  ].filter((s) => s.show)
 
   return (
     <div className="grid" style={{ gap: 24 }}>
-      <div className="detail-hero">
+      <div className="detail-hero" id="overview">
         <div>
           <span className="eyebrow">{info.category}{info.conducting_body ? ` · ${info.conducting_body}` : ''}</span>
           <h1>{info.name}</h1>
           {info.full_name && info.full_name !== info.name && <div className="full">{info.full_name}{info.purpose ? ` — ${info.purpose}` : ''}</div>}
           <div className="detail-tags">
-            <span className={`pill ${live ? 'ok' : 'warnp'}`}>{live ? 'Practice available' : 'Info only — practice coming soon'}</span>
-            {live && <span className="pill">{papers.length} paper{papers.length === 1 ? '' : 's'} on site</span>}
+            <span className={`pill ${liveP ? 'ok' : 'warnp'}`}>{liveP ? 'Practice available' : 'Info only — practice coming soon'}</span>
+            {liveP && <span className="pill">{papers.length} paper{papers.length === 1 ? '' : 's'} on site</span>}
+            {p.phase ? <span className={`pill ${PHASE[p.phase].tone}`}>{PHASE[p.phase].label}</span> : live ? <span className="pill">Date not announced</span> : null}
             {info.official_website && <a href={info.official_website} target="_blank" rel="noreferrer">{info.official_website.replace(/^https?:\/\//, '')} ↗</a>}
           </div>
+          {(p.exam || live) && <CountdownTiles p={p} sessionLabel={sessionLabel} />}
         </div>
-        {live && (
+        {liveP && (
           <div className="detail-cta">
             <Link className="btn primary lg" to={`/practice/${id}`}>Start free practice →</Link>
             {!isOwned && <Link className="btn lg" to={`/exams/${id}/unlock`}>Unlock full exam</Link>}
@@ -79,21 +101,32 @@ export function ExamDetail() {
       </div>
 
       <div className="qf">
-        {info.conducting_body && <div><div className="l">Conducted by</div><div className="v">{info.conducting_body}</div></div>}
-        {info.level && <div><div className="l">Level</div><div className="v">{info.level}</div></div>}
-        {info.frequency && <div><div className="l">Frequency</div><div className="v">{info.frequency}</div></div>}
-        {info.mode && <div><div className="l">Mode</div><div className="v">{info.mode}</div></div>}
-        {info.approx_applicants && <div><div className="l">Applicants</div><div className="v">{info.approx_applicants}</div></div>}
-        {info.seats_or_vacancies && <div><div className="l">Seats</div><div className="v">{info.seats_or_vacancies}</div></div>}
-        {info.languages?.length && <div><div className="l">Languages</div><div className="v">{info.languages.length > 2 ? `${info.languages.slice(0, 2).join(', ')} +${info.languages.length - 2}` : info.languages.join(', ')}</div></div>}
+        {[['Conducted by', clipFact(info.conducting_body)], ['Mode', clipFact(info.mode)], ['Frequency', clipFact(info.frequency)], ['Applicants', clipFact(info.approx_applicants)]]
+          .filter(([, v]) => v).map(([l, v]) => <div key={l}><div className="l">{l}</div><div className="v" style={{ fontSize: 13, lineHeight: 1.35 }}>{v}</div></div>)}
       </div>
 
+      <SectionBar items={sections} />
+
       <div className="detail-grid">
-        <div className="grid" style={{ gap: 28 }}>
-          {live && latest ? (
-            <div className="dsec">
+        <div className="grid" style={{ gap: 30 }}>
+          {p.events.length > 0 ? (
+            <DatesSection info={info} live={live} p={p} now={now} onPick={(k) => setSession(id, k)} />
+          ) : info.timeline?.events?.some((e) => e.date) ? (
+            <div className="dsec" id="dates">
+              <h2>Timeline{info.timeline.cycle ? ` · ${info.timeline.cycle} cycle` : ''}</h2>
+              <div className="tl">
+                {info.timeline.events.filter((e) => e.date).map((e) => <div key={e.event}><span>{e.event}</span><span className="dt">{e.date}</span></div>)}
+              </div>
+              {info.timeline.typical_months && <p className="fine" style={{ marginTop: 8 }}>{info.timeline.typical_months}</p>}
+            </div>
+          ) : null}
+
+          {hasApply(info) && <ApplySection info={info} />}
+
+          {liveP && latest ? (
+            <div className="dsec" id="pattern">
               <h2>Pattern &amp; marking</h2>
-              <p className="fine" style={{ marginBottom: 8 }}>From the {paperTitle(latest)} paper on this site.</p>
+              <p className="lead">From the {paperTitle(latest)} paper on this site.</p>
               <div className="tscroll">
                 <table className="pattern">
                   <thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Marks each</th><th>Negative</th></tr></thead>
@@ -115,40 +148,42 @@ export function ExamDetail() {
               </div>
             </div>
           ) : info.pattern?.papers?.length ? (
-            <div className="dsec">
+            <div className="dsec" id="pattern">
               <h2>Pattern &amp; marking</h2>
-              {info.pattern.papers.map((p) => (
-                <div key={p.name} style={{ marginBottom: 14 }}>
-                  <p style={{ fontWeight: 600, marginBottom: 6 }}>{p.name}</p>
+              <p className="lead">Papers, sections and marking, from the organiser's bulletin.</p>
+              {info.pattern.papers.map((pp) => (
+                <div key={pp.name} style={{ marginBottom: 14 }}>
+                  <p style={{ fontWeight: 600, marginBottom: 6 }}>{pp.name}</p>
                   <p className="muted" style={{ fontSize: 13, marginBottom: 8 }}>
-                    {[p.duration_min && `${p.duration_min} min`, p.total_questions && `${p.total_questions} questions`, p.total_marks && `${p.total_marks} marks`].filter(Boolean).join(' · ')}
+                    {[pp.duration_min && `${pp.duration_min} min`, pp.total_questions && `${pp.total_questions} questions`, pp.total_marks && `${pp.total_marks} marks`].filter(Boolean).join(' · ')}
                   </p>
-                  {p.sections?.length ? (
+                  {pp.sections?.length ? (
                     <div className="tscroll">
                       <table className="pattern">
                         <thead><tr><th>Section</th><th>Questions</th><th>Marks</th></tr></thead>
-                        <tbody>{p.sections.map((s) => <tr key={s.name}><td>{s.name}{s.notes ? <span className="fine"><br />{s.notes}</span> : null}</td><td>{s.questions ?? '—'}</td><td>{s.marks ?? '—'}</td></tr>)}</tbody>
+                        <tbody>{pp.sections.map((s) => <tr key={s.name}><td>{s.name}{s.notes ? <span className="fine"><br />{s.notes}</span> : null}</td><td>{s.questions ?? '—'}</td><td>{s.marks ?? '—'}</td></tr>)}</tbody>
                       </table>
                     </div>
                   ) : null}
-                  {p.marking && (p.marking.correct != null || p.marking.wrong != null) ? (
+                  {pp.marking && (pp.marking.correct != null || pp.marking.wrong != null) ? (
                     // marking.correct/wrong are numbers for simple exams but free-form strings for many others
                     // (e.g. GATE's "1 or 2" / "-1/3 (1-mark MCQ), -2/3 (2-mark MCQ)") — never assume they're numeric
-                    <p className="fine" style={{ marginTop: 6 }}>+{p.marking.correct ?? 0} correct, {p.marking.wrong ?? '0'} wrong{p.marking.notes ? ` · ${p.marking.notes}` : ''}</p>
+                    <p className="fine" style={{ marginTop: 6 }}>+{pp.marking.correct ?? 0} correct, {pp.marking.wrong ?? '0'} wrong{pp.marking.notes ? ` · ${pp.marking.notes}` : ''}</p>
                   ) : null}
                 </div>
               ))}
             </div>
           ) : null}
 
-          {live ? (
-            <div className="dsec">
+          {liveP ? (
+            <div className="dsec" id="syllabus">
               <div className="sec-title"><span>Syllabus</span><span className="row" style={{ gap: 14, fontSize: 12, color: 'var(--muted)', fontWeight: 400 }}><span>solved / total</span><span>accuracy</span></span></div>
               <SyllabusTree exam={id} />
             </div>
           ) : info.syllabus?.length ? (
-            <div className="dsec">
+            <div className="dsec" id="syllabus">
               <h2>Syllabus</h2>
+              <p className="lead">Units by subject. Open a subject to see its units.</p>
               <div className="tree2">
                 {info.syllabus.map((s) => (
                   <details key={s.section}>
@@ -160,74 +195,27 @@ export function ExamDetail() {
             </div>
           ) : null}
 
-          {info.timeline?.events?.length ? (
-            <div className="dsec">
-              <h2>Timeline{info.timeline.cycle ? ` · ${info.timeline.cycle} cycle` : ''}</h2>
-              <div className="tl">
-                {info.timeline.events.filter((e) => e.date).map((e) => <div key={e.event}><span>{e.event}</span><span className="dt">{e.date}</span></div>)}
-              </div>
-              {info.timeline.typical_months && <p className="fine" style={{ marginTop: 8 }}>{info.timeline.typical_months}</p>}
-            </div>
-          ) : null}
+          <PrepareSection info={info} />
+          <ResultsSection info={info} />
 
-          {live && papers.length > 0 && (
-            <div className="dsec">
+          {liveP && papers.length > 0 && (
+            <div className="dsec" id="practice">
               <div className="sec-title"><span>Practice on Prep Vault</span><Link to="/mocks">See all mocks →</Link></div>
               <PaperList papers={papers.slice(0, 6)} />
             </div>
           )}
 
           {faq.length > 0 && (
-            <div className="dsec">
+            <div className="dsec" id="faq">
               <h2>Frequently asked questions</h2>
               <div className="faq">{faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
             </div>
           )}
+
+          {!!info.related?.some((r) => names[r]) && <RelatedChips ids={info.related} names={names} />}
         </div>
 
-        <aside>
-          <div className="card pad side-card">
-            {(info.eligibility || info.application_fee) && (
-              <>
-                <h4 style={{ fontSize: 14, marginBottom: 10 }}>Eligibility &amp; fee</h4>
-                <dl className="eligrid">
-                  {info.eligibility?.education && <div><dt>Education</dt><dd>{info.eligibility.education}</dd></div>}
-                  {info.eligibility?.age && <div><dt>Age limit</dt><dd>{info.eligibility.age}</dd></div>}
-                  {info.eligibility?.attempts && <div><dt>Attempts</dt><dd>{info.eligibility.attempts}</dd></div>}
-                  {info.eligibility?.nationality && <div><dt>Nationality</dt><dd>{info.eligibility.nationality}</dd></div>}
-                  {info.application_fee && <div><dt>Fee</dt><dd>{info.application_fee}</dd></div>}
-                </dl>
-              </>
-            )}
-            {next && (
-              <>
-                <h4 style={{ fontSize: 14, margin: '18px 0 8px' }}>Next up</h4>
-                <p className="muted" style={{ fontSize: 13 }}>{next.label} · <span className="mono">{next.date}</span></p>
-              </>
-            )}
-            {info.selection_process && (
-              <>
-                <h4 style={{ fontSize: 14, margin: '18px 0 10px' }}>Selection</h4>
-                <p className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>{info.selection_process}</p>
-              </>
-            )}
-            {info.cutoff_notes && (
-              <>
-                <h4 style={{ fontSize: 14, margin: '18px 0 10px' }}>Cutoff</h4>
-                <p className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>{info.cutoff_notes}</p>
-              </>
-            )}
-            {info.sources?.length ? (
-              <>
-                <h4 style={{ fontSize: 14, margin: '18px 0 8px' }}>Sources</h4>
-                <div className="src-list">
-                  {info.sources.slice(0, 3).map((s) => <div key={s}>{s.replace(/^https?:\/\//, '')}</div>)}
-                  {info.last_verified && <div style={{ marginTop: 4 }}>last verified {info.last_verified}</div>}
-                </div>
-              </>
-            ) : null}
-          </div>
-        </aside>
+        <SideCard info={info} p={p} now={now} legacyNext={legacyNext ? { label: legacyNext.label, date: legacyNext.date } : null} />
       </div>
     </div>
   )

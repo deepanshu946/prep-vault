@@ -18,6 +18,8 @@ interface App {
   /** "I've verified my email": re-reads the account, then refreshes access so the trial can start. */
   recheckEmail(): Promise<void>
   setTargets(t: string[]): void
+  /** Pick which session of a multi-session exam you sit (JEE Main Jan/Apr): the countdown and plan follow it. */
+  setSession(exam: string, key: string): void
   /** Set when the last answers just took today's count past the daily goal; Celebration shows it, then calls `clearCelebrate`. */
   celebrate: boolean
   /** A short confirmation at the bottom of the screen ('Bookmarked'), with an optional Undo. */
@@ -126,6 +128,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!data) return
       edited()
       const profile = { ...data.profile, targets }
+      setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
+    },
+    setSession(exam, key) {
+      if (!data) return
+      edited()
+      const profile = { ...data.profile, sessions: { ...data.profile.sessions, [exam]: key } }
       setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
     },
     setName(n) {

@@ -123,7 +123,7 @@ export function localBackend(): Backend {
     async deleteMyData(uid, keep) {
       for (const k of Object.keys(localStorage)) if (k.startsWith(mkey(uid, ''))) localStorage.removeItem(k)
       const { attempts: _, ...d } = emptyData(keep.name)
-      set(key(uid), { ...d, profile: { name: keep.name, targets: keep.targets }, notes: [] })
+      set(key(uid), { ...d, profile: { name: keep.name, targets: keep.targets, ...(keep.sessions ? { sessions: keep.sessions } : {}) }, notes: [] })
     },
     addAttempts,
     async setBookmark(uid, b, on) { write(uid, (d) => { d.bookmarks = d.bookmarks.filter((x) => x.qid !== b.qid).concat(on ? [b] : []) }) },
@@ -209,7 +209,7 @@ export async function firebaseBackend(): Promise<Backend> {
         const docs = (await F.getDocs(col(uid, name))).docs
         for (let i = 0; i < docs.length; i += 400) { const b = F.writeBatch(db); docs.slice(i, i + 400).forEach((d) => b.delete(d.ref)); await b.commit() }
       }
-      await F.setDoc(F.doc(db, 'users', uid), clean({ name: keep.name, targets: keep.targets, goal: 0, stats: emptyStats() })) // no merge: replaces the old stats
+      await F.setDoc(F.doc(db, 'users', uid), clean({ name: keep.name, targets: keep.targets, sessions: keep.sessions, goal: 0, stats: emptyStats() })) // no merge: replaces the old stats
     },
     async addAttempts(uid, list) {
       if (bufUid && bufUid !== uid) await buf.flush()
@@ -238,13 +238,14 @@ export async function migrateGuestData(b: Backend, uid: string): Promise<void> {
   try { if (localStorage.getItem(MERGED_KEY(uid))) return } catch { return }
   let guest: UserData
   try { guest = await localBackend().load('local') } catch { return }
-  const hasGuestData = guest.attempts.length || guest.bookmarks.length || guest.mocks.length || guest.notes?.length || guest.profile.targets.length
+  const hasGuestData = guest.attempts.length || guest.bookmarks.length || guest.mocks.length || guest.notes?.length || guest.profile.targets.length || Object.keys(guest.profile.sessions ?? {}).length
   if (!hasGuestData) { try { localStorage.setItem(MERGED_KEY(uid), '1') } catch {}; return }
   const existing = await b.load(uid)
   await b.saveProfile(uid, {
     name: existing.profile.name,
     targets: [...new Set([...existing.profile.targets, ...guest.profile.targets])],
     goal: existing.profile.goal ?? guest.profile.goal,
+    sessions: { ...guest.profile.sessions, ...existing.profile.sessions },
   })
   if (guest.attempts.length) await b.addAttempts(uid, guest.attempts)
   for (const bm of guest.bookmarks) await b.setBookmark(uid, bm, true)
