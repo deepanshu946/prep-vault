@@ -135,3 +135,5 @@ evidence of the past dates. Window = the span the same event covered in the last
 the month if wider). The site always shows it as "Expected", never as a date, and it never triggers the stale warning. If timing is irregular, add **no** event
 (or `start: null`): it reads "not announced yet". `tentative` is different: the organiser published it but said it may change (e.g. NTA's calendar).
 When the official date arrives, replace the event (status `confirmed`/`tentative`, new source). Validator: `expected` needs a window and a `basis`.
+
+**Keeping it fresh.** `python3 tools/exam_freshness.py` lists the overlays that need re-checking (verified more than 45 days ago with a date within 60 days, a tentative/expected date within 30 days, or a date that has passed but is not `done`). For each one, open the event's `source_url` and the exam's official notice page, update `content/live/<id>.json` (new status, `previous`, a notice, `verified_at`), run `python3 tools/exams_validate.py`, and open a PR. Whoever merges runs `tools/publish_exam_live.py`; the checker never publishes.
