@@ -12,6 +12,7 @@ grows slower than the bank, so a small bank still gets tests and a huge one is n
     "mixed topics" tests: the same rule on the pooled questions of the chapters too small for their own tests, per subject
     full-length  (n = the exam's bank questions): k=3, cap=30%: floor(U / paper size) tests, each shaped like the exam's latest paper
     mini mocks   (only while there is no full test): floor(U / 30) tests of 30 questions, the paper scaled down
+    caps: at most MAX_FULL (50) full / mini tests per exam and MAX_TOPIC (5) topic tests per chapter (or per subject's mixed group), whatever the bank size
 Usage: python3 tools/build_tests.py [--check]   (--check only validates the saved files, writes nothing)
 """
 import hashlib, json, math, re, sys
@@ -25,6 +26,7 @@ OUT = CONTENT / "tests"
 
 TOPIC_SIZE, MINI_SIZE, MIN_TEST = 20, 30, 10
 TOPIC_K, TOPIC_CAP, FULL_K, FULL_CAP, EXP = 1.5, 0.5, 3.0, 0.3, 0.7
+MAX_FULL, MAX_TOPIC = 50, 5  # hard caps per exam (full tests) and per chapter / mixed group (topic tests), however big the bank gets
 PRACTICE_SIZE, PRACTICE_MIN = 60, 90  # exams with no past paper yet: a plain 60-question, +1/no-negative practice pattern
 
 
@@ -248,7 +250,7 @@ def generate(exam, pool, tpl_full, tax, existing, added):
 
     def target_for(n, size=TOPIC_SIZE):
         u = budget(n, TOPIC_K, TOPIC_CAP)
-        return (0, 0) if u < MIN_TEST else ((1, int(u)) if u < size else (int(u // size), size))
+        return (0, 0) if u < MIN_TEST else ((1, int(u)) if u < size else (min(MAX_TOPIC, int(u // size)), size))
 
     thin = defaultdict(list)
     for (s, c), qs in sorted(by_ch.items()):
@@ -290,7 +292,7 @@ def generate(exam, pool, tpl_full, tax, existing, added):
         return picks
 
     if S >= 2 * MIN_TEST:
-        k_target = int(u // S)
+        k_target = min(MAX_FULL, int(u // S))
         n = full_have
         while n < k_target:
             picks = fill(tpl_full, f"full-{n + 1}")
@@ -304,7 +306,7 @@ def generate(exam, pool, tpl_full, tax, existing, added):
             report.append(f"new full-{n} ({tests[-1]['n']} questions)")
         full_have = n
     if full_have == 0 and S > MINI_SIZE:
-        m_target = int(u // MINI_SIZE)
+        m_target = min(MAX_FULL, int(u // MINI_SIZE))
         mini = scale(tpl_full, MINI_SIZE)
         n = mini_have
         while n < m_target:
