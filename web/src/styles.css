@@ -1718,10 +1718,10 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 @media (max-width:560px){.xhero{padding:20px 18px}.xhero h1{font-size:28px}}
 
 /* tabs inside a section: the site's segmented control */
-.tabbar{overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
-.tabbar::-webkit-scrollbar{display:none}
-.tabbar .seg{flex-wrap:nowrap}
-.tabbar .seg button{white-space:nowrap;cursor:pointer}
+.sectabs{overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
+.sectabs::-webkit-scrollbar{display:none}
+.sectabs .seg{flex-wrap:nowrap}
+.sectabs .seg button{white-space:nowrap;cursor:pointer}
 .tabpanel{min-width:0}
 
 /* facts: label in a fixed column, value beside it; every row lines up however long the text is */

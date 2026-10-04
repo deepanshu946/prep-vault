@@ -35,7 +35,7 @@ function Tabs({ label, items, initial }: { label: string; items: { id: string; l
   const active = items.find((i) => i.id === cur) ?? items[0]!
   return (
     <div className="tabbed">
-      <div className="tabbar"><div className="seg" role="tablist" aria-label={label}>
+      <div className="sectabs"><div className="seg" role="tablist" aria-label={label}>
         {items.map((i) => <button key={i.id} type="button" role="tab" aria-selected={i.id === active.id} className={i.id === active.id ? 'on' : ''} onClick={() => setCur(i.id)}>{i.label}</button>)}
       </div></div>
       <div className="tabpanel" role="tabpanel">{active.body}</div>
