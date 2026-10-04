@@ -111,7 +111,11 @@ export interface MockSession {
   answers: Record<string, Response>; marked: string[]; visited: string[]; timeMs: Record<string, number>; cur: number
   submittedAt?: number; result?: MockResult
 }
-export interface Profile { name: string; targets: string[]; /** Daily question goal; absent until the student sets one. */ goal?: number }
+export interface Profile {
+  name: string; targets: string[]
+  /** Daily question goal; absent until the student sets one. */ goal?: number
+  /** The session of a multi-session exam the student sits (exam id -> session key from content/live/<exam>.json). Absent = the next upcoming one. */ sessions?: Record<string, string>
+}
 /** What the viewer may open, as decided by the server (GET /api/me): exams they bought, and when their free trial ends (ms, 0 = none). */
 export interface Access { exams: string[]; trialEndsAt: number }
 /** Running totals kept on users/{uid}: per "subject/chapter/subtopic" counts, plus every day (YYYY-MM-DD) with an attempt. */

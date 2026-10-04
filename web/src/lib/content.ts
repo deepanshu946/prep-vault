@@ -1,5 +1,6 @@
 import { allQids, buildDoc, type TestDoc } from './customTest'
-import type { ContentFile, ContentIndex, CustomRun, Meta, PoolFile, Question, TestFile } from './types'
+import type { ExamLive } from './exams'
+import type { ContentFile,ContentIndex, CustomRun, Meta, PoolFile, Question, TestFile } from './types'
 
 const env = import.meta.env
 /** 'supabase': questions from Supabase, images from R2 (see tools/publish_supabase.py). Default: static files under /content. */
@@ -62,6 +63,19 @@ async function questionDocs(w: Where): Promise<Question[]> {
     : await rows<{ doc: Question }>(`questions_public?select=doc&${publicFilter(w)}&order=seq`)
   return got.map((r) => r.doc)
 }
+/** The live overlay for one exam (dates, status, notices), or null when there is none or it cannot be fetched: callers then use the exam file's own timeline.
+ * Supabase `exam_live` is the fresh copy (public read, updated by tools/publish_exam_live.py without a deploy); the static /content/live file is the
+ * snapshot from the last deploy. Never throws, so a Supabase outage cannot break an exam page. */
+export const loadExamLive = (exam: string): Promise<ExamLive | null> => cached(`live:${exam}`, async () => {
+  if (SB) {
+    try {
+      const [row] = await rows<{ doc: ExamLive }>(`exam_live?select=doc&exam=eq.${eq(exam)}&order=exam`)
+      if (row) return row.doc
+    } catch { /* fall through to the snapshot */ }
+  }
+  return get<ExamLive>(`live/${exam}.json`).catch(() => null)
+})
+
 /** file -> meta for every paper (a couple hundred small rows, fetched once). */
 const metas = () => cached('sb:metas', async () => Object.fromEntries((await rows<{ file: string; meta: Meta }>('papers?select=file,meta&order=file')).map((r) => [r.file, r.meta])))
 
