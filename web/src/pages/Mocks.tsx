@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTitle } from '../lib/useTitle'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
+import { ExamCountdownNote } from '../components/ExamCountdownNote'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
@@ -26,7 +27,8 @@ export function Mocks() {
   const access = useAccess()
   const targets = useTargets()
   const [find, setFind] = useState(''), [status, setStatus] = useState<MockStatus | 'locked' | ''>(''), [year, setYear] = useState(''), [sort, setSort] = useState<MockSort>('newest')
-  const [tab, setTab] = useState(useActiveExam() ?? 'all') // opens on the focus exam; "All exams" shows the rest of your exams
+  const active = useActiveExam()
+  const [tab, setTab] = useState(active ?? 'all') // opens on the focus exam; "All exams" shows the rest of your exams
   if (!index || !data) return null
   const tax = index.taxonomy
   const exams = targets.filter((e) => index.papers.some((p) => p.exam === e))
@@ -47,6 +49,7 @@ export function Mocks() {
         <span className="eyebrow">PYQ mock tests</span>
         <h1>Full papers, real timer</h1>
         <p>Every paper runs with its own clock, section pattern and negative marking, exactly as the exam does. Answers save as you go, and the paper is scored the moment you submit.</p>
+        <ExamCountdownNote exam={tab === 'all' ? active : tab} />
       </div>
 
       {running && runPaper && (

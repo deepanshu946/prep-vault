@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
+import { ExamCountdownNote } from '../components/ExamCountdownNote'
 import { useUnlockGate } from '../components/gateContext'
 import { Question } from '../components/Question'
 import { Select } from '../components/Select'
@@ -118,7 +119,7 @@ function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
   return (
     <>
       {kind && <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">Practice</Link> › <Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link> › <b>{KINDS[kind].name}</b></div>}
-      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h1>{index.taxonomy.exams[exam]}</h1></div>
+      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h1>{index.taxonomy.exams[exam]}</h1><ExamCountdownNote exam={exam} /></div>
       <PracticeSearch exam={exam} kind={kind} />
       {tabs.length > 1 && (
         <nav className="tabs" aria-label="Your exams">
