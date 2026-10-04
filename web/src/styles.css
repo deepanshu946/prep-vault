@@ -1875,6 +1875,11 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 .excat-next{font-size:12.5px;color:var(--accent-2);margin-top:6px}
 
 /* home: the "This phase" card under the greeting */
+.hello-stats{flex-wrap:wrap}
+.hello-stats .cd-tile{background:var(--accent-soft)}
+.hello-stats .cd-tile b{color:var(--accent-2)}
+.spot{background:radial-gradient(420px 160px at 100% 0,color-mix(in srgb,var(--accent) 8%,transparent),transparent 70%),var(--surface);box-shadow:var(--sh-1)}
+.spot .eyebrow{color:var(--accent-2);font-weight:600}
 .spot h3{font:600 18px/1.25 var(--serif)}
 .spot p{color:var(--muted);font-size:13.5px;max-width:70ch}
 .spot .row{margin-top:12px;gap:10px}

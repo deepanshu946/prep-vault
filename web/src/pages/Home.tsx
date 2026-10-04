@@ -330,7 +330,7 @@ function FocusHome() {
             </div>
           </div>
           <div className="hello-stats">
-            {p.daysToExam != null && <div><b>{p.expected ? '~' : ''}{p.daysToExam}</b><span>days to {shortName(tax, exam)}</span></div>}
+            {p.daysToExam != null && <div className="cd-tile"><b>{p.expected ? '~' : ''}{p.daysToExam}</b><span>days to {shortName(tax, exam)}</span></div>}
             <div><b>{streak(data.attempts).current}</b><span>day streak</span></div>
             <div><b>{data.attempts.filter((a) => a.at > Date.now() - 7 * DAY).length}</b><span>answers this week</span></div>
             <div><b>{latest.size}</b><span>solved in {shortName(tax, exam)}</span></div>
