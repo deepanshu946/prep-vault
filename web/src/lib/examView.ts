@@ -19,6 +19,8 @@ export function fmtRange(e: { start: number; end: number }) {
 export const verifiedDay = (iso?: string | null) => (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) ? fmtDay(Date.parse(`${iso}T00:00:00+05:30`)) : iso ?? '')
 /** Any ISO date inside a sentence, written for a reader: "extended from 2026-04-06" -> "extended from 6 Apr 2026". */
 export const inWords = (s: string) => s.replace(/\b\d{4}-\d{2}-\d{2}\b/g, (d) => fmtDay(Date.parse(`${d}T00:00:00+05:30`)))
+/** Day number and short month name in India: the date block of a "Coming up" row. */
+export const dayMonth = (ts: number) => { const a = ist(ts); return { d: a.d, m: MON[a.m] as string } }
 export const dayWord = (n: number) => (n === 0 ? 'today' : `${n} day${n === 1 ? '' : 's'}`)
 /** "in 24 days" / "now" for a start date relative to `now`. */
 export const inDays = (ts: number, now: number) => { const n = Math.ceil((ts - now) / DAY); return n <= 0 ? 'now' : `in ${dayWord(n)}` }

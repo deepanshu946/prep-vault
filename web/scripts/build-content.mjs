@@ -19,6 +19,12 @@ const PRIVATE = ['sources.json', 'reviews.json', 'review_queue.json', 'correctio
 const HEAVY = ['img', 'pyq', 'bank']
 fs.cpSync(SRC, DST, { recursive: true, filter: (f) => { const rel = path.relative(SRC, f); return !PRIVATE.includes(rel) && !(SLIM && HEAVY.includes(rel.split(path.sep)[0])) } })
 
+// One file with every exam's live overlay (content/live/<exam>.json), so the home page and the catalog can show "coming up" for all exams in one request.
+const liveDir = path.join(SRC, 'live')
+const liveAll = Object.fromEntries(fs.existsSync(liveDir) ? fs.readdirSync(liveDir).filter((f) => f.endsWith('.json')).sort().map((f) => [f.replace(/\.json$/, ''), JSON.parse(fs.readFileSync(path.join(liveDir, f), 'utf8'))]) : [])
+fs.mkdirSync(path.join(DST, 'live'), { recursive: true })
+fs.writeFileSync(path.join(DST, 'live', '_all.json'), JSON.stringify(liveAll))
+
 // Only images a published question shows are deployed: drafts and the unused whole-question scans would push the site past the host's 20,000-file limit.
 const usedImgs = new Set()
 const collectImgs = (v) => {

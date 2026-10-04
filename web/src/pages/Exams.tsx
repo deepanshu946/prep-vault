@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router'
+import { Link, Navigate, useLocation, useParams } from 'react-router'
 import { useApp, useOwnedExams } from '../state'
 import { Loading, PaperList, SyllabusTree, shortName } from '../components/ui'
 import { fmtMarks } from '../lib/scoring'
@@ -42,6 +42,8 @@ export function ExamDetail() {
   const [names, setNames] = useState<Record<string, string>>({})
   const live = useExamLive(id)
   useTitle(info ? `${info.name} syllabus, pattern & practice` : undefined)
+  const { hash } = useLocation()
+  useEffect(() => { if (info && hash) document.getElementById(hash.slice(1))?.scrollIntoView() }, [info, hash]) // links from Home use #dates / #prepare
 
   useEffect(() => {
     setInfo(null); setNotFound(false)

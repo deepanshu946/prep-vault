@@ -43,9 +43,11 @@ describe('the shipped live overlays (content/live) work with examPhase', () => {
   const read = (rel: string) => JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../../../content', rel), 'utf8'))
   const at = (d: string) => Date.parse(`${d}T12:00:00+05:30`)
   const files = readdirSync(path.resolve(import.meta.dirname, '../../../content/live')).filter((f) => f.endsWith('.json'))
-  it.each(files)('%s resolves to a phase with a dated exam', (f) => {
+  it.each(files)('%s resolves to a phase when it has a dated exam, and to none (no countdown) when it has not', (f) => {
     const id = f.replace('.json', '')
-    const p = examPhase(read(`exams/${id}.json`), read(`live/${f}`), at('2026-10-04'))
+    const live = read(`live/${f}`)
+    const p = examPhase(read(`exams/${id}.json`), live, at('2026-10-04'))
+    if (!live.events.some((e: { key: string; start: string | null }) => e.key === 'exam_start' && e.start)) return expect(p.phase).toBeNull()
     expect(p.phase).not.toBeNull()
     expect(p.exam!.source_url).toMatch(/^https:\/\//)
   })
