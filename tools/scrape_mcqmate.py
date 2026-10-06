@@ -17,7 +17,11 @@ english-grammar english-language synonyms general-science general-knowledge-gk b
 world-geography world-geography-gk physical-geography geography-of-india ancient-indian-history indian-history medieval-indian-history modern-indian-history indian-polity
 indian-polity-and-constitution-gk important-science-and-technology-current-affairs banking-awareness
 financial-accounting fundamentals-of-accounting corporate-accounting auditing cost-and-management-accounting costing financial-management economics basics-of-economics general-economics-1 general-economics-2
-business-statistics fundamentals-of-business-statistics correlation-and-regression analysis-of-variance""".split()
+business-statistics fundamentals-of-business-statistics correlation-and-regression analysis-of-variance
+statistics statistics-for-research research-methods-and-statistics quantitative-techniques quantitative-techniques-for-business
+fundamentals-of-computers introduction-to-computers important-computer-mcqs-for-competitive-exams important-computer-mcqs-for-competitive-exams-part-2 microsoft-excel microsoft-word microsoft-office
+operating-system basics-of-operating-system computer-networks computer-networking information-cyber-security internet-security network-security computer-security office-automation-tools
+basics-of-database-management-system-dbms database-management-system computer-architecture basics-of-computer-architecture""".split()
 
 
 def get(u):

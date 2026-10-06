@@ -145,7 +145,7 @@ def entries(site, exam):
     """Quality-filtered candidates for one site, untagged (tagging happens once in bulk in select())."""
     off = OFF_SYLLABUS.get(exam, [])
     out = []
-    for k, q in candidates(site, exam):
+    for k, q in candidates(site, exam, dedupe=exam not in SSC):
         sp = _clean_text
         q = dict(q, stem=sp(q["stem"]), options=[sp(o) for o in q["options"]])
         if off and any(re.search(rx, q["title"], re.I) for rx in off):
@@ -195,8 +195,31 @@ def _pyq_gold(exam):
 
 # SSC: the sources hold ~150k keyed questions; the owner wants 10-15k per exam. Per-subject budgets of the pool (a question counts for every SSC exam whose syllabus has
 # its chapter): the "ssc_cgl" pool gives CGL ~14.5k, CHSL ~13.5k, CPO ~12.8k, GD / MTS ~12.6k; JE = the shared reasoning + GA (~6k) + the engineering budget below (~8k).
-SUBJECT_BUDGET = {"ssc_cgl": {"ssc-rea": 3300, "ssc-qa": 3500, "ssc-eng": 3300, "ssc-gs": 2700, "ssc-cs": 700, "ssc-stat": 450, "ssc-fin": 550},
+SUBJECT_BUDGET = {"ssc_cgl": {"ssc-rea": 3300, "ssc-qa": 3500, "ssc-eng": 3300, "ssc-gs": 2700, "ssc-cs": 1400, "ssc-stat": 800, "ssc-fin": 1200},
                   "ssc_je": {"ssc-ce": 2700, "ssc-ee": 2700, "ssc-me": 2700}}
+# chapters the sources hold few questions of (trigonometry, heights & distances): take every usable one instead of a balanced share
+TAKE_ALL = {"ssc-qa/trigonometry", "ssc-qa/heights-and-distances"}
+GROW = {"ssc-cs", "ssc-stat", "ssc-fin"}  # (+ TAKE_ALL chapters): the owner asked to top up only the thin groups; every other subject keeps its published set
+
+
+def _qid(exam, site, k):
+    f, n = k.split("#")
+    return f"{site}-{exam}-{f}-q{int(n):02d}"
+
+
+def _prev_ids(exam):
+    """Ids already in content/bank (published on the site): question ids are permanent, so a rebuild may add questions but never drops or replaces one of these."""
+    import os, subprocess
+    ref = os.environ.get("SSC_PREV_REF", "HEAD")  # the committed (= published) state, NOT the working tree: an earlier rebuild may already have dropped questions there
+    ids = {}  # id -> its published "subject/chapter/subtopic" (kept as is: a new classifier run must not move a live question to another chapter / exam)
+    files = subprocess.run(["git", "ls-files", "content/bank"], cwd=REPO, capture_output=True, text=True).stdout.split()
+    for f in files:
+        if re.fullmatch(rf"content/bank/web_[a-z]+/{exam}_[a-z]+\.json", f):
+            doc = json.loads(subprocess.run(["git", "show", f"{ref}:{f}"], cwd=REPO, capture_output=True, text=True).stdout)
+            ids.update({q["id"]: f"{q['subject']}/{q['chapter']}/{q['subtopic']}" for q in doc["questions"]})
+    return ids
+
+
 # a stem that names the exam and a year ("[SSC CGL 2017]", "(CHSL 2019 Tier-I)") is a past-year question: PYQs are a separate task, so they stay out of the bank
 PYQ_MARK = re.compile(r"[\[(]\s*(?:SSC|CGL|CHSL|CPO|MTS|GD|JE|UPSC|RRB|IBPS|SBI|RBI|CDS|NDA|CAPF|LIC|NABARD|DP|CRPF|SI|ASI)\b[^\])]{0,60}?\b(?:19|20)\d\d\b[^\])]*[\])]"
                       r"|\b(?:SSC|CGL|CHSL|CPO|MTS)\b[^.\n?]{0,25}\b(?:19|20)\d\d\b", re.I)
@@ -240,7 +263,7 @@ def _order(items, n, site_of, expl_of, margin_of=lambda x: 9.0):
     return [it for s, v in by_site.items() for it in sorted(v, key=key)[:quota[s]]]
 
 
-def _ssc_preselect(exam, pool, label_of, subject_of):
+def _ssc_preselect(exam, pool, label_of, subject_of, prev=frozenset()):
     """Before any embedding: drop past-year-marked and duplicate items, cap every exact-labelled chapter at ~2x its final quota (best first), and sample the items that still
     need a classifier (broad "subject" labels, unlabelled mocks) so the embedding job stays small. The final per-chapter budget is applied after tagging (_ssc_final)."""
     budget, seen, exact, broad, unk = SUBJECT_BUDGET[exam], set(), {}, {}, []
@@ -254,20 +277,25 @@ def _ssc_preselect(exam, pool, label_of, subject_of):
         return None if isinstance(k, list) or not q["options"] else nz(q["options"][k])
 
     # the same question often sits on several sites: keep the copy of the smallest source (so the big ones do not swallow the small ones' share of the mix)
-    pool = sorted(pool, key=lambda e: {"indiabix": 0, "mcqmate": 1, "edurev": 2, "examveda": 3}.get(e[0], 4))  # stable: the original order within a site
+    # (already published ids go first: a new copy of the same question on another site must never replace the published one)
+    pool = sorted(pool, key=lambda e: (_qid(exam, e[0], e[1]) not in prev, {"indiabix": 0, "mcqmate": 1, "edurev": 2, "examveda": 3}.get(e[0], 4)))
     answers = {}  # same question in several sources/pages: do they agree on the answer?
     for e in pool:
         if e[2]["options"]:
             answers.setdefault(ident(e[2]), set()).add(key_text(e[2]))
     conflicts = {i for i, a in answers.items() if len(a) > 1}
-    drop = collections.Counter()
+    drop, keep_prev = collections.Counter(), []
     for e in pool:
         q = e[2]
         why = ("pyq" if PYQ_MARK.search(q["stem"]) else "devanagari" if _DEVA.search(q["stem"] + "".join(q["options"])) else
                "link" if "http" in q["stem"] + "".join(q["options"]) else "page-junk" if _PAGE_JUNK.search(re.sub(r"!\[[^\]]*\]\([^)]*\)", "", q["stem"] + " ".join(q["options"]))) else "no-passage" if _NEEDS_PASSAGE.search(q["stem"]) and len(q["stem"]) < 420 and "![" not in q["stem"] else
-               "repeated-option" if len({nz(o) for o in q["options"]}) < len(q["options"]) else "conflicting-key" if ident(q) in conflicts else
+               "repeated-option" if len({nz(o) for o in q["options"]}) < len(q["options"]) else "conflicting-key" if ident(q) in conflicts and _qid(exam, e[0], e[1]) not in prev else
                "empty-option" if any(not nz(o) and "![" not in o for o in q["options"]) else None)
         norm = ident(q)
+        if _qid(exam, e[0], e[1]) in prev and not why:  # published: always stays (it was kept under the earlier, same rules)
+            seen.add(norm)
+            keep_prev.append(e)
+            continue
         if why or norm in seen or label_of(e[0], e[1]) == "-":
             drop[why or "duplicate"] += 1
             continue
@@ -285,9 +313,11 @@ def _ssc_preselect(exam, pool, label_of, subject_of):
         chapters = {k: v for k, v in exact.items() if k[0] == subj}
         quota = _waterfill({k: len(v) for k, v in chapters.items()}, int(b * 1.1)) if chapters else {}
         for k, v in chapters.items():
-            keep += _order(v, max(2 * quota[k], 60), lambda e: e[0], expl)
+            keep += _order(v, len(v) if f"{k[0]}/{k[1]}" in TAKE_ALL else max(2 * quota[k], 60), lambda e: e[0], expl)
         keep += _order(broad.get(subj, []), int(b * 0.6), lambda e: e[0], expl)  # a broad-labelled topic ("Indian History") still needs its chapter from the classifier
     keep += _order(unk, 4000, lambda e: e[0], expl)  # unlabelled mock-test items: subject inferred by the classifier, kept only if it lands in a budgeted subject
+    have = {id(e) for e in keep}
+    keep += [e for e in keep_prev if id(e) not in have]
     print(f"{exam}: pre-selection dropped {dict(drop)}", file=sys.stderr)
     print(f"{exam}: pre-selection kept {len(keep)} of {len(pool)} (exact-labelled {sum(map(len, exact.values()))}, broad {sum(map(len, broad.values()))}, unlabelled {len(unk)})", file=sys.stderr)
     return keep
@@ -295,7 +325,7 @@ def _ssc_preselect(exam, pool, label_of, subject_of):
 
 def _audit(exam, pool, label_of, folds=5):
     """Cross-fitted check of the source's own labels (EduRev / Examveda topics are sometimes wrong: a biology question filed under reasoning). Every exact-labelled question is
-    classified by a model trained on the OTHER folds' labels; a confident disagreement on the subject (margin >= 0.8) or on the chapter (>= 1.5) means the label or the question is
+    classified by a model trained on the OTHER folds' labels; a confident disagreement on the subject (margin >= 0.5) or on the chapter (>= 1.0) means the label or the question is
     off-syllabus for this chapter, so it is not published. Returns the keys to drop."""
     ex = [(f"{e[0]}#{e[1]}", e) for e in pool if (label_of(e[0], e[1]) or "").count("/") == 1]
     text = lambda e: e[2]["stem"] + "\n" + "\n".join(e[2]["options"] or [])
@@ -311,18 +341,19 @@ def _audit(exam, pool, label_of, folds=5):
         for k, e in test:
             s_, c_ = lab(e)
             x, y = r.get(k) or {}, c.get(k) or {}
-            if (x.get("chapter") and x["chapter"] != s_ and x.get("margin", 0) >= 0.8) or (y.get("chapter") and y["chapter"] != c_ and y.get("margin", 0) >= 1.5):
+            if (x.get("chapter") and x["chapter"] != s_ and x.get("margin", 0) >= 0.5) or (y.get("chapter") and y["chapter"] != c_ and y.get("margin", 0) >= 1.0):
                 bad.add(k)
         print(f"{exam}: audit fold {f + 1}/{folds}: {len(bad)} flagged so far", file=sys.stderr)
     return bad
 
 
-def _ssc_final(exam, tagged):
+def _ssc_final(exam, tagged, prev=frozenset()):
     """After tagging: per-subject budget, balanced over chapters (water-filling), best questions first."""
     budget, out = SUBJECT_BUDGET[exam], []
     margin = lambda e: e[2].get("_margin", 9.0)
     n0 = len(tagged)
-    tagged = [e for e in tagged if margin(e) >= 0.6]  # the chapter came from the classifier and it was not clearly sure (held-out JEE: < 0.3 about a coin flip, >= 0.8 94% right): not published
+    is_prev = lambda e: _qid(exam, e[0], e[1]) in prev
+    tagged = [e for e in tagged if margin(e) >= 0.6 or is_prev(e)]  # the chapter came from the classifier and it was not clearly sure (held-out JEE: < 0.3 about a coin flip, >= 0.8 94% right): not published
     print(f"{exam}: dropped {n0 - len(tagged)} low-confidence classifier tags", file=sys.stderr)
     for subj, b in budget.items():
         by_ch = {}
@@ -331,7 +362,10 @@ def _ssc_final(exam, tagged):
                 by_ch.setdefault(e[3].rsplit("/", 1)[0], []).append(e)
         quota = _waterfill({k: len(v) for k, v in by_ch.items()}, int(b * 1.03))  # ~3% slack for the near-duplicate pass that follows
         for k, v in by_ch.items():
-            out += _order(v, quota[k], lambda e: e[0], lambda e: e[2].get("explanation", ""), margin)
+            pub = [e for e in v if is_prev(e)]  # published questions stay, whatever the new quota, and count towards it: new ones only fill the gap
+            new = [e for e in v if not is_prev(e)]
+            n = len(new) if k in TAKE_ALL else max(0, quota[k] - len(pub)) if subj in GROW else 0
+            out += pub + _order(new, n, lambda e: e[0], lambda e: e[2].get("explanation", ""), margin)
     print(f"{exam}: final selection {len(out)} of {len(tagged)} tagged", file=sys.stderr)
     return out
 
@@ -385,8 +419,9 @@ def select(exam):
         g = gset(q)
         return len(g) >= 4 and len(g & pyq) / len(g) >= 0.5
 
+    prev = _prev_ids(exam) if exam in SSC else {}
     if exam in SSC:  # 150k keyed questions -> a balanced ~2x candidate set before the (CPU-heavy) embedding step
-        pool = _ssc_preselect(exam, pool, label_of, subject_of)
+        pool = _ssc_preselect(exam, pool, label_of, subject_of, prev)
     gold = _pyq_gold(exam)
     unk = [e for e in pool if not subject_of(e[0], e[1])]
     # no usable PYQ gold (CAT PYQs are sheet images): the questions whose subject the source states (test title) train the subject inference instead
@@ -401,12 +436,12 @@ def select(exam):
             if r and r.get("chapter"):  # always assigned; held-out JEE PYQs: 97.7% right overall, 99.8% at margin >= 1.2
                 inferred[f"{e[0]}#{e[1]}"] = r["chapter"]
     if exam == "ssc_je":  # reasoning / GA / English items of the JE mocks are in the ssc_cgl pool already (their chapters are tagged for ssc_je too): only engineering stays
-        pool = [e for e in pool if subject_of(e[0], e[1]) in ("ssc-ce", "ssc-ee", "ssc-me")]
-    pool = [e for e in pool if subject_of(e[0], e[1]) and label_of(e[0], e[1]) != "-" and not repeats_pyq(e[2])]  # label "" = page outside the syllabus: kept, flagged off_syllabus; label "-" = excluded (tools/ssc_labels.py)  # unknown subject / PYQ repeat: not tagged, not published
+        pool = [e for e in pool if subject_of(e[0], e[1]) in ("ssc-ce", "ssc-ee", "ssc-me") or _qid(exam, e[0], e[1]) in prev]  # (a published one stays, even if it was mis-filed)
+    pool = [e for e in pool if subject_of(e[0], e[1]) and label_of(e[0], e[1]) != "-" and (not repeats_pyq(e[2]) or _qid(exam, e[0], e[1]) in prev)]  # (a published one stays even if a PYQ merged later repeats it)  # label "" = page outside the syllabus: kept, flagged off_syllabus; label "-" = excluded (tools/ssc_labels.py)  # unknown subject / PYQ repeat: not tagged, not published
     print(f"{exam}: {len(pool)} candidates after subject + PYQ filters", file=sys.stderr)
     if exam in SSC:
         flagged = _audit(exam, pool, label_of)
-        pool = [e for e in pool if f"{e[0]}#{e[1]}" not in flagged]
+        pool = [e for e in pool if f"{e[0]}#{e[1]}" not in flagged or _qid(exam, e[0], e[1]) in prev]  # (published ones stay)
         print(f"{exam}: audit dropped {len(flagged)} questions whose source label disagrees with their content", file=sys.stderr)
     # questions of a test the source itself files under a chapter are gold for the classifier (human labels beat any guess)
     for site, k, q in pool:
@@ -463,7 +498,8 @@ def select(exam):
         tagged = [e for e in tagged if not _dangling(e[3], e[2])]
         print(f"cat: {n0 - len(tagged)} set-child questions dropped (passage/data of their set is not in the scraped test)", file=sys.stderr)
     if exam in SSC:
-        tagged = _ssc_final(exam, tagged)
+        tagged = [(si, k, q, prev.get(_qid(exam, si, k), t)) for si, k, q, t in tagged]  # published questions keep their published tag
+        tagged = _ssc_final(exam, tagged, prev)
     tagged.sort(key=lambda e: (e[1] not in curated or e[0] != "edurev",))  # curated first, stable otherwise
     chosen, per, cap, seen, seen_idx = [], {}, 10 ** 9, [], {}
     by_key, rank = {}, {}
@@ -471,7 +507,7 @@ def select(exam):
         ch = e[3].rsplit("/", 1)[0]
         rank[e[:2]] = by_key.setdefault((ch, e[0]), 0)
         by_key[(ch, e[0])] += 1
-    order = sorted(tagged, key=lambda e: (not (e[0] == "edurev" and e[1] in curated), rank[e[:2]]))
+    order = sorted(tagged, key=lambda e: (_qid(exam, e[0], e[1]) not in prev, not (e[0] == "edurev" and e[1] in curated), rank[e[:2]]))  # published first: they win any near-duplicate tie
     for site, k, q, t in order:
         cur = site == "edurev" and k in curated
         if cur:
@@ -482,7 +518,7 @@ def select(exam):
             continue
         sk = sorted(g, key=lambda x: hashlib.md5(x.encode()).digest())[:4]  # bottom-k sketch: near-identical texts share a gram; avoids the O(n^2) scan (SSC pools are 30k+)
         cand = {i for x in sk for i in seen_idx.get(x, ())} if exam in SSC else range(len(seen))  # the other exams keep the exact full scan: their question ids must not change
-        if any(len(g & seen[i]) / max(1, min(len(g), len(seen[i]))) >= 0.9 for i in cand):  # near-identical copy of a kept question
+        if _qid(exam, site, k) not in prev and any(len(g & seen[i]) / max(1, min(len(g), len(seen[i]))) >= 0.9 for i in cand):  # near-identical copy of a kept question (published ones are never dropped)
             continue
         for x in sk:
             seen_idx.setdefault(x, []).append(len(seen))
@@ -624,6 +660,9 @@ def write(site, exam):
         if "_margin" in q:
             d["tag_margin"] = round(q["_margin"], 3)  # classifier confidence; held-out JEE PYQs: >= 0.8 -> 94% right chapter, < 0.3 -> about half
         qs.append(d)
+    if exam in SSC:  # file order = the paywall's "first 2 questions per chapter are free" order and the DB seq: published questions keep their place, new ones go after them
+        pos = {i: n for n, i in enumerate(_prev_ids(exam))}  # insertion order of the published files
+        qs.sort(key=lambda d: pos.get(d["id"], len(pos)))  # stable: new questions stay in build order
     # SSC pools are 10-20k questions per site: one file per subject (ids stay <site>-<exam>-<test>-qNN, the file split is only for size)
     groups = {f"{exam}_{s.removeprefix('ssc-')}": [q for q in qs if q["subject"] == s] for s in sorted({q["subject"] for q in qs})} if exam in SSC else {exam: qs}
     for name, part in groups.items():

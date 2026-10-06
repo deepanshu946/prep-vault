@@ -27,5 +27,12 @@ Taxonomy: `python3 tools/add_ssc.py` (9 SSC subjects, ~115 chapters; official SS
 - Selection: per-subject budget, balanced over chapters (water-filling) and evenly mixed over the four sites; prefers questions that have the source's explanation. Explanations are the source's own (placeholders such as "Check the correct answer above" left empty); nothing generated.
 - A question is tagged for every SSC exam whose syllabus holds its chapter (`chapter.exams` in `content/taxonomy.json`): buying one SSC exam on the paywall therefore also unlocks the shared reasoning / maths / English / GA questions of the others. JE-only (engineering), CGL-only (statistics, finance) and CGL+CHSL (computer) chapters stay separate.
 
+## Top-up of the thin groups (2026-10-06, after the first publish)
+Computer (CGL, CHSL), statistics + finance & economics (CGL) and trigonometry / heights & distances were small, so they were topped up from more pages of the same sites
+(Examveda computer-science + probability-and-statistics, IndiaBIX computer-science, MCQMate SSC-style computer / statistics sets): computer 721 -> 1,437, statistics 357 -> 728,
+finance 565 -> 1,232, trigonometry 169 -> 260 (every usable one the sources hold), heights & distances 138 -> 146. All other subjects are frozen to their published set.
+Rule for any later rebuild (`tools/webbank.py`, `_prev_ids`): a question that is already published (in git `HEAD`) is never dropped, re-tagged or replaced: question ids are permanent.
+The label audit is stricter for new questions only (published ones are exempt).
+
 ## Answer-key reliability (not independently re-solved: source keys trusted, per project rule)
 Questions present on two sites with different keys: EduRev-IndiaBIX 0.5%, EduRev-Examveda 1.4%, Examveda-IndiaBIX 1.5%, EduRev-MCQMate 2.8%, Examveda-MCQMate 3.2% (all such pairs removed). MCQMate is the noisiest (e.g. statistics "price relative" keyed wrong on the site itself): it is capped at ~8% of the mix. Expect ~1-2% residual wrong keys; the site's report button is the safety net.

@@ -118,6 +118,9 @@ EV = [
     (r"commerce/(economics)$", "ssc-fin/economics-public-finance"), (r"commerce/(financial-management|banking-and-financial-institutions|insurance)$", "ssc-fin/financial-management"),
     (r"commerce/business-statistics", "ssc-stat"), (r"banking-awareness/", "ssc-fin/financial-management"), (r"management/management-accounting", "ssc-fin/cost-management-accounting"),
     (r"management/(managerial-economics)$", "ssc-fin/economics-public-finance"), (r"management/business-statistics", "ssc-stat"), (r"management/financial-management", "ssc-fin/financial-management"),
+    (r"engineering-maths/probability-and-statistics", "ssc-stat/probability-theory"),
+    (r"computer-science/(computer-hardware|computer-architecture)$", "ssc-cs/basics-hardware"), (r"computer-science/database-systems", "ssc-cs/database-abbreviations"),
+    (r"computer-science/disk-operating-system", "ssc-cs/software-os"),
     # computer
     (r"computer-fundamentals/(computer-fundamental-miscellaneous)$", "ssc-cs/basics-hardware"), (r"computer-fundamentals/internet", "ssc-cs/internet-email"),
     (r"computer-fundamentals/(microsoft-windows|operating-system)$", "ssc-cs/software-os"), (r"computer-fundamentals/ms-access", "ssc-cs/database-abbreviations"),
@@ -178,7 +181,7 @@ IB = [
     (r"general-knowledge/(books-and-authors|famous-places-in-india|indian-culture)$", "ssc-gs/art-culture"), (r"general-knowledge/chemistry", "ssc-gs/chemistry"), (r"general-knowledge/physics", "ssc-gs/physics"),
     (r"general-knowledge/(general-science|indian-history)$", "ssc-gs"), (r"general-knowledge/indian-economy", "ssc-gs/economy"), (r"general-knowledge/indian-geography", "ssc-gs/geography-india"),
     (r"general-knowledge/indian-politics", "ssc-gs/polity"), (r"general-knowledge/(inventions|technology)$", "ssc-gs/science-technology"), (r"general-knowledge/world-geography", "ssc-gs/geography-world"),
-    (r"data-interpretation/", "ssc-qa/data-interpretation"), (r"computer-science/computer-fundamentals", "ssc-cs/basics-hardware"), (r"current-affairs/", "ssc-gs/current-affairs"),
+    (r"data-interpretation/", "ssc-qa/data-interpretation"), (r"computer-science/(computer-fundamentals|computer-hardware)", "ssc-cs/basics-hardware"), (r"computer-science/database-systems", "ssc-cs/database-abbreviations"), (r"computer-science/operating-systems", "ssc-cs/software-os"), (r"current-affairs/", "ssc-gs/current-affairs"),
     (r"civil-engineering/(advanced-surveying|surveying|elements-of-remote)", "ssc-ce/surveying"), (r"civil-engineering/(airport|docks|highway|railways|tunnelling)", "ssc-ce/transportation"),
     (r"civil-engineering/(applied-mechanics|strength-of-materials|si-units)", "ssc-ce/mechanics-som"), (r"civil-engineering/(building-construction|building-materials|construction-management)", "ssc-ce/building-materials"),
     (r"civil-engineering/(structural-design|theory-of-structures)", "ssc-ce/structural-analysis"), (r"civil-engineering/(concrete|rcc)", "ssc-ce/concrete-rcc"),
@@ -193,6 +196,10 @@ IB = [
 
 
 MQ = [  # MCQMate: "topic/<slug>" (only the SSC-relevant topics are scraped, tools/scrape_mcqmate.py)
+    (r"topic/(computer-networks|computer-networking|information-cyber-security|internet-security|network-security|computer-security)", "ssc-cs/networking-security"),
+    (r"topic/(microsoft-excel|microsoft-word|microsoft-office|office-automation-tools)", "ssc-cs/ms-office"), (r"topic/(operating-system|basics-of-operating-system)", "ssc-cs/software-os"),
+    (r"topic/(basics-of-database|database-management-system)", "ssc-cs/database-abbreviations"), (r"topic/(statistics|statistics-for-research|research-methods-and-statistics)$", "ssc-stat"),
+    (r"topic/quantitative-techniques", "-"), (r"topic/(fundamentals-of-computers|introduction-to-computers|important-computer-mcqs|computer-architecture|basics-of-computer-architecture)", "ssc-cs/basics-hardware"),
     (r"topic/analogy", "ssc-rea/analogy"), (r"topic/(applications-of-logical|aptitude-and-logical)", "ssc-rea/logical-reasoning"), (r"topic/basic-numerical", "ssc-qa"), (r"topic/percentage", "ssc-qa/percentage"),
     (r"topic/computer-", "ssc-cs/basics-hardware"), (r"topic/english-grammar", "ssc-eng/grammar"), (r"topic/english-language", "ssc-eng"), (r"topic/synonyms", "ssc-eng/synonyms"),
     (r"topic/(general-science|biology-physics)", "ssc-gs"), (r"topic/general-knowledge", "ssc-gs/static-gk"), (r"topic/biology-gk", "ssc-gs/biology"), (r"topic/(economics-gk|banking-awareness)", "ssc-gs/economy"),
