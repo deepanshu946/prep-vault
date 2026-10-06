@@ -237,7 +237,8 @@ def assemble():
         d = json.loads(f.read_text())
         pid, paper = f.stem, d["paper"]
         year, month = d["attempt"].split("-")
-        label = f"{MONTHS[month]} {year} · Paper {paper}"
+        full = f"{MONTHS[month]} {year} · Paper {paper}"
+        label = f"{MONTHS[month]} · Paper {paper}"  # the site prints the year before the label
         secs = ["bm", "lr", "stat"] if paper == 3 else ["econ"]
         qs, held = [], 0
         for n, v in sorted(d["q"].items()):
@@ -264,9 +265,9 @@ def assemble():
                 q["flag"] = (q.get("flag", "") + " Reader gate failed (" + ", ".join(v["issues"]) + "): shown as the original image.").strip()
             qs.append(q)
         pdf = f"{d['attempt']}_p{paper}.pdf"
-        meta = {"source": f"CA Foundation {label}", "exam": EXAM, "year": int(year), "paper": pid, "label": label, "duration_min": 120, "total_marks": 100, "option_labels": "ABCD",
+        meta = {"source": f"CA Foundation {full}", "exam": EXAM, "year": int(year), "paper": pid, "label": label, "duration_min": 120, "total_marks": 100, "option_labels": "ABCD",
                 "practice": held == 0, "draft": False, "source_url": urls[pdf], "key_url": urls[pdf],
-                "license": f"Official ICAI question paper (MCQ booklet) and answer key, CA Foundation {label}, reproduced for education",
+                "license": f"Official ICAI question paper (MCQ booklet) and answer key, CA Foundation {full}, reproduced for education",
                 "sections": [{"id": s, "name": SECTION_NAME[s], "group": SECTION_NAME[s], "type": "mcq"} for s in secs], "negative_fraction": {"mcq": 0.25},
                 "extraction": "WeVisDoc-2B reader + automatic gates, answers read twice (tools/ca_foundation_key.py); no human review"}
         out = CONTENT / "pyq" / EXAM / f"{pid}.json"
