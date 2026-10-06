@@ -14,7 +14,7 @@ sys.path.insert(0, str(REPO / "tools"))
 from check_pyq_overlap import corpus, grams, words  # noqa: E402
 
 PYQ_PAGE = re.compile(r"previous year|past year|\bpyq\b|question paper|past paper|\b20[012]\d\b.*(paper|solved)", re.I)
-SITES = {"edurev": "EduRev", "ebc": "EasyBiologyClass", "studiestoday": "StudiesToday", "medmcqa": "MedMCQA"}
+SITES = {"edurev": "EduRev", "ebc": "EasyBiologyClass", "studiestoday": "StudiesToday", "medmcqa": "MedMCQA", "icai": "ICAI"}
 
 
 _TITA = [re.compile(p, re.I) for p in (r"(?:correct\s+)?answer\s*(?:is|=|:)\s*:?\s*(-?\d+(?:\.\d+)?)", r"(-?\d+(?:\.\d+)?)\s+is\s+the\s+(?:correct\s+)?answer")]

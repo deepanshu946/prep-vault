@@ -1959,5 +1959,27 @@
    "pyq/ca_foundation/202409p4.json"
   ],
   "status": "live"
+ },
+ "bank_edurev_ca_foundation": {
+  "kind": "bank",
+  "name": "EduRev CA Foundation Paper 3 and Paper 4 practice tests and MCQ sets",
+  "paper_url": "https://edurev.in/ca-foundation-exam",
+  "license": "Questions from EduRev pages listed for CA Foundation (per-question source_url); answers as published there",
+  "builder": "tools/papers/bank_web_edurev_ca_foundation.py",
+  "files": [
+   "bank/web_edurev/ca_foundation.json"
+  ],
+  "status": "live"
+ },
+ "bank_icai_ca_foundation": {
+  "kind": "bank",
+  "name": "ICAI Mock Test Papers and Revision Test Papers, CA Foundation Papers 3 and 4",
+  "paper_url": "https://www.icai.org/",
+  "license": "Official ICAI Mock Test Papers and Revision Test Papers with ICAI's own answer keys (per-question source_url); reproduced for education",
+  "builder": "tools/papers/bank_web_icai_ca_foundation.py",
+  "files": [
+   "bank/web_icai/ca_foundation.json"
+  ],
+  "status": "live"
  }
 }

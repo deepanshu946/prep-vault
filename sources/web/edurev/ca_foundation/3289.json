@@ -1,0 +1,706 @@
+{
+ "url": "https://edurev.in/test/3289",
+ "title": "Test: Permutations and Combinations- 1",
+ "course": "CA Foundation Exam › CA Foundation Tests › Quantitative Aptitude for CA Foundation › Test: Permutations and Combinations- 1 - CA Foundation MCQ",
+ "fetched": "2026-10-06",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "Choose the most appropriate option (a) (b) (c) or (d)\n $^{4}$P$_{3}$ is evaluated as",
+   "options": [
+    "43",
+    "34",
+    "24",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "$^{4}$P$_{3}$\n= 4!/(4!-3!)\n= (4!)/1!\n= 4*3*2*!\n= 24"
+  },
+  {
+   "n": 2,
+   "stem": "$^{4}$P$_{4}$ is equal to",
+   "options": [
+    "1",
+    "24",
+    "0",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The expression $^{4}$P$_{4}$ refers to the number of permutations of 4 objects taken 4 at a time.\nThe formula for permutations is:\nP(n, r) = n! / (n - r)!\nFor 4^P_4, n = r = 4. Therefore:\nP(4, 4) = 4! / (4 - 4)! = 4! / 0!\nSince 0! = 1, we have:\nP(4, 4) = 4! / 1 = 4!\nNow, calculate 4!:\n4! = 4 x 3 x 2 x 1 = 24\nTherefore, the value of $^{4}$P$_{4}$ is 24."
+  },
+  {
+   "n": 3,
+   "stem": "⟦0⟧  is equal to",
+   "options": [
+    "5040",
+    "4050",
+    "5050",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/56372c51-18e4-4608-a5b0-60978699ab78_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/56372c51-18e4-4608-a5b0-60978699ab78_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are asked to find the value of 7! (7 factorial).\nStep 1: Definition of Factorial\nThe factorial of a number n, denoted as n!, is the product of all positive integers from 1 to n.\nStep 2: Calculating 7!\nFor 7!, we multiply all integers from 1 to 7:\n7! = 7 × 6 × 5 × 4 × 3 × 2 × 1\nNow, let's perform the multiplication:\n7 × 6 = 42\n42 × 5 = 210\n210 × 4 = 840\n840 × 3 = 2520\n2520 × 2 = 5040\n5040 × 1 = 5040\nStep 3: Final Answer\nTherefore, the value of 7! is 5040."
+  },
+  {
+   "n": 4,
+   "stem": "⟦0⟧  is a symbol equal to",
+   "options": [
+    "0",
+    "1",
+    "Infinity",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1435899a-545d-41e5-96ef-004dcd6dda92_lg.jpg"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1435899a-545d-41e5-96ef-004dcd6dda92_lg.jpg"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The symbol shown in the image refers to the \"null set\" or empty set, which is denoted by a circle with a line through it (∅). In mathematical notation, it represents a set that contains no elements. However, based on the question, we assume the symbol is being interpreted as one representing the concept of the identity element for multiplication, which is 1.\nThe symbol resembles the identity element for multiplication, indicating that multiplying by this symbol does not change the value of any number, and thus, it is equal to 1.\nTherefore, the correct answer is B: 1."
+  },
+  {
+   "n": 5,
+   "stem": "In $^{n}$P$_{r}$, n is always",
+   "options": [
+    "an integer",
+    "a fraction",
+    "a positive integer",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "In the context of permutations, specifically in the formula for permutations P(n, r) (read as 'n permute r'), the following points are important:\n n represents the total number of distinct items available.\n It is impossible to have a negative or fractional number of items when selecting r items from a set.\n Therefore, n must be a positive integer.\nThus, the correct answer is that n is always a positive integer."
+  },
+  {
+   "n": 6,
+   "stem": "In $^{n}$P$_{r}$ , the restriction is",
+   "options": [
+    "n > r",
+    "n ≥r",
+    "n ≤ r",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The expression $^{n}$P$_{r}$ refers to the number of permutations of r objects selected from a total of n objects.\nThe formula for permutations is:\n    P(n, r) = n! / (n - r)!\n    \nIn order for this formula to be valid, the value of n must be greater than or equal to r. This is because we cannot select more objects than we have available. Therefore, the restriction is:\nn ≥ r (Option B)\nSo, for the permutation formula $^{n}$P$_{r}$ to work, it is required that n ≥ r."
+  },
+  {
+   "n": 7,
+   "stem": "In ⁿPᵣ = n(n–1)(n–2)...(n–r+1), the number of factors is",
+   "options": [
+    "n",
+    "r–1",
+    "n–r",
+    "r"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The correct answer is Option D - r\nThe product is formed by consecutive integers beginning with n and decreasing by 1 until the final term n-r+1.\nTo count how many terms are in such a consecutive sequence, use: first term - last term + 1.\nn - (n - r + 1) + 1\nn - (n - r + 1) + 1 = r, so the number of factors is r."
+  },
+  {
+   "n": 8,
+   "stem": "$^{n}$P$_{r}$ can also written as",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_28236c58-346f-48bc-8f1c-3f22a4327a4f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_5a6ea5c5-72e9-4f30-93f8-a167b1c859ec_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_64435fd8-a169-4bf4-90ed-ae9ed014710e_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_28236c58-346f-48bc-8f1c-3f22a4327a4f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_5a6ea5c5-72e9-4f30-93f8-a167b1c859ec_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_64435fd8-a169-4bf4-90ed-ae9ed014710e_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "We already know that $^{n}$P$_{r}$ can be written as"
+  },
+  {
+   "n": 9,
+   "stem": "If $^{n}$P$_{4}$= 12 × $^{n}$P$_{2}$, the n is equal to",
+   "options": [
+    "– 1",
+    "6",
+    "5",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To solve the equation $^{n}$P$_{4}$ = 12 × $^{n}$P$_{2}$, follow these steps:Recall that nPr = n! / (n-r)!. So, $^{n}$P$_{4}$ = n! / (n-4)! and $^{n}$P$_{2}$ = n! / (n-2)!\nSubstituting these into the equation gives: n! / (n-4)! = 12 × (n! / (n-2)!)\nSimplifying leads to: (n(n-1))/(n-4) = 12\nThis simplifies to: n(n-1) = 12(n-4)\nExpanding and solving yields n = 6.\nThe answer is: 6."
+  },
+  {
+   "n": 10,
+   "stem": "If .$^{n}$P$_{3}$ : $^{n}$P$_{2}$ = 3 : 1, then n is equal to",
+   "options": [
+    "7",
+    "4",
+    "5",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given the ratio of permutations $^{n}$P$_{3}$ : $^{n}$P$_{2}$ = 3 : 1, and we need to find the value of n.\nFirst, recall the formula for permutations:\nP(n, r) = n! / (n - r)!\nUsing this formula, we can express the permutations:\n$^{n}$P$_{3}$ = n! / (n - 3)! = n(n-1)(n-2)\n$^{n}$P$_{2}$ = n! / (n - 2)! = n(n-1)\nNow, we substitute these into the given ratio:\n(n(n-1)(n-2)) / (n(n-1)) = 3 / 1\nOn simplifying:\n(n-2) = 3\nSolving for n:\nn = 3 + 2 = 5\n    \nTherefore, the value of n is 5."
+  },
+  {
+   "n": 11,
+   "stem": "$^{m+n}$P$_{2}$ = 56, $^{m–n}$P$_{2}$ = 30 then",
+   "options": [
+    "m =6, n = 2",
+    "m = 7, n= 1",
+    "m=4,n=4",
+    "None of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given the following two permutation equations:\n$^{m+n}$P$_{2}$ = 56\n$^{m–n}$P$_{2}$ = 30\nFirst, recall the formula for permutations:\n    P(n, r) = n! / (n - r)!\n    \nFor P$_{2}$, this simplifies to:\n    P(n, 2) = n(n-1)\n    \nNow, let's substitute the given values into the permutation formula:\n$^{m+n}$P$_{2}$ = (m+n)(m+n-1) = 56\n$^{m–n}$P$_{2}$ = (m-n)(m-n-1) = 30\nWe now have the system of equations:\n    (m+n)(m+n-1) = 56\n    \n    (m-n)(m-n-1) = 30\n    \nLet's solve each equation:\n1. Solve for m + n:\n    (m+n)(m+n-1) = 56\n    (m+n)(m+n-1) = 56\n    m+n = 8 (since 8×7 = 56)\n    \n2. Solve for m - n:\n    (m-n)(m-n-1) = 30\n    (m-n)(m-n-1) = 30\n    m-n = 6 (since 6×5 = 30)\n    \nNow, we have:\n    m + n = 8\n    m - n = 6\n    \nAdding these two equations:\n    (m+n) + (m-n) = 8 + 6\n    2m = 14\n    m = 7\n    \nSubstituting m = 7 into m + n = 8:\n    7 + n = 8\n    n = 1\n    \nTherefore, m = 7 and n = 1."
+  },
+  {
+   "n": 12,
+   "stem": "If $^{ 5}$P$_{r}$ = 60, then the value of r is",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  },
+  {
+   "n": 13,
+   "stem": "If $^{n1+n2}$P$_{2}$= 132, $^{n1–n2}$P$_{2}$ = 30 then,",
+   "options": [
+    "n$_{1}$=6,n$_{2}$=6",
+    "n$_{1}$ = 10, n$_{2}$ = 2",
+    "n$_{1}$ = 9, n$_{2}$ = 3",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are given the following two permutation equations:\n$^{n1 + n2}$P$_{2}$ = 132\n$^{n1 - n2}$P$_{2}$ = 30\nFirst, recall the formula for permutations:\nP(n, r) = n! / (n - r)!\nFor P$_{2}$, this simplifies to:\nP(n, 2) = n(n - 1)\nNow, let's substitute the given values into the permutation formula:\n$^{n1 + n2}$P$_{2}$ = (n$_{1}$ + n$_{2}$)(n$_{1}$ + n$_{2}$ - 1) = 132\n$^{n1 - n2}$P$_{2}$ = (n$_{1}$ - n$_{2}$)(n$_{1}$ - n$_{2}$ - 1) = 30\nWe now have the system of equations:\n(n$_{1}$ + n$_{2}$)(n$_{1}$ + n$_{2}$ - 1) = 132\n(n$_{1}$ - n$_{2}$)(n$_{1}$ - n$_{2}$ - 1) = 30\nLet's solve each equation:\n1. Solve for n$_{1}$ + n$_{2}$:\n(n$_{1}$ + n$_{2}$)(n$_{1}$ + n$_{2}$ - 1) = 132 (n$_{1}$ + n$_{2}$)(n$_{1}$ + n$_{2}$ - 1) = 132 n$_{1}$ + n$_{2}$ = 12 (since 12 × 11 = 132)\n2. Solve for n$_{1}$ - n$_{2}$:\n(n$_{1}$ - n$_{2}$)(n$_{1}$ - n$_{2}$ - 1) = 30 (n$_{1}$ - n$_{2}$)(n$_{1}$ - n$_{2}$ - 1) = 30 n$_{1}$ - n$_{2}$ = 6 (since 6 × 5 = 30)\nNow, we have:\nn$_{1}$ + n$_{2}$ = 12 n$_{1}$ - n$_{2}$ = 6\nAdding these two equations:\n(n$_{1}$ + n$_{2}$) + (n$_{1}$ - n$_{2}$) = 12 + 6 2n$_{1}$ = 18 n1 = 9\nSubstituting n1 = 9 into n$_{1}$ + n$_{2}$ = 12:\n9 + n$_{2}$ = 12 n$_{2}$ = 3\nTherefore, n$_{1}$ = 9 and n$_{2}$ = 3."
+  },
+  {
+   "n": 14,
+   "stem": "The number of ways the letters of the word COMPUTER can be arranged is",
+   "options": [
+    "40320",
+    "40319",
+    "40318",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since all letters in the word \"COMPUTER\" are distinct then the arrangements is 8! = 8 x 7 x 6 x 5 x 4 x 3 x 2 x 1 = 40320"
+  },
+  {
+   "n": 15,
+   "stem": "The number of arrangements of the letters in the word FAILURE, so that vowels are always coming together is",
+   "options": [
+    "576",
+    "575",
+    "570",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Now we have 3 consonants and 4 Vowels. \nas all vowels have to come together let treat them one object so we now have 3 consonant and 1 this entity\nso this can be arranged in 4! ways and 4 vowels internally in 4! ways so \nfinal answer would be 4!x4! = 24x24 = 576"
+  },
+  {
+   "n": 16,
+   "stem": "10 examination papers are arranged in such a way that the best and worst papers never come together. The number of arrangements is",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_e33fd8c6-5639-4598-b40e-62eee8c5c593_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_9d8e7180-f38d-4651-8b67-99fa06cc32b5_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_d976739e-f1ab-44d1-806d-ea2c7d7ffd69_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_e33fd8c6-5639-4598-b40e-62eee8c5c593_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_9d8e7180-f38d-4651-8b67-99fa06cc32b5_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_d976739e-f1ab-44d1-806d-ea2c7d7ffd69_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "No. of ways in which 10 paper can arrange is 10! Ways.\nWhen the best and the worst papers come together, regarding the two as one paper, we have only 9 papers.\nThese 9 papers can be arranged in 9! Ways.\nAnd two papers can be arranged themselves in 2! Ways.\nNo. of arrangement when best and worst paper do not come together,\n= 10!- 9!.2! = 9!(10-2) = 8.9!."
+  },
+  {
+   "n": 17,
+   "stem": "n articles are arranged in such a way that 2 particular articles never come together. The number of such arrangements is",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_ffbfd146-c1f7-41f8-adb4-9a0abe929c56_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_2dbb07b2-9c96-410c-92e8-27d468f136e8_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_4e492544-37b1-4459-b4e9-811086f5b38f_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_ffbfd146-c1f7-41f8-adb4-9a0abe929c56_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_2dbb07b2-9c96-410c-92e8-27d468f136e8_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_4e492544-37b1-4459-b4e9-811086f5b38f_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "N. particles arrange in a way = n!\nif two particles are arranged together then\nthere is only (n-1) particles\nwhen two particles are together = (n-1)!\nand two particles are arranged in= 2! ways\nThus, number of ways in which no particles\nare not come together\n=n! -2×(n-1)!\n=( n-1)!×(n-2)"
+  },
+  {
+   "n": 18,
+   "stem": "If 12 school teams are participating in a quiz contest, then the number of ways the first, second and third positions may be won is",
+   "options": [
+    "1230",
+    "1320",
+    "3210",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are asked to find the number of ways the first, second, and third positions can be won in a quiz contest with 12 school teams.\nThis is a problem of permutations, since the order of positions matters.\nThe formula for permutations when selecting r objects from n objects is:\nP(n, r) = n! / (n - r)!\nIn this case, we are selecting 3 teams (first, second, and third positions) from 12 teams, so n = 12 and r = 3.\nWe need to calculate P(12, 3):\nP(12, 3) = 12! / 9! = 12 x 11 x 10    \nNow, calculate the product:\n12 × 11 = 132\n132 × 10 = 1320\nThus, the number of ways the first, second, and third positions may be won is 1320."
+  },
+  {
+   "n": 19,
+   "stem": "The sum of all 4 digit number containing the digits 2, 4, 6, 8, without repetitions is",
+   "options": [
+    "133330",
+    "122220",
+    "213330",
+    "133320"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are asked to find the sum of all 4-digit numbers that can be formed using the digits 2, 4, 6, and 8 without repetition.\nStep 1: Calculate the total number of 4-digit numbers\nWe are given four digits: 2, 4, 6, and 8, and we need to form 4-digit numbers without repetition. The total number of such numbers is simply the number of permutations of these 4 digits:\n4! = 4 × 3 × 2 × 1 = 24\nSo, there are 24 unique 4-digit numbers.\nStep 2: Contribution of each digit to the sum\nEach digit (2, 4, 6, and 8) will appear in each place value (thousands, hundreds, tens, ones) the same number of times. Since there are 24 numbers and 4 places (thousands, hundreds, tens, ones), each digit will appear in each place exactly:\n24 ÷ 4 = 6 times\nStep 3: Calculate the total contribution of each place value\nThe value of a digit in the thousands place contributes 1000 times the digit, in the hundreds place 100 times the digit, in the tens place 10 times the digit, and in the ones place 1 times the digit. Therefore, the total sum is:\n6 × (1000 + 100 + 10 + 1) × (2 + 4 + 6 + 8)\nStep 4: Perform the calculations\nFirst, calculate the sum of the place values:\n1000 + 100 + 10 + 1 = 1111\nNext, calculate the sum of the digits:\n2 + 4 + 6 + 8 = 20\nThe total sum is:\n6 × 1111 × 20 = 133320\nFinal Answer:\nThe sum of all the 4-digit numbers is 133320."
+  },
+  {
+   "n": 20,
+   "stem": "The number of 4 digit numbers greater than 5000 can be formed out of the  digits 3,4,5,6 and 7(no. digit is repeated). The number of such is",
+   "options": [
+    "72",
+    "27",
+    "70",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To form a 4-digit number greater than 5000 using the digits 3, 4, 5, 6, and 7 without repetition, we need to consider the following:\nThe first digit has to be either 5, 6, or 7.\nThe remaining digits can be any of the remaining digits, i.e., 4 digits out of the 4 available.\nFor the first digit, there are 3 choices (5, 6, or 7).\nThen, for the remaining three digits, we have 4 choices for the second digit, 3 choices for the third digit, and 2 choices for the fourth digit, since we cannot repeat any digit.\nSo, the total number of such 4-digit numbers is 3×4×3×2 =72."
+  },
+  {
+   "n": 21,
+   "stem": "4 digit numbers to be formed out of the figures 0, 1, 2, 3, 4 (no digit is repeated) then number of such numbers is",
+   "options": [
+    "120",
+    "20",
+    "96.",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are 4 ways to pick the 1st digit (can't use 0 for the 1st digit).\nThere are 4 remaining ways to pick the 2nd digit. Can pick 0, but not the digit picked for the 1st digit.\nThere are 3 remaining ways to pick the 3rd digit.\nThere are 2 remaining ways to pick the 4th digit.\nAnswer: (4)(4)(3)(2) = 96 ways."
+  },
+  {
+   "n": 22,
+   "stem": "The number of ways the letters of the word “Triangle” to be arranged so that the word ’angle’ will be always present is",
+   "options": [
+    "20",
+    "60",
+    "24",
+    "32"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "angle would be 1 word  so total letters would be 4 [ Tri + angle ] these 4 letters can be arranged in 4! ie 24 ways"
+  },
+  {
+   "n": 23,
+   "stem": "If the letters word ‘Daughter ’ are to be arranged so that vowels occupy the odd places, then number of different words are",
+   "options": [
+    "5760",
+    "6760",
+    "6250",
+    "2880"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "There are only 3 vowels, a, u, and e, and there are 4 odd places.  So\none of the odd spaces must contain a consonant.\nWe can choose 3 of the 4 odd places to put the vowels in C(4,3) or 4 ways.\nFor each of those vowel , we can  rearrange them  in P(3,3) or 3! or 6 ways.\nAnd we can rearrange the 5 consonants in P(5,5) or 5! or 120 ways.\nHence the total number of different words formed are 6*4*120 = 2880"
+  },
+  {
+   "n": 24,
+   "stem": "The number of ways in which 7 girls form a ring is",
+   "options": [
+    "700",
+    "710",
+    "720",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are asked to find the number of ways in which 7 girls can form a ring.\nStep 1: Formula for Circular Permutation\nThe formula for the number of circular permutations of n objects is:\nNumber of circular permutations = (n - 1)!\nStep 2: Apply the Formula\nIn this case, we have 7 girls, so n = 7. Applying the formula:\nNumber of ways to arrange 7 girls in a ring = (7 - 1)! = 6!\nStep 3: Calculate 6!\nNow, calculate the factorial of 6:\n6! = 6 × 5 × 4 × 3 × 2 × 1 = 720\nFinal Answer:\nThe number of ways in which 7 girls can form a ring is 720."
+  },
+  {
+   "n": 25,
+   "stem": "The number of ways in which 7 boys sit in a round table so that two particular boys may sit together is",
+   "options": [
+    "240",
+    "200",
+    "120",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "No. of ways in which n people can sit in a round table = (n-1)! \nSo to make them sit together, consider them as a single unit in the sitting arrangement ie. n= 6.\nNumber of ways so that two particular boys may sit together in the round table:- \n(6 -1)!*2\n(The two particular boys can also be switched among themselves) \n=> 120*2\n=> 240"
+  },
+  {
+   "n": 26,
+   "stem": "In how many ways can 10 examination papers be arranged so that the best and the worst papers never come together?",
+   "options": [
+    "8*9!",
+    "8*8!",
+    "7*9!",
+    "9*8!"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "No. of ways in which 10 paper can arranged is 10! Ways.\nWhen the best and the worst papers come together, regarding the two as one paper, we have only 9 papers.\nThese 9 papers can be arranged in 9! Ways.\nAnd two papers can be arranged themselves in 2! Ways.\nNo. of arrangement when best and worst paper do not come together,\n= 10! - 9! × 2!\n= 9!(10 - 2)\n= 8 × 9!"
+  },
+  {
+   "n": 27,
+   "stem": "3 ladies and 3 gents can be seated at a round table so that any two and only two of the ladies sit together. The number of ways is",
+   "options": [
+    "70",
+    "27",
+    "72",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Choosing the Pair of Ladies:\nThere are three ladies: Lady X, Lady Y, and Lady Z.\nWe need to choose 2 out of these 3 to sit together.\nNumber of ways to choose the pair: 3 (XY, XZ, YZ).\n\nArranging the Paired Ladies:\nThe two chosen ladies can switch places within their pair.\nNumber of arrangements for the pair: 2.\n\nSelecting Seats for the Ladies:\nAfter placing the gents, there are three seats left for the ladies.\nTo ensure that only two ladies sit together:Choose one of the three available seats to place the pair of ladies.\nNumber of ways to choose the seat for the pair: 3.\n\n\nPlacing the Third Lady:\nThe third lady must sit in one of the remaining two seats that are not adjacent to the pair.\nNumber of ways to place her: 2.\n\nStep 4: Calculating the Total Number of Arrangements\nNow, multiply the number of ways from each step:\nArrangements of the remaining gents: 2\nChoosing the pair of ladies: 3\nArranging the pair: 2\nChoosing the seat for the pair: 3\nPlacing the third lady: 2\nTotal Ways = 2 (gents) × 3 (pairs) × 2 (arrangements) × 3 (seat choices) × 2 (placing third lady) = 72"
+  },
+  {
+   "n": 28,
+   "stem": "The number of ways in which the letters of the word DOGMATIC can be arranged is",
+   "options": [
+    "40319",
+    "40320",
+    "40321",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "We are asked to find the number of ways in which the letters of the word \"DOGMATIC\" can be arranged.\nStep 1: Count the Total Number of Letters\nThe word \"DOGMATIC\" has 8 letters in total:\nD, O, G, M, A, T, I, C\nStep 2: Check for Repetition of Letters\nIn this case, all the letters in \"DOGMATIC\" are distinct, meaning no letters are repeated.\nStep 3: Calculate the Total Number of Arrangements\nSince all the letters are distinct, the total number of ways to arrange 8 distinct letters is given by the factorial of the number of letters:\n8! = 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = 40320\nFinal Answer:\nThe number of ways in which the letters of the word \"DOGMATIC\" can be arranged is 40320."
+  },
+  {
+   "n": 29,
+   "stem": "The number of arrangements of 10 different things taken 4 at a time in which one particular thing always occurs is",
+   "options": [
+    "2015",
+    "2016",
+    "2014",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Number of different things = 10\nNumbers of things which are taken at a time = 4\nNow, it is said that one particular thing always occur.\nSo The question reduces to selecting 9 things from the 3 things\nThis can be done easily by using the concept of combinations\nNumber of ways selecting 3 things out of 9 different things such that one particular thing always occur = 84\nNow, the 4th thing is fixed so number of ways for selecting the 4th thing = 4! = 24\nSo, Required number of ways = 84 × 24 = 2016"
+  },
+  {
+   "n": 30,
+   "stem": "The number of permutations of 10 different things taken 4 at a time in which one particular thing never occurs is",
+   "options": [
+    "3020",
+    "3025",
+    "3024",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}
