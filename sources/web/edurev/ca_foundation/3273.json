@@ -1,0 +1,684 @@
+{
+ "url": "https://edurev.in/test/3273",
+ "title": "Test: Correlation And Regression- 4",
+ "course": "CA Foundation Exam › CA Foundation Tests › Quantitative Aptitude for CA Foundation › Test: Correlation And Regression- 4 - CA Foundation MCQ",
+ "fetched": "2026-10-06",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "(Direction 1 - 5) Write down the correct answers. Each question carries 5 marks.\n Q. For y = 25, what is the estimated value of x, from the following data:\n ⟦0⟧",
+   "options": [
+    "15",
+    "13.588",
+    "13.926",
+    "14.986"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_f1554d2c-e019-49ac-a6b9-84042702b07f_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_f1554d2c-e019-49ac-a6b9-84042702b07f_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Calculate Mean of X and Y\nMean of X: (11 + 12 + 15 + 16 + 18 + 19 + 21) / 7 = 112 / 7 = 16\nMean of Y: (21 + 15 + 13 + 12 + 11 + 10 + 9) / 7 = 91 / 7 = 13\nStep 2: Regress X on Y\nUse the formula for regression line: x = a + b*y\nFirst, calculate slope:\nb = Σ[(y - 13)(x - 16)] / Σ[(y - 13)²] = -81 / 98 ≈ -0.8265\nThen intercept:\na = mean_x - b * mean_y = 16 - (-0.8265 × 13) = 16 + 10.7445 = 26.7445\nStep 3: Estimate X for Y = 25\nx = 26.7445 - 0.8265 × 25 = 26.7445 - 20.6625 = 13.926"
+  },
+  {
+   "n": 2,
+   "stem": "Given the following data:\n ⟦0⟧ \n  \n Q. What is the most likely value of y when x = 90 ?",
+   "options": [
+    "90",
+    "103",
+    "104",
+    "107"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_e83e7b93-d076-42da-860d-5b3b2ba89912_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_e83e7b93-d076-42da-860d-5b3b2ba89912_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 3,
+   "stem": "The two lines of regression are given by\n 8x + 10y = 25 and 16x + 5y = 12 respectively.\n  \n Q. If the variance of x is 25, what is the standard deviation of y?",
+   "options": [
+    "16",
+    "8",
+    "64",
+    "4"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 4,
+   "stem": "Given below the information about the capital employed and profit earned by a company over the last twenty five years:\n ⟦0⟧ \n  \n Q. Correlation Coefficient between capital and profit = 0.92. The sum of the Regression coefficients for the above data would be:",
+   "options": [
+    "1.871",
+    "2.358",
+    "1.968",
+    "2.346"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_0c6ac08a-ef5b-445a-bfef-809f3ee7b68a_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_0c6ac08a-ef5b-445a-bfef-809f3ee7b68a_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 5,
+   "stem": "The coefficient of correlation between cost of advertisement and sales of a product on the basis of the following data:\n ⟦0⟧",
+   "options": [
+    "0.85",
+    "0.89",
+    "0.95",
+    "0.98"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_aaa2ae3a-9e06-4f8d-a013-1e9050780908_lg.PNG"
+   ],
+   "stem_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_aaa2ae3a-9e06-4f8d-a013-1e9050780908_lg.PNG"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option: C. The computed coefficient of correlation is approximately 0.949, which rounds to 0.95.\nFormula: The Pearson correlation coefficient is given by r = [n·Σxy - (Σx)(Σy)] / √{[n·Σx² - (Σx)²][n·Σy² - (Σy)²]}.\nNumber of observations: n = 8.\nComputed sums: Σx = 798, Σy = 518, Σxy = 54488, Σx² = 82120, Σy² = 37040.\nNumerator: n·Σxy - (Σx)(Σy) = 8·54488 - 798·518 = 22540.\nDenominator components: n·Σx² - (Σx)² = 8·82120 - 798² = 20156; n·Σy² - (Σy)² = 8·37040 - 518² = 27996.\nDenominator: √(20156·27996) = √564287376 ≈ 23754.7.\nCorrelation coefficient: r = 22540 / 23754.7 ≈ 0.9487 ≈ 0.95. Therefore option C is correct."
+  },
+  {
+   "n": 6,
+   "stem": "–—————— is concerned with the measurement of the “strength of association” between variables.",
+   "options": [
+    "correlation",
+    "regression",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 7,
+   "stem": "—————— gives the mathematical relationship of the variables.",
+   "options": [
+    "correlation",
+    "regression",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 8,
+   "stem": "When high values of one variable are associated with high values of the other & low values of one variable are associated with low values of another, then they are said to be",
+   "options": [
+    "positively correlated",
+    "directly correlated",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 9,
+   "stem": "If high values of one tend to low values of the other, they are said to be",
+   "options": [
+    "negatively correlated",
+    "inversely correlated",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 10,
+   "stem": "Correlation coefficient between two variables is a measure of their linear relationship .",
+   "options": [
+    "true",
+    "false",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 11,
+   "stem": "Correlation coefficient is dependent of the choice of both origin & the scale of observations.",
+   "options": [
+    "True",
+    "false",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 12,
+   "stem": "Correlation coefficient is a pure number.",
+   "options": [
+    "true",
+    "false",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 13,
+   "stem": "Correlation coefficient is —————— of the units of measurement.",
+   "options": [
+    "dependent",
+    "independent",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 14,
+   "stem": "The value of correlation coefficient lies between",
+   "options": [
+    "-1 and +1",
+    "-1 and 0",
+    "0 and 1",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Correct option: A.\nThe Pearson correlation coefficient r always satisfies -1 ≤ r ≤ +1.\nIf r = +1, the variables have a perfect positive linear relationship; if r = -1, they have a perfect negative linear relationship; if r = 0, there is no linear correlation.\nTherefore the value of the correlation coefficient lies between -1 and +1, inclusive; hence option A is correct."
+  },
+  {
+   "n": 15,
+   "stem": "Correlation coefficient can be found out by",
+   "options": [
+    "Scatter Diagram",
+    "Rank Method",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 16,
+   "stem": "Covariance measures _________ variations of two variables.",
+   "options": [
+    "joint",
+    "single",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 17,
+   "stem": "In calculating the Karl Pearson’s coefficient of correlation it is necessary that the data should be of numerical measurements. The statement is",
+   "options": [
+    "valid",
+    "not valid",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 18,
+   "stem": "Rank correlation coefficient lies between",
+   "options": [
+    "0 to 1",
+    "–1 to +1",
+    "–1 to 0",
+    "both"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 19,
+   "stem": "A coefficient near +1 indicates tendency for the larger values of one variable to be associated with the larger values of the other.",
+   "options": [
+    "true",
+    "false",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 20,
+   "stem": "In rank correlation coefficient the association need not be linear.",
+   "options": [
+    "true",
+    "false",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 21,
+   "stem": "In rank correlation coefficient only an increasing/decreasing relationship is required.",
+   "options": [
+    "false",
+    "true",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 22,
+   "stem": "Great advantage of ____________ is that it can be used to rank attributes which can not be expressed by way of numerical value.",
+   "options": [
+    "concurrent correlation",
+    "regression",
+    "rank correlation",
+    "none"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 23,
+   "stem": "The sum of the difference of rank is",
+   "options": [
+    "1",
+    "–1",
+    "0",
+    "none"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 24,
+   "stem": "Karl Pearson’s coefficient is defined from",
+   "options": [
+    "ungrouped data",
+    "grouped data",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 25,
+   "stem": "Correlation methods are used to study the relationship between two time series of data which are recorded annually, monthly, weekly, daily and so on.",
+   "options": [
+    "True",
+    "false",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 26,
+   "stem": "Age of Applicants for life insurance and the premium of insurance – correlations are",
+   "options": [
+    "positive",
+    "negative",
+    "zero",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 27,
+   "stem": "“Unemployment index and the purchasing power of the common man“ ——Correlations are",
+   "options": [
+    "positive",
+    "negative",
+    "zero",
+    "none"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 28,
+   "stem": "Production of pig iron and soot content in Durgapur – Correlations are",
+   "options": [
+    "positive",
+    "negative",
+    "zero",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 29,
+   "stem": "“Demand for goods and their prices under normal times” —— Correlations are",
+   "options": [
+    "positive",
+    "negative",
+    "zero",
+    "none"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  },
+  {
+   "n": 30,
+   "stem": "___________ is a relative measure of association between two or more variables.",
+   "options": [
+    "Coefficient of correlation",
+    "Coefficient of regression",
+    "both",
+    "none"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Check the correct answer above."
+  }
+ ]
+}

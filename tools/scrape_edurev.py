@@ -17,7 +17,7 @@ LABEL = {"jam_bt": r"JAM\s*Biotech|IIT JAM Biotechnology", "gate_xl": r"GATE Lif
          "jam_gg": r"IIT\s*JAM\s*Geology\b", "jam_en": r"IIT\s*JAM\s*Economics\b",
          "gate_cs": r"GATE\s*(Computer Science|CS\b|CSE\b)", "gate_ec": r"Electronics\s*(and|&)\s*Communication\s*Engineering|\bECE\b|Engineering Mathematics",
          "jee_main": r"JEE\s*Main\b", "jee_adv": r"JEE\s*Advanced\b",
-         "neet_pg": r"NEET[\s-]*PG\b", "cuet_ug": r"CUET", "cat": r"\bCAT\b"}
+         "neet_pg": r"NEET[\s-]*PG\b", "cuet_ug": r"CUET", "cat": r"\bCAT\b", "ca_foundation": r"CA\s*Foundation"}
 
 
 def text(h, tokens=True):

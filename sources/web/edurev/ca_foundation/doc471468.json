@@ -1,0 +1,308 @@
+{
+ "url": "https://edurev.in/t/471468/ca-foundation-mcqs-theoretical-distributions",
+ "title": "MCQs' Theoretical Distributions - Quantitative Aptitude for CA Foundation",
+ "course": "CA Foundation Exam › CA Foundation Notes › Quantitative Aptitude for CA Foundation › MCQs': Theoretical Distributions › FAQs on MCQs': Theoretical Distributions › 1. What are theoretical distributions in statistics? › 2. Can you explain the normal distribution?",
+ "fetched": "2026-10-06",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "When p = 0.5, the distribution is",
+   "options": [
+    "Asymmetrical",
+    "Symmetrical",
+    "Both of above",
+    "None of above"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": "Sol:A binomial distribution is symmetrical when \\(p=q=0.5\\). Therefore, the correct option is (b)."
+  },
+  {
+   "n": 2,
+   "stem": "If mean and standard deviation of a binomial distribution is 10 and 2 respectively, q will be __",
+   "options": [
+    "1",
+    "0.8",
+    "0.6",
+    "0.4"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "explanation": "Sol:For a binomial distribution,\\(\\text{Mean}=np=10\\)\\(\\text{S.D.}=\\sqrt{npq}=2\\)Squaring both sides,\\(npq=4\\)Dividing by \\(np=10\\),\\(q=\\frac{4}{10}=0.4\\)"
+  },
+  {
+   "n": 3,
+   "stem": "Find the variance of binomial distribution with n = 10, p = 0.3",
+   "options": [
+    "2.1",
+    "3",
+    "7",
+    "None of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": "Sol: Given, \\(n=10\\) and \\(p=0.3\\).\\(q=1-p=1-0.3=0.7\\)Variance \\(=npq\\)\\(=10\\mathbin{\\times}0.3\\mathbin{\\times}0.7=2.1\\)"
+  },
+  {
+   "n": 4,
+   "stem": "What is the probability of making 3 corrected guesses in 5 True-False answer type questions",
+   "options": [
+    "0.3125",
+    "0.4156",
+    "1.3888",
+    "0.5235"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": "Sol:Here, the number of trials is \\(n=5\\), and the required number of correct guesses is \\(x=3\\).The probability of a correct guess is \\(p=\\frac{1}{2}\\).The probability of an incorrect guess is \\(q=1-\\frac{1}{2}=\\frac{1}{2}\\).Using the binomial formula,\\(P(X=x)=\\binom{n}{x}p^xq^{n-x}\\)\\(P(X=3)=\\binom{5}{3}\\left(\\frac{1}{2}\\right)^3\\left(\\frac{1}{2}\\right)^{5-3}\\)\\(=\\frac{5!}{3!2!}\\left(\\frac{1}{2}\\right)^5\\)\\(=\\frac{10}{32}=\\frac{5}{16}=0.3125\\)"
+  },
+  {
+   "n": 5,
+   "stem": "What will be the mode of the Binomial Distribution in which mean is 20 and standard deviation is √10 ?",
+   "options": [
+    "21",
+    "20.5",
+    "20",
+    "41"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": "Sol:For a binomial distribution,\\(np=20\\)Also,\\(\\sqrt{npq}=\\sqrt{10}\\)Therefore,\\(npq=10\\)Using \\(np=20\\),\\(20q=10\\)\\(q=\\frac{1}{2}\\)Thus,\\(p=1-q=\\frac{1}{2}\\)Since \\(np=20\\),\\(n\\mathbin{\\times}\\frac{1}{2}=20\\)\\(n=40\\)The mode of a binomial distribution is the integral part of \\((n+1)p\\).\\((n+1)p=41\\mathbin{\\times}\\frac{1}{2}=20.5\\)Therefore, the mode is \\(20\\)."
+  },
+  {
+   "n": 6,
+   "stem": "The overall percentage of failure in a certain examination is 0.30. What is the probability that out of a group of 6 candidates at least 4 passed the examination?",
+   "options": [
+    "0.74",
+    "0.71",
+    "0.59",
+    "0.67"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": "Sol:The probability of failure is \\(q=0.3\\).Therefore, the probability of passing is \\(p=1-0.3=0.7\\), and \\(n=6\\).At least 4 candidates pass means that 4, 5 or 6 candidates pass.\\(P(X\\geq4)=\\binom{6}{4}(0.7)^4(0.3)^2+\\binom{6}{5}(0.7)^5(0.3)+\\binom{6}{6}(0.7)^6\\)\\(=0.324135+0.302526+0.117649\\)\\(=0.74431\\approx0.74\\)"
+  },
+  {
+   "n": 7,
+   "stem": "Examine the validity of the following : Mean and standard deviation of a binomial distribution are 10 and 4 respective:",
+   "options": [
+    "Valid",
+    "Not valid",
+    "Both (a) and (b)",
+    "Neither (a) nor (b)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": "Sol:Mean \\(=10\\)Standard deviation \\(=4\\)Variance \\(=4^2=16\\)For a binomial distribution, variance \\(=npq\\) and mean \\(=np\\). Since \\(0\\leq q\\leq1\\), the variance cannot be greater than the mean.Here, the variance \\(16\\) is greater than the mean \\(10\\).Hence, the given data is not valid."
+  },
+  {
+   "n": 8,
+   "stem": "Number of misprints per page of a thick book follows;",
+   "options": [
+    "Normal distribution",
+    "Poisson distribution",
+    "Binomial distribution",
+    "Standard normal distribution"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": "Sol:The number of misprints per page is a count of events. Such events occur over a fixed unit, while the number of possible opportunities is very large and the chance of a misprint is small.Therefore, the number of misprints follows a Poisson distribution."
+  },
+  {
+   "n": 9,
+   "stem": "In _____ distribution, mean = variance.",
+   "options": [
+    "Normal",
+    "Binomial",
+    "Poisson",
+    "None of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": "Sol:In a Poisson distribution, the mean is equal to the variance."
+  },
+  {
+   "n": 10,
+   "stem": "Shape of Normal Distribution Curve:",
+   "options": [
+    "Depends on its parameters",
+    "Does not depend on its parameters",
+    "Either (a) or (b)",
+    "Neither (a) nor (b)"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": "Sol:The shape and position of a normal distribution curve depend on its parameters, namely the mean and the standard deviation."
+  },
+  {
+   "n": 11,
+   "stem": "If 3 percent of ceramic cup manufactured by a company are known to be defective. What is the probability that a sample of 100 cups are taken from the production process, of that company would contain exactly one defective cup?",
+   "options": [
+    "0.03",
+    "0.15",
+    "0.09",
+    "0.30"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": "Sol:Given, \\(p=0.03\\) and \\(n=100\\).Since \\(n\\) is large and \\(p\\) is small, we use the Poisson approximation.\\(\\lambda=np=100\\mathbin{\\times}0.03=3\\)Therefore,\\(P(X=1)=e^{-3}\\frac{3^1}{1!}\\)\\(=3e^{-3}\\approx0.149\\approx0.15\\)"
+  },
+  {
+   "n": 12,
+   "stem": "If 5% of the families in large population city do not used gas as a fuel, what will be the probability of selecting 10 families in a random sample of 100 families who do not use gas as a fuel? (Given that e$^{-5}$ = 0.0067)",
+   "options": [
+    "0.038",
+    "Zero",
+    "0.018",
+    "0.048"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": "Sol:\\(p=0.05\\)\\(n=100\\)\\(\\lambda=np=100\\mathbin{\\times}0.05=5\\)Using the Poisson distribution,\\(P(X=10)=e^{-5}\\frac{5^{10}}{10!}\\)Given \\(e^{-5}=0.0067\\),\\(P(X=10)=0.0067\\mathbin{\\times}\\frac{9,765,625}{3,628,800}\\)\\(P(X=10)\\approx0.01803\\)"
+  },
+  {
+   "n": 13,
+   "stem": "The number of accidents in a year attributed to taxi drivers in a locality follows Poisson distribution with average 2. Out of 500 taxi drivers of that area, what is the number of drivers with at least 3 accidents in a year? (Given that e = 2.718)",
+   "options": [
+    "162",
+    "180",
+    "201",
+    "190"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": "Sol:Total number of taxi drivers \\(N=500\\).The Poisson mean is \\(\\lambda=2\\).The probability of at least 3 accidents is\\(P(X\\geq3)=1-P(X<3)\\)\\(=1-\\{P(X=0)+P(X=1)+P(X=2)\\}\\)\\(=1-e^{-2}\\left(\\frac{2^0}{0!}+\\frac{2^1}{1!}+\\frac{2^2}{2!}\\right)\\)\\(=1-e^{-2}(1+2+2)\\)\\(=1-0.6767=0.3233\\)Expected number of drivers\\(=500\\mathbin{\\times}0.3233=161.65\\approx162\\)Therefore, the number of drivers with at least 3 accidents is \\(162\\)."
+  },
+  {
+   "n": 14,
+   "stem": "The probability than a man aged 45 years will die within a year is 0.012. What is the probability that of 10 men, at least 9 will reach their 46th birthday? [Given; e$^{-0.12}$ = 0.88692]",
+   "options": [
+    "0.0935",
+    "0.9934",
+    "0.9335",
+    "0.9555"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": "Sol:The probability of death is \\(p=0.012\\), and \\(n=10\\).Using the Poisson approximation,\\(\\lambda=np=10\\mathbin{\\times}0.012=0.12\\)At least 9 men reaching their 46th birthday means that at most 1 man dies.Therefore,\\(P(\\text{at least 9 survive})=P(X=0)+P(X=1)\\)\\(=e^{-0.12}\\frac{(0.12)^0}{0!}+e^{-0.12}\\frac{(0.12)^1}{1!}\\)\\(=0.88692(1+0.12)\\)\\(\\approx0.9934\\)"
+  },
+  {
+   "n": 15,
+   "stem": "An example of bi-parametric continuous probability distribution.",
+   "options": [
+    "Binomial",
+    "Poisson",
+    "Normal",
+    "(a) and (b)"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": "Sol:A bi-parametric continuous distribution has two parameters and is continuous.Binomial distribution is discrete.Poisson distribution is discrete.Normal distribution is continuous and has two parameters, \\(\\mu\\) and \\(\\sigma^2\\).Therefore, the correct option is (c)."
+  },
+  {
+   "n": 16,
+   "stem": "In a normal distribution, skewness is __.",
+   "options": [
+    "0",
+    "> 3",
+    "< 3",
+    "< 1"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "explanation": "Sol:A normal distribution is perfectly symmetrical about its mean. Hence, its skewness is \\(0\\)."
+  },
+  {
+   "n": 17,
+   "stem": "The total area of the normal curve is the",
+   "options": [
+    "50 percent",
+    "one",
+    "0.50",
+    "any value between 0 and 1"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "explanation": "Sol:The total probability under a normal curve is \\(1\\). Therefore, the total area is one."
+  },
+  {
+   "n": 18,
+   "stem": "If X and Y are two independent normal variables with means 10 and 12, and standard deviations (S.D.) 3 and 4 respectively, then (X + Y) is normally distributed with:",
+   "options": [
+    "Mean = 22 and S.D. = 7",
+    "Mean = 22 and S.D. = 25",
+    "Mean = 22 and S.D. = 5",
+    "Mean = 22 and S.D. = 49"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": "Sol:Mean of \\(X+Y\\)\\(=10+12=22\\)Since \\(X\\) and \\(Y\\) are independent,\\(\\text{Variance of }(X+Y)=3^2+4^2\\)\\(=9+16=25\\)Therefore,\\(\\text{S.D.}=\\sqrt{25}=5\\)"
+  },
+  {
+   "n": 19,
+   "stem": "If the points of inflexion of a normal curve are 40 and 60 respectively, then its mean is",
+   "options": [
+    "40",
+    "45",
+    "50",
+    "60"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": "Sol:The points of inflexion of a normal curve are \\(\\mu-\\sigma\\) and \\(\\mu+\\sigma\\).Therefore,\\(\\mu-\\sigma=40\\)\\(\\mu+\\sigma=60\\)Adding these equations,\\(2\\mu=100\\)\\(\\mu=50\\)Therefore, the required mean is \\(50\\)."
+  },
+  {
+   "n": 20,
+   "stem": "X follow normal distribution with mean as 50 and variance as 100. What is P(X ≥ 60)? [Given φ(1) = 0.8413]",
+   "options": [
+    "0.20",
+    "0.40",
+    "0.16",
+    "0.30"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "explanation": "Sol:Given, \\(\\mu=50\\) and \\(\\sigma^2=100\\).Therefore,\\(\\sigma=\\sqrt{100}=10\\)The standard normal variable is\\(Z=\\frac{X-\\mu}{\\sigma}\\)For \\(X=60\\),\\(Z=\\frac{60-50}{10}=1\\)Hence,\\(P(X\\geq60)=P(Z\\geq1)\\)\\(=1-P(Z\\leq1)\\)\\(=1-0.8413=0.1587\\)Therefore, the required probability is approximately \\(0.16\\)."
+  }
+ ]
+}

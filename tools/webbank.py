@@ -35,7 +35,7 @@ from weblib import SITES, candidates, gset  # noqa: E402
 TARGET = {"jam_bt": 5000, "gate_xl": 5000, "tifr": 5000, "jam_ph": 5000, "jam_cy": 5000, "jam_ma": 5000,
           "jam_ms": 5000, "jam_gg": 5000, "jam_en": 5000, "gate_cs": 5000, "gate_ec": 5000, "gatb": 5000,
           "jee_main": 10 ** 6, "jee_adv": 10 ** 6, "neet_pg": 10 ** 6, "cuet_ug": 10 ** 6, "cat": 10 ** 6,
-          "ssc_cgl": 10 ** 6, "ssc_je": 10 ** 6}  # no cap: take everything usable
+          "ssc_cgl": 10 ** 6, "ssc_je": 10 ** 6, "ca_foundation": 15000}  # no cap: take everything usable
 # "ssc_cgl" = the shared pool of the five general SSC exams (CGL, CHSL, CPO, GD, MTS: reasoning / maths / English / GA / computer), "ssc_je" = JE (+ engineering).
 # Both tag against their exam_syllabus; a question's exam_tags then come from the exams of the tagged CHAPTER (chapter_exams), not from the pool name.
 SSC = {"ssc_cgl", "ssc_je"}
@@ -146,7 +146,7 @@ def entries(site, exam):
     off = OFF_SYLLABUS.get(exam, [])
     out = []
     for k, q in candidates(site, exam, dedupe=exam not in SSC):
-        sp = _clean_text
+        sp = (lambda t: _clean_text(t).replace("`", "₹")) if exam == "ca_foundation" else _clean_text  # ICAI's font prints the rupee sign as a backtick
         q = dict(q, stem=sp(q["stem"]), options=[sp(o) for o in q["options"]])
         if off and any(re.search(rx, q["title"], re.I) for rx in off):
             continue
@@ -157,6 +157,8 @@ def entries(site, exam):
             continue
         if not is_nat and not isinstance(q["key"], list) and not 0 <= q["key"] < len(q["options"]):  # key points past the parsed options (an option was lost in the scrape)
             continue
+        if exam == "ca_foundation" and (len(q["options"]) != 4 or any(re.sub(r"\\\$|\$\$", "", t).count("$") % 2 for t in [q["stem"]] + q["options"])):
+            continue  # an option lost in the scrape, or math the reader left half open
         if q["images"]:  # figure question: needs its downloaded images
             li = local_imgs(site, q)
             if not li:

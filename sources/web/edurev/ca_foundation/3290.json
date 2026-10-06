@@ -1,0 +1,689 @@
+{
+ "url": "https://edurev.in/test/3290",
+ "title": "Test: Permutations and Combinations- 2",
+ "course": "CA Foundation Exam › CA Foundation Tests › Quantitative Aptitude for CA Foundation › Test: Permutations and Combinations- 2 - CA Foundation MCQ",
+ "fetched": "2026-10-06",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "The number of arrangements in which the letters of the word MONDAY be arranged so that the words thus formed begin with M and do not end with N is",
+   "options": [
+    "720",
+    "120",
+    "96",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the arrangements of the letters in \"MONDAY\" that start with M and do not end with N, follow these steps:\nThe word \"MONDAY\" consists of 6 distinct letters.\nSince the arrangement must start with M, we fix M at the beginning.\nThis leaves us with the letters O, N, D, A, and Y to arrange.\nWe have a total of 5 letters to arrange, giving us 5! (5 factorial) arrangements.\nCalculating 5!:\n5! = 5 × 4 × 3 × 2 × 1 = 120\nNext, we need to exclude arrangements that end with N. To do this:\nFix N at the end, leaving us with O, D, A, and Y to arrange.\nThis gives us 4! arrangements.\nCalculating 4!:\n4! = 4 × 3 × 2 × 1 = 24\nFinally, we subtract the arrangements that end with N from the total arrangements:\nTotal arrangements starting with M: 120\nArrangements ending with N: 24\nThus, the valid arrangements are: 120 - 24 = 96\nTherefore, the number of arrangements that start with M and do not end with N is 96."
+  },
+  {
+   "n": 2,
+   "stem": "The total number of ways in which six ‘+’ and four ‘–‘ signs can be arranged in a line such that no two ‘–’ signs occur together is",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "35",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_f2adf7c3-b426-41a0-b45b-8fda60dbd7da_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_640bd52b-379f-4183-afa5-751188a9ab1c_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_f2adf7c3-b426-41a0-b45b-8fda60dbd7da_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_640bd52b-379f-4183-afa5-751188a9ab1c_lg.PNG"
+    ],
+    [],
+    []
+   ],
+   "explanation": "To find the total arrangements of six '+' and four '−' signs without any two '−' signs together:\nFirst, arrange the six '+' signs. This creates seven possible slots for the '−' signs: before the first '+', between '+' signs, and after the last '+'.\nThese slots can be visualised as follows: _ + _ + _ + _ + _ + _ + _\nWe have a total of 7 slots to place the 4 '−' signs.\nTo ensure that no two '−' signs are together, we need to choose 4 out of these 7 slots.\nThe number of ways to choose 4 slots from 7 is calculated using the combination formula: C(n, r) = n! / (r!(n - r)!), where:\nn = total slots (7)\nr = slots chosen (4)\nThus, we calculate: C(7, 4) = 7! / (4! * 3!) = 35.\nTherefore, the total number of arrangements is 35."
+  },
+  {
+   "n": 3,
+   "stem": "The number of ways in which the letters of the word MOBILE be arranged so that consonants always occupy the odd places is",
+   "options": [
+    "36",
+    "63",
+    "30",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the number of arrangements of the letters in \"MOBILE\" where consonants occupy odd positions, follow these steps:\nThe word \"MOBILE\" has 6 letters: M, O, B, I, L, E.\nAmong these, the consonants are M, B, and L.\nThe vowels are O, I, and E.\nThere are 3 odd positions in a 6-letter word: 1st, 3rd, and 5th.\nStep 1: Arranging the Consonants\nWe can place the 3 consonants (M, B, L) in the 3 odd positions.\nThe number of ways to arrange these 3 consonants is 3! (which equals 6).\nStep 2: Arranging the Vowels\nThe remaining 3 positions (2nd, 4th, and 6th) will be filled with the vowels (O, I, E).\nThe number of ways to arrange these 3 vowels is also 3! (which equals 6).\nStep 3: Total Arrangements\nTo find the total number of arrangements, multiply the arrangements of consonants by the arrangements of vowels:\nTotal = 3! × 3! = 6 × 6 = 36.\nThe total number of ways to arrange the letters of \"MOBILE\" with consonants in odd positions is 36."
+  },
+  {
+   "n": 4,
+   "stem": "5 persons are sitting in a round table in such way that Tallest Person is always on the right– side of the shortest person; the number of such arrangements is",
+   "options": [
+    "6",
+    "8",
+    "24",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the seating arrangements for five persons at a round table, we must consider the specific condition that the Tallest Person is always seated to the right of the Shortest Person. This constraint significantly impacts the total number of possible arrangements.\nFirst, we can fix the position of the Shortest Person to simplify our calculations. In circular arrangements, fixing one person's position avoids counting identical configurations due to rotation.\nWith the Shortest Person fixed, the Tallest Person must occupy the seat immediately to their right.\nThis leaves us with three remaining seats for the other three people, who can be arranged freely.\nThe arrangements of these three individuals can be calculated using the factorial of the number of people, which is 3! (3 factorial).\nCalculating 3! gives us 6 possible arrangements for the three remaining persons.\nThus, the total number of arrangements for this specific seating condition is 6."
+  },
+  {
+   "n": 5,
+   "stem": "The value of $^{12}$C$_{4}$ + $^{12}$C$_{3}$ is",
+   "options": [
+    "715",
+    "710",
+    "716",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The value of 12C4 + 12C3 can be calculated using the formula for combinations.\nThe formula for combinations is given by C(n, r) = n! / (r! * (n - r)!).\nFor C(12, 4): Calculate 12! / (4! * 8!)\nThis results in 495.\n\nFor C(12, 3): Calculate 12! / (3! * 9!)\nThis results in 220.\n\nNow, add the results:\nC(12, 4) + C(12, 3) = 495 + 220 = 715.\nThe final result is 715."
+  },
+  {
+   "n": 6,
+   "stem": "If $^{n}$p$_{r}$ = 336 and $^{n}$C$_{r}$ = 56, then n and r will be",
+   "options": [
+    "(3, 2)",
+    "(8, 3)",
+    "(7, 4)",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the equations$^{n}$p$_{r}$ = 336 and $^{n}$C$_{r}$ = 56, we need to find the values of n and r.\nPermutations (nPr) refers to the number of ways to arrange r items from n items, calculated as:\nnPr = n! / (n - r)!Combinations (nCr) indicates the number of ways to choose r items from n items without regard to order, calculated as:\nnCr = n! / [r!(n - r)!]From the equations:\nUsing nPr = 336, we have:\nn! / (n - r)! = 336\nUsing nCr = 56, we have:\nn! / [r!(n - r)!] = 56\nBy manipulating these equations:\nDivide nPr by nCr:\n(n! / (n - r)!) / (n! / [r!(n - r)!]) = 336 / 56\nThis simplifies to:\nr! = 6\nThus, r = 3\nSubstituting r back into the combination equation:\nnC3 = 56\nn! / [3!(n - 3)!] = 56\nSolving gives:\nn(n - 1)(n - 2) / 6 = 56\nn(n - 1)(n - 2) = 336\nFinding n leads us to:\nn = 8\nThus, the values are n = 8 and r = 3."
+  },
+  {
+   "n": 7,
+   "stem": "If $^{18}$C$_{r}$ = $^{18}$C$_{r+2}$, the value of$^{r}$C$_{5}$ is",
+   "options": [
+    "55",
+    "50",
+    "56",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "If$^{18}$C$_{r}$ = $^{18}$C$_{r+2}$, we can derive the value of $^{r}$C$_{5}$ by understanding the properties of binomial coefficients.\nFrom the equation, we know that C represents combinations. Specifically, C$_{n}$$^{k}$ indicates the number of ways to choose k items from n items.\nSetting $^{18}$C$_{r}$ equal to $^{18}$C$_{r+2}$ implies that the combinations for these two values are equal.\nThis equality indicates a specific relationship between r and the total number of items, 18, which helps us find $^{r}$C$_{5}$.\nUsing the identity of combinations, we can express this as:\nC$_{n}$$^{k}$ = C$_{n}$$^{n-k}$\nApplying this property, we can simplify the calculations needed to find $^{r}$C$_{5}$.\nThrough this analysis, we conclude that the value of $^{r}$C$_{5}$ is 56."
+  },
+  {
+   "n": 8,
+   "stem": "If$^{n}$c$_{r–1}$ = 56, $^{n}$c$_{r}$ = 28 and $^{n}$c$_{r+1}$ = 8, then r is equal to",
+   "options": [
+    "8",
+    "6",
+    "5",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the equations:\nnc$_{r−1}$ = 56\nnc$_{r}$ = 28\nnc$_{r+1}$ = 8\nWe need to find the value of r.\nTo solve this, we can use the property of combinations:\nnc$_{r}$ = nc$_{r−1}$ × r / n−r + 1\nnc$_{r+1}$ = nc$_{r}$ × n−r / r + 1\nFrom the given equations, we can substitute:\nUsing nc$_{r−1}$ = 56 and nc$_{r}$ = 28:\n28 = 56 × r / (n−r+1)\nThus, we can derive that r = 0.5(n−r+1) = n/2 + 0.5\nNext, using nc$_{r}$ = 28 and nc$_{r+1}$ = 8:\n8 = 28 × (n−r)/(r+1)\nFrom this, we can derive another relationship.\nBy solving these equations sequentially, we can find the value of r. Eventually, we find that:\nr = 6"
+  },
+  {
+   "n": 9,
+   "stem": "A person has 8 friends. The number of ways in which he may invite one or more of them to a dinner is.",
+   "options": [
+    "250",
+    "255",
+    "200",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine how many ways a person can invite one or more friends from a group of 8, consider the following:\nEach friend can either be invited or not invited.\nThis gives us 2 options (invite or not invite) for each friend.\nFor 8 friends, the total combinations are calculated as 2$^{8}$.\nThis equals 256 combinations, including the case where no friends are invited.\nSince the person must invite at least one friend, we subtract the one combination where no friends are invited.\nThe final count of ways to invite one or more friends is 256 - 1 = 255.\nThus, the total number of ways to invite one or more friends is 255."
+  },
+  {
+   "n": 10,
+   "stem": "The number of ways in which a person can chose one or more of the four electrical appliances : T.V, Refrigerator, Washing Machine and a cooler is",
+   "options": [
+    "15",
+    "25",
+    "24",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the number of ways to choose one or more electrical appliances from a set of four options:\nConsider the appliances: T.V., Refrigerator, Washing Machine, and Cooler.\nEach appliance can either be included or excluded in a selection.\nThis creates a scenario where each appliance has two options (chosen or not chosen).\nWith four appliances, the total number of combinations is calculated as:\n2$^{n}$, where n is the number of appliances.\nFor four appliances, this becomes 2$^{4}$ = 16.\nHowever, this total includes the scenario where no appliances are chosen.\nTo find the combinations where at least one appliance is selected, we subtract this one case:\nThus, the final count is 16 - 1 = 15.\nTherefore, there are 15 ways to choose one or more appliances from the given options."
+  },
+  {
+   "n": 11,
+   "stem": "If $^{n}$c$_{10}$ = $^{n}$c$_{14}$, then $^{25}$c$_{n}$ is",
+   "options": [
+    "24",
+    "25",
+    "1",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To solve the equation$^{n}$c$_{10}$ = $^{n}$c$_{14}$, we can use the property of combinations.\nFirst, we know that nc$_{r}$ gives us the number of ways to choose r objects from n objects.\nThe equation can be simplified using the identity: nc$_{r}$ = nc$_{n-r}$.\nThis means nc$_{10}$ = nc$_{14}$ implies that:\n10 = n - 14\nSo, rearranging gives us: n = 24.\nNext, we need to find the value of $^{25}$c$_{n}$:\nSubstituting n = 24 into the equation:\n$^{25}$c$_{24}$ is equal to the number of ways to choose 24 objects from 25.\nThis is calculated as:\n$^{25}$c$_{24}$ = 25 (since choosing 24 out of 25 is the same as leaving one object out).\nTherefore, the value of $^{25}$c$_{n}$ is 25."
+  },
+  {
+   "n": 12,
+   "stem": "Out of 7 gents and 4 ladies a committee of 5 is to be formed. The number of committees such that each committee includes at least one lady is",
+   "options": [
+    "400",
+    "440",
+    "441",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To form a committee of 5 from 7 gentlemen and 4 ladies, ensuring at least one lady is included, we can use the complementary counting method.\nFirst, we calculate the total number of ways to form a committee of 5 from 11 people (7 gents + 4 ladies):\nTotal combinations = C(11, 5)\nNext, we calculate the number of committees that include no ladies, which means selecting all members from the gents:\nCombinations with no ladies = C(7, 5)\nNow, we can find the number of committees that include at least one lady:\nCommittees with at least one lady = Total combinations - Committees with no ladies\nThis gives us: C(11, 5) - C(7, 5)\nCalculating these values:\nC(11, 5) = 462\nC(7, 5) = 21\nThus, the number of committees with at least one lady is:\n462 - 21 = 441\nTherefore, the final answer is 441."
+  },
+  {
+   "n": 13,
+   "stem": "If $^{28}$C$_{2r}$: $^{24}$ C$_{2r –4}$ = 225 : 11, then the value of r is",
+   "options": [
+    "7",
+    "5",
+    "6",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To solve the equation:\nThe expression is given as 28C$_{2r}$ : 24C$_{2r – 4}$ = 225 : 11.\nThis implies a ratio that can be simplified.\nLet's express it as a fraction:\n28C$_{2r}$ / 24C$_{2r – 4}$ = 225 / 11.\nCross-multiplying yields:\n28C$_{2r}$ × 11 = 225 × 24C$_{2r – 4}$.\nNext, we need to derive values for C$_{n}$:\nC$_{n}$ is the binomial coefficient, calculated as:\nC$_{n}$ = n! / (r! × (n - r)!)\nSubstituting for C$_{2r}$ and C$_{2r-4}$ gives two equations:\nFrom the equation, we can equate terms and simplify further, leading us to find the value of r.\nSolving the resulting equation will yield:\nThe final value of r is 6."
+  },
+  {
+   "n": 14,
+   "stem": "The number of diagonals in a decagon is",
+   "options": [
+    "30",
+    "35",
+    "45",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To calculate the number of diagonals in a polygon, you can use the formula:\nThe formula for finding the number of diagonals in a polygon with n sides is: Diagonals = n(n - 3) / 2.\nFor a decagon, which has 10 sides, substitute n = 10 into the formula:\nDiagonals = 10(10 - 3) / 2\nThis simplifies to: Diagonals = 10(7) / 2 = 70 / 2 = 35.\nTherefore, a decagon has 35 diagonals."
+  },
+  {
+   "n": 15,
+   "stem": "There are 12 points in a plane of which 5 are collinear. The number of triangles is",
+   "options": [
+    "200",
+    "211",
+    "210",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the number of triangles that can be formed from 12 points in a plane, of which 5 are collinear:\nFirst, calculate the total combinations of triangles that can be formed by choosing any 3 points from the 12 available.\nThis is given by the combination formula: C(n, r) = n! / (r!(n - r)!).\nSo, the total combinations for 12 points is: C(12, 3).\nCalculating this gives:\nC(12, 3) = 12! / (3! * 9!) = (12 × 11 × 10) / (3 × 2 × 1) = 220.\nNext, we need to subtract the triangles that cannot be formed due to the collinear points:\nTriangles cannot be formed using all 3 points from the 5 collinear points.\nThe number of ways to choose 3 points from these collinear points is:\nC(5, 3) = 5! / (3! * 2!) = (5 × 4) / (2 × 1) = 10.\nNow, subtract the non-triangle forming combinations from the total:\nTotal triangles = C(12, 3) - C(5, 3) = 220 - 10 = 210.\nThus, the total number of triangles that can be formed is 210."
+  },
+  {
+   "n": 16,
+   "stem": "The number of straight lines obtained by joining 16 points on a plane, no twice of them being on the same line is",
+   "options": [
+    "120",
+    "110",
+    "210",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of straight lines that can be formed by joining 16 points on a plane, with the condition that no two points are collinear, can be calculated using the formula for combinations.\nTo find the number of straight lines, we need to select any two points from the 16 available points.\nThe formula for combinations is given by: C(n, r) = n! / (r!(n - r)!), where:\nn is the total number of points (16 in this case).\nr is the number of points to choose (2 for a line).\nApplying this to our problem:\nC(16, 2) = 16! / (2!(16 - 2)!)\nThis simplifies to: C(16, 2) = 16! / (2! * 14!) = (16 × 15) / (2 × 1) = 120\nTherefore, the total number of straight lines that can be formed is 120."
+  },
+  {
+   "n": 17,
+   "stem": "At an election there are 5 candidates and 3 members are to be elected. A voter is entitled to vote for any number of candidates not greater than the number to be elected. The number of ways a voter choose to vote is",
+   "options": [
+    "20",
+    "22",
+    "26",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the number of ways a voter can vote:\nA voter can select candidates from a total of 5 candidates.\nThey can vote for any number of candidates, up to a maximum of 3.\nTo find the total number of voting combinations, we can break it down as follows:\nVoting for 0 candidates: 1 way (not voting).\nVoting for 1 candidate: There are 5 ways (one for each candidate).\nVoting for 2 candidates: The number of ways to choose 2 out of 5 can be calculated using combinations:\nCombinations of 5 choose 2 = 10.\nVoting for 3 candidates: The number of ways to choose 3 out of 5 is:\nCombinations of 5 choose 3 = 10.\nNow, we can sum up all the possible ways a voter can choose:\n0 candidates: 1 way\n1 candidate: 5 ways\n2 candidates: 10 ways\n3 candidates: 10 ways\nTotal ways:1 + 5 + 10 + 10 = 26\nTherefore, the number of ways a voter can choose to vote is 26."
+  },
+  {
+   "n": 18,
+   "stem": "Every two persons shakes hands with each other in a party and the total number of hand shakes is 66. The number of guests in the party is",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the number of guests at the party based on the total handshakes:\nIn a party, every guest shakes hands with every other guest. The total number of handshakes can be calculated using the formula:\nHandshakes = n(n - 1) / 2, where n is the number of guests.\nGiven that the total number of handshakes is 66, we can set up the equation:\nn(n - 1) / 2 = 66\nTo eliminate the fraction, multiply both sides by 2:\nn(n - 1) = 132\nNow, we need to find two consecutive integers whose product is 132. This can be done by trial and error:\nIf n = 12, then 12 x 11 = 132.\nIf n = 11, then 11 x 10 = 110 (too low).\nIf n = 13, then 13 x 12 = 156 (too high).\nThus, the only solution that fits is n = 12. Therefore, the number of guests at the party is:\n12"
+  },
+  {
+   "n": 19,
+   "stem": "The number of parallelograms that can be formed from a set of four parallel lines intersecting another set of three parallel lines is",
+   "options": [
+    "6",
+    "18",
+    "12",
+    "9"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The problem involves determining the number of parallelograms that can be formed from two sets of parallel lines. In this case, we have:\nFour parallel lines intersecting\nThree parallel lines\nTo find the total number of parallelograms, we can follow these steps:\nSelect two lines from the first set of four lines.\nSelect two lines from the second set of three lines.\nThe total number of ways to choose two lines from a set of n lines is given by the combination formula:\nCombination (n, r) = n! / [r!(n - r)!]\nApplying this to our sets:\nFrom the first set (4 lines):\nCombination (4, 2) = 6\nFrom the second set (3 lines):\nCombination (3, 2) = 3\nNow, to find the total number of parallelograms, we multiply the two results:\nTotal Parallelograms = 6 (from first set) * 3 (from second set) = 18\nThus, the number of parallelograms that can be formed is 18."
+  },
+  {
+   "n": 20,
+   "stem": "The number of ways in which 12 students can be equally divided into three groups is",
+   "options": [
+    "5775",
+    "7575",
+    "7755",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The number of ways to divide 12 students into three equal groups is calculated using combinatorial mathematics. Here’s a simplified breakdown of the solution:\nTo form three groups of four from 12 students, we use the formula for combinations.\nFirst, select 4 students from the 12. The number of ways to do this is given by:\nC(12, 4) = 495\nNext, select another 4 students from the remaining 8:\nC(8, 4) = 70\nThe last 4 students automatically form the final group.\nSince the order of the groups does not matter, we must divide by the number of arrangements of the three groups, which is:\n3! = 6\nPutting this together, the total number of ways to divide the students is calculated as follows:\nTotal Ways = (C(12, 4) × C(8, 4)) / 3!\nTotal Ways = (495 × 70) / 6\nTotal Ways = 34650 / 6 = 5775\nThus, the final result indicates that there are 5775 ways to divide 12 students into three equal groups."
+  },
+  {
+   "n": 21,
+   "stem": "The number of ways in which 15 mangoes can be equally divided among 3 students is",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_5d12b0fd-78a5-49bc-ba0f-4d3a11f6595f_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_0febdb2e-3c40-414a-a0e8-33d373aa6c88_lg.PNG",
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_1008043c-54c9-4ce0-a781-14ae2b871d76_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_5d12b0fd-78a5-49bc-ba0f-4d3a11f6595f_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_0febdb2e-3c40-414a-a0e8-33d373aa6c88_lg.PNG"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_1008043c-54c9-4ce0-a781-14ae2b871d76_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "To determine the number of ways to divide 15 mangoes equally among 3 students, we can follow these steps:\nThe total number of mangoes is 15.\nSince there are 3 students, we need to divide the mangoes by the number of students.\nEach student would receive:\n15 mangoes ÷ 3 students = 5 mangoes per student.\nNow, we need to consider the different ways to distribute the mangoes.\nSince each student receives the same number of mangoes, the arrangement is straightforward:\nThere is only 1 way to equally distribute 15 mangoes among 3 students, as each gets 5.\nConclusion: The number of ways to equally divide 15 mangoes among 3 students is 1."
+  },
+  {
+   "n": 22,
+   "stem": "8 points are marked on the circumference of a circle. The number of chords obtained by joining these in pairs is",
+   "options": [
+    "25",
+    "27",
+    "28",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To calculate the number of chords formed by joining pairs of points on a circle, we can use combinatorial mathematics.\nThe formula for finding the number of ways to choose 2 points from n points is given by:\nC(n, 2) = n! / (2!(n - 2)!)\nIn this case, n is 8 since there are 8 points on the circumference.\nSubstituting the values into the formula:\nC(8, 2) = 8! / (2!(8 - 2)!) = (8 × 7) / (2 × 1) = 28\nThus, the total number of chords that can be formed is 28.\nTherefore, the answer is 28."
+  },
+  {
+   "n": 23,
+   "stem": "A committee of 3 ladies and 4 gents is to be formed out of 8 ladies and 7 gents. Mrs. X refuses to serve in a committee in which Mr. Y is a member. The number of such committees is",
+   "options": [
+    "1530",
+    "1500",
+    "1520",
+    "1540"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To form a committee of 3 ladies and 4 gents from a pool of 8 ladies and 7 gents, we must account for the condition that Mrs. X will not serve if Mr. Y is also on the committee.\nWe can approach this problem in two parts:\nCase 1: Committees that do not include Mr. Y.\nCase 2: Committees that include Mr. Y but not Mrs. X.\nCase 1: If Mr. Y is excluded, we can choose from 6 gents. The calculations are as follows:\nChoose 3 ladies from 8: C(8, 3) = 56\nChoose 4 gents from 6: C(6, 4) = 15\nTotal for this case: 56 x 15 = 840\nCase 2: If Mr. Y is included, Mrs. X cannot be. We choose from 7 ladies and 6 gents:\nChoose 3 ladies from 7: C(7, 3) = 35\nChoose 3 gents from 6: C(6, 3) = 20\nTotal for this case: 35 x 20 = 700\nNow, add the totals from both cases:\nCase 1 total: 840\nCase 2 total: 700\nOverall total = 840 + 700 = 1540\nThus, the total number of valid committees is 1540."
+  },
+  {
+   "n": 24,
+   "stem": "If $^{500}$C$_{92}$ = $^{499}$C$_{92}$+ $^{n}$C$_{91}$ then x is",
+   "options": [
+    "501",
+    "500",
+    "502",
+    "499"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To solve the equation:\nThe equation can be rewritten as: C(500, 92) = C(499, 92) + C(n, 91).\nThis represents a combinatorial identity where the left side counts the ways to choose 92 items from 500.\nThe right side counts two scenarios: choosing 92 from 499 and choosing 91 from a set represented by n.\nAccording to the identity, n must be 500 because:\nWhen we choose 91 from n, we need to account for the one item left out from 500.\nThus, n must equal 500 to maintain balance in the equation.\nTherefore, x equals 500, confirming that the solution is accurate."
+  },
+  {
+   "n": 25,
+   "stem": "The Supreme Court has given a 6 to 3 decision upholding a lower court; the number of ways it can give a majority decision reversing the lower court is",
+   "options": [
+    "256",
+    "276",
+    "245",
+    "226"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Supreme Court's decision was a 6 to 3 ruling that upheld the decision of a lower court. To consider how many ways a majority decision could potentially reverse this ruling, it is important to understand the voting structure.\nThe Supreme Court consists of nine justices.\nA majority decision requires at least five votes to reverse the lower court's ruling.\nWhen justices vote, each can either support or oppose the reversal.\nTo calculate the number of combinations for a majority decision:\nWe look for all possible voting patterns where at least five justices are in favour of reversing the decision.\nThis involves considering scenarios like:\n5 justices voting for reversal\n6 justices voting for reversal\n7 justices voting for reversal\n8 justices voting for reversal\n9 justices voting for reversal\nThe total combinations can be calculated using the binomial coefficient, which gives us the possible ways justices can vote in these scenarios. This results in:\n5 votes for reversal: C(9,5)\n6 votes for reversal: C(9,6)\n7 votes for reversal: C(9,7)\n8 votes for reversal: C(9,8)\n9 votes for reversal: C(9,9)\nSumming these combinations will yield the total number of ways the Court can reach a majority decision to reverse the lower court's ruling. The final calculation leads to 256 unique ways."
+  },
+  {
+   "n": 26,
+   "stem": "Five bulbs of which three are defective are to be tried in two bulb points in a dark room.Number of trials the room shall be lighted is",
+   "options": [
+    "6",
+    "8",
+    "5",
+    "7"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the number of trials needed to light the room, we consider the following points:\nThere are a total of five bulbs, out of which three are defective.\nOnly two bulbs can be tested at a time in the bulb points.\nThe goal is to find out how many different combinations of bulbs can be tried.\nTo calculate the number of trials:\nWe can select any two bulbs from the five available.\nThe number of combinations can be calculated using the formula for combinations: C(n, r) = n! / [r! * (n - r)!], where n is the total number of bulbs and r is the number of bulbs to choose.\nIn this case, we need to calculate C(5, 2).\nThis gives us: C(5, 2) = 5! / [2! * (5 - 2)!] = 10.\nHowever, since the question specifically asks about the number of trials in which the room will be lit:\nWe can only light the room when both bulbs are non-defective.\nFrom the five bulbs, there are two functional bulbs.\nThe combinations of the two working bulbs can only be tested once.\nThus, the total number of trials during which the room will be lit is 1, as we can only have one combination that successfully lights the room."
+  },
+  {
+   "n": 27,
+   "stem": "The letters of the words CALCUTTA and AMERICA are arranged in all possible ways.The ratio of the number of there arrangements is",
+   "options": [
+    "1 : 2",
+    "2 : 1",
+    "2 : 2",
+    "none of these"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "CALCUTTA has 8 letters, with the letter 'T' appearing twice. The formula for calculating the total arrangements of its letters is:\nTotal arrangements = n! / (p1! * p2!), where:\nn = total letters, p1 = count of letter 'T'.\nThus, the total arrangements for CALCUTTA is:\nTotal = 8! / 2! = 40320 / 2 = 20160 arrangements.\nAMERICA has 7 letters, with the letter 'A' appearing twice. The formula for its arrangements is similar:\nTotal arrangements = n! / (p1!), where:\nn = total letters, p1 = count of letter 'A'.\nTherefore, the total arrangements for AMERICA is:\nTotal = 7! / 2! = 5040 / 2 = 2520 arrangements.\nTo find the ratio of the arrangements of CALCUTTA to AMERICA:\nRatio = 20160 : 2520.\nSimplifying this gives a final ratio of 8 : 1.\nSince the answer choices do not include 8 : 1, the correct response is none of these."
+  },
+  {
+   "n": 28,
+   "stem": "The ways of selecting 4 letters from the word EXAMINATION is",
+   "options": [
+    "136",
+    "130",
+    "125",
+    "none of these"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To find the ways of selecting 4 letters from the word EXAMINATION:\nThe word EXAMINATION consists of 11 letters.\nIt contains the letters: E, X, A, M, I, N, A, T, I, O, N.\nNotably, the letters A and I are repeated.\nThe total number of distinct letters is:\nUnique letters: E, X, A, M, I, N, T, O (total of 8 unique letters).\nTo calculate the number of ways to select 4 letters, consider two scenarios:\nAll letters different: Choose any 4 from the 8 unique letters.\nIncluding repetitions: Consider combinations that include repeated letters A or I.\nUsing combinations, the calculations can be broken down as follows:\nChoosing 4 different letters from 8: C(8, 4).\nCalculating C(8, 4) gives 70 ways.\nFor cases with one letter repeated, further combinations must be analysed.\nConsidering the repetition of letters A and I:\nIf A is chosen twice, select 2 more from the remaining 7 letters: C(7, 2).\nIf I is chosen twice, similarly select 2 from the remaining letters.\nBy adding all valid combinations together, you can derive the total number of ways."
+  },
+  {
+   "n": 29,
+   "stem": "The number of different words that can be formed with 12 consonants and 5 vowels by taking 4 consonants and 3 vowels in each word is",
+   "options": [
+    "$^{12}$c$_{4}$ × $^{5}$c$_{3}$",
+    "$^{17}$c$_{7}$",
+    "⟦0⟧",
+    "none of these"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/479364_ebaf675d-6280-4377-9605-54cec1bcd37c_lg.PNG"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/479364_ebaf675d-6280-4377-9605-54cec1bcd37c_lg.PNG"
+    ],
+    []
+   ],
+   "explanation": "The number of different words that can be formed using 12 consonants and 5 vowels by selecting 4 consonants and 3 vowels is calculated as follows:\nFirst, calculate the combinations of consonants:\n12 choose 4 is represented as $^{12}$c$_{4}$.\nNext, calculate the combinations of vowels:\n5 choose 3 is represented as $^{5}$c$_{3}$.\nMultiply these two results together:\nThe total number of combinations is 12c4 × 5c3.\nThis formula provides the total number of unique combinations of words that can be formed with the specified consonants and vowels."
+  },
+  {
+   "n": 30,
+   "stem": "Eight guests have to be seated 4 on each side of a long rectangular table.2 particular guests desire to sit on one side of the table and 3 on the other side. The number of ways in which the sitting arrangements can be made is",
+   "options": [
+    "1732",
+    "1728",
+    "1730",
+    "1278"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To determine the number of seating arrangements for eight guests at a long rectangular table, we consider the seating preferences of certain guests:\nTwo guests want to sit on one side of the table.\nThree guests prefer to sit on the opposite side.\nThe remaining guests can be seated based on these preferences.\nHere’s how we calculate the total seating arrangements:\nFirst, we choose positions for the two guests on one side. There are 4 spots available on that side.\nThe number of ways to arrange these two guests is given by the combinations of 4 taken 2 at a time: C(4, 2).\nNext, we arrange the two chosen guests in their seats, which can be done in 2! ways.\nFor the other side of the table:\nWe select 3 out of the 4 available seats for the three guests who wish to sit there.\nThe number of ways to choose these seats is also C(4, 3).\nWe can arrange these three guests in their seats in 3! ways.\nFinally, the last two guests can occupy the remaining seats:\nThey can be seated in 2! different ways.\nNow, combining all these calculations gives us:\nTotal arrangements = C(4, 2) × 2! × C(4, 3) × 3! × 2!\nCalculating each part:\nC(4, 2) = 6, C(4, 3) = 4, therefore, the total becomes: 6 × 2 × 4 × 6 × 2 = 1728.\nThus, the total number of ways the guests can be seated is 1728."
+  }
+ ]
+}
