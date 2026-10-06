@@ -74,6 +74,9 @@ def main(src, dst, cache=None):
         if s not in models:  # no gold for this subject (NEET biology at the start): zero-shot syllabus scores only, margin forced to 0 -> Claude decides
             sc = tg.scores(clean(it["text"]), (), s)
             top = sorted(sc.items(), key=lambda kv: -kv[1])[:3]
+            if not top:  # the zero-shot tagger knows no chapter of this subject: no tag (the caller falls back), instead of crashing the whole batch
+                out[it["key"]] = {"chapter": None, "subtopic": None, "margin": 0.0, "top": []}
+                continue
             out[it["key"]] = {"chapter": top[0][0].split("/")[1], "subtopic": top[0][0].split("/")[2], "margin": 0.0,
                               "top": [[t.split("/")[1], round(float(v), 3)] for t, v in top]}
             continue

@@ -101,6 +101,41 @@ def paper_template(meta, qs):
     return {"pattern": "paper", "duration_min": meta.get("duration_min") or 180, "interface": meta.get("interface"), "option_labels": meta.get("option_labels"), "sections": out}
 
 
+def _slot(subject, count, marks, negative):
+    return {"subject": subject, "type": "mcq", "marks": marks, "negative": negative, "partial": False, "count": count}
+
+
+def _sec(sid, name, subject, count, marks, negative, minutes=None, group=None):
+    return {"id": sid, "name": name, "group": group, "attempt_limit": None, "duration_min": minutes, "slots": [_slot(subject, count, marks, negative)]}
+
+
+def official_templates(exam):
+    """SSC (no past papers in the bank yet): full tests shaped like the exam's first paper, from the official pattern (content/exams/ssc_*.json).
+    Returns a list of variants (SSC JE: one per engineering branch, tests cycle through them) or None for other exams."""
+    R, G, Q, E = "ssc-rea", "ssc-gs", "ssc-qa", "ssc-eng"
+    paper = lambda mins, secs, label=None: {"pattern": "paper", "duration_min": mins, "interface": None, "option_labels": None, "sections": secs, "label": label}
+    if exam == "ssc_cgl":  # Tier-I: 100 Q, 60 min, +2 / -0.5, 15-minute sectional timers
+        return [paper(60, [_sec("rea", "General Intelligence and Reasoning", R, 25, 2, 0.5, 15), _sec("gs", "General Awareness", G, 25, 2, 0.5, 15),
+                           _sec("qa", "Quantitative Aptitude", Q, 25, 2, 0.5, 15), _sec("eng", "English Comprehension", E, 25, 2, 0.5, 15)])]
+    if exam == "ssc_chsl":  # Tier-I
+        return [paper(60, [_sec("eng", "English Language", E, 25, 2, 0.5, 15), _sec("rea", "General Intelligence", R, 25, 2, 0.5, 15),
+                           _sec("qa", "Quantitative Aptitude", Q, 25, 2, 0.5, 15), _sec("gs", "General Awareness", G, 25, 2, 0.5, 15)])]
+    if exam == "ssc_cpo":  # Paper-I: +1 / -0.25
+        return [paper(60, [_sec("rea", "General Intelligence and Reasoning", R, 25, 1, 0.25, 15), _sec("gs", "General Knowledge and General Awareness", G, 25, 1, 0.25, 15),
+                           _sec("qa", "Quantitative Aptitude", Q, 25, 1, 0.25, 15), _sec("eng", "English Comprehension", E, 25, 1, 0.25, 15)])]
+    if exam == "ssc_gd":  # computer-based exam: 80 Q, 60 min, +2 / -0.25
+        return [paper(60, [_sec("rea", "General Intelligence and Reasoning", R, 20, 2, 0.25), _sec("gs", "General Knowledge and General Awareness", G, 20, 2, 0.25),
+                           _sec("qa", "Elementary Mathematics", Q, 20, 2, 0.25), _sec("eng", "English", E, 20, 2, 0.25)])]
+    if exam == "ssc_mts":  # Session-I (no negative marking) + Session-II (-1), 45 min each
+        return [paper(90, [_sec("qa", "Numerical and Mathematical Ability", Q, 20, 3, 0, group="Session I"), _sec("rea", "Reasoning Ability and Problem Solving", R, 20, 3, 0, group="Session I"),
+                           _sec("gs", "General Awareness", G, 25, 3, 1, group="Session II"), _sec("eng", "English Language and Comprehension", E, 25, 3, 1, group="Session II")])]
+    if exam == "ssc_je":  # Paper-I: reasoning 50 + GA 50 + 100 engineering of the opted branch, 120 min, +1 / -0.25
+        return [paper(120, [_sec("rea", "General Intelligence and Reasoning", R, 50, 1, 0.25), _sec("gs", "General Awareness", G, 50, 1, 0.25),
+                            _sec("eng", f"General Engineering: {name}", sub, 100, 1, 0.25)], name)
+                for sub, name in (("ssc-ce", "Civil"), ("ssc-ee", "Electrical"), ("ssc-me", "Mechanical"))]
+    return None
+
+
 def practice_template(exam, pool, tax):
     """No past paper yet: one section per syllabus section (or one for all), questions split by how big each subject is, +1 / no negative."""
     syl = (tax.get("exam_syllabus") or {}).get(exam, {}).get("sections") or []
@@ -193,7 +228,7 @@ def make_test(kind, tid, title, tpl_sections, picks, added, duration, extra=None
     return t
 
 
-def generate(exam, pool, tpl_full, tax, existing, added):
+def generate(exam, pool, tpl_full, tax, existing, added, variants=None):
     """Returns (tests, report): `existing` first and untouched (apart from swapping out questions that left the bank), then new tests."""
     tests = [json.loads(json.dumps(t)) for t in existing]
     by_id = {q["id"]: q for q in pool}
@@ -295,14 +330,15 @@ def generate(exam, pool, tpl_full, tax, existing, added):
         k_target = min(MAX_FULL, int(u // S))
         n = full_have
         while n < k_target:
-            picks = fill(tpl_full, f"full-{n + 1}")
+            v = variants[n % len(variants)] if variants else tpl_full  # SSC JE: tests cycle through the engineering branches
+            picks = fill(v, f"full-{n + 1}")
             if picks is None:
                 report.append(f"full test {n + 1}: not enough unused questions for every slot, stopping at {n}")
                 break
             n += 1
             used["full"].update(q[0] for row in picks for q in row)
-            tests.append(make_test("full", f"full-{n}", f"Test {n}", tpl_full["sections"], picks, added, tpl_full["duration_min"],
-                                   {"pattern": tpl_full["pattern"], "interface": tpl_full.get("interface"), "option_labels": tpl_full.get("option_labels")}))
+            tests.append(make_test("full", f"full-{n}", f"Test {n}" + (f" · {v['label']}" if v.get("label") else ""), v["sections"], picks, added, v["duration_min"],
+                                   {"pattern": v["pattern"], "interface": v.get("interface"), "option_labels": v.get("option_labels")}))
             report.append(f"new full-{n} ({tests[-1]['n']} questions)")
         full_have = n
     if full_have == 0 and S > MINI_SIZE:
@@ -365,8 +401,12 @@ def main():
         if len(pool) < MIN_TEST:
             continue
         subjects = {q["subject"] for q in pool}
-        tpl = paper_template(*papers[exam]) if exam in papers else practice_template(exam, pool, tax)
-        tests, rep = generate(exam, pool, fit_template(tpl, subjects), tax, old["tests"], today)
+        official = None if exam in papers else official_templates(exam)
+        variants = [t for t in (fit_template(v, subjects) for v in official) if t["sections"]] if official else None
+        tpl = variants[0] if variants else fit_template(paper_template(*papers[exam]) if exam in papers else practice_template(exam, pool, tax), subjects)
+        if variants and len(variants) == 1:
+            variants = None
+        tests, rep = generate(exam, pool, tpl, tax, old["tests"], today, variants)
         problems += check(exam, tests, {q["id"] for q in pool})
         problems += [r for r in rep if r.startswith("WARNING")]
         if len(tests) < len(old["tests"]):
