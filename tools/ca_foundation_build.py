@@ -31,7 +31,7 @@ SECTION_NAME = {"bm": "Business Mathematics", "lr": "Logical Reasoning", "stat":
 PAPER_NAME = {3: "Quantitative Aptitude", 4: "Business Economics"}
 FIG = re.compile(r"\b(figure|fig\.|shown (below|above)|in the (graph|diagram|chart|picture)|following (graph|chart|diagram|curve|picture|figure)|(graph|diagram|chart|curve) (below|above|shows|given))\b", re.I)  # a drawing is referred to (the words histogram/ogive alone are just terms)
 JUNK_TAIL = re.compile(r"^(?:\(\s*\d+\s*\)|[A-Z]{2,6}(?:\([A-Z]\))?(?:/[A-Z]{2,6}(?:-[A-Z])?)?|[^\w$\\]*)$")  # page number, booklet code, scan marks after the last option
-NUM = r"(\d(?:\s?\d){0,2})\s*\.\s*(?:\\q?quad\s*)?"  # the question number: '5.', '100.', '1 5.' (the reader spaces digits inside formulas)
+NUM = r"(?:[-•*]\s*)?(\d(?:\s?\d){0,2})\s*\.\s*(?:\\q?quad\s*)?"  # an optional list dash before the number: "- 54."  # the question number: '5.', '100.', '1 5.' (the reader spaces digits inside formulas)
 LEAD = re.compile(r"^\s*" + NUM)
 
 
@@ -132,7 +132,7 @@ def entry(raw, n, looped=False):
         issues.append("short-stem")
     if looped:
         issues.append("looped")
-    if FIG.search(stem + " " + " ".join(opts)):
+    if any(FIG.search(t) for t in [stem] + opts):  # each string on its own: "...indifference curve" + option "(B) below..." must not read as "curve below"
         issues.append("figure?")
     if re.search(r"match the following|column\s*[AB1I]\b", stem, re.I) and "| ---" not in stem:
         issues.append("match-list")  # a two-column match list comes out as one column or loses a column: only a real table is trusted
@@ -311,7 +311,13 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "audit":
         sys.exit(1 if audit() else 0)
-    if cmd == "process":
+    if cmd == "process-all":  # every paper that has a saved key and a complete read
+        for kf in sorted((ca.SRC / "keys").glob("20??-??_p?.json")):
+            att, pap = kf.stem[:7], int(kf.stem[-1])
+            rf = ca.READ / ca.paper_id(att, pap) / "read.json"
+            if rf.exists() and len(json.loads(rf.read_text())) == ca.N_Q:
+                process(att, pap)
+    elif cmd == "process":
         process(sys.argv[2], int(sys.argv[3]))
     elif cmd == "tag":
         tag_all()
