@@ -413,9 +413,9 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   useEffect(() => { setVisible(PAGE_SIZE) }, [filterKey])
   const shown = list.slice(0, visible)
   const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list.find(isUnlocked) ?? list[0]
-  // Workspace layout (desktop): the page itself does not scroll. The practice area is sized to exactly the space under the
-  // header and toolbar, and the filters, question list and question pane each scroll inside their own box, so the end of
-  // every column is always on screen and scrolling one never moves another. Phones and tablets keep the normal page flow.
+  // Workspace layout (desktop): the practice area is sized to exactly the space under the header and toolbar, and the
+  // filters, question list and question pane each scroll inside their own box. When a box reaches its end (either way) the
+  // scroll chains on to the page, so the footer stays reachable. Phones and tablets keep the normal page flow.
   useLayoutEffect(() => {
     const el = pageEl
     if (!el) return
@@ -424,8 +424,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     const fit = () => {
       if (!mq.matches || focus) { el.style.height = ''; root.classList.remove('ws-lock'); return }
       root.classList.add('ws-lock')
-      window.scrollTo(0, 0)
-      el.style.height = `${Math.max(440, window.innerHeight - el.getBoundingClientRect().top - 14)}px`
+      el.style.height = `${Math.max(440, window.innerHeight - el.getBoundingClientRect().top - window.scrollY - 14)}px`
     }
     fit()
     window.addEventListener('resize', fit)
