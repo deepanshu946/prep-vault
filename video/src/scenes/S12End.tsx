@@ -1,6 +1,7 @@
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
 import { LogoMark } from '../components/Logo'
 import { ScreenBackdrop } from '../components/ScreenBackdrop'
+import { Sfx, type SfxName } from '../components/Sfx'
 import { Stage } from '../components/Stage'
 import { FONT } from '../fonts'
 import { E, prog, rise } from '../motion'
@@ -84,6 +85,11 @@ export function S12End() {
           Sign up and start your preparation
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke={C.mid} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </div>
+        <Sfx cues={[
+          ['whoosh', 0.05], ['impact', tLogo + 0.75, 0.8], ['shimmer', tPlace + 0.15], ['pop', tSign],
+          ...Array.from(URL_TEXT, (_, i) => ['key', tUrl + (i / URL_TEXT.length) * Math.max(0.4, tUrlEnd - tUrl), 0.9] as [SfxName, number, number]),
+          ['rise', tUrlEnd + 0.05, 0.8],
+        ]} />
         <div style={{ marginTop: 40, position: 'relative', fontFamily: FONT.mono, fontWeight: 500, fontSize: 62, color: C.moon, letterSpacing: '0.01em', height: 80 }}>
           <span style={{ visibility: 'hidden' }}>{URL_TEXT}</span>
           <span style={{ position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap' }}>

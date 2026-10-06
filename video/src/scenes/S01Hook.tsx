@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion'
+import { Sfx, type SfxName } from '../components/Sfx'
 import { Stage } from '../components/Stage'
 import { FONT } from '../fonts'
 import { E, prog, tw } from '../motion'
@@ -129,6 +130,11 @@ export function S01Hook() {
         </div>
       </Abs>
 
+      <Sfx cues={[
+        ...PDFS.map((_, i) => ['thud', tPdf + i * 0.08 + 0.35, 0.35] as [SfxName, number, number]),
+        ...CHAT.map((_, i) => ['pop', tTg + 0.12 + i * 0.24] as [SfxName, number]),
+        ['whoosh-soft', tSol], ['thud', tStamp + 0.08], ['tick', tStand + 0.4], ['whoosh', tCol + 0.05],
+      ]} />
       {/* the point everything collapses into */}
       <div style={{ position: 'absolute', left: FOCUS.x - 9, top: FOCUS.y - 9, width: 18, height: 18, borderRadius: '50%', background: C.moon, opacity: point, boxShadow: '0 0 30px 8px rgba(243,241,236,.55), 0 0 120px 40px rgba(157,187,230,.25)' }} />
     </Stage>

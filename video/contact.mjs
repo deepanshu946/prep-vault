@@ -13,7 +13,9 @@ const comp = (args.find((a) => a.startsWith('--comp=')) ?? '--comp=Launch').slic
 const marks = args.filter((a) => !a.startsWith('--'))
 
 const serveUrl = await bundle({ entryPoint: path.join(here, 'src/index.ts'), publicDir: path.join(here, 'public') })
-const c = await selectComposition({ serveUrl, id: comp })
+// --ruler: rebuilt site screens show their whole canvas with a 100px grid (to read camera coordinates)
+const inputProps = args.includes('--ruler') ? { ruler: true } : {}
+const c = await selectComposition({ serveUrl, id: comp, inputProps })
 const scenes = c.props.scenes
 const fps = c.fps
 
@@ -31,7 +33,7 @@ const files = []
 for (const [i, m] of marks.entries()) {
   const frame = Math.min(c.durationInFrames - 1, Math.max(0, Math.round(toSec(m) * fps)))
   const out = path.join(dir, `${String(i).padStart(2, '0')}.png`)
-  await renderStill({ composition: c, serveUrl, output: out, frame, scale: 0.5 })
+  await renderStill({ composition: c, serveUrl, output: out, frame, scale: args.includes('--ruler') ? 1 : 0.5, inputProps })
   files.push(out)
   console.log(m, '-> frame', frame, `(${(frame / fps).toFixed(2)}s)`)
 }

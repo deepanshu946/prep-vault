@@ -45,7 +45,17 @@ def heard(model: WhisperModel, wav: pathlib.Path, script: str) -> list[dict]:
                 out[-1]["e"] = w.end
             else:
                 out.append({"w": txt, "s": w.start, "e": w.end})
-    return out
+    return [p for w in out for p in unfuse(w)]
+
+
+def unfuse(w: dict) -> list[dict]:
+    """Voices run the brand together: 'prepvault' -> Prep + Vault, 'prepvault.online' -> prepvault + dot + online (time split evenly)."""
+    n = norm(w["w"])
+    parts = ["prepvault", "dot", "online"] if n == "prepvaultonline" else ["Prep", "Vault"] if n == "prepvault" else None
+    if not parts:
+        return [w]
+    step = (w["e"] - w["s"]) / len(parts)
+    return [{"w": p, "s": w["s"] + i * step, "e": w["s"] + (i + 1) * step} for i, p in enumerate(parts)]
 
 
 def align(script_words: list[str], got: list[dict], dur: float) -> list[dict]:

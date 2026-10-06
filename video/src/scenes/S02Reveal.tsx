@@ -1,6 +1,7 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion'
 import { LogoMark } from '../components/Logo'
 import { ScreenBackdrop } from '../components/ScreenBackdrop'
+import { Sfx } from '../components/Sfx'
 import { Stage } from '../components/Stage'
 import { FONT } from '../fonts'
 import { E, prog } from '../motion'
@@ -53,6 +54,7 @@ export function S02Reveal() {
       {/* impact ring */}
       <div style={{ position: 'absolute', left: FOCUS.x - 380, top: FOCUS.y - 380, width: 760, height: 760, borderRadius: '50%', border: `3px solid ${C.ribbon}`, transform: `scale(${0.34 + 2.06 * ring})`, opacity: ring > 0 && ring < 1 ? 0.9 * (1 - ring) : 0 }} />
       <AbsoluteFill style={{ background: C.moon, opacity: flash }} />
+      <Sfx cues={[['rise', tCalm - 0.1], ['impact', tHit + 0.45], ['shimmer', tHit + 0.6, 0.8]]} />
     </AbsoluteFill>
   )
 }
