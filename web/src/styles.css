@@ -1114,8 +1114,8 @@ button.chip:hover{transform:translateY(-1px)}
 .psearch svg{width:16px;height:16px;color:var(--faint);flex:none}
 .psearch input{border:0;background:transparent;outline:none;padding:9px 0;width:100%;font-size:14px}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
-.presets .chip small,.chipgrid .chip small{margin-left:4px;font-size:11px;color:var(--faint)}
-.presets .chip.on small,.chipgrid .chip.on small{color:inherit;opacity:.8}
+.presets .chip small,.chipgrid .chip small,.chips .chip small{margin-left:4px;font-size:11px;color:var(--faint)}
+.presets .chip.on small,.chipgrid .chip.on small,.chips .chip.on small{color:inherit;opacity:.8}
 .ptool-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
 .only-mobile{display:none}
 .pactive{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
@@ -1351,7 +1351,7 @@ html.ws-lock .practice-page:not(.focus) .pv-next{position:sticky;bottom:0;z-inde
 .nx{display:flex;flex-direction:column;gap:6px;padding:14px 16px;box-shadow:none;border-radius:10px}
 .nx h3{font:600 17px/1.25 var(--serif)} .nx p{font-size:13px;color:var(--muted)} .nx .btn{margin-top:4px}
 .rows{padding:0;overflow:hidden;border-radius:12px}
-.trow{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(110px,1fr) auto;gap:8px 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.trow{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(110px,1fr) 190px;gap:8px 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 .trow:last-child{border-bottom:0} .trow .nm{font-weight:600;font-size:14.5px} .trow .sub{font-size:12.5px;color:var(--faint)}
 .trow .bar{display:block}
 .trow .tc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
