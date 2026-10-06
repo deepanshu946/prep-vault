@@ -38,7 +38,8 @@ for (const [i, m] of marks.entries()) {
   console.log(m, '-> frame', frame, `(${(frame / fps).toFixed(2)}s)`)
 }
 const cols = Math.min(3, files.length)
-execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap((f) => ['-i', f]), '-filter_complex',
+if (files.length === 1) execFileSync('cp', [files[0], path.join(here, 'out/contact.png')])
+else execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap((f) => ['-i', f]), '-filter_complex',
   `${files.map((_, i) => `[${i}:v]`).join('')}xstack=inputs=${files.length}:layout=${files.map((_, i) => `${(i % cols) ? Array.from({ length: i % cols }, () => 'w0').join('+') : '0'}_${Math.floor(i / cols) ? Array.from({ length: Math.floor(i / cols) }, () => 'h0').join('+') : '0'}`).join('|')}:fill=black`,
   path.join(here, 'out/contact.png')])
 console.log('out/contact.png', `${scenes.length} scenes, ${(c.durationInFrames / fps).toFixed(1)}s total`)

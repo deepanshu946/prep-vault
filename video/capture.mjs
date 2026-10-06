@@ -12,7 +12,7 @@ const note = (m) => { notes.push(m); console.log('  NOTE', m) }
 
 // Runs in every page before the app loads: hides guest banner / pricing / paywall text, scrollbars, toasts, animations.
 function installClean() {
-  const re = /₹|Unlock|Sign up free|Guest mode|Free preview|7-day|Locked|🔒/
+  const re = /₹|Unlock|Sign up free|Guest mode|Free preview|7-day|Locked|🔒|^\s*locked\s*$/
   const css = `[data-hide],.localbar,.toasty,.buybox,.trial-box,.price-note,.free-line,.sol-locked{display:none!important}
 ::-webkit-scrollbar{display:none!important}html{scrollbar-width:none!important;scroll-behavior:auto!important}
 *,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}`
@@ -77,7 +77,7 @@ async function clip(name, browser, fn, mobile = false) {
     boxes[id] = rec
     console.log('  saved', id, Object.entries(rec).filter(([k, v]) => k[0] !== '_' && v).map(([k]) => k).join(','))
   }
-  try { await fn(page, state) } catch (e) { note(`${name}: stopped early, ${String(e.message).split('\n')[0]}`) }
+  try { await fn(page, state) } catch (e) { note(`${name}: stopped early, ${String(e.message).split('\n').slice(0,4).join(' ')}`) }
   writeFileSync(dir + 'boxes.json', JSON.stringify(boxes, null, 2))
   await ctx.close()
 }
@@ -86,6 +86,7 @@ async function clip(name, browser, fn, mobile = false) {
 async function openFreeQuestion(page) {
   await go(page, '/practice/jee_main/pyq')
   await page.waitForSelector('.subj', { timeout: 60000 })
+  await page.evaluate(() => { const d = document.querySelector('details.subj'); if (d) d.open = true })
   await page.locator('.chap > summary a').first().click()
   await page.waitForSelector('.q .opt', { timeout: 30000 }); await settle(page)
   const rows = page.locator('.qrow:not(.locked)'), n = await rows.count()
@@ -144,12 +145,21 @@ const clips = {
     if (await page.locator('.mock-q .opt').count()) await page.locator('.mock-q .opt').first().click()
     await page.getByRole('button', { name: /Mark for review/ }).click(); await settle(page)
     await state('04-marked', { markedCell: page.locator('.pal .pb').first() })
-    if (await calc.count()) { await calc.click(); await settle(page) } else note('mock/05: this paper has no calculator button')
-    await state('05-calculator', { calculator: page.locator('.calc') })
-    if (await calc.count()) { await page.locator('.calc [aria-label="Close calculator"]').click(); await settle(page) }
     await submit.click(); await settle(page)
     await state('06-submit', { summary: page.locator('.modal') })
     await page.getByRole('button', { name: 'Back to test' }).click() // never confirm
+    if (await calc.count()) { await calc.click(); await settle(page); await state('05-calculator', { calculator: page.locator('.calc') }); return }
+    // JEE Main has no on-screen calculator (the real exam has none); use a free JAM paper, which does
+    note('mock/05: JEE Main mocks have no calculator, 05-calculator comes from the first free IIT JAM Physics mock')
+    await go(page, '/mocks')
+    await page.locator('.tabs button').filter({ hasText: 'JAM PH' }).first().click(); await settle(page)
+    await page.locator('.mock-card:not(.locked) a.btn').first().click(); await page.waitForURL(/\/mock\//); await settle(page)
+    const r2 = page.locator('.agree input'); if (await r2.count()) await r2.check()
+    const f2 = page.locator('.fs-opt input'); if (await f2.count() && await f2.isChecked()) await f2.uncheck()
+    await page.locator('button.btn.primary').filter({ hasText: /^Start (mock|test)$/ }).click()
+    await page.waitForSelector('.mock-q', { timeout: 30000 }); await settle(page)
+    await page.locator('button[aria-label="Calculator"]').click(); await settle(page)
+    await state('05-calculator', { calculator: page.locator('.calc'), calcBtn: page.locator('button[aria-label="Calculator"]') })
   },
 
   async tests(page, state) {
@@ -223,7 +233,9 @@ for (const n of want) {
     const dir = OUT + 'quick/'
     const { ctx, page } = await newCtx(browser, true)
     try {
-      const q = await openFreeQuestion(page); await settle(page); await q.scrollIntoViewIfNeeded()
+      await go(page, '/practice/phy/units-measurements?exam=jee_main&kind=pyq')
+      await page.locator('.qrow:not(.locked)').first().click(); await page.waitForSelector('.q .opt', { timeout: 30000 }); await settle(page)
+      await page.locator('.q').first().evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 60)); await page.waitForTimeout(400)
       await page.screenshot({ path: dir + '05-mobile.png' }); await check(page, 'quick/05-mobile'); console.log('  saved 05-mobile')
     } catch (e) { note('quick/05-mobile failed: ' + String(e.message).split('\n')[0]) }
     await ctx.close()

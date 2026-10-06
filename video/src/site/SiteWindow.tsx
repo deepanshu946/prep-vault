@@ -14,12 +14,18 @@ const RULER = !!(getInputProps() as { ruler?: boolean }).ruler
  * A designed window (no real browser chrome) that shows site markup at a desktop width, with a virtual camera.
  * Moves between shots take 0.75s on power3.inOut, then hold still (MOTION.md rule 3: no lazy drifting).
  */
-export function SiteWindow({ t, shots, canvas = 1440, enterAt = 0, top = 50, children }: { t: number; shots: Shot[]; canvas?: number; enterAt?: number; top?: number; children: ReactNode }) {
+/** Camera centre/zoom at t, plus the top of the visible canvas area (used to keep a sticky element in view). */
+export function cameraAt(t: number, shots: Shot[], canvas = 1440) {
   let { x, y, s } = shots[0]
   for (let i = 1; i < shots.length; i++) {
     const p = prog(t, shots[i].at, 0.75, E.p3io)
     x += (shots[i].x - x) * p; y += (shots[i].y - y) * p; s += (shots[i].s - s) * p
   }
+  return { x, y, s, top: y - H / (2 * (W / canvas) * s) }
+}
+
+export function SiteWindow({ t, shots, canvas = 1440, enterAt = 0, top = 50, children }: { t: number; shots: Shot[]; canvas?: number; enterAt?: number; top?: number; children: ReactNode }) {
+  let { x, y, s } = cameraAt(t, shots, canvas)
   if (RULER) { s = 0.45; x = canvas / 2; y = 900 }
   const k = RULER ? 1 : prog(t, enterAt, 0.8, E.p3out)
   const S = (W / canvas) * s
