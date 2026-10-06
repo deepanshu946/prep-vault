@@ -60,12 +60,12 @@ def gset(q):
     return grams(words(q["stem"] + " " + " ".join(q.get("options") or [])))
 
 
-def candidates(site, exam):
-    """Unique, non-PYQ, keyed items with 4 options, in file order."""
+def candidates(site, exam, dedupe=True):
+    """Unique, non-PYQ, keyed items with 4 options, in file order. dedupe=False: no stem-only filter (SSC: tools/webbank.py compares stem AND options, published ids first)."""
     seen = set()
     for k, q in raw(site, exam).items():
         norm = re.sub(r"\W+", "", q["stem"].lower())
-        if q["key"] is None or (q["options"] and len(q["options"]) < 2) or not q["stem"] or norm in seen:
+        if q["key"] is None or (q["options"] and len(q["options"]) < 2) or not q["stem"] or (dedupe and norm in seen):
             continue
         seen.add(norm)
         yield k, q
