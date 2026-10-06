@@ -154,14 +154,14 @@ def read(units_):
         subprocess.run([str(REPO / ".venv-vlm/bin/python"), str(REPO / "ingestion/paddle_worker.py"), str(WORK / "in_all.json"), str(WORK / "read_all.json")], check=True)
 
 
-def build(unit, paper, qpdf, apdf):
+def entries(unit, key):
+    """[question rows] of one unit (WORK/<unit>: text.json + reads) with the key applied, and how many came from the text layer / the picture."""
     sys.path.insert(0, str(REPO))
     from ingestion import gemini
     d = WORK / unit
     layer = json.loads((d / "text.json").read_text()) if (d / "text.json").exists() else {}
     rd = json.loads((d / "read.json").read_text()) if (d / "read.json").exists() else {}
     ra = json.loads((WORK / "read_all.json").read_text()) if (WORK / "read_all.json").exists() else {}
-    key = key_from_pdf(apdf if apdf else qpdf)
     qs, n_text, n_ocr = [], 0, 0
     for n in sorted(int(x) for x in layer):
         ct = clean_text(layer[str(n)])
@@ -172,7 +172,7 @@ def build(unit, paper, qpdf, apdf):
             v = rd.get(f"q{n:02d}") or ra.get(f"{unit}/q{n:02d}")
             if not v:
                 continue
-            raw = re.sub(r"\(([a-d])\)", lambda m: f"({m[1].upper()})", v["raw"])  # ICAI MTPs print lower-case option labels
+            raw = re.sub(r"(?m)(^|\s)\(?([a-d])\)(?=\s|$)", lambda m: f"{m[1]}({m[2].upper()})", v["raw"])  # ICAI prints lower-case option labels "(a)" or "a)"; "f(a)" inside math is left alone
             e = gemini.paddle_entry(raw, "ABCD", n=4)
             stem, opts, looped = re.sub(r"^\s*\d{1,3}\s*[.)]\s*", "", e["stem"]), e["options"], bool(v.get("looped"))
             n_ocr += 1
@@ -191,6 +191,12 @@ def build(unit, paper, qpdf, apdf):
         qs = [q for q in qs if q["n"] not in bad]
     for q in qs:
         q.pop("_ocr")
+    return qs, n_text, n_ocr
+
+
+def build(unit, paper, qpdf, apdf):
+    key = key_from_pdf(apdf if apdf else qpdf)
+    qs, n_text, n_ocr = entries(unit, key)
     kind, att = unit.split("_")[0], unit
     SRCJ.mkdir(parents=True, exist_ok=True)
     label = {"mtp": "ICAI Mock Test Paper", "rtp": "ICAI Revision Test Paper"}[kind[:3]]
