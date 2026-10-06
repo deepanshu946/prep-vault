@@ -1889,3 +1889,35 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 .spot h3{font:600 18px/1.25 var(--serif)}
 .spot p{color:var(--muted);font-size:13.5px;max-width:70ch}
 .spot .row{margin-top:12px;gap:10px}
+
+/* ---------- practice toolbar: one deliberate grid per width, so nothing wraps at random ----------
+   >=1720  one row:   title | search | quick filters .......... solved | sort, recap
+   1240+   two rows:  title ........................................ solved
+                      search | quick filters ...................... sort, recap
+   701-1239 three:    title ........ solved / search ........ sort, filters, recap / quick filters (full width)
+   <=700   the phone rules above (stacked, full-width controls) */
+.ptool-title .crumbs,.ptool-title .h-page{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (min-width:701px) and (min-height:501px){
+  .ptool-row{display:grid;align-items:center;column-gap:12px;row-gap:12px}
+  .ptool-end{display:contents}
+  .ptool-title{grid-area:title;padding-right:0}
+  .psearch{grid-area:search;max-width:none;flex:none;width:100%}
+  .presets{grid-area:presets}
+  .psolved{grid-area:solved;justify-self:end}
+  .ptool-end .ptool-right{grid-area:actions;justify-self:end}
+  /* three rows: tablets and small laptops */
+  .ptool-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title solved" "search actions" "presets presets"}
+  .presets{display:flex;flex-wrap:nowrap;gap:0;border:1px solid var(--line-2);border-radius:var(--r-md);overflow:hidden}
+  .presets .chip{flex:1 1 0;justify-content:center;height:calc(var(--ctl-h) - 2px);border:0;border-left:1px solid var(--line);border-radius:0;padding:0 8px;white-space:nowrap}
+  .presets .chip:first-child{border-left:0}
+  .presets .chip.on{box-shadow:inset 0 -2px 0 var(--accent);border-color:var(--line)}
+  .presets .chip:first-child.on{border-left:0}
+}
+@media (min-width:1240px) and (min-height:501px){
+  .ptool-row{grid-template-columns:minmax(200px,300px) auto minmax(0,1fr) auto;grid-template-areas:"title title title solved" "search presets . actions"}
+  .presets{display:inline-flex;justify-self:start}
+  .presets .chip{flex:none;padding:0 13px}
+}
+@media (min-width:1720px) and (min-height:501px){
+  .ptool-row{grid-template-columns:fit-content(320px) minmax(220px,300px) auto minmax(0,1fr) auto auto;grid-template-areas:"title search presets . solved actions"}
+}
