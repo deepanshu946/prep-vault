@@ -631,7 +631,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .fb-title{font:600 15px var(--serif);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb-count{font-size:12.5px;white-space:nowrap}
 .fb-act{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
-.practice-page.focus .ph-head,.practice-page.focus .mobile-filter,.practice-page.focus .filters{display:none}
+.practice-page.focus .ptool-title,.practice-page.focus .mobile-filter,.practice-page.focus .filters{display:none}
 .practice-page.focus .practice{flex:1;min-height:0;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:14px;padding:14px 16px;overflow:hidden;align-items:stretch}
 .practice-page.focus .qlist{max-height:none;height:100%}
 .practice-page.focus .pv{position:static;height:100%;overflow-y:auto;padding-right:2px}
@@ -1226,6 +1226,14 @@ button.chip:hover{transform:translateY(-1px)}
 .presets .chip small{font-size:11px;opacity:.7;margin-left:6px}
 
 .ptool-right{gap:8px}
+/* title block + solved count live in the toolbar row, so the page header above it is gone */
+.ptool-title{display:flex;flex-direction:column;gap:1px;min-width:0;flex:0 1 auto;padding-right:6px}
+.ptool-title .crumbs{padding:0;font-size:12px;white-space:nowrap}
+.ptool-title .h-page{margin:0;font-size:21px;white-space:nowrap}
+.ptool-title .h-sub{font-size:12px;margin-left:8px}
+.ptool-end{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap}
+.ptool-end .ptool-right{margin-left:0}
+.psolved{font-size:12.5px;white-space:nowrap}
 .ptool .btn.sm{height:var(--ctl-h);border-radius:var(--r-md);padding:0 14px}
 
 .pactive{padding:10px 14px;gap:8px;border-top:1px solid var(--line);background:var(--surface-2)}
@@ -1285,8 +1293,6 @@ html.ws-lock .app-foot{display:none}
 html.ws-lock .app-body{padding-bottom:0}
 @media (min-width:1101px){
   html.ws-lock .practice-page:not(.focus){display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
-  html.ws-lock .practice-page:not(.focus) .ph-head{flex:none}
-  html.ws-lock .practice-page:not(.focus) .ph-head h2,html.ws-lock .practice-page:not(.focus) .ph-head h1{font-size:22px}
   html.ws-lock .practice-page:not(.focus) .ptool{flex:none;margin-bottom:0}
   html.ws-lock .practice-page:not(.focus) .practice{flex:1;min-height:0;align-items:stretch}
   html.ws-lock .practice-page:not(.focus) .practice>.filters.card,
@@ -1511,7 +1517,7 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 .phone-only,.filters-done,.filters-back{display:none}
 @media (max-width:700px), (orientation:landscape) and (max-height:500px){
   .phone-only{display:inline-flex}
-  .practice-page:not(.phone-detail) .pv,.practice-page.phone-detail .ptool,.practice-page.phone-detail .ph-head,.practice-page.phone-detail .qlist{display:none}
+  .practice-page:not(.phone-detail) .pv,.practice-page.phone-detail .ptool,.practice-page.phone-detail .qlist{display:none}
   .practice-page.phone-detail .practice>.filters-back,.practice-page.phone-detail .practice>.filters{display:none}
   .practice-page:not(.phone-detail) .qrow.cur{background:transparent}
   .practice{gap:12px}
@@ -1520,6 +1526,9 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .opt{min-height:52px;padding:12px}
   /* toolbar: full-width search, quick filters scroll sideways, sort / filters / recap share one row */
   .ptool-row{padding:10px 12px;gap:8px}
+  .ptool-title{flex:1 1 100%}
+  .ptool-end{width:100%;flex-direction:column;align-items:stretch;gap:8px}
+  .psolved{order:-1}
   .psearch{flex:1 1 100%;max-width:none}
   .presets{width:100%;gap:6px}
   .presets .chip{flex:1 1 auto;justify-content:center;padding:0 10px}
