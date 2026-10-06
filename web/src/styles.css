@@ -631,7 +631,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .fb-title{font:600 15px var(--serif);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb-count{font-size:12.5px;white-space:nowrap}
 .fb-act{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
-.practice-page.focus .ph-head,.practice-page.focus .mobile-filter,.practice-page.focus .filters{display:none}
+.practice-page.focus .ptool-title,.practice-page.focus .mobile-filter,.practice-page.focus .filters{display:none}
 .practice-page.focus .practice{flex:1;min-height:0;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:14px;padding:14px 16px;overflow:hidden;align-items:stretch}
 .practice-page.focus .qlist{max-height:none;height:100%}
 .practice-page.focus .pv{position:static;height:100%;overflow-y:auto;padding-right:2px}
@@ -1226,6 +1226,14 @@ button.chip:hover{transform:translateY(-1px)}
 .presets .chip small{font-size:11px;opacity:.7;margin-left:6px}
 
 .ptool-right{gap:8px}
+/* title block + solved count live in the toolbar row, so the page header above it is gone */
+.ptool-title{display:flex;flex-direction:column;gap:1px;min-width:0;flex:0 1 auto;padding-right:6px}
+.ptool-title .crumbs{padding:0;font-size:12px;white-space:nowrap}
+.ptool-title .h-page{margin:0;font-size:21px;white-space:nowrap}
+.ptool-title .h-sub{font-size:12px;margin-left:8px}
+.ptool-end{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap}
+.ptool-end .ptool-right{margin-left:0}
+.psolved{font-size:12.5px;white-space:nowrap}
 .ptool .btn.sm{height:var(--ctl-h);border-radius:var(--r-md);padding:0 14px}
 
 .pactive{padding:10px 14px;gap:8px;border-top:1px solid var(--line);background:var(--surface-2)}
@@ -1277,21 +1285,16 @@ button.chip:hover{transform:translateY(-1px)}
   .celebrate{padding-bottom:92px}
 }
 
-/* ---------- practice workspace (desktop): no page scroll; three columns, each scrolling inside its own box ---------- */
+/* ---------- practice workspace (desktop): three columns, each scrolling inside its own box; once a box hits its end the scroll carries on to the page ---------- */
 .tchip.frozen .tval{color:var(--ok)}
 .tchip .ibtn[disabled]{opacity:.35;cursor:default}
-html.ws-lock,html.ws-lock body{overflow:hidden}
-html.ws-lock .app-foot{display:none}
-html.ws-lock .app-body{padding-bottom:0}
 @media (min-width:1101px){
   html.ws-lock .practice-page:not(.focus){display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
-  html.ws-lock .practice-page:not(.focus) .ph-head{flex:none}
-  html.ws-lock .practice-page:not(.focus) .ph-head h2,html.ws-lock .practice-page:not(.focus) .ph-head h1{font-size:22px}
   html.ws-lock .practice-page:not(.focus) .ptool{flex:none;margin-bottom:0}
   html.ws-lock .practice-page:not(.focus) .practice{flex:1;min-height:0;align-items:stretch}
   html.ws-lock .practice-page:not(.focus) .practice>.filters.card,
   html.ws-lock .practice-page:not(.focus) .practice>.qlist,
-  html.ws-lock .practice-page:not(.focus) .practice>.pv{position:static;height:100%;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;scroll-behavior:smooth}
+  html.ws-lock .practice-page:not(.focus) .practice>.pv{position:static;height:100%;max-height:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;scroll-behavior:smooth}
   html.ws-lock .practice-page:not(.focus) .practice>.pv{padding-right:2px}
 }
 html.ws-lock .practice-page:not(.focus) .pv-next{position:sticky;bottom:0;z-index:2;padding:10px 0 4px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
@@ -1511,7 +1514,7 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 .phone-only,.filters-done,.filters-back{display:none}
 @media (max-width:700px), (orientation:landscape) and (max-height:500px){
   .phone-only{display:inline-flex}
-  .practice-page:not(.phone-detail) .pv,.practice-page.phone-detail .ptool,.practice-page.phone-detail .ph-head,.practice-page.phone-detail .qlist{display:none}
+  .practice-page:not(.phone-detail) .pv,.practice-page.phone-detail .ptool,.practice-page.phone-detail .qlist{display:none}
   .practice-page.phone-detail .practice>.filters-back,.practice-page.phone-detail .practice>.filters{display:none}
   .practice-page:not(.phone-detail) .qrow.cur{background:transparent}
   .practice{gap:12px}
@@ -1520,6 +1523,9 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .opt{min-height:52px;padding:12px}
   /* toolbar: full-width search, quick filters scroll sideways, sort / filters / recap share one row */
   .ptool-row{padding:10px 12px;gap:8px}
+  .ptool-title{flex:1 1 100%}
+  .ptool-end{width:100%;flex-direction:column;align-items:stretch;gap:8px}
+  .psolved{order:-1}
   .psearch{flex:1 1 100%;max-width:none}
   .presets{width:100%;gap:6px}
   .presets .chip{flex:1 1 auto;justify-content:center;padding:0 10px}
@@ -1659,8 +1665,8 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
    The filters leave the layout and open as a sheet from the Filters button, as on phones. */
 @media (min-width:701px) and (max-width:1100px) and (min-height:501px){
   .practice{grid-template-columns:minmax(260px,.8fr) minmax(0,1.3fr);gap:14px}
-  .practice .pv{grid-column:auto;position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px;scrollbar-width:thin}
-  .qlist{position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .practice .pv{grid-column:auto;position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+  .qlist{position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow-y:auto;scrollbar-width:thin}
   .pv-next{position:sticky;bottom:0;z-index:2;padding:10px 0 4px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
   .filters{display:none}
   .only-mobile{display:inline-flex}
@@ -1718,10 +1724,10 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 @media (max-width:560px){.xhero{padding:20px 18px}.xhero h1{font-size:28px}}
 
 /* tabs inside a section: the site's segmented control */
-.tabbar{overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
-.tabbar::-webkit-scrollbar{display:none}
-.tabbar .seg{flex-wrap:nowrap}
-.tabbar .seg button{white-space:nowrap;cursor:pointer}
+.sectabs{overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
+.sectabs::-webkit-scrollbar{display:none}
+.sectabs .seg{flex-wrap:nowrap}
+.sectabs .seg button{white-space:nowrap;cursor:pointer}
 .tabpanel{min-width:0}
 
 /* facts: label in a fixed column, value beside it; every row lines up however long the text is */
@@ -1883,3 +1889,35 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 .spot h3{font:600 18px/1.25 var(--serif)}
 .spot p{color:var(--muted);font-size:13.5px;max-width:70ch}
 .spot .row{margin-top:12px;gap:10px}
+
+/* ---------- practice toolbar: one deliberate grid per width, so nothing wraps at random ----------
+   >=1720  one row:   title | search | quick filters .......... solved | sort, recap
+   1240+   two rows:  title ........................................ solved
+                      search | quick filters ...................... sort, recap
+   701-1239 three:    title ........ solved / search ........ sort, filters, recap / quick filters (full width)
+   <=700   the phone rules above (stacked, full-width controls) */
+.ptool-title .crumbs,.ptool-title .h-page{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (min-width:701px) and (min-height:501px){
+  .ptool-row{display:grid;align-items:center;column-gap:12px;row-gap:12px}
+  .ptool-end{display:contents}
+  .ptool-title{grid-area:title;padding-right:0}
+  .psearch{grid-area:search;max-width:none;flex:none;width:100%}
+  .presets{grid-area:presets}
+  .psolved{grid-area:solved;justify-self:end}
+  .ptool-end .ptool-right{grid-area:actions;justify-self:end}
+  /* three rows: tablets and small laptops */
+  .ptool-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title solved" "search actions" "presets presets"}
+  .presets{display:flex;flex-wrap:nowrap;gap:0;border:1px solid var(--line-2);border-radius:var(--r-md);overflow:hidden}
+  .presets .chip{flex:1 1 0;justify-content:center;height:calc(var(--ctl-h) - 2px);border:0;border-left:1px solid var(--line);border-radius:0;padding:0 8px;white-space:nowrap}
+  .presets .chip:first-child{border-left:0}
+  .presets .chip.on{box-shadow:inset 0 -2px 0 var(--accent);border-color:var(--line)}
+  .presets .chip:first-child.on{border-left:0}
+}
+@media (min-width:1240px) and (min-height:501px){
+  .ptool-row{grid-template-columns:minmax(200px,300px) auto minmax(0,1fr) auto;grid-template-areas:"title title title solved" "search presets . actions"}
+  .presets{display:inline-flex;justify-self:start}
+  .presets .chip{flex:none;padding:0 13px}
+}
+@media (min-width:1720px) and (min-height:501px){
+  .ptool-row{grid-template-columns:fit-content(320px) minmax(220px,300px) auto minmax(0,1fr) auto auto;grid-template-areas:"title search presets . solved actions"}
+}

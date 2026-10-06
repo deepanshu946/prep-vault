@@ -1,123 +1,327 @@
 {
-  "id": "ssc_chsl",
-  "name": "SSC CHSL",
-  "full_name": "Staff Selection Commission Combined Higher Secondary (10+2) Level Examination",
-  "category": "SSC",
-  "purpose": "Recruitment to Group 'C' posts of Lower Division Clerk (LDC) / Junior Secretariat Assistant (JSA) (Pay Level 2), Data Entry Operator (Pay Level 4/5) and DEO Grade 'A' (Pay Level 4) in central Ministries/Departments and constitutional/statutory bodies.",
-  "conducting_body": "Staff Selection Commission (SSC), Government of India",
-  "official_website": "https://ssc.gov.in",
-  "level": "Recruitment",
-  "frequency": "Once a year",
-  "mode": "CBT",
-  "languages": ["Hindi", "English", "Assamese", "Bengali", "Gujarati", "Kannada", "Konkani", "Malayalam", "Manipuri", "Marathi", "Odia", "Punjabi", "Tamil", "Telugu", "Urdu"],
-  "approx_applicants": null,
-  "seats_or_vacancies": "~2,536 tentative (2026 notice, 07-09-2026)",
-  "eligibility": {
-    "education": "12th standard pass or equivalent (appearing candidates may apply but must pass by 07-10-2026). DEO/DEO Grade 'A' in Ministry of Consumer Affairs, Food & Public Distribution, SSC and Ministry of Culture: 12th in Science stream with Mathematics.",
-    "age": "18-27 years as on 01-08-2026 (born 02-08-1999 to 01-08-2008). Relaxation: SC/ST 5 yrs, OBC 3 yrs, PwBD 10 yrs (OBC 13, SC/ST 15), ESM 3 yrs after deducting service.",
-    "attempts": "No limit (within age limit)",
-    "nationality": "Citizen of India, or subject of Nepal/Bhutan, or specified persons of Indian origin (certificate of eligibility needed)."
-  },
-  "application_fee": "₹100; women, SC, ST, PwBD and ESM eligible for reservation are exempted (2026 notice)",
-  "pattern": {
-    "stages": ["Tier-I (CBT)", "Tier-II (CBT + Computer Knowledge Test + Skill/Typing Test)", "Document Verification"],
-    "papers": [
-      {
-        "name": "Tier-I",
-        "duration_min": 60,
-        "total_questions": 100,
-        "total_marks": 200,
-        "question_types": ["MCQ (objective, single correct)"],
-        "marking": {"correct": 2, "wrong": -0.5, "unattempted": 0, "notes": "Shortlisting stage; normalised scores. Questions in English, Hindi and the opted regional language (except English Language)."},
-        "sections": [
-          {"name": "English Language (Basic Knowledge)", "questions": 25, "marks": 50, "notes": "Sectional timer 15 min"},
-          {"name": "General Intelligence", "questions": 25, "marks": 50, "notes": "Sectional timer 15 min"},
-          {"name": "Quantitative Aptitude (Basic Arithmetic Skill)", "questions": 25, "marks": 50, "notes": "Sectional timer 15 min"},
-          {"name": "General Awareness", "questions": 25, "marks": 50, "notes": "Sectional timer 15 min"}
-        ]
-      },
-      {
-        "name": "Tier-II",
-        "duration_min": 135,
-        "total_questions": 135,
-        "total_marks": 405,
-        "question_types": ["MCQ (objective, single correct)", "Skill Test / Typing Test (qualifying)"],
-        "marking": {"correct": 3, "wrong": -1, "unattempted": 0, "notes": "Session-I (2 h 15 min) = Sections I-III; Session-II = Section-IV skill/typing test, same day. All sections must be qualified; Sections III and IV qualifying only."},
-        "sections": [
-          {"name": "Section-I A: Mathematical Abilities", "questions": 30, "marks": 90, "notes": "Section-I is 1 hour; sectional timer 30 min per part"},
-          {"name": "Section-I B: Reasoning and General Intelligence", "questions": 30, "marks": 90, "notes": "Sectional timer 30 min"},
-          {"name": "Section-II A: English Language and Comprehension", "questions": 40, "marks": 120, "notes": "Section-II is 1 hour; sectional timer 40 min"},
-          {"name": "Section-II B: General Awareness", "questions": 20, "marks": 60, "notes": "Sectional timer 20 min"},
-          {"name": "Section-III: Computer Knowledge Test", "questions": 15, "marks": 45, "notes": "15 min; qualifying"},
-          {"name": "Section-IV: Skill Test (DEO) / Typing Test (LDC/JSA)", "questions": null, "marks": null, "notes": "DEO (Para 8.1 depts): 15,000 key depressions/hr, 15 min; other DEO: 8,000 KDPH, 15 min; LDC/JSA typing: 35 wpm English or 30 wpm Hindi, 10 min; qualifying"}
-        ]
-      }
-    ],
-    "notes": "Tier-II total of 135 questions / 405 marks is computed from the section table (Sections I-III). Scribe-eligible candidates get extra time. Separate cut-offs for DEO (Para 8.1 depts), other DEO and LDC/JSA."
-  },
-  "syllabus": [
-    {"section": "English Language", "units": [
-      {"name": "English (Tier-I & Tier-II)", "topics": ["Spot the error", "Fill in the blanks", "Synonyms/homonyms", "Antonyms", "Spellings / misspelt words", "Idioms and phrases", "One-word substitution", "Improvement of sentences", "Active/passive voice", "Direct/indirect narration", "Shuffling of sentence parts", "Shuffling of sentences in a passage", "Cloze passage", "Comprehension passage", "Vocabulary, grammar, sentence structure (Tier-II)"]}
-    ]},
-    {"section": "General Intelligence / Reasoning", "units": [
-      {"name": "Verbal and non-verbal reasoning", "topics": ["Semantic analogy", "Symbolic operations", "Symbolic/number analogy", "Trends", "Figural analogy", "Space orientation", "Semantic classification", "Venn diagrams", "Symbolic/number classification", "Drawing inferences", "Figural classification", "Punched hole / pattern folding and unfolding", "Semantic series", "Figural pattern folding and completion", "Number series", "Embedded figures", "Figural series", "Critical thinking", "Problem solving", "Emotional intelligence", "Word building", "Social intelligence", "Coding and decoding", "Numerical operations"]}
-    ]},
-    {"section": "Quantitative Aptitude / Mathematical Abilities", "units": [
-      {"name": "Number systems", "topics": ["Whole numbers, decimals, fractions", "Relationship between numbers"]},
-      {"name": "Fundamental arithmetical operations", "topics": ["Percentages", "Ratio and proportion", "Square roots", "Averages", "Simple and compound interest", "Profit and loss", "Discount", "Partnership", "Mixture and alligation", "Time and distance", "Time and work"]},
-      {"name": "Algebra", "topics": ["Basic algebraic identities", "Elementary surds", "Graphs of linear equations"]},
-      {"name": "Geometry", "topics": ["Triangle and its centres", "Congruence and similarity", "Circle: chords, tangents, angles, common tangents"]},
-      {"name": "Mensuration", "topics": ["Triangle, quadrilaterals, regular polygons, circle", "Prism, cone, cylinder, sphere, hemisphere", "Rectangular parallelepiped", "Regular right pyramid"]},
-      {"name": "Trigonometry", "topics": ["Trigonometric ratios", "Complementary angles", "Heights and distances (simple)", "Standard identities"]},
-      {"name": "Statistical charts / statistics and probability", "topics": ["Histogram, frequency polygon, bar diagram, pie chart", "Mean, median, mode, standard deviation (Tier-II)", "Simple probability (Tier-II)"]}
-    ]},
-    {"section": "General Awareness", "units": [
-      {"name": "General awareness", "topics": ["Current events", "Everyday science", "History", "Culture", "Geography", "Economic scene", "General policy", "Scientific research (India and neighbouring countries)"]}
-    ]},
-    {"section": "Computer Knowledge (Tier-II Section-III)", "units": [
-      {"name": "Computer basics", "topics": ["Organisation of a computer", "CPU", "Input/output devices", "Memory and memory organisation", "Backup devices", "Ports", "Windows Explorer", "Keyboard shortcuts"]},
-      {"name": "Software", "topics": ["Windows OS", "MS Word, MS Excel, PowerPoint"]},
-      {"name": "Internet and e-mail", "topics": ["Web browsing and searching", "Downloading and uploading", "Managing e-mail", "e-Banking"]},
-      {"name": "Networking and cyber security", "topics": ["Networking devices and protocols", "Security threats (hacking, virus, worms, Trojans)", "Preventive measures"]}
-    ]}
+ "id": "ssc_chsl",
+ "approx_applicants": null,
+ "seats_or_vacancies": "About 2,536 tentative vacancies in the 2026 notice; final vacancies are published later.",
+ "cutoff_notes": null,
+ "syllabus_source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf",
+ "pyq_availability": null,
+ "past_stats": [],
+ "languages": [
+  "English",
+  "Hindi",
+  "other languages for the general papers"
+ ],
+ "name": "SSC CHSL",
+ "full_name": "Staff Selection Commission Combined Higher Secondary (10+2) Level Examination",
+ "category": "SSC",
+ "purpose": "Recruitment to Group C posts such as Lower Divisional Clerk, Junior Secretariat Assistant, Postal/Sorting Assistant and Data Entry Operator in central government offices",
+ "conducting_body": "Staff Selection Commission (SSC)",
+ "official_website": "https://ssc.gov.in",
+ "level": "Class 12 level, Group C",
+ "frequency": "Yearly",
+ "mode": "Computer-based examination (two tiers)",
+ "eligibility": {
+  "education": "12th Standard pass or equivalent from a recognised board or university by 7 October 2026 (some posts need Mathematics or other subjects as the notice lists). Candidates appearing in Class 12 can apply with the result declared by the cut-off date.",
+  "age": "18 to 27 years on 1 August 2026 for the posts; upper-age relaxation for reserved categories as the notice lists.",
+  "attempts": null,
+  "nationality": "Indian citizen, or the other categories the notice lists."
+ },
+ "application_fee": "Rs 100. Women, SC, ST, PwBD and eligible ex-servicemen are exempt (CHSL 2026 notice).",
+ "pattern": {
+  "stages": [
+   "Tier-I (CBE, objective)",
+   "Tier-II (CBE): objective sections, computer knowledge test and a skill or typing test"
   ],
-  "syllabus_source": "Official: SSC Notice of CHSL Examination 2026 (07-09-2026), paras 13.10-13.11 (Indicative Syllabus)",
-  "timeline": {
-    "cycle": "2026",
-    "events": [
-      {"event": "Notification / application opens", "date": "2026-09-07"},
-      {"event": "Application closes", "date": "2026-10-07"},
-      {"event": "Last date for fee payment", "date": "2026-10-08"},
-      {"event": "Application correction window", "date": "2026-10-14"},
-      {"event": "Correction window closes", "date": "2026-10-16"},
-      {"event": "Tier-I exam", "date": null},
-      {"event": "Tier-II exam", "date": null}
+  "papers": [
+   {
+    "name": "Tier-I",
+    "duration_min": 60,
+    "total_questions": 100,
+    "total_marks": 200,
+    "question_types": [
+     "Objective MCQ in English, Hindi and the candidate's chosen language (except English)"
     ],
-    "typical_months": "Notification usually Apr-Jun (2026 cycle delayed to Sep); Tier-I a few months later (2025 cycle: 12-30 Nov 2025); Tier-II ~2-3 months after Tier-I. 2026 exam dates 'to be notified later'."
-  },
-  "selection_process": "Tier-I (shortlisting) -> Tier-II (Sections I-II scored, Section III CKT and Section IV skill/typing test qualifying) -> Document Verification. Final merit on Tier-II normalised scores and post preference.",
-  "cutoff_notes": "Minimum qualifying marks in Tier-I and Tier-II Sections I-III: UR 30%, OBC/EWS 25%, others 20%. Separate category-wise cut-offs for DEO (Para 8.1 depts), other DEO and LDC/JSA.",
-  "pyq_availability": "Tentative answer keys with candidate response sheets are released via candidate login for a few days after each tier (₹50 per challenge in the 2026 notice); final keys also login-only. No permanent public archive on ssc.gov.in.",
-  "question_bank_fit": "Same four subjects as SSC CGL/MTS at 10+2 level; Tier-II syllabus almost identical to CGL Tier-II Paper-I. One SSC subject tree can serve CGL, CHSL and MTS.",
-  "extraction": {
-    "paper_access": "login-only (response sheets). SSC releases 'Tentative Answer Keys along with Candidates' Response Sheets' per shift behind candidate login for a few days; final keys likewise login-only and time-limited. No public official paper PDFs found.",
-    "pyq_papers": [],
-    "question_formats": ["MCQ"],
-    "key_format": "Candidate response sheet per shift: Question ID, four options with Option IDs, chosen and correct option marked. Answers keyed by Option ID.",
-    "sample_or_mock_papers": [],
-    "chapter_tagging": "Existing 'apt' subject is too coarse. Share the new SSC subject tree proposed for ssc_cgl: ssc_quant, ssc_reasoning, ssc_english, general_awareness, computer_knowledge (chapters as in the syllabus above). CHSL Tier-I quant has no statistics/probability beyond charts.",
-    "overlap_with": ["ssc_cgl", "ssc_mts", "ibps_clerk", "sbi_clerk"],
-    "legal_notes": "Government of India papers; use only official response sheets/keys or faithful mirrors of them (record host). Never copy coaching-site questions or solutions (tools/CONTENT_GUIDE.md rule 5).",
-    "gotchas": ["Many shifts per tier (2025 Tier-I ran 12-30 Nov 2025)", "Access is login-only and expires", "Questions available in English, Hindi and 13 regional languages; the English section is English-only", "Figure-based reasoning questions", "2026 exam dates not yet announced (as of 2026-09-25)"],
-    "suggested_first_steps": ["Reuse the SSC subject tree added for ssc_cgl in content/taxonomy.json and tag chsl exams", "Obtain CHSL 2025 Tier-I response sheets (candidate copy or mirror of official sheets; record host)", "Parse with the same SSC response-sheet parser as CGL"]
-  },
-  "sources": [
-    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf",
-    "https://testbook.com/news/ssc-chsl-notification-2026-out/",
-    "https://www.adda247.com/exams/ssc/ssc-chsl-notification-2026-out/",
-    "https://www.practicemock.com/blog/ssc-chsl-new-exam-date-2025/",
-    "https://news.careers360.com/ssc-chsl-2025-admit-card-out-download-link-active-at-ssc-gov-in-tier-1-exam-date-november-12-hall-ticket/amp",
-    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Write_up_tentative_answer_key_21012025.pdf"
+    "marking": {
+     "correct": 2,
+     "wrong": -0.5,
+     "unattempted": 0,
+     "notes": "0.50 marks are deducted for each wrong answer. 60 minutes with a 15-minute sectional timer per subject (80 minutes with 20-minute timers for candidates eligible for a scribe)."
+    },
+    "sections": [
+     {
+      "name": "English Language (basic knowledge)",
+      "questions": 25,
+      "marks": 50,
+      "notes": null
+     },
+     {
+      "name": "General Intelligence",
+      "questions": 25,
+      "marks": 50,
+      "notes": null
+     },
+     {
+      "name": "Quantitative Aptitude (basic arithmetic skill)",
+      "questions": 25,
+      "marks": 50,
+      "notes": null
+     },
+     {
+      "name": "General Awareness",
+      "questions": 25,
+      "marks": 50,
+      "notes": null
+     }
+    ]
+   },
+   {
+    "name": "Tier-II: Session I (objective)",
+    "duration_min": 135,
+    "total_questions": 135,
+    "total_marks": 405,
+    "question_types": [
+     "Objective MCQ"
+    ],
+    "marking": {
+     "correct": 3,
+     "wrong": -1,
+     "unattempted": 0,
+     "notes": "1 mark is deducted for each wrong answer in Sections I, II and III. Sections I and II are one hour each, Section III 15 minutes. All sections must be qualified; Section III (computer knowledge) is qualifying only."
+    },
+    "sections": [
+     {
+      "name": "Section I-A: Mathematical Abilities",
+      "questions": 30,
+      "marks": 90,
+      "notes": null
+     },
+     {
+      "name": "Section I-B: Reasoning and General Intelligence",
+      "questions": 30,
+      "marks": 90,
+      "notes": null
+     },
+     {
+      "name": "Section II-A: English Language and Comprehension",
+      "questions": 40,
+      "marks": 120,
+      "notes": null
+     },
+     {
+      "name": "Section II-B: General Awareness",
+      "questions": 20,
+      "marks": 60,
+      "notes": null
+     },
+     {
+      "name": "Section III: Computer Knowledge Test",
+      "questions": 15,
+      "marks": 45,
+      "notes": "Qualifying only, 15 minutes"
+     }
+    ]
+   },
+   {
+    "name": "Tier-II: Session II (skill / typing test)",
+    "duration_min": 15,
+    "total_questions": null,
+    "total_marks": null,
+    "question_types": [
+     "Data entry skill test for DEO posts in departments; typing test for LDC/JSA and PA/SA"
+    ],
+    "marking": {
+     "correct": null,
+     "wrong": null,
+     "unattempted": null,
+     "notes": "Qualifying; the standards and speeds are as the notice sets. Session II is held on the same day after a break for re-registration."
+    },
+    "sections": []
+   }
   ],
-  "last_verified": "2026-09-25"
+  "notes": "Tier-II is held in two sessions on the same day. Candidates must qualify in all the sections of Tier-II."
+ },
+ "syllabus": [
+  {
+   "section": "Tier-I",
+   "units": [
+    {
+     "name": "English Language (basic knowledge)",
+     "topics": null
+    },
+    {
+     "name": "General Intelligence (verbal and non-verbal)",
+     "topics": null
+    },
+    {
+     "name": "Quantitative Aptitude (basic arithmetic skill)",
+     "topics": null
+    },
+    {
+     "name": "General Awareness (environment, society, India and neighbouring countries)",
+     "topics": null
+    }
+   ]
+  },
+  {
+   "section": "Tier-II",
+   "units": [
+    {
+     "name": "Mathematical Abilities",
+     "topics": null
+    },
+    {
+     "name": "Reasoning and General Intelligence",
+     "topics": null
+    },
+    {
+     "name": "English Language and Comprehension",
+     "topics": null
+    },
+    {
+     "name": "General Awareness",
+     "topics": null
+    },
+    {
+     "name": "Computer Knowledge",
+     "topics": null
+    },
+    {
+     "name": "Skill test / typing test",
+     "topics": null
+    }
+   ]
+  }
+ ],
+ "timeline": {
+  "cycle": "SSC CHSL 2026",
+  "events": [
+   {
+    "event": "Online applications open",
+    "date": "2026-09-07"
+   },
+   {
+    "event": "Last date for online applications (11:00 pm)",
+    "date": "2026-10-07"
+   },
+   {
+    "event": "Correction window",
+    "date": "2026-10-14"
+   },
+   {
+    "event": "Tier-I (proposed dates)",
+    "date": "2026-11-30"
+   }
+  ],
+  "typical_months": null
+ },
+ "selection_process": "Tier-I, then Tier-II (objective sections, computer knowledge test, skill or typing test), then document verification. There is no re-evaluation or re-checking of scores.",
+ "question_bank_fit": "Same four subjects as SSC CGL/MTS at 10+2 level; Tier-II syllabus almost identical to CGL Tier-II Paper-I. One SSC subject tree can serve CGL, CHSL and MTS.",
+ "extraction": {
+  "paper_access": "login-only (response sheets). SSC releases 'Tentative Answer Keys along with Candidates' Response Sheets' per shift behind candidate login for a few days; final keys likewise login-only and time-limited. No public official paper PDFs found.",
+  "pyq_papers": [],
+  "question_formats": [
+   "MCQ"
+  ],
+  "key_format": "Candidate response sheet per shift: Question ID, four options with Option IDs, chosen and correct option marked. Answers keyed by Option ID.",
+  "sample_or_mock_papers": [],
+  "chapter_tagging": "Existing 'apt' subject is too coarse. Share the new SSC subject tree proposed for ssc_cgl: ssc_quant, ssc_reasoning, ssc_english, general_awareness, computer_knowledge (chapters as in the syllabus above). CHSL Tier-I quant has no statistics/probability beyond charts.",
+  "overlap_with": [
+   "ssc_cgl",
+   "ssc_mts",
+   "ibps_clerk",
+   "sbi_clerk"
+  ],
+  "legal_notes": "Government of India papers; use only official response sheets/keys or faithful mirrors of them (record host). Never copy coaching-site questions or solutions (tools/CONTENT_GUIDE.md rule 5).",
+  "gotchas": [
+   "Many shifts per tier (2025 Tier-I ran 12-30 Nov 2025)",
+   "Access is login-only and expires",
+   "Questions available in English, Hindi and 13 regional languages; the English section is English-only",
+   "Figure-based reasoning questions",
+   "2026 exam dates not yet announced (as of 2026-09-25)"
+  ],
+  "suggested_first_steps": [
+   "Reuse the SSC subject tree added for ssc_cgl in content/taxonomy.json and tag chsl exams",
+   "Obtain CHSL 2025 Tier-I response sheets (candidate copy or mirror of official sheets; record host)",
+   "Parse with the same SSC response-sheet parser as CGL"
+  ]
+ },
+ "sources": [
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf",
+  "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_01102026.pdf",
+  "https://ssc.gov.in"
+ ],
+ "last_verified": "2026-10-04",
+ "fees": [
+  {
+   "category": "General, OBC, EWS (male)",
+   "amount": 100,
+   "note": "Pay online by BHIM UPI, net banking or cards by 8 Oct 2026, 11:00 pm"
+  },
+  {
+   "category": "Women, SC, ST, PwBD, eligible ex-servicemen",
+   "amount": 0,
+   "note": "Exempt from fee"
+  }
+ ],
+ "apply": {
+  "steps": [
+   "Apply online only at ssc.gov.in; applications close on 7 October 2026 at 11:00 pm",
+   "Pay the Rs 100 fee online by 8 October 2026, 11:00 pm, unless exempt",
+   "Use the correction window of 14 to 16 October 2026 (with correction charges) to fix details",
+   "Check the website for the Tier-I admit card and city intimation"
+  ],
+  "documents": [
+   "Photograph and signature as the notice specifies",
+   "Class 12 certificate or details",
+   "Category, ex-servicemen and disability certificates where claimed"
+  ],
+  "correction": "Correction window 14 to 16 October 2026, 11:00 pm, with online payment of correction charges.",
+  "url": "https://ssc.gov.in"
+ },
+ "exam_day": {
+  "reporting": "Report as the admit card directs.",
+  "allowed": null,
+  "prohibited": null,
+  "notes": "Tier-I has a 15-minute sectional timer for each of its four subjects."
+ },
+ "prep": {
+  "strategy": [
+   "Tier-I has four equal parts of 25 questions at 2 marks each, with a 15-minute timer per part: you cannot borrow time between subjects.",
+   "0.50 marks are deducted per wrong answer in Tier-I (and 1 mark in Tier-II): skip questions you cannot narrow down.",
+   "Tier-II needs every section qualified, and the computer knowledge test and the skill or typing test are qualifying: practise typing early for the post you want.",
+   "In Tier-II, Section I (Mathematical Abilities, Reasoning and General Intelligence) and Section II (English, General Awareness) carry 180 marks each at 3 marks a question."
+  ],
+  "plan_by_months": [
+   {
+    "months": 3,
+    "focus": [
+     "Basic arithmetic, English basics, reasoning and general awareness for Tier-I; start typing practice"
+    ]
+   },
+   {
+    "months": 1,
+    "focus": [
+     "Tier-I mocks with 15-minute sectional timers; Tier-II sections and computer knowledge"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "name": "SSC CHSL notice of examination with syllabus",
+    "type": "official",
+    "note": "ssc.gov.in"
+   }
+  ],
+  "common_mistakes": [
+   "Ignoring the sectional timers in Tier-I",
+   "Leaving typing practice to the end"
+  ]
+ },
+ "related": [
+  "ssc_cgl",
+  "ssc_mts",
+  "ssc_gd",
+  "rrb_group_d"
+ ],
+ "confidence": "High for the 2026 cycle's fee, age, education, patterns, marking and application dates (notice of examination read directly). The Tier-I dates are the Commission's proposed dates from its notice of 1 October 2026 and may change; Tier-II marks per section, typing standards, past statistics and syllabus topics are not summarised here."
 }

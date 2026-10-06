@@ -413,9 +413,9 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   useEffect(() => { setVisible(PAGE_SIZE) }, [filterKey])
   const shown = list.slice(0, visible)
   const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list.find(isUnlocked) ?? list[0]
-  // Workspace layout (desktop): the page itself does not scroll. The practice area is sized to exactly the space under the
-  // header and toolbar, and the filters, question list and question pane each scroll inside their own box, so the end of
-  // every column is always on screen and scrolling one never moves another. Phones and tablets keep the normal page flow.
+  // Workspace layout (desktop): the practice area is sized to exactly the space under the header and toolbar, and the
+  // filters, question list and question pane each scroll inside their own box. When a box reaches its end (either way) the
+  // scroll chains on to the page, so the footer stays reachable. Phones and tablets keep the normal page flow.
   useLayoutEffect(() => {
     const el = pageEl
     if (!el) return
@@ -424,8 +424,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     const fit = () => {
       if (!mq.matches || focus) { el.style.height = ''; root.classList.remove('ws-lock'); return }
       root.classList.add('ws-lock')
-      window.scrollTo(0, 0)
-      el.style.height = `${Math.max(440, window.innerHeight - el.getBoundingClientRect().top - 14)}px`
+      el.style.height = `${Math.max(440, window.innerHeight - el.getBoundingClientRect().top - window.scrollY - 14)}px`
     }
     fit()
     window.addEventListener('resize', fit)
@@ -543,15 +542,12 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           </span>
         </div>
       )}
-      <div className="ph-head">
-        <div className="crumbs" style={{ padding: 0, fontSize: 13 }}>{exam ? <><Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link>{kind && <> › <Link to={`/practice/${exam}/${kind}`}>{KINDS[kind].short}</Link></>}</> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
-        <div className="row between" style={{ marginTop: 4 }}>
-          <h1 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h1>
-          <span className="mono muted" style={{ fontSize: 13 }}>{solved.length} / {inScope.length} solved · {pct(a)}</span>
-        </div>
-      </div>
       <div className="ptool card">
         <div className="ptool-row">
+          <div className="ptool-title">
+            <div className="crumbs">{exam ? <><Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link>{kind && <> › <Link to={`/practice/${exam}/${kind}`}>{KINDS[kind].short}</Link></>}</> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
+            <h1 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h1>
+          </div>
           <label className="psearch">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
             <input type="search" value={f.find} onChange={(e) => set('find', e.target.value || null)} placeholder="Search in questions…" aria-label="Search in questions" />
@@ -559,11 +555,14 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           <div className="presets" role="group" aria-label="Quick filters">
             {PRESETS.map(([k, label, n]) => <button key={k} className={`chip ${f.status === k ? 'on' : ''}`} aria-pressed={f.status === k} onClick={() => set('status', k === 'all' ? null : k)}>{label}<small className="mono">{n}</small></button>)}
           </div>
+          <div className="ptool-end">
+            <span className="psolved mono muted">{solved.length} / {inScope.length} solved · {pct(a)}</span>
           <div className="ptool-right">
             <Select label="Sort questions" prefix="Sort" value={f.sort} onChange={(v) => set('sort', v === 'default' ? null : v)} options={(Object.keys(SORT_LABELS) as SortMode[]).map((m) => ({ value: m, label: SORT_LABELS[m] }))} />
             {f.sort === 'shuffle' && <button className="btn ghost sm" onClick={() => set('seed', Math.random().toString(36).slice(2, 7))}>Reshuffle</button>}
             <button className="btn sm only-mobile" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}>Filters{activeChips.length ? ` · ${activeChips.length}` : ''}</button>
             <button className="btn sm" onClick={() => setSummary(true)} disabled={!sessionAttempts.length} title={sessionAttempts.length ? 'Recap of what you practised this visit' : 'Answer a question first'}>Session recap{sessionAttempts.length ? ` · ${sessionAttempts.length}` : ''}</button>
+          </div>
           </div>
         </div>
         {activeChips.length > 0 && (
