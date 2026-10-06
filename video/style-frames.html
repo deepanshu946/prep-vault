@@ -93,7 +93,7 @@ const DIRS = [
     v:{bg:'#FFFFFF',ink:'#0F1B33',acc:'#1D4C8F',acc2:'#1D4C8F',hot:'#EE6A2C',onacc:'#FFFFFF',line:'#E1E5EE',chip:'#F2F5FA',panel:'#F2F5FA',shadow:'rgba(15,27,51,.3)',capbg:'#EE6A2C',capfg:'#FFFFFF',glow:'linear-gradient(115deg,transparent 64%,rgba(29,76,143,.95) 64.2%)',disp:'"Bricolage Grotesque",sans-serif',dw:'800',ls:'-.04em',body:'"Instrument Sans",sans-serif',mono:'"IBM Plex Mono",monospace',tilt:'-6deg'},
     sw:[['White','#FFFFFF'],['Deep ink','#0F1B33'],['Navy','#1D4C8F'],['Orange','#EE6A2C'],['Correct','#2A7A48']] },
 ];
-const vars = (v) => Object.entries(v).map(([k,x]) => `--f-${k}:${x}`).join(';');
+const vars = (v) => Object.entries(v).map(([k,x]) => `--f-${k}:${String(x).replace(/"/g, "'")}`).join(";");
 const frames = (d) => `
   <div class="fr" style="${vars(d.v)}"><div class="glow"></div><div class="c"><div>${LOGO}<div class="word">Prep Vault</div><div class="tag">Every exam. <em>One place.</em></div></div></div><span class="lbl">Scene 2 · reveal</span></div>
   <div class="fr" style="${vars(d.v)}"><div class="glow"></div><div class="c"><div><div class="big">2,00,000<i>+</i></div><div class="unit">questions · 75+ exams</div><div class="chips"><span class="chip on">Engineering</span><span class="chip">Medical</span><span class="chip">Management</span><span class="chip">Law</span><span class="chip">Banking</span><span class="chip">SSC</span></div></div></div><span class="lbl">Scene 4 · numbers</span></div>

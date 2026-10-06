@@ -1,0 +1,27 @@
+{
+  "name": "prep-vault-launch-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Launch out/prep-vault-launch.mp4",
+    "render:vertical": "remotion render LaunchVertical out/prep-vault-launch-vertical.mp4",
+    "thumb": "remotion still Launch out/thumbnail.png --frame=-1"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.533",
+    "@remotion/google-fonts": "4.0.533",
+    "@remotion/media-utils": "4.0.533",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "remotion": "4.0.533"
+  },
+  "devDependencies": {
+    "@remotion/install-whisper-cpp": "4.0.533",
+    "@types/react": "19.3.0",
+    "playwright": "1.63.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}

@@ -1,138 +1,137 @@
-# Prep Vault: launch video storyboard + script (v1, for approval)
+# Prep Vault: launch video script v2 (word-synced)
 
-Runtime target: about 90s at 16:9 (1920x1080, 30fps). The 9:16 cut (1080x1920) reuses the same scenes, re-laid out vertically.
-Voice: edge-tts `en-IN-NeerjaNeural`, rate about -5% (calm and clear). About 220 words at about 150 wpm, with pauses.
-Music: upbeat modern electronic, ducked to about -18 dB under the voice and swelling in the gaps (hook → reveal, end card).
-Captions: word-by-word highlight, site font Instrument Sans, current word in `--accent`.
-Look: site light theme. Paper `#F5F3EE`, ink `#1D1C1A`, navy `#23508A`, rose `#A8385A`, green `#2A7A48`. Serif headings (Source Serif 4), easing `cubic-bezier(.2,.8,.2,1)`.
-Source key: **REC** = Playwright recording of the live site, polished in Remotion. **RE** = rebuilt in Remotion with fake but realistic data. **MG** = pure motion graphics.
-
----
-
-## 1 · Hook: problem montage (0:00 – 0:07) · MG
-**VO:** "Old PDFs. Endless Telegram groups. Papers with no solutions. And no idea where you actually stand."
-**Visual:** a warm paper desk. Each beat lands on one spoken phrase:
-- "Old PDFs": a pile of skewed PDF thumbnails (`JEE_2019_final_FINAL(2).pdf`) slides in.
-- "Telegram groups": chat bubbles pop in fast ("anyone has 2021 paper??", "answer key is wrong 😭", "pdf pls").
-- "No solutions": a scanned paper with a stamped red "Answer key only".
-- "Where you stand": a blank chart with a "?".
-
-The clutter jitters slightly, building tension.
-**Motion:** quick spring pops with small rotation, a slight camera push-in. Then every item is sucked to the centre point (anticipation squash), ready for the reveal.
-**SFX:** paper swishes, message pops, then a low "whoomp" on the collapse.
-
-## 2 · Reveal: logo (0:07 – 0:11) · MG + 3D
-**VO:** "There's a calmer way to prepare. Meet Prep Vault."
-**Visual:** the collapse point blooms into the real Prep Vault logo (the sheet with the ribbon, from `web/src/components/ui.tsx`). The sheet draws its stroke and the ribbon drops in with a spring. The serif wordmark "Prep Vault" types in letter by letter.
-Behind it, 3 real site screens (home, practice, dashboard) float in tilted 3D on a soft grid, with a slow parallax orbit.
-**Music:** the drop hits on "Meet Prep Vault".
-
-## 3 · Every exam, every field (0:11 – 0:20) · MG
-**VO:** "Seventy-five-plus exams, across every field: engineering, medical, management, law, banking, government and more. And new exams are added every day."
-**Visual:** a big counter rolls 0 → **75+**. Twelve field chips fan out (Engineering, Medical, Management, Law, Banking, SSC, Railways, Civil Services & Defence, Design, Science & Research, Commerce, Teaching). Each chip lights up as its field is spoken.
-Behind them, infinite vertical marquees of real exam names stream past in columns: JEE Main, JEE Advanced, NEET UG, NEET PG, CAT, XAT, CLAT, GATE CS, IIT JAM, CUET UG, CA Foundation, SSC CGL, IBPS PO, SBI PO, RRB NTPC, UPSC CSE, NDA, NIFT, CEED, TIFR…
-On "added every day", a fresh chip slides in with a "NEW" pill and a soft glow.
-
-## 4 · The numbers (0:20 – 0:30) · MG
-**VO:** "Over two lakh questions, from previous-year papers and a deep question bank. JEE Main alone has nearly twenty-eight thousand. NEET UG, over twelve thousand."
-**Visual:** a kinetic stat grid. Each card counts up with a spring overshoot:
-- **2,00,000+** questions
-- **600+** past papers as full mocks
-- **300+** full-syllabus tests
-- **1,700+** chapter & topic tests
-
-Then the grid slides left and two exam spotlight cards rise:
-- **JEE Main**: 27,800+ questions · 171 past papers · 181 tests
-- **NEET UG**: 12,100+ questions · 151 tests
-
-**Note:** all numbers live in one props file (`video/src/numbers.ts`).
-- The headline numbers are the user's figures. Re-check the live database before publishing.
-- The JEE Main and NEET UG numbers are verified from the content on 2026-10-07.
-
-## 5 · Practice + detailed solutions (0:30 – 0:37) · REC
-**VO:** "Practise chapter by chapter, and every question comes with a detailed, step-by-step solution."
-**Visual:**
-- A browser frame floats in.
-- The practice page for JEE Main: subject → chapter list with progress bars.
-- Click into a Physics chapter. The cursor picks option B, the correct option glows green, and the solution panel unfolds with the math rendered.
-- The camera eases in on the solution lines as they highlight one by one.
-
-**SFX:** soft click, then a gentle "correct" chime.
-
-## 6 · CBT mock, JEE Main (0:37 – 0:47) · REC
-**VO:** "Attempt six-hundred-plus past papers as full mocks, in a real computer-based test interface: timer, question palette, mark for review, just like exam day."
-**Visual:**
-- The Mocks list shows a JEE Main paper.
-- The instructions screen ("Before you begin"), then Start mock.
-- The CBT screen. The camera does three quick punch-ins, each synced to a spoken word:
-  - "timer": the countdown clock
-  - "palette": the colour-coded question palette (answered / not answered / marked / not visited)
-  - "mark for review": the button is pressed and the palette cell turns purple
-- A quick flash of the on-screen calculator, then Submit → the summary table → Submit test.
-
-## 7 · Mock analysis (0:47 – 0:56) · RE
-**VO:** "Then see exactly where your marks went: section by section, topic by topic, and the time you spent on every single question."
-**Visual:** the rebuilt Results page with fake but realistic data for a JEE Main paper:
-- The big score rolls up to **212 / 300**.
-- The ledger cards: +232 earned, −20 negative, 82.1% accuracy, 8 unattempted.
-- "section by section": the Section-wise table (Physics / Chemistry / Maths) builds row by row.
-- "topic by topic": the By-topic bars grow from weakest to strongest.
-- "every single question": the Time-per-question bar chart grows bar by bar (green, red, grey) with the dashed average line drawn across.
-- One tall red bar gets a callout: "2m 41s · −1".
-
-The "Compared with your last attempt" card slides in last, with **▲ +18.0** score.
-
-## 8 · Test series + build your own test (0:56 – 1:10) · REC + RE
-**VO:** "Choose from thousands of ready-made tests: full syllabus, chapter-wise and topic-wise. Or build your own. Pick topics, choose past papers or the bank, set sections, timer and marking, and start."
-**Visual:**
-- The Tests tab: subject chips and chapter test rows scroll past, with **Full syllabus** / **Chapter** / **Topic** labels popping on the words.
-- Then "Build your own test", in four steps, each synced to the VO:
-  1. Source chips: Question bank → Past papers → **Both**.
-  2. Topics: "My weak topics" quick pick, and chapter chips light up with their counts.
-  3. Sections: "One section per subject", then the steppers tick 20 → 25.
-  4. Time and marking: 60 minutes, negative marking On.
-- Throughout, the **"Your test" summary card** on the right updates live (questions, marks and minutes count up). The camera keeps it in frame.
-- On "start", the Start test button is pressed with a ripple.
-
-## 9 · Dashboard (1:10 – 1:18) · RE
-**VO:** "Your dashboard tracks accuracy, streaks and weak subtopics, so you always know what to revise next."
-**Visual:** the rebuilt Dashboard with a well-used account:
-- KPIs count up: **1,284** questions solved (+146 this week), **74.6%** accuracy (+6.2 pts), **23-day** streak, **58h** time spent.
-- The Chapter strength bars fill (red, amber, green).
-- The 18-week activity heatmap fills cell by cell, like a wave.
-- The Accuracy trend line draws itself to the 70% goal.
-- On "what to revise next", the Weak subtopics card is highlighted and the "Revise" button pulses.
-
-## 10 · Live exam information (1:18 – 1:25) · REC
-**VO:** "Exam dates and official notices stay updated live, so you never miss a deadline."
-**Visual:**
-- A ticker strip of real live data: "CAT 2026 · Application edit window · 5–6 Oct", "JEE Main 2027 · Registration…", with green "Live" pills and "Moved" tags where a date changed.
-- Then it zooms into the JEE Main exam page: Key dates timeline, Latest notices, Pattern & marking, Syllabus. It scrolls with a soft parallax.
-
-## 11 · Quick hits (1:25 – 1:30) · REC + MG
-**VO:** "Bookmark questions, report errors, study in dark mode, on any device."
-**Visual:** four fast cards, about 1.2s each:
-- A bookmark star fills.
-- The report dialog.
-- The theme toggle: the whole frame wipes from light to dark with a circular reveal.
-- The site in a phone frame next to a laptop frame.
-
-## 12 · Outro: end card (1:30 – 1:38) · MG
-**VO:** "Prep Vault. Every exam, one place. Sign up and start your preparation today, at prepvault dot online."
-**Visual:** every screen from the video flies back and stacks into a neat card deck, then folds into the logo (mirroring the intro).
-- The wordmark settles, with the tagline beneath: **Every exam. One place.**
-- Then a pill button "Sign up and start your preparation →" springs in.
-- Below it, **prepvault.online** types in, mono font, navy underline drawn left to right.
-- Hold for 2.5s on the final frame (good for a thumbnail and the last impression).
-
-**Music:** resolves on the final chord. A tiny shimmer on the URL.
+**Look:** Midnight Vault. Navy stage `#0B1630`, moonlight text `#F3F1EC`, ribbon orange `#F08A4B`, sky `#9DBBE6`. Site screens stay in the site's own light theme.
+**Fonts:** DM Serif Display (big words, italic for emphasis), Onest (captions, labels, text), IBM Plex Mono (numbers in UI, URL).
+**Voice:** Gemini TTS, one take (see `VOICE_GUIDE.md`). **Music:** upbeat modern electronic, ducked under the voice. **Captions:** word-by-word highlight.
+**Sync rule:** each visual beat is keyed to a **cue word** (in bold below). The video reads the word timestamps from the audio (whisper.cpp), so a beat lands exactly when its word is spoken. Re-recording the voice re-syncs automatically.
+Source key: REC = live-site recording, RE = rebuilt in Remotion with sample data, MG = motion graphics.
 
 ---
 
-## 9:16 version notes
-- The same VO and timings.
-- Screens stack vertically: the browser frame is cropped to the active region with an auto-pan, and the stats grid goes to 2×2.
-- Captions sit in the lower third, inside safe areas (top 220px and bottom 380px clear for the Reels UI).
+### 1 · Hook (MG)
+> Old **PDFs**. Endless **Telegram** groups. Answer keys with **no solutions**. And no real idea where you **stand**.
 
-## Thumbnail
-The end-card frame with "75+ exams · 2,00,000+ questions" over the tilted 3D screens from scene 2.
+| Cue | On screen |
+|---|---|
+| PDFs | A pile of skewed PDF files drops in (`JEE_2019_final_FINAL(2).pdf`) |
+| Telegram | Chat bubbles pop: "anyone has 2021 paper??", "answer key galat hai 😭", "pdf pls" |
+| no solutions | A scanned paper gets a red stamp: ANSWER KEY ONLY |
+| stand | A blank chart with a big "?" draws in. Then all the clutter is sucked into one point |
+
+### 2 · Reveal (MG + 3D)
+> There's a calmer way to prepare. Meet **Prep Vault**.
+
+| Cue | On screen |
+|---|---|
+| (start) | Darkness with a single glowing point |
+| calmer | The point blooms and the clutter fades away |
+| Prep Vault | Logo: the sheet draws, the ribbon drops in, "Prep Vault" sets in DM Serif. The music drops. 3D site screens float in behind |
+
+### 3 · Every exam (MG)
+> **Seventy-five-plus** exams, in one place. **Engineering**. **Medical**. **Management**. **Law**. **Banking**. **Government** jobs. And **new** exams are added every day.
+
+| Cue | On screen |
+|---|---|
+| Seventy-five-plus | A huge "75+" counter rolls up. Exam-name marquees stream behind |
+| Engineering … Government | Each field chip lights up on its word, and that field's real exam names flash beside it (JEE Main, BITSAT… / NEET UG, NEET PG… / CAT, XAT… / CLAT, AILET… / IBPS PO, SBI PO… / SSC CGL, UPSC CSE, RRB NTPC…) |
+| new | A fresh exam card slides in with a "NEW" pill and a glow |
+
+### 4 · The numbers (MG)
+> Over **two lakh** questions: **previous-year** papers, plus a deep question **bank**. **JEE Main** alone has nearly twenty-eight thousand. **NEET UG**, over twelve thousand.
+
+| Cue | On screen |
+|---|---|
+| two lakh | "2,00,000+" counts up with a spring overshoot |
+| previous-year / bank | Two chips split out beneath: "Past papers" and "Question bank" |
+| JEE Main | A spotlight card: JEE Main · 27,800+ questions · 171 papers · 181 tests |
+| NEET UG | A second card: NEET UG · 12,100+ questions · 151 tests |
+
+### 5 · Practice + solutions (REC)
+> Practise **chapter** by chapter. And every question comes with a **detailed**, step-by-step **solution**.
+
+| Cue | On screen |
+|---|---|
+| chapter | JEE Main practice: the chapter list with progress bars, then the cursor clicks a chapter |
+| detailed | The cursor picks option B, which glows green |
+| solution | The solution panel unfolds and the camera eases in on the worked steps |
+
+### 6 · CBT mock (REC)
+> Take **six-hundred-plus** past papers as full mocks, in a real **exam-style** interface. The **timer**. The question **palette**. **Mark** for review. Just like **exam day**.
+
+| Cue | On screen |
+|---|---|
+| six-hundred-plus | A "600+ past-paper mocks" label over the JEE Main mock list |
+| exam-style | The full CBT screen slides up into a monitor frame |
+| timer | Punch-in on the countdown clock |
+| palette | Punch-in on the colour-coded question palette |
+| Mark | The Mark-for-review button is pressed and its palette cell turns purple |
+| exam day | Pull back to the whole CBT screen |
+
+### 7 · Analysis (RE)
+> Then see exactly where your marks went. **Section** by section. **Topic** by topic. Even the **time** on every single question.
+
+| Cue | On screen |
+|---|---|
+| (start) | The results page: "212 / 300" rolls up, with ledger cards (+232 earned, −20 negative, 82.1% accuracy) |
+| Section | The section-wise table builds row by row (Physics / Chemistry / Mathematics) |
+| Topic | The by-topic bars grow, weakest first |
+| time | The time-per-question bars rise one by one (green / red / grey) and the dashed average line draws across |
+
+### 8 · Tests + build your own (REC + RE)
+> Pick from **thousands** of ready-made tests: **full** syllabus, **chapter**-wise, **topic**-wise. Or **build** your own. Choose your **topics**, your **source**, your **sections**, your **timer**. Then **start**.
+
+| Cue | On screen |
+|---|---|
+| thousands | The test series list scrolls |
+| full / chapter / topic | Each label pill pops on its word |
+| build | "Build your own test" opens |
+| topics | Step 2 lights up: chapter chips toggle on, and the summary card counts up |
+| source | Step 1: the source chip switches to "Both" |
+| sections | Step 3: steppers tick 20 → 25 |
+| timer | Step 4: the time limit is set to 60 min |
+| start | The Start test button is pressed with a ripple |
+
+### 9 · Dashboard (RE)
+> Your dashboard tracks your **accuracy**, your **streak**, and your **weak** topics, so you always know what to **revise** next.
+
+| Cue | On screen |
+|---|---|
+| (start) | The dashboard rises in. KPIs count up (1,284 solved) |
+| accuracy | The 74.6% KPI glows and the accuracy trend line draws to the 70% goal |
+| streak | The 23-day streak KPI glows and the activity heatmap fills like a wave |
+| weak | The weak-subtopics card is highlighted |
+| revise | The Revise button pulses |
+
+### 10 · Live exam info (REC)
+> Exam **dates** and official **notices** update **live**, so you never miss a **deadline**.
+
+| Cue | On screen |
+|---|---|
+| dates | The JEE Main exam page: the key dates timeline |
+| notices | The latest notices block |
+| live | A ticker of other exams' live updates with "Live" pills |
+| deadline | A deadline date row pulses orange |
+
+### 11 · Quick hits (REC + MG)
+> **Bookmark** questions. **Report** errors. Switch to **dark** mode. On **any device**.
+
+| Cue | On screen |
+|---|---|
+| Bookmark | The bookmark star fills |
+| Report | The report dialog opens |
+| dark | A circular wipe takes the site from light to dark |
+| any device | Phone and laptop frames side by side |
+
+### 12 · End card (MG)
+> **Prep Vault**. Every exam, **one place**. **Sign up** and start your preparation, at **prepvault dot online**.
+
+| Cue | On screen |
+|---|---|
+| Prep Vault | Every screen flies back into a card stack and folds into the logo, mirroring the intro |
+| one place | The tagline "Every exam. *One place.*" (italic in ribbon orange) |
+| Sign up | The pill button "Sign up and start your preparation →" springs in |
+| prepvault dot online | **prepvault.online** types in, with the orange underline drawing left to right. Hold 2.5s |
+
+---
+**9:16:** same audio and cues. Screens are cropped to the active area with auto-pan, captions sit in the lower third inside the Reels safe areas.
+**Thumbnail:** the end card with "75+ exams · 2,00,000+ questions" over the tilted 3D screens.

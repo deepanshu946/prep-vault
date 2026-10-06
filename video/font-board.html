@@ -1,0 +1,87 @@
+<title>Prep Vault Font Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Instrument+Sans:wght@500;700&family=Sora:wght@400;600;700;800&family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&family=Outfit:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&family=Onest:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@500;700&family=Geist:wght@400;600;700;800&family=Geist+Mono:wght@500&family=Syne:wght@700;800&family=Red+Hat+Display:wght@500;700;900&family=Lexend:wght@500;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a grid of numbered specimen cards. Each card is one 16:9 Midnight Vault frame set in that pairing, plus its name and character. */
+:root{
+  --bg:#F6F6F3;--fg:#15171C;--muted:#5D616C;--line:#DCDCD6;--accent:#23508A;
+  --ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  /* the video's Midnight Vault palette (fixed: these are frames of the video) */
+  --mid:#0B1630;--moon:#F3F1EC;--sky:#9DBBE6;--ribbon:#F08A4B;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--fg:#ECEAE4;--muted:#A2A6B0;--line:#2A2D34;--accent:#8DB3E3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111317;--fg:#ECEAE4;--muted:#A2A6B0;--line:#2A2D34;--accent:#8DB3E3;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--ui);padding:40px 16px 64px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:28px}
+h1{font:600 30px/1.15 var(--ui);margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.opt{display:grid;gap:10px;min-width:0}
+.meta{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.num{font:600 13px var(--mono);color:var(--accent);border:1px solid currentColor;border-radius:99px;padding:1px 9px}
+.meta b{font-weight:600}
+.meta span.t{color:var(--muted);font-size:13.5px}
+.cur{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:99px;padding:2px 8px}
+.fr{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:10px;overflow:hidden;container-type:inline-size;background:var(--mid);color:var(--moon);box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 30px -18px rgba(0,0,0,.5)}
+.fr::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 80% 15%,rgba(141,179,227,.2),transparent 70%),radial-gradient(45% 60% at 10% 100%,rgba(240,138,75,.12),transparent 70%)}
+.in{position:absolute;inset:0;padding:6cqw 7cqw;display:grid;grid-template-columns:1.15fr .85fr;gap:4cqw;align-items:center}
+.brand{display:flex;align-items:center;gap:1.6cqw}
+.brand svg{width:6.4cqw;height:6.4cqw;color:var(--moon);flex:none}
+.name{font-family:var(--d);font-weight:var(--dw);font-size:6.6cqw;line-height:1;letter-spacing:var(--ls)}
+.tagl{font-family:var(--d);font-weight:var(--dw);font-size:4.6cqw;line-height:1.02;letter-spacing:var(--ls);margin-top:3.2cqw;text-wrap:balance}
+.tagl em{font-style:var(--em);color:var(--ribbon)}
+.body{font-family:var(--b);font-weight:500;font-size:1.9cqw;line-height:1.45;color:rgba(243,241,236,.78);margin-top:2.2cqw;max-width:36ch}
+.stat{border-left:1px solid rgba(243,241,236,.16);padding-left:3.4cqw}
+.big{font-family:var(--d);font-weight:var(--dw);font-size:7.4cqw;line-height:.95;letter-spacing:var(--ls)}
+.big i{font-style:normal;color:var(--ribbon)}
+.unit{font-family:var(--b);font-weight:700;font-size:1.45cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-top:1.2cqw}
+.url{font-family:var(--m,var(--mono));font-weight:500;font-size:1.9cqw;margin-top:3cqw;display:inline-block;border-bottom:.22cqw solid var(--ribbon);padding-bottom:.3cqw}
+.cap{position:absolute;left:0;right:0;bottom:5.2cqw;text-align:center;font-family:var(--b);font-weight:700;font-size:2.5cqw}
+.cap span{opacity:.45}.cap mark{background:var(--ribbon);color:var(--mid);border-radius:.45cqw;padding:0 .45cqw}
+.foot{color:var(--muted);font-size:13px;max-width:72ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Prep Vault launch video: choose the fonts</h1>
+    <p class="lead">Every card is the same Midnight Vault frame set in a different font pairing. The big words use the first font. The captions, labels and small text use the second. All are free for commercial use. Pick a number, or two you want to see mixed.</p>
+  </header>
+  <div class="grid" id="g"></div>
+  <p class="foot">Option 1 is what the style board used. The product screens inside the video always keep the site's own fonts, so these choices only affect the motion-graphics text and captions.</p>
+</div>
+
+<script>
+const LOGO = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(-6 11 12)"><rect x="3.6" y="3.4" width="12.8" height="17.2" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M6.4 9h7M6.4 12.6h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g><path d="M14.4 1.8h6.4v13.4l-3.2-2.7-3.2 2.7z" fill="#C6502F"/><path d="M14.4 1.8h3.2v14.1l-3.2-.7z" fill="#E2703F"/></svg>';
+const F = [
+  ['Fraunces + Instrument Sans','Soft literary serif. Warm, bookish.','"Fraunces",serif',600,'-.025em','"Instrument Sans",sans-serif','italic',true],
+  ['Sora','Geometric and techy, clean product-launch feel. One family for everything.','"Sora",sans-serif',700,'-.035em','"Sora",sans-serif','normal'],
+  ['Unbounded + Manrope','Wide, bold display, very "launch event". Calm, readable text.','"Unbounded",sans-serif',800,'-.03em','"Manrope",sans-serif','normal'],
+  ['Plus Jakarta Sans','Friendly modern grotesk used by many Indian startups. Confident at heavy weight.','"Plus Jakarta Sans",sans-serif',800,'-.04em','"Plus Jakarta Sans",sans-serif','normal'],
+  ['Geist + Geist Mono','Sharp, minimal and premium, like a modern developer product.','"Geist",sans-serif',700,'-.045em','"Geist",sans-serif','normal','"Geist Mono",monospace'],
+  ['Outfit','Rounded geometric. Approachable and youthful, great for students.','"Outfit",sans-serif',700,'-.03em','"Outfit",sans-serif','normal'],
+  ['DM Serif Display + Onest','High-contrast elegant serif headlines with a crisp modern sans.','"DM Serif Display",serif',400,'-.01em','"Onest",sans-serif','italic'],
+  ['Bricolage Grotesque + Hanken','Characterful, slightly quirky grotesk. Energetic and distinctive.','"Bricolage Grotesque",sans-serif',800,'-.045em','"Hanken Grotesk",sans-serif','normal'],
+  ['Syne + Manrope','Artsy, bold display with personality. Stands out on Reels.','"Syne",sans-serif',800,'-.03em','"Manrope",sans-serif','normal'],
+  ['Red Hat Display','Solid, trustworthy and modern. Very legible at a glance.','"Red Hat Display",sans-serif',900,'-.035em','"Red Hat Display",sans-serif','normal'],
+  ['Lexend','Designed for reading ease. Calm, clear and modern.','"Lexend",sans-serif',700,'-.04em','"Lexend",sans-serif','normal'],
+];
+const q = (s) => s.replace(/"/g, "'") // font names go inside a double-quoted style attribute
+document.getElementById('g').innerHTML = F.map(([n, t, d, dw, ls, b, em, cur, m], i) => `
+  <article class="opt" aria-label="Option ${i + 1}: ${n}">
+    <div class="meta"><span class="num">${i + 1}</span><b>${n}</b>${cur ? '<span class="cur">current</span>' : ''}<span class="t">${t}</span></div>
+    <div class="fr" style="--d:${q(d)};--dw:${dw};--ls:${ls};--b:${q(b)};--em:${em};${m ? `--m:${q(m)}` : ''}">
+      <div class="in">
+        <div>
+          <div class="brand">${LOGO}<span class="name">Prep Vault</span></div>
+          <div class="tagl">Every exam. <em>One place.</em></div>
+          <div class="body">Past papers, full mocks and detailed solutions for 75+ exams.</div>
+          <span class="url">prepvault.online</span>
+        </div>
+        <div class="stat"><div class="big">2,00,000<i>+</i></div><div class="unit">Questions</div><div class="big" style="margin-top:2.6cqw">600<i>+</i></div><div class="unit">Past-paper mocks</div></div>
+      </div>
+      <div class="cap"><span>so you always know what to </span><mark>revise</mark><span> next</span></div>
+    </div>
+  </article>`).join('');
+</script>
