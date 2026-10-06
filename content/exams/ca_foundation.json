@@ -58,95 +58,87 @@
     "sections": []
    },
    {
-    "name": "Paper 3 Business Mathematics, Logical Reasoning & Statistics",
+    "name": "Paper 3 Quantitative Aptitude (Business Mathematics, Logical Reasoning, Statistics)",
     "duration_min": 120,
-    "total_questions": null,
+    "total_questions": 100,
     "total_marks": 100,
     "question_types": [
      "MCQ"
     ],
     "marking": {
-     "correct": null,
+     "correct": 1,
      "wrong": -0.25,
      "unattempted": 0,
-     "notes": "Objective; negative marking in Papers 3 and 4"
+     "notes": "Objective (OMR); one mark each, 1/4 mark deducted for a wrong answer; some questions are later awarded to all candidates (ICAI key footnote)"
     },
-    "sections": []
+    "sections": [
+     {
+      "name": "Part A Business Mathematics",
+      "questions": 40
+     },
+     {
+      "name": "Part B Logical Reasoning",
+      "questions": 20
+     },
+     {
+      "name": "Part C Statistics",
+      "questions": 40
+     }
+    ]
    },
    {
-    "name": "Paper 4 Business Economics & Business and Commercial Knowledge",
+    "name": "Paper 4 Business Economics",
     "duration_min": 120,
-    "total_questions": null,
+    "total_questions": 100,
     "total_marks": 100,
     "question_types": [
      "MCQ"
     ],
     "marking": {
-     "correct": null,
+     "correct": 1,
      "wrong": -0.25,
      "unattempted": 0,
-     "notes": "Objective"
+     "notes": "Objective (OMR); one mark each, 1/4 mark deducted for a wrong answer; some questions are later awarded to all candidates (ICAI key footnote)"
     },
-    "sections": []
+    "sections": [
+     {
+      "name": "Business Economics",
+      "questions": 100
+     }
+    ]
    }
   ],
   "notes": "Passing: 40% per paper and 50% aggregate (verify)."
  },
  "syllabus": [
   {
-   "section": "Paper 1",
+   "section": "Paper 3 Quantitative Aptitude",
    "units": [
     {
-     "name": "Accounting principles, journal, ledger, partnership, companies basics",
+     "name": "Part A Business Mathematics: ratio, proportion, indices, logarithms; equations; linear inequalities; mathematics of finance; permutations and combinations; sequence and series; sets, relations, functions, limits; calculus",
+     "topics": []
+    },
+    {
+     "name": "Part B Logical Reasoning: number series, coding-decoding, odd man out; direction tests; seating arrangements; blood relations",
+     "topics": []
+    },
+    {
+     "name": "Part C Statistics: representation of data; sampling; central tendency and dispersion; probability; theoretical distributions; correlation and regression; index numbers",
      "topics": []
     }
    ]
   },
   {
-   "section": "Paper 2",
+   "section": "Paper 4 Business Economics",
    "units": [
     {
-     "name": "Contract Act, Sale of Goods, Partnership, LLP, Companies Act basics",
-     "topics": []
-    },
-    {
-     "name": "Business correspondence & reporting",
-     "topics": []
-    }
-   ]
-  },
-  {
-   "section": "Paper 3",
-   "units": [
-    {
-     "name": "Business mathematics (ratio, interest, annuity)",
-     "topics": []
-    },
-    {
-     "name": "Logical reasoning",
-     "topics": []
-    },
-    {
-     "name": "Statistics",
-     "topics": []
-    }
-   ]
-  },
-  {
-   "section": "Paper 4",
-   "units": [
-    {
-     "name": "Business economics",
-     "topics": []
-    },
-    {
-     "name": "Business & commercial knowledge",
+     "name": "Introduction; demand and supply; production and cost; price determination in markets; national income; business cycles; public finance; money market; international trade; Indian economy",
      "topics": []
     }
    ]
   }
  ],
- "syllabus_source": "https://www.icai.org (Foundation syllabus)",
+ "syllabus_source": "https://resource.cdn.icai.org/76829bos61899-foundation.pdf",
  "timeline": {
   "cycle": "Sept 2026",
   "events": [
@@ -159,18 +151,18 @@
  },
  "selection_process": "Pass all papers -> CA Intermediate",
  "cutoff_notes": "40% per paper / 50% aggregate",
- "pyq_availability": "ICAI publishes past question papers and suggested answers on icai.org (public)",
- "question_bank_fit": "Commerce - outside bio scope",
+ "pyq_availability": "ICAI publishes the objective-paper MCQ booklets with answer keys on icai.org (Sep 2024 onwards). Papers 3 and 4 are on this site; Papers 1-2 are written answers (not supported).",
+ "question_bank_fit": "Objective Papers 3 and 4",
  "extraction": {
   "paper_access": "public PDFs (official ICAI)",
   "pyq_papers": [],
   "question_formats": [
-   "MCQ (P3,P4)",
-   "Descriptive (P1,P2)"
+   "MCQ (P3, P4): on the site",
+   "Descriptive (P1, P2): not on the site"
   ],
-  "key_format": "ICAI suggested answers PDF",
+  "key_format": "official key table at the end of each ICAI MCQ booklet",
   "sample_or_mock_papers": [],
-  "chapter_tagging": "Commerce taxonomy (accounting, law, quant, economics)",
+  "chapter_tagging": "ICAI syllabus: Business Mathematics, Logical Reasoning, Statistics, Business Economics",
   "overlap_with": [],
   "legal_notes": "Official papers only or mirrors of official papers; never copy coaching-site questions/solutions (tools/CONTENT_GUIDE.md rule 5).",
   "gotchas": [
@@ -186,5 +178,5 @@
   "https://www.pw.live/ca/exams/ca-foundation",
   "https://www.shiksha.com/accounting-commerce/accounting/ca-foundation-exam"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-10-04"
 }

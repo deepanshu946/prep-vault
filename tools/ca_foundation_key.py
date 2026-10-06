@@ -18,10 +18,11 @@ from jee_main import _run  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 LET = r"[A-D](?:\s*(?:&|,|/|and|or)\s*[A-D])*"
-PAIR = re.compile(rf"(?<!\d)(\d{{1,3}})\s*[.:]?\s+({LET}|NO\s+CORRECT\s+OPTION)(?![A-Za-z])", re.I)  # 'NO CORRECT OPTION*' (May 2026): the committee awarded the mark to all
+PAIR = re.compile(rf"(?<!\d)(\d{{1,3}})\s*[.:]?\s+({LET}|NO\s+CORRECT\s+OPTION|\*)(?![A-Za-z])", re.I)  # 'NO CORRECT OPTION*' (May 2026) / a bare '*' (Sep 2025): the committee awarded the mark to all
 VARIANTS = {  # name -> (dpi, [(x0, x1, y0, y1) as fractions of the page])
     "A": (200, [(0.0, 1.0, a, b) for a, b in [(0.10, 0.38), (0.31, 0.62), (0.55, 0.86), (0.78, 1.0)]]),
     "B": (250, [(x0, x1, a, b) for x0, x1 in [(0.03, 0.52), (0.48, 0.97)] for a, b in [(0.10, 0.33), (0.26, 0.51), (0.44, 0.69), (0.62, 0.87), (0.78, 1.0)]]),
+    "W": (250, [(x0, x1, a, b) for x0, x1 in [(0.0, 0.62), (0.38, 1.0)] for a, b in [(0.10, 0.40), (0.33, 0.63), (0.56, 0.86), (0.75, 1.0)]]),  # B for the 5-column-pair layout (Sep 2025): wider, overlapping bands so no pair is cut
     "C": (300, [(x0, x1, a, b) for x0, x1 in [(0.0, 0.55), (0.45, 1.0)] for a, b in [(0.08, 0.28), (0.22, 0.42), (0.36, 0.56), (0.50, 0.70), (0.64, 0.84), (0.78, 1.0)]]),  # tie-breaker, only for rows A and B disagree on
 }
 
@@ -31,15 +32,20 @@ def key_pages(words):
     by = {}
     for w in words:
         by.setdefault(w[0], []).append(re.sub(r"\W", "", w[5]).upper())
-    return sorted(p for p, ws in by.items() if ws.count("KEY") >= 2 or ("QUESTION" in ws and "KEY" in ws))
+    return sorted(p for p, ws in by.items() if ws.count("KEY") >= 2 or ("QUESTION" in ws and "KEY" in ws) or ws.count("CORRECT") >= 2)  # Sep 2024/2025: 'Correct (Option)' headers
 
 
 def parse(text):
     """[(n, 'B' | 'B&D')] of every 'n. X' pair in the text."""
     out = []
+    lines = [l.strip() for l in re.sub(r"<[^>]+>", "\n", text).splitlines() if l.strip()]  # PaddleOCR-VL writes the number column and the letter column as two blocks: pair them only when the counts match and the numbers run on by one
+    nums = [int(l.strip(".")) for l in lines if re.fullmatch(r"\d{1,3}\.?", l)]
+    lets = [l for l in lines if re.fullmatch(rf"{LET}|NO\s+CORRECT\s+OPTION|\*", l, re.I)]
+    if len(nums) >= 3 and len(nums) == len(lets) and all(b == a + 1 for a, b in zip(nums, nums[1:])) and len(lines) == len(nums) + len(lets):
+        return [(n, "NONE" if a.upper().startswith("NO") or a == "*" else "&".join(sorted(set(re.findall(r"[A-D]", a.upper()))))) for n, a in zip(nums, lets) if 1 <= n <= N_Q]
     for n, a in PAIR.findall(re.sub(r"<[^>]+>", " ", text.replace("</tr>", "\n"))):
         if 1 <= int(n) <= N_Q:
-            out.append((int(n), "NONE" if a.upper().startswith("NO") else "&".join(sorted(set(re.findall(r"[A-D]", a.upper()))))))
+            out.append((int(n), "NONE" if a.upper().startswith("NO") or a == "*" else "&".join(sorted(set(re.findall(r"[A-D]", a.upper()))))))
     return out
 
 
@@ -62,7 +68,7 @@ def read(items, workdir, tag):
     inp, out = Path(workdir) / f"in_{tag}.json", Path(workdir) / f"out_{tag}.json"
     inp.write_text(json.dumps(items))
     out.unlink(missing_ok=True)
-    subprocess.run([str(REPO / ".venv-vlm/bin/python"), str(REPO / "ingestion/wevisdoc_worker.py"), str(inp), str(out), str(REPO / "data/models/wevisdoc-2b-8bit")],
+    subprocess.run([str(REPO / ".venv-vlm/bin/python"), str(REPO / "ingestion/paddle_worker.py"), str(inp), str(out)],
                    check=True, capture_output=True)
     keys = {}
     for v in json.loads(out.read_text()).values():
@@ -89,6 +95,13 @@ def multi_answers(pdf, pages, workdir):
                 letters = "&".join(sorted(set(re.sub(r"[^A-D]", "", t.upper()))))
                 if same:
                     multi[same[0][2]] = letters
+                    continue
+                half = sorted((n for n in nums if (n[0] < W / 2) == (x < W / 2)), key=lambda n: n[1])  # the row's own number was not read: count rows from the nearest number (rows are evenly spaced)
+                gaps = [(b[1] - a[1]) / (b[2] - a[2]) for a, b in zip(half, half[1:]) if 0 < b[2] - a[2] <= 3]
+                if gaps:
+                    near = min(half, key=lambda n: abs(n[1] - y))
+                    pitch = sorted(gaps)[len(gaps) // 2]
+                    multi[near[2] + round((y - near[1]) / pitch)] = letters
                 else:
                     lost.append((p, x, y, t))
     return multi, lost
@@ -96,13 +109,15 @@ def multi_answers(pdf, pages, workdir):
 
 def read_key(attempt, paper, workdir=None):
     pdf = SRC / f"{attempt}_p{paper}.pdf"
-    pages = key_pages(ocr_words(pdf)[0])
+    words, size = ocr_words(pdf)
+    pages = [p for p in key_pages(words) if p >= max(size) - 5]  # the key is at the back of the booklet; instruction pages up front also mention 'Correct Option'
     if not pages:
         raise SystemExit(f"{pdf.name}: no key page found")
+    wide = sum(1 for w in words if w[0] in pages and re.sub(r"\W", "", w[5]).upper() == "CORRECT") >= 3  # 5 column pairs (Sep 2025) instead of 2
     with tempfile.TemporaryDirectory() as tmp:
         wd = workdir or tmp
         a = read(crops(pdf, pages, "A", wd), wd, "A")
-        b = read(crops(pdf, pages, "B", wd), wd, "B")
+        b = read(crops(pdf, pages, "W" if wide else "B", wd), wd, "B")
         multi, lost = multi_answers(pdf, pages, wd)
     for n, v in multi.items():  # the model's single letter must be one of the two
         for d in (a, b):

@@ -8,5 +8,19 @@
    ],
    "how": "the three automatic reads tied; the key page row was looked at directly"
   }
+ },
+ "2024-09_p4": {
+  "all": {
+   "value": "100 rows (P3: 66=A&D, 95=NONE; P4: 66,67=B&C)",
+   "reads": [],
+   "how": "key page read from the image (PaddleOCR-VL parses only 46-65 of 100 rows of this table and WeVisDoc was removed); cross-check: Tesseract read each answer cell alone, P3 76/81 and P4 87/90 paired cells agree, the rest are duplicated letters / a neighbouring row in the crop; rows 1-9 and a few others checked on two renders"
+  }
+ },
+ "2024-09_p3": {
+  "all": {
+   "value": "100 rows (P3: 66=A&D, 95=NONE)",
+   "reads": [],
+   "how": "key page read from the image (PaddleOCR-VL parses only 46-65 of 100 rows of this table and WeVisDoc was removed); cross-check: Tesseract read each answer cell alone, P3 76/81 and P4 87/90 paired cells agree, the rest are duplicated letters / a neighbouring row in the crop; rows 1-9 and a few others checked on two renders"
+  }
  }
 }
