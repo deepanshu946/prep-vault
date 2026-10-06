@@ -14,7 +14,8 @@ sys.path.insert(0, str(REPO / "tools"))
 from check_pyq_overlap import corpus, grams, words  # noqa: E402
 
 PYQ_PAGE = re.compile(r"previous year|past year|\bpyq\b|question paper|past paper|\b20[012]\d\b.*(paper|solved)", re.I)
-SITES = {"edurev": "EduRev", "ebc": "EasyBiologyClass", "studiestoday": "StudiesToday", "medmcqa": "MedMCQA", "icai": "ICAI"}
+SITES = {"edurev": "EduRev", "ebc": "EasyBiologyClass", "studiestoday": "StudiesToday", "medmcqa": "MedMCQA", "examveda": "Examveda", "indiabix": "IndiaBIX",
+         "mcqmate": "MCQMate", "cracku": "Cracku", "testbook": "Testbook", "adda247": "Adda247", "smartkeeda": "Smartkeeda", "icai": "ICAI"}
 
 
 _TITA = [re.compile(p, re.I) for p in (r"(?:correct\s+)?answer\s*(?:is|=|:)\s*:?\s*(-?\d+(?:\.\d+)?)", r"(-?\d+(?:\.\d+)?)\s+is\s+the\s+(?:correct\s+)?answer")]
@@ -59,12 +60,12 @@ def gset(q):
     return grams(words(q["stem"] + " " + " ".join(q.get("options") or [])))
 
 
-def candidates(site, exam):
-    """Unique, non-PYQ, keyed items with 4 options, in file order."""
+def candidates(site, exam, dedupe=True):
+    """Unique, non-PYQ, keyed items with 4 options, in file order. dedupe=False: no stem-only filter (SSC: tools/webbank.py compares stem AND options, published ids first)."""
     seen = set()
     for k, q in raw(site, exam).items():
         norm = re.sub(r"\W+", "", q["stem"].lower())
-        if q["key"] is None or (q["options"] and len(q["options"]) < 2) or not q["stem"] or norm in seen:
+        if q["key"] is None or (q["options"] and len(q["options"]) < 2) or not q["stem"] or (dedupe and norm in seen):
             continue
         seen.add(norm)
         yield k, q

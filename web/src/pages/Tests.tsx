@@ -250,7 +250,7 @@ export function Tests() {
             <span>{small ? 'Subject tests' : 'Topic tests'}<span className="h-sub">{prog.topic.done} of {prog.topic.total} done</span></span>
             <span className="h-sub">{small ? 'Related topics are grouped, since each chapter is small' : 'About 20 questions each, from one chapter at a time'}</span>
           </div>
-          <div className="presets" role="group" aria-label="Subject" style={{ marginBottom: 12 }}>
+          <div className="chips" role="group" aria-label="Subject" style={{ marginBottom: 12 }}>
             {mixed.map((s) => {
               const own = topics.filter((d) => d.subject === s)
               const done = own.filter((d) => paperState(data.mocks, testFile(exam, d.id)).status === 'done').length
