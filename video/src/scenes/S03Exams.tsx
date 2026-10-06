@@ -92,7 +92,8 @@ export function S03Exams() {
             border: `1.5px solid ${on ? C.ribbon : C.hair}`,
             boxShadow: on ? '0 0 0 6px rgba(240,138,75,.09), 0 26px 60px -24px rgba(240,138,75,.55)' : '0 22px 50px -30px rgba(0,0,0,.7)',
           }}>
-            <div style={{ fontFamily: FONT.display, fontSize: 38, lineHeight: 1.05, color: C.moon, whiteSpace: 'nowrap' }}>{f.name}</div>
+            {/* long names step down so every name sits inside its card (card text width ~360px) */}
+            <div style={{ fontFamily: FONT.display, fontSize: f.name.length > 20 ? 30 : f.name.length > 15 ? 34 : 38, lineHeight: 1.05, color: C.moon, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.name}</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 9, marginTop: 16 }}>
               {f.ex.map((e, j) => {
                 const q = prog(t, a + 0.18 + j * 0.05, 0.4, E.p3out)

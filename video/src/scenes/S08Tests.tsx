@@ -57,7 +57,7 @@ export function S08Tests() {
       <AbsoluteFill style={zoomOut(t, tBuild - 0.2, 18)}>
         <StillWindow t={t} enterAt={0.05}
           layers={[{ src: 'rec/tests/01-top.png', at: 0 }, { src: 'rec/tests/02-scrolled.png', at: tChap - 0.2 }]}
-          shots={[{ at: 0, x: 780, y: 640, s: 1.05 }, { at: tFull - 0.35, x: 600, y: 760, s: 1.35 }, { at: tChap - 0.2, x: 800, y: 520, s: 1.05 }]}
+          shots={[{ at: 0, x: 690, y: 645, s: 1.2 } /* framed below the guest's empty stats row (ends ~y 275) */, { at: tFull - 0.35, x: 600, y: 760, s: 1.35 }, { at: tChap - 0.2, x: 800, y: 520, s: 1.05 }]}
           overlay={<>
             <Ring t={t} at={tFull} until={tChap - 0.25} box={TB['01-top'].full} r={12} />
             <Ring t={t} at={tChap} until={tBuild} box={TB['02-scrolled'].chapter} r={10} />

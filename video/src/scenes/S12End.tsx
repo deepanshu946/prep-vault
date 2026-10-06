@@ -39,7 +39,8 @@ export function S12End() {
   const btn = prog(t, tSign - 0.05, 0.6, E.p3out)
   const typed = Math.round(URL_TEXT.length * prog(t, tUrl, Math.max(0.4, tUrlEnd - tUrl), E.linear))
   const line = prog(t, tUrlEnd + 0.05, 0.6, E.p3out)
-  const caret = typed > 0 && t < tUrlEnd + 0.5
+  const pulse = prog(t, tUrlEnd + 0.75, 0.9, E.p3out) // one glow pulse on the CTA once the URL is complete, then a still hold
+  const caret =typed > 0 && t < tUrlEnd + 0.5
 
   return (
     <Stage glow={[50, 4, 50, 104]}>
@@ -81,7 +82,7 @@ export function S12End() {
 
       {/* call to action */}
       <AbsoluteFill style={{ alignItems: 'center', top: CY + 270 }}>
-        <div style={{ opacity: btn, transform: `translateY(${(1 - btn) * 24}px) scale(${0.94 + 0.06 * btn})`, display: 'inline-flex', alignItems: 'center', gap: 16, padding: '22px 44px', borderRadius: 999, background: C.ribbon, color: C.mid, fontFamily: FONT.text, fontWeight: 700, fontSize: 38, boxShadow: '0 18px 50px -16px rgba(240,138,75,.65)' }}>
+        <div style={{ opacity: btn, transform: `translateY(${(1 - btn) * 24}px) scale(${0.94 + 0.06 * btn})`, display: 'inline-flex', alignItems: 'center', gap: 16, padding: '22px 44px', borderRadius: 999, background: C.ribbon, color: C.mid, fontFamily: FONT.text, fontWeight: 700, fontSize: 38, boxShadow: `0 18px 50px -16px rgba(240,138,75,.65), 0 0 0 ${pulse * 22}px rgba(240,138,75,${pulse > 0 ? 0.32 * (1 - pulse) : 0})` }}>
           Sign up and start your preparation
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke={C.mid} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </div>

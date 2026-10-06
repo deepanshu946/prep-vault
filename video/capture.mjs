@@ -3,7 +3,8 @@
 import { chromium } from 'playwright'
 import { mkdirSync, writeFileSync, appendFileSync, rmSync } from 'node:fs'
 
-const SITE = 'https://prepvault.online'
+const SITE = process.env.SITE || 'https://prepvault.online'
+let trialPatched = 0 // mock2026: local dev server, fake local user is put on trial by rewriting state.tsx in flight (no edits under web/)
 const OUT = new URL('./public/rec/', import.meta.url).pathname
 const CLIPS = ['practice', 'mock', 'tests', 'builder', 'examinfo', 'quick']
 const want = process.argv.slice(2).length ? process.argv.slice(2) : CLIPS
@@ -37,6 +38,11 @@ async function newCtx(browser, mobile = false) {
     ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, colorScheme: 'light', isMobile: true, hasTouch: true }
     : { viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 2, colorScheme: 'light' })
   await ctx.addInitScript(installClean)
+  if (process.env.SITE) await ctx.route('**/src/state.tsx*', async (route) => {
+    const r = await route.fetch(); let body = await r.text()
+    if (body.includes('u?.local ? NO_ACCESS')) { body = body.replace('u?.local ? NO_ACCESS', 'u?.local ? { exams: [], trialEndsAt: 9e12 }'); trialPatched++ }
+    await route.fulfill({ response: r, body })
+  })
   const page = await ctx.newPage()
   await page.goto(SITE + '/', { waitUntil: 'networkidle' }) // first load flags this browser as a guest, deep links need it
   await page.waitForTimeout(1500)
@@ -64,7 +70,10 @@ async function check(page, label) {
 async function clip(name, browser, fn, mobile = false) {
   console.log('== ' + name)
   const dir = OUT + name + '/'
-  rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true })
+  const dirK = name === 'mock2026' ? OUT + 'mock/' : dir
+  if (name === 'mock2026') for (const f of ['01-list', '02-instructions', '03-cbt', '04-marked', '05-calculator', '06-submit']) rmSync(dirK + f + '.png', { force: true })
+  else rmSync(dir, { recursive: true, force: true })
+  mkdirSync(dirK, { recursive: true })
   const { ctx, page } = await newCtx(browser, mobile)
   const boxes = {}
   const state = async (id, spec = {}, { full = false } = {}) => {
@@ -72,13 +81,13 @@ async function clip(name, browser, fn, mobile = false) {
     const rec = {}
     for (const [k, loc] of Object.entries(spec)) { const b = loc ? await box(loc) : null; rec[k] = b; if (!b) note(`${name}/${id}: box "${k}" not found`) }
     rec._scroll = { x: 0, y: Math.round(await page.evaluate(() => scrollY)), w: 0, h: 0 }
-    await page.screenshot({ path: dir + id + '.png', fullPage: full })
+    await page.screenshot({ path: dirK + id + '.png', fullPage: full })
     await check(page, name + '/' + id)
     boxes[id] = rec
     console.log('  saved', id, Object.entries(rec).filter(([k, v]) => k[0] !== '_' && v).map(([k]) => k).join(','))
   }
   try { await fn(page, state) } catch (e) { note(`${name}: stopped early, ${String(e.message).split('\n').slice(0,4).join(' ')}`) }
-  writeFileSync(dir + 'boxes.json', JSON.stringify(boxes, null, 2))
+  writeFileSync(dirK + 'boxes.json', JSON.stringify(boxes, null, 2))
   await ctx.close()
 }
 
@@ -160,6 +169,48 @@ const clips = {
     await page.waitForSelector('.mock-q', { timeout: 30000 }); await settle(page)
     await page.locator('button[aria-label="Calculator"]').click(); await settle(page)
     await state('05-calculator', { calculator: page.locator('.calc'), calcBtn: page.locator('button[aria-label="Calculator"]') })
+  },
+
+  // Latest JEE Main 2026 paper (8 Apr Shift 2) from the local dev server: SITE=http://localhost:5173 node capture.mjs mock2026
+  async mock2026(page, state) {
+    if (!process.env.SITE) throw new Error('set SITE=http://localhost:5173')
+    await go(page, '/mocks')
+    if (!trialPatched) throw new Error('state.tsx trial patch did not apply')
+    console.log('  trial patch applied x' + trialPatched)
+    await page.addStyleTag({ content: '[data-hide],.trial-box,.trial,[class*=trial]{display:none!important}' })
+    await page.locator('.tabs button').filter({ hasText: 'JEE Main' }).first().click(); await settle(page)
+    const card = page.locator('.mock-card').filter({ hasText: /8 Apr/ }).filter({ hasText: /Shift 2/ }).filter({ hasText: /2026/ }).first()
+    if (!(await card.count())) throw new Error('8 Apr 2026 Shift 2 card not found')
+    console.log('  paper:', (await card.innerText()).replace(/\n+/g, ' | '))
+    await scrollTo(card, 300)
+    await state('01-list', { paperRow: card })
+    await card.locator('a.btn').click(); await page.waitForURL(/\/mock\//); await settle(page)
+    const read = page.locator('.agree input'); if (await read.count()) await read.check()
+    const fs = page.locator('.fs-opt input'); if (await fs.count() && await fs.isChecked()) await fs.uncheck()
+    const start = page.locator('button.btn.primary').filter({ hasText: /^Start (mock|test)$/ })
+    await state('02-instructions', { startBtn: start })
+    await start.click(); await page.waitForSelector('.mock-q .opt, .mock-q .nat', { timeout: 30000 }); await settle(page)
+    const submit = page.locator('.timer button.btn.primary')
+    const imgsOk = () => page.locator('.mock-q img').evaluateAll((a) => a.every((i) => i.complete && i.naturalWidth > 0))
+    const cells = page.locator('.pal .pb'), nc = await cells.count()
+    let qn = 0
+    for (let i = 0; i < nc; i++) { await cells.nth(i).click(); await settle(page); if (await imgsOk()) { qn = i + 1; break } }
+    if (!qn) throw new Error('no question with all images loaded')
+    if (qn > 1) note(`mock2026: question 1 had a broken image, using question ${qn}`)
+    console.log('  question used:', qn)
+    const O2 = page.locator('.mock-q .opt'), mark = page.getByRole('button', { name: /Mark for review/ })
+    const cand = page.locator('.cand'), grid = page.locator('.palette .pal').first(), legend = page.locator('.palette .legend')
+    await state('03-cbt', { timer: page.locator('.timer .t'), palette: page.locator('.palette'), markBtn: mark, question: page.locator('.mock-q'), submitBtn: submit, candidate: cand })
+    const leg = () => legend.locator('span').evaluateAll((a) => Object.fromEntries(a.map((e) => [e.textContent.replace(/\d+/, '').trim(), e.querySelector('i').textContent])))
+    const before = await leg()
+    if (await O2.count()) await O2.nth(1).click()
+    await state('03b-selected', { opt1: O2.nth(0), opt2: O2.nth(1), opt3: O2.nth(2), opt4: O2.nth(3), selected: O2.nth(1), markBtn: mark, paletteGrid: grid, cell1: cells.nth(qn - 1), legend, candidate: cand })
+    await mark.click(); await settle(page)
+    const after = await leg(); console.log('  legend before', JSON.stringify(before), 'after', JSON.stringify(after))
+    await state('04-marked', { markedCell: cells.nth(qn - 1), paletteGrid: grid, legend, markedCount: legend.locator('span').filter({ hasText: /^\d+Answered & marked/ }), candidate: cand })
+    await submit.click(); await settle(page)
+    await state('06-submit', { summary: page.locator('.modal') })
+    await page.getByRole('button', { name: 'Back to test' }).click() // never confirm
   },
 
   async tests(page, state) {

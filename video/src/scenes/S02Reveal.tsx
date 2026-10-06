@@ -25,7 +25,8 @@ export function S02Reveal() {
   const drop = prog(t, tHit - 0.05, 0.5, E.back)
   const slam = prog(t, tHit - 0.05, 0.55, E.expo)
   const ring = prog(t, tHit + 0.5, 0.45, E.p3out)
-  const flash = frame === Math.round((tHit + 0.5) * fps) ? 0.32 : 0 // exactly one frame, at impact
+  const sweep = prog(t, tHit + 0.6, 1.0, E.p3io)
+  const flash =frame === Math.round((tHit + 0.5) * fps) ? 0.32 : 0 // exactly one frame, at impact
 
   return (
     <AbsoluteFill style={{ background: '#050B18' }}>
@@ -46,7 +47,12 @@ export function S02Reveal() {
       {/* the lockup */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: FOCUS.y - 110, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 34 }}>
         <div style={{ opacity: Math.min(1, draw * 4) }}><LogoMark size={190} draw={draw} drop={drop} /></div>
-        <div style={{ fontFamily: FONT.display, fontSize: 176, lineHeight: 1, color: C.moon, letterSpacing: '-0.015em', transform: `scale(${1.15 - 0.15 * slam})`, opacity: Math.min(1, slam * 3), transformOrigin: '30% 50%', whiteSpace: 'nowrap' }}>
+        <div style={{
+          fontFamily: FONT.display, fontSize: 176, lineHeight: 1, letterSpacing: '-0.015em', transform: `scale(${1.15 - 0.15 * slam})`, opacity: Math.min(1, slam * 3), transformOrigin: '30% 50%', whiteSpace: 'nowrap',
+          // one light pass across the wordmark, in step with the shimmer sound
+          backgroundImage: `linear-gradient(105deg, ${C.moon} 0%, ${C.moon} ${sweep * 140 - 30}%, #FFFFFF ${sweep * 140 - 20}%, ${C.moon} ${sweep * 140 - 10}%, ${C.moon} 100%)`,
+          WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
+        }}>
           Prep Vault
         </div>
       </div>

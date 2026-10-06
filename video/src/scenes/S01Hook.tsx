@@ -134,11 +134,20 @@ export function S01Hook() {
         ...PDFS.map((_, i) => ['thud', tPdf + i * 0.08 + 0.35, 0.35] as [SfxName, number, number]),
         ...CHAT.map((_, i) => ['pop', tTg + 0.12 + i * 0.24] as [SfxName, number]),
         ['whoosh-soft', tSol], ['thud', tStamp + 0.08], ['tick', tStand + 0.4], ['whoosh', tCol + 0.05],
+        // exam-pressure clock: quiet ticks that speed up as the clutter piles on, stopping at the collapse
+        ...clockTicks(tPdf, tCol).map((a) => ['tick', a, 0.55] as [SfxName, number, number]),
       ]} />
       {/* the point everything collapses into */}
       <div style={{ position: 'absolute', left: FOCUS.x - 9, top: FOCUS.y - 9, width: 18, height: 18, borderRadius: '50%', background: C.moon, opacity: point, boxShadow: '0 0 30px 8px rgba(243,241,236,.55), 0 0 120px 40px rgba(157,187,230,.25)' }} />
     </Stage>
   )
+}
+
+/** Tick times from a to b, the gap shrinking from 0.6s to 0.22s (a clock that gets more urgent). */
+function clockTicks(a: number, b: number) {
+  const out: number[] = []
+  for (let x = a; x < b - 0.1; ) { out.push(x); x += 0.6 - 0.38 * ((x - a) / (b - a)) }
+  return out
 }
 
 function Abs({ x, y, w, h, style, children }: { x: number; y: number; w: number; h: number; style?: CSSProperties; children: ReactNode }) {

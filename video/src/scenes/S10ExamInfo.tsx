@@ -27,7 +27,8 @@ export function S10ExamInfo() {
         overlay={<>
           <Ring t={t} at={tDates} until={tNotices - 0.15} box={next} r={12} />
           <Ring t={t} at={tNotices + 0.1} until={tLive - 0.2} box={notices} r={10} />
-          <Ring t={t} at={tDead - 0.1} box={{ x: coming.x + 8, y: coming.y + 66, w: coming.w - 16, h: 84 }} r={10} />
+          {/* the SSC CHSL "last date for online application" row (rows measured from the still: ~70.6px each, 3rd row at y 317-387) */}
+          <Ring t={t} at={tDead - 0.1} box={{ x: coming.x + 6, y: 318, w: coming.w - 12, h: 68 }} pad={2} r={10} />
         </>}
       />
       <Sfx cues={[['tick', tDates], ['whoosh-soft', tNotices - 0.1, 0.6], ['tick', tNotices + 0.1], ['whoosh-soft', tLive - 0.15, 0.6], ['pop', tDead - 0.1]]} />

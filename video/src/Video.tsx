@@ -73,7 +73,7 @@ export function Video({ scenes }: { scenes: PlacedScene[] }) {
               <Shell enter={def.enter} exit={def.exit} length={sc.length}><def.C /></Shell>
             </SceneCtx.Provider>
             <Sequence from={f(sc.lead)} name={`${sc.id} voice`}><Audio src={staticFile(sc.audio)} /></Sequence>
-            {def.enter === 'left' || def.enter === 'up' ? <Sfx cues={[['whoosh-soft', 0, 0.8]]} /> : null}
+            {def.enter === 'left' || def.enter === 'up' ? <Sfx cues={[['whoosh-soft', 0, 0.8]]} /> : def.enter === 'zoom' && sc.index !== SCENES.length - 1 ? <Sfx cues={[['whoosh', 0, 0.7]]} /> : null}
           </Sequence>
         )
       })}

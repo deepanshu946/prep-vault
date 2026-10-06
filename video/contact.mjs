@@ -33,11 +33,11 @@ const files = []
 for (const [i, m] of marks.entries()) {
   const frame = Math.min(c.durationInFrames - 1, Math.max(0, Math.round(toSec(m) * fps)))
   const out = path.join(dir, `${String(i).padStart(2, '0')}.png`)
-  await renderStill({ composition: c, serveUrl, output: out, frame, scale: args.includes('--ruler') ? 1 : 0.5, inputProps })
+  await renderStill({ composition: c, serveUrl, output: out, frame, scale: args.includes('--ruler') ? 1 : Number((args.find((a) => a.startsWith('--scale=')) ?? '--scale=0.5').slice(8)), inputProps })
   files.push(out)
   console.log(m, '-> frame', frame, `(${(frame / fps).toFixed(2)}s)`)
 }
-const cols = Math.min(3, files.length)
+const cols = Math.min(Number((args.find((a) => a.startsWith('--cols=')) ?? '--cols=3').slice(7)), files.length)
 if (files.length === 1) execFileSync('cp', [files[0], path.join(here, 'out/contact.png')])
 else execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap((f) => ['-i', f]), '-filter_complex',
   `${files.map((_, i) => `[${i}:v]`).join('')}xstack=inputs=${files.length}:layout=${files.map((_, i) => `${(i % cols) ? Array.from({ length: i % cols }, () => 'w0').join('+') : '0'}_${Math.floor(i / cols) ? Array.from({ length: Math.floor(i / cols) }, () => 'h0').join('+') : '0'}`).join('|')}:fill=black`,
