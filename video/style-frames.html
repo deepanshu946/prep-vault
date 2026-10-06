@@ -1,0 +1,114 @@
+<title>Prep Vault Style Frames</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a style board. Each direction is a row: name + palette + type, then four 16:9 frames from the actual video. */
+:root{
+  --bg:#F7F6F2; --fg:#16181D; --muted:#5E6270; --line:#DFDCD3; --card:#FFFFFF; --accent:#23508A;
+  --ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121317;--fg:#ECEAE4;--muted:#A3A6B0;--line:#2A2C33;--card:#1A1C21;--accent:#8DB3E3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121317;--fg:#ECEAE4;--muted:#A3A6B0;--line:#2A2C33;--card:#1A1C21;--accent:#8DB3E3;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--ui);padding:40px 16px 64px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:56px}
+header h1{font:600 30px/1.15 var(--ui);margin:0 0 8px;text-wrap:balance;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);max-width:68ch}
+.dir{display:grid;gap:18px}
+.dhead{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+.dhead h2{margin:0;font:600 22px/1.2 var(--ui)}
+.dhead h2 small{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.rec{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;border-radius:99px;padding:3px 9px;margin-left:10px;vertical-align:3px}
+.dhead p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.spec{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.sw{display:flex;gap:6px}
+.sw span{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);position:relative}
+.sw span:hover::after{content:attr(data-n);position:absolute;top:40px;left:0;font:11px var(--mono);white-space:nowrap;color:var(--muted)}
+.fonts{font:12px/1.5 var(--mono);color:var(--muted)}
+.fonts b{color:var(--fg);font-weight:600}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.frames{grid-template-columns:1fr}}
+.fr{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:10px;overflow:hidden;container-type:inline-size;background:var(--f-bg);color:var(--f-ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 30px -16px rgba(0,0,0,.35)}
+.fr .lbl{position:absolute;left:10px;bottom:8px;font:500 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.45}
+/* frame primitives, all sized in container units so they scale like a real 1920 frame */
+.c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:6cqw}
+.logo{width:9cqw;height:9cqw;color:var(--f-ink)}
+.word{font-family:var(--f-disp);font-weight:var(--f-dw);font-size:8.6cqw;line-height:1;letter-spacing:var(--f-ls);margin:.6cqw 0 0}
+.tag{font-family:var(--f-body);font-size:2cqw;margin-top:1.6cqw;opacity:.75;letter-spacing:.01em}
+.tag em{font-family:var(--f-disp);font-style:italic;font-size:2.5cqw;color:var(--f-hot);opacity:1}
+.big{font-family:var(--f-disp);font-weight:var(--f-dw);font-size:15cqw;line-height:.9;letter-spacing:var(--f-ls);color:var(--f-ink)}
+.big i{font-style:normal;color:var(--f-hot)}
+.unit{font-family:var(--f-body);font-weight:600;font-size:2.4cqw;margin-top:1.4cqw;text-transform:uppercase;letter-spacing:.14em;color:var(--f-acc2)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.8cqw;margin-top:2.4cqw}
+.chip{font-family:var(--f-body);font-weight:500;font-size:1.4cqw;padding:.55cqw 1.2cqw;border-radius:99px;border:1px solid var(--f-line);background:var(--f-chip);color:var(--f-ink)}
+.chip.on{background:var(--f-acc);border-color:var(--f-acc);color:var(--f-onacc)}
+/* mini site UI (always the site's real light theme) */
+.ui{position:absolute;left:8%;top:9%;width:62%;background:#FFFFFF;color:#1D1C1A;border-radius:1.2cqw;padding:2.2cqw 2.4cqw;text-align:left;box-shadow:0 2cqw 5cqw -2cqw var(--f-shadow);transform:perspective(80cqw) rotateY(var(--f-tilt)) rotateX(2deg);font-family:"Instrument Sans",sans-serif}
+.ui .ey{font:600 1.05cqw "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#23508A}
+.ui .q{font:500 1.75cqw/1.4 "Source Serif 4",Georgia,serif;margin:.9cqw 0 1.3cqw}
+.ui .o{display:flex;gap:1cqw;align-items:center;border:1px solid #E4E0D6;border-radius:.8cqw;padding:.75cqw 1cqw;margin-top:.7cqw;font-size:1.45cqw}
+.ui .o b{font:600 1.2cqw "IBM Plex Mono",monospace;width:2.2cqw;height:2.2cqw;display:grid;place-items:center;border-radius:50%;background:#F1EEE6}
+.ui .o.ok{border-color:#2A7A48;background:#EEF6F0}.ui .o.ok b{background:#2A7A48;color:#fff}
+.ui .sol{margin-top:1.1cqw;border-left:.3cqw solid #2A7A48;padding:.3cqw 0 .3cqw 1.2cqw;font-size:1.3cqw;color:#3A3935}
+.side{position:absolute;right:6%;top:16%;width:24%;display:grid;gap:1.2cqw;text-align:left}
+.kpi{background:var(--f-panel);border:1px solid var(--f-line);border-radius:1cqw;padding:1.3cqw 1.5cqw}
+.kpi .k{font:600 .95cqw var(--f-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.kpi .v{font-family:var(--f-disp);font-weight:var(--f-dw);font-size:3.6cqw;line-height:1.1;letter-spacing:var(--f-ls)}
+.kpi .v.hot{color:var(--f-hot)}
+.cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-family:var(--f-body);font-weight:700;font-size:2.9cqw;letter-spacing:-.005em}
+.cap span{opacity:.42}.cap mark{background:var(--f-capbg);color:var(--f-capfg);border-radius:.5cqw;padding:0 .5cqw}
+.cta{display:inline-flex;align-items:center;gap:1cqw;margin-top:2.6cqw;font-family:var(--f-body);font-weight:600;font-size:2cqw;padding:1.1cqw 2.4cqw;border-radius:99px;background:var(--f-acc);color:var(--f-onacc)}
+.url{font-family:var(--f-mono);font-weight:500;font-size:2.6cqw;margin-top:2cqw;color:var(--f-ink);border-bottom:.25cqw solid var(--f-hot);padding-bottom:.4cqw;display:inline-block}
+.glow{position:absolute;inset:0;background:var(--f-glow);pointer-events:none}
+.note{color:var(--muted);font-size:13px;max-width:72ch}
+@media (prefers-reduced-motion:no-preference){.cap mark{transition:background .2s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Prep Vault launch video: pick a look</h1>
+    <p>Three type-and-colour directions, each shown as four frames from the real video: the logo reveal, a number beat, a product shot with captions, and the end card. All three use the site's own navy, the logo's ribbon orange and the site's green for "correct". The product screens always stay in the site's real light theme.</p>
+  </header>
+  <div id="dirs" class="wrap" style="gap:56px"></div>
+  <p class="note">Hover a swatch to see its value. Fonts are all free Google Fonts and render the same in the video. Mixing is fine, for example B's colours with C's display face.</p>
+</div>
+
+<script>
+const LOGO = `<svg class="logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(-6 11 12)"><rect x="3.6" y="3.4" width="12.8" height="17.2" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M6.4 9h7M6.4 12.6h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g><path d="M14.4 1.8h6.4v13.4l-3.2-2.7-3.2 2.7z" fill="#C6502F"/><path d="M14.4 1.8h3.2v14.1l-3.2-.7z" fill="#E2703F"/></svg>`;
+const DIRS = [
+  { id:'A', name:'Clean Paper', kicker:'Closest to the site',
+    about:'The site\'s look, cleaned up for video. The beige paper is brightened to a near-white so it never looks muddy on a big screen. Elegant italic serif display, crisp sans for words on screen.',
+    fonts:['Instrument Serif','display'], body:'Instrument Sans', mono:'IBM Plex Mono',
+    v:{bg:'#FBFAF6',ink:'#14171F',acc:'#23508A',acc2:'#23508A',hot:'#E2703F',onacc:'#FFFFFF',line:'#E3E0D7',chip:'#FFFFFF',panel:'#FFFFFF',shadow:'rgba(20,23,31,.28)',capbg:'#23508A',capfg:'#FFFFFF',glow:'radial-gradient(60% 60% at 70% 20%,rgba(35,80,138,.07),transparent 70%)',disp:'"Instrument Serif",Georgia,serif',dw:'400',ls:'-.01em',body:'"Instrument Sans",sans-serif',mono:'"IBM Plex Mono",monospace',tilt:'-6deg'},
+    sw:[['Paper','#FBFAF6'],['Ink','#14171F'],['Navy','#23508A'],['Ribbon','#E2703F'],['Correct','#2A7A48']] },
+  { id:'B', name:'Midnight Vault', kicker:'Recommended', rec:true,
+    about:'Deep midnight navy for the motion-graphics scenes, so the bright site screens glow against it like a premium product reveal. The ribbon orange is the one hot colour. Fraunces, a characterful soft serif, carries the big words.',
+    fonts:['Fraunces','display'], body:'Instrument Sans', mono:'IBM Plex Mono',
+    v:{bg:'#0B1630',ink:'#F3F1EC',acc:'#F08A4B',acc2:'#9DBBE6',hot:'#F08A4B',onacc:'#0B1630',line:'rgba(243,241,236,.16)',chip:'rgba(243,241,236,.06)',panel:'rgba(243,241,236,.06)',shadow:'rgba(0,0,0,.6)',capbg:'#F08A4B',capfg:'#0B1630',glow:'radial-gradient(55% 70% at 78% 18%,rgba(141,179,227,.20),transparent 70%),radial-gradient(45% 60% at 12% 95%,rgba(240,138,75,.12),transparent 70%)',disp:'"Fraunces",Georgia,serif',dw:'600',ls:'-.025em',body:'"Instrument Sans",sans-serif',mono:'"IBM Plex Mono",monospace',tilt:'-8deg'},
+    sw:[['Midnight','#0B1630'],['Moonlight','#F3F1EC'],['Sky','#9DBBE6'],['Ribbon','#F08A4B'],['Correct','#2A7A48']] },
+  { id:'C', name:'Bold Blocks', kicker:'Most energetic',
+    about:'Bright white with solid navy colour blocks and orange highlights. Bricolage Grotesque at heavy weight gives punchy, modern kinetic type. The loudest of the three, best for Reels.',
+    fonts:['Bricolage Grotesque','display'], body:'Instrument Sans', mono:'IBM Plex Mono',
+    v:{bg:'#FFFFFF',ink:'#0F1B33',acc:'#1D4C8F',acc2:'#1D4C8F',hot:'#EE6A2C',onacc:'#FFFFFF',line:'#E1E5EE',chip:'#F2F5FA',panel:'#F2F5FA',shadow:'rgba(15,27,51,.3)',capbg:'#EE6A2C',capfg:'#FFFFFF',glow:'linear-gradient(115deg,transparent 64%,rgba(29,76,143,.95) 64.2%)',disp:'"Bricolage Grotesque",sans-serif',dw:'800',ls:'-.04em',body:'"Instrument Sans",sans-serif',mono:'"IBM Plex Mono",monospace',tilt:'-6deg'},
+    sw:[['White','#FFFFFF'],['Deep ink','#0F1B33'],['Navy','#1D4C8F'],['Orange','#EE6A2C'],['Correct','#2A7A48']] },
+];
+const vars = (v) => Object.entries(v).map(([k,x]) => `--f-${k}:${x}`).join(';');
+const frames = (d) => `
+  <div class="fr" style="${vars(d.v)}"><div class="glow"></div><div class="c"><div>${LOGO}<div class="word">Prep Vault</div><div class="tag">Every exam. <em>One place.</em></div></div></div><span class="lbl">Scene 2 · reveal</span></div>
+  <div class="fr" style="${vars(d.v)}"><div class="glow"></div><div class="c"><div><div class="big">2,00,000<i>+</i></div><div class="unit">questions · 75+ exams</div><div class="chips"><span class="chip on">Engineering</span><span class="chip">Medical</span><span class="chip">Management</span><span class="chip">Law</span><span class="chip">Banking</span><span class="chip">SSC</span></div></div></div><span class="lbl">Scene 4 · numbers</span></div>
+  <div class="fr" style="${vars(d.v)}"><div class="glow"></div>
+    <div class="ui"><div class="ey">JEE Main · Physics · Kinematics</div><div class="q">A ball is thrown vertically upward at 20 m/s. With g = 10 m/s², the maximum height reached is</div><div class="o"><b>A</b>10 m</div><div class="o ok"><b>B</b>20 m</div><div class="o"><b>C</b>30 m</div><div class="sol">At the top v = 0, so h = u²/2g = 400/20 = 20 m.</div></div>
+    <div class="side"><div class="kpi"><div class="k">Accuracy · 30 d</div><div class="v">74.6%</div></div><div class="kpi"><div class="k">Streak</div><div class="v hot">23 days</div></div></div>
+    <div class="cap"><span>every question comes with a </span><mark>detailed</mark><span> solution</span></div><span class="lbl">Scene 5 · product + captions</span></div>
+  <div class="fr" style="${vars(d.v)}"><div class="glow"></div><div class="c"><div>${LOGO}<div class="word" style="font-size:6.2cqw">Prep Vault</div><div class="cta">Sign up and start your preparation →</div><div><span class="url">prepvault.online</span></div></div></div><span class="lbl">Scene 12 · end card</span></div>`;
+document.getElementById('dirs').innerHTML = DIRS.map((d) => `
+  <section class="dir" aria-label="Direction ${d.id}">
+    <div class="dhead">
+      <div><h2><small>Direction ${d.id} · ${d.kicker}</small>${d.name}${d.rec ? '<span class="rec">Recommended</span>' : ''}</h2><p>${d.about}</p></div>
+      <div class="spec"><div class="sw">${d.sw.map(([n,c]) => `<span style="background:${c}" data-n="${n} ${c}" title="${n} ${c}"></span>`).join('')}</div>
+      <div class="fonts">Display <b>${d.fonts[0]}</b><br>Text <b>${d.body}</b> · Numbers/URL <b>${d.mono}</b></div></div>
+    </div>
+    <div class="frames">${frames(d)}</div>
+  </section>`).join('');
+</script>
