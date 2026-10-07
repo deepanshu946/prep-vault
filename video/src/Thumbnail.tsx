@@ -37,14 +37,17 @@ export function Thumbnail() {
       </div>
 
       {/* the promise */}
-      <div style={{ position: 'absolute', left: 52, top: 150, width: 700 }}>
+      <div style={{ position: 'absolute', left: 52, top: 126, width: 720 }}>
         <div style={{ fontFamily: FONT.display, fontSize: 76, lineHeight: 1, color: C.moon }}>Practice like it’s</div>
         <div style={{ fontFamily: FONT.display, fontSize: 150, lineHeight: 0.95, color: C.moon, letterSpacing: '-0.02em', marginTop: 10 }}>
           the <span style={{ color: C.ribbon, fontStyle: 'italic' }}>REAL</span>
         </div>
         <div style={{ fontFamily: FONT.display, fontSize: 150, lineHeight: 0.95, color: C.moon, letterSpacing: '-0.02em' }}>exam.</div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, marginTop: 34, padding: '12px 22px', borderRadius: 14, background: C.ribbon, color: C.mid, fontFamily: FONT.text, fontWeight: 800, fontSize: 32 }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, marginTop: 26, padding: '12px 22px', borderRadius: 14, background: C.ribbon, color: C.mid, fontFamily: FONT.text, fontWeight: 800, fontSize: 32 }}>
           Real past-paper mocks for every exam
+        </div>
+        <div style={{ display: 'inline-flex', alignItems: 'center', marginTop: 12, padding: '10px 20px', borderRadius: 14, border: `2px solid ${C.sky}`, background: 'rgba(157,187,230,.10)', color: C.moon, fontFamily: FONT.text, fontWeight: 700, fontSize: 28 }}>
+          <span style={{ color: C.ribbon, marginRight: 10 }}>+</span>Chapter-wise question bank with solutions
         </div>
       </div>
     </Stage>
