@@ -28,7 +28,7 @@ export function Thumbnail() {
           <Img src={staticFile(SHOT)} style={{ width: '100%', height: '100%' }} />
         </div>
       </div>
-      <div style={{ position: 'absolute', left: 930, top: 200, whiteSpace: 'nowrap', fontFamily: FONT.text, fontWeight: 800, fontSize: 22, letterSpacing: '.14em', color: C.ribbon, background: C.mid, borderRadius: 10, padding: '8px 14px', transform: 'rotate(-4deg)', boxShadow: '0 10px 30px -8px rgba(0,0,0,.8)' }}>3-HOUR EXAM TIMER</div>
+      <div style={{ position: 'absolute', left: 930, top: 200, whiteSpace: 'nowrap', fontFamily: FONT.text, fontWeight: 800, fontSize: 22, letterSpacing: '.14em', color: C.ribbon, background: C.mid, borderRadius: 10, padding: '8px 14px', transform: 'rotate(-4deg)', boxShadow: '0 10px 30px -8px rgba(0,0,0,.8)' }}>REAL EXAM TIMER</div>
 
       {/* brand */}
       <div style={{ position: 'absolute', left: 56, top: 44, display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -44,7 +44,7 @@ export function Thumbnail() {
         </div>
         <div style={{ fontFamily: FONT.display, fontSize: 150, lineHeight: 0.95, color: C.moon, letterSpacing: '-0.02em' }}>exam.</div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, marginTop: 34, padding: '12px 22px', borderRadius: 14, background: C.ribbon, color: C.mid, fontFamily: FONT.text, fontWeight: 800, fontSize: 32 }}>
-          JEE Main 2026 papers inside
+          Real past-paper mocks for every exam
         </div>
       </div>
     </Stage>
