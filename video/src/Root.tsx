@@ -1,6 +1,8 @@
 import { Composition, staticFile, type CalculateMetadataFunction } from 'remotion'
 import './fonts'
 import { Video, SCENES } from './Video'
+import { Vertical } from './Vertical'
+import { Thumbnail } from './Thumbnail'
 import { place, totalSeconds, type PlacedScene, type WordsFile } from './timeline'
 
 const FPS = 30
@@ -18,7 +20,8 @@ export function Root() {
   return (
     <>
       <Composition id="Launch" component={Video} width={1920} height={1080} fps={FPS} durationInFrames={FPS} defaultProps={{ scenes: [] }} calculateMetadata={fromVoice} />
-      <Composition id="LaunchVertical" component={Video} width={1080} height={1920} fps={FPS} durationInFrames={FPS} defaultProps={{ scenes: [] }} calculateMetadata={fromVoice} />
+      <Composition id="LaunchVertical" component={Vertical} width={1080} height={1920} fps={FPS} durationInFrames={FPS} defaultProps={{ scenes: [] }} calculateMetadata={fromVoice} />
+      <Composition id="Thumbnail" component={Thumbnail} width={1280} height={720} fps={FPS} durationInFrames={1} />
     </>
   )
 }

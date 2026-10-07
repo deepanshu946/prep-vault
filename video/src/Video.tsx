@@ -60,7 +60,7 @@ function Music({ scenes }: { scenes: PlacedScene[] }) {
   return <Audio src={staticFile('music/bed.mp3')} trimBefore={Math.round(offset * fps)} volume={volume} />
 }
 
-export function Video({ scenes }: { scenes: PlacedScene[] }) {
+export function Video({ scenes, captions = true }: { scenes: PlacedScene[]; captions?: boolean }) {
   const { fps } = useVideoConfig()
   const f = (s: number) => Math.round(s * fps)
   return (
@@ -78,7 +78,7 @@ export function Video({ scenes }: { scenes: PlacedScene[] }) {
         )
       })}
       <Music scenes={scenes} />
-      <Captions scenes={scenes} />
+      {captions && <Captions scenes={scenes} />}
     </AbsoluteFill>
   )
 }

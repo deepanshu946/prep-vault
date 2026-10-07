@@ -72,14 +72,14 @@ export function Captions({ scenes }: { scenes: PlacedScene[] }) {
   const since = t - (g.s - LEAD)
   const enter = Math.min(1, since / 0.12)
   return (
-    <AbsoluteFill style={{ pointerEvents: 'none', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: vertical ? 420 : 64 }}>
+    <AbsoluteFill style={{ pointerEvents: 'none', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: vertical ? 500 : 64 }}>
       <div
         style={{
-          display: 'flex', gap: '0.32em', flexWrap: 'wrap', justifyContent: 'center', maxWidth: vertical ? 900 : 1500,
+          display: 'flex', gap: '0.32em', flexWrap: 'wrap', justifyContent: 'center', maxWidth: vertical ? 960 : 1500,
           padding: '14px 30px 16px', borderRadius: 18,
           background: 'rgba(8,16,36,.72)', border: `1px solid ${C.hair}`, backdropFilter: 'blur(14px)',
           boxShadow: '0 10px 40px -12px rgba(0,0,0,.6)',
-          fontFamily: FONT.text, fontWeight: 600, fontSize: vertical ? 54 : 46, letterSpacing: '-0.01em', lineHeight: 1.2,
+          fontFamily: FONT.text, fontWeight: 600, fontSize: vertical ? 60 : 46, letterSpacing: '-0.01em', lineHeight: 1.2,
           opacity: enter, transform: `translateY(${(1 - enter) * 10}px)`,
         }}
       >
