@@ -109,6 +109,14 @@ def _sec(sid, name, subject, count, marks, negative, minutes=None, group=None):
     return {"id": sid, "name": name, "group": group, "attempt_limit": None, "duration_min": minutes, "slots": [_slot(subject, count, marks, negative)]}
 
 
+def _msec(sid, name, subjects, marks, negative, minutes=None, group=None):
+    """A section drawing on several subjects: {subject: question count}."""
+    return {"id": sid, "name": name, "group": group, "attempt_limit": None, "duration_min": minutes, "slots": [_slot(sub, n, marks, negative) for sub, n in subjects.items()]}
+
+
+DEFENCE_T = {"upsc_cse", "uppsc_pcs", "upsc_ese", "cds", "nda", "capf_ac", "afcat"}  # civil-services / defence exams: official patterns below, never the (partial / sample) past papers
+
+
 def official_templates(exam):
     """SSC (no past papers in the bank yet): full tests shaped like the exam's first paper, from the official pattern (content/exams/ssc_*.json).
     Returns a list of variants (SSC JE: one per engineering branch, tests cycle through them) or None for other exams."""
@@ -133,6 +141,36 @@ def official_templates(exam):
         return [paper(120, [_sec("rea", "General Intelligence and Reasoning", R, 50, 1, 0.25), _sec("gs", "General Awareness", G, 50, 1, 0.25),
                             _sec("eng", f"General Engineering: {name}", sub, 100, 1, 0.25)], name)
                 for sub, name in (("ssc-ce", "Civil"), ("ssc-ee", "Electrical"), ("ssc-me", "Mechanical"))]
+    # ---- civil services / defence (tools/add_defence.py; patterns from the official notices, question counts of the recent papers)
+    third = lambda m: round(m / 3, 4)
+    if exam == "upsc_cse":  # shaped like the real 2025 papers: GS Paper I (100 Q, +2 / -0.667) and CSAT (80 Q, +2.5 / -0.833), 120 min each
+        out = []
+        for stem, label in (("2025p1", "Prelims Paper I · General Studies"), ("2025p2", "Prelims Paper II · CSAT")):
+            f = CONTENT / "pyq" / "upsc_cse" / f"{stem}.json"
+            if f.exists():
+                d = json.loads(f.read_text())
+                out.append({**paper_template(d["meta"], d["questions"]), "label": label})
+        return out or None
+    if exam == "nda":
+        return [paper(150, [_sec("maths", "Mathematics", "nda-math", 120, 2.5, third(2.5))], "Paper I · Mathematics"),
+                paper(150, [_sec("english", "Part A: English", "def-eng", 50, 4, third(4)), _msec("gk", "Part B: General Knowledge", {"gs-sci": 50, "gs-his": 20, "gs-geo": 20, "gs-cur": 10}, 4, third(4))], "Paper II · General Ability Test")]
+    if exam == "cds":
+        return [paper(120, [_sec("english", "English", "def-eng", 120, round(100 / 120, 4), third(100 / 120))], "English"),
+                paper(120, [_msec("gk", "General Knowledge", {"gs-his": 25, "gs-geo": 20, "gs-pol": 12, "gs-eco": 13, "gs-sci": 30, "gs-cur": 20}, round(100 / 120, 4), third(100 / 120))], "General Knowledge"),
+                paper(120, [_sec("maths", "Elementary Mathematics", "cds-math", 100, 1, third(1))], "Elementary Mathematics")]
+    if exam == "afcat":
+        main = paper(120, [_sec("verbal", "Verbal Ability in English", "def-eng", 25, 3, 1), _sec("numerical", "Numerical Ability", "cds-math", 18, 3, 1), _sec("reasoning", "Reasoning and Military Aptitude", "def-rea", 32, 3, 1),
+                           _msec("awareness", "General Awareness", {"gs-his": 5, "gs-geo": 5, "gs-pol": 3, "gs-sci": 6, "gs-cur": 6}, 3, 1)], "AFCAT")
+        ekt = [paper(45, [_sec("ekt", f"EKT: {name}", sub, 50, 3, 1)], f"EKT · {name}") for sub, name in (("afcat-me", "Mechanical"), ("afcat-cs", "Computer Science"), ("afcat-ee", "Electrical and Electronics"))]
+        return [main, main] + ekt  # the main paper twice: two of every five tests are the 100-question paper, the rest the technical-branch EKT
+    if exam == "capf_ac":
+        return [paper(120, [_msec("paper1", "Paper I: General Ability and Intelligence", {"csat": 30, "gs-sci": 20, "gs-cur": 20, "gs-pol": 13, "gs-eco": 12, "gs-his": 15, "gs-geo": 15}, 2, third(2))], "Paper I")]
+    if exam == "upsc_ese":
+        return [paper(120, [_sec("gs", "General Studies and Engineering Aptitude", "ese-gs", 100, 2, third(2))], "Stage-I Paper I")] + [
+            paper(180, [_sec("disc", f"{name} Engineering", sub, 150, 2, third(2))], f"Stage-I Paper II · {name}") for sub, name in (("ese-ce", "Civil"), ("ese-me", "Mechanical"), ("ese-ee", "Electrical"), ("ese-et", "Electronics and Telecommunication"))]
+    if exam == "uppsc_pcs":
+        return [paper(120, [_msec("gs", "General Studies", {"gs-his": 30, "gs-geo": 22, "gs-pol": 24, "gs-eco": 22, "gs-env": 14, "gs-sci": 22, "gs-cur": 16}, round(200 / 150, 4), third(200 / 150))], "Prelims Paper I"),
+                paper(120, [_sec("csat", "CSAT (qualifying)", "csat", 100, 2, third(2))], "Prelims Paper II · CSAT")]
     return None
 
 
@@ -388,6 +426,8 @@ def main():
     only_check = "--check" in sys.argv
     tax = json.loads((CONTENT / "taxonomy.json").read_text())
     pool_all, papers = read_bank(), latest_papers()
+    for e in DEFENCE_T:
+        papers.pop(e, None)  # official templates instead (past papers of these exams are partial samples or a mix of papers)
     today = date.today().isoformat()
     OUT.mkdir(exist_ok=True)
     problems, summary = [], []
