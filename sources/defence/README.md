@@ -21,6 +21,8 @@ We were IP-blocked (HTTP 403 on every request) after running 5-6 EduRev streams 
 | figures | upsc_cse (all) and the new uppsc_pcs tests | `python3 tools/fetch_web_images.py 0/1 upsc_cse edurev`, same for uppsc_pcs |
 | rebuild | upsc_cse, uppsc_pcs (and afcat) | `python3 tools/defence_labels.py upsc_cse uppsc_pcs afcat && python3 tools/papers/bank_web_defence.py upsc_cse uppsc_pcs afcat` |
 
+**Resume from the worktree `.claude/worktrees/upsc-defence-bank`** (the raw dumps `sources/web/**` live there, not in git; `defence_scrape.py` skips tests already on disk, so a fresh checkout would re-fetch everything). The discovery lists (`sources/syllabus/defence/edurev_tests.json`) are committed.
+
 NDA, CDS, CAPF AC and ESE are fully scraped (nothing left). `python3 tools/defence_edurev_left.py` prints the exact numbers.
 Skipped on purpose: EduRev course 20144 "Famous Books Summary Tests" (1,942 tests on books, not the syllabus); Hindi-medium series.
 
