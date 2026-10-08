@@ -1921,3 +1921,10 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 @media (min-width:1720px) and (min-height:501px){
   .ptool-row{grid-template-columns:fit-content(320px) minmax(220px,300px) auto minmax(0,1fr) auto auto;grid-template-areas:"title search presets . solved actions"}
 }
+
+/* Language button + hiding Google Translate's own banner/tooltip chrome */
+.lang-btn{font-size:13px;font-weight:600;line-height:1}
+body{top:0!important}
+.skiptranslate iframe,iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+html[lang=hi] body{font-family:'Instrument Sans','Noto Sans Devanagari',system-ui,sans-serif}
