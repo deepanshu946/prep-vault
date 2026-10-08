@@ -8,6 +8,7 @@ import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SiteFooter } from './components/SiteFooter'
 import { isDark, setTheme } from './lib/theme'
+import { isHindi, setHindi } from './lib/translate'
 import { usePhone } from './lib/viewport'
 import { InstallBar, InstallHowTo, InstallItem } from './components/InstallPrompt'
 import { ShortcutsHelp } from './components/ShortcutsHelp'
@@ -163,6 +164,17 @@ function ThemeButton() {
       {dark
         ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" /></svg>
         : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M20 14.2A8.4 8.4 0 1 1 9.8 4a6.8 6.8 0 0 0 10.2 10.2z" /></svg>}
+    </button>
+  )
+}
+
+/** English / Hindi. Hindi is Google Translate over the whole page, so some questions will read awkwardly. */
+function LangButton() {
+  const [hi, setHi] = useState(isHindi)
+  return (
+    <button className="iconbtn notranslate lang-btn" translate="no" aria-label={hi ? 'Switch to English' : 'हिन्दी में देखें (Hindi, machine-translated)'}
+      title={hi ? 'Show in English' : 'हिन्दी — machine-translated, some questions may read awkwardly'} onClick={() => { setHindi(!hi); setHi(!hi) }}>
+      {hi ? 'EN' : 'हि'}
     </button>
   )
 }
@@ -327,6 +339,7 @@ function Shell() {
             <NavLink to="/dashboard">Dashboard</NavLink>
           </nav>
           <div className="app-top-act">
+            <LangButton />
             <ThemeButton />
             <ExamSwitcher />
             <AccountArea />

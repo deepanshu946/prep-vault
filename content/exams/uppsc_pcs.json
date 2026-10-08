@@ -3,7 +3,7 @@
  "approx_applicants": null,
  "seats_or_vacancies": "About 500 posts in the 2026 advertisement; the number can rise or fall.",
  "cutoff_notes": null,
- "syllabus_source": "https://uppsc.up.nic.in/Advertisements.aspx",
+ "syllabus_source": "UPPSC PCS Prelims: Paper I (General Studies, with special reference to Uttar Pradesh) and Paper II (CSAT, qualifying), as summarised in content/exams/uppsc_pcs.json; UP chapters by tools/add_defence.py",
  "pyq_availability": null,
  "past_stats": [],
  "languages": null,
@@ -137,94 +137,520 @@
  },
  "syllabus": [
   {
-   "section": "Prelims Paper I: General Studies",
+   "section": "Prelims Paper I: General Studies (with special reference to Uttar Pradesh)",
    "units": [
     {
-     "name": "Current events of national and international importance",
-     "topics": null
-    },
-    {
-     "name": "History of India and the Indian National Movement",
-     "topics": null
-    },
-    {
-     "name": "India and World Geography",
-     "topics": null
-    },
-    {
-     "name": "Indian Polity and Governance",
-     "topics": null
-    },
-    {
-     "name": "Economic and Social Development",
-     "topics": null
-    },
-    {
-     "name": "Environmental ecology, bio-diversity and climate change",
-     "topics": null
-    },
-    {
-     "name": "General Science",
-     "topics": null
-    }
-   ]
-  },
-  {
-   "section": "Prelims Paper II: General Studies II",
-   "units": [
-    {
-     "name": "Comprehension",
-     "topics": null
-    },
-    {
-     "name": "Interpersonal skills including communication skills",
-     "topics": null
-    },
-    {
-     "name": "Logical reasoning and analytical ability",
-     "topics": null
-    },
-    {
-     "name": "Decision making and problem solving",
-     "topics": null
-    },
-    {
-     "name": "General mental ability",
-     "topics": null
-    },
-    {
-     "name": "Elementary mathematics up to Class X",
+     "name": "Ancient India",
      "topics": [
-      "Arithmetic",
-      "Algebra",
-      "Geometry",
-      "Statistics"
+      "Prehistory and Indus Valley",
+      "Vedic age",
+      "Mahajanapadas, Magadha and the Mauryas",
+      "Post-Mauryan kingdoms and the Guptas",
+      "Buddhism and Jainism",
+      "Sangam age and South India"
      ]
     },
     {
-     "name": "General English up to Class X",
-     "topics": null
+     "name": "Medieval India",
+     "topics": [
+      "Early medieval kingdoms",
+      "Delhi Sultanate",
+      "Mughal Empire",
+      "Vijayanagara, Bahmani and regional kingdoms",
+      "Marathas",
+      "Bhakti and Sufi movements",
+      "Medieval society, economy and administration"
+     ]
     },
     {
-     "name": "General Hindi up to Class X",
-     "topics": null
+     "name": "Modern India and the Freedom Struggle",
+     "topics": [
+      "Advent of Europeans and British expansion",
+      "British economic policies and administration",
+      "Revolt of 1857",
+      "Socio-religious reform movements",
+      "Foundation of INC and the Moderates",
+      "Extremists, Swadeshi and Home Rule",
+      "Gandhian era",
+      "Revolutionary movements, INA and other streams",
+      "Constitutional developments and Acts",
+      "Independence, partition and integration of states",
+      "Personalities of the freedom struggle"
+     ]
+    },
+    {
+     "name": "Art and Culture",
+     "topics": [
+      "Architecture",
+      "Sculpture and pottery",
+      "Painting",
+      "Music",
+      "Dance",
+      "Theatre, puppetry and cinema",
+      "Literature and languages",
+      "Religion and philosophy",
+      "Festivals, fairs and handicrafts",
+      "UNESCO heritage sites and institutions"
+     ]
+    },
+    {
+     "name": "Physical Geography",
+     "topics": [
+      "Earth: shape, size, motions, latitudes and longitudes, time",
+      "Rocks, weathering, earthquakes and volcanoes",
+      "Landforms and geomorphology",
+      "Atmosphere: composition, temperature, pressure and winds",
+      "Cyclones, humidity and precipitation",
+      "Climatic and natural regions",
+      "Oceanography: currents, tides and relief"
+     ]
+    },
+    {
+     "name": "Indian Geography",
+     "topics": [
+      "Physiography",
+      "Rivers and drainage",
+      "Climate and monsoon",
+      "Soils and natural vegetation",
+      "Agriculture and irrigation",
+      "Minerals and power resources",
+      "Industries",
+      "Transport, ports and trade routes",
+      "Population, urbanisation and census"
+     ]
+    },
+    {
+     "name": "World Geography",
+     "topics": [
+      "Continents, countries and capitals",
+      "Mountains, rivers, lakes and deserts",
+      "Regional geography",
+      "Economic geography and resources",
+      "Straits, canals and ports",
+      "Maps and places in the news"
+     ]
+    },
+    {
+     "name": "Constitution and its Features",
+     "topics": [
+      "Historical background and Constituent Assembly",
+      "Preamble and basic structure",
+      "Salient features, schedules and parts",
+      "Citizenship"
+     ]
+    },
+    {
+     "name": "Fundamental Rights, DPSP and Duties",
+     "topics": [
+      "Fundamental rights",
+      "Directive principles",
+      "Fundamental duties",
+      "Writs"
+     ]
+    },
+    {
+     "name": "Union Government",
+     "topics": [
+      "President and Vice-President",
+      "Prime Minister and Council of Ministers",
+      "Parliament and its committees",
+      "Legislative procedure and budget"
+     ]
+    },
+    {
+     "name": "State Government and Local Bodies",
+     "topics": [
+      "Governor, Chief Minister and Legislature",
+      "Panchayati Raj",
+      "Municipalities",
+      "Union territories and special areas",
+      "Co-operatives and community development"
+     ]
+    },
+    {
+     "name": "Judiciary",
+     "topics": [
+      "Supreme Court",
+      "High Courts and subordinate courts",
+      "Judicial review, PIL and tribunals",
+      "Judicial reforms"
+     ]
+    },
+    {
+     "name": "Constitutional, Statutory and Quasi-judicial Bodies",
+     "topics": [
+      "Election Commission",
+      "UPSC and State PSCs",
+      "CAG and Finance Commission",
+      "NITI Aayog and NHRC",
+      "Other statutory bodies"
+     ]
+    },
+    {
+     "name": "Federalism, Emergency and Amendments",
+     "topics": [
+      "Centre-state relations",
+      "Emergency provisions",
+      "Amendment procedure",
+      "Important amendments"
+     ]
+    },
+    {
+     "name": "Political System, Governance and Rights Issues",
+     "topics": [
+      "Political parties and elections",
+      "Pressure groups",
+      "E-governance, RTI and citizen charters",
+      "Public policy and welfare schemes",
+      "Human rights and rights issues"
+     ]
+    },
+    {
+     "name": "Basic Concepts, Planning and Reforms",
+     "topics": [
+      "Basic economic concepts and sectors",
+      "Five Year Plans and NITI Aayog",
+      "Economic reforms since 1991",
+      "Mixed economy and planning models"
+     ]
+    },
+    {
+     "name": "National Income and Growth",
+     "topics": [
+      "GDP, GNP and measurement",
+      "Growth and development indicators",
+      "Business cycles"
+     ]
+    },
+    {
+     "name": "Money, Banking and Inflation",
+     "topics": [
+      "RBI and monetary policy",
+      "Commercial banks, NBFCs and payments",
+      "Capital market and insurance",
+      "Inflation and price indices"
+     ]
+    },
+    {
+     "name": "Public Finance, Budget and Taxation",
+     "topics": [
+      "Budget and deficits",
+      "Direct and indirect taxes, GST",
+      "FRBM, subsidies and public debt",
+      "Centre-state finances"
+     ]
+    },
+    {
+     "name": "External Sector and Trade",
+     "topics": [
+      "Balance of payments and forex",
+      "FDI and FPI",
+      "WTO, IMF, World Bank and other bodies",
+      "Foreign trade policy"
+     ]
+    },
+    {
+     "name": "Agriculture, Industry and Infrastructure",
+     "topics": [
+      "Agriculture, MSP and food security",
+      "Land reforms",
+      "Industrial policy and MSMEs",
+      "Infrastructure and energy",
+      "Co-operatives"
+     ]
+    },
+    {
+     "name": "Poverty, Unemployment and Inclusion",
+     "topics": [
+      "Poverty and its measurement",
+      "Unemployment and employment schemes",
+      "Financial and social inclusion"
+     ]
+    },
+    {
+     "name": "Social Sector, Demographics and Sustainable Development",
+     "topics": [
+      "Population and demographics",
+      "Health",
+      "Education",
+      "Women, children and welfare schemes",
+      "SDGs and human development"
+     ]
+    },
+    {
+     "name": "Ecology and Ecosystems",
+     "topics": [
+      "Ecosystem structure and functions",
+      "Food chains, energy flow and cycles",
+      "Biomes and succession",
+      "Ecological concepts"
+     ]
+    },
+    {
+     "name": "Biodiversity and Conservation",
+     "topics": [
+      "Biodiversity hotspots and endemism",
+      "Protected areas and conservation programmes",
+      "Threatened species and IUCN lists",
+      "Invasive species and wildlife issues"
+     ]
+    },
+    {
+     "name": "Pollution and Waste Management",
+     "topics": [
+      "Air pollution",
+      "Water pollution",
+      "Soil, noise and radioactive pollution",
+      "Solid and e-waste management"
+     ]
+    },
+    {
+     "name": "Climate Change and International Conventions",
+     "topics": [
+      "Greenhouse gases and global warming",
+      "UNFCCC, Kyoto and Paris Agreement",
+      "Ozone depletion and Montreal Protocol",
+      "Other conventions and bodies",
+      "Renewable energy"
+     ]
+    },
+    {
+     "name": "Environmental Laws and Institutions",
+     "topics": [
+      "Environment Protection Act and EIA",
+      "Wildlife and Forest laws",
+      "NGT and regulatory bodies",
+      "Schemes and missions"
+     ]
+    },
+    {
+     "name": "Physics",
+     "topics": [
+      "Properties of matter, density and pressure",
+      "Motion, force and Newton's laws",
+      "Work, power, energy and gravitation",
+      "Heat and temperature",
+      "Sound and waves",
+      "Light: reflection, refraction, mirrors, lenses and eye",
+      "Magnetism",
+      "Static and current electricity",
+      "Modern physics and X-rays",
+      "Working of everyday devices",
+      "Units and measurements"
+     ]
+    },
+    {
+     "name": "Chemistry",
+     "topics": [
+      "Physical and chemical changes",
+      "Elements, mixtures and compounds",
+      "Atomic structure and valency",
+      "Acids, bases and salts",
+      "Metals and non-metals",
+      "Carbon and its compounds",
+      "Air, water and common gases",
+      "Oxidation and reduction",
+      "Fertilisers, soap, glass, cement and other materials",
+      "Periodic table"
+     ]
+    },
+    {
+     "name": "Biology and Human Health",
+     "topics": [
+      "Living and non-living, cell and tissues",
+      "Plant and animal kingdoms",
+      "Growth and reproduction",
+      "Human body and organ systems",
+      "Food, nutrition and balanced diet",
+      "Diseases, epidemics and immunity",
+      "Genetics and evolution",
+      "Biotechnology"
+     ]
+    },
+    {
+     "name": "Science and Technology Developments",
+     "topics": [
+      "Defence technology and missiles",
+      "Nuclear science and energy",
+      "Information and communication technology",
+      "Biotechnology, nanotechnology and emerging tech",
+      "Achievements of eminent scientists",
+      "Indian research institutions and missions"
+     ]
+    },
+    {
+     "name": "National Current Affairs",
+     "topics": [
+      "Government schemes and missions",
+      "Policies, bills and acts",
+      "Reports and indices",
+      "Appointments and institutions",
+      "Summits and events in India"
+     ]
+    },
+    {
+     "name": "International Affairs and Relations",
+     "topics": [
+      "International organisations and groupings",
+      "Summits and agreements",
+      "India's neighbours and bilateral relations",
+      "Conflicts and global issues"
+     ]
+    },
+    {
+     "name": "Awards, Sports and Personalities",
+     "topics": [
+      "Awards and honours",
+      "Sports events and trophies",
+      "Prominent personalities",
+      "Books and authors",
+      "Culture, music and arts in the news"
+     ]
+    },
+    {
+     "name": "Astronomy and Space",
+     "topics": [
+      "Solar system, comets, meteors and eclipses",
+      "Stars and the universe",
+      "Indian and world space programmes"
+     ]
+    },
+    {
+     "name": "Uttar Pradesh: History and Culture",
+     "topics": [
+      "Ancient and medieval Uttar Pradesh",
+      "UP in the freedom struggle",
+      "Art, architecture, music and folk culture",
+      "Fairs, festivals, languages and literature",
+      "Personalities of Uttar Pradesh"
+     ]
+    },
+    {
+     "name": "Uttar Pradesh: Geography",
+     "topics": [
+      "Physiography and regions",
+      "Rivers and drainage",
+      "Climate, soils and vegetation",
+      "Agriculture and irrigation",
+      "Minerals, industry and transport",
+      "Districts, population and census"
+     ]
+    },
+    {
+     "name": "Uttar Pradesh: Polity and Administration",
+     "topics": [
+      "Government and legislature",
+      "Local self-government",
+      "Commissions, boards and institutions",
+      "Welfare schemes and public policy"
+     ]
+    },
+    {
+     "name": "Uttar Pradesh: Economy and Development",
+     "topics": [
+      "State budget and finance",
+      "Agriculture and allied sectors",
+      "Industry, ODOP and MSMEs",
+      "Infrastructure, energy and expressways",
+      "Social sector and human development"
+     ]
+    },
+    {
+     "name": "Uttar Pradesh: Current Affairs",
+     "topics": [
+      "State schemes and policies",
+      "State events and appointments",
+      "Awards, sports and personalities"
+     ]
     }
    ]
   },
   {
-   "section": "Mains",
+   "section": "Prelims Paper II: CSAT (qualifying)",
    "units": [
     {
-     "name": "General Hindi",
-     "topics": null
+     "name": "Reading Comprehension",
+     "topics": [
+      "Main idea and theme",
+      "Inference and implication",
+      "Assumptions and arguments in passages",
+      "Tone, vocabulary and author's view",
+      "Passage-based questions (long passages)"
+     ]
     },
     {
-     "name": "Essay",
-     "topics": null
+     "name": "Logical Reasoning and Analytical Ability",
+     "topics": [
+      "Syllogism",
+      "Statements and conclusions",
+      "Statements and assumptions / arguments",
+      "Venn diagrams and sets",
+      "Cause and effect, strengthening and weakening",
+      "Logical deduction and consistency"
+     ]
     },
     {
-     "name": "General Studies I to VI",
-     "topics": null
+     "name": "Analytical Reasoning: Arrangements and Puzzles",
+     "topics": [
+      "Seating and linear arrangement",
+      "Circular and floor arrangements",
+      "Scheduling and selection puzzles",
+      "Truth-teller / liar puzzles",
+      "Grouping and distribution"
+     ]
+    },
+    {
+     "name": "General Mental Ability",
+     "topics": [
+      "Number and letter series",
+      "Analogy and classification",
+      "Coding-decoding",
+      "Blood relations",
+      "Direction sense",
+      "Ranking and order",
+      "Clocks, calendars and dates",
+      "Dice, cubes and counting figures"
+     ]
+    },
+    {
+     "name": "Decision Making and Problem Solving",
+     "topics": [
+      "Administrative case studies",
+      "Ethical dilemmas and judgment",
+      "Choosing the best course of action"
+     ]
+    },
+    {
+     "name": "Interpersonal Skills and Communication",
+     "topics": [
+      "Workplace and team situations",
+      "Communication skills",
+      "Conflict handling and empathy"
+     ]
+    },
+    {
+     "name": "Basic Numeracy",
+     "topics": [
+      "Number system and divisibility",
+      "Percentage, ratio and proportion",
+      "Average, mixture and alligation",
+      "Time, work and wages",
+      "Time, speed and distance",
+      "Profit, loss and interest",
+      "Algebra and equations",
+      "Geometry and mensuration",
+      "Permutation, combination and probability"
+     ]
+    },
+    {
+     "name": "Data Interpretation and Sufficiency",
+     "topics": [
+      "Tables",
+      "Bar and line graphs",
+      "Pie charts and mixed data",
+      "Data sufficiency",
+      "Orders of magnitude"
+     ]
     }
    ]
   }
