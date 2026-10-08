@@ -72,7 +72,12 @@ if __name__ == "__main__":
     archives = [a for a in sys.argv[2:] if not a.startswith("--")] or ["iasbabas-daily-static-quiz"]
     d = OUT / pool
     d.mkdir(parents=True, exist_ok=True)
-    done = {p.stem for p in d.glob("*.json")} | set(json.loads((d / "_seen.json").read_text()) if (d / "_seen.json").exists() else [])
+    shard = next((a for a in sys.argv if a.startswith("--shard=")), "--shard=0/1")  # --shard=k/n: this process takes every n-th post (several can run side by side)
+    sk, sn = map(int, shard.split("=")[1].split("/"))
+    seen_f = d / f"_seen{sk}.json"
+    done = {p.stem for p in d.glob("*.json") if not p.name.startswith("_")}
+    for f in d.glob("_seen*.json"):
+        done |= set(json.loads(f.read_text()))
     if "--sitemap" in sys.argv:  # every quiz-like post of the site's post sitemaps (English only: Hindi slugs are percent-encoded)
         maps = [m for m in re.findall(r"<loc>([^<]+)</loc>", get(f"{BASE}/sitemap_index.xml")) if "post-sitemap" in m]
         allu = [u for m in maps for u in re.findall(r"<loc>([^<]+)</loc>", get(m))]
@@ -83,7 +88,7 @@ if __name__ == "__main__":
         print(arc, len(urls), "posts", flush=True)
         for i, u in enumerate(urls, 1):
             slug = u.rstrip("/").rsplit("/", 1)[1][:90]
-            if slug in done:
+            if slug in done or i % sn != sk:
                 continue
             r = parse(u, get(u))
             time.sleep(0.6)
@@ -91,6 +96,6 @@ if __name__ == "__main__":
             if r:
                 (d / f"{slug}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False))
             if i % 20 == 0:
-                (d / "_seen.json").write_text(json.dumps(sorted(done)))
+                seen_f.write_text(json.dumps(sorted(done)))
                 print(i, "/", len(urls), flush=True)
-        (d / "_seen.json").write_text(json.dumps(sorted(done)))
+        seen_f.write_text(json.dumps(sorted(done)))

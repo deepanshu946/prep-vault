@@ -35,6 +35,8 @@ def _tita_from_expl(expl):
 def raw(site, exam):
     out = {}
     for f in sorted((REPO / "sources/web" / site / exam).glob("*.json")):
+        if f.name.startswith("_"):  # scraper bookkeeping (_seen*.json), not question files
+            continue
         d = json.loads(f.read_text())
         if PYQ_PAGE.search(d["title"] + " " + (d.get("course") or "")):  # the source itself tags this page as a past paper
             continue

@@ -116,6 +116,7 @@ def crosscheck_gs():
             else:
                 diff += 1
                 bad.append({"number": best["number"], "anantam": best["options"][best["answer"]], "superkalam": q["options"][q["site_answer"][0]], "sk_url": q["url"]})
+                best["verification"] = "flagged"  # -> content/review_queue.json (tools/build_all.py)
                 best["flag"] = f"Answer keys of two sources disagree: Anantam IAS says \"{best['options'][best['answer']]}\", SuperKalam says \"{q['options'][q['site_answer'][0]]}\". Check against the official UPSC key."
             if not best.get("solution") and q.get("explanation"):
                 best["solution"] = q["explanation"]

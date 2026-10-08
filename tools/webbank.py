@@ -43,7 +43,8 @@ SSC = {"ssc_cgl", "ssc_je"}
 # Civil-services / defence pools (tools/add_defence.py): a source's pool is the exam it was written for; the question is tagged for the exams of its CHAPTER (chapter.exams) that share that
 # pool's difficulty tier: UPSC-level sources feed CSE / UPPSC / CAPF, defence-level sources (NDA / CDS / AFCAT) feed the defence exams; ESE and UPPSC-only stay alone.
 DEFENCE = {"upsc_cse", "uppsc_pcs", "upsc_ese", "cds", "nda", "capf_ac", "afcat"}
-DEFENCE_SHARE = {"upsc_cse": {"upsc_cse", "uppsc_pcs", "capf_ac"}, "uppsc_pcs": {"uppsc_pcs", "upsc_cse"},  # (UPPSC's sources are the UPSC-level NCERT / Laxmikanth / mock courses; gs-up chapters stay UPPSC-only) "upsc_ese": {"upsc_ese"},
+# (uppsc_pcs also feeds upsc_cse: its sources are the UPSC-level NCERT / Laxmikanth / mock courses; the gs-up chapters stay UPPSC-only)
+DEFENCE_SHARE = {"upsc_cse": {"upsc_cse", "uppsc_pcs", "capf_ac"}, "uppsc_pcs": {"uppsc_pcs", "upsc_cse"}, "upsc_ese": {"upsc_ese"},
                  "nda": {"nda", "cds", "afcat", "capf_ac"}, "cds": {"nda", "cds", "afcat", "capf_ac"}, "afcat": {"nda", "cds", "afcat", "capf_ac"}, "capf_ac": {"nda", "cds", "afcat", "capf_ac", "upsc_cse", "uppsc_pcs"}}
 BULK = SSC | DEFENCE  # big pools: sketch-based near-duplicate check, keep-everything stem lengths, source explanations cleaned like SSC's
 FIG = re.compile(r"\b(figure|diagram|graph|pedigree|picture|image|shown below|as shown|the above|table (below|given)|in the table|following (structure|scheme|curve|plot|table|reaction)|plot)\b", re.I)
@@ -682,6 +683,10 @@ def write(site, exam):
         qs.sort(key=lambda d: pos.get(d["id"], len(pos)))  # stable: new questions stay in build order
     # SSC pools are 10-20k questions per site: one file per subject (ids stay <site>-<exam>-<test>-qNN, the file split is only for size)
     groups = {f"{exam}_{s.removeprefix('ssc-')}": [q for q in qs if q["subject"] == s] for s in sorted({q["subject"] for q in qs})} if exam in BULK else {exam: qs}
+    if exam in DEFENCE:  # a subject that no longer has questions must not leave its old file behind (duplicate ids, stale unregistered files)
+        for old in (REPO / "content/bank" / f"web_{site}").glob(f"{exam}_*.json"):
+            if old.stem not in groups:
+                old.unlink()
     for name, part in groups.items():
         out = REPO / "content/bank" / f"web_{site}" / f"{name}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
