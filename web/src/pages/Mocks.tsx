@@ -82,7 +82,7 @@ export function Mocks() {
       )}
 
       <div className="ptool card">
-        <div className="ptool-row">
+        <div className="ptool-row mocks-row">
           <label className="psearch">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
             <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search by year or shift…" aria-label="Search papers" />
