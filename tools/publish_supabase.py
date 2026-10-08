@@ -205,6 +205,18 @@ def compare_shards(got, label, metas):
 
 
 # ---- Supabase (PostgREST over plain HTTP) ----
+def _no_nul(o):
+    """Postgres text / jsonb cannot hold U+0000 ("\\u0000 cannot be converted to text", HTTP 400 for the whole batch): a stray NUL (e.g. a C-string question that spells "\\0")
+    is published as the two characters backslash-zero instead of aborting the upload."""
+    if isinstance(o, str):
+        return o.replace("\x00", "\\0")
+    if isinstance(o, list):
+        return [_no_nul(v) for v in o]
+    if isinstance(o, dict):
+        return {k: _no_nul(v) for k, v in o.items()}
+    return o
+
+
 def rest(method, path, key, body=None, prefer=None, extra=None):
     url = need("SUPABASE_URL")[0].rstrip("/") + "/rest/v1/" + path
     h = {"apikey": key, "Content-Type": "application/json", **(extra or {})}
@@ -212,7 +224,7 @@ def rest(method, path, key, body=None, prefer=None, extra=None):
         h["Authorization"] = f"Bearer {key}"
     if prefer:
         h["Prefer"] = prefer
-    data = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
+    data = json.dumps(_no_nul(body), ensure_ascii=False).encode() if body is not None else None
     for attempt in range(4):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=data, method=method, headers=h), timeout=120) as r:

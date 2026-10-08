@@ -73,6 +73,7 @@ def expl_ok(q):
 
 
 def clean(e):
+    e = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", lambda m: "\\0" if m[0] == "\x00" else " ", e)
     e = re.sub(r"\n{2,}", "\n\n", e).strip()
     return e if len(e) <= 1100 else e[:1100].rsplit(".", 1)[0] + "."
 
@@ -144,6 +145,7 @@ def local_imgs(site, q):
 def _clean_text(t):
     """nbsp/doubled spaces out; "[..](x)" in chemistry text ("[Co(NH3)5](NO3)3") must not become a markdown link, so its "](" is escaped,
     but real image markdown ("![eq](img/..)", already placed by an earlier build) is left alone: escaping it breaks the image."""
+    t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", lambda m: "\\0" if m[0] == "\x00" else " ", t)  # NUL (C-string questions) shown as the text \0: Postgres cannot store U+0000
     t = re.sub(r"[ \t\xa0]+", " ", t).strip()
     parts = re.split(r"(!\[[^\]]*\]\([^)]*\))", t)
     return "".join(p if i % 2 else re.sub(r"\](?=\()", r"\\]", p) for i, p in enumerate(parts))
