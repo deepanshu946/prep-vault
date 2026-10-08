@@ -4,9 +4,9 @@
   "exam": "upsc_cse",
   "year": 2026,
   "paper": "2026p1",
-  "label": "Paper I · General Studies",
-  "duration_min": 120,
-  "total_marks": 200,
+  "label": "Paper I · General Studies · 96 of 100 questions",
+  "duration_min": 115,
+  "total_marks": 192,
   "option_labels": "ABCD",
   "practice": false,
   "draft": false,
@@ -24,7 +24,9 @@
   "negative_fraction": {
    "mcq": 0.3333333333333333
   },
-  "extraction": "scraped from static HTML (tools/scrape_anantam.py --pyq), site key trusted, tagged by tools/defence_labels.py + zero-shot Tagger"
+  "extraction": "scraped from static HTML (tools/scrape_anantam.py --pyq), site key trusted, tagged by tools/defence_labels.py + zero-shot Tagger",
+  "partial": true,
+  "real_paper_questions": 100
  },
  "questions": [
   {
@@ -1150,7 +1152,8 @@
    "reviewed": false,
    "verification": "site_key",
    "auto_tag": true,
-   "source_url": "https://anantamias.com/mcq/upsc-prelims-2026-gs1-q47/"
+   "source_url": "https://anantamias.com/mcq/upsc-prelims-2026-gs1-q47/",
+   "flag": "Answer keys of two sources disagree: Anantam IAS says \"1 and 2 only\", SuperKalam says \"1 only\". Check against the official UPSC key."
   },
   {
    "id": "upsc_cse-2026p1-q48",

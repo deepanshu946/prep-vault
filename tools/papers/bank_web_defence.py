@@ -9,6 +9,6 @@ from webbank import REPO, DEFENCE, write
 
 pools = sys.argv[1:] or sorted(DEFENCE)
 for exam in pools:
-    for site in ("edurev", "examveda", "indiabix", "mcqmate", "anantam"):
+    for site in ("edurev", "examveda", "indiabix", "mcqmate", "anantam", "iasbaba"):
         if (REPO / "sources/web" / site / exam).exists():
             write(site, exam)

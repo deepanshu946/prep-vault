@@ -121,6 +121,7 @@ ESE_ME = R(
     (r"manufactur|casting|forming|machining|welding|metrology|production|industrial|inventory|operations research|pert|cpm|reliability|maintenance|tolerance|fits|cnc|cim", "ese-me/manufacturing-industrial"), (r"mechatronic|robot|sensor|plc|microprocessor|actuator|control", "ese-me/mechatronics-robotics"),
 )
 ESE_EE = R(
+    (r"ohm|voltage|current|resistance|capacitor|inductor|alternating|energy and power|branch loop|filters|three phase|quantities and units|magnetism|electromagnetism|passive", "ese-ee/circuits-fields"),
     (r"engineering mathematics|matrix|eigen|calculus|differential equation|numerical|complex variable|probability|fourier series", "ese-ee/engineering-mathematics"), (r"material|insulat|dielectric|magnetic material|superconduct|semiconductor material", "ese-ee/electrical-materials"),
     (r"circuit|network|kcl|kvl|thevenin|norton|two.?port|three.?phase|transient|electric field|electrostatic|magnetostatic|maxwell|resonance|filter", "ese-ee/circuits-fields"), (r"measure|instrument|bridge|meter|transducer|oscilloscope|cro\b|potentiometer", "ese-ee/measurements"),
     (r"computer|boolean|architecture|operating system|programming|memory|networking", "ese-ee/computer-fundamentals"), (r"basic electronics|diode|transistor|bjt|fet|mosfet|amplifier|oscillator|feedback", "ese-ee/basic-electronics"),
@@ -129,6 +130,7 @@ ESE_EE = R(
     (r"power system|transmission|distribution|fault|protection|circuit breaker|relay|load flow|generation|switchgear|stability", "ese-ee/power-systems"), (r"power electronic|thyristor|scr|converter|inverter|chopper|rectifier|drive|smps|igbt", "ese-ee/power-electronics-drives"),
 )
 ESE_ET = R(
+    (r"electromagnetic field|radio receiver", "ese-et/electromagnetics"), (r"materials and components", "ese-et/materials-science"),
     (r"basic electronics|diode|transistor|bjt|fet|mosfet|amplifier|oscillator|ic\b|integrated|op.?amp", "ese-et/basic-electronics"), (r"basic electrical|dc circuit|transformer|machine|battery", "ese-et/basic-electrical"), (r"material|crystal|ceramic|magnetic|nano", "ese-et/materials-science"),
     (r"measurement|instrument|transducer|telemetry", "ese-et/measurements-instrumentation"), (r"network|two.?port|laplace|graph|wye|delta|theorem", "ese-et/network-theory"), (r"analog|digital|logic|boolean|flip|filter|converter|timer", "ese-et/analog-digital-circuits"),
     (r"communication|modulation|am\b|fm\b|pcm|noise|information theory|tdma|cdma|ask|fsk|psk|optical", "ese-et/communication-systems"), (r"control|signal|stability|bode|nyquist|routh", "ese-et/control-systems"),
@@ -141,11 +143,15 @@ AF_ME = R(
     (r"engine|power plant|refrigerat|air.?condition|boiler", "afcat-me/ic-engines-power"), (r"aerodynamic|aircraft|flight|propulsion|aerospace", "afcat-me/aerodynamics"), (r"mathematics|physics|drawing|graphics", "afcat-me/maths-physics-drawing"),
 )
 AF_CS = R(
+    (r"linux|unix|windows|operating", "afcat-cs/operating-systems"), (r"system analysis|management information|software|automation", "afcat-cs/software-engineering-toc"), (r"hardware|fundamentals|electronic principles", "afcat-cs/digital-logic-architecture"),
+    (r"artificial intelligence", "afcat-cs/software-engineering-toc"),
     (r"data structure|algorithm|sorting|tree|graph|stack|queue|linked list|complexity", "afcat-cs/data-structures-algorithms"), (r"operating system|process|scheduling|deadlock|memory management|paging", "afcat-cs/operating-systems"),
     (r"database|dbms|sql|normali|transaction|er model", "afcat-cs/dbms"), (r"network|osi|tcp|routing|protocol|security", "afcat-cs/computer-networks"), (r"programming|c\+\+|\bc\b|java|python|object.?oriented|oop", "afcat-cs/programming-languages"),
     (r"software engineering|sdlc|testing|automata|compiler|formal language|theory of computation", "afcat-cs/software-engineering-toc"), (r"digital|logic|boolean|architecture|organi[sz]ation|cpu|microprocessor", "afcat-cs/digital-logic-architecture"),
 )
 AF_EE = R(
+    (r"ohm|voltage|current|resistance|capacitor|inductor|alternating|energy and power|branch loop|filters|three phase|quantities and units|magnetism|electromagnetism|passive", "afcat-ee/circuits-networks"),
+    (r"electromagnetic field|radio receiver|materials and components", "afcat-ee/communication-em"),
     (r"circuit|network|theorem|transient|resonance", "afcat-ee/circuits-networks"), (r"machine|transformer|motor|generator|power system|transmission|switchgear|protection", "afcat-ee/machines-power"), (r"measure|instrument|transducer|bridge", "afcat-ee/measurements"),
     (r"control|transfer function|stability|bode|nyquist", "afcat-ee/control-systems"), (r"analog|diode|transistor|amplifier|op.?amp|oscillator|power electronic", "afcat-ee/analog-electronics"), (r"digital|logic|flip|counter|microprocessor|memory", "afcat-ee/digital-microprocessors"),
     (r"communication|microwave|antenna|wave|telecom|modulation", "afcat-ee/communication-em"),
@@ -282,7 +288,8 @@ def examveda_labels(pool, site="examveda"):
         if lab:
             out[f.stem] = with_sub(lab, name)
         else:
-            sub = {"eng": "def-eng", "gk": "", "rea": "def-rea", "cds-math": "cds-math"}.get(dom)  # subject only: the classifier picks the chapter
+            sub = {"eng": "def-eng", "gk": "", "rea": "def-rea", "cds-math": "cds-math", "afcat-me": "afcat-me", "afcat-ee": "afcat-ee", "afcat-cs": "afcat-cs", "ese-ce": "ese-ce", "ese-me": "ese-me",
+                   "ese-ee": "ese-ee", "ese-et": "ese-et"}.get(dom)  # subject only: the classifier picks the chapter
             if sub:
                 out[f.stem] = sub
             miss[(cat, name[:40])] += 1
@@ -292,9 +299,30 @@ def examveda_labels(pool, site="examveda"):
         print("   ", c, n)
 
 
-if __name__ == "__main__" and ("--examveda" in sys.argv or "--indiabix" in sys.argv):
+IASBABA_SUBJECT = [(r"polity|governance", "gs-pol"), (r"econom", "gs-eco"), (r"art\s*&?\s*culture|culture", "gs-his/art-culture"), (r"histor", "gs-his"), (r"geograph", "gs-geo"), (r"environment|ecology", "gs-env"),
+                   (r"sci(ence)?\s*&?\s*tech|science|technology", "gs-sci"), (r"csat", "csat"), (r"international|\bir\b", "gs-cur/international-affairs"), (r"current affairs", "gs-cur/national-affairs")]
+
+
+def iasbaba_labels(pool):
+    """IASbaba posts are titled by subject ("... POLITY [Day 44]", "... ENVIRONMENT and SCI-TECH ..."): subject-only label (the classifier picks the chapter); mixed titles stay unlabelled."""
+    out = {}
+    for f in sorted((REPO / f"sources/web/iasbaba/{pool}").glob("*.json")):
+        if f.name.startswith("_"):
+            continue
+        title = json.loads(f.read_text())["title"]
+        hits = [lab for rx, lab in IASBABA_SUBJECT if re.search(rx, title, re.I)]
+        if len(hits) == 1 or (hits and len({h.split("/")[0] for h in hits}) == 1):
+            out[f.stem] = hits[0]
+    (REPO / f"sources/web/iasbaba/{pool}.labels.json").write_text(json.dumps(out))
+    print(f"iasbaba {pool}: {len(out)} posts labelled")
+
+
+if __name__ == "__main__" and ("--examveda" in sys.argv or "--indiabix" in sys.argv or "--iasbaba" in sys.argv):
     for pool in [a for a in sys.argv[1:] if not a.startswith("--")]:
-        examveda_labels(pool, "indiabix" if "--indiabix" in sys.argv else "examveda")
+        if "--iasbaba" in sys.argv:
+            iasbaba_labels(pool)
+        else:
+            examveda_labels(pool, "indiabix" if "--indiabix" in sys.argv else "examveda")
     sys.exit(0)
 
 

@@ -24,7 +24,6 @@ KINDS = {
 PATTERNS = [
     (re.compile(r"NDA (I{1,2}) - Mathematics Question Paper (\d{4})"), "nda", "maths"), (re.compile(r"NDA (I{1,2}) - English & General Ability (\d{4})"), "nda", "gat"),
     (re.compile(r"CDS (I{1,2}) - (English|General Knowledge|Mathematics) Previous Year Question Paper (\d{4})"), "cds", None),
-    (re.compile(r"UPSC Prelims Past Year (?:Paper )?(\d{4}): Paper 2 \(CSAT\)"), "upsc_cse", "csat"),
 ]
 _T = {}
 
@@ -56,7 +55,7 @@ def parse(title):
 
 def build():
     n_papers = 0
-    for pool in ("nda", "cds", "upsc_cse"):
+    for pool in ("nda", "cds"):  # (UPSC CSAT: the full papers come from SuperKalam, tools/papers/pyq_web_superkalam.py)
         for f in sorted((REPO / f"sources/web/edurev/pyq_{pool}").glob("*.json")):
             d = json.loads(f.read_text())
             p = parse(d["title"])

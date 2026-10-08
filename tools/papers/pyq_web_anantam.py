@@ -63,6 +63,9 @@ def build():
                 "license": "UPSC question paper (public document) as published, with answer key and explanations from Anantam IAS (AI use permitted by its robots.txt); reproduced for education",
                 "sections": [{"id": "gs", "name": "General Studies Paper I", "group": "General Studies", "type": "mcq"}], "negative_fraction": {"mcq": 1 / 3},
                 "extraction": "scraped from static HTML (tools/scrape_anantam.py --pyq), site key trusted, tagged by tools/defence_labels.py + zero-shot Tagger"}
+        if len(qs) < 100:  # fewer than the real 100 questions: a partial paper, marks and time scaled (never presented as the full mock)
+            meta.update(partial=True, real_paper_questions=100, total_marks=2 * len(qs), duration_min=round(120 * len(qs) / 100))
+            meta["label"] += f" · {len(qs)} of 100 questions"
         (out_dir / f"{year}p1.json").write_text(json.dumps({"meta": meta, "questions": qs}, indent=1, ensure_ascii=False))
         print(year, len(qs), "questions")
 
