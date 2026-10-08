@@ -43,7 +43,7 @@ SSC = {"ssc_cgl", "ssc_je"}
 # Civil-services / defence pools (tools/add_defence.py): a source's pool is the exam it was written for; the question is tagged for the exams of its CHAPTER (chapter.exams) that share that
 # pool's difficulty tier: UPSC-level sources feed CSE / UPPSC / CAPF, defence-level sources (NDA / CDS / AFCAT) feed the defence exams; ESE and UPPSC-only stay alone.
 DEFENCE = {"upsc_cse", "uppsc_pcs", "upsc_ese", "cds", "nda", "capf_ac", "afcat"}
-DEFENCE_SHARE = {"upsc_cse": {"upsc_cse", "uppsc_pcs", "capf_ac"}, "uppsc_pcs": {"uppsc_pcs"}, "upsc_ese": {"upsc_ese"},
+DEFENCE_SHARE = {"upsc_cse": {"upsc_cse", "uppsc_pcs", "capf_ac"}, "uppsc_pcs": {"uppsc_pcs", "upsc_cse"},  # (UPPSC's sources are the UPSC-level NCERT / Laxmikanth / mock courses; gs-up chapters stay UPPSC-only) "upsc_ese": {"upsc_ese"},
                  "nda": {"nda", "cds", "afcat", "capf_ac"}, "cds": {"nda", "cds", "afcat", "capf_ac"}, "afcat": {"nda", "cds", "afcat", "capf_ac"}, "capf_ac": {"nda", "cds", "afcat", "capf_ac", "upsc_cse", "uppsc_pcs"}}
 BULK = SSC | DEFENCE  # big pools: sketch-based near-duplicate check, keep-everything stem lengths, source explanations cleaned like SSC's
 FIG = re.compile(r"\b(figure|diagram|graph|pedigree|picture|image|shown below|as shown|the above|table (below|given)|in the table|following (structure|scheme|curve|plot|table|reaction)|plot)\b", re.I)

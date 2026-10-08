@@ -11,7 +11,8 @@ pool = sys.argv[1]
 shard, n = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (0, 1)
 d = json.loads((REPO / "sources/syllabus/defence/edurev_tests.json").read_text())[pool]
 have = {p.stem for p in (REPO / f"sources/web/edurev/{pool}").glob("*.json")}
-ids = sorted({i for c in d.values() for t in c.values() for i in t["tests"]} - have, key=int)[shard::n]
+SKIP_COURSES = {"20144"}  # "Famous Books ... Summary Tests": quizzes on books (1,942 tests), not on the exam syllabus
+ids = sorted({i for slug, c in d.items() if slug.split("_")[0] not in SKIP_COURSES for t in c.values() for i in t["tests"]} - have, key=int)[shard::n]
 print(pool, "shard", shard, "of", n, ":", len(ids), "tests", flush=True)
 for i in range(0, len(ids), 40):  # chunks: one process per 40 tests keeps the output flowing
     subprocess.run([sys.executable, "-u", str(REPO / "tools/scrape_edurev.py"), pool, "--trust", *ids[i:i + 40]], check=False)

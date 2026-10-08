@@ -242,16 +242,29 @@ EV_DOMAIN = {  # (pool, category) -> rule domain or a fixed label ("=subject/cha
     ("cds", "arithmetic-ability"): "cds-math",
     ("upsc_ese", "civil-engineering"): "ese-ce", ("upsc_ese", "mechanical-engineering"): "ese-me", ("upsc_ese", "electrical-engineering"): "ese-ee", ("upsc_ese", "electronics-and-communications-engineering"): "ese-et",
     ("upsc_ese", "engineering-maths"): "=ese-gs/engineering-mathematics", ("upsc_ese", "computer-science"): "=ese-ee/computer-fundamentals",
+    ("afcat", "computer-fundamentals"): "afcat-cs", ("afcat", "database"): "=afcat-cs/dbms", ("afcat", "sql"): "=afcat-cs/dbms", ("afcat", "networking"): "=afcat-cs/computer-networks",
+    ("afcat", "c-program"): "=afcat-cs/programming-languages", ("afcat", "c-plus-plus-programming"): "=afcat-cs/programming-languages", ("afcat", "java-program"): "=afcat-cs/programming-languages",
+    ("afcat", "engineering-physics"): "=afcat-me/maths-physics-drawing",
+}
+IB_DOMAIN = {  # IndiaBIX categories
+    ("afcat", "general-knowledge"): "gk", ("afcat", "current-affairs"): "=gs-cur/national-affairs", ("afcat", "verbal-ability"): "eng", ("afcat", "verbal-reasoning"): "rea", ("afcat", "logical-reasoning"): "rea",
+    ("afcat", "non-verbal-reasoning"): "=def-rea/non-verbal-reasoning", ("afcat", "mechanical-engineering"): "afcat-me", ("afcat", "electrical-engineering"): "afcat-ee",
+    ("afcat", "electronics-and-communication-engineering"): "afcat-ee", ("afcat", "computer-science"): "afcat-cs", ("afcat", "database"): "=afcat-cs/dbms", ("afcat", "networking"): "=afcat-cs/computer-networks",
+    ("afcat", "c-programming"): "=afcat-cs/programming-languages", ("afcat", "cpp-programming"): "=afcat-cs/programming-languages", ("afcat", "java-programming"): "=afcat-cs/programming-languages",
+    ("capf_ac", "aptitude"): "=csat/numeracy", ("capf_ac", "data-interpretation"): "=csat/data-interpretation", ("capf_ac", "logical-reasoning"): "rea", ("cds", "aptitude"): "cds-math",
+    ("upsc_ese", "civil-engineering"): "ese-ce", ("upsc_ese", "mechanical-engineering"): "ese-me", ("upsc_ese", "electrical-engineering"): "ese-ee", ("upsc_ese", "electronics-and-communication-engineering"): "ese-et",
+    ("upsc_ese", "computer-science"): "=ese-ee/computer-fundamentals",
 }
 CAPF_LOGIC = re.compile(r"syllogism|argument|assumption|statement|conclusion|cause|decision|course of action|inference|deduction|venn|reason", re.I)
 
 
-def examveda_labels(pool):
+def examveda_labels(pool, site="examveda"):
     out, miss = {}, Counter()
-    for f in sorted((REPO / f"sources/web/examveda/{pool}").glob("*.json")):
+    table = EV_DOMAIN if site == "examveda" else IB_DOMAIN
+    for f in sorted((REPO / f"sources/web/{site}/{pool}").glob("*.json")):
         cat, _, topic = f.stem.partition("__")
         cat = cat.removeprefix("mcq-question-on-")
-        dom = EV_DOMAIN.get((pool, cat))
+        dom = table.get((pool, cat))
         if dom is None:
             continue
         name = topic.replace("-", " ")
@@ -273,15 +286,15 @@ def examveda_labels(pool):
             if sub:
                 out[f.stem] = sub
             miss[(cat, name[:40])] += 1
-    (REPO / f"sources/web/examveda/{pool}.labels.json").write_text(json.dumps(out))
-    print(f"examveda {pool}: {len(out)} topic files labelled; topics without a chapter rule: {sum(miss.values())}")
+    (REPO / f"sources/web/{site}/{pool}.labels.json").write_text(json.dumps(out))
+    print(f"{site} {pool}: {len(out)} topic files labelled; topics without a chapter rule: {sum(miss.values())}")
     for (c, n), k in miss.most_common(25):
         print("   ", c, n)
 
 
-if __name__ == "__main__" and "--examveda" in sys.argv:
+if __name__ == "__main__" and ("--examveda" in sys.argv or "--indiabix" in sys.argv):
     for pool in [a for a in sys.argv[1:] if not a.startswith("--")]:
-        examveda_labels(pool)
+        examveda_labels(pool, "indiabix" if "--indiabix" in sys.argv else "examveda")
     sys.exit(0)
 
 
