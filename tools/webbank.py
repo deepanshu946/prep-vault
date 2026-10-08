@@ -336,7 +336,7 @@ def _audit(exam, pool, label_of, folds=5):
     """Cross-fitted check of the source's own labels (EduRev / Examveda topics are sometimes wrong: a biology question filed under reasoning). Every exact-labelled question is
     classified by a model trained on the OTHER folds' labels; a confident disagreement on the subject (margin >= 0.5) or on the chapter (>= 1.0) means the label or the question is
     off-syllabus for this chapter, so it is not published. Returns the keys to drop."""
-    ex = [(f"{e[0]}#{e[1]}", e) for e in pool if (label_of(e[0], e[1]) or "").count("/") == 1]
+    ex = [(f"{e[0]}#{e[1]}", e) for e in pool if (label_of(e[0], e[1]) or "").count("/") == 1 or (exam in DEFENCE and label_of(e[0], e[1]) not in (None, "", "-") and "/" not in label_of(e[0], e[1]))]  # defence: subject-only labels too
     text = lambda e: e[2]["stem"] + "\n" + "\n".join(e[2]["options"] or [])
     lab = lambda e: label_of(e[0], e[1]).split("/")
     extra = _cgl_subject_sample() if exam == "ssc_je" else []  # JE: engineering vs the shared reasoning / GA / English / maths
@@ -345,12 +345,12 @@ def _audit(exam, pool, label_of, folds=5):
         test, train = [x for i, x in enumerate(ex) if i % folds == f], [x for i, x in enumerate(ex) if i % folds != f]
         sg = [(text(e), "all", lab(e)[0], "x") for _, e in train] + [(t, "all", s, "x") for t, s in extra]
         r = embed_classify(exam, [(k, "all", text(e)) for k, e in test], extra_gold=sg, bootstrap=False)
-        cg = [(text(e), lab(e)[0], lab(e)[1], _first_sub(*lab(e))) for _, e in train if _first_sub(*lab(e))]
-        c = embed_classify(exam, [(k, lab(e)[0], text(e)) for k, e in test], extra_gold=cg, bootstrap=False)
+        cg = [(text(e), lab(e)[0], lab(e)[1], _first_sub(*lab(e))) for _, e in train if len(lab(e)) == 2 and _first_sub(*lab(e))]
+        c = embed_classify(exam, [(k, lab(e)[0], text(e)) for k, e in test if len(lab(e)) == 2], extra_gold=cg, bootstrap=False)
         for k, e in test:
-            s_, c_ = lab(e)
+            s_, c_ = (lab(e) + [None])[:2]
             x, y = r.get(k) or {}, c.get(k) or {}
-            if (x.get("chapter") and x["chapter"] != s_ and x.get("margin", 0) >= 0.5) or (y.get("chapter") and y["chapter"] != c_ and y.get("margin", 0) >= 1.0):
+            if (x.get("chapter") and x["chapter"] != s_ and x.get("margin", 0) >= 0.5) or (c_ and y.get("chapter") and y["chapter"] != c_ and y.get("margin", 0) >= 1.0):
                 bad.add(k)
         print(f"{exam}: audit fold {f + 1}/{folds}: {len(bad)} flagged so far", file=sys.stderr)
     return bad
@@ -448,7 +448,7 @@ def select(exam):
         pool = [e for e in pool if subject_of(e[0], e[1]) in ("ssc-ce", "ssc-ee", "ssc-me") or _qid(exam, e[0], e[1]) in prev]  # (a published one stays, even if it was mis-filed)
     pool = [e for e in pool if subject_of(e[0], e[1]) and label_of(e[0], e[1]) != "-" and (not repeats_pyq(e[2]) or _qid(exam, e[0], e[1]) in prev)]  # (a published one stays even if a PYQ merged later repeats it)  # label "" = page outside the syllabus: kept, flagged off_syllabus; label "-" = excluded (tools/ssc_labels.py)  # unknown subject / PYQ repeat: not tagged, not published
     print(f"{exam}: {len(pool)} candidates after subject + PYQ filters", file=sys.stderr)
-    if exam in SSC:
+    if exam in BULK:
         flagged = _audit(exam, pool, label_of)
         pool = [e for e in pool if f"{e[0]}#{e[1]}" not in flagged or _qid(exam, e[0], e[1]) in prev]  # (published ones stay)
         print(f"{exam}: audit dropped {len(flagged)} questions whose source label disagrees with their content", file=sys.stderr)
@@ -497,7 +497,7 @@ def select(exam):
             t = _full_tag(subject, e["chapter"], e["subtopic"])
         else:
             t = zs.tag(q["stem"], q["options"], subject=subject).tag
-        if exam == "cat" and t and lab not in SUBS:  # chapter is fixed (title label / embedding): subtopic from the keyword rules of that chapter only
+        if (exam == "cat" or exam in DEFENCE) and t and lab not in SUBS:  # chapter is fixed (title label / embedding): subtopic from the keyword rules of that chapter only
             t = _refine_sub(exam, t, q)
         if t and t in SUBS:
             tagged.append((site, k, q, t))
@@ -564,7 +564,10 @@ def _refine_sub(exam, t, q):
     if sum(1 for s in SUBS_LIST if s.startswith(ch + "/")) < 2:
         return t
     if ch not in _CH_TAGGERS:
-        _CH_TAGGERS[ch] = Tagger(exam, chapters=[ch])
+        try:
+            _CH_TAGGERS[ch] = Tagger(exam, chapters=[ch])
+        except Exception:  # chapter outside this pool's syllabus (a source label pointing at another exam's chapter): keep the tag as is
+            return t
     r = _CH_TAGGERS[ch].tag(q["stem"], q["options"], subject=ch.split("/")[0])
     return r.tag if r.tag in SUBS else t
 

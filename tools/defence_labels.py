@@ -18,15 +18,17 @@ def R(*pairs):
 
 
 GK = R(  # UPSC-level General Studies and the GK of NDA / CDS / AFCAT / CAPF
+    (r"abbreviation|first in (india|world)|important (dates|days)|days of the year|capitals?\b|currenc|headquarter|epithet|sobriquet|foundation day|national (symbol|insignia|animal|bird|flower|emblem)|insignia|renamed|superlatives|fathers? of|famous (institutions|tourist|sobriquets)|monuments? of|crematorium|newspapers|who is who|static gk|miscellan", "gs-cur/static-gk"),
+    (r"award|honou?rs|prize|nobel|bharat ratna|padma|\bsports?\b|olympic|trophies|cricket|football|books? and (their )?authors?|persons? in news|personalit", "gs-cur/awards-sports"),
     (r"world history|french revolution|russian revolution|american (war|revolution)|world war|cold war|industrial revolution|renaissance|league of nations|fascis|nazi|decoloni[sz]ation", "gs-his/world-history"),
-    (r"ancient|indus|harappa|vedic|maurya|gupta|buddh|jain|sangam|mahajanapada|prehistor|post.?maurya|satavahana|kushan", "gs-his/ancient-history"),
+    (r"ancient|\bindus\b|harappa|vedic|maurya|gupta|buddh|jain|sangam|mahajanapada|prehistor|post.?maurya|satavahana|kushan", "gs-his/ancient-history"),
     (r"medieval|sultanate|mughal|vijayanagar|bahmani|bhakti|sufi|maratha|chola|rajput|delhi sultan|shivaji", "gs-his/medieval-history"),
     (r"modern|british|1857|revolt|freedom|national movement|congress|gandhi|swadeshi|partition|governor.general|viceroy|reform movement|socio.?religious|revolutionar|independence|east india|expansion of|constitutional development|regulating act|charter act|subhas|bose|nehru report|cripps|simon|round table|quit india|non.?cooperation|civil disobedience|tilak|gokhale", "gs-his/modern-history"),
-    (r"art|culture|architect|paint|dance|music|festival|folk|heritage|unesco|literature|monument|temple|tourist|handicraft|\bfairs?\b|sculpture|theatre|puppet|cinema|religion|language|classical|sanskrit|stupa|cave|museum", "gs-his/art-culture"),
+    (r"\bart\b|culture|architect|paint|dance|music|festival|folk|heritage|unesco|literature|monument|temple|tourist|handicraft|\bfairs?\b|sculpture|theatre|puppet|cinema|religion|language|classical|sanskrit|stupa|cave|museum", "gs-his/art-culture"),
     (r"^(indian )?history|^medieval|^modern", "gs-his"),
     (r"geomorph|climatolog|atmosphere|ocean|\bearth\b|solar|latitude|longitude|rocks?\b|volcan|earthquake|weather|winds?\b|tides?\b|currents?\b|insolation|cyclone|physical geography|landform|interior of the earth|plate tectonic|biogeograph|time zone|\bmotions?\b|lithosphere|hydrosphere|weathering|geographical (discover|epithet)", "gs-geo/physical-geography"),
-    (r"himalaya|drainage|river|monsoon|plateau|plains|coast|island|\bsoils?\b|vegetation|forests? (in|of) india|minerals?|mining|irrigation|census|population|urban|cropping|crops|agriculture in india|industries|transport|ports|india.*geography|geography.*india|indian geography|physiograph|climate (of|in) india|national highway|railway|waterway", "gs-geo/indian-geography"),
-    (r"world|continent|countries|desert|lakes?\b|straits?|canal|\bmaps?\b|mountains?|volcano|europe|asia|africa|america|australia|antarctic|arctic|islands|capitals?|boundar", "gs-geo/world-geography"),
+    (r"himalaya|drainage|river|monsoon|plateau|plains|coast|island|\bsoils?\b|vegetation|forests? (in|of) india|minerals?|mining|irrigation|census|population|urban|cropping|crops|agriculture in india|transport|\bports\b|india.*geography|geography.*india|indian geography|physiograph|climate (of|in) india|national highway|railway|waterway", "gs-geo/indian-geography"),
+    (r"world (geography|map|political|physical|regional)|continent|countries|desert|lakes?\b|straits?|canal|\bmaps?\b|mountains?|europe|\basia\b|africa|america|australia|antarctic|arctic|boundar", "gs-geo/world-geography"),
     (r"^geography|^climate$", "gs-geo"),
     (r"constitution|preamble|citizenship|schedule|basic structure|constituent assembly", "gs-pol/constitution"),
     (r"fundamental|directive|duties|rights|dpsp|writ", "gs-pol/rights-dpsp"),
@@ -39,7 +41,7 @@ GK = R(  # UPSC-level General Studies and the GK of NDA / CDS / AFCAT / CAPF
     (r"polity|civics|indian polity", "gs-pol"),
     (r"budget|\btax|gst|fiscal|subsid|public (finance|debt)|frbm|revenue|deficit|finance bill", "gs-eco/public-finance"),
     (r"bank|\brbi\b|monetary|inflation|money|capital market|insurance|stock|securities|nbfc|sebi|credit|currency|financial (market|system|institution)|mutual fund|payment", "gs-eco/money-banking-inflation"),
-    (r"trade|balance of payment|\bbop\b|forex|foreign exchange|\bfdi\b|\bwto\b|\bimf\b|world bank|external sector|export|import|international economic|gatt|brics bank|ndb|adb", "gs-eco/external-sector"),
+    (r"\btrade\b|balance of payment|\bbop\b|forex|foreign exchange|\bfdi\b|\bwto\b|\bimf\b|world bank|external sector|\bexports?\b|\bimports?\b|international economic|\bgatt\b|\bndb\b|\badb\b", "gs-eco/external-sector"),
     (r"gdp|national income|economic growth|\bgnp\b|growth and development|business cycle|measurement of", "gs-eco/national-income-growth"),
     (r"planning|five.?year|reforms|economic (basics|concepts|system)|demand|supply|elasticity|microeconomics|macroeconomics|market (structure|form)|basic concepts|sectors of|mixed economy|production|cost and", "gs-eco/economy-basics-planning"),
     (r"agricultur|industr|msme|infrastructure|energy|food security|\bpds\b|land reform|green revolution|livestock|fisher|dairy|irrigation|power sector|\bpetroleum|\bcoal\b", "gs-eco/agri-industry-infra"),
@@ -162,6 +164,14 @@ COURSE_DOMAIN = {
 # mock-series topics: a topic named like a subject gives the subject only (the classifier picks the chapter); "mock" / "full" topics stay unlabelled
 SUBJECT_ONLY = R((r"^english|verbal", "def-eng"), (r"^(elementary )?math|numerical", ""), (r"^physics", "gs-sci/physics"), (r"^chemistry", "gs-sci/chemistry"), (r"^biology", "gs-sci/biology"),
                  (r"^general science", "gs-sci"), (r"^geography", "gs-geo"), (r"^(indian )?history|^medieval|^modern", "gs-his"), (r"^polity", "gs-pol"), (r"^economy|^economics", "gs-eco"), (r"^environment", "gs-env"))
+COURSE_DEFAULT = {  # a course whose subject is known: topics that name no chapter ("Class 12", "Laxmikanth: Summary & Tests") still get the subject
+    "35901": "gs-his", "38143": "gs-pol", "38249": "gs-geo", "38329": "gs-eco", "38426": "gs-sci", "38463": "gs-env",
+    "9886": "gs-pol", "9980": "gs-geo", "8552": "gs-his", "6186": "gs-env", "10392": "gs-sci", "11322": "gs-eco", "46537": "gs-eco/social-sector", "7540": "gs-pol", "7776": "gs-his", "7777": "gs-geo",
+    "7778": "gs-his/art-culture", "26475": "gs-pol", "34562": "gs-geo", "34610": "gs-env", "19939": "gs-his/art-culture", "19966": "gs-his/modern-history", "24116": "gs-geo", "24122": "gs-eco",
+    "24145": "gs-pol", "24155": "gs-his", "24156": "gs-env", "24228": "gs-sci", "126249": "gs-pol", "126521": "gs-his", "127035": "gs-eco", "164596": "gs-pol",
+    "39354": "nda-math", "39390": "def-eng", "39439": "def-eng", "39480": "cds-math", "39565": "cds-math", "39613": "def-rea", "39732": "def-eng", "68901": "csat/numeracy", "68991": "csat", "40117": "gs-sci",
+    "87683": "ese-ce", "88628": "ese-me",
+}
 EXCLUDE = re.compile(r"notification|preparation tips|how to|syllabus|exam pattern|study plan|strategy|interview|ssb|psychology test", re.I)
 
 
@@ -175,7 +185,7 @@ def label(pool, slug, topic_name, test_title):
         for rx, lab in RULES[dom]:
             if rx.search(topic_name) or (rx.search(test_title) and not re.search(r"\btest\s*\d+$|\bmock\b", test_title, re.I)):
                 return None if lab == "-?" else lab
-        return None
+        return COURSE_DEFAULT.get(num)
     for rx, lab in SUBJECT_ONLY:  # mock-series courses
         if rx.search(topic_name) and lab:
             return lab
