@@ -648,7 +648,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .acct .avatar[aria-expanded="true"]{outline:2px solid var(--accent);outline-offset:2px}
 .acct-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:40;min-width:230px;
   background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);
-  padding:6px;display:flex;flex-direction:column;gap:2px}
+  padding:6px;display:flex;flex-direction:column;gap:2px;max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}
 .acct-who{display:flex;flex-direction:column;gap:2px;padding:9px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .acct-who b{font-size:14px}
 .acct-who span{font-size:12.5px;color:var(--muted);line-height:1.4}
