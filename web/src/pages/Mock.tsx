@@ -299,7 +299,7 @@ export function Mock() {
           {hasCalculator(examId) && <button className={`btn sm${calcOpen ? ' on' : ''}`} onClick={() => setCalcOpen(!calcOpen)} aria-pressed={calcOpen} aria-label="Calculator"><span className="calc-long">Calculator</span><span className="calc-short" aria-hidden="true">Calc</span></button>}
           <span className="fine">{plan ? `${sec.name} time left` : 'Time left'}</span>
           <span className={`t mono ${(plan ? secLeft : left) < 300000 ? 'low' : ''}`} role="timer">{clock(plan ? secLeft : left)}</span>
-          {(!plan || openIdx === plan.length - 1) && <button className="btn primary sm" onClick={() => setConfirm(true)}>Submit</button>}
+          <button className="btn primary sm" onClick={() => setConfirm(true)}>Submit</button>
         </div>
       </div>
       {groups.length > 0 && (
@@ -352,7 +352,7 @@ export function Mock() {
         <div className="modal-back" onClick={(e) => e.target === e.currentTarget && setConfirm(false)}>
           <div className="modal" role="dialog" aria-modal="true" aria-labelledby="sub-t">
             <h3 id="sub-t" style={{ fontSize: 19 }}>Submit {title}?</h3>
-            <p className="muted" style={{ fontSize: 14 }}>You still have <b className="mono" style={{ color: 'var(--ink)' }}>{clock(left)}</b>. After submitting you can't change answers.</p>
+            <p className="muted" style={{ fontSize: 14 }}>You still have <b className="mono" style={{ color: 'var(--ink)' }}>{clock(left)}</b>. After submitting you can't change answers.{plan && openIdx < plan.length - 1 ? ' The sections that have not opened yet will be left unattempted.' : ''}</p>
             <div className="tscroll"><table>
               <thead><tr><th>Section</th><th>Answered</th><th>Not answered</th><th>Marked</th><th>Not visited</th></tr></thead>
               <tbody>{secs.map((x) => { const c = counts(x.id); return <tr key={x.id}><td>{x.name}</td><td>{c.an}</td><td>{c.na}</td><td>{c.mr}</td><td>{c.nv}</td></tr> })}</tbody>
