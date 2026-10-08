@@ -1921,3 +1921,13 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 @media (min-width:1720px) and (min-height:501px){
   .ptool-row{grid-template-columns:fit-content(320px) minmax(220px,300px) auto minmax(0,1fr) auto auto;grid-template-areas:"title search presets . solved actions"}
 }
+
+/* Mocks toolbar: always ONE line on laptops/tablets: search | status tabs | (right) year + sort. The search box gives way first, then the status tabs scroll inside their own box. */
+@media (min-width:701px){
+  .ptool-row.mocks-row{display:flex;flex-wrap:nowrap;align-items:center;gap:12px}
+  .mocks-row .psearch{flex:1 1 220px;min-width:110px;max-width:300px;width:auto}
+  .mocks-row .presets{display:inline-flex;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+  .mocks-row .presets::-webkit-scrollbar{display:none}
+  .mocks-row .presets .chip{flex:none;padding:0 13px;white-space:nowrap}
+  .mocks-row .ptool-right{flex:none;margin-left:auto;flex-wrap:nowrap}
+}
