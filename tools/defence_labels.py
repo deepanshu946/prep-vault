@@ -18,7 +18,7 @@ def R(*pairs):
 
 
 GK = R(  # UPSC-level General Studies and the GK of NDA / CDS / AFCAT / CAPF
-    (r"abbreviation|first in (india|world)|important (dates|days)|days of the year|capitals?\b|currenc|headquarter|epithet|sobriquet|foundation day|national (symbol|insignia|animal|bird|flower|emblem)|insignia|renamed|superlatives|fathers? of|famous (institutions|tourist|sobriquets)|monuments? of|crematorium|newspapers|who is who|static gk|miscellan", "gs-cur/static-gk"),
+    (r"abbreviation|first in (india|world)|important (dates|days)|days of the year|capitals?\b|currenc|headquarter|epithet|sobriquet|foundation day|national (symbol|insignia|animal|bird|flower|emblem)|insignia|renamed|superlatives|fathers? of|famous (institutions|tourist|sobriquets)|monuments? of|crematorium|newspapers|who is who|static gk|miscellan|intelligence/detective|news agencies|seven wonders|legislatures of", "gs-cur/static-gk"),
     (r"award|honou?rs|prize|nobel|bharat ratna|padma|\bsports?\b|olympic|trophies|cricket|football|books? and (their )?authors?|persons? in news|personalit", "gs-cur/awards-sports"),
     (r"world history|french revolution|russian revolution|american (war|revolution)|world war|cold war|industrial revolution|renaissance|league of nations|fascis|nazi|decoloni[sz]ation", "gs-his/world-history"),
     (r"ancient|\bindus\b|harappa|vedic|maurya|gupta|buddh|jain|sangam|mahajanapada|prehistor|post.?maurya|satavahana|kushan", "gs-his/ancient-history"),
@@ -175,6 +175,24 @@ COURSE_DEFAULT = {  # a course whose subject is known: topics that name no chapt
 EXCLUDE = re.compile(r"notification|preparation tips|how to|syllabus|exam pattern|study plan|strategy|interview|ssb|psychology test", re.I)
 
 
+# chapter -> [(regex over the source's topic name / title, subtopic id)]: arithmetic topics name their subtopic exactly, so the label becomes a full tag (final, no guessing)
+SUB_MAP = {
+    "cds-math/arithmetic": [(r"train|speed|distance|boat|stream|race|circular track|motion", "unitary-method-time-and-distance"), (r"work|pipe|cistern|chain rule|wages", "time-and-work"), (r"percent", "percentages"),
+                            (r"interest|instalment|banker", "simple-and-compound-interest"), (r"profit|loss|discount", "profit-and-loss"), (r"ratio|proportion|variation|partnership", "ratio-proportion-and-variation"),
+                            (r"average|mixture|alligation|\bages?\b", "average-mixture-and-ages"), (r"unitary", "unitary-method-time-and-distance")],
+    "csat/numeracy": [(r"percent|ratio|proportion|partnership", "percentage-ratio-and-proportion"), (r"average|mixture|alligation|\bages?\b", "average-mixture-and-alligation"), (r"work|pipe|cistern|wages|chain rule", "time-work-and-wages"),
+                      (r"train|speed|distance|boat|stream|race|motion", "time-speed-and-distance"), (r"profit|loss|discount|interest|instalment|banker", "profit-loss-and-interest"), (r"algebra|equation|quadratic|linear|surd|indices|logarithm", "algebra-and-equations"),
+                      (r"geometry|mensuration|area|volume|triangle|circle|height", "geometry-and-mensuration"), (r"permutation|combination|probability|chance", "permutation-combination-and-probability"), (r"number|hcf|lcm|divisib|simplification|fraction|decimal|square|cube|root", "number-system-and-divisibility")],
+}
+
+
+def with_sub(lab, name):
+    for rx, sid in SUB_MAP.get(lab, []):
+        if re.search(rx, name, re.I):
+            return f"{lab}/{sid}"
+    return lab
+
+
 def label(pool, slug, topic_name, test_title):
     num = slug.split("_")[0]
     dom = COURSE_DOMAIN.get(num)
@@ -184,8 +202,9 @@ def label(pool, slug, topic_name, test_title):
     if dom:
         for rx, lab in RULES[dom]:
             if rx.search(topic_name) or (rx.search(test_title) and not re.search(r"\btest\s*\d+$|\bmock\b", test_title, re.I)):
-                return None if lab == "-?" else lab
-        return COURSE_DEFAULT.get(num)
+                return None if lab == "-?" else with_sub(lab, txt)
+        d = COURSE_DEFAULT.get(num)
+        return with_sub(d, txt) if d else None
     for rx, lab in SUBJECT_ONLY:  # mock-series courses
         if rx.search(topic_name) and lab:
             return lab
@@ -237,7 +256,7 @@ def examveda_labels(pool):
             continue
         name = topic.replace("-", " ")
         if dom.startswith("="):
-            out[f.stem] = dom[1:]
+            out[f.stem] = with_sub(dom[1:], name)
             continue
         lab = None
         if dom == "rea" and CAPF_LOGIC.search(name):
@@ -248,7 +267,7 @@ def examveda_labels(pool):
                     lab = None if l == "-?" else l
                     break
         if lab:
-            out[f.stem] = lab
+            out[f.stem] = with_sub(lab, name)
         else:
             sub = {"eng": "def-eng", "gk": "", "rea": "def-rea", "cds-math": "cds-math"}.get(dom)  # subject only: the classifier picks the chapter
             if sub:

@@ -159,6 +159,8 @@ def entries(site, exam):
             continue
         if isinstance(q["key"], list) and not q["key"]:
             continue
+        if exam in DEFENCE and re.search(r"[\u0900-\u097F]", q["stem"] + "".join(q["options"])):
+            continue  # Hindi-medium item: the bank is English, Hindi comes from the site's translate switch
         is_nat = not q["options"]
         if not is_nat and (not 2 <= len(q["options"]) <= 5 or (not isinstance(q["key"], list) and not expl_ok(q))):
             continue
@@ -350,7 +352,8 @@ def _audit(exam, pool, label_of, folds=5):
         for k, e in test:
             s_, c_ = (lab(e) + [None])[:2]
             x, y = r.get(k) or {}, c.get(k) or {}
-            if (x.get("chapter") and x["chapter"] != s_ and x.get("margin", 0) >= 0.5) or (c_ and y.get("chapter") and y["chapter"] != c_ and y.get("margin", 0) >= 1.0):
+            ts, tc = (0.4, 0.6) if exam in DEFENCE else (0.5, 1.0)  # defence pools: stricter (EduRev topic labels of the mock-style courses are looser than SSC's)
+            if (x.get("chapter") and x["chapter"] != s_ and x.get("margin", 0) >= ts) or (c_ and y.get("chapter") and y["chapter"] != c_ and y.get("margin", 0) >= tc):
                 bad.add(k)
         print(f"{exam}: audit fold {f + 1}/{folds}: {len(bad)} flagged so far", file=sys.stderr)
     return bad
