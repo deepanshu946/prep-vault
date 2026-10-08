@@ -333,5 +333,39 @@ def build():
     TAXO.write_text(json.dumps(T, indent=1, ensure_ascii=False) + "\n")
 
 
+CDS_PAPERS = [  # official CDS notice (Appendix I): English / General Knowledge / Elementary Mathematics, 100 marks and 2 hours each, one-third negative marking; OTA sits English + GK only.
+    # Question counts are the recent papers' (120 / 120 / 100): the notice states marks and time only.
+    {"name": "English (IMA, INA, AFA and OTA)", "duration_min": 120, "total_questions": 120, "total_marks": 100, "question_types": ["MCQ (4 options, single correct)"],
+     "marking": {"correct": 0.83, "wrong": "-1/3 of the question's marks", "unattempted": 0, "notes": "100 marks over 120 questions"}, "sections": []},
+    {"name": "General Knowledge (IMA, INA, AFA and OTA)", "duration_min": 120, "total_questions": 120, "total_marks": 100, "question_types": ["MCQ (4 options, single correct)"],
+     "marking": {"correct": 0.83, "wrong": "-1/3 of the question's marks", "unattempted": 0, "notes": "Set in Hindi as well as English"}, "sections": []},
+    {"name": "Elementary Mathematics (IMA, INA and AFA only)", "duration_min": 120, "total_questions": 100, "total_marks": 100, "question_types": ["MCQ (4 options, single correct)"],
+     "marking": {"correct": 1, "wrong": "-1/3 of the question's marks", "unattempted": 0, "notes": "Matriculation standard; no Mathematics paper for OTA; set in Hindi as well as English"}, "sections": []},
+]
+
+
+def update_exam_files():
+    """Exam pages: the syllabus (sections -> units = chapters -> topics = subtopics) comes from the same sections as the taxonomy, so the page and the practice sections cannot disagree."""
+    for e in EXAMS:
+        f = REPO / f"content/exams/{e}.json"
+        d = json.loads(f.read_text())
+        syl = []
+        for _, sec_name, paths in SECTIONS[e]:
+            units = []
+            for p in paths:
+                sid, cid = p.split("/")
+                chap = next(c for c in SUBJECTS[sid][1] if c["id"] == cid)
+                units.append({"name": chap["name"], "topics": list(chap["subtopics"].values())})
+            syl.append({"section": sec_name, "units": units})
+        d["syllabus"] = syl
+        d["syllabus_source"] = SOURCE[e]
+        if e == "cds":
+            d["pattern"]["papers"] = CDS_PAPERS
+            d["languages"] = ["English", "Hindi"]
+        f.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+        print("exam page", e, sum(len(u["topics"]) for s in syl for u in s["units"]), "topics")
+
+
 if __name__ == "__main__":
     build()
+    update_exam_files()
