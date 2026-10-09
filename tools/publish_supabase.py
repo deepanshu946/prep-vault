@@ -273,8 +273,13 @@ def check_public(local):
         print("[public] SKIPPED: set SUPABASE_ANON_KEY to test what the public key can read")
         return 1
     bad = 0
-    body, _ = rest("GET", "questions?select=id&limit=1", anon)
-    if json.loads(body):
+    try:
+        rows = json.loads(rest("GET", "questions?select=id&limit=1", anon)[0])
+    except SystemExit as e:  # rest() exits on an HTTP error: "permission denied for table questions" (42501) is the best outcome, the privilege itself is revoked
+        if "42501" not in str(e) and "permission denied" not in str(e):
+            raise
+        rows = []
+    if rows:
         print("[public] FAIL: the anon key can still read the questions table (run supabase/lock_questions.sql)")
         bad += 1
     locked = [r for r in local if not (r["free"] or r["free_mock"])]

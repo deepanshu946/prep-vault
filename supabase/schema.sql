@@ -33,6 +33,10 @@ alter table questions add column if not exists free_mock boolean not null defaul
 -- papers: metadata only, public. questions: NOT readable with the public key at all; the public goes through the view below.
 alter table papers enable row level security;
 alter table questions enable row level security;
+-- Supabase hands the public roles every privilege on every new table; row-level security is then the only thing between a visitor and the answers.
+-- The public views below run with their owner's rights and the Worker uses the service role, so neither needs the public roles on the table at all:
+-- take the privilege away too, so one stray policy can never open it.
+revoke all on questions from anon, authenticated;
 drop policy if exists "public read" on papers;
 -- NOTE: there is deliberately no policy on `questions`, so a fresh install has it closed. On a project that already served the old site
 -- (which read `questions` directly) the old "public read" policy is still there after running this file; supabase/lock_questions.sql
@@ -40,7 +44,7 @@ drop policy if exists "public read" on papers;
 create policy "public read" on papers for select using (true);
 
 -- What a viewer who has not unlocked a question gets instead of it: just enough to draw a locked row (id, type, number, tags). No stem, options, answer or solution.
-create or replace function public_doc(doc jsonb, free boolean, free_mock boolean) returns jsonb language sql immutable as $$
+create or replace function public_doc(doc jsonb, free boolean, free_mock boolean) returns jsonb language sql immutable set search_path = public as $$
   select case
     when free_mock then doc
     when free      then doc - 'solution'
@@ -58,7 +62,7 @@ grant select on questions_public to anon;
 
 -- What a LIST row needs and nothing more: no written solution (fetched when the student opens the question), none of the review/scrape bookkeeping,
 -- no empty image list. About 40% fewer bytes per question. Same lock rules as questions_public (it wraps public_doc).
-create or replace function list_doc(doc jsonb) returns jsonb language sql immutable as $$
+create or replace function list_doc(doc jsonb) returns jsonb language sql immutable set search_path = public as $$
   select (case when d->'images' = '[]'::jsonb then d - 'images' else d end) || '{"slim": true}'::jsonb  -- slim: the client fetches the full question (with its solution) when it is opened
   from (select doc - 'solution' - 'source_label' - 'auto_tag' - 'tag_margin' - 'tag_signal' - 'blind_check' - 'reviewed' - 'verification' as d) s
 $$;
@@ -138,6 +142,7 @@ create table if not exists entitlements (  -- exams a user bought: full access f
 alter table trials enable row level security;
 alter table payments enable row level security;
 alter table entitlements enable row level security;
+revoke all on trials, payments, entitlements from anon, authenticated; -- only the Worker (service role) touches these
 
 -- Live exam timeline (dates, status, notices): one row per exam, the whole content/live/<exam>.json as `doc`. Reference data like `papers`, so public
 -- read and nothing to unlock. Filled by tools/publish_exam_live.py; the site falls back to the copy shipped with the last deploy if this is unreachable.
