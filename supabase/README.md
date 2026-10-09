@@ -56,12 +56,11 @@ keeps working against the new function, but the new Worker needs the new functio
 A chapter used to download whole (`limit 1000 offset N`, full questions, 17 round trips for the biggest one). Now a list opens with its first 50 questions
 and reads the rest a page at a time:
 - **keyset paging**: `where seq > :last_seq order by seq limit 50` (the cost stays flat on page 400; `offset` made the database walk every earlier row);
-- **server-side filters**: subtopic (new `questions.subtopic` column + index), the exams being practised, pyq/bank;
+- **server-side filters**: subtopic (read from the doc through the chapter index; `optional_subtopic_index.sql` adds a dedicated index when there is room), the exams being practised, pyq/bank;
 - **list rows**: `questions_public_list` / `p_slim` drop the written solution and scrape bookkeeping (the page fetches the full question when it opens it);
 - **edge cache**: `/api/public-content` serves guests' pages (identical for everyone) from Cloudflare's cache for 5 minutes.
 
-Order: (1) run `schema.sql` in the SQL editor. Adding the generated `subtopic` column rewrites the table once (a minute or two on 273k rows; run it at a quiet
-hour). It drops the old `content_for` and creates one with extra arguments; the old Worker and site keep working against it. (2) Merge, so the Worker and site
+Order: (1) run `schema.sql` in the SQL editor. It rewrites no table and adds no data (safe near the Free plan's 0.5 GB). It drops the old `content_for` and creates one with extra arguments; the old Worker and site keep working against it. (2) Merge, so the Worker and site
 deploy. (3) Time it with `tools/bench_content.py` (public key only; run it once *before* step 1 for the "old" numbers).
 
 If the database still feels slow after this, check **Reports -> CPU** in Supabase: on a micro/nano instance holding 273k rows of large JSON, a pinned CPU

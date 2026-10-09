@@ -21,10 +21,8 @@ create table if not exists questions (
 create index if not exists questions_chapter on questions (subject, chapter, seq) where live;
 create index if not exists questions_exams on questions using gin (exams);
 create index if not exists questions_file on questions (file, seq);
--- Subtopic as a real column (generated from the doc, so the publisher needs no change): a student picking a subtopic in a 17k-question chapter
--- then reads a few hundred rows through this index instead of the whole chapter. NOTE: adding it rewrites the table once (a minute or two on 273k rows).
-alter table questions add column if not exists subtopic text generated always as (doc->>'subtopic') stored;
-create index if not exists questions_chapter_sub on questions (subject, chapter, subtopic, seq) where live;
+-- (Subtopic filtering reads doc->>'subtopic' through the chapter index above. A dedicated index is optional: supabase/optional_subtopic_index.sql.
+-- There is deliberately no new column: adding one rewrites the whole table, which needs free space the Free plan does not have.)
 
 -- Free preview, computed at publish time by tools/publish_supabase.py (free_flags); keep it in step with web/src/lib/paywall.ts.
 --   free      : one of the first FREE_QUESTIONS_PER_CHAPTER questions of its chapter for some exam -> readable by everyone, minus its written solution
@@ -65,7 +63,7 @@ create or replace function list_doc(doc jsonb) returns jsonb language sql immuta
   from (select doc - 'solution' - 'source_label' - 'auto_tag' - 'tag_margin' - 'tag_signal' - 'blind_check' - 'reviewed' - 'verification' as d) s
 $$;
 create or replace view questions_public_list as
-  select id, file, seq, subject, chapter, exams, live, subtopic, list_doc(public_doc(doc, free, free_mock)) as doc from questions;
+  select id, file, seq, subject, chapter, exams, live, doc->>'subtopic' as subtopic, list_doc(public_doc(doc, free, free_mock)) as doc from questions;
 grant select on questions_public_list to anon;
 
 -- Signed-in viewers: the Worker calls this with the service-role key (web/worker/index.ts, /api/content and /api/public-content). `everything` = trial
@@ -104,7 +102,7 @@ returns jsonb language sql stable security definer set search_path = public as $
       (select seq, doc, exams, free, free_mock from questions
         where p_subject is not null and p_chapter is not null and live and subject = p_subject and chapter = p_chapter
           and seq > coalesce(p_after, -1)
-          and (p_subtopics is null or subtopic = any(p_subtopics))
+          and (p_subtopics is null or doc->>'subtopic' = any(p_subtopics))
           and (p_exams is null or exams && p_exams)
           and (p_kind is null or (file like 'pyq/%') = (p_kind = 'pyq'))
         order by seq limit least(greatest(p_limit, 1), 1000) offset p_offset)
