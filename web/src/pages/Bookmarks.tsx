@@ -7,7 +7,7 @@ import { Select } from '../components/Select'
 import { Md } from '../components/Md'
 import { Empty } from '../components/Illustrations'
 import { ErrorState, shortName } from '../components/ui'
-import { bookmarkTag, chapterOf, examsOf, loadChapter, sourceTag } from '../lib/content'
+import { FROM_DB, bookmarkTag, chapterOf, examsOf, loadChapter, loadQuestion, sourceTag } from '../lib/content'
 import { hasFullAccess, unlockExamFor } from '../lib/paywall'
 import { isCorrect } from '../lib/scoring'
 import { useTitle } from '../lib/useTitle'
@@ -22,7 +22,8 @@ function Attempt({ b }: { b: Bookmark }) {
   const [resp, setResp] = useState<Response>(null)
   const [err, setErr] = useState('')
   const since = useRef(Date.now())
-  useEffect(() => { loadChapter(b.subject, b.chapter).then((qs) => setQ(qs.find((x) => x.id === b.qid) ?? null), (e) => setErr(e.message)) }, [b.qid])
+  // one question by id; only a build without a database has to load the whole chapter file to find it
+  useEffect(() => { (FROM_DB ? loadQuestion(b.qid) : loadChapter(b.subject, b.chapter).then((qs) => qs.find((x) => x.id === b.qid) ?? null)).then(setQ, (e) => setErr(e.message)) }, [b.qid])
   if (err) return <ErrorState title="Couldn't load this question" message={err} home={false} />
   if (q === undefined) return <div className="skel skel-card" role="status" aria-busy="true" aria-label="Loading question…" />
   if (!q) return <p className="muted">This question is no longer in the bank. <Link to={`/practice/${b.subject}/${b.chapter}`}>Open the chapter</Link></p>

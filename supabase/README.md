@@ -52,6 +52,21 @@ The Test series tab loads a test's exact questions with `/api/content?ids=a,b,c`
 `content_for` and creates one with a `p_ids` argument; safe to paste whole), **then** deploy the Worker. Order matters only in that direction: the old Worker
 keeps working against the new function, but the new Worker needs the new function for `?ids=`.
 
+## Fast chapter loading (one-time migration, 273k+ questions)
+A chapter used to download whole (`limit 1000 offset N`, full questions, 17 round trips for the biggest one). Now a list opens with its first 50 questions
+and reads the rest a page at a time:
+- **keyset paging**: `where seq > :last_seq order by seq limit 50` (the cost stays flat on page 400; `offset` made the database walk every earlier row);
+- **server-side filters**: subtopic (new `questions.subtopic` column + index), the exams being practised, pyq/bank;
+- **list rows**: `questions_public_list` / `p_slim` drop the written solution and scrape bookkeeping (the page fetches the full question when it opens it);
+- **edge cache**: `/api/public-content` serves guests' pages (identical for everyone) from Cloudflare's cache for 5 minutes.
+
+Order: (1) run `schema.sql` in the SQL editor. Adding the generated `subtopic` column rewrites the table once (a minute or two on 273k rows; run it at a quiet
+hour). It drops the old `content_for` and creates one with extra arguments; the old Worker and site keep working against it. (2) Merge, so the Worker and site
+deploy. (3) Time it with `tools/bench_content.py` (public key only; run it once *before* step 1 for the "old" numbers).
+
+If the database still feels slow after this, check **Reports -> CPU** in Supabase: on a micro/nano instance holding 273k rows of large JSON, a pinned CPU
+makes every query slow whatever the indexes. Upgrading the compute size (Small or Medium) is the fastest fix and needs no code.
+
 ## Switch the site over
 Set in the Cloudflare build environment: `VITE_CONTENT_SOURCE=supabase`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
 (the anon key is public by design; after the LOCK step it can read only the `questions_public` view, where locked questions are stubs),

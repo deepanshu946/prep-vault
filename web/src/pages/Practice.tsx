@@ -9,7 +9,7 @@ import { Md } from '../components/Md'
 import { hasPractice } from '../lib/exams'
 import { LIST_QUERY } from '../lib/viewport'
 import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
-import { chapterOf, examsOf, kindOf, loadChapter, plain, sourceTag, stemPreview } from '../lib/content'
+import { FROM_DB, chapterFeed, chapterOf, examsOf, kindOf, loadQuestion, plain, sourceTag, stemPreview, type Feed } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, fmtDur, latestByQ, pct } from '../lib/stats'
 import { revisionQueue } from '../lib/revision'
@@ -185,8 +185,11 @@ export function PracticeKind({ kind }: { kind: Kind }) {
 }
 
 /** Rows rendered per page in the question list; each row parses markdown+KaTeX, so long lists (chapters/sections can
- * run into the thousands) render this many at a time instead of freezing the tab on navigation. "Load more" grows it. */
-const PAGE_SIZE = 100
+ * run into the thousands) render this many at a time instead of freezing the tab on navigation. "Load more" grows it.
+ * It is also how many questions one request fetches: a list opens with its first page and gets the next as the student nears the end. */
+const PAGE_SIZE = 50
+/** Rows per request when the whole scope is needed (a filter or sort that only the browser can apply): fewer, bigger round trips. */
+const BULK = 1000
 const TYPES = ['mcq', 'msq', 'nat'] as const
 const TAG_FILTERS: [string, string][] = [['confused', 'Confused'], ['revisit', 'Revisit'], ['note', 'Has a note']]
 
@@ -310,6 +313,9 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const { index, data, addAttempts, toggleBookmark, saveNote, report } = useApp()
   const targets = useTargets()
   const [qs, setQs] = useState<Q[] | null>(null)
+  const [done, setDone] = useState(false) // every question of the scope is in `qs` (a list is read a page at a time, see chapterFeed)
+  const feed = useRef<Feed | null>(null)
+  const busy = useRef<Feed | null>(null) // the feed that has a request in flight: one at a time
   const [err, setErr] = useState('')
   const [resp, setResp] = useState<Response>(null)
   const [showFilters, setShowFilters] = useState(false)
@@ -330,14 +336,6 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const scopeKey = chs.map((c) => `${c.subject}/${c.ch.id}`).join(',')
   const chOf = (q: Q) => chs.find((c) => c.subject === q.subject && c.ch.id === q.chapter)
 
-  useEffect(() => {
-    if (!index) return
-    setQs(null)
-    // chapters with no questions yet have no file
-    const withQs = chs.filter((c) => Object.values(index.counts).some((n) => n[`${c.subject}/${c.ch.id}`]))
-    Promise.all(withQs.map((c) => loadChapter(c.subject, c.ch.id))).then((all) => setQs(all.flat()), (e) => setErr(e.message))
-  }, [index, scopeKey])
-
   const exam = sectionExam || sp.get('exam')
   const kind: Kind | undefined = kindProp ?? (['pyq', 'bank'].includes(sp.get('kind') ?? '') ? (sp.get('kind') as Kind) : undefined)
   const scope = exam ? [exam] : targets
@@ -353,7 +351,8 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     for (const e of new Set(inScope.flatMap(examsOf))) m.set(e, freeQuestionIds(qs ?? [], e))
     return m
   }, [qs, inScope])
-  const isUnlocked = (q: Q) => isQuestionUnlocked(q, access, freeIdsByExam)
+  // From the database the server has already withheld what is locked (`locked` stubs), so a partly loaded list needs no prediction; static builds predict.
+  const isUnlocked = (q: Q) => (FROM_DB ? !q.locked : isQuestionUnlocked(q, access, freeIdsByExam))
   const bms = useMemo(() => new Set(data?.bookmarks.map((b) => b.qid)), [data?.bookmarks])
   // questions due for revision right now (see lib/revision.ts): the "Due" filter and the Revise cards on Home and the Dashboard open this
   const dueIds = useMemo(() => new Set(revisionQueue(data?.attempts ?? [], data?.bookmarks ?? [], data?.notes ?? []).filter((d) => d.dueAt <= Date.now()).map((d) => d.qid)), [data?.attempts, data?.bookmarks, data?.notes])
@@ -381,6 +380,45 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
 
   const tagOk = (q: Q, t: string) => { const n = noteOf.get(q.id); return t === 'note' ? !!n?.note.trim() : !!n?.tags.includes(t as QTag) }
   const needle = f.find.trim().toLowerCase()
+
+  // ---- how the list is read ----
+  // A list opens with its first page and gets the next one as the student nears the end; the server narrows it by chapter, subtopic, exam and kind.
+  // Whatever only the browser can work out (the student's own history, question text: status, attempts, tags, search, sort, year, type, verified), a
+  // question opened by link that is not on a loaded page yet, or several exams at once, reads the whole scope instead, a page at a time in the background.
+  const scopeExam = scope.length === 1 ? scope[0] : null
+  const serverSub = multi ? [] : f.sub
+  const clientFilter = f.status !== 'all' || f.sort !== 'default' || f.verified || !!(f.att.length || f.tag.length || f.yr.length || f.type.length || needle || (multi && f.sub.length))
+  const deepLink = !!f.q && !!qs && !done && !qs.some((x) => x.id === f.q)
+  const needAll = !scopeExam || clientFilter || deepLink
+  const feedChs = useMemo(() => (f.ch.length ? chs.filter((c) => f.ch.includes(`${c.subject}/${c.ch.id}`)) : chs).filter((c) => index && Object.values(index.counts).some((n) => n[`${c.subject}/${c.ch.id}`])), [index, chs, f.ch.join()])
+  const feedKey = `${feedChs.map((c) => `${c.subject}/${c.ch.id}`).join()}|${scope.join()}|${kind ?? ''}|${serverSub.join()}`
+  const pull = (n: number) => {
+    const fd = feed.current
+    if (!fd || fd.done || busy.current === fd) return
+    busy.current = fd
+    fd.more(n).then((page) => { if (feed.current === fd) { setQs((q) => [...(q ?? []), ...page]); setDone(fd.done); setErr('') } }, (e) => { if (feed.current === fd) setErr(e.message) })
+      .finally(() => { if (busy.current === fd) busy.current = null })
+  }
+  useEffect(() => {
+    if (!index) return
+    setQs(null); setDone(false); setErr('')
+    const fd = chapterFeed(feedChs.map((c) => ({ subject: c.subject, chapter: c.ch.id })), { exams: scope, kind, sub: serverSub })
+    feed.current = fd; busy.current = null
+    if (fd.done) { setQs([]); setDone(true) } else pull(needAll ? BULK : PAGE_SIZE)
+  }, [index, feedKey])
+  useEffect(() => { if (needAll && qs && !done) pull(BULK) }, [needAll, qs, done])
+  // a question opened by link: show it at once while the pages around it load
+  const [extra, setExtra] = useState<Q | null>(null)
+  useEffect(() => { if (deepLink && extra?.id !== f.q) loadQuestion(f.q!).then((q) => q && setExtra(q), () => {}) }, [deepLink, f.q])
+
+  // Numbers shown next to filters. The exam's own counts (index.json) are exact whatever is loaded; the ones that need every question
+  // (due, bookmarked, attempts, tags, type, verified) are only shown once the whole scope is loaded (`full`).
+  const counts = index && scopeExam ? ((kind ? index.counts_by?.[kind] : index.counts)?.[scopeExam] ?? {}) : null
+  const sumN = (cs: typeof chs, subs: string[]) => cs.reduce((t, c) => { const k = counts?.[`${c.subject}/${c.ch.id}`]; return t + (subs.length ? subs.reduce((s, id) => s + (k?.sub[id] ?? 0), 0) : (k?.n ?? 0)) }, 0)
+  const full = done && !f.ch.length
+  const total = full || !counts ? inScope.length : sumN(chs, [])
+  /** How many rows the list will hold once loaded: the loaded count when it is final or filtered in the browser, else the exam's own count. */
+  const listN = (loaded: number) => (done || needAll || !counts ? loaded : sumN(feedChs, serverSub))
   // Memoised: with 10k+ questions in scope every render would otherwise re-filter all of them. `q` (the open question) is not a filter.
   const fKey = [...sp].filter(([k]) => k !== 'q').join('&')
   const filtered = useMemo(() => inScope.filter((q) => {
@@ -412,7 +450,27 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const filterKey = `${scopeKey}|${exam ?? ''}|${kind ?? ''}|${f.ch.join()}|${f.sub.join()}|${f.status}|${f.type.join()}|${f.verified}|${f.yr.join()}|${f.att.join()}|${f.tag.join()}|${f.find}|${f.sort}|${f.seed}`
   useEffect(() => { setVisible(PAGE_SIZE) }, [filterKey])
   const shown = list.slice(0, visible)
-  const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? list.find(isUnlocked) ?? list[0]
+  const open = inScope.find((q) => q.id === f.q) ?? qs?.find((q) => q.id === f.q) ?? (extra?.id === f.q ? extra : undefined) ?? list.find(isUnlocked) ?? list[0]
+  // The next page arrives before the student needs it: when the open question is within 10 of the end of what is loaded, or the end of the list scrolls into view.
+  const moreRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (done || needAll || !open) return
+    if (list.length - list.findIndex((q) => q.id === open.id) <= 10) pull(PAGE_SIZE)
+  }, [open?.id, list.length, done, needAll])
+  useEffect(() => {
+    const el = moreRef.current
+    if (!el || done || needAll) return
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; if (list.length > visible) setVisible((v) => v + PAGE_SIZE); pull(PAGE_SIZE) })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [done, needAll, list.length, visible])
+  // A list row has no written solution (it is most of a question's weight and a list never shows it): fetch the full question as it is opened,
+  // so the solution is there by the time the student has answered.
+  useEffect(() => {
+    if (!open?.slim || open.locked) return
+    const id = open.id
+    loadQuestion(id).then((full) => { if (full) setQs((all) => all && all.map((q) => (q.id === id ? { ...q, solution: full.solution, slim: undefined } : q))) }, () => {})
+  }, [open?.id])
   // Workspace layout (desktop): the practice area is sized to exactly the space under the header and toolbar, and the
   // filters, question list and question pane each scroll inside their own box. When a box reaches its end (either way) the
   // scroll chains on to the page, so the footer stays reachable. Phones and tablets keep the normal page flow.
@@ -483,8 +541,12 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   if (!chs.length) return <Navigate to={exam ? `/practice/${exam}${kind ? `/${kind}` : ''}` : '/practice'} replace />
   const title = sec?.name ?? chs[0].ch.name
   const inCh = f.ch.length ? chs.filter((c) => f.ch.includes(`${c.subject}/${c.ch.id}`)) : chs
-  const solved = inScope.filter((q) => latest.has(q.id))
-  const a = acc(solved.map((q) => latest.get(q.id)!))
+  // solved so far in this scope, from the student's own attempts when the list is only partly loaded (so it is right from the first page)
+  const solved: Attempt[] = full || !counts
+    ? inScope.filter((q) => latest.has(q.id)).map((q) => latest.get(q.id)!)
+    : [...latest.values()].filter((x) => chs.some((c) => c.subject === x.subject && c.ch.id === x.chapter) && x.exams.includes(scopeExam!) && (!kind || inKind(x, kind)))
+  const a = acc(solved)
+  const countOf = (n: number) => (full ? <small className="mono">{n}</small> : null) // numbers that need every question wait until all are loaded
   const idx = open ? list.findIndex((q) => q.id === open.id) : -1
   const next = list[idx + 1], prev = idx > 0 ? list[idx - 1] : undefined
   // stepping past the loaded page with "Next question" grows it so the list scrolls into view instead of going blank
@@ -503,15 +565,24 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   }
 
   // ---- toolbar: quick presets, active-filter chips, session recap ----
-  const PRESETS: [string, string, number][] = [
-    ['all', 'All', inScope.length], ['unsolved', 'Unsolved', tally.unsolved], ['wrong', 'My mistakes', tally.wrong],
-    ['due', 'Due', tally.due], ['bookmarked', 'Bookmarked', tally.bm],
+  const PRESETS: [string, string, number | null][] = [
+    ['all', 'All', total], ['unsolved', 'Unsolved', full ? tally.unsolved : counts ? total - solved.length : null], ['wrong', 'My mistakes', full ? tally.wrong : counts ? solved.filter((x) => !x.ok).length : null],
+    ['due', 'Due', full ? tally.due : null], ['bookmarked', 'Bookmarked', full ? tally.bm : null],
   ]
   const yearOpts = useMemo(() => {
     const m = new Map<string, number>()
-    for (const q of inScope) m.set(yKey(q), (m.get(yKey(q)) ?? 0) + 1)
+    if (!full && counts && index) {
+      // before the questions are loaded the years come from the paper list (chapter_n = a paper's questions per chapter) and the bank count
+      for (const p of index.papers) {
+        if (p.exam !== scopeExam || kind === 'bank') continue
+        const n = chs.reduce((t, c) => t + (p.chapter_n?.[`${c.subject}/${c.ch.id}`] ?? 0), 0)
+        if (n) m.set(String(p.year), (m.get(String(p.year)) ?? 0) + n)
+      }
+      const bank = chs.reduce((t, c) => t + (index.counts_by?.bank?.[scopeExam!]?.[`${c.subject}/${c.ch.id}`]?.n ?? 0), 0)
+      if (bank && kind !== 'pyq') m.set('bank', bank)
+    } else for (const q of inScope) m.set(yKey(q), (m.get(yKey(q)) ?? 0) + 1)
     return [...m].sort((x, y) => (x[0] === 'bank' ? 1 : y[0] === 'bank' ? -1 : Number(y[0]) - Number(x[0])))
-  }, [inScope])
+  }, [inScope, full, index, kind, scopeKey])
   const subNames = new Map(chs.flatMap((c) => Object.entries(c.ch.subtopics).map(([id, name]) => [multi ? `${c.ch.id}.${id}` : id, name] as const)))
   const without = (k: 'ch' | 'sub' | 'yr' | 'att' | 'tag' | 'type', v: string) => set(k, (f[k] as string[]).filter((x) => x !== v))
   const activeChips: { key: string; label: string; remove: () => void }[] = [
@@ -534,7 +605,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
       {focus && (
         <div className="focus-bar">
           <span className="fb-title">{title}</span>
-          <span className="mono muted fb-count">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''} · {solved.length}/{inScope.length} solved</span>
+          <span className="mono muted fb-count">{idx >= 0 ? `${idx + 1} of ${listN(list.length)}` : ''} · {solved.length}/{total} solved</span>
           <span className="fb-act">
             {open && <TimerChip sw={sw} />}
             {next && <button className="btn sm" onClick={goNext}>Next →</button>}
@@ -553,10 +624,10 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
             <input type="search" value={f.find} onChange={(e) => set('find', e.target.value || null)} placeholder="Search in questions…" aria-label="Search in questions" />
           </label>
           <div className="presets" role="group" aria-label="Quick filters">
-            {PRESETS.map(([k, label, n]) => <button key={k} className={`chip ${f.status === k ? 'on' : ''}`} aria-pressed={f.status === k} onClick={() => set('status', k === 'all' ? null : k)}>{label}<small className="mono">{n}</small></button>)}
+            {PRESETS.map(([k, label, n]) => <button key={k} className={`chip ${f.status === k ? 'on' : ''}`} aria-pressed={f.status === k} onClick={() => set('status', k === 'all' ? null : k)}>{label}{n !== null && <small className="mono">{n}</small>}</button>)}
           </div>
           <div className="ptool-end">
-            <span className="psolved mono muted">{solved.length} / {inScope.length} solved · {pct(a)}</span>
+            <span className="psolved mono muted">{solved.length} / {total} solved · {pct(a)}</span>
           <div className="ptool-right">
             <Select label="Sort questions" prefix="Sort" value={f.sort} onChange={(v) => set('sort', v === 'default' ? null : v)} options={(Object.keys(SORT_LABELS) as SortMode[]).map((m) => ({ value: m, label: SORT_LABELS[m] }))} />
             {f.sort === 'shuffle' && <button className="btn ghost sm" onClick={() => set('seed', Math.random().toString(36).slice(2, 7))}>Reshuffle</button>}
@@ -567,7 +638,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
         </div>
         {activeChips.length > 0 && (
           <div className="pactive">
-            <span className="pcount">Showing <b>{list.length.toLocaleString()}</b> of {inScope.length.toLocaleString()}</span>
+            <span className="pcount">Showing <b>{listN(list.length).toLocaleString()}</b>{done ? '' : needAll ? '+' : ''} of {total.toLocaleString()}</span>
             {activeChips.map((c) => <button key={c.key} className="achip" onClick={c.remove} aria-label={`Remove filter ${c.label}`}>{c.label}<span aria-hidden="true">×</span></button>)}
             <button className="linkbtn" style={{ margin: 0 }} onClick={clearAll}>Clear all</button>
           </div>
@@ -577,17 +648,17 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
         {showFilters && <div className="sheet-back filters-back" onClick={() => setShowFilters(false)} />}
         <div className={`filters card ${showFilters ? 'show' : ''}`}>
           {multi && <FGroup title="Chapter" n={f.ch.length}><div className="cks">
-            <label><input type="checkbox" checked={!f.ch.length} onChange={() => { const n = new URLSearchParams(sp); n.delete('ch'); n.delete('sub'); setSp(n, { replace: true }) }} /> All <small>{inScope.length}</small></label>
+            <label><input type="checkbox" checked={!f.ch.length} onChange={() => { const n = new URLSearchParams(sp); n.delete('ch'); n.delete('sub'); setSp(n, { replace: true }) }} /> All <small>{total}</small></label>
             {chs.map((c) => {
-              const k = `${c.subject}/${c.ch.id}`, n = tally.ch.get(k) ?? 0
+              const k = `${c.subject}/${c.ch.id}`, n = counts ? (counts[k]?.n ?? 0) : (tally.ch.get(k) ?? 0)
               return <label key={k} className={n ? '' : 'none'}><input type="checkbox" checked={f.ch.includes(k)} disabled={!n} onChange={() => toggleIn('ch', k)} /> {c.ch.name} <small>{n}</small></label>
             })}
           </div></FGroup>}
           <FGroup title="Subtopic" n={f.sub.length}><div className="cks">
-            <label><input type="checkbox" checked={!f.sub.length} onChange={() => set('sub', null)} /> All <small>{inScope.filter((q) => !f.ch.length || f.ch.includes(chKey(q))).length}</small></label>
+            <label><input type="checkbox" checked={!f.sub.length} onChange={() => set('sub', null)} /> All <small>{counts ? sumN(inCh, []) : inScope.filter((q) => !f.ch.length || f.ch.includes(chKey(q))).length}</small></label>
             {inCh.map((c) => {
               const rows = Object.entries(c.ch.subtopics).map(([id, name]) => {
-                const k = multi ? `${c.ch.id}.${id}` : id, n = tally.sub.get(`${c.subject}/${c.ch.id}|${id}`) ?? 0
+                const k = multi ? `${c.ch.id}.${id}` : id, n = counts ? (counts[`${c.subject}/${c.ch.id}`]?.sub[id] ?? 0) : (tally.sub.get(`${c.subject}/${c.ch.id}|${id}`) ?? 0)
                 return n ? <label key={k}><input type="checkbox" checked={f.sub.includes(k)} onChange={() => toggleIn('sub', k)} /> {name} <small>{n}</small></label> : null
               }).filter(Boolean)
               return rows.length ? <div key={c.ch.id} className="cks">{inCh.length > 1 && <span className="subgrp">{c.ch.name}</span>}{rows}</div> : null
@@ -597,23 +668,23 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
             {yearOpts.map(([y, n]) => <button key={y} className={`chip ${f.yr.includes(y) ? 'on' : ''}`} aria-pressed={f.yr.includes(y)} onClick={() => toggleIn('yr', y)}>{y === 'bank' ? 'Question bank' : y}<small className="mono">{n}</small></button>)}
           </div></FGroup>}
           <FGroup title="My attempts" n={f.att.length}><div className="chipgrid">
-            {(Object.keys(ATT_LABELS) as AttFilter[]).map((a) => <button key={a} className={`chip ${f.att.includes(a) ? 'on' : ''}`} aria-pressed={f.att.includes(a)} onClick={() => toggleIn('att', a)}>{ATT_LABELS[a]}<small className="mono">{tally.att.get(a) ?? 0}</small></button>)}
+            {(Object.keys(ATT_LABELS) as AttFilter[]).map((a) => <button key={a} className={`chip ${f.att.includes(a) ? 'on' : ''}`} aria-pressed={f.att.includes(a)} onClick={() => toggleIn('att', a)}>{ATT_LABELS[a]}{countOf(tally.att.get(a) ?? 0)}</button>)}
           </div></FGroup>
           <FGroup title="My tags" n={f.tag.length}><div className="chipgrid">
-            {TAG_FILTERS.map(([t, label]) => <button key={t} className={`chip ${f.tag.includes(t) ? 'on' : ''}`} aria-pressed={f.tag.includes(t)} onClick={() => toggleIn('tag', t)}>{label}<small className="mono">{tally.tag.get(t) ?? 0}</small></button>)}
+            {TAG_FILTERS.map(([t, label]) => <button key={t} className={`chip ${f.tag.includes(t) ? 'on' : ''}`} aria-pressed={f.tag.includes(t)} onClick={() => toggleIn('tag', t)}>{label}{countOf(tally.tag.get(t) ?? 0)}</button>)}
           </div></FGroup>
           <FGroup title="Type" n={f.type.length}><div className="chipgrid">
-            {TYPES.map((t) => <button key={t} className={`chip ${!f.type.length || f.type.includes(t) ? 'on' : ''}`} aria-pressed={!f.type.length || f.type.includes(t)} onClick={() => toggleIn('type', t, [...TYPES])}>{t.toUpperCase()} <small className="mono">{tally.type.get(t) ?? 0}</small></button>)}
+            {TYPES.map((t) => <button key={t} className={`chip ${!f.type.length || f.type.includes(t) ? 'on' : ''}`} aria-pressed={!f.type.length || f.type.includes(t)} onClick={() => toggleIn('type', t, [...TYPES])}>{t.toUpperCase()} {countOf(tally.type.get(t) ?? 0)}</button>)}
           </div></FGroup>
           <FGroup title="Answer key" n={f.verified ? 1 : 0}><div className="cks">
-            <label><input type="checkbox" checked={f.verified} onChange={() => set('verified', f.verified ? null : '1')} /> Verified only <small>{tally.ver}</small></label>
+            <label><input type="checkbox" checked={f.verified} onChange={() => set('verified', f.verified ? null : '1')} /> Verified only {full && <small>{tally.ver}</small>}</label>
           </div></FGroup>
-          <div className="filters-done"><button className="btn primary lg" onClick={() => setShowFilters(false)}>Show {list.length.toLocaleString()} question{list.length === 1 ? '' : 's'}</button></div>
+          <div className="filters-done"><button className="btn primary lg" onClick={() => setShowFilters(false)}>Show {listN(list.length).toLocaleString()} question{listN(list.length) === 1 ? '' : 's'}</button></div>
         </div>
         <div className="card qlist">
           {err && <ErrorState title="Questions didn't load" message={err} home={false} />}
           {!qs && !err && <div className="pad" role="status" aria-busy="true" aria-label="Loading questions…">{Array.from({ length: 6 }, (_, i) => <div key={i} className="skel skel-row" />)}</div>}
-          {qs && !list.length && <p className="muted pad">No questions match these filters{inScope.length ? '' : ' for your target exams'}.</p>}
+          {qs && done && !list.length && <p className="muted pad">No questions match these filters{inScope.length ? '' : ' for your target exams'}.</p>}
           {shown.map((q) => {
             const st = latest.get(q.id)
             const unlocked = isUnlocked(q)
@@ -630,15 +701,16 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               </button>
             )
           })}
-          {list.length > shown.length && (
-            <div className="qlist-more">
+          {(list.length > shown.length || (!done && !needAll && !err)) && (
+            <div className="qlist-more" ref={moreRef}>
               <div className="qlist-more-info">
-                <span className="mono muted">{shown.length} of {list.length}</span>
-                <Bar v={(100 * shown.length) / list.length} />
+                <span className="mono muted">{shown.length} of {listN(list.length).toLocaleString()}{!done && needAll ? '+' : ''}</span>
+                <Bar v={(100 * shown.length) / Math.max(1, listN(list.length))} />
               </div>
-              <button className="btn sm" onClick={() => setVisible((v) => v + PAGE_SIZE)}>Load 100 more</button>
+              <button className="btn sm" onClick={() => { setVisible((v) => v + PAGE_SIZE); pull(PAGE_SIZE) }}>Load {PAGE_SIZE} more</button>
             </div>
           )}
+          {!done && needAll && !list.length && !!qs && <p className="muted pad">Searching all questions… {qs.length.toLocaleString()} loaded so far.</p>}
         </div>
         <div className="pv" ref={pane}>
           {open && (
@@ -667,7 +739,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
               )}
               <div className="row between pv-next">
                 <button className="btn phone-only" onClick={goPrev} disabled={!prev}>← Prev</button>
-                <span className="fine">{idx >= 0 ? `${idx + 1} of ${list.length}` : ''}<span className="kbd-hint"> · press <kbd>?</kbd> for keyboard shortcuts</span></span>
+                <span className="fine">{idx >= 0 ? `${idx + 1} of ${listN(list.length)}` : ''}<span className="kbd-hint"> · press <kbd>?</kbd> for keyboard shortcuts</span></span>
                 {next && <button className="btn" onClick={goNext}>Next question →</button>}
               </div>
             </div>

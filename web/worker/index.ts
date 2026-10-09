@@ -5,7 +5,8 @@
  * from verifying the Firebase ID token the browser sends.
  *
  *   GET  /api/me                 -> { exams, trialEndsAt }  (starts the trial on a verified account's first call)
- *   GET  /api/content?...        -> questions as this viewer may see them (locked ones as stubs); signed-in viewers only, guests use the public view
+ *   GET  /api/content?...        -> questions as this viewer may see them (locked ones as stubs); signed-in viewers only
+ *   GET  /api/public-content?... -> a chapter page as a GUEST sees it (locked stubs + free questions): identical for everyone, so cached at the edge
  *   GET  /api/purchases          -> the signed-in user's own paid orders (for the receipts page)
  *   POST /api/checkout {exams}   -> creates a Razorpay order for a pack of 1, 2 or 4 exams, price set here ({exam} = a pack of one)
  *   POST /api/verify {...}       -> checks Razorpay's signature for the payment the browser just made, grants the exam
@@ -181,20 +182,42 @@ async function webhook(req: Request, env: Env) {
 /** Most question ids one `?ids=` request may carry (a full-length test is at most 180 questions). */
 export const MAX_IDS = 200
 
+type Arg = string | number | boolean | string[]
+interface Ctx { waitUntil(p: Promise<unknown>): void }
+
+/** Optional narrowing of a chapter request: keyset cursor (`after` = last seq received), page size, subtopics, exams, kind and slim rows.
+ * A bad value is dropped (the request then asks for more, never for something the viewer may not have: locking is the database's job). */
+function chapterOpts(p: URLSearchParams): Record<string, Arg> {
+  const list = (k: string, max: number) => { const v = (p.get(k) ?? '').split(',').filter(Boolean); return v.length && v.length <= max && v.every((x) => x.length <= 200) ? v : undefined }
+  const int = (k: string) => (/^\d{1,9}$/.test(p.get(k) ?? '') ? Number(p.get(k)) : undefined)
+  const kind = p.get('kind')
+  const all = { p_after: int('after'), p_limit: int('limit'), p_subtopics: list('sub', 50), p_exams: list('exams', 20), p_kind: kind === 'pyq' || kind === 'bank' ? kind : undefined, p_slim: p.get('slim') === '1' ? true : undefined }
+  return Object.fromEntries(Object.entries(all).filter(([, v]) => v !== undefined)) as Record<string, Arg>
+}
+
 /** Arguments of content_for (schema.sql) for one of exactly four request shapes (?file= | ?subject=&chapter= | ?id= | ?ids=a,b,c), or null.
  * Values travel as JSON arguments, never inside a query string, so nothing a caller sends can change what is asked. */
-export function contentArgs(p: URLSearchParams): Record<string, string | string[]> | null {
+export function contentArgs(p: URLSearchParams): Record<string, Arg> | null {
   const ok = (k: string) => { const v = p.get(k); return v && v.length <= 200 ? v : null }
   const [file, subject, chapter, id] = ['file', 'subject', 'chapter', 'id'].map(ok)
   if (file) return { p_file: file }
-  if (subject && chapter) return { p_subject: subject, p_chapter: chapter }
+  if (subject && chapter) return { p_subject: subject, p_chapter: chapter, ...chapterOpts(p) }
   if (id) return { p_id: id }
   const ids = (p.get('ids') ?? '').split(',').filter(Boolean)
   if (ids.length && ids.length <= MAX_IDS && ids.every((x) => x.length <= 200)) return { p_ids: [...new Set(ids)] }
   return null
 }
 
-/** One page (<=1000 rows, `offset` from the caller) of questions as this viewer may see them, streamed straight from Supabase.
+/** content_for for one viewer's rights; throws with PostgREST's error text (it holds no secrets and is what we needed last time) when it fails. */
+async function contentRpc(env: Env, rights: { owned: string[]; everything: boolean }, offset: number, args: Record<string, Arg>) {
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/content_for`, {
+    method: 'POST', headers: headers(env), body: JSON.stringify({ ...rights, p_offset: offset, ...args }),
+  })
+  if (!r.ok) throw new Error(`content_for failed (${r.status}): ${(await r.text()).slice(0, 300)}`)
+  return r
+}
+
+/** One page of questions as this viewer may see them, streamed straight from Supabase.
  * The database decides what is locked (content_for in schema.sql): trial and admin see everything, buyers see their exams in full,
  * everything else comes back as stubs. Nothing is parsed here, so a big chapter costs almost no CPU. */
 async function content(url: URL, env: Env, who: Who) {
@@ -208,21 +231,35 @@ async function content(url: URL, env: Env, who: Who) {
   // Admin sees everything only when looking up ONE question by id (the reports page). For chapters and papers the admin is treated like
   // anyone else (trial / bought exams), so the paywall can be tested honestly with the admin's own account.
   const everything = (who.admin && 'p_id' in args) || (!!trial[0] && Date.parse(trial[0].ends_at) > Date.now())
-  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/content_for`, {
-    method: 'POST', headers: headers(env), body: JSON.stringify({ owned: owned.map((o) => o.exam), everything, p_offset: offset, ...args }),
-  })
-  if (!r.ok) throw new Error(`content_for failed (${r.status}): ${(await r.text()).slice(0, 300)}`) // PostgREST's error text holds no secrets and is what we needed last time
+  const r = await contentRpc(env, { owned: owned.map((o) => o.exam), everything }, offset, args)
   return new Response(r.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
 }
 
+/** A chapter page as a guest sees it: locked stubs and the free preview, the same bytes for every visitor, so Cloudflare keeps it for
+ * PUBLIC_TTL seconds and only the first visitor per edge location waits for the database. No sign-in; chapter lists only. */
+export const PUBLIC_TTL = 300
+async function publicContent(url: URL, env: Env, ctx?: Ctx) {
+  const args = contentArgs(url.searchParams)
+  if (!args || !('p_subject' in args)) return json({ error: 'Bad request.' }, 400)
+  const edge = (globalThis as unknown as { caches?: { default: Cache } }).caches?.default
+  const key = new Request(`${url.origin}${url.pathname}?${new URLSearchParams([...url.searchParams].sort())}`) // same page = same key, whatever the parameter order
+  const hit = await edge?.match(key)
+  if (hit) return hit
+  const r = await contentRpc(env, { owned: [], everything: false }, 0, args)
+  const res = new Response(r.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${PUBLIC_TTL}` } })
+  if (edge) ctx?.waitUntil(edge.put(key, res.clone()))
+  return res
+}
+
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx?: Ctx): Promise<Response> {
     const url = new URL(req.url), { pathname } = url
     try {
       if (pathname === '/api/razorpay-webhook' && req.method === 'POST') return await webhook(req, env)
-      const route = { '/api/me': 'GET', '/api/purchases': 'GET', '/api/content': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST' }[pathname]
+      const route = { '/api/me': 'GET', '/api/purchases': 'GET', '/api/content': 'GET', '/api/public-content': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST' }[pathname]
       if (!route) return json({ error: 'Not found.' }, 404)
       if (req.method !== route) return json({ error: 'Method not allowed.' }, 405)
+      if (pathname === '/api/public-content') return await publicContent(url, env, ctx)
       const who = await whoIs(req, env)
       if (!who) return json({ error: 'Sign in first.' }, 401)
       if (pathname === '/api/content') return await content(url, env, who)
