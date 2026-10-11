@@ -32,7 +32,7 @@ from embed_tag import classify as embed_classify  # noqa: E402
 from check_pyq_overlap import corpus  # noqa: E402
 from weblib import SITES, candidates, gset  # noqa: E402
 
-TARGET = {"jam_bt": 5000, "gate_xl": 5000, "tifr": 5000, "jam_ph": 5000, "jam_cy": 5000, "jam_ma": 5000,
+TARGET = {"jam_bt": 5000, "gate_xl": 5000, "tifr": 10 ** 6, "jam_ph": 5000, "jam_cy": 5000, "jam_ma": 5000,
           "jam_ms": 5000, "jam_gg": 5000, "jam_en": 5000, "gate_cs": 5000, "gate_ec": 5000, "gatb": 5000,
           "jee_main": 10 ** 6, "jee_adv": 10 ** 6, "neet_pg": 10 ** 6, "cuet_ug": 10 ** 6, "cat": 10 ** 6,
           "ssc_cgl": 10 ** 6, "ssc_je": 10 ** 6, "ca_foundation": 15000,
@@ -400,13 +400,58 @@ def _cgl_subject_sample(per_file=40, cap=6000):
     return out
 
 
+# TIFR: the Part A test has four equal topics (General aptitude & maths, Physics, Chemistry, Biology), so the bank is split evenly over its four syllabus
+# sections (content/taxonomy.json exam_syllabus.tifr), chapters inside a section share it by water-filling. Only items with a worked explanation from the
+# source are taken (the owner wants solutions); EasyBiologyClass items (already live) stay as they are.
+TIFR_SECTION_BUDGET = 1400
+TIFR_MIN_MARGIN = 0.6
+
+
+_PYQ_YEAR = re.compile(r"\b(?:JEE|NEET|AIEEE|AIPMT|IIT|GATE|JAM|CSIR|AIIMS|CBSE|CET|NET|UPSEE|BITSAT|TIFR)\b[^.\n]{0,30}\b(?:19|20)\d\d\b|[(\[]\s*(?:19|20)\d\d\s*[A-Za-z]?\s*(?:[-–,]\s*\d+\s*[Mm]arks?)?\s*[)\]]|\[\s*[A-Z]{2,}[A-Za-z.\- ]{0,22}[’']?\d{2,4}[A-Za-z ,\-0-9]*\]")
+
+
+def _tifr_final(tagged):
+    secs = {s["id"]: set(s["chapters"]) for s in TAX["exam_syllabus"]["tifr"]["sections"]}
+    margin = lambda e: e[2].get("_margin", 0.0)
+    import subprocess  # the EasyBiologyClass TIFR questions are live: they keep their published chapter / subtopic and nothing else from that site is added
+    pub = subprocess.run(["git", "show", "HEAD:content/bank/web_ebc/tifr.json"], cwd=REPO, capture_output=True, text=True).stdout
+    live = {q["id"]: f"{q['subject']}/{q['chapter']}/{q['subtopic']}" for q in json.loads(pub)["questions"]} if pub else {}
+    tagged = [(si, k, q, live[_qid("tifr", si, k)] if si == "ebc" else t) for si, k, q, t in tagged if si != "ebc" or _qid("tifr", si, k) in live]
+
+    def ok(e):  # TIFR is four-option MCQ: no numerical-answer items, no True/False, a stem long enough to stand alone, and a worked explanation from the source
+        q = e[2]
+        if e[0] == "ebc":  # EasyBiologyClass TIFR mocks are already live (ids are permanent)
+            return True
+        o = {x.strip().lower() for x in q["options"]}
+        if q.get("_margin", 0.0) < TIFR_MIN_MARGIN or re.search(r"\b(?:provided|given|above) (?:passage|paragraph|extract)\b", q["stem"]) and len(q["stem"]) < 400:  # chapter the classifier was not sure of (held-out JEE: < 0.3 is a coin flip, >= 0.8 94% right) / a passage the page does not carry
+            return False
+        if _PYQ_YEAR.search(q["stem"] + " " + " ".join(q["options"])):  # a stem that carries its exam year is a past-year question: PYQs are shown separately
+            return False
+        return len(q["options"]) >= 4 and not o <= {"true", "false"} and len(_IMG_MD.sub("", q["stem"]).strip()) >= 25 and len(q.get("explanation", "").strip()) >= 40 and not _dangling(e[3], q)
+
+    good = [e for e in tagged if ok(e)]
+    print(f"tifr: {len(tagged) - len(good)} dropped (no options / true-false / too short / no explanation / needs a passage)", file=sys.stderr)
+    out = []
+    for sec, chs in secs.items():
+        by_ch = {}
+        for e in good:
+            ch = e[3].rsplit("/", 1)[0]
+            if ch in chs:
+                by_ch.setdefault(ch, []).append(e)
+        quota = _waterfill({k: len(v) for k, v in by_ch.items()}, TIFR_SECTION_BUDGET)
+        for k, v in by_ch.items():
+            out += _order(v, quota[k], lambda e: e[0], lambda e: e[2].get("explanation", ""), margin)
+        print(f"tifr: {sec}: {sum(map(len, by_ch.values()))} available, {sum(quota.values())} taken over {len(by_ch)} chapters", file=sys.stderr)
+    return out
+
+
 def select(exam):
     curated = {}
     for site, fn in (("edurev", "bank_edurev_jam_bt.py"),):
         if exam == "jam_bt":
             curated = runpy.run_path(str(REPO / "tools/papers" / fn), run_name="curated")["P"]
     pool = []
-    sites = [s for s in SITES if (REPO / "sources/web" / s / exam).exists()]
+    sites = [s for s in SITES if (REPO / "sources/web" / s / exam).exists() or (REPO / "sources/web" / s / f"{exam}.include.json").exists()]
     for site in sites:
         pool += entries(site, exam)
 
@@ -478,7 +523,7 @@ def select(exam):
         subject_of = (lambda f: lambda site, k: smap.get(f"{site}#{k}") or f(site, k))(subject_of)
     # With >= 500 real labelled examples (JEE: ~4.4k text PYQs) the classifier trains on those alone: adding its own zero-shot guesses as gold or
     # retraining on its own tags LOWERED held-out chapter accuracy (81.7% -> 68.6% -> 68.0%). Without real labels (CUET, NEET PG) it bootstraps and self-trains.
-    strong = len(gold) >= 500
+    strong = len(gold) >= 500 and exam != "tifr"  # tifr: ~650 PYQs over 40 chapters (plant biology 2, immunology 4, signalling 4) - the thin chapters need the zero-shot bootstrap
     embedded = embed_classify(exam, items, extra_gold=gold, bootstrap=not strong) if all(s for _, s, _ in items) else {}
     if exam in SELF_TRAIN and embedded and not strong:
         embedded = _self_train(exam, items, gold, embedded)
@@ -501,6 +546,8 @@ def select(exam):
             q = dict(q, _margin=e.get("margin", 0))
         elif e and e.get("chapter") and e.get("margin", 0) >= EMBED_MARGIN:
             t = _full_tag(subject, e["chapter"], e["subtopic"])
+            if exam == "tifr":
+                q = dict(q, _margin=e["margin"])
         else:
             t = zs.tag(q["stem"], q["options"], subject=subject).tag
         if (exam == "cat" or exam in DEFENCE) and t and lab not in SUBS:  # chapter is fixed (title label / embedding): subtopic from the keyword rules of that chapter only
@@ -515,6 +562,8 @@ def select(exam):
     if exam in SSC:
         tagged = [(si, k, q, prev.get(_qid(exam, si, k), t)) for si, k, q, t in tagged]  # published questions keep their published tag
         tagged = _ssc_final(exam, tagged, prev)
+    if exam == "tifr":
+        tagged = _tifr_final(tagged)
     tagged.sort(key=lambda e: (e[1] not in curated or e[0] != "edurev",))  # curated first, stable otherwise
     chosen, per, cap, seen, seen_idx = [], {}, 10 ** 9, [], {}
     by_key, rank = {}, {}

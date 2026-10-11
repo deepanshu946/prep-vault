@@ -15,5 +15,10 @@
 - After adding bank questions: run `build_all.py`, commit the new tests with them, and publish the questions to Supabase **before** deploying the site, so a new test's questions exist when it opens. The builder reads `pool/<exam>.json`, written by `web/scripts/build-content.mjs`.
 - Fetching a test's questions by id needs `supabase/schema.sql` re-run once (`content_for` got `p_ids`), then the Worker deployed. See `supabase/README.md`.
 
+## TIFR bank (Part A: General aptitude & maths, Physics, Chemistry, Biology)
+- `python3 tools/tifr_sources.py` writes `sources/web/<site>/tifr.include.json` / `tifr.subjects.json` (manifests over the JEE / NEET / JAM / CAT scrapes, read by `weblib.files()`), plus fresh scrapes in `sources/web/{edurev,indiabix}/tifr/`. Then `python3 tools/papers/bank_web_tifr.py` (one tagging run, ~7 min) writes `content/bank/web_{ebc,edurev,indiabix}/tifr.json`.
+- `webbank._tifr_final` keeps only 4-option MCQs with a source explanation, no PYQ-year marks, classifier margin >= 0.6, and splits the bank evenly over the four syllabus sections (1,400 each, chapters water-filled). The 23 live EasyBiologyClass rows are pinned to their published tags (read from `HEAD`). Rebuilding before publish is fine; **after publish, ids and tags are permanent** (add a `prev` pin like SSC's before rebuilding).
+- `tools/validate.py` still reports 25 baseline errors unrelated to TIFR (unregistered jam PYQ files, `*-unsorted` chapters, gate_ce/da/ee/me, three >200 KB NEET images); `apply_verification.py` rewrites many unrelated bank files, so run only the TIFR builder, `validate.py`, `build_tests.py` and revert the rest.
+
 ## Also read
 `tools/CONTENT_GUIDE.md` (extraction rules), `ingestion/HANDOFF.md` and `ingestion/HANDOFF_NEW_EXAM.md` (JEE-style image to text pipeline), `supabase/README.md` (publish/setup), `supabase/PAYWALL_HANDOFF.md` (paywall backend enforcement — what's already built on the frontend, what's left).

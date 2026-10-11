@@ -1,0 +1,228 @@
+{
+ "url": "https://edurev.in/test/27666",
+ "title": "Test: Clausius-Clapeyron Equation",
+ "course": "Chemistry Exam › Chemistry Tests › Physical Chemistry › Test: Clausius-Clapeyron Equation - Chemistry MCQ",
+ "fetched": "2026-10-11",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "During phase transitions like vaporization, melting and sublimation",
+   "options": [
+    "pressure and temperature remains constant",
+    "volume and entropy changes",
+    "both of the mentioned",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is what happens during a phase transition."
+  },
+  {
+   "n": 2,
+   "stem": "The Clausius-Clapeyron equation is given by",
+   "options": [
+    "dp/dT = l / T(vf+vi)",
+    "dp/dT = l / T(vf-vi)",
+    "dT/dp = l / T(vf+vi)",
+    "dT/dp = l / T(vf-vi)"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here vf is the final specific volume and vi is the initial specific volume and l is the latent heat."
+  },
+  {
+   "n": 3,
+   "stem": "The vapour pressure p in kPa at temperature T can be given by the relation",
+   "options": [
+    "p = 101.325 exp (88/R)(1+T/T",
+    "p = 101.325 exp (88/R)(1+Tb/T)",
+    "p = 101.325 exp (88/R)(1-T/Tb)",
+    "p = 101.325 exp (88/R)(1-Tb/T)"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Here Tb is the boiling point at 1.013 bar and this relation comes from the latent heat of vaporization and Trouton’s rule."
+  },
+  {
+   "n": 4,
+   "stem": "The slope of sublimation curve is ____ the slope of the vaporization curve at triple point.",
+   "options": [
+    "equal to",
+    "less than",
+    "greater than",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is because at triple point, l(sublimation) > l(vaporization)."
+  },
+  {
+   "n": 5,
+   "stem": "An application requires R-12 at −140°C. The triple-point temperature is −157°C. Find the pressure of the saturated vapour at the required condition.",
+   "options": [
+    "0.0058 kPa",
+    "0.0098 kPa",
+    "0.0068 kPa",
+    "0.0088 kPa"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Choose a reference saturation point and convert to Kelvin.\nWe use tabulated data at −90 °C because saturation tables for R-12 list values here.\nT₁ = −90 °C + 273.15 = 183.15 K, P₁ (sat. vapour pressure at T₁) = 2.8 kPa\nT₂ = −140 °C + 273.15 = 133.15 K\nStep 2: Compute the specific gas constant for R-12.\nUniversal gas constant Rᵤ = 8.3145 kJ/kmol·K\nMolar mass of R-12 M = 120.914 kg/kmol\nR = Rᵤ / M = 8.3145 / 120.914 = 0.06876 kJ/kg·K\nStep 3: Obtain latent heat of vaporisation at T₁.\nFrom thermodynamic tables (Çengel & Boles), h_fg at T₁ = 189.75 kJ/kg\nStep 4: Apply the integrated Clausius–Clapeyron equation.\nln(P₂ / P₁) = (h_fg / R) · (T₂ − T₁) / (T₁ · T₂)\nLet A = h_fg / R = 189.75 / 0.06876 ≈ 2759.7 K\nΔT = T₂ − T₁ = 133.15 − 183.15 = −50 K\nT₁·T₂ = 183.15 × 133.15 = 24380 K$^{2}$\nExponent = A·ΔT / (T₁·T₂) = 2759.7 × (−50) / 24380 ≈ −5.655\nTherefore P₂ = P₁ × exp(−5.655) = 2.8 × exp(−5.655) ≈ 2.8 × 0.003496 = 0.0098 kPa\nAnswer: 0.0098 kPa"
+  },
+  {
+   "n": 6,
+   "stem": "Estimate the freezing temperature of liquid water at a pressure of 30 MPa.",
+   "options": [
+    "-2.2°C",
+    "0°C",
+    "-0.2°C",
+    "-1.2°C"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "At the triple point,\nvif = vf – vi = 0.001000 – 0.0010908 = -0.0000908 m$^{3}$/kg\nhif = hf – hi = 0.01 – (-333.40) = 333.41 kJ/kg\ndPif/dT = 333.41/[(273.16)(-0.0000908)] = -13 442 kPa/K\nat P = 30 MPa, T = 0.01 + (30 000-0.6)/(-13 442) = = -2.2°C."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following requirement is satisfied by a phase change of the first order?",
+   "options": [
+    "there are changes of volume and entropy",
+    "the first-order derivative of the Gibbs function changes discontinuously",
+    "both of the mentioned",
+    "none of the mentioned"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "These requirements must be satisfied for a phase change to be of first order."
+  },
+  {
+   "n": 8,
+   "stem": "Water ____ on melting and has the fusion curve with a ____ slope.",
+   "options": [
+    "contracts, negative",
+    "contracts, positive",
+    "expands, negative",
+    "expands, positive"
+   ],
+   "site_answer": [
+    0
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Unlike other substances which expands on melting, water contracts on melting and hence the slope of the fusion curve is negative."
+  },
+  {
+   "n": 9,
+   "stem": "According to Trouton’s rule, the ratio of latent heat of vaporization to the boiling point at 1.013 bar is",
+   "options": [
+    "77 kJ/kgmol K",
+    "88 kJ/kgmol K",
+    "99 kJ/kgmol K",
+    "100 kJ/kgmol K"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "This is the statement of Trouton’s rule."
+  },
+  {
+   "n": 10,
+   "stem": "Ice (solid water) at 0 degree celcius and 100 kPa is compressed isothermally until it becomes liquid. Find the required pressure for the phase change.",
+   "options": [
+    "20461 kPa",
+    "30461 kPa",
+    "−1121kPa/K",
+    "50461 kPa"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": ""
+  }
+ ]
+}
