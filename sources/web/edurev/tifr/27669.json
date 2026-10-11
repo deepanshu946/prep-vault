@@ -1,0 +1,237 @@
+{
+ "url": "https://edurev.in/test/27669",
+ "title": "Test: Schrodinger Equation (Time Dependent Form)",
+ "course": "Chemistry Exam › Chemistry Tests › Physical Chemistry › Test: Schrodinger Equation (Time Dependent Form) - Chemistry MCQ",
+ "fetched": "2026-10-11",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "For a quantum wave particle, E = _______",
+   "options": [
+    "ℏ k",
+    "ℏ ω",
+    "ℏ ω/2",
+    "ℏ k/2"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The Energy of a wave particle is given as ℏ ω while the momentum of the particle is given as ℏ k. These are the desired relation."
+  },
+  {
+   "n": 2,
+   "stem": "Which of the following can be a wave function?",
+   "options": [
+    "tan x",
+    "sin x",
+    "cot x",
+    "sec x"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Out of all the given options, sin x is the only function, that is continuous and single-valued. All the rest of the functions are either discontinuous or double-valued."
+  },
+  {
+   "n": 3,
+   "stem": "Find the function, f(x), for which xf(x) = -(i/ℏ)a²p$_{x}$f(x), where a is a real quantity.",
+   "options": [
+    "ke$^{-x²}$",
+    "ke$^{-x²/(2a)}$",
+    "ke$^{-x²/(2a²)}$",
+    "ke$^{-x²/(3a)}$"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Given the equation:\nx f(x) = -(i/ℏ)a²p$_{x}$f(x)\nWe know that the momentum operator in one dimension is p$_{x}$ = -iℏ(d/dx).\nSubstitute this into the given equation:\nx f(x) = -(i/ℏ)a² [-iℏ(d/dx)] f(x)\nx f(x) = i²a² [df(x)/dx]\nSince i² = -1:\nx f(x) = -a² [df(x)/dx]\nRearranging the terms to separate variables:\ndf(x) / f(x) = -(x/a²) dx\nIntegrating both sides:\n∫ [1/f(x)] df(x) = ∫ -(x/a²) dx\nln f(x) = -x²/(2a²) + C\nTaking the exponential on both sides:\nf(x) = e$^{-x²/(2a²) + C}$ = e$^{C}$ × e$^{-x²/(2a²)}$\nLet e$^{C}$ = k (a constant), then:\nf(x) = k e$^{-x²/(2a²)}$\nTherefore, the correct function is given in option C."
+  },
+  {
+   "n": 4,
+   "stem": "Any wave function can be written as a linear combination of ______",
+   "options": [
+    "Eigen Vectors",
+    "Eigen Values",
+    "Eigen Functions",
+    "Operators"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "A wave function describes the state of a particle. It does not have a physical significance. Moreover, it can be written as a linear combination of Eigen functions, i.e., Ψ(x) = AF(x) + BG(x)."
+  },
+  {
+   "n": 5,
+   "stem": "Which of the following can be a solution of Schrodinger equation?",
+   "options": [
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧"
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [
+    "https://cn.edurev.in/ApplicationImages/Temp/c65bb40d-b632-485a-abc0-5f994dbd2ae8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/7637ad5f-0560-4afb-ac7b-d52da60bdc3a_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/fa3a04b7-c6fe-4246-804e-efca7f8dc158_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/3c3cebf7-7cea-4c60-a017-566cab7ba7c4_lg.jpg"
+   ],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/c65bb40d-b632-485a-abc0-5f994dbd2ae8_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/7637ad5f-0560-4afb-ac7b-d52da60bdc3a_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/fa3a04b7-c6fe-4246-804e-efca7f8dc158_lg.jpg"
+    ],
+    [
+     "https://cn.edurev.in/ApplicationImages/Temp/3c3cebf7-7cea-4c60-a017-566cab7ba7c4_lg.jpg"
+    ]
+   ],
+   "explanation": "Out of the following, only the below diagram can be the solution of the Schrodinger Wave equation. because other diagram does not have a continuous dΨ/dx. Some diagrams are double valued and discontinuous also."
+  },
+  {
+   "n": 6,
+   "stem": "Which of the following is the correct expression for the 1-D time-dependent Schrödinger wave equation?",
+   "options": [
+    "iℏ(∂Ψ/∂t) = -(ℏ/2m)(∂Ψ/∂x) + UΨ",
+    "iℏ(∂Ψ/∂t) = -(ℏ/2m)(∂²Ψ/∂x²) + UΨ",
+    "iℏ(∂Ψ/∂t) = -(ℏ²/2m)(∂Ψ/∂x) + UΨ",
+    "iℏ(∂Ψ/∂t) = -(ℏ²/2m)(∂²Ψ/∂x²) + UΨ"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The 1-D time-dependent Schrödinger wave equation is given by:\niℏ(∂Ψ/∂t) = ĤΨ\nwhere Ĥ is the Hamiltonian operator for a 1-D system:\nĤ = -(ℏ²/2m)(∂²/∂x²) + U\nSubstitute Ĥ into the equation:\niℏ(∂Ψ/∂t) = -(ℏ²/2m)(∂²Ψ/∂x²) + UΨ\nHere, Ψ is the wave function, m is the mass of the particle, ℏ is the reduced Planck constant, and U is the potential energy."
+  },
+  {
+   "n": 7,
+   "stem": "Which of the following is not a characteristic of wave function?",
+   "options": [
+    "Continuous",
+    "Single valued",
+    "Differentiable",
+    "Physically Significant"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The wave function has no physical significance. It merely helps in determining the state of a particle. It is the square of the wave function that has a physical significance."
+  },
+  {
+   "n": 8,
+   "stem": "Schrodinger Wave equation can be derived from Principles of Quantum Mechanics.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    []
+   ],
+   "explanation": "Schrodinger equation is a basic principle in itself. It cannot be derived from other principles of physics. Only, it can be verified with other principles."
+  },
+  {
+   "n": 9,
+   "stem": "Which of the following is NOT a necessary condition for an acceptable physical wave function Ψ(x)?",
+   "options": [
+    "Ψ(x) must be single-valued and continuous everywhere.",
+    "The first derivative ∂Ψ/∂x must be zero everywhere.",
+    "Ψ(x) must be square-integrable.",
+    "The first derivative ∂Ψ/∂x must be continuous everywhere except where potential is infinite."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "For a wave function Ψ(x) to be physically acceptable, it must satisfy the following conditions:\nΨ(x) must be single-valued and continuous everywhere.\nIts first derivative, ∂Ψ/∂x, must be continuous everywhere, except at boundaries where the potential energy becomes infinite.\nΨ(x) must be square-integrable, which means the integral of |Ψ(x)|² over all space must be finite (normalizability).\nΨ(x) must be finite everywhere.\nThe condition that the first derivative ∂Ψ/∂x must be zero everywhere would imply that Ψ(x) is a constant everywhere. A constant wave function cannot represent a localized particle and cannot be square-integrable over all space. Therefore, option B is NOT a necessary condition."
+  },
+  {
+   "n": 10,
+   "stem": "Which of the following best describes the time-dependent Schrödinger wave equation?",
+   "options": [
+    "A first-order linear partial differential equation",
+    "A second-order linear partial differential equation",
+    "A first-order non-linear ordinary differential equation",
+    "A second-order non-linear partial differential equation"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The 1-D time-dependent Schrödinger wave equation is given by:\niℏ(∂Ψ/∂t) = -(ℏ²/2m)(∂²Ψ/∂x²) + U(x,t)Ψ\nThis is a partial differential equation because the wave function Ψ depends on two independent variables: position (x) and time (t).\nIt is a linear equation because it only contains linear terms of the wave function Ψ and its derivatives; there are no terms like Ψ² or higher powers.\nIt is a second-order equation because the highest derivative present in the equation is the second derivative with respect to position (∂²Ψ/∂x²), even though it is first-order with respect to time.\nThus, it is best described as a second-order linear partial differential equation."
+  }
+ ]
+}

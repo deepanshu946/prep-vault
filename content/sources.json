@@ -371,14 +371,16 @@
   ],
   "status": "live"
  },
- "web_ebc_tifr": {
+ "web_tifr": {
   "kind": "web_bank",
-  "name": "EasyBiologyClass · TIFR GS Biology mock tests",
-  "paper_url": "https://easybiologyclass.com/tifr-gs-biology-mock-test-free-practice-questions-with-answer-key/",
-  "license": "Questions from EasyBiologyClass mock tests listed for TIFR GS Biology (per-question source_url); answer key as published there",
-  "builder": "tools/papers/bank_web_ebc_tifr.py",
+  "name": "TIFR GS Part A practice questions (EduRev, IndiaBIX, EasyBiologyClass)",
+  "paper_url": "https://edurev.in/courses/63258_Topicwise-Question-Bank-for-IIT-JAMCSIR-Chemistry",
+  "license": "Questions from pages that list them for the TIFR GS Part A syllabus or a UG-level sister exam (per-question source_url); answer key and explanation as published there, checked for consistency; excludes PYQs",
+  "builder": "tools/papers/bank_web_tifr.py",
   "files": [
-   "bank/web_ebc/tifr.json"
+   "bank/web_ebc/tifr.json",
+   "bank/web_edurev/tifr.json",
+   "bank/web_indiabix/tifr.json"
   ],
   "status": "live"
  },
