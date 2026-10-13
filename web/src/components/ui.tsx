@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useApp } from '../state'
 import { useUnlockGate } from './gateContext'
 import { Spot, type SpotKind } from './Illustrations'
@@ -62,9 +62,9 @@ export function LockedTeaser({ exam, examName }: { exam: string; examName: strin
         <div className="lt-line" style={{ width: '85%' }} /><div className="lt-line" style={{ width: '60%' }} />
       </div>
       <div className="lt-cta">
-        <span className="lt-lock" aria-hidden="true">🔒</span>
+        <span className="lt-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>
         <p>Unlock {examName} to see this question and everything else.</p>
-        <button className="btn primary" onClick={() => gate(exam)}>Unlock {examName} →</button>
+        <button className="btn primary" onClick={() => gate(exam)}>Unlock {examName}</button>
       </div>
     </div>
   )
@@ -166,6 +166,75 @@ export function SyllabusTree({ exam, kind }: { exam: string; kind?: Kind }) {
               )
             })}
           </details>
+        )
+      })}
+    </div>
+  )
+}
+
+/** One exam's syllabus as a card per section: coverage ring, then every chapter with how often it is asked in past papers (marigold bars),
+ * solved / total and accuracy. A row opens the chapter; the caret shows its subtopics. `kind` limits everything to past papers or the bank. */
+export function SyllabusColumns({ exam, kind }: { exam: string; kind?: Kind }) {
+  const { index, data } = useApp()
+  const [open, setOpen] = useState(readOpen)
+  if (!index || !data) return null
+  const counts = (kind ? index.counts_by?.[kind] : index.counts)?.[exam] ?? {}
+  const pyq = index.counts_by?.pyq?.[exam] ?? {}
+  const maxPyq = Math.max(1, ...Object.entries(pyq).filter(([k]) => !/-unsorted$/.test(k)).map(([, c]) => c.n))
+  const heat = (key: string) => (pyq[key]?.n && !/-unsorted$/.test(key) ? Math.min(5, Math.max(1, Math.ceil((5 * pyq[key].n) / maxPyq))) : 0)
+  const mine = [...latestByQ(data.attempts.filter((a) => a.exams.includes(exam) && (!kind || (a.file.startsWith('pyq/') ? 'pyq' : 'bank') === kind))).values()]
+  const byChap = new Map<string, typeof mine>(), bySub = new Map<string, typeof mine>()
+  for (const x of mine) {
+    const k = `${x.subject}/${x.chapter}`
+    ;(byChap.get(k) ?? byChap.set(k, []).get(k)!).push(x)
+    ;(bySub.get(`${k}/${x.subtopic}`) ?? bySub.set(`${k}/${x.subtopic}`, []).get(`${k}/${x.subtopic}`)!).push(x)
+  }
+  const base = kind ? `/practice/${exam}/${kind}` : `/practice/${exam}`
+  const toggle = (id: string) => setOpen((s) => { const n = new Set(s); const on = !n.has(id); if (on) n.add(id); else n.delete(id); saveOpen(id, on); return n })
+  const secs = examSections(index.taxonomy, exam).map((sec) => ({ ...sec, chapters: sec.chapters.filter(({ subject, ch }) => (counts[`${subject}/${ch.id}`]?.n ?? 0) > 0) })).filter((s) => s.chapters.length)
+  if (!secs.length) return <p className="muted">No {kind === 'pyq' ? 'past-paper' : kind === 'bank' ? 'question-bank' : ''} questions for this exam yet.</p>
+  return (
+    <div className="scols">
+      {secs.map((sec) => {
+        const keys = sec.chapters.map(({ subject, ch }) => `${subject}/${ch.id}`)
+        const n = keys.reduce((t, k) => t + (counts[k]?.n ?? 0), 0), started = keys.filter((k) => byChap.has(k)).length
+        const cov = Math.round((100 * started) / keys.length), secMine = keys.flatMap((k) => byChap.get(k) ?? [])
+        return (
+          <section key={sec.id} className="card scol">
+            <header className="scol-h">
+              <span className="cring" style={{ '--p': cov } as React.CSSProperties} title={`${started} of ${keys.length} chapters started`}><span className="num">{cov}%</span></span>
+              <span className="scol-t"><b>{sec.name}</b><small className="num">{n.toLocaleString('en-IN')} questions · {keys.length} chapter{keys.length === 1 ? '' : 's'}{secMine.length ? ` · ${pct(acc(secMine))} correct` : ''}</small></span>
+              <Link className="btn sm" to={`${base}/s/${sec.id}`} title={`Practise every chapter of ${sec.name} together`}>Practise all</Link>
+            </header>
+            <div className="scol-rows">
+              {sec.chapters.map(({ subject, ch }) => {
+                const key = `${subject}/${ch.id}`, list = byChap.get(key) ?? [], total = counts[key]?.n ?? 0, a = acc(list), h = heat(key)
+                const to = `/practice/${key}?exam=${exam}${kind ? `&kind=${kind}` : ''}`, oid = `${exam}:${kind ?? ''}:${key}`, isOpen = open.has(oid)
+                const subs = Object.entries(ch.subtopics).filter(([id]) => (counts[key]?.sub[id] ?? 0) > 0)
+                return (
+                  <div key={key} className={`crow${isOpen ? ' open' : ''}`}>
+                    <div className="crow-main">
+                      <Link to={to} className="crow-link">
+                        <span className="crow-nm"><span className="clamp1">{ch.name}</span>{h > 0 && <span className="heat5" title={`${pyq[key].n} past-paper questions`} aria-label={`asked ${['', 'rarely', 'sometimes', 'often', 'very often', 'most'][h]} in past papers`}>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= h ? 'on' : ''} />)}</span>}</span>
+                        <span className="crow-sv num">{list.length}/{total.toLocaleString('en-IN')}</span>
+                        <span className={`acc ${accCls(a)}`}>{list.length ? pct(a) : 'new'}</span>
+                      </Link>
+                      {subs.length <= 1 && <span className="crow-car" aria-hidden="true" />}
+                      {subs.length > 1 && <button className="crow-car" aria-expanded={isOpen} aria-label={`${isOpen ? 'Hide' : 'Show'} subtopics of ${ch.name}`} onClick={() => toggle(oid)}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 3 7.5 6 4.5 9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></button>}
+                    </div>
+                    {isOpen && (
+                      <div className="crow-subs">
+                        {subs.map(([id, name]) => {
+                          const sm = bySub.get(`${key}/${id}`) ?? [], sn = counts[key]?.sub[id] ?? 0
+                          return <Link key={id} to={`${to}&sub=${id}`}><span className="clamp1">{name}</span><span className="crow-sv num">{sm.length}/{sn}</span><span className={`acc ${accCls(acc(sm))}`}>{sm.length ? pct(acc(sm)) : ''}</span></Link>
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </section>
         )
       })}
     </div>

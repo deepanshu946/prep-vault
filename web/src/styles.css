@@ -117,7 +117,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.num{font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:lining-nums}
 .muted{color:var(--muted)}
 .eyebrow{font:500 var(--t-sm)/1.2 var(--ui);color:var(--faint)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -236,15 +236,15 @@ label.lbl{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
 .filters label small{margin-left:auto;font-family:var(--mono);color:var(--faint)}
 .filters input{accent-color:var(--accent)}
 .qlist{display:flex;flex-direction:column}
-.qrow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 12px;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;background:transparent;border-left:0;border-right:0;border-top:0;width:100%}
-.qrow:hover{background:var(--surface-2)}
-.qrow.cur{background:var(--accent-soft)}
+.qrow{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:13px 16px 13px 14px;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;background:transparent;border-left:0;border-right:0;border-top:0;width:100%}
+.qrow:hover{background:color-mix(in srgb,var(--surface-2) 70%,transparent)}
+.qrow.cur{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
 .qrow .stem{font-family:var(--serif);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.qrow .qm{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:12px;color:var(--muted);align-items:center}
-.sdot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;margin-top:2px;font-size:11px;font-weight:700}
-.sdot.ok{background:var(--ok-soft);color:var(--ok)}
-.sdot.bad{background:var(--bad-soft);color:var(--bad)}
-.sdot.new{border:1.5px solid var(--line-2)}
+.qrow .qm{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted);align-items:center}
+.sdot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;margin-top:2px;font-size:10.5px;font-weight:800;line-height:1}
+.sdot.ok{background:var(--ok);color:var(--surface)}
+.sdot.bad{background:var(--bad);color:var(--surface)}
+.sdot.new{border:1.6px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 .qlist-more{display:flex;align-items:center;gap:14px;padding:12px;flex-shrink:0}
 .qlist-more-info{display:flex;align-items:center;gap:10px;font-size:12px;flex:1;min-width:0}
 .qlist-more-info .bar{flex:1;max-width:110px}
@@ -780,7 +780,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .lt-cta p{max-width:34ch;font-size:14.5px;color:var(--ink);font-weight:600}
 .qrow.locked{opacity:.55}
 .qrow.locked:hover{opacity:.8}
-.sdot.lock{border:0;font-size:10px}
+.sdot.lock{border:0;color:var(--faint)}
+.sdot.lock svg,.lt-lock svg{width:14px;height:14px}
 .mock-card.locked{opacity:.7}
 .mock-card.locked:hover{opacity:1}
 
@@ -1813,9 +1814,8 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 .spot .row{margin-top:12px;gap:10px}
 
 /* ---------- practice toolbar: one deliberate grid per width, so nothing wraps at random ----------
-   >=1720  one row:   title | search | quick filters .......... solved | sort, recap
-   1240+   two rows:  title ........................................ solved
-                      search | quick filters ...................... sort, recap
+   1240+   two rows:  title ............ search | solved
+                      quick filters ............ sort, topic, filters, recap
    701-1239 three:    title ........ solved / search ........ sort, filters, recap / quick filters (full width)
    <=700   the phone rules above (stacked, full-width controls) */
 .ptool-title .crumbs,.ptool-title .h-page{overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -1836,12 +1836,9 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .presets .chip:first-child.on{border-left:0}
 }
 @media (min-width:1240px) and (min-height:501px){
-  .ptool-row{grid-template-columns:minmax(200px,300px) auto minmax(0,1fr) auto;grid-template-areas:"title title title solved" "search presets . actions"}
+  .ptool-row{grid-template-columns:minmax(0,1fr) minmax(240px,340px) auto;grid-template-areas:"title search solved" "presets presets actions"}
   .presets{display:inline-flex;justify-self:start}
   .presets .chip{flex:none;padding:0 13px}
-}
-@media (min-width:1720px) and (min-height:501px){
-  .ptool-row{grid-template-columns:fit-content(320px) minmax(220px,300px) auto minmax(0,1fr) auto auto;grid-template-areas:"title search presets . solved actions"}
 }
 
 /* Language button + hiding Google Translate's own banner/tooltip chrome */
@@ -2210,4 +2207,85 @@ html[lang=hi] body{font-family:'Schibsted Grotesk','Noto Sans Devanagari',system
   .ctrack li:not(:last-child)::after{left:8px;right:auto;top:24px;bottom:-6px;width:2px;height:auto}
   .b-copy h1{font-size:30px}
   .b-facts dd{font-size:20px}
+}
+
+/* =====================================================================================================================
+   Practice (2026-10): syllabus-first landing (source switch, quick actions, subject columns); list page filter drawer.
+   ===================================================================================================================== */
+.plnd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.srcseg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);background:var(--surface-2);border-radius:12px}
+.srcseg a{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:9px;color:var(--muted);font:600 13.5px var(--ui);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.srcseg a small{font-size:11.5px;font-weight:600;color:var(--faint)}
+.srcseg a:hover{color:var(--ink)}
+.srcseg a.active{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),var(--sh-1)}
+.srcseg a.active small{color:var(--accent)}
+.pacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pact{display:flex;gap:12px;align-items:center;padding:13px 14px;color:inherit;text-decoration:none;min-width:0;transition:border-color .15s}
+a.pact:hover{border-color:var(--accent)}
+.pact.idle{box-shadow:none;background:transparent;border-style:dashed}
+.pact.idle .pa-ic{background:var(--surface-2);color:var(--faint)}
+.pa-ic{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.pa-ic svg{width:18px;height:18px}
+.pa-ic.t-bad{background:var(--bad-soft);color:var(--bad)}
+.pa-ic.t-hl{background:var(--hl-soft);color:var(--hl)}
+.pa-t{min-width:0}
+.pa-t b{display:block;font:650 14px/1.25 var(--ui)}
+.pa-t small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+.plnd-sum{margin:6px 0 -4px;flex-wrap:wrap}
+.plnd-sum .fine{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.heat5{display:inline-flex;gap:2px;flex:none}
+.heat5 i{width:6px;height:6px;border-radius:2px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.heat5 i.on{background:var(--hl-strong);box-shadow:none}
+.scols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;align-items:start}
+.scol{padding:0;overflow:hidden}
+.scol-h{display:flex;gap:12px;align-items:center;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line)}
+.scol-t{flex:1;min-width:0}
+.scol-t b{display:block;font:700 16px/1.25 var(--ui);letter-spacing:-.015em}
+.scol-t small{display:block;font-size:12px;color:var(--muted)}
+.scol-rows{display:flex;flex-direction:column;padding:4px 0}
+.crow+.crow{border-top:1px solid var(--line)}
+.crow-main{display:flex;align-items:center}
+.crow-link{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 72px 44px;gap:10px;align-items:center;padding:9px 6px 9px 16px;color:inherit;text-decoration:none;font-size:13.5px;transition:background .12s}
+.crow-link:hover{background:var(--surface-2)}
+.crow-link:hover .clamp1{color:var(--accent)}
+.crow-nm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.crow-nm .clamp1{font-weight:500}
+.crow-sv{font-size:12px;color:var(--muted);text-align:right}
+.crow .acc{font:650 12px var(--ui)}
+.crow-car{width:34px;align-self:stretch;flex:none;border:0;background:transparent;color:var(--faint);display:grid;place-items:center;padding:0}
+.crow-car svg{width:12px;height:12px;transition:transform .2s var(--ease)}
+.crow-car:hover{color:var(--ink);background:var(--surface-2)}
+.crow.open .crow-car svg{transform:rotate(90deg)}
+.crow-subs{display:flex;flex-direction:column;padding:2px 0 8px;background:color-mix(in srgb,var(--surface-2) 45%,transparent)}
+.crow-subs a{display:grid;grid-template-columns:minmax(0,1fr) 72px 44px;gap:10px;align-items:center;padding:6px 40px 6px 30px;font-size:13px;color:var(--muted);text-decoration:none}
+.crow-subs a:hover{color:var(--ink);background:var(--surface-2)}
+.xlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.xlist-card{display:grid;gap:6px;padding:16px;color:inherit;text-decoration:none;transition:border-color .15s}
+.xlist-card:hover{border-color:var(--accent)}
+.xlist-card b{font:700 15.5px/1.3 var(--ui)}
+.xlist-card small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.xl-foot{display:grid;gap:6px;margin-top:6px;font-size:12px;color:var(--muted)}
+@media (max-width:1100px){.pacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .pacts{grid-template-columns:1fr;gap:8px}
+  .srcseg{width:100%}.srcseg a{flex:1;justify-content:center;padding:0 8px;gap:5px}
+  .crow-link{grid-template-columns:minmax(0,1fr) 64px 40px;padding-left:14px}
+}
+
+/* list page: a Filters button everywhere; on desktop the panel is a drawer from the right, so list and question get the width */
+.pf-btn svg{width:15px;height:15px}
+.pf-btn.on{border-color:var(--accent);color:var(--accent-2);background:var(--accent-soft)}
+.pf-n{display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:11px}
+.filters-head{display:none}
+.filters.show .filters-head{display:flex;align-items:center;gap:12px;padding:14px 12px 12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:2}
+.filters-head b{flex:1;font:700 15.5px var(--ui)}
+.filters-head .linkbtn{margin:0}
+@keyframes drawerin{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:1101px){
+  .practice{grid-template-columns:minmax(320px,.85fr) minmax(0,1.4fr)}
+  .practice>.filters{display:none}
+  .filters-back.sheet-back{display:block}
+  .practice>.filters.card.show,html.ws-lock .practice-page:not(.focus) .practice>.filters.card.show{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;left:auto;z-index:75;width:min(400px,92vw);height:auto;max-height:none;border-radius:20px 0 0 20px;border-width:0 0 0 1px;box-shadow:var(--sh-pop);overflow-y:auto;overscroll-behavior:contain;animation:drawerin .22s var(--ease) both}
+  .filters.show .filters-done{display:block;position:sticky;bottom:0;margin-top:auto;padding:12px 16px 14px;background:var(--surface);border-top:1px solid var(--line)}
+  .filters.show .filters-done .btn{width:100%}
 }
