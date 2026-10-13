@@ -3,7 +3,7 @@ import { backend, migrateGuestData, type Backend } from './lib/data'
 import { clearContentCache, loadIndex, setContentAuth } from './lib/content'
 import { fetchAccess } from './lib/api'
 import { NO_ACCESS } from './lib/paywall'
-import { hasPractice } from './lib/exams'
+import { hasPractice, loadExamsCatalog, type ExamCatalogEntry } from './lib/exams'
 import { foldStats } from './lib/stats'
 import { clearSnaps, readSnap, reconcile, writeSnap } from './lib/snapshot'
 import { todayCount } from './lib/goal'
@@ -208,4 +208,34 @@ export function useActiveExam() {
   const { active } = useApp()
   const focus = useFocus()
   return active && focus.includes(active) ? active : focus[0] ?? null
+}
+
+/** Exams the student follows that have no practice yet (catalog-only: dates, syllabus, countdown). They never reach Practice or Mocks. */
+export function useFollowed() {
+  const { data, index } = useApp()
+  const known = index?.taxonomy.exams ?? {}
+  return (data?.profile.targets ?? []).filter((e) => !(e in known))
+}
+/** The exam Home and the header switcher are about: like useActiveExam, but a followed (dates-only) exam can be picked too. */
+export function useHomeExam() {
+  const { active } = useApp()
+  const focus = useFocus(), followed = useFollowed()
+  if (active && (focus.includes(active) || followed.includes(active))) return active
+  return focus[0] ?? followed[0] ?? null
+}
+/** True when the student has picked nothing at all: the exam picker opens over the site. */
+export const useNeedsPick = () => useFocus().length + useFollowed().length === 0
+
+let catalogCache: ExamCatalogEntry[] | null = null
+/** Every exam we track (78, including dates-only ones). Loaded once and kept. */
+export function useCatalog() {
+  const [cat, setCat] = useState(catalogCache)
+  useEffect(() => { if (!catalogCache) loadExamsCatalog().then((c) => { catalogCache = c.exams; setCat(c.exams) }, () => {}) }, [])
+  return cat
+}
+/** A display name for any exam id, practice or catalog-only. */
+export function useExamName() {
+  const { index } = useApp()
+  const cat = useCatalog()
+  return (e: string) => index?.taxonomy.exams[e] ?? cat?.find((x) => x.id === e)?.name ?? e.replace(/_/g, ' ').toUpperCase()
 }

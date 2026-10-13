@@ -1,13 +1,14 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTitle } from '../lib/useTitle'
 import { Link, NavLink, useParams } from 'react-router'
-import { useApp, useFocus, useOwnedExams } from '../state'
+import { useApp, useExamName, useFocus, useFollowed, useOwnedExams } from '../state'
 import { ErrorState, Loading, shortName } from '../components/ui'
 import { GoalCard } from '../components/StudyCards'
 import { Empty } from '../components/Illustrations'
 import { fetchPurchases, type Purchase } from '../lib/api'
 import { firebaseConfigured, setGuest } from '../lib/data'
-import { isDark, setTheme } from '../lib/theme'
+import { ThemePicker } from '../components/ThemePicker'
+import { openPicker } from '../components/ExamPicker'
 import { onTrial, trialDaysLeft } from '../lib/paywall'
 
 const rupees = (paise: number) => `₹${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`
@@ -68,9 +69,8 @@ const SetRow = ({ title, desc, children }: { title: string; desc?: ReactNode; ch
 export function Account() {
   useTitle('Settings')
   const { user, data, index, access, be, setName, setTargets, recheckEmail } = useApp()
-  const focus = useFocus(), owned = useOwnedExams()
+  const focus = useFocus(), owned = useOwnedExams(), followed = useFollowed(), examName = useExamName()
   const [name, setNameText] = useState(data?.profile.name ?? '')
-  const [dark, setDark] = useState(isDark)
   const [msg, setMsg] = useState(''), [pwMsg, setPwMsg] = useState('')
   const [confirm, setConfirm] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState('')
   useEffect(() => { if (data) setNameText(data.profile.name) }, [data?.profile.name])
@@ -103,12 +103,8 @@ export function Account() {
       </Section>
 
       <Section title="Appearance">
-        <SetRow title="Theme" desc="How Prep Vault looks on this device">
-          <div className="seg" role="radiogroup" aria-label="Theme">
-            <button type="button" role="radio" aria-checked={!dark} className={dark ? '' : 'on'} onClick={() => { setTheme(false); setDark(false) }}>Light</button>
-            <button type="button" role="radio" aria-checked={dark} className={dark ? 'on' : ''} onClick={() => { setTheme(true); setDark(true) }}>Dark</button>
-          </div>
-        </SetRow>
+        <SetRow title="Theme" desc="How Prep Vault looks in this browser" />
+        <div className="set-row set-full"><ThemePicker /></div>
       </Section>
 
       <Section title="My exams" hint="The site is built around these. Unlocked exams stay here for good.">
@@ -121,8 +117,15 @@ export function Account() {
               : <button className="btn ghost sm" onClick={() => setTargets(data.profile.targets.filter((x) => x !== e))} aria-label={`Remove ${shortName(tax, e)}`}>Remove</button>}
           </div>
         ))}
-        {!focus.length && <div className="set-row"><span className="muted">You haven't picked an exam yet.</span></div>}
-        <div className="set-row"><span className="muted" style={{ fontSize: 13.5 }}>Looking for another exam?</span><Link className="btn sm" to="/exams">+ Add or browse exams</Link></div>
+        {followed.map((e) => (
+          <div key={e} className="exam-line">
+            <Link to={`/exams/${e}`}><b>{examName(e)}</b></Link>
+            <span className="pill">Dates only</span>
+            <button className="btn ghost sm" onClick={() => setTargets(data.profile.targets.filter((x) => x !== e))} aria-label={`Stop following ${examName(e)}`}>Remove</button>
+          </div>
+        ))}
+        {!focus.length && !followed.length && <div className="set-row"><span className="muted">You haven't picked an exam yet.</span></div>}
+        <div className="set-row"><span className="muted" style={{ fontSize: 13.5 }}>Preparing for something else too?</span><button className="btn sm" onClick={openPicker}>Add or remove exams</button></div>
       </Section>
 
       <Section title="Daily goal" hint="A small daily target builds the habit.">
