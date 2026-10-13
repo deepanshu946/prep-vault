@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clipFact, dayWord, feeRange, fmtLegacyDate, fmtRange, inDays, legacyTimelineRows, officialLinks, splitFact, timelineRows } from './examView'
+import { clipFact, cycleSteps, dayWord, feeRange, fmtLegacyDate, fmtRange, inDays, legacyTimelineRows, officialLinks, splitFact, timelineRows } from './examView'
 import type { ResolvedEvent } from './exams'
 
 const t = (d: string) => Date.parse(`${d}T00:00:00+05:30`)
@@ -110,5 +110,24 @@ describe('splitFact and officialLinks', () => {
     ])
     expect(officialLinks('https://www.upsc.gov.in/')[0]?.label).toBe('upsc.gov.in')
     expect(officialLinks(undefined)).toEqual([])
+  })
+})
+
+describe('cycleSteps', () => {
+  const evs = [
+    ev({ key: 'apply_open', start: '2026-10-28', status: 'expected' }), ev({ key: 'apply_close', start: '2026-11-22', end: '2026-11-27', status: 'expected' }),
+    ev({ key: 'exam_start', start: '2027-01-22', end: '2027-01-30', status: 'tentative' }), ev({ key: 'result', start: '2027-02-12' }),
+  ]
+  it('joins open and close into one Apply step and marks the first step not over', () => {
+    const s = cycleSteps(evs, t('2026-10-14'))
+    expect(s.map((x) => x.label)).toEqual(['Apply', 'Exam', 'Result'])
+    expect(s[0]).toMatchObject({ when: '~28 Oct – 22 Nov', state: 'next', expected: true })
+    expect(s.slice(1).map((x) => x.state)).toEqual(['later', 'later'])
+    expect(s[1].when).toBe('22–30 Jan')
+  })
+  it('is "now" while a step is under way and "done" once it ends', () => {
+    expect(cycleSteps(evs, t('2026-11-01')).map((x) => x.state)).toEqual(['now', 'later', 'later'])
+    expect(cycleSteps(evs, t('2027-01-25')).map((x) => x.state)).toEqual(['done', 'now', 'later'])
+    expect(cycleSteps(evs, t('2027-03-01')).map((x) => x.state)).toEqual(['done', 'done', 'done'])
   })
 })
