@@ -11,7 +11,7 @@ No flag = --db --images. Config: env vars or repo-root .env.publish (git-ignored
   SUPABASE_URL, SUPABASE_SERVICE_KEY (write), SUPABASE_ANON_KEY (optional, --verify uses it to test the public path)
   S3_BUCKET, S3_REGION (default ap-south-1), S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY (an IAM user limited to this bucket)
 """
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -23,6 +23,8 @@ PAGE = 1000  # Supabase caps a response at 1000 rows
 # Free preview. MUST equal FREE_MOCKS_PER_EXAM / FREE_QUESTIONS_PER_CHAPTER in web/src/lib/paywall.ts (no shared source; change both).
 FREE_MOCKS_PER_EXAM = 2
 FREE_QUESTIONS_PER_CHAPTER = 2
+# Review/scrape bookkeeping the site never reads from the database (~13 MB of the 500 MB Free-plan quota). Not published.
+DROP_FIELDS = {"verification", "reviewed", "auto_tag", "tag_margin", "tag_signal", "blind_check", "title_agrees", "scan"}
 
 
 def load_env():
@@ -62,9 +64,15 @@ def build_rows(build_id):
                 live = not q.get("dropped") and not q.get("retired")  # every live question gets a chapter shard, tagged or not (matches build-content.mjs)
                 questions.append({"id": q["id"], "file": file, "seq": len(questions), "subject": q["subject"], "chapter": q["chapter"],
                                   "exams": [meta["exam"]] if meta.get("exam") else q.get("exam_tags") or [],  # same rule as examsOf() in content.ts
-                                  "live": live, "doc": norm({**q, "file": file}), "build": build_id})
+                                  "live": live, "doc": slim(norm({**q, "file": file})), "build": build_id})
     free_flags(papers, questions)
+    for r in questions:  # what the row holds, minus the publish id: equal hash = nothing to rewrite
+        r["hash"] = hashlib.md5(canon({k: v for k, v in r.items() if k != "build"}).encode()).hexdigest()
     return papers, questions
+
+
+def slim(doc):
+    return {k: v for k, v in doc.items() if k not in DROP_FIELDS}
 
 
 def paper_day(meta):
@@ -191,7 +199,7 @@ def compare_shards(got, label, metas):
     for p in files:
         key = p.relative_to(SHARDS).with_suffix("").as_posix()
         shard = json.loads(p.read_text())
-        want = shard["questions"]
+        want = [slim(q) for q in shard["questions"]]
         have = got.get(key, [])
         for f, m in shard["metas"].items():
             if canon(metas.get(f)) != canon(m):
@@ -256,14 +264,22 @@ def publish_db():
     enforce_policy(questions)  # before any write: new exams are locked by default, or nothing is published
     up = "resolution=merge-duplicates,return=minimal"
     rest("POST", "papers?on_conflict=file", key, papers, up)
-    for i in range(0, len(questions), 400):
-        rest("POST", "questions?on_conflict=id", key, questions[i:i + 400], up)
-        print(f"\rquestions {min(i + 400, len(questions))}/{len(questions)}", end="", flush=True)
+    # Write only new/changed rows. Postgres never rewrites a row in place: every upsert leaves the old copy behind as space the table keeps,
+    # so re-sending all ~280k rows each publish doubled the table (463 MB for ~240 MB of questions) and blew the Free-plan 500 MB quota.
+    have = {r["id"]: r["hash"] for r in fetch_all("questions?select=id,hash&order=id", key)}
+    changed = [r for r in questions if have.get(r["id"]) != r["hash"]]
+    for i in range(0, len(changed), 400):
+        rest("POST", "questions?on_conflict=id", key, changed[i:i + 400], up)
+        print(f"\rquestions {min(i + 400, len(changed))}/{len(changed)} changed", end="", flush=True)
     print()
-    # only after every upsert succeeded: drop rows this build no longer produces (removed questions/papers)
-    rest("DELETE", f"questions?build=neq.{build_id}", key)
-    rest("DELETE", f"papers?build=neq.{build_id}", key)
-    print(f"published {len(papers)} papers, {len(questions)} questions (build {build_id})")
+    # only after every upsert succeeded: drop questions this build no longer produces, by id (unchanged rows keep an older build id)
+    stale = sorted(set(have) - {r["id"] for r in questions})
+    for i in range(0, len(stale), 100):
+        ids = ",".join('"' + x.replace('"', '\\"') + '"' for x in stale[i:i + 100])
+        rest("DELETE", f"questions?id=in.({urllib.parse.quote(ids, safe=',')})", key)
+    rest("DELETE", f"papers?build=neq.{build_id}", key)  # papers are all re-sent above (525 small rows), so their build id is current
+    print(f"published {len(papers)} papers, {len(questions)} questions: {len(changed)} written, {len(questions) - len(changed)} unchanged, "
+          f"{len(stale)} removed (build {build_id})")
 
 
 def check_public(local):

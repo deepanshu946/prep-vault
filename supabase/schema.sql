@@ -29,6 +29,8 @@ create index if not exists questions_file on questions (file, seq);
 --   free_mock : belongs to one of the FREE_MOCKS_PER_EXAM oldest papers of its exam -> readable by everyone in full (a free mock shows solutions)
 alter table questions add column if not exists free      boolean not null default false;
 alter table questions add column if not exists free_mock boolean not null default false;
+-- md5 of the published row (tools/publish_supabase.py): a publish rewrites only rows whose hash changed. Nullable, no default, so adding it does not rewrite the table.
+alter table questions add column if not exists hash text;
 
 -- papers: metadata only, public. questions: NOT readable with the public key at all; the public goes through the view below.
 alter table papers enable row level security;

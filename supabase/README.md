@@ -26,6 +26,15 @@ python3 tools/publish_supabase.py                  # db + images (idempotent; im
 python3 tools/publish_supabase.py --verify         # every chapter/paper read back from Supabase == static build
 ```
 Draft papers (`meta.draft`) are not published, same as the static build.
+A publish writes only new/changed questions (`questions.hash`) and deletes removed ones by id. Re-sending every row each time is what doubled the
+table: Postgres keeps the old copy of every rewritten row as space the table never gives back (463 MB for ~240 MB of questions).
+
+## Getting back under the Free plan's 500 MB (one-time)
+1. SQL editor: `alter table questions add column if not exists hash text;` (nullable, so no table rewrite).
+2. `python3 tools/publish_supabase.py --db`: one last full rewrite (every hash is still empty). It also drops review bookkeeping the site never reads.
+3. SQL editor: `vacuum full questions;` rewrites the table compactly and rebuilds its indexes (about a minute; chapter loads wait meanwhile).
+   If it fails for lack of disk, run `truncate questions;` and then step 2 again instead: the site shows no questions until that publish ends (a few minutes).
+4. Check: `select pg_size_pretty(pg_database_size(current_database()));` should be around 300 MB. Later publishes keep it there.
 
 ## Live exam dates (no deploy)
 `content/live/<exam>.json` (current cycle's dates, status, notices; format in `content/exams/SCHEMA.md`) goes to the `exam_live` table, which the site reads
