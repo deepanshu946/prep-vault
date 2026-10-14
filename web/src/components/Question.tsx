@@ -182,8 +182,8 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
             solutionLocked ? (
               <div className="sol sol-locked">
                 <h4>Solution</h4>
-                <p>🔒 Unlock {solutionLocked.examName} to see the detailed step-by-step solution for every question.</p>
-                <button className="btn primary sm" onClick={() => gate(solutionLocked.exam)}>Unlock {solutionLocked.examName} →</button>
+                <p>Unlock {solutionLocked.examName} to see the detailed step-by-step solution for every question.</p>
+                <button className="btn primary sm" onClick={() => gate(solutionLocked.exam)}>Unlock {solutionLocked.examName}</button>
               </div>
             ) : (
               <div className="sol">

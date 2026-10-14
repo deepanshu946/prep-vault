@@ -1,5 +1,6 @@
 import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
-import { AppProvider, useActiveExam, useApp, useFocus, useOwnedExams } from './state'
+import { AppProvider, useActiveExam, useApp, useCatalog, useFocus } from './state'
+import { seoFor } from './lib/seo'
 import { ErrorState, Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
@@ -90,6 +91,7 @@ export function App() {
         </Suspense>
         </ErrorBoundary>
         <PrefetchPages />
+        <RouteSeo />
         <ScrollToTop />
       </BrowserRouter>
     </AppProvider>
@@ -103,6 +105,27 @@ function ScrollToTop() {
   const active = useActiveExam(), picked = useFocus().length > 0
   const page = pathname === '/' ? `/${picked}${active}` : pathname
   useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [page]) // instant: the page has a smooth-scroll style that would animate down from the old position
+  return null
+}
+
+/** Robots and canonical tags follow the route (see lib/seo.ts): public pages are indexable under their own URL; personal and app-only
+ * screens, and unknown URLs, say noindex. The prerendered pages already ship the right tags; this keeps them right after navigation. */
+function RouteSeo() {
+  const { pathname } = useLocation()
+  const { index } = useApp()
+  const catalog = useCatalog()
+  useEffect(() => {
+    const known = (e: string) => (pathname.startsWith('/practice') ? !!index?.taxonomy.exams[e] : !!index?.taxonomy.exams[e] || !!catalog?.some((x) => x.id === e))
+    const { index: ok, canonical } = seoFor(pathname, known)
+    const head = document.head
+    let robots = head.querySelector<HTMLMetaElement>('meta[name="robots"]')
+    if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; head.appendChild(robots) }
+    robots.content = ok ? 'index,follow,max-image-preview:large' : 'noindex,follow'
+    let link = head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!link) { link = document.createElement('link'); link.rel = 'canonical'; head.appendChild(link) }
+    link.href = canonical
+    head.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute('content', canonical)
+  }, [pathname, index, catalog])
   return null
 }
 

@@ -39,6 +39,9 @@ export function SiteSearch() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen((o) => !o); return }
       if (e.key === '/' && !isTyping(e.target) && !document.querySelector('[role="dialog"]')) { e.preventDefault(); setQ(''); setOpen(true) }
     }
+    // prepvault.online/?q=gate opens the search with that text (the site search box Google can show for the site, see index.html)
+    const deep = new URLSearchParams(location.search).get('q')
+    if (deep) { setQ(deep); setOpen(true); history.replaceState(history.state, '', location.pathname + location.hash) }
     window.addEventListener('qb-search', show)
     document.addEventListener('keydown', key)
     return () => { window.removeEventListener('qb-search', show); document.removeEventListener('keydown', key) }

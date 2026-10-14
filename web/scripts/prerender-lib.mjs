@@ -20,8 +20,10 @@ export function fillTemplate(template, { path, title, description, body, jsonld 
   h = setMeta(h, 'name', 'description', description)
   h = setMeta(h, 'property', 'og:title', title); h = setMeta(h, 'property', 'og:description', description)
   h = setMeta(h, 'property', 'og:url', url); h = setMeta(h, 'name', 'twitter:title', title); h = setMeta(h, 'name', 'twitter:description', description)
-  const extra = `<link rel="canonical" href="${esc(url)}">${jsonld ? `\n<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}\n</head>`
-  h = h.replace('</head>', extra)
+  // exactly one canonical: the template's own (the home page's) is replaced, never kept next to this page's
+  const canon = `<link rel="canonical" href="${esc(url)}">`
+  h = /<link rel="canonical" href="[^"]*">/.test(h) ? h.replace(/<link rel="canonical" href="[^"]*">/, canon) : h.replace('</head>', `${canon}\n</head>`)
+  if (jsonld) h = h.replace('</head>', `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n</head>`)
   return h.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
 }
 
@@ -79,8 +81,27 @@ ${groups.map((g) => `<h2>${esc(g.c)}</h2>${`<ul>${g.xs.map((x) => `<li><a href="
   return fillTemplate(template, { path: '/exams', title: 'Competitive Exams: Syllabus, Pattern & Practice | Prep Vault', description: clip(`Syllabus, exam pattern, eligibility and dates for ${catalog.exams.length} competitive exams: JEE, NEET, GATE, CAT, UPSC, SSC, banking and more. Free past papers and mock tests.`, 158), body })
 }
 
-export const renderSitemap = (paths, lastmod) =>
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `<url><loc>${esc(SITE + p)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`
+/** `entries`: a path, or { path, lastmod } when the page knows when its facts last changed (an exam's last_verified). */
+export const renderSitemap = (entries, lastmod) =>
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map((e) => (typeof e === 'string' ? { path: e } : e)).map((e) => `<url><loc>${esc(SITE + e.path)}</loc><lastmod>${/^\d{4}-\d{2}-\d{2}$/.test(e.lastmod ?? '') ? e.lastmod : lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`
+
+/** One exam's practice landing (/practice/<id>): its syllabus sections and chapters with how many questions each has, so a search for
+ * "<exam> chapter-wise questions" lands on a page that says exactly what is there. The app replaces it with the live page. */
+export function renderPracticePage(template, { id, name, sections, papers, questions }) {
+  const path = `/practice/${id}`
+  const n = (x) => x.toLocaleString('en-IN')
+  const title = `${name} Chapter-wise Questions & Previous Year Papers | Prep Vault`
+  const description = clip(`Practise ${n(questions)} ${name} questions chapter by chapter, with worked solutions${papers ? ` and ${papers} previous year papers as timed mocks` : ''}. Free preview, no card needed.`, 158)
+  const body = `<main class="app-body seo-page">
+<nav aria-label="Breadcrumb"><a href="/">Prep Vault</a> › <a href="/exams/${esc(id)}">${esc(name)}</a> › Practice</nav>
+<h1>${esc(name)} chapter-wise practice</h1>
+<p>${n(questions)} questions with worked solutions${papers ? `, and ${papers} previous year papers you can take as timed mocks` : ''}. Every chapter shows how often it is asked in past papers, what you have solved and your accuracy.</p>
+${sections.map((s) => `<h2>${esc(s.name)}</h2><ul>${s.chapters.map((c) => `<li>${esc(c.name)}: ${n(c.n)} questions</li>`).join('')}</ul>`).join('\n')}
+<p><a href="/exams/${esc(id)}">${esc(name)} syllabus, pattern and dates</a> · <a href="/mocks">Mock tests</a></p>
+</main>`
+  const jsonld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Prep Vault', item: SITE + '/' }, { name, item: `${SITE}/exams/${id}` }, { name: 'Practice', item: SITE + path }].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })) }
+  return fillTemplate(template, { path, title, description, body, jsonld })
+}
 
 /** The pack prices, read from the same source file the app uses (web/src/lib/paywall.ts) so the static pages can never disagree with it. */
 export function readPackPrices(paywallSource) {
@@ -91,4 +112,6 @@ export function readPackPrices(paywallSource) {
   return prices
 }
 
-export const robotsTxt = () => `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /account\nDisallow: /login\nDisallow: /mock/\n\nSitemap: ${SITE}/sitemap.xml\n`
+/** Personal and app-only screens stay out of search: your account, results, a running mock or test, bookmarks, the dashboard and the test builder.
+ * (The pages themselves also say noindex, which is what keeps them out of the index; Disallow only saves crawl budget.) */
+export const robotsTxt = () => `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /account\nDisallow: /login\nDisallow: /mock/\nDisallow: /test/\nDisallow: /result/\nDisallow: /dashboard\nDisallow: /bookmarks\nDisallow: /tests/*/new\nDisallow: /*?q=\n\nSitemap: ${SITE}/sitemap.xml\n`

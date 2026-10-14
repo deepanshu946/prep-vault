@@ -11,7 +11,7 @@ export function BookmarksCard({ limit = 5 }: { limit?: number }) {
   const all = [...data.bookmarks].sort((a, b) => b.at - a.at), more = all.length - limit
   return (
     <div className="card pad bm-card" role="group" aria-label="Bookmarks" onClick={(e) => { if (!(e.target as HTMLElement).closest('a,button')) nav('/bookmarks') }}>
-      <div className="sec-title"><span>Bookmarks <span className="fine">{all.length}</span></span><Link to="/bookmarks">View all →</Link></div>
+      <div className="sec-title"><span>Bookmarks <span className="fine">{all.length}</span></span><Link to="/bookmarks">View all</Link></div>
       {all.length ? (
         <div className="bm-list">
           {all.slice(0, limit).map((b) => (

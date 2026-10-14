@@ -26,7 +26,7 @@ export function ComingUp() {
           </Link>
         )
       })}
-      <div className="up-foot"><Link to="/exams">See all exams →</Link></div>
+      <div className="up-foot"><Link to="/exams">See all exams</Link></div>
     </aside>
   )
 }

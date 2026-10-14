@@ -74,7 +74,9 @@ export function Catalog({ compact = false, tiles = false }: { compact?: boolean;
                     {next && <div className="excat-next">{next}</div>}
                     {isLive && <div className="excat-facts">{papers} paper{papers === 1 ? '' : 's'} · {qCount.toLocaleString()} question{qCount === 1 ? '' : 's'}</div>}
                   </Link>
-                  {isLive && <button className={`btn sm excat-focus${inFocus ? ' on' : ''}`} aria-pressed={inFocus} disabled={isOwned} title={isOwned ? 'You own this exam' : undefined} onClick={() => toggleFocus(e.id)}>{isOwned ? '✓ Unlocked' : inFocus ? '✓ My exam' : '+ Add to my exams'}</button>}
+                  {isLive
+                    ? <button className={`btn sm excat-focus${inFocus ? ' on' : ''}`} aria-pressed={inFocus} disabled={isOwned} title={isOwned ? 'You own this exam' : undefined} onClick={() => toggleFocus(e.id)}>{isOwned ? '✓ Unlocked' : inFocus ? '✓ My exam' : '+ Add to my exams'}</button>
+                    : <button className={`btn sm excat-focus${picked.includes(e.id) ? ' on' : ''}`} aria-pressed={picked.includes(e.id)} title="Get its countdown and dates on Home" onClick={() => toggleFocus(e.id)}>{picked.includes(e.id) ? '✓ Following' : 'Follow for dates'}</button>}
                 </article>
               )
             })}
