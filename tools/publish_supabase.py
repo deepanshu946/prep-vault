@@ -266,7 +266,17 @@ def publish_db():
     rest("POST", "papers?on_conflict=file", key, papers, up)
     # Write only new/changed rows. Postgres never rewrites a row in place: every upsert leaves the old copy behind as space the table keeps,
     # so re-sending all ~280k rows each publish doubled the table (463 MB for ~240 MB of questions) and blew the Free-plan 500 MB quota.
-    have = {r["id"]: r["hash"] for r in fetch_all("questions?select=id,hash&order=id", key)}
+    # keyset pages (id > last id seen): offset paging walks every earlier row again and the late pages hit the statement timeout
+    have, last = {}, None
+    while True:
+        after = f"&id=gt.{urllib.parse.quote(last)}" if last is not None else ""
+        page = json.loads(rest("GET", f"questions?select=id,hash&order=id&limit={PAGE}{after}", key)[0])
+        have.update((r["id"], r["hash"]) for r in page)
+        print(f"\rreading hashes {len(have)}", end="", flush=True)
+        if len(page) < PAGE:
+            break
+        last = page[-1]["id"]
+    print()
     changed = [r for r in questions if have.get(r["id"]) != r["hash"]]
     for i in range(0, len(changed), 400):
         rest("POST", "questions?on_conflict=id", key, changed[i:i + 400], up)
