@@ -25,7 +25,7 @@ export interface ExamInfo {
   selection_process?: string; cutoff_notes?: string; pyq_availability?: string; question_bank_fit?: string
   // schema v2 (content/exams/SCHEMA.md): structured facts; every block is optional until an exam has been researched
   fees?: { category: string; amount: number | null; note?: string }[]
-  past_stats?: { year: number; registered?: number | null; appeared?: number | null; qualified?: number | null; cutoffs?: Record<string, number | string>; notes?: string; source: string }[]
+  past_stats?: { year: number; registered?: number | null; appeared?: number | null; qualified?: number | null; cutoffs?: Record<string, unknown>; notes?: string; source: string }[]
   prep?: { strategy?: string[]; plan_by_months?: { months: number; focus: string[] }[]; resources?: { name: string; type: string; note?: string }[]; section_targets?: { section: string; target: string; note?: string }[]; common_mistakes?: string[] }
   apply?: { steps?: string[]; documents?: string[]; correction?: string; url?: string }
   exam_day?: { reporting?: string; allowed?: string[]; prohibited?: string[]; notes?: string }

@@ -6,6 +6,7 @@ import { shortName } from '../components/ui'
 import { chapterOf } from '../lib/content'
 import { examFacts, weightage } from '../lib/examFacts'
 import { Faq } from '../components/Faq'
+import { WeightageBars } from '../components/ExamSections'
 import { PackPicker } from '../components/PackPicker'
 import { PACK_PRICE_INR, TRIAL_DAYS, UNLOCK_PRICE_INR, onTrial, trialDaysLeft } from '../lib/paywall'
 import { hasPractice } from '../lib/exams'
@@ -39,7 +40,7 @@ export function ExamUnlock() {
 
   const f = examFacts(index, id)
   const wt = weightage(index, id)
-  const topWt = wt.slice(0, 8), maxPct = topWt[0]?.pct ?? 1
+  const topWt = wt.slice(0, 8)
   const years = [...new Set(wt.flatMap((r) => Object.keys(r.byYear).map(Number)))].sort().slice(-5)
   const chapterName = (key: string) => { const [s, c] = key.split('/'); return chapterOf(index.taxonomy, s, c).chapter?.name ?? c }
   const range = f.yearFrom && f.yearTo ? (f.yearFrom === f.yearTo ? `${f.yearFrom}` : `${f.yearFrom}–${f.yearTo}`) : ''
@@ -124,16 +125,7 @@ export function ExamUnlock() {
             <section>
               <h2 className="usec">What {shortName(index.taxonomy, id)} asks most</h2>
               <p className="fine" style={{ marginBottom: 12 }}>Share of questions by chapter across the {f.papers} past papers on this site. Unlocking gives you every one of these questions.</p>
-              <div className="wt">
-                {topWt.map((r) => (
-                  <div className="wt-row" key={r.key}>
-                    <span className="clamp1" title={chapterName(r.key)}>{chapterName(r.key)}</span>
-                    <span className="track"><i style={{ width: `${(100 * r.pct) / maxPct}%` }} /></span>
-                    <span className="mono">{r.pct.toFixed(1)}%</span>
-                    <span className="wt-yrs" title={years.map((y) => `${y}: ${r.byYear[y] ?? 0}`).join(' · ')}>{years.map((y) => <i key={y} style={{ height: `${Math.max(2, (100 * (r.byYear[y] ?? 0)) / Math.max(1, ...years.map((yy) => r.byYear[yy] ?? 0)))}%` }} />)}</span>
-                  </div>
-                ))}
-              </div>
+              <WeightageBars rows={topWt} years={years} name={chapterName} />
               {years.length > 1 && <p className="fine" style={{ marginTop: 8 }}>Mini bars = questions per year, {years[0]}–{years[years.length - 1]}.</p>}
             </section>
           )}
