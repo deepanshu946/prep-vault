@@ -221,7 +221,7 @@ export function Mock() {
               <h3>{dur} on the clock</h3>
               <p className="muted" style={{ fontSize: 13.5 }}>The timer starts the moment you press Start.</p>
             </div>
-            {last?.result && <div className="intro-last"><span className="fine">Last attempt</span><b className="mono">{last.result.score.toFixed(2)} / {last.result.total}</b><Link to={`/result/${last.id}`}>Review it</Link></div>}
+            {last?.result && <div className="intro-last"><span className="fine">Last attempt</span><b className="mono">{last.result.score.toFixed(2)} / {last.result.total}</b><Link to={`/result/${last.id}`}>Review it →</Link></div>}
             {hasCalculator(paper.exam) && <p className="fine">A scientific calculator is available during the test, as in the real exam.</p>}
             {typeof document.documentElement.requestFullscreen === 'function' && <label className="fs-opt"><input type="checkbox" checked={fullscreen} onChange={(e) => setFullscreen(e.target.checked)} /> Start in full screen</label>}
             <button className="btn primary lg" onClick={start}>Start mock</button>

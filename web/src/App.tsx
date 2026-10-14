@@ -1,6 +1,5 @@
 import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
-import { AppProvider, useActiveExam, useApp, useCatalog, useFocus } from './state'
-import { seoFor } from './lib/seo'
+import { AppProvider, useActiveExam, useApp, useFocus, useOwnedExams } from './state'
 import { ErrorState, Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
@@ -8,16 +7,17 @@ import { UpsellModal } from './components/UpsellModal'
 import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SiteFooter } from './components/SiteFooter'
-import { InstallBar, InstallHowTo } from './components/InstallPrompt'
-import { SiteHeader, NAV_ICON } from './components/Header'
-import { SiteSearch } from './components/SiteSearch'
-import { ExamPicker } from './components/ExamPicker'
+import { isDark, setTheme } from './lib/theme'
+import { isHindi, setHindi } from './lib/translate'
+import { usePhone } from './lib/viewport'
+import { InstallBar, InstallHowTo, InstallItem } from './components/InstallPrompt'
 import { ShortcutsHelp } from './components/ShortcutsHelp'
 import { Celebration } from './components/Celebration'
 import { Toast } from './components/Toast'
 import { Home } from './pages/Home'
 import { ADMIN_PATH } from './lib/admin'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 
 // Pages load on demand: the first screen no longer downloads the question renderer (KaTeX, markdown), charts or Firebase-only pages.
 // Loaders are named so they can also be fetched in the background once the first screen is up.
@@ -91,7 +91,6 @@ export function App() {
         </Suspense>
         </ErrorBoundary>
         <PrefetchPages />
-        <RouteSeo />
         <ScrollToTop />
       </BrowserRouter>
     </AppProvider>
@@ -105,27 +104,6 @@ function ScrollToTop() {
   const active = useActiveExam(), picked = useFocus().length > 0
   const page = pathname === '/' ? `/${picked}${active}` : pathname
   useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [page]) // instant: the page has a smooth-scroll style that would animate down from the old position
-  return null
-}
-
-/** Robots and canonical tags follow the route (see lib/seo.ts): public pages are indexable under their own URL; personal and app-only
- * screens, and unknown URLs, say noindex. The prerendered pages already ship the right tags; this keeps them right after navigation. */
-function RouteSeo() {
-  const { pathname } = useLocation()
-  const { index } = useApp()
-  const catalog = useCatalog()
-  useEffect(() => {
-    const known = (e: string) => (pathname.startsWith('/practice') ? !!index?.taxonomy.exams[e] : !!index?.taxonomy.exams[e] || !!catalog?.some((x) => x.id === e))
-    const { index: ok, canonical } = seoFor(pathname, known)
-    const head = document.head
-    let robots = head.querySelector<HTMLMetaElement>('meta[name="robots"]')
-    if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; head.appendChild(robots) }
-    robots.content = ok ? 'index,follow,max-image-preview:large' : 'noindex,follow'
-    let link = head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    if (!link) { link = document.createElement('link'); link.rel = 'canonical'; head.appendChild(link) }
-    link.href = canonical
-    head.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute('content', canonical)
-  }, [pathname, index, catalog])
   return null
 }
 
@@ -160,6 +138,139 @@ function Gate() {
   return <><Outlet /><ShortcutsHelp /><Celebration /><Toast /></>
 }
 
+/** Closes a header dropdown on an outside press or Escape. Phones show the menu as a bottom sheet whose backdrop closes it, so only desktop needs this. */
+function useDismiss(open: boolean, close: () => void, box: React.RefObject<HTMLElement | null>, active: boolean) {
+  useEffect(() => {
+    if (!open || !active) return
+    const onDown = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) close() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open, active])
+}
+
+/** A header menu: a popover under its button on desktop, a bottom sheet with a backdrop on phones (portalled out of the frosted header, which would otherwise trap it). */
+function Menu({ phone, close, children }: { phone: boolean; close: () => void; children: ReactNode }) {
+  const menu = <div className={`acct-menu${phone ? ' as-sheet' : ''}`} role="menu">{children}</div>
+  return phone ? createPortal(<><div className="sheet-back" onClick={close} />{menu}</>, document.body) : menu
+}
+
+function ThemeButton() {
+  const [dark, setDark] = useState(isDark)
+  return (
+    <button className="iconbtn" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'}
+      onClick={() => { setTheme(!dark); setDark(!dark) }}>
+      {dark
+        ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" /></svg>
+        : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M20 14.2A8.4 8.4 0 1 1 9.8 4a6.8 6.8 0 0 0 10.2 10.2z" /></svg>}
+    </button>
+  )
+}
+
+/** English / Hindi. Hindi is Google Translate over the whole page, so some questions will read awkwardly. */
+function LangButton() {
+  const [hi, setHi] = useState(isHindi)
+  return (
+    <button className="iconbtn notranslate lang-btn" translate="no" aria-label={hi ? 'Switch to English' : 'हिन्दी में देखें (Hindi, machine-translated)'}
+      title={hi ? 'Show in English' : 'हिन्दी — machine-translated, some questions may read awkwardly'} onClick={() => { setHindi(!hi); setHi(!hi) }}>
+      {hi ? 'EN' : 'हि'}
+    </button>
+  )
+}
+
+/** Avatar menu: who you are, and the one action that fits — sign out, or leave guest mode and sign in. */
+function AccountMenu() {
+  const { user, be } = useApp()
+  const nav = useNavigate()
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const phone = usePhone()
+  const guest = !!user?.local
+  const initials = (user?.name ?? '?').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
+
+  useDismiss(open, () => setOpen(false), box, !phone)
+
+  return (
+    <div className="acct" ref={box}>
+      <button className="avatar" aria-haspopup="menu" aria-expanded={open} aria-label="Account"
+        title={guest ? 'Guest — progress is saved in this browser only' : `Signed in as ${user?.email ?? user?.name}`}
+        onClick={() => setOpen(!open)}>{initials}</button>
+      {open && (
+        <Menu phone={phone} close={() => setOpen(false)}>
+          <div className="acct-who">
+            <b>{guest ? 'Guest' : user?.name}</b>
+            <span>{guest ? 'Progress is saved in this browser only' : user?.email ?? 'Signed in'}</span>
+          </div>
+          {guest ? (
+            <>
+              <button role="menuitem" className="acct-item" onClick={() => setGuest(false)}>
+                {firebaseConfigured ? 'Sign in or create account' : 'Go to the sign-in page'}
+              </button>
+              {!firebaseConfigured && <p className="acct-note">Accounts need Firebase — see the README.</p>}
+            </>
+          ) : (
+            <>
+              <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); nav('/account') }}>Settings</button>
+              <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); nav('/account/purchases') }}>My purchases</button>
+              <button role="menuitem" className="acct-item" onClick={() => { setOpen(false); be?.signOut().then(() => nav('/login')) }}>Sign out</button>
+            </>
+          )}
+          <InstallItem done={() => setOpen(false)} />
+          <button role="menuitem" className="acct-item only-phone" onClick={() => { setTheme(!isDark()); setOpen(false) }}>{isDark() ? 'Switch to light theme' : 'Switch to dark theme'}</button>
+        </Menu>
+      )}
+    </div>
+  )
+}
+
+/** Header exam switcher: the exam the site is focused on, with a dot for what access it has (bought / trial / free preview). */
+function ExamSwitcher() {
+  const focus = useFocus(), active = useActiveExam(), owned = useOwnedExams()
+  const { index, access, setActive } = useApp()
+  const nav = useNavigate()
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const phone = usePhone()
+  useDismiss(open, () => setOpen(false), box, !phone)
+  if (!active) return null
+  const tax = index?.taxonomy
+  const status = (e: string) => owned.includes(e) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)}d left` : 'Free preview'
+  const dot = (e: string) => owned.includes(e) ? 'ok' : access && onTrial(access) ? 'trial' : 'free'
+  return (
+    <div className="acct" ref={box}>
+      <button className="plan-badge" aria-haspopup="menu" aria-expanded={open} title="Switch exam" onClick={() => setOpen(!open)}>
+        <span className={`dot ${dot(active)}`} /><span>{shortName(tax, active)}</span><span className="caret" aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <Menu phone={phone} close={() => setOpen(false)}>
+          <div className="acct-who"><b>Your exams</b><span>The whole site follows the exam you pick</span></div>
+          {focus.map((e) => (
+            <button key={e} role="menuitemradio" aria-checked={e === active} className={`acct-item sw-item${e === active ? ' on' : ''}`} onClick={() => { setActive(e); setOpen(false); nav('/') }}>
+              <span className={`dot ${dot(e)}`} /><span className="sw-name">{tax?.exams[e] ?? e}</span><span className="sw-st">{status(e)}</span>
+            </button>
+          ))}
+          <button role="menuitem" className="acct-item sw-more" onClick={() => { setOpen(false); nav('/exams') }}>+ Add or browse exams</button>
+        </Menu>
+      )}
+    </div>
+  )
+}
+
+/** No separate login page: a guest sees Log in / Sign up free right in the header; a real account gets the avatar menu. */
+function AccountArea() {
+  const { user } = useApp()
+  if (user?.local && firebaseConfigured) {
+    return (
+      <div className="row" style={{ gap: 8, flexWrap: 'nowrap' }}>
+        <Link className="btn sm" to="/login">Log in</Link>
+        <Link className="btn primary sm hide-phone" to="/login?mode=signup">Sign up free</Link>
+      </div>
+    )
+  }
+  return <AccountMenu />
+}
+
 /** A signed-in account's status line: verify your email to start the trial, or how long the trial has left. */
 function AccessBar() {
   const { user, access, be, recheckEmail } = useApp()
@@ -175,18 +286,19 @@ function AccessBar() {
     )
   if (!onTrial(access)) return <TrialEndedBar />
   const left = trialDaysLeft(access)
-  return <div className="localbar">Free trial: full access to every exam · {left} day{left === 1 ? '' : 's'} left. <Link to="/exams">Keep an exam for good</Link></div>
+  return <div className="localbar">Free trial: full access to every exam · {left} day{left === 1 ? '' : 's'} left. <Link to="/exams" style={{ color: 'var(--accent)' }}>Keep an exam forever →</Link></div>
 }
 
-/** Phone navigation: the header has no room for the links, so the main destinations sit in a bottom tab bar (hidden on wider screens). */
+const ti = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', viewBox: '0 0 24 24', 'aria-hidden': true } as const
+/** Phone navigation: the header has no room for the links, so the main destinations sit in a bottom tab bar (Exams is reached from the exam switcher) (hidden on wider screens). */
 function TabBar() {
   return (
     <nav className="tabbar" aria-label="Main">
-      <NavLink to="/" end>{NAV_ICON.home}<span>Home</span></NavLink>
-      <NavLink to="/practice">{NAV_ICON.practice}<span>Practice</span></NavLink>
-      <NavLink to="/mocks">{NAV_ICON.mocks}<span>Mocks</span></NavLink>
-      <NavLink to="/tests">{NAV_ICON.tests}<span>Series</span></NavLink>
-      <NavLink to="/dashboard">{NAV_ICON.dash}<span>Progress</span></NavLink>
+      <NavLink to="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></NavLink>
+      <NavLink to="/practice"><svg {...ti}><path d="M5 4h11l3 3v13H5zM9 11h6M9 15h6" /></svg><span>Practice</span></NavLink>
+      <NavLink to="/mocks"><svg {...ti}><circle cx="12" cy="13" r="7" /><path d="M12 9v4l2.5 2M9.5 3h5" /></svg><span>Mocks</span></NavLink>
+      <NavLink to="/tests"><svg {...ti}><path d="M9 3h6l1 3h3v14H5V6h3zM9 12l2 2 4-4" /></svg><span>Series</span></NavLink>
+      <NavLink to="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></NavLink>
     </nav>
   )
 }
@@ -207,7 +319,7 @@ function TrialEndedBar() {
   const { access, index } = useApp()
   const exam = useActiveExam()
   if (!access || !access.trialEndsAt || !exam || access.exams.includes(exam)) return null
-  return <div className="localbar">Your free trial has ended. {shortName(index?.taxonomy, exam)} is back on the free preview. <Link to={`/exams/${exam}/unlock`}>Unlock it</Link></div>
+  return <div className="localbar">Your free trial has ended — {shortName(index?.taxonomy, exam)} is on the free preview. <Link to={`/exams/${exam}/unlock`} style={{ color: 'var(--accent)' }}>Unlock it →</Link></div>
 }
 
 function Shell() {
@@ -215,17 +327,33 @@ function Shell() {
   const { pathname } = useLocation()
   return (
     <UnlockGateProvider>
-      <SiteHeader />
+      <header className="app-top">
+        <div className="app-top-in">
+          <NavLink to="/" className="brand"><Logo /><span className="brand-name">Prep Vault</span></NavLink>
+          <nav>
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/practice">Practice</NavLink>
+            <NavLink to="/mocks">Mock tests</NavLink>
+            <NavLink to="/tests">Test series</NavLink>
+            <NavLink to="/exams">Exams</NavLink>
+            <NavLink to="/dashboard">Dashboard</NavLink>
+          </nav>
+          <div className="app-top-act">
+            <LangButton />
+            <ThemeButton />
+            <ExamSwitcher />
+            <AccountArea />
+          </div>
+        </div>
+      </header>
       {user?.local && (firebaseConfigured
-        ? <div className="localbar">You're browsing as a guest, so progress is saved in this browser only. <button className="linkbtn" style={{ margin: 0 }} onClick={() => setGuest(false)}>Sign in to sync it across devices</button></div>
-        : <div className="localbar">Local mode: Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
+        ? <div className="localbar">Guest mode — progress is saved in this browser only. <button className="linkbtn" style={{ margin: 0 }} onClick={() => setGuest(false)}>Sign in to sync it across devices</button></div>
+        : <div className="localbar">Local mode — Firebase isn't configured, so progress is saved in this browser only. See README to enable accounts.</div>)}
       <OfflineBar />
       <AccessBar />
       {pathname === '/' && <InstallBar />}
       <InstallHowTo />
       <UpsellModal />
-      <SiteSearch />
-      <ExamPicker />
       <main className="app-body"><ErrorBoundary resetKey={pathname}><Suspense fallback={<Loading />}><Outlet /></Suspense></ErrorBoundary></main>
       <SiteFooter />
       <TabBar />

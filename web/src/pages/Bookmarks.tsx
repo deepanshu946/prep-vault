@@ -33,7 +33,7 @@ function Attempt({ b }: { b: Bookmark }) {
     <div className="empty" style={{ padding: 18 }}>
       <h3>This question is locked</h3>
       <p>Your free trial has ended or this exam isn't unlocked yet.</p>
-      <button className="btn primary" onClick={() => gate(exam)}>Unlock {shortName(tax, exam)}</button>
+      <button className="btn primary" onClick={() => gate(exam)}>Unlock {shortName(tax, exam)} →</button>
     </div>
   )
   const note = data?.notes.find((n) => n.qid === b.qid)

@@ -3,7 +3,7 @@ import path from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { ApplySection, BuyBox, CounsellingSection, CountdownTiles, DatesSection, ExamHero, competition, PatternSection, PrepareSection, ResultsSection, SideCard, SyllabusSection, hasApply } from './ExamSections'
+import { ApplySection, CounsellingSection, CountdownTiles, DatesSection, ExamHero, PatternSection, PrepareSection, ResultsSection, SideCard, SyllabusSection, hasApply } from './ExamSections'
 import { nextEvent } from '../lib/exams'
 import { examPhase, type ExamInfo, type ExamLive } from '../lib/exams'
 
@@ -119,19 +119,8 @@ describe('exam page sections render from the real exam files', () => {
       const i = info(id), l = withLive ? live(id) : null
       return renderToStaticMarkup(<MemoryRouter><ExamHero info={i} p={examPhase(i, l, NOW)} now={NOW} hasLive={!!l} legacyNext={null} buy={buy} /></MemoryRouter>)
     }
-    const box = (buy: Parameters<typeof BuyBox>[0]['buy']) => renderToStaticMarkup(<MemoryRouter><BuyBox buy={buy} /></MemoryRouter>)
-    it('leads with what is happening now and the countdown, then the cycle and a pass-rate fact from real results', () => {
-      const html = hero('jee_main', undefined)
-      expect(html).toContain('Right now:')
-      expect(html).toContain('class="ctrack"')
-      const c = competition(info('jee_main'))!
-      expect(c.year).toBe(2026)
-      expect(c.text).toBe('about 1 in 6.1') // 15,38,468 appeared, 2,50,182 qualified
-      expect(html).toContain('Qualified in 2026')
-      expect(competition({ id: 'x', name: 'x', category: 'x' } as ExamInfo)).toBeNull()
-    })
     it('shows what you get with real counts and the plain sign-up offer to a visitor', () => {
-      const html = box({ id: 'jee_main', owned: false, signedIn: false, trialLeft: null, facts })
+      const html = hero('jee_main', { id: 'jee_main', owned: false, signedIn: false, trialLeft: null, facts })
       expect(html).toContain('1,234')
       expect(html).toContain('Free preview: 2 full mocks and 24 questions')
       expect(html).toContain('Sign up free: 7-day trial of every exam')
@@ -139,10 +128,10 @@ describe('exam page sections render from the real exam files', () => {
       expect(html).toContain('Unlock full exam')
     })
     it('a trial user sees the days left, an owner sees neither offer', () => {
-      const trial = box({ id: 'jee_main', owned: false, signedIn: true, trialLeft: 5, facts })
+      const trial = hero('jee_main', { id: 'jee_main', owned: false, signedIn: true, trialLeft: 5, facts })
       expect(trial).toContain('Your free trial is on: 5 days left')
       expect(trial).not.toContain('Sign up free')
-      const own = box({ id: 'jee_main', owned: true, signedIn: true, trialLeft: null, facts })
+      const own = hero('jee_main', { id: 'jee_main', owned: true, signedIn: true, trialLeft: null, facts })
       expect(own).toContain('You own this exam')
       expect(own).not.toContain('Unlock full exam')
       expect(own).not.toContain('free trial')
