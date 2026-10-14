@@ -3,141 +3,346 @@
  "name": "IIT JAM Mathematical Statistics (MS)",
  "full_name": "Joint Admission Test for Masters - Mathematical Statistics (MS)",
  "category": "Science & Research",
- "purpose": "M.Sc./Joint M.Sc.-PhD/M.Sc.-Ph.D dual degree admissions at IITs, IISc and other institutes (COAP)",
- "conducting_body": "IIT Bombay (JAM 2026); IIT Kharagpur (JAM 2027); rotates among IITs/IISc",
- "official_website": "https://jam2026.iitb.ac.in (2027: https://jam.iitkgp.ac.in)",
+ "purpose": "Admission to M.Sc., M.Sc. (Tech), M.S. (Research), M.Sc.-M.Tech. dual degree, Joint M.Sc.-Ph.D., M.Sc.-Ph.D. dual degree and Integrated Ph.D. programmes at the IITs; the score is also used by IISc, NITs, CFTIs and other result-sharing institutes",
+ "conducting_body": "IIT Kharagpur is the Organizing Institute for JAM 2027 (the organiser rotates among the IITs/IISc each year; JAM 2026 was organised by IIT Bombay)",
+ "official_website": "https://jam.iitkgp.ac.in",
  "level": "PG entrance",
- "frequency": "Once a year (Feb, Sunday)",
+ "frequency": "Once a year (February, on a Sunday)",
  "mode": "CBT",
  "languages": [
   "English"
  ],
- "approx_applicants": null,
- "seats_or_vacancies": null,
+ "approx_applicants": "3,675 registered for MS in JAM 2026 (2,705 appeared)",
+ "seats_or_vacancies": "About 3,000 seats at 23 IITs and over 2,000 seats at result-sharing institutes, for all seven JAM papers together (JAM 2027 brochure); MS-eligible programmes are listed per institute in Annexure II of the brochure",
  "eligibility": {
-  "education": "Bachelor's degree with paper-specific subject combination (see JAM brochure)",
-  "age": "No limit",
-  "attempts": "Unlimited",
-  "nationality": "Indian & foreign"
+  "education": "Completed an undergraduate degree, or appearing in the final examination of the qualifying degree in 2027. No minimum percentage for the exam; the degree must be completed before the date of admission of the admitting institute, which sets its own subject requirements (MEQs) per programme in Annexure II of the brochure. Programmes open to MS (Annexure II of the brochure) list the degrees and subjects each institute asks for.",
+  "age": "No age limit",
+  "attempts": "No restriction on the number of attempts",
+  "nationality": "Open to Indian and foreign nationals"
  },
- "application_fee": "Not verified",
+ "application_fee": "JAM 2027 (one or two papers): Female/SC/ST/PwD Rs 1000 for one paper, Rs 1350 for two papers; all others (including OBC-NCL and EWS) Rs 2000 for one paper, Rs 2700 for two. Non-refundable. Changing category, gender, exam city or date of birth costs an extra Rs 300.",
  "pattern": {
-  "stages": null,
+  "stages": [
+   "Single-stage computer based test; rank list by All India Rank (AIR) per paper"
+  ],
   "papers": [
    {
-    "name": "JAM paper",
+    "name": "Mathematical Statistics (MS)",
     "duration_min": 180,
     "total_questions": 60,
     "total_marks": 100,
     "question_types": [
-     "MCQ (Section A, 30 Qs)",
-     "MSQ (Section B, 10 Qs)",
-     "NAT (Section C, 20 Qs)"
+     "MCQ (Section A, one correct option of four)",
+     "MSQ (Section B, one or more correct options)",
+     "NAT (Section C, real-number answer on a virtual keypad)"
     ],
     "marking": {
-     "correct": "1 or 2",
-     "wrong": "Section A only: -1/3 (1-mark), -2/3 (2-mark)",
+     "correct": "1 or 2 marks by question (see sections)",
+     "wrong": "Section A only: -1/3 for a 1-mark MCQ and -2/3 for a 2-mark MCQ. No negative marking in Section B or C.",
      "unattempted": 0,
-     "notes": "Section A: 10 x 1-mark + 20 x 2-mark = 50 marks; Section B: 10 x 2-mark (all correct options needed) = 20; Section C: 10 x 1 + 10 x 2 = 30. Section B and C have no negative marking"
+     "notes": "Section B has no negative and no partial marking: all correct options must be chosen to score. All three sections are compulsory; questions appear in random sequence on screen. A virtual calculator is provided on screen; own calculators are not allowed."
     },
     "sections": [
      {
-      "name": "Section A MCQ",
+      "name": "Section A: MCQ",
       "questions": 30,
       "marks": 50,
-      "notes": null
+      "notes": "Q1-Q10 carry 1 mark (10 marks); Q11-Q30 carry 2 marks (40 marks)"
      },
      {
-      "name": "Section B MSQ",
+      "name": "Section B: MSQ",
       "questions": 10,
       "marks": 20,
-      "notes": null
+      "notes": "Q31-Q40, 2 marks each"
      },
      {
-      "name": "Section C NAT",
+      "name": "Section C: NAT",
       "questions": 20,
       "marks": 30,
-      "notes": null
+      "notes": "Q41-Q50, 1 mark each (10 marks); Q51-Q60, 2 marks each (20 marks)"
      }
     ]
    }
   ],
-  "notes": "JAM 2026 had 7 papers: BT, CY, EN, GG, MA, MS, PH. Candidate can pick up to 2 papers."
+  "notes": "JAM 2027 has seven papers (BT, CY, EN, GG, MA, MS, PH) on 14 February 2027: CY, GG and MA are in the forenoon session, 9:30 am to 12:30 pm; BT, EN, MS and PH are in the afternoon session, 2:30 pm to 5:30 pm. MS is in the afternoon session, 2:30 pm to 5:30 pm. A candidate may take one or two papers, and two only if they are in different sessions. PwD candidates get one hour of compensatory time per paper. Pattern and fees are from the JAM 2027 brochure (information correct as on 22 August 2026). MS covers Mathematics (Sections 1-3, about 25% weight) and Statistics (Sections 4-12, about 75% weight)."
  },
  "syllabus": [
   {
-   "section": "Mathematics",
+   "section": "Mathematics (Sections 1-3, about 25% weight)",
    "units": [
     {
-     "name": "Calculus",
-     "topics": []
+     "name": "Sequences and Series of real numbers",
+     "topics": [
+      "Sequences of real numbers, their convergence, and limits",
+      "Cauchy sequences and their convergence",
+      "Monotonic sequences and their limits",
+      "Limits of standard sequences",
+      "Limit superior and limit inferior of sequences",
+      "Infinite series and its convergence, and divergence",
+      "Convergence of series with non-negative terms",
+      "Tests for convergence and divergence of a series",
+      "Comparison test, limit comparison test, D’Alembert’s ratio test, Cauchy’s nth root test, Cauchy’s condensation test, and integral test",
+      "Absolute convergence of series",
+      "Leibnitz’s test for the convergence of alternating series",
+      "Conditional convergence",
+      "Convergence of power series and radius of convergence"
+     ]
     },
     {
-     "name": "Matrices",
-     "topics": []
+     "name": "Differential Calculus of one variable",
+     "topics": [
+      "Limits of functions of one real variable",
+      "Continuity and differentiability of functions of one real variable",
+      "Properties of continuous and differentiable functions of one real variable",
+      "Rolle's theorem and Lagrange's mean value theorems",
+      "Higher order derivatives, Lebnitz's rule and its applications",
+      "Taylor's theorem with Lagrange's and Cauchy's form of remainders",
+      "Taylor's and Maclaurin's series of standard functions",
+      "Indeterminate forms and L' Hospital's rule",
+      "Maxima and minima of functions of one real variable, critical points, local maxima and minima, global maxima and minima, and point of inflection"
+     ]
+    },
+    {
+     "name": "Differential calculus of two variables",
+     "topics": [
+      "Limits of functions of two real variables",
+      "Continuity and differentiability of functions of two real variables",
+      "Properties of continuous and differentiable functions of two real variables",
+      "Partial differentiation and total differentiation",
+      "Lebnitz's rule for successive differentiation",
+      "Maxima and minima of functions of two real variables. critical points, Hessian matrix, and saddle points",
+      "Constrained optimization techniques (with Lagrange multiplier)"
+     ]
+    },
+    {
+     "name": "Integral Calculus",
+     "topics": [
+      "Fundamental theorems of integral calculus (single integral)",
+      "Lebnitz's rule and its applications",
+      "Differentiation under integral sign",
+      "Improper integrals",
+      "Beta and Gamma integrals: properties and relationship between them",
+      "Double integrals",
+      "Change of order of integration",
+      "Transformation of variables",
+      "Applications of definite integrals",
+      "Arc lengths, areas and volumes"
+     ]
+    },
+    {
+     "name": "Matrices and Determinants",
+     "topics": [
+      "ℝn and ℂn as vector spaces over real field",
+      "Span of a set",
+      "Linear dependence and independence",
+      "Dimension and basis",
+      "Null space",
+      "Algebra of matrices",
+      "Standard matrices (Symmetric and Skew Symmetric matrices, Hermitian and Skew Hermitian matrices, Orthogonal and Unitary matrices, Idempotent and Nilpotent matrices)",
+      "Definition, properties and applications of determinants",
+      "Evaluation of determinants using transformations",
+      "Determinant of product of matrices",
+      "Singular and non-singular matrices, and their properties",
+      "Trace of a matrix",
+      "Adjoint and inverse of a matrix, and related properties",
+      "Rank and nullity of a matrix, row-rank, column-rank, standard theorems on ranks, rank of the sum and the product of two matrices",
+      "Row reduction and echelon forms",
+      "Consistent and inconsistent systems of linear equations",
+      "Properties of solutions of system of linear equations",
+      "Use of determinants in solving the system of linear equations",
+      "Cramer’s rule",
+      "Characteristic roots and Characteristic vectors",
+      "Properties of characteristic roots and vectors",
+      "Cayley- Hamilton theorem",
+      "Quadratic forms, positive definite, positive semi-definite, negative definite, and negative semi-definite matrices, and their simple properties"
+     ]
+    },
+    {
+     "name": "Descriptive Statistics",
+     "topics": [
+      "Concepts of sample and population",
+      "Different types of data",
+      "Tabular and graphical representation of data",
+      "Measures of central tendency (arithmetic mean, geometric mean, harmonic mean, median, mode)",
+      "Measures of dispersion (range, inter quartile range, mean deviation about a point, standard deviation, variance, coefficient of variation)",
+      "Moments, central moments, skewness and kurtosis",
+      "Bivariate data: Scatter diagram, covariance, simple, partial and multiple correlations (3 variables only), Spearman’s rank correlation"
+     ]
+    },
+    {
+     "name": "Probability",
+     "topics": [
+      "Random Experiments",
+      "Sample Space and Algebra of Events (Event space)",
+      "Relative frequency and Axiomatic definitions of probability",
+      "Properties of probability function",
+      "Addition theorem of probability function (inclusion-exclusion principle)",
+      "Geometric probability",
+      "Boole's and Bonferroni's inequalities",
+      "Conditional probability and Multiplication rule",
+      "Theorem of total probability and Bayes’ theorem",
+      "Pairwise and mutual independence of events"
+     ]
     }
    ]
   },
   {
-   "section": "Probability",
+   "section": "Statistics (Sections 4-12, about 75% weight)",
    "units": [
     {
-     "name": "Random variables",
-     "topics": []
+     "name": "Univariate Distributions",
+     "topics": [
+      "Definition of random variables",
+      "Cumulative distribution function (c.d.f.) of a random variable",
+      "Discrete and Continuous random variables",
+      "Probability mass function (p.m.f.) and Probability density function (p.d.f.) of a random variable",
+      "Distribution (c.d.f., p.m.f., p.d.f.) of a function of a random variable using transformation of variable and Jacobian method",
+      "Mathematical expectation and moments",
+      "Mean, Median, Mode, Variance, Standard deviation, Coefficient of variation, Quantiles, Quartiles, and measures of Skewness and Kurtosis of a probability distribution",
+      "Moment generating function (m.g.f.), its properties and uniqueness",
+      "Markov and Chebyshev inequalities, and their applications",
+      "Degenerate, Bernoulli, Binomial, Negative binomial, Geometric, Poisson, Hypergeometric, Uniform, Exponential, Double exponential, Gamma, Beta (of first and second type), Normal and Cauchy distributions, their properties, interrelations, and limiting (approximation) cases"
+     ]
     },
     {
-     "name": "Distributions",
-     "topics": []
+     "name": "Multivariate Distributions",
+     "topics": [
+      "Definition of random vectors",
+      "Joint and marginal c.d.f.s of a random vector",
+      "Discrete and continuous type random vectors",
+      "Joint and marginal p.m.f., joint and marginal p.d.f.. Conditional c.d.f., conditional p.m.f. and conditional p.d.f. Independence of random variables",
+      "Distribution of functions of random vectors using transformation of variables and Jacobian method",
+      "Mathematical expectation of functions of random vectors",
+      "Joint moments, Covariance and Correlation",
+      "Joint moment generating function and its properties",
+      "Uniqueness of joint m.g.f. and its applications",
+      "Conditional moments, conditional expectations and conditional variance",
+      "Additive properties of Binomial, Poisson, Negative Binomial, Gamma and Normal Distributions using their m.g.f. Multinomial distribution as a generalization of binomial distribution and its properties (moments, correlation, marginal distributions, additive property)",
+      "Bivariate normal distribution, its marginal and conditional distributions and related properties"
+     ]
     },
     {
-     "name": "Limit theorems",
-     "topics": []
-    }
-   ]
-  },
-  {
-   "section": "Statistics",
-   "units": [
+     "name": "Limit Theorems",
+     "topics": [
+      "Convergence in probability, convergence in mean square, almost sure convergence, convergence in distribution, and their inter-relations",
+      "Weak law of large numbers, Strong law of large numbers, and Central Limit Theorem (i.i.d. and finite variance case)"
+     ]
+    },
     {
-     "name": "Sampling distributions",
-     "topics": []
+     "name": "Sampling Distributions",
+     "topics": [
+      "Definitions of random sample, parameter and statistic",
+      "Sampling distribution of a statistic",
+      "Order Statistics: Definition and distribution of the rth order statistic (d.f. and p.d.f. for i.i.d. case for continuous distributions)",
+      "Distribution (c.d.f., p.m.f., p.d.f.) of smallest and largest order statistics (i.i.d. case for discrete as well as continuous distributions)",
+      "Central Chi- square distribution (𝜒2) : Definition and derivation of p.d.f. of central 𝜒 2 distribution with n degrees of freedom (d.f.) using m.g.f. Properties of central 𝜒2 distribution, additive property and limiting form of central 𝜒2 distribution",
+      "Central t - distribution: Definition and derivation of p.d.f. of Central t -distribution with n d.f., Properties and limiting form of central t -distribution",
+      "Central F -distribution: Definition and derivation of p.d.f. of Central F - distribution with (m, n) d.f. Properties of Central F -distribution, distribution of the reciprocal of F - distribution",
+      "Relationship between t, F and 𝜒2 distributions"
+     ]
     },
     {
      "name": "Estimation",
-     "topics": []
+     "topics": [
+      "Unbiasedness",
+      "Sufficiency of a statistic",
+      "Factorization theorem",
+      "Complete statistic",
+      "Consistency and relative efficiency of estimators",
+      "Uniformly Minimum variance unbiased estimator (UMVUE)",
+      "Rao-Blackwell and Lehmann-Scheffe theorems and their applications",
+      "Cramer- Rao inequality and UMVUEs",
+      "Methods of Estimation: Method of moments, method of maximum likelihood, invariance of maximum likelihood estimators",
+      "Least squares estimation and its applications in simple linear regression models",
+      "Confidence intervals and confidence coefficient",
+      "Confidence intervals for the parameters of univariate normal, two independent normal, and exponential distributions"
+     ]
     },
     {
-     "name": "Testing of hypotheses",
-     "topics": []
+     "name": "Testing of Hypotheses",
+     "topics": [
+      "Null and alternative hypotheses (simple and composite), Type-I and Type-II errors",
+      "Critical region",
+      "Level of significance, size and power of a test, p-value",
+      "Most powerful critical regions and most powerful (MP) tests",
+      "Uniformly most powerful (UMP) tests",
+      "Neyman- Pearson Lemma (without proof) and its applications to construction of MP and UMP tests for parameter of one-parameter parametric families",
+      "Likelihood ratio tests for parameters of univariate normal distribution"
+     ]
     },
     {
-     "name": "Regression",
-     "topics": []
+     "name": "Nonparametric Methods",
+     "topics": [
+      "Tests of randomness based on total number of runs",
+      "Empirical distribution function",
+      "Kolmogorov-Smirnov one sample test",
+      "One and two sample sign tests",
+      "Mann-Whitney test"
+     ]
+    },
+    {
+     "name": "Stochastic Processes",
+     "topics": [
+      "Discrete time Markov chain: transition probability matrix, higher order transition probabilities, Markov chain as a graph, Chapman-Kolmogorov equation, classification of states and chains, stability of Markov chain (stationary and limiting distributions)",
+      "Poisson process and its properties, interarrival and waiting times"
+     ]
     }
    ]
   }
  ],
- "syllabus_source": "JAM brochure (paper syllabus), https://jam2026.iitb.ac.in/files/JAM2026_Admission_Brochure.pdf",
+ "syllabus_source": "https://jam.iitkgp.ac.in/docs/Info_Brochure.pdf (JAM 2027 Information Brochure, syllabus section)",
  "timeline": {
-  "cycle": "JAM 2026 (done); JAM 2027 announced",
+  "cycle": "JAM 2026 (last finished cycle, organised by IIT Bombay)",
   "events": [
    {
-    "event": "JAM 2026 exam",
+    "event": "JAM 2026 information brochure released",
+    "date": "2025-08-22"
+   },
+   {
+    "event": "JOAPS application portal opened",
+    "date": "2025-09-05"
+   },
+   {
+    "event": "Registration closing date (extended from 2025-10-12)",
+    "date": "2025-10-20"
+   },
+   {
+    "event": "Admit card released (planned 2026-01-05, postponed)",
+    "date": "2026-01-13"
+   },
+   {
+    "event": "JAM 2026 exam (MS in the afternoon session)",
     "date": "2026-02-15"
    },
    {
-    "event": "JAM 2026 result",
+    "event": "Candidate responses viewable on JOAPS",
+    "date": "2026-02-18"
+   },
+   {
+    "event": "Answer-key challenge window closed",
+    "date": "2026-02-27"
+   },
+   {
+    "event": "Result declared on JOAPS (announced for 2026-03-20)",
     "date": "2026-03-19"
    },
    {
-    "event": "JAM 2027 exam",
-    "date": "2027-02-14"
+    "event": "Scorecard download enabled",
+    "date": "2026-03-26"
+   },
+   {
+    "event": "Admission application opened on JOAPS",
+    "date": "2026-03-27"
+   },
+   {
+    "event": "Additional / final round of seat allocation",
+    "date": "2026-07-06"
    }
   ],
-  "typical_months": "Registration Sep-Oct; exam mid-Feb; result mid-Mar; COAP Apr-Jun"
+  "typical_months": "Registration September to mid-October; admit card early January; exam first half of February (a Sunday); result mid-March; admission rounds April to July"
  },
- "selection_process": "JAM score -> COAP counselling for IIT/IISc/NIT/CFTI M.Sc. seats",
- "cutoff_notes": "Paper & category-wise qualifying marks in result",
+ "selection_process": "Candidates qualify on the JAM 2027 score and All India Rank in MS, then apply separately for admission to the 23 IITs through JOAPS (Rs 750 processing fee) and, for IISc, NITs, CFTIs and similar institutes, through CCMN. Admission is by AIR, reservation policy and seat availability, with no further interview or written test, subject to each programme's eligibility requirements and MEQs.",
+ "cutoff_notes": "Qualifying (cut-off) marks are out of 100 and set per paper for GEN, OBC-NCL/EWS and SC/ST/PwD. MS 2026: 3675.0 / 2705.0 / 754.0. MS 2025: 8.75 / 7.87 / 4.37. AIR and scorecard are issued to candidates at or above the cut-off. Qualifying does not guarantee a seat: admission depends on each institute's MEQs and the seat matrix.",
  "pyq_availability": "Official question papers and provisional/final answer keys are posted on each year's JAM website (public). Repo has a key parser (parse_jam_key in tools/paperlib.py) covering 2016-2026 formats",
  "question_bank_fit": "New subject: Statistics taxonomy",
  "extraction": {
@@ -166,11 +371,190 @@
    "Copy tools/papers/jam_bt_2023.py as builder template"
   ]
  },
- "confidence": "medium: from search summaries; brochure is authoritative",
+ "confidence": "high: dates, fees, pattern and syllabus from the JAM 2027 website and Information Brochure (jam.iitkgp.ac.in); statistics from the official JAM 2026 and 2025 reports",
  "sources": [
-  "https://jam2026.iitb.ac.in",
   "https://jam.iitkgp.ac.in",
-  "https://www.adda247.com/blog/iit-jam-exam-pattern.html"
+  "https://jam.iitkgp.ac.in/test-schedule.html",
+  "https://jam.iitkgp.ac.in/notifications.html",
+  "https://jam.iitkgp.ac.in/faq.html",
+  "https://jam.iitkgp.ac.in/exam-eligibilityreq.html",
+  "https://jam.iitkgp.ac.in/doc-req.html",
+  "https://jam.iitkgp.ac.in/exam-cities.html",
+  "https://jam.iitkgp.ac.in/contact.html",
+  "https://jam.iitkgp.ac.in/docs/Info_Brochure.pdf",
+  "https://joaps.iitkgp.ac.in/",
+  "https://jam2026.iitb.ac.in/",
+  "https://jam2026.iitb.ac.in/Notifications.html",
+  "https://jam2026.iitb.ac.in/ImpDates.html",
+  "https://jam2026.iitb.ac.in/qpnkey26.html",
+  "https://jam2026.iitb.ac.in/oldQP.html",
+  "https://jam2026.iitb.ac.in/admissionProcess.html",
+  "https://jam2026.iitb.ac.in/AppFees.html",
+  "https://jam2026.iitb.ac.in/files/JAM2026_Online_Statistical_Report.pdf",
+  "https://jam2025.iitd.ac.in/upload/Report_JAM_2025.pdf"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-10-14",
+ "fees": [
+  {
+   "category": "Female / SC / ST / PwD",
+   "amount": 1000,
+   "note": "One test paper (BT alone); JAM 2027 brochure Table 2.2"
+  },
+  {
+   "category": "Female / SC / ST / PwD (two papers)",
+   "amount": 1350,
+   "note": "Two test papers, e.g. BT plus a forenoon paper (CY, GG or MA)"
+  },
+  {
+   "category": "All others (General, OBC-NCL, EWS, male)",
+   "amount": 2000,
+   "note": "One test paper"
+  },
+  {
+   "category": "All others (two papers)",
+   "amount": 2700,
+   "note": "Two test papers"
+  },
+  {
+   "category": "Change of category / gender / exam city / date of birth",
+   "amount": 300,
+   "note": "Extra fee per the brochure; adding or changing a test paper also costs Rs 300 plus the difference in the application fee"
+  }
+ ],
+ "apply": {
+  "steps": [
+   "Register on the JAM Online Application Processing System (JOAPS) with name, e-mail, mobile number and a password; the Enrollment ID and OTP come by e-mail and SMS.",
+   "Log in and fill the form: personal details, address, qualifying-degree details, college, choice of paper(s), three exam-city choices (second and third from the same zone as the first), Class 10 marksheet with date of birth, photo ID details.",
+   "Upload photograph, signature and any category/PwD certificates; review the saved form.",
+   "Pay the fee online only (net banking, debit/credit card, UPI or wallet). Unpaid applications are rejected.",
+   "Track status on JOAPS (Submitted, Under Scrutiny, Defective, Accepted); fix defects when the organiser contacts you by e-mail/SMS/phone."
+  ],
+  "documents": [
+   "Class X (SSC) marksheet/certificate showing date of birth",
+   "Recent colour passport-size photograph, 3.5 cm x 4.5 cm, JPG, white or very light background (file size 20-200 KB per the brochure; the website page says 50-200 KB: follow the portal prompt)",
+   "Signature scan, black or dark blue ink, within 2 cm x 7 cm, JPG (10-150 KB per the brochure)",
+   "OBC-NCL / EWS certificate in the prescribed format and issued on or after 1 April 2026 (PDF 10-300 KB); SC/ST certificate from an authorised official",
+   "PwD certificate and UDID number if claiming PwD; scribe / compensatory-time forms if opted",
+   "One valid photo ID: Aadhaar, Driving Licence, PAN, Passport or Voter ID"
+  ],
+  "correction": "A paid data-correction window on JOAPS is tentatively from 10 November 2026: category, gender, exam city and date of birth changes cost Rs 300, and adding or changing a test paper costs Rs 300 plus the fee difference. Defects flagged during document scrutiny can be rectified free of charge.",
+  "url": "https://joaps.iitkgp.ac.in"
+ },
+ "counselling": {
+  "body": "JOAPS admission process run by the organising IIT for the 23 admitting IITs; CCMN (Centralized Counselling for M.Sc./M.Sc. (Tech) Admission) for IISc, NITs, CFTIs and other result-sharing institutes",
+  "process": "A separate JAM 2027 Admission Brochure is due in the second week of March 2027, after the result. Qualified candidates apply online on JOAPS to programmes in order of preference (non-refundable Rs 750 processing fee), then receive seat offers in up to four rounds plus a possible additional round. For each offer choose Accept and Freeze, Accept and Upgrade or Reject and Quit; the seat booking fee is Rs 15,000 (General/OBC-NCL/EWS) and Rs 7,500 (SC/ST/PwD) per the 2027 brochure, adjusted against the institute fee. For NITs and similar institutes see CCMN (https://ccmn.admissions.nic.in). Round dates for 2027 are not published yet; the 2026 cycle ran from 27 March to a final round on 6-7 July 2026.",
+  "url": "https://jam.iitkgp.ac.in"
+ },
+ "exam_day": {
+  "reporting": "The MS paper is in the afternoon session, 2:30 pm to 5:30 pm IST on 14 February 2027. The admit card shows your name, photo, paper(s) and the exam centre address; the brochure does not state a reporting time, so follow the instructions on your admit card.",
+  "allowed": [
+   "Printed admit card (colour preferred); a soft copy on a phone or laptop is not accepted",
+   "Original, valid photo ID given in the application (for Indian candidates: Aadhaar-UID front side, Passport, PAN card, Voter ID or Driving Licence)",
+   "The virtual on-screen calculator and the scribble pad supplied at the centre (write name and registration number on it and return it)"
+  ],
+  "prohibited": [
+   "Mobile phones, smart watches, calculators and any other electronic gadget",
+   "Printed, scanned or hand-written material",
+   "Communication of any kind with other candidates; tampering with the computer or hardware"
+  ],
+  "notes": "Fingerprint and/or photograph may be captured before the exam, so keep fingertips free of ink, mehndi or tattoo. Answers to NAT questions are typed on an on-screen keypad (the keyboard is disabled) and MCQ/MSQ answers are selected with the mouse. A permitted late entry does not get extra time. The test ends automatically. Unfair means lead to cancellation and a future ban from JAM."
+ },
+ "past_stats": [
+  {
+   "year": 2026,
+   "registered": 3675,
+   "appeared": 2705,
+   "qualified": 754,
+   "cutoffs": {
+    "general": 3675.0,
+    "obc_ncl_ews": 2705.0,
+    "sc_st_pwd": 754.0
+   },
+   "notes": "MS paper, out of 100 marks. 'Registered' = candidates issued admit cards. Raw marks: maximum 73.6, minimum 27.9.",
+   "source": "https://jam2026.iitb.ac.in/files/JAM2026_Online_Statistical_Report.pdf"
+  },
+  {
+   "year": 2025,
+   "registered": 3661,
+   "appeared": 2880,
+   "qualified": 786,
+   "cutoffs": {
+    "general": 8.75,
+    "obc_ncl_ews": 7.87,
+    "sc_st_pwd": 4.37
+   },
+   "notes": "MS paper, out of 100 marks (JAM 2025 organised by IIT Delhi). Raw marks: maximum 78.0, minimum -14.0.",
+   "source": "https://jam2025.iitd.ac.in/upload/Report_JAM_2025.pdf"
+  }
+ ],
+ "prep": {
+  "strategy": [
+   "Section A (30 MCQs) is the only section with negative marking (-1/3 for a 1-mark, -2/3 for a 2-mark question): guess only when you can remove at least one option.",
+   "Section B (10 MSQs) has no negative and no partial marking, so a question is full marks or zero: check every option on its own instead of picking the best one.",
+   "Section C (20 NAT) has no negative marking, so never leave one blank; practise typing answers on a numeric keypad and watch units and rounding.",
+   "All three sections are compulsory and there is no sectional timer: plan the 180 minutes yourself, for example Section A, then B, then NAT.",
+   "Study from the 15 units of the official MS syllabus in the JAM 2027 brochure (Annexure I); the brochure lists them by section.",
+   "Use the official mock test and the previous-year MS papers on the JAM websites to practise the pattern; JAM 2026 had 3,675 registered for MS, and the General cut-off was 3675.0.",
+   "The syllabus is about 25% Mathematics and 75% Statistics: spend your time in that proportion."
+  ],
+  "plan_by_months": [
+   {
+    "months": 12,
+    "focus": [
+     "First pass over every section of the MS syllabus: Mathematics (Sections 1-3, about 25% weight); Statistics (Sections 4-12, about 75% weight)",
+     "Make short notes of formulas and definitions per unit",
+     "Start solving past papers topic by topic"
+    ]
+   },
+   {
+    "months": 6,
+    "focus": [
+     "Second pass with previous-year questions for every unit",
+     "Take timed full 3-hour papers and sort mistakes into concept, calculation and option-selection errors",
+     "Practise MSQ and NAT questions separately"
+    ]
+   },
+   {
+    "months": 3,
+    "focus": [
+     "Full papers in the real afternoon session slot",
+     "Daily revision of formulas and weak units from your mock analysis",
+     "Avoid starting new topics"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "name": "JAM 2027 Information Brochure (pattern, marking, syllabus, programme eligibility)",
+    "type": "official",
+    "note": "https://jam.iitkgp.ac.in/docs/Info_Brochure.pdf"
+   },
+   {
+    "name": "Previous-year JAM MS question papers and 2026 master paper with answer key",
+    "type": "official",
+    "note": "https://jam2026.iitb.ac.in/oldQP.html"
+   },
+   {
+    "name": "Official JAM mock test (link to appear on the JAM 2027 website)",
+    "type": "official",
+    "note": "https://jam.iitkgp.ac.in"
+   },
+   {
+    "name": "JAM 2026 Statistical and Performance Report",
+    "type": "official",
+    "note": "https://jam2026.iitb.ac.in/files/JAM2026_Online_Statistical_Report.pdf"
+   }
+  ],
+  "common_mistakes": [
+   "Marking a partly right option set in Section B: with no partial marking it scores zero.",
+   "Guessing freely in Section A and losing 1/3 or 2/3 mark on each wrong answer.",
+   "Leaving NAT questions blank although they carry no negative marking.",
+   "Applying with an OBC-NCL/EWS certificate issued before 1 April 2026, or with a photo or signature outside the size limits, and getting the application flagged defective."
+  ]
+ },
+ "related": [
+  "jam_ma",
+  "cuet_pg",
+  "ugc_net"
+ ]
 }
