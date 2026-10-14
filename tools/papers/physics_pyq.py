@@ -210,23 +210,81 @@ def build_questions():
     return rows
 
 
+# Marking schemes per exam and year. Sources: GATE brochures + each paper's "Q. a - Q. b carry one/two mark(s)" headings (25 one-mark + 30 two-mark physics questions,
+# MCQ -1/3 of the marks, MSQ / NAT no negative); CSIR NET bulletin (Part A 2 / B 3.5 / C 5 marks, 25% negative in every part); JEST papers' own headings (2013-2016: Part A
+# three-mark, Part B one-mark) and the JEST 2021 / 2024 papers + 2026 FAQ (Part A 1 mark -1/3, Part B 3 marks -1, Part C 3-mark numerical, no negative); TIFR papers' headings
+# (2011: Part A 20 x 3, Part B 8 x 5; 2012: Part A 20 x 3, Part B 10 x 4) and TIFR's GS instructions (from 2019: Section A +3 / -1, Sections B and C +5 / 0).
+# Where neither the paper nor an official text states the marks (JEST 2012, TIFR 2013-2018) every question counts 1 mark, no negative, and the notes say so.
+def scheme(exam, year, pl, typ):
+    """-> (section id, section name, marks, negative) for one question placed in its paper (pl = tools/physics_qnum.place() or None)."""
+    part = pl and pl["part"]
+    num = pl and pl.get("num_ok") and pl["num"]  # only when the paper's numbering was read completely (a stalled read repeats its last number)
+    if exam == "gate_ph":  # the number beats the printed headings (the 2022 copy says "Q. 36 - Q. 65 carry one mark")
+        mk = ((1 if num <= 25 else 2) if year <= 2013 else (1 if num <= 35 else 2)) if num else (pl and pl["marks"])
+        if not mk:
+            return None
+        neg = round(mk / 3, 4) if typ == "mcq" else 0
+        return ("PH", "Physics (PH)", float(mk), neg)
+    if exam == "csir_net":
+        if not part and num:
+            part = "A" if num <= 20 else "B" if num <= 45 else "C"
+        if part not in ("A", "B", "C"):
+            return None
+        mk = {"A": 2.0, "B": 3.5, "C": 5.0}[part]
+        return (part, {"A": "Part A · General aptitude", "B": "Part B · Physics (core)", "C": "Part C · Physics (advanced)"}[part], mk, round(mk * 0.25, 4))
+    if exam == "jest":
+        if year == 2012:
+            return ("P", "Physics", 1.0, 0)
+        if not part:
+            return None
+        if year <= 2016:
+            return {"A": ("A", "Part A · three-mark questions", 3.0, 1.0), "B": ("B", "Part B · one-mark questions", 1.0, round(1 / 3, 4))}.get(part)
+        return {"A": ("A", "Part A · 1-mark MCQ", 1.0, round(1 / 3, 4)), "B": ("B", "Part B · 3-mark MCQ", 3.0, 1.0),
+                "C": ("C", "Part C · 3-mark numerical", 3.0, 0)}.get(part)
+    if exam == "tifr_ph":
+        if year in (2011, 2012):
+            return {"A": ("A", "Part A", 3.0, 0), "B": ("B", "Part B", 5.0 if year == 2011 else 4.0, 0)}.get(part)
+        if year >= 2019:
+            if num:  # Section A = Q1-25, B (Integrated PhD) = Q26-40, C (PhD) = Q41-55; the copies' headings are missing / duplicated in some years
+                part = "A" if num <= 25 else "B" if num <= 40 else "C"
+            return {"A": ("A", "Section A (common)", 3.0, 1.0), "B": ("B", "Section B (Integrated PhD)", 5.0, 0), "C": ("C", "Section C (PhD)", 5.0, 0)}.get(part)
+        return ("P", "Physics", 1.0, 0) if pl else None  # 2013-2018: marks not printed in the paper
+    return None
+
+
 def write_papers(rows):
     out = {}
+    import physics_qnum as pq
     for (exam, paper), items in sorted(rows.items()):
         if len(items) < 12:  # a stray header variant, not a paper
             print(f"  skip {exam} {paper}: only {len(items)} questions", file=sys.stderr)
             continue
-        items.sort(key=lambda r: (ORDER[r["tag"].rsplit("/", 1)[0]], r["slug"], r["n"]))
         year, label = items[0]["year"], items[0]["label"]
-        n_scored = sum(not r["drop"] for r in items)
-        types = [t for t in ("mcq", "msq", "nat") if any(r["type"] == t for r in items)]
-        secs = [{"id": "ABC"[i], "name": f"Section {'ABC'[i]} · {t.upper()}", "type": t} for i, t in enumerate(types)]
-        sid = {t: s["id"] for t, s in zip(types, secs)}
-        items.sort(key=lambda r: (types.index(r["type"]), ORDER[r["tag"].rsplit("/", 1)[0]], r["slug"], r["n"]))
-        qs = []
-        for i, r in enumerate(items, 1):
+        placed, unplaced = [], 0
+        for r in items:
+            pl = pq.place(exam, paper, r["stem"])
+            if pl:
+                pl["num_ok"] = sum(pq.paper(exam, paper)[2]) >= {"gate_ph": 60, "csir_net": 70, "jest": 38, "tifr_ph": 28}[exam]
+            sc = scheme(exam, year, pl, r["type"])
+            if sc is None:  # not found in the full paper, or its part / marks are unknown: a mock must not guess the marks
+                unplaced += 1
+                continue
+            placed.append(((pl or {}).get("pos", 10 ** 6), r, sc, (pl or {}).get("num") if (pl or {}).get("num_ok") else None))
+        if len(placed) < 12:
+            print(f"  skip {exam} {paper}: only {len(placed)} questions placed in the paper", file=sys.stderr)
+            continue
+        placed.sort(key=lambda x: x[0])  # the original order of the paper
+        secs, qs = [], []
+        for _, r, sc, _ in placed:
+            if sc[0] not in [x["id"] for x in secs]:
+                secs.append({"id": sc[0], "name": sc[1], "type": "nat" if sc[1].endswith("numerical") else "mcq"})
+        secs.sort(key=lambda x: x["id"])
+        placed.sort(key=lambda x: ([s["id"] for s in secs].index(x[2][0]), x[0]))
+        for i, (_, r, sc, num) in enumerate(placed, 1):
             s, c, t = r["tag"].split("/")
-            q = {"id": f"{exam}-{paper}-q{i:02d}", "number": i, "section": sid[r["type"]], "subject": s, "chapter": c, "subtopic": t, "type": r["type"], "marks": 1.0, "stem": r["stem"]}
+            q = {"id": f"{exam}-{paper}-q{i:02d}", "number": i, "section": sc[0], "subject": s, "chapter": c, "subtopic": t, "type": r["type"], "marks": sc[2], "negative": sc[3], "stem": r["stem"]}
+            if num:
+                q["paper_number"] = num  # number in the original paper
             if r["options"]:
                 q["options"] = r["options"]
             q.update({"answer": r["answer"], "solution": "", "images": [], "reviewed": False, "verification": "source_key", "source_url": r["url"]})
@@ -237,22 +295,32 @@ def write_papers(rows):
             elif r["note"]:
                 q["flag"] = r["note"]
             qs.append(q)
+        total = sum(q["marks"] for q in qs if not q.get("dropped"))
+        equal = all(q["marks"] == 1.0 and q["negative"] == 0 for q in qs)
         meta = {"source": f"{NAME[exam]} {label + ' ' if exam == 'csir_net' else ''}{year}", "exam": exam, "year": year, "paper": paper, "label": label,
-                "duration_min": int(round(n_scored * MIN_PER_Q[exam] / 5.0) * 5) or 5, "total_marks": float(n_scored), "option_labels": "ABCDE"[:4], "practice": True, "draft": False,
+                "duration_min": 180, "total_marks": total, "option_labels": "ABCD", "practice": True, "draft": False,
                 "source_url": BASE + "previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/", "key_url": BASE + "previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
-                "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com, topic-wise pages); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+                "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
                 "sections": secs, "negative_fraction": {"mcq": NEG[exam], "msq": 0, "nat": 0}, "msq_scoring": "all-or-nothing",
-                "notes": f"Compiled paper: the source lists {len(qs)} of the original paper's questions (the physics MCQ / MSQ / NAT items by topic), without the original question numbers or marks. Questions are ordered by type and syllabus chapter; every question counts 1 mark; the duration is scaled to the question count."}
+                "notes": (f"The source lists {len(qs)} questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. "
+                          "Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). "
+                          + ("Marks per question are not printed in this paper or an official text for this year, so every question counts 1 mark with no negative marking." if equal else "Marks and negative marking follow the exam's scheme for this year."))}
         d = REPO / "content/pyq" / exam
         d.mkdir(parents=True, exist_ok=True)
         (d / f"{paper}.json").write_text(json.dumps({"meta": meta, "questions": qs}, indent=1, ensure_ascii=False))
         out[(exam, paper)] = (meta, len(qs))
+        print(f"  {exam:9} {paper:14} {len(qs):3} q, {unplaced:2} not placed, sections {[(x['id'], sum(q['section'] == x['id'] for q in qs)) for x in secs]}, {total:g} marks", file=sys.stderr)
     return out
 
 
 def register(out):
     p = REPO / "content/sources.json"
     reg = json.loads(p.read_text())
+    for k in [k for k, v in reg.items() if isinstance(v, dict) and v.get("builder") == "tools/papers/physics_pyq.py" and (v["exam"], k.split("_", 2)[-1]) not in out]:
+        f = REPO / "content" / reg[k]["files"][0]
+        f.unlink(missing_ok=True)  # a paper this build no longer produces (e.g. not placeable in its full paper): no stale file, no stale registration
+        del reg[k]
+        print("removed", k, file=sys.stderr)
     for (exam, paper), (meta, n) in out.items():
         reg[f"{exam}_{paper}"] = {"kind": "pyq", "exam": exam, "year": meta["year"], "name": meta["source"], "paper_url": meta["source_url"], "key_url": meta["key_url"], "license": meta["license"],
                                   "builder": "tools/papers/physics_pyq.py", "files": [f"pyq/{exam}/{paper}.json"], "status": "live"}
