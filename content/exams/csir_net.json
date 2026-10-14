@@ -1,13 +1,13 @@
 {
  "id": "csir_net",
- "name": "CSIR NET",
- "full_name": "CSIR-UGC National Eligibility Test",
+ "name": "CSIR NET Physical Sciences",
+ "full_name": "Joint CSIR-UGC National Eligibility Test: Physical Sciences (subject code 705)",
  "category": "Science & Research",
- "purpose": "JRF (with lectureship) / Assistant Professor / PhD eligibility in 5 science subjects",
- "conducting_body": "National Testing Agency (NTA) for CSIR & UGC",
+ "purpose": "JRF (with lectureship / Assistant Professor eligibility) and PhD admission in physics, through the joint CSIR-UGC NET; this site covers the Physical Sciences paper (physics).",
+ "conducting_body": "National Testing Agency (NTA) for CSIR and UGC",
  "official_website": "https://csirnet.nta.nic.in",
  "level": "PhD/Research",
- "frequency": "Twice a year (June, December)",
+ "frequency": "Twice a year (June and December)",
  "mode": "CBT",
  "languages": [
   "English",
@@ -16,270 +16,507 @@
  "approx_applicants": null,
  "seats_or_vacancies": null,
  "eligibility": {
-  "education": "M.Sc./equivalent (subject-specific); appearing final year allowed",
-  "age": "JRF <=28 (relaxation)",
-  "attempts": "Unlimited",
+  "education": "Master's degree or equivalent with at least 55% marks (50% for OBC-NCL, SC, ST, PwD/PwBD and third-gender candidates); students in the final year of the Master's or awaiting results may apply provisionally. Four-year UG degree holders can also apply (minimum 75%, 70% for reserved categories per UGC rules) for JRF and PhD admission, not for Assistant Professor.",
+  "age": "JRF: not more than 30 years on the 1st of the month in which the exam is concluded (December 2026), with up to 5 years' relaxation for OBC-NCL/SC/ST/PwD/PwBD/third gender, women and some other cases. No upper age limit for Assistant Professor or PhD admission only.",
+  "attempts": null,
   "nationality": null
  },
- "application_fee": "Not verified",
+ "application_fee": "Rs 1,150 (General); Rs 600 (General-EWS / OBC-NCL); Rs 325 (SC / ST / PwD / PwBD / third gender); late fee Rs 500 (December 2026 bulletin).",
  "pattern": {
   "stages": [
-   "Single paper: Part A, B, C"
+   "Single computer-based test"
   ],
   "papers": [
    {
-    "name": "Life Sciences",
+    "name": "Physical Sciences (705)",
     "duration_min": 180,
-    "total_questions": null,
+    "total_questions": 75,
     "total_marks": 200,
     "question_types": [
-     "MCQ"
+     "MCQ (four options, exactly one correct)"
     ],
     "marking": {
-     "correct": "2 (A,B) / 4 (C)",
-     "wrong": "-0.5 (A,B), -1 (C) i.e. 25%",
+     "correct": "2 (Part A) / 3.5 (Part B) / 5 (Part C)",
+     "wrong": "-0.5 (Part A) / -0.875 (Part B) / -1.25 (Part C), i.e. 25% in every part",
      "unattempted": 0,
-     "notes": "Life Sciences: Part A 20 Qs attempt 15 (30 marks); Part B 50 Qs attempt 35 (70 marks); Part C 75 Qs attempt 25 (100 marks). Other 4 subjects have different counts - verify in bulletin"
+     "notes": "Answer at most 15, 20 and 20 questions in Parts A, B and C; if more are answered only the first 15, 20 and 20 are evaluated. There is no separate cut-off for Parts A, B and C: the cumulative marks decide."
     },
     "sections": [
      {
-      "name": "Part A General aptitude",
-      "questions": 15,
+      "name": "Part A: General aptitude",
+      "questions": 20,
       "marks": 30,
-      "notes": "of 20"
+      "notes": "attempt 15; 2 marks each; common to all CSIR NET subjects"
      },
      {
-      "name": "Part B subject",
-      "questions": 35,
-      "marks": 70,
-      "notes": "of 50"
-     },
-     {
-      "name": "Part C higher-order",
+      "name": "Part B: Physics (core)",
       "questions": 25,
+      "marks": 70,
+      "notes": "attempt 20; 3.5 marks each"
+     },
+     {
+      "name": "Part C: Physics (higher order / advanced)",
+      "questions": 30,
       "marks": 100,
-      "notes": "of 75"
+      "notes": "attempt 20; 5 marks each; analytical questions that apply scientific concepts"
      }
     ]
    }
   ],
-  "notes": "Five subjects: Chemical, Earth, Life, Mathematical, Physical Sciences."
+  "notes": "From the official Information Bulletin for the December 2026 session, chapter 3. The paper is bilingual (Hindi and English; English governs in case of doubt). Qualifying: JRF, Assistant Professor, or PhD admission only, by the cumulative marks and category cut-offs."
  },
  "syllabus": [
   {
-   "section": "Life Sciences",
+   "section": "Part A: General Aptitude",
    "units": [
     {
-     "name": "Molecules & their interaction",
-     "topics": []
-    },
-    {
-     "name": "Cellular organisation",
-     "topics": []
-    },
-    {
-     "name": "Fundamental processes",
-     "topics": []
-    },
-    {
-     "name": "Cell communication & signalling",
-     "topics": []
-    },
-    {
-     "name": "Developmental biology",
-     "topics": []
-    },
-    {
-     "name": "System physiology - plant",
-     "topics": []
-    },
-    {
-     "name": "System physiology - animal",
-     "topics": []
-    },
-    {
-     "name": "Inheritance biology",
-     "topics": []
-    },
-    {
-     "name": "Diversity of life forms",
-     "topics": []
-    },
-    {
-     "name": "Ecological principles",
-     "topics": []
-    },
-    {
-     "name": "Evolution & behaviour",
-     "topics": []
-    },
-    {
-     "name": "Applied biology",
-     "topics": []
-    },
-    {
-     "name": "Methods in biology",
-     "topics": []
+     "name": "General aptitude",
+     "topics": [
+      "General aptitude with emphasis on logical reasoning, graphical analysis, analytical and numerical ability, quantitative comparison, series formation, puzzles etc. (common to all five subjects)"
+     ]
     }
    ]
   },
   {
-   "section": "Chemical Sciences",
+   "section": "Part B (core)",
    "units": [
     {
-     "name": "Inorganic",
-     "topics": []
+     "name": "Mathematical Methods of Physics",
+     "topics": [
+      "Dimensional analysis",
+      "Vector algebra and vector calculus",
+      "Linear algebra, matrices, Cayley-Hamilton theorem",
+      "Eigenvalues and eigenvectors",
+      "Linear ordinary differential equations of first and second order",
+      "Fourier series, Fourier and Laplace transforms",
+      "Elements of complex analysis, analytic functions",
+      "Structure of singularities: poles and branch points, essential singularity",
+      "Taylor and Laurent series",
+      "Residues and evaluation of integrals",
+      "Elementary probability theory, random variables, binomial, Poisson and normal distributions",
+      "Central limit theorem",
+      "Elements of computational techniques: root of functions, interpolation, extrapolation, integration by trapezoid and Simpson’s rule, solution of first-order differential equation using Runge-Kutta method, finite difference methods"
+     ]
     },
     {
-     "name": "Physical",
-     "topics": []
+     "name": "Classical Mechanics",
+     "topics": [
+      "Newton’s laws",
+      "Two-body problems",
+      "Motion in a central force field",
+      "Scattering in laboratory and centre of mass frames",
+      "Two-body collision",
+      "Dynamics of rigid bodies",
+      "Moment of inertia tensor",
+      "Non-inertial frames and pseudo-forces",
+      "Principles of least action",
+      "Generalized coordinates and velocities",
+      "Lagrangian, Euler-Lagrange equations",
+      "Legendre transformation, generalized momenta, Hamiltonian and Hamilton’s equations of motion",
+      "Conservation laws and cyclic coordinates",
+      "Periodic motion, small oscillations",
+      "Normal modes",
+      "Special theory of relativity: Lorentz transformations, relativistic kinematics and equivalence of mass and energy"
+     ]
     },
     {
-     "name": "Organic",
-     "topics": []
+     "name": "Electromagnetic Theory",
+     "topics": [
+      "Electrostatics: Gauss’ law and its applications, Laplace and Poisson equations, boundary value problems",
+      "Magnetostatics: Biot-Savart law, Ampere’s theorem",
+      "Electromagnetic induction",
+      "Maxwell’s equations in free space and in linear isotropic media",
+      "Boundary conditions on the fields at interfaces of media",
+      "Scalar and vector potentials",
+      "Gauge invariance, gauge fixing",
+      "Electromagnetic waves in free space",
+      "Polarization",
+      "Dielectrics and conductors",
+      "Reflection and refraction of electromagnetic waves",
+      "Total internal reflection",
+      "Interference, coherence and diffraction of electromagnetic waves",
+      "Young’s double slit experiment",
+      "Dynamics of charged particles in static and uniform electromagnetic fields"
+     ]
     },
     {
-     "name": "Interdisciplinary",
-     "topics": []
+     "name": "Quantum Mechanics",
+     "topics": [
+      "Planck hypothesis",
+      "Photoelectric effect",
+      "Bohr-Sommerfeld quantization",
+      "De Broglie’s matter wave",
+      "Time evolution of a quantum system",
+      "Schrödinger equation",
+      "Unitary evolution operator",
+      "Eigenvalue problem (time-independent Schrödinger equation)",
+      "Examples in one, two and three dimensions",
+      "Bound states (particle in a box, simple harmonic oscillator, etc.)",
+      "Wavefunctions and their coordinate and momentum representations",
+      "Reflection and transmission in one dimension",
+      "Tunnelling through a barrier",
+      "Schrödinger and Heisenberg pictures",
+      "Equal time commutators of operators",
+      "Heisenberg uncertainty relations",
+      "Dirac notation for state vectors and operators",
+      "Orbital angular momentum",
+      "Angular momentum algebra and its representation",
+      "Spin",
+      "Stern-Gerlach experiment",
+      "Addition of angular momenta",
+      "Clebsch-Gordon coefficients",
+      "Wigner-Eckart theorem",
+      "Motion in a central potential",
+      "Bound states of the hydrogen atom",
+      "Identical particles, bosons and fermions",
+      "Pauli exclusion principle"
+     ]
+    },
+    {
+     "name": "Thermodynamic and Statistical Physics",
+     "topics": [
+      "Laws of thermodynamics and their applications (ideal gas, magnetic systems, dielectric materials etc.)",
+      "Extensive and intensive variables",
+      "Thermodynamic potentials",
+      "Maxwell relations",
+      "Chemical potential and phase equilibria",
+      "Phase space, micro- and macro-states",
+      "Liouville’s theorem",
+      "Ensembles: microcanonical, canonical and grand canonical ensembles",
+      "Partition functions, free energies and their connection with thermodynamic quantities",
+      "Probability distributions (binomial, Poisson, Gaussian)",
+      "Random walk",
+      "Central limit theorem",
+      "Statistical mechanics of discrete (e.g",
+      "Ising) and continuous (e.g. ideal gas) systems",
+      "Classical statistics, Maxwell-Boltzmann distributions",
+      "Quantum statistics, Bose and Fermi systems",
+      "Debye theory of specific heat",
+      "Black-body radiation and Planck’s distribution law",
+      "Simple metals"
+     ]
+    },
+    {
+     "name": "Electronics and Experimental Methods",
+     "topics": [
+      "Semiconductor devices, diodes, junctions, transistors, field effect devices, homo- and hetero-junction devices",
+      "Device structure, device characteristics and frequency dependence",
+      "Opto-electronic devices, solar cells, photo-detectors, LED. Applications of devices",
+      "Operational amplifiers and their applications",
+      "Digital techniques and their applications: registers, counters, comparators and similar circuits",
+      "A/D and D/A converters",
+      "Microprocessors and microcontroller basics",
+      "Transducers: temperature, pressure/vacuum, magnetic fields, vibration, optical and particle detectors",
+      "Interpretation and analysis of data",
+      "Precision and accuracy",
+      "Error analysis",
+      "Propagation of errors",
+      "Curve fitting by least square method",
+      "Chi-square test"
+     ]
     }
    ]
   },
   {
-   "section": "Physical Sciences",
+   "section": "Part C (advanced; in addition to all Part B topics)",
    "units": [
     {
-     "name": "Mathematical methods",
-     "topics": []
+     "name": "Mathematical Methods of Physics",
+     "topics": [
+      "Green’s function",
+      "Partial differential equations: Laplace, wave and heat equations in two and three dimensions",
+      "Special functions: Hermite, Bessel, Legendre and Laguerre functions",
+      "Tensors",
+      "Elements of group theory, finite groups, continuous groups: SO(3) and SU(2)"
+     ]
     },
     {
-     "name": "Classical mechanics",
-     "topics": []
+     "name": "Classical Mechanics",
+     "topics": [
+      "Dynamical systems",
+      "Phase space dynamics",
+      "Stability analysis",
+      "Poisson brackets and canonical transformations",
+      "Symmetry, invariance and Noether’s theorem",
+      "Hamilton-Jacobi theory"
+     ]
     },
     {
-     "name": "Quantum mechanics",
-     "topics": []
+     "name": "Electromagnetic Theory",
+     "topics": [
+      "Dispersion relations in plasma",
+      "Lorentz covariance of Maxwell’s equation",
+      "Transmission lines and wave guides",
+      "Radiation from moving charges and dipoles",
+      "Retarded potentials"
+     ]
     },
     {
-     "name": "EM theory",
-     "topics": []
+     "name": "Quantum Mechanics",
+     "topics": [
+      "Time-independent perturbation theory and applications",
+      "Variational method",
+      "WKB approximation",
+      "Time-dependent perturbation theory, interaction picture, constant and harmonic perturbations, Fermi’s golden rules, selection rules, sudden and adiabatic approximations",
+      "Scattering in three dimensions: Born approximation, partial waves and phase shifts",
+      "Mixed states",
+      "Density matrix",
+      "Relativistic quantum mechanics: Klein-Gordon equation and Dirac equation"
+     ]
     },
     {
-     "name": "Thermodynamics & statistical physics",
-     "topics": []
+     "name": "Thermodynamic and Statistical Physics",
+     "topics": [
+      "Thermodynamics of first and second order phase transitions",
+      "Metastable states",
+      "Coexistence of phases",
+      "Landau theory",
+      "Spontaneous symmetry breaking",
+      "Critical phenomena at second order phase transitions",
+      "Critical exponents",
+      "Phenomenology of dia-, para-, ferro- and antiferromagnetism",
+      "Ising model",
+      "Bose-Einstein condensation",
+      "Superfluidity and superconductivity",
+      "Diffusion equation",
+      "Brownian motion",
+      "Linear response theory"
+     ]
     },
     {
-     "name": "Electronics",
-     "topics": []
+     "name": "Electronics and Experimental Methods",
+     "topics": [
+      "Measurement and control",
+      "Signal conditioning and recovery",
+      "Impedance matching",
+      "Amplification (op-amp based, instrumentation amp, feedback)",
+      "Oscillators",
+      "Filtering and noise reduction",
+      "Shielding and grounding",
+      "Fourier transforms",
+      "Lock-in detector",
+      "Box-car integrator",
+      "Modulation techniques",
+      "Low temperature measurement techniques",
+      "High frequency devices (including generators and detectors)"
+     ]
     },
     {
-     "name": "Atomic/molecular/nuclear/condensed matter",
-     "topics": []
-    }
-   ]
-  },
-  {
-   "section": "Mathematical Sciences",
-   "units": [
-    {
-     "name": "Analysis",
-     "topics": []
+     "name": "Atomic & Molecular Physics",
+     "topics": [
+      "Quantum states of an electron in an atom",
+      "Effects due to the spin of electrons",
+      "Hund’s rule",
+      "Spectrum of helium and alkali atom",
+      "Periodic table, physical and chemical properties of atoms",
+      "Relativistic corrections and fine structure of hydrogenic atoms",
+      "Hyperfine structure and isotopic shift",
+      "LS and JJ couplings",
+      "Term symbols",
+      "Zeeman, Paschen-Back and Stark effects",
+      "Electron spin resonance",
+      "Nuclear magnetic resonance",
+      "Chemical shift",
+      "Hydrogen molecular ion and hydrogen molecule",
+      "Molecular orbitals",
+      "Born-Oppenheimer approximation",
+      "Bonds",
+      "Electronic, rotational, vibrational and Raman spectra of diatomic molecules",
+      "Selection rules",
+      "Franck-Condon principle",
+      "Spectral broadening and line width",
+      "Atoms in electromagnetic field",
+      "Absorption, spontaneous and stimulated emissions",
+      "Einstein A and B coefficients",
+      "Lasers: optical pumping, population inversion, rate equation",
+      "Atom cooling and trapping"
+     ]
     },
     {
-     "name": "Linear algebra",
-     "topics": []
+     "name": "Condensed Matter Physics",
+     "topics": [
+      "Bravais lattice and classification of Bravais lattices in two and three dimensions",
+      "Reciprocal lattice",
+      "Brillouin zone",
+      "Diffraction and structure factor",
+      "Types of bonding of solids",
+      "Elastic properties",
+      "Phonons",
+      "Lattice specific heat",
+      "Free electron theory and electronic specific heat",
+      "Response and relaxation phenomena",
+      "Drude model of electrical and thermal conductivity",
+      "Hall effect",
+      "Thermoelectric power",
+      "Electron motion in a periodic potential",
+      "Bloch’s theorem",
+      "Band theory of solids",
+      "Fermi surface",
+      "Metals, insulators and semiconductors",
+      "Superconductivity: type-I and type-II superconductors, Cooper pairs, DC and AC Josephson effect",
+      "Superfluidity",
+      "Translational and orientational order",
+      "Liquid crystals"
+     ]
     },
     {
-     "name": "Complex analysis",
-     "topics": []
-    },
-    {
-     "name": "Algebra",
-     "topics": []
-    },
-    {
-     "name": "ODE/PDE",
-     "topics": []
-    },
-    {
-     "name": "Numerical analysis",
-     "topics": []
-    },
-    {
-     "name": "Probability & statistics",
-     "topics": []
-    }
-   ]
-  },
-  {
-   "section": "Earth Sciences",
-   "units": [
-    {
-     "name": "Earth materials & processes",
-     "topics": []
-    },
-    {
-     "name": "Atmosphere & ocean",
-     "topics": []
-    },
-    {
-     "name": "Geochemistry, geophysics, stratigraphy etc.",
-     "topics": []
+     "name": "Nuclear and Particle Physics",
+     "topics": [
+      "Properties of nuclei: size, shape and charge distribution, spin and parity",
+      "Binding energy",
+      "Semi-empirical mass formula",
+      "Liquid-drop model",
+      "Single-particle shell model",
+      "Magic number",
+      "Application to the properties of low-lying states",
+      "Electric quadrupole and magnetic dipole moments",
+      "Nature of nuclear force",
+      "Nucleon-nucleon potential",
+      "Charge independence and spin dependence of nuclear forces",
+      "Deuteron",
+      "Collective motion of nuclei: vibration and rotation",
+      "Alpha, beta and gamma decays and their selection rules",
+      "Parity non-conservation in weak interaction",
+      "Wu’s experiment",
+      "Fission",
+      "Nuclear reactions",
+      "Fusion",
+      "Energy generation in the Sun",
+      "Accelerators: tandem and linear accelerators, cyclotron and synchrotron",
+      "Detectors: bubble and cloud chambers, proportional counters, scintillators, semiconductor-based detectors etc",
+      "Classification of fundamental forces",
+      "Elementary particles and their quantum numbers (charge, spin, parity, isospin, strangeness, etc.)",
+      "Gell-Mann-Nishijima formula",
+      "Quark model",
+      "Baryons and mesons",
+      "Flavour and colour",
+      "Constituents of the Standard Model of particle physics: quarks, leptons, gauge bosons and Higgs",
+      "Application of symmetry arguments to interaction of particles",
+      "P, C and T invariance"
+     ]
     }
    ]
   }
  ],
- "syllabus_source": "https://csirnet.nta.nic.in (subject syllabus PDFs)",
+ "syllabus_source": "Official CSIR-UGC NET Physical Sciences syllabus and scheme (csirhrdg.res.in, referred to in the December 2026 bulletin, Annexure II); wording as reproduced at https://snboseplc.com/csir-net-physical-science-syllabus/. The bulletin names the specialisation areas: Atomic & Molecular Physics, Classical Dynamics, Condensed Matter Physics, Electromagnetics, Experimental Design, Electronics, Nuclear & Particle Physics, Quantum Physics, Thermodynamics.",
  "timeline": {
-  "cycle": "June 2026 (Dec 2026 announced)",
-  "events": [
-   {
-    "event": "June 2026 exam",
-    "date": "2026-07-17 to 2026-07-18"
-   },
-   {
-    "event": "June 2026 result",
-    "date": "2026-08-29"
-   },
-   {
-    "event": "Dec 2026 exam date",
-    "date": "announced (not captured)"
-   }
-  ],
-  "typical_months": "Jun/Jul and Dec/Jan sessions"
+  "cycle": "Joint CSIR-UGC NET December 2026 (live dates in the live overlay)",
+  "events": [],
+  "typical_months": "Two sessions a year, June and December. December 2026: applications 7 Oct to 5 Nov 2026 (late fee 6 to 9 Nov, correction 10 to 12 Nov); exam on 19, 22 and 27 December 2026; admit card, answer key and result dates not announced yet."
  },
- "selection_process": "Cut-off per category -> JRF / Assistant Professor eligibility",
- "cutoff_notes": "Category-wise cut-offs published with result",
- "pyq_availability": "Pre-2019 papers: CSIR HRDG published; since NTA (2019+) papers are not public - only candidate response sheets / question-ID keys",
- "question_bank_fit": "Biology-heavy; central to the bio-site (Life Sciences); Part B/C chapters map to existing taxonomy",
+ "selection_process": "Single CBT paper; the cumulative marks of Parts A, B and C are ranked against subject-wise category cut-offs. Qualifiers get JRF (with lectureship / Assistant Professor eligibility) or eligibility for Assistant Professor only or PhD admission only, as ranked by NTA.",
+ "cutoff_notes": null,
+ "pyq_availability": "NTA does not publish the Physical Sciences question papers openly; candidates see recorded responses and answer keys by question ID after the exam. Year-wise papers on this site come from web sources that reproduce them.",
+ "question_bank_fit": "On the site: bank questions and year-wise PYQs for CSIR NET Physical Sciences; strong overlap with gate_ph, jest and tifr_ph",
  "extraction": {
-  "paper_access": "login-only after 2019; older papers public (CSIR)",
+  "paper_access": "not released openly (NTA); year-wise sets reproduced on web sources",
   "pyq_papers": [],
   "question_formats": [
    "MCQ"
   ],
-  "key_format": "NTA question-ID key",
+  "key_format": "single correct option",
   "sample_or_mock_papers": [],
-  "chapter_tagging": "Existing biology taxonomy (see project-question-bank sister-exam plan)",
   "overlap_with": [
-   "gate_xl",
-   "jam_bt",
-   "tifr",
-   "cuet_pg"
-  ],
-  "legal_notes": "Official papers only or mirrors of official papers; never copy coaching-site questions/solutions (tools/CONTENT_GUIDE.md rule 5).",
-  "gotchas": [
-   "Post-2019 official text not available",
-   "Some sources may state 'NTA does not release'"
-  ],
-  "suggested_first_steps": [
-   "Check CSIR HRDG archive for pre-2019 Life Sciences papers"
+   "gate_ph",
+   "jest",
+   "tifr_ph"
   ]
  },
- "confidence": "medium-low: Life Sciences counts from memory of bulletin; other subjects unverified",
+ "confidence": "High for pattern, fees, eligibility, schedule and dates (December 2026 Information Bulletin, read 2026-10-14). The syllabus wording is the official text as mirrored by a coaching site; check csirhrdg.res.in.",
  "sources": [
+  "https://cdnbbsr.s3waas.gov.in/s3efdf562ce2fb0ad460fd8e9d33e57f57/uploads/2026/10/202610071407707951.pdf",
+  "https://csirnet.nta.nic.in/online-application-for-joint-csir-ugc-net-december-2026-is-live/",
   "https://csirnet.nta.nic.in",
-  "https://www.shiksha.com/exams/csir-net-exam-pattern",
-  "https://www.careerpower.in/csir-net.html"
+  "https://snboseplc.com/csir-net-physical-science-syllabus/"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-10-14",
+ "fees": [
+  {
+   "category": "General",
+   "amount": 1150,
+   "note": "December 2026 session, one subject"
+  },
+  {
+   "category": "General-EWS / OBC (non-creamy layer)",
+   "amount": 600,
+   "note": "December 2026 session"
+  },
+  {
+   "category": "SC / ST / PwD / PwBD / third gender",
+   "amount": 325,
+   "note": "December 2026 session"
+  },
+  {
+   "category": "Late fee",
+   "amount": 500,
+   "note": "Submission 6 to 9 Nov 2026, in addition to the application fee"
+  }
+ ],
+ "prep": {
+  "strategy": [
+   "Only 15 + 20 + 20 questions are evaluated (55 of 75). Part C is 100 of the 200 marks at 5 marks each, so higher-order problems in Part C matter most, but wrong answers cost 25% in all three parts.",
+   "Because only the first 15, 20 and 20 answered questions in each part are evaluated, choose your questions deliberately: answering extra questions does not help.",
+   "Part B is the core six units (Mathematical Methods, Classical Mechanics, EM Theory, Quantum Mechanics, Thermodynamics and Statistical Physics, Electronics and Experimental Methods); Part C adds the advanced topics of those units plus Atomic and Molecular, Condensed Matter and Nuclear and Particle Physics.",
+   "Part A is common to all five CSIR subjects: practise logical reasoning, graphical analysis and numerical ability alongside physics.",
+   "Practise year-wise papers as timed 3-hour tests to learn which questions to skip, and drill weak units topic-wise on the practice tab."
+  ],
+  "plan_by_months": [
+   {
+    "months": 12,
+    "focus": [
+     "Cover the nine units once from standard MSc textbooks",
+     "Make formula sheets for mathematical methods, quantum mechanics and statistical physics"
+    ]
+   },
+   {
+    "months": 6,
+    "focus": [
+     "Topic-wise previous-year practice for every unit",
+     "Atomic and molecular, condensed matter and nuclear/particle: spectra, band theory, nuclear models"
+    ]
+   },
+   {
+    "months": 3,
+    "focus": [
+     "Timed full papers weekly, with the 15/20/20 attempt limits",
+     "Revise error log and Part A reasoning"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "name": "Joint CSIR-UGC NET Information Bulletin (NTA)",
+    "type": "official",
+    "note": "csirnet.nta.nic.in: scheme, marking, eligibility, fees"
+   },
+   {
+    "name": "Official Physical Sciences syllabus (CSIR HRDG)",
+    "type": "official",
+    "note": "csirhrdg.res.in"
+   }
+  ],
+  "common_mistakes": [
+   "Answering more than 15/20/20 questions and assuming the extras count",
+   "Guessing Part C questions, where a wrong answer costs 1.25 marks",
+   "Neglecting Part A because it carries the least marks"
+  ]
+ },
+ "apply": {
+  "steps": [
+   "Open the application on csirnet.nta.nic.in and register",
+   "Fill the form online and upload the documents the bulletin lists",
+   "Pay the fee online",
+   "Use the correction window if needed"
+  ],
+  "documents": [],
+  "correction": "Correction in particulars: 10 to 12 Nov 2026 (December 2026 session).",
+  "url": "https://csirnet.nta.nic.in"
+ },
+ "related": [
+  "gate_ph",
+  "jest",
+  "tifr_ph",
+  "jam_ph",
+  "gate_xl"
+ ]
 }

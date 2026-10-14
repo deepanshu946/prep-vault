@@ -121,7 +121,7 @@ def main():
     TAXO.write_text(json.dumps(t, indent=1, ensure_ascii=False) + "\n")
     idx = REPO / "content/exams/index.json"
     d = json.loads(idx.read_text())
-    cats = {"gate_ph": "Engineering", "tifr_ph": "Science & Research"}
+    cats = {"gate_ph": "Science & Research", "tifr_ph": "Science & Research"}  # next to gate_xl / the JAM exams
     for e, name in EXAMS.items():
         row = next((r for r in d["exams"] if r["id"] == e), None)
         if row is None:
