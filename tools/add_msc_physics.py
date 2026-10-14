@@ -38,7 +38,7 @@ CHAPTERS = [
     ("msc-quantum-mechanics", "Quantum Mechanics", ALL,
      ["Basic ideas, wave function and uncertainty principle", "Hilbert space, operators and formalism", "One-dimensional potentials, tunnelling and box", "Harmonic oscillator", "Angular momentum and spin", "Central potentials and hydrogen atom", "Time-independent perturbation theory", "Variational method and WKB", "Time-dependent perturbation theory", "Scattering theory", "Identical particles"]),
     ("msc-atomic-molecular", "Atomic and Molecular Physics", ALL,
-     ["Atomic spectra and quantum numbers", "Coupling schemes and fine structure", "Zeeman, Paschen-Back and Stark effects", "Hyperfine structure", "Selection rules and transitions", "Rotational and vibrational spectra", "Electronic spectra and Franck-Condon principle", "Raman effect", "NMR, ESR and Mossbauer spectroscopy"]),
+     ["Atomic spectra and quantum numbers", "Coupling schemes and fine structure", "Zeeman, Paschen-Back and Stark effects", "Hyperfine structure", "Selection rules and transitions", "Rotational and vibrational spectra", "Electronic spectra and Franck-Condon principle", "Raman effect", "NMR, ESR and Mossbauer spectroscopy", "Lasers (population inversion, Einstein coefficients)"]),
     ("msc-condensed-matter", "Condensed Matter Physics", ALL,
      ["Crystal structure and X-ray diffraction", "Bonding in solids", "Lattice vibrations and specific heat", "Free electron theory", "Band theory", "Semiconductors", "Dielectric properties and ferroelectricity", "Magnetism", "Superconductivity"]),
     ("msc-nuclear-particle", "Nuclear and Particle Physics", ALL,

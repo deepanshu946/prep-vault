@@ -24,6 +24,8 @@ def jobs(exam="*", sites=IMG_SITES):
             for q in d["questions"]:
                 for i, u in enumerate(q.get("stem_imgs") or []):
                     yield target(test, q["n"], f"s{i}", u, site), u
+                for i, u in enumerate(q.get("expl_imgs") or []):  # figures / equations inside the explanation
+                    yield target(test, q["n"], f"x{i}", u, site), u
                 for j, us in enumerate(q.get("opt_imgs") or []):
                     for i, u in enumerate(us):
                         yield target(test, q["n"], "abcde"[j] + (str(i) if i else ""), u, site), u
