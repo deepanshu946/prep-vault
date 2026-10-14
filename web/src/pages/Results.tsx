@@ -31,7 +31,7 @@ export function Results() {
   if (!s || !s.submittedAt) return <p className="muted">Result not found. <Link to="/mocks">Back to mock tests</Link> or <Link to="/tests">the test series</Link></p>
   if (!doc) return <Loading what="Scoring" />
   if (doc.questions.some((q) => q.locked)) // the trial ended or this paper was never bought: the server sends stubs, so there is nothing to score or review
-    return <div className="card pad"><h3>This paper is locked</h3><p className="muted">Unlock {s.exam} to review your answers and solutions for {s.title}.</p><Link className="btn primary" to={`/exams/${s.exam}/unlock`}>Unlock {s.exam} →</Link></div>
+    return <div className="card pad"><h3>This paper is locked</h3><p className="muted">Unlock {s.exam} to review your answers and solutions for {s.title}.</p><Link className="btn primary" to={`/exams/${s.exam}/unlock`}>Unlock {s.exam}</Link></div>
   const neg = doc.meta.negative_fraction ?? {}
   // Re-scored from the current key, so corrections to the key show up here.
   const { per, total, sections } = scorePaper(doc.questions, s.answers, neg)

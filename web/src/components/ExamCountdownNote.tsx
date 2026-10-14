@@ -17,5 +17,5 @@ export function ExamCountdownNote({ exam }: { exam: string | null | undefined })
   }, [exam])
   if (!exam || !index || !info || live === undefined) return null
   const line = countdownLine(examPhase(info, live, Date.now(), data?.profile.sessions?.[exam]), shortName(index.taxonomy, exam))
-  return line ? <div className="fine">{line} <Link to={`/exams/${exam}#dates`}>Dates →</Link></div> : null
+  return line ? <div className="fine">{line} <Link to={`/exams/${exam}#dates`}>Dates</Link></div> : null
 }

@@ -28,13 +28,14 @@ export function Mocks() {
   const targets = useTargets()
   const [find, setFind] = useState(''), [status, setStatus] = useState<MockStatus | 'locked' | ''>(''), [year, setYear] = useState(''), [sort, setSort] = useState<MockSort>('newest')
   const active = useActiveExam()
-  const [tab, setTab] = useState(active ?? 'all') // opens on the focus exam; "All exams" shows the rest of your exams
   if (!index || !data) return null
   const tax = index.taxonomy
   const exams = targets.filter((e) => index.papers.some((p) => p.exam === e))
+  // the exam picked in the header switcher; with none picked, every exam that has papers
+  const tab = active && exams.includes(active) ? active : 'all'
   const shown = exams.includes(tab) ? exams.filter((e) => e === tab) : exams
-  const papers = index.papers.filter((p) => exams.includes(p.exam))
-  const done = data.mocks.filter((m) => m.submittedAt && m.result && !isCustom(m)) // Test series attempts have their own page
+  const papers = index.papers.filter((p) => shown.includes(p.exam))
+  const done = data.mocks.filter((m) => m.submittedAt && m.result && !isCustom(m) && shown.includes(m.exam)) // Test series attempts have their own page
   const attempted = new Set(done.map((m) => m.file)).size
   const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a)
   const query = { q: find, status, year, sort }
@@ -72,15 +73,6 @@ export function Mocks() {
         <div><span className="v mono">{done.length ? `${Math.round(Math.max(...done.map((m) => (100 * m.result!.score) / m.result!.total)))}%` : '—'}</span><span className="l">best score</span></div>
       </div>
 
-      {exams.length > 1 && (
-        <div className="tabs" role="tablist">
-          <button role="tab" aria-selected={!exams.includes(tab)} className={!exams.includes(tab) ? 'on' : ''} onClick={() => setTab('all')}>All exams</button>
-          {exams.map((e) => (
-            <button key={e} role="tab" aria-selected={tab === e} className={tab === e ? 'on' : ''} onClick={() => setTab(e)}>{shortName(tax, e)}</button>
-          ))}
-        </div>
-      )}
-
       <div className="ptool card">
         <div className="ptool-row mocks-row">
           <label className="psearch">
@@ -107,7 +99,7 @@ export function Mocks() {
           <section key={e} className="grid" style={{ gap: 10 }}>
             <div className="sec-title">
               <span>{tax.exams[e]} <span className="h-sub">{list.length === all.length ? `${all.length} papers` : `${list.length} of ${all.length} papers`}{negText ? ` · ${negText}` : ''}</span></span>
-              <Link to={`/exams/${e}`}>Exam page →</Link>
+              <Link to={`/exams/${e}`}>Exam page</Link>
             </div>
             {/* exams with many papers per year (JEE shifts) get a heading per year and their own grid row so
                 same-year shifts cluster together; one-paper-per-year exams share a single grid so every
@@ -150,7 +142,7 @@ function MockCard({ p }: { p: PaperEntry }) {
     <article className={`mock-card${act ? ' live' : ''}${unlocked ? '' : ' locked'}`} onPointerEnter={unlocked ? () => prefetchFile(p.file) : undefined} onTouchStart={unlocked ? () => prefetchFile(p.file) : undefined}>
       <div className="mc-top">
         <span className="mc-yr">{paperTitle(p)}</span>
-        {!unlocked ? <span className="pill">🔒 Locked</span>
+        {!unlocked ? <span className="pill"><svg className="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>Locked</span>
           : act ? <span className="pill warnp">In progress</span>
           : last?.result ? <span className="pill ok">Attempted</span> : null}
       </div>
@@ -168,7 +160,7 @@ function MockCard({ p }: { p: PaperEntry }) {
         <div className="mc-state" />
       )}
       <div className="mc-act">
-        {!unlocked ? <button className="btn primary sm" onClick={() => gate(p.exam)}>Unlock to start →</button>
+        {!unlocked ? <button className="btn primary sm" onClick={() => gate(p.exam)}>Unlock to start</button>
           : act ? <Link className="btn primary sm" to={to}>Resume</Link>
           : last?.result ? <><Link className="btn sm" to={`/result/${last.id}`}>Review</Link><Link className="btn ghost sm" to={to}>Retake</Link></>
             : <Link className="btn primary sm" to={to}>Start mock</Link>}
