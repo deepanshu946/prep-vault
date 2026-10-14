@@ -5,8 +5,8 @@
   "year": 2025,
   "paper": "2025dec",
   "label": "December",
-  "duration_min": 175,
-  "total_marks": 53.0,
+  "duration_min": 180,
+  "total_marks": 55.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -26,7 +26,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "Compiled paper: the source lists 53 of the original paper's questions (the physics MCQ / MSQ / NAT items by topic), without the original question numbers or marks. Questions are ordered by type and syllabus chapter; every question counts 1 mark; the duration is scaled to the question count."
+  "notes": "Compiled paper: the source lists 55 of the original paper's questions (the physics MCQ / MSQ / NAT items by topic), without the original question numbers or marks. Questions are ordered by type and syllabus chapter; every question counts 1 mark; the duration is scaled to the question count."
  },
  "questions": [
   {
@@ -587,6 +587,29 @@
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
+   "subtopic": "maxwell-s-equations-potentials-and-gauges",
+   "type": "mcq",
+   "marks": 1.0,
+   "stem": "A long rectangular metallic loop of width $W$ and length $L\\,( \\gg W )$ starts entering a region, where there is a uniform magnetic field $B$ perpendicular to the plane of the loop. The resistance of the loop is $R$ and its mass is $M$. If $v_0$ is the velocity of the loop just before entering the region, then neglecting the self-inductance effect, the velocity at a later time $t$ is\n\n![](img/snbose/ba478027dcfb.png)",
+   "options": [
+    "$v(t)=\\frac{v_0}{1+\\frac{B^2W^2}{MR}\\,t}$",
+    "$v(t)=\\frac{v_0}{1+\\left(\\frac{B^2W^2}{MR}\\,t\\right)^2}$",
+    "$v(t)=v_0\\,e^{-\\frac{B^2W^2}{MR}\\,t}$",
+    "$v(t)=\\frac{v_0}{1+\\ln\\!\\left(1+\\frac{B^2W^2}{MR}\\,t\\right)}$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/electrodynamics-and-rel-csir/"
+  },
+  {
+   "id": "csir_net-2025dec-q26",
+   "number": 26,
+   "section": "A",
+   "subject": "phy",
+   "chapter": "msc-em-theory",
    "subtopic": "dielectrics-and-conductors",
    "type": "mcq",
    "marks": 1.0,
@@ -605,8 +628,8 @@
    "source_url": "https://snboseplc.com/electrostatics-csir/"
   },
   {
-   "id": "csir_net-2025dec-q26",
-   "number": 26,
+   "id": "csir_net-2025dec-q27",
+   "number": 27,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -628,8 +651,8 @@
    "source_url": "https://snboseplc.com/electrostatics-csir/"
   },
   {
-   "id": "csir_net-2025dec-q27",
-   "number": 27,
+   "id": "csir_net-2025dec-q28",
+   "number": 28,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -651,8 +674,8 @@
    "source_url": "https://snboseplc.com/electrostatics-csir/"
   },
   {
-   "id": "csir_net-2025dec-q28",
-   "number": 28,
+   "id": "csir_net-2025dec-q29",
+   "number": 29,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -674,8 +697,8 @@
    "source_url": "https://snboseplc.com/electrostatics-csir/"
   },
   {
-   "id": "csir_net-2025dec-q29",
-   "number": 29,
+   "id": "csir_net-2025dec-q30",
+   "number": 30,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -697,8 +720,31 @@
    "source_url": "https://snboseplc.com/electrostatics-csir/"
   },
   {
-   "id": "csir_net-2025dec-q30",
-   "number": 30,
+   "id": "csir_net-2025dec-q31",
+   "number": 31,
+   "section": "A",
+   "subject": "phy",
+   "chapter": "msc-optics",
+   "subtopic": "interference",
+   "type": "mcq",
+   "marks": 1.0,
+   "stem": "Three identical pinholes separated by distance $a$ along the $x$-axis are illuminated by a collimated monochromatic coherent beam of light (wavelength $\\lambda$) as shown in the figure below.\n\nThe intensity (in arbitrary units) pattern of fringes obtained on a screen kept at distance $D$ ($D \\gg a$) along the $z$-axis is best represented by\n\n![](img/snbose/6a5aeb163de4.png)",
+   "options": [
+    "![(A)](img/snbose/b59488e5e426.png)",
+    "![(B)](img/snbose/1b6790105f65.png)",
+    "![(C)](img/snbose/c476152ad2cc.png)",
+    "![(D)](img/snbose/f137191cf48f.png)"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/optics-gate-csir/"
+  },
+  {
+   "id": "csir_net-2025dec-q32",
+   "number": 32,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -720,8 +766,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-csir/"
   },
   {
-   "id": "csir_net-2025dec-q31",
-   "number": 31,
+   "id": "csir_net-2025dec-q33",
+   "number": 33,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -743,8 +789,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-csir/"
   },
   {
-   "id": "csir_net-2025dec-q32",
-   "number": 32,
+   "id": "csir_net-2025dec-q34",
+   "number": 34,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -766,8 +812,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-csir/"
   },
   {
-   "id": "csir_net-2025dec-q33",
-   "number": 33,
+   "id": "csir_net-2025dec-q35",
+   "number": 35,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -789,8 +835,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-csir/"
   },
   {
-   "id": "csir_net-2025dec-q34",
-   "number": 34,
+   "id": "csir_net-2025dec-q36",
+   "number": 36,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -812,8 +858,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-csir/"
   },
   {
-   "id": "csir_net-2025dec-q35",
-   "number": 35,
+   "id": "csir_net-2025dec-q37",
+   "number": 37,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -835,8 +881,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-csir/"
   },
   {
-   "id": "csir_net-2025dec-q36",
-   "number": 36,
+   "id": "csir_net-2025dec-q38",
+   "number": 38,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -858,8 +904,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-csir/"
   },
   {
-   "id": "csir_net-2025dec-q37",
-   "number": 37,
+   "id": "csir_net-2025dec-q39",
+   "number": 39,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -881,8 +927,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-and-fine-structure-gate-csir/"
   },
   {
-   "id": "csir_net-2025dec-q38",
-   "number": 38,
+   "id": "csir_net-2025dec-q40",
+   "number": 40,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -904,8 +950,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-csir/"
   },
   {
-   "id": "csir_net-2025dec-q39",
-   "number": 39,
+   "id": "csir_net-2025dec-q41",
+   "number": 41,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -927,8 +973,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-csir/"
   },
   {
-   "id": "csir_net-2025dec-q40",
-   "number": 40,
+   "id": "csir_net-2025dec-q42",
+   "number": 42,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -950,8 +996,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-csir/"
   },
   {
-   "id": "csir_net-2025dec-q41",
-   "number": 41,
+   "id": "csir_net-2025dec-q43",
+   "number": 43,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -973,8 +1019,8 @@
    "source_url": "https://snboseplc.com/laser-related-questions-csir-gate-jest-tifr/"
   },
   {
-   "id": "csir_net-2025dec-q42",
-   "number": 42,
+   "id": "csir_net-2025dec-q44",
+   "number": 44,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -996,8 +1042,8 @@
    "source_url": "https://snboseplc.com/molecular-physics-csir-gate-jest-tifr/"
   },
   {
-   "id": "csir_net-2025dec-q43",
-   "number": 43,
+   "id": "csir_net-2025dec-q45",
+   "number": 45,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1019,8 +1065,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-csir/"
   },
   {
-   "id": "csir_net-2025dec-q44",
-   "number": 44,
+   "id": "csir_net-2025dec-q46",
+   "number": 46,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1042,8 +1088,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-csir/"
   },
   {
-   "id": "csir_net-2025dec-q45",
-   "number": 45,
+   "id": "csir_net-2025dec-q47",
+   "number": 47,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1065,8 +1111,8 @@
    "source_url": "https://snboseplc.com/thermal-properties-csir-gate-jest-and-tifr/"
   },
   {
-   "id": "csir_net-2025dec-q46",
-   "number": 46,
+   "id": "csir_net-2025dec-q48",
+   "number": 48,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1088,8 +1134,8 @@
    "source_url": "https://snboseplc.com/particle-physics-csir/"
   },
   {
-   "id": "csir_net-2025dec-q47",
-   "number": 47,
+   "id": "csir_net-2025dec-q49",
+   "number": 49,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1111,8 +1157,8 @@
    "source_url": "https://snboseplc.com/particle-physics-csir/"
   },
   {
-   "id": "csir_net-2025dec-q48",
-   "number": 48,
+   "id": "csir_net-2025dec-q50",
+   "number": 50,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1134,8 +1180,8 @@
    "source_url": "https://snboseplc.com/shell-and-liquid-drop-model-gate-csir-jest-tifr/"
   },
   {
-   "id": "csir_net-2025dec-q49",
-   "number": 49,
+   "id": "csir_net-2025dec-q51",
+   "number": 51,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1157,8 +1203,8 @@
    "source_url": "https://snboseplc.com/digital-csir/"
   },
   {
-   "id": "csir_net-2025dec-q50",
-   "number": 50,
+   "id": "csir_net-2025dec-q52",
+   "number": 52,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1180,8 +1226,8 @@
    "source_url": "https://snboseplc.com/op-amp-csir-gate/"
   },
   {
-   "id": "csir_net-2025dec-q51",
-   "number": 51,
+   "id": "csir_net-2025dec-q53",
+   "number": 53,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1203,8 +1249,8 @@
    "source_url": "https://snboseplc.com/op-amp-csir-gate/"
   },
   {
-   "id": "csir_net-2025dec-q52",
-   "number": 52,
+   "id": "csir_net-2025dec-q54",
+   "number": 54,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1226,8 +1272,8 @@
    "source_url": "https://snboseplc.com/other-circuits-2/"
   },
   {
-   "id": "csir_net-2025dec-q53",
-   "number": 53,
+   "id": "csir_net-2025dec-q55",
+   "number": 55,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",

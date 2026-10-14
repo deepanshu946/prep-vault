@@ -68,7 +68,10 @@ def image(url):
         else:
             return None
         if p.stat().st_size > 190_000:  # validate.py: images <= 200 KB
-            subprocess.run(["sips", "-Z", "1100", str(p)], capture_output=True)
+            for px in (1100, 900, 750, 600, 480):  # shrink until it fits (screenshots of option grids are large PNGs)
+                if p.stat().st_size <= 190_000:
+                    break
+                subprocess.run(["sips", "-Z", str(px), str(p)], capture_output=True)
     return f"img/snbose/{p.name}" if p.exists() and p.stat().st_size <= 200_000 else None
 
 
@@ -145,6 +148,11 @@ def build_questions():
                 continue
             year, paper, plabel = s
             opts = [norm(o) for o in q["options"]]
+            if len(opts) < 4 and any(re.search(r"\n\([a-z1-9]\)\n", o) for o in opts):  # a mistyped label on the page ("(d)" for "(b)") glued the next options into this one
+                opts = [x.strip() for o in opts for x in re.split(r"\n\([a-z1-9]\)\n", o)]
+            if opts and len(opts) < 2:
+                skip["options lost"] += 1
+                continue
             imgs = [image(u) for u in q["images"]]
             if any(i is None for i in imgs):
                 skip["figure not downloadable / too large"] += 1
@@ -180,6 +188,8 @@ def build_questions():
                 skip["key unreadable"] += 1
                 continue
             typ, ans, alts, note = a
+            if typ == "msq" and ex in ("csir_net", "tifr_ph"):  # single-correct exams: a two-option key means either option is accepted
+                typ, ans, alts, note = "mcq", ans[0], ans[1:], "More than one option is accepted by the source key."
             if stem_imgs and not opts:
                 pass
             body = stem + "".join(f"\n\n![]({i})" for i in stem_imgs if i)
