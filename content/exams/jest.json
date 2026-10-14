@@ -1,159 +1,251 @@
 {
  "id": "jest",
- "name": "JEST",
- "full_name": "Joint Entrance Screening Test",
+ "name": "JEST Physics",
+ "full_name": "Joint Entrance Screening Test (Physics)",
  "category": "Science & Research",
- "purpose": "PhD / Integrated PhD in Physics, Theoretical Computer Science and Neuroscience at participating institutes",
- "conducting_body": "Consortium of institutes (ICTS-TIFR, IISc etc.); conducted by JEST office",
+ "purpose": "Common screening test for PhD, Integrated PhD and MSc programmes in physics (and TCS / computational biology) at 31 participating institutes; the ANRF (formerly SERB) recognises JEST as a National Eligibility Test.",
+ "conducting_body": "Consortium of participating institutes; JEST 2026 organising institute: IISER Tirupati",
  "official_website": "https://www.jest.org.in",
- "level": "PhD entrance",
+ "level": "PhD/Research entrance",
  "frequency": "Once a year (April)",
- "mode": "CBT (TCS in dual mode)",
+ "mode": "CBT (computer-based test at an exam centre)",
  "languages": [
   "English"
  ],
  "approx_applicants": null,
  "seats_or_vacancies": null,
  "eligibility": {
-  "education": "B.Sc./B.Tech/M.Sc. in physics or related",
-  "age": null,
-  "attempts": null,
+  "education": "No specific criteria to appear; each participating institute sets its own. PhD in Physics generally needs an MSc in Physics; MSc programmes a BSc (Physics) or BE/BTech depending on the institute; Integrated PhD a BSc Physics (some institutes accept BE/BTech). Candidates who have finished the first year of a bachelor's programme may use the score for MSc or Integrated PhD.",
+  "age": "No age limit in JEST (institute criteria apply).",
+  "attempts": "No restriction on the number of attempts.",
   "nationality": null
  },
- "application_fee": "Not verified",
+ "application_fee": "JEST 2026: Rs 600 for SC/ST/PwD applicants and Rs 1,200 for all others (non-refundable).",
  "pattern": {
-  "stages": null,
+  "stages": [
+   "Single computer-based test; the participating institutes then use the score with their own eligibility criteria and interviews"
+  ],
   "papers": [
    {
-    "name": "JEST Physics / TCS",
+    "name": "JEST Physics",
     "duration_min": 180,
-    "total_questions": 50,
+    "total_questions": 40,
     "total_marks": 100,
     "question_types": [
-     "MCQ",
-     "Numerical / multiple-select parts (verify)"
+     "MCQ (Parts A and B)",
+     "NAT (Part C, numerical answer)"
     ],
     "marking": {
-     "correct": null,
-     "wrong": null,
+     "correct": "1 (Part A) / 3 (Part B) / 3 (Part C)",
+     "wrong": "-1/3 (Part A) / -1 (Part B) / none (Part C)",
      "unattempted": 0,
-     "notes": "Structure by part not verified; 2026 pattern reported 'revised'"
+     "notes": "The question pattern changed for JEST 2026 (official FAQ). The score is valid until the declaration of the JEST 2028 results. A candidate appears in Physics or Theoretical Computer Science, not both."
     },
-    "sections": []
+    "sections": [
+     {
+      "name": "Part A",
+      "questions": 10,
+      "marks": 10,
+      "notes": "MCQ, +1, -1/3"
+     },
+     {
+      "name": "Part B",
+      "questions": 20,
+      "marks": 60,
+      "notes": "MCQ, +3, -1"
+     },
+     {
+      "name": "Part C",
+      "questions": 10,
+      "marks": 30,
+      "notes": "numerical answer, +3, no negative marking"
+     }
+    ]
    }
   ],
-  "notes": null
+  "notes": "From the JEST 2026 FAQ page (jest.org.in/faq). Level: MSc or advanced BSc physics."
  },
  "syllabus": [
   {
    "section": "Physics",
    "units": [
     {
-     "name": "Mathematical methods",
-     "topics": []
+     "name": "Mathematical Methods",
+     "topics": [
+      "Vector algebra and vector calculus, tensors, curvilinear coordinate systems, linear algebra",
+      "Linear differential equations, elements of Sturm–Liouville theory",
+      "Special functions",
+      "Complex analysis",
+      "Fourier series and Fourier transforms, Laplace transforms",
+      "Elementary properties of discrete groups",
+      "Elements of probability theory, error analysis"
+     ]
     },
     {
-     "name": "Classical mechanics",
-     "topics": []
+     "name": "Classical Mechanics",
+     "topics": [
+      "Newton’s laws, conservation of energy and momentum, collisions",
+      "generalized coordinates, principle of least action, Lagrangian and Hamiltonian formulations of mechanics",
+      "Symmetry and conservation laws",
+      "central force problem, Kepler problem",
+      "Small oscillations and normal modes",
+      "special relativity in classical mechanics"
+     ]
     },
     {
-     "name": "Electromagnetism",
-     "topics": []
+     "name": "Electromagnetism & Optics",
+     "topics": [
+      "Electrostatics and magnetostatics, boundary value problems, multipole expansion",
+      "Fields in conducting, dielectric, diamagnetic and paramagnetic media",
+      "Faraday’s law and time varying fields",
+      "displacement current",
+      "Maxwell’s equations",
+      "energy and momentum of electromagnetic fields",
+      "Propagation of plane electromagnetic waves, reflection, refraction",
+      "Electromagnetic waves in dispersive and conducting media",
+      "diffraction, interference, polarization"
+     ]
     },
     {
-     "name": "Quantum mechanics",
-     "topics": []
+     "name": "Quantum Mechanics",
+     "topics": [
+      "Uncertainty principle",
+      "Schrodinger equation",
+      "central potentials, hydrogen atom",
+      "Orbital and spin angular momenta, addition of angular momenta",
+      "Matrix formulation of quantum theory, unitary transformations, Hermitian operators",
+      "Variational principle, time independent perturbation theory, time dependent perturbation theory"
+     ]
     },
     {
-     "name": "Thermal & statistical physics",
-     "topics": []
+     "name": "Thermodynamics & Statistical Physics",
+     "topics": [
+      "Laws of thermodynamics, work and heat, thermodynamic potentials",
+      "Elements of kinetic theory",
+      "Maxwell’s relations",
+      "Statistical ensembles",
+      "partition function",
+      "classical ideal gas, harmonic oscillators",
+      "Classical and quantum statistics",
+      "Fermi and Bose gases",
+      "black body radiation",
+      "statistics of paramagnetism"
+     ]
     },
     {
-     "name": "Optics & modern physics",
-     "topics": []
-    },
-    {
-     "name": "Solid state, electronics",
-     "topics": []
-    }
-   ]
-  },
-  {
-   "section": "TCS",
-   "units": [
-    {
-     "name": "Discrete maths",
-     "topics": []
-    },
-    {
-     "name": "Algorithms",
-     "topics": []
-    },
-    {
-     "name": "Theory of computation",
-     "topics": []
-    },
-    {
-     "name": "Probability",
-     "topics": []
+     "name": "Electronics",
+     "topics": [
+      "Basics of semiconductor",
+      "p-n junctions, diodes, transistors",
+      "LCR circuits, rectifiers, amplifiers, active filters and oscillators",
+      "basics of OPAMPs and their applications",
+      "basics of digital electronics"
+     ]
     }
    ]
   }
  ],
- "syllabus_source": "https://www.jest.org.in",
+ "syllabus_source": "https://www.jest.org.in/sites/default/files/2025-12/JEST-Syllabus.pdf (official JEST Physics syllabus; questions on atomic, condensed matter and nuclear physics also appear in past papers)",
  "timeline": {
-  "cycle": "2026",
-  "events": [
-   {
-    "event": "Exam",
-    "date": "2026-04-12"
-   },
-   {
-    "event": "Result",
-    "date": "~2026-04-30"
-   },
-   {
-    "event": "JEST 2027 registration (expected)",
-    "date": "2027-02"
-   },
-   {
-    "event": "JEST 2027 exam (expected)",
-    "date": "2027-04"
-   }
-  ],
-  "typical_months": "Registration Feb, exam Apr, result late Apr"
+  "cycle": "JEST 2026 (finished); JEST 2027 not announced",
+  "events": [],
+  "typical_months": "Application portal opens late Feb, closes late March, exam in April (JEST 2026: 12 April), results at the end of April. JEST 2027 dates are not announced yet."
  },
- "selection_process": "JEST score -> institute interviews",
- "cutoff_notes": "Institute-wise",
- "pyq_availability": "Papers and keys have been posted on jest.org.in in past years (verify)",
- "question_bank_fit": "Physics only; overlaps jam_ph, jee_adv physics",
+ "selection_process": "JEST is a screening test: each participating institute shortlists on the JEST score plus its own eligibility criteria and then runs its own interview / selection for PhD, Integrated PhD and MSc.",
+ "cutoff_notes": null,
+ "pyq_availability": "The official site publishes a sample Physics paper and the updated answer key of the latest year; older papers are reproduced on web sources.",
+ "question_bank_fit": "On the site: bank questions and year-wise PYQs for JEST Physics; overlap with csir_net, gate_ph and tifr_ph",
  "extraction": {
-  "paper_access": "public PDFs (verify)",
+  "paper_access": "sample paper and updated answer key on the official site; older papers reproduced on web sources",
   "pyq_papers": [],
   "question_formats": [
    "MCQ",
-   "Numerical"
+   "NAT"
   ],
-  "key_format": "Unknown",
-  "sample_or_mock_papers": [],
-  "chapter_tagging": "Physics taxonomy (jam_ph)",
+  "key_format": "option letters / numeric value",
+  "sample_or_mock_papers": [
+   "https://www.jest.org.in/sites/default/files/2026-01/sampleqp-jest2026.pdf"
+  ],
   "overlap_with": [
-   "jam_ph",
-   "jee_adv"
-  ],
-  "legal_notes": "Official papers only or mirrors of official papers; never copy coaching-site questions/solutions (tools/CONTENT_GUIDE.md rule 5).",
-  "gotchas": [
-   "Math-heavy"
-  ],
-  "suggested_first_steps": [
-   "Verify official archive before starting"
+   "gate_ph",
+   "csir_net",
+   "tifr_ph"
   ]
  },
- "confidence": "low",
+ "confidence": "High for the JEST 2026 pattern, dates, fees and eligibility (official site, read 2026-10-14). JEST 2027 is not announced.",
  "sources": [
   "https://www.jest.org.in",
-  "https://www.shiksha.com/science/jest-exam-pattern",
-  "https://www.collegedekho.com/exam/jest/exam-pattern"
+  "https://www.jest.org.in/faq",
+  "https://www.jest.org.in/Eligibility",
+  "https://www.jest.org.in/sites/default/files/2025-12/JEST-Syllabus.pdf"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-10-14",
+ "fees": [
+  {
+   "category": "SC / ST / PwD",
+   "amount": 600,
+   "note": "JEST 2026, non-refundable"
+  },
+  {
+   "category": "All other applicants",
+   "amount": 1200,
+   "note": "JEST 2026, non-refundable"
+  }
+ ],
+ "prep": {
+  "strategy": [
+   "Part B (20 questions, 3 marks, -1) is 60 of the 100 marks and Part C (10 numerical questions, 3 marks, no negative marking) is 30: attempt every Part C question and be selective in Part B.",
+   "Part A (10 questions, 1 mark, -1/3) is quick basics: do not spend long on any one.",
+   "The syllabus is Mathematical Methods, Classical Mechanics, Electromagnetism and Optics, Quantum Mechanics, Thermodynamics and Statistical Physics and Electronics, at MSc level.",
+   "Use the official sample paper and the previous-year questions to learn the numerical (Part C) style, and drill topic-wise on the practice tab."
+  ],
+  "plan_by_months": [
+   {
+    "months": 6,
+    "focus": [
+     "Cover the six syllabus areas with standard MSc textbooks",
+     "Topic-wise previous-year practice for each area"
+    ]
+   },
+   {
+    "months": 3,
+    "focus": [
+     "Timed 3-hour papers with all three parts",
+     "Revise formulas, especially mathematical methods and quantum mechanics"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "name": "JEST Physics syllabus (official)",
+    "type": "official",
+    "note": "jest.org.in"
+   },
+   {
+    "name": "JEST sample Physics question paper (official)",
+    "type": "official",
+    "note": "jest.org.in downloads"
+   }
+  ],
+  "common_mistakes": [
+   "Leaving Part C numericals blank although they carry no negative marking",
+   "Guessing Part B, where a wrong answer costs a full mark"
+  ]
+ },
+ "apply": {
+  "steps": [
+   "Register on the JEST application portal (valid email and mobile required)",
+   "Fill personal details, educational details and exam city",
+   "Pay the fee online"
+  ],
+  "documents": [],
+  "correction": null,
+  "url": "https://www.jest.org.in"
+ },
+ "related": [
+  "gate_ph",
+  "csir_net",
+  "tifr_ph",
+  "jam_ph"
+ ]
 }
