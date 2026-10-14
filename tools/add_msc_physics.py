@@ -26,7 +26,7 @@ CHAPTERS = [
     ("msc-measurements-error", "Measurements and Error Analysis", ALL,
      ["Units and dimensions", "Least count and significant figures", "Error analysis and propagation", "Statistics of measurements and curve fitting", "Resistance and other electrical measurements", "Grounding, noise and lock-in detection", "Power supply design", "Experimental techniques and detectors"]),
     ("msc-math-physics", "Mathematical Methods of Physics", ALL,
-     ["Linear algebra (vector spaces, matrices, eigenvalues)", "Vector calculus and curvilinear coordinates", "Tensors", "Ordinary differential equations", "Partial differential equations and Sturm-Liouville theory", "Special functions", "Complex analysis and residues", "Fourier series and transforms", "Laplace transforms", "Group theory", "Probability and distributions", "Numerical methods"]),
+     ["Linear algebra (vector spaces, matrices, eigenvalues)", "Calculus and series", "Vector calculus and curvilinear coordinates", "Tensors", "Ordinary differential equations", "Partial differential equations and Sturm-Liouville theory", "Special functions", "Complex analysis and residues", "Fourier series and transforms", "Laplace transforms", "Group theory", "Probability and distributions", "Numerical methods"]),
     ("msc-classical-mechanics", "Classical Mechanics", ALL,
      ["Newtonian mechanics, collisions and rotating frames", "Lagrangian formulation and variational principles", "Hamiltonian formulation and canonical transformations", "Symmetries and conservation laws", "Central force and Kepler problem", "Small oscillations and normal modes", "Rigid body dynamics", "Special relativity"]),
     ("msc-thermo-stat", "Thermodynamics and Statistical Mechanics", ALL,

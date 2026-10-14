@@ -136,6 +136,7 @@ R = {
         ("Complex analysis", r"analytic|residue|contour|cauchy|laurent|singularit|branch|pole|complex (number|plane|variable)|\bz\s?=|\\oint|holomorphic"),
         ("Special functions", r"legendre|bessel|hermite|laguerre|gamma function|beta function|sturm|orthogonal polynomial|green'?s function|spherical harmonic|generating function"),
         ("Partial", r"partial differential|laplace'?s equation|wave equation|heat equation|diffusion equation|separation of variables|boundary condition|\\nabla\^2"), ("Ordinary", r"differential equation|ode|y''|\\ddot|\\dot|solution of|d\^2|\\frac\{d"),
+        ("Calculus", r"derivative|integral|\\int|limit|series|maxima|minima|taylor|maclaurin|converge|jacobian|lagrange multiplier|stationary point"),
         ("Tensors", r"tensor|covariant|contravariant|metric|kronecker|levi.?civita|christoffel"), ("Vector calculus", r"curl|divergence|gradient|stokes|gauss|line integral|surface integral|curvilinear|spherical polar|cylindrical|del\b|\\nabla"),
         ("Linear algebra", r".*")],
     AM: [("Lasers", r"laser|population inversion|einstein coefficient|stimulated|cavity|resonator"), ("NMR", r"nmr|esr|epr|mossbauer|resonance spectroscop|chemical shift|hyperfine splitting of|spin resonance|larmor precession"),
