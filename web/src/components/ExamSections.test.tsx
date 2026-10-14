@@ -140,8 +140,7 @@ describe('exam page sections render from the real exam files', () => {
       const html = hero('jam_ms', undefined, false)
       expect(html).not.toContain('buybox')
       expect(html).toContain('Info only: practice coming soon')
-      expect(html).toContain('jam2026.iitb.ac.in ↗')
-      expect(html).toContain('jam.iitkgp.ac.in ↗')
+      expect(html).toContain('jam.iitkgp.ac.in ↗') // JAM 2027's own site; several-URL fields are covered in examView.test.ts
       expect(html).not.toContain('(2027: https')
     })
     it('long facts are kept whole: a headline and the rest underneath', () => {

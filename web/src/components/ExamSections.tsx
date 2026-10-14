@@ -7,6 +7,9 @@ import { endOf, type EventStatus, type ExamInfo, type ExamLive, type PhaseInfo }
 import { PHASE, STATUS, inWords, verifiedDay, clipFact, feeRange, fmtDay, fmtLegacyDate, fmtRange, inDays, legacyTimelineRows, officialLinks, splitFact, timelineRows, type TimelineRow } from '../lib/examView'
 import { PACK_PRICE_INR, TRIAL_DAYS } from '../lib/paywall'
 import { ok } from '../lib/examFaq'
+import { weightage } from '../lib/examFacts'
+import { chapterOf } from '../lib/content'
+import type { ContentIndex } from '../lib/types'
 
 export const StatusPill = ({ s }: { s: EventStatus }) => <span className={`pill ${STATUS[s].tone}`}>{STATUS[s].label}</span>
 
@@ -312,6 +315,72 @@ function CutoffChart({ stats }: { stats: NonNullable<ExamInfo['past_stats']> }) 
   )
 }
 
+/** Chapter bars: share of past-paper questions, plus one mini bar per year. Shared by the exam page, the unlock page and the home sidebar. */
+export function WeightageBars({ rows, years, name }: { rows: { key: string; pct: number; byYear: Record<number, number> }[]; years: number[]; name: (key: string) => React.ReactNode }) {
+  const maxPct = rows[0]?.pct || 1
+  return (
+    <>
+      <div className="wt">
+        {rows.map((r) => (
+          <div className="wt-row" key={r.key}>
+            <span className="clamp1">{name(r.key)}</span>
+            <span className="track"><i style={{ width: `${(100 * r.pct) / maxPct}%` }} /></span>
+            <span className="mono">{r.pct.toFixed(1)}%</span>
+            <span className="wt-yrs" title={years.map((y) => `${y}: ${r.byYear[y] ?? 0}`).join(' · ')}>{years.map((y) => <i key={y} style={{ height: `${Math.max(2, (100 * (r.byYear[y] ?? 0)) / Math.max(1, ...years.map((yy) => r.byYear[yy] ?? 0)))}%` }} />)}</span>
+          </div>
+        ))}
+      </div>
+      {years.length > 1 && <p className="fine" style={{ marginTop: 8 }}>Mini bars = questions per year, {years[0]}–{years[years.length - 1]}.</p>}
+    </>
+  )
+}
+
+/** Previous-year trends from the papers on this site: which chapters are asked most, and how each subject's share moved year to year. */
+export function TrendsSection({ index, exam }: { index: ContentIndex; exam: string }) {
+  const wt = weightage(index, exam)
+  if (!wt.length) return null
+  const tax = index.taxonomy
+  const years = [...new Set(wt.flatMap((r) => Object.keys(r.byYear).map(Number)))].sort().slice(-6)
+  const subjName = (s: string) => tax.subjects.find((x) => x.id === s)?.name ?? s
+  const bySubj = new Map<string, Record<number, number>>()
+  for (const r of wt) { const s = r.key.split('/')[0]!, row = bySubj.get(s) ?? {}; for (const y of years) row[y] = (row[y] ?? 0) + (r.byYear[y] ?? 0); bySubj.set(s, row) }
+  const yearTotal = Object.fromEntries(years.map((y) => [y, [...bySubj.values()].reduce((t, r) => t + (r[y] ?? 0), 0)]))
+  const sumOf = (r: Record<number, number>) => years.reduce((t, y) => t + (r[y] ?? 0), 0)
+  const subjects = [...bySubj.entries()].sort((a, b) => sumOf(b[1]) - sumOf(a[1]))
+  const papers = index.papers.filter((p) => p.exam === exam).length
+  const chName = (key: string) => { const [s, c] = key.split('/'); return <Link to={`/practice/${s}/${c}`}>{chapterOf(tax, s!, c!).chapter?.name ?? c}</Link> }
+  return (
+    <Section id="trends" title="Previous-year trends" lead={`Counted from the ${papers} past paper${papers === 1 ? '' : 's'} on this site, question by question.`}>
+      {subjects.length > 1 && years.length > 1 && (
+        <Block title="Share of each subject, by year">
+          <div className="tscroll"><table className="pattern">
+            <thead><tr><th>Subject</th>{years.map((y) => <th key={y} className="num-r">{y}</th>)}</tr></thead>
+            <tbody>{subjects.map(([s, row]) => <tr key={s}><td>{subjName(s)}</td>{years.map((y) => <td key={y} className="num-r">{yearTotal[y] ? `${Math.round((100 * (row[y] ?? 0)) / yearTotal[y]!)}%` : '—'}</td>)}</tr>)}</tbody>
+          </table></div>
+        </Block>
+      )}
+      <Block title="Most-asked chapters"><WeightageBars rows={wt.slice(0, 12)} years={years} name={chName} /></Block>
+    </Section>
+  )
+}
+
+const UPPER = new Set(['ur', 'obc', 'sc', 'st', 'ews', 'pwd', 'pwbd', 'ncl', 'ncb', 'dme', 'dv', 'crl', 'gen', 'exsm', 'cbt', 'cbt1', 'cbt2', 'oh', 'vh', 'hh', 'ii', 'iii', 'i', 'iv'])
+/** "paper_1_list_II_male_ur" -> "Paper 1 list II male UR"; "..._of_450" -> "... (out of 450)". */
+export const cutoffLabel = (k: string) => k.replace(/_of_(\d+)$/, ' (out of $1)').split(/[_.]/).filter(Boolean).map((w, i) => (UPPER.has(w.toLowerCase()) ? w.toUpperCase() : i === 0 ? w[0]!.toUpperCase() + w.slice(1) : w)).join(' ')
+/** Cut-offs of one year as rows; nested groups (NABARD's phase -> category) are flattened into "group · category". */
+export function cutoffRows(c: Record<string, unknown> | undefined): [string, string][] {
+  const out: [string, string][] = []
+  const walk = (o: Record<string, unknown>, pre: string) => {
+    for (const [k, v] of Object.entries(o)) {
+      const lab = pre ? `${pre} · ${cutoffLabel(k)}` : cutoffLabel(k)
+      if (v && typeof v === 'object') walk(v as Record<string, unknown>, lab)
+      else if (v != null) out.push([lab, typeof v === 'number' ? v.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : String(v)])
+    }
+  }
+  walk(c ?? {}, '')
+  return out
+}
+
 export function ResultsSection({ info }: { info: ExamInfo }) {
   const st = info.past_stats
   if (!st?.length) return null
@@ -327,6 +396,18 @@ export function ResultsSection({ info }: { info: ExamInfo }) {
         </div>
       </Block>
       {st.some((s) => Object.keys(s.cutoffs ?? {}).length) && <Block><CutoffChart stats={st} /></Block>}
+      {st.some((s) => cutoffRows(s.cutoffs).length) && (
+        <Block title="Cut-offs">
+          <Tabs label="Year" items={[...st].sort((a, b) => b.year - a.year).filter((s) => cutoffRows(s.cutoffs).length).map((s) => ({
+            id: String(s.year), label: String(s.year), body: (
+              <div className="tscroll"><table className="pattern">
+                <thead><tr><th>Cut-off</th><th className="num-r">Marks / score</th></tr></thead>
+                <tbody>{cutoffRows(s.cutoffs).map(([l, v]) => <tr key={l}><td>{l}</td><td className="num-r">{v}</td></tr>)}</tbody>
+              </table></div>
+            ),
+          }))} />
+        </Block>
+      )}
       {info.cutoff_notes && <p className="note-box">{info.cutoff_notes}</p>}
       <p className="fine" style={{ marginTop: 10 }}>Sources: {st.map((s, i) => <span key={s.year}>{i > 0 && ' · '}<a href={s.source} target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>{s.year} ↗</a></span>)}</p>
     </Section>

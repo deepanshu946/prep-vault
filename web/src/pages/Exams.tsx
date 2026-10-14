@@ -6,7 +6,8 @@ import { fmtMarks } from '../lib/scoring'
 import { examPhase, hasPractice, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import { examFacts } from '../lib/examFacts'
 import { useExamLive } from '../lib/useExamLive'
-import { ApplySection, CounsellingSection, DatesSection, ExamHero, PatternSection, PrepareSection, RelatedChips, ResultsSection, Section, SectionBar, SideCard, SyllabusSection, hasApply } from '../components/ExamSections'
+import { ApplySection, CounsellingSection, DatesSection, ExamHero, PatternSection, PrepareSection, RelatedChips, ResultsSection, Section, SectionBar, SideCard, SyllabusSection, TrendsSection, hasApply } from '../components/ExamSections'
+import { weightage } from '../lib/examFacts'
 import { Catalog } from '../components/Catalog'
 import { paperTitle } from '../lib/content'
 import { onTrial, trialDaysLeft } from '../lib/paywall'
@@ -75,6 +76,7 @@ export function ExamDetail() {
     { id: 'apply', label: 'Apply', show: hasApply(info) },
     { id: 'pattern', label: 'Pattern', show: hasPattern },
     { id: 'syllabus', label: 'Syllabus', show: liveP || !!info.syllabus?.length },
+    { id: 'trends', label: 'Trends', show: liveP && weightage(index, id).length > 0 },
     { id: 'prepare', label: 'Prepare', show: !!info.prep },
     { id: 'results', label: 'Results & cutoffs', show: !!info.past_stats?.length },
     { id: 'counselling', label: 'Counselling', show: !!(info.counselling?.body || info.counselling?.process) },
@@ -128,6 +130,7 @@ export function ExamDetail() {
             </Section>
           ) : <SyllabusSection info={info} />}
 
+          {liveP && <TrendsSection index={index} exam={id} />}
           <PrepareSection info={info} daysToExam={p.daysToExam} />
           <ResultsSection info={info} />
           <CounsellingSection info={info} />
