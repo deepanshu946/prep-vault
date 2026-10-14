@@ -1,0 +1,285 @@
+{
+ "url": "https://snboseplc.com/gate-2023-solutions/",
+ "title": "GATE 2023 Solutions",
+ "course": "S. N. Bose Physics Learning Center",
+ "fetched": "2026-10-14",
+ "questions": [
+  {
+   "n": 33,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "In the vector model of angular momentum applied to atoms, what is the minimum angle in degrees (in integer) made by the orbital angular momentum vector and the positive z axis for a \\(2p\\) electron?\n\\(l=1, \\hspace{3mm} m_l=-1,0,+1\\)\n\\(cos (\\theta)= \\frac{\\hbar m_l}{\\hbar \\sqrt{l(l+1)}}\\)\n\\(\\theta\\) is minimum for \\(m_l=+1\\)\n\\(cos (\\theta)= \\frac{1}{\\sqrt{2}} \\hspace{3mm} \\theta=45^\\circ\\)",
+   "options": [],
+   "images": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/13-1.jpg"
+   ],
+   "stem_imgs": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/13-1.jpg"
+   ],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 35,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "An electric field as a function of radial coordinate \\(r\\) has the form\n\\(\\vec{E}=\\alpha \\frac{e^{-r^2}}{r}\\hat{r}\\) where \\(\\alpha\\) is a constant. Assume that dimensions are appropriately taken care of. The electric flux through a sphere of radius \\(\\sqrt{2}\\), centered at the origin, is \\(\\Phi\\). What is the value of \\(\\frac{\\Phi}{2\\pi \\alpha}\\) (rounded off to two decimal places)?\n\\[\\Phi= \\oint \\vec{E} \\cdot d\\vec{a}\\] \n(Integral over spherical surface of radius  \\(r=\\sqrt{2}\\))\n\\(\\Phi = \\oint (\\alpha \\frac{e^{-r^2}}{r} \\hat{r})\\cdot (r^2 sin \\hspace{0.3mm}\\theta \\hspace{0.3mm} d\\theta \\hspace{0.3mm} d\\phi \\hspace{0.3mm} \\hat{r})\\)\n\\(\\Phi= \\alpha \\frac{e^{-2}}{\\sqrt{2}}\\times 2 \\hspace{0.3mm} \\oint \\hspace{0.3mm} sin\\hspace{0.3mm}\\theta d\\theta \\hspace{0.3mm} d\\phi\\)\n\\(\\Phi= \\alpha \\hspace{0.3mm} \\sqrt{2} \\hspace{0.3mm} e^{-2} \\times 4\\pi\\)\n\\(\\frac{\\Phi}{2\\pi \\alpha}= \\frac{\\alpha \\sqrt{2} e^{-2}\\times 4\\pi}{2\\pi \\hspace{0.3mm} \\alpha}= 0.38\\)",
+   "options": [],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 59,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "Two independent electrostatic configurations are shown in the figure.\nConfiguration (\\(I\\)) consists of an isolated point charge \\(q = 1 \\hspace{0.5mm} C\\), and configuration (\\(II\\)) consists of another identical charge surrounded by a thick conducting shell of inner radius \\(R_1=1 \\hspace{0.5mm}m\\) and outer radius \\(R_2=2\\hspace{0.5mm} m\\), with the charge being at the center of the shell. \\(W_I=\\frac{\\epsilon_0}{2}\\int E_I ^2 dV\\) and \\(W_{II}=\\frac{\\epsilon_0}{2}\\int E_{II} ^2 dV\\) ,\nwhere \\(E_I\\) and \\(E_{II}\\) are the magnitudes of the electric fields for configurations (\\(I\\)) and (\\(II\\)) respectively, \\(\\epsilon_0\\) is the permittivity of vacuum, and the volume integration's are carried out over all space. If \\(\\frac{8\\pi}{\\epsilon_0}|W_I -W_{II}|=\\frac{1}{n}\\), what is the value of the integer \\(n\\)?\n\\[E_I= \\frac{1}{4\\pi \\epsilon_0} \\frac{q}{r^2} \\hspace{5mm} 0<r<\\infty\\]\n\\[E_{II}=\\left\\{\n\\begin{array}{lll}\n\\frac{1}{4\\pi \\epsilon_0} \\frac{q}{r^2}, & 0<r<R_1 \\\\\n0 ,& R_1<r<R_2  \\\\ \\frac{1}{4\\pi \\epsilon_0} \\frac{q}{r^2}, & R_2<r<\\infty\n\\end{array}\n\\right.\\]\n\\[W_I -W_{II}=\\frac{\\epsilon_0}{2} \\int E_I ^2 dV -\\frac{\\epsilon_0}{2}\\int E_{II}^2 dV\\]\n\\(dV= r^2 dr \\hspace{0.5mm} sin \\hspace{0.5mm} \\theta \\hspace{0.5mm} d\\theta \\hspace{0.5mm} d\\phi\\)\n\\(\\iint sin \\theta \\hspace{0.5mm} d\\theta \\hspace{0.5mm} d\\phi =4\\pi\\)\n\\[W_I -W_{II} =\\frac{\\epsilon_0 }{2} \\frac{q^2}{(4\\pi \\epsilon_0)^2}[\\int_0 ^\\infty \\frac{1}{r^4} r^2 dr \\times 4 \\pi \\\\ - \\int_0 ^{R_1} \\frac{1}{r^4} r^2 dr \\times 4\\pi -\\int_{R_2} ^{\\infty} \\frac{1}{r^4} r^2 dr \\times 4\\pi]\\]\n\\[W_I -W_{II}=\\frac{q^2}{2 \\times(4\\pi)^2 \\epsilon_0}4\\pi [\\int_0 ^{R_1}\\frac{1}{r^2} dr +\\int_{R_1} ^{\\infty}\\frac{1}{r^2} dr  - \\int_0 ^{R_1}\\frac{1}{r^2} dr-\\int_{R_2} ^{\\infty}\\frac{1}{r^2} dr ] \\]\n\\[W_I -W_{II}= \\frac{q^2}{8\\pi \\epsilon_0}\\left[\\int_{R_1} ^{\\infty}\\frac{1}{r^2} dr-\\int_{R_2} ^{\\infty}\\frac{1}{r^2} dr\\right]\\]\n\\[=\\frac{q^2}{8\\pi \\epsilon_0} \\{\\left[-\\frac{1}{r} \\right]_{R_1} ^\\infty -\\left[-\\frac{1}{r}\\right]_{R_2} ^\\infty\\}\\]\n\\[W_I -W_{II}=\\frac{q^2}{8\\pi \\epsilon_0} (\\frac{1}{R_1}-\\frac{1}{R_2}) \\]\nGiven \\(q=1C, \\hspace{2mm} R_1=1m, \\hspace{2mm} R_2=2m\\)\n\\[\\Rightarrow 8\\pi \\epsilon_0 |W_I -W_{II}|=\\frac{1}{2}\\]\n\\[\\Rightarrow n=2\\]\n(In the question, they have given \\(\\frac{8 \\pi}{\\epsilon_0}  |W_I -W_{II}| \\), but it should be \\( 8 \\pi \\epsilon_0  |W_I -W_{II}| \\) )",
+   "options": [],
+   "images": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-59-1.png"
+   ],
+   "stem_imgs": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-59-1.png"
+   ],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 60,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "In pion nucleon scattering, the pion and nucleon can combine to form a short lived bound state called the \\(\\Delta\\) particle (\\(\\pi +n \\to \\Delta\\)). The masses of the pion, nucleon and the \\(\\Delta\\) particle are 140 MeV/\\(c^2\\), 938 MeV/\\(c^2\\) and 1230 MeV/\\(c^2\\), respectively. In the lab frame, where the nucleon is at rest, what is the minimum\nenergy (in MeV/\\(c^2\\), rounded off to one decimal place) of the pion to produce the \\(\\Delta\\) particle?\nConsider,\n\n\\[A+B \\to C+D\\]\nThreshold KE is given by\n\\[(T_A)_{Th}=\\frac{- Q \\times (m_A+m_B+m_C+m_D)}{2m_B}\\]\nWhere, \\(Q=(m_A + m_B -m_C - m_D) c^2\\)\nIn this question,\n\\[\\pi + N \\to \\Delta\\]\nUsing give data, threshold KE of pion is\n\\((T_{\\pi})_{Th}=187MeV\\)\nTotal threshold energy of pion (minimum energy required ) \n\\[\nE_{\\pi}=(T_{\\pi})_{Th} + m_{\\pi}c^2 = 327 MeV\n\\]",
+   "options": [],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 61,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "Consider an electromagnetic wave propagating in the z-direction in vacuum, with the magnetic field given by \\(\\vec{B} = \\vec{B}_0 e^{i(kz-\\omega t)}\\). If \\(\\vec{B}_0=10^{-8} T\\), the average power passing through a circle of radius 1.0 m placed in the xy plane is \\(P\\) (in\nWatts). Using \\(\\epsilon_0 =10^{-11} \\frac{c^2}{N \\hspace{0.5mm}m^2 }\\), what is the value of \\(\\frac{10^3 P}{\\pi}\\) (rounded off to one decimal place) ?\nWave travelling along z-axis,  i.e. perpendicular to x-y plane.\nTime average of poynting vector is \n\\[\\langle \\vec{S}\\rangle =\\frac{1}{2} c \\hspace{0.5mm} \\epsilon_0 \\hspace{0.5mm} E_0 ^2 \\hat{z} \\]\n\\(B_0=\\frac{E_0}{2} , \\hspace{3mm} E_0 = B_0 c\\)\n\\(\\langle \\vec{S}\\rangle =\\frac{1}{2} \\epsilon_0 \\hspace{0.5mm} c \\times B_0 ^2 \\hspace{0.5mm} c^2 \\hat{z}\\)\n\\(\\langle \\vec{S}\\rangle=\\frac{1}{2} \\epsilon_0 B_0^2 c^3 \\hat{z}\\)\nPoynting vector is power per unit area. So, power passing through circle of radius \\(r=1m\\) is\n\\[P=|\\langle \\vec{S}\\rangle|\\times \\pi r^2=\\frac{1}{2} \\epsilon_0 B_0 ^2 c^3 \\times \\pi \\cdot 1^2\\]\n\\(\\frac{10^3 P}{\\pi}=\\frac{10^3}{\\pi}\\times \\frac{1}{2} \\epsilon_0 B_0 ^2 c^3 \\times \\pi\\)\n\\(\\frac{10^3 P}{\\pi} =13.6\\) watt.",
+   "options": [],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 62,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "An \\(\\alpha\\)-particle is emitted from the decay of Americium (\\(Am\\)) at rest, i.e., \\(^{241} _{94} Am \\to ^{237} _{92} U +\\alpha\\). The rest masses of \\(^{241} _{94} Am ,^{237} _{92} U \\) and \\(\\alpha\\) are 224.544\nGeV/\\(c^2\\), 220.811 GeV/\\(c^2\\) and 3.728 GeV/\\(c^2\\) respectively. What is the kinetic energy (in MeV/\\(c^2\\), rounded off to two decimal places) of the \\(\\alpha\\)-particle?\n\\(A\\to B+C\\)\n\\[T_B=\\frac{(m_A-m_B-m_C)(m_A-m_B +m_C)c^2}{2m_A}\\]\n\\[T_C=\\frac{(m_A-m_B-m_C)(m_A-m_C +m_B)c^2}{2m_A}\\]\n\\(A_m \\to U+\\alpha\\)\n\\[\\Rightarrow T_\\alpha =\\frac{(m_{A_m} -m_U-m_\\alpha )(m_{A_m} -m_\\alpha+m_U )c^2}{2 m_{A_m}}\\]\n\\(=0.004196\\) GeV\n\\(=4.92\\) MeV\n\\(=4.92\\) MeV",
+   "options": [],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 63,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "Consider 6 identical, non-interacting, spin \\(\\frac{1}{2}\\) atoms arranged on a crystal lattice at absolute temperature \\(T\\). The z-component of the magnetic moment of each of these atoms can be \\(\\pm \\mu_B\\). If \\(P\\) and \\(Q\\) are the probabilities of the net magnetic\nmoment of the solid being \\(2\\mu_B\\) and \\(6\\mu_B\\) respectively, what is the value of \\(\\frac{P}{Q}\\) (in integer)?\nEach atom can be in two state with respective magnetic momentum \\(+\\mu_B\\) and \\(-\\mu_B\\).\nTotal number of possible arrangements of 6 such atoms is\n\\(\\Omega = (2)^6\\) (Principle of counting)\nWe get total magnetic momentum \\(2\\mu_B\\) when 4 atoms are spin up and 2 atoms are spin down. Number of possible ways for this is \\(\\frac{6!}{2! 4!}=15\\)\nSo, \\(P=\\frac{15}{2^6}\\)\nWe will get total magnetic momentum \\(6\\mu_B\\) when all 6 atoms are spin up and no atoms are spin down. \nNumber of permutations for this is 1.\nSo, \\(Q=\\frac{1}{2^6}\\)\n\\(\\frac{P}{Q}=15\\)\n(*** Temperature should not be mentioned. If system is in thermal equilibrium, then probability is governed by Canonical Distribution.\nAlso, it would have been nice if they have mentioned weather to take particles distinguishable or indistinguishable.)",
+   "options": [],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 64,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "Two identical, non-interacting \\(^4 He _2\\) atoms are distributed among 4 different nondegenerate energy levels. The probability that they occupy different energy levels is \\(p\\). Similarly, two \\(^3 He_2\\) atoms are distributed among 4 different non-degenerate energy levels, and the probability that they occupy different levels is \\(q\\). What is\nthe value of \\(\\frac{p}{q}\\) (rounded off to one decimal place)?\nLet us take \\(^4 He_2\\). It is a boson.\nTotal number of ways of distributing \\(n\\) bosons in \\(g\\) number of levels\n\\(\\Omega=\\frac{(n+g-1)!}{n!(g-1)!}\\)\nIn this case, \\(n=2\\) and \\(g=4\\)\n\\[\\Omega=\\frac{(2+4-1)!}{2!(4-1)!}=\\frac{5!}{2! 3!}=10\\]\nNumber of ways of distributing two bosons so that all are in different energy levels is 6.\nSo, \\(p=\\frac{6}{10}=0.6\\)\nNow, let us take \\(^3He_2\\). It is a fermion.\nTotal number of ways of distributing \\(n\\) fermions in \\(g\\) levels is \\(\\Omega= ^g C_n \\)\nSince fermions do not occupy the same energy level, number of ways they occupy different level is also \\(\\Omega= ^g C_n \\) only.\nSo \\(q=1\\).\n\\(\\frac{p}{q}=\\frac{0.6}{1}=0.6\\)",
+   "options": [],
+   "images": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/64-1.png"
+   ],
+   "stem_imgs": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/64-1.png"
+   ],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 65,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "Two identical bodies kept at temperatures 800 K and 200 K act as the hot and the cold reservoirs of an ideal heat engine, respectively. Assume that their heat capacity (\\(C\\)) in Joules/K is independent of temperature and that they do not undergo any phase change. Then, the maximum work that can be obtained from the heat engine is \\(n \\times C\\) Joules. What is the value of \\(n\\) (in integer)?\nSuppose \\(T_H\\) and \\(T_C\\) are the temperatures of hot and cold reservoirs respectively. Let \\(T_f\\) be the final temperature attainable by both reservoirs, then\nHeat received from hot reservoir : \\(|Q_H|=C (T_H-T_f)\\)\nHeat taken by cold reservoir : \\(|Q_C|=C (T_f-T_C)\\)\nWork done by the engine : \\(W=|Q_H|-|Q_C|\\)\n\n\\[W=C(T_H+T_C -2T_f)\\]\nThe most efficient engine is reversible one for which \\(\\Delta S=0\\)\n\\[\\Delta S=\\int dS =\\int \\frac{dQ}{T} =\\int_{T_H} ^{T_f} \\frac{C \\hspace{0.3mm} dT}{T} +\\int_{T_C} ^{T_f} \\frac{C \\hspace{0.3mm} dT}{T}=0 \\]\n\\[C\\hspace{0.5mm} ln \\left(\\frac{T_f}{T_H} \\right) +C\\hspace{0.5mm} ln\\left(\\frac{T_f}{T_C}\\right)=0 \\]\n\\[ln \\left(\\frac{T_f ^2}{T_H T_C} \\right)=0\\]\nSo, \\(T_f ^2= T_H T_C \\) for the most efficient engine.\n\\[T_f=\\sqrt{T_H T_C}\\]\n\\[W_{max}=C \\times (T_H+T_C-2 \\sqrt{T_H T_C}) =n\\times C \\]\n\\(T_H=800 K \\),   \\(T_C=200 K \\)\nSo, \\(n=200\\)",
+   "options": [],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 11,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "Which one of the following entropy (S) - temperature (T) diagrams CORRECTLY represents the Carnot cycle \\(abcda\\) shown in the P-V diagram?\n\\(a \\to b\\) and \\(c \\to d\\) are iso-thermal processes that occurs at constant temperature(\\(T_2\\) and \\(T_1\\) respectively). During this process, heat exchange occurs and entropy changes.\n\\(b \\to c\\) and \\(d \\to a\\) are adiabatic processes that involve no heat exchange \\((dQ=TdS=0)\\) and hence no change in entropy.\nOption A is the right one.",
+   "options": [],
+   "images": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.0-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.1-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.2-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.3-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.4-1.png"
+   ],
+   "stem_imgs": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.0-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.1-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.2-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.3-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-11.4-1.png"
+   ],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 12,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "Which one of the following is a dimensionless constant?",
+   "options": [
+    "Permittivity of free space",
+    "Permeability of free space",
+    "Bohr magneton",
+    "Fine structure constant\nFine structure  constant is a ratio of velocity of electron in first Bohr orbit of H-atom to velocity of light.\n\\[\\alpha=\\frac{v}{c}\\]\nIt is dimensionless."
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 13,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "Choose the most appropriate matching of the items in Column 1 with those in Column 2.",
+   "options": [
+    "(i) - Q; (ii) - S; (iii) - P; (iv) - R",
+    "(i) - R; (ii) - Q; (iii) - P; (iv) - S",
+    "(i) - R; (ii) - S; (iii) - P; (iv) - Q",
+    "(i) - P; (ii) - Q; (iii) - R; (iv) - S\nZenor diode used for voltage regulation.\nTunnel diode used to design oscillators.\nPhoto diode obviously used for optoelectronic detection.\nPIN diode is multipurpose.\nOption A is the appropriate one."
+   ],
+   "images": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-13-1.png"
+   ],
+   "stem_imgs": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-13-1.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 14,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "The atomic number of an atom is 6. What is the spectroscopic notation of its ground state, according to Hund’s rules?",
+   "options": [
+    "\\(^3 P_0\\)",
+    "\\(^3 P_1\\)",
+    "\\(^3 D_3\\)",
+    "\\(^3 S_1\\)\nElectronic configuration : \\(1s^2 \\hspace{1mm} 2s^2 \\hspace{1mm} 2p^2\\)\ni.e., we have two equivalent unpaired electrons in p-orbit.\n\\(l_1=1, \\hspace{1mm} l_2=1, \\hspace{1mm} L=0,1,2\\)\n\\(s_1=\\frac{1}{2}, \\hspace{1mm} s_2=\\frac{1}{2}, \\hspace{1mm} S=0,1\\)\nSpacial state is symmetric for \\(L=0 \\) and \\(2\\) and it is anti-symmetric for \\(L=1\\)\nSpin state is symmetric for \\(S=1\\) and is anti-symmetric for \\(S=0\\)\nTo make total state anti-symmetric (system of fermions), we need to combine \\(S=0\\) with \\(L=0,2\\) and \\(S=1\\) with \\(L=1\\).\nAccording to Hund's rule, states corresponds to higher \\(S\\) value lies below.\n\\(S=1 , L=1 , J=0,1,2\\), (i.e. \\(^3P_0 ,^3P_1 , ^3P_2 \\) ) states lies below the \\(S=0\\) states.\nSince it is less than half filled (\\(p^2\\)), according to Hund's rule, among \\(^3P_0 ,^3P_1 , ^3P_2 \\),  lower \\(J\\) value state lies below.\nSo, the ground state is \\(^3P_0\\)"
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 19,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "For a non-magnetic metal, which one of the following graphs best represents the behaviour of \\(\\frac{C}{T}\\) vs. \\(T^2\\), where \\(C\\) is the heat capacity and \\(T\\) is the temperature?\nFor metals \\(C=AT+BT^3\\)\n\\(A \\hspace{0.5mm} T\\) is electronic contribution and \\(BT^3\\) is lattice contribution (Phononic).\n\\[\\frac{C}{T}=A+BT^2\\]\n\\(\\frac{C}{T}\\) v/s \\(T^2\\) is a straight line with slope \\(B\\) and y-intercept \\(A\\)\nOption B is the right one.",
+   "options": [],
+   "images": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-19.1-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-19.2-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-19.3-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-19.4-1.png"
+   ],
+   "stem_imgs": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-19.1-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-19.2-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-19.3-1.png",
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-19.4-1.png"
+   ],
+   "opt_imgs": [],
+   "explanation": "",
+   "key_raw": null
+  },
+  {
+   "n": 20,
+   "label": "",
+   "exam": null,
+   "session": "",
+   "stem": "For nonrelativistic electrons in a solid, different energy dispersion relations (with effective masses \\(m_a ^*, m_b ^*\\) and \\(m_c ^*\\)) are schematically shown in the plots. Which one of the following options is CORRECT?",
+   "options": [
+    "\\(m_a ^*=m_b ^*=m_c ^*\\)",
+    "\\(m_b ^*>m_c ^*>m_a ^*\\)",
+    "\\(m_c ^*>m_b ^*>m_a ^*\\)",
+    "\\(m_a ^*>m_b ^*>m_c ^*\\)\nEffective mass \\(m^*\\) is given by\n\\[m^*=\\frac{\\hbar^2}{(\\frac{d^2 E}{dk^2})}\\]\nwhere \\(\\frac{d^2 E}{dk^2}\\) should be taken at the extremum. (i.e., at \\(k=0\\) in this case)\nSecond derivative tells us how fast first derivative (slope of the tangent) changes.\nFor the curve with more curvature, slope of the tangent / first derivative changes faster and hence second derivative is more. For the curve with less curvature, slope of the tangent / first derivative changes slowly and hence second derivative is relatively less.\nCurve-c have got more curvature and hence more \\(\\frac{d^2 E}{dk^2}\\) and hence less \\(m_c ^*\\)\nCurve-a have got less curvature and hence \\(\\frac{d^2 E}{dk^2}\\) is relatively less and hence \\(m_a ^*\\) is more.\nCurve-b is intermediate between curve-a and curve-c\nSo, \\(m_a^* > m_b^*> m_c ^*\\)"
+   ],
+   "images": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-20-1.png"
+   ],
+   "stem_imgs": [
+    "https://snboseplc.com/wp-content/uploads/2023/02/23-20-1.png"
+   ],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "",
+   "key_raw": null
+  }
+ ]
+}
