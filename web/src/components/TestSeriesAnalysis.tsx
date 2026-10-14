@@ -29,11 +29,11 @@ export function TestSeriesAnalysis({ runs, attempts, tax, exam }: { runs: MockSe
           <h2 id="ts-h">Test series analysis</h2>
           <p>Only your Test series tests: ready-made full-length and topic tests, and the ones you built. Past-paper mocks are in the cards above and are not mixed in. The questions you answer here also count in the numbers at the top of this page.</p>
         </div>
-        <Link className="btn sm" to="/tests">{runs.length ? 'Take another test' : 'Open the test series'}</Link>
+        <Link className="btn sm" to="/tests">{runs.length ? 'Take another test →' : 'Open the test series →'}</Link>
       </div>
 
       {!runs.length ? (
-        <div className="card pad"><p className="muted">You haven't finished a test series test{exam ? ' for this exam' : ''} yet. Your scores, accuracy and the chapters to work on appear here after your first one. <Link to="/tests">Pick a test</Link></p></div>
+        <div className="card pad"><p className="muted">You haven't finished a test series test{exam ? ' for this exam' : ''} yet. Your scores, accuracy and the chapters to work on appear here after your first one. <Link to="/tests">Pick a test →</Link></p></div>
       ) : (
         <>
           <div className="mock-sum">

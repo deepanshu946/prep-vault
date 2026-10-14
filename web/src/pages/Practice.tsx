@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Link, NavLink, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { ExamCountdownNote } from '../components/ExamCountdownNote'
 import { useUnlockGate } from '../components/gateContext'
@@ -8,43 +8,40 @@ import { Select } from '../components/Select'
 import { Md } from '../components/Md'
 import { hasPractice } from '../lib/exams'
 import { LIST_QUERY } from '../lib/viewport'
-import { Bar, ErrorState, LockedTeaser, SyllabusColumns, examSections, shortName } from '../components/ui'
+import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
 import { FROM_DB, chapterFeed, chapterOf, examsOf, kindOf, loadQuestion, plain, sourceTag, stemPreview, type Feed } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
-import { acc, ago, fmtDur, latestByQ, pct } from '../lib/stats'
-import { dueByChapter, inExam, revisionQueue } from '../lib/revision'
-import { openPicker } from '../components/ExamPicker'
-import { useTitle } from '../lib/useTitle'
+import { acc, fmtDur, latestByQ, pct } from '../lib/stats'
+import { revisionQueue } from '../lib/revision'
 import { ATT_LABELS, SORT_LABELS, attemptInfo, matchesAtt, sortQuestions, yearOf, type AttFilter, type SortMode } from '../lib/practiceFilters'
 import type { Note, QTag } from '../lib/types'
 import { freeQuestionIds, hasFullAccess, isQuestionUnlocked, unlockExamFor } from '../lib/paywall'
 import type { Attempt, Kind, Question as Q, Response } from '../lib/types'
 
-/** /practice: with an exam picked it opens that exam straight away (the header switcher changes it); otherwise every exam with practice. */
+/** /practice: pick one of your exams. Each exam has its own sections (see PracticeExam). */
 export function PracticeIndex() {
   const { index, data } = useApp()
   const targets = useTargets()
-  const active = useActiveExam()
+  const active = useActiveExam() // with an exam picked, /practice opens it straight away; the tabs there switch between your exams
   if (!index || !data) return null
   if (active) return <Navigate to={`/practice/${active}`} replace />
   return (
     <div className="grid" style={{ gap: 18 }}>
-      <div className="plnd-head">
-        <div className="page-head"><span className="eyebrow">Practice</span><h1>Choose an exam to practise</h1>
-          <p>Every exam is organised by its own syllabus. Pick your exams once and Practice opens straight on yours.</p></div>
-        <button className="btn primary" onClick={openPicker}>Pick your exams</button>
-      </div>
+      <div className="page-head"><span className="eyebrow">Practice</span><h1>Choose an exam</h1>
+        <p>For each exam, practise previous year papers or the question bank, both organised by that exam's syllabus. Change your exams on <Link to="/">Home</Link>, or <Link to="/exams">browse all exams</Link>.</p></div>
       <PracticeSearch />
-      <div className="xlist">
+      <div className="grid g-2">
         {targets.map((e) => {
           const n = Object.values(index.counts[e] ?? {}).reduce((t, c) => t + c.n, 0)
           const solved = latestByQ(data.attempts.filter((a) => a.exams.includes(e))).size
           const secs = examSections(index.taxonomy, e)
           return (
-            <Link key={e} to={`/practice/${e}`} className="card xlist-card">
-              <b>{index.taxonomy.exams[e]}</b>
-              <small>{secs.map((s) => s.name).join(', ')}</small>
-              <span className="xl-foot"><span className="num">{n.toLocaleString('en-IN')} questions{solved ? ` · ${solved} solved` : ''}</span><Bar v={n ? (100 * solved) / n : 0} /></span>
+            <Link key={e} to={`/practice/${e}`} className="card pad card-link exam-card">
+              <span className="eyebrow">{shortName(index.taxonomy, e)}</span>
+              <h3>{index.taxonomy.exams[e]}</h3>
+              <p className="secs">{secs.map((s) => s.name).join(' · ')}</p>
+              <div className="foot"><span>{solved} / {n} solved</span><Bar v={n ? (100 * solved) / n : 0} /></div>
+              <span className="go">Practise {shortName(index.taxonomy, e)} →</span>
             </Link>
           )
         })}
@@ -53,9 +50,11 @@ export function PracticeIndex() {
   )
 }
 
-const KINDS: Record<Kind, { name: string; short: string }> = {
-  pyq: { name: 'Past papers', short: 'Past papers' },
-  bank: { name: 'Question bank', short: 'Question bank' },
+const KINDS: Record<Kind, { name: string; short: string; blurb: string; go: string }> = {
+  pyq: { name: 'Previous year papers', short: 'PYQ', go: 'Practise PYQs',
+    blurb: 'Real questions from past official papers, grouped by the exam syllabus. Attempt a whole paper as a timed mock from Mocks.' },
+  bank: { name: 'Question bank', short: 'Question bank', go: 'Practise the question bank',
+    blurb: 'Extra practice questions from mock tests and question sets. None are from past papers.' },
 }
 const inKind = (a: { file: string }, k: Kind) => (a.file.startsWith('pyq/') ? 'pyq' : 'bank') === k
 
@@ -112,75 +111,78 @@ function PracticeSearch({ exam, kind }: { exam?: string; kind?: Kind }) {
   )
 }
 
-/** /practice/:exam (and /pyq, /bank): the exam's syllabus, with a switch for the source of questions and the four things students do most. */
-function PracticeLanding({ kind }: { kind?: Kind }) {
+function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
+  const { index } = useApp()
+  const targets = useTargets()
+  if (!index) return null
+  const tabs = targets.includes(exam) ? targets : [...targets, exam]
+  return (
+    <>
+      {kind && <div className="crumbs" style={{ padding: 0, fontSize: 13 }}><Link to="/practice">Practice</Link> › <Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link> › <b>{KINDS[kind].name}</b></div>}
+      <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h1>{index.taxonomy.exams[exam]}</h1><ExamCountdownNote exam={exam} /></div>
+      <PracticeSearch exam={exam} kind={kind} />
+      {tabs.length > 1 && (
+        <nav className="tabs" aria-label="Your exams">
+          {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={kind ? `/practice/${e}/${kind}` : `/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
+          <Link to="/exams">+ More exams</Link>
+        </nav>
+      )}
+    </>
+  )
+}
+
+/** /practice/:exam: choose previous-year papers or the question bank for this exam. */
+export function PracticeExam() {
   const { exam = '' } = useParams()
   const { index, data } = useApp()
   const loc = useLocation()
   const [justUnlocked, setJustUnlocked] = useState<string | null>((loc.state as { justUnlocked?: string } | null)?.justUnlocked ?? null)
-  useTitle(index?.taxonomy.exams[exam] ? `${shortName(index.taxonomy, exam)} practice` : undefined)
   if (!index || !data) return null
   if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
-  const tax = index.taxonomy, short = shortName(tax, exam), now = Date.now()
-  const nOf = (k?: Kind) => Object.values((k ? index.counts_by?.[k] : index.counts)?.[exam] ?? {}).reduce((t, c) => t + c.n, 0)
-  const mine = data.attempts.filter((a) => a.exams.includes(exam) && (!kind || inKind(a, kind)))
-  const latest = [...latestByQ(mine).values()]
-  const q = kind ? `&kind=${kind}` : ''
-  const chName = (s: string, c: string) => chapterOf(tax, s, c).chapter?.name ?? c
-  // quick actions, each from the student's own attempts in this exam
-  const last = [...mine].reverse().find((a) => a.mode === 'practice')
-  const wrong = latest.filter((a) => !a.ok)
-  const wrongTop = [...wrong.reduce((m, a) => m.set(`${a.subject}/${a.chapter}`, (m.get(`${a.subject}/${a.chapter}`) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1])[0]
-  const due = dueByChapter(revisionQueue(data.attempts, data.bookmarks, data.notes).filter((d) => inExam(d, tax, exam)), now)
-  const dueN = due.reduce((t, c) => t + c.n, 0)
-  const acts = [
-    last ? { key: 'resume', tone: '', title: `Resume ${chName(last.subject, last.chapter)}`, sub: `last practised ${ago(last.at)}`, to: `/practice/${last.subject}/${last.chapter}?exam=${exam}${q}&status=unsolved` }
-      : { key: 'resume', tone: '', title: 'Start anywhere', sub: 'pick a chapter below, or search above', to: null },
-    wrongTop ? { key: 'wrong', tone: 'bad', title: 'Redo my mistakes', sub: `${wrong.length} answered wrong · most in ${chName(...(wrongTop[0].split('/') as [string, string]))}`, to: `/practice/${wrongTop[0]}?exam=${exam}${q}&status=wrong` }
-      : { key: 'wrong', tone: 'bad', title: 'Redo my mistakes', sub: 'questions you get wrong collect here', to: null },
-    due[0] ? { key: 'due', tone: 'hl', title: `${dueN} due for revision`, sub: `start with ${chName(due[0].subject, due[0].chapter)}`, to: `/practice/${due[0].subject}/${due[0].chapter}?exam=${exam}&status=due` }
-      : { key: 'due', tone: 'hl', title: 'Revision queue', sub: 'wrong answers and bookmarks come back at 1, 3, 7, 21 days', to: null },
-    { key: 'test', tone: '', title: 'Build a test', sub: 'your chapters, your count, a real timer', to: `/tests/${exam}/new` },
-  ]
-  const ICONS: Record<string, React.ReactNode> = {
-    resume: <path d="M5 12h14M13 6l6 6-6 6" />, wrong: <path d="M6 6l12 12M18 6 6 18" />,
-    due: <><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></>, test: <path d="M9 3h6l1 3h3v14H5V6h3zM9 12l2 2 4-4" />,
-  }
-  const solvedN = latest.length, totalN = nOf(kind)
   return (
-    <div className="grid plnd" style={{ gap: 18 }}>
+    <div className="grid" style={{ gap: 16 }}>
       {justUnlocked && (
         <div className="paysuccess">
-          <span>Payment successful. {justUnlocked} is fully unlocked: every past paper and the complete chapter bank are open now.</span>
+          <span>✓ Payment successful — {justUnlocked} is fully unlocked. Every past paper and the complete chapter bank are now open.</span>
           <button onClick={() => setJustUnlocked(null)} aria-label="Dismiss">×</button>
         </div>
       )}
-      <div className="plnd-head">
-        <div className="page-head">
-          <span className="eyebrow">Practice{kind ? ` · ${KINDS[kind].name}` : ''}</span>
-          <h1>{tax.exams[exam]}</h1>
-          <ExamCountdownNote exam={exam} />
-        </div>
-        <nav className="srcseg" aria-label="Which questions">
-          <NavLink end to={`/practice/${exam}`}>All<small className="num">{nOf().toLocaleString('en-IN')}</small></NavLink>
-          {nOf('pyq') > 0 && <NavLink to={`/practice/${exam}/pyq`}>Past papers<small className="num">{nOf('pyq').toLocaleString('en-IN')}</small></NavLink>}
-          {nOf('bank') > 0 && <NavLink to={`/practice/${exam}/bank`}>Question bank<small className="num">{nOf('bank').toLocaleString('en-IN')}</small></NavLink>}
-        </nav>
-      </div>
-      <PracticeSearch exam={exam} kind={kind} />
-      <div className="pacts">
-        {acts.map((a) => {
-          const body = <><span className={`pa-ic${a.tone ? ` t-${a.tone}` : ''}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[a.key]}</svg></span><span className="pa-t"><b>{a.title}</b><small>{a.sub}</small></span></>
-          return a.to ? <Link key={a.key} to={a.to} className="card pact">{body}</Link> : <div key={a.key} className="card pact idle">{body}</div>
+      <ExamHead exam={exam} />
+      <div className="grid g-2">
+        {(Object.keys(KINDS) as Kind[]).map((k) => {
+          const n = Object.values(index.counts_by?.[k]?.[exam] ?? {}).reduce((t, c) => t + c.n, 0)
+          const solved = latestByQ(data.attempts.filter((a) => a.exams.includes(exam) && inKind(a, k))).size
+          return (
+            <Link key={k} to={`/practice/${exam}/${k}`} className="card pad card-link exam-card">
+              <span className="eyebrow">{KINDS[k].short}</span>
+              <h3>{KINDS[k].name}</h3>
+              <p className="secs">{KINDS[k].blurb}</p>
+              <div className="foot"><span>{n ? `${solved} / ${n} solved` : 'No questions yet'}</span><Bar v={n ? (100 * solved) / n : 0} /></div>
+              <span className="go">{KINDS[k].go} →</span>
+            </Link>
+          )
         })}
       </div>
-      <div className="sec-title plnd-sum"><span>Syllabus</span><span className="fine num">{solvedN.toLocaleString('en-IN')} of {totalN.toLocaleString('en-IN')} solved{latest.length ? ` · ${pct(acc(latest))} correct` : ''} · <span className="heat5 legend" aria-hidden="true"><i className="on" /><i className="on" /><i className="on" /><i /><i /></span> how often a chapter is asked in {short} past papers</span></div>
-      <SyllabusColumns exam={exam} kind={kind} />
     </div>
   )
 }
-export function PracticeExam() { return <PracticeLanding /> }
-export function PracticeKind({ kind }: { kind: Kind }) { return <PracticeLanding kind={kind} /> }
+
+/** /practice/:exam/pyq and /practice/:exam/bank: that exam's syllabus sections > chapters > subtopics for one kind of question. */
+export function PracticeKind({ kind }: { kind: Kind }) {
+  const { exam = '' } = useParams()
+  const { index } = useApp()
+  if (!index) return null
+  if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
+  return (
+    <div className="grid" style={{ gap: 16 }}>
+      <ExamHead exam={exam} kind={kind} />
+      <div className="card pad">
+        <div className="sec-title"><span>Syllabus</span><span className="row" style={{ gap: 14, fontSize: 12, color: 'var(--muted)', fontWeight: 400 }}><span>solved / total</span><span>accuracy</span></span></div>
+        <SyllabusTree exam={exam} kind={kind} />
+      </div>
+    </div>
+  )
+}
 
 /** Rows rendered per page in the question list; each row parses markdown+KaTeX, so long lists (chapters/sections can
  * run into the thousands) render this many at a time instead of freezing the tab on navigation. "Load more" grows it.
@@ -495,7 +497,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null
       if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return
-      if (e.key === 'Escape') { setFocus(false); setShowFilters(false) }
+      if (e.key === 'Escape') setFocus(false)
       else if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) setFocus((v) => !v)
     }
     window.addEventListener('keydown', onKey)
@@ -581,8 +583,6 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     } else for (const q of inScope) m.set(yKey(q), (m.get(yKey(q)) ?? 0) + 1)
     return [...m].sort((x, y) => (x[0] === 'bank' ? 1 : y[0] === 'bank' ? -1 : Number(y[0]) - Number(x[0])))
   }, [inScope, full, index, kind, scopeKey])
-  const subOpts = multi ? [] : Object.entries(chs[0].ch.subtopics).map(([id, name]) => ({ value: id, label: name, n: counts ? (counts[`${chs[0].subject}/${chs[0].ch.id}`]?.sub[id] ?? 0) : (tally.sub.get(`${chs[0].subject}/${chs[0].ch.id}|${id}`) ?? 0) }))
-    .filter((o) => o.n > 0).map((o) => ({ value: o.value, label: o.label, hint: o.n.toLocaleString('en-IN') }))
   const subNames = new Map(chs.flatMap((c) => Object.entries(c.ch.subtopics).map(([id, name]) => [multi ? `${c.ch.id}.${id}` : id, name] as const)))
   const without = (k: 'ch' | 'sub' | 'yr' | 'att' | 'tag' | 'type', v: string) => set(k, (f[k] as string[]).filter((x) => x !== v))
   const activeChips: { key: string; label: string; remove: () => void }[] = [
@@ -631,10 +631,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           <div className="ptool-right">
             <Select label="Sort questions" prefix="Sort" value={f.sort} onChange={(v) => set('sort', v === 'default' ? null : v)} options={(Object.keys(SORT_LABELS) as SortMode[]).map((m) => ({ value: m, label: SORT_LABELS[m] }))} />
             {f.sort === 'shuffle' && <button className="btn ghost sm" onClick={() => set('seed', Math.random().toString(36).slice(2, 7))}>Reshuffle</button>}
-            {!multi && subOpts.length > 1 && <Select label="Subtopic" prefix="Topic" value={f.sub.length === 1 ? f.sub[0] : ''} placeholder="Topic: all" onChange={(v) => set('sub', v || null)} options={[{ value: '', label: 'All subtopics' }, ...subOpts]} />}
-            <button className={`btn sm pf-btn${activeChips.length ? ' on' : ''}`} onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>Filters{activeChips.length ? <b className="pf-n">{activeChips.length}</b> : null}
-            </button>
+            <button className="btn sm only-mobile" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}>Filters{activeChips.length ? ` · ${activeChips.length}` : ''}</button>
             <button className="btn sm" onClick={() => setSummary(true)} disabled={!sessionAttempts.length} title={sessionAttempts.length ? 'Recap of what you practised this visit' : 'Answer a question first'}>Session recap{sessionAttempts.length ? ` · ${sessionAttempts.length}` : ''}</button>
           </div>
           </div>
@@ -649,9 +646,8 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
       </div>
       <div className="practice">
         {showFilters && <div className="sheet-back filters-back" onClick={() => setShowFilters(false)} />}
-        <div className={`filters card ${showFilters ? 'show' : ''}`} role={showFilters ? 'dialog' : undefined} aria-label="Filters">
-          <div className="filters-head"><b>Filters</b>{activeChips.length > 0 && <button className="linkbtn" onClick={clearAll}>Clear all</button>}<button className="ibtn" onClick={() => setShowFilters(false)} aria-label="Close filters">×</button></div>
-          {multi &&<FGroup title="Chapter" n={f.ch.length}><div className="cks">
+        <div className={`filters card ${showFilters ? 'show' : ''}`}>
+          {multi && <FGroup title="Chapter" n={f.ch.length}><div className="cks">
             <label><input type="checkbox" checked={!f.ch.length} onChange={() => { const n = new URLSearchParams(sp); n.delete('ch'); n.delete('sub'); setSp(n, { replace: true }) }} /> All <small>{total}</small></label>
             {chs.map((c) => {
               const k = `${c.subject}/${c.ch.id}`, n = counts ? (counts[k]?.n ?? 0) : (tally.ch.get(k) ?? 0)
@@ -696,8 +692,8 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
             return (
               <button key={q.id} id={`qr-${q.id}`} className={`qrow ${open?.id === q.id ? 'cur' : ''}${unlocked ? '' : ' locked'}`} onClick={go}>
                 {unlocked
-                  ? <span className={`sdot ${st ? (st.ok ? 'ok' : 'bad') : 'new'}`} aria-label={st ? (st.ok ? 'correct' : 'wrong') : 'unsolved'}>{st ? (st.ok ? '✓' : '×') : ''}</span>
-                  : <span className="sdot lock" aria-label="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>}
+                  ? <span className={`sdot ${st ? (st.ok ? 'ok' : 'bad') : 'new'}`} aria-label={st ? (st.ok ? 'correct' : 'wrong') : 'unsolved'}>{st ? (st.ok ? '✓' : '✗') : ''}</span>
+                  : <span className="sdot lock" aria-label="locked">🔒</span>}
                 <span>
                   <Md inline className="stem">{stemPreview(q.stem)}</Md>
                   <span className="qm"><span className={`pill ${q.type}`}>{q.type.toUpperCase()}</span>{kindOf(q) === 'pyq' && <span>{sourceTag(q)}</span>}{q.number ? <span>· Q.{q.number}</span> : null}{!unlocked ? <span className="qflag">· locked</span> : q.corrected ? <span className="qflag fixed">· answer corrected</span> : q.flag && !q.dropped ? <span className="qflag">· under review</span> : null}{bms.has(q.id) && <span>· bookmarked</span>}{noteOf.get(q.id)?.tags.map((t) => <span key={t}>· {t}</span>)}{noteOf.get(q.id)?.note.trim() && <span>· note</span>}</span>

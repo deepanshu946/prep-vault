@@ -97,7 +97,11 @@ export function Tests() {
       )}
     </div>
   )
-  const tabs = null // the exam is the one picked in the header switcher
+  const tabs = targets.length > 1 && (
+    <div className="tabs" role="tablist" aria-label="Exam">
+      {targets.map((e) => <button key={e} role="tab" aria-selected={e === exam} className={e === exam ? 'on' : ''} onClick={() => pick(e)}>{shortName(tax, e)}</button>)}
+    </div>
+  )
   const buildCard = (text: string) => (
     <div className="card build-card">
       <div><span className="eyebrow">Your own test</span><h3>Build your own test</h3><p>{text}</p></div>
@@ -297,7 +301,7 @@ function TestCard({ def, exam, locked, all }: { def: TestDef; exam: string; lock
     <article className={`mock-card${act ? ' live' : ''}${locked ? ' locked' : ''}`}>
       <div className="mc-top">
         <span className="mc-yr">{def.title}</span>
-        {locked ? <span className="pill"><svg className="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>Locked</span> : act ? <span className="pill warnp">In progress</span> : last?.result ? <span className="pill ok">Attempted</span> : isNew(def, all) ? <span className="pill new">New</span> : def.kind === 'mini' ? <span className="pill acc">Mini</span> : null}
+        {locked ? <span className="pill">🔒 Locked</span> : act ? <span className="pill warnp">In progress</span> : last?.result ? <span className="pill ok">Attempted</span> : isNew(def, all) ? <span className="pill new">New</span> : def.kind === 'mini' ? <span className="pill acc">Mini</span> : null}
       </div>
       <div className="mc-meta mono">{def.n} Q · {+marks.toFixed(2)} marks · {dur(def.duration_min)}</div>
       {locked ? <div className="mc-state muted">Unlock this exam for every test</div>
@@ -309,7 +313,7 @@ function TestCard({ def, exam, locked, all }: { def: TestDef; exam: string; lock
           </div>
         ) : <div className="mc-state muted">{def.sections.length > 1 ? def.sections.map((s) => s.name.replace(/ \(.*/, '')).slice(0, 4).join(' · ') : def.sections[0]?.name}</div>}
       <div className="mc-act">
-        {locked ? <button className="btn primary sm" onClick={() => gate(exam)}>Unlock to start</button>
+        {locked ? <button className="btn primary sm" onClick={() => gate(exam)}>Unlock to start →</button>
           : act ? <Link className="btn primary sm" to={`/test/${act.id}`}>Resume</Link>
           : last?.result ? <><Link className="btn sm" to={`/result/${last.id}`}>Review</Link><Link className="btn ghost sm" to={`/tests/${exam}/${def.id}`}>Retake</Link></>
             : <Link className="btn primary sm" to={`/tests/${exam}/${def.id}`}>Start test</Link>}
@@ -426,7 +430,7 @@ export function TestIntro() {
             <h3>{dur(def.duration_min)} on the clock</h3>
             <p className="muted" style={{ fontSize: 13.5 }}>The timer starts the moment you press Start.</p>
           </div>
-          {last?.result && <div className="intro-last"><span className="fine">Last attempt</span><b className="mono">{last.result.score.toFixed(2)} / {last.result.total}</b><Link to={`/result/${last.id}`}>Review it</Link></div>}
+          {last?.result && <div className="intro-last"><span className="fine">Last attempt</span><b className="mono">{last.result.score.toFixed(2)} / {last.result.total}</b><Link to={`/result/${last.id}`}>Review it →</Link></div>}
           {hasCalculator(exam) && <p className="fine">A scientific calculator is available during the test, as in the real exam.</p>}
           {act
             ? <Link className="btn primary lg" to={`/test/${act.id}`}>Resume test</Link>

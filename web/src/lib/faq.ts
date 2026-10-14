@@ -22,7 +22,6 @@ export const FAQ: { title: string; items: { q: string; a: string }[] }[] = [
   ] },
   { title: 'Using Prep Vault', items: [
     { q: 'Which devices can I use?', a: 'Any browser on your phone, tablet or laptop. Sign in and your progress, bookmarks and mock history follow you across devices.' },
-    { q: 'Where do the questions come from?', a: 'Official question papers and answer keys, reproduced for education, with solutions written by us. Questions from open-licensed sources keep their licence, and every question credits its source on the practice screen.' },
     { q: 'Are the answers reliable?', a: 'Each answer is checked against the official key and an independent re-solve. If a published key is wrong we correct it and mark the question "answer corrected"; you can report any question from the practice screen.' },
   ] },
   { title: 'Need help?', items: [

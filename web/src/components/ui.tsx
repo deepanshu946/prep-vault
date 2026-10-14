@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useApp } from '../state'
 import { useUnlockGate } from './gateContext'
 import { Spot, type SpotKind } from './Illustrations'
@@ -17,12 +17,17 @@ export const I = {
 }
 
 export const Logo = () => (
-  // A bookmark on the accent tile with one filled answer bubble: the site's colours in every theme.
+  // "Marked paper": a question paper with a two-tone ribbon laid over it.
+  // The sheet is drawn in currentColor so it works on either theme; the ribbon keeps its brand reds.
+  // Below ~20px the sheet stops reading — the favicon in index.html is the ribbon alone.
   <span className="logo">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect width="24" height="24" rx="7" fill="var(--accent)" />
-      <path d="M7.6 5.2h8.8v14l-4.4-3.3-4.4 3.3z" fill="var(--accent-ink)" />
-      <circle cx="12" cy="10.2" r="2.3" fill="var(--hl-strong)" />
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <g transform="rotate(-6 11 12)">
+        <rect x="3.6" y="3.4" width="12.8" height="17.2" rx="1.6" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M6.4 9h7M6.4 12.6h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity=".4" />
+      </g>
+      <path d="M14.4 1.8h6.4v13.4l-3.2-2.7-3.2 2.7z" fill="#C6502F" />
+      <path d="M14.4 1.8h3.2v14.1l-3.2-.7z" fill="#E2703F" />
     </svg>
   </span>
 )
@@ -62,9 +67,9 @@ export function LockedTeaser({ exam, examName }: { exam: string; examName: strin
         <div className="lt-line" style={{ width: '85%' }} /><div className="lt-line" style={{ width: '60%' }} />
       </div>
       <div className="lt-cta">
-        <span className="lt-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>
+        <span className="lt-lock" aria-hidden="true">🔒</span>
         <p>Unlock {examName} to see this question and everything else.</p>
-        <button className="btn primary" onClick={() => gate(exam)}>Unlock {examName}</button>
+        <button className="btn primary" onClick={() => gate(exam)}>Unlock {examName} →</button>
       </div>
     </div>
   )
@@ -84,6 +89,7 @@ export function Bar({ v, color }: { v: number; color?: string }) {
   return <span className="bar"><i style={{ width: `${Math.min(100, v)}%`, background: color }} /></span>
 }
 
+/** One exam's syllabus: its own sections (taxonomy.exam_syllabus) > chapter > subtopic, with solved/total and accuracy for that exam. */
 // Open/closed state survives navigating away and back (per browser tab).
 const TREE_KEY = 'tree-open'
 function readOpen(): Set<string> {
@@ -94,6 +100,7 @@ function saveOpen(id: string, open: boolean) {
   if (open) set.add(id); else set.delete(id)
   try { sessionStorage.setItem(TREE_KEY, JSON.stringify([...set])) } catch { /* storage unavailable: state just won't persist */ }
 }
+const onToggle = (id: string) => (e: React.SyntheticEvent<HTMLDetailsElement>) => saveOpen(id, e.currentTarget.open)
 
 /** Sections of an exam: its official structure if defined, else subjects filtered to the exam's chapters. */
 export function examSections(tax: Taxonomy, exam: string) {
@@ -104,69 +111,66 @@ export function examSections(tax: Taxonomy, exam: string) {
   return raw.map((sec) => ({ ...sec, chapters: sec.chapters.map((k) => byKey.get(k)).filter((x): x is { subject: string; ch: Ch } => !!x) })).filter((sec) => sec.chapters.length)
 }
 
-/** One exam's syllabus as a card per section: coverage ring, then every chapter with how often it is asked in past papers (marigold bars),
- * solved / total and accuracy. A row opens the chapter; the caret shows its subtopics. `kind` limits everything to past papers or the bank. */
-export function SyllabusColumns({ exam, kind }: { exam: string; kind?: Kind }) {
+export function SyllabusTree({ exam, kind }: { exam: string; kind?: Kind }) {
   const { index, data } = useApp()
-  const [open, setOpen] = useState(readOpen)
+  const opened = readOpen()
   if (!index || !data) return null
-  const counts = (kind ? index.counts_by?.[kind] : index.counts)?.[exam] ?? {}
-  const pyq = index.counts_by?.pyq?.[exam] ?? {}
-  const maxPyq = Math.max(1, ...Object.entries(pyq).filter(([k]) => !/-unsorted$/.test(k)).map(([, c]) => c.n))
-  const heat = (key: string) => (pyq[key]?.n && !/-unsorted$/.test(key) ? Math.min(5, Math.max(1, Math.ceil((5 * pyq[key].n) / maxPyq))) : 0)
-  const mine = [...latestByQ(data.attempts.filter((a) => a.exams.includes(exam) && (!kind || (a.file.startsWith('pyq/') ? 'pyq' : 'bank') === kind))).values()]
-  const byChap = new Map<string, typeof mine>(), bySub = new Map<string, typeof mine>()
-  for (const x of mine) {
+  // with `kind`, only that section's questions and attempts count (previous-year papers vs question bank)
+  const all = [...latestByQ(data.attempts.filter((a) => a.exams.includes(exam) && (!kind || (a.file.startsWith('pyq/') ? 'pyq' : 'bank') === kind))).values()]
+  const counts = kind ? index.counts_by?.[kind] ?? {} : index.counts
+  const total = (key: string, st?: string) => { const c = counts[exam]?.[key]; return c ? (st ? c.sub[st] ?? 0 : c.n) : 0 }
+  // attempts grouped once by chapter and by subtopic, so a row looks its attempts up instead of scanning all of them
+  const byChap = new Map<string, typeof all>(), bySub = new Map<string, typeof all>()
+  for (const x of all) {
     const k = `${x.subject}/${x.chapter}`
     ;(byChap.get(k) ?? byChap.set(k, []).get(k)!).push(x)
-    ;(bySub.get(`${k}/${x.subtopic}`) ?? bySub.set(`${k}/${x.subtopic}`, []).get(`${k}/${x.subtopic}`)!).push(x)
+    const ks = `${k}/${x.subtopic}`
+    ;(bySub.get(ks) ?? bySub.set(ks, []).get(ks)!).push(x)
   }
   const base = kind ? `/practice/${exam}/${kind}` : `/practice/${exam}`
-  const toggle = (id: string) => setOpen((s) => { const n = new Set(s); const on = !n.has(id); if (on) n.add(id); else n.delete(id); saveOpen(id, on); return n })
-  const secs = examSections(index.taxonomy, exam).map((sec) => ({ ...sec, chapters: sec.chapters.filter(({ subject, ch }) => (counts[`${subject}/${ch.id}`]?.n ?? 0) > 0) })).filter((s) => s.chapters.length)
-  if (!secs.length) return <p className="muted">No {kind === 'pyq' ? 'past-paper' : kind === 'bank' ? 'question-bank' : ''} questions for this exam yet.</p>
   return (
-    <div className="scols">
-      {secs.map((sec) => {
-        const keys = sec.chapters.map(({ subject, ch }) => `${subject}/${ch.id}`)
-        const n = keys.reduce((t, k) => t + (counts[k]?.n ?? 0), 0), started = keys.filter((k) => byChap.has(k)).length
-        const cov = Math.round((100 * started) / keys.length), secMine = keys.flatMap((k) => byChap.get(k) ?? [])
+    <div className="tree">
+      {examSections(index.taxonomy, exam).map((sec) => {
+        const sid = `${exam}:${sec.id}`
         return (
-          <section key={sec.id} className="card scol">
-            <header className="scol-h">
-              <span className="cring" style={{ '--p': cov } as React.CSSProperties} title={`${started} of ${keys.length} chapters started`}><span className="num">{cov}%</span></span>
-              <span className="scol-t"><b>{sec.name}</b><small className="num">{n.toLocaleString('en-IN')} questions · {keys.length} chapter{keys.length === 1 ? '' : 's'}{secMine.length ? ` · ${pct(acc(secMine))} correct` : ''}</small></span>
-              <Link className="btn sm" to={`${base}/s/${sec.id}`} title={`Practise every chapter of ${sec.name} together`}>Practise all</Link>
-            </header>
-            <div className="scol-rows">
-              {sec.chapters.map(({ subject, ch }) => {
-                const key = `${subject}/${ch.id}`, list = byChap.get(key) ?? [], total = counts[key]?.n ?? 0, a = acc(list), h = heat(key)
-                const to = `/practice/${key}?exam=${exam}${kind ? `&kind=${kind}` : ''}`, oid = `${exam}:${kind ?? ''}:${key}`, isOpen = open.has(oid)
-                const subs = Object.entries(ch.subtopics).filter(([id]) => (counts[key]?.sub[id] ?? 0) > 0)
-                return (
-                  <div key={key} className={`crow${isOpen ? ' open' : ''}`}>
-                    <div className="crow-main">
-                      <Link to={to} className="crow-link">
-                        <span className="crow-nm"><span className="clamp1">{ch.name}</span>{h > 0 && <span className="heat5" title={`${pyq[key].n} past-paper questions`} aria-label={`asked ${['', 'rarely', 'sometimes', 'often', 'very often', 'most'][h]} in past papers`}>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= h ? 'on' : ''} />)}</span>}</span>
-                        <span className="crow-sv num">{list.length}/{total.toLocaleString('en-IN')}</span>
-                        <span className={`acc ${accCls(a)}`}>{list.length ? pct(a) : 'new'}</span>
+          <details className="subj" key={sec.id} open={opened.has(sid)} onToggle={onToggle(sid)}>
+            {(() => {
+              const keys = new Set(sec.chapters.map(({ subject, ch }) => `${subject}/${ch.id}`))
+              const mine = [...keys].flatMap((k) => byChap.get(k) ?? []), n = [...keys].reduce((t, k) => t + total(k), 0), a = acc(mine)
+              return (
+                <summary>
+                  <span className="car">▸</span>
+                  <span><Link to={`${base}/s/${sec.id}`} title={`Practise all of ${sec.name}`}>{sec.name}</Link><span className="n">{sec.chapters.length} ch</span></span>
+                  <span className="prog"><span>{mine.length} / {n}</span><Bar v={n ? (100 * mine.length) / n : 0} /></span>
+                  <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
+                </summary>
+              )
+            })()}
+            {sec.chapters.map(({ subject, ch: c }) => {
+              const key = `${subject}/${c.id}`, cid = `${sid}:${key}`, mine = byChap.get(key) ?? []
+              const n = total(key), a = acc(mine), to = `/practice/${subject}/${c.id}?exam=${exam}${kind ? `&kind=${kind}` : ''}`
+              return (
+                <details className="chap" key={key} open={opened.has(cid)} onToggle={onToggle(cid)}>
+                  <summary>
+                    <span className="car">▸</span>
+                    <span><Link to={to}>{c.name}</Link></span>
+                    <span className="prog"><span>{mine.length} / {n}</span><Bar v={n ? (100 * mine.length) / n : 0} /></span>
+                    <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
+                  </summary>
+                  {Object.entries(c.subtopics).map(([id, name]) => {
+                    const sm = bySub.get(`${key}/${id}`) ?? [], sn = total(key, id), sa = acc(sm)
+                    return (
+                      <Link className="st" key={id} to={`${to}&sub=${id}`}>
+                        <span>{name}</span>
+                        <span className="prog"><span>{sm.length} / {sn}</span><Bar v={sn ? (100 * sm.length) / sn : 0} /></span>
+                        <span className={`acc ${accCls(sa)}`}>{pct(sa)}</span>
                       </Link>
-                      {subs.length <= 1 && <span className="crow-car" aria-hidden="true" />}
-                      {subs.length > 1 && <button className="crow-car" aria-expanded={isOpen} aria-label={`${isOpen ? 'Hide' : 'Show'} subtopics of ${ch.name}`} onClick={() => toggle(oid)}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 3 7.5 6 4.5 9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></button>}
-                    </div>
-                    {isOpen && (
-                      <div className="crow-subs">
-                        {subs.map(([id, name]) => {
-                          const sm = bySub.get(`${key}/${id}`) ?? [], sn = counts[key]?.sub[id] ?? 0
-                          return <Link key={id} to={`${to}&sub=${id}`}><span className="clamp1">{name}</span><span className="crow-sv num">{sm.length}/{sn}</span><span className={`acc ${accCls(acc(sm))}`}>{sm.length ? pct(acc(sm)) : ''}</span></Link>
-                        })}
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </section>
+                    )
+                  })}
+                </details>
+              )
+            })}
+          </details>
         )
       })}
     </div>

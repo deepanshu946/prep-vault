@@ -13,7 +13,7 @@ function Sections({ m }: { m: MockSession }) {
   const [doc, setDoc] = useState<ContentFile | null>(null)
   useEffect(() => { loadFile(m.file).then(setDoc, () => setDoc({ meta: {} as ContentFile['meta'], questions: [] })) }, [m.file])
   if (!doc) return <p className="muted">Loading sections…</p>
-  if (!doc.questions.length || doc.questions.some((q) => q.locked)) return <p className="muted">Section-wise detail is available once this exam is unlocked. <Link to={`/exams/${m.exam}/unlock`}>See what's included</Link></p>
+  if (!doc.questions.length || doc.questions.some((q) => q.locked)) return <p className="muted">Section-wise detail is available once this exam is unlocked. <Link to={`/exams/${m.exam}/unlock`}>See what's included →</Link></p>
   const { per, sections } = scorePaper(doc.questions, m.answers, doc.meta.negative_fraction ?? {})
   const secs = doc.meta.sections?.length ? doc.meta.sections : [{ id: '', name: 'All' }]
   return (
@@ -40,7 +40,7 @@ export function MockAnalysis({ mocks }: { mocks: MockSession[] }) {
   const lost = list.reduce((s, m) => s + Math.abs(m.result!.negative), 0)
   return (
     <div className="card pad c12 mock-analysis">
-      <div className="sec-title"><span>Mock analysis<span className="h-sub">past-paper mocks</span></span><Link to="/mocks">Take another</Link></div>
+      <div className="sec-title"><span>Mock analysis<span className="h-sub">past-paper mocks</span></span><Link to="/mocks">Take another →</Link></div>
       <div className="ma-sum">
         <div><b>{list.length}</b><span>mock{list.length === 1 ? '' : 's'} taken</span></div>
         <div><b>{Math.round(avg)}%</b><span>average score</span></div>
@@ -58,7 +58,7 @@ export function MockAnalysis({ mocks }: { mocks: MockSession[] }) {
               <span className="ma-pct">{Math.round(p)}%{prev != null && <small className={p >= prev ? 'up' : 'down'}> {p >= prev ? '▲' : '▼'}{Math.abs(p - prev).toFixed(0)}</small>}</span>
               <span className="muted ma-det">{r.correct} ✓ · {r.wrong} ✗ · {r.unattempted} skipped · −{f2(Math.abs(r.negative))} · {fmtDur(m.submittedAt! - m.startedAt)} of {fmtDur(m.endsAt - m.startedAt)}</span>
             </summary>
-            <div className="ma-body"><Sections m={m} /><Link className="btn sm" to={`/result/${m.id}`}>Full review with solutions</Link></div>
+            <div className="ma-body"><Sections m={m} /><Link className="btn sm" to={`/result/${m.id}`}>Full review with solutions →</Link></div>
           </details>
         )
       })}

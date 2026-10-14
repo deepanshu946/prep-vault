@@ -72,29 +72,6 @@ export function timelineRows(events: ResolvedEvent[], now: number): TimelineRow[
   })
 }
 
-export interface CycleStep { key: string; label: string; when: string; state: 'done' | 'now' | 'next' | 'later'; expected: boolean }
-const STEP: [string, string[]][] = [['Apply', ['apply_open', 'apply_close']], ['Admit card', ['admit_card']], ['Exam', ['exam_start', 'exam_end']], ['Answer key', ['answer_key']], ['Result', ['result']], ['Counselling', ['counselling']]]
-/** The exam cycle as up to six steps (Apply, Admit card, Exam, Answer key, Result, Counselling) from one session's events, for the
- * Home band and the exam page. A step spans its events; the first step not yet over is "now" if it has started, else "next". */
-export function cycleSteps(events: ResolvedEvent[], now: number): CycleStep[] {
-  const steps = STEP.flatMap(([label, keys]) => {
-    const evs = events.filter((e) => keys.includes(e.key))
-    if (!evs.length) return []
-    const start = Math.min(...evs.map((e) => e.start)), end = Math.max(...evs.map(endOf))
-    const lastStart = Math.max(...evs.map((e) => e.start))
-    const span = evs.length > 1 && lastStart !== start ? dateBlock(start, lastStart).date : dateBlock(evs[0].start, evs[0].end).date
-    const expected = evs.some((e) => e.status === 'expected')
-    return [{ key: keys[0], label, when: `${expected ? '~' : ''}${span}`, start, end, expected }]
-  })
-  let flagged = false
-  return steps.map(({ start, end, ...s }) => {
-    let state: CycleStep['state'] = 'later'
-    if (end < now) state = 'done'
-    else if (!flagged) { state = start <= now ? 'now' : 'next'; flagged = true }
-    return { ...s, state }
-  })
-}
-
 const isoAt = (iso: string) => Date.parse(`${iso}T00:00:00+05:30`)
 /** The same rows for an exam file that has no live overlay: its `timeline.events` are free text ("2026-04-02 to 2026-04-08 (schedule window 1-10 Apr)"), so a date that
  * reads as a date is formatted and counted down like the others, anything looser ("Mid Feb 2027") is shown as written, and no status is claimed. */

@@ -4,11 +4,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { endOf, type EventStatus, type ExamInfo, type ExamLive, type PhaseInfo } from '../lib/exams'
-import { PHASE, STATUS, cycleSteps, inWords, verifiedDay, clipFact, feeRange, fmtDay, fmtLegacyDate, fmtRange, inDays, legacyTimelineRows, officialLinks, splitFact, timelineRows, type TimelineRow } from '../lib/examView'
+import { PHASE, STATUS, inWords, verifiedDay, clipFact, feeRange, fmtDay, fmtLegacyDate, fmtRange, inDays, legacyTimelineRows, officialLinks, splitFact, timelineRows, type TimelineRow } from '../lib/examView'
 import { PACK_PRICE_INR, TRIAL_DAYS } from '../lib/paywall'
 import { ok } from '../lib/examFaq'
-import { spotlight } from '../lib/examSpotlight'
-import { CycleTrack } from './CycleTrack'
 
 export const StatusPill = ({ s }: { s: EventStatus }) => <span className={`pill ${STATUS[s].tone}`}>{STATUS[s].label}</span>
 
@@ -374,86 +372,107 @@ export function SideCard({ info, p, now, legacyNext }: { info: ExamInfo; p: Phas
   )
 }
 
-/** Everything a student decides on, at the top of the exam page: what the exam is, what is happening right now (with the countdown), the
- * cycle as a track, and the facts that matter (who runs it, mode, how often, how many sit it, how many get through). */
+/** Everything a student decides on, in one card: who runs the exam and what it is on the left, what they get and how to start on the right. The two columns are
+ * built to be about the same height: the identity text sits at the top, the countdown and key facts are pinned to the bottom. */
 export interface BuyInfo { id: string; owned: boolean; signedIn: boolean; trialLeft: number | null; facts: { papers: number; questions: number; chapters: number; freeMocks: number; freeQuestions: number } }
-/** "About 1 in 6 qualified" from the latest year with both numbers, or null. */
-export function competition(info: ExamInfo) {
-  const s = [...(info.past_stats ?? [])].sort((a, b) => b.year - a.year).find((x) => (x.appeared ?? 0) > 0 && (x.qualified ?? 0) > 0)
-  if (!s) return null
-  const r = s.appeared! / s.qualified!
-  return { year: s.year, text: r >= 1.5 ? `about 1 in ${r < 10 ? r.toFixed(1).replace(/\.0$/, '') : Math.round(r).toLocaleString('en-IN')}` : `${Math.round((100 * s.qualified!) / s.appeared!)}%`, appeared: s.appeared!, qualified: s.qualified! }
-}
 export function ExamHero({ info, p, now, sessionLabel, hasLive, legacyNext, buy }: { info: ExamInfo; p: PhaseInfo; now: number; sessionLabel?: string; hasLive: boolean; legacyNext: LegacyNext | null; buy?: BuyInfo }) {
   const links = officialLinks(info.official_website)
   const strip = ([['Conducted by', info.conducting_body], ['Mode', info.mode], ['Frequency', info.frequency], ['Applicants', info.approx_applicants], ['Seats', info.seats_or_vacancies]] as [string, string | undefined][])
     .filter(([, v]) => v && ok(v)).slice(0, 4)
-  const comp = competition(info)
-  const spot = spotlight(info, p, now)
-  const steps = cycleSteps(p.events, now)
-  const days = p.daysToExam ?? (legacyNext?.upcoming ? Math.ceil((legacyNext.ts - now) / 86_400_000) : null)
+  const days = legacyNext?.upcoming ? Math.ceil((legacyNext.ts - now) / 86_400_000) : null
+  const f = buy?.facts
   return (
-    <section className="card xhero2" id="overview">
-      <div className="xh-id">
-        <span className="eyebrow">{info.category}{info.level ? ` · ${info.level}` : ''}</span>
-        <h1>{info.name}</h1>
-        {info.full_name && info.full_name !== info.name && <p className="xh-full">{info.full_name}</p>}
-        {info.purpose && <p className="xh-purpose">{info.purpose}</p>}
-        <div className="xh-chips">
-          {p.phase ? <span className={`pill ${PHASE[p.phase].tone}`}>{PHASE[p.phase].label}</span> : hasLive ? <span className="pill">Date not announced</span> : null}
-          <span className={`pill ${buy ? 'ok' : 'warnp'}`}>{buy ? 'Practice available' : 'Info only: practice coming soon'}</span>
-          {links.map((l) => <a key={l.href} className="xh-link" href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
+    <section className={`card xhero${buy ? ' has-buy' : ''}`} id="overview">
+      <div className="xh-main">
+        <div className="xh-top">
+          <span className="eyebrow">{info.category}</span>
+          <h1>{info.name}</h1>
+          {info.full_name && info.full_name !== info.name && <p className="xh-full">{info.full_name}</p>}
+          {info.purpose && <p className="xh-purpose">{info.purpose}</p>}
+          <div className="xh-chips">
+            {p.phase ? <span className={`pill ${PHASE[p.phase].tone}`}>{PHASE[p.phase].label}</span> : hasLive ? <span className="pill">Date not announced</span> : null}
+            {info.level && <span className="pill">{info.level}</span>}
+            <span className={`pill ${buy ? 'ok' : 'warnp'}`}>{buy ? 'Practice available' : 'Info only: practice coming soon'}</span>
+            {links.map((l) => <a key={l.href} className="xh-link" href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
+          </div>
+        </div>
+        <div className="xh-bottom">
+          {p.exam ? <CountdownTiles p={p} sessionLabel={sessionLabel} />
+            : legacyNext?.upcoming && days != null ? (
+              <div className="hello-stats cdwrap">
+                <div><b>{days}</b><span>day{days === 1 ? '' : 's'} to {legacyNext.label.split(' (')[0].toLowerCase()}</span></div>
+                <div><b className="sm">{fmtLegacyDate(legacyNext.date)}</b><span>check the official site</span></div>
+              </div>
+            ) : null}
+          {strip.length > 0 && (
+            <div className="qf">
+              {strip.map(([l, v]) => { const s = splitFact(v); return <div key={l}><div className="l">{l}</div><div className="v">{s.head}</div>{s.rest && <div className="s">{s.rest}</div>}</div> })}
+            </div>
+          )}
         </div>
       </div>
-      <div className="xh-now">
-        <span className="xn-lbl">{spot.eyebrow.replace('This phase · ', 'Right now: ')}</span>
-        <h2>{spot.title}</h2>
-        <p>{spot.body}</p>
-        <div className="xn-foot">
-          {days != null && <span className="xn-cd"><b className="num">{p.expected ? '~' : ''}{days}</b><span>{p.exam ? `day${days === 1 ? '' : 's'} to ${p.expected ? 'the expected exam' : 'the exam'}` : `day${days === 1 ? '' : 's'} to ${legacyNext?.label.split(' (')[0].toLowerCase()}`}<br />{p.exam ? `${fmtRange(p.exam)}${sessionLabel ? ` · ${sessionLabel}` : ''}` : legacyNext ? fmtLegacyDate(legacyNext.date) : ''}</span></span>}
-          {spot.cta && (spot.cta.href ? <a className="btn sm" href={spot.cta.href} target="_blank" rel="noreferrer">{spot.cta.label}</a> : <a className="btn sm" href={spot.cta.to?.includes('#') ? `#${spot.cta.to.split('#')[1]}` : spot.cta.to}>{spot.cta.label}</a>)}
-        </div>
-      </div>
-      {steps.length > 1 && <div className="xh-track"><CycleTrack steps={steps} /></div>}
-      {(strip.length > 0 || comp) && (
-        <div className="qf">
-          {strip.map(([l, v]) => { const s = splitFact(v); return <div key={l}><div className="l">{l}</div><div className="v">{s.head}</div>{s.rest && <div className="s">{s.rest}</div>}</div> })}
-          {comp && <div><div className="l">Qualified in {comp.year}</div><div className="v">{comp.text}</div><div className="s">{comp.qualified.toLocaleString('en-IN')} of {comp.appeared.toLocaleString('en-IN')} who appeared</div></div>}
-        </div>
+      {buy && f && (
+        <aside className="buybox" aria-label="Practice this exam">
+          <div className="incl">
+            <div><b>{f.papers}</b><span>paper{f.papers === 1 ? '' : 's'}</span></div>
+            <div><b>{f.questions.toLocaleString('en-IN')}</b><span>question{f.questions === 1 ? '' : 's'}</span></div>
+            <div><b>{f.chapters}</b><span>chapter{f.chapters === 1 ? '' : 's'}</span></div>
+          </div>
+          {(f.freeMocks > 0 || f.freeQuestions > 0) && <p className="free-line">Free preview: {f.freeMocks > 0 && `${f.freeMocks} full mock${f.freeMocks === 1 ? '' : 's'}`}{f.freeMocks > 0 && f.freeQuestions > 0 && ' and '}{f.freeQuestions > 0 && `${f.freeQuestions} questions`}</p>}
+          <Link className="btn primary lg" to={`/practice/${buy.id}`}>{buy.owned ? 'Open practice →' : 'Start free practice →'}</Link>
+          {buy.owned ? <span className="pill ok" style={{ alignSelf: 'center' }}>✓ You own this exam</span> : <Link className="btn lg" to={`/exams/${buy.id}/unlock`}>Unlock full exam · ₹{PACK_PRICE_INR[1]}</Link>}
+          {/* What a visitor gets for signing up must be said plainly: the trial costs nothing and never turns into a charge. */}
+          {!buy.owned && !buy.signedIn && (
+            <div className="trial-box">
+              <b>Sign up free: {TRIAL_DAYS}-day trial of every exam</b>
+              <span>Make a free account and every paper and solution opens. We never ask for a card, so nothing is charged unless you choose to buy.</span>
+              <Link className="btn sm primary" to="/login?mode=signup">Sign up free</Link>
+            </div>
+          )}
+          {!buy.owned && buy.trialLeft != null && (
+            <div className="trial-box">
+              <b>Your free trial is on: {buy.trialLeft} day{buy.trialLeft === 1 ? '' : 's'} left</b>
+              <span>Every paper and solution is open. No card needed, nothing to cancel.</span>
+            </div>
+          )}
+          {!buy.owned && <p className="price-note">One-time, lifetime. 2 exams ₹{PACK_PRICE_INR[2]} · 4 exams ₹{PACK_PRICE_INR[4]}.</p>}
+        </aside>
       )}
     </section>
   )
 }
 
-/** The practice offer for an exam with questions: what is included, what is free, and the one next step for this viewer. */
-export function BuyBox({ buy }: { buy: BuyInfo }) {
-  const f = buy.facts
+/** Sticky row of chips that scroll to a section and light up the one in view. It sits under the app header, so it measures it. */
+export function SectionBar({ items }: { items: { id: string; label: string }[] }) {
+  const [cur, setCur] = useState(items[0]?.id)
+  const key = items.map((i) => i.id).join(',')
+  useEffect(() => {
+    const header = document.querySelector('.app-top') as HTMLElement | null
+    const set = () => document.documentElement.style.setProperty('--hdr', `${header?.offsetHeight ?? 54}px`)
+    set()
+    const spy = () => {
+      const off = (header?.offsetHeight ?? 54) + 70
+      let id = items[0]?.id
+      for (const it of items) { const el = document.getElementById(it.id); if (el && el.getBoundingClientRect().top - off <= 0) id = it.id }
+      setCur(id)
+    }
+    spy()
+    window.addEventListener('scroll', spy, { passive: true }); window.addEventListener('resize', set)
+    return () => { window.removeEventListener('scroll', spy); window.removeEventListener('resize', set) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key])
+  const go = (e: React.MouseEvent, id: string) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }) }
   return (
-    <aside className="card buybox" aria-label="Practice this exam">
-      <span className="eyebrow">Practise on Prep Vault</span>
-      <div className="incl">
-        <div><b>{f.papers}</b><span>paper{f.papers === 1 ? '' : 's'}</span></div>
-        <div><b>{f.questions.toLocaleString('en-IN')}</b><span>question{f.questions === 1 ? '' : 's'}</span></div>
-        <div><b>{f.chapters}</b><span>chapter{f.chapters === 1 ? '' : 's'}</span></div>
+    <div className="anchor-bar">
+      <div className="dash-tabs" role="navigation" aria-label="Sections">
+        {items.map((i) => <a key={i.id} className={`chip${i.id === cur ? ' on' : ''}`} href={`#${i.id}`} aria-current={i.id === cur ? 'true' : undefined} onClick={(e) => go(e, i.id)}>{i.label}</a>)}
       </div>
-      {(f.freeMocks > 0 || f.freeQuestions > 0) && !buy.owned && <p className="free-line">Free preview: {f.freeMocks > 0 && `${f.freeMocks} full mock${f.freeMocks === 1 ? '' : 's'}`}{f.freeMocks > 0 && f.freeQuestions > 0 && ' and '}{f.freeQuestions > 0 && `${f.freeQuestions} questions`}</p>}
-      <Link className="btn primary lg" to={`/practice/${buy.id}`}>{buy.owned ? 'Open practice' : 'Start free practice'}</Link>
-      {buy.owned ? <span className="pill ok" style={{ alignSelf: 'center' }}>✓ You own this exam</span> : <Link className="btn lg" to={`/exams/${buy.id}/unlock`}>Unlock full exam · ₹{PACK_PRICE_INR[1]}</Link>}
-      {/* What a visitor gets for signing up must be said plainly: the trial costs nothing and never turns into a charge. */}
-      {!buy.owned && !buy.signedIn && (
-        <div className="trial-box">
-          <b>Sign up free: {TRIAL_DAYS}-day trial of every exam</b>
-          <span>Make a free account and every paper and solution opens. We never ask for a card, so nothing is charged unless you choose to buy.</span>
-          <Link className="btn sm primary" to="/login?mode=signup">Sign up free</Link>
-        </div>
-      )}
-      {!buy.owned && buy.trialLeft != null && (
-        <div className="trial-box">
-          <b>Your free trial is on: {buy.trialLeft} day{buy.trialLeft === 1 ? '' : 's'} left</b>
-          <span>Every paper and solution is open. No card needed, nothing to cancel.</span>
-        </div>
-      )}
-      {!buy.owned && <p className="price-note">One-time, lifetime. 2 exams ₹{PACK_PRICE_INR[2]} · 4 exams ₹{PACK_PRICE_INR[4]}.</p>}
-    </aside>
+    </div>
   )
 }
+
+export const RelatedChips = ({ ids, names }: { ids: string[]; names: Record<string, string> }) => (
+  <Section id="related" title="Related exams">
+    <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>{ids.filter((r) => names[r]).map((r) => <Link key={r} className="chip" to={`/exams/${r}`}>{names[r]}</Link>)}</div>
+  </Section>
+)
