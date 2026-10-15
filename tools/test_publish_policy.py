@@ -54,4 +54,29 @@ p.free_flags([], rows)
 assert [r["free"] for r in rows] == [True, True, False, False, False], "only the first 2 per chapter are free; the rest stay locked"
 assert not any(r["free_mock"] for r in rows)
 
+# 6. stable seq: a new file sorted BEFORE published ones must not renumber them (that rewrote 230k rows once)
+def rows(spec):  # spec: [(file, [ids])] in walk order
+    return [{"id": i, "file": f} for f, ids in spec for i in ids]
+
+def seqs(spec, have):
+    r = rows(spec)
+    p.assign_seq(r, have)
+    return {x["id"]: x["seq"] for x in r}
+
+old = {"a1": 0, "a2": 1, "b1": 2, "b2": 3}
+s1 = seqs([("a", ["a1", "a2"]), ("b", ["b1", "b2"])], old)
+assert s1 == old, "nothing changed -> every seq kept"
+s2 = seqs([("0new", ["n1", "n2"]), ("a", ["a1", "a2"]), ("b", ["b1", "b2"])], old)
+assert {k: s2[k] for k in old} == old and (s2["n1"], s2["n2"]) == (4, 5), "new file goes after the maximum, old rows untouched"
+s3 = seqs([("a", ["a1", "a2", "a3"]), ("b", ["b1", "b2"])], old)
+assert s3["a3"] == 4 and s3["a1"] == 0 and s3["b2"] == 3, "rows appended to a published file keep the old ones"
+s4 = seqs([("a", ["a1", "x", "a2"]), ("b", ["b1", "b2"])], old)
+assert s4["a1"] < s4["x"] < s4["a2"] and s4["b1"] == 2, "row inserted mid-file: only that file is renumbered, in order"
+s5 = seqs([("a", ["a1", "b1"]), ("b", ["b2"])], old)  # a2 deleted, b1 moved into file a
+assert s5["a1"] == 0 and s5["b1"] == 2 and s5["b2"] == 3, "deleted/moved rows leave the rest alone"
+s6 = seqs([("a", ["a1", "a2"]), ("b", ["b1", "b2"])], {})
+assert s6 == {"a1": 0, "a2": 1, "b1": 2, "b2": 3}, "offline: plain walk order"
+r = rows([("a", ["a1", "a2"]), ("0new", ["n1"])]); p.assign_seq(r, {"a1": 0, "a2": 1})
+assert [x["id"] for x in r] == ["a1", "a2", "n1"], "list is left in seq order (free_flags relies on it)"
+
 print("OK: locked-by-default rules hold")
