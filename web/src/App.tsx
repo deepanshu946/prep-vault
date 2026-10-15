@@ -7,7 +7,6 @@ import { UpsellModal } from './components/UpsellModal'
 import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SiteFooter } from './components/SiteFooter'
-import { useDark } from './lib/theme'
 import { ThemePicker } from './components/ThemePicker'
 import { isHindi, setHindi } from './lib/translate'
 import { usePhone } from './lib/viewport'
@@ -157,9 +156,8 @@ function Menu({ phone, close, children, wide }: { phone: boolean; close: () => v
   return phone ? createPortal(<><div className="sheet-back" onClick={close} />{menu}</>, document.body) : menu
 }
 
-/** The sun/moon button opens the theme panel: Auto / Light / Dark plus the named themes. */
+/** The palette button opens the theme panel: Auto / Light / Dark plus the named themes. */
 function ThemeButton() {
-  const dark = useDark()
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const phone = usePhone()
@@ -167,9 +165,7 @@ function ThemeButton() {
   return (
     <div className="acct" ref={box}>
       <button className="iconbtn" aria-haspopup="dialog" aria-expanded={open} aria-label="Theme" title="Theme" onClick={() => setOpen(!open)}>
-        {dark
-          ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" /></svg>
-          : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M20 14.2A8.4 8.4 0 1 1 9.8 4a6.8 6.8 0 0 0 10.2 10.2z" /></svg>}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-3.9-4-7.1-9-7.1z" /><circle cx="7.5" cy="11.2" r=".9" fill="currentColor" /><circle cx="10.5" cy="7.3" r=".9" fill="currentColor" /><circle cx="15.2" cy="7.6" r=".9" fill="currentColor" /></svg>
       </button>
       {open && <Menu phone={phone} close={() => setOpen(false)} wide><ThemePicker /></Menu>}
     </div>
