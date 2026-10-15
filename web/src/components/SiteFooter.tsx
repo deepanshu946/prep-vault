@@ -1,12 +1,11 @@
 import { Link } from 'react-router'
 import { useApp } from '../state'
-import { Logo, shortName } from './ui'
+import { Logo } from './ui'
 import { BUSINESS } from '../lib/business'
 
-// Compact production-style footer: brand + three short link groups, then one slim legal bar.
+// Compact production-style footer: brand + three short link groups (Practise, Your account, Help), then one slim legal bar.
 export function SiteFooter() {
   const { index } = useApp()
-  const tax = index?.taxonomy
   return (
     <footer className="app-foot">
       <div className="app-foot-in">
@@ -18,13 +17,15 @@ export function SiteFooter() {
           <h3>Practise</h3>
           <Link to="/practice">Question bank</Link>
           <Link to="/mocks">PYQ mock tests</Link>
+          <Link to="/tests">Test series</Link>
+          <Link to="/exams">All exams</Link>
+        </nav>
+        <nav aria-label="Your account">
+          <h3>Your account</h3>
           <Link to="/dashboard">Your progress</Link>
           <Link to="/bookmarks">Bookmarks</Link>
-        </nav>
-        <nav aria-label="Popular exams">
-          <h3>Popular exams</h3>
-          {Object.keys(tax?.exams ?? {}).slice(0, 3).map((e) => <Link key={e} to={`/exams/${e}`}>{tax ? shortName(tax, e) : e}</Link>)}
-          <Link to="/exams" className="foot-more">Browse all exams →</Link>
+          <Link to="/account">Settings</Link>
+          <Link to="/account/purchases">My purchases</Link>
         </nav>
         <nav aria-label="Help">
           <h3>Help</h3>
