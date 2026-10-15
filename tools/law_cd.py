@@ -73,9 +73,10 @@ def parse_article(h):
         opts = [re.sub(r"^\(?[A-Ea-e]\)\s*", "", " ".join(text_of(x))).strip() for x in re.findall(r"<li>(.*?)</li>", b.split("answer-section")[0], re.S)]
         stem = " ".join(text_of(head)).strip()
         stem = re.sub(r"^Question\s*\d+\s*:?\s*", "", stem)
+        stem = re.sub(r"\s*(Correct Answer:?|View Solution)\s*$", "", stem).strip()  # (option-less blocks end with the solution link's text)
         ans = re.search(r"Correct Answer:?\s*</strong>\s*\(?([A-Ea-e])\)", b)
-        link = re.search(r'href="(https://collegedunia\.com/exams/questions/[^"]+)"', b)
-        if m and stem and len(opts) >= 2:
+        link = re.search(r'href="(https://(?:[a-z]+\.)?(?:collegedunia|cdquestions)\.com/exams/questions/[^"]+)"', b)  # (some articles link the mirror host cdquestions.com)
+        if m and stem and (len(opts) >= 2 or link):  # (some articles print the later questions without options: they sit on the linked solution page)
             out.append({"n": int(m[1]), "stem": stem, "options": opts, "key": LET.index(ans[1].upper()) if ans else None, "link": link[1] if link else None})
     return out
 
@@ -134,9 +135,12 @@ def parse_group(h):
         seg = L[i + 1:(qi[a + 1] if a + 1 < len(qi) else len(L))]
         s = next((k for k, x in enumerate(seg) if x == "Show Solution"), None)
         up = next((k for k, x in enumerate(seg) if x.startswith("Updated On:")), None)
-        lab = next((k for k, x in enumerate(seg) if re.search(r" - (?:19|20)\d\d$", x)), None)
-        if s is None or up is None or lab is None:
+        if s is None or up is None:
             continue
+        # the exam label ("CLAT UG - 2023" or just "CLAT") sits between the question and "Updated On:"; it ends the stem
+        lab = next((k for k, x in enumerate(seg[:up]) if re.search(r" - (?:19|20)\d\d$", x)), None)
+        if lab is None:
+            lab = up - 1 if up and re.match(r"^(CLAT|AILET)[A-Za-z .()-]{0,30}$", seg[up - 1]) else up
         key = next((LET.index(m[1]) for x in seg if (m := re.match(r"^The Correct Option is ([A-E])$", x))), None)
         ex = []
         if "Solution and Explanation" in seg:
@@ -159,6 +163,24 @@ def norm(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())[:80]
 
 
+_PAGES = {}
+
+
+def group_page(link):
+    """(passage, items) of the solution page a question links to. Only the first question of a passage group has a live page (its id is the group's): a
+    later question's own link is a 404, so the ids just before it are tried (same slug, id - 1, - 2 ...)."""
+    m = re.search(r"([0-9a-f]{24})$", link)
+    for k in range(0, 16 if m else 1):
+        u = link if k == 0 else link[:m.start()] + format(int(m[1], 16) - k, "024x")
+        if u not in _PAGES:
+            h = get(u, tries=3 if k == 0 else 1)  # (the page itself is retried when the site throttles; a guessed sibling id is tried once)
+            _PAGES[u] = parse_group(h) if h else ([], [])
+            time.sleep(0.3)
+        if _PAGES[u][1]:
+            return _PAGES[u]
+    return [], []
+
+
 def build(key):
     exam, year, label, path = ARTICLES[key]
     h = get(BASE + path)
@@ -169,8 +191,7 @@ def build(key):
     groups = {}
     for q in qs:
         if q["link"] and q["link"] not in groups:
-            groups[q["link"]] = parse_group(get(q["link"]))
-            time.sleep(0.4)
+            groups[q["link"]] = group_page(q["link"])
     used, out = {}, []
     okey = lambda opts: "|".join(norm(o) for o in opts)
     for q in qs:
@@ -182,6 +203,10 @@ def build(key):
         it = items[hit] if hit is not None else None
         if it:
             taken.add(hit)
+        if len(q["options"]) < 2:  # the article gave the question only: wording and options come from its solution page
+            if not it or len(it["options"]) < 2:
+                continue
+            q = dict(q, options=it["options"])
         k = q["key"] if q["key"] is not None else (it["key"] if it else None)
         conflict = None
         if it and q["key"] is not None and it["key"] is not None and it["key"] != q["key"]:
