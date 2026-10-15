@@ -4,10 +4,11 @@ import { ErrorState, Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { UpsellModal } from './components/UpsellModal'
+import { ExamPicker } from './components/ExamPicker'
 import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SiteFooter } from './components/SiteFooter'
-import { isDark, setTheme } from './lib/theme'
+import { ThemePicker } from './components/ThemePicker'
 import { isHindi, setHindi } from './lib/translate'
 import { usePhone } from './lib/viewport'
 import { InstallBar, InstallHowTo, InstallItem } from './components/InstallPrompt'
@@ -151,20 +152,24 @@ function useDismiss(open: boolean, close: () => void, box: React.RefObject<HTMLE
 }
 
 /** A header menu: a popover under its button on desktop, a bottom sheet with a backdrop on phones (portalled out of the frosted header, which would otherwise trap it). */
-function Menu({ phone, close, children }: { phone: boolean; close: () => void; children: ReactNode }) {
-  const menu = <div className={`acct-menu${phone ? ' as-sheet' : ''}`} role="menu">{children}</div>
+function Menu({ phone, close, children, wide }: { phone: boolean; close: () => void; children: ReactNode; wide?: boolean }) {
+  const menu = <div className={`acct-menu${phone ? ' as-sheet' : ''}${wide ? ' theme-menu' : ''}`} role={wide ? 'dialog' : 'menu'} aria-label={wide ? 'Theme' : undefined}>{children}</div>
   return phone ? createPortal(<><div className="sheet-back" onClick={close} />{menu}</>, document.body) : menu
 }
 
+/** The palette button opens the theme panel: Auto / Light / Dark plus the named themes. */
 function ThemeButton() {
-  const [dark, setDark] = useState(isDark)
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const phone = usePhone()
+  useDismiss(open, () => setOpen(false), box, !phone)
   return (
-    <button className="iconbtn" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'}
-      onClick={() => { setTheme(!dark); setDark(!dark) }}>
-      {dark
-        ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" /></svg>
-        : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M20 14.2A8.4 8.4 0 1 1 9.8 4a6.8 6.8 0 0 0 10.2 10.2z" /></svg>}
-    </button>
+    <div className="acct" ref={box}>
+      <button className="iconbtn" aria-haspopup="dialog" aria-expanded={open} aria-label="Theme" title="Theme" onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-3.9-4-7.1-9-7.1z" /><circle cx="7.5" cy="11.2" r=".9" fill="currentColor" /><circle cx="10.5" cy="7.3" r=".9" fill="currentColor" /><circle cx="15.2" cy="7.6" r=".9" fill="currentColor" /></svg>
+      </button>
+      {open && <Menu phone={phone} close={() => setOpen(false)} wide><ThemePicker /></Menu>}
+    </div>
   )
 }
 
@@ -217,7 +222,6 @@ function AccountMenu() {
             </>
           )}
           <InstallItem done={() => setOpen(false)} />
-          <button role="menuitem" className="acct-item only-phone" onClick={() => { setTheme(!isDark()); setOpen(false) }}>{isDark() ? 'Switch to light theme' : 'Switch to dark theme'}</button>
         </Menu>
       )}
     </div>
@@ -339,9 +343,8 @@ function Shell() {
             <NavLink to="/dashboard">Dashboard</NavLink>
           </nav>
           <div className="app-top-act">
-            <LangButton />
-            <ThemeButton />
             <ExamSwitcher />
+            <div className="act-group"><LangButton /><ThemeButton /></div>
             <AccountArea />
           </div>
         </div>
@@ -354,6 +357,7 @@ function Shell() {
       {pathname === '/' && <InstallBar />}
       <InstallHowTo />
       <UpsellModal />
+      <ExamPicker />
       <main className="app-body"><ErrorBoundary resetKey={pathname}><Suspense fallback={<Loading />}><Outlet /></Suspense></ErrorBoundary></main>
       <SiteFooter />
       <TabBar />

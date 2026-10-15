@@ -1,47 +1,47 @@
 import { Link } from 'react-router'
 import { useApp } from '../state'
-import { Logo, shortName } from './ui'
+import { Logo } from './ui'
 import { BUSINESS } from '../lib/business'
 
+// Compact production-style footer: brand + three short link groups (Practise, Your account, Help), then one slim legal bar.
 export function SiteFooter() {
   const { index } = useApp()
-  const tax = index?.taxonomy
   return (
     <footer className="app-foot">
       <div className="app-foot-in">
         <div className="foot-brand">
           <span className="brand"><Logo /><span className="brand-name">Prep Vault</span></span>
-          <p>Past papers, chapter-wise practice and full-length timed mocks for competitive exams. Free preview and a 7-day trial; unlock an exam once for lifetime access. No ads, and every question credits its source.</p>
+          <p>Past papers, chapter-wise practice and timed mocks. Free preview, 7-day trial, no ads. Official papers reproduced for education; solutions written by us.</p>
         </div>
         <nav aria-label="Practise">
           <h3>Practise</h3>
           <Link to="/practice">Question bank</Link>
           <Link to="/mocks">PYQ mock tests</Link>
+          <Link to="/tests">Test series</Link>
+          <Link to="/exams">All exams</Link>
+        </nav>
+        <nav aria-label="Your account">
+          <h3>Your account</h3>
           <Link to="/dashboard">Your progress</Link>
           <Link to="/bookmarks">Bookmarks</Link>
+          <Link to="/account">Settings</Link>
+          <Link to="/account/purchases">My purchases</Link>
         </nav>
-        <nav aria-label="Popular exams">
-          <h3>Popular exams</h3>
-          {Object.keys(tax?.exams ?? {}).slice(0, 5).map((e) => <Link key={e} to={`/exams/${e}`}>{tax ? shortName(tax, e) : e}</Link>)}
-          <Link to="/exams" className="foot-more">Browse all exams →</Link>
-        </nav>
-        <div className="foot-note">
-          <h3>Content</h3>
-          <p>Official question papers and answer keys, reproduced for education; solutions written by us. Open-licensed sources keep their licence. Answers are checked against the official key and an independent re-solve.</p>
-          <p><Link to="/faq">FAQ</Link> · <a href={`mailto:${BUSINESS.supportEmail}`}>{BUSINESS.supportEmail}</a></p>
-        </div>
-        <nav aria-label="Legal">
-          <h3>Company</h3>
+        <nav aria-label="Help">
+          <h3>Help</h3>
+          <Link to="/faq">FAQ</Link>
           <Link to="/contact">Contact us</Link>
-          <Link to="/privacy">Privacy policy</Link>
-          <Link to="/terms">Terms &amp; conditions</Link>
-          <Link to="/refunds">Cancellation &amp; refunds</Link>
-          <Link to="/delivery">Delivery</Link>
+          <a href={`mailto:${BUSINESS.supportEmail}`}>{BUSINESS.supportEmail}</a>
         </nav>
       </div>
       <div className="app-foot-bar">
-        <span>© {new Date().getFullYear()} Prep Vault</span>
-        <span>{index ? `${index.papers.length} past papers · ${Object.keys(index.taxonomy.exams).length} exams` : ''}</span>
+        <span>© {new Date().getFullYear()} Prep Vault{index ? ` · ${index.papers.length} papers · ${Object.keys(index.taxonomy.exams).length} exams` : ''}</span>
+        <nav aria-label="Legal">
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/refunds">Cancellation &amp; refunds</Link>
+          <Link to="/delivery">Delivery</Link>
+        </nav>
       </div>
     </footer>
   )

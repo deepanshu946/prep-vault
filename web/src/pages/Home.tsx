@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useActiveExam, useApp, useFocus, useOwnedExams } from '../state'
-import { Catalog } from '../components/Catalog'
+import { openPicker } from '../components/ExamPicker'
 import { ComingUp } from '../components/ComingUp'
 import { GoalCard, RevisionCard } from '../components/StudyCards'
 import { Empty } from '../components/Illustrations'
@@ -110,27 +110,32 @@ function NewHome({ index }: { index: NonNullable<ReturnType<typeof useApp>['inde
           <h1>Practice like it's the real exam.</h1>
           <p className="lede">Past papers, chapter-wise practice and full-length timed mocks for {catalogCount ?? Object.keys(tax.exams).length} competitive exams. Try real questions and a couple of full mocks free — unlock an exam fully when you're ready.</p>
           <div className="hero-cta">
-            <a className="btn primary lg" href="#find-exam">Find your exam ↓</a>
+            <button className="btn primary lg" onClick={openPicker}>Pick your exam</button>
             <Link className="btn lg" to="/practice">Start practicing free</Link>
           </div>
           <p className="hero-note">Answers checked against the official key and an independent re-solve. Every question credits its source.</p>
         </div>
-        <figure className="specimen" aria-label="Sample question" key={sample.tag + sample.stem}>
-          <figcaption><span>{sample.tag}</span><span>{sample.meta}</span></figcaption>
-          <p>{sample.stem}</p>
-          {sample.options ? (
-            <div className="opts">
-              {sample.options.map((o, i) => <div key={o} className={`opt ${i === sample.correct ? 'correct' : ''}`}><b>{String.fromCharCode(65 + i)}</b><span>{o}</span></div>)}
-            </div>
-          ) : (
-            <p className="ans"><b>{sample.answer}</b></p>
-          )}
-          <div className="specimen-sol">
-            <b>Solution</b>
-            <p>{sample.solution}</p>
-          </div>
-          <span className="specimen-badge">✓ Every question ships with a solution like this</span>
-        </figure>
+        {/* every sample shares one grid cell, so the box is always as tall as the tallest and swapping never reflows the page */}
+        <div className="specimen-stack">
+          {SAMPLES.map((s) => (
+            <figure className={s === sample ? 'specimen on' : 'specimen'} aria-label="Sample question" aria-hidden={s !== sample} key={s.tag + s.stem}>
+              <figcaption><span>{s.tag}</span><span>{s.meta}</span></figcaption>
+              <p>{s.stem}</p>
+              {s.options ? (
+                <div className="opts">
+                  {s.options.map((o, i) => <div key={o} className={`opt ${i === s.correct ? 'correct' : ''}`}><b>{String.fromCharCode(65 + i)}</b><span>{o}</span></div>)}
+                </div>
+              ) : (
+                <p className="ans"><b>{s.answer}</b></p>
+              )}
+              <div className="specimen-sol">
+                <b>Solution</b>
+                <p>{s.solution}</p>
+              </div>
+              <span className="specimen-badge">✓ Every question ships with a solution like this</span>
+            </figure>
+          ))}
+        </div>
       </div>
 
       <div className="vhome">
@@ -140,7 +145,11 @@ function NewHome({ index }: { index: NonNullable<ReturnType<typeof useApp>['inde
           <h2>Which exam are you preparing for?</h2>
           <p>{signedIn ? "Add your exam and the whole site follows it: practice, mocks and your dashboard. Your free trial covers every exam, so you can add more than one." : "Browse by field, add your exam and the site is built around it. Try free questions and mocks before you pay anything."}</p>
         </div>
-        <Catalog tiles />
+        <div className="card pad pick-cta">
+          <div className="pick-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H4zM9 20h6M12 16v4" /><path d="M8 9.5l2.5 2.5L16 8" /></svg></div>
+          <div><b>Choose from {catalogCount ?? Object.keys(tax.exams).length} exams</b><p className="muted">Engineering, medical, law, banking, SSC, defence and more. Every exam's syllabus and dates stay on the <Link to="/exams">Exams</Link> tab.</p></div>
+          <button className="btn primary" onClick={openPicker}>Pick your exam</button>
+        </div>
       </section>
       <ComingUp />
       </div>
@@ -321,7 +330,7 @@ function FocusHome() {
               {focus.map((id) => (
                 <button key={id} className={`chip ${id === exam ? 'on' : ''}`} aria-pressed={id === exam} onClick={() => setActive(id)}>{tax.exams[id]}</button>
               ))}
-              <Link className="chip" to="/exams">+ Add exam</Link>
+              <button className="chip" onClick={openPicker}>+ Add exam</button>
             </div>
             <div className="row" style={{ gap: 10 }}>
               <span className={`pill ${owned.includes(exam) ? 'ok' : access && onTrial(access) ? 'warnp' : ''}`}>{owned.includes(exam) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)} day${trialDaysLeft(access) === 1 ? '' : 's'} left` : 'Free preview'}</span>
@@ -414,10 +423,6 @@ function FocusHome() {
           </div>
         </div>
 
-        <details className="explore-other">
-          <summary><b>Explore other exams</b><span className="muted">Browse all {Object.keys(tax.exams).length}+ by field, anytime</span></summary>
-          <Catalog compact tiles />
-        </details>
       </div>
 
       <aside className="grid home-side" style={{ alignContent: 'start' }}>

@@ -7,7 +7,7 @@ import { GoalCard } from '../components/StudyCards'
 import { Empty } from '../components/Illustrations'
 import { fetchPurchases, type Purchase } from '../lib/api'
 import { firebaseConfigured, setGuest } from '../lib/data'
-import { isDark, setTheme } from '../lib/theme'
+import { ThemePicker } from '../components/ThemePicker'
 import { onTrial, trialDaysLeft } from '../lib/paywall'
 
 const rupees = (paise: number) => `₹${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`
@@ -70,7 +70,6 @@ export function Account() {
   const { user, data, index, access, be, setName, setTargets, recheckEmail } = useApp()
   const focus = useFocus(), owned = useOwnedExams()
   const [name, setNameText] = useState(data?.profile.name ?? '')
-  const [dark, setDark] = useState(isDark)
   const [msg, setMsg] = useState(''), [pwMsg, setPwMsg] = useState('')
   const [confirm, setConfirm] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState('')
   useEffect(() => { if (data) setNameText(data.profile.name) }, [data?.profile.name])
@@ -104,10 +103,7 @@ export function Account() {
 
       <Section title="Appearance">
         <SetRow title="Theme" desc="How Prep Vault looks on this device">
-          <div className="seg" role="radiogroup" aria-label="Theme">
-            <button type="button" role="radio" aria-checked={!dark} className={dark ? '' : 'on'} onClick={() => { setTheme(false); setDark(false) }}>Light</button>
-            <button type="button" role="radio" aria-checked={dark} className={dark ? 'on' : ''} onClick={() => { setTheme(true); setDark(true) }}>Dark</button>
-          </div>
+          <ThemePicker />
         </SetRow>
       </Section>
 

@@ -1,0 +1,260 @@
+{
+ "_doc": "Coarse NEET PG chapters (2026-10-07): the 597 EduRev topic names were too fine/overlapping for the embedding tagger (~40% exact). tools/add_neet_pg.py builds taxonomy chapters from this: {subject: {coarse-chapter-id: [fine EduRev topic ids]}}. Fine chapters not listed stay as they are, unless dropped in _drop.",
+ "_drop": {
+  "anatomy": ["how-to-prepare-anatomy-for-neet-pg"],
+  "pharmacology": ["how-to-prepare-pharmacology-for-neet-pg", "history-of-pharmacology"],
+  "microbiology": ["how-to-prepare-microbiology-for-neet-pg"],
+  "obgyn": ["how-to-prepare-gynaecology-and-obstetrics-for-ne"],
+  "paediatrics": ["how-to-prepare-paediatrics-for-neet-pg"]
+ },
+ "_level2": {
+  "pharmacology": {
+   "central-nervous-system-and-anaesthetics": ["central-nervous-system", "anaesthesia"],
+   "autacoids-immunomodulators-and-hematology": ["autacoids", "immunomodulators", "hematology"],
+   "gastrointestinal-respiratory-and-renal-drugs": ["gastrointestinal-tract", "respiratory-system", "kidney"],
+   "antimicrobials": ["chemotherapy-a-general-considerations-and-non-sp", "chemotherapy-b-antimicrobials-for-specific-condi"],
+   "drugs-of-choice-adverse-effects-and-miscellaneous": ["drugs-of-choice-and-new-drugs", "adverse-effects-and-miscellaneous"]
+  },
+  "pathology": {
+   "cell-injury-inflammation-and-hemodynamics": ["cell-injury", "inflammation", "hemodynamics"],
+   "neoplasia-and-genetics": ["neoplasia", "genetics"],
+   "hematopathology": ["anemia-and-red-blood-cells", "white-blood-cells-and-platelets"],
+   "gastrointestinal-and-hepatobiliary-pathology": ["gastrointestinal-tract", "liver"],
+   "musculoskeletal-and-miscellaneous-pathology": ["musculoskeletal-system", "miscellaneous-topics-of-pathology"]
+  },
+  "microbiology": {
+   "general-bacteriology-and-sterilization": ["general-bacteriology", "bacterial-genetics-and-hospital-infection", "sterilization-and-disinfection"],
+   "immunology": ["immunology", "hypersensitivity-autoimmunity-and-transplantation"],
+   "gram-positive-bacteria": ["gram-positive-cocci", "gram-positive-bacilli-and-anaerobes"],
+   "mycobacteria-spirochetes-and-miscellaneous-bacteria": ["mycobacteria", "miscellaneous-bacteria-and-systemic-bacteriology"],
+   "general-virology-and-dna-viruses": ["general-virology", "dna-viruses-and-hepatitis-viruses"],
+   "helminths-and-general-parasitology": ["helminths", "general-parasitology"]
+  },
+  "surgery": {
+   "perioperative-wound-shock-and-burns": ["wound-healing-sutures-and-perioperative-care", "shock-fluids-and-transfusion", "burns-and-plastic-surgery"],
+   "trauma-transplantation-and-miscellaneous-surgery": ["trauma", "transplantation", "miscellaneous-surgery"],
+   "breast-and-surgical-oncology": ["breast", "oncology-sarcoma-and-lymphatics"],
+   "endocrine-and-head-neck-surgery": ["endocrine-surgery", "head-neck-and-salivary-glands"],
+   "thoracic-cardiac-and-vascular-surgery": ["thorax-and-cardiovascular-surgery", "vascular-surgery"],
+   "intestine-appendix-and-colorectal-surgery": ["small-intestine-peritoneum-and-appendix", "large-intestine-rectum-and-anus"]
+  },
+  "obgyn": {
+   "anatomy-physiology-and-placenta": ["anatomy-and-physiology-of-reproductive-tract", "maternal-physiology-placenta-and-fetal-growth"],
+   "contraception-and-infertility": ["contraception-and-family-planning", "infertility-and-assisted-reproduction"],
+   "menstrual-disorders-and-menopause": ["menstrual-disorders-and-reproductive-endocrinology", "menopause"],
+   "benign-gynaecology-pelvic-floor-and-procedures": ["benign-gynaecological-disease", "pelvic-floor-and-urinary-incontinence", "gynaecological-procedures"],
+   "pelvic-infection-pain-and-adolescent-gynaecology": ["pelvic-infection-and-pelvic-pain", "paediatric-and-adolescent-gynaecology"],
+   "gynaecological-cancers": ["uterine-and-ovarian-cancer", "cervical-vulval-and-vaginal-cancer"]
+  },
+  "paediatrics": {
+   "paediatric-respiratory-gastroenterology-and-hepatology": ["paediatric-respiratory-and-ent", "paediatric-gastroenterology-and-hepatology"],
+   "core-miscellaneous-and-procedures": ["core-and-miscellaneous-paediatrics", "procedures-and-drug-dosages"],
+   "paediatric-surgery-and-other-specialties": ["paediatric-surgery-and-orthopaedics", "paediatric-skin-eye-and-dental"]
+  },
+  "psm": {
+   "concepts-of-health-history-and-social-sciences": ["concepts-of-health-and-disease", "history-and-international-health", "social-sciences-and-health"],
+   "epidemiology-and-screening": ["epidemiology-and-vaccines", "screening-of-disease"],
+   "environment-and-waste-management": ["environment-and-health", "biomedical-waste-management-disaster-management"],
+   "health-care-system-programmes-and-education": ["national-health-programmes-policies-and-legislat", "health-care-in-india-health-planning-and-managem", "health-education-and-communication"]
+  },
+  "anaesthesia": {
+   "basic-sciences-and-general-anaesthesia": ["basic-sciences-and-physiology", "general-anaesthesia-and-stages", "inhalational-agents"],
+   "intravenous-agents-and-muscle-relaxants": ["iv-agents-opioids-and-premedication", "neuromuscular-blocking-agents"],
+   "local-and-regional-anaesthesia": ["local-anaesthetic-agents", "regional-anaesthesia-and-nerve-blocks", "spinal-and-epidural-anaesthesia"],
+   "perioperative-care-and-complications": ["pre-operative-assessment", "monitoring-and-complications", "post-operative-care-and-pain"]
+  },
+  "fmt": {
+   "injuries-asphyxia-and-physical-agents": ["mechanical-injuries-and-firearms", "asphyxia-and-physical-agents"],
+   "sexual-offences-and-clinical-forensic-medicine": ["sexual-offences-and-child-abuse", "clinical-forensic-medicine"],
+   "irritant-corrosive-and-cardiac-poisons": ["irritant-and-corrosive-poisons", "cardiac-poisons-and-asphyxiants"],
+   "neurotoxins-and-drug-poisoning": ["neurotoxins", "drug-dependence-and-therapeutic-poisons"]
+  }
+ },
+ "_level3": {
+  "_doc": "chapters that ended up with < 5 questions in the first build are folded into their nearest neighbour",
+  "anaesthesia": {"airway-basic-sciences-and-general-anaesthesia": ["airway-and-intubation", "basic-sciences-and-general-anaesthesia"]},
+  "biochemistry": {"enzymes-heme-and-xenobiotics": ["enzymes", "heme-metabolism-and-hemoglobins", "xenobiotics-and-free-radicals"]},
+  "ent": {"oral-cavity-pharynx-and-tonsils": ["oral-cavity-and-pharynx", "tonsils-and-pharyngeal-abscesses", "instruments-in-ent"]},
+  "fmt": {"neurotoxins-drug-food-and-domestic-poisoning": ["neurotoxins-and-drug-poisoning", "food-and-domestic-poisons"]},
+  "ophthalmology": {"lacrimal-orbit-adnexa-and-community-ophthalmology": ["lacrimal-system-orbit-and-adnexa", "community-and-miscellaneous-ophthalmology"]},
+  "psychiatry": {
+   "child-psychiatry-eating-sleep-and-sexual-disorders": ["child-psychiatry", "eating-sleep-and-sexual-disorders"],
+   "basics-psychoanalysis-and-personality-disorders": ["basics-and-psychoanalysis", "personality-disorders"]
+  },
+  "dermatology": {
+   "skin-infections-and-std": ["fungal-infections", "viral-and-parasitic-skin-infections", "leprosy-and-bacterial-skin-infections", "sexually-transmitted-diseases"],
+   "blistering-connective-tissue-and-tumours": ["blistering-vesiculobullous-diseases", "connective-tissue-disorders-drug-eruptions", "skin-tumors-and-vascular-lesions"]
+  },
+  "medicine": {"fluids-electrolytes-and-nutrition": ["fluids-and-electrolytes", "nutrition"]},
+  "microbiology": {"parasitology": ["protozoa", "helminths-and-general-parasitology"]},
+  "anatomy": {"general-anatomy-histology-and-back-region": ["general-anatomy", "histology", "back-region"]},
+  "pharmacology": {"chemotherapy": ["antimicrobials", "chemotherapy-c-antineoplastic-drugs"]},
+  "radiology": {"general-radiology-and-nuclear-scans": ["general-radiology", "few-thumb-rules-in-radiology", "nuclear-scans"]},
+  "paediatrics": {"syndromes-immunology-and-miscellaneous-paediatrics": ["syndromes-immunology-and-collagen-disorders", "core-miscellaneous-and-procedures"]}
+ },
+ "physiology": {
+  "cardiovascular-physiology": ["blood-pressure-and-regulation", "cardiac-output-and-regulation", "electrophysiology-of-heart", "vascular-system-and-regional-circulation"],
+  "nerve-muscle-and-cell-physiology": ["cell-physiology-and-membrane-potential", "physiology-of-muscle", "physiology-of-nerve", "exercise-physiology"],
+  "respiratory-physiology": ["gaseous-exchange", "mechanics-of-respiration-with-lung-volumes-and-c", "regulation-of-respiration-and-applied-physiology"],
+  "sensory-physiology-and-special-senses": ["sensory-physiology", "higher-functions-and-special-senses"],
+  "renal-physiology-and-acid-base": ["renal-physiology", "acid-base-balance"],
+  "body-fluids-and-blood": ["homeostasis-of-body-fluids"]
+ },
+ "biochemistry": {
+  "carbohydrates": ["chemistry-of-carbohydrates", "metabolism-of-carbohydrates"],
+  "lipids": ["chemistry-of-lipids-and-biomembranes", "metabolism-of-lipids"],
+  "amino-acids-and-proteins": ["chemistry-and-metabolism-of-amino-acids", "proteins"],
+  "nucleotides-and-dna-structure": ["chemistry-and-metabolism-of-nucleotides", "structure-and-organization-of-dna"],
+  "replication-transcription-and-translation": ["dna-replication", "transcription", "translation", "regulation-of-gene-expression"],
+  "xenobiotics-and-free-radicals": ["free-radicals-xenobiotics-and-metabolism-of-alco"]
+ },
+ "pharmacology": {
+  "drugs-of-choice-and-new-drugs": ["drugs-of-choice", "new-drugs", "recent-topics-pharmacology"],
+  "adverse-effects-and-miscellaneous": ["other-topics-and-adverse-effects-pharmacology"]
+ },
+ "microbiology": {
+  "general-bacteriology": ["general-microbiology", "history-taxonomy-morphology-and-physiology-of-ba", "culture-media-and-methods-identification-of-bact"],
+  "bacterial-genetics-and-hospital-infection": ["bacterial-genetics-and-antimicrobial-resistance", "hospital-acquired-infection-biomedical-waste-bac", "applied-microbiology"],
+  "immunology": ["immunity", "immunology", "structure-of-immune-system-and-immune-response", "antigen-antibody-antigen-antibody-reaction-compl"],
+  "hypersensitivity-autoimmunity-and-transplantation": ["hypersensitivity", "autoimmunity-immunodeficiency-transplantation-an"],
+  "gram-positive-cocci": ["staphylococcus", "streptococcus-enterococcus-and-pneumococcus"],
+  "gram-positive-bacilli-and-anaerobes": ["corynebacterium-and-bacillus", "anaerobes-clostridium-and-non-sporing-anaerobes"],
+  "gram-negative-bacteria": ["neisseria-and-moraxella", "enterobacteriaceae-e-coli-klebsiella-proteus-shi", "vibrio", "pseudomonas-and-other-nonfermenters-and-haemophi"],
+  "miscellaneous-bacteria-and-systemic-bacteriology": ["miscellaneous-bacteria", "spirochetes", "rickettsia-chlamydia-and-mycoplasma", "systemic-bacteriology", "clinical-microbiology-infective-syndromes"],
+  "general-virology": ["general-properties-of-viruses", "virology"],
+  "rna-viruses": ["arboviruses-picornaviruses-and-rabies-virus", "myxoviruses-and-rubella", "hiv-and-other-retroviruses", "miscellaneous-viruses"],
+  "dna-viruses-and-hepatitis-viruses": ["herpesviruses-and-other-dna-viruses", "hepatitis-viruses"],
+  "general-parasitology": ["general-parasitology", "parasitology"],
+  "protozoa": ["flagellates", "intestinal-amebae-free-living-ameba-and-balantid", "coccidian-parasites", "plasmodium-species-and-babesia"],
+  "helminths": ["nematodes", "cestodes-and-trematodes"]
+ },
+ "fmt": {
+  "introduction-and-identification": ["introduction", "introduction-and-evolution-forensic-medicine-and", "historical-perspective", "forensic-identity", "forensic-dna-profiling"],
+  "medical-law-and-ethics": ["consumer-protection-act-and-medical-profession", "doctor-and-the-law", "ethics-of-medical-practice", "medical-jurisprudence", "medical-records", "ethical-and-legal-aspects-of-aids", "human-organ-transplantation-legal-and-ethical-as", "euthanasia-mercy-killing", "medical-and-legal-aspects-of-anaesthetic-and-ope", "torture-and-medical-profession"],
+  "thanatology-and-postmortem": ["thanatology", "postmortem-examination", "forensic-pathology"],
+  "mechanical-injuries-and-firearms": ["effects-of-injury", "trauma-injury-and-wound", "trauma-in-its-medicolegal-view-points", "regional-injuries", "firearms-and-explosive-injuries", "transportation-injuries"],
+  "asphyxia-and-physical-agents": ["violent-asphyxial-death", "effects-of-cold-and-heat", "electrocution-lightning-and-radiation"],
+  "sexual-offences-and-child-abuse": ["sexual-jurisprudence", "infanticide-foeticides-and-child-abuse", "domestic-violence"],
+  "clinical-forensic-medicine": ["clinical-forensic-medicine", "forensic-psychiatry", "forensic-radiology", "forensic-engineering"],
+  "general-toxicology": ["general-principles-toxicology", "forensic-toxicology"],
+  "irritant-and-corrosive-poisons": ["irritant-poisons", "corrosive-poisons"],
+  "cardiac-poisons-and-asphyxiants": ["cardiac-poisons", "asphyxiants"],
+  "drug-dependence-and-therapeutic-poisons": ["drug-dependence-and-drug-abuse", "poisoning-by-therapeutic-substances"],
+  "food-and-domestic-poisons": ["food-poisoning-and-poisonous-foods", "domestic-poisons"]
+ },
+ "ophthalmology": {
+  "cornea-and-sclera": ["cornea", "sclera-and-episclera"],
+  "fundus-and-vitreous": ["fundus", "vitreous"],
+  "lacrimal-system-orbit-and-adnexa": ["lacrimal-drainage-system", "ocular-adnexa", "orbit"],
+  "community-and-miscellaneous-ophthalmology": ["community-ophthalmology", "recent-advances-ophthalmology", "embryology"]
+ },
+ "ent": {
+  "ear-anatomy-and-external-ear": ["embryology-and-anatomy-of-ear", "diseases-of-external-ear", "ear", "tumours-of-external-and-middle-ear"],
+  "hearing-and-vestibular-system": ["physiology-of-hearing-and-audiology", "vestibular-physiology-and-assessment-of-vestibul", "meniere-s-disease-and-disorders-of-vestibular-sy", "cochlear-implant-brainstem-implant-and-baha", "acoustic-neuromavestibular-schwannoma", "otosclerosis"],
+  "otitis-media-and-complications": ["acute-infections-of-middle-ear", "serous-otitis-media-functions-of-eustachian-tube", "tubotympanic-or-mucosal-chronic-otitis-media", "atticoantral-or-squamous-chronic-otitis-media", "complications-of-suppurative-otitis-media", "facial-nerve-and-its-disorders"],
+  "nose-anatomy-and-nasal-diseases": ["nose", "congenital-lesions-anatomy-and-physiology-of-nos", "disease-of-external-nose", "diseases-of-nasal-septum", "fractures-of-face-and-csf-rhinorrhoea", "epistaxis"],
+  "rhinitis-sinusitis-and-polyps": ["acute-and-chronic-rhinitis", "sinusitis", "nasal-polyposis", "granulomatous-conditions-of-the-nose"],
+  "nasal-tumours-and-nasopharynx": ["tumours-of-nose-and-pns", "angiofibroma", "nasopharyngeal-carcinoma", "adenoid-hypertrophy-and-tornwaldt-s-bursitis"],
+  "oral-cavity-and-pharynx": ["oral-cavity-and-pharynx", "anatomy-and-embryology-of-oral-cavity-and-pharyn", "pharyngeal-pouch", "oral-cancers-and-miscellaneous-conditions"],
+  "tonsils-and-pharyngeal-abscesses": ["tonsils", "abscesses-of-pharynx"],
+  "larynx-anatomy-and-diseases": ["anatomy-of-larynx", "larynx", "congenital-lesions-of-larynx-and-laryngocele", "infections-and-inflammatory-states-of-larynx", "voice-and-speech-disorders"],
+  "laryngeal-tumours-vocal-cord-and-tracheostomy": ["laryngeal-papillomatosis-carcinoma-larynx-and-oc", "vocal-cord-palsy", "tracheostomy"],
+  "instruments-in-ent": ["important-instruments-in-ent"]
+ },
+ "psm": {
+  "history-and-international-health": ["history-of-medicine", "international-health"]
+ },
+ "surgery": {
+  "wound-healing-sutures-and-perioperative-care": ["wound-healing-tissue-repair-and-scar", "sutures-and-anastomoses", "sterilization-and-infection", "anesthesia-and-perioperative-complications", "robotics-laparoscopy-and-bariatric-surgery"],
+  "miscellaneous-surgery": ["miscellaneous-surgery", "others-surgery"],
+  "shock-fluids-and-transfusion": ["shock", "fluid-electrolyte-and-nutrition", "blood-transfusion"],
+  "burns-and-plastic-surgery": ["burns", "plastic-surgery", "plastic-surgery-and-skin-lesions", "facial-injuries-and-abnormalities"],
+  "oncology-sarcoma-and-lymphatics": ["oncology", "sarcoma", "lymphatic-system"],
+  "endocrine-surgery": ["thyroid", "parathyroid-and-adrenal-glands", "endocrine-surgery"],
+  "head-neck-and-salivary-glands": ["head-and-neck", "neck", "salivary-glands", "oral-cavity"],
+  "thorax-and-cardiovascular-surgery": ["thorax-and-lung", "cardiovascular-surgery"],
+  "vascular-surgery": ["arterial-disorders", "venous-disorders", "cerebrovascular-diseases"],
+  "neurosurgery": ["neurosurgery", "cns-tumors"],
+  "esophagus-and-stomach": ["esophagus", "stomach-and-duodenum"],
+  "small-intestine-peritoneum-and-appendix": ["small-intestine", "intestinal-obstruction", "vermiform-appendix", "peritoneum", "gastrointestinal-surgery"],
+  "large-intestine-rectum-and-anus": ["large-intestine", "rectum-and-anal-canal", "ileostomy-and-colostomy", "inflammatory-bowel-disease"],
+  "hepatobiliary-pancreas-and-spleen": ["liver", "bile-duct", "gallbladder", "pancreas", "portal-hypertension", "hepatobiliary-pancreatic-surgery", "spleen"],
+  "urology": ["kidney-and-ureter", "urinary-bladder", "prostate-and-seminal-vesicles", "testis-and-scrotum", "urethra-and-penis", "urology"]
+ },
+ "obgyn": {
+  "anatomy-and-physiology-of-reproductive-tract": ["clinical-anatomy-of-the-pelvis-and-reproductive", "gynaecological-anatomy-physiology", "normal-and-abnormal-development-of-the-genital-t", "the-menstrual-cycle"],
+  "maternal-physiology-placenta-and-fetal-growth": ["maternal-physiology", "the-placenta-and-fetal-membranes", "normal-fetal-growth", "anatomy-physiology-early-pregnancy"],
+  "antenatal-care-and-fetal-medicine": ["antenatal-care", "pre-conception-counselling", "fetal-medicine-in-clinical-practice", "fetal-medicine-prenatal-diagnosis", "prenatal-diagnosis-and-genetics", "disorders-of-fetal-growth-and-assessment-of-feta", "the-role-of-ultrasound-in-gynaecology"],
+  "early-pregnancy-loss-and-ectopic-pregnancy": ["pregnancy-loss-early-pregnancy-complications", "recurrent-miscarriage", "spontaneous-miscarriage", "ectopic-pregnancy", "trophoblast-disease", "termination-of-pregnancy"],
+  "normal-labour-and-fetal-monitoring": ["normal-labour", "fetal-monitoring-during-labour", "induction-and-augmentation-of-labour", "analgesia-and-anaesthesia"],
+  "abnormal-labour-and-obstetric-emergencies": ["labour-delivery-complications", "malpresentation-malposition-cephalopelvic-dispro", "obstetric-emergencies", "preterm-labour", "prolonged-pregnancy", "multiple-pregnancy"],
+  "medical-disorders-in-pregnancy": ["hypertensive-disorders", "diabetes-and-endocrine-disease-in-pregnancy", "heart-disease-in-pregnancy", "haematological-problems-in-pregnancy", "medical-disorders-in-pregnancy", "miscellaneous-medical-disorders", "renal-disease"],
+  "puerperium-and-neonatal-care": ["puerperium-and-lactation", "neonatal-care-for-obstetricians"],
+  "contraception-and-family-planning": ["contraception", "contraception-termination-statistics"],
+  "infertility-and-assisted-reproduction": ["infertility", "assisted-reproduction"],
+  "menstrual-disorders-and-reproductive-endocrinology": ["menstrual-problems-menorrhagia-and-primary-dysme", "premenstrual-syndrome", "polycystic-ovary-syndrome-and-secondary-amenorrh", "primary-amenorrhoea", "reproductive-endocrinology-menstrual-disorders"],
+  "menopause": ["menopause-and-the-postmenopausal-woman"],
+  "pelvic-floor-and-urinary-incontinence": ["pelvic-floor-dysfunction-i-uterovaginal-prolapse", "menopause-pelvic-floor-dysfunction", "urinary-incontinence"],
+  "benign-gynaecological-disease": ["benign-disease-of-the-uterus", "benign-disease-of-the-vulva", "benign-diseases-of-the-vagina-cervix-and-ovary", "benign-malignant-vulvar-vaginal-cervical-uterine", "endometriosis"],
+  "pelvic-infection-and-pelvic-pain": ["chronic-pelvic-pain", "infections-pelvic-pain", "pelvic-infection"],
+  "uterine-and-ovarian-cancer": ["cancer-of-the-uterine-corpus", "epithelial-ovarian-cancer"],
+  "cervical-vulval-and-vaginal-cancer": ["premalignant-and-malignant-disease-of-the-cervix", "malignant-disease-of-the-vulva-and-the-vagina"],
+  "gynaecological-procedures": ["gynaecological-procedures", "hysteroscopy-and-laparoscopy"],
+  "paediatric-and-adolescent-gynaecology": ["gynaecological-disorders-of-childhood-and-adoles", "paediatric-adolescent-gynaecology"],
+  "ethics-law-statistics-and-sexual-health": ["ethical-dilemmas-in-obstetrics-and-gynaecology", "domestic-violence-and-sexual-assault", "the-law-and-the-obstetrician-and-gynaecologist", "sexual-health-ethics-and-legal-issues", "sexual-dysfunction", "obstetric-statistics"]
+ },
+ "paediatrics": {
+  "growth-and-development": ["growth-and-development", "growth-disorders", "developmental-disorders", "adolescence", "pediatric-history-taking-and-clinical-examinatio"],
+  "nutrition-and-infant-feeding": ["infant-feeding", "pediatric-nutritional-requirements", "protein-energy-malnutrition", "vitamin-deficiencies", "micronutrientsminerals"],
+  "immunization-and-community-paediatrics": ["immunization", "community-pediatrics", "pediatrics-in-the-developing-world", "pediatric-biostatistics-and-informatics"],
+  "paediatric-infections": ["pediatric-bacterial-infections", "pediatric-viral-infections", "pediatric-parasitosis", "pediatric-infection"],
+  "paediatric-respiratory-and-ent": ["pediatric-pulmonology", "pediatric-ear-nose-and-throat-ent-problems"],
+  "paediatric-gastroenterology-and-hepatology": ["pediatric-gastroenterology", "pediatric-hepatology"],
+  "paediatric-haematology-and-oncology": ["pediatric-hematology", "pediatric-oncology"],
+  "paediatric-nephrology-and-fluids": ["pediatric-nephrology", "fluids-electrolytes-and-acid-base-balance-and-it"],
+  "paediatric-neurology-and-behaviour": ["pediatric-neurology", "child-psychiatry-and-behavioral-problems"],
+  "syndromes-immunology-and-collagen-disorders": ["pediatric-syndromes", "pediatric-immunology", "pediatric-collagenosis"],
+  "paediatric-surgery-and-orthopaedics": ["pediatric-surgery", "pediatric-orthopedics"],
+  "paediatric-skin-eye-and-dental": ["pediatric-dermatology", "pediatric-ophthalmology", "pediatric-dental-problems"],
+  "procedures-and-drug-dosages": ["pediatric-drug-dosages", "pediatric-laboratory-procedures", "pediatric-practical-procedures"],
+  "core-and-miscellaneous-paediatrics": ["core-pediatrics", "miscellaneous-and-unclassified-issues-paediatric", "pediatric-subspecialties"]
+ },
+ "psychiatry": {
+  "basics-and-psychoanalysis": ["basics-psychiatry", "psychoanalysis"],
+  "eating-sleep-and-sexual-disorders": ["eating-disorders", "sleep-disorders", "sexual-disorders"]
+ },
+ "dermatology": {
+  "skin-basics-and-morphology": ["anatomy-and-physiology-of-skin", "skin-lesions-morphology-histopathology-and-inves", "important-short-topics-dermatology-and-venereolo"],
+  "hair-nail-and-adnexal-disorders": ["disorders-of-adnexalappendages", "disorders-of-hair-and-nail"],
+  "viral-and-parasitic-skin-infections": ["viral-infections", "protozoal-arthropods-and-parasitic-infections"],
+  "leprosy-and-bacterial-skin-infections": ["hansen-s-disease", "tuberculosis-tb-and-other-bacterial-infections"],
+  "skin-tumors-and-vascular-lesions": ["skin-tumors-vascular-lesions-skin-and-endocrinal"]
+ },
+ "anaesthesia": {
+  "airway-and-intubation": ["airway-assessment", "difficult-airway-algorithm", "endotracheal-intubation", "lma-types-technique", "rapid-sequence-induction"],
+  "basic-sciences-and-physiology": ["basic-sciences", "cardiovascular-physiology", "respiratory-physiology"],
+  "general-anaesthesia-and-stages": ["general-anaesthesia", "stages-of-anaesthesia"],
+  "iv-agents-opioids-and-premedication": ["iv-anaesthetic-agents", "premedication", "opioid-analgesics"],
+  "neuromuscular-blocking-agents": ["neuromuscular-blocking-agents"],
+  "local-anaesthetic-agents": ["local-anaesthetic-agents"],
+  "regional-anaesthesia-and-nerve-blocks": ["regional-local-anaesthesia", "brachial-plexus-blocks", "lower-limb-nerve-blocks"],
+  "spinal-and-epidural-anaesthesia": ["spinal-anaesthesia", "epidural-anaesthesia"],
+  "pre-operative-assessment": ["pre-operative-assessment", "asa-classification", "pre-operative-fasting-npo-rules-2-4-6-rule"],
+  "monitoring-and-complications": ["intraoperative-monitoring", "major-complications", "malignant-hyperthermia", "ponv"],
+  "post-operative-care-and-pain": ["pacu-recovery-room-management", "post-operative-care-complications", "post-operative-pain-management", "day-care-ambulatory-anaesthesia"],
+  "anaesthesia-for-special-situations": ["anaesthesia-for-specific-conditions", "cardiac-anaesthesia", "neuroanaesthesia", "obstetric-anaesthesia", "paediatric-anaesthesia"],
+  "critical-care-and-ventilation": ["critical-care-icu", "mechanical-ventilation", "sepsis-management", "shock-haemodynamic-support", "brain-death-organ-donation", "fluid-therapy"]
+ },
+ "orthopaedics": {
+  "basic-sciences": ["basic-sciences-anatomy", "bone-structure-composition", "joint-anatomy-classification", "muscle-physiology", "nerve-supply-dermatomes"],
+  "fracture-principles-healing-and-complications": ["principles-of-fracture-management", "fracture-classification", "fracture-healing", "pathological-fractures", "compartment-syndrome"],
+  "upper-limb-injuries-and-disorders": ["upper-limb-fractures", "shoulder-disorders", "dislocations", "fractures-dislocations", "carpal-tunnel-syndrome"],
+  "lower-limb-injuries-and-sports": ["lower-limb-fractures", "knee-ligament-meniscus-injuries", "regional-orthopaedics-sports"],
+  "spine-disorders": ["spine-disorders", "cervical-spondylosis", "pivd-disc-prolapse", "spondylolysis-spondylolisthesis", "scoliosis-kyphosis", "ankylosing-spondylitis", "spinal-cord-injuries"],
+  "bone-and-joint-infections": ["acute-osteomyelitis", "chronic-osteomyelitis", "infections-of-bone-joint", "septic-arthritis", "tb-of-bones-joints"],
+  "arthritis-and-joint-degeneration": ["osteoarthritis", "rheumatoid-arthritis", "arthritis-degenerative-disorders", "crystal-arthropathies-gout"],
+  "metabolic-bone-disease": ["rickets-metabolic-bone-disease"],
+  "bone-tumours": ["bone-tumours", "benign-tumours", "giant-cell-tumour", "osteosarcoma", "ewing-sarcoma", "classification-enneking-staging"],
+  "paediatric-orthopaedics": ["paediatric-orthopaedics", "club-foot-ctev", "ddh-developmental-dysplasia-of-hip", "perthes-disease", "scfe"]
+ }
+}
