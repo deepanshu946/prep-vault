@@ -1752,6 +1752,17 @@
   ],
   "status": "live"
  },
+ "bank_medmcqa_neet_pg": {
+  "kind": "bank",
+  "name": "MedMCQA practice questions for NEET PG (intact records only)",
+  "paper_url": "https://huggingface.co/datasets/openlifescienceai/medmcqa",
+  "license": "Apache 2.0 (MedMCQA). Records that lost every 'rt' letter pair are excluded; answer key and explanation as published; chapters: 632 hand-checked, 1,679 labelled by Haiku 5.5 from the question text (tag_llm), the rest predicted by the embedding classifier (tag_margin; ~68% right overall, ~83% at margin >= 0.58)",
+  "builder": "tools/papers/bank_web_medmcqa_neet_pg.py",
+  "files": [
+   "bank/web_medmcqa/neet_pg.json"
+  ],
+  "status": "live"
+ },
  "bank_edurev_jee_adv": {
   "kind": "bank",
   "name": "EduRev JEE Advanced test series practice questions",

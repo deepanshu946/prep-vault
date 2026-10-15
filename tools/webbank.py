@@ -455,6 +455,16 @@ def select(exam):
         sl = seed.get(f"{site}#{k}")
         if sl and _first_sub(*sl.split("/")):
             gold.append((q["stem"] + "\n" + "\n".join(q["options"] or []), *sl.split("/"), _first_sub(*sl.split("/"))))
+    llm = _llm_labels(exam)  # LLM-labelled sample (Haiku, ~80-88% right vs hand-checked): training examples AND final tags for those questions
+    for site, k, q in pool:
+        ll = llm.get(f"{site}#{k}")
+        if ll and f"{site}#{k}" not in seed and _first_sub(*ll.split("/")):
+            gold.append((q["stem"] + "\n" + "\n".join(q["options"] or []), *ll.split("/"), _first_sub(*ll.split("/"))))
+    topic = _topic_labels(exam)  # the source's own weaker labels (MedMCQA topic_name -> chapter, ~73% right): extra training examples, never final tags
+    for site, k, q in pool:
+        tl = topic.get(f"{site}#{k}")
+        if tl and f"{site}#{k}" not in seed and _first_sub(*tl.split("/")):
+            gold.append((q["stem"] + "\n" + "\n".join(q["options"] or []), *tl.split("/"), _first_sub(*tl.split("/"))))
     gold_subjects = {g[1] for g in gold}
     items = [(f"{site}#{k}", subject_of(site, k), q["stem"] + "\n" + "\n".join(q["options"] or []))
              for site, k, q in pool]
@@ -478,6 +488,10 @@ def select(exam):
         sl = seed.get(f"{site}#{k}")
         if sl and _first_sub(*sl.split("/")):  # hand-checked: final
             tagged.append((site, k, dict(q, _seed=True), f"{sl}/{_first_sub(*sl.split('/'))}"))
+            continue
+        ll = llm.get(key)
+        if ll and _first_sub(*ll.split("/")):  # LLM-labelled: final (unless hand-checked above)
+            tagged.append((site, k, dict(q, _llm=True), f"{ll}/{_first_sub(*ll.split('/'))}"))
             continue
         if lab == "":
             q = dict(q, _off=True)
@@ -569,6 +583,18 @@ def _seed(exam):
     return json.loads(f.read_text()) if f.exists() else {}
 
 
+def _llm_labels(exam):
+    """{"<site>#<file>#<n>": "subject/chapter"} from sources/seed/<exam>.haiku.json (LLM-labelled sample); {} if the exam has none."""
+    f = REPO / f"sources/seed/{exam}.haiku.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def _topic_labels(exam):
+    """{"<site>#<file>#<n>": "subject/chapter"} from sources/seed/<exam>.topic.json (tools/medmcqa_topic_labels.py); {} if the exam has none."""
+    f = REPO / f"sources/seed/{exam}.topic.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def _first_sub(subject, chapter):
     return next((t.split("/")[2] for t in SUBS_LIST if t.startswith(f"{subject}/{chapter}/")), None)
 
@@ -657,6 +683,8 @@ def write(site, exam):
             d["auto_tag"] = True
         if q.get("_seed"):
             d["tag_checked"] = True  # chapter confirmed by hand (seed labels), not predicted
+        if q.get("_llm"):
+            d["tag_llm"] = True  # chapter labelled by an LLM from the question text (sources/seed/<exam>.haiku.json), not predicted by the classifier
         if q.get("_off"):
             d["off_syllabus"] = True  # the source page covers a unit NTA dropped from the current syllabus; chapter = nearest
         if "_margin" in q:
