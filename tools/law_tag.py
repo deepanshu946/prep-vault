@@ -32,6 +32,11 @@ def tag_items(exam, rows):
     if not g:
         return {}
     out = {}
+    have = {}
+    for _, s, _, _ in g:
+        have[s] = have.get(s, 0) + 1
+    rows = [(k, [s for s in subs if have.get(s, 0) >= 100], t) for k, subs, t in rows]  # a subject with (almost) no tagged bank questions yet: zero-shot in the caller
+    rows = [r for r in rows if r[1]]
     one = [(k, subs[0], t) for k, subs, t in rows if len(subs) == 1]
     many = [(k, subs, t) for k, subs, t in rows if len(subs) > 1]
     if many:  # which subject? (classifier over subjects, restricted to the allowed ones)

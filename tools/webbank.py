@@ -166,6 +166,8 @@ def entries(site, exam):
             continue
         if isinstance(q["key"], list) and not q["key"]:
             continue
+        if exam == "clat_pg" and NOT_LAW.search(q["stem"]):
+            continue  # English-language items inside the LL.B. subject courses (CLAT PG has no English section)
         if exam in DEFENCE and re.search(r"[\u0900-\u097F]", q["stem"] + "".join(q["options"])):
             continue  # Hindi-medium item: the bank is English, Hindi comes from the site's translate switch
         is_nat = not q["options"]
@@ -424,6 +426,7 @@ LAW_TOTAL = {"clat": 7000, "clat_pg": 7000}
 LAW_WEIGHT = {"clat": {"lw-eng": 20, "lw-gk": 25, "lw-leg": 25, "lw-log": 20, "lw-qt": 10},
               "clat_pg": {"lp-const": 22, "lp-juris": 12, "lp-admin": 6, "lp-contract": 9, "lp-tort": 6, "lp-family": 5, "lp-crim": 12, "lp-prop": 5, "lp-comp": 6, "lp-pil": 6,
                           "lp-tax": 4, "lp-env": 6, "lp-labour": 5}}
+NOT_LAW = re.compile(r"(choose|select|pick) the (word|option|correct).{0,60}(similar|opposite) in meaning|\b(synonym|antonym)s?\b|grammatically (correct|incorrect)|spot the error|one[- ]word substitution|idiom", re.I)
 LAW_CORE = re.compile(r"CLAT|AILET", re.I)  # courses made for these exams (not the judiciary / AIBE / UGC NET mocks, which only fill the gaps)
 
 

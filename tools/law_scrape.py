@@ -4,7 +4,7 @@ Pools: `clat_ug` -> exam dir `clat` (UG-style papers incl. AILET), `clat_pg` -> 
 questions of a test), note pages via tools/law_notes.py (passage + questions as plain HTML). Resumable (existing files are skipped); 3 workers.
     python3 tools/law_scrape.py tests|notes [clat_ug|clat_pg]
 """
-import json, re, sys, threading, time
+import json, os, re, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -81,7 +81,7 @@ def run(kind, pools):
 
     todo = {k: v for k, v in todo.items() if tag(k[1]) not in empty[k[0]]}
     print(kind, len(todo), "to fetch", flush=True)
-    with ThreadPoolExecutor(3) as ex:
+    with ThreadPoolExecutor(int(os.environ.get("LAW_WORKERS", 3))) as ex:
         list(ex.map(one, todo.items()))
     print(kind, "done", stats)
 

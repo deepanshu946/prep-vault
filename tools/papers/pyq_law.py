@@ -196,6 +196,7 @@ def guess_section(it):
 
 
 _TAG = {}
+WRITTEN = {}
 
 
 def tag(exam, chapters, q):
@@ -270,11 +271,7 @@ def write(exam, code, year, label, items, real_q, sections, urls, minutes_full=1
     out = REPO / "content/pyq" / exam
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{code}.json").write_text(json.dumps({"meta": meta, "questions": qs}, indent=1, ensure_ascii=False))
-    reg_path = REPO / "content/sources.json"
-    reg = json.loads(reg_path.read_text())
-    reg[f"pyq_law_{exam}_{code}"] = {"kind": "pyq", "exam": exam, "year": year, "name": meta["source"], "paper_url": meta["source_url"], "key_url": meta["key_url"], "license": meta["license"],
-                                     "builder": "tools/papers/pyq_law.py", "files": [f"pyq/{exam}/{code}.json"], "status": "live"}
-    reg_path.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
+    WRITTEN.setdefault(exam, {})[f"pyq/{exam}/{code}.json"] = meta
     print(f"{exam}/{code}: {nq}/{real_q} questions, sections", dict(collections.Counter(q['section'] for q in qs)), "flags", sum(1 for q in qs if q.get("flag")), flush=True)
     return nq
 
@@ -284,10 +281,11 @@ def syllabus_sections(exam):
     return syl
 
 
-def build():
+def build(only=None):
+    """only: "clat" | "clat_pg" | "ailet" builds that exam's papers (one builder per exam in content/sources.json)."""
     edu = edurev_items()
     ug_syl = syllabus_sections("clat")
-    for year in sorted(set(edu) | {2019, 2020, 2023, 2026}):
+    for year in sorted(set(edu) | {2019, 2020, 2023, 2026}) if only in (None, "clat") else []:
         items = edu.get(year, [])
         urls = sorted({it["url"] for it in items})
         if year in (2019, 2020, 2023, 2025, 2026, 2024):  # Collegedunia / Legal Bites copy of the whole paper (when its pages give keys), sectioned from the EduRev copies
@@ -307,7 +305,7 @@ def build():
     # AILET UG: 2025+ have English 1-50, Current Affairs/GK 51-80, Logical Reasoning 81-150; 2022-2024 had more areas (English, GK, Legal Aptitude, Reasoning, Maths):
     # their blocks come from the zero-shot guesses, Legal Aptitude is filed under Logical Reasoning (legal principles are part of it now), Maths has no AILET section and is left out
     al_syl = syllabus_sections("ailet")
-    for key, code, label in (("ailet2022", "2022", "B.A.LL.B."), ("ailet2023", "2023", "B.A.LL.B."), ("ailet2024", "2024", "B.A.LL.B."), ("ailet2025", "2025", "B.A.LL.B."), ("ailet2026", "2026", "B.A.LL.B.")):
+    for key, code, label in (("ailet2022", "2022", "B.A.LL.B."), ("ailet2023", "2023", "B.A.LL.B."), ("ailet2024", "2024", "B.A.LL.B."), ("ailet2025", "2025", "B.A.LL.B."), ("ailet2026", "2026", "B.A.LL.B.")) if only in (None, "ailet") else ():
         its = cd_items(key)
         if not its:
             continue
@@ -335,6 +333,8 @@ def build():
                                                 ("clatpg2022", "clat_pg", "2022", 2022, "", 120), ("clatpg2023", "clat_pg", "2023", 2023, "", 120),
                                                 ("clatpg2024", "clat_pg", "2024", 2024, "Set A", 120), ("clatpg2025", "clat_pg", "2025", 2025, "Set A", 120),
                                                 ("clatpg2026", "clat_pg", "2026", 2026, "Set A", 120)):
+        if only and exam != only:
+            continue
         its = cd_items(key) + (cd_items(key + "b") if key == "clatpg2026" else []) + lb_items(key)
         if not its:
             continue
@@ -351,7 +351,20 @@ def build():
                 it["sec"] = "english" if k < cut else "llm"
             secs = [("english", "English Language", eng_ch), ("llm", "LL.M. paper: branches of law", pg_chapters)]
         write(exam, code, year, label, merge(its), real, secs, [its[0]["url"]], note="Consortium of NLUs paper." if exam == "clat_pg" else "NLU Delhi LL.M. paper.")
+    reg_path = REPO / "content/sources.json"
+    reg = json.loads(reg_path.read_text())
+    for k in [k for k in reg if k.startswith("pyq_law_") and "_20" in k]:
+        del reg[k]  # (first version registered every paper separately)
+    for exam, papers in WRITTEN.items():
+        old = set(reg.get(f"pyq_law_{exam}", {}).get("files", []))
+        for f in old - set(papers):
+            (REPO / "content" / f).unlink(missing_ok=True)
+        years = sorted(m["year"] for m in papers.values())
+        reg[f"pyq_law_{exam}"] = {"kind": "pyq", "exam": exam, "year": years[-1], "name": f"{NAME[exam]} past papers {years[0]}-{years[-1]} (HTML question lists)",
+                                  "paper_url": next(iter(papers.values()))["source_url"], "key_url": next(iter(papers.values()))["key_url"],
+                                  "license": next(iter(papers.values()))["license"], "builder": f"tools/papers/pyq_law_{exam}.py", "files": sorted(papers), "status": "live"}
+    reg_path.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
-    build()
+    build(sys.argv[1] if len(sys.argv) > 1 else None)
