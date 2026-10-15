@@ -4,6 +4,7 @@ import { ErrorState, Loading, Logo, shortName } from './components/ui'
 import { firebaseConfigured, isGuest, setGuest } from './lib/data'
 import { TRIAL_DAYS, onTrial, trialDaysLeft } from './lib/paywall'
 import { UpsellModal } from './components/UpsellModal'
+import { ExamPicker } from './components/ExamPicker'
 import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SiteFooter } from './components/SiteFooter'
@@ -356,6 +357,7 @@ function Shell() {
       {pathname === '/' && <InstallBar />}
       <InstallHowTo />
       <UpsellModal />
+      <ExamPicker />
       <main className="app-body"><ErrorBoundary resetKey={pathname}><Suspense fallback={<Loading />}><Outlet /></Suspense></ErrorBoundary></main>
       <SiteFooter />
       <TabBar />
