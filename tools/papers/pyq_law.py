@@ -17,6 +17,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(REPO / "tools")), sys.path.insert(0, str(REPO / "tools" / "ingest"))
 import law_notes as ln  # noqa: E402
+import law_tag  # noqa: E402
 from tag import Tagger  # noqa: E402
 
 TAX = json.loads((REPO / "content/taxonomy.json").read_text())
@@ -91,6 +92,16 @@ def cd_items(key):
     return out
 
 
+def lb_items(key):
+    """Legal Bites 'solved paper' pages (tools/law_lb.py): passage + question + options + key, no explanation."""
+    f = next((REPO / "sources/web/legalbites").glob(f"*/{key}.json"), None)
+    if not f:
+        return []
+    d = json.loads(f.read_text())
+    return [{"sec": None, "n": q["n"], "stem": (ln.quote([q["passage"]]) if q.get("passage") else "") + q["stem"], "options": q["options"], "key": q["site_answer"][0], "expl": "",
+             "src": "legalbites", "url": d["url"]} for q in d["questions"] if q["site_answer"]]
+
+
 def toks(s):
     return set(re.findall(r"[a-z0-9]{3,}", s.lower()))
 
@@ -142,10 +153,17 @@ def assign_sections(items, order):
             continue
         prev = next((s for j, s in reversed(anchors) if j < i), None)
         nxt = next((s for j, s in anchors if j > i), None)
-        if prev and nxt and prev != nxt and order.index(nxt) - order.index(prev) == 2:
+        if prev and nxt and prev == nxt:
+            it["sec"] = prev
+        elif prev and nxt and order.index(nxt) - order.index(prev) == 2:  # a gap that skips one section belongs to that section
             it["sec"] = order[order.index(prev) + 1]
-        else:
-            it["sec"] = prev or nxt or order[0]
+        elif prev and nxt:
+            it["sec"] = prev
+        else:  # head or tail of the paper: the zero-shot guess, kept on the allowed side of the one anchor
+            g = guess_section(it)
+            lo = order.index(prev) if prev else 0
+            hi = order.index(nxt) if nxt else len(order) - 1
+            it["sec"] = g if g in order and lo <= order.index(g) <= hi else (prev or nxt or order[0])
     return items
 
 
@@ -221,11 +239,20 @@ def write(exam, code, year, label, items, real_q, sections, urls, minutes_full=1
     nq = len(items)
     per_q = 1.0
     qs = []
+    rows = [(f"{code}-{i}", sorted({p.split("/")[0] for p in chap[it["sec"]]}), it["stem"] + "\n" + "\n".join(it["options"])) for i, it in enumerate(items, 1)]
+    classified = law_tag.tag_items(exam, rows)  # the classifier trained on the tagged bank; zero-shot inside the section's chapters until the bank exists
     for i, it in enumerate(items, 1):
-        s, c, st = tag(exam, chap[it["sec"]], it).split("/")
+        cl = classified.get(f"{code}-{i}")
+        if cl and "/".join(cl[0].split("/")[:2]) in chap[it["sec"]]:
+            s, c, st = cl[0].split("/")
+        else:
+            cl = None
+            s, c, st = tag(exam, chap[it["sec"]], it).split("/")
         q = {"id": f"{exam}-{code}-q{i:02d}", "number": i, "section": it["sec"], "subject": s, "chapter": c, "subtopic": st, "type": "mcq", "marks": per_q, "negative": per_q * neg,
              "stem": it["stem"], "options": it["options"], "answer": it["key"], "solution": it["expl"].strip(), "images": [], "reviewed": False,
              "verification": "two_sources" if it.get("two") else "site_key", "auto_tag": True, "source_url": it["url"]}
+        if cl:
+            q["tag_margin"] = round(cl[1], 3)
         if it.get("flag"):
             q["verification"], q["flag"] = "flagged", it["flag"]
         if it.get("conflict"):
@@ -260,11 +287,11 @@ def syllabus_sections(exam):
 def build():
     edu = edurev_items()
     ug_syl = syllabus_sections("clat")
-    for year in sorted(set(edu) | {2023, 2026}):
+    for year in sorted(set(edu) | {2019, 2020, 2023, 2026}):
         items = edu.get(year, [])
         urls = sorted({it["url"] for it in items})
-        if year in (2023, 2025, 2026, 2024):  # Collegedunia copy of the whole paper (when its pages give keys), sectioned from the EduRev copies
-            cd = cd_items(f"clat{year}") + cd_items(f"clat{year}b")
+        if year in (2019, 2020, 2023, 2025, 2026, 2024):  # Collegedunia / Legal Bites copy of the whole paper (when its pages give keys), sectioned from the EduRev copies
+            cd = cd_items(f"clat{year}") + cd_items(f"clat{year}b") + lb_items(f"clat{year}")
             if cd:
                 for it in cd:
                     hit = next((e for e in items if same(e, it)), None)
@@ -304,10 +331,11 @@ def build():
     pg_chapters = [c for sid, ch in syllabus_sections("clat_pg").items() for c in ch]
     for key, exam, code, year, label, real in (("ailetllm2022", "ailet", "2022llm", 2022, "LL.M.", 100), ("ailetllm2023", "ailet", "2023llm", 2023, "LL.M.", 100), ("ailetllm2024", "ailet", "2024llm", 2024, "LL.M.", 100),
                                                 ("ailetllm2025", "ailet", "2025llm", 2025, "LL.M.", 100), ("ailetllm2026", "ailet", "2026llm", 2026, "LL.M.", 100),
+                                                ("clatpg2019", "clat_pg", "2019", 2019, "", 100), ("clatpg2020", "clat_pg", "2020", 2020, "", 120), ("clatpg2021", "clat_pg", "2021", 2021, "", 120),
                                                 ("clatpg2022", "clat_pg", "2022", 2022, "", 120), ("clatpg2023", "clat_pg", "2023", 2023, "", 120),
                                                 ("clatpg2024", "clat_pg", "2024", 2024, "Set A", 120), ("clatpg2025", "clat_pg", "2025", 2025, "Set A", 120),
                                                 ("clatpg2026", "clat_pg", "2026", 2026, "Set A", 120)):
-        its = cd_items(key) + (cd_items(key + "b") if key == "clatpg2026" else [])
+        its = cd_items(key) + (cd_items(key + "b") if key == "clatpg2026" else []) + lb_items(key)
         if not its:
             continue
         if exam == "clat_pg":
