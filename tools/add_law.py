@@ -80,7 +80,7 @@ SUBJECTS = {
         ("Data Interpretation and Statistics", ["clat"], "Tables; Bar, line and pie charts; Mean, median and mode; Passage-based numerical data; Probability and permutations basics")]),
 }
 
-PG = ["clat_pg"]
+PG = ["clat_pg", "ailet"]  # AILET's LL.M. paper (100 MCQs from different branches of law) is practised through the same LL.B. subjects
 PG_SUBJECTS = {
     "lp-const": ("Constitutional Law", [
         ("Constitutional History, Making and Features", "Historical background and Acts before 1950; Constituent Assembly and drafting; Salient features and philosophy; Sources of the Constitution; Schedules and parts"),
@@ -264,6 +264,7 @@ def build():
     T["exam_syllabus"]["ailet"]["sections"][2]["chapters"].append("lw-leg/legal-principle-and-fact-application")
     pg_sections = [{"id": sid.removeprefix("lp-"), "name": byid[sid]["name"], "chapters": [f"{sid}/{c['id']}" for c in byid[sid]["chapters"]]} for sid in PG_SUBJECTS]
     T["exam_syllabus"]["clat_pg"] = {**SYL["clat_pg"], "sections": pg_sections}
+    T["exam_syllabus"]["ailet"]["sections"].append({"id": "llm", "name": "LL.M. paper: branches of law", "chapters": [c for sec in pg_sections for c in sec["chapters"]]})
     T["exams"]["clat_pg"] = "CLAT PG"
     TAXO.write_text(json.dumps(T, indent=1, ensure_ascii=False) + "\n")
     for s in new:
