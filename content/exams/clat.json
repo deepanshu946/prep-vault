@@ -1,6 +1,6 @@
 {
  "id": "clat",
- "name": "CLAT",
+ "name": "CLAT UG",
  "full_name": "Common Law Admission Test (UG)",
  "category": "Law",
  "purpose": "Admission to the 5-year integrated LL.B. programmes of the National Law Universities that take part in CLAT",
@@ -143,29 +143,26 @@
  },
  "selection_process": "Rank list by CLAT 2027 score (ties: Legal Aptitude marks, then age, then draw of lots). Seats are allotted by rank; admission is provisional until the allotted NLU verifies your documents and your 10+2 result.",
  "cutoff_notes": "There is no qualifying cut-off: seats are filled by rank. Closing ranks per NLU, programme and category change every round and every year. CLAT 2026 round-1 general-category closing ranks as reported by Careers360: NLSIU Bengaluru 101, NALSAR Hyderabad 148, WBNUJS Kolkata 284, NLU Jodhpur 310, NLIU Bhopal 432 (round 1, not final).",
- "pyq_availability": "Consortium posts sample papers and past question papers with answer keys on its site (login for sample); coaching mirrors (Getmyuni, Collegedunia) hold PDFs",
- "question_bank_fit": "Law - outside bio scope; would need Legal/GK taxonomy",
+ "pyq_availability": "The Consortium sells previous years' papers (Rs 500). On this site, year-wise CLAT UG papers come from HTML sources only (no PDF, no OCR).",
+ "question_bank_fit": "Own bank: five areas (English, Current Affairs/GK, Legal Reasoning, Logical Reasoning, Quantitative Techniques); shares English, GK and Logical Reasoning with AILET.",
  "extraction": {
-  "paper_access": "public PDFs (official) + mirrors",
+  "paper_access": "HTML pages only (no PDF, no OCR)",
   "pyq_papers": [],
   "question_formats": [
    "Passage-based MCQ"
   ],
-  "key_format": "Official key after objections; final key with result",
+  "key_format": "Answer and explanation on the same HTML page",
   "sample_or_mock_papers": [],
-  "chapter_tagging": "New subject taxonomy (English, GK, Legal, Logical, Quant)",
+  "chapter_tagging": "lw-eng, lw-gk, lw-leg, lw-log, lw-qt; see tools/add_law.py",
   "overlap_with": [
-   "ailet",
-   "cuet_ug"
+   "ailet"
   ],
-  "legal_notes": "Official papers only or mirrors of official papers; never copy coaching-site questions/solutions (tools/CONTENT_GUIDE.md rule 5).",
+  "legal_notes": "Prefer sources that reproduce the official paper; memory-based recollections are not used as PYQs.",
   "gotchas": [
-   "Passage-based: each question needs the passage context",
-   "Legal Qs need answer verification"
+   "Passage-based: each question needs its passage",
+   "Legal questions need answer checks against the passage rule"
   ],
-  "suggested_first_steps": [
-   "Download 2019-2026 papers + keys from consortiumofnlus.ac.in"
-  ]
+  "suggested_first_steps": []
  },
  "confidence": "high for dates, fees, eligibility, pattern and syllabus (Consortium CLAT 2027 pages and press release of 22 July 2026); closing ranks are round-1 figures from a secondary source",
  "sources": [

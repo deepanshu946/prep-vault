@@ -1,0 +1,118 @@
+{
+ "url": "https://edurev.in/test/66605",
+ "title": "6-Minute Test: Coding -Decoding",
+ "course": "CLAT Exam › CLAT Tests › Logical Reasoning for CLAT › 6-Minute Test: Coding -Decoding - CLAT MCQ",
+ "fetched": "2026-10-15",
+ "questions": [
+  {
+   "n": 1,
+   "stem": "What is the encoded form of the word “DATA” using the Archive Cipher?",
+   "options": [
+    "ADWH",
+    "IEXD",
+    "AFWI",
+    "DDWG"
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Step 1: Apply the Letter Shift Rule\nShift each letter of the word DATA forward by 3 positions in the English alphabet:\n D + 3 → G\n A + 3 → D\n T + 3 → W\n A + 3 → D\nThe shifted word is GDWD.\nStep 2: Apply the Consonant Swap Rule\nIdentify the consonants and vowels in the shifted word GDWD. The rule operates on the letters after the shift. In \"GDWD\", all the letters (G, D, W, and D) are consonants; there are no vowels.\nThe rule states to swap the first and last consonants while keeping any vowels in place.\n First consonant: G\n Last consonant: D (the fourth letter)\nSwapping G and D gives DDWG.\nTherefore, the encoded form of \"DATA\" is DDWG."
+  },
+  {
+   "n": 2,
+   "stem": "What is the decoded form of the message “WOHUD” received by Raj?",
+   "options": [
+    "CLOUD",
+    "ALERT",
+    "CHIEF",
+    "BRISK"
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "To decode the message WOHUD, we need to reverse the encoding steps of the Archive Cipher.\nStep 1: Reverse the Consonant Swap\nIn the received word WOHUD, identify the consonants and vowels:\n Vowels: O, U (these remain in place)\n Consonants: W, H, D\nThe cipher swapped the first and last consonants after the letter shift. To reverse this, we swap the first consonant (W) and the last consonant (D) back to their pre-swap positions.\nSwapping W and D gives the pre-swap shifted word: DOHUW.\nStep 2: Reverse the Letter Shift\nShift each letter of DOHUW backward by 3 positions in the alphabet to find the original letters:\n D − 3 → A\n O − 3 → L\n H − 3 → E\n U − 3 → R\n W − 3 → T\nCombining these letters gives the decoded word: ALERT."
+  },
+  {
+   "n": 3,
+   "stem": "What can be inferred about the archivists’ primary goal in designing the Archive Cipher?",
+   "options": [
+    "To create a cipher unbreakable by any means.",
+    "To compete with advanced encryption technologies.",
+    "To balance security with ease of use within their network.",
+    "To eliminate the need for contextual knowledge."
+   ],
+   "site_answer": [
+    2
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "The passage clearly states that the cipher ensures security and accessibility for a trusted network, emphasizing simplicity and efficiency , showing that usability and context-aware communication were key goals."
+  },
+  {
+   "n": 4,
+   "stem": "Which of the following weakens the critics’ argument that the Archive Cipher is vulnerable to pattern analysis?",
+   "options": [
+    "The cipher uses a fixed three-letter shift for all messages.",
+    "The cipher requires complex calculations for decoding.",
+    "The consonant swap rule is applied inconsistently.",
+    "The cipher is used only for brief, context-specific messages."
+   ],
+   "site_answer": [
+    3
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Critics argue predictability makes the cipher vulnerable. However, limited exposure through short, context-dependent messages reduces the chance of successful pattern detection, thereby weakening the criticism."
+  },
+  {
+   "n": 5,
+   "stem": "If the encoded word “BHI” is received, what does this suggest about the original word’s structure?",
+   "options": [
+    "It has no consonants.",
+    "It has at least two consonants.",
+    "It contains no vowels.",
+    "It is at least five letters long."
+   ],
+   "site_answer": [
+    1
+   ],
+   "images": [],
+   "stem_imgs": [],
+   "opt_imgs": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "explanation": "Since Rule 2 involves swapping the first and last consonants, the presence of such a transformation implies that the word had at least two consonants before encoding."
+  }
+ ]
+}

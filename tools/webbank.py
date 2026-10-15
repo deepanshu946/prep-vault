@@ -35,21 +35,25 @@ from weblib import SITES, candidates, gset  # noqa: E402
 TARGET = {"jam_bt": 5000, "gate_xl": 5000, "tifr": 10 ** 6, "jam_ph": 5000, "jam_cy": 5000, "jam_ma": 5000,
           "jam_ms": 5000, "jam_gg": 5000, "jam_en": 5000, "gate_cs": 5000, "gate_ec": 5000, "gatb": 5000,
           "jee_main": 10 ** 6, "jee_adv": 10 ** 6, "neet_pg": 10 ** 6, "cuet_ug": 10 ** 6, "cat": 10 ** 6,
-          "ssc_cgl": 10 ** 6, "ssc_je": 10 ** 6, "ca_foundation": 15000,
+          "ssc_cgl": 10 ** 6, "ssc_je": 10 ** 6, "ca_foundation": 15000, "clat": 10 ** 6, "clat_pg": 10 ** 6,
           "upsc_cse": 10 ** 6, "uppsc_pcs": 10 ** 6, "upsc_ese": 10 ** 6, "cds": 10 ** 6, "nda": 10 ** 6, "capf_ac": 10 ** 6, "afcat": 10 ** 6}  # no cap: take everything usable
 # "ssc_cgl" = the shared pool of the five general SSC exams (CGL, CHSL, CPO, GD, MTS: reasoning / maths / English / GA / computer), "ssc_je" = JE (+ engineering).
 # Both tag against their exam_syllabus; a question's exam_tags then come from the exams of the tagged CHAPTER (chapter_exams), not from the pool name.
 SSC = {"ssc_cgl", "ssc_je"}
+# Law pools (tools/add_law.py, tools/law_scrape.py): "clat" = every UG-style source (CLAT UG / AILET / SLAT / DU LLB ... : English, Current Affairs, Legal, Logical, Quant), "clat_pg" = LL.B.-subject law MCQs
+# (CLAT PG, LL.M. entrances, judiciary, AIBE, UGC NET Law). A question is tagged for the exams of its chapter that share the pool (LAW_SHARE): English / GK / Logical also serve AILET UG, the PG subjects AILET's LL.M. paper.
+LAW = {"clat", "clat_pg"}
+LAW_SHARE = {"clat": {"clat", "ailet"}, "clat_pg": {"clat_pg", "ailet"}}
 # Civil-services / defence pools (tools/add_defence.py): a source's pool is the exam it was written for; the question is tagged for the exams of its CHAPTER (chapter.exams) that share that
 # pool's difficulty tier: UPSC-level sources feed CSE / UPPSC / CAPF, defence-level sources (NDA / CDS / AFCAT) feed the defence exams; ESE and UPPSC-only stay alone.
 DEFENCE = {"upsc_cse", "uppsc_pcs", "upsc_ese", "cds", "nda", "capf_ac", "afcat"}
 # (uppsc_pcs also feeds upsc_cse: its sources are the UPSC-level NCERT / Laxmikanth / mock courses; the gs-up chapters stay UPPSC-only)
 DEFENCE_SHARE = {"upsc_cse": {"upsc_cse", "uppsc_pcs", "capf_ac"}, "uppsc_pcs": {"uppsc_pcs", "upsc_cse"}, "upsc_ese": {"upsc_ese"},
                  "nda": {"nda", "cds", "afcat", "capf_ac"}, "cds": {"nda", "cds", "afcat", "capf_ac"}, "afcat": {"nda", "cds", "afcat", "capf_ac"}, "capf_ac": {"nda", "cds", "afcat", "capf_ac", "upsc_cse", "uppsc_pcs"}}
-BULK = SSC | DEFENCE  # big pools: sketch-based near-duplicate check, keep-everything stem lengths, source explanations cleaned like SSC's
+BULK = SSC | DEFENCE | LAW  # big pools: sketch-based near-duplicate check, keep-everything stem lengths, source explanations cleaned like SSC's
 FIG = re.compile(r"\b(figure|diagram|graph|pedigree|picture|image|shown below|as shown|the above|table (below|given)|in the table|following (structure|scheme|curve|plot|table|reaction)|plot)\b", re.I)
 SUBJECT_MARGIN = 1.2
-SELF_TRAIN = {"jee_main", "jee_adv", "neet_pg", "cuet_ug", "ssc_cgl", "ssc_je"} | DEFENCE  # every question gets a tag: classify, retrain on its own most confident tags, repeat; tag_margin is kept per question
+SELF_TRAIN = {"jee_main", "jee_adv", "neet_pg", "cuet_ug", "ssc_cgl", "ssc_je"} | DEFENCE | LAW  # every question gets a tag: classify, retrain on its own most confident tags, repeat; tag_margin is kept per question
 EMBED_MARGIN = 0.1  # low bar (not the 1.15 96%-precision JEE calibration): prioritize volume over strictness per user direction
 OFF_SYLLABUS = {  # source-test title patterns that are NOT this exam's syllabus at all, per exam - exclusion only
     "jam_ma": [r"Trigonometric", r"Dimensional Geometry", r"Probability and Statistics", r"Vector Calculus"],
@@ -162,6 +166,8 @@ def entries(site, exam):
             continue
         if isinstance(q["key"], list) and not q["key"]:
             continue
+        if exam == "clat_pg" and NOT_LAW.search(q["stem"]):
+            continue  # English-language items inside the LL.B. subject courses (CLAT PG has no English section)
         if exam in DEFENCE and re.search(r"[\u0900-\u097F]", q["stem"] + "".join(q["options"])):
             continue  # Hindi-medium item: the bank is English, Hindi comes from the site's translate switch
         is_nat = not q["options"]
@@ -199,6 +205,8 @@ def _site_map(exam, kind):
 def _pyq_gold(exam):
     """Human-tagged PYQs of the same exam as extra training examples for the embedding tagger (JEE: ~4.5k)."""
     gold = []
+    if exam in LAW:  # the law PYQs are tagged by tools/law_tag.py from this very bank: they are not training data for it
+        return gold
     srcs = [exam] + (["jee_main"] if exam == "jee_adv" else [])  # same physics/chemistry/maths chapters
     for f in sorted(f for e in srcs for f in ((REPO / "content/pyq" / e).glob("*.json") if (REPO / "content/pyq" / e).exists() else [])):
         for q in json.loads(f.read_text())["questions"]:
@@ -355,7 +363,7 @@ def _audit(exam, pool, label_of, folds=5):
         for k, e in test:
             s_, c_ = (lab(e) + [None])[:2]
             x, y = r.get(k) or {}, c.get(k) or {}
-            ts, tc = (0.4, 0.6) if exam in DEFENCE else (0.5, 1.0)  # defence pools: stricter (EduRev topic labels of the mock-style courses are looser than SSC's)
+            ts, tc = (0.4, 0.6) if exam in DEFENCE or exam in LAW else (0.5, 1.0)  # defence pools: stricter (EduRev topic labels of the mock-style courses are looser than SSC's)
             if (x.get("chapter") and x["chapter"] != s_ and x.get("margin", 0) >= ts) or (c_ and y.get("chapter") and y["chapter"] != c_ and y.get("margin", 0) >= tc):
                 bad.add(k)
         print(f"{exam}: audit fold {f + 1}/{folds}: {len(bad)} flagged so far", file=sys.stderr)
@@ -408,6 +416,47 @@ TIFR_MIN_MARGIN = 0.6
 
 
 _PYQ_YEAR = re.compile(r"\b(?:JEE|NEET|AIEEE|AIPMT|IIT|GATE|JAM|CSIR|AIIMS|CBSE|CET|NET|UPSEE|BITSAT|TIFR)\b[^.\n]{0,30}\b(?:19|20)\d\d\b|[(\[]\s*(?:19|20)\d\d\s*[A-Za-z]?\s*(?:[-–,]\s*\d+\s*[Mm]arks?)?\s*[)\]]|\[\s*[A-Z]{2,}[A-Za-z.\- ]{0,22}[’']?\d{2,4}[A-Za-z ,\-0-9]*\]")
+
+
+# Law pools: the sources hold far more than a bank needs and are lopsided (the judiciary mocks alone are 44% criminal law). Each pool keeps about LAW_TOTAL questions split by the
+# paper's own blueprint: CLAT UG's five areas (120 questions: English 22-26, GK 28-32, Legal 28-32, Logical 22-26, Quant 10-14) and the 13 CLAT PG subjects (marks per subject as
+# guided by the Consortium's note and prep guides). A subject with less than its share gives all it has and the rest goes to the others in proportion; inside a subject the chapters
+# are filled evenly (_waterfill); inside a chapter the questions of the exam's own courses come first, then those with a source explanation, then the confident tags.
+LAW_TOTAL = {"clat": 7000, "clat_pg": 7000}
+LAW_WEIGHT = {"clat": {"lw-eng": 20, "lw-gk": 25, "lw-leg": 25, "lw-log": 20, "lw-qt": 10},
+              "clat_pg": {"lp-const": 22, "lp-juris": 12, "lp-admin": 6, "lp-contract": 9, "lp-tort": 6, "lp-family": 5, "lp-crim": 12, "lp-prop": 5, "lp-comp": 6, "lp-pil": 6,
+                          "lp-tax": 4, "lp-env": 6, "lp-labour": 5}}
+NOT_LAW = re.compile(r"(choose|select|pick) the (word|option|correct).{0,60}(similar|opposite) in meaning|\b(synonym|antonym)s?\b|grammatically (correct|incorrect)|spot the error|one[- ]word substitution|idiom", re.I)
+LAW_CORE = re.compile(r"CLAT|AILET", re.I)  # courses made for these exams (not the judiciary / AIBE / UGC NET mocks, which only fill the gaps)
+
+
+def _law_final(exam, tagged):
+    by_sub = {}
+    for e in tagged:
+        by_sub.setdefault(e[3].split("/")[0], []).append(e)
+    w, total = LAW_WEIGHT[exam], LAW_TOTAL[exam]
+    quota, left, open_ = {}, total, {k for k in by_sub if w.get(k)}
+    while open_:  # subjects short of their share give all they have; the rest is shared among the others by weight
+        wsum = sum(w[k] for k in open_)
+        short = {k for k in open_ if len(by_sub[k]) <= left * w[k] / wsum}
+        if not short:
+            quota.update({k: int(left * w[k] / wsum) for k in open_})
+            break
+        for k in short:
+            quota[k] = len(by_sub[k])
+            left -= len(by_sub[k])
+        open_ -= short
+    prio = lambda e: (not LAW_CORE.search(f"{e[2].get('label') or ''} {e[2].get('title') or ''}"), not e[2].get("explanation"), -e[2].get("_margin", 0))
+    out = []
+    for sub, items in by_sub.items():
+        chap = {}
+        for e in items:
+            chap.setdefault(e[3].rsplit("/", 1)[0], []).append(e)
+        take = _waterfill({c: len(v) for c, v in chap.items()}, quota.get(sub, 0))
+        for c, v in chap.items():
+            out += sorted(v, key=prio)[:take.get(c, 0)]
+    print(f"{exam}: law blueprint kept {len(out)} of {len(tagged)}: " + ", ".join(f"{k} {sum(1 for e in out if e[3].startswith(k + '/'))}/{len(v)}" for k, v in sorted(by_sub.items())), file=sys.stderr)
+    return out
 
 
 def _tifr_final(tagged):
@@ -578,6 +627,8 @@ def select(exam):
         tagged = _ssc_final(exam, tagged, prev)
     if exam == "tifr":
         tagged = _tifr_final(tagged)
+    if exam in LAW:
+        tagged = _law_final(exam, tagged)
     tagged.sort(key=lambda e: (e[1] not in curated or e[0] != "edurev",))  # curated first, stable otherwise
     chosen, per, cap, seen, seen_idx = [], {}, 10 ** 9, [], {}
     by_key, rank = {}, {}
@@ -727,6 +778,8 @@ def chapter_exams(exam, tag):
     s, c, _ = tag.split("/")
     if exam in DEFENCE:  # tools/add_defence.py: the chapter's exams that share this pool's difficulty tier (DEFENCE_SHARE)
         return sorted(e for e in CH_EXAMS[(s, c)] if e in DEFENCE_SHARE[exam]) or [exam]
+    if exam in LAW:
+        return sorted(e for e in CH_EXAMS[(s, c)] if e in LAW_SHARE[exam]) or [exam]
     if exam not in SSC:
         return [exam]
     return [e for e in CH_EXAMS[(s, c)] if e.startswith("ssc_")]

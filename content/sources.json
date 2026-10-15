@@ -3226,5 +3226,113 @@
    "bank/web_edurev/tifr_ph.json"
   ],
   "status": "live"
+ },
+ "bank_edurev_clat_pg": {
+  "kind": "bank",
+  "name": "EduRev CLAT PG / LL.M. law practice questions",
+  "paper_url": "https://edurev.in/clat-pg-exam",
+  "license": "Questions from EduRev tests and note pages listed for these exams (per-question source_url); answer key and explanation as published there, checked for consistency; excludes PYQs",
+  "builder": "tools/papers/bank_web_edurev_clat_pg.py",
+  "files": [
+   "bank/web_edurev/clat_pg_lp-admin.json",
+   "bank/web_edurev/clat_pg_lp-comp.json",
+   "bank/web_edurev/clat_pg_lp-const.json",
+   "bank/web_edurev/clat_pg_lp-contract.json",
+   "bank/web_edurev/clat_pg_lp-crim.json",
+   "bank/web_edurev/clat_pg_lp-env.json",
+   "bank/web_edurev/clat_pg_lp-family.json",
+   "bank/web_edurev/clat_pg_lp-juris.json",
+   "bank/web_edurev/clat_pg_lp-labour.json",
+   "bank/web_edurev/clat_pg_lp-pil.json",
+   "bank/web_edurev/clat_pg_lp-prop.json",
+   "bank/web_edurev/clat_pg_lp-tax.json",
+   "bank/web_edurev/clat_pg_lp-tort.json"
+  ],
+  "status": "live"
+ },
+ "pyq_law_clat": {
+  "kind": "pyq",
+  "exam": "clat",
+  "year": 2026,
+  "name": "CLAT UG past papers 2014-2026 (HTML question lists)",
+  "paper_url": "https://edurev.in/t/261777/x",
+  "key_url": "https://edurev.in/t/261777/x",
+  "license": "Question paper: Consortium of NLUs (CLAT UG 2014), a public exam. Text, keys and explanations as reproduced on the HTML pages listed in `sources`; no PDF or OCR used. Consortium of NLUs paper.",
+  "builder": "tools/papers/pyq_law_clat.py",
+  "files": [
+   "pyq/clat/2014.json",
+   "pyq/clat/2015.json",
+   "pyq/clat/2016.json",
+   "pyq/clat/2017.json",
+   "pyq/clat/2018.json",
+   "pyq/clat/2019.json",
+   "pyq/clat/2020.json",
+   "pyq/clat/2021.json",
+   "pyq/clat/2022.json",
+   "pyq/clat/2023.json",
+   "pyq/clat/2024.json",
+   "pyq/clat/2025.json",
+   "pyq/clat/2026.json"
+  ],
+  "status": "live"
+ },
+ "pyq_law_clat_pg": {
+  "kind": "pyq",
+  "exam": "clat_pg",
+  "year": 2026,
+  "name": "CLAT PG past papers 2019-2026 (HTML question lists)",
+  "paper_url": "https://www.legalbites.in/clat-pg-2019-solved-paper",
+  "key_url": "https://www.legalbites.in/clat-pg-2019-solved-paper",
+  "license": "Question paper: Consortium of NLUs (CLAT PG 2019), a public exam. Text, keys and explanations as reproduced on the HTML pages listed in `sources`; no PDF or OCR used. Consortium of NLUs paper.",
+  "builder": "tools/papers/pyq_law_clat_pg.py",
+  "files": [
+   "pyq/clat_pg/2019.json",
+   "pyq/clat_pg/2020.json",
+   "pyq/clat_pg/2021.json",
+   "pyq/clat_pg/2022.json",
+   "pyq/clat_pg/2023.json",
+   "pyq/clat_pg/2024.json",
+   "pyq/clat_pg/2025.json",
+   "pyq/clat_pg/2026.json"
+  ],
+  "status": "live"
+ },
+ "pyq_law_ailet": {
+  "kind": "pyq",
+  "exam": "ailet",
+  "year": 2026,
+  "name": "AILET past papers 2022-2026 (HTML question lists)",
+  "paper_url": "https://collegedunia.com/news/e-267-ailet-2022-ba-llb-question-paper-with-answer-key-pdfs-june-26",
+  "key_url": "https://collegedunia.com/news/e-267-ailet-2022-ba-llb-question-paper-with-answer-key-pdfs-june-26",
+  "license": "Question paper: National Law University, Delhi (AILET 2022), a public exam. Text, keys and explanations as reproduced on the HTML pages listed in `sources`; no PDF or OCR used. NLU Delhi paper.",
+  "builder": "tools/papers/pyq_law_ailet.py",
+  "files": [
+   "pyq/ailet/2022.json",
+   "pyq/ailet/2022llm.json",
+   "pyq/ailet/2023.json",
+   "pyq/ailet/2023llm.json",
+   "pyq/ailet/2024.json",
+   "pyq/ailet/2024llm.json",
+   "pyq/ailet/2025.json",
+   "pyq/ailet/2025llm.json",
+   "pyq/ailet/2026.json",
+   "pyq/ailet/2026llm.json"
+  ],
+  "status": "live"
+ },
+ "bank_edurev_clat": {
+  "kind": "bank",
+  "name": "EduRev CLAT UG / AILET practice questions (English, GK, Legal, Logical, Quant)",
+  "paper_url": "https://edurev.in/clat-ug-exam",
+  "license": "Questions from EduRev tests and note pages listed for these exams (per-question source_url); answer key and explanation as published there, checked for consistency; excludes PYQs",
+  "builder": "tools/papers/bank_web_edurev_clat.py",
+  "files": [
+   "bank/web_edurev/clat_lw-eng.json",
+   "bank/web_edurev/clat_lw-gk.json",
+   "bank/web_edurev/clat_lw-leg.json",
+   "bank/web_edurev/clat_lw-log.json",
+   "bank/web_edurev/clat_lw-qt.json"
+  ],
+  "status": "live"
  }
 }
