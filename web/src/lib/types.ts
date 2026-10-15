@@ -41,6 +41,8 @@ export interface Question {
   file?: string; meta?: Meta
   /** The server sent a stub instead of the question (not free, not unlocked): no stem/options/answer, only enough to draw a locked row. */
   locked?: boolean
+  /** A list row from the database: no written solution yet (schema.sql list_doc). Opening the question fetches the full one. */
+  slim?: boolean
 }
 
 export interface ContentFile { meta: Meta; questions: Question[] }

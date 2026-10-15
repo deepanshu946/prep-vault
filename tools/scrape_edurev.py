@@ -64,6 +64,8 @@ def scrape(tid):
         expl = (q.get("answerExplanation") or {}).get("text", "")
         row = {"n": i, "stem": text(q["text"]), "options": [text(o) for o in opts],
                "site_answer": [a.get("position") for a in acc], "images": imgs, "stem_imgs": stem_imgs, "opt_imgs": opt_imgs, "explanation": text(expl, tokens=False)}
+        if "<img" in expl:  # equations in explanations are images: keep them in place (⟦i⟧ tokens, `expl_imgs`); the plain `explanation` stays as it was
+            row["explanation_tok"], row["expl_imgs"] = text(expl), im(expl)
         if not opts:  # NAT (Numerical Answer Type): no options, the number is stated in the explanation
             m = re.search(r"correct answer is:?\s*(-?\d+\.?\d*)\s*(?:to\s*(-?\d+\.?\d*))?", expl, re.I)
             if m:

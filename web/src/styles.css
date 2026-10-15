@@ -648,7 +648,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .acct .avatar[aria-expanded="true"]{outline:2px solid var(--accent);outline-offset:2px}
 .acct-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:40;min-width:230px;
   background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);
-  padding:6px;display:flex;flex-direction:column;gap:2px}
+  padding:6px;display:flex;flex-direction:column;gap:2px;max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}
 .acct-who{display:flex;flex-direction:column;gap:2px;padding:9px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .acct-who b{font-size:14px}
 .acct-who span{font-size:12.5px;color:var(--muted);line-height:1.4}
@@ -1921,3 +1921,26 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 @media (min-width:1720px) and (min-height:501px){
   .ptool-row{grid-template-columns:fit-content(320px) minmax(220px,300px) auto minmax(0,1fr) auto auto;grid-template-areas:"title search presets . solved actions"}
 }
+
+/* Language button + hiding Google Translate's own banner/tooltip chrome */
+.lang-btn{font-size:13px;font-weight:600;line-height:1}
+body{top:0!important}
+.skiptranslate iframe,iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+html[lang=hi] body{font-family:'Instrument Sans','Noto Sans Devanagari',system-ui,sans-serif}
+
+/* Mocks toolbar: always ONE line on laptops/tablets: search | status tabs | (right) year + sort. The search box gives way first, then the status tabs scroll inside their own box. */
+@media (min-width:701px){
+  .ptool-row.mocks-row{display:flex;flex-wrap:nowrap;align-items:center;gap:12px}
+  .mocks-row .psearch{flex:1 1 220px;min-width:110px;max-width:300px;width:auto}
+  .mocks-row .presets{display:inline-flex;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+  .mocks-row .presets::-webkit-scrollbar{display:none}
+  .mocks-row .presets .chip{flex:none;padding:0 13px;white-space:nowrap}
+  .mocks-row .ptool-right{flex:none;margin-left:auto;flex-wrap:nowrap}
+}
+
+/* ---------- home: focus-exam sidebar ---------- */
+.sd-row{align-items:center}
+.sd-row>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.home-side .side-list .mono{white-space:nowrap}
+@media (min-width:901px){.home-side{position:sticky;top:calc(var(--hdr,56px) + 16px);align-self:start;max-height:calc(100vh - var(--hdr,56px) - 32px);overflow-y:auto}}

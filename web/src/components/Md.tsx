@@ -8,6 +8,8 @@ import { contentUrl } from '../lib/content'
 const remark = [remarkGfm, remarkMath], rehype = [rehypeKatex]
 const url = (u: string) => contentUrl(defaultUrlTransform(u))
 const components = {
+  // Google Translate must not touch maths: KaTeX renders letters and numbers that machine translation would mangle
+  span: ({ node, ...p }: any) => <span {...p} translate={String(p.className ?? '').includes('katex') ? 'no' : undefined} />,
   // a markdown image title is the figure's caption, shown right below the image: ![Figure 1](img/x.png "P-V diagram")
   img: (p: any) => p.title
     ? <span className="figcap"><img src={p.src} alt={p.alt ?? ''} loading="lazy" /><span className="cap">{p.title}</span></span>

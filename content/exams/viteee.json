@@ -3,26 +3,28 @@
  "name": "VITEEE",
  "full_name": "Vellore Institute of Technology Engineering Entrance Exam",
  "category": "Engineering",
- "purpose": "B.Tech admission to VIT Vellore, Chennai, Bhopal, AP",
+ "purpose": "Admission to the B.Tech programmes of VIT Vellore, Chennai, Andhra Pradesh (AP) and Bhopal",
  "conducting_body": "Vellore Institute of Technology (VIT)",
  "official_website": "https://viteee.vit.ac.in",
  "level": "UG entrance",
  "frequency": "Once a year",
- "mode": "CBT (remote/centre)",
+ "mode": "CBT",
  "languages": [
   "English"
  ],
  "approx_applicants": null,
  "seats_or_vacancies": null,
  "eligibility": {
-  "education": "Class 12 with PCM/PCB, 60% aggregate (verify)",
+  "education": "Class 12 with Physics, Chemistry and Mathematics (MPCEA paper): at least 60% aggregate in Mathematics, Physics and Chemistry and not less than 50% in Mathematics. PCB students and some biology-linked B.Tech programmes use the Biology paper (BPCEA). Improvement and private candidates may apply and show their mark sheet at counselling.",
   "age": null,
-  "attempts": null,
-  "nationality": null
+  "attempts": "Only one appearance in VITEEE per year; violating it cancels the application and admission",
+  "nationality": "Resident / non-resident Indian national, OCI or PIO holder"
  },
- "application_fee": "Not verified",
+ "application_fee": "Rs 1,350 for VITEEE-2026 (USD 90 for centres abroad); non-refundable, together with the counselling fee.",
  "pattern": {
-  "stages": null,
+  "stages": [
+   "One 2.5-hour computer-based test, then online counselling by rank"
+  ],
   "papers": [
    {
     "name": "VITEEE",
@@ -36,123 +38,372 @@
      "correct": 4,
      "wrong": -1,
      "unattempted": 0,
-     "notes": "New 2026 pattern (was +1, no negative before)"
+     "notes": "Questions marked for review score zero. English only."
     },
     "sections": [
      {
-      "name": "Mathematics/Biology",
+      "name": "Mathematics / Biology",
       "questions": 40,
       "marks": 160,
-      "notes": "split from older pattern; verify"
+      "notes": null
      },
      {
       "name": "Physics",
       "questions": 35,
       "marks": 140,
-      "notes": "verify"
+      "notes": null
      },
      {
       "name": "Chemistry",
       "questions": 35,
       "marks": 140,
-      "notes": "verify"
-     },
-     {
-      "name": "English",
-      "questions": 5,
-      "marks": 20,
-      "notes": "verify"
+      "notes": null
      },
      {
       "name": "Aptitude",
       "questions": 10,
       "marks": 40,
-      "notes": "verify"
+      "notes": null
+     },
+     {
+      "name": "English",
+      "questions": 5,
+      "marks": 20,
+      "notes": null
      }
     ]
    }
   ],
-  "notes": null
+  "notes": "Candidates choose MPCEA (Mathematics) or BPCEA (Biology) at application. A mock test for both is on the VITEEE site."
  },
  "syllabus": [
+  {
+   "section": "Mathematics (MPCEA)",
+   "units": [
+    {
+     "name": "Matrices and their Applications",
+     "topics": [
+      "Algebra of matrices, Determinants and its properties",
+      "Adjoint and inverse of a square matrix using determinants and elementary transformations",
+      "Rank, Test of consistency and solution of simultaneous linear equations up to three variables",
+      "Solution of Linear Programming problem in two Variables"
+     ]
+    },
+    {
+     "name": "Trigonometry and Complex Numbers",
+     "topics": [
+      "Fundamentals of Trigonometry, Trigonometric, inverse Trigonometric functions and their properties, heights and distances",
+      "Complex number system",
+      "conjugate, properties, ordered pair representation",
+      "Argand diagram, Algebra of complex numbers, modulus and argument (or polar form) of a complex number",
+      "Solution of polynomial equations",
+      "De Moivre’s theorem and its applications",
+      "Roots of a complex number",
+      "Cube and fourth roots"
+     ]
+    },
+    {
+     "name": "Analytical Geometry of two dimensions",
+     "topics": [
+      "Coordinate geometry",
+      "Equation of a straight line and family of straight lines",
+      "Properties Definition of a conic",
+      "general equation of a conic, classification with respect to the general equation of a conic and eccentricity",
+      "Equations of conic sections (parabola, ellipse and hyperbola) in standard forms and general forms",
+      "Directrix, Focus and Latus-rectum",
+      "parametric form of conics and chords",
+      "Tangents and normal’s",
+      "Cartesian form and parametric form",
+      "equation of chord of contact of tangents"
+     ]
+    },
+    {
+     "name": "Vector Algebra",
+     "topics": [
+      "Scalar Product and Vector product of two Vectors, properties and applications",
+      "Scalar and Vector triple product",
+      "Properties"
+     ]
+    },
+    {
+     "name": "Analytical Geometry of Three Dimensions",
+     "topics": [
+      "Coordinates of a point in space, the distance between two points, section formula, directions ratios and direction cosines, the angle between two intersecting lines",
+      "Skew lines, the shortest distance between them and its equation",
+      "Equations of a line and a plane in different forms, the intersection of a line and a plane, coplanar lines"
+     ]
+    },
+    {
+     "name": "Differential Calculus",
+     "topics": [
+      "Limits, continuity and differentiability of functions",
+      "properties",
+      "applications: tangent, normal and angle between curves",
+      "Mean value theorem",
+      "Rolle’s Theorem, Lagrange Mean Value Theorem, Taylor’s and Maclaurin’s series, stationary points, increasing, minima of decreasing, maxima, functions of one variable, concavity and points of inflexion-Errors and approximations"
+     ]
+    },
+    {
+     "name": "Integral Calculus and its Applications",
+     "topics": [
+      "Simple definite integrals",
+      "fundamental theorems of calculus, properties of definite integrals, Reduction formulae",
+      "Area of bounded regions, length of the curves"
+     ]
+    },
+    {
+     "name": "Differential Equations",
+     "topics": [
+      "Differential equations",
+      "formation, order and degree",
+      "Solution of first order differential equations: Variables separable, Homogeneous, Linear equations and applications"
+     ]
+    },
+    {
+     "name": "Probability and Distributions",
+     "topics": [
+      "Basics of Probability",
+      "Axioms",
+      "Addition law",
+      "Conditional probability",
+      "Multiplicative law",
+      "Baye’s Theorem",
+      "Random variables",
+      "probability density function, distribution functions, mathematical expectation, variance",
+      "Discrete distributions: Binomial and Poisson"
+     ]
+    },
+    {
+     "name": "Discrete Mathematics",
+     "topics": [
+      "Sets",
+      "Relations",
+      "Functions",
+      "Binary Operations",
+      "Sequence and series (AP, GP, HP)",
+      "Binomial Theorem",
+      "Counting Techniques Mathematical logic",
+      "logical statements, connectives, truth tables, logical equivalence, tautology, contradiction. "
+     ]
+    }
+   ]
+  },
   {
    "section": "Physics",
    "units": [
     {
-     "name": "Units & measurements",
-     "topics": []
-    },
-    {
-     "name": "Kinematics",
-     "topics": []
-    },
-    {
-     "name": "Laws of motion & friction",
-     "topics": []
-    },
-    {
-     "name": "Work, energy, power",
-     "topics": []
-    },
-    {
-     "name": "Rotational motion",
-     "topics": []
-    },
-    {
-     "name": "Gravitation",
-     "topics": []
-    },
-    {
-     "name": "Properties of solids & fluids",
-     "topics": []
-    },
-    {
-     "name": "Thermodynamics & kinetic theory",
-     "topics": []
-    },
-    {
-     "name": "Oscillations & waves",
-     "topics": []
+     "name": "Mechanics and Properties of Matter",
+     "topics": [
+      "Law of conservation of linear momentum and its applications",
+      "Static and kinetic friction",
+      "laws of friction",
+      "rolling friction Work done by a constant force and a variable force",
+      "kinetic energy",
+      "work-energy theorem",
+      "power",
+      "Conservative forces: conservation of mechanical energy (kinetic and potential energies)",
+      "non-conservative forces: motion in a vertical circle",
+      "elastic and inelastic collisions",
+      "Elastic behaviour",
+      "Stress-strain relationship",
+      "Hooke's law",
+      "Young's modulus",
+      "bulk modulus",
+      "shear modulus of rigidity",
+      "Poisson's ratio",
+      "elastic energy",
+      "Viscosity",
+      "Stokes' law",
+      "terminal velocity",
+      "streamline and turbulent flow",
+      "critical velocity",
+      "Bernoulli's theorem and its applications",
+      "Heat and Thermodynamics: Zeroeth law of thermodynamics- Temperature",
+      "First law of thermodynamics- Internal energy-Heat-Work-Isothermal and Adiabatic processes",
+      "Second law of thermodynamics- Reversible and Irreversible processes",
+      "Thermal expansion- Heat Capacity- Cp, Cv",
+      "latent heat, Qualitative idea of Blackbody radiation: Wein's displacement law- Stefan's law"
+     ]
     },
     {
      "name": "Electrostatics",
-     "topics": []
+     "topics": [
+      "Charges and their conservation",
+      "Coulomb’s law",
+      "superposition principle",
+      "Electric field",
+      "electric field due to a point charge, electric field lines",
+      "electric dipole, electric field intensity due to a dipole",
+      "behaviour of a dipole in a uniform electric field",
+      "Electric potential",
+      "potential difference- electric potential due to a point charge and dipole",
+      "equipotential surfaces",
+      "electrical potential energy of a system of two point charges",
+      "Electric flux-Gauss’s law and its applications",
+      "Electrostatic induction-capacitor and capacitance",
+      "dielectrics- electric polarisation",
+      "parallel plate capacitor with and without dielectric",
+      "applications of capacitor",
+      "energy stored in a capacitor",
+      "Capacitors in series and in parallel",
+      "Van de Graaff generator"
+     ]
     },
     {
-     "name": "Current electricity",
-     "topics": []
+     "name": "Current Electricity & Magnetic Effects of Electric Current",
+     "topics": [
+      "Electric Current",
+      "drift velocity and mobility and their relation with electric current",
+      "Ohm’s law, electrical resistance",
+      "V-I characteristics",
+      "electrical resistivity and conductivity-classification of materials in terms of conductivity",
+      "Carbon resistors",
+      "colour code for carbon resistors",
+      "combination of resistors",
+      "series and parallel",
+      "temperature dependence of resistance",
+      "internal resistance of a cell",
+      "potential difference and emf of a cell",
+      "combinations of cells in series and in parallel",
+      "Kirchoff’s law",
+      "Wheatstone’s Bridge and its application",
+      "Metrebridge",
+      "special case of Wheatstone bridge",
+      "Potentiometer principle",
+      "comparing the emf of two cells",
+      "Magnetic effect of electric current",
+      "Concept of magnetic field",
+      "Oersted’s experiment",
+      "Biot- Savart law- Magnetic field due to a current carrying straight wire and circular coil",
+      "Tangent galvanometer",
+      "Bar magnet as an equivalent solenoid",
+      "magnetic field lines",
+      "Ampere’s circuital law and its application",
+      "Force on a moving charge in uniform magnetic field and electric field",
+      "cyclotron",
+      "Force on current carrying conductor in a uniform magnetic field",
+      "Forces between two parallel current carrying conductors",
+      "definition of ampere",
+      "Torque experienced by a current loop in a uniform magnetic field",
+      "moving coil galvanometer",
+      "conversion to ammeter and voltmeter",
+      "current loop as a magnetic dipole",
+      "Magnetic dipole moment of a revolving electron"
+     ]
     },
     {
-     "name": "Magnetic effects & magnetism",
-     "topics": []
-    },
-    {
-     "name": "EMI & AC",
-     "topics": []
-    },
-    {
-     "name": "EM waves",
-     "topics": []
+     "name": "Electromagnetic Induction and Alternating Current",
+     "topics": [
+      "Electromagnetic induction",
+      "Faraday’s law",
+      "induced emf and current",
+      "Lenz’s law",
+      "Self induction",
+      "Mutual induction",
+      "self inductance of a long solenoid",
+      "mutual inductance of two long solenoids",
+      "Methods of inducing emf",
+      "(i) by changing magnetic induction (ii) by changing area enclosed by the coil and (iii) by changing the orientation of the coil",
+      "AC generator",
+      "(Single phase, three phase)",
+      "Eddy current",
+      "applications",
+      "transformer",
+      "Alternating current",
+      "AC circuit with resistance",
+      "AC circuit with inductor",
+      "AC circuit with capacitor",
+      "LCR series circuit",
+      "Resonance and Q",
+      "factor",
+      "power in AC circuits"
+     ]
     },
     {
      "name": "Optics",
-     "topics": []
+     "topics": [
+      "Reflection of light, spherical mirrors, mirror formula",
+      "Refraction of light, total internal reflection and its applications, refraction at spherical surfaces, lenses, thin lens formula, lens maker’s formula",
+      "Magnification, power of a lens, Resolving power, combination of thin lenses in contact, combination of a lens and a mirror",
+      "Refraction and dispersion of light through a prism",
+      "Wavefront and Huygens’s principle",
+      "Reflection, total internal reflection and refraction of plane wave at a plane surface using wavefronts",
+      "Interference",
+      "Young’s double slit experiment and expression for fringe width",
+      "coherent source",
+      "Formation of colours in thin films",
+      "Newton’s rings",
+      "Diffraction",
+      "differences between interference and diffraction of light",
+      "Polarisation of light waves",
+      "polarisation by reflection",
+      "Brewster’s law",
+      "double refraction",
+      "nicol prism",
+      "uses of plane polarised light"
+     ]
     },
     {
-     "name": "Dual nature of matter",
-     "topics": []
+     "name": "Dual Nature of Radiation, Atomic & Nuclear Physics",
+     "topics": [
+      "Displacement current",
+      "Electromagnetic waves and their characteristics",
+      "Transverse nature of electromagnetic waves",
+      "Electromagnetic spectrum",
+      "Photoelectric effect",
+      "Light waves and photons",
+      "particle nature of light",
+      "photocells and their applications",
+      "Atomic structure",
+      "discovery of the electron",
+      "specific charge (Thomson’s method) and charge of the electron (Millikan’s oil drop method)",
+      "alpha scattering",
+      "Rutherford’s atom model",
+      "Nuclear properties",
+      "nuclear radii, masses, binding energy, density, charge",
+      "isotopes, isobars and isotones",
+      "nuclear mass defect",
+      "binding energy",
+      "stability of nuclei Nature of nuclear forces",
+      "Radioactivity",
+      "alpha, beta and gamma radiations and their properties",
+      "Radioactive decay law",
+      "half life",
+      "mean life",
+      "artificial radioactivity",
+      "radio isotopes",
+      "effects and uses",
+      "Radio carbon dating",
+      "Nuclear fission",
+      "chain reaction",
+      "atom bomb",
+      "nuclear reactor",
+      "nuclear fusion"
+     ]
     },
     {
-     "name": "Atoms & nuclei",
-     "topics": []
-    },
-    {
-     "name": "Semiconductor electronics",
-     "topics": []
-    },
-    {
-     "name": "Experimental skills",
-     "topics": []
+     "name": "Semiconductor Devices and their Applications",
+     "topics": [
+      "Semiconductor basics",
+      "energy bands in solids: difference between metals, insulators and semiconductors",
+      "semiconductor doping",
+      "Intrinsic and Extrinsic semiconductors",
+      "Formation of P-N Junction",
+      "Barrier potential and depletion layer-P-N Junction diode",
+      "Forward and reverse bias characteristics",
+      "diode as a rectifier",
+      "Zener diode- LED",
+      "Junction transistors",
+      "characteristics",
+      "transistor as a switch",
+      "transistor as an amplifier",
+      "transistor as an oscillator",
+      "Logic gates",
+      "NOT, OR, AND, EXOR using discrete components",
+      "NAND and NOR gates as universal gates",
+      "De Morgan’s theorem",
+      "Laws and theorems of Boolean algebra. "
+     ]
     }
    ]
   },
@@ -160,187 +411,370 @@
    "section": "Chemistry",
    "units": [
     {
-     "name": "Some basic concepts / mole concept",
-     "topics": []
+     "name": "Physical Chemistry",
+     "topics": [
+      "Atomic Structure",
+      "Bohr’s atomic model-Sommerfeld’s extension of atomic structure",
+      "Electronic configuration and Quantum numbers",
+      "Shapes of s, p, d, f orbitals",
+      "Pauli’s exclusion principle",
+      "Hund’s Rule of maximum multiplicity- Aufbau principle",
+      "Emission and absorption spectra, line and band spectra",
+      "Hydrogen spectrum",
+      "Lyman, Balmer, Paschen, Brackett and Pfund series",
+      "de Broglie’s theory",
+      "Heisenberg’s uncertainty principle",
+      "wave nature of electron",
+      "Schrodinger wave equation (No derivation)",
+      "Eigen values and eigen functions",
+      "Chemical bonding and hybridization of atomic orbitals involving s, p and d orbitals",
+      "Thermodynamics, Chemical Equilibrium and Chemical Kinetics",
+      "I and II Laws of thermodynamics",
+      "spontaneous and non-spontaneous processes, entropy, Gibb’s free energy",
+      "Standard Gibbs free energy change (ΔG0) and chemical equilibrium",
+      "significance of entropy",
+      "Rate of a chemical reaction, factors affecting rates of reaction: concentration, temperature, pressure and catalyst",
+      "Law of mass action",
+      "Le Chatelier’s principle, applications of chemical equilibrium",
+      "Rate expression, order, and molecularity of reactions, zero order, first order and pseudo first order reaction",
+      "half-life period",
+      "Determination of rate constant and order of reaction",
+      "Temperature dependence of rate constant",
+      "Arrhenius equation, activation energy and its calculation",
+      "elementary concept of collision theory of bimolecular gaseous reactions",
+      "Solutions",
+      "Colligative properties of dilute solutions",
+      "Different methods for expressing the concentration of solution",
+      "molality, molarity, mole fraction, percentage, the vapour pressure of solutions and Raoult's Law",
+      "Ideal and non-ideal solutions, vapour pressure",
+      "composition, plots for ideal and non-ideal solutions"
+     ]
     },
     {
-     "name": "Atomic structure",
-     "topics": []
+     "name": "Inorganic and Material Chemistry",
+     "topics": [
+      "The s-block elements",
+      "properties and chemical reactivity of alkali and alkaline earth metals The p-block elements",
+      "Phosphorous compounds: PCl3, PCl5",
+      "Oxides, Hydrogen halides, Inter-halogen compounds and Xenon fluoride compounds General characteristics of d",
+      "block elements",
+      "Electronic Configuration",
+      "Oxidation states of first row transition elements and their colours",
+      "Occurrence and principles of extraction: Copper, Silver, Gold and Zinc",
+      "Preparation and properties of CuSO4, AgNO3 and K2Cr2O7",
+      "Lanthanides",
+      "Introduction, electronic configuration, general characteristics, oxidation state",
+      "lanthanide contraction, uses, brief comparison of Lanthanides and Actinides Introduction to coordination chemistry",
+      "IUPAC nomenclature of mononuclear coordination compounds",
+      "Isomerism, Geometrical isomerism in 4-coordinate, 6-coordinate complexes",
+      "Theories on coordination compounds",
+      "Werner’s theory (brief), Valence Bond theory",
+      "Uses of coordination compounds",
+      "Bioinorganic compounds (Haemoglobin and chlorophyll)",
+      "Solid-State Chemistry",
+      "Lattice",
+      "unit cell, systems, types of crystals, packing in solids",
+      "Ionic crystals",
+      "Imperfections in solids",
+      "point defects, X-Ray diffraction",
+      "Electrical Property, Amorphous solids (elementary ideas only) Surface Chemistry",
+      "Adsorption- physisorption and chemisorption",
+      "Catalysis",
+      "homogeneous and heterogeneous catalysis"
+     ]
     },
     {
-     "name": "Chemical bonding & molecular structure",
-     "topics": []
+     "name": "Analytical Chemistry",
+     "topics": [
+      "Electrochemistry",
+      "Redox reactions",
+      "Theory of electrical conductance",
+      "metallic and electrolytic conductance",
+      "Faraday’s laws",
+      "theory of strong electrolytes",
+      "Specific resistance, specific conductance, equivalent and molar conductance",
+      "Variation of conductance with dilution",
+      "Kohlrausch’s Law",
+      "Ionic product of water, pH, and pH– buffer solutions",
+      "use of pH values",
+      "Cells",
+      "Electrodes and electrode potentials",
+      "construction of cell, EMF values and standard electrode potentials, Nernst equation and its application to chemical cells",
+      "Relation between Gibbs energy change and EMF of a cell, dry cell, electrolytic cells and Galvanic cells",
+      "lead accumulator",
+      "Fuel cells, Corrosion, and its prevention",
+      "Environmental Chemistry",
+      "Environmental pollution",
+      "Atmospheric, water and soil"
+     ]
     },
     {
-     "name": "Chemical thermodynamics",
-     "topics": []
+     "name": "Basic Principles of Organic Chemistry",
+     "topics": [
+      "Carbon",
+      "tetravalency, hybridization",
+      "Classification of organic compounds",
+      "functional groups",
+      "Homologous series",
+      "Nomenclature (IUPAC)",
+      "Homolytic and heterolytic bond cleavage",
+      "carbocations, carbanions and free radicals",
+      "electrophiles and nucleophiles",
+      "Inductive effect, electromeric effect, resonance and hyperconjugation",
+      "Common organic reactions",
+      "Substitution, addition, elimination and rearrangement Isomerism in Organic Compounds: Definition, Classification",
+      "structural isomerism, stereo isomerism",
+      "geometrical and optical isomerism",
+      "Optical activity",
+      "chirality",
+      "compounds containing chiral centres",
+      "R, S notation, D, L notation",
+      "Detection of the functional groups in organic compounds: Hydroxyl (alcoholic and phenolic), carbonyl (aldehyde and ketones) carboxyl and amino groups"
+     ]
     },
     {
-     "name": "Solutions",
-     "topics": []
+     "name": "Properties and Chemistry of Functionalized Organic Compounds",
+     "topics": [
+      "Alcohols and Ethers",
+      "Nomenclature of alcohols",
+      "Classification of alcohols",
+      "distinction between 1°, 2° and 3° alcohols",
+      "General methods of preparation of primary alcohols, properties",
+      "Methods of preparation of dihydric alcohols: Glycol",
+      "Properties",
+      "Uses",
+      "Methods of preparation of trihydric alcohols",
+      "Properties",
+      "Uses",
+      "Aromatic alcohols",
+      "preparation and properties of phenols and benzyl alcohol",
+      "Ethers",
+      "Nomenclature of ethers",
+      "general methods of preparation of aliphatic ethers",
+      "Properties",
+      "Uses",
+      "Aromatic ethers",
+      "Preparation of Anisole",
+      "Uses Carbonyl Compounds",
+      "Nomenclature of carbonyl compounds",
+      "Comparison of aldehydes and ketones",
+      "General methods of preparation of aldehydes",
+      "Properties",
+      "Uses",
+      "Aromatic aldehydes",
+      "Preparation of benzaldehyde",
+      "Properties and Uses",
+      "Ketones",
+      "general methods of preparation of aliphatic ketones (acetone)",
+      "Properties",
+      "Uses",
+      "Aromatic ketones",
+      "preparation of acetophenone",
+      "Properties",
+      "Uses, preparation of benzophenone",
+      "Properties",
+      "Name reactions",
+      "Clemmensen reduction, Wolff",
+      "Kishner reduction, Cannizzaro reaction, Claisen Schmidt reaction, Benzoin Condensation, Aldol Condensation",
+      "Preparation and applications of Grignard reagents",
+      "Carboxylic Acids and their derivatives",
+      "Nomenclature",
+      "Preparation of aliphatic monocarboxylic acids",
+      "formic acid",
+      "Properties",
+      "Uses",
+      "Monohydroxy mono carboxylic acids",
+      "Lactic acid",
+      "Synthesis of lactic acid",
+      "Aliphatic dicarboxylic acids",
+      "Preparation of oxalic and succinic acids",
+      "Aromatic acids: Benzoic and Salicylic acids",
+      "Properties",
+      "Uses",
+      "Derivatives of carboxylic acids",
+      "acetyl chloride (CH3COCl)",
+      "Preparation",
+      "Properties",
+      "Uses",
+      "Preparation of acetamide, Properties",
+      "acetic anhydride",
+      "Preparation, Properties",
+      "Preparation of esters",
+      "methyl acetate",
+      "Properties"
+     ]
     },
     {
-     "name": "Equilibrium (chemical & ionic)",
-     "topics": []
+     "name": "Organic Nitrogen Compounds",
+     "topics": [
+      "Organic Nitrogen Compounds",
+      "Aliphatic nitro compounds",
+      "Preparation of aliphatic nitroalkanes",
+      "Properties",
+      "Uses",
+      "Aromatic nitro compounds",
+      "Preparation",
+      "Properties",
+      "Uses",
+      "Distinction between aliphatic and aromatic nitro compounds",
+      "Amines",
+      "aliphatic amines",
+      "General methods of preparation",
+      "Properties",
+      "Distinction between 1°, 2° and 3° amines",
+      "Aromatic amines",
+      "Synthesis of benzylamine",
+      "Properties, Aniline",
+      "Preparation",
+      "Properties",
+      "Uses",
+      "Differences between aliphatic and aromatic amines",
+      "Aliphatic nitriles",
+      "Preparation",
+      "properties",
+      "Uses",
+      "Diazonium salts",
+      "Preparation of benzene diazonium chloride",
+      "Properties"
+     ]
     },
     {
-     "name": "Redox & electrochemistry",
-     "topics": []
-    },
-    {
-     "name": "Chemical kinetics",
-     "topics": []
-    },
-    {
-     "name": "Periodic table & periodicity",
-     "topics": []
-    },
-    {
-     "name": "s-, p-, d- and f-block elements",
-     "topics": []
-    },
-    {
-     "name": "Coordination compounds",
-     "topics": []
-    },
-    {
-     "name": "Basic principles & hydrocarbons (organic)",
-     "topics": []
-    },
-    {
-     "name": "Haloalkanes/haloarenes, alcohols, phenols, ethers",
-     "topics": []
-    },
-    {
-     "name": "Aldehydes, ketones, carboxylic acids",
-     "topics": []
-    },
-    {
-     "name": "Amines & nitrogen compounds",
-     "topics": []
-    },
-    {
-     "name": "Biomolecules, polymers, everyday chemistry",
-     "topics": []
-    },
-    {
-     "name": "Practical chemistry / qualitative analysis",
-     "topics": []
+     "name": "Biomolecules and Polymers",
+     "topics": [
+      "Carbohydrates",
+      "Distinction between sugars and non-sugars, structural formulae of glucose, fructose, and sucrose, with their linkages, invert sugar",
+      "definition, examples of oligo and polysaccharides Amino acids and Proteins",
+      "Classification of amino acids with examples, Peptides",
+      "properties of peptide bond",
+      "Proteins",
+      "primary, secondary, tertiary and quaternary structure (qualitative idea only), denaturation of proteins, enzymes Lipids",
+      "Definition, classification with examples, difference between fats, oils, and waxes",
+      "Nucleic acids",
+      "Chemical constitution of DNA and RNA Polymers",
+      "Classification",
+      "Natural and synthetic, methods of polymerization (addition and condensation), copolymerization",
+      "Some important polymers: natural and synthetic like polythene, nylon, polyesters, Bakelite, rubber",
+      "Biodegradable and non-biodegradable polymers. "
+     ]
     }
    ]
   },
   {
-   "section": "Mathematics",
+   "section": "Biology (BPCEA, in place of Mathematics)",
    "units": [
     {
-     "name": "Sets, relations, functions",
-     "topics": []
+     "name": "Taxonomy",
+     "topics": [
+      "Need for classification",
+      "three domains of life",
+      "Linnaean, Whittaker, Bentham and Hooker systems of classification",
+      "Salient features and classification of non-chordates up to phyla levels and chordates up to class levels",
+      "Morphology and anatomy of flowering plants",
+      "Structural organization in insects (cockroach)"
+     ]
     },
     {
-     "name": "Complex numbers & quadratic equations",
-     "topics": []
-    },
-    {
-     "name": "Matrices & determinants",
-     "topics": []
-    },
-    {
-     "name": "Permutations, combinations, binomial theorem",
-     "topics": []
-    },
-    {
-     "name": "Sequences & series",
-     "topics": []
-    },
-    {
-     "name": "Trigonometry",
-     "topics": []
-    },
-    {
-     "name": "Limits, continuity, differentiability",
-     "topics": []
-    },
-    {
-     "name": "Differentiation applications",
-     "topics": []
-    },
-    {
-     "name": "Integral calculus",
-     "topics": []
-    },
-    {
-     "name": "Differential equations",
-     "topics": []
-    },
-    {
-     "name": "Coordinate geometry (straight line, circle, conics)",
-     "topics": []
-    },
-    {
-     "name": "3D geometry & vectors",
-     "topics": []
-    },
-    {
-     "name": "Statistics & probability",
-     "topics": []
-    }
-   ]
-  },
-  {
-   "section": "Biology",
-   "units": [
-    {
-     "name": "Diversity of living world",
-     "topics": []
-    },
-    {
-     "name": "Structural organisation in plants & animals",
-     "topics": []
-    },
-    {
-     "name": "Cell structure & function",
-     "topics": []
-    },
-    {
-     "name": "Plant physiology",
-     "topics": []
-    },
-    {
-     "name": "Human physiology",
-     "topics": []
+     "name": "Cell and Molecular Biology",
+     "topics": [
+      "Cell theory",
+      "Prokaryotic cell and it’s ultrastructure",
+      "Eukaryotic cell- cell wall, cell membrane, cytoskeleton, nucleus, chloroplast, mitochondria, endoplasmic reticulum, Golgi bodies, ribosomes, lysosomes, vacuoles and centrosomes",
+      "Cell cycle and division",
+      "amitosis, mitosis and meiosis",
+      "Search for genetic material",
+      "structure of DNA and RNA",
+      "replication, transcription, genetic code, translation, splicing, gene expression and regulation (lac operon) and DNA repair"
+     ]
     },
     {
      "name": "Reproduction",
-     "topics": []
+     "topics": [
+      "Asexual reproduction",
+      "binary fission, sporulation, budding, gemmule formation and fragmentation, Vegetative propagation in plants",
+      "Sexual reproduction in flowering plants",
+      "structure of flowers",
+      "Pollination, fertilization, development of seeds and fruits, seed dispersal, apomixis, parthenocarpy and poly-embryony",
+      "Human reproductive system",
+      "Gametogenesis, menstrual cycle, fertilization, implantation, embryo development upto blastocyst formation, pregnancy, parturition and lactation",
+      "Assisted reproductive technologies"
+     ]
     },
     {
-     "name": "Genetics & evolution",
-     "topics": []
+     "name": "Genetics and evolution",
+     "topics": [
+      "Chromosomes",
+      "structure and types, linkage and crossing over, recombination of chromosomes, mutation and chromosomal aberrations",
+      "Mendelian inheritance, chromosomal theory of inheritance, deviation from Mendelian ratio (incomplete dominance, co-dominance, multiple allelism, pleiotrophy), sex linked inheritance and sex determination in humans",
+      "Darwinism, neo Darwinism, Hardy and Weinberg’s principle and factors affecting the equilibrium: selection, mutation, migration and random genetic drift"
+     ]
     },
     {
-     "name": "Biology & human welfare",
-     "topics": []
+     "name": "Human health and diseases",
+     "topics": [
+      "Pathogens, parasites causing human diseases (malaria, dengue, chickengunia, filariasis, COVID, ascariasis, typhoid, pneumonia, common cold, amoebiasis, ring worm) and their control",
+      "Basic concepts of immunology, vaccines, antibiotics, cancer, HIV and AIDS",
+      "Adolescence, drug and alcohol abuse"
+     ]
     },
     {
-     "name": "Biotechnology",
-     "topics": []
+     "name": "Biochemistry",
+     "topics": [
+      "Structure and function of carbohydrates, lipids and proteins",
+      "Enzymes",
+      "types, properties and enzyme action",
+      "Metabolism",
+      "glycolysis, fermentation and Kreb’s cycle"
+     ]
     },
     {
-     "name": "Ecology & environment",
-     "topics": []
-    }
-   ]
-  },
-  {
-   "section": "English",
-   "units": [
-    {
-     "name": "Grammar & usage",
-     "topics": []
+     "name": "Plant physiology",
+     "topics": [
+      "Movement of water, food, nutrients, gases and minerals",
+      "Passive diffusion, facilitated diffusion, and active transport",
+      "Imbibition, osmosis, apoplast and symplast transport and guttation",
+      "Macro and micronutrients and their deficiency symptoms",
+      "Transpiration, photosynthesis (light and dark reactions) and electron transport chain",
+      "Hormones and growth regulators, photo- periodism and vernalization",
+      "Nitrogen cycle and biological nitrogen fixation"
+     ]
     },
     {
-     "name": "Comprehension",
-     "topics": []
+     "name": "Human physiology",
+     "topics": [
+      "Digestion and absorption, breathing and respiration, body fluids and circulation, excretory system, endocrine system, nervous system, skeletal and muscular systems",
+      "Locomotion and movement, growth, aging and death",
+      "Hormones",
+      "types of hormones, functions and disorders"
+     ]
+    },
+    {
+     "name": "Biotechnology and its applications",
+     "topics": [
+      "Recombinant DNA technology, applications in health, agriculture and industries",
+      "genetically modified organisms",
+      "Human insulin, vaccine and antibiotic production",
+      "Stem cell technology and gene therapy",
+      "Apiculture and animal husbandry",
+      "Plant breeding, tissue culture, single cell protein, fortification, Bt crops and transgenic animals",
+      "Microbes in food processing, sewage treatment, waste management and energy generation",
+      "Biocontrol agents and biofertilizers",
+      "Bio- safety issues, biopiracy and patents",
+      "Human and rice genome projects",
+      "DNA fingerprinting"
+     ]
+    },
+    {
+     "name": "Biodiversity, ecology and environment",
+     "topics": [
+      "Ecosystems: components, types, pyramids, nutrient cycles (carbon and phosphorous), ecological succession and energy flow in an ecosystem",
+      "Biodiversity",
+      "concepts, patterns, importance, conservation, hot spots, endangered organisms, extinction, Red data book, botanical gardens, national parks, sanctuaries, museums, biosphere reserves and Ramsar sites",
+      "Environmental issues: pollution and its control",
+      "Solid and radioactive waste management",
+      "Climate change impact and its mitigation",
+      "Population attributes",
+      "growth, birth and death rate and age distribution. "
+     ]
     }
    ]
   },
@@ -348,29 +782,94 @@
    "section": "Aptitude",
    "units": [
     {
-     "name": "Numerical & logical reasoning",
-     "topics": []
+     "name": "Data Interpretation",
+     "topics": [
+      "Tabular chart",
+      "Pie chart",
+      "Bar chart",
+      "Line graph",
+      "Mixed charts"
+     ]
+    },
+    {
+     "name": "Data Sufficiency",
+     "topics": [
+      "All topics combined"
+     ]
+    },
+    {
+     "name": "Syllogism",
+     "topics": [
+      "2 statements and 2 conclusions",
+      "3 statements and 2 conclusions",
+      "2 statements and 4 conclusions",
+      "3 statements and 4 conclusions",
+      "3 statements and 3 conclusions"
+     ]
+    },
+    {
+     "name": "Number series, coding and decoding",
+     "topics": [
+      "Number series",
+      "Letter to letter coding",
+      "Letter to number coding",
+      "Mixed coding"
+     ]
+    },
+    {
+     "name": "Clocks, calendars and directions",
+     "topics": [
+      "Mirror image of the clock",
+      "Angle based questions",
+      "Gain or loss per day",
+      "Finding days/dates and odd days",
+      "Occurrence of the same calendar year",
+      "Directions faced with respect to the starting point",
+      "Distance between two points"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "English",
+   "units": [
+    {
+     "name": "English",
+     "topics": [
+      "Comprehension of a short passage or lines of poems",
+      "English grammar",
+      "Pronunciation",
+      "Level of higher secondary or equivalent education"
+     ]
     }
    ]
   }
  ],
- "syllabus_source": "https://viteee.vit.ac.in",
+ "syllabus_source": "https://vit.ac.in/sites/default/files/VITEEE-2026/ (Maths, Physics, Chemistry, Biology, English and Aptitude PDFs)",
  "timeline": {
-  "cycle": "2026",
+  "cycle": "VITEEE-2026 (last finished cycle; VITEEE-2027 not announced yet)",
   "events": [
    {
-    "event": "Registration closes",
-    "date": "2026-03-31"
+    "event": "Last date for online application",
+    "date": "2026-04-12"
    },
    {
-    "event": "Exam window",
-    "date": "2026-04-28 to 2026-05-03 (reported tentative)"
+    "event": "VITEEE examination (tentative)",
+    "date": "2026-04-28 to 2026-05-03"
+   },
+   {
+    "event": "Result declaration (tentative)",
+    "date": "2026-05"
+   },
+   {
+    "event": "Online counselling starts (tentative)",
+    "date": "2026-05"
    }
   ],
-  "typical_months": "Registration Nov-Mar; exam Apr-May"
+  "typical_months": "Applications Nov-April, exam late April to early May, result and counselling from mid-May"
  },
- "selection_process": "VITEEE rank -> slot-wise counselling",
- "cutoff_notes": "Rank slots",
+ "selection_process": "Rank in VITEEE through the computer-based test; ranked candidates join online counselling and choose a campus and programme in order of rank (no choice of campus or programme while applying). Fee category depends on rank band (VIT's fee-based category system).",
+ "cutoff_notes": "No fixed cut-off marks: the closing rank for each campus, programme and fee category is published after counselling and changes every year. Only the Class 12 eligibility floor (60% aggregate in Mathematics, Physics and Chemistry, 50% in Mathematics) is fixed. Closing ranks are not added here because the secondary sources checked were inconsistent.",
  "pyq_availability": "Old papers/samples on official site & coaching mirrors; not verified",
  "question_bank_fit": "PCM/PCB overlap with JEE/NEET",
  "extraction": {
@@ -394,11 +893,92 @@
    "Verify official sample papers before any work"
   ]
  },
- "confidence": "medium-low: section-wise split not confirmed",
+ "confidence": "high for pattern, fee, eligibility, dates and syllabus (VITEEE-2026 official site and syllabus PDFs); VITEEE-2027 dates not announced; closing ranks not added",
  "sources": [
   "https://viteee.vit.ac.in",
   "https://blogs.vit.ac.in/viteee-2026-is-here-new-pattern-new-game/",
-  "https://collegedunia.com/articles/e-58-viteee-2026-major-changes-in-exam-pattern-and-marking-scheme"
+  "https://collegedunia.com/articles/e-58-viteee-2026-major-changes-in-exam-pattern-and-marking-scheme",
+  "https://viteee.vit.ac.in/",
+  "https://vit.ac.in/files/VITEEE/VITEEE_Prospectus.pdf",
+  "https://vit.ac.in/sites/default/files/VITEEE-2026/Maths_VITEEE2026.pdf",
+  "https://vit.ac.in/sites/default/files/VITEEE-2026/Physics_VITEEE2026.pdf",
+  "https://vit.ac.in/sites/default/files/VITEEE-2026/Chemistry_VITEEE2026.pdf",
+  "https://vit.ac.in/sites/default/files/VITEEE-2026/Biology_VITEEE2026.pdf",
+  "https://vit.ac.in/sites/default/files/VITEEE-2026/English_and_Aptitude_VITEEE2026.pdf"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-10-14",
+ "fees": [
+  {
+   "category": "Application fee (VITEEE-2026)",
+   "amount": 1350,
+   "note": "Test centres abroad: USD 90; non-refundable"
+  }
+ ],
+ "apply": {
+  "steps": [
+   "Register on viteee.vit.ac.in as a new user (gender, residential status and contact details) and log in.",
+   "Fill the application form and choose the paper group (MPCEA or BPCEA) and test city.",
+   "Pay the Rs 1,350 application fee online.",
+   "Book your test slot on the Online Test Booking System and download the hall ticket.",
+   "After the result, join online counselling and choose campus and programme by rank."
+  ],
+  "documents": [
+   "Class 12 mark sheet (or marks, if appearing)",
+   "Photograph and signature as the portal requires"
+  ],
+  "correction": null,
+  "url": "https://viteee.vit.ac.in"
+ },
+ "prep": {
+  "strategy": [
+   "125 questions in 150 minutes is about 72 seconds each, with +4 for correct and -1 for wrong: speed and elimination matter.",
+   "Mathematics (or Biology) is 40 of 125 questions, Physics and Chemistry 35 each: do not neglect Chemistry because it is the quickest to score.",
+   "Aptitude (10) and English (5) are 15 easy-to-fast questions; practise data interpretation, syllogisms and clocks/calendars.",
+   "The test is the rank; there is no sectional cut-off, but you must meet the Class 12 marks rule at counselling."
+  ],
+  "plan_by_months": [
+   {
+    "months": 6,
+    "focus": [
+     "Class 11-12 Physics, Chemistry and Mathematics (or Biology) against the official syllabus PDFs",
+     "Aptitude and English basics"
+    ]
+   },
+   {
+    "months": 2,
+    "focus": [
+     "Timed 125-question mocks and the official mock test",
+     "Speed drills for numericals"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "name": "VITEEE syllabus PDFs (Maths, Physics, Chemistry, Biology, English & Aptitude)",
+    "type": "official",
+    "note": "https://viteee.vit.ac.in/"
+   },
+   {
+    "name": "VITEEE prospectus",
+    "type": "official",
+    "note": "https://vit.ac.in/files/VITEEE/VITEEE_Prospectus.pdf"
+   },
+   {
+    "name": "VITEEE mock test (MPCEA / BPCEA)",
+    "type": "official",
+    "note": "https://viteee.vit.ac.in/"
+   }
+  ],
+  "common_mistakes": [
+   "Choosing the wrong paper group (MPCEA vs BPCEA) for your target programme",
+   "Appearing more than once, which cancels the application",
+   "Missing the 60% aggregate / 50% Mathematics rule in Class 12"
+  ]
+ },
+ "related": [
+  "bitsat",
+  "jee_main",
+  "comedk",
+  "kcet"
+ ]
 }

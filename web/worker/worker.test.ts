@@ -80,6 +80,13 @@ describe('contentArgs', () => {
     expect(f('id=q1')).toEqual({ p_id: 'q1' })
     expect(f('ids=q1,q2,q1')).toEqual({ p_ids: ['q1', 'q2'] }) // a list of ids (one Test series test), duplicates dropped
   })
+  it('a chapter page can be narrowed: cursor, size, subtopics, exams, kind, slim; bad values are dropped', () => {
+    expect(f('subject=phy&chapter=mech&after=120&limit=50&sub=a,b&exams=jee_main&kind=bank&slim=1'))
+      .toEqual({ p_subject: 'phy', p_chapter: 'mech', p_after: 120, p_limit: 50, p_subtopics: ['a', 'b'], p_exams: ['jee_main'], p_kind: 'bank', p_slim: true })
+    expect(f('subject=phy&chapter=mech&after=-1&limit=x&kind=other&slim=0&sub=')).toEqual({ p_subject: 'phy', p_chapter: 'mech' })
+    expect(f('file=a.json&after=5&limit=5')).toEqual({ p_file: 'a.json' }) // the narrowing belongs to chapters only
+    expect(f('subject=phy&chapter=mech&sub=' + Array.from({ length: 51 }, (_, i) => `s${i}`).join(','))).toEqual({ p_subject: 'phy', p_chapter: 'mech' })
+  })
   it('limits an id list', () => {
     expect(f('ids=')).toBeNull()
     expect(f('ids=' + Array.from({ length: 200 }, (_, i) => `q${i}`).join(','))?.p_ids).toHaveLength(200)
@@ -112,6 +119,27 @@ describe('packs', () => {
 describe('api', () => {
   it('content needs a sign-in too', async () => {
     expect((await worker.fetch(new Request('https://site.test/api/content?id=q1'), env)).status).toBe(401)
+  })
+  it('public-content: no sign-in, guest rights, chapter lists only, cached at the edge', async () => {
+    const bodies: any[] = []
+    vi.stubGlobal('fetch', vi.fn(async (_u: string, init?: RequestInit) => { bodies.push(JSON.parse(String(init?.body))); return Response.json([{ doc: { id: 'q1' }, seq: 7 }]) }))
+    const store = new Map<string, Response>()
+    vi.stubGlobal('caches', { default: { match: async (k: Request) => store.get(k.url)?.clone(), put: async (k: Request, r: Response) => { store.set(k.url, r) } } })
+    const waits: Promise<unknown>[] = []
+    const ctx = { waitUntil: (p: Promise<unknown>) => { waits.push(p) } }
+    const get = (q: string) => worker.fetch(new Request(`https://site.test/api/public-content?${q}`), env, ctx)
+
+    const a = await get('subject=phy&chapter=mech&limit=50&slim=1')
+    expect(a.status).toBe(200)
+    expect(a.headers.get('Cache-Control')).toBe('public, max-age=300')
+    expect(await a.json()).toEqual([{ doc: { id: 'q1' }, seq: 7 }])
+    expect(bodies).toEqual([{ owned: [], everything: false, p_offset: 0, p_subject: 'phy', p_chapter: 'mech', p_limit: 50, p_slim: true }])
+    await Promise.all(waits)
+    const b = await get('slim=1&limit=50&chapter=mech&subject=phy') // same page, other parameter order: served from the edge, no second database call
+    expect(await b.json()).toEqual([{ doc: { id: 'q1' }, seq: 7 }])
+    expect(bodies).toHaveLength(1)
+    expect((await get('id=q1')).status).toBe(400) // single questions and papers are not served here
+    expect((await get('file=pyq/x/2020.json')).status).toBe(400)
   })
   it('needs a sign-in', async () => {
     expect((await worker.fetch(new Request('https://site.test/api/me'), env)).status).toBe(401)

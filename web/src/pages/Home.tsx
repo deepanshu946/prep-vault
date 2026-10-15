@@ -6,6 +6,7 @@ import { ComingUp } from '../components/ComingUp'
 import { GoalCard, RevisionCard } from '../components/StudyCards'
 import { Empty } from '../components/Illustrations'
 import { BookmarksCard } from '../components/BookmarksCard'
+import { CutoffCard, DatesCard, MostAskedCard } from '../components/HomeExam'
 import { Bar, examSections, shortName } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
@@ -419,7 +420,10 @@ function FocusHome() {
         </details>
       </div>
 
-      <aside className="grid" style={{ alignContent: 'start' }}>
+      <aside className="grid home-side" style={{ alignContent: 'start' }}>
+        <BookmarksCard limit={4} />
+        {info && <DatesCard info={info} p={p} now={now} />}
+        <MostAskedCard index={index} exam={exam} />
         <div className="card pad">
           <div className="sec-title">Revise today <Link to="/dashboard">All weak topics</Link></div>
           <div className="side-list">
@@ -429,8 +433,8 @@ function FocusHome() {
             {!weak.length && <div className="muted">Nothing weak yet — practise a few chapters and weak subtopics show up here.</div>}
           </div>
         </div>
-        <BookmarksCard limit={4} />
         <GoalCard />
+        {info && <CutoffCard info={info} />}
       </aside>
     </div>
   )

@@ -371,14 +371,16 @@
   ],
   "status": "live"
  },
- "web_ebc_tifr": {
+ "web_tifr": {
   "kind": "web_bank",
-  "name": "EasyBiologyClass · TIFR GS Biology mock tests",
-  "paper_url": "https://easybiologyclass.com/tifr-gs-biology-mock-test-free-practice-questions-with-answer-key/",
-  "license": "Questions from EasyBiologyClass mock tests listed for TIFR GS Biology (per-question source_url); answer key as published there",
-  "builder": "tools/papers/bank_web_ebc_tifr.py",
+  "name": "TIFR GS Part A practice questions (EduRev, IndiaBIX, EasyBiologyClass)",
+  "paper_url": "https://edurev.in/courses/63258_Topicwise-Question-Bank-for-IIT-JAMCSIR-Chemistry",
+  "license": "Questions from pages that list them for the TIFR GS Part A syllabus or a UG-level sister exam (per-question source_url); answer key and explanation as published there, checked for consistency; excludes PYQs",
+  "builder": "tools/papers/bank_web_tifr.py",
   "files": [
-   "bank/web_ebc/tifr.json"
+   "bank/web_ebc/tifr.json",
+   "bank/web_edurev/tifr.json",
+   "bank/web_indiabix/tifr.json"
   ],
   "status": "live"
  },
@@ -2035,6 +2037,1193 @@
    "bank/web_mcqmate/ssc_cgl_qa.json",
    "bank/web_mcqmate/ssc_cgl_rea.json",
    "bank/web_mcqmate/ssc_cgl_stat.json"
+  ],
+  "status": "live"
+ },
+ "pyq_upsc_cse_anantam": {
+  "kind": "pyq",
+  "exam": "upsc_cse",
+  "year": 2026,
+  "name": "UPSC Civil Services Prelims GS Paper I 2013-2026 (Anantam IAS)",
+  "paper_url": "https://anantamias.com/year-asked-in/2026/",
+  "key_url": "https://upsc.gov.in/examinations/previous-question-papers",
+  "license": "UPSC question papers (public documents) with answer keys and explanations from Anantam IAS (robots.txt: ai-train=yes); reproduced for education",
+  "builder": "tools/papers/pyq_web_anantam.py",
+  "files": [
+   "pyq/upsc_cse/2013p1.json",
+   "pyq/upsc_cse/2014p1.json",
+   "pyq/upsc_cse/2015p1.json",
+   "pyq/upsc_cse/2016p1.json",
+   "pyq/upsc_cse/2017p1.json",
+   "pyq/upsc_cse/2018p1.json",
+   "pyq/upsc_cse/2019p1.json",
+   "pyq/upsc_cse/2020p1.json",
+   "pyq/upsc_cse/2021p1.json",
+   "pyq/upsc_cse/2022p1.json",
+   "pyq/upsc_cse/2023p1.json",
+   "pyq/upsc_cse/2024p1.json",
+   "pyq/upsc_cse/2025p1.json",
+   "pyq/upsc_cse/2026p1.json"
+  ],
+  "status": "live"
+ },
+ "pyq_upsc_cse_superkalam": {
+  "kind": "pyq",
+  "exam": "upsc_cse",
+  "year": 2026,
+  "name": "UPSC Civil Services Prelims CSAT 2013-2026 and GS Paper I 2011-2012 (SuperKalam); GS keys cross-checked against Anantam",
+  "paper_url": "https://superkalam.com/upsc-prelims/previous-year-question-paper/2026/",
+  "key_url": "https://upsc.gov.in/examinations/previous-question-papers",
+  "license": "UPSC question papers (public documents) with answer keys and explanations from SuperKalam (robots.txt allows crawling); reproduced for education",
+  "builder": "tools/papers/pyq_web_superkalam.py",
+  "files": [
+   "pyq/upsc_cse/2011p1.json",
+   "pyq/upsc_cse/2012p1.json",
+   "pyq/upsc_cse/2013p2.json",
+   "pyq/upsc_cse/2014p2.json",
+   "pyq/upsc_cse/2015p2.json",
+   "pyq/upsc_cse/2016p2.json",
+   "pyq/upsc_cse/2017p2.json",
+   "pyq/upsc_cse/2018p2.json",
+   "pyq/upsc_cse/2019p2.json",
+   "pyq/upsc_cse/2020p2.json",
+   "pyq/upsc_cse/2021p2.json",
+   "pyq/upsc_cse/2022p2.json",
+   "pyq/upsc_cse/2023p2.json",
+   "pyq/upsc_cse/2024p2.json",
+   "pyq/upsc_cse/2025p2.json",
+   "pyq/upsc_cse/2026p2.json"
+  ],
+  "status": "live"
+ },
+ "pyq_edurev_nda_cds": {
+  "kind": "pyq",
+  "exam": "nda",
+  "year": 2019,
+  "name": "NDA and CDS past papers, first 30 questions of each paper (EduRev)",
+  "paper_url": "https://edurev.in/courses/17159_NDA-National-Defence-Academy-Past-Year-Papers",
+  "key_url": "https://edurev.in/courses/17007_CDS-Combined-Defence-Services-Previous-Years-Papers",
+  "license": "Past-year papers as published (public exams), first 30 questions of each paper, with the site's answer key and explanations; reproduced for education",
+  "builder": "tools/papers/pyq_web_edurev.py",
+  "files": [
+   "pyq/cds/2016s1e.json",
+   "pyq/cds/2016s1g.json",
+   "pyq/cds/2016s1m.json",
+   "pyq/cds/2016s2e.json",
+   "pyq/cds/2016s2g.json",
+   "pyq/cds/2016s2m.json",
+   "pyq/cds/2017s1e.json",
+   "pyq/cds/2017s1g.json",
+   "pyq/cds/2017s1m.json",
+   "pyq/cds/2017s2g.json",
+   "pyq/cds/2017s2m.json",
+   "pyq/cds/2018s1e.json",
+   "pyq/cds/2018s1g.json",
+   "pyq/cds/2018s1m.json",
+   "pyq/cds/2018s2e.json",
+   "pyq/cds/2019s1e.json",
+   "pyq/cds/2019s1g.json",
+   "pyq/cds/2019s1m.json",
+   "pyq/nda/2014s1g.json",
+   "pyq/nda/2014s1m.json",
+   "pyq/nda/2014s2g.json",
+   "pyq/nda/2014s2m.json",
+   "pyq/nda/2015s1g.json",
+   "pyq/nda/2015s1m.json",
+   "pyq/nda/2015s2g.json",
+   "pyq/nda/2015s2m.json",
+   "pyq/nda/2016s1g.json",
+   "pyq/nda/2016s1m.json",
+   "pyq/nda/2016s2g.json",
+   "pyq/nda/2016s2m.json",
+   "pyq/nda/2017s1g.json",
+   "pyq/nda/2017s1m.json",
+   "pyq/nda/2017s2g.json",
+   "pyq/nda/2017s2m.json",
+   "pyq/nda/2018s1g.json",
+   "pyq/nda/2018s1m.json",
+   "pyq/nda/2018s2g.json",
+   "pyq/nda/2018s2m.json",
+   "pyq/nda/2019s1g.json",
+   "pyq/nda/2019s1m.json"
+  ],
+  "status": "live"
+ },
+ "bank_web_defence": {
+  "kind": "bank",
+  "name": "UPSC CSE / UPPSC PCS / UPSC ESE / CDS / NDA / CAPF AC / AFCAT practice questions (EduRev, Examveda, IndiaBIX, IASbaba; non-PYQ)",
+  "paper_url": "https://edurev.in/",
+  "license": "Questions from public practice pages (per-question source_url); answer key and explanation as published there; excludes past-year papers; near-duplicates and label mismatches removed",
+  "builder": "tools/papers/bank_web_defence.py",
+  "files": [
+   "bank/web_edurev/afcat_afcat-cs.json",
+   "bank/web_edurev/afcat_afcat-ee.json",
+   "bank/web_edurev/afcat_afcat-me.json",
+   "bank/web_edurev/afcat_cds-math.json",
+   "bank/web_edurev/afcat_csat.json",
+   "bank/web_edurev/afcat_def-eng.json",
+   "bank/web_edurev/afcat_def-rea.json",
+   "bank/web_edurev/afcat_gs-cur.json",
+   "bank/web_edurev/afcat_gs-env.json",
+   "bank/web_edurev/afcat_gs-geo.json",
+   "bank/web_edurev/afcat_gs-his.json",
+   "bank/web_edurev/afcat_gs-sci.json",
+   "bank/web_edurev/capf_ac_csat.json",
+   "bank/web_edurev/capf_ac_gs-eco.json",
+   "bank/web_edurev/capf_ac_gs-env.json",
+   "bank/web_edurev/capf_ac_gs-geo.json",
+   "bank/web_edurev/capf_ac_gs-pol.json",
+   "bank/web_edurev/capf_ac_gs-sci.json",
+   "bank/web_edurev/cds_cds-math.json",
+   "bank/web_edurev/cds_def-eng.json",
+   "bank/web_edurev/cds_gs-cur.json",
+   "bank/web_edurev/cds_gs-eco.json",
+   "bank/web_edurev/cds_gs-env.json",
+   "bank/web_edurev/cds_gs-geo.json",
+   "bank/web_edurev/cds_gs-his.json",
+   "bank/web_edurev/cds_gs-pol.json",
+   "bank/web_edurev/cds_gs-sci.json",
+   "bank/web_edurev/nda_def-eng.json",
+   "bank/web_edurev/nda_gs-cur.json",
+   "bank/web_edurev/nda_gs-geo.json",
+   "bank/web_edurev/nda_gs-his.json",
+   "bank/web_edurev/nda_gs-pol.json",
+   "bank/web_edurev/nda_gs-sci.json",
+   "bank/web_edurev/nda_nda-math.json",
+   "bank/web_edurev/uppsc_pcs_gs-cur.json",
+   "bank/web_edurev/uppsc_pcs_gs-eco.json",
+   "bank/web_edurev/uppsc_pcs_gs-env.json",
+   "bank/web_edurev/uppsc_pcs_gs-geo.json",
+   "bank/web_edurev/uppsc_pcs_gs-his.json",
+   "bank/web_edurev/uppsc_pcs_gs-pol.json",
+   "bank/web_edurev/uppsc_pcs_gs-sci.json",
+   "bank/web_edurev/upsc_cse_csat.json",
+   "bank/web_edurev/upsc_cse_gs-cur.json",
+   "bank/web_edurev/upsc_cse_gs-eco.json",
+   "bank/web_edurev/upsc_cse_gs-env.json",
+   "bank/web_edurev/upsc_cse_gs-geo.json",
+   "bank/web_edurev/upsc_cse_gs-his.json",
+   "bank/web_edurev/upsc_cse_gs-pol.json",
+   "bank/web_edurev/upsc_cse_gs-sci.json",
+   "bank/web_edurev/upsc_ese_ese-ce.json",
+   "bank/web_edurev/upsc_ese_ese-ee.json",
+   "bank/web_edurev/upsc_ese_ese-et.json",
+   "bank/web_edurev/upsc_ese_ese-gs.json",
+   "bank/web_edurev/upsc_ese_ese-me.json",
+   "bank/web_examveda/afcat_afcat-cs.json",
+   "bank/web_examveda/afcat_afcat-ee.json",
+   "bank/web_examveda/afcat_afcat-me.json",
+   "bank/web_examveda/afcat_cds-math.json",
+   "bank/web_examveda/afcat_def-eng.json",
+   "bank/web_examveda/afcat_def-rea.json",
+   "bank/web_examveda/afcat_gs-cur.json",
+   "bank/web_examveda/afcat_gs-eco.json",
+   "bank/web_examveda/afcat_gs-env.json",
+   "bank/web_examveda/afcat_gs-geo.json",
+   "bank/web_examveda/afcat_gs-his.json",
+   "bank/web_examveda/afcat_gs-sci.json",
+   "bank/web_examveda/capf_ac_csat.json",
+   "bank/web_examveda/capf_ac_def-rea.json",
+   "bank/web_examveda/cds_cds-math.json",
+   "bank/web_examveda/upsc_ese_ese-ce.json",
+   "bank/web_examveda/upsc_ese_ese-ee.json",
+   "bank/web_examveda/upsc_ese_ese-et.json",
+   "bank/web_examveda/upsc_ese_ese-gs.json",
+   "bank/web_examveda/upsc_ese_ese-me.json",
+   "bank/web_iasbaba/upsc_cse_csat.json",
+   "bank/web_iasbaba/upsc_cse_gs-cur.json",
+   "bank/web_iasbaba/upsc_cse_gs-eco.json",
+   "bank/web_iasbaba/upsc_cse_gs-env.json",
+   "bank/web_iasbaba/upsc_cse_gs-geo.json",
+   "bank/web_iasbaba/upsc_cse_gs-his.json",
+   "bank/web_iasbaba/upsc_cse_gs-pol.json",
+   "bank/web_iasbaba/upsc_cse_gs-sci.json",
+   "bank/web_indiabix/afcat_afcat-cs.json",
+   "bank/web_indiabix/afcat_afcat-ee.json",
+   "bank/web_indiabix/afcat_afcat-me.json",
+   "bank/web_indiabix/afcat_csat.json",
+   "bank/web_indiabix/afcat_def-eng.json",
+   "bank/web_indiabix/afcat_def-rea.json",
+   "bank/web_indiabix/afcat_gs-cur.json",
+   "bank/web_indiabix/afcat_gs-eco.json",
+   "bank/web_indiabix/afcat_gs-geo.json",
+   "bank/web_indiabix/afcat_gs-his.json",
+   "bank/web_indiabix/afcat_gs-sci.json",
+   "bank/web_indiabix/capf_ac_csat.json",
+   "bank/web_indiabix/capf_ac_def-rea.json",
+   "bank/web_indiabix/cds_cds-math.json",
+   "bank/web_indiabix/upsc_ese_ese-ce.json",
+   "bank/web_indiabix/upsc_ese_ese-ee.json",
+   "bank/web_indiabix/upsc_ese_ese-et.json",
+   "bank/web_indiabix/upsc_ese_ese-me.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2014dec": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2014,
+  "name": "CSIR NET Physical Sciences December 2014",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2014dec.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2015dec": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2015,
+  "name": "CSIR NET Physical Sciences December 2015",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2015dec.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2015jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2015,
+  "name": "CSIR NET Physical Sciences June 2015",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2015jun.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2016dec": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2016,
+  "name": "CSIR NET Physical Sciences December 2016",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2016dec.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2016jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2016,
+  "name": "CSIR NET Physical Sciences June 2016",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2016jun.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2017dec": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2017,
+  "name": "CSIR NET Physical Sciences December 2017",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2017dec.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2017jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2017,
+  "name": "CSIR NET Physical Sciences June 2017",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2017jun.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2018dec": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2018,
+  "name": "CSIR NET Physical Sciences December 2018",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2018dec.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2018jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2018,
+  "name": "CSIR NET Physical Sciences June 2018",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2018jun.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2019dec": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2019,
+  "name": "CSIR NET Physical Sciences December 2019",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2019dec.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2019jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2019,
+  "name": "CSIR NET Physical Sciences June 2019",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2019jun.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2020jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2020,
+  "name": "CSIR NET Physical Sciences June 2020",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2020jun.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2022feb": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2022,
+  "name": "CSIR NET Physical Sciences February 2022",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2022feb.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2022sep": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2022,
+  "name": "CSIR NET Physical Sciences September 2022",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2022sep.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2023dec": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2023,
+  "name": "CSIR NET Physical Sciences December 2023",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2023dec.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2023jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2023,
+  "name": "CSIR NET Physical Sciences June 2023",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2023jun.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2024dec": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2024,
+  "name": "CSIR NET Physical Sciences December 2024",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2024dec.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2024jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2024,
+  "name": "CSIR NET Physical Sciences June 2024",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2024jun.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2025dec": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2025,
+  "name": "CSIR NET Physical Sciences December 2025",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2025dec.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2025jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2025,
+  "name": "CSIR NET Physical Sciences June 2025",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2025jun.json"
+  ],
+  "status": "live"
+ },
+ "csir_net_2026jun": {
+  "kind": "pyq",
+  "exam": "csir_net",
+  "year": 2026,
+  "name": "CSIR NET Physical Sciences June 2026",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/csir_net/2026jun.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2012": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2012,
+  "name": "GATE Physics (PH) 2012",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2012.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2013": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2013,
+  "name": "GATE Physics (PH) 2013",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2013.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2014": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2014,
+  "name": "GATE Physics (PH) 2014",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2014.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2015": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2015,
+  "name": "GATE Physics (PH) 2015",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2015.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2016": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2016,
+  "name": "GATE Physics (PH) 2016",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2016.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2017": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2017,
+  "name": "GATE Physics (PH) 2017",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2017.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2018": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2018,
+  "name": "GATE Physics (PH) 2018",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2018.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2019": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2019,
+  "name": "GATE Physics (PH) 2019",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2019.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2020": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2020,
+  "name": "GATE Physics (PH) 2020",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2020.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2021": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2021,
+  "name": "GATE Physics (PH) 2021",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2021.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2022": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2022,
+  "name": "GATE Physics (PH) 2022",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2022.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2023": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2023,
+  "name": "GATE Physics (PH) 2023",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2023.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2024": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2024,
+  "name": "GATE Physics (PH) 2024",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2024.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2025": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2025,
+  "name": "GATE Physics (PH) 2025",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2025.json"
+  ],
+  "status": "live"
+ },
+ "gate_ph_2026": {
+  "kind": "pyq",
+  "exam": "gate_ph",
+  "year": 2026,
+  "name": "GATE Physics (PH) 2026",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/gate_ph/2026.json"
+  ],
+  "status": "live"
+ },
+ "jest_2012": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2012,
+  "name": "JEST Physics 2012",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2012.json"
+  ],
+  "status": "live"
+ },
+ "jest_2013": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2013,
+  "name": "JEST Physics 2013",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2013.json"
+  ],
+  "status": "live"
+ },
+ "jest_2014": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2014,
+  "name": "JEST Physics 2014",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2014.json"
+  ],
+  "status": "live"
+ },
+ "jest_2015": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2015,
+  "name": "JEST Physics 2015",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2015.json"
+  ],
+  "status": "live"
+ },
+ "jest_2016": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2016,
+  "name": "JEST Physics 2016",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2016.json"
+  ],
+  "status": "live"
+ },
+ "jest_2017": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2017,
+  "name": "JEST Physics 2017",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2017.json"
+  ],
+  "status": "live"
+ },
+ "jest_2018": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2018,
+  "name": "JEST Physics 2018",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2018.json"
+  ],
+  "status": "live"
+ },
+ "jest_2019": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2019,
+  "name": "JEST Physics 2019",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2019.json"
+  ],
+  "status": "live"
+ },
+ "jest_2020": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2020,
+  "name": "JEST Physics 2020",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2020.json"
+  ],
+  "status": "live"
+ },
+ "jest_2021": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2021,
+  "name": "JEST Physics 2021",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2021.json"
+  ],
+  "status": "live"
+ },
+ "jest_2022": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2022,
+  "name": "JEST Physics 2022",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2022.json"
+  ],
+  "status": "live"
+ },
+ "jest_2023": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2023,
+  "name": "JEST Physics 2023",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2023.json"
+  ],
+  "status": "live"
+ },
+ "jest_2024": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2024,
+  "name": "JEST Physics 2024",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2024.json"
+  ],
+  "status": "live"
+ },
+ "jest_2025": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2025,
+  "name": "JEST Physics 2025",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2025.json"
+  ],
+  "status": "live"
+ },
+ "jest_2026": {
+  "kind": "pyq",
+  "exam": "jest",
+  "year": 2026,
+  "name": "JEST Physics 2026",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/jest/2026.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2012": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2012,
+  "name": "TIFR GS Physics 2012",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2012.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2013": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2013,
+  "name": "TIFR GS Physics 2013",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2013.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2014": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2014,
+  "name": "TIFR GS Physics 2014",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2014.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2015": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2015,
+  "name": "TIFR GS Physics 2015",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2015.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2016": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2016,
+  "name": "TIFR GS Physics 2016",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2016.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2017": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2017,
+  "name": "TIFR GS Physics 2017",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2017.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2018": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2018,
+  "name": "TIFR GS Physics 2018",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2018.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2019": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2019,
+  "name": "TIFR GS Physics 2019",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2019.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2020": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2020,
+  "name": "TIFR GS Physics 2020",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2020.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2021": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2021,
+  "name": "TIFR GS Physics 2021",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2021.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2022": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2022,
+  "name": "TIFR GS Physics 2022",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2022.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2023": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2023,
+  "name": "TIFR GS Physics 2023",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2023.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2024": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2024,
+  "name": "TIFR GS Physics 2024",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2024.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2025": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2025,
+  "name": "TIFR GS Physics 2025",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2025.json"
+  ],
+  "status": "live"
+ },
+ "tifr_ph_2026": {
+  "kind": "pyq",
+  "exam": "tifr_ph",
+  "year": 2026,
+  "name": "TIFR GS Physics 2026",
+  "paper_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "builder": "tools/papers/physics_pyq.py",
+  "files": [
+   "pyq/tifr_ph/2026.json"
+  ],
+  "status": "live"
+ },
+ "web_edurev_gate_ph": {
+  "kind": "web_bank",
+  "name": "EduRev + ChemContent · physics practice questions for GATE Physics (PH)",
+  "paper_url": "https://edurev.in/gate-physics-exam/tests",
+  "license": "Questions from EduRev and ChemContent physics tests (per-question source_url) shared by the MSc-physics exams; answer key and explanation as published there; excludes PYQs",
+  "builder": "tools/papers/physics_bank_edurev.py",
+  "files": [
+   "bank/web_edurev/gate_ph.json"
+  ],
+  "status": "live"
+ },
+ "web_edurev_csir_net": {
+  "kind": "web_bank",
+  "name": "EduRev + ChemContent · physics practice questions for CSIR NET Physical Sciences",
+  "paper_url": "https://edurev.in/gate-physics-exam/tests",
+  "license": "Questions from EduRev and ChemContent physics tests (per-question source_url) shared by the MSc-physics exams; answer key and explanation as published there; excludes PYQs",
+  "builder": "tools/papers/physics_bank_edurev.py",
+  "files": [
+   "bank/web_edurev/csir_net.json"
+  ],
+  "status": "live"
+ },
+ "web_edurev_jest": {
+  "kind": "web_bank",
+  "name": "EduRev + ChemContent · physics practice questions for JEST Physics",
+  "paper_url": "https://edurev.in/gate-physics-exam/tests",
+  "license": "Questions from EduRev and ChemContent physics tests (per-question source_url) shared by the MSc-physics exams; answer key and explanation as published there; excludes PYQs",
+  "builder": "tools/papers/physics_bank_edurev.py",
+  "files": [
+   "bank/web_edurev/jest.json"
+  ],
+  "status": "live"
+ },
+ "web_edurev_tifr_ph": {
+  "kind": "web_bank",
+  "name": "EduRev + ChemContent · physics practice questions for TIFR GS Physics",
+  "paper_url": "https://edurev.in/gate-physics-exam/tests",
+  "license": "Questions from EduRev and ChemContent physics tests (per-question source_url) shared by the MSc-physics exams; answer key and explanation as published there; excludes PYQs",
+  "builder": "tools/papers/physics_bank_edurev.py",
+  "files": [
+   "bank/web_edurev/tifr_ph.json"
   ],
   "status": "live"
  }

@@ -15,7 +15,7 @@ from check_pyq_overlap import corpus, grams, words  # noqa: E402
 
 PYQ_PAGE = re.compile(r"previous year|past year|\bpyq\b|question paper|past paper|\b20[012]\d\b.*(paper|solved)", re.I)
 SITES = {"edurev": "EduRev", "ebc": "EasyBiologyClass", "studiestoday": "StudiesToday", "medmcqa": "MedMCQA", "examveda": "Examveda", "indiabix": "IndiaBIX",
-         "mcqmate": "MCQMate", "cracku": "Cracku", "testbook": "Testbook", "adda247": "Adda247", "smartkeeda": "Smartkeeda", "icai": "ICAI"}
+         "mcqmate": "MCQMate", "anantam": "Anantam IAS", "iasbaba": "IASbaba", "superkalam": "SuperKalam", "cracku": "Cracku", "testbook": "Testbook", "adda247": "Adda247", "smartkeeda": "Smartkeeda", "icai": "ICAI", "chemcontent": "ChemContent"}
 
 
 _TITA = [re.compile(p, re.I) for p in (r"(?:correct\s+)?answer\s*(?:is|=|:)\s*:?\s*(-?\d+(?:\.\d+)?)", r"(-?\d+(?:\.\d+)?)\s+is\s+the\s+(?:correct\s+)?answer")]
@@ -32,9 +32,19 @@ def _tita_from_expl(expl):
     return None
 
 
+def files(site, exam):
+    """The exam's own source files plus any listed in sources/web/<site>/<exam>.include.json (paths relative to sources/web/<site>/): an exam
+    whose syllabus is covered by other exams' scrapes (tifr: JEE / NEET / JAM / CAT) reuses those files instead of copying them."""
+    d = REPO / "sources/web" / site
+    inc = d / f"{exam}.include.json"
+    return sorted((d / exam).glob("*.json")) + ([d / p for p in json.loads(inc.read_text())] if inc.exists() else [])
+
+
 def raw(site, exam):
     out = {}
-    for f in sorted((REPO / "sources/web" / site / exam).glob("*.json")):
+    for f in files(site, exam):
+        if f.name.startswith("_"):  # scraper bookkeeping (_seen*.json), not question files
+            continue
         d = json.loads(f.read_text())
         if PYQ_PAGE.search(d["title"] + " " + (d.get("course") or "")):  # the source itself tags this page as a past paper
             continue

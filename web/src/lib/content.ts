@@ -1,10 +1,12 @@
 import { allQids, buildDoc, type TestDoc } from './customTest'
 import type { ExamLive } from './exams'
-import type { ContentFile,ContentIndex, CustomRun, Meta, PoolFile, Question, TestFile } from './types'
+import type { ContentFile,ContentIndex, CustomRun, Kind, Meta, PoolFile, Question, TestFile } from './types'
 
 const env = import.meta.env
 /** 'supabase': questions from Supabase, images from R2 (see tools/publish_supabase.py). Default: static files under /content. */
 const SB = env.VITE_CONTENT_SOURCE === 'supabase'
+/** True when questions come from the database (so a chapter can be read a page at a time, and a list row has no written solution yet). */
+export const FROM_DB = SB
 const KEY = String(env.VITE_SUPABASE_ANON_KEY ?? '')
 const IMG = String(env.VITE_IMG_BASE ?? '').replace(/\/$/, '')
 
@@ -118,6 +120,56 @@ export async function loadChapter(subject: string, chapter: string): Promise<Que
   const doc = await get<{ metas: Record<string, Meta>; questions: Question[] }>(`chapters/${subject}/${chapter}.json`)
   for (const q of doc.questions) q.meta = doc.metas[q.file!]
   return doc.questions
+}
+
+/** What a Practice list asks the database for, besides the chapters: the exams being practised, pyq or bank, and subtopics (all optional). */
+export interface FeedOpts { exams?: string[]; kind?: Kind; sub?: string[] }
+/** A chapter list read a page at a time. `more(n)` gives the next n questions (fewer at the end); `done` is true once nothing is left. */
+export interface Feed { readonly done: boolean; more(n: number): Promise<Question[]> }
+
+/** One keyset page of a chapter: the `limit` live questions after `after` (the seq of the last one received), narrowed by `o`, as list rows (no written
+ * solution, see list_doc in schema.sql). Signed-in viewers go through the Worker; guests through its edge-cached public route, or straight to the
+ * public view where there is no Worker (local dev). Cost does not grow with how deep into the chapter the page is. */
+async function chapterPage(subject: string, chapter: string, after: number, limit: number, o: FeedOpts): Promise<{ doc: Question; seq: number }[]> {
+  const t = token
+  const p = new URLSearchParams({ subject, chapter, after: String(after), limit: String(limit), slim: '1' })
+  if (o.sub?.length) p.set('sub', o.sub.join(','))
+  if (o.exams?.length) p.set('exams', o.exams.join(','))
+  if (o.kind) p.set('kind', o.kind)
+  const json = async (r: Response) => { if (!r.ok) throw new Error(`Could not load questions (${r.status})`); return r.json() }
+  if (t) return json(await fetch(`/api/content?${p}`, { headers: { Authorization: `Bearer ${await t()}` } }))
+  try { return await json(await fetch(`/api/public-content?${p}`)) } catch { /* no Worker here: read the public view directly */ }
+  const q = [`select=doc,seq`, `live=eq.true`, `subject=eq.${eq(subject)}`, `chapter=eq.${eq(chapter)}`, `seq=gt.${after}`, `order=seq`, `limit=${limit}`]
+  if (o.sub?.length) q.push(`subtopic=in.(${o.sub.map((s) => eq(`"${s}"`)).join(',')})`)
+  if (o.exams?.length) q.push(`exams=ov.${eq(`{${o.exams.join(',')}}`)}`)
+  if (o.kind) q.push(`file=${o.kind === 'pyq' ? '' : 'not.'}like.pyq/*`)
+  return json(await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/questions_public_list?${q.join('&')}`, { headers: await anonHeaders() }))
+}
+
+/** The questions of these chapters in order (chapter by chapter), a page at a time. Students work through a list from the top, so the first
+ * screen needs the first 50 questions, not the 17,000 a big chapter holds. Static builds (no database) load the files whole and hand out slices. */
+export function chapterFeed(chs: { subject: string; chapter: string }[], o: FeedOpts = {}): Feed {
+  let ci = 0, after = 0, pos = 0, done = !chs.length, all: Question[] | null = null
+  return {
+    get done() { return done },
+    async more(n) {
+      if (!SB) {
+        all ??= (await Promise.all(chs.map((c) => loadChapter(c.subject, c.chapter)))).flat()
+          .filter((q) => (!o.exams?.length || examsOf(q).some((e) => o.exams!.includes(e))) && (!o.kind || kindOf(q) === o.kind) && (!o.sub?.length || o.sub.includes(q.subtopic)))
+        const out = all.slice(pos, pos + n)
+        pos += out.length; done = pos >= all.length
+        return out
+      }
+      const out: Question[] = []
+      while (out.length < n && !done) {
+        const c = chs[ci], want = n - out.length
+        const [rows, m] = await Promise.all([chapterPage(c.subject, c.chapter, after, want, o), metas()])
+        for (const r of rows) { r.doc.meta = m[r.doc.file!]; out.push(r.doc) }
+        if (rows.length < want) { ci++; after = 0; done = ci >= chs.length } else after = rows[rows.length - 1].seq
+      }
+      return out
+    },
+  }
 }
 
 /** Most ids one request carries (the Worker allows 200; a long list is fetched in parts, in parallel). */

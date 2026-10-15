@@ -3,11 +3,11 @@
  "name": "UPSC NDA & NA",
  "full_name": "National Defence Academy & Naval Academy Examination",
  "category": "Civil Services & Defence",
- "purpose": "Entry to Army/Navy/Air Force wings at NDA and Naval Academy (after Class 12)",
- "conducting_body": "Union Public Service Commission (UPSC)",
+ "purpose": "Entry to the Army, Naval and Air Force wings of the National Defence Academy and the 10+2 Cadet Entry Scheme of the Indian Naval Academy",
+ "conducting_body": "Union Public Service Commission (UPSC); training and selection by the Services Selection Boards of the Army, Navy and Air Force",
  "official_website": "https://upsc.gov.in",
- "level": "Recruitment (post-Class 12)",
- "frequency": "Twice a year (NDA I in Apr, NDA II in Sep)",
+ "level": "UG entrance",
+ "frequency": "Twice a year (April and September)",
  "mode": "Pen & paper (OMR)",
  "languages": [
   "English",
@@ -16,127 +16,538 @@
  "approx_applicants": null,
  "seats_or_vacancies": null,
  "eligibility": {
-  "education": "Class 12 (PCM for Air Force/Navy)",
-  "age": "16.5-19.5 (verify)",
+  "education": "Army wing: class 12 pass. Air Force and Naval wings and the Naval Academy 10+2 Cadet Entry: class 12 with Physics, Chemistry and Mathematics. Students appearing in class 12 can apply.",
+  "age": "Unmarried male and female candidates; for NDA (II) 2026: born between 1 January 2008 and 1 January 2011 (the age window moves with each exam).",
   "attempts": null,
-  "nationality": "Unmarried male/female candidates (verify)"
+  "nationality": "Citizen of India, subject of Nepal, or person of Indian origin who migrated from the listed countries with a certificate of eligibility (not needed for Gorkha subjects of Nepal)"
  },
- "application_fee": "Not verified",
+ "application_fee": "Rs 100. SC/ST candidates, female candidates and wards of JCOs/NCOs/other ranks as specified are exempt; no exemption for OBC/EWS (NDA II 2026 notice, Rs 100). Fee is not refunded.",
  "pattern": {
   "stages": [
-   "Written",
-   "SSB interview"
+   "Written examination (900 marks)",
+   "SSB test/interview (900 marks)",
+   "Medical examination and final merit"
   ],
   "papers": [
    {
-    "name": "Mathematics",
+    "name": "Mathematics (Paper I)",
     "duration_min": 150,
-    "total_questions": 120,
     "total_marks": 300,
     "question_types": [
-     "MCQ"
+     "Objective (MCQ), bilingual"
     ],
     "marking": {
-     "correct": 2.5,
-     "wrong": -0.83,
+     "correct": null,
+     "wrong": "One third (0.33) of the question marks",
      "unattempted": 0,
-     "notes": "1/3 of marks deducted"
-    },
-    "sections": []
+     "notes": "More than one answer marked counts as wrong. No calculator or tables."
+    }
    },
    {
-    "name": "General Ability Test",
+    "name": "General Ability Test (Paper II)",
     "duration_min": 150,
-    "total_questions": 150,
     "total_marks": 600,
     "question_types": [
-     "MCQ"
+     "Objective (MCQ)"
     ],
-    "marking": {
-     "correct": 4,
-     "wrong": -1.33,
-     "unattempted": 0,
-     "notes": "Part A English 200 marks; Part B GK 400 marks (verify split)"
-    },
     "sections": [
      {
-      "name": "English",
-      "questions": 50,
+      "name": "Part A: English",
+      "questions": null,
       "marks": 200,
       "notes": null
      },
      {
-      "name": "General Knowledge",
-      "questions": 100,
+      "name": "Part B: General Knowledge",
+      "questions": null,
       "marks": 400,
-      "notes": null
+      "notes": "Physics, chemistry, general science, history, freedom movement, geography, current events"
      }
-    ]
+    ],
+    "marking": {
+     "correct": null,
+     "wrong": "One third (0.33) of the question marks",
+     "unattempted": 0,
+     "notes": null
+    }
    }
   ],
-  "notes": "SSB interview 900 marks; total 1800."
+  "notes": "The Commission has discretion to fix qualifying marks in any subject. Written marks and SSB marks carry 900 each."
  },
  "syllabus": [
   {
-   "section": "Mathematics",
+   "section": "Paper I: Mathematics",
    "units": [
     {
      "name": "Algebra",
-     "topics": []
+     "topics": [
+      "Sets, relations and Venn diagrams",
+      "Complex numbers",
+      "Binary system",
+      "Arithmetic, geometric and harmonic progressions",
+      "Quadratic equations",
+      "Linear inequations",
+      "Permutation and combination",
+      "Binomial theorem",
+      "Logarithms"
+     ]
     },
     {
-     "name": "Matrices & determinants",
-     "topics": []
+     "name": "Matrices and Determinants",
+     "topics": [
+      "Types of matrices and operations",
+      "Determinants and properties",
+      "Adjoint and inverse",
+      "Cramer's rule and matrix method"
+     ]
     },
     {
      "name": "Trigonometry",
-     "topics": []
+     "topics": [
+      "Angles, degrees and radians",
+      "Trigonometric ratios and identities",
+      "Sum, difference, multiple and sub-multiple angles",
+      "Inverse trigonometric functions",
+      "Heights and distances",
+      "Properties of triangles"
+     ]
     },
     {
-     "name": "Analytical geometry (2D, 3D)",
-     "topics": []
+     "name": "Analytical Geometry of 2D and 3D",
+     "topics": [
+      "Straight lines",
+      "Circle",
+      "Parabola, ellipse and hyperbola",
+      "Points and distances in 3-D",
+      "Direction cosines and ratios",
+      "Plane, line and sphere in 3-D"
+     ]
     },
     {
-     "name": "Differential & integral calculus",
-     "topics": []
+     "name": "Differential Calculus",
+     "topics": [
+      "Functions: domain, range, composite and inverse",
+      "Limits and continuity",
+      "Derivatives and rules",
+      "Increasing / decreasing functions",
+      "Maxima and minima",
+      "Geometric and physical applications"
+     ]
     },
     {
-     "name": "Vectors",
-     "topics": []
+     "name": "Integral Calculus and Differential Equations",
+     "topics": [
+      "Methods of integration",
+      "Definite integrals",
+      "Area under curves",
+      "Order, degree and formation of ODE",
+      "First-order solutions and growth / decay"
+     ]
     },
     {
-     "name": "Statistics & probability",
-     "topics": []
+     "name": "Vector Algebra",
+     "topics": [
+      "Vectors, magnitude and direction",
+      "Addition and scalar multiplication",
+      "Dot product",
+      "Cross product",
+      "Applications: work and moment"
+     ]
+    },
+    {
+     "name": "Statistics and Probability",
+     "topics": [
+      "Frequency distributions and graphs",
+      "Mean, median, mode",
+      "Variance, standard deviation",
+      "Correlation and regression",
+      "Probability: classical and conditional",
+      "Bayes' theorem",
+      "Random variables and binomial distribution"
+     ]
     }
    ]
   },
   {
-   "section": "General Ability",
+   "section": "Paper II Part A: English",
    "units": [
     {
-     "name": "English (grammar, vocabulary, comprehension)",
-     "topics": []
+     "name": "Reading Comprehension and Cloze",
+     "topics": [
+      "Factual passage",
+      "Narrative passage",
+      "Inference and vocabulary in context",
+      "Cloze test",
+      "Cohesion in extended text"
+     ]
     },
+    {
+     "name": "Error Spotting and Sentence Correction",
+     "topics": [
+      "Subject-verb agreement",
+      "Tenses",
+      "Articles and determiners",
+      "Prepositions",
+      "Pronouns",
+      "Sentence improvement",
+      "No error"
+     ]
+    },
+    {
+     "name": "Grammar and Usage",
+     "topics": [
+      "Tenses and verbs",
+      "Modals",
+      "Adjectives, adverbs and comparison",
+      "Nouns and pronouns",
+      "Conjunctions",
+      "Question tags and sentence types",
+      "Conditionals and subjunctive"
+     ]
+    },
+    {
+     "name": "Fill in the Blanks",
+     "topics": [
+      "Single blank",
+      "Double blank",
+      "Prepositions and articles",
+      "Word usage"
+     ]
+    },
+    {
+     "name": "Active and Passive Voice",
+     "topics": [
+      "Simple tenses",
+      "Perfect and continuous tenses",
+      "Modals and imperatives",
+      "Interrogative sentences"
+     ]
+    },
+    {
+     "name": "Direct and Indirect Speech",
+     "topics": [
+      "Statements",
+      "Questions and commands",
+      "Exclamations"
+     ]
+    },
+    {
+     "name": "Synonyms and Antonyms",
+     "topics": [
+      "Synonyms",
+      "Antonyms",
+      "Words in context"
+     ]
+    },
+    {
+     "name": "One Word Substitution",
+     "topics": [
+      "One word substitution"
+     ]
+    },
+    {
+     "name": "Idioms and Phrases",
+     "topics": [
+      "Idioms",
+      "Phrasal verbs",
+      "Proverbs"
+     ]
+    },
+    {
+     "name": "Spelling and Vocabulary",
+     "topics": [
+      "Correct spelling",
+      "Homonyms and homophones",
+      "Paronyms and confusables",
+      "Foreign words and phrases"
+     ]
+    },
+    {
+     "name": "Para Jumbles and Sentence Arrangement",
+     "topics": [
+      "Para jumbles",
+      "Sentence ordering",
+      "Rearrangement of sentences"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Paper II Part B Section A: Physics",
+   "units": [
     {
      "name": "Physics",
-     "topics": []
-    },
+     "topics": [
+      "Properties of matter, density and pressure",
+      "Motion, force and Newton's laws",
+      "Work, power, energy and gravitation",
+      "Heat and temperature",
+      "Sound and waves",
+      "Light: reflection, refraction, mirrors, lenses and eye",
+      "Magnetism",
+      "Static and current electricity",
+      "Modern physics and X-rays",
+      "Working of everyday devices",
+      "Units and measurements"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Paper II Part B Section B: Chemistry",
+   "units": [
     {
      "name": "Chemistry",
-     "topics": []
+     "topics": [
+      "Physical and chemical changes",
+      "Elements, mixtures and compounds",
+      "Atomic structure and valency",
+      "Acids, bases and salts",
+      "Metals and non-metals",
+      "Carbon and its compounds",
+      "Air, water and common gases",
+      "Oxidation and reduction",
+      "Fertilisers, soap, glass, cement and other materials",
+      "Periodic table"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Paper II Part B Section C: General Science",
+   "units": [
+    {
+     "name": "Biology and Human Health",
+     "topics": [
+      "Living and non-living, cell and tissues",
+      "Plant and animal kingdoms",
+      "Growth and reproduction",
+      "Human body and organ systems",
+      "Food, nutrition and balanced diet",
+      "Diseases, epidemics and immunity",
+      "Genetics and evolution",
+      "Biotechnology"
+     ]
     },
     {
-     "name": "General science",
-     "topics": []
+     "name": "Astronomy and Space",
+     "topics": [
+      "Solar system, comets, meteors and eclipses",
+      "Stars and the universe",
+      "Indian and world space programmes"
+     ]
     },
     {
-     "name": "History, geography, current events",
-     "topics": []
+     "name": "Science and Technology Developments",
+     "topics": [
+      "Defence technology and missiles",
+      "Nuclear science and energy",
+      "Information and communication technology",
+      "Biotechnology, nanotechnology and emerging tech",
+      "Achievements of eminent scientists",
+      "Indian research institutions and missions"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Paper II Part B Section D: History, Freedom Movement etc.",
+   "units": [
+    {
+     "name": "Ancient India",
+     "topics": [
+      "Prehistory and Indus Valley",
+      "Vedic age",
+      "Mahajanapadas, Magadha and the Mauryas",
+      "Post-Mauryan kingdoms and the Guptas",
+      "Buddhism and Jainism",
+      "Sangam age and South India"
+     ]
+    },
+    {
+     "name": "Medieval India",
+     "topics": [
+      "Early medieval kingdoms",
+      "Delhi Sultanate",
+      "Mughal Empire",
+      "Vijayanagara, Bahmani and regional kingdoms",
+      "Marathas",
+      "Bhakti and Sufi movements",
+      "Medieval society, economy and administration"
+     ]
+    },
+    {
+     "name": "Modern India and the Freedom Struggle",
+     "topics": [
+      "Advent of Europeans and British expansion",
+      "British economic policies and administration",
+      "Revolt of 1857",
+      "Socio-religious reform movements",
+      "Foundation of INC and the Moderates",
+      "Extremists, Swadeshi and Home Rule",
+      "Gandhian era",
+      "Revolutionary movements, INA and other streams",
+      "Constitutional developments and Acts",
+      "Independence, partition and integration of states",
+      "Personalities of the freedom struggle"
+     ]
+    },
+    {
+     "name": "Art and Culture",
+     "topics": [
+      "Architecture",
+      "Sculpture and pottery",
+      "Painting",
+      "Music",
+      "Dance",
+      "Theatre, puppetry and cinema",
+      "Literature and languages",
+      "Religion and philosophy",
+      "Festivals, fairs and handicrafts",
+      "UNESCO heritage sites and institutions"
+     ]
+    },
+    {
+     "name": "World History",
+     "topics": [
+      "Renaissance and exploration",
+      "American and French revolutions",
+      "Industrial revolution and colonialism",
+      "Russian revolution",
+      "World wars and the inter-war period",
+      "Cold War and decolonisation",
+      "United Nations and world order"
+     ]
+    },
+    {
+     "name": "Constitution and its Features",
+     "topics": [
+      "Historical background and Constituent Assembly",
+      "Preamble and basic structure",
+      "Salient features, schedules and parts",
+      "Citizenship"
+     ]
+    },
+    {
+     "name": "State Government and Local Bodies",
+     "topics": [
+      "Governor, Chief Minister and Legislature",
+      "Panchayati Raj",
+      "Municipalities",
+      "Union territories and special areas",
+      "Co-operatives and community development"
+     ]
+    },
+    {
+     "name": "Basic Concepts, Planning and Reforms",
+     "topics": [
+      "Basic economic concepts and sectors",
+      "Five Year Plans and NITI Aayog",
+      "Economic reforms since 1991",
+      "Mixed economy and planning models"
+     ]
+    },
+    {
+     "name": "Agriculture, Industry and Infrastructure",
+     "topics": [
+      "Agriculture, MSP and food security",
+      "Land reforms",
+      "Industrial policy and MSMEs",
+      "Infrastructure and energy",
+      "Co-operatives"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Paper II Part B Section E: Geography",
+   "units": [
+    {
+     "name": "Physical Geography",
+     "topics": [
+      "Earth: shape, size, motions, latitudes and longitudes, time",
+      "Rocks, weathering, earthquakes and volcanoes",
+      "Landforms and geomorphology",
+      "Atmosphere: composition, temperature, pressure and winds",
+      "Cyclones, humidity and precipitation",
+      "Climatic and natural regions",
+      "Oceanography: currents, tides and relief"
+     ]
+    },
+    {
+     "name": "Indian Geography",
+     "topics": [
+      "Physiography",
+      "Rivers and drainage",
+      "Climate and monsoon",
+      "Soils and natural vegetation",
+      "Agriculture and irrigation",
+      "Minerals and power resources",
+      "Industries",
+      "Transport, ports and trade routes",
+      "Population, urbanisation and census"
+     ]
+    },
+    {
+     "name": "World Geography",
+     "topics": [
+      "Continents, countries and capitals",
+      "Mountains, rivers, lakes and deserts",
+      "Regional geography",
+      "Economic geography and resources",
+      "Straits, canals and ports",
+      "Maps and places in the news"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Paper II Part B Section F: Current Events",
+   "units": [
+    {
+     "name": "National Current Affairs",
+     "topics": [
+      "Government schemes and missions",
+      "Policies, bills and acts",
+      "Reports and indices",
+      "Appointments and institutions",
+      "Summits and events in India"
+     ]
+    },
+    {
+     "name": "International Affairs and Relations",
+     "topics": [
+      "International organisations and groupings",
+      "Summits and agreements",
+      "India's neighbours and bilateral relations",
+      "Conflicts and global issues"
+     ]
+    },
+    {
+     "name": "Awards, Sports and Personalities",
+     "topics": [
+      "Awards and honours",
+      "Sports events and trophies",
+      "Prominent personalities",
+      "Books and authors",
+      "Culture, music and arts in the news"
+     ]
+    },
+    {
+     "name": "Defence and Internal Security",
+     "topics": [
+      "Armed forces, ranks and commands",
+      "Military exercises and operations",
+      "Weapons, missiles and platforms",
+      "Defence acquisition and organisations",
+      "Internal security, border management and terrorism",
+      "Regional and international security issues"
+     ]
     }
    ]
   }
  ],
- "syllabus_source": "https://upsc.gov.in (NDA notification)",
+ "syllabus_source": "Official UPSC NDA & NA-II 2026 notice, Appendix I: Paper I Mathematics (8 units), Paper II GAT Part A English and Part B sections A-F (weightage 25/15/10/20/20/10%)",
  "timeline": {
   "cycle": "2026",
   "events": [
@@ -151,8 +562,8 @@
   ],
   "typical_months": "Exams Apr and Sep; results ~6 weeks later"
  },
- "selection_process": "Written -> SSB (5 days) -> medical -> merit",
- "cutoff_notes": "Written cutoff (per year)",
+ "selection_process": "Written exam (Mathematics 300 + General Ability Test 600) -> candidates above the Commission's cut-off are called for the SSB interview (900 marks) -> medical examination -> final merit by written + SSB total (ties: more written marks, then more marks in Paper II General Ability Test, then older age). Training: 158th NDA course and 120th Indian Naval Academy course start on 1 July 2027.",
+ "cutoff_notes": "UPSC uploads marks and cut-off marks only after the whole process (SSB and final merit list) is over, so there is no official cut-off during the cycle. Qualifying marks in each paper are fixed by the Commission each time.",
  "pyq_availability": "UPSC posts question papers for NDA (public); answer keys published for recent exams (verify)",
  "question_bank_fit": "Class 12 maths/physics/chem overlap with JEE Main; GK/English new",
  "extraction": {
@@ -176,11 +587,120 @@
    "Download NDA 2020-2026 papers + keys from upsc.gov.in"
   ]
  },
- "confidence": "medium",
+ "confidence": "high for dates, eligibility, fee and pattern (UPSC calendar 2027 and the NDA (II) 2026 notice); cut-offs are published by UPSC only after the cycle",
  "sources": [
   "https://upsc.gov.in",
   "https://www.shiksha.com/sarkari-exams/defence/articles/nda-2026-exam-blogId-215610",
-  "https://www.sukhoiacademy.com/nda-exam-pattern/"
+  "https://www.sukhoiacademy.com/nda-exam-pattern/",
+  "https://www.upsc.gov.in/sites/default/files/Calendar-Year-2027-Engl-200526.pdf",
+  "https://www.upsc.gov.in/sites/default/files/Notif-NDA-II-2026-Engl-200526.pdf",
+  "https://www.upsc.gov.in/sites/default/files/PressNote-NDA-NA-II-26-Engl-030926.pdf",
+  "https://www.upsc.gov.in/sites/default/files/WR-NDA-NA-II-2026-Engl-13102026.pdf",
+  "https://upsconline.nic.in"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-10-14",
+ "fees": [
+  {
+   "category": "General, OBC, EWS (male)",
+   "amount": 100,
+   "note": "NDA (II) 2026 notice; online only"
+  },
+  {
+   "category": "Female, SC, ST, and the specified wards of JCOs/NCOs/ORs",
+   "amount": 0,
+   "note": "Exempt"
+  }
+ ],
+ "exam_day": {
+  "reporting": "The e-admit card is issued on the last working day of the week before the exam. Entry to the venue closes 30 minutes before the exam starts; face authentication and frisking happen at the gate. Answers go on an OMR sheet in black ball pen only.",
+  "allowed": [
+   "Printed e-admit card (no paper card is sent)",
+   "The photo ID whose number is on the admit card (and 2 passport photographs if your admit-card photo is unclear)",
+   "Black ball pen, pencil, water in a transparent bottle"
+  ],
+  "prohibited": [
+   "Mobile phones even if switched off, smart watches, AI-enabled glasses and other electronic or communication devices",
+   "Bags, books, notes or valuables: no safe-keeping is provided",
+   "Calculators and mathematical tables for the objective papers"
+  ],
+  "notes": "Source: UPSC press note of 3 September 2026 for NDA/NA (II) 2026; the same rules apply to UPSC objective exams. Breaking them can mean cancellation, an FIR or a ban from future UPSC exams."
+ },
+ "apply": {
+  "steps": [
+   "Register once on the UPSC online application portal (https://upsconline.nic.in): create an account, complete your Universal Registration Number (URN) profile and the Common Application Form. The URN is for life; the Application Number changes with each exam.",
+   "Fill the exam-specific form for this examination (centre, subject or discipline options) within the dates in the notice; the portal closes at 6:00 PM on the last date.",
+   "Upload your photograph, capture a live photograph and upload your signature as the portal instructions say.",
+   "Pay the fee online (net banking, Visa/Master/RuPay card or UPI) unless you are exempt; fee paid is not refunded.",
+   "Check the e-admit card on the portal in the week before the exam; no paper admit card is posted.",
+   "After the written result, qualified candidates register on the Indian Army recruiting website (joinindianarmy.nic.in) within two weeks, as the result press note says."
+  ],
+  "documents": [
+   "One photo ID (Aadhaar preferred; also Voter ID, PAN, Passport, Driving Licence or a government photo ID): carry the same ID to the exam",
+   "Matriculation / Secondary School certificate for date of birth",
+   "Proof of your qualifying degree or class 12 marks, as the notice requires",
+   "Category or PwBD certificate where you claim a concession",
+   "Your own e-mail address and mobile number (all messages go there)"
+  ],
+  "correction": "No addition, deletion or change is allowed in the NDA application form once it is submitted; only the URN profile can be edited once (NDA notice, Note 4).",
+  "url": "https://upsconline.nic.in"
+ },
+ "counselling": {
+  "body": "Services Selection Board (SSB) interview, not counselling",
+  "process": "After the written result, candidates register on joinindianarmy.nic.in, are allotted an SSB centre and dates by e-mail, and bring original age and education certificates to the SSB (not to UPSC). The SSB carries 900 marks; the final merit list adds written and SSB marks.",
+  "url": "https://joinindianarmy.nic.in"
+ },
+ "prep": {
+  "strategy": [
+   "Mathematics is 300 of 900 written marks and General Ability 600: English (200) and General Knowledge (400) together decide most of the paper.",
+   "Wrong answers lose one third of the question marks: skip a question you cannot narrow to two options.",
+   "No calculator, no log tables: practise calculation speed and the metric system only.",
+   "The SSB carries as many marks as the written exam (900): start SSB preparation (planning, group tasks, interview) before the written result.",
+   "Marks and cut-offs are published only after the final list, so aim well above any figure you see quoted on coaching sites."
+  ],
+  "plan_by_months": [
+   {
+    "months": 12,
+    "focus": [
+     "Class 11-12 mathematics: algebra, matrices, trigonometry, analytical geometry, calculus, vectors, statistics",
+     "English grammar, vocabulary and comprehension; read the newspaper daily"
+    ]
+   },
+   {
+    "months": 6,
+    "focus": [
+     "General Knowledge: physics, chemistry, general science, history, geography, current events",
+     "Timed papers: one Mathematics and one General Ability paper each week"
+    ]
+   },
+   {
+    "months": 3,
+    "focus": [
+     "Full mocks in the 2.5-hour slot with OMR practice",
+     "SSB basics: Officer-Like Qualities, group discussion, personal interview"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "name": "NDA/NA (II) 2026 examination notice with the full syllabus",
+    "type": "official",
+    "note": "https://www.upsc.gov.in/sites/default/files/Notif-NDA-II-2026-Engl-200526.pdf"
+   },
+   {
+    "name": "UPSC previous question papers",
+    "type": "official",
+    "note": "https://www.upsc.gov.in/examinations/previous-question-papers"
+   }
+  ],
+  "common_mistakes": [
+   "Marking more than one option for a question (counts as wrong, with penalty)",
+   "Neglecting English and GK because Mathematics feels harder: they are 600 of 900 marks",
+   "Forgetting to register on joinindianarmy.nic.in within two weeks of the written result"
+  ]
+ },
+ "related": [
+  "cds",
+  "afcat",
+  "capf_ac"
+ ]
 }

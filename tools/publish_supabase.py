@@ -3,7 +3,7 @@
 
 Git stays the source of truth; run after tools/build_all.py (and `npm run content` in web/ for --dry-run/--verify).
   python3 tools/publish_supabase.py --dry-run   build rows offline and check them against web/public/content/chapters (no network)
-  python3 tools/publish_supabase.py --db        upsert papers+questions, then delete rows from older publishes
+  python3 tools/publish_supabase.py --db        upsert only new/changed papers+questions (stable seq), delete removed ones
   python3 tools/publish_supabase.py --images    upload missing/changed content/img/** to S3 (needs boto3: python3 -m venv .venv && .venv/bin/pip install boto3)
   python3 tools/publish_supabase.py --verify    read every chapter/paper back from Supabase and compare with the built shards,
                                                 then test with the PUBLIC key that locked questions are closed (needs SUPABASE_ANON_KEY)
@@ -11,7 +11,7 @@ No flag = --db --images. Config: env vars or repo-root .env.publish (git-ignored
   SUPABASE_URL, SUPABASE_SERVICE_KEY (write), SUPABASE_ANON_KEY (optional, --verify uses it to test the public path)
   S3_BUCKET, S3_REGION (default ap-south-1), S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY (an IAM user limited to this bucket)
 """
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -23,6 +23,8 @@ PAGE = 1000  # Supabase caps a response at 1000 rows
 # Free preview. MUST equal FREE_MOCKS_PER_EXAM / FREE_QUESTIONS_PER_CHAPTER in web/src/lib/paywall.ts (no shared source; change both).
 FREE_MOCKS_PER_EXAM = 2
 FREE_QUESTIONS_PER_CHAPTER = 2
+# Review/scrape bookkeeping the site never reads from the database (~13 MB of the 500 MB Free-plan quota). Not published.
+DROP_FIELDS = {"verification", "reviewed", "auto_tag", "tag_margin", "tag_signal", "blind_check", "title_agrees", "scan"}
 
 
 def load_env():
@@ -41,8 +43,31 @@ def need(*names):
     return [os.environ[n] for n in names]
 
 
-def build_rows(build_id):
-    """Same file walk and live rule as web/scripts/build-content.mjs, so chapter results match the static shards."""
+def assign_seq(questions, have):
+    """Stable `seq` (global order). `have` = {id: seq} already in the database; offline it is empty.
+    Per file, in file order: if the rows already published are a leading run with increasing seq, they keep their seq and new rows get fresh
+    numbers after the current maximum. Otherwise (a row inserted mid-file or the order changed) the whole file is renumbered, so a paper never
+    shows out of order. Numbering rows by their position in the whole walk made one new file rewrite every row after it (hash includes seq).
+    Cost: across files a chapter lists in publish order, not path order."""
+    by_file = {}
+    for r in questions:
+        by_file.setdefault(r["file"], []).append(r)
+    nxt = max(have.values(), default=-1) + 1
+    for rows in by_file.values():
+        old = [have.get(r["id"]) for r in rows]
+        k = next((i for i, x in enumerate(old) if x is None), len(old))
+        if any(x is not None for x in old[k:]) or any(a >= b for a, b in zip(old, old[1:k])):
+            k = 0
+        for r, x in zip(rows[:k], old):
+            r["seq"] = x
+        for r in rows[k:]:
+            r["seq"], nxt = nxt, nxt + 1
+    questions.sort(key=lambda r: r["seq"])
+
+
+def build_rows(build_id, have=None):
+    """Same file walk and live rule as web/scripts/build-content.mjs, so chapter results match the static shards.
+    have = {id: seq} from the database (see assign_seq); None builds the offline numbering."""
     papers, questions, seen = [], [], set()
     for kind in ("pyq", "bank"):
         for p in sorted((CONTENT / kind).rglob("*.json"), key=str):
@@ -60,11 +85,18 @@ def build_rows(build_id):
                 assert q["id"] not in seen, f"duplicate question id {q['id']} ({file})"
                 seen.add(q["id"])
                 live = not q.get("dropped") and not q.get("retired")  # every live question gets a chapter shard, tagged or not (matches build-content.mjs)
-                questions.append({"id": q["id"], "file": file, "seq": len(questions), "subject": q["subject"], "chapter": q["chapter"],
+                questions.append({"id": q["id"], "file": file, "seq": 0, "subject": q["subject"], "chapter": q["chapter"],
                                   "exams": [meta["exam"]] if meta.get("exam") else q.get("exam_tags") or [],  # same rule as examsOf() in content.ts
-                                  "live": live, "doc": norm({**q, "file": file}), "build": build_id})
-    free_flags(papers, questions)
+                                  "live": live, "doc": slim(norm({**q, "file": file})), "build": build_id})
+    assign_seq(questions, have or {})
+    free_flags(papers, questions)  # needs seq order: "first 2 per chapter" are the earliest published
+    for r in questions:  # what the row holds, minus the publish id: equal hash = nothing to rewrite
+        r["hash"] = hashlib.md5(canon({k: v for k, v in r.items() if k != "build"}).encode()).hexdigest()
     return papers, questions
+
+
+def slim(doc):
+    return {k: v for k, v in doc.items() if k not in DROP_FIELDS}
 
 
 def paper_day(meta):
@@ -178,7 +210,7 @@ def shard_docs(rows):
     return out
 
 
-def compare_shards(got, label, metas):
+def compare_shards(got, label, metas, ordered=True):
     """got: {'subj/chap': [doc]} vs the built static shards. Returns the number of mismatches."""
     files = sorted(SHARDS.rglob("*.json"))
     if not files:
@@ -191,13 +223,14 @@ def compare_shards(got, label, metas):
     for p in files:
         key = p.relative_to(SHARDS).with_suffix("").as_posix()
         shard = json.loads(p.read_text())
-        want = shard["questions"]
+        want = [slim(q) for q in shard["questions"]]
         have = got.get(key, [])
         for f, m in shard["metas"].items():
             if canon(metas.get(f)) != canon(m):
                 print(f"[{label}] META MISMATCH {f}")
                 bad += 1
-        if [canon(q) for q in want] != [canon(q) for q in have]:
+        key_of = (lambda q: q) if ordered else sorted  # published chapters list files in publish order, the static build in path order
+        if key_of([canon(q) for q in want]) != key_of([canon(q) for q in have]):
             print(f"[{label}] MISMATCH {key}: static {len(want)} vs {len(have)}")
             bad += 1
     print(f"[{label}] {len(files)} chapters compared, {bad} mismatches")
@@ -205,6 +238,18 @@ def compare_shards(got, label, metas):
 
 
 # ---- Supabase (PostgREST over plain HTTP) ----
+def _no_nul(o):
+    """Postgres text / jsonb cannot hold U+0000 ("\\u0000 cannot be converted to text", HTTP 400 for the whole batch): a stray NUL (e.g. a C-string question that spells "\\0")
+    is published as the two characters backslash-zero instead of aborting the upload."""
+    if isinstance(o, str):
+        return o.replace("\x00", "\\0")
+    if isinstance(o, list):
+        return [_no_nul(v) for v in o]
+    if isinstance(o, dict):
+        return {k: _no_nul(v) for k, v in o.items()}
+    return o
+
+
 def rest(method, path, key, body=None, prefer=None, extra=None):
     url = need("SUPABASE_URL")[0].rstrip("/") + "/rest/v1/" + path
     h = {"apikey": key, "Content-Type": "application/json", **(extra or {})}
@@ -212,7 +257,7 @@ def rest(method, path, key, body=None, prefer=None, extra=None):
         h["Authorization"] = f"Bearer {key}"
     if prefer:
         h["Prefer"] = prefer
-    data = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
+    data = json.dumps(_no_nul(body), ensure_ascii=False).encode() if body is not None else None
     for attempt in range(4):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=data, method=method, headers=h), timeout=120) as r:
@@ -237,21 +282,61 @@ def fetch_all(path, key):
             return rows
 
 
+def db_state(key):
+    """{id: (hash, seq)} of every row in the database. Keyset pages (id > last id seen): offset paging walks every earlier row again
+    and the late pages hit the statement timeout."""
+    have, last = {}, None
+    while True:
+        after = f"&id=gt.{urllib.parse.quote(last)}" if last is not None else ""
+        page = json.loads(rest("GET", f"questions?select=id,hash,seq&order=id&limit={PAGE}{after}", key)[0])
+        have.update((r["id"], (r["hash"], r["seq"])) for r in page)
+        print(f"\rreading hashes {len(have)}", end="", flush=True)
+        if len(page) < PAGE:
+            break
+        last = page[-1]["id"]
+    print()
+    return have
+
+
+MAX_UPDATES = 20000  # rewritten rows leave dead copies until VACUUM; far more than this in one go can fill the Free-plan quota
+
+
 def publish_db():
     key = need("SUPABASE_SERVICE_KEY")[0]
     build_id = time.strftime("%Y%m%dT%H%M%S")
-    papers, questions = build_rows(build_id)
+    have = db_state(key)
+    papers, questions = build_rows(build_id, {i: v[1] for i, v in have.items()})
     enforce_policy(questions)  # before any write: new exams are locked by default, or nothing is published
+    # Write only new/changed rows. Postgres never rewrites a row in place: every upsert leaves the old copy behind as space the table keeps,
+    # so re-sending all ~280k rows each publish doubled the table (463 MB for ~240 MB of questions) and blew the Free-plan 500 MB quota.
+    changed = [r for r in questions if (have.get(r["id"]) or (None,))[0] != r["hash"]]
+    updates = sum(r["id"] in have for r in changed)
+    print(f"{len(changed)} to write: {len(changed) - updates} new, {updates} changed")
+    if updates > MAX_UPDATES and "--allow-big-update" not in sys.argv:
+        sys.exit(f"REFUSING: {updates} existing rows would be rewritten (each leaves a dead copy until VACUUM; limit {MAX_UPDATES}). "
+                 "If that is intended, check the database has room, then rerun with --allow-big-update.")
     up = "resolution=merge-duplicates,return=minimal"
-    rest("POST", "papers?on_conflict=file", key, papers, up)
-    for i in range(0, len(questions), 400):
-        rest("POST", "questions?on_conflict=id", key, questions[i:i + 400], up)
-        print(f"\rquestions {min(i + 400, len(questions))}/{len(questions)}", end="", flush=True)
+    # papers: same rule, only new/changed ones (a paper's `build` stays at the run that last changed it)
+    have_p = {r["file"]: canon(r["meta"]) for r in fetch_all("papers?select=file,meta&order=file", key)}
+    new_p = [p for p in papers if have_p.get(p["file"]) != canon(p["meta"])]
+    if new_p:
+        rest("POST", "papers?on_conflict=file", key, new_p, up)
+    for i in range(0, len(changed), 400):
+        rest("POST", "questions?on_conflict=id", key, changed[i:i + 400], up)
+        print(f"\rquestions {min(i + 400, len(changed))}/{len(changed)} changed", end="", flush=True)
     print()
-    # only after every upsert succeeded: drop rows this build no longer produces (removed questions/papers)
-    rest("DELETE", f"questions?build=neq.{build_id}", key)
-    rest("DELETE", f"papers?build=neq.{build_id}", key)
-    print(f"published {len(papers)} papers, {len(questions)} questions (build {build_id})")
+    # only after every upsert succeeded: drop questions this build no longer produces, by id (unchanged rows keep an older build id)
+    stale = sorted(set(have) - {r["id"] for r in questions})
+    for i in range(0, len(stale), 100):
+        ids = ",".join('"' + x.replace('"', '\\"') + '"' for x in stale[i:i + 100])
+        rest("DELETE", f"questions?id=in.({urllib.parse.quote(ids, safe=',')})", key)
+    stale_p = sorted(set(have_p) - {p["file"] for p in papers})  # cascades to any questions still in those files
+    for i in range(0, len(stale_p), 50):
+        rest("DELETE", "papers?file=in.(" + urllib.parse.quote(",".join('"' + f + '"' for f in stale_p[i:i + 50]), safe=",") + ")", key)
+    print(f"published {len(papers)} papers, {len(questions)} questions: {len(changed)} written, {len(questions) - len(changed)} unchanged, "
+          f"{len(stale)} removed (build {build_id})")
+    if changed:
+        print("now run in the Supabase SQL editor so dead row copies are reused:  VACUUM (ANALYZE) questions;")
 
 
 def check_public(local):
@@ -261,8 +346,13 @@ def check_public(local):
         print("[public] SKIPPED: set SUPABASE_ANON_KEY to test what the public key can read")
         return 1
     bad = 0
-    body, _ = rest("GET", "questions?select=id&limit=1", anon)
-    if json.loads(body):
+    try:
+        rows = json.loads(rest("GET", "questions?select=id&limit=1", anon)[0])
+    except SystemExit as e:  # rest() exits on an HTTP error: "permission denied for table questions" (42501) is the best outcome, the privilege itself is revoked
+        if "42501" not in str(e) and "permission denied" not in str(e):
+            raise
+        rows = []
+    if rows:
         print("[public] FAIL: the anon key can still read the questions table (run supabase/lock_questions.sql)")
         bad += 1
     locked = [r for r in local if not (r["free"] or r["free_mock"])]
@@ -295,12 +385,12 @@ def verify_db():
     for k in keys:
         s, c = k.split("/", 1)
         got[k] = [r["doc"] for r in fetch_all(f"questions?{q}&live=eq.true&subject=eq.{urllib.parse.quote(s)}&chapter=eq.{urllib.parse.quote(c)}", key)]
-    bad = compare_shards(got, "db chapters", {r["file"]: r["meta"] for r in fetch_all("papers?select=file,meta&order=file", key)})
+    bad = compare_shards(got, "db chapters", {r["file"]: r["meta"] for r in fetch_all("papers?select=file,meta&order=file", key)}, ordered=False)
     if db_live != sum(len(v) for v in got.values()):
         print(f"[db] live rows {db_live} != rows in built chapters {sum(len(v) for v in got.values())}")
         bad += 1
     # every paper file (mock path): all questions incl. dropped, in order
-    _, local = build_rows("verify")
+    _, local = build_rows("verify", {i: v[1] for i, v in db_state(key).items()})
     by_file = {}
     for r in local:
         by_file.setdefault(r["file"], []).append(r["doc"])

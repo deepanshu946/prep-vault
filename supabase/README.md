@@ -26,6 +26,21 @@ python3 tools/publish_supabase.py                  # db + images (idempotent; im
 python3 tools/publish_supabase.py --verify         # every chapter/paper read back from Supabase == static build
 ```
 Draft papers (`meta.draft`) are not published, same as the static build.
+A publish writes only new/changed questions (`questions.hash`) and deletes removed ones by id. Re-sending every row each time is what doubled the
+table: Postgres keeps the old copy of every rewritten row as space the table never gives back (463 MB for ~240 MB of questions).
+`seq` (the order) is **stable**: a published row keeps its `seq`, new rows get numbers after the current maximum, and a file edited mid-way is
+renumbered on its own. (It used to be the row's position in the whole walk, so one new file early in the sort order changed the hash of every row
+after it: 230k of 292k rewritten.) Consequences: a chapter lists files in publish order, not path order; "first 2 free per chapter" stays on the
+questions that were published first; `--verify` compares chapters ignoring file order (each paper is still compared in order). Only papers whose
+meta changed are re-sent. The publisher refuses to rewrite more than 20,000 *existing* rows (`--allow-big-update` to override) and, after any
+write, prints `VACUUM (ANALYZE) questions;` for the SQL editor: plain VACUUM makes dead copies reusable, so repeated publishes do not grow the table.
+
+## Getting back under the Free plan's 500 MB (one-time)
+1. SQL editor: `alter table questions add column if not exists hash text;` (nullable, so no table rewrite).
+2. `python3 tools/publish_supabase.py --db`: one last full rewrite (every hash is still empty). It also drops review bookkeeping the site never reads.
+3. SQL editor: `vacuum full questions;` rewrites the table compactly and rebuilds its indexes (about a minute; chapter loads wait meanwhile).
+   If it fails for lack of disk, run `truncate questions;` and then step 2 again instead: the site shows no questions until that publish ends (a few minutes).
+4. Check: `select pg_size_pretty(pg_database_size(current_database()));` should be around 300 MB. Later publishes keep it there.
 
 ## Live exam dates (no deploy)
 `content/live/<exam>.json` (current cycle's dates, status, notices; format in `content/exams/SCHEMA.md`) goes to the `exam_live` table, which the site reads
@@ -51,6 +66,20 @@ Full walkthrough with the reasoning: `supabase/PAYMENTS_GUIDE.md`. Short version
 The Test series tab loads a test's exact questions with `/api/content?ids=a,b,c` (up to 200). Re-run `schema.sql` in the SQL editor first (it drops the old
 `content_for` and creates one with a `p_ids` argument; safe to paste whole), **then** deploy the Worker. Order matters only in that direction: the old Worker
 keeps working against the new function, but the new Worker needs the new function for `?ids=`.
+
+## Fast chapter loading (one-time migration, 273k+ questions)
+A chapter used to download whole (`limit 1000 offset N`, full questions, 17 round trips for the biggest one). Now a list opens with its first 50 questions
+and reads the rest a page at a time:
+- **keyset paging**: `where seq > :last_seq order by seq limit 50` (the cost stays flat on page 400; `offset` made the database walk every earlier row);
+- **server-side filters**: subtopic (read from the doc through the chapter index; `optional_subtopic_index.sql` adds a dedicated index when there is room), the exams being practised, pyq/bank;
+- **list rows**: `questions_public_list` / `p_slim` drop the written solution and scrape bookkeeping (the page fetches the full question when it opens it);
+- **edge cache**: `/api/public-content` serves guests' pages (identical for everyone) from Cloudflare's cache for 5 minutes.
+
+Order: (1) run `schema.sql` in the SQL editor. It rewrites no table and adds no data (safe near the Free plan's 0.5 GB). It drops the old `content_for` and creates one with extra arguments; the old Worker and site keep working against it. (2) Merge, so the Worker and site
+deploy. (3) Time it with `tools/bench_content.py` (public key only; run it once *before* step 1 for the "old" numbers).
+
+If the database still feels slow after this, check **Reports -> CPU** in Supabase: on a micro/nano instance holding 273k rows of large JSON, a pinned CPU
+makes every query slow whatever the indexes. Upgrading the compute size (Small or Medium) is the fastest fix and needs no code.
 
 ## Switch the site over
 Set in the Cloudflare build environment: `VITE_CONTENT_SOURCE=supabase`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`

@@ -188,7 +188,7 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
             ) : (
               <div className="sol">
                 <div className="row between"><h4>Solution</h4><span className="pill ok">Answer: {keyText(q)}</span></div>
-                {q.solution ? <Md>{q.solution}</Md> : <p className="muted">No written solution yet.</p>}
+                {q.solution ? <Md>{q.solution}</Md> : <p className="muted">{q.slim ? 'Loading solution…' : 'No written solution yet.'}</p>}
               </div>
             )
           )}
