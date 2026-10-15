@@ -28,6 +28,12 @@ python3 tools/publish_supabase.py --verify         # every chapter/paper read ba
 Draft papers (`meta.draft`) are not published, same as the static build.
 A publish writes only new/changed questions (`questions.hash`) and deletes removed ones by id. Re-sending every row each time is what doubled the
 table: Postgres keeps the old copy of every rewritten row as space the table never gives back (463 MB for ~240 MB of questions).
+`seq` (the order) is **stable**: a published row keeps its `seq`, new rows get numbers after the current maximum, and a file edited mid-way is
+renumbered on its own. (It used to be the row's position in the whole walk, so one new file early in the sort order changed the hash of every row
+after it: 230k of 292k rewritten.) Consequences: a chapter lists files in publish order, not path order; "first 2 free per chapter" stays on the
+questions that were published first; `--verify` compares chapters ignoring file order (each paper is still compared in order). Only papers whose
+meta changed are re-sent. The publisher refuses to rewrite more than 20,000 *existing* rows (`--allow-big-update` to override) and, after any
+write, prints `VACUUM (ANALYZE) questions;` for the SQL editor: plain VACUUM makes dead copies reusable, so repeated publishes do not grow the table.
 
 ## Getting back under the Free plan's 500 MB (one-time)
 1. SQL editor: `alter table questions add column if not exists hash text;` (nullable, so no table rewrite).
