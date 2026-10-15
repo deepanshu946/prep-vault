@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router'
 import { useApp, useFocus, useOwnedExams } from '../state'
@@ -6,7 +6,9 @@ import { hasPractice, loadExamsCatalog, type ExamCatalogEntry } from '../lib/exa
 
 /** Opens the exam picker from anywhere (Home, the exam chips, empty states). */
 export const openPicker = () => window.dispatchEvent(new Event('qb-pick'))
-const DISMISSED = 'qb-pick-dismissed' // "Skip for now" keeps the automatic popup away for the rest of this tab's session
+const DISMISSED = 'qb-pick-dismissed' // "Just browsing" keeps the automatic popup away for a few days (stored as a timestamp)
+const QUIET = 3 * 24 * 3600 * 1000
+const wasDismissed = () => { try { return Date.now() - Number(localStorage.getItem(DISMISSED)) < QUIET } catch { return false } }
 const DELAY = 1000 // the popup appears this long after Home shows, not on the very first paint
 
 const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', viewBox: '0 0 24 24', 'aria-hidden': true } as const
@@ -45,10 +47,11 @@ export function ExamPicker() {
   const [cat, setCat] = useState<ExamCatalogEntry[] | null>(null)
   const [manual, setManual] = useState(false)
   const [due, setDue] = useState(false) // the one-second wait is over
-  const [skipped, setSkipped] = useState(() => { try { return sessionStorage.getItem(DISMISSED) === '1' } catch { return false } })
+  const [skipped, setSkipped] = useState(wasDismissed)
   const [sel, setSel] = useState<string[]>([])
   const [field, setField] = useState<string | null>(null)
   const [q, setQ] = useState('')
+  const box = useRef<HTMLDivElement>(null)
   const needs = !!data && !!index && focus.length === 0
   const auto = needs && !skipped && pathname === '/' // only on Home: never over a policy page, an exam page or a checkout someone was sent to
   const open = manual || (auto && due)
@@ -62,17 +65,24 @@ export function ExamPicker() {
   useEffect(() => { if (open && !cat) loadExamsCatalog().then((c) => setCat(c.exams), () => {}) }, [open, cat])
   useEffect(() => { if (open) { setSel(focus.filter((e) => !owned.includes(e))); setQ('') } }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
   const close = () => {
-    if (auto) { try { sessionStorage.setItem(DISMISSED, '1') } catch { /* private mode: it may come back on the next page load */ } setSkipped(true) }
+    if (auto) {
+      try { localStorage.setItem(DISMISSED, String(Date.now())) } catch { /* private mode: it may come back on the next visit */ }
+      setSkipped(true)
+      notify('Browsing without an exam. Pick one anytime from Home.')
+    }
     setManual(false)
   }
+  const closeRef = useRef(close)
+  closeRef.current = close
   useEffect(() => {
     if (!open) return
-    const prev = document.body.style.overflow
+    const prev = document.body.style.overflow, from = document.activeElement as HTMLElement | null
     document.body.style.overflow = 'hidden'
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    box.current?.focus({ preventScroll: true }) // into the dialog, but not the search box: that would raise the keyboard on phones
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') closeRef.current() }
     document.addEventListener('keydown', key)
-    return () => { document.body.style.overflow = prev; document.removeEventListener('keydown', key) }
-  }) // re-bound each render so Escape always closes with the current state
+    return () => { document.body.style.overflow = prev; document.removeEventListener('keydown', key); from?.focus?.({ preventScroll: true }) }
+  }, [open])
 
   const groups = useMemo(() => {
     if (!cat || !index) return []
@@ -119,7 +129,7 @@ export function ExamPicker() {
 
   return createPortal(
     <div className="xp-back" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}>
-      <div className="xp" role="dialog" aria-modal="true" aria-labelledby="xp-h">
+      <div className="xp" role="dialog" aria-modal="true" aria-labelledby="xp-h" tabIndex={-1} ref={box}>
         <header className="xp-head">
           <div className="xp-title">
             <h2 id="xp-h">{needs ? 'Which exam are you preparing for?' : 'Your exams'}</h2>
@@ -184,7 +194,7 @@ export function ExamPicker() {
             </> : <span className="xp-empty">Tick at least one exam to continue</span>}
           </div>
           <div className="xp-act">
-            <button type="button" className="btn ghost" onClick={close}>{needs ? 'Skip for now' : 'Cancel'}</button>
+            <button type="button" className="btn ghost" onClick={close}>{needs ? 'Just browsing' : 'Cancel'}</button>
             <button type="button" className="btn primary" disabled={!total} onClick={save}>{needs ? 'Start preparing' : 'Save my exams'}</button>
           </div>
         </footer>

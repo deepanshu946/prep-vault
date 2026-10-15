@@ -2126,6 +2126,8 @@ a.sq:hover{transform:scale(1.14);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px
   .xp-tray{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;scrollbar-width:none}
   .xp-chip{flex:none;white-space:nowrap}
   .xp-act .btn{flex:1}
+  .xp-act .btn.ghost{border-color:var(--line-2);color:var(--ink)}
+  .xp-act .btn{min-height:42px}
   .pick-cta{grid-template-columns:auto minmax(0,1fr)}
   .pick-cta .btn{grid-column:1/-1}
 }
