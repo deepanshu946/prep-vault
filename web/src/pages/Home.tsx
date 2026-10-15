@@ -115,22 +115,27 @@ function NewHome({ index }: { index: NonNullable<ReturnType<typeof useApp>['inde
           </div>
           <p className="hero-note">Answers checked against the official key and an independent re-solve. Every question credits its source.</p>
         </div>
-        <figure className="specimen" aria-label="Sample question" key={sample.tag + sample.stem}>
-          <figcaption><span>{sample.tag}</span><span>{sample.meta}</span></figcaption>
-          <p>{sample.stem}</p>
-          {sample.options ? (
-            <div className="opts">
-              {sample.options.map((o, i) => <div key={o} className={`opt ${i === sample.correct ? 'correct' : ''}`}><b>{String.fromCharCode(65 + i)}</b><span>{o}</span></div>)}
-            </div>
-          ) : (
-            <p className="ans"><b>{sample.answer}</b></p>
-          )}
-          <div className="specimen-sol">
-            <b>Solution</b>
-            <p>{sample.solution}</p>
-          </div>
-          <span className="specimen-badge">✓ Every question ships with a solution like this</span>
-        </figure>
+        {/* every sample shares one grid cell, so the box is always as tall as the tallest and swapping never reflows the page */}
+        <div className="specimen-stack">
+          {SAMPLES.map((s) => (
+            <figure className={s === sample ? 'specimen on' : 'specimen'} aria-label="Sample question" aria-hidden={s !== sample} key={s.tag + s.stem}>
+              <figcaption><span>{s.tag}</span><span>{s.meta}</span></figcaption>
+              <p>{s.stem}</p>
+              {s.options ? (
+                <div className="opts">
+                  {s.options.map((o, i) => <div key={o} className={`opt ${i === s.correct ? 'correct' : ''}`}><b>{String.fromCharCode(65 + i)}</b><span>{o}</span></div>)}
+                </div>
+              ) : (
+                <p className="ans"><b>{s.answer}</b></p>
+              )}
+              <div className="specimen-sol">
+                <b>Solution</b>
+                <p>{s.solution}</p>
+              </div>
+              <span className="specimen-badge">✓ Every question ships with a solution like this</span>
+            </figure>
+          ))}
+        </div>
       </div>
 
       <div className="vhome">
