@@ -2,7 +2,7 @@
  "url": "https://edurev.in/test/13012",
  "title": "Linear Algebra MCQ Level - 1",
  "course": "Physics Exam › Physics Tests › Topic wise Tests for IIT JAM Physics › Linear Algebra MCQ Level - 1 - Physics MCQ",
- "fetched": "2026-09-28",
+ "fetched": "2026-10-14",
  "questions": [
   {
    "n": 1,
@@ -28,7 +28,7 @@
   },
   {
    "n": 2,
-   "stem": "What would be the dimension for the general solution of the homogeneous system.\n x_1 + 2x_2 – 3x_3 + 2x_4 – 4x_5 = 0\n 2x_1 + 4x_2 – 5x_3 + x_4 – 6x_5 = 0\n 5x_1 + 10x_2 – 13x_3 + 4x_4 – 16x_5 = 0",
+   "stem": "What would be the dimension for the general solution of the homogeneous system.\n x$_{1}$ + 2x$_{2}$ – 3x$_{3}$ + 2x$_{4}$ – 4x$_{5}$ = 0\n 2x$_{1}$ + 4x$_{2}$ – 5x$_{3}$ + x$_{4}$ – 6x$_{5}$ = 0\n 5x$_{1}$ + 10x$_{2}$ – 13x$_{3}$ + 4x$_{4}$ – 16x$_{5}$ = 0",
    "options": [
     "3",
     "2",
@@ -46,7 +46,12 @@
     [],
     []
    ],
-   "explanation": "Consider the coefficient matrix,\n\n\n \nThe system in echelon form has three free variables,  x_3, x_4, x_5\nhence dim = 3\nThe correct answer is: 3"
+   "explanation": "Consider the coefficient matrix,\n\n\n \nThe system in echelon form has three free variables,  x$_{3}$, x$_{4}$, x$_{5}$\nhence dim = 3\nThe correct answer is: 3",
+   "explanation_tok": "Consider the coefficient matrix,\n ⟦0⟧ \n ⟦1⟧ \n \nThe system in echelon form has three free variables,  x$_{3}$, x$_{4}$, x$_{5}$\nhence dim = 3\nThe correct answer is: 3",
+   "expl_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/326acc1e-1fef-4c88-a246-d1e5d54e96e5_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/6dd148eb-0cd9-48fe-bee4-4b0ac8603198_lg.jpg"
+   ]
   },
   {
    "n": 3,
@@ -72,12 +77,12 @@
   },
   {
    "n": 4,
-   "stem": "A matrix M has eigen values 1 and 4 with corresponding eigen vectors (1, –1)^T  and  (2, 1)^T, respectively. Then M  is :",
+   "stem": "A matrix M has eigen values 1 and 4 with corresponding eigen vectors (1, –1)$^{T}$  and  (2, 1)$^{T}$, respectively. Then M  is :",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧",
+    "⟦0⟧"
    ],
    "site_answer": [
     2
@@ -103,7 +108,15 @@
      "https://cn.edurev.in/ApplicationImages/Temp/f77b253b-9fa3-4722-aef8-cb7b9ccf6a6b_lg.jpg"
     ]
    ],
-   "explanation": "We know that if λ is an eigenvalue of M, then X is the corresponding eigen vector then,\n\na_12 – a_22 = –1       ...(2)\n\n2a_21 + a_22 = 4         ...(4)\nSolving (1), (2), (3), (4), we get\na_11 = 3, a_12 = 2, a_21 = 1, a_22 = 2\n\nThe correct answer is:"
+   "explanation": "We know that if λ is an eigenvalue of M, then X is the corresponding eigen vector then,\n\na$_{12}$ – a$_{22}$ = –1       ...(2)\n\n2a$_{21}$ + a$_{22}$ = 4         ...(4)\nSolving (1), (2), (3), (4), we get\na$_{11}$ = 3, a$_{12}$ = 2, a$_{21}$ = 1, a$_{22}$ = 2\n\nThe correct answer is:",
+   "explanation_tok": "⟦0⟧ \nWe know that if λ is an eigenvalue of M, then X is the corresponding eigen vector then,\n ⟦1⟧ \na$_{12}$ – a$_{22}$ = –1       ...(2)\n ⟦2⟧ \n2a$_{21}$ + a$_{22}$ = 4         ...(4)\nSolving (1), (2), (3), (4), we get\na$_{11}$ = 3, a$_{12}$ = 2, a$_{21}$ = 1, a$_{22}$ = 2\n ⟦3⟧ \nThe correct answer is: ⟦4⟧",
+   "expl_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/577a8420-aae2-40f3-8486-19a413dd4678_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/17cbc266-6c3f-4891-b59e-d57df259f0a8_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b80684b9-93f5-4a4f-80fb-dfa94a17b250_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/e6f0cc00-8bef-42dd-8068-4b16aa08ef14_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/486ee002-573c-436f-8af0-445a5aaebbfb_lg.jpg"
+   ]
   },
   {
    "n": 5,
@@ -133,7 +146,7 @@
    "options": [
     "a + b + c = 0",
     "The given system will always be inconsistent",
-    "a^2 + b^2 + c^2 = 0",
+    "a$^{2}$ + b$^{2}$ + c$^{2}$ = 0",
     "a(b + c) = 0"
    ],
    "site_answer": [
@@ -147,15 +160,21 @@
     [],
     []
    ],
-   "explanation": "Hence, the system won't contain any solution unless a + b + c becomes 0.\nThe correct answer is: a + b + c = 0"
+   "explanation": "Hence, the system won't contain any solution unless a + b + c becomes 0.\nThe correct answer is: a + b + c = 0",
+   "explanation_tok": "⟦0⟧ \n ⟦1⟧ \n ⟦2⟧ \nHence, the system won't contain any solution unless a + b + c becomes 0.\nThe correct answer is: a + b + c = 0",
+   "expl_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/1a01ab98-98d1-4aa5-a807-49af990b461e_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/70483bb0-4483-41d6-ad1c-38d57823f248_lg.jpg",
+    "https://cn.edurev.in/ApplicationImages/Temp/b8fb7172-285d-46ab-ab77-7a9b28ba60b9_lg.jpg"
+   ]
   },
   {
    "n": 7,
-   "stem": "Solving  will give,",
+   "stem": "Solving  ⟦0⟧  will give,",
    "options": [
-    "(0 0 0)^T",
-    "(–1 2 1)^T",
-    "(1 2 1)^T",
+    "(0 0 0)$^{T}$",
+    "(–1 2 1)$^{T}$",
+    "(1 2 1)$^{T}$",
     "Solution doesn't exist"
    ],
    "site_answer": [
@@ -173,7 +192,11 @@
     [],
     []
    ],
-   "explanation": "Consider the coefficient matrix, say  A, i.e.\n\n= 1(6 + 1) + 1(3+2) + 1(1 – 4)\n= 9 ≠ 0\nHence, rank  A = 3 = Number of unknowns.\n∴ There will be only one solution of the given matrix equation and that is\nx = y = z = 0.\nThe correct answer is: (0 0 0)^T"
+   "explanation": "Consider the coefficient matrix, say  A, i.e.\n\n= 1(6 + 1) + 1(3+2) + 1(1 – 4)\n= 9 ≠ 0\nHence, rank  A = 3 = Number of unknowns.\n∴ There will be only one solution of the given matrix equation and that is\nx = y = z = 0.\nThe correct answer is: (0 0 0)$^{T}$",
+   "explanation_tok": "Consider the coefficient matrix, say  A, i.e.\n ⟦0⟧ \n= 1(6 + 1) + 1(3+2) + 1(1 – 4)\n= 9 ≠ 0\nHence, rank  A = 3 = Number of unknowns.\n∴ There will be only one solution of the given matrix equation and that is\nx = y = z = 0.\nThe correct answer is: (0 0 0)$^{T}$",
+   "expl_imgs": [
+    "https://cn.edurev.in/ApplicationImages/Temp/5640efff-06f5-40f3-a8db-3f3894f6fe8f_lg.jpg"
+   ]
   },
   {
    "n": 8,
@@ -199,7 +222,7 @@
   },
   {
    "n": 9,
-   "stem": "Find the values of x, y, z and w from the below condition.",
+   "stem": "Find the values of x, y, z and w from the below condition.\n ⟦0⟧",
    "options": [
     "x = 1, y = 2, z = 3, w = 1",
     "x = 1, y = 3, z = 4, w = 0",
