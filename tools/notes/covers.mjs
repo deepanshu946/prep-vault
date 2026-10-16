@@ -17,6 +17,9 @@ const rows = (d, cols = 1) => `<ol class="inside c${d.sections.length > 8 ? 2 : 
 const stats = (d) => `<div class="stats">${d.stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`
 const refs = (d) => (d.refs?.length ? `<div class="refs"><span class="rl">Read alongside</span>${d.refs.map((r) => `<span>${r}</span>`).join('')}</div>` : '')
 
+// The title column is about 105 mm wide: a single long word must fit on one line, so the longest word picks the size (50pt fits 10 letters, 36pt 13, 28pt 17).
+const titleSize = (t) => { const w = Math.max(...t.split(/\s+/).map((s) => s.length)); return w >= 14 || t.length > 40 ? 'xl' : w >= 11 || t.length > 22 ? 'long' : '' }
+
 // chapter sheets only: the subject book's contents table already fills its page. Every chapter sheet has worked examples and a checklist (see notes-write-sheet).
 const how = (d) => d.kind === 'subject' ? '' : `<div class="how"><div class="lh">How to use this sheet</div><ol>
   <li><b>Skim</b>Read the Key ideas, then the formula cards.</li>
@@ -50,7 +53,7 @@ export function coverB(theme, d) {
       ${d.num ? `<div class="bignum">${d.num}</div>` : ''}
       <div>
         <div class="eyebrow">${d.exam} · ${d.paper} · ${d.subject}</div>
-        <h1 class="${d.title.length > 40 ? 'xl' : d.title.length > 22 ? 'long' : ''}">${d.title}</h1>
+        <h1 class="${titleSize(d.title)}">${d.title}</h1>
         <div class="sub">${kindLabel(d)}</div>
       </div>
     </div>

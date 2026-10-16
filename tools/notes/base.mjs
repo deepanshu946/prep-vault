@@ -20,7 +20,8 @@ export const math = (s) => s
   .replace(/\$([^$]+)\$/g, (_, m) => katex.renderToString(m, { throwOnError: true }))
 
 // Building blocks. Card titles are uppercased by CSS: keep variable names out of them ("height h" would read "HEIGHT H").
-export const F = (title, eq, note = '') => `<div class="f"><div class="ft">${title}</div><div class="fe">${eq}</div>${note ? `<div class="fn">${note}</div>` : ''}</div>`
+// lines separated by <br> that contain tall \dfrac fractions get a small gap so the fraction bars do not touch the line above
+export const F = (title, eq, note = '') => `<div class="f"><div class="ft">${title}</div><div class="fe">${eq.includes('\\dfrac') ? eq.replaceAll('<br>', '<i class="gap"></i>') : eq}</div>${note ? `<div class="fn">${note}</div>` : ''}</div>`
 export const box = (cls, label, body) => `<div class="box ${cls}"><span class="bl">${label}</span>${body}</div>`
 /** Table card for trends, reactions, comparisons. head: ['Col', ...]; rows: [['cell', ...], ...]; cells may hold $..$ maths and \ce{}. */
 export const T = (title, head, rows, note = '') => `<div class="f tb"><div class="ft">${title}</div><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${note ? `<div class="fn">${note}</div>` : ''}</div>`
@@ -105,11 +106,12 @@ svg .tx{font:italic 10px Georgia,serif;fill:var(--ink)}svg .big{font-size:11px;f
 .ex{border:.3mm solid var(--line);border-radius:1.6mm;background:#fff;padding:2.2mm 2.8mm;font-size:8.8pt;line-height:1.4}
 .ex .eh{font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);font-weight:700;margin-bottom:1mm}.ex p{margin:0 0 1mm}
 .ex .ans{margin:1.2mm 0 0;padding-top:1.2mm;border-top:.25mm dashed var(--line);color:var(--acc-2);font-weight:500}
+.fe .sm{font-size:9pt;line-height:1.6}.fe .gap{display:block;height:1.1mm}
 .cn{font-size:9pt;line-height:1.48;margin:0 0 2.6mm;color:var(--ink)}.cn p{margin:0 0 1.2mm}.cn b{color:var(--acc-2)}
 .cn ul.cl{margin:0 0 1mm;padding-left:4.2mm}.cn ul.cl li{margin:0 0 .9mm}.cn ul.cl li::marker{color:var(--acc)}
 .tb table{width:100%;border-collapse:collapse;font-size:8.4pt;margin-top:1.2mm}
-.tb th{background:var(--acc-soft);color:var(--acc-2);text-align:left;padding:.9mm 1.8mm;font-size:7.4pt;text-transform:uppercase;letter-spacing:.05em}
-.tb td{padding:.9mm 1.8mm;border-top:.25mm solid var(--line);vertical-align:top;line-height:1.35}.tb td .katex{font-size:1em}
+.tb th{background:var(--acc-soft);color:var(--acc-2);text-align:left;padding:.6mm 1.8mm;font-size:7.4pt;text-transform:uppercase;letter-spacing:.05em}
+.tb td{padding:.45mm 1.8mm;border-top:.25mm solid var(--line);vertical-align:top;line-height:1.3}.tb td .katex{font-size:1em}
 .cta{display:flex;justify-content:space-between;align-items:center;gap:4mm;margin-top:3mm;padding:2.6mm 3.4mm;border-radius:2mm;background:var(--acc-2);color:#fff;font-size:8.6pt}
 .cta b{font-size:9.6pt}.cta span{opacity:.8}
 .pf{position:absolute;left:13mm;right:13mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.6pt;color:var(--muted);border-top:.3mm solid var(--line);padding-top:1.6mm}
