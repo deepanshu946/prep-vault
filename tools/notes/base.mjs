@@ -46,7 +46,7 @@ export function pyqStrip(subject, chapter, exam = 'jee_main') {
 
 /** Placeholders a sheet puts in its first and last page; build_sheet fills them from the chapter meta so every sheet has the same header and practice bar. */
 export const chHeader = (m) => `<header class="ch"><div class="ch-n">Chapter ${m.num}</div><h2>${m.title}</h2><div class="ch-meta">${(m.refs ?? []).map((r) => `<span class="chip">${r}</span>`).join('')}</div><p class="ch-scope"><b>Covers:</b> ${m.scope}</p></header>`
-export const ctaBar = (m) => `<div class="cta"><div><b>Now test it.</b> <span>Practise ${m.title} with past-paper and bank questions on Prep Vault.</span></div><b>Practice this chapter →</b></div>`
+export const ctaBar = (m) => `<div class="cta"><div><b>Now test it.</b> <span>Practise this chapter with past-paper and bank questions on Prep Vault.</span></div><b>Practice this chapter →</b></div>`
 
 /** Concept text under a section heading: 2 to 5 short lines that explain the idea before the formula cards. Pass HTML: <p>..</p> and/or <ul class="cl"><li>..</li></ul>; $..$ and \ce{} work. */
 export const C = (html) => `<div class="cn">${html}</div>`
@@ -106,7 +106,7 @@ svg .tx{font:italic 10px Georgia,serif;fill:var(--ink)}svg .big{font-size:11px;f
 .ex{border:.3mm solid var(--line);border-radius:1.6mm;background:#fff;padding:2.2mm 2.8mm;font-size:8.8pt;line-height:1.4}
 .ex .eh{font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);font-weight:700;margin-bottom:1mm}.ex p{margin:0 0 1mm}
 .ex .ans{margin:1.2mm 0 0;padding-top:1.2mm;border-top:.25mm dashed var(--line);color:var(--acc-2);font-weight:500}
-.fe .sm{font-size:9pt;line-height:1.6}.fe .gap{display:block;height:1.1mm}
+.ft .katex,.tb th .katex,.ex .eh .katex{text-transform:none}.fe .sm{font-size:9pt;line-height:1.6}.fe .gap{display:block;height:1.1mm}
 .cn{font-size:9pt;line-height:1.48;margin:0 0 2.6mm;color:var(--ink)}.cn p{margin:0 0 1.2mm}.cn b{color:var(--acc-2)}
 .cn ul.cl{margin:0 0 1mm;padding-left:4.2mm}.cn ul.cl li{margin:0 0 .9mm}.cn ul.cl li::marker{color:var(--acc)}
 .tb table{width:100%;border-collapse:collapse;font-size:8.4pt;margin-top:1.2mm}
