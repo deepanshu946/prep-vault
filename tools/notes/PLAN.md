@@ -2,6 +2,12 @@
 
 Status: design phase. `sample.mjs` renders the agreed look (cover + 2 Kinematics pages). Nothing is wired into the site yet.
 
+## Decisions (owner, 2026-10-16)
+- **Learn tab is free for everyone**: no paywall, no sign-in gate, every sheet and PDF open. (Practice questions keep their own paywall.)
+- **Front page = style B (index)**; A and C are dropped.
+- **Chapter sheets are 5 pages** (cover + 4 content), range 4 to 5; every sheet has worked examples and a checklist.
+- Still open: tab name (Learn proposed), phone tab-bar slot.
+
 ## Product
 - Per exam, per subject, per chapter: short-note sheets covering the whole syllabus, as **PDF (vector, selectable) + PNG pages**, browsable on the site and downloadable.
 - Two formats from the same source: **chapter sheet** (2-4 A4 pages) and **subject book** (cover + contents + all chapters).
