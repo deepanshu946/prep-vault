@@ -17,6 +17,13 @@ const rows = (d, cols = 1) => `<ol class="inside c${d.sections.length > 8 ? 2 : 
 const stats = (d) => `<div class="stats">${d.stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`
 const refs = (d) => (d.refs?.length ? `<div class="refs"><span class="rl">Read alongside</span>${d.refs.map((r) => `<span>${r}</span>`).join('')}</div>` : '')
 
+// chapter sheets only: the subject book's contents table already fills its page. Every chapter sheet has worked examples and a checklist (see notes-write-sheet).
+const how = (d) => d.kind === 'subject' ? '' : `<div class="how"><div class="lh">How to use this sheet</div><ol>
+  <li><b>Skim</b>Read the Key ideas, then the formula cards.</li>
+  <li><b>Memorise</b>Learn the formulas and check every Trap box.</li>
+  <li><b>Test</b>Do the worked examples, then this chapter's PYQs.</li>
+  <li><b>Revise</b>Use the last-minute checklist before the exam.</li></ol></div>`
+
 export function coverA(theme, d) {
   return `<section class="cover cA" style="${themeVars(theme)}">
   <div class="band"></div>
@@ -38,7 +45,7 @@ export function coverB(theme, d) {
   return `<section class="cover cB" style="${themeVars(theme)}">
   <div class="spine"><span>${d.exam} · ${d.subject}</span></div>
   <div class="body">
-    <div class="top">${logo}<span class="ed">Edition ${d.edition ?? 1}</span></div>
+    <div class="top">${logo}<span class="ed">Edition ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
     <div class="head">
       ${d.num ? `<div class="bignum">${d.num}</div>` : ''}
       <div>
@@ -52,6 +59,7 @@ export function coverB(theme, d) {
     <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'sheet'}</div>
     ${rows(d)}
     ${refs(d)}
+    ${how(d)}
     ${legend}
     <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real past-paper questions on Prep Vault. Written for revision, not as a first read.</div>
   </div>
@@ -127,6 +135,11 @@ export const COVER_CSS = `
 .cB .lede{font-size:11.4pt;color:var(--ink);margin:5mm 0 8mm;max-width:135mm}
 .cB .stats{padding:5mm 0;border-top:.5mm solid var(--acc);border-bottom:.25mm solid var(--line);margin-bottom:6mm}.cB .stats b{color:var(--acc-2)}.cB .stats span{color:var(--muted)}
 .cB .lh{color:var(--acc)}.cB .legend{color:var(--ink);margin-top:auto;padding-top:4mm;border-top:.25mm solid var(--line)}.cB .fine{margin-top:4mm;color:var(--muted)}
+.cB .how{margin:3mm 0 0}.cB .how .lh{margin-bottom:3mm}
+.cB .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;counter-reset:s}
+.cB .how li{counter-increment:s;font-size:8.8pt;line-height:1.4;color:var(--muted)}
+.cB .how li:before{content:counter(s);display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:8.6pt;margin-bottom:1.8mm}
+.cB .how b{display:block;color:var(--ink);font-size:9.6pt;margin-bottom:.6mm}
 .cB .inside li{--rule:var(--line);padding:2.1mm 0;font-size:10.4pt}.cB .inside.c2 li{font-size:9.3pt;padding:1.9mm 0}.cB .inside .n{color:var(--acc)}
 
 /* C: card */

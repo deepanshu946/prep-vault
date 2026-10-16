@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* thumbnails: the same three cover styles as the PDFs, drawn in CSS so every chapter shows its own colour */
 .thumb{--acc:#23508A;--dk:#183C6B;--soft:#E4ECF6;--tint:#8DB3E3;aspect-ratio:210/297;border-radius:6px;position:relative;overflow:hidden;container-type:inline-size;box-shadow:0 1px 3px rgba(0,0,0,.25);background:#FFFEFB;color:#1D1C1A}
 .thumb *{box-sizing:border-box}
-.thumb .t{font:700 11.5cqw/1.05 var(--serif)}.thumb .n{font:800 18cqw/.8 var(--serif);color:var(--soft);-webkit-text-stroke:.5cqw var(--acc)}
+.thumb .t{font:700 9cqw/1.08 var(--serif);overflow-wrap:anywhere}.thumb .n{font:800 18cqw/.8 var(--serif);color:var(--soft);-webkit-text-stroke:.5cqw var(--acc)}
 .thumb .s{font:600 4.2cqw var(--ui);letter-spacing:.14em;text-transform:uppercase}
 .thumb .ln{height:.9cqw;background:currentColor;opacity:.14;border-radius:1cqw;margin-top:2.4cqw}
 .tB .spine{position:absolute;left:0;top:0;bottom:0;width:9cqw;background:var(--acc)}.tB .spine:before{content:"";position:absolute;left:0;right:0;top:0;height:22cqw;background:var(--dk)}
@@ -143,20 +143,18 @@ figcaption{font-size:13px;color:var(--muted)}figcaption b{color:var(--ink)}
     <div><h2>1 · The tab</h2><p>Open a chapter, jump to a subtopic from its contents, switch exam from the chips or the header, try search ("projectile", "Bernoulli") and the phone view.</p></div>
     <div class="tools">
       <div class="seg" role="group" aria-label="Device"><button id="dDesk" aria-pressed="true">Desktop</button><button id="dPhone" aria-pressed="false">Phone</button></div>
-      <div class="seg" role="group" aria-label="Cover style"><button data-cv="A" aria-pressed="false">Cover A</button><button data-cv="B" aria-pressed="true">Cover B</button><button data-cv="C" aria-pressed="false">Cover C</button></div>
-      <label class="switch"><input type="checkbox" id="allReady" checked> Show every sheet as ready</label>
+            <label class="switch"><input type="checkbox" id="allReady" checked> Show every sheet as ready</label>
     </div>
   </div>
   <div class="stage"><div class="device" id="device" data-mode="desktop"><div class="app" id="app"></div></div></div>
 </section>
 
 <section>
-  <div class="sec-head"><div><h2>2 · Front pages</h2><p>Every PDF gets its own front page and colour. Pick a style and a theme to see the real rendered page. The chapter sheet and the subject book use the same style.</p></div></div>
+  <div class="sec-head"><div><h2>2 · Front page</h2><p>Every PDF gets this front page in its own colour. Pick a theme to see the real rendered page: the chapter number and name, the page, formula and PYQ counts, what is inside with page numbers, the books to read alongside, how to use the sheet, and the legend.</p></div></div>
   <div class="cov">
     <img id="covImg" alt="Cover of the Kinematics sheet" src="img/c-B-ocean.png">
     <div>
-      <div class="seg" role="group" aria-label="Cover style" id="covSeg"><button data-v="A" aria-pressed="false">A · Poster</button><button data-v="B" aria-pressed="true">B · Index</button><button data-v="C" aria-pressed="false">C · Card</button></div>
-      <div class="vdesc" id="vdesc"></div>
+            <div class="vdesc" id="vdesc"></div>
       <div class="eyebrow" style="margin-bottom:8px">Theme</div>
       <div class="swatches" id="swatches" role="group" aria-label="Theme"></div>
       <div class="eyebrow" style="margin:22px 0 8px">Subject books (style B)</div>
@@ -178,9 +176,9 @@ figcaption{font-size:13px;color:var(--muted)}figcaption b{color:var(--ink)}
 <section>
   <div class="sec-head"><div><h2>4 · To decide</h2></div></div>
   <div class="dec">
-    <div><h3>Cover style</h3><p>A is the boldest. B is light, informative and cheap to print, so it suits students who print. C looks the most like a book. We can also mix: books use A or C, chapter sheets use B.</p></div>
+    <div><h3>Cover style: decided</h3><p>Style B (index) is final: light, informative and cheap to print. Chapter sheets run to 5 pages (cover plus 4), and every number on the cover is computed from the pages themselves.</p></div>
     <div><h3>Phone tab bar</h3><p>The bar holds five tabs. The phone view above swaps Test series out for Learn and moves Series into Mocks. The other option is leaving the bar alone and reaching Learn from Home.</p></div>
-    <div><h3>Free or locked</h3><p>Sheets as a free hook lead students into the locked practice. The one catch is that the PDF files are downloadable by anyone with the link.</p></div>
+    <div><h3>Free for everyone: decided</h3><p>The Learn tab, every sheet and every PDF are free, with no paywall and no sign-in gate. Sheets lead students on to the practice questions.</p></div>
     <div><h3>Shared sheets</h3><p>A chapter is written once and shows in every exam that has it (tagged "Also in JEE Main"). Exam-only chapters, such as NEET Biology, get their own.</p></div>
   </div>
 </section>
@@ -199,14 +197,14 @@ math:[['sets-relations-functions','Sets, Relations & Functions','sets,relations,
 bio:[['diversity','Diversity of the Living World','classification,plant-kingdom,animal-kingdom'],['cell','Cell: Structure and Function','cell-theory,organelles,cell-cycle,biomolecules'],['plant-physiology','Plant Physiology','photosynthesis,respiration,transport,growth'],['human-physiology','Human Physiology','digestion,breathing,circulation,excretion,neural-control'],['genetics','Genetics & Evolution','mendelian,molecular-basis,evolution'],['reproduction','Reproduction','sexual-reproduction-plants,human-reproduction,reproductive-health'],['biotech','Biotechnology','principles-processes,applications'],['ecology','Ecology & Environment','organisms-populations,ecosystem,biodiversity']]};
 var SUBJ={phy:'Physics',chem:'Chemistry',math:'Mathematics',bio:'Biology'};
 var EXAMS={jee_main:{name:'JEE Main',subj:['phy','chem','math'],ex:{}},neet_ug:{name:'NEET UG',subj:['phy','chem','bio'],ex:{phy:['experimental-skills'],chem:['purification-characterisation','practical-chemistry','polymers-everyday']},only:['bio']},jee_adv:{name:'JEE Advanced',subj:['phy','chem','math'],ex:{}}};
-var KIN={pages:[['Motion in a straight line',2],['Relative velocity',2],['Projectile motion',3],['Uniform circular motion',3],['Last-minute checklist',3]],formulas:20,pyq:80,refs:['NCERT XI · Motion in a Straight Line; Motion in a Plane','HC Verma Vol 1 · Rest and Motion; Circular Motion']};
+var KIN={total:5,pages:[['Motion in a straight line',2],['Reading motion graphs',2],['Variable acceleration and chase problems',3],['Relative velocity',3],['Projectile motion',4],['Projectile on an incline',4],['Uniform circular motion',5],['Worked examples',5],['Last-minute checklist',5]],formulas:40,pyq:80,refs:['NCERT XI · Motion in a Straight Line; Motion in a Plane','HC Verma Vol 1 · Rest and Motion; Circular Motion']};
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
-function chaptersOf(exam,sj){var E=EXAMS[exam],skip=(E.ex&&E.ex[sj])||[];return RAW[sj].filter(function(c){return skip.indexOf(c[0])<0}).map(function(c,i){var id=c[0],real=id==='kinematics';var h=hash(id);return{id:id,sj:sj,no:i+1,name:c[1],subs:c[2].split(',').map(nice),theme:FAM[sj][i%FAM[sj].length],real:real,pages:real?3:2+h%3,formulas:real?KIN.formulas:14+h%13,pyq:real?KIN.pyq:4+h%60,shared:exam!=='jee_main'&&sj!=='bio'&&exam!=='jee_main',only:E.only&&E.only.indexOf(sj)>=0}})}
+function chaptersOf(exam,sj){var E=EXAMS[exam],skip=(E.ex&&E.ex[sj])||[];return RAW[sj].filter(function(c){return skip.indexOf(c[0])<0}).map(function(c,i){var id=c[0],real=id==='kinematics';var h=hash(id);return{id:id,sj:sj,no:i+1,name:c[1],subs:c[2].split(',').map(nice),theme:FAM[sj][i%FAM[sj].length],real:real,pages:real?KIN.total:4+h%2,formulas:real?KIN.formulas:28+h%19,pyq:real?KIN.pyq:4+h%60,shared:exam!=='jee_main'&&sj!=='bio'&&exam!=='jee_main',only:E.only&&E.only.indexOf(sj)>=0}})}
 var S={exam:'jee_main',sj:'phy',cv:'B',q:'',open:null,page:0,allReady:true,menu:false,mode:'desktop'};
 var app=document.getElementById('app'),dev=document.getElementById('device'),toastT;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pad(n){return n<10?'0'+n:''+n}
-function thumb(c){var t=TH[c.theme],n=pad(c.no),st='--acc:'+t[1]+';--dk:'+t[2]+';--soft:'+t[3]+';--tint:'+t[4];var nm=esc(c.name.replace(/ &.*|,.*/,'')),sj=SUBJ[c.sj];
+function thumb(c){var t=TH[c.theme],n=pad(c.no),st='--acc:'+t[1]+';--dk:'+t[2]+';--soft:'+t[3]+';--tint:'+t[4];var nm=esc(c.name),sj=SUBJ[c.sj];
  if(S.cv==='A')return '<div class="thumb tA" style="'+st+'"><div class="band"></div><div class="n">'+n+'</div><div class="in"><div class="s">'+sj+'</div><div class="t">'+nm+'</div><div class="ln"></div><div class="ln" style="width:70%"></div></div></div>';
  if(S.cv==='C')return '<div class="thumb tC" style="'+st+'"><div class="fld"></div><div class="s">'+sj+'</div><div class="bd">'+n+'</div><div class="cd"><div class="t">'+nm+'</div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div></div></div>';
  return '<div class="thumb tB" style="'+st+'"><div class="spine"></div><div class="in"><div class="n">'+n+'</div><div class="s">'+sj+'</div><div class="t">'+nm+'</div><div class="ln"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:55%"></div></div></div>'}
@@ -219,7 +217,7 @@ function header(){var E=EXAMS[S.exam];var menu=S.menu?'<div class="menu" role="m
 function tabbar(){var ic=function(p){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'};return'<nav class="m-tabbar" aria-label="Main"><a>'+ic('<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>')+'Home</a><a class="on">'+ic('<path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13"/>')+'Learn</a><a>'+ic('<path d="M5 4h11l3 3v13H5zM9 11h6M9 15h6"/>')+'Practice</a><a>'+ic('<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9.5 3h5"/>')+'Mocks</a><a>'+ic('<path d="M5 20V11M12 20V5M19 20v-7"/>')+'Progress</a></nav>'}
 function hub(){var E=EXAMS[S.exam],all={},total=0;E.subj.forEach(function(sj){all[sj]=chaptersOf(S.exam,sj);total+=all[sj].length});
  var chs=all[S.sj],list=chs.map(function(c){return{c:c,m:matches(c,S.q)}}).filter(function(x){return x.m!==null});
- var h='<div class="m-page"><div class="m-head"><div class="eyebrow">Learn</div><h1>Cheat sheets for '+E.name+'</h1><p>Short notes for every chapter: formulas, key ideas and the traps that cost marks. Read them here or download the PDF.</p><div class="m-meta"><span><b>'+total+'</b> chapter sheets</span><span><b>'+E.subj.length+'</b> subject books</span><span>PDF and page images</span></div></div>'
+ var h='<div class="m-page"><div class="m-head"><div class="eyebrow">Learn</div><h1>Cheat sheets for '+E.name+'</h1><p>Short notes for every chapter: formulas, key ideas and the traps that cost marks. Read them here or download the PDF.</p><div class="m-meta"><span><b>'+total+'</b> chapter sheets</span><span><b>'+E.subj.length+'</b> subject books</span><span>PDF and page images</span><span><b>Free</b> for everyone</span></div></div>'
  +'<div class="chips" role="group" aria-label="Your exams">'+Object.keys(EXAMS).map(function(k){return'<button class="chip" data-exam="'+k+'" aria-pressed="'+(k===S.exam)+'">'+EXAMS[k].name+'</button>'}).join('')+'<button class="chip" style="border-style:dashed">+ Add exam</button></div>'
  +'<div class="toolbar"><div class="stabs" role="tablist">'+E.subj.map(function(sj){return'<button class="stab" role="tab" data-sj="'+sj+'" aria-selected="'+(sj===S.sj)+'">'+SUBJ[sj]+' <small>'+all[sj].length+'</small></button>'}).join('')+'</div><label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search chapters or topics" aria-label="Search chapters or topics" value="'+esc(S.q)+'"></label></div>'
  +'<div class="shelf"><div><b>'+SUBJ[S.sj]+' book</b> <span>· all '+chs.length+' chapters in one PDF</span></div><div class="acts"><button class="btn pri" data-dl="book">Download book (PDF)</button><button class="btn" data-dl="book">Page images</button></div></div>';
@@ -227,7 +225,7 @@ function hub(){var E=EXAMS[S.exam],all={},total=0;E.subj.forEach(function(sj){al
  else h+='<div class="grid">'+list.map(function(x){var c=x.c,r=ready(c);return'<div class="card'+(r?'':' soon')+'">'+'<button style="all:unset;cursor:pointer;display:grid;gap:10px" data-open="'+c.id+'" aria-label="Open '+esc(c.name)+'">'+thumb(c)+'<div><div class="cname">'+pad(c.no)+' · '+esc(c.name)+'</div><div class="cmeta">'+(r?c.pages+' pages · '+c.formulas+' formulas':'Coming soon')+'</div></div><div class="csub">'+esc(c.subs.join(' · '))+'</div></button>'+(x.m?'<span class="match">Topic: '+esc(x.m)+'</span>':'')+'<div class="row">'+(r?'<span class="tag ok">Ready</span>':'<span class="tag">In progress</span>')+(c.only?'<span class="tag">'+E.name+' only</span>':(S.exam!=='jee_main'?'<span class="tag sh">Also in JEE Main</span>':''))+(r?'<button class="btn sm" data-dl="'+c.id+'">PDF</button>':'')+'</div></div>'}).join('')+'</div>';
  return h+'</div>'}
 function viewer(){var c=chaptersOf(S.exam,S.sj).filter(function(x){return x.id===S.open})[0];if(!c)return hub();
- var chs=chaptersOf(S.exam,S.sj),i=chs.indexOf(c),next=chs[i+1],real=c.real,pages=real?3:c.pages,secs=real?KIN.pages.map(function(p){return[p[0],p[1]]}):c.subs.map(function(s,k){return[s,Math.min(pages,2+Math.floor(k*(pages-1)/Math.max(1,c.subs.length)))]});
+ var chs=chaptersOf(S.exam,S.sj),i=chs.indexOf(c),next=chs[i+1],real=c.real,pages=real?KIN.total:c.pages,secs=real?KIN.pages.map(function(p){return[p[0],p[1]]}):c.subs.map(function(s,k){return[s,Math.min(pages,2+Math.floor(k*(pages-1)/Math.max(1,c.subs.length)))]});
  if(S.page>=pages)S.page=0;
  var src='img/kin-'+(S.page+1)+'.png',big=real&&S.cv==='B'?'<img src="'+src+'" alt="Kinematics page '+(S.page+1)+'">':(S.page===0?thumb(c).replace('class="thumb','class="thumb" style="width:100%;border-radius:0;box-shadow:none;--x:0" data-x="'):'<div class="ph"><div>Page '+(S.page+1)+' of '+pages+'<br>The written sheet appears here.</div></div>');
  if(real&&S.cv!=='B'&&S.page>0)big='<img src="'+src+'" alt="Kinematics page '+(S.page+1)+'">';
@@ -263,11 +261,10 @@ function mode(m){S.mode=m;dev.dataset.mode=m;document.getElementById('dDesk').se
 document.getElementById('dDesk').onclick=function(){mode('desktop')};document.getElementById('dPhone').onclick=function(){mode('phone')};
 /* section 2: real covers */
 var VD={A:'<p><b>Poster.</b> Dark theme colour, a huge title and a ghost chapter number. Boldest on screen and on a shelf of PDFs. Uses a lot of ink when printed.</p>',B:'<p><b>Index.</b> Light paper with a coloured spine, a big chapter number and a contents table with page numbers. Tells a student what is inside before they open it, and prints cheaply.</p>',C:'<p><b>Card.</b> A coloured graph-paper field with rings and a white title card. The most book-like of the three, with the contents in two columns.</p>'};
-var cvV='B',cvT='ocean',TS=['ocean','emerald','plum','saffron'];
+var cvV='B',cvT='ocean',TS=Object.keys(TH);
 function covRender(){document.getElementById('covImg').src='img/c-'+cvV+'-'+cvT+'.png';document.getElementById('covImg').alt='Kinematics cover, style '+cvV+', '+TH[cvT][0];document.getElementById('vdesc').innerHTML=VD[cvV];
  document.querySelectorAll('#covSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===cvV)});
  document.getElementById('swatches').innerHTML=TS.map(function(t){return'<button class="sw" data-t="'+t+'" aria-pressed="'+(t===cvT)+'"><i style="background:'+TH[t][1]+'"></i>'+TH[t][0]+'</button>'}).join('')}
-document.getElementById('covSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(b){cvV=b.dataset.v;covRender()}});
 document.getElementById('swatches').addEventListener('click',function(e){var b=e.target.closest('button');if(b){cvT=b.dataset.t;covRender()}});
 document.getElementById('fam').innerHTML=Object.keys(FAM).map(function(k){return'<div><b>'+SUBJ[k]+'</b><div class="bar">'+FAM[k].map(function(t){return'<i title="'+TH[t][0]+'" style="background:'+TH[t][1]+'"></i>'}).join('')+'</div><span style="font-size:12.5px;color:var(--muted)">'+FAM[k].map(function(t){return TH[t][0]}).join(' · ')+(k==='phy'?' · book uses the first':'')+'</span></div>'}).join('');
 covRender();render();

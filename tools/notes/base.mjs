@@ -22,12 +22,23 @@ export const math = (s) => s
 export const F = (title, eq, note = '') => `<div class="f"><div class="ft">${title}</div><div class="fe">${eq}</div>${note ? `<div class="fn">${note}</div>` : ''}</div>`
 export const box = (cls, label, body) => `<div class="box ${cls}"><span class="bl">${label}</span>${body}</div>`
 export const grid = (n, ...cards) => `<div class="grid${n}">${cards.join('')}</div>`
-export const h3 = (n, title, sub = '') => `<h3><span class="num">${n}</span>${title}${sub ? ` <span class="h-sub">${sub}</span>` : ''}</h3>`
+// data-sec lets assemble() find which page a section lands on, so the cover's contents never drift from the real pages
+export const h3 = (n, title, sub = '') => `<h3 data-sec="${title}"><span class="num">${n}</span>${title}${sub ? ` <span class="h-sub">${sub}</span>` : ''}</h3>`
 
 /** One A4 content page. `foot` = {left, right}; every page carries the theme so one document can mix themes. */
 export const page = (theme, inner, foot) => `<section class="page" style="${themeVars(theme)}"><div class="topbar"></div>${inner}<footer class="pf"><span>${foot.left}</span><span>${foot.right}</span></footer></section>`
 
-export const doc = (title, body) => `<!doctype html><html lang="en"><meta charset="utf-8"><title>${title}</title><style>${katexCss}${BASE_CSS}</style><body>${math(body)}</body></html>`
+/** Wrap a sheet's content pages (inner HTML, theme-free) for one theme. The cover is page 1, so content starts at page 2.
+ *  Returns the pages plus what the cover needs: total pages, contents [[title, page]], formula count. */
+export function assemble(meta, content, theme) {
+  const total = content.length + 1
+  const pages = content.map((inner, i) => page(theme, inner, { left: `Prep Vault · ${meta.exam} ${meta.subject}`, right: `${meta.title} · page ${i + 2} of ${total}` }))
+  const sections = content.flatMap((inner, i) => [...inner.matchAll(/data-sec="([^"]+)"/g)].map((m) => [m[1], i + 2]))
+  const formulas = content.join('').split('class="f"').length - 1
+  return { pages, total, sections, formulas }
+}
+
+export const doc =(title, body) => `<!doctype html><html lang="en"><meta charset="utf-8"><title>${title}</title><style>${katexCss}${BASE_CSS}</style><body>${math(body)}</body></html>`
 
 export const BASE_CSS = `
 @page{size:A4;margin:0}
@@ -62,6 +73,9 @@ svg .area{fill:var(--acc-soft)}svg .ln{stroke:var(--acc);stroke-width:2;fill:non
 svg .arrow{stroke:var(--trap);stroke-width:1.8}svg .dim{stroke:var(--muted);stroke-width:1}
 svg .tx{font:italic 10px Georgia,serif;fill:var(--ink)}svg .big{font-size:11px;font-style:normal;font-weight:700;fill:var(--acc-2)}
 .check{margin:0;padding-left:5mm}.check li{margin:0 0 1.2mm}.check li::marker{color:var(--acc)}
+.ex{border:.3mm solid var(--line);border-radius:1.6mm;background:#fff;padding:2.2mm 2.8mm;font-size:8.8pt;line-height:1.4}
+.ex .eh{font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);font-weight:700;margin-bottom:1mm}.ex p{margin:0 0 1mm}
+.ex .ans{margin:1.2mm 0 0;padding-top:1.2mm;border-top:.25mm dashed var(--line);color:var(--acc-2);font-weight:500}
 .cta{display:flex;justify-content:space-between;align-items:center;gap:4mm;margin-top:3mm;padding:2.6mm 3.4mm;border-radius:2mm;background:var(--acc-2);color:#fff;font-size:8.6pt}
 .cta b{font-size:9.6pt}.cta span{opacity:.8}
 .pf{position:absolute;left:13mm;right:13mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.6pt;color:var(--muted);border-top:.3mm solid var(--line);padding-top:1.6mm}
