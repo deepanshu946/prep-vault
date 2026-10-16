@@ -111,7 +111,7 @@ svg .tx{font:italic 10px Georgia,serif;fill:var(--ink)}svg .big{font-size:11px;f
 .cn ul.cl{margin:0 0 1mm;padding-left:4.2mm}.cn ul.cl li{margin:0 0 .9mm}.cn ul.cl li::marker{color:var(--acc)}
 .tb table{width:100%;border-collapse:collapse;font-size:8.4pt;margin-top:1.2mm}
 .tb th{background:var(--acc-soft);color:var(--acc-2);text-align:left;padding:.6mm 1.8mm;font-size:7.4pt;text-transform:uppercase;letter-spacing:.05em}
-.tb td{padding:.45mm 1.8mm;border-top:.25mm solid var(--line);vertical-align:top;line-height:1.3}.tb td .katex{font-size:1em}
+.tb td{padding:.45mm 1.8mm;border-top:.25mm solid var(--line);vertical-align:top;line-height:1.3}.tb td .katex{font-size:1.16em}
 .cta{display:flex;justify-content:space-between;align-items:center;gap:4mm;margin-top:3mm;padding:2.6mm 3.4mm;border-radius:2mm;background:var(--acc-2);color:#fff;font-size:8.6pt}
 .cta b{font-size:9.6pt}.cta span{opacity:.8}
 .pf{position:absolute;left:13mm;right:13mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.6pt;color:var(--muted);border-top:.3mm solid var(--line);padding-top:1.6mm}
