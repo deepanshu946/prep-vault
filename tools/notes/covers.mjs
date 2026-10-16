@@ -50,12 +50,12 @@ export function coverB(theme, d) {
       ${d.num ? `<div class="bignum">${d.num}</div>` : ''}
       <div>
         <div class="eyebrow">${d.exam} · ${d.paper} · ${d.subject}</div>
-        <h1>${d.title}</h1>
+        <h1 class="${d.title.length > 40 ? 'xl' : d.title.length > 22 ? 'long' : ''}">${d.title}</h1>
         <div class="sub">${kindLabel(d)}</div>
       </div>
     </div>
     <p class="lede">${d.lede}</p>
-    ${stats(d)}
+    ${d.kind === 'subject' ? stats(d) : '<div class="rule"></div>'}
     <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'sheet'}</div>
     ${rows(d)}
     ${refs(d)}
@@ -131,6 +131,8 @@ export const COVER_CSS = `
 .cB .top{justify-content:space-between;color:var(--ink)}.cB .logo{background:var(--acc-2);color:#fff}.cB .ed{font-size:8.4pt;color:var(--muted)}
 .cB .head{display:flex;align-items:flex-end;gap:7mm;margin:30mm 0 7mm}
 .cB .bignum{font:800 110pt/.8 var(--serif);color:var(--acc-soft);-webkit-text-stroke:.6mm var(--acc);flex:none}
+.cB .rule{border-top:.5mm solid var(--acc);margin:0 0 6mm}
+.cB h1.long{font-size:36pt;line-height:1.05}.cB h1.xl{font-size:28pt;line-height:1.08}
 .cB .eyebrow{color:var(--acc)}.cB h1{font-size:50pt;color:var(--acc-2);margin:3mm 0 2mm}.cB .sub{font-size:12pt;color:var(--muted)}
 .cB .lede{font-size:11.4pt;color:var(--ink);margin:5mm 0 8mm;max-width:135mm}
 .cB .stats{padding:5mm 0;border-top:.5mm solid var(--acc);border-bottom:.25mm solid var(--line);margin-bottom:6mm}.cB .stats b{color:var(--acc-2)}.cB .stats span{color:var(--muted)}
