@@ -6,7 +6,7 @@
   "paper": "2024",
   "label": "2024",
   "duration_min": 180,
-  "total_marks": 92.0,
+  "total_marks": 97.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -36,7 +36,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 46 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 50 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 45). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -90,8 +90,33 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "hilbert-space-operators-and-formalism",
+   "type": "mcq",
+   "stem": "$A$ and $B$ are $2 \\times 2$ Hermitian matrices. $|a_1\\rangle$ and $|a_2\\rangle$ are two linearly independent eigenvectors of $A$. Consider the following statements: 1. If $|a_1\\rangle$ and $|a_2\\rangle$ are eigenvectors of $B$, then $[A, B] = 0$. 2. If $[A, B] = 0$, then $|a_1\\rangle$ and $|a_2\\rangle$ are eigenvectors of $B$. Mark the correct option.",
+   "options": [
+    "Statement 1 is true but statement 2 is false.",
+    "Statement 2 is true but statement 1 is false.",
+    "Both statements 1 and 2 are true.",
+    "Both statements 1 and 2 are false."
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "jest-2024-q03",
    "number": 3,
+   "paper_number": 3,
+   "section": "A",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2024-q04",
+   "number": 4,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -115,8 +140,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2024-q04",
-   "number": 4,
+   "id": "jest-2024-q05",
+   "number": 5,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -125,7 +150,7 @@
    "marks": 1.0,
    "negative": 0.3333,
    "stem": "A quantum oscillator with energy levels\n\n$$\nE_n = \\left( n + \\frac{1}{2} \\right)\\hbar\\omega, \\quad n = 0, 1, 2 \\ldots\n$$\n\nis in equilibrium at a low enough temperature $T$ so that the occupation of all states with $n \\geq 2$ is negligible. What is the mean energy of the oscillator as a function of the inverse temperature $\\beta = \\left( \\frac{1}{k_B T} \\right)$?",
-   "paper_number": 4,
+   "paper_number": 5,
    "options": [
     "$\\hbar\\omega \\left[ \\frac{1}{2} + \\frac{1}{1 + \\exp(\\beta\\hbar\\omega)} \\right]$",
     "$\\hbar\\omega \\left[ \\frac{1}{2} + \\frac{1}{1 - \\exp(\\beta\\hbar\\omega)} \\right]$",
@@ -140,8 +165,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q05",
-   "number": 5,
+   "id": "jest-2024-q06",
+   "number": 6,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -165,8 +190,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2024-q06",
-   "number": 6,
+   "id": "jest-2024-q07",
+   "number": 7,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -190,8 +215,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q07",
-   "number": 7,
+   "id": "jest-2024-q08",
+   "number": 8,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -215,8 +240,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2024-q08",
-   "number": 8,
+   "id": "jest-2024-q09",
+   "number": 9,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -240,8 +265,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q09",
-   "number": 9,
+   "id": "jest-2024-q10",
+   "number": 10,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -265,8 +290,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q10",
-   "number": 10,
+   "id": "jest-2024-q11",
+   "number": 11,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -290,8 +315,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2024-q11",
-   "number": 11,
+   "id": "jest-2024-q12",
+   "number": 12,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -315,8 +340,8 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "jest-2024-q12",
-   "number": 12,
+   "id": "jest-2024-q13",
+   "number": 13,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -340,8 +365,8 @@
    "source_url": "https://snboseplc.com/fourier-series-transform-and-dirac-delta-gate-csir-jest-tifr/"
   },
   {
-   "id": "jest-2024-q13",
-   "number": 13,
+   "id": "jest-2024-q14",
+   "number": 14,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -365,8 +390,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2024-q14",
-   "number": 14,
+   "id": "jest-2024-q15",
+   "number": 15,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -390,8 +415,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q15",
-   "number": 15,
+   "id": "jest-2024-q16",
+   "number": 16,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -415,8 +440,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-jest-and-tifr/"
   },
   {
-   "id": "jest-2024-q16",
-   "number": 16,
+   "id": "jest-2024-q17",
+   "number": 17,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -440,8 +465,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q17",
-   "number": 17,
+   "id": "jest-2024-q18",
+   "number": 18,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -465,8 +490,8 @@
    "source_url": "https://snboseplc.com/central-force-problem-jest-tifr/"
   },
   {
-   "id": "jest-2024-q18",
-   "number": 18,
+   "id": "jest-2024-q19",
+   "number": 19,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -490,8 +515,33 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2024-q19",
-   "number": 19,
+   "subject": "phy",
+   "chapter": "msc-electronics",
+   "subtopic": "active-filters-and-waveform-generators",
+   "type": "mcq",
+   "stem": "What is the output waveform of the circuit for the given input signal? Assume that the zener diodes are identical, amplitude of the input voltage $V_{in}$ is twice the zener breakdown voltage, and $R_L = 10R$.\n\n![Figure 1](img/jest/2024/q20-f11.png)\n\n![Figure 2](img/jest/2024/q20-f12.png)\n\n![Figure 3](img/jest/2024/q20-f13.png)",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2024-q20",
+   "number": 20,
+   "paper_number": 20,
+   "section": "A",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2024-q21",
+   "number": 21,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -515,8 +565,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2024-q20",
-   "number": 20,
+   "id": "jest-2024-q22",
+   "number": 22,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -525,7 +575,7 @@
    "marks": 1.0,
    "negative": 0.3333,
    "stem": "Consider a system of $N$ noninteracting spin-$\\frac{1}{2}$ atoms subjected to a magnetic field with the Hamiltonian given by\n\n$$\nH = -g\\mu_B B \\sum_{i=1}^{N} S^z_i,\n$$\n\nwhere $g$ is the dimensionless Landé factor, $\\mu_B$ is the Bohr magneton, $B$ is the strength of the magnetic field, and $S^z_i$ is the z-component of the spin of the $i$th atom. The system is in equilibrium at temperature $T$. What is the probability that the z-component of the spins corresponding to two given atoms have the same value? Take $\\beta = \\frac{1}{k_B T}$, where $k_B$ is the Boltzmann constant.",
-   "paper_number": 21,
+   "paper_number": 22,
    "options": [
     "$\\frac{\\exp(-\\beta g\\mu_B B) + \\exp(\\beta g\\mu_B B)}{2 + \\exp(-\\beta g\\mu_B B) + \\exp(\\beta g\\mu_B B)}$",
     "$\\frac{\\exp(-\\beta g\\mu_B B)}{2 + \\exp(-\\beta g\\mu_B B) + \\exp(\\beta g\\mu_B B)}$",
@@ -540,8 +590,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q21",
-   "number": 21,
+   "id": "jest-2024-q23",
+   "number": 23,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -565,8 +615,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2024-q22",
-   "number": 22,
+   "id": "jest-2024-q24",
+   "number": 24,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -590,8 +640,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2024-q23",
-   "number": 23,
+   "id": "jest-2024-q25",
+   "number": 25,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -615,8 +665,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q24",
-   "number": 24,
+   "id": "jest-2024-q26",
+   "number": 26,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -640,8 +690,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q25",
-   "number": 25,
+   "id": "jest-2024-q27",
+   "number": 27,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -665,8 +715,33 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2024-q26",
-   "number": 26,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "The singular matrix $$A = \\begin{pmatrix} 2 & 3 & 3 \\\\ 3 & 6 & 3 \\\\ 3 & 3 & 6 \\end{pmatrix}$$ commutes with the matrix $$B = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{pmatrix}.$$ The eigenvalues of $A$ are",
+   "options": [
+    "$(0, 3, 11)$",
+    "$(0, 3, 13)$",
+    "$(0, 0, 12)$",
+    "$(0, 2, 5)$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2024-q28",
+   "number": 28,
+   "paper_number": 28,
+   "section": "B",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "jest-2024-q29",
+   "number": 29,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -690,8 +765,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "jest-2024-q27",
-   "number": 27,
+   "id": "jest-2024-q30",
+   "number": 30,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -715,8 +790,8 @@
    "source_url": "https://snboseplc.com/central-force-problem-jest-tifr/"
   },
   {
-   "id": "jest-2024-q28",
-   "number": 28,
+   "id": "jest-2024-q31",
+   "number": 31,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -740,8 +815,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2024-q29",
-   "number": 29,
+   "id": "jest-2024-q32",
+   "number": 32,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -765,8 +840,8 @@
    "source_url": "https://snboseplc.com/dirac-well-finite-well-and-scattering-state-problems-jest-tifr/"
   },
   {
-   "id": "jest-2024-q30",
-   "number": 30,
+   "id": "jest-2024-q33",
+   "number": 33,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -790,8 +865,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q31",
-   "number": 31,
+   "id": "jest-2024-q34",
+   "number": 34,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -815,8 +890,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2024-q32",
-   "number": 32,
+   "id": "jest-2024-q35",
+   "number": 35,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -840,8 +915,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2024-q33",
-   "number": 33,
+   "id": "jest-2024-q36",
+   "number": 36,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -865,33 +940,8 @@
    "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
   },
   {
-   "id": "jest-2024-q34",
-   "number": 34,
-   "section": "B",
-   "subject": "phy",
-   "chapter": "msc-em-theory",
-   "subtopic": "electrostatics-and-boundary-value-problems",
-   "type": "mcq",
-   "marks": 3.0,
-   "negative": 1.0,
-   "stem": "An infinitely long cylinder of radius $R$ has uniform volume charge density. A spherical region of radius $R$ is carved out of it, as shown in the figure. At what value of $r$ (the radial coordinate in a cylindrical system, with origin at the center of the sphere) is the electric field maximum?\n\n![](img/snbose/7eaa3515ccca.png)",
-   "paper_number": 36,
-   "options": [
-    "$r = \\frac{4}{3}R$",
-    "$r = R$",
-    "$r = \\frac{2}{3}R$",
-    "$r = \\frac{3}{2}R$"
-   ],
-   "answer": 0,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrostatics-jest/"
-  },
-  {
-   "id": "jest-2024-q35",
-   "number": 35,
+   "id": "jest-2024-q37",
+   "number": 37,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -915,8 +965,8 @@
    "source_url": "https://snboseplc.com/digital-jest-tifr/"
   },
   {
-   "id": "jest-2024-q36",
-   "number": 36,
+   "id": "jest-2024-q38",
+   "number": 38,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -940,8 +990,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/"
   },
   {
-   "id": "jest-2024-q37",
-   "number": 37,
+   "id": "jest-2024-q39",
+   "number": 39,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -965,8 +1015,30 @@
    "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
   },
   {
-   "id": "jest-2024-q38",
-   "number": 38,
+   "subject": "phy",
+   "chapter": "msc-thermo-stat",
+   "subtopic": "quantum-statistics-fermi-and-bose-gases",
+   "type": "nat",
+   "stem": "A system of two noninteracting identical bosons is in thermal equilibrium at temperature $T$. The particles can be in one of three states with nondegenerate energy eigenvalues $-\\varepsilon$, $0$, and $\\varepsilon$. The temperature $T$ is such that $$\\exp\\left(-\\frac{\\varepsilon}{k_BT}\\right) = \\frac{1}{2},$$ where $k_B$ is the Boltzmann's constant. The average energy of the system is found to be $\\langle E \\rangle = -\\frac{n}{35}\\varepsilon$, where $n$ is an integer. What is the value of $n$?",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "jest-2024-q40",
+   "number": 40,
+   "paper_number": 40,
+   "section": "B",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "jest-2024-q41",
+   "number": 41,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -975,7 +1047,7 @@
    "marks": 3.0,
    "negative": 0,
    "stem": "A system of two noninteracting identical bosons is in thermal equilibrium at temperature $T$. The particles can be in one of three states with nondegenerate energy eigenvalues $-\\varepsilon$, $0$, and $\\varepsilon$. The temperature $T$ is such that\n\n$$\n\\exp\\left( -\\frac{\\varepsilon}{k_B T} \\right) = \\frac{1}{2}\n$$\n\nwhere $k_B$ is the Boltzmann's constant. The average energy of the system is found to be $\\langle E \\rangle = -\\frac{n}{35}\\varepsilon$, where $n$ is an integer. What is the value of $n$?",
-   "paper_number": 40,
+   "paper_number": 41,
    "answer": 36,
    "solution": "",
    "images": [],
@@ -984,8 +1056,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q39",
-   "number": 39,
+   "id": "jest-2024-q42",
+   "number": 42,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1003,8 +1075,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2024-q40",
-   "number": 40,
+   "id": "jest-2024-q43",
+   "number": 43,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1013,7 +1085,7 @@
    "marks": 3.0,
    "negative": 0,
    "stem": "Consider the rotation matrix\n\n$$\nR = \\begin{pmatrix}\n2/3 & -1/3 & 2/3 \\\\\n2/3 & 2/3 & -1/3 \\\\\n-1/3 & 2/3 & 2/3\n\\end{pmatrix}.\n$$\n\nLet $\\phi$ be the angle of rotation. What is the value of $\\sec^2 \\phi$?",
-   "paper_number": 42,
+   "paper_number": 43,
    "answer": 4,
    "solution": "",
    "images": [],
@@ -1022,8 +1094,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2024-q41",
-   "number": 41,
+   "id": "jest-2024-q44",
+   "number": 44,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1041,8 +1113,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2024-q42",
-   "number": 42,
+   "id": "jest-2024-q45",
+   "number": 45,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1060,8 +1132,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2024-q43",
-   "number": 43,
+   "id": "jest-2024-q46",
+   "number": 46,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1079,8 +1151,28 @@
    "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/"
   },
   {
-   "id": "jest-2024-q44",
-   "number": 44,
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "central-potentials-and-hydrogen-atom",
+   "type": "nat",
+   "stem": "The radial part of the electronic ground state wave function of the Hydrogen atom is $$R_{10}(r) = \\frac{1}{\\sqrt{\\pi a_0^3}} \\exp\\left(-\\frac{r}{a_0}\\right),$$ where $a_0$ is the Bohr radius. If $\\langle r \\rangle$ and $r_{mp}$ denote the expectation value and the maximum probable value of the radial coordinate, respectively, compute $\\frac{8}{3}\\frac{\\langle r \\rangle}{r_{mp}}$.",
+   "options": [],
+   "answer": 4,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2024-q47",
+   "number": 47,
+   "paper_number": 47,
+   "section": "C",
+   "marks": 3.0,
+   "negative": 0
+  },
+  {
+   "id": "jest-2024-q48",
+   "number": 48,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1098,8 +1190,8 @@
    "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/"
   },
   {
-   "id": "jest-2024-q45",
-   "number": 45,
+   "id": "jest-2024-q49",
+   "number": 49,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1117,8 +1209,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-jest-and-tifr/"
   },
   {
-   "id": "jest-2024-q46",
-   "number": 46,
+   "id": "jest-2024-q50",
+   "number": 50,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-optics",

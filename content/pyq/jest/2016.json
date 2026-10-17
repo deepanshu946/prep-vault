@@ -6,7 +6,7 @@
   "paper": "2016",
   "label": "2016",
   "duration_min": 180,
-  "total_marks": 95.0,
+  "total_marks": 97.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -31,7 +31,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 48 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 50 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 48). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -172,7 +172,7 @@
    "marks": 3.0,
    "negative": 1.0,
    "stem": "A spin-$1$ particle is in a state $|\\psi\\rangle$ described by the column matrix $(1/\\sqrt{10})\\{2, \\sqrt{2}, 2i\\}$ in the $S_z$ basis. What is the probability that a measurement of operator $S_z$ will yield the result $\\hbar$ for the state $S_x |\\psi\\rangle$?",
-   "paper_number": 5,
+   "paper_number": 6,
    "options": [
     "$1/2$",
     "$1/3$",
@@ -687,8 +687,33 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-optics",
+   "subtopic": "wave-equation-superposition-and-group-velocity",
+   "type": "mcq",
+   "stem": "The electric field $$\\vec{E} = E_0 \\sin(\\omega t - kz)\\,\\hat{x} + 2E_0 \\sin(\\omega t - kz + \\pi/2)\\,\\hat{y}$$ represents:",
+   "options": [
+    "a linearly polarized wave",
+    "a right-hand circularly polarized wave",
+    "a left-hand circularly polarized wave",
+    "an elliptically polarized wave"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "jest-2016-q27",
    "number": 27,
+   "paper_number": 27,
+   "section": "B",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2016-q28",
+   "number": 28,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -712,8 +737,8 @@
    "source_url": "https://snboseplc.com/crystallography-and-xrd-jest-and-tifr/"
   },
   {
-   "id": "jest-2016-q28",
-   "number": 28,
+   "id": "jest-2016-q29",
+   "number": 29,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -737,8 +762,8 @@
    "source_url": "https://snboseplc.com/crystallography-and-xrd-jest-and-tifr/"
   },
   {
-   "id": "jest-2016-q29",
-   "number": 29,
+   "id": "jest-2016-q30",
+   "number": 30,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -762,8 +787,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2016-q30",
-   "number": 30,
+   "id": "jest-2016-q31",
+   "number": 31,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -787,8 +812,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2016-q31",
-   "number": 31,
+   "id": "jest-2016-q32",
+   "number": 32,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -812,8 +837,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2016-q32",
-   "number": 32,
+   "id": "jest-2016-q33",
+   "number": 33,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -837,8 +862,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "jest-2016-q33",
-   "number": 33,
+   "id": "jest-2016-q34",
+   "number": 34,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -862,8 +887,8 @@
    "source_url": "https://snboseplc.com/vector-calculus-gate-csir-jest-tifr/"
   },
   {
-   "id": "jest-2016-q34",
-   "number": 34,
+   "id": "jest-2016-q35",
+   "number": 35,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -887,8 +912,8 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "jest-2016-q35",
-   "number": 35,
+   "id": "jest-2016-q36",
+   "number": 36,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -912,8 +937,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2016-q36",
-   "number": 36,
+   "id": "jest-2016-q37",
+   "number": 37,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -937,8 +962,33 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2016-q37",
-   "number": 37,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "A semicircular piece of paper is folded to make a cone with the centre of the semicircle as the apex. The half-angle of the resulting cone would be:",
+   "options": [
+    "$90^\\circ$",
+    "$60^\\circ$",
+    "$45^\\circ$",
+    "$30^\\circ$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2016-q38",
+   "number": 38,
+   "paper_number": 38,
+   "section": "B",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2016-q39",
+   "number": 39,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -962,8 +1012,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2016-q38",
-   "number": 38,
+   "id": "jest-2016-q40",
+   "number": 40,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -987,8 +1037,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "jest-2016-q39",
-   "number": 39,
+   "id": "jest-2016-q41",
+   "number": 41,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1012,8 +1062,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
   },
   {
-   "id": "jest-2016-q40",
-   "number": 40,
+   "id": "jest-2016-q42",
+   "number": 42,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1037,8 +1087,8 @@
    "source_url": "https://snboseplc.com/probability-distribution-and-random-walk-csir-jest-tifr/"
   },
   {
-   "id": "jest-2016-q41",
-   "number": 41,
+   "id": "jest-2016-q43",
+   "number": 43,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1062,8 +1112,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2016-q42",
-   "number": 42,
+   "id": "jest-2016-q44",
+   "number": 44,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1087,8 +1137,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2016-q43",
-   "number": 43,
+   "id": "jest-2016-q45",
+   "number": 45,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1112,8 +1162,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2016-q44",
-   "number": 44,
+   "id": "jest-2016-q46",
+   "number": 46,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1137,8 +1187,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2016-q45",
-   "number": 45,
+   "id": "jest-2016-q47",
+   "number": 47,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1162,8 +1212,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2016-q46",
-   "number": 46,
+   "id": "jest-2016-q48",
+   "number": 48,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1187,8 +1237,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2016-q47",
-   "number": 47,
+   "id": "jest-2016-q49",
+   "number": 49,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1212,8 +1262,8 @@
    "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/"
   },
   {
-   "id": "jest-2016-q48",
-   "number": 48,
+   "id": "jest-2016-q50",
+   "number": 50,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",

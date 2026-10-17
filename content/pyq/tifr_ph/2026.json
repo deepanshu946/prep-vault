@@ -6,7 +6,7 @@
   "paper": "2026",
   "label": "2026",
   "duration_min": 180,
-  "total_marks": 216.0,
+  "total_marks": 225.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -36,12 +36,37 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 52 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 55 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 52). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
+   "subject": "phy",
+   "chapter": "msc-classical-mechanics",
+   "subtopic": "newtonian-mechanics-collisions-and-rotating-fram",
+   "type": "mcq",
+   "stem": "(1) Is it possible for the trajectory of a particle in a two-dimensional plane with a continuous velocity and acceleration to have the shape shown in the figure? (2) Is it possible for its acceleration vector at $P$ on the trajectory to point in the direction, $\\mathbf{a}$, as shown?\n\n![Figure 1](img/tifr_ph/2026/q01-f11.png)",
+   "options": [
+    "(1) Yes (2) No",
+    "(1) Yes (2) Yes",
+    "(1) No (2) No",
+    "(1) No (2) Yes"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "tifr_ph-2026-q01",
    "number": 1,
+   "paper_number": 1,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "tifr_ph-2026-q02",
+   "number": 2,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -65,8 +90,8 @@
    "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q02",
-   "number": 2,
+   "id": "tifr_ph-2026-q03",
+   "number": 3,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-measurements-error",
@@ -90,8 +115,8 @@
    "source_url": "https://snboseplc.com/error-analysis-csir-gate-and-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q03",
-   "number": 3,
+   "id": "tifr_ph-2026-q04",
+   "number": 4,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -100,7 +125,7 @@
    "marks": 3.0,
    "negative": 1.0,
    "stem": "Consider a $2 \\times 2$ matrix defined as:\n\n$$\nA = [a_0 + i\\,\\vec{\\sigma}\\cdot\\vec{a}]\n[a_0 - i\\,\\vec{\\sigma}\\cdot\\vec{a}]^{-1}\n$$\n\nwhere $a_0$ is a non-zero real number, $\\vec{a}$ is a three-dimensional non-zero real vector, and $\\vec{\\sigma} = (\\sigma_x,\\sigma_y,\\sigma_z)$, where $\\sigma_x,\\sigma_y,\\sigma_z$ are the Pauli spin matrices. The matrix $A$:",
-   "paper_number": 3,
+   "paper_number": 4,
    "options": [
     "Is Unitary but not Hermitian",
     "Is Hermitian but not Unitary",
@@ -115,8 +140,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q04",
-   "number": 4,
+   "id": "tifr_ph-2026-q05",
+   "number": 5,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -140,8 +165,8 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q05",
-   "number": 5,
+   "id": "tifr_ph-2026-q06",
+   "number": 6,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -165,8 +190,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q06",
-   "number": 6,
+   "id": "tifr_ph-2026-q07",
+   "number": 7,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -190,8 +215,8 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q07",
-   "number": 7,
+   "id": "tifr_ph-2026-q08",
+   "number": 8,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -215,8 +240,33 @@
    "source_url": "https://snboseplc.com/digital-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q08",
-   "number": 8,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "Find: $$\\lim_{x\\to+\\infty} x\\log\\left(\\frac{x+1}{x-1}\\right)$$",
+   "options": [
+    "2",
+    "1",
+    "0",
+    "The limit does not exist"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2026-q09",
+   "number": 9,
+   "paper_number": 9,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "tifr_ph-2026-q10",
+   "number": 10,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -240,8 +290,8 @@
    "source_url": "https://snboseplc.com/probability-distribution-and-random-walk-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q09",
-   "number": 9,
+   "id": "tifr_ph-2026-q11",
+   "number": 11,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -250,7 +300,7 @@
    "marks": 3.0,
    "negative": 1.0,
    "stem": "The equation of state of a gas is given by:\n\n$$\n\\left(p + \\frac{a}{v^2}\\right)(v-b) = RT,\n$$\n\nwhere $v$ is the volume per mole and $R,a,b$ are constants. The internal energy per mole of the gas is given by:\n\n$$\nU(T,v) = \\frac{3}{2}RT - \\frac{a}{v}\n$$\n\nWhich of the following gives the adiabatic equation of state at fixed particle number for the gas?",
-   "paper_number": 10,
+   "paper_number": 11,
    "options": [
     "$(v-b)^2 T^3 = \\text{constant}$",
     "$(v-b)^2 T^{-3} = \\text{constant}$",
@@ -265,8 +315,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q10",
-   "number": 10,
+   "id": "tifr_ph-2026-q12",
+   "number": 12,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -290,8 +340,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-jest-and-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q11",
-   "number": 11,
+   "id": "tifr_ph-2026-q13",
+   "number": 13,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -319,8 +369,8 @@
    "flag": "Two options are accepted by the source."
   },
   {
-   "id": "tifr_ph-2026-q12",
-   "number": 12,
+   "id": "tifr_ph-2026-q14",
+   "number": 14,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -344,8 +394,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q13",
-   "number": 13,
+   "id": "tifr_ph-2026-q15",
+   "number": 15,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -369,8 +419,8 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q14",
-   "number": 14,
+   "id": "tifr_ph-2026-q16",
+   "number": 16,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -394,8 +444,8 @@
    "source_url": "https://snboseplc.com/diodes-csir-gate-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q15",
-   "number": 15,
+   "id": "tifr_ph-2026-q17",
+   "number": 17,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -419,8 +469,8 @@
    "source_url": "https://snboseplc.com/dirac-well-finite-well-and-scattering-state-problems-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q16",
-   "number": 16,
+   "id": "tifr_ph-2026-q18",
+   "number": 18,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -444,8 +494,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q17",
-   "number": 17,
+   "id": "tifr_ph-2026-q19",
+   "number": 19,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -469,8 +519,33 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q18",
-   "number": 18,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "calculus-and-series",
+   "type": "mcq",
+   "stem": "Consider the series: $$S=\\sum_{n=1}^{\\infty}\\frac{1}{n^{3/2}}$$ Which of the following statements is correct?",
+   "options": [
+    "$S$ is convergent and is greater than 2",
+    "$S$ is convergent and is less than 2",
+    "$S$ is convergent and is equal to 2",
+    "$S$ is not convergent"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2026-q20",
+   "number": 20,
+   "paper_number": 20,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "tifr_ph-2026-q21",
+   "number": 21,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -494,8 +569,8 @@
    "source_url": "https://snboseplc.com/central-force-problem-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q19",
-   "number": 19,
+   "id": "tifr_ph-2026-q22",
+   "number": 22,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -519,8 +594,8 @@
    "source_url": "https://snboseplc.com/dirac-well-finite-well-and-scattering-state-problems-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q20",
-   "number": 20,
+   "id": "tifr_ph-2026-q23",
+   "number": 23,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -544,8 +619,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q21",
-   "number": 21,
+   "id": "tifr_ph-2026-q24",
+   "number": 24,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -569,8 +644,8 @@
    "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q22",
-   "number": 22,
+   "id": "tifr_ph-2026-q25",
+   "number": 25,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -594,8 +669,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q23",
-   "number": 23,
+   "id": "tifr_ph-2026-q26",
+   "number": 26,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -604,7 +679,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a uniform rod with length $L$ and mass $m$ with one end $A$ on the wall and the other end $B$ on the ground. Initially it is at rest at an angle $\\theta_1$ with the wall and starts slipping. What is the speed of $A$ when the ladder’s angle with the wall is $\\theta_2$? Ignore friction.\n\n(FYI: The moment of inertia of a uniform rod about its centre is $I=\\frac{1}{12}mL^2$.)\n\n![](img/snbose/5b073b6db128.png)",
-   "paper_number": 26,
+   "paper_number": 1,
    "options": [
     "$\\sin\\theta_2\\sqrt{3gL(\\cos\\theta_1-\\cos\\theta_2)}$",
     "$\\sqrt{3gL(\\cos\\theta_1-\\cos\\theta_2)}$",
@@ -619,8 +694,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q24",
-   "number": 24,
+   "id": "tifr_ph-2026-q27",
+   "number": 27,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -629,7 +704,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A metallic ring of radius $r$ is pushed into a region of uniform magnetic field $B\\hat{z}$ (shaded region) with a constant speed $v$ as shown. The magnetic field is $0$ outside. The electrical resistance of the loop is $R$. What is the external force one needs to apply on the loop to maintain its speed, when the distance of the region’s edge to the centre is $d\\,(>0)$?\n\n![](img/snbose/af5819543db2.png)",
-   "paper_number": 27,
+   "paper_number": 2,
    "options": [
     "$\\frac{4r^2B^2v}{R}\\left(1-\\frac{d^2}{r^2}\\right)\\hat{x}$",
     "$\\frac{\\pi r^2B^2v}{R}\\left(1+\\frac{d^2}{r^2}\\right)\\hat{x}$",
@@ -644,8 +719,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q25",
-   "number": 25,
+   "id": "tifr_ph-2026-q28",
+   "number": 28,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -654,7 +729,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Two trains of proper length $L$ each move on neighbouring tracks. An observer at rest with the tracks, $O$, notes the speed of train $1$ to be $v\\hat{x}$ and train $2$ to be $-v\\hat{x}$. $O$ also notes that at $t=0$ the front ends of the two trains have the same $x$-position, $x=0$. According to a train engineer sitting at the front of train $1$, what is the time interval between the passing by of the front and the back of train $2$?\n\n![](img/snbose/1e9da9430e77.png)",
-   "paper_number": 28,
+   "paper_number": 3,
    "options": [
     "$\\frac{L}{2v}\\left(1-\\frac{v^2}{c^2}\\right)$",
     "$\\frac{L}{2v}\\sqrt{1-\\frac{v^2}{c^2}}$",
@@ -669,8 +744,8 @@
    "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q26",
-   "number": 26,
+   "id": "tifr_ph-2026-q29",
+   "number": 29,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -679,7 +754,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A mass $m$ is placed on a wedge of mass $M$ and angle $\\theta$ as shown, which in turn is placed on the horizontal ground. Initially, $m$ and $M$ are at rest with respect to the ground and are released from this position. What is the acceleration $a$ of $M$? Assume that all surfaces are frictionless.\n\n![](img/snbose/8225d03ad4f8.png)",
-   "paper_number": 29,
+   "paper_number": 4,
    "options": [
     "$a=\\frac{mg\\cos\\theta\\sin\\theta}{M+m\\sin^2\\theta}$",
     "$a=\\frac{mg\\cos\\theta}{M+m}$",
@@ -694,8 +769,8 @@
    "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q27",
-   "number": 27,
+   "id": "tifr_ph-2026-q30",
+   "number": 30,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -704,7 +779,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Scientists have discovered a new type of particle, which can occupy a quantum state with $0$, $1$ or $2$ particles. If a quantum state has energy $\\omega$, the average occupation of this state in a system at temperature $T$ and chemical potential $\\mu$ is given by",
-   "paper_number": 30,
+   "paper_number": 5,
    "options": [
     "$\\frac{2+e^{(\\omega-\\mu)/T}}{1+e^{(\\omega-\\mu)/T}+e^{2(\\omega-\\mu)/T}}$",
     "$\\frac{2}{1+e^{(\\omega-\\mu)/T}+e^{2(\\omega-\\mu)/T}}$",
@@ -719,8 +794,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q28",
-   "number": 28,
+   "id": "tifr_ph-2026-q31",
+   "number": 31,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -729,7 +804,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A cycle for an ideal gas consists of the following three reversible processes:\n\n i. Isothermal expansion at $T_H$ from $V_1$ to $V_2$.\n ii. Isochoric (constant volume) cooling from $T_H$ to $T_C$.\n iii. Adiabatic compression from $T_C$ and $V_2$ back to the initial state $(T_H,V_1)$.\n\nIf $C_V$ is the constant volume heat capacity of the gas, the efficiency $\\eta$ of this cycle is:",
-   "paper_number": 31,
+   "paper_number": 6,
    "options": [
     "$\\eta=1-\\frac{C_V(T_H-T_C)}{RT_H\\log(V_2/V_1)}$",
     "$\\eta=1-\\frac{T_C}{T_H}$",
@@ -744,8 +819,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q29",
-   "number": 29,
+   "id": "tifr_ph-2026-q32",
+   "number": 32,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -754,7 +829,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider the function:\n\n$$\nf(x)=\\frac{4x-11x^3}{(x^2+1)^2}\n$$\n\nin the domain $x\\in[1,4]$. What is the difference between the maximum value of the function and its minimum value? (Select the closest answer.)",
-   "paper_number": 32,
+   "paper_number": 7,
    "options": [
     "$1.45$",
     "$3.2$",
@@ -769,8 +844,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q30",
-   "number": 30,
+   "id": "tifr_ph-2026-q33",
+   "number": 33,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -779,7 +854,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "An earth imaging satellite is in a near earth circular orbit (see figure) with an orbital period of $100$ minutes and observes earth with a light of wavelength $550\\,\\mathrm{nm}$. If it can resolve the ground with $0.5\\,\\mathrm{m}$, the minimum diameter of the mirror on the satellite should be closest to:\n\n(Assume the system is diffraction limited. The mass and radius of Earth are $5.97\\times10^{24}\\,\\mathrm{kg}$ and $6.4\\times10^3\\,\\mathrm{km}$, respectively.)\n\n![](img/snbose/cd5c55d70bca.png)",
-   "paper_number": 33,
+   "paper_number": 8,
    "options": [
     "$1\\,\\mathrm{m}$",
     "$5\\,\\mathrm{m}$",
@@ -794,8 +869,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q31",
-   "number": 31,
+   "id": "tifr_ph-2026-q34",
+   "number": 34,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -804,7 +879,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "In the experimental arrangement below, a plane polarised light of intensity $I$ and wavelength $500\\,\\mathrm{nm}$ is propagating along the $z$-axis. It is polarised along the $y$-axis and is incident on the first polarizer which has the transmission axis at an angle of $\\pi/4$ with respect to the $y$-axis, as shown.\nSubsequently, the beam passes through a flat birefringent crystal of thickness $950\\,\\mu\\mathrm{m}$ and optical axis along the $y$-axis. The crystal is kept normal to the $z$-axis. If the refractive indices of the crystal are $n_o=1.514$ and $n_e=1.519$, the beam intensity measured after the second polarizer whose transmission axis is parallel to that of the first one would be:\n\n![](img/snbose/285b8045c6c5.png)",
-   "paper_number": 34,
+   "paper_number": 9,
    "options": [
     "$0$",
     "$I/4$",
@@ -819,8 +894,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q32",
-   "number": 32,
+   "id": "tifr_ph-2026-q35",
+   "number": 35,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -829,7 +904,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The curve that solves\n\n$$\n\\frac{dy}{dx}=\\frac{2y^3-x^3}{3xy^2}\n$$\n\nand passes through the point $(1,0)$ is given by:",
-   "paper_number": 34,
+   "paper_number": 10,
    "options": [
     "$y^3+x^3-x^2=0$",
     "$2y^3-x^3+x=0$",
@@ -844,8 +919,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q33",
-   "number": 33,
+   "id": "tifr_ph-2026-q36",
+   "number": 36,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -854,7 +929,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The vector field,\n\n$\\vec{E}=(2xy^2+z^3,\\;2x^2y,\\;3xz^2)\\,\\mathrm{V/m}$\n\ngives the electric field in a region where $(x,y,z)$ are the cartesian coordinates, given in metres. The difference in electric potential between the two points with coordinates $(x,y,z)=(1,1,1)$ and $(x,y,z)=(1,2,3)$, is given by:",
-   "paper_number": 36,
+   "paper_number": 11,
    "options": [
     "$-29\\,\\mathrm{V}$",
     "$-16\\,\\mathrm{V}$",
@@ -869,8 +944,8 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q34",
-   "number": 34,
+   "id": "tifr_ph-2026-q37",
+   "number": 37,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -879,7 +954,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Reactions in a closed container convert one molecule of $A$ to one molecule of $B$ at a rate $\\Gamma_1$ and one molecule $B$ to one molecule of $C$ at a rate $\\Gamma_2$. At time $t=0$, there are $N_0$ number of $A$ molecules and no $B$ or $C$ molecules in the container. At what time is the number of $B$ molecules in the container the maximum?",
-   "paper_number": 37,
+   "paper_number": 12,
    "options": [
     "$\\frac{\\log(\\Gamma_2/\\Gamma_1)}{\\Gamma_2-\\Gamma_1}$",
     "$\\frac{\\log(\\Gamma_1/\\Gamma_2)}{\\Gamma_2-\\Gamma_1}$",
@@ -894,8 +969,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q35",
-   "number": 35,
+   "id": "tifr_ph-2026-q38",
+   "number": 38,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -904,7 +979,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a quantum particle of mass $m$ in one-dimension with a Hamiltonian:\n\n$$\n\\hat{H}=\\frac{\\hat{p}^2}{2m}+\\lambda \\hat{x}^8\n$$\n\nwith $\\lambda>0$. The ground state energy of the particle scales with $\\lambda$ as:",
-   "paper_number": 38,
+   "paper_number": 13,
    "options": [
     "$\\propto \\lambda^{1/5}$",
     "$\\propto \\lambda^{1/4}$",
@@ -919,8 +994,8 @@
    "source_url": "https://snboseplc.com/variational-wkb-and-scattering-gate-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q36",
-   "number": 36,
+   "id": "tifr_ph-2026-q39",
+   "number": 39,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -929,7 +1004,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A one-dimensional quantum mechanical wave function is given by:\n\n$$\n\\psi(x)=Ne^{-|x-b|/a},\n$$\n\nwhere $x\\in(-\\infty,\\infty)$ and $N$ is a normalization factor. What is the expectation value of the kinetic energy in this state?",
-   "paper_number": 39,
+   "paper_number": 14,
    "options": [
     "$\\frac{\\hbar^2}{2ma^2}$",
     "$\\frac{2\\hbar^2}{ma^2}$",
@@ -944,8 +1019,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q37",
-   "number": 37,
+   "id": "tifr_ph-2026-q40",
+   "number": 40,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -954,7 +1029,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The figure below shows a circuit. The input waveform $V_{\\text{in}}(t)$ is shown. $R=5\\Omega$ and $L=0.25\\,\\mathrm{V.s/A}$.\n\nAn ideal oscilloscope is connected between points $1$ and $2$, and shows a signal $V_{\\text{out}}(t)$. What is the closest representation of $V_{\\text{out}}(t)$?\n\n![](img/snbose/a2bbab60862c.png)\n\n![](img/snbose/c5bd80adf96c.png)",
-   "paper_number": 40,
+   "paper_number": 15,
    "options": [
     "![(A)](img/snbose/fc80139466af.png)",
     "![(B)](img/snbose/b2f016ad39fd.png)",
@@ -969,8 +1044,8 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q38",
-   "number": 38,
+   "id": "tifr_ph-2026-q41",
+   "number": 41,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -979,7 +1054,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a quantum particle moving in one spatial dimension with the Hamiltonian\n\n$$\n\\hat{H}=\\frac{\\hat{p}^2}{2m}+V(\\hat{x})\n$$\n\nLet $|\\psi(t)\\rangle$ be the state of the system where $|\\psi(0)\\rangle$ is a normalized eigenstate of this Hamiltonian. What is the value of $\\langle \\psi(t)|\\hat{x}\\hat{p}|\\psi(t)\\rangle$? (Hint: Consider $\\frac{d\\langle \\psi(t)|\\hat{x}^2|\\psi(t)\\rangle}{dt}$.)",
-   "paper_number": 41,
+   "paper_number": 1,
    "options": [
     "$\\frac{i\\hbar}{2}$",
     "$-i\\hbar$",
@@ -994,8 +1069,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q39",
-   "number": 39,
+   "id": "tifr_ph-2026-q42",
+   "number": 42,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1004,7 +1079,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "In the standard $|S^2,S_z\\rangle$ eigenbasis of a spin $1$ particle, the matrix corresponding to the operator $\\hat{S}_x^2-\\hat{S}_y^2$ is given by:",
-   "paper_number": 42,
+   "paper_number": 2,
    "options": [
     "$\\hbar^2\n\\begin{pmatrix}\n0 & 0 & 1 \\\\\n0 & 0 & 0 \\\\\n1 & 0 & 0\n\\end{pmatrix}$",
     "$\\hbar^2\n\\begin{pmatrix}\n1 & 0 & 0 \\\\\n0 & 2 & 0 \\\\\n0 & 0 & 1\n\\end{pmatrix}$",
@@ -1019,8 +1094,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q40",
-   "number": 40,
+   "id": "tifr_ph-2026-q43",
+   "number": 43,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1029,7 +1104,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The Hamiltonian of a quantum system in the basis states, $|1\\rangle$, $|2\\rangle$, and $|3\\rangle$ is given by the matrix:\n\n$$\n\\omega_0\n\\begin{pmatrix}\n0 & \\sqrt{2} & 0 \\\\\n\\sqrt{2} & 0 & \\sqrt{2} \\\\\n0 & \\sqrt{2} & 0\n\\end{pmatrix}\n$$\n\nIf the system is in the state\n\n$$\n|\\psi(0)\\rangle=\\frac{|1\\rangle-|3\\rangle}{\\sqrt{2}}\n$$\n\nat $t=0$, the probability of the system to be in state $|2\\rangle$ at time $t$ is given by:",
-   "paper_number": 43,
+   "paper_number": 3,
    "options": [
     "$0$",
     "$\\sin^2(2\\omega_0 t)$",
@@ -1044,8 +1119,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q41",
-   "number": 41,
+   "id": "tifr_ph-2026-q44",
+   "number": 44,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1054,7 +1129,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "An $Fe$ $(A=56,Z=26)$ nucleus starts from infinity with an initial speed $v$ and moves head on towards a $Co$ $(A=59,Z=27)$ nucleus which is initially stationary. The nuclei are uniformly charged spheres of radii\n\n$R=1.2A^{1/3}\\,\\mathrm{fm},$\n\nand a nuclear reaction can take place when they touch each other. What is the smallest $v$ for which this reaction can occur? Neglect the mass difference between neutrons and protons and nuclear forces, and assume that the two nuclei remain spherical throughout the motion.\n\n![](img/snbose/e03918c104fc.png)",
-   "paper_number": 44,
+   "paper_number": 4,
    "options": [
     "$2.70\\times10^7\\,\\mathrm{m/s}$",
     "$1.91\\times10^7\\,\\mathrm{m/s}$",
@@ -1069,8 +1144,8 @@
    "source_url": "https://snboseplc.com/nuclear-decay-and-other-topics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q42",
-   "number": 42,
+   "id": "tifr_ph-2026-q45",
+   "number": 45,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1079,7 +1154,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A classical particle of mass $m$ moving in the $x-y$ plane is constrained to move along the curve\n\n$x^4+y^4=1.$\n\nThere are no other external forces acting on it. If $(r,\\theta)$ are the polar co-ordinates, which of the following is true?",
-   "paper_number": 45,
+   "paper_number": 5,
    "options": [
     "$\\ddot{\\theta}+\\frac{2\\dot{r}\\dot{\\theta}}{r}\\propto r^2\\sin4\\theta$",
     "$\\ddot{\\theta}\\propto r^2\\sin4\\theta$",
@@ -1094,8 +1169,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q43",
-   "number": 43,
+   "id": "tifr_ph-2026-q46",
+   "number": 46,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1104,7 +1179,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A particle of rest mass $m$ moving at a relativistic speed $v$ collides with an identical particle at rest and merges with it to form a composite of rest mass\n\n$M=\\frac{4}{\\sqrt{3}}m.$\n\nWhat is the ratio of the speed of $M$ to the initial speed $v$?",
-   "paper_number": 46,
+   "paper_number": 6,
    "options": [
     "$\\frac{5}{8}$",
     "$\\frac{1}{2}$",
@@ -1119,8 +1194,8 @@
    "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q44",
-   "number": 44,
+   "id": "tifr_ph-2026-q47",
+   "number": 47,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1129,7 +1204,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "For a static observer, an infinite wire of negligible thickness with no net charge density placed along $z$ direction carries a current $I$. Another observer is moving along the current with a relativistic speed $v$. The magnitude of the linear charge density on the wire seen by the moving observer is:\n\n![](img/snbose/bce7597dd4c2.png)",
-   "paper_number": 47,
+   "paper_number": 7,
    "options": [
     "$\\frac{Iv}{c\\sqrt{c^2-v^2}}$",
     "$\\frac{I}{\\sqrt{c^2-v^2}}$",
@@ -1144,8 +1219,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q45",
-   "number": 45,
+   "id": "tifr_ph-2026-q48",
+   "number": 48,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1154,7 +1229,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A plane electromagnetic wave with an electric field\n\n$\\vec{E}(t,\\vec{r})=E\\hat{x}\\cos(ky-\\omega t)$\n\nis incident on a hemispherical mirror of radius $R$ with a perfectly reflecting outer surface, placed as shown.\n\nWhat is the electromagnetic force acting on the mirror averaged over one time-period of the wave?\n\n![](img/snbose/7af6d4151152.png)",
-   "paper_number": 48,
+   "paper_number": 8,
    "options": [
     "$\\frac{\\pi\\epsilon_0E^2R^2}{2}$",
     "$\\frac{2\\pi\\epsilon_0E^2R^2}{3}$",
@@ -1169,8 +1244,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q46",
-   "number": 46,
+   "id": "tifr_ph-2026-q49",
+   "number": 49,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1179,7 +1254,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The inner product of two complex functions $f(x)$, $g(x)$, over the interval $x\\in[0,1]$ is defined as:\n\n$$\n\\langle f|g\\rangle=\\int_0^1 dx\\,x(1-x)f^*(x)g(x)\n$$\n\nThe adjoint, $\\hat{O}^\\dagger$, of a linear operator $\\hat{O}$ is defined by the equation:\n\n$$\n\\langle f|\\hat{O}g\\rangle=\\langle \\hat{O}^\\dagger f|g\\rangle\n$$\n\nWhat is the adjoint of the operator\n\n$\\hat{O}=\\frac{d}{dx}?$\n\nAssume that both $f(x)$ and $g(x)$ are differentiable.",
-   "paper_number": 49,
+   "paper_number": 9,
    "options": [
     "$\\frac{2x-1}{x(1-x)}-\\frac{d}{dx}$",
     "$-\\frac{d}{dx}$",
@@ -1194,8 +1269,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q47",
-   "number": 47,
+   "id": "tifr_ph-2026-q50",
+   "number": 50,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -1204,7 +1279,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "What is the value of the following integral:\n\n$$\n\\int_0^\\infty dx\\,\\frac{\\sin x}{x}\\frac{1}{x^2+a^2}\n$$\n\n(Assume $a>0$.)",
-   "paper_number": 50,
+   "paper_number": 10,
    "options": [
     "$\\frac{\\pi}{2a^2}(1-e^{-a})$",
     "$\\frac{\\pi}{2a^2}(1+e^{-a})$",
@@ -1219,8 +1294,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q48",
-   "number": 48,
+   "id": "tifr_ph-2026-q51",
+   "number": 51,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1229,7 +1304,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a single particle in a potential well with an energy spectrum\n\n$E_n=n\\epsilon;$ for $n=0,1,2,3,\\ldots,$\n\nwith $\\epsilon>0$. The $n^{th}$ energy level has a degeneracy\n\n$g(n)=2n+1.$\n\nThis system is at temperature $T$. What is the value of $\\langle \\hat{H}\\rangle$?\n\n($k$ is the Boltzmann constant.)",
-   "paper_number": 51,
+   "paper_number": 11,
    "options": [
     "$\\frac{\\epsilon(3e^{\\epsilon/kT}+1)}{(e^{2\\epsilon/kT}-1)}$",
     "$\\frac{\\epsilon}{(e^{\\epsilon/kT}-1)}$",
@@ -1244,8 +1319,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q49",
-   "number": 49,
+   "id": "tifr_ph-2026-q52",
+   "number": 52,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1254,7 +1329,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A system of $N$ classical non-interacting particles of mass $m$ is confined to a cubic box of volume $V$. Inside the box is a region of volume $V_0(\\lt V)$, where a constant potential $U$ is present.\n\nIf $P$ is the pressure of the system, $T$ is its temperature, then:",
-   "paper_number": 52,
+   "paper_number": 12,
    "options": [
     "$\\frac{P}{Nk_BT}=\\frac{1}{V-V_0(1-e^{-U/k_BT})}$",
     "$\\frac{P}{Nk_BT}=\\frac{1}{V-V_0e^{-U/k_BT}}$",
@@ -1269,8 +1344,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q50",
-   "number": 50,
+   "id": "tifr_ph-2026-q53",
+   "number": 53,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1279,7 +1354,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A Bosonic excitation has a density of states given by:\n\n$$\n\\rho(E)=\\rho_0\\left[1-\\left(\\frac{E}{E_0}-1\\right)^2\\right]\n$$\n\nfor $0\\leq E\\leq 2E_0$, and $0$ otherwise. If the two-dimensional system is in a temperature range\n\n$k_BT\\gg E_0,$\n\nthe variation of the specific heat with temperature is given by:",
-   "paper_number": 53,
+   "paper_number": 13,
    "options": [
     "$C_V\\propto T^0$",
     "$C_V\\propto T^3$",
@@ -1294,8 +1369,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q51",
-   "number": 51,
+   "id": "tifr_ph-2026-q54",
+   "number": 54,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1304,7 +1379,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Op-Amps normally cannot output very high currents, which is typically limited to tens of mA. To overcome this, a transistor is used to boost the current output onto a load resistor. The circuit below uses a Si transistor with common-emitter mode current gain $\\beta=120$. What is approximately the current being drawn from the output of the Op-Amp here?\n\n![](img/snbose/d7aac674fc57.png)",
-   "paper_number": 54,
+   "paper_number": 14,
    "options": [
     "$0.88\\,\\mathrm{mA}$",
     "$0.76\\,\\mathrm{mA}$",
@@ -1319,8 +1394,8 @@
    "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2026-q52",
-   "number": 52,
+   "id": "tifr_ph-2026-q55",
+   "number": 55,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1329,7 +1404,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a one-dimensional lattice where each site has mass $M$ and the lattice constant is $a$. Nearest neighbours are connected by springs of constant $K$. Which of the following best represents the dispersion of longitudinal oscillations in the lattice?\n\n![](img/snbose/330449f10e6b.png)",
-   "paper_number": 55,
+   "paper_number": 15,
    "options": [
     "![(A)](img/snbose/471e17409c1a.png)",
     "![(B)](img/snbose/220cc89a90f2.png)",

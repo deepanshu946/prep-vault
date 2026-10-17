@@ -6,7 +6,7 @@
   "paper": "2021",
   "label": "2021",
   "duration_min": 180,
-  "total_marks": 97.0,
+  "total_marks": 100.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -36,7 +36,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 49 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 50 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 49). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -175,7 +175,7 @@
    "marks": 1.0,
    "negative": 0.3333,
    "stem": "If $\\vec{\\mathbf{L}}$ is the angular momentum operator in quantum mechanics, the value of $\\vec{\\mathbf{L}}\\times \\vec{\\mathbf{L}}$ will be:",
-   "paper_number": 5,
+   "paper_number": 6,
    "options": [
     "$0$",
     "$i\\hbar \\vec{\\mathbf{L}}$",
@@ -275,7 +275,7 @@
    "marks": 1.0,
    "negative": 0.3333,
    "stem": "In an open circuited p-n junction diode, the barrier voltage at the junction is generated due to",
-   "paper_number": 9,
+   "paper_number": 10,
    "options": [
     "Minority carriers in the p and n sides",
     "Majority carriers in the p and n sides",
@@ -725,7 +725,7 @@
    "marks": 3.0,
    "negative": 1.0,
    "stem": "Consider the infinite series\n\n$$\n\\exp{\\left[\\left(x+\\frac{x^3}{3}+\\cdots\\right)^2-\\left(\\frac{x^2}{2}+\\frac{x^4}{4}+\\cdots\\right)^2\\right]}.\n$$\n\nWhich of the following represents this series?",
-   "paper_number": 27,
+   "paper_number": 28,
    "options": [
     "$(1+x)^{\\ln{(1-x)}}$",
     "$\\exp{[\\sin^2{x}-(\\cos{x}-1)^2]}$",
@@ -865,8 +865,33 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "A paper has been cut into the shape given in figure (ABCD is a square and the two hexagonal flaps are regular) and placed on the table. The square base lies flat on the table. The hexagonal flaps are then folded upwards along the edges AB and AD such that edges AE and AF of the two hexagons coincide. What is the minimum angle (in degrees) made by the edge AE (or AF) with the surface of the table?\n\n![Figure 1](img/jest/2021/q34-f11.png)",
+   "options": [
+    "120",
+    "85",
+    "60",
+    "45"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "jest-2021-q34",
    "number": 34,
+   "paper_number": 34,
+   "section": "B",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "jest-2021-q35",
+   "number": 35,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -890,8 +915,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2021-q35",
-   "number": 35,
+   "id": "jest-2021-q36",
+   "number": 36,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -915,8 +940,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "jest-2021-q36",
-   "number": 36,
+   "id": "jest-2021-q37",
+   "number": 37,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -940,8 +965,8 @@
    "source_url": "https://snboseplc.com/other-quantum-mechanics-questions-csir-jest-tifr/"
   },
   {
-   "id": "jest-2021-q37",
-   "number": 37,
+   "id": "jest-2021-q38",
+   "number": 38,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -965,8 +990,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2021-q38",
-   "number": 38,
+   "id": "jest-2021-q39",
+   "number": 39,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -990,8 +1015,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2021-q39",
-   "number": 39,
+   "id": "jest-2021-q40",
+   "number": 40,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1015,8 +1040,8 @@
    "source_url": "https://snboseplc.com/diodes-csir-gate-jest-tifr/"
   },
   {
-   "id": "jest-2021-q40",
-   "number": 40,
+   "id": "jest-2021-q41",
+   "number": 41,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1034,8 +1059,8 @@
    "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/"
   },
   {
-   "id": "jest-2021-q41",
-   "number": 41,
+   "id": "jest-2021-q42",
+   "number": 42,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1053,8 +1078,8 @@
    "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
   },
   {
-   "id": "jest-2021-q42",
-   "number": 42,
+   "id": "jest-2021-q43",
+   "number": 43,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -1072,8 +1097,8 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "jest-2021-q43",
-   "number": 43,
+   "id": "jest-2021-q44",
+   "number": 44,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1091,8 +1116,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2021-q44",
-   "number": 44,
+   "id": "jest-2021-q45",
+   "number": 45,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1110,8 +1135,8 @@
    "source_url": "https://snboseplc.com/transistor-csir-gate-jest-tifr/"
   },
   {
-   "id": "jest-2021-q45",
-   "number": 45,
+   "id": "jest-2021-q46",
+   "number": 46,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1129,8 +1154,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2021-q46",
-   "number": 46,
+   "id": "jest-2021-q47",
+   "number": 47,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1148,8 +1173,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2021-q47",
-   "number": 47,
+   "id": "jest-2021-q48",
+   "number": 48,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1167,8 +1192,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2021-q48",
-   "number": 48,
+   "id": "jest-2021-q49",
+   "number": 49,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1186,8 +1211,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2021-q49",
-   "number": 49,
+   "id": "jest-2021-q50",
+   "number": 50,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",

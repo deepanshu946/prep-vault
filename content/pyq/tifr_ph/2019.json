@@ -6,7 +6,7 @@
   "paper": "2019",
   "label": "2019",
   "duration_min": 180,
-  "total_marks": 144.0,
+  "total_marks": 225.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -36,7 +36,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 38 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 55 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 37). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -350,7 +350,7 @@
    "marks": 3.0,
    "negative": 1.0,
    "stem": "A plane electromagnetic wave travelling through vacuum has electric field $\\vec{E}$ and magnetic field $\\vec{B}$ defined as\n\n$$\n\\vec{E}=(\\hat{i}+\\hat{j})E_0\\exp{i(\\omega t-\\vec{\\kappa}\\cdot \\vec{x})}\n\\vec{B}=(\\hat{i}-\\hat{j}-\\hat{k})E_0\\exp{i(\\omega t-\\vec{\\kappa}\\cdot \\vec{x})}\n$$\n\nwhere $E_0$ and $B_0$ are real constants. The time-averaged Poynting vector will be given by",
-   "paper_number": 12,
+   "paper_number": 13,
    "options": [
     "$\\vec{S}=-\\frac{2}{\\sqrt{\\epsilon_0 \\mu_0}}E_0 B_0(\\hat{i}-\\hat{j}+2\\hat{k})$",
     "$\\vec{S}=-\\frac{1}{2}\\sqrt{\\frac{3\\epsilon_0}{\\mu_0}}E_0^2 (\\hat{i}-\\hat{j}+2\\hat{k})$",
@@ -465,8 +465,33 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-condensed-matter",
+   "subtopic": "crystal-structure-and-x-ray-diffraction",
+   "type": "mcq",
+   "stem": "A beam of high energy neutrons is scattered from a metal lattice, where the spacing between nuclei is around $0.4$ nm. In order to see quantum diffraction effects, the kinetic energy of the neutrons must be around",
+   "options": [
+    "7.85 MeV",
+    "5.11 meV",
+    "511 keV",
+    "78.5 eV"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "tifr_ph-2019-q18",
    "number": 18,
+   "paper_number": 18,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "tifr_ph-2019-q19",
+   "number": 19,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -475,7 +500,7 @@
    "marks": 3.0,
    "negative": 1.0,
    "stem": "A particle of mass $m$, moving in one dimension, satisfies the modified Schr{\\\" o}dinger Equation\n\n$$\n-\\frac{\\hbar^2}{2m}\\frac{d^2 \\psi}{dx^2}+i\\hbar u\\frac{d\\psi}{dx}=i\\hbar \\frac{d\\psi}{dt}\n$$\n\nwhere $u$ is the velocity of the substrate. If, now, this particle is treated as a Gaussian wave packet peaked at wavenumber $k$, its group velocity will be $\\nu_g=$",
-   "paper_number": 18,
+   "paper_number": 19,
    "options": [
     "$\\frac{\\hbar k}{2m}-u$",
     "$\\frac{\\hbar k}{m}+u$",
@@ -490,8 +515,58 @@
    "source_url": "https://snboseplc.com/dirac-well-finite-well-and-scattering-state-problems-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q19",
-   "number": 19,
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "basic-ideas-wave-function-and-uncertainty-princi",
+   "type": "mcq",
+   "stem": "In a one-dimensional system, the boundary condition that the derivative of the wavefunction $\\psi'(x)$ should be continuous at every point is applicable whenever",
+   "options": [
+    "the wavefunction $\\psi(x)$ is itself continuous everywhere.",
+    "there is a bound state and the potential is piecewise continuous.",
+    "there is a bound state and the potential has no singularity anywhere.",
+    "there are bound or scattering states with definite momentum."
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q20",
+   "number": 20,
+   "paper_number": 20,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "electrostatics-and-boundary-value-problems",
+   "type": "mcq",
+   "stem": "A particle moving in one dimension, is placed in an asymmetric square well potential $V(x)$ as sketched below. The probability density $p(x)$ in the ground state will most closely resemble\n\n![Figure 1](img/tifr_ph/2019/q21-f11.png)\n\n![Figure 2](img/tifr_ph/2019/q21-f12.png)",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q21",
+   "number": 21,
+   "paper_number": 21,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "tifr_ph-2019-q22",
+   "number": 22,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -515,8 +590,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q20",
-   "number": 20,
+   "id": "tifr_ph-2019-q23",
+   "number": 23,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -540,8 +615,8 @@
    "source_url": "https://snboseplc.com/diodes-csir-gate-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q21",
-   "number": 21,
+   "id": "tifr_ph-2019-q24",
+   "number": 24,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -565,8 +640,8 @@
    "source_url": "https://snboseplc.com/diodes-csir-gate-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q22",
-   "number": 22,
+   "id": "tifr_ph-2019-q25",
+   "number": 25,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -590,17 +665,17 @@
    "source_url": "https://snboseplc.com/digital-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q23",
-   "number": 23,
-   "section": "A",
+   "id": "tifr_ph-2019-q26",
+   "number": 26,
+   "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
    "subtopic": "fourier-series-and-transforms",
    "type": "mcq",
-   "marks": 3.0,
-   "negative": 1.0,
+   "marks": 5.0,
+   "negative": 0,
    "stem": "The integral\n\n$$\nI=\\int_0^{\\infty} dx e^{-x}\\delta(\\sin{x})\n$$\n\nwhere $\\delta(x)$ denotes the Dirac delta function, is",
-   "paper_number": 25,
+   "paper_number": 1,
    "options": [
     "$1$",
     "$\\frac{\\exp{\\pi}}{\\exp{\\pi}+1}$",
@@ -615,8 +690,8 @@
    "source_url": "https://snboseplc.com/fourier-series-transform-and-dirac-delta-gate-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q24",
-   "number": 24,
+   "id": "tifr_ph-2019-q27",
+   "number": 27,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -625,7 +700,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider the complex function\n\n$$\nf(x, y)=u(x, y)+i\\nu(x, y)\n$$\n\nwhere\n\n$$\n\\begin{array}{lll}\nu(x, y) &=& x^2(2+x)-y^2(2+3x) \\\\\n\\nu(x, y) &=& y(\\lambda x+3x^2-y^2)\n\\end{array}\n$$\n\nand $\\lambda$ is real. If it is known that $f(x, y)$ is analytic in the complex plane of $z=x+iy$, then it can be written",
-   "paper_number": 26,
+   "paper_number": 2,
    "options": [
     "$f=z^2(2+z)$",
     "$f=\\bar{z}(2+\\bar{z}^2)$",
@@ -640,8 +715,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q25",
-   "number": 25,
+   "id": "tifr_ph-2019-q28",
+   "number": 28,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -650,7 +725,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A bead of mass $m$ slides under the influence of gravity along the frictionless interior of a hemispherical cup of radius $a$ sunk vertically into the ground with its open side level with the ground (see sketch on the right). In terms of spherical polar coordinates $(\\theta, \\varphi)$ set up with the centre of the upper circle as origin, the Hamiltonian $H$ for this system will be\n\n![](img/snbose/20eef8ee0ddb.png)",
-   "paper_number": 28,
+   "paper_number": 3,
    "options": [
     "$H=\\frac{m}{2}(a^2\\dot{\\theta}^2+a^2\\dot{\\varphi}^2\\csc^2{\\theta})+2mga\\sin^2{\\frac{\\theta}{2}}$",
     "$H=\\frac{m}{2}(a^2\\dot{\\theta}^2+a^2\\dot{\\varphi}^2\\sin^2{\\theta})+2mga\\sin^2{\\frac{\\theta}{2}}$",
@@ -665,8 +740,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q26",
-   "number": 26,
+   "id": "tifr_ph-2019-q29",
+   "number": 29,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -675,7 +750,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "On a compact stellar object the gravity is so strong that a body falling from rest will soon acquire a velocity comparable with that of light. If the force on this body is $F=mg$ where $m$ is the relativistic mass and $g$ is a constant, the velocity of this falling body will vary with time as",
-   "paper_number": 29,
+   "paper_number": 4,
    "options": [
     "$\\nu=\\frac{c}{1-\\frac{2c}{gt}}$",
     "$\\nu=c\\tanh{\\frac{gt}{c}}$",
@@ -690,8 +765,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q27",
-   "number": 27,
+   "id": "tifr_ph-2019-q30",
+   "number": 30,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -700,7 +775,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A monsoon cloud has a flat bottom of surface area $125 \\hspace{1mm}\\text{km}^2$. It floats horizontally over the ground at a level such that the base of the cloud is $1.13 \\hspace{1mm}\\text{km}$ above the ground (see figure). Due to friction with the air below, the base of the cloud acquires a uniform electric charge density. This keeps increasing slowly with time.\nWhen the uniform electric field below the cloud reaches the value $2.4 \\hspace{1mm}\\text{MV}\\hspace{1mm}\\text{m}^{-1}$ a lightning discharge occurs, and the entire charge of the cloud passes to the Earth below -- which, in this case, behaves like a grounded conductor.\n\nNeglecting edge effects and inhomogeneities inside the cloud and the air below, the energy released in this lightning discharge can be estimated, in kilowatt-hours $(\\text{kWh})$, as about\n\n![](img/snbose/2d71fc440ea2.png)",
-   "paper_number": 30,
+   "paper_number": 5,
    "options": [
     "$10^9$",
     "$10^5$",
@@ -715,8 +790,8 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q28",
-   "number": 28,
+   "id": "tifr_ph-2019-q31",
+   "number": 31,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -725,7 +800,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The magnetic vector potential corresponding to a uniform magnetic field $\\vec{B}$ is often taken as\n\n$$\n\\vec{A}=\\frac{1}{2}\\vec{B}\\times \\vec{x}\n$$\n\nThis choice is",
-   "paper_number": 31,
+   "paper_number": 6,
    "options": [
     "valid in the Lorenz gauge.",
     "valid in the Coulomb gauge.",
@@ -740,8 +815,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q29",
-   "number": 29,
+   "id": "tifr_ph-2019-q32",
+   "number": 32,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -750,7 +825,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "An ideal monatomic gas at chemical potential $\\mu=-1 \\hspace{1mm}\\text{eV}$ and a temperature given by $k_B T=0.1 \\hspace{1mm} \\text{eV}$ is in equilibrium with an adsorbing metal surface, i.e. there are isolated sites distributed randomly on the metal surface where the gas atom can get bound. Each such binding site can adsorb $0, 1$, or $2$ atoms with the released energy being $0, -1 \\hspace{1mm} \\text{eV}$ and $-1.9 \\hspace{1mm}\\text{eV}$ respectively. The average number of adsorbed molecules at each site would be",
-   "paper_number": 32,
+   "paper_number": 7,
    "options": [
     "$\\frac{1+e}{1-e}$",
     "$\\frac{1+e}{1+2e}$",
@@ -765,8 +840,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q30",
-   "number": 30,
+   "id": "tifr_ph-2019-q33",
+   "number": 33,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -775,7 +850,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider $N$ non-interacting distinguishable particles in equilibrium at an absolute temperature $T$. Each particle can only occupy one of two possible states of energy $0$ and respectively $\\epsilon$ respectively ($\\epsilon>0$). The entropy of the system, in terms of $\\beta=\\epsilon/k_B T$ is",
-   "paper_number": 33,
+   "paper_number": 8,
    "options": [
     "$Nk_B\\left\\{\\ln{(1+e^{-\\beta})}-\\frac{e^{-\\beta}}{1+e^{-\\beta}}\\right\\}$",
     "$Nk_B\\left\\{\\ln{(1+e^{-\\beta})}+\\frac{\\beta e^{-\\beta}}{1+e^{-\\beta}}\\right\\}$",
@@ -790,8 +865,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q31",
-   "number": 31,
+   "id": "tifr_ph-2019-q34",
+   "number": 34,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -800,7 +875,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "An electron in a hydrogen atom is in a state described by the wavefunction:\n\n$$\n\\Psi(\\vec{r})=\\frac{1}{\\sqrt{10}}\\psi_{100}(\\vec{x})+\\sqrt{\\frac{2}{5}}\\psi_{210}(\\vec{x})+\\sqrt{\\frac{2}{5}}\\psi_{211}(\\vec{x})-\\frac{1}{\\sqrt{10}}\\psi_{21, -1}(\\vec{x})\n$$\n\nwhere $\\psi_{n\\ell m}(\\vec{x})$ denotes a normalized wavefunction of the hydrogen atom with the principal quantum number $n$, angular quantum number $\\ell$ and magnetic quantum number $m$.\n\nNeglecting the spin-orbit interaction, the expectation values $\\hat{L}_Z$ and $\\hat{L}^2$ for this state are",
-   "paper_number": 33,
+   "paper_number": 9,
    "options": [
     "$3\\hbar/10, 9\\hbar^2/5$",
     "$3\\hbar/5, 9\\hbar^2/10$",
@@ -815,8 +890,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q32",
-   "number": 32,
+   "id": "tifr_ph-2019-q35",
+   "number": 35,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -825,7 +900,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A system of two spin-$1/2$ particles $1$ and $2$ has the Hamiltonian\n\n$$\n\\hat{H}=\\epsilon_0 \\hat{h}_1\\otimes \\hat{h}_2\n$$\n\nwhere\n\n$$\n\\hat{L}_1=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix},\n\\hat{L}_2=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\n$$\n\nand $\\epsilon_0$ is a constant with the dimension of energy. The ground state of this system has energy",
-   "paper_number": 34,
+   "paper_number": 10,
    "options": [
     "$\\sqrt{2}\\epsilon_0$",
     "$0$",
@@ -840,8 +915,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q33",
-   "number": 33,
+   "id": "tifr_ph-2019-q36",
+   "number": 36,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -850,7 +925,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "At time $t=0$, the wavefunction of a particle in a harmonic oscillator potential of natural frequency $\\omega$ is given by\n\n$$\n\\psi(0)=\\frac{1}{5}\\{3\\varphi_0-2\\sqrt{2}\\varphi_1+2\\sqrt{2}\\varphi_2\\}\n$$\n\nwhere $\\varphi_n(x)$ denotes the eigenfunction belonging to the $n$-th eigenvalue of energy. At time $t=\\tau$, the wavefunction is found to be\n\n$$\n\\psi(\\tau)=-\\frac{i}{5}\\{3\\varphi_0+2\\sqrt{2}\\varphi_1+2\\sqrt{2}\\varphi_2\\}\n$$\n\nThe minimum value of $\\tau$ is",
-   "paper_number": 36,
+   "paper_number": 11,
    "options": [
     "$\\frac{\\pi}{2\\omega}$",
     "$\\frac{2\\pi}{\\omega}$",
@@ -865,8 +940,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q34",
-   "number": 34,
+   "id": "tifr_ph-2019-q37",
+   "number": 37,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -875,7 +950,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "At low temperatures, the measured specific heat $C_V$ of a solid sample is found to depend on temperature as\n\n$$\nC_V=aT^{3/2}+bT^3.\n$$\n\nwhere $a$ and $b$ are constants. This material has",
-   "paper_number": 37,
+   "paper_number": 12,
    "options": [
     "one fermionic excitation with dispersion relation $\\omega\\propto k^4$; another bosonic excitation with dispersion relation $\\omega\\propto k$",
     "one fermionic excitation with dispersion relation $\\omega\\propto k^2$; another bosonic excitation with dispersion relation $\\omega\\propto k^4$",
@@ -890,8 +965,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q35",
-   "number": 35,
+   "id": "tifr_ph-2019-q38",
+   "number": 38,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -900,7 +975,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider the following circuit.\nIt is given that $C_f=100 \\hspace{1mm}\\text{pF}$, and for $I_{\\text{in}}=50 \\hspace{1mm}\\text{nA}$ D.C., $V_{\\text{out}}=1\\hspace{1mm}\\text{V}$ D.C. Therefore, the bandwidth of the above circuit is\n\n![](img/snbose/845d37c91f7a.png)",
-   "paper_number": 38,
+   "paper_number": 13,
    "options": [
     "$15.8 \\hspace{1mm}\\text{Hz}$",
     "$79.6 \\hspace{1mm}\\text{Hz}$",
@@ -915,8 +990,8 @@
    "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q36",
-   "number": 36,
+   "id": "tifr_ph-2019-q39",
+   "number": 39,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -925,7 +1000,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The semi-empirical mass formula for a heavy nucleon $(Z, A)$ can be written, to some approximation, as\n\n$$\nM(Z, A)c^2=ZM_p c^2+(A-Z)M_n c^2-\\lambda_1 A-\\lambda_2 A^{2/3}-\\lambda_3\\frac{Z(Z-1)}{A^{1/3}}-\n$$\n\n$$\n\\lambda_4\\frac{(A-2Z)^2}{A}-\\frac{\\lambda_5}{A^{1/2}}\n$$\n\nwhere $M_p c^2=938 \\hspace{1mm}\\text{MeV}, M_n c^2=939 \\hspace{1mm}\\text{MeV}$, and\n\n$$\n\\lambda_1=16, \\lambda_2=18, \\lambda_3=0.7, \\lambda_4=23,\n$$\n\nall in $\\text{MeV}$, where\n\n$$\n\\lambda_5=\n\\left\\{\n\\begin{array}{ll}\n+12 & \\text{MeV for even--even nuclei} \\\\\n-12 & \\text{MeV for odd--odd nuclei} \\\\\n0 & \\text{for others} \\\\\n\\end{array}\n\\right.\n$$\n\nNow, consider a spontaneous fission reaction\n\n$$\n{^{238}_{92} U}\\to {^{146}_{56} Ba}+{^{91}_{36} Kr}+{^{1}_{0}n}\n$$\n\nThe energy released in this reaction will be close to",
-   "paper_number": 39,
+   "paper_number": 14,
    "options": [
     "$17.92 \\hspace{1mm}\\text{keV}$",
     "$19.2 \\hspace{1mm}\\text{keV}$",
@@ -940,8 +1015,8 @@
    "source_url": "https://snboseplc.com/shell-and-liquid-drop-model-gate-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q37",
-   "number": 37,
+   "id": "tifr_ph-2019-q40",
+   "number": 40,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -950,7 +1025,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The table below gives the properties of four unstable particles $\\mu^{+}, \\pi^{+}, n^{0}, \\Lambda^{0}$\nIf arranged in order of DECREASING decay lifetime, the above list will read\n\n![](img/snbose/344756cd8204.png)",
-   "paper_number": 40,
+   "paper_number": 15,
    "options": [
     "$n^{0}, \\mu^{+}, \\pi^{+}, \\Lambda^{0}$",
     "$\\mu^{+}, \\Lambda^{0}, n^{0}, \\pi^{+}$",
@@ -965,29 +1040,379 @@
    "source_url": "https://snboseplc.com/particle-physics-tifr/"
   },
   {
-   "id": "tifr_ph-2019-q38",
-   "number": 38,
-   "section": "C",
    "subject": "phy",
-   "chapter": "msc-classical-mechanics",
-   "subtopic": "newtonian-mechanics-collisions-and-rotating-fram",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
    "type": "mcq",
-   "marks": 5.0,
-   "negative": 0,
-   "stem": "Consider a sphere of radius $R$, with the north pole $N$ marked as shown in the figure below.\nThe r.m.s. distance (straight line cutting through the sphere) of a point $P$ on the sphere from this north pole $N$ is given by\n\n![](img/snbose/c6be78c553da.png)",
-   "paper_number": 43,
+   "stem": "An array $\\mathbb{T}$ has elements $T_{ijkl}$ where $i, j, k, l = 1, 2, 3, 4$. It is given that $$T_{ijkl} = T_{jikl} = T_{ijlk} = -T_{klij}$$ for all values of $i, j, k, l$. The number of independent components in this array is",
    "options": [
-    "$R$",
-    "$2\\sqrt{2/5}R$",
-    "$\\sqrt{4\\pi}R$",
-    "$\\sqrt{2}R$"
+    "256",
+    "55",
+    "1",
+    "45"
    ],
    "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q41",
+   "number": 41,
+   "paper_number": 1,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "ordinary-differential-equations",
+   "type": "mcq",
+   "stem": "The differential equation $$x\\frac{dy}{dx} - xy = \\exp(x)$$ where $y = e^2$ at $x = 1$, has the solution $y =$",
+   "options": [
+    "$\\exp(x^2 + x)$",
+    "$\\exp(1+x)(1+\\ln x)$",
+    "$\\exp(x)\\ln x + \\exp(1+x)$",
+    "$(1-x)\\exp(x) + \\exp(1+x)$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q42",
+   "number": 42,
+   "paper_number": 2,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-classical-mechanics",
+   "subtopic": "small-oscillations-and-normal-modes",
+   "type": "mcq",
+   "stem": "A pendulum is created by hanging a heavy bob of mass $m$ from a rigid support (taken as zero level of potential) symmetrically using two massless inextensible strings, each of length $\\ell$, making an equilateral triangle as shown in the figure below. A correct Lagrangian for the an\n\n![Figure 1](img/tifr_ph/2019/q43-f11.png)\n\ngular oscillations of the bob in the plane perpendicular to the paper is",
+   "options": [
+    "$L = \\frac{3}{8}m\\ell^2\\dot{\\theta}^2 - \\sqrt{3}mg\\ell\\sin^2\\frac{\\theta}{2}$",
+    "$L = \\sqrt{3}m\\ell^2\\dot{\\theta}^2 + 4mg\\ell\\sin^2\\frac{\\theta}{2}$",
+    "$L = \\frac{3}{4}m\\dot{\\theta}^2 - \\sqrt{3}\\frac{mg}{\\ell}\\sin^2\\frac{\\theta}{2}$",
+    "$L = \\frac{3}{8}m\\ell^2\\dot{\\theta}^2 + mg\\ell\\dot{\\theta}\\sec^2\\theta + \\sqrt{3}mg\\ell\\sin^2\\frac{\\theta}{2}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q43",
+   "number": 43,
+   "paper_number": 3,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "one-dimensional-potentials-tunnelling-and-box",
+   "type": "mcq",
+   "stem": "A perfectly straight tunnel is dug between any two points on the surface of the Earth, which can be treated as a static sphere of uniform density $\\rho$. The tunnel does not necessarily pass through the centre of the Earth. If a particle is allowed to slide without friction in this tunnel under the action of the Earth's gravity, it will execute simple harmonic motion with time period",
+   "options": [
+    "$\\sqrt{3/2\\rho G}$",
+    "$\\sqrt{3/2\\pi\\rho G}$",
+    "$\\sqrt{6\\pi/\\rho G}$",
+    "$\\sqrt{3\\pi/\\rho G}$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q44",
+   "number": 44,
+   "paper_number": 4,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "In a futuristic experiment, two rocket ships, each containing one astronaut Rakesh and Sunita respectively, blasted off from the Earth's surface simultaneously, and travelled into space in straight lines in opposite directions at uniform speeds of $0.3c$ and $0.5c$ respectively. They both travelled in straight lines for some time, then reversed direction smoothly and returned along the same paths with the same speeds. It was found that they returned simultaneously after exactly 9.0 years. Which of the following statements is correct?",
+   "options": [
+    "The age of Rakesh increased by about 8.6 years and that of Sunita by about 7.8 years.",
+    "The ages of both Rakesh and Sunita increased by about 3.06 years.",
+    "The age of Rakesh increased by about 9.4 years and that of Sunita by about 10.4 years.",
+    "The ages of both Rakesh and Sunita increased by 9.0 years."
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q45",
+   "number": 45,
+   "paper_number": 5,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "magnetostatics-and-magnetic-materials",
+   "type": "mcq",
+   "stem": "Consider a hydrogenic atom in its ground state as conceived in Bohr's theory, where an electron of charge $-e$ is rotating about a central nucleus of charge $+Ze$ in a circular orbit of radius $a = 4\\pi\\epsilon_0\\hbar^2/Ze^2m$. In this model, the magnetic field at a distance $r$ from the nucleus, perpendicular to the orbit, will be\n\n![Figure 1](img/tifr_ph/2019/q46-f11.png)",
+   "options": [
+    "$\\frac{Ze^3\\mu_0}{16\\pi^2\\hbar\\epsilon_0}\\left(1+\\frac{r^2}{a^2}\\right)^{-1/2}$",
+    "$\\frac{Ze^2\\mu_0}{4\\pi^2\\hbar\\epsilon_0}\\frac{1}{a}\\left(1+\\frac{r^2}{a^2}\\right)^{-1/2}$",
+    "$\\frac{Ze\\mu_0}{\\hbar\\epsilon_0}\\left(1+\\frac{r^2}{a^2}\\right)^{-3/2}$",
+    "$\\frac{Ze^3\\mu_0}{8\\pi\\epsilon_0\\hbar}\\left(1+\\frac{r^2}{a^2}\\right)^{-3/2}$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q46",
+   "number": 46,
+   "paper_number": 6,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "reflection-transmission-and-polarization",
+   "type": "mcq",
+   "stem": "A dielectric interface is formed by two homogeneous and isotropic dielectrics 1 and 2 with dielectric constants $4/3$ and $1$ respectively and it carries no residual free charge. A linearly polarized electromagnetic wave is incident on the interface from dielectric 1 at a point where the unit normal to the surface is $$\\hat{n} = \\frac{1}{2}(\\sqrt{3}\\,\\hat{i} + \\hat{k})$$ pointing into the dielectric 1. The incident wave, which is incident from 1 into 2, just before it reaches the interface, has electric vector $$\\vec{E}_1 = \\hat{i}E_0\\exp i\\omega\\left(t + \\frac{\\sqrt{\\epsilon_1}}{c}z\\right)$$ where $E_0$ is a real constant. The electric vector just after it crosses the interface is rotated from $\\vec{E}_1$ by an angle",
+   "options": [
+    "$\\pi/6$",
+    "$\\tan^{-1}\\frac{2}{5\\sqrt{3}}$",
+    "$\\sin^{-1}\\frac{1}{2\\sqrt{19}}$",
+    "$\\csc^{-1}3\\sqrt{\\frac{4}{19}}$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q47",
+   "number": 47,
+   "paper_number": 7,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-thermo-stat",
+   "subtopic": "black-body-radiation-and-bose-einstein-condensat",
+   "type": "mcq",
+   "stem": "In an experiment to measure the Earth's mean albedo (i.e. fraction of solar energy reflected back into space), the solar constant (i.e. flux of solar energy incident upon the Earth), was measured as $1.37$ kW m$^{-2}$. Assuming the Earth to behave as a perfect blackbody at a uniform surface temperature of $-18^\\circ$C, the albedo is about",
+   "options": [
+    "0.30",
+    "0.18",
+    "0.46",
+    "0.06"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q48",
+   "number": 48,
+   "paper_number": 8,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-thermo-stat",
+   "subtopic": "phase-transitions-and-critical-phenomena",
+   "type": "mcq",
+   "stem": "The molar equation of state of a gas at temperature $T$, pressure $P$ and volume $V$ is given by $$P = \\frac{RT}{V-b} - \\frac{a}{TV^2}$$ where, $a$ and $b$ are two constants and $R$ is the gas constant. The critical temperature and pressure for this gas will be",
+   "options": [
+    "$T_c = \\sqrt{\\frac{a}{27Rb}}, \\; P_c = \\frac{RT_c}{b}$",
+    "$T_c = \\sqrt{\\frac{8a}{27Rb}}, \\; P_c = \\frac{RT_c}{8b}$",
+    "$T_c = \\sqrt{\\frac{4a}{27Rb}}, \\; P_c = \\frac{RT_c}{4b}$",
+    "$T_c = \\sqrt{\\frac{8a}{3Rb}}, \\; P_c = \\frac{RT_c}{8b}$"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q49",
+   "number": 49,
+   "paper_number": 9,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "poynting-theorem-and-radiation",
+   "type": "mcq",
+   "stem": "An excited gas, consisting of spinless charged particles, is confined in an infinite square well potential of width $a$, is found to radiate a spectrum whose $\\alpha$ line (largest wavelength) has wavelength 816 nm. If the width $a$ of the well is halved to $a/2$, the wavelength of the $\\delta$ line (fourth-largest wavelength) will be",
+   "options": [
+    "$26.112\\ \\mu$m",
+    "$1.224\\ \\mu$m",
+    "$1.088\\ \\mu$m",
+    "$0.306\\ \\mu$m"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q50",
+   "number": 50,
+   "paper_number": 10,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "The wavefunction of a non-relativistic particle of mass $m$ in a one-dimensional potential $V(x)$ has the form $$\\psi(x) = \\sqrt{a}\\,e^{-a|x|}$$ where $|x|$ denotes the absolute value of the coordinate $x$. The potential is $V(x) =$",
+   "options": [
+    "$-\\frac{\\hbar^2}{m}\\delta\\left(\\frac{x}{a}\\right)$",
+    "$-\\frac{\\hbar^2 a}{m}\\left\\{a + \\frac{1}{2}\\delta(x)\\right\\}$",
+    "$\\frac{\\hbar^2 a}{m}\\delta(x)$",
+    "$0$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q51",
+   "number": 51,
+   "paper_number": 11,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-optics",
+   "subtopic": "lasers-and-einstein-coefficients",
+   "type": "mcq",
+   "stem": "The diffraction pattern due to a double slit experiment with two identical slits, is recorded in infra-red laser radiation of wavelength $1.2\\ \\mu$m on a specially-prepared photographic plate at a distance of 1.8 m from the centre of the slits. A photograph of the observed diffraction pattern is given below.\n\n![Figure 1](img/tifr_ph/2019/q52-f11.png)\n\nThe distance between the slits can be calculated as",
+   "options": [
+    "4.32 mm",
+    "5.04 mm",
+    "5.76 mm",
+    "9.36 mm"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q52",
+   "number": 52,
+   "paper_number": 12,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-optics",
+   "subtopic": "lasers-and-einstein-coefficients",
+   "type": "mcq",
+   "stem": "In an experiment performed to determine the width of a thin transparent film of refractive index 2.6 deposited uniformly on the upper surface of a thick transparent glass block of refractive index 1.5, a monochromatic laser beam of wavelength 550 nm was shone on the film at a variable angle $\\theta$ with the normal to the surface. If the intensity of the reflected beam was maximum when $\\theta = 5^\\circ 24'$, the thickness of the film may be inferred to be\n\n![Figure 1](img/tifr_ph/2019/q53-f11.png)",
+   "options": [
+    "$13.2\\ \\mu$m",
+    "$2.92\\ \\mu$m",
+    "$1.12\\ \\mu$m",
+    "$0.48\\ \\mu$m"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q53",
+   "number": 53,
+   "paper_number": 13,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-thermo-stat",
+   "subtopic": "probability-distributions-and-random-walk",
+   "type": "mcq",
+   "stem": "In a sample of germanium, at a temperature 77 K, optical excitations create an average density of $10^{12}$ conduction electrons per cm$^3$. At this temperature, the electron and hole mobilities are equal, and given by $$\\mu = 0.5 \\times 10^4\\ \\text{cm}^2\\,\\text{s}^{-1}\\,\\text{V}^{-1}$$ The value of the Einstein diffusion coefficient for the electrons and holes is",
+   "options": [
+    "$3.3 \\times 10^{-2}$ m$^2$ s$^{-1}$",
+    "$1.65 \\times 10^{-3}$ m$^2$ s$^{-1}$",
+    "$3.3 \\times 10^{-3}$ m$^2$ s$^{-1}$",
+    "$6.6 \\times 10^{-3}$ m$^2$ s$^{-1}$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q54",
+   "number": 54,
+   "paper_number": 14,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "electrostatics-and-boundary-value-problems",
+   "type": "mcq",
+   "stem": "The electric charge density $\\rho(r)$ inside a heavy spherical nucleus as a function of distance $r$ from the centre may be approximated most closely by\n\n![Figure 1](img/tifr_ph/2019/q55-f11.png)",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2019-q55",
+   "number": 55,
+   "paper_number": 15,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
   }
  ]
 }

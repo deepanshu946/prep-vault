@@ -6,23 +6,34 @@
   "paper": "2015jun",
   "label": "June",
   "duration_min": 180,
-  "total_marks": 224.0,
+  "total_marks": 272.5,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
   "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
-  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); answer keys are the official CSIR-UGC / NTA final keys printed with the paper; no worked solutions",
   "sections": [
+   {
+    "id": "A",
+    "name": "Part A · General aptitude",
+    "type": "mcq",
+    "attempt": 15,
+    "count": 20
+   },
    {
     "id": "B",
     "name": "Part B · Physics (core)",
-    "type": "mcq"
+    "type": "mcq",
+    "attempt": 20,
+    "count": 25
    },
    {
     "id": "C",
     "name": "Part C · Physics (advanced)",
-    "type": "mcq"
+    "type": "mcq",
+    "attempt": 20,
+    "count": 30
    }
   ],
   "negative_fraction": {
@@ -31,12 +42,493 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 52 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 75 questions of the paper in their original order and parts (A 20, B 25, C 30). The real paper asks for 15 of Part A, 20 of Part B and 20 of Part C (maximum 200 marks); the mock lets you answer every question, so its total is the sum of all questions. Marks per question: A 2, B 3.5, C 5; 25% negative marking."
  },
  "questions": [
   {
    "id": "csir_net-2015jun-q01",
    "number": 1,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "puzzles",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Each of the following pairs of words hides a number, based on which you can arrange them in ascending order. Pick the correct answer: I. Cloth reel J. Silent wonder K. Good tone L. Bronze rod",
+   "options": [
+    "L,K,J,I",
+    "I,J,K,L",
+    "K,L,J,I",
+    "K,J,I,L"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q02",
+   "number": 2,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Which of the following values is same as $2^{2^{2^2}}$ ?",
+   "options": [
+    "$2^6$",
+    "$2^{16}$",
+    "$2^8$",
+    "$2^{222}$"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The key printed with the paper lists option 3; working the question gives option 2 (2^(2^(2^2)) = 2^16), which is also what the coaching-site solution says."
+  },
+  {
+   "id": "csir_net-2015jun-q03",
+   "number": 3,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "spatial",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "A $12m \\times 4m$ rectangular roof is resting on four $4m$ tall thin poles. Sunlight falls on the roof at an angle of $45^\\circ$ from the east, creating a shadow on the ground, What will be the area of the shadow?",
+   "options": [
+    "$24m^2$",
+    "$36m^2$",
+    "$48m^2$",
+    "$60m^2$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q04",
+   "number": 4,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "puzzles",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "If\n$$\\begin{array}{cccc}\n & & 2 & a \\\\\n\\times & & b & 2 \\\\\n\\hline\n & & c & 6 \\\\\n & 8 & 4 & \\\\\n\\hline\n & 8 & d & 6\n\\end{array}$$\nHere $a$, $b$, $c$ and $d$ are digits.\nThen $a + b =$",
+   "options": [
+    "4",
+    "9",
+    "11",
+    "16"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q05",
+   "number": 5,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "The maximum number of points formed by intersection of all pairs of diagonals of convex octagon is",
+   "options": [
+    "70",
+    "400",
+    "120",
+    "190"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q06",
+   "number": 6,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Find the height of a box of base area $24\\,cm \\times 48\\,cm$, in which the longest stick that can be kept is $56\\,cm$ long.",
+   "options": [
+    "$8\\,cm$",
+    "$32\\,cm$",
+    "$37.5\\,cm$",
+    "$16\\,cm$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q07",
+   "number": 7,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "The product of the perimeter of a triangle, the radius of its in-circle, and a number gives the area of the triangle. The number is",
+   "options": [
+    "$1/4$",
+    "$1/3$",
+    "$1/2$",
+    "$1$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q08",
+   "number": 8,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "An infinite row of boxes is arranged. Each box has half the volume of the previous box. If the largest box has a volume of 20 cc, what is the total volume of all the boxes’?",
+   "options": [
+    "Infinite",
+    "400 cc",
+    "40 cc",
+    "80 cc"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q09",
+   "number": 9,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "spatial",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Find the missing element based on the given pattern\n\n![Figure 1](img/csir_net/2015jun/q09-f11.png)",
+   "options": [
+    "![(A)](img/csir_net/2015jun/q09-f1.png)",
+    "![(B)](img/csir_net/2015jun/q09-f2.png)",
+    "![(C)](img/csir_net/2015jun/q09-f3.png)",
+    "![(D)](img/csir_net/2015jun/q09-f4.png)"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q10",
+   "number": 10,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "data-interpretation",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "By reading the accompanying graph. determine the INCORRECT statement out of the following.\n\n![Figure 1](img/csir_net/2015jun/q10-f11.png)",
+   "options": [
+    "Melting point increases with pressure",
+    "Melting point decreases with pressure",
+    "Boiling point increases with pressure",
+    "Solid. liquid and gas can co-exist at the same pressure and temperature"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q11",
+   "number": 11,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "If you change only one observation from a set of 10 observations, which of the following will definitely change?",
+   "options": [
+    "Mean",
+    "Median",
+    "Mode",
+    "Standard deviation"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q12",
+   "number": 12,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "A man starts his journey at 0100 Hrs local time to reach another country at 0900 Hrs local time on the same date. He starts a return journey on the same night at 2100 Hrs local time to his original place, taking the same time to travel back. If the time zone of his country of visit lags by 10 hours, the duration for which the man was away from his place is",
+   "options": [
+    "48 hours",
+    "20 hours",
+    "25 hours",
+    "36 hours"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q13",
+   "number": 13,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Let $r$ be a positive number satisfying $r^{(1/1234)} + r^{(-1/1234)} = 2$\n\nThen\n\n$r^{4321} + r^{-4321} = ?$",
+   "options": [
+    "$2$",
+    "$2^{(4321/1234)}$",
+    "$2^{3087}$",
+    "$2^{1234}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q14",
+   "number": 14,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "A float is drifting in a river, 10 m downstream of a boat that can be rowed at a speed of 10 m/minute in still water. If the boat is rowed downstream, the time taken to catch up with the float",
+   "options": [
+    "will be 1 minute",
+    "will be more than 1 min",
+    "will be less than 1 min",
+    "can be determined only if the speed of the river is known"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q15",
+   "number": 15,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "ABC is a right angled triangle inscribed in a semicircle. Smaller semicircles are drawn on sides BC and AC. If the area of the triangle is $\\alpha$ what is the total area of the shaded lunes?\n\n![Figure 1](img/csir_net/2015jun/q15-f11.png)",
+   "options": [
+    "$a$",
+    "$\\pi a$",
+    "$\\frac{a}{\\pi}$",
+    "$\\frac{a}{2\\pi}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q16",
+   "number": 16,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "An ant can lift another ant of its size whereas an elephant cannot lift another elephant of its size, because",
+   "options": [
+    "ant muscle fibres are stronger than elephant muscle fibres.",
+    "ant has proportionately thicker legs than elephant",
+    "strength scales as the square of the size while weight scales as cube of the size",
+    "ants work cooperatively, whereas elephants work as individuals"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q17",
+   "number": 17,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "puzzles",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Consider a series of letters placed in the following way:\n\nU_G_C_C_S_I_R\n\nEach letter moves one step to its right and the extreme right letter takes the first position, completing one operation. After which of the following numbers of operations do the cs not sit side by side?",
+   "options": [
+    "3",
+    "10",
+    "19",
+    "25"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q18",
+   "number": 18,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "An inclined plane rests against a horizontal cylinder of radius $R$. If the plane makes an angle of $30^\\circ$ with the ground, the point of contact of the plane with the cylinder is at a height of",
+   "options": [
+    "$1.500\\, R$",
+    "$1.866\\, R$",
+    "$1.414\\, R$",
+    "$1.000\\, R$"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q19",
+   "number": 19,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "What is the maximum number of parallel, non-overlapping cricket pitches (length 24 m, width 3 m) that can be laid in a field of diameter 140 m, if the boundary is required to be at least 60 m from the centre of any pitch?",
+   "options": [
+    "6",
+    "7",
+    "12",
+    "4"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q20",
+   "number": 20,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "In a fast moving car with open windows, the driver feels a continuous incoming breeze. The pressure inside the car, however, does not keep increasing because,",
+   "options": [
+    "air coming in from the front window goes out from the rear.",
+    "air comes in as well as goes out through every window but the driver only feels the incoming one.",
+    "no air actually comes in and the feeling of breeze is an illusion.",
+    "cool air reduces the temperature therefore the pressure does not increase."
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q21",
+   "number": 21,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -45,7 +537,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "Consider the periodic function f(t)with time period T as shown in the figure below.\nThe spikes. located  at t  = ½(2n-1).  where n = 0, ±1, ±2, ..·. are Dirac-delta func­ tions of strength ±1. The amplitudes a in\nthe Fourier expansion\n\n $f ( t )$ = $\\sum_{n=-\\infty}^{\\infty}a_n e^{\\frac{2\\pi int}{T}}$\n\nis given by\n\n![](img/snbose/47123afdb6c4.png)",
-   "paper_number": 21,
    "options": [
     "$(-1)^n$",
     "$\\frac{1}{n\\pi}$sin$\\frac{n\\pi}{2}$",
@@ -57,11 +548,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/fourier-series-transform-and-dirac-delta-gate-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q02",
-   "number": 2,
+   "id": "csir_net-2015jun-q22",
+   "number": 22,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -70,7 +561,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "A particle moves in two dimensions on the\nellipse $x^2 + 4y^2 = 8$. At a particular instant it is at the point (x,y) = (2,1) and the x-component of its velocity is 6 (in suitable units). Then the y-component of its velocity is",
-   "paper_number": 22,
    "options": [
     "$-3$",
     "$-2$",
@@ -82,11 +572,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-questions-rotational-motion-moment-of-inertia-etc-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q03",
-   "number": 3,
+   "id": "csir_net-2015jun-q23",
+   "number": 23,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -95,7 +585,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "Consider the differential equation $\\frac{d^2 x}{dt^2} - 3 \\frac{dx}{dt} + 2x = 0$. If x = 0 at t = 0 and x = 1 at t = 1, the value of x at t = 2 is",
-   "paper_number": 23,
    "options": [
     "$e^2+1$",
     "$e^2 +e$",
@@ -107,11 +596,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/mathematical-physics-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q04",
-   "number": 4,
+   "id": "csir_net-2015jun-q24",
+   "number": 24,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -120,7 +609,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "The value of the integral $\\int^{\\infty}_{- \\infty}\\frac{dx}{1 +x^4}$ is",
-   "paper_number": 24,
    "options": [
     "$\\frac{\\pi}{\\sqrt{2}}$",
     "$\\frac{\\pi}{2}$",
@@ -132,11 +620,35 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/complex-analysis-gate-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q05",
-   "number": 5,
+   "id": "csir_net-2015jun-q25",
+   "number": 25,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "laplace-transforms",
+   "type": "mcq",
+   "marks": 3.5,
+   "negative": 0.875,
+   "stem": "The Laplace transform of $6t^3 + 3\\sin 4t$ is",
+   "options": [
+    "$\\frac{36}{s^4} + \\frac{12}{s^2+16}$",
+    "$\\frac{36}{s^4} + \\frac{12}{s^2-16}$",
+    "$\\frac{18}{s^4} + \\frac{12}{s^2-16}$",
+    "$\\frac{36}{s^3} + \\frac{12}{s^2+16}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q26",
+   "number": 26,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -145,7 +657,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "If the Lagrangian of a dynamical system in\ntwo dimensions is $L=\\frac{1}{2}m\\dot{x}^{2} + m\\dot{x}\\dot{y}$,\nthen its Hamiltonian is",
-   "paper_number": 26,
    "options": [
     "$H = \\frac{1}{m}p_{x}p_{y} + \\frac{1}{2m}p^{2}_y$",
     "$H = \\frac{1}{m}p_{x}p_{y} + \\frac{1}{2m}p^{2}_x$",
@@ -157,11 +668,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/hamiltonian-mechanics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q06",
-   "number": 6,
+   "id": "csir_net-2015jun-q27",
+   "number": 27,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -170,7 +681,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "A particle of mass m moves in the one dimensional potential $V(x) = \\frac{\\alpha}{3}x^{3} + \\frac{\\beta}{4}x^{4}$ where $\\alpha, \\beta > 0$. One of the equilibrium points is $x = 0$. The angular frequency of small oscillations about the other equilibrium point is",
-   "paper_number": 27,
    "options": [
     "$\\frac{2a}{\\sqrt{3m\\beta}}$",
     "$\\frac{\\alpha}{\\sqrt{m \\beta}}$",
@@ -182,11 +692,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/small-oscillations-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q07",
-   "number": 7,
+   "id": "csir_net-2015jun-q28",
+   "number": 28,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -195,7 +705,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "A particle of unit mass moves in the xy-plane in such a way that $\\dot{x}(t) = y(t)$ and $\\dot{y}(t) = -x(t)$. We can conclude that it is in a conservative force-field which can be derived from the potential",
-   "paper_number": 28,
    "options": [
     "$\\frac{1}{2}(x^2 +y^2)$",
     "$\\frac{1}{2}(x^2 - y^2)$",
@@ -207,11 +716,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/lagrangian-dynamics-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q08",
-   "number": 8,
+   "id": "csir_net-2015jun-q29",
+   "number": 29,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -220,7 +729,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "Consider three inertial frames of reference\nA. B and C. The frame B moves with a vclocity $c/2$ with respect to A, and C moves with a velocity $c/10$ with respect to B in the same direction. The velocity of C as measured in A is",
-   "paper_number": 29,
    "options": [
     "$\\frac{3c}{7}$",
     "$\\frac{4c}{7}$",
@@ -232,11 +740,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/relativity-gate-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q09",
-   "number": 9,
+   "id": "csir_net-2015jun-q30",
+   "number": 30,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -245,7 +753,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "A plane electromagnetic wave is travelling\nalong the positive Z-direction. The maximum electric field along the x direction is 10 V/m. The approximate maximum values of the power per unit area and the magnetic induction B, respectively, are",
-   "paper_number": 30,
    "options": [
     "$3.3 \\times 10^{-7}$ watts/$m^{2}$ and 10 tesla",
     "$3.3 \\times 10^{-7}$ watts/$m^{2}$",
@@ -257,11 +764,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-rel-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q10",
-   "number": 10,
+   "id": "csir_net-2015jun-q31",
+   "number": 31,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -270,7 +777,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "Suppose the yz-plane forms a chargeless boundary between two media of permittivities $\\epsilon_{\\text{left}}$ and $\\epsilon_{\\text{right}}$ where $\\epsilon_{\\text{left}}: \\epsilon_{\\text{right}} = 1:2$. If the uniform electric field on the left is \t$\\overrightarrow{E}_{\\text{left}} = c(\\hat{i} + \\hat{s} + \\hat{k})$ (where c is a constant), then the electric field on the right $\\overrightarrow{E}_{\\text{right}}$ is",
-   "paper_number": 31,
    "options": [
     "$c(\\hat{2i}+\\hat{j}+\\hat{k})$",
     "$c(\\hat{i}+\\hat{2j}+\\hat{2k})$",
@@ -282,11 +788,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrostatics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q11",
-   "number": 11,
+   "id": "csir_net-2015jun-q32",
+   "number": 32,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -295,7 +801,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "A proton moves with a speed of 300 m/s in\na circular orbit in the xy-plane in a magnetic field 1 tesla along the positive 2 direction. When an electric field of I V/m is applied along the positive y-direction. the centre of the circular orbit",
-   "paper_number": 32,
    "options": [
     "remains stationary",
     "moves at 1 m/s along the negative x-direction",
@@ -307,11 +812,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/magnetostatics-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q12",
-   "number": 12,
+   "id": "csir_net-2015jun-q33",
+   "number": 33,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -320,7 +825,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "Which of the following transformations $(V, \\overrightarrow{A}) \\rightarrow  (V', \\overrightarrow{A'})$ of the electrostatic potential V and the vector potential $\\overrightarrow{A}$ is a gauge transformation?",
-   "paper_number": 33,
    "options": [
     "$\\left(V^{\\prime}=V+a x, \\vec{A}^{\\prime}=\\vec{A}+at \\  \\hat{k}\\right)$",
     "$\\left(V^{\\prime}=V+a x, \\vec{A}^{\\prime}=\\vec{A}-at \\ \\hat{k}\\right)$",
@@ -332,11 +836,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-rel-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q13",
-   "number": 13,
+   "id": "csir_net-2015jun-q34",
+   "number": 34,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -345,7 +849,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "The ratio of the energy of the first excited\nstate $E_1$, to that of the ground state $E_o.$ of a particle in a three-dimensional rectangular box of sides L,L and L/2, is",
-   "paper_number": 34,
    "options": [
     "3:2",
     "2:1",
@@ -357,11 +860,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/3d-and-angular-momentum-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q14",
-   "number": 14,
+   "id": "csir_net-2015jun-q35",
+   "number": 35,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -370,7 +873,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "The wavefunction of a particle in one dimension is denoted by $\\psi(x)$ in the coordinate representation and by $\\phi(p) = \\int \\psi(x)e^{-ipx/h)}dx$ in the momentum representation. If the action of an operator $\\widehat{T}$ on $\\psi(x)$ is given by $\\widehat{T}\\psi(x) = \\psi(x+a)$, where $a$ is a constant, then $\\widehat{T}\\phi(p)$  is given by",
-   "paper_number": 35,
    "options": [
     "$-\\frac{i}{\\eta}ap\\phi(p)$",
     "$e^{-iap/\\eta} \\phi(p)$",
@@ -382,11 +884,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q15",
-   "number": 15,
+   "id": "csir_net-2015jun-q36",
+   "number": 36,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -395,7 +897,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "If $L_{i}$ are the components of the angular momentum operator $\\overrightarrow{L}$, then the arrow operator $\\sum_{i=1,2,3}\\left[\\left[\\vec{L}, L_{i}\\right], L_{i}\\right]$ equals",
-   "paper_number": 36,
    "options": [
     "$\\overrightarrow{L}$",
     "$2\\overrightarrow{L}$",
@@ -407,11 +908,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/3d-and-angular-momentum-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q16",
-   "number": 16,
+   "id": "csir_net-2015jun-q37",
+   "number": 37,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -420,7 +921,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "A particle moves in one dimension in the potential $V = \\frac{1}{2} k(t)x^2$, where k(t) is a time dependent parameter. Then $\\frac{d}{d t}\\langle V\\rangle$, the rate of change of the expectation value $\\langle V\\rangle$ of the potential energy, is",
-   "paper_number": 37,
    "options": [
     "$\\frac{1}{2} \\frac{dk}{dt} \\langle x^2\\rangle + \\frac{k}{2m}\\langle xp + px\\rangle$",
     "$\\frac{1}{2} \\frac{dk}{dt} \\langle x^2\\rangle + \\frac{1}{2m}\\langle p^2\\rangle$",
@@ -432,11 +932,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q17",
-   "number": 17,
+   "id": "csir_net-2015jun-q38",
+   "number": 38,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -445,7 +945,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "A system of N distinguishable particles,\neach of which can be in one of the two energy levels 0 and $\\in$, has a total energy $n\\in$, where $n$ is an integer. The entropy of the system is proportional to",
-   "paper_number": 38,
    "options": [
     "$N$ ln $n$",
     "$n$ ln $N$",
@@ -457,11 +956,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q18",
-   "number": 18,
+   "id": "csir_net-2015jun-q39",
+   "number": 39,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -470,7 +969,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "A system of $N$ non-interacting classical\nparticles, each of mass $m$ is in a two dimensional harmonic potential of the form $V(r) = \\alpha (x^2 + y^2)$ where $\\alpha$ is a positive constant. The canonical partition function of the system at temperature $T$ is $\\bigg(\\beta = \\frac{1}{k_{B^{T}}}\\bigg):$",
-   "paper_number": 39,
    "options": [
     "$\\left[ \\bigg(\\frac{\\alpha}{2m}\\bigg)^2 \\frac{\\pi}{\\beta} \\right]^{N}$",
     "$\\bigg(\\frac{2m \\alpha}{\\alpha \\beta}\\bigg)^{2N}$",
@@ -482,11 +980,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q19",
-   "number": 19,
+   "id": "csir_net-2015jun-q40",
+   "number": 40,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -495,7 +993,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "In a two-state system, the transition rate of a particle from state 1 to state 2 is $t_{12}$, and the transition rate from state 2 to state l is $t_{21}$. In the steady state, the probability of\nfinding the particle in state 1 is",
-   "paper_number": 40,
    "options": [
     "$\\frac{t_{21}}{{t_{12} + t_{21}}}$",
     "$\\frac{t_{12}}{{t_{12} + t_{21}}}$",
@@ -507,11 +1004,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-quantum-mechanics-questions-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q20",
-   "number": 20,
+   "id": "csir_net-2015jun-q41",
+   "number": 41,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -520,7 +1017,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "The condition  for the liquid and vapour phases of a Ouid to be in equilibrium is given\tby\tthe\tapproximate\tequation $\\frac{dP}{dT}=frac{Q_1}{Tv_{vap}}$ (Clausius-Clayperon equation),\nwhere $V_{vap}$  is the volume per particle  in the vapour phase, and $Q_1$ is the latent heat, which may be taken to be a constant. If the vapour obeys ideal gas law, which of the following plots is correct?",
-   "paper_number": 40,
    "options": [
     "![(A)](img/snbose/448b3e278297.png)",
     "![(B)](img/snbose/c9455fa17bd5.png)",
@@ -532,15 +1028,15 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/thermodynamics-gate-csir/",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "alt_answers": [
     2
    ],
-   "flag": "More than one option is accepted by the source key."
+   "flag": "More than one option is accepted by the official key."
   },
   {
-   "id": "csir_net-2015jun-q21",
-   "number": 21,
+   "id": "csir_net-2015jun-q42",
+   "number": 42,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -549,7 +1045,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "Consider the circuits shown in Figures (a)\nIf the transistors in Figures (a) and (b) have current gain $\\beta_{d_c}$ of 100 and 10 respectively. then they operate in the\n\n![](img/snbose/8b48fc35c0fd.png)",
-   "paper_number": 42,
    "options": [
     "active region and saturation region respectively",
     "saturation region and active region respectively",
@@ -561,11 +1056,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/transistor-csir-gate-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q22",
-   "number": 22,
+   "id": "csir_net-2015jun-q43",
+   "number": 43,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-measurements-error",
@@ -574,7 +1069,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "The viscosity $\\eta$ of a liquid is given by Poiseuille's formula\n\n$$\n\\eta = \\frac{\\pi P a^4}{8 l V}\n$$\n\nAssume that $l$ and $V$ can be measured very accurately, but the pressure $P$ has an rms error of $1\\%$ and the radius $a$ has an independent rms error of $3\\%$. The rms error of the viscosity is closest to",
-   "paper_number": 43,
    "options": [
     "$2\\%$",
     "$4\\%$",
@@ -586,11 +1080,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/error-analysis-csir-gate-and-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q23",
-   "number": 23,
+   "id": "csir_net-2015jun-q44",
+   "number": 44,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -599,7 +1093,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "Which of the following circuits behaves as a controlled inverter?",
-   "paper_number": 44,
    "options": [
     "![(A)](img/snbose/d9ec5fe2c0f9.png)",
     "![(B)](img/snbose/94ec3f3884fe.png)",
@@ -611,15 +1104,15 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/digital-csir/",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "alt_answers": [
     3
    ],
-   "flag": "More than one option is accepted by the source key."
+   "flag": "More than one option is accepted by the official key."
   },
   {
-   "id": "csir_net-2015jun-q24",
-   "number": 24,
+   "id": "csir_net-2015jun-q45",
+   "number": 45,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -628,7 +1121,6 @@
    "marks": 3.5,
    "negative": 0.875,
    "stem": "The concentration of electrons, $n$, and\nholes, $p$, for an intrinsic semiconductor at a temperature $T$ can be expressed as $n = p = AT^{3/2}$ exp$\\bigg(-\\frac{E_g}{2k_{8}T}\\bigg)$, where $E_g$ is the band gap and $A$ is a constant. If the mobility of both types of carriers is proportional to $T^{-3/2}$, then the log of the conductivity is a linear function of $T^{-1}$, with slope",
-   "paper_number": 45,
    "options": [
     "$E_{g}/(2k_{B})$",
     "$E_{g}/k_{B}$",
@@ -640,11 +1132,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q25",
-   "number": 25,
+   "id": "csir_net-2015jun-q46",
+   "number": 46,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -653,7 +1145,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Three real variables a, b and c are each randomly chosen from a uniform probability distribution in the interval $[0, 1]$. The probability that $a + b > 2c$ is",
-   "paper_number": 46,
    "options": [
     "$\\frac{3}{4}$",
     "$\\frac{2}{3}$",
@@ -665,11 +1156,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/probability-distribution-and-random-walk-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q26",
-   "number": 26,
+   "id": "csir_net-2015jun-q47",
+   "number": 47,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -678,7 +1169,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "The rank-2 tensor $x_{i}x_{j}$, where $x_{¡}$ are the\nCartesian coordinates of the position vector in three dimensions, has 6 independent elements. Under rotation, these 6 elements decompose into irreducible sets (that is, the elements of each set transform only into linear combinations of elements in that set) containing",
-   "paper_number": 47,
    "options": [
     "4 and 2 elements",
     "5 and I elements",
@@ -690,11 +1180,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/others/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q27",
-   "number": 27,
+   "id": "csir_net-2015jun-q48",
+   "number": 48,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -703,7 +1193,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Consider the differential equation\n$\\frac{dy}{dx}=x^{2} - y$ with the initial condition $y = 2$ at $x = 0$. Let $y_{(1)}$ and $y_{(1/2)}$ be the solutions at $x = 1$ obtained using Euler's forward algorithm with step size 1 and $\\frac{1}{2}$ respectively.\nThe value of $\\bigg(y_{(1)} - Y_{(1/2)}\\bigg)/y_{(1/2)}$ is",
-   "paper_number": 48,
    "options": [
     "$-1/2$",
     "$-1$",
@@ -715,11 +1204,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/numerical-analysis-csir-jest-and-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q28",
-   "number": 28,
+   "id": "csir_net-2015jun-q49",
+   "number": 49,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -728,7 +1217,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Let $f(x, t)$ be a solution of the wave equation are $\\frac{\\partial^2 f}{\\partial t^2} = v^{2} \\frac{\\partial^2 f}{\\partial t^2}$ 1-dimension. If at $t = 0, f (x,0) = e^{-x^2}$ and $\\frac{\\partial f}{\\partial t}(x,0) = 0$ for all x, then $f(x, t)$ for all future times $t > 0$ is described by",
-   "paper_number": 49,
    "options": [
     "$e-(x^2-v^{2}t^{2})$",
     "$e^{-(x-vt)^{2}}$",
@@ -740,11 +1228,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/mathematical-physics-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q29",
-   "number": 29,
+   "id": "csir_net-2015jun-q50",
+   "number": 50,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -753,7 +1241,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Let $q$ and $p$ be the canonical coordinate and momentum of a dynamical system. Which of the following transformations is canonical?\nA: $Q_1 = \\frac{1}{\\sqrt{2}}q^{2}$ and $P_{1} = \\frac{1}{\\sqrt{2}}p^{2}$\nB: $Q_2 = \\frac{1}{\\sqrt{2}}(p + q)$ and$P_{2} = \\frac{1}{\\sqrt{2}}(p - q)$",
-   "paper_number": 50,
    "options": [
     "neither A nor B",
     "both A and B",
@@ -765,11 +1252,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/hamiltonian-mechanics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q30",
-   "number": 30,
+   "id": "csir_net-2015jun-q51",
+   "number": 51,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -778,7 +1265,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "The differential cross-section for\nscattering by a target is given by $\\frac{d \\sigma}{d \\Omega}{(\\theta, \\varphi)} = a^{2} + b^{2} \\cos^{2} \\theta$.\nIf $N$ is the flux of the incoming particles, the number of particles scattered per unit time is.",
-   "paper_number": 51,
    "options": [
     "$\\frac{4 \\pi}{3} N(a^{2} + b^{2})$",
     "$4 \\pi N\\bigg(a^2 + \\frac{1}{6}b^{2}\\bigg)$",
@@ -790,11 +1276,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/variational-wkb-and-scattering-gate-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q31",
-   "number": 31,
+   "id": "csir_net-2015jun-q52",
+   "number": 52,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -803,7 +1289,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Which of the following figures is a schematic representation of the phase space trajectories (i.e., contours of constant energy) of a particle moving in a one-dimensional potential\n\\\\\n$V(x)$=$-\\frac{1}{2}x^2+\\frac{1}{4}x^4$?",
-   "paper_number": 52,
    "options": [
     "![(A)](img/snbose/c05594842129.png)",
     "![(B)](img/snbose/3d63d88ac5ce.png)",
@@ -815,11 +1300,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/hamiltonian-mechanics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q32",
-   "number": 32,
+   "id": "csir_net-2015jun-q53",
+   "number": 53,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -828,7 +1313,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Consider a rectangular wave guide with transverse dimensions 2 m x 1 m driven with an angular frequency $\\omega = 10^{9}$ rad/s. Which transverse electric (TE) modes will propagate in this wave guide?",
-   "paper_number": 53,
    "options": [
     "$TE_{10}, TE_{01}$, and $TE_{20}$",
     "$TE_{10}, TE_{11}$, and $TE_{20}$",
@@ -840,11 +1324,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-rel-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q33",
-   "number": 33,
+   "id": "csir_net-2015jun-q54",
+   "number": 54,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -853,7 +1337,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "A rod of length $L$ carries a total charge $Q$\ndistributed uniformly. If this is observed in a frame moving with a speed $v$ along the rod, the charge per unit length (as measured by the moving observer) is",
-   "paper_number": 54,
    "options": [
     "$\\frac{Q}{L}\\left(1-\\frac{v^{2}}{c^{2}}\\right)$",
     "$\\frac{Q}{L} \\sqrt{1-\\frac{v^{2}}{c^{2}}}$",
@@ -865,11 +1348,35 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/relativity-gate-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q34",
-   "number": 34,
+   "id": "csir_net-2015jun-q55",
+   "number": 55,
+   "section": "C",
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "magnetostatics-and-magnetic-materials",
+   "type": "mcq",
+   "marks": 5.0,
+   "negative": 1.25,
+   "stem": "The electric and magnetic fields in the charge free region $z > 0$ are given by\n\n$$\\vec{E}(\\vec{r}, t) = E_0 e^{-k_1 z} \\cos(k_2 x - \\omega t)\\, \\hat{j}$$\n\n$$\\vec{B}(\\vec{r}, t) = \\frac{E_0}{\\omega} e^{-k_1 z} \\left[k_1 \\sin(k_2 x - \\omega t)\\, \\hat{i} + k_2 \\cos(k_2 x - \\omega t)\\, \\hat{k}\\right]$$\n\nwhere $\\omega$, $k_1$ and $k_2$ are positive constants. The average energy flow in the x-direction is",
+   "options": [
+    "$\\frac{E_0^2 k_2}{2\\mu_0 \\omega} e^{-2k_1 z}$",
+    "$\\frac{E_0^2 k_2}{\\mu_0 \\omega} e^{-2k_1 z}$",
+    "$\\frac{E_0^2 k_1}{2\\mu_0 \\omega} e^{-2k_1 z}$",
+    "$\\frac{1}{2} c\\epsilon_0 E_0^2 e^{-2k_1 z}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2015jun-q56",
+   "number": 56,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -878,7 +1385,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "A uniform magnetic field in the positive z- direction passes through a circular wire loop of radius 1 cm and resistance 1$\\omega$ lying in the xy-plane. The field strength is reduced from 10 tesla to 9 tesla in 1 s. The charge transferred across any point in the wire is approximately",
-   "paper_number": 56,
    "options": [
     "$3.1 \\times 10^{-4}$ coulomb",
     "$3.4 \\times 10^{-4}$ coulomb",
@@ -890,11 +1396,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-rel-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q35",
-   "number": 35,
+   "id": "csir_net-2015jun-q57",
+   "number": 57,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -903,7 +1409,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "The Dirac Hamiltonian $H=c \\vec{\\alpha} \\cdot \\vec{p}+\\beta mc^{2}$ for a free electron corresponds to the classical relation $E^2 = p^2c^2 + m^2c^4$. The classical energy-momentum relation of a particle of charge q in a electromagnetic potential $(\\phi, \\vec{A})$ is $(E-q \\phi)^{2}=c^{2}\\left(\\vec{p}-\\frac{q}{c} \\vec{A}\\right)^{2}+m^{2} c^{4}$.\nTherefore, the Dirac Hamiltonian for an electron in an electromagnetic field is",
-   "paper_number": 57,
    "options": [
     "$c \\vec{\\alpha} \\cdot \\vec{p}+\\frac{e}{c} \\vec{A} \\cdot \\vec{A}+\\beta m c^{2}-e \\phi$",
     "$c \\vec{\\alpha} \\cdot \\big(\\vec{p}+\\frac{e}{c} \\vec{A}\\big) +\\beta m c^{2}+e \\phi$",
@@ -915,11 +1420,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-quantum-mechanics-questions-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q36",
-   "number": 36,
+   "id": "csir_net-2015jun-q58",
+   "number": 58,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -928,7 +1433,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "A particle of mass $m$ is in a potential $V=\\frac{1}{2} m \\omega^{2} x^{2}$, where $\\omega$ is a constant. Let $\\hat{a}=\\sqrt{\\frac{m \\omega}{2 \\hbar}}\\left(\\hat{x}+\\frac{i \\hat{p}}{m \\omega}\\right)$. In the Heisenberg picture $\\frac{d \\hat{a}}{dt}$ is given by",
-   "paper_number": 58,
    "options": [
     "$\\omega \\hat{a}$",
     "$-i\\omega \\hat{a}$",
@@ -940,11 +1444,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q37",
-   "number": 37,
+   "id": "csir_net-2015jun-q59",
+   "number": 59,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -953,7 +1457,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "A particle of energy E scatters off a repulsive spherical potential\nwhere $V_{0}$, and $a$ are positive constants. In the low energy limit, the total scattering cross section is $\\sigma=4 \\pi a^{2}\\left(\\frac{1}{k a} \\tanh k a-1\\right)^{2}$, where $k^{2}=\\frac{2 m}{\\hbar^{2}}\\left(V_{0}-E\\right)>0$. In the limit $V_{0} \\rightarrow \\infty$ the ratio of $\\sigma$ to the classical scattering cross-section off a sphere of radius $a$ is\n\n![](img/snbose/30a39db72220.png)",
-   "paper_number": 59,
    "options": [
     "$4$",
     "$3$",
@@ -965,11 +1468,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/variational-wkb-and-scattering-gate-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q38",
-   "number": 38,
+   "id": "csir_net-2015jun-q60",
+   "number": 60,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -978,7 +1481,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Two different sets of orthogonal basis\n$\\left\\{\\left(\\begin{array}{l}1 \\\\ 0\\end{array}\\right),\\left(\\begin{array}{l}0 \\\\ 1\\end{array}\\right)\\right\\} \\ \\text{and}\\  \\left\\{\\frac{1}{\\sqrt{2}}\\left(\\begin{array}{l}1 \\\\ 1\\end{array}\\right), \\frac{1}{\\sqrt{2}}\\left(\\begin{array}{c}1 \\\\ -1\\end{array}\\right)\\right\\}$\nare given for a two-dimensional real vector space. The matrix representation of a linear operator Â in these bases are related by a unitary transformation. The unitary matrix may be chosen to be",
-   "paper_number": 60,
    "options": [
     "$\\left(\\begin{array}{cc}\n0 & -1 \\\\\n1 & 0\n\\end{array}\\right)$",
     "$\\left(\\begin{array}{cc}\n0 & 1 \\\\\n1 & 0\n\\end{array}\\right)$",
@@ -990,11 +1492,37 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q39",
-   "number": 39,
+   "id": "csir_net-2015jun-q61",
+   "number": 61,
+   "section": "C",
+   "subject": "phy",
+   "chapter": "msc-thermo-stat",
+   "subtopic": "probability-distributions-and-random-walk",
+   "type": "mcq",
+   "marks": 5.0,
+   "negative": 1.25,
+   "stem": "A large number $N$ of Brownian particles in one dimension start their diffusive motion from the origin at time $t = 0$. The diffusion coefficient is $D$. The number of particles crossing a point at a distance $L$ from the origin, per unit time, depends on $L$ and time $t$ as",
+   "options": [
+    "$\\frac{N}{\\sqrt{4\\pi Dt}}e^{-L^2/(4Dt)}$",
+    "$\\frac{NL}{\\sqrt{4\\pi Dt}}e^{-4Dt/L^2}$",
+    "$\\frac{N}{\\sqrt{16\\pi Dt^3}}e^{-L^2/(4Dt)}$",
+    "$Ne^{-4Dt/L^2}$"
+   ],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The official key gives marks to everyone who attempted this question (no single correct option).",
+   "dropped": true
+  },
+  {
+   "id": "csir_net-2015jun-q62",
+   "number": 62,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1003,7 +1531,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Consider three Ising spins at the vertices of a triangle which interact with each other with a ferromagnetic Ising interaction of strength $J$. The partition function of the system at temperature $T$ is given by\n$\\left(\\beta=\\frac{1}{k_{B} T}\\right)$:",
-   "paper_number": 62,
    "options": [
     "$2 e^{3 \\beta J}+6 e^{-\\beta J}$",
     "$2 e^{-3 \\beta J}+6 e^{\\beta J}$",
@@ -1015,11 +1542,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q40",
-   "number": 40,
+   "id": "csir_net-2015jun-q63",
+   "number": 63,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1028,7 +1555,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "An ideal Bose gas in d-dimensions obeys the dispersion relation $\\in (\\overrightarrow{k}) = Ak^{s}$ where $A$ and $s$ are constants. For Bose-Einstein condensation to occur, the occupancy of excited states\n\n    $N_{e}=c \\int_{0}^{\\infty} \\frac{\\epsilon^{(d-s) / s}}{e^{\\beta(\\epsilon-\\mu)}-1} d \\epsilon$\n\nWhere $c$ is a constant, should remain finite even for $\\mu = 0$. This can happen if",
-   "paper_number": 63,
    "options": [
     "$\\frac{d}{s} < \\frac{1}{4}$",
     "$\\frac{1}{4} < \\frac{d}{s}<\\frac{1}{2}$",
@@ -1040,11 +1566,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/quantum-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q41",
-   "number": 41,
+   "id": "csir_net-2015jun-q64",
+   "number": 64,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1053,7 +1579,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "For the circuit and the input sinusoidal waveform shown in the figures below. which is the correct waveform at the output?\n(The time scales in all the plots are the same.)\n\n![](img/snbose/650148377fc0.png)",
-   "paper_number": 64,
    "options": [
     "![(A)](img/snbose/624ba8d918a4.png)",
     "![(B)](img/snbose/22e6d6380252.png)",
@@ -1065,11 +1590,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/op-amp-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q42",
-   "number": 42,
+   "id": "csir_net-2015jun-q65",
+   "number": 65,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1078,7 +1603,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "For the logic circuit given below, the decimal count sequence and  the modulus of the circuit corresponding  to  A B C D are\n\n![](img/snbose/b21627ac0675.png)",
-   "paper_number": 65,
    "options": [
     "$8\\rightarrow4\\rightarrow2\\rightarrow1\\rightarrow9\\rightarrow5(mod 6)$",
     "$8\\rightarrow4\\rightarrow2\\rightarrow9\\rightarrow5\\rightarrow3(mod 6)$",
@@ -1090,11 +1614,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/digital-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q43",
-   "number": 43,
+   "id": "csir_net-2015jun-q66",
+   "number": 66,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1103,7 +1627,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "In the circuit given below, the thermistor has a resistance 3 k$\\Omega$\tat 25°C. Its resistance decreases by 150 $\\Omega$ per °C upon heating. The output voltage of the circuit at 30°C is\n\n![](img/snbose/8e41fffce406.png)",
-   "paper_number": 66,
    "options": [
     "$-3.75 V$",
     "$-2.25 V$",
@@ -1115,11 +1638,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/op-amp-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q44",
-   "number": 44,
+   "id": "csir_net-2015jun-q67",
+   "number": 67,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1128,7 +1651,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "The low-energy electronic excitations in a two-dimensional sheet of graphene is given by $E(\\vec{k})=\\hbar v k$ where $v$ is the velocity of the excitations. The density of states is proportional to",
-   "paper_number": 67,
    "options": [
     "$E$",
     "$E^{3/2}$",
@@ -1140,11 +1662,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/quantum-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q45",
-   "number": 45,
+   "id": "csir_net-2015jun-q68",
+   "number": 68,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1153,7 +1675,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "X-ray of wavelength $\\lambda = a$ is reflected from the (111) plane of a simple cubic lattice. If the lattice constant is $a$, the\ncorresponding Bragg angle (in radian) is",
-   "paper_number": 68,
    "options": [
     "$\\pi/6$",
     "$\\pi/4$",
@@ -1165,11 +1686,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/crystallography-and-xrd-csir-and-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q46",
-   "number": 46,
+   "id": "csir_net-2015jun-q69",
+   "number": 69,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1178,7 +1699,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "The critical magnetic fields of a super\nconductor at temperatures 4 K and 8 K are 11 mA/m and 5.5 mA/m respectively. The transition temperature is approximately",
-   "paper_number": 69,
    "options": [
     "8.4K",
     "10.6K",
@@ -1190,11 +1710,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/magnetism-and-superconductivity-csir-gate-and-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q47",
-   "number": 47,
+   "id": "csir_net-2015jun-q70",
+   "number": 70,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1203,7 +1723,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "A diatomic molecule has vibrational states with energies $E_{v}=\\hbar \\omega\\left(v+\\frac{1}{2}\\right)$ and rotational states with energies $E_{j} = Bj(j+1)$, where $v$ and $j$ are non-negative integers. Consider the transitions in which both the initial and final states are restricted to $v\\leq 1$ and $j\\leq 2$ and subject to the selection rules $\\Delta v=\\pm 1$ and $\\Delta j = \\pm 1$. Then the largest allowed energy of transition is",
-   "paper_number": 70,
    "options": [
     "$\\hbar \\omega -3B$",
     "$\\hbar\\omega -B$",
@@ -1215,11 +1734,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/molecular-physics-csir-gate-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q48",
-   "number": 48,
+   "id": "csir_net-2015jun-q71",
+   "number": 71,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1228,7 +1747,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Of the following term symbols of the $np^2$ atomic configurations, ${ }^{1} \\mathrm{S}_{0}, { }^{3} \\mathrm{P}_{0}, { }^{3} \\mathrm{P}_{1},{ }^{3} \\mathrm{P}_{2}$ and ${ }^{3} \\mathrm{D}_{1}$ which is the ground state ?",
-   "paper_number": 71,
    "options": [
     "${ }^{3} \\mathrm{P}_{0}$",
     "${ }^{3} \\mathrm{S}_{0}$",
@@ -1240,11 +1758,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q49",
-   "number": 49,
+   "id": "csir_net-2015jun-q72",
+   "number": 72,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1253,7 +1771,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "He-Ne laser operates by using two energy levels of Ne separated by 2.26 eV. Under steady state conditions of optical pumping, the equivalent temperature of the system at which the ratio of the number of atoms in the upper state to that in the lower state will be 1/20, is approximately (the Boltzmann constant $k_{B} = 8.6 \\times 10^{-5}eV/K)$",
-   "paper_number": 72,
    "options": [
     "$10^{10}$ K",
     "$10^{8}$ K",
@@ -1265,11 +1782,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/laser-related-questions-csir-gate-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q50",
-   "number": 50,
+   "id": "csir_net-2015jun-q73",
+   "number": 73,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1278,7 +1795,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "Let us approximate the nuclear potential in\nthe shell model by a three dimensional isotropic harmonic oscillator. Since the lowest two energy levels have angular momenta $l = 0$ and $l = 1$ respectively, which of the following two nuclei have magic numbers of proyons and neutrons?",
-   "paper_number": 73,
    "options": [
     "${ }_{4}^{2} \\mathrm{He}$ and ${ }_{16}^{8} \\mathrm{O}$",
     "${ }_{2}^{1} \\mathrm{D}$ and ${ }_{8}^{4} \\mathrm{Be}$",
@@ -1290,11 +1806,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/shell-and-liquid-drop-model-gate-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q51",
-   "number": 51,
+   "id": "csir_net-2015jun-q74",
+   "number": 74,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1303,7 +1819,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "The charm quark is assigned a charm quantum number C = 1. How should the Gellmann-Nishijima formula for electric charge be modified for four flavours of quarks?",
-   "paper_number": 74,
    "options": [
     "$I_{3} + \\frac{1}{2}(B - S - C)$",
     "$I_{3} + \\frac{1}{2}(B - S + C)$",
@@ -1315,11 +1830,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/particle-physics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2015jun-q52",
-   "number": 52,
+   "id": "csir_net-2015jun-q75",
+   "number": 75,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1328,7 +1843,6 @@
    "marks": 5.0,
    "negative": 1.25,
    "stem": "The reaction ${ }_{1}^{2} \\mathrm{D}+{ }_{1}^{2} \\mathrm{D} \\rightarrow{ }_{2}^{4} \\mathrm{He}+\\pi^{0}$ cannot proceed via strong interactions because it violates the conservation of",
-   "paper_number": 75,
    "options": [
     "angular momentum",
     "electric charge",
@@ -1340,7 +1854,7 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/particle-physics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   }
  ]
 }

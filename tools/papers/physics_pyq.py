@@ -16,7 +16,7 @@ from add_msc_physics import SYLLABUS  # noqa: E402
 
 SRC = REPO / "sources/web/snbose"
 IMG = REPO / "content/img/snbose"
-EXAM = {"CSIR": "csir_net", "GATE": "gate_ph", "JEST": "jest", "TIFR": "tifr_ph"}
+EXAM = {}  # all four exams are now built from the full paper PDFs: csir_net_full.py (CSIR NET PS) and phys_net_full.py (GATE PH, JEST, TIFR GS); this script only keeps its helpers
 NAME = {"csir_net": "CSIR NET Physical Sciences", "gate_ph": "GATE Physics (PH)", "jest": "JEST Physics", "tifr_ph": "TIFR GS Physics"}
 SHORT = {"csir_net": "CSIR NET", "gate_ph": "GATE PH", "jest": "JEST", "tifr_ph": "TIFR GS"}
 NEG = {"csir_net": 0.25, "gate_ph": 1 / 3, "jest": 1 / 3, "tifr_ph": 1 / 3}  # the official wrong-answer ratio of the lower-mark section (CSIR: 25% in every part)

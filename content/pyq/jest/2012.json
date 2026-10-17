@@ -6,7 +6,7 @@
   "paper": "2012",
   "label": "2012",
   "duration_min": 180,
-  "total_marks": 48.0,
+  "total_marks": 50.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -26,7 +26,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 48 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks per question are not printed in this paper or an official text for this year, so every question counts 1 mark with no negative marking."
+  "notes": "All 50 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 48). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -105,8 +105,33 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "electrostatics-and-boundary-value-problems",
+   "type": "mcq",
+   "stem": "The ground state (apart from normalization) of a particle of unit mass moving in a one-dimensional potential $V(x)$ is $\\exp(-x^2/2)\\cosh(\\sqrt{2}x)$. The potential $V(x)$, in suitable units so that $\\hbar = 1$, is (up to an additive constant)",
+   "options": [
+    "$x^2/2$",
+    "$x^2/2 - \\sqrt{2}x\\tanh(\\sqrt{2}x)$",
+    "$x^2/2 - \\sqrt{2}x\\tan(\\sqrt{2}x)$",
+    "$x^2/2 - \\sqrt{2}x\\coth(\\sqrt{2}x)$"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "jest-2012-q04",
    "number": 4,
+   "paper_number": 4,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "jest-2012-q05",
+   "number": 5,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -130,8 +155,8 @@
    "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/"
   },
   {
-   "id": "jest-2012-q05",
-   "number": 5,
+   "id": "jest-2012-q06",
+   "number": 6,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -155,8 +180,8 @@
    "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/"
   },
   {
-   "id": "jest-2012-q06",
-   "number": 6,
+   "id": "jest-2012-q07",
+   "number": 7,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -180,8 +205,8 @@
    "source_url": "https://snboseplc.com/central-force-problem-jest-tifr/"
   },
   {
-   "id": "jest-2012-q07",
-   "number": 7,
+   "id": "jest-2012-q08",
+   "number": 8,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -205,8 +230,8 @@
    "source_url": "https://snboseplc.com/central-force-problem-jest-tifr/"
   },
   {
-   "id": "jest-2012-q08",
-   "number": 8,
+   "id": "jest-2012-q09",
+   "number": 9,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -230,8 +255,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2012-q09",
-   "number": 9,
+   "id": "jest-2012-q10",
+   "number": 10,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -240,7 +265,7 @@
    "marks": 1.0,
    "negative": 0,
    "stem": "Consider the Bohr model of the hydrogen atom. If $\\alpha$ is the fine-structure constant, the velocity of the electron in its lowest orbit is",
-   "paper_number": 9,
+   "paper_number": 10,
    "options": [
     "$\\frac{c}{1+\\alpha}$",
     "$\\frac{c}{1+\\alpha^2}$ or $(1-\\alpha)c$",
@@ -255,8 +280,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
   },
   {
-   "id": "jest-2012-q10",
-   "number": 10,
+   "id": "jest-2012-q11",
+   "number": 11,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -280,8 +305,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2012-q11",
-   "number": 11,
+   "id": "jest-2012-q12",
+   "number": 12,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -305,8 +330,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2012-q12",
-   "number": 12,
+   "id": "jest-2012-q13",
+   "number": 13,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -330,8 +355,8 @@
    "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
   },
   {
-   "id": "jest-2012-q13",
-   "number": 13,
+   "id": "jest-2012-q14",
+   "number": 14,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -355,8 +380,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2012-q14",
-   "number": 14,
+   "id": "jest-2012-q15",
+   "number": 15,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -380,8 +405,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2012-q15",
-   "number": 15,
+   "id": "jest-2012-q16",
+   "number": 16,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -405,8 +430,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/"
   },
   {
-   "id": "jest-2012-q16",
-   "number": 16,
+   "id": "jest-2012-q17",
+   "number": 17,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -430,8 +455,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2012-q17",
-   "number": 17,
+   "id": "jest-2012-q18",
+   "number": 18,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -455,8 +480,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "jest-2012-q18",
-   "number": 18,
+   "id": "jest-2012-q19",
+   "number": 19,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -480,8 +505,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-jest-tifr/"
   },
   {
-   "id": "jest-2012-q19",
-   "number": 19,
+   "id": "jest-2012-q20",
+   "number": 20,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -505,8 +530,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2012-q20",
-   "number": 20,
+   "id": "jest-2012-q21",
+   "number": 21,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -530,8 +555,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2012-q21",
-   "number": 21,
+   "id": "jest-2012-q22",
+   "number": 22,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -555,8 +580,8 @@
    "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
   },
   {
-   "id": "jest-2012-q22",
-   "number": 22,
+   "id": "jest-2012-q23",
+   "number": 23,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -580,8 +605,33 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "jest-2012-q23",
-   "number": 23,
+   "id": "jest-2012-q24",
+   "number": 24,
+   "section": "P",
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "marks": 1.0,
+   "negative": 0,
+   "stem": "As $x\\to 1$, the infinite series $x-\\frac{1}{3}x^3+\\frac{1}{5}x^5-\\frac{1}{7}x^7+...$",
+   "options": [
+    "diverges",
+    "converges to unity",
+    "converges to $\\pi/4$",
+    "none of the above"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/others-jest-and-tifr/",
+   "paper_number": 24
+  },
+  {
+   "id": "jest-2012-q25",
+   "number": 25,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -605,8 +655,8 @@
    "source_url": "https://snboseplc.com/crystallography-and-xrd-jest-and-tifr/"
   },
   {
-   "id": "jest-2012-q24",
-   "number": 24,
+   "id": "jest-2012-q26",
+   "number": 26,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -630,8 +680,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2012-q25",
-   "number": 25,
+   "id": "jest-2012-q27",
+   "number": 27,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -655,8 +705,8 @@
    "source_url": "https://snboseplc.com/identical-particles-gate-csir-jest-tifr/"
   },
   {
-   "id": "jest-2012-q26",
-   "number": 26,
+   "id": "jest-2012-q28",
+   "number": 28,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -680,8 +730,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2012-q27",
-   "number": 27,
+   "id": "jest-2012-q29",
+   "number": 29,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -705,8 +755,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2012-q28",
-   "number": 28,
+   "id": "jest-2012-q30",
+   "number": 30,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -730,8 +780,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2012-q29",
-   "number": 29,
+   "id": "jest-2012-q31",
+   "number": 31,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -755,8 +805,8 @@
    "source_url": "https://snboseplc.com/identical-particles-gate-csir-jest-tifr/"
   },
   {
-   "id": "jest-2012-q30",
-   "number": 30,
+   "id": "jest-2012-q32",
+   "number": 32,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -780,8 +830,8 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "jest-2012-q31",
-   "number": 31,
+   "id": "jest-2012-q33",
+   "number": 33,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -805,8 +855,8 @@
    "source_url": "https://snboseplc.com/dirac-well-finite-well-and-scattering-state-problems-jest-tifr/"
   },
   {
-   "id": "jest-2012-q32",
-   "number": 32,
+   "id": "jest-2012-q34",
+   "number": 34,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -830,8 +880,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2012-q33",
-   "number": 33,
+   "id": "jest-2012-q35",
+   "number": 35,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -855,8 +905,8 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "jest-2012-q34",
-   "number": 34,
+   "id": "jest-2012-q36",
+   "number": 36,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -880,8 +930,8 @@
    "source_url": "https://snboseplc.com/crystallography-and-xrd-jest-and-tifr/"
   },
   {
-   "id": "jest-2012-q35",
-   "number": 35,
+   "id": "jest-2012-q37",
+   "number": 37,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -905,8 +955,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2012-q36",
-   "number": 36,
+   "id": "jest-2012-q38",
+   "number": 38,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -930,8 +980,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2012-q37",
-   "number": 37,
+   "id": "jest-2012-q39",
+   "number": 39,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -955,8 +1005,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-jest-tifr/"
   },
   {
-   "id": "jest-2012-q38",
-   "number": 38,
+   "id": "jest-2012-q40",
+   "number": 40,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -980,8 +1030,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-jest-and-tifr/"
   },
   {
-   "id": "jest-2012-q39",
-   "number": 39,
+   "id": "jest-2012-q41",
+   "number": 41,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-measurements-error",
@@ -1005,8 +1055,8 @@
    "source_url": "https://snboseplc.com/error-analysis-csir-gate-and-tifr/"
   },
   {
-   "id": "jest-2012-q40",
-   "number": 40,
+   "id": "jest-2012-q42",
+   "number": 42,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -1030,8 +1080,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "jest-2012-q41",
-   "number": 41,
+   "id": "jest-2012-q43",
+   "number": 43,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1055,8 +1105,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2012-q42",
-   "number": 42,
+   "id": "jest-2012-q44",
+   "number": 44,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1080,8 +1130,8 @@
    "source_url": "https://snboseplc.com/probability-distribution-and-random-walk-csir-jest-tifr/"
   },
   {
-   "id": "jest-2012-q43",
-   "number": 43,
+   "id": "jest-2012-q45",
+   "number": 45,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1105,8 +1155,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2012-q44",
-   "number": 44,
+   "id": "jest-2012-q46",
+   "number": 46,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1130,8 +1180,33 @@
    "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/"
   },
   {
-   "id": "jest-2012-q45",
-   "number": 45,
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "hilbert-space-operators-and-formalism",
+   "type": "mcq",
+   "stem": "The quantum state $\\sin x\\,|\\uparrow\\rangle + \\exp(i\\phi)\\cos x\\,|\\downarrow\\rangle$, where $\\langle\\uparrow|\\downarrow\\rangle = 0$ and $x, \\phi$ are real, is orthogonal to:",
+   "options": [
+    "$\\sin x\\,|\\uparrow\\rangle$",
+    "$\\cos x\\,|\\uparrow\\rangle + \\exp(i\\phi)\\sin x\\,|\\downarrow\\rangle$",
+    "$-\\cos x\\,|\\uparrow\\rangle - \\exp(i\\phi)\\sin x\\,|\\downarrow\\rangle$",
+    "$-\\exp(-i\\phi)\\cos x\\,|\\uparrow\\rangle + \\sin x\\,|\\downarrow\\rangle$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2012-q47",
+   "number": 47,
+   "paper_number": 47,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "jest-2012-q48",
+   "number": 48,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1155,8 +1230,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
   },
   {
-   "id": "jest-2012-q46",
-   "number": 46,
+   "id": "jest-2012-q49",
+   "number": 49,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1180,8 +1255,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2012-q47",
-   "number": 47,
+   "id": "jest-2012-q50",
+   "number": 50,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1203,30 +1278,6 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
-  },
-  {
-   "id": "jest-2012-q48",
-   "number": 48,
-   "section": "P",
-   "subject": "phy",
-   "chapter": "msc-math-physics",
-   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
-   "type": "mcq",
-   "marks": 1.0,
-   "negative": 0,
-   "stem": "As $x\\to 1$, the infinite series $x-\\frac{1}{3}x^3+\\frac{1}{5}x^5-\\frac{1}{7}x^7+...$",
-   "options": [
-    "diverges",
-    "converges to unity",
-    "converges to $\\pi/4$",
-    "none of the above"
-   ],
-   "answer": 2,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   }
  ]
 }

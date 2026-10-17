@@ -6,7 +6,7 @@
   "paper": "2017",
   "label": "2017",
   "duration_min": 180,
-  "total_marks": 74.0,
+  "total_marks": 100.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -18,6 +18,11 @@
     "id": "PH",
     "name": "Physics (PH)",
     "type": "mcq"
+   },
+   {
+    "id": "GA",
+    "name": "General Aptitude (GA)",
+    "type": "mcq"
    }
   ],
   "negative_fraction": {
@@ -26,7 +31,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 54 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 65 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 53). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -431,8 +436,33 @@
    "source_url": "https://snboseplc.com/particle-physics-gate/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "magnetostatics-and-magnetic-materials",
+   "type": "mcq",
+   "stem": "Electromagnetic interactions are:",
+   "options": [
+    "C conserving",
+    "C non-conserving but CP conserving",
+    "CP non-conserving but CPT conserving",
+    "CPT non-conserving"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "gate_ph-2017-q18",
    "number": 18,
+   "paper_number": 18,
+   "section": "PH",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "gate_ph-2017-q19",
+   "number": 19,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -456,8 +486,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-and-fine-structure-gate-csir/"
   },
   {
-   "id": "gate_ph-2017-q19",
-   "number": 19,
+   "id": "gate_ph-2017-q20",
+   "number": 20,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -481,8 +511,33 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-gate/"
   },
   {
-   "id": "gate_ph-2017-q20",
-   "number": 20,
+   "subject": "phy",
+   "chapter": "msc-nuclear-particle",
+   "subtopic": "radioactive-decays-alpha-beta-gamma",
+   "type": "mcq",
+   "stem": "The coefficient of $e^{ikx}$ in the Fourier expansion of $u(x) = A\\sin^2(\\alpha x)$ for $k = -2\\alpha$ is",
+   "options": [
+    "$A/4$",
+    "$-A/4$",
+    "$A/2$",
+    "$-A/2$"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q21",
+   "number": 21,
+   "paper_number": 21,
+   "section": "PH",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "gate_ph-2017-q22",
+   "number": 22,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -506,8 +561,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-gate/"
   },
   {
-   "id": "gate_ph-2017-q21",
-   "number": 21,
+   "id": "gate_ph-2017-q23",
+   "number": 23,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -531,8 +586,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-singlet-and-triplet-gate/"
   },
   {
-   "id": "gate_ph-2017-q22",
-   "number": 22,
+   "id": "gate_ph-2017-q24",
+   "number": 24,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -556,8 +611,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-gate-csir/"
   },
   {
-   "id": "gate_ph-2017-q23",
-   "number": 23,
+   "id": "gate_ph-2017-q25",
+   "number": 25,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -581,36 +636,14 @@
    "source_url": "https://snboseplc.com/particle-physics-gate/"
   },
   {
-   "id": "gate_ph-2017-q24",
-   "number": 24,
+   "id": "gate_ph-2017-q26",
+   "number": 26,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
    "subtopic": "electrostatics-and-boundary-value-problems",
    "type": "nat",
-   "marks": 1.0,
-   "negative": 0,
-   "stem": "Three charges $(2 C, -1 C, -1 C)$ are placed at the vertices of an equilateral triangle of side $1 m$ as shown in the figure. The component of the electric dipole moment about the marked origin along the $\\hat{y}$ direction is ___________________C m.\n\n![](img/snbose/35f5f6a6b497.jpeg)",
-   "paper_number": 26,
-   "answer": {
-    "min": 1.72,
-    "max": 1.75
-   },
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrostatics-gate/"
-  },
-  {
-   "id": "gate_ph-2017-q25",
-   "number": 25,
-   "section": "PH",
-   "subject": "phy",
-   "chapter": "msc-em-theory",
-   "subtopic": "electrostatics-and-boundary-value-problems",
-   "type": "nat",
-   "marks": 1.0,
+   "marks": 2.0,
    "negative": 0,
    "stem": "Three charges $(2 C, -1 C, -1 C)$ are placed at the vertices of an equilateral triangle of side $1 m$ as shown in the figure. The component of the electric dipole moment about the marked origin along the $\\hat{y}$ direction is _____________ C m.\n\n![](img/snbose/bd0428869d03.png)",
    "paper_number": 26,
@@ -625,15 +658,15 @@
    "source_url": "https://snboseplc.com/electrostatics-gate/"
   },
   {
-   "id": "gate_ph-2017-q26",
-   "number": 26,
+   "id": "gate_ph-2017-q27",
+   "number": 27,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
    "subtopic": "maxwell-s-equations-potentials-and-gauges",
    "type": "mcq",
-   "marks": 1.0,
-   "negative": 0.3333,
+   "marks": 2.0,
+   "negative": 0.6667,
    "stem": "An infinite solenoid carries a time varying current $I(t)=At^2$, with $A\\neq 0$. The axis of the solenoid is along the $\\hat{z}$ direction. $\\hat{r}$ and $\\hat{\\theta}$ are the usual radial and polar directions in cylindrical polar coordinates. $\\vec{B}=B_r \\hat{r}+B_{\\theta} \\hat{\\theta}+B_z \\hat{z}$ is the magnetic field at a point outside the solenoid. Which one of the following statements is true?",
    "paper_number": 27,
    "options": [
@@ -650,14 +683,14 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2017-q27",
-   "number": 27,
+   "id": "gate_ph-2017-q28",
+   "number": 28,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
    "subtopic": "maxwell-s-equations-potentials-and-gauges",
    "type": "nat",
-   "marks": 1.0,
+   "marks": 2.0,
    "negative": 0,
    "stem": "A uniform volume charge density is placed inside a conductor (with resistivity $10^{-2} \\Omega m$). The charge density becomes $1/(2.718)$ of its original value after time _________ femto seconds. (up to two decimal places) ($\\varepsilon_0=8.854\\times 10^{-12} F/m$)",
    "paper_number": 28,
@@ -672,14 +705,14 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2017-q28",
-   "number": 28,
+   "id": "gate_ph-2017-q29",
+   "number": 29,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
    "subtopic": "phase-transitions-and-critical-phenomena",
    "type": "nat",
-   "marks": 1.0,
+   "marks": 2.0,
    "negative": 0,
    "stem": "Water freezes at $0^{\\circ}C$ at atmospheric pressure ($1.01\\times 10^5 Pa$). The densities of water and ice at this temperature and pressure are $1000 kg/m^3$ and $934 kg/m^3$ respectively. The latent heat of fusion is $3.34\\times 10^5 J/kg$. The pressure required for depressing the melting temperature of ice by $10^{\\circ}C$ is __________ GPa. (up to two decimal places)",
    "paper_number": 29,
@@ -694,15 +727,15 @@
    "source_url": "https://snboseplc.com/thermodynamics-gate-csir/"
   },
   {
-   "id": "gate_ph-2017-q29",
-   "number": 29,
+   "id": "gate_ph-2017-q30",
+   "number": 30,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
    "subtopic": "digital-logic-and-boolean-algebra",
    "type": "mcq",
-   "marks": 1.0,
-   "negative": 0.3333,
+   "marks": 2.0,
+   "negative": 0.6667,
    "stem": "The minimum number of NAND gates required to construct an OR gate is:",
    "paper_number": 30,
    "options": [
@@ -719,14 +752,14 @@
    "source_url": "https://snboseplc.com/digital-gate/"
   },
   {
-   "id": "gate_ph-2017-q30",
-   "number": 30,
+   "id": "gate_ph-2017-q31",
+   "number": 31,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
    "subtopic": "quantum-statistics-fermi-and-bose-gases",
    "type": "nat",
-   "marks": 1.0,
+   "marks": 2.0,
    "negative": 0,
    "stem": "Consider a $2$-dimensional electron gas with a density of $10^{19} m^{-2}$. The Fermi energy of the system is __________ eV (up to two decimal places).",
    "paper_number": 31,
@@ -741,14 +774,14 @@
    "source_url": "https://snboseplc.com/quantum-statistics-gate/"
   },
   {
-   "id": "gate_ph-2017-q31",
-   "number": 31,
+   "id": "gate_ph-2017-q32",
+   "number": 32,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
    "subtopic": "crystal-structure-and-x-ray-diffraction",
    "type": "nat",
-   "marks": 1.0,
+   "marks": 2.0,
    "negative": 0,
    "stem": "The total energy of an inert-gas crystal is given by $E(R)=\\frac{0.5}{R^{12}}-\\frac{1}{R^6}$ (in eV), where $R$ is the inter-atomic spacing in Angstroms. The equilibrium separation between the atoms is ___________________ Angstroms. (up to two decimal places).",
    "paper_number": 32,
@@ -763,15 +796,15 @@
    "source_url": "https://snboseplc.com/crystallography-and-xrd-csir-and-gate/"
   },
   {
-   "id": "gate_ph-2017-q32",
-   "number": 32,
+   "id": "gate_ph-2017-q33",
+   "number": 33,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
    "subtopic": "ensembles-and-partition-function-classical-stati",
    "type": "mcq",
-   "marks": 1.0,
-   "negative": 0.3333,
+   "marks": 2.0,
+   "negative": 0.6667,
    "stem": "Consider $N$ non-interacting, distinguishable particles in a two-level system at temperature $T$. The energies of the levels are $0$ and $\\varepsilon$, where $\\varepsilon>0$. In the high temperature limit ($k_B T\\gg \\varepsilon$), what is the population of particles in the level with energy $\\varepsilon$?",
    "paper_number": 33,
    "options": [
@@ -788,14 +821,14 @@
    "source_url": "https://snboseplc.com/classical-statistics-gate/"
   },
   {
-   "id": "gate_ph-2017-q33",
-   "number": 33,
+   "id": "gate_ph-2017-q34",
+   "number": 34,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
    "subtopic": "one-dimensional-potentials-tunnelling-and-box",
    "type": "nat",
-   "marks": 1.0,
+   "marks": 2.0,
    "negative": 0,
    "stem": "A free electron of energy $1 eV$ is incident upon a one-dimensional finite potential step of height $0.75 eV$. The probability of its reflection from the barrier is __________ (up to two decimal places).",
    "paper_number": 34,
@@ -810,15 +843,15 @@
    "source_url": "https://snboseplc.com/dirac-well-finite-well-and-scattering-state-problems-gate-csir/"
   },
   {
-   "id": "gate_ph-2017-q34",
-   "number": 34,
+   "id": "gate_ph-2017-q35",
+   "number": 35,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
    "subtopic": "one-dimensional-potentials-tunnelling-and-box",
    "type": "mcq",
-   "marks": 1.0,
-   "negative": 0.3333,
+   "marks": 2.0,
+   "negative": 0.6667,
    "stem": "Consider a one-dimensional potential well of width $3 nm$. Using the uncertainty principle $\\left(\\Delta x.\\Delta p\\geq \\hbar/2\\right)$, an estimate of the minimum depth of the well such that it has at least one bound state for an electron is ($m_{e}=9.31\\times 10^{-31} kg, h=6.626\\times10^{-34} Js, e=1.602\\times10^{-19} C$):",
    "paper_number": 35,
    "options": [
@@ -835,8 +868,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho/"
   },
   {
-   "id": "gate_ph-2017-q35",
-   "number": 35,
+   "id": "gate_ph-2017-q36",
+   "number": 36,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -857,8 +890,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2017-q36",
-   "number": 36,
+   "id": "gate_ph-2017-q37",
+   "number": 37,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -879,8 +912,8 @@
    "source_url": "https://snboseplc.com/relativity-gate-csir/"
   },
   {
-   "id": "gate_ph-2017-q37",
-   "number": 37,
+   "id": "gate_ph-2017-q38",
+   "number": 38,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -901,8 +934,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho/"
   },
   {
-   "id": "gate_ph-2017-q38",
-   "number": 38,
+   "id": "gate_ph-2017-q39",
+   "number": 39,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -923,8 +956,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-gate-csir/"
   },
   {
-   "id": "gate_ph-2017-q39",
-   "number": 39,
+   "id": "gate_ph-2017-q40",
+   "number": 40,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -948,8 +981,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-gate/"
   },
   {
-   "id": "gate_ph-2017-q40",
-   "number": 40,
+   "id": "gate_ph-2017-q41",
+   "number": 41,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -973,8 +1006,8 @@
    "source_url": "https://snboseplc.com/shell-and-liquid-drop-model-gate-csir-jest-tifr/"
   },
   {
-   "id": "gate_ph-2017-q41",
-   "number": 41,
+   "id": "gate_ph-2017-q42",
+   "number": 42,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -995,8 +1028,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-motion-moment-of-inertia-etc-csir-gate/"
   },
   {
-   "id": "gate_ph-2017-q42",
-   "number": 42,
+   "id": "gate_ph-2017-q43",
+   "number": 43,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1017,8 +1050,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-gate/"
   },
   {
-   "id": "gate_ph-2017-q43",
-   "number": 43,
+   "id": "gate_ph-2017-q44",
+   "number": 44,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1042,8 +1075,8 @@
    "source_url": "https://snboseplc.com/molecular-physics-csir-gate-jest-tifr/"
   },
   {
-   "id": "gate_ph-2017-q44",
-   "number": 44,
+   "id": "gate_ph-2017-q45",
+   "number": 45,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1064,8 +1097,8 @@
    "source_url": "https://snboseplc.com/particle-physics-gate/"
   },
   {
-   "id": "gate_ph-2017-q45",
-   "number": 45,
+   "id": "gate_ph-2017-q46",
+   "number": 46,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1089,8 +1122,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-singlet-and-triplet-gate/"
   },
   {
-   "id": "gate_ph-2017-q46",
-   "number": 46,
+   "id": "gate_ph-2017-q47",
+   "number": 47,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1114,8 +1147,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-gate/"
   },
   {
-   "id": "gate_ph-2017-q47",
-   "number": 47,
+   "id": "gate_ph-2017-q48",
+   "number": 48,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1139,8 +1172,8 @@
    "source_url": "https://snboseplc.com/crystallography-and-xrd-csir-and-gate/"
   },
   {
-   "id": "gate_ph-2017-q48",
-   "number": 48,
+   "id": "gate_ph-2017-q49",
+   "number": 49,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1164,8 +1197,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-gate/"
   },
   {
-   "id": "gate_ph-2017-q49",
-   "number": 49,
+   "id": "gate_ph-2017-q50",
+   "number": 50,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1186,8 +1219,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-motion-moment-of-inertia-etc-csir-gate/"
   },
   {
-   "id": "gate_ph-2017-q50",
-   "number": 50,
+   "id": "gate_ph-2017-q51",
+   "number": 51,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1211,8 +1244,8 @@
    "source_url": "https://snboseplc.com/nuclear-decay-and-other-topics-gate-csir/"
   },
   {
-   "id": "gate_ph-2017-q51",
-   "number": 51,
+   "id": "gate_ph-2017-q52",
+   "number": 52,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1233,8 +1266,8 @@
    "source_url": "https://snboseplc.com/transistor-csir-gate-jest-tifr/"
   },
   {
-   "id": "gate_ph-2017-q52",
-   "number": 52,
+   "id": "gate_ph-2017-q53",
+   "number": 53,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1255,8 +1288,8 @@
    "source_url": "https://snboseplc.com/op-amp-csir-gate/"
   },
   {
-   "id": "gate_ph-2017-q53",
-   "number": 53,
+   "id": "gate_ph-2017-q54",
+   "number": 54,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -1277,8 +1310,8 @@
    "source_url": "https://snboseplc.com/mathematical-physics-csir-gate/"
   },
   {
-   "id": "gate_ph-2017-q54",
-   "number": 54,
+   "id": "gate_ph-2017-q55",
+   "number": 55,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1297,6 +1330,256 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/fine-str-zeeman-singlet-and-triplet-gate/"
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "The ninth and the tenth of this month are Monday and Tuesday ____.",
+   "options": [
+    "figuratively",
+    "retrospectively",
+    "respectively",
+    "rightfully"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q56",
+   "number": 56,
+   "paper_number": 56,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "It is ____ to read this year's textbook ____ the last year's.",
+   "options": [
+    "easier, than",
+    "most easy, than",
+    "easier, from",
+    "easiest, from"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q57",
+   "number": 57,
+   "paper_number": 57,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "data-interpretation",
+   "type": "mcq",
+   "stem": "A rule states that in order to drink beer, one must be over 18 years old. In a bar, there are 4 people. P is 16 years old, Q is 25 years old, R is drinking milkshake and S is drinking a beer. What must be checked to ensure that the rule is being followed?",
+   "options": [
+    "Only P's drink",
+    "Only P's drink and S's age",
+    "Only S's age",
+    "Only P's drink, Q's drink and S's age"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q58",
+   "number": 58,
+   "paper_number": 58,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "Fatima starts from point P, goes North for 3 km, and then East for 4 km to reach point Q. She then turns to face point P and goes 15 km in that direction. She then goes North for 6 km. How far is she from point P, and in which direction should she go to reach point P?",
+   "options": [
+    "8 km, East",
+    "12 km, North",
+    "6 km, East",
+    "10 km, North"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q59",
+   "number": 59,
+   "paper_number": 59,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "500 students are taking one or more courses out of Chemistry, Physics, and Mathematics. Registration records indicate course enrolment as follows: Chemistry (329), Physics (186), Mathematics (295), Chemistry and Physics (83), Chemistry and Mathematics (217), and Physics and Mathematics (63). How many students are taking all 3 subjects?",
+   "options": [
+    "37",
+    "43",
+    "47",
+    "53"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q60",
+   "number": 60,
+   "paper_number": 60,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "stem": "“If you are looking for a history of India, or for an account of the rise and fall of the British Raj, or for the reason of the cleaving of the subcontinent into two mutually antagonistic parts and the effects this mutilation will have in the respective sections, and ultimately on Asia, you will not find it in these pages; for though I have spent a lifetime in the country, I lived too near the seat of events, and was too intimately associated with the actors, to get the perspective needed for the impartial recording of these matters.” Which of the following statements best reflects the author's opinion?",
+   "options": [
+    "An intimate association does not allow for the necessary perspective.",
+    "Matters are recorded with an impartial perspective.",
+    "An intimate association offers an impartial perspective.",
+    "Actors are typically associated with the impartial recording of matters."
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q61",
+   "number": 61,
+   "paper_number": 61,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "stem": "Each of P, Q, R, S, W, X, Y and Z has been married at most once. X and Y are married and have two children P and Q. Z is the grandfather of the daughter S of P. Further, Z and W are married and are parents of R. Which one of the following must necessarily be FALSE?",
+   "options": [
+    "X is the mother-in-law of R",
+    "P and R are not married to each other",
+    "P is a son of X and Y",
+    "Q cannot be married to R"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q62",
+   "number": 62,
+   "paper_number": 62,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "1200 men and 500 women can build a bridge in 2 weeks. 900 men and 250 women will take 3 weeks to build the same bridge. How many men will be needed to build the bridge in one week?",
+   "options": [
+    "3000",
+    "3300",
+    "3600",
+    "3900"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q63",
+   "number": 63,
+   "paper_number": 63,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "stem": "The number of 3-digit numbers such that the digit $1$ is never to the immediate right of $2$ is",
+   "options": [
+    "781",
+    "791",
+    "881",
+    "891"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q64",
+   "number": 64,
+   "paper_number": 64,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "data-interpretation",
+   "type": "mcq",
+   "stem": "A contour line joins locations having the same height above the mean sea level. The following is a contour plot of a geographical region. Contour lines are shown at 25 m intervals in this plot.\n\n![Figure 1](img/gate_ph/2017/q65-f11.png)\n\nWhich of the following is the steepest path leaving from P?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2017-q65",
+   "number": 65,
+   "paper_number": 65,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
   }
  ]
 }

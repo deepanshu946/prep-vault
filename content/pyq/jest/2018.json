@@ -6,7 +6,7 @@
   "paper": "2018",
   "label": "2018",
   "duration_min": 180,
-  "total_marks": 87.0,
+  "total_marks": 100.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -36,7 +36,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 43 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 50 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 43). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -290,8 +290,33 @@
    "source_url": "https://snboseplc.com/perturbation-theory-jest-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "dielectrics-and-conductors",
+   "type": "mcq",
+   "stem": "Two dielectric spheres of radius $R$ are separated by a distance $a$ such that $a \\gg R$. One of the spheres (sphere 1) has a charge $q$ and the other is neutral. If the linear dimensions of the systems are scaled up by a factor two, by what factor should be change on the sphere 1 be changed so that the force between the two spheres remain unchanged?",
+   "options": [
+    "$2$",
+    "$4\\sqrt{2}$",
+    "$4$",
+    "$2\\sqrt{2}$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "jest-2018-q11",
    "number": 11,
+   "paper_number": 11,
+   "section": "A",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2018-q12",
+   "number": 12,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -315,8 +340,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2018-q12",
-   "number": 12,
+   "id": "jest-2018-q13",
+   "number": 13,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -340,8 +365,33 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2018-q13",
-   "number": 13,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "laplace-transforms",
+   "type": "mcq",
+   "stem": "The Laplace transform of $\\frac{\\sin(at) - at\\cos(at)}{2a^3}$ is",
+   "options": [
+    "$\\frac{2as}{(s^2+a^2)^2}$",
+    "$\\frac{s^2-a^2}{(s^2+a^2)^2}$",
+    "$\\frac{1}{(s+a)^2}$",
+    "$\\frac{1}{(s^2+a^2)^2}$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2018-q14",
+   "number": 14,
+   "paper_number": 14,
+   "section": "A",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2018-q15",
+   "number": 15,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -365,8 +415,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2018-q14",
-   "number": 14,
+   "id": "jest-2018-q16",
+   "number": 16,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -390,8 +440,33 @@
    "source_url": "https://snboseplc.com/fourier-series-transform-and-dirac-delta-gate-csir-jest-tifr/"
   },
   {
-   "id": "jest-2018-q15",
-   "number": 15,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "calculus-and-series",
+   "type": "mcq",
+   "stem": "The integral $$\\int_{-\\infty}^{\\infty} \\frac{\\cos x}{x^2+1}\\,dx$$ is",
+   "options": [
+    "$\\pi/e$",
+    "$\\pi e^{-2}$",
+    "$\\pi$",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2018-q17",
+   "number": 17,
+   "paper_number": 17,
+   "section": "A",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2018-q18",
+   "number": 18,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -415,8 +490,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2018-q16",
-   "number": 16,
+   "id": "jest-2018-q19",
+   "number": 19,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -425,7 +500,7 @@
    "marks": 1.0,
    "negative": 0.3333,
    "stem": "Two of the eigenvalues of the matrix\n\n$$\nA=\\begin{pmatrix}\na&3&0\\\\\n3&2&0\\\\\n0&0&1\n\\end{pmatrix}\n$$\n\nare $1$ and $-1$. What is the third eigenvalue?",
-   "paper_number": 18,
+   "paper_number": 19,
    "options": [
     "$2$",
     "$5$",
@@ -440,8 +515,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2018-q17",
-   "number": 17,
+   "id": "jest-2018-q20",
+   "number": 20,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -465,8 +540,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2018-q18",
-   "number": 18,
+   "id": "jest-2018-q21",
+   "number": 21,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -490,8 +565,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2018-q19",
-   "number": 19,
+   "id": "jest-2018-q22",
+   "number": 22,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -515,8 +590,33 @@
    "source_url": "https://snboseplc.com/perturbation-theory-jest-tifr/"
   },
   {
-   "id": "jest-2018-q20",
-   "number": 20,
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "electrostatics-and-boundary-value-problems",
+   "type": "mcq",
+   "stem": "For a classical system of non-interacting particles in the presence of a spherically symmetric potential $V(r) = \\gamma r^3$, what is the mean energy per particle? $\\gamma$ is a constant.",
+   "options": [
+    "$\\frac{3}{2}k_BT$",
+    "$\\frac{5}{2}k_BT$",
+    "$\\frac{3}{2}\\gamma k_BT$",
+    "$\\frac{3}{2}\\gamma k_BT$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2018-q23",
+   "number": 23,
+   "paper_number": 23,
+   "section": "A",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2018-q24",
+   "number": 24,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -540,8 +640,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2018-q21",
-   "number": 21,
+   "id": "jest-2018-q25",
+   "number": 25,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -565,8 +665,8 @@
    "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/"
   },
   {
-   "id": "jest-2018-q22",
-   "number": 22,
+   "id": "jest-2018-q26",
+   "number": 26,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -584,8 +684,28 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "jest-2018-q23",
-   "number": 23,
+   "subject": "phy",
+   "chapter": "msc-electronics",
+   "subtopic": "diodes-and-rectifiers",
+   "type": "nat",
+   "stem": "An electronic circuit with 10000 components performs its intended function successfully with a probability 0.99 if there are no faulty components in the circuit. The probability that there are faulty components is 0.05. If there are faulty components, the circuit perform successfully with a probability 0.3. The probability that the circuit performs successfully is $x/10000$. What is $x$?",
+   "options": [],
+   "answer": 7,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2018-q27",
+   "number": 27,
+   "paper_number": 27,
+   "section": "B",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "jest-2018-q28",
+   "number": 28,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -603,8 +723,8 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "jest-2018-q24",
-   "number": 24,
+   "id": "jest-2018-q29",
+   "number": 29,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -622,8 +742,28 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2018-q25",
-   "number": 25,
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "hilbert-space-operators-and-formalism",
+   "type": "nat",
+   "stem": "The normalized eigenfunctions and eigenvalues of the Hamiltonian of a particle confined to move between $0 \\le x \\le a$ in one dimension are $$\\psi_n(x) = \\frac{2}{a}\\sin\\frac{n\\pi x}{a}$$ and $$E_n = \\frac{n^2\\pi^2\\hbar^2}{2ma^2}$$ respectively. Here $1, 2, 3, \\cdots$. Suppose the state of the particle is $$\\psi(x) = A\\sin\\left(\\frac{\\pi x}{a}\\right)\\left[1+\\cos\\left(\\frac{\\pi x}{a}\\right)\\right]$$ where $A$ is the normalization constant. If the energy of the particle is measured, the probability to get the result as $\\frac{\\pi^2\\hbar^2}{2ma^2}$ is $x/100$. What is the value of $x$?",
+   "options": [],
+   "answer": 5,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2018-q30",
+   "number": 30,
+   "paper_number": 30,
+   "section": "B",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "jest-2018-q31",
+   "number": 31,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -641,8 +781,8 @@
    "source_url": "https://snboseplc.com/transistor-csir-gate-jest-tifr/"
   },
   {
-   "id": "jest-2018-q26",
-   "number": 26,
+   "id": "jest-2018-q32",
+   "number": 32,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -660,8 +800,8 @@
    "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
   },
   {
-   "id": "jest-2018-q27",
-   "number": 27,
+   "id": "jest-2018-q33",
+   "number": 33,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -679,8 +819,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2018-q28",
-   "number": 28,
+   "id": "jest-2018-q34",
+   "number": 34,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -698,8 +838,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2018-q29",
-   "number": 29,
+   "id": "jest-2018-q35",
+   "number": 35,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -717,15 +857,15 @@
    "source_url": "https://snboseplc.com/perturbation-theory-jest-tifr/"
   },
   {
-   "id": "jest-2018-q30",
-   "number": 30,
-   "section": "C",
+   "id": "jest-2018-q36",
+   "number": 36,
+   "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
    "subtopic": "magnetostatics-and-magnetic-materials",
    "type": "mcq",
    "marks": 3.0,
-   "negative": 0,
+   "negative": 1.0,
    "stem": "An apparatus is made from two concentric conducting cylinders of radii $a$ and $b$ respectively, where $a<b$. The inner cylinder is grounded and the outer cylinder is at a positive potential $V$. The space between the cylinders has a uniform magnetic field $H$ directed along the axis of the cylinders. Electrons leave the inner cylinder with zero speed and travel towards the outer cylinder. What is the threshold value of $V$ below which the electrons cannot reach the outer cylinder?",
    "paper_number": 36,
    "options": [
@@ -742,15 +882,15 @@
    "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/"
   },
   {
-   "id": "jest-2018-q31",
-   "number": 31,
-   "section": "C",
+   "id": "jest-2018-q37",
+   "number": 37,
+   "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
    "subtopic": "laws-of-thermodynamics-and-thermodynamic-potenti",
    "type": "mcq",
    "marks": 3.0,
-   "negative": 0,
+   "negative": 1.0,
    "stem": "A theoretical model for a real (non-ideal) gas gives the following expressions for the internal energy ($U$) and the pressure ($P$),\n\n$$\nU(T, V)=aV^{-2/3}+bV^{2/3} T^2,\n$$\n\nand\n\n$$\nP(T, V)=\\frac{2}{3}aV^{-5/3}+\\frac{2}{3}bV^{-1/3} T^2,\n$$\n\nwhere $a$ and $b$ are constants. Let $V_0$ and $T_0$ be the initial volume and initial temperature respectively. If the gas expands adiabatically, the volume of the gas is proportional to",
    "paper_number": 37,
    "options": [
@@ -767,15 +907,15 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2018-q32",
-   "number": 32,
-   "section": "C",
+   "id": "jest-2018-q38",
+   "number": 38,
+   "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
    "subtopic": "ordinary-differential-equations",
    "type": "mcq",
    "marks": 3.0,
-   "negative": 0,
+   "negative": 1.0,
    "stem": "If $y(x)$ satisfies\n\n$$\n\\frac{dy}{dx}=y[1+(\\log{y})^2]\n$$\n\nand $y(0)=1$ for $x\\geq 0$, then $y(\\pi/2)$ is",
    "paper_number": 38,
    "options": [
@@ -792,15 +932,15 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "jest-2018-q33",
-   "number": 33,
-   "section": "C",
+   "id": "jest-2018-q39",
+   "number": 39,
+   "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
    "subtopic": "laws-of-thermodynamics-and-thermodynamic-potenti",
    "type": "mcq",
    "marks": 3.0,
-   "negative": 0,
+   "negative": 1.0,
    "stem": "A frictionless, heat conducting piston of negligible mass and heat capacity divides a vertical, insulated cylinder of height $2H$ and cross sectional area $A$ into two halves. Each half contains one mole of an ideal gas at temperature $T_0$ and pressure $P_0$ corresponding to STP. The heat capacity ratio $\\gamma=C_p/C_v$ is given. A load of weight $W$ is tied to the piston and suddenly released. After the system comes to equilibrium, the piston is at rest and the temperatures of the gases in the two compartments are equal. What is the final displacement $y$ of the piston from its initial position, assuming $yW\\gg T_0 C_v$?",
    "paper_number": 39,
    "options": [
@@ -817,15 +957,15 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2018-q34",
-   "number": 34,
-   "section": "C",
+   "id": "jest-2018-q40",
+   "number": 40,
+   "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
    "subtopic": "time-independent-perturbation-theory",
    "type": "mcq",
    "marks": 3.0,
-   "negative": 0,
+   "negative": 1.0,
    "stem": "Consider two coupled harmonic oscillators of mass $m$ each. The Hamiltonian describing the oscillators is\n\n$$\n\\hat{H}=\\frac{\\hat{p}_1^2}{2m}+\\frac{\\hat{p}_2^2}{2m}+\\frac{1}{2}m\\omega^2(\\hat{x}_1^2+\\hat{x}_2^2+(\\hat{x}_1-\\hat{x}_2)^2).\n$$\n\nThe eigenvalues of $\\hat{H}$ are given by (with $n_1$ and $n_2$ being non-negative integers)",
    "paper_number": 40,
    "options": [
@@ -842,8 +982,33 @@
    "source_url": "https://snboseplc.com/perturbation-theory-jest-tifr/"
   },
   {
-   "id": "jest-2018-q35",
-   "number": 35,
+   "subject": "phy",
+   "chapter": "msc-nuclear-particle",
+   "subtopic": "radioactive-decays-alpha-beta-gamma",
+   "type": "mcq",
+   "stem": "Consider the Hamiltonian $$H(t) = \\alpha \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix} + \\beta(t) \\begin{pmatrix} 0 & 0 & 1 \\\\ 0 & 0 & 0 \\\\ 1 & 0 & -2 \\end{pmatrix}.$$ The time dependent function $\\beta(t) = \\alpha$ for $t \\le 0$ and zero for $t > 0$. Find $|\\langle \\Psi(t < 0) | \\Psi(t > 0) \\rangle|^2$, where $|\\Psi(t < 0)\\rangle$ is the normalized ground state of the system at a time $t < 0$ and $|\\Psi(t > 0)\\rangle$ is the state of the system at $t > 0$.",
+   "options": [
+    "$\\frac{1}{2}(1+\\cos(2\\alpha t))$",
+    "$\\frac{1}{2}(1+\\cos(\\alpha t))$",
+    "$\\frac{1}{2}(1+\\sin(2\\alpha t))$",
+    "$\\frac{1}{2}(1+\\sin(\\alpha t))$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2018-q41",
+   "number": 41,
+   "paper_number": 41,
+   "section": "C",
+   "marks": 3.0,
+   "negative": 0
+  },
+  {
+   "id": "jest-2018-q42",
+   "number": 42,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -867,8 +1032,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2018-q36",
-   "number": 36,
+   "id": "jest-2018-q43",
+   "number": 43,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -877,7 +1042,7 @@
    "marks": 3.0,
    "negative": 0,
    "stem": "Consider the Lagrangian\n\n$$\nL=1-\\sqrt{1-\\dot{q}^2}-\\frac{q^2}{2}\n$$\n\nof a particle executing oscillations whose amplitude is $A$. If $p$ denotes the momentum of the particle, then $4p^2$ is",
-   "paper_number": 42,
+   "paper_number": 43,
    "options": [
     "$(A^2-q^2)(4+A^2-q^2)$",
     "$(A^2+q^2)(4+A^2-q^2)$",
@@ -892,8 +1057,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "jest-2018-q37",
-   "number": 37,
+   "id": "jest-2018-q44",
+   "number": 44,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -917,8 +1082,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-jest-tifr/"
   },
   {
-   "id": "jest-2018-q38",
-   "number": 38,
+   "id": "jest-2018-q45",
+   "number": 45,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -942,8 +1107,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2018-q39",
-   "number": 39,
+   "id": "jest-2018-q46",
+   "number": 46,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -967,8 +1132,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2018-q40",
-   "number": 40,
+   "id": "jest-2018-q47",
+   "number": 47,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -992,8 +1157,8 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "jest-2018-q41",
-   "number": 41,
+   "id": "jest-2018-q48",
+   "number": 48,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1017,8 +1182,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2018-q42",
-   "number": 42,
+   "id": "jest-2018-q49",
+   "number": 49,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1042,8 +1207,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2018-q43",
-   "number": 43,
+   "id": "jest-2018-q50",
+   "number": 50,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1052,7 +1217,7 @@
    "marks": 3.0,
    "negative": 0,
    "stem": "Consider a wavepacket defined by\n\n$$\n\\psi(x)=\\int_{-\\infty}^{\\infty} dk f(k) \\exp{[i(kx)]}.\n$$\n\nFurther, $f(k)=0$ for $|k|>K/2$ and $f(k)=a$ for $|k|\\leq K/2$. Then, the form of normalized $\\psi(x)$ is",
-   "paper_number": 49,
+   "paper_number": 50,
    "options": [
     "$\\frac{\\sqrt{8\\pi K}}{x}\\sin{\\frac{Kx}{2}}$",
     "$\\sqrt{\\frac{2}{\\pi K}}\\frac{\\sin{\\frac{Kx}{2}}}{x}$",

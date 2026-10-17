@@ -6,7 +6,7 @@
   "paper": "2018",
   "label": "2018",
   "duration_min": 180,
-  "total_marks": 38.0,
+  "total_marks": 41.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -26,7 +26,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 38 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks per question are not printed in this paper or an official text for this year, so every question counts 1 mark with no negative marking."
+  "notes": "All 50 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 38). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -55,8 +55,33 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "If a $2\\times2$ matrix $\\mathbb{M}$ is given by $$\\mathbb{M} = \\begin{pmatrix} 1 & (1-i)/\\sqrt{2} \\\\ (1+i)/\\sqrt{2} & 0 \\end{pmatrix}$$ then $\\det\\exp\\mathbb{M} =$",
+   "options": [
+    "$e$",
+    "$e^2$",
+    "$2i\\sin\\sqrt{2}$",
+    "$\\exp(-2\\sqrt{2})$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "tifr_ph-2018-q02",
    "number": 2,
+   "paper_number": 2,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2018-q03",
+   "number": 3,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -80,8 +105,8 @@
    "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q03",
-   "number": 3,
+   "id": "tifr_ph-2018-q04",
+   "number": 4,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -105,8 +130,33 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q04",
-   "number": 4,
+   "subject": "phy",
+   "chapter": "msc-nuclear-particle",
+   "subtopic": "radioactive-decays-alpha-beta-gamma",
+   "type": "mcq",
+   "stem": "The sketch below shows a radio antenna located at the edge of a calm lake, which has a receiver $R$ at the centre of the dish at a height $a/2$ above the ground. This is picking up a signal from a distant radio-emitting star which is just rising above the horizon. However, the receiver also picks up a reflected signal from the surface of the lake, which, at the relevant radio-wavelength, may be taken to be a plane.\n\n![Figure 1](img/tifr_ph/2018/q05-f11.png)\n\nIf the instantaneous angle of the star above the horizon is denoted $\\alpha$, the receiver $R$ will detect the first interference maximum when $\\alpha =$",
+   "options": [
+    "$\\arcsin\\left(\\frac{\\lambda}{a}\\right)^{1/3}$",
+    "$\\arcsin\\left(\\frac{\\lambda}{2a}\\right)^{1/3}$",
+    "$\\arcsin\\frac{\\lambda}{a}$",
+    "$\\arcsin\\frac{\\lambda}{2a}$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2018-q05",
+   "number": 5,
+   "paper_number": 5,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2018-q06",
+   "number": 6,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -130,8 +180,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q05",
-   "number": 5,
+   "id": "tifr_ph-2018-q07",
+   "number": 7,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -155,8 +205,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q06",
-   "number": 6,
+   "id": "tifr_ph-2018-q08",
+   "number": 8,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -180,8 +230,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q07",
-   "number": 7,
+   "id": "tifr_ph-2018-q09",
+   "number": 9,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -205,8 +255,33 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q08",
-   "number": 8,
+   "subject": "phy",
+   "chapter": "msc-electronics",
+   "subtopic": "digital-logic-and-boolean-algebra",
+   "type": "mcq",
+   "stem": "In Boolean terms, $(A+B)(A+C)$ is equal to",
+   "options": [
+    "$ABC$",
+    "$(A+B+C)(A+B)$",
+    "$A(B+C)$",
+    "$A+BC$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2018-q10",
+   "number": 10,
+   "paper_number": 10,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2018-q11",
+   "number": 11,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -215,7 +290,7 @@
    "marks": 1.0,
    "negative": 0,
    "stem": "Consider the two equations\n\n$$\n\\begin{array}{rcl}\n\\frac{x^2}{3}+\\frac{y^2}{2} & = & 1 \\\\\nx^3-y & = & 1\n\\end{array}\n$$\n\nHow many simultaneous real solutions does this pair of equations have?",
-   "paper_number": 9,
+   "paper_number": 11,
    "answer": 2,
    "solution": "",
    "images": [],
@@ -224,8 +299,8 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q09",
-   "number": 9,
+   "id": "tifr_ph-2018-q12",
+   "number": 12,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -243,8 +318,8 @@
    "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q10",
-   "number": 10,
+   "id": "tifr_ph-2018-q13",
+   "number": 13,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -262,8 +337,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q11",
-   "number": 11,
+   "id": "tifr_ph-2018-q14",
+   "number": 14,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -281,8 +356,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q12",
-   "number": 12,
+   "id": "tifr_ph-2018-q15",
+   "number": 15,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -300,8 +375,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q13",
-   "number": 13,
+   "id": "tifr_ph-2018-q16",
+   "number": 16,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -319,8 +394,8 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q14",
-   "number": 14,
+   "id": "tifr_ph-2018-q17",
+   "number": 17,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -338,8 +413,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q15",
-   "number": 15,
+   "id": "tifr_ph-2018-q18",
+   "number": 18,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -357,8 +432,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q16",
-   "number": 16,
+   "id": "tifr_ph-2018-q19",
+   "number": 19,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -376,8 +451,8 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q17",
-   "number": 17,
+   "id": "tifr_ph-2018-q20",
+   "number": 20,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -395,8 +470,8 @@
    "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q18",
-   "number": 18,
+   "id": "tifr_ph-2018-q21",
+   "number": 21,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -420,8 +495,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q19",
-   "number": 19,
+   "id": "tifr_ph-2018-q22",
+   "number": 22,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -445,8 +520,8 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q20",
-   "number": 20,
+   "id": "tifr_ph-2018-q23",
+   "number": 23,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -470,8 +545,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q21",
-   "number": 21,
+   "id": "tifr_ph-2018-q24",
+   "number": 24,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -495,8 +570,8 @@
    "source_url": "https://snboseplc.com/other-quantum-mechanics-questions-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q22",
-   "number": 22,
+   "id": "tifr_ph-2018-q25",
+   "number": 25,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -520,8 +595,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q23",
-   "number": 23,
+   "id": "tifr_ph-2018-q26",
+   "number": 26,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -545,8 +620,8 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q24",
-   "number": 24,
+   "id": "tifr_ph-2018-q27",
+   "number": 27,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -570,8 +645,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q25",
-   "number": 25,
+   "id": "tifr_ph-2018-q28",
+   "number": 28,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -595,8 +670,8 @@
    "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q26",
-   "number": 26,
+   "id": "tifr_ph-2018-q29",
+   "number": 29,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -620,8 +695,8 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q27",
-   "number": 27,
+   "id": "tifr_ph-2018-q30",
+   "number": 30,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -645,8 +720,74 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q28",
-   "number": 28,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "calculus-and-series",
+   "type": "nat",
+   "stem": "Evaluate the integral $$\\int_{-\\infty}^{\\infty} dx\\, \\exp(-x^2)\\cos(\\sqrt{2}x)$$",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2018-q31",
+   "number": 31,
+   "paper_number": 31,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-classical-mechanics",
+   "subtopic": "special-relativity",
+   "type": "nat",
+   "stem": "From an observational post $E$ on the Earth, two ballistic missiles, each of rest length $\\ell$ from nose-tip to tail-end, are observed to fly past each other, with the same uniform relativistic speed $c/2$, in opposite directions, as shown below.\n\n![Figure 1](img/tifr_ph/2018/q32-f11.png)\n\nWhat is the time taken for the tail-end of one of the missiles to cross the tail-end of the other missile, as measured from the post $E$?",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2018-q32",
+   "number": 32,
+   "paper_number": 32,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-thermo-stat",
+   "subtopic": "laws-of-thermodynamics-and-thermodynamic-potenti",
+   "type": "nat",
+   "stem": "A statistical system, kept at a temperature $T$, has $n$ discrete energy levels with equal level-spacing $\\varepsilon$, starting from energy $0$. If, now, a single particle is placed in the system what will be the mean energy of the system in the limit as $n \\to \\infty$? [The answer should not be left as a summation]",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2018-q33",
+   "number": 33,
+   "paper_number": 33,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2018-q34",
+   "number": 34,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -664,8 +805,30 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q29",
-   "number": 29,
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "one-dimensional-potentials-tunnelling-and-box",
+   "type": "nat",
+   "stem": "Given a particle confined in a one-dimensional box between $x = -a$ and $x = +a$, a student attempts to find the ground state by assuming a wave-function $$\\psi(x) = \\begin{cases} A(a^2 - x^2)^{3/2} & \\text{for } |x| \\leq a \\\\ 0 & \\text{for } |x| > a \\end{cases}$$ The ground state energy $E_m$ is estimated by calculating the expectation value of energy with this trial wave-function. If $E_0$ is the true ground state energy, what is the ratio $E_m/E_0$?",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2018-q35",
+   "number": 35,
+   "paper_number": 35,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2018-q36",
+   "number": 36,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -689,8 +852,8 @@
    "source_url": "https://snboseplc.com/fourier-series-transform-and-dirac-delta-gate-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q30",
-   "number": 30,
+   "id": "tifr_ph-2018-q37",
+   "number": 37,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -714,8 +877,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q31",
-   "number": 31,
+   "id": "tifr_ph-2018-q38",
+   "number": 38,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -739,8 +902,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q32",
-   "number": 32,
+   "id": "tifr_ph-2018-q39",
+   "number": 39,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -764,8 +927,8 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q33",
-   "number": 33,
+   "id": "tifr_ph-2018-q40",
+   "number": 40,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -789,8 +952,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q34",
-   "number": 34,
+   "id": "tifr_ph-2018-q41",
+   "number": 41,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -814,8 +977,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q35",
-   "number": 35,
+   "id": "tifr_ph-2018-q42",
+   "number": 42,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -839,8 +1002,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q36",
-   "number": 36,
+   "id": "tifr_ph-2018-q43",
+   "number": 43,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -864,8 +1027,8 @@
    "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q37",
-   "number": 37,
+   "id": "tifr_ph-2018-q44",
+   "number": 44,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -889,8 +1052,8 @@
    "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2018-q38",
-   "number": 38,
+   "id": "tifr_ph-2018-q45",
+   "number": 45,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-measurements-error",
@@ -912,6 +1075,116 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "tensors",
+   "type": "nat",
+   "stem": "A fourth rank Cartesian tensor $T_{ijkl}$ satisfies the following identities (i) $T_{ijkl} = T_{jikl}$ (ii) $T_{ijkl} = T_{ijlk}$ (iii) $T_{ijkl} = T_{klij}$ Assuming a space of three dimensions (i.e. $i, j, k = 1, 2, 3$), what is the number of independent components of $T_{ijkl}$?",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2018-q46",
+   "number": 46,
+   "paper_number": 46,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-classical-mechanics",
+   "subtopic": "special-relativity",
+   "type": "nat",
+   "stem": "If the velocity of the Earth in its orbit is $v$, find $\\partial E/E$, where $E$ is the translational (non-relativistic) kinetic energy of the Earth and $\\delta E$ is its relativistic correction to the lowest order in $v/c$.",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2018-q47",
+   "number": 47,
+   "paper_number": 47,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "poynting-theorem-and-radiation",
+   "type": "nat",
+   "stem": "A plane electromagnetic wave, which has an electric field $$\\vec{E}(\\vec{r},t) = (P\\hat{i} + Q\\hat{j})\\exp i\\omega\\left(t - \\frac{z}{c}\\right)$$ is passing through vacuum. Here $P$, $Q$ and $\\omega$ are all constants, while $c$ is the speed of light in vacuo. What is the average energy flux per unit time (in SI units) crossing a unit area placed normal to the direction of propagation of this wave, in terms of the above constants?",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2018-q48",
+   "number": 48,
+   "paper_number": 48,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "angular-momentum-and-spin",
+   "type": "nat",
+   "stem": "The state $|\\Psi\\rangle$ of a spin-1 particle is given by $$|\\Psi\\rangle = \\frac{1}{\\sqrt{3}}\\left(|1,-1\\rangle + |1,0\\rangle \\exp\\frac{i\\pi}{3} + |1,1\\rangle \\exp\\frac{2i\\pi}{3}\\right)$$ where $|S, M_S\\rangle$ denote the spin eigenstates with eigenvalues $\\hbar^2 S(S+1)$ and $\\hbar M_S$ respectively. Find $\\langle S_x\\rangle$, i.e. the expectation value of the $x$ component of the spin.",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2018-q49",
+   "number": 49,
+   "paper_number": 49,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "basic-ideas-wave-function-and-uncertainty-princi",
+   "type": "nat",
+   "stem": "A particle of mass $m$ moves in a two-dimensional space $(x, y)$ under the influence of a Hamiltonian $$H = \\frac{1}{2m}(p_x^2 + p_y^2) + \\frac{1}{4}m\\omega^2(5x^2 + 5y^2 + 6xy)$$ Find the ground state energy of this particle in a quantum-mechanical treatment.",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2018-q50",
+   "number": 50,
+   "paper_number": 50,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
   }
  ]
 }
