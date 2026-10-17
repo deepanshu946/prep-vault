@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { ErrorState, Loading, examSections, shortName } from '../components/ui'
-import { chapterMatch, fetchLearn, fmtBytes, learnSections, learnUrl, neighbours, sheetFileName, type LearnChapter, type LearnManifest, type LearnSection } from '../lib/learn'
+import { chapterMatch, fetchLearn, fmtBytes, learnSections, learnUrl, neighbours, readResume, saveResume, sheetFileName, type LearnChapter, type LearnManifest, type LearnSection } from '../lib/learn'
 
 const SheetReader = lazy(() => import('../components/SheetReader'))
 
@@ -40,11 +40,11 @@ export function LearnHub() {
   useTitle('Learn')
   const { exam: param } = useParams()
   const d = useLearnData(param)
-  const [q, setQ] = useState(''), [sec, setSec] = useState('')
+  const [q, setQ] = useState(''), [sec, setSec] = useState(''), [resume] = useState(readResume)
   if (d.err) return <ErrorState title="The cheat sheets didn't load" message="Check your connection and try again." onRetry={d.retry} />
   if (!d.tax || !d.m) return <Loading what="Loading cheat sheets" />
   if (!d.exam) return <ErrorState title="We couldn't find that exam" message="Pick an exam from the list on the Learn page." home />
-  const { tax, exam, sections } = d
+  const { tax, m, exam, sections } = d
   const name = shortName(tax, exam)
   const section = sections.find((s) => s.id === sec) ?? sections.find((s) => s.ready) ?? sections[0]
   const ready = sections.reduce((n, s) => n + s.ready, 0), total = sections.reduce((n, s) => n + s.chapters.length, 0)
@@ -53,10 +53,10 @@ export function LearnHub() {
 
   return (
     <div className="grid" style={{ gap: 18 }}>
-      <div className="page-head">
+      <div className="page-head learn-hub-head">
         <span className="eyebrow">Learn</span>
         <h1>Cheat sheets for {name}</h1>
-        <p>Short notes for every chapter: the concepts explained in a few lines, every formula, how each idea is used and asked, and the mistakes that cost marks. Read them here or download the PDF. Free for everyone.</p>
+        <p>Concepts, every formula, how each idea is asked, and the mistakes that cost marks. Read them here or download the PDF. Free for everyone.</p>
       </div>
 
       {d.chips.length > 1 && (
@@ -75,12 +75,21 @@ export function LearnHub() {
 
       {sections.length > 0 && (
         <>
-          {ready > 0 && (
-            <div className="mock-sum" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
-              <div><span className="v mono">{ready} / {total}</span><span className="l">sheets ready</span></div>
-              <div><span className="v">Free</span><span className="l">no sign-in or payment</span></div>
-            </div>
-          )}
+          {resume && resume.exam in tax.exams && m.exams[resume.exam]?.sheets[`${resume.subject}/${resume.chapter}`] && (() => {
+            const rs = m.exams[resume.exam].sheets[`${resume.subject}/${resume.chapter}`], pg = Math.min(resume.page, rs.pages)
+            return (
+              <Link className="card learn-resume" to={`/learn/${resume.exam}/${resume.subject}/${resume.chapter}${pg > 1 ? `?p=${pg}` : ''}`}>
+                <img src={learnUrl(rs.thumb)} alt="" width="44" height="62" />
+                <span className="lres-who">
+                  <span className="eyebrow">Continue reading</span>
+                  <b>{rs.title}</b>
+                  <span className="muted fine">{shortName(tax, resume.exam)} · page {pg} of {rs.pages}</span>
+                  <span className="lres-bar" aria-hidden="true"><i style={{ width: `${(pg / rs.pages) * 100}%` }} /></span>
+                </span>
+                <span className="btn primary">Resume →</span>
+              </Link>
+            )
+          })()}
 
           <div className="ptool card">
             <div className="ptool-row tb-compact">
@@ -117,16 +126,17 @@ function SheetCard({ exam, examName, section, c, hit }: { exam: string; examName
       {s ? (
         <Link to={to} className="lc-thumb" aria-label={`Open ${c.name}`} tabIndex={-1}><img src={learnUrl(s.thumb)} alt="" loading="lazy" width="210" height="297" /></Link>
       ) : <div className="lc-thumb ph" aria-hidden="true">{pad(c.no)}</div>}
-      <div className="lc-title">{pad(c.no)} · {c.name}</div>
+      <div className="lc-title">{s ? <Link to={to} className="lc-link">{pad(c.no)} · {c.name}</Link> : <>{pad(c.no)} · {c.name}</>}</div>
       <div className="lc-meta">
         {s ? <span className="mono">{s.pages} pages · {s.formulas} formulas</span> : <span className="pill">Coming soon</span>}
       </div>
+      {s && <svg className="lc-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>}
       {s && <div className="lc-topics">{s.topics.filter(([t], i, a) => a.findIndex(([x]) => x === t) === i && !/worked|checklist/i.test(t)).slice(0, 4).map(([t]) => t).join(' · ')}</div>}
       {hit && <span className="lc-hit">Topic: {hit}</span>}
       {s && (
         <div className="mc-act">
           <Link className="btn primary sm" to={to}>Open</Link>
-          <a className="btn sm" href={learnUrl(s.pdf)} download={sheetFileName(examName, section.name, c, 'pdf')} title={`Download the PDF (${fmtBytes(s.pdfBytes)})`}>PDF</a>
+          <a className="btn sm" href={learnUrl(s.pdf)} download={sheetFileName(examName, section.name, c, 'pdf')} title={`Download the PDF (${fmtBytes(s.pdfBytes)})`} aria-label={`Download ${c.name} as PDF (${fmtBytes(s.pdfBytes)})`}><span className="lc-pdf-t">PDF</span><svg className="lc-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg></a>
         </div>
       )}
     </article>
@@ -144,6 +154,7 @@ export function LearnView() {
   const page = Math.max((parseInt(sp.get('p') ?? '1', 10) || 1) - 1, 0)
   useTitle(ch ? `${ch.name} cheat sheet` : 'Cheat sheet')
   const go = (i: number) => setSp(i === 0 ? {} : { p: String(i + 1) }, { replace: true, preventScrollReset: true })
+  useEffect(() => { if (sheet) saveResume({ exam: ex, subject, chapter, page: Math.min(page + 1, sheet.pages) }) }, [sheet, ex, subject, chapter, page])
 
   if (d.err) return <ErrorState title="The cheat sheet didn't load" message="Check your connection and try again." onRetry={d.retry} />
   if (!d.tax || !d.m) return <Loading what="Loading the cheat sheet" />
