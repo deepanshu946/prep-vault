@@ -72,9 +72,9 @@
    "stem": "The limit $$\\lim_{x\\to\\infty} x\\log\\frac{x+1}{x-1}$$ evaluates to",
    "options": [
     "2",
-    "0",
     "$\\infty$",
-    "1"
+    "1",
+    "0"
    ],
    "answer": 0,
    "solution": "",
@@ -87,7 +87,8 @@
    "paper_number": 2,
    "section": "A",
    "marks": 3.0,
-   "negative": 1.0
+   "negative": 1.0,
+   "shuffled": "0231"
   },
   {
    "id": "tifr_ph-2020-q03",
@@ -102,17 +103,18 @@
    "stem": "The eigenvector $e_1$ corresponding to the smallest eigenvalue of the matrix\n\n$$\n\\begin{pmatrix}\n2a^2&a&0\\\\\na&1&a\\\\\n0&a&2a^2\n\\end{pmatrix}\n$$\n\nwhere $a=\\sqrt{\\frac{3}{2}}$, is given (in terms of its transpose) by",
    "paper_number": 3,
    "options": [
-    "$e_1^T=\\frac{1}{2}\\begin{pmatrix}\\frac{1}{\\sqrt{2}}&-\\sqrt{3}&\\frac{1}{\\sqrt{2}}\\end{pmatrix}$",
-    "$e_1^T=\\frac{1}{2}\\begin{pmatrix}\\sqrt{\\frac{3}{2}}&1&\\sqrt{\\frac{3}{2}}\\end{pmatrix}$",
     "$e_1^T=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&0&-1\\end{pmatrix}$",
-    "$e_1^T=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&0&1\\end{pmatrix}$"
+    "$e_1^T=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&0&1\\end{pmatrix}$",
+    "$e_1^T=\\frac{1}{2}\\begin{pmatrix}\\sqrt{\\frac{3}{2}}&1&\\sqrt{\\frac{3}{2}}\\end{pmatrix}$",
+    "$e_1^T=\\frac{1}{2}\\begin{pmatrix}\\frac{1}{\\sqrt{2}}&-\\sqrt{3}&\\frac{1}{\\sqrt{2}}\\end{pmatrix}$"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/"
+   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/",
+   "shuffled": "2310"
   },
   {
    "id": "tifr_ph-2020-q04",
@@ -127,17 +129,18 @@
    "stem": "Consider the improper differential\n\n$$\nds=(1+y^2)dx+xydy\n$$\n\nAn integrating factor for this is",
    "paper_number": 4,
    "options": [
-    "$-x$",
-    "$1+x^2$",
     "$xy$",
-    "$-1+y^2$"
+    "$1+x^2$",
+    "$-1+y^2$",
+    "$-x$"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
+   "source_url": "https://snboseplc.com/de1-2-jest-tifr/",
+   "shuffled": "2130"
   },
   {
    "subject": "phy",
@@ -147,9 +150,9 @@
    "stem": "Consider a sphere of radius $R$, with the north pole $N$ marked as shown in the figure below.\n\n![Figure 1](img/tifr_ph/2020/q05-f11.png)\n\nThe r.m.s. distance (straight line cutting through the sphere) of a point $P$ on the sphere from this north pole $N$ is given by",
    "options": [
     "$R$",
-    "$2\\sqrt{2/5}\\,R$",
     "$\\sqrt{4\\pi}\\,R$",
-    "$\\sqrt{2}\\,R$"
+    "$\\sqrt{2}\\,R$",
+    "$2\\sqrt{2/5}\\,R$"
    ],
    "answer": 0,
    "solution": "",
@@ -162,7 +165,8 @@
    "paper_number": 5,
    "section": "A",
    "marks": 3.0,
-   "negative": 1.0
+   "negative": 1.0,
+   "shuffled": "0231"
   },
   {
    "id": "tifr_ph-2020-q06",
@@ -203,16 +207,17 @@
    "paper_number": 7,
    "options": [
     "$0.20 \\hspace{1mm}\\text{m}$",
-    "$0.25 \\hspace{1mm}\\text{m}$",
+    "$1.25 \\hspace{1mm}\\text{m}$",
     "$0.05 \\hspace{1mm}\\text{m}$",
-    "$1.25 \\hspace{1mm}\\text{m}$"
+    "$0.25 \\hspace{1mm}\\text{m}$"
    ],
    "answer": 0,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/"
+   "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/",
+   "shuffled": "0321"
   },
   {
    "id": "tifr_ph-2020-q08",
@@ -228,16 +233,17 @@
    "paper_number": 8,
    "options": [
     "$R_2/R_1$",
+    "$R_1^{2/3}/R_2^{2/3}$",
     "$R_1/R_2$",
-    "$R_2^{2/3}/R_1^{2/3}$",
-    "$R_1^{2/3}/R_2^{2/3}$"
+    "$R_2^{2/3}/R_1^{2/3}$"
    ],
    "answer": 0,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
+   "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/",
+   "shuffled": "0312"
   },
   {
    "id": "tifr_ph-2020-q09",
@@ -252,17 +258,18 @@
    "stem": "A particle of rest mass $\\sqrt{3}\\hspace{1mm}\\text{g}$ emerges from a gun with a velocity $\\nu=c/4$. If the rest mass of the gun is $1\\hspace{1mm}\\text{kg}$, its approximate speed of recoil will be",
    "paper_number": 9,
    "options": [
-    "$c/1000$",
     "$c/2236$",
-    "$c/1732$",
-    "$c/2309$"
+    "$c/2309$",
+    "$c/1000$",
+    "$c/1732$"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
+   "source_url": "https://snboseplc.com/relativiyty-jest-tifr/",
+   "shuffled": "1302"
   },
   {
    "id": "tifr_ph-2020-q10",
@@ -277,17 +284,18 @@
    "stem": "Consider two concentric spheres of radii $a$ and $b$, where $a<b$ (see figure). The (shaded) space between the two spheres is filled uniformly with total charge $Q$. The electric field at any point between the two spheres at distance $r$ from the centre is given by\n\n![](img/snbose/ffe272e0dc8d.png)",
    "paper_number": 10,
    "options": [
-    "$\\frac{Q}{4\\pi \\epsilon_0}\\frac{r^3-a^3}{r^2(b^3-a^3)}$",
+    "zero",
     "$\\frac{Q}{4\\pi \\epsilon_0}\\frac{1}{r^2}$",
     "$\\frac{Q}{4\\pi \\epsilon_0}\\left(\\frac{b}{r^4}-\\frac{a}{r^4}\\right)^{2/3}$",
-    "zero"
+    "$\\frac{Q}{4\\pi \\epsilon_0}\\frac{r^3-a^3}{r^2(b^3-a^3)}$"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrostatics-tifr/"
+   "source_url": "https://snboseplc.com/electrostatics-tifr/",
+   "shuffled": "3120"
   },
   {
    "id": "tifr_ph-2020-q11",
@@ -302,17 +310,18 @@
    "stem": "A metallic wire of uniform cross-section and resistance $R$ is bent into a circle of radius $a$. The circular loop is placed in a magnetic field $\\vec{B}(t)$ which is perpendicular to the plane of the wire. This magnetic field is uniform over space, but its magnitude decreases with time at a constant rate $k$, where\n\n$$\nk=-\\frac{d|\\vec{B}(t)|}{dt}\n$$\n\nThe tension in the metallic wire is",
    "paper_number": 11,
    "options": [
-    "$\\frac{\\pi a^3 k}{2R}|\\vec{B}(t)|$",
-    "$\\frac{\\pi a^3 k}{R}|\\vec{B}(t)|$",
     "$\\frac{2\\pi a^3 k}{R}|\\vec{B}(t)|$",
-    "zero"
+    "zero",
+    "$\\frac{\\pi a^3 k}{R}|\\vec{B}(t)|$",
+    "$\\frac{\\pi a^3 k}{2R}|\\vec{B}(t)|$"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
+   "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/",
+   "shuffled": "2310"
   },
   {
    "id": "tifr_ph-2020-q12",
@@ -327,17 +336,18 @@
    "stem": "Four students were asked to write down possible forms for the magnetic vector potential $\\vec{A}(\\vec{x})$ corresponding to a uniform magnetic field of magnitude $B$ along the positive $z$ direction. Three returned correct answers and one returned an incorrect answers. Their answers are reproduced below. Which was the incorrect answer?",
    "paper_number": 12,
    "options": [
-    "$Bx\\hat{j}$",
     "$-By\\hat{i}$",
     "$\\frac{1}{2}(Bx\\hat{i}-By\\hat{j})$",
+    "$Bx\\hat{j}$",
     "$\\frac{1}{2}(-By\\hat{i}+Bx\\hat{j})$"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/"
+   "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/",
+   "shuffled": "1203"
   },
   {
    "id": "tifr_ph-2020-q13",
@@ -353,16 +363,17 @@
    "paper_number": 13,
    "options": [
     "$\\frac{\\hat{i}+\\hat{j}+2\\hat{k}}{\\sqrt{6}}$",
-    "$-\\frac{\\hat{i}+\\hat{j}+2\\hat{k}}{\\sqrt{6}}$",
+    "$-\\frac{2\\hat{i}-2\\hat{j}+\\hat{k}}{\\sqrt{3}}$",
     "$\\frac{2\\hat{i}-2\\hat{j}+\\hat{k}}{\\sqrt{3}}$",
-    "$-\\frac{2\\hat{i}-2\\hat{j}+\\hat{k}}{\\sqrt{3}}$"
+    "$-\\frac{\\hat{i}+\\hat{j}+2\\hat{k}}{\\sqrt{6}}$"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
+   "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/",
+   "shuffled": "0321"
   },
   {
    "id": "tifr_ph-2020-q14",
@@ -377,17 +388,18 @@
    "stem": "A gas has the following equation of state\n\n$$\nU=\\frac{aS^5}{N^2 V^2}\n$$\n\nwhere $U$ is the internal energy, $V$ is the volume and $N$ is the number of particles. Here $a$ is a constant of the appropriate dimension. It follows that the equation of state of this gas relating its pressure $P$ to its temperature $T$ and its density $\\rho=N/V$ is given by",
    "paper_number": 14,
    "options": [
-    "$\\frac{P^4}{T^5 \\rho^2}=\\text{constant}$",
+    "$\\frac{P^3}{T^2 \\rho^3}=\\text{constant}$",
     "$\\frac{P^5}{T^4 \\rho^3}=\\text{constant}$",
     "$\\frac{P}{T \\rho}=\\text{constant}$",
-    "$\\frac{P^3}{T^2 \\rho^3}=\\text{constant}$"
+    "$\\frac{P^4}{T^5 \\rho^2}=\\text{constant}$"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/thermodynamics-tifr/"
+   "source_url": "https://snboseplc.com/thermodynamics-tifr/",
+   "shuffled": "3120"
   },
   {
    "id": "tifr_ph-2020-q15",
@@ -402,17 +414,18 @@
    "stem": "An ideal gas is passed through a cyclic process where the corresponding changes in the thermodynamic potentials are plotted on the adjoining graph. Here $U$ is the internal energy and $F$ is the Helmholtz free energy.\nThe efficiency of this cycle is given by\n\n![](img/snbose/4435663242fe.png)",
    "paper_number": 15,
    "options": [
-    "$1-\\frac{U_1}{U_2}$",
-    "$1-\\exp{\\left(-\\frac{F_2}{F_1}\\right)}$",
     "$1-\\frac{U_1}{U_2}\\exp{\\left(-\\frac{F_2}{F_1}\\right)}$",
+    "$1-\\exp{\\left(-\\frac{F_2}{F_1}\\right)}$",
+    "$1-\\frac{U_1}{U_2}$",
     "$\\exp{\\left(\\frac{U_1}{U_2}\\right)}-\\exp{\\left(-\\frac{F_2}{F_1}\\right)}$"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/thermodynamics-tifr/"
+   "source_url": "https://snboseplc.com/thermodynamics-tifr/",
+   "shuffled": "2103"
   },
   {
    "id": "tifr_ph-2020-q16",
@@ -437,7 +450,8 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/thermodynamics-tifr/"
+   "source_url": "https://snboseplc.com/thermodynamics-tifr/",
+   "shuffled": "0123"
   },
   {
    "subject": "phy",
@@ -477,17 +491,18 @@
    "stem": "The wave function of a particle subjected to a three-dimensional spherically-symmetric potential $V(r)$ is given by\n\n$$\n\\psi(\\vec{x})=(x+y+3z)f(r)\n$$\n\nThe expectation value for the operator $\\vec{L}^2$ for this state is",
    "paper_number": 18,
    "options": [
+    "$11\\hbar^2$",
     "$\\hbar^2$",
     "$2\\hbar^2$",
-    "$5\\hbar^2$",
-    "$11\\hbar^2$"
+    "$5\\hbar^2$"
    ],
-   "answer": 1,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
+   "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/",
+   "shuffled": "3012"
   },
   {
    "subject": "phy",
@@ -496,12 +511,12 @@
    "type": "mcq",
    "stem": "A fermion of mass $m$, moving in two dimensions, is strictly confined inside a square box of side $\\ell$. The potential inside is zero. A measurement of the energy of the fermion yields the result $$E=\\frac{65\\pi^2\\hbar^2}{2m\\ell^2}$$ The degeneracy of this energy state is",
    "options": [
-    "2",
-    "4",
     "8",
-    "16"
+    "2",
+    "16",
+    "4"
    ],
-   "answer": 0,
+   "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
@@ -512,7 +527,8 @@
    "paper_number": 19,
    "section": "A",
    "marks": 3.0,
-   "negative": 1.0
+   "negative": 1.0,
+   "shuffled": "2031"
   },
   {
    "id": "tifr_ph-2020-q20",
@@ -527,17 +543,18 @@
    "stem": "A sample of hydrogen gas was placed in a discharge tube and its spectrum was measured using a high-resolution spectrometer. The $H_{\\alpha}$ line in the spectrum was found to be split into two lines, a high intensity line at $656.28 \\hspace{1mm}\\text{nm}$, and a low intensity line at $656.01\\hspace{1mm}\\text{nm}$. This indicates that the hydrogen sample was contaminated with",
    "paper_number": 20,
    "options": [
-    "deuterium",
-    "tritium",
     "helium",
-    "water vapour"
+    "water vapour",
+    "deuterium",
+    "tritium"
    ],
-   "answer": 2,
+   "answer": 0,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
+   "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/",
+   "shuffled": "2301"
   },
   {
    "id": "tifr_ph-2020-q21",
@@ -552,17 +569,18 @@
    "stem": "The momentum operator\n\n$$\ni\\hbar\\frac{d}{dx}\n$$\n\nacts on a wavefunction $\\psi(x)$. This operator is Hermitian",
    "paper_number": 21,
    "options": [
-    "provided the wavefunction $\\psi(x)$ is normalized",
     "provided the wavefunction $\\psi(x)$ and derivate $\\psi'(x)$ are continuous everywhere",
-    "provided the wavefunction $\\psi(x)$ vanishes as $x\\to \\pm \\infty$",
-    "by its very definition"
+    "by its very definition",
+    "provided the wavefunction $\\psi(x)$ is normalized",
+    "provided the wavefunction $\\psi(x)$ vanishes as $x\\to \\pm \\infty$"
    ],
-   "answer": 2,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/"
+   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/",
+   "shuffled": "1302"
   },
   {
    "id": "tifr_ph-2020-q22",
@@ -577,17 +595,18 @@
    "stem": "In the below circuit, which of the following is the maximum value, in Volts, of voltage at $V_{\\text{out}}$?\n\n![](img/snbose/02524369ccf3.png)",
    "paper_number": 22,
    "options": [
+    "$5$",
     "$10$",
-    "$15$",
     "$0$",
-    "$5$"
+    "$15$"
    ],
-   "answer": 0,
+   "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
+   "source_url": "https://snboseplc.com/op-amp-jest-tifr/",
+   "shuffled": "3021"
   },
   {
    "id": "tifr_ph-2020-q23",
@@ -602,17 +621,18 @@
    "stem": "A badly-designed voltmeter is modeled as an ideal voltmeter with a large resistor ($R$) and a large capacitor ($C$) connected in parallel to it. Given this information, which of the following statements describes what happens when this voltmeter is connected to a DC voltage source with voltage $V$ and internal resistance $r$ ($r\\ll R$)?",
    "paper_number": 23,
    "options": [
-    "The reading on the voltmeter rises slowly and becomes steady at a value slightly less than $V$.",
+    "The reading on the voltmeter reads zero even when connected to the voltage source.",
     "The reading on the voltmeter starts at a value slightly less than $V$ and slowly falls to zero.",
     "The reading on the voltmeter rises slowly to a maximum value close to $V$ and then slowly goes to zero.",
-    "The reading on the voltmeter reads zero even when connected to the voltage source."
+    "The reading on the voltmeter rises slowly and becomes steady at a value slightly less than $V$."
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
+   "source_url": "https://snboseplc.com/other-ckts-jest-tifr/",
+   "shuffled": "3120"
   },
   {
    "id": "tifr_ph-2020-q24",
@@ -627,17 +647,18 @@
    "stem": "An OR gate, a NOR gate and an XOR gate are to be constructed using only NAND gates.\nIf the minimum number of NAND gates needed to construct OR, NOR and XOR gates is denoted $n(\\text{OR}), n(\\text{NOR})$ and $n(\\text{XOR})$ respectively, then",
    "paper_number": 24,
    "options": [
-    "$n(\\text{NOR})=n(\\text{XOR})>n(\\text{OR})$",
-    "$n(\\text{NOR})=n(\\text{XOR})=n(\\text{OR})$",
+    "$n(\\text{NOR})<n(\\text{XOR})=n(\\text{OR})$",
     "$n(\\text{NOR})>n(\\text{XOR})>n(\\text{OR})$",
-    "$n(\\text{NOR})<n(\\text{XOR})=n(\\text{OR})$"
+    "$n(\\text{NOR})=n(\\text{XOR})>n(\\text{OR})$",
+    "$n(\\text{NOR})=n(\\text{XOR})=n(\\text{OR})$"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/digital-jest-tifr/"
+   "source_url": "https://snboseplc.com/digital-jest-tifr/",
+   "shuffled": "3201"
   },
   {
    "id": "tifr_ph-2020-q25",
@@ -652,17 +673,18 @@
    "stem": "On passing electric current, a tungsten filament is emitting electrons by thermionic emission. In order to maintain the energy of the electron beam obtained from this source at a value approximately $100 \\hspace{1mm}\\text{eV}$, which of the following methods will work in practice?",
    "paper_number": 25,
    "options": [
+    "Apply a $+100 \\hspace{1mm}\\text{Volts}$ potential with respect to the filament potential to an aperture kept very close to the filament.",
     "Float the filament at $−100 \\hspace{1mm}\\text{Volts}$ with a grounded aperture in front of it.",
     "Heat the filament so that the emitted electrons will have $100 \\hspace{1mm}\\text{eV}$ kinetic energy due to temperature.",
-    "Apply a $+100 \\hspace{1mm}\\text{Volts}$ potential with respect to the filament potential to an aperture kept very close to the filament.",
     "Use an appropriate magnetic field to draw out the electron beam at the desired energy without applying any electric field."
    ],
-   "answer": 0,
+   "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
+   "source_url": "https://snboseplc.com/other-ckts-jest-tifr/",
+   "shuffled": "2013"
   },
   {
    "id": "tifr_ph-2020-q26",
@@ -702,17 +724,18 @@
    "stem": "The sum of the infinite series\n\n$$\nS=1+\\frac{3}{5}+\\frac{6}{25}+\\frac{10}{125}+\\frac{15}{625}+\\cdots\n$$\n\nis given by",
    "paper_number": 27,
    "options": [
-    "$S=\\frac{125}{64}$",
-    "$S=\\frac{25}{16}$",
+    "$S=\\frac{16}{25}$",
     "$S=\\frac{25}{24}$",
-    "$S=\\frac{16}{25}$"
+    "$S=\\frac{25}{16}$",
+    "$S=\\frac{125}{64}$"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/others-jest-and-tifr/"
+   "source_url": "https://snboseplc.com/others-jest-and-tifr/",
+   "shuffled": "3210"
   },
   {
    "id": "tifr_ph-2020-q28",
@@ -729,15 +752,16 @@
    "options": [
     "$28$ r.p.m.",
     "$25$ r.p.m.",
-    "$36$ r.p.m.",
-    "$21$ r.p.m."
+    "$21$ r.p.m.",
+    "$36$ r.p.m."
    ],
    "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
+   "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/",
+   "shuffled": "0132"
   },
   {
    "id": "tifr_ph-2020-q29",
@@ -752,17 +776,18 @@
    "stem": "In the laboratory frame, a particle at rest starts moving with a speed $c/2$ from one corner of a square (see figure) and traverses the four sides of the square so that it returns to its original position. At each corner, it changes direction without any change in speed.\nIf the entire square now moves with a speed $c/3$ in the laboratory frame, as indicated in the figure, the speed of the particle (in the laboratory frame) when it returns to its original position will be\n\n![](img/snbose/5fb0a996e616.png)",
    "paper_number": 29,
    "options": [
-    "$\\frac{2\\sqrt{2}c}{15}$",
+    "$\\frac{c}{5\\sqrt{3}}$",
     "$\\frac{c}{5}$",
     "$\\frac{2\\sqrt{2}c}{3}$",
-    "$\\frac{c}{5\\sqrt{3}}$"
+    "$\\frac{2\\sqrt{2}c}{15}$"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
+   "source_url": "https://snboseplc.com/relativiyty-jest-tifr/",
+   "shuffled": "3120"
   },
   {
    "id": "tifr_ph-2020-q30",
@@ -777,17 +802,18 @@
    "stem": "A light rigid insulating rod of length $\\ell$ is suspended horizontally from a rigid frictionless pivot at one of the ends (see figure). At a vertical distance $h$ below the rod there is an infinite plane conducting plane, which is grounded.\nIf two small, light spherical conductors are attached at the ends of the rod and given charges $+Q$ and $-Q$ as indicated in the figure, the torque on the rod will be\n\n![](img/snbose/9c069c597d70.png)",
    "paper_number": 30,
    "options": [
-    "$\\frac{Q^2}{4\\pi \\epsilon_0 \\ell}\\hat{k}$",
     "$-\\frac{Q^2}{4\\pi \\epsilon_0 \\ell}\\hat{k}$",
-    "$\\frac{(4-\\sqrt{2})}{16\\pi \\epsilon_0}\\frac{Q^2}{\\ell}\\hat{k}$",
-    "$-\\frac{(4-\\sqrt{2})}{16\\pi \\epsilon_0}\\frac{Q^2}{\\ell}\\hat{k}$"
+    "$\\frac{Q^2}{4\\pi \\epsilon_0 \\ell}\\hat{k}$",
+    "$-\\frac{(4-\\sqrt{2})}{16\\pi \\epsilon_0}\\frac{Q^2}{\\ell}\\hat{k}$",
+    "$\\frac{(4-\\sqrt{2})}{16\\pi \\epsilon_0}\\frac{Q^2}{\\ell}\\hat{k}$"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrostatics-tifr/"
+   "source_url": "https://snboseplc.com/electrostatics-tifr/",
+   "shuffled": "1032"
   },
   {
    "id": "tifr_ph-2020-q31",
@@ -802,17 +828,18 @@
    "stem": "The magnetic vector potential $\\vec{A}=A_x \\hat{i}+A_y \\hat{j}+A_z\\hat{k}$ is defined in a region $R$ of space by\n\n$$\nA_x=5\\cos{\\pi y}\nA_y=2+\\sin{\\pi x}\nA_z=0\n$$\n\nin an appropriate unit.\n\nIf $L$ be a square loop of wire in the $x$-$y$ plane, with its ends at\n\n$$\n(0, 0)\n(0, 0.25)\n(0.25, 0.25)\n$$\n\nin an appropriate unit and it lies entirely in the region $R$, the numerical value of the flux of the above magnetic field (in the same units) passing through $L$ is",
    "paper_number": 31,
    "options": [
-    "$0.543$",
+    "zero",
     "$3.31$",
-    "$-0.75$",
-    "zero"
+    "$0.543$",
+    "$-0.75$"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/"
+   "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/",
+   "shuffled": "3102"
   },
   {
    "id": "tifr_ph-2020-q32",
@@ -828,8 +855,8 @@
    "paper_number": 32,
    "options": [
     "$T-\\left(\\frac{na}{C_V}\\right)\\ln{2}$",
-    "$T+\\left(\\frac{na}{C_V}\\right)\\ln{2}$",
     "$T-2n\\left(\\frac{RTa}{C_V}\\right)^{3/2}$",
+    "$T+\\left(\\frac{na}{C_V}\\right)\\ln{2}$",
     "$T+2n\\left(\\frac{RTa}{C_V}\\right)^{3/2}$"
    ],
    "answer": 0,
@@ -837,7 +864,8 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/thermodynamics-tifr/"
+   "source_url": "https://snboseplc.com/thermodynamics-tifr/",
+   "shuffled": "0213"
   },
   {
    "id": "tifr_ph-2020-q33",
@@ -852,17 +880,18 @@
    "stem": "A system is composed of a large number of non-interacting classical particles moving in two dimensions, which individually obey the Hamiltonian\n\n$$\n\\frac{p_x^2+p_y^2}{2m}+\\frac{1}{2}m\\omega^2(x^2+y^2)\n$$\n\nand the system is connected to a heat bath at a temperature $T$.\n\nThe probability of finding a particle within a radius $R$ from the origin is given by",
    "paper_number": 33,
    "options": [
+    "$1-\\frac{m\\omega^2 R^2}{2T}$",
     "$1-\\exp{\\left(-\\frac{m\\omega^2 R^2}{2T}\\right)}$",
-    "$\\exp{\\left(-\\frac{m\\omega^2 R^2}{2T}\\right)}$",
     "$\\text{erf}\\left(\\sqrt{\\frac{m}{2T}}\\omega R\\right)$",
-    "$1-\\frac{m\\omega^2 R^2}{2T}$"
+    "$\\exp{\\left(-\\frac{m\\omega^2 R^2}{2T}\\right)}$"
    ],
-   "answer": 0,
+   "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-tifr/"
+   "source_url": "https://snboseplc.com/classical-statistics-tifr/",
+   "shuffled": "3021"
   },
   {
    "id": "tifr_ph-2020-q34",
@@ -877,17 +906,18 @@
    "stem": "A particle of mass $m$ is confined inside a box with boundaries at $x=\\pm L$. The ground state and the first excited state of this particle are $E_1$ and $E_2$ respectively.\n\nNow a repulsive delta function potential $\\lambda \\delta(x)$ is introduced at the centre of the box where the constant $\\lambda$ satisfies\n\n$$\n0<\\lambda \\ll \\frac{1}{32m}\\left(\\frac{h}{L}\\right)^2\n$$\n\nIf the energies of the new ground state and the new first excited state be denoted as $E_1'$ and $E_2'$ respectively, it follows that",
    "paper_number": 34,
    "options": [
-    "$E_1'>E_1, E_2'>E_2$",
     "$E_1'=E_1, E_2'=E_2$",
     "$E_1'>E_1, E_2'=E_2$",
-    "$E_1'=E_1, E_2'>E_2$"
+    "$E_1'=E_1, E_2'>E_2$",
+    "$E_1'>E_1, E_2'>E_2$"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/"
+   "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/",
+   "shuffled": "1230"
   },
   {
    "id": "tifr_ph-2020-q35",
@@ -902,17 +932,18 @@
    "stem": "Three noninteracting particles whose masses are in the ratio $1:4:16$ are placed together in the same harmonic oscillator potential $V(x)$.\n\nThe degeneracies of the first three energy eigenstates (ordered by increasing energy) will be",
    "paper_number": 35,
    "options": [
-    "$1, 1, 1$",
     "$1, 1, 2$",
+    "$1, 1, 1$",
     "$1, 2, 1$",
     "$1, 2, 2$"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/identical-particles-gate-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/identical-particles-gate-csir-jest-tifr/",
+   "shuffled": "1023"
   },
   {
    "id": "tifr_ph-2020-q36",
@@ -928,8 +959,8 @@
    "paper_number": 36,
    "options": [
     "$R_2$ is decreased slightly",
-    "$R_2$ is increased slightly",
     "$R_c$ is decreased slightly",
+    "$R_2$ is increased slightly",
     "$R_c$ is increased slightly"
    ],
    "answer": 0,
@@ -937,7 +968,8 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/transistor-csir-gate-jest-tifr/"
+   "source_url": "https://snboseplc.com/transistor-csir-gate-jest-tifr/",
+   "shuffled": "0213"
   },
   {
    "id": "tifr_ph-2020-q37",
@@ -952,17 +984,18 @@
    "stem": "A beam of X-rays is incident upon a powder sample of a material which forms simple cubic crystals of lattice constant $5.5$ Angstrom. The maximum wavelength of the X-rays which can produce diffraction from the planes with Miller indices $(0, 0, 5)$ is",
    "paper_number": 37,
    "options": [
-    "$2.2$ Angstrom",
     "$55.0$ Angstrom",
+    "$2.2$ Angstrom",
     "$1.1$ Angstrom",
     "$27.5$ Angstrom"
    ],
-   "answer": 0,
+   "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/crystallography-and-xrd-jest-and-tifr/"
+   "source_url": "https://snboseplc.com/crystallography-and-xrd-jest-and-tifr/",
+   "shuffled": "1023"
   },
   {
    "id": "tifr_ph-2020-q38",
@@ -1002,17 +1035,18 @@
    "stem": "A monochromatic laser beam is incident on a wet piece of filter paper atop a sheet of glass of thickness $d$. The pattern observed on the paper is\nIf the radius of the inner ring observed is $R$, the refractive index of the glass must be\n\n![](img/snbose/21113da320bd.png)",
    "paper_number": 39,
    "options": [
+    "$\\tan{\\left\\{\\sin^{-1}{\\left(\\frac{R}{2d}\\right)}\\right\\}}$",
     "$\\sin{\\left\\{\\tan^{-1}{\\left(\\frac{R}{2d}\\right)}\\right\\}}$",
     "$\\sin{\\left\\{\\tan^{-1}{\\left(\\frac{R}{d}\\right)}\\right\\}}$",
-    "$\\tan{\\left\\{\\sin^{-1}{\\left(\\frac{R}{2d}\\right)}\\right\\}}$",
     "$\\tan{\\left\\{\\sin^{-1}{\\left(\\frac{R}{d}\\right)}\\right\\}}$"
    ],
-   "answer": 0,
+   "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/optics-jest-tifr/"
+   "source_url": "https://snboseplc.com/optics-jest-tifr/",
+   "shuffled": "2013"
   },
   {
    "id": "tifr_ph-2020-q40",
@@ -1027,17 +1061,18 @@
    "stem": "A plane polarised light wave with electric field expressed as\n\n$$\n\\vec{E}(z, t)=E_0 \\hat{j}\\cos{(kz-\\omega t)}\n$$\n\nis incident from the left on the apparatus as sketched below.\nThe apparatus consists of (from left to right) a polariser with transmission axis at $\\pi/4$ w.r.t. the $y$-axis, followed by a quarter-wave plate with fast axis along the $y$-axis, and finally, a polariser with transmission axis at $\\pi/3$ about the $x$-axis.\n\nIf the incident intensity of the wave is $I_0$, what will be the intensity of the light emerging out of the apparatus (on the right)?\n\n![](img/snbose/e28d9dccdccc.png)",
    "paper_number": 40,
    "options": [
-    "$I_0/4$",
     "$I_0/8$",
-    "$3I_0/8$",
-    "$I_0/16$"
+    "$I_0/16$",
+    "$I_0/4$",
+    "$3I_0/8$"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/optics-jest-tifr/"
+   "source_url": "https://snboseplc.com/optics-jest-tifr/",
+   "shuffled": "1302"
   },
   {
    "id": "tifr_ph-2020-q41",
@@ -1052,17 +1087,18 @@
    "stem": "The solution of the differential equation\n\n$$\n\\frac{dy}{dx}=1+\\frac{y}{x}-\\frac{y^2}{x^2}\n$$\n\nfor $x>0$ with the boundary condition $y=0$ at $x=1$, is given by $y(x)=$",
    "paper_number": 41,
    "options": [
-    "$\\frac{x(x^2-1)}{x^2+1}$",
-    "$\\frac{x(x-1)}{x+1}$",
     "$\\frac{x-1}{x+1}$",
-    "$\\frac{x^2-1}{x^2+1}$"
+    "$\\frac{x^2-1}{x^2+1}$",
+    "$\\frac{x(x^2-1)}{x^2+1}$",
+    "$\\frac{x(x-1)}{x+1}$"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
+   "source_url": "https://snboseplc.com/de1-2-jest-tifr/",
+   "shuffled": "2301"
   },
   {
    "id": "tifr_ph-2020-q42",
@@ -1078,16 +1114,17 @@
    "paper_number": 42,
    "options": [
     "$\\frac{\\pi}{8}$",
-    "$\\frac{3\\pi}{8}$",
+    "$\\frac{\\pi}{4}$",
     "$2\\pi$",
-    "$\\frac{\\pi}{4}$"
+    "$\\frac{3\\pi}{8}$"
    ],
    "answer": 0,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/"
+   "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/",
+   "shuffled": "0321"
   },
   {
    "id": "tifr_ph-2020-q43",
@@ -1102,17 +1139,18 @@
    "stem": "A uniform rod of length $\\ell$ and mass $m$ is suspended horizontally from a rigid support by two identical massless springs, each with stiffness constant $k$, as sketched below.\nIf the springs can move only in the vertical direction, the frequency of small oscillations of the rod about equilibrium is given by\n\n![](img/snbose/2cb437da45af.png)",
    "paper_number": 43,
    "options": [
-    "$\\sqrt{2k/m}$ and $\\sqrt{6k/m}$",
+    "$\\sqrt{k/m}$ and $\\sqrt{2\\pi k/m}$",
     "$\\sqrt{2k/m}$ and $\\sqrt{2\\pi k/m}$",
     "$\\sqrt{\\pi k/2m}$ and $\\sqrt{6k/m}$",
-    "$\\sqrt{k/m}$ and $\\sqrt{2\\pi k/m}$"
+    "$\\sqrt{2k/m}$ and $\\sqrt{6k/m}$"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/"
+   "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/",
+   "shuffled": "3120"
   },
   {
    "id": "tifr_ph-2020-q44",
@@ -1128,16 +1166,17 @@
    "paper_number": 44,
    "options": [
     "$q_1\\dot{q}_2-q_2 \\dot{q}_1$",
+    "$2\\pi(q_1^2\\dot{q}_2+q_2^2 \\dot{q}_1$",
     "$q_1\\dot{q}_2+q_2 \\dot{q}_1$",
-    "$\\frac{q_1\\dot{q}_2-q_2 \\dot{q}_1}{q_1^2+q_2^2}$",
-    "$2\\pi(q_1^2\\dot{q}_2+q_2^2 \\dot{q}_1$"
+    "$\\frac{q_1\\dot{q}_2-q_2 \\dot{q}_1}{q_1^2+q_2^2}$"
    ],
    "answer": 0,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/hamiltonian-dynamics-jest-tifr/"
+   "source_url": "https://snboseplc.com/hamiltonian-dynamics-jest-tifr/",
+   "shuffled": "0312"
   },
   {
    "id": "tifr_ph-2020-q45",
@@ -1152,17 +1191,18 @@
    "stem": "Two conducting uncharged spheres of radii $R_1$ and $R_2$ are connected by an infinitesimally thin wire. The centres of the spheres are located at $\\vec{r}_1$ and $\\vec{r}_2$ respectively with respect to the origin $O$. The system is subjected to an uniform external electric field $\\vec{E}_0$.\nIf the wire cannot support a net charge and the two spheres are separated by distance much larger than the radii of each of them, the induced dipole moment in the system would be\n\n![](img/snbose/dce59956b1fa.png)",
    "paper_number": 45,
    "options": [
-    "$4\\pi \\epsilon_0\\frac{R_1 R_2}{R_1+R_2}\\left\\{\\vec{E}_0\\cdot (\\vec{r}_2-\\vec{r}_1)\\right\\}(\\vec{r}_2-\\vec{r}_1)$",
     "$\\frac{1}{4\\pi \\epsilon_0}\\frac{R_1 R_2}{(R_1+R_2)}\\left\\{\\vec{E}_0\\cdot (\\vec{r}_2-\\vec{r}_1)\\right\\}(\\vec{r}_2-\\vec{r}_1)$",
     "$4\\pi \\epsilon_0\\frac{R_1+R_2}{R_1 R_2}\\left\\{\\vec{E}_0\\cdot (\\vec{r}_2-\\vec{r}_1)\\right\\}(\\vec{r}_2-\\vec{r}_1)$",
+    "$4\\pi \\epsilon_0\\frac{R_1 R_2}{R_1+R_2}\\left\\{\\vec{E}_0\\cdot (\\vec{r}_2-\\vec{r}_1)\\right\\}(\\vec{r}_2-\\vec{r}_1)$",
     "zero"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrostatics-tifr/"
+   "source_url": "https://snboseplc.com/electrostatics-tifr/",
+   "shuffled": "1203"
   },
   {
    "id": "tifr_ph-2020-q46",
@@ -1178,16 +1218,17 @@
    "paper_number": 46,
    "options": [
     "$0.26 I_0$",
-    "$0.51 I_0$",
+    "$2.08\\times 10^{-4} I_0$",
     "$0.29\\times 10^{-7} I_0$",
-    "$2.08\\times 10^{-4} I_0$"
+    "$0.51 I_0$"
    ],
    "answer": 0,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
+   "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/",
+   "shuffled": "0321"
   },
   {
    "id": "tifr_ph-2020-q47",
@@ -1203,16 +1244,17 @@
    "paper_number": 47,
    "options": [
     "$-5.1 \\hspace{1mm}\\text{eV}$",
-    "$-5.9 \\hspace{1mm}\\text{eV}$",
     "$-6.8 \\hspace{1mm}\\text{eV}$",
+    "$-5.9 \\hspace{1mm}\\text{eV}$",
     "$-4.4 \\hspace{1mm}\\text{eV}$"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-tifr/"
+   "source_url": "https://snboseplc.com/classical-statistics-tifr/",
+   "shuffled": "0213"
   },
   {
    "id": "tifr_ph-2020-q48",
@@ -1227,17 +1269,18 @@
    "stem": "A square lattice consists of $2N$ sites, of which alternate sites are labeled A and B. An example with $N=6$ is shown on the right. Now, $N$ identical classical particles are distributed over these sites, such that each site can accommodate at most one particle.\nThe fraction of the total number $N$ of particles occupying A sites is denoted $\\alpha$ and the fraction occupying B sites is denoted $\\beta$, so that $\\alpha+\\beta=1$.\n\nIf $\\alpha, \\beta$ are fixed and $N\\gg 1$, the entropy $S$ of the system can be written\n\n![](img/snbose/7ef589cfef38.png)",
    "paper_number": 48,
    "options": [
-    "$S=-2Nk_B T(\\alpha\\ln{\\alpha}+\\beta\\ln{\\beta})$",
-    "$S=2Nk_B T(\\alpha\\ln{\\alpha}+\\beta\\ln{\\beta})$",
+    "$S=2Nk_B T(\\alpha\\ln{\\alpha}-\\beta\\ln{\\beta})$",
     "$S=-2Nk_B T(\\alpha\\ln{\\alpha}-\\beta\\ln{\\beta})$",
-    "$S=2Nk_B T(\\alpha\\ln{\\alpha}-\\beta\\ln{\\beta})$"
+    "$S=-2Nk_B T(\\alpha\\ln{\\alpha}+\\beta\\ln{\\beta})$",
+    "$S=2Nk_B T(\\alpha\\ln{\\alpha}+\\beta\\ln{\\beta})$"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-tifr/"
+   "source_url": "https://snboseplc.com/classical-statistics-tifr/",
+   "shuffled": "3201"
   },
   {
    "id": "tifr_ph-2020-q49",
@@ -1253,16 +1296,17 @@
    "paper_number": 49,
    "options": [
     "$\\psi(x)$",
+    "$\\frac{2\\pi}{\\omega}\\psi(x)$",
     "$-\\psi(x)$",
-    "$-\\pi \\psi(x)$",
-    "$\\frac{2\\pi}{\\omega}\\psi(x)$"
+    "$-\\pi \\psi(x)$"
    ],
-   "answer": 1,
+   "answer": 2,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/"
+   "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/",
+   "shuffled": "0312"
   },
   {
    "id": "tifr_ph-2020-q50",
@@ -1277,17 +1321,18 @@
    "stem": "A spin-$2$ nucleus absorbs a spin-$1/2$ electron and is then observed to decay to a stable nucleus in two stages, recoiling against an emitted invisible particle in the first stage and against an emitted spin-$1$ photon in the second stage. If the stable nucleus is spinless, then the spin of the invisible particle is",
    "paper_number": 50,
    "options": [
-    "$3/2$ or $5/2$",
-    "$3/2$",
     "$1/2$ or $3/2$",
-    "$1/2$"
+    "$3/2$",
+    "$1/2$",
+    "$3/2$ or $5/2$"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/particle-physics-tifr/"
+   "source_url": "https://snboseplc.com/particle-physics-tifr/",
+   "shuffled": "2130"
   },
   {
    "id": "tifr_ph-2020-q51",
@@ -1303,16 +1348,17 @@
    "paper_number": 51,
    "options": [
     "$1/8$",
+    "$1/4$",
     "$1/7$",
-    "$2/7$",
-    "$1/4$"
+    "$2/7$"
    ],
    "answer": 0,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
+   "source_url": "https://snboseplc.com/op-amp-jest-tifr/",
+   "shuffled": "0312"
   },
   {
    "id": "tifr_ph-2020-q52",
@@ -1327,17 +1373,18 @@
    "stem": "The figure below shows a carrier frequency $4 \\hspace{1mm}\\text{kHz}$ being amplitude-modulated by a sine wave signal.\nIn order to transmit the signal (without distortion) the minimum bandwidth needed would be\n\n![](img/snbose/c442ab85c779.png)",
    "paper_number": 52,
    "options": [
-    "$8 \\hspace{1mm}\\text{kHz}$",
+    "$6 \\hspace{1mm}\\text{kHz}$",
     "$2 \\hspace{1mm}\\text{kHz}$",
-    "$4 \\hspace{1mm}\\text{kHz}$",
-    "$6 \\hspace{1mm}\\text{kHz}$"
+    "$8 \\hspace{1mm}\\text{kHz}$",
+    "$4 \\hspace{1mm}\\text{kHz}$"
    ],
    "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
+   "source_url": "https://snboseplc.com/other-ckts-jest-tifr/",
+   "shuffled": "3102"
   },
   {
    "id": "tifr_ph-2020-q53",
@@ -1377,17 +1424,18 @@
    "stem": "Two atomic nuclei A and B have masses such that $m(B)=2m(A)$. In the laboratory frame, the nucleus B is kept stationary, while the nucleus A is given a kinetic energy $300 \\hspace{1mm}\\text{MeV}$ and made to collide with B. It is found that the two nuclei fuse to form a compound nucleus C.\n\nIf the $Q$-value of the reaction is $−30 \\hspace{1mm}\\text{MeV}$, the excitation energy of the compound nucleus can be estimated as",
    "paper_number": 54,
    "options": [
-    "$81 \\hspace{1mm}\\text{MeV}$",
+    "$270 \\hspace{1mm}\\text{MeV}$",
     "$170 \\hspace{1mm}\\text{MeV}$",
-    "$330 \\hspace{1mm}\\text{MeV}$",
-    "$270 \\hspace{1mm}\\text{MeV}$"
+    "$81 \\hspace{1mm}\\text{MeV}$",
+    "$330 \\hspace{1mm}\\text{MeV}$"
    ],
    "answer": 1,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/particle-physics-tifr/"
+   "source_url": "https://snboseplc.com/particle-physics-tifr/",
+   "shuffled": "3102"
   },
   {
    "id": "tifr_ph-2020-q55",
@@ -1403,16 +1451,17 @@
    "paper_number": 55,
    "options": [
     "$\\pi^{0}\\to \\gamma+\\gamma$",
+    "$n^{0}\\to p^{+}+e^{-}+\\bar{\\nu}_e$",
     "$K^{0}\\to \\pi^{+}+\\pi^{-}+\\pi^{0}$",
-    "$\\mu^{-}\\to e^{-}+\\nu_{e}+\\bar{\\nu}_{\\mu}$",
-    "$n^{0}\\to p^{+}+e^{-}+\\bar{\\nu}_e$"
+    "$\\mu^{-}\\to e^{-}+\\nu_{e}+\\bar{\\nu}_{\\mu}$"
    ],
-   "answer": 2,
+   "answer": 3,
    "solution": "",
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/particle-physics-tifr/"
+   "source_url": "https://snboseplc.com/particle-physics-tifr/",
+   "shuffled": "0312"
   }
  ]
 }

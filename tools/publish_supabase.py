@@ -24,7 +24,7 @@ PAGE = 1000  # Supabase caps a response at 1000 rows
 FREE_MOCKS_PER_EXAM = 2
 FREE_QUESTIONS_PER_CHAPTER = 2
 # Review/scrape bookkeeping the site never reads from the database (~13 MB of the 500 MB Free-plan quota). Not published.
-DROP_FIELDS = {"verification", "reviewed", "auto_tag", "tag_margin", "tag_signal", "blind_check", "title_agrees", "scan"}
+DROP_FIELDS = {"verification", "reviewed", "auto_tag", "tag_margin", "tag_signal", "blind_check", "title_agrees", "scan", "shuffled"}  # shuffled: tools/reshuffle.py's permutation, build bookkeeping only
 
 
 def load_env():
