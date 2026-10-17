@@ -169,15 +169,11 @@ export function LearnView() {
   const pdfName = sheetFileName(name, section.name, ch, 'pdf')
 
   return (
-    <div className="grid" style={{ gap: 16 }}>
-      <nav className="learn-crumbs" aria-label="Breadcrumb">
-        <Link to={`/learn/${d.exam}`}>Learn</Link><span aria-hidden="true">›</span><span>{name}</span><span aria-hidden="true">›</span><span>{section.name}</span>
-      </nav>
+    <div className="grid" style={{ gap: 12 }}>
       <div className="learn-head">
         <div>
-          <span className="eyebrow">Chapter {pad(ch.no)} · {section.name}</span>
           <h1 className="h-page">{ch.name}</h1>
-          <p className="muted">{sheet.pages} pages · {sheet.formulas} formula cards · free to read and download</p>
+          <p className="muted">Chapter {pad(ch.no)} · {section.name} · {sheet.pages} pages · {sheet.formulas} formula cards · free to read and download</p>
         </div>
         <div className="learn-acts">
           <a className="btn primary" href={learnUrl(sheet.pdf)} download={pdfName}>Download PDF <small>{fmtBytes(sheet.pdfBytes)}</small></a>

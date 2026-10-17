@@ -122,6 +122,18 @@ export default function SheetReader({ pdf, title, subtitle, fileName, backTo, to
     if (b.offsetTop < r.scrollTop + 8 || b.offsetTop + b.offsetHeight > r.scrollTop + r.clientHeight - 8) r.scrollTop = b.offsetTop - 14
   }, [page, n])
 
+  // on desktop the wheel scrolls the pages once the pointer is over them, so bring the reader up under the sticky header on arrival instead of leaving half of it below the fold
+  useEffect(() => {
+    const head = () => document.querySelector('.app-top')?.getBoundingClientRect().height ?? 56
+    const place = () => root.current?.style.setProperty('--lr-hdr', `${head()}px`) // the header wraps taller on tablets, and the frame is sized to what is left
+    place(); window.addEventListener('resize', place)
+    if (!matchMedia('(max-width:700px)').matches) {
+      const top = root.current?.getBoundingClientRect().top
+      if (top !== undefined && top > head() + 8) window.scrollBy({ top: top - head() - 8 })
+    }
+    return () => window.removeEventListener('resize', place)
+  }, [])
+
   // fit-to-width follows the pane (rail hidden, window resized, full screen); a manual zoom level stays
   useEffect(() => {
     const el = scroller.current

@@ -2013,7 +2013,7 @@ html[lang=hi] body{font-family:'Instrument Sans','Noto Sans Devanagari',system-u
 @media (max-width:480px){.learn-acts{width:100%}.learn-acts .btn{flex:1}.learn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.learn-card{padding:10px}}
 
 /* ---------- Learn reader (components/SheetReader.tsx): pdf.js pages. Desktop = thumbnails | pages | contents; <=1000px the side panes become a bottom sheet; phones (<=700px) get a full-screen reader. Tokens only; the sheet pages stay paper-white. ---------- */
-.lr{position:relative;display:flex;flex-direction:column;height:clamp(520px,calc(100svh - 230px),1100px);background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lr{position:relative;display:flex;flex-direction:column;height:max(440px,calc(100svh - var(--lr-hdr,56px) - 16px));background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .lr.full,.lr:fullscreen{position:fixed;inset:0;z-index:61;height:auto;border:0;border-radius:0}
 .lr-top,.lr-pill,.lr-tabs,.lr-scrim{display:none}
 .lr-ib{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;padding:0;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:8px;text-decoration:none;cursor:pointer}
