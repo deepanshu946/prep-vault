@@ -1,5 +1,5 @@
 // Tiny DevTools-protocol helper (headless Chrome, no extension): open a URL with an emulated viewport, run code against the live page.
-//   const page = await openPage(url, { width: 390, scheme: 'dark', wait: '.learn-view' }); await page.eval('document.title'); await page.close()
+//   const page = await openPage(url, { width: 390, scheme: 'dark', wait: '.lr' }); await page.eval('document.title'); await page.close()
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'

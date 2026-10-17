@@ -62,3 +62,10 @@ export const fmtBytes = (n: number) => (n >= 1 << 20 ? `${(n / (1 << 20)).toFixe
 /** A readable file name for a download: "Prep Vault - JEE Main - Physics - 02 Kinematics.pdf". */
 export const sheetFileName = (exam: string, subject: string, c: { no: number; name: string }, ext: string) =>
   `Prep Vault - ${exam} - ${subject} - ${String(c.no).padStart(2, '0')} ${c.name.replace(/[\\/:*?"<>|]/g, '')}.${ext}`
+
+export const ZOOM_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4]
+/** The next zoom level above (dir 1) or below (dir -1) the current scale; stays at the ends. */
+export function zoomStep(scale: number, dir: 1 | -1): number {
+  const next = dir > 0 ? ZOOM_STEPS.find((z) => z > scale + 0.01) : [...ZOOM_STEPS].reverse().find((z) => z < scale - 0.01)
+  return next ?? ZOOM_STEPS[dir > 0 ? ZOOM_STEPS.length - 1 : 0]
+}

@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { ErrorState, Loading, examSections, shortName } from '../components/ui'
 import { chapterMatch, fetchLearn, fmtBytes, learnSections, learnUrl, neighbours, sheetFileName, type LearnChapter, type LearnManifest, type LearnSection } from '../lib/learn'
+
+const SheetReader = lazy(() => import('../components/SheetReader'))
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -131,7 +133,7 @@ function SheetCard({ exam, examName, section, c, hit }: { exam: string; examName
   )
 }
 
-/** /learn/:exam/:subject/:chapter: the sheet page by page, a topic list that jumps to a page, and the downloads. */
+/** /learn/:exam/:subject/:chapter: the sheet as a PDF reader (pages, zoom, search, contents) and the downloads. */
 export function LearnView() {
   const { exam: ex = '', subject = '', chapter = '' } = useParams()
   const d = useLearnData(ex)
@@ -139,23 +141,9 @@ export function LearnView() {
   const section = d.sections.find((s) => s.chapters.some((c) => c.subject === subject && c.id === chapter))
   const ch = section?.chapters.find((c) => c.subject === subject && c.id === chapter)
   const sheet = ch?.sheet
-  const n = sheet?.images.length ?? 0
-  const page = n ? Math.min(Math.max((parseInt(sp.get('p') ?? '1', 10) || 1) - 1, 0), n - 1) : 0
+  const page = Math.max((parseInt(sp.get('p') ?? '1', 10) || 1) - 1, 0)
   useTitle(ch ? `${ch.name} cheat sheet` : 'Cheat sheet')
   const go = (i: number) => setSp(i === 0 ? {} : { p: String(i + 1) }, { replace: true, preventScrollReset: true })
-
-  // arrow keys turn pages (not while typing), and the neighbouring pages are fetched ahead of the click
-  useEffect(() => {
-    if (!sheet) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test((e.target as HTMLElement)?.tagName ?? '')) return
-      if (e.key === 'ArrowRight' && page < n - 1) go(page + 1)
-      if (e.key === 'ArrowLeft' && page > 0) go(page - 1)
-    }
-    window.addEventListener('keydown', onKey)
-    for (const i of [page - 1, page + 1]) if (sheet.images[i]) new Image().src = learnUrl(sheet.images[i])
-    return () => window.removeEventListener('keydown', onKey)
-  }, [sheet, page]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (d.err) return <ErrorState title="The cheat sheet didn't load" message="Check your connection and try again." onRetry={d.retry} />
   if (!d.tax || !d.m) return <Loading what="Loading the cheat sheet" />
@@ -167,10 +155,7 @@ export function LearnView() {
     </div>
   )
   const name = shortName(d.tax, d.exam), { prev, next } = neighbours(section, ch.key)
-  const alt = `${ch.name}, page ${page + 1} of ${n}`
-  // the contents list marks what is on this page: topics that start here, or the one still running from an earlier page
-  const here = sheet.topics.filter(([, p]) => p === page + 1).map(([t]) => t)
-  const running = here.length ? [] : [[...sheet.topics].reverse().find(([, p]) => p <= page + 1)?.[0]]
+  const pdfName = sheetFileName(name, section.name, ch, 'pdf')
 
   return (
     <div className="grid" style={{ gap: 16 }}>
@@ -181,53 +166,32 @@ export function LearnView() {
         <div>
           <span className="eyebrow">Chapter {pad(ch.no)} · {section.name}</span>
           <h1 className="h-page">{ch.name}</h1>
-          <p className="muted">{sheet.pages} pages · {sheet.formulas} formula cards · updated {sheet.updated} · free to read and download</p>
+          <p className="muted">{sheet.pages} pages · {sheet.formulas} formula cards · free to read and download</p>
         </div>
         <div className="learn-acts">
-          <a className="btn primary" href={learnUrl(sheet.pdf)} download={sheetFileName(name, section.name, ch, 'pdf')}>Download PDF <small>{fmtBytes(sheet.pdfBytes)}</small></a>
+          <a className="btn primary" href={learnUrl(sheet.pdf)} download={pdfName}>Download PDF <small>{fmtBytes(sheet.pdfBytes)}</small></a>
           <a className="btn" href={learnUrl(sheet.zip)} download={sheetFileName(name, section.name, ch, 'zip')}>Page images <small>{fmtBytes(sheet.zipBytes)}</small></a>
         </div>
       </div>
 
-      <div className="learn-view">
-        <div className="learn-reader">
-          <div className="learn-page"><img src={learnUrl(sheet.images[page])} alt={alt} width="910" height="1287" /></div>
-          <div className="learn-pager">
-            <button className="btn sm" disabled={page === 0} onClick={() => go(page - 1)}>← Previous</button>
-            <span className="mono fine" aria-live="polite">Page {page + 1} of {n}</span>
-            <button className="btn sm" disabled={page === n - 1} onClick={() => go(page + 1)}>Next →</button>
-          </div>
-          <div className="learn-strip" role="group" aria-label="Pages">
-            {sheet.images.map((src, i) => (
-              <button key={src} className={i === page ? 'on' : ''} aria-label={`Page ${i + 1}`} aria-current={i === page ? 'page' : undefined} onClick={() => go(i)}>
-                <img src={learnUrl(src)} alt="" loading="lazy" width="72" height="102" />
-              </button>
-            ))}
-          </div>
-          <a className="fine learn-full" href={learnUrl(sheet.images[page])} target="_blank" rel="noopener noreferrer">Open this page full size ↗</a>
-        </div>
-
-        <aside className="learn-side">
-          <div className="card learn-toc">
-            <h3>In this sheet</h3>
-            <ol>
-              {sheet.topics.map(([t, p], i) => (
-                <li key={`${t}-${i}`}><button className={here.includes(t) || running.includes(t) ? 'on' : ''} aria-current={here.includes(t) || running.includes(t) ? 'true' : undefined} onClick={() => go(p - 1)}><span>{t}</span><span className="mono fine">p. {p}</span></button></li>
-              ))}
-            </ol>
-          </div>
-          {sheet.refs.length > 0 && (
-            <div className="card learn-refs"><h3>Read alongside</h3><div className="chips">{sheet.refs.map((r) => <span key={r} className="chip">{r}</span>)}</div></div>
+      <Suspense fallback={<Loading what="Opening the sheet" />}>
+        <SheetReader
+          key={ch.key} pdf={learnUrl(sheet.pdf)} title={ch.name} subtitle={`${name} · ${section.name}`} fileName={pdfName} backTo={`/learn/${d.exam}`}
+          topics={sheet.topics} page={page} onPage={go}
+          side={(
+            <>
+              {sheet.refs.length > 0 && <div className="learn-refs"><h3>Read alongside</h3><div className="chips">{sheet.refs.map((r) => <span key={r} className="chip">{r}</span>)}</div></div>}
+              <div className="learn-next">
+                <Link className="btn primary" to={`/practice/${subject}/${chapter}`}>Practice this chapter →</Link>
+                <div className="learn-nav">
+                  {prev ? <Link className="btn sm ghost" to={`/learn/${d.exam}/${prev.subject}/${prev.id}`}>← {prev.name}</Link> : <span />}
+                  {next ? <Link className="btn sm ghost" to={`/learn/${d.exam}/${next.subject}/${next.id}`}>{next.name} →</Link> : <span />}
+                </div>
+              </div>
+            </>
           )}
-          <div className="card learn-next">
-            <Link className="btn primary" to={`/practice/${subject}/${chapter}`}>Practice this chapter →</Link>
-            <div className="learn-nav">
-              {prev ? <Link className="btn sm ghost" to={`/learn/${d.exam}/${prev.subject}/${prev.id}`}>← {prev.name}</Link> : <span />}
-              {next ? <Link className="btn sm ghost" to={`/learn/${d.exam}/${next.subject}/${next.id}`}>{next.name} →</Link> : <span />}
-            </div>
-          </div>
-        </aside>
-      </div>
+        />
+      </Suspense>
     </div>
   )
 }

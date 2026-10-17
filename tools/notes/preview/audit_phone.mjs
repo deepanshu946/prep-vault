@@ -91,15 +91,17 @@ for (const [w, scheme, theme] of [[360, 'light'], [390, 'dark'], [440, 'light', 
   }
 }
 
-// ---------- 4. the Learn viewer on a phone ----------
-p = await open('/learn/jee_main/phy/kinematics', { ready: '.learn-view' })
+// ---------- 4. the Learn reader on a phone (full-screen pdf.js reader: top bar, floating pill, bottom sheets) ----------
+p = await open('/learn/jee_main/phy/kinematics', { ready: '.lr' })
 try {
-  const m = await p.eval(`(() => { const img = document.querySelector('.learn-page img').getBoundingClientRect(), acts = [...document.querySelectorAll('.learn-acts a')].map(a => Math.round(a.getBoundingClientRect().width)); return { imgW: Math.round(img.width), vw: innerWidth, acts, strip: !!document.querySelector('.learn-strip'), toc: !!document.querySelector('.learn-toc') } })()`)
-  check('viewer: page image fills the phone width and the downloads are tappable', m.imgW >= m.vw - 40 && m.acts.every((w) => w > 120), JSON.stringify(m))
-  await p.eval(`document.querySelector('.learn-pager .btn:last-child').click()`); await p.sleep(400)
-  check('viewer: Next turns the page and the URL follows', (await p.eval('location.search')) === '?p=2')
+  await p.until(`document.querySelectorAll('.lr .page canvas').length > 0`, 80); await p.sleep(500)
+  const m = await p.eval(`(() => { const g = document.querySelector('.lr .page').getBoundingClientRect(), pill = document.querySelector('.lr-pill > div').getBoundingClientRect(), sc = document.querySelector('.lr-scroll'); return { pageW: Math.round(g.width), vw: innerWidth, pillOk: pill.left >= 0 && pill.right <= innerWidth, sideways: sc.scrollWidth > sc.clientWidth + 1, tap: [...document.querySelectorAll('.lr-pill .lr-ib, .lr-top .lr-ib')].every((b) => b.getBoundingClientRect().width >= 43) } })()`)
+  check('reader: page fills the phone width, controls are 44px targets and the pill fits', m.pageW <= m.vw && m.pageW >= m.vw - 40 && m.pillOk && !m.sideways && m.tap, JSON.stringify(m))
+  await p.eval(`document.querySelector('.lr-pill [aria-label="Next page"]').click()`); await p.sleep(700)
+  check('reader: Next turns the page and the URL follows', (await p.eval('location.search')) === '?p=2')
+  await p.eval(`document.querySelector('.lr-pill [aria-label="Contents and pages"]').click()`); await p.sleep(400)
   await p.eval(`document.querySelector('.learn-next .learn-nav a:last-child').click()`); await p.sleep(900)
-  check('viewer: next chapter opens at its top', (await p.eval('location.pathname')) === '/learn/jee_main/phy/laws-of-motion' && (await p.eval('Math.round(scrollY)')) === 0)
+  check('reader: next chapter opens from the contents sheet', (await p.eval('location.pathname')) === '/learn/jee_main/phy/laws-of-motion')
 } finally { await p.close() }
 
 // ---------- 5. desktop regressions: phone-only rules must not leak ----------
