@@ -17,7 +17,7 @@ export interface LearnChapter { key: string; subject: string; id: string; name: 
 export interface LearnSection { id: string; name: string; chapters: LearnChapter[]; ready: number }
 
 /** Files live under /learn/ on the site itself (static, same origin, so the download attribute works). */
-export const learnUrl = (path: string) => `/learn/${path}`
+export const learnUrl = (path: string) => `/learn/${encodeURI(path)}`
 
 let cached: Promise<LearnManifest> | null = null
 /** The manifest is small and fetched once per visit; a failed fetch is not cached so a retry can succeed. */

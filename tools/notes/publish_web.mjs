@@ -1,15 +1,16 @@
 // Export every finished sheet to the site:   node tools/notes/publish_web.mjs [--only phy/kinematics,phy/gravitation]
 // For each tools/notes/sheets/<subject>-<chapter>.mjs it writes, under web/public/learn/jee_main/:
-//   <subject>-<chapter>.pdf            the downloadable sheet
-//   <subject>-<chapter>-pages.zip      the page images, for "download as images"
+//   Prep-Vault-JEE-Main-<Subject>-<NN>-<Chapter>.pdf   the downloadable sheet (readable, so it is saved under a good name even where the download attribute is ignored)
+//   ...-pages.zip                      the page images, for "download as images"
 //   <subject>-<chapter>/p-N.jpg        page images shown in the viewer (page 1 is the cover), and thumb.jpg for the hub card
 // and web/public/learn/index.json: the manifest the Learn tab reads (title, pages, topics with page numbers, colours, file paths, sizes).
 // The sheets are free for everyone: they are plain static files, there is no paywall or sign-in around them.
 import fs from 'node:fs'
 import path from 'node:path'
+import os from 'node:os'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { writeHtml, printPdf, HERE } from './render.mjs'
+import { writeHtml, printPdf, readableName, HERE } from './render.mjs'
 import { THEMES } from './themes.mjs'
 import { allChapters } from './sheetlib.mjs'
 
@@ -40,15 +41,21 @@ for (const id of ids) {
   const pages = Number(execFileSync('pdfinfo', [pdfPath], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/)[1])
   if (pages !== b.total) throw new Error(`${id}: the PDF has ${pages} pages but the sheet defines ${b.total}; run build_sheet.mjs and fix the overflow first`)
 
-  const pdf = path.join(dir, `${name}.pdf`), imgs = path.join(dir, name)
+  const nice = readableName(sheet.meta).replace(/\s*&\s*/g, ' and ').replace(/\s+-\s+|\s+/g, '-')
+  const pdf = path.join(dir, `${nice}.pdf`), imgs = path.join(dir, name)
+  fs.rmSync(path.join(dir, `${name}.pdf`), { force: true }); fs.rmSync(path.join(dir, `${name}-pages.zip`), { force: true })
   fs.rmSync(imgs, { recursive: true, force: true }); fs.mkdirSync(imgs, { recursive: true })
   fs.copyFileSync(pdfPath, pdf)
   execFileSync('pdftoppm', ['-r', '110', '-jpeg', '-jpegopt', 'quality=82', pdfPath, path.join(imgs, 'p')])
   execFileSync('pdftoppm', ['-r', '36', '-jpeg', '-jpegopt', 'quality=72', '-f', '1', '-l', '1', '-singlefile', pdfPath, path.join(imgs, 'thumb')])
   const files = fs.readdirSync(imgs).filter((f) => /^p-\d+\.jpg$/.test(f)).sort((a, c) => parseInt(a.slice(2)) - parseInt(c.slice(2)))
-  const zip = path.join(dir, `${name}-pages.zip`)
+  const zip = path.join(dir, `${nice}-pages.zip`)
   fs.rmSync(zip, { force: true })
-  execFileSync('zip', ['-qj', zip, ...files.map((f) => path.join(imgs, f))])
+  // inside the zip every image carries the chapter name, so a folder of pages from several chapters stays sorted
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'sheet-'))
+  const staged = files.map((f) => { const to = path.join(stage, `${readableName(sheet.meta)} - page ${parseInt(f.slice(2))}.jpg`); fs.copyFileSync(path.join(imgs, f), to); return to })
+  execFileSync('zip', ['-qj', zip, ...staged])
+  fs.rmSync(stage, { recursive: true })
 
   const t = THEMES[theme]
   sheets[id] = {
