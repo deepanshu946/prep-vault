@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { doc } from './base.mjs'
 import { coverB, COVER_CSS } from './covers.mjs'
+import { EXTRA_CSS } from './blocks.mjs'
 import { loadSheet, build } from './sheetlib.mjs'
 
 export const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -22,7 +23,7 @@ export async function writeHtml(id, { theme, probe = '' } = {}) {
   const b = build(sheet, th)
   const name = id.replace('/', '-'), htmlPath = path.join(OUT, `${name}.html`)
   const m = sheet.meta
-  fs.writeFileSync(htmlPath, doc(`${readableName(m)}`.replace(/&/g, '&amp;'), [coverB(th, b.cover), ...b.pages].join('')).replace('</style>', `${COVER_CSS}</style>`).replace('</body>', `${probe}</body>`))
+  fs.writeFileSync(htmlPath, doc(`${readableName(m)}`.replace(/&/g, '&amp;'), [coverB(th, b.cover), ...b.pages].join('')).replace('</style>', `${COVER_CSS}${EXTRA_CSS}</style>`).replace('</body>', `${probe}</body>`))
   return { sheet, theme: th, b, name, htmlPath, pdfPath: path.join(OUT, `${name}.pdf`) }
 }
 

@@ -1,11 +1,13 @@
 ---
 name: notes-write-sheet
-description: Turn a chapter research brief into a finished formula and concept sheet module (tools/notes/sheets/*.mjs) that builds to a 4 to 5 page A4 PDF, with the build and check command. Use when writing or revising the content of a cheat sheet for the Learn tab.
+description: Turn a chapter research brief into a finished formula and concept sheet module (tools/notes/sheets/*.mjs) that builds to an A4 PDF (long concept sheets from sheet 10 on, see tools/notes/HANDOFF.md), with the build and check command. Use when writing or revising the content of a cheat sheet for the Learn tab.
 ---
 
 # Writing a chapter sheet
 
 Input: the brief `content/learn/research/jee_main/<subject>/<chapter>.md` (format in `content/learn/research/BRIEF_SPEC.md`). Output: `tools/notes/sheets/<subject>-<chapter>.mjs`, e.g. `phy-laws-of-motion.mjs`, `chem-goc.mjs`, `math-integral-calculus.mjs` (subject ids `phy`, `chem`, `math`; chapter id exactly as in `python3 tools/notes/outline.py jee_main --md`). The finished reference is **`tools/notes/sheets/phy-kinematics.mjs`**: match its depth, density and tone. Colours, covers and the page frame belong to `notes-pdf-design`; this skill is about content.
+
+## NEW FORMAT (sheet 10 onwards): read `tools/notes/HANDOFF.md` section "Long concept sheets" first. It replaces the 3-to-4-page shape below: write concept-first, as long as the chapter needs, with `blocks.mjs`/`figlib.mjs`, automatic pagination and the box budget (at most one row of two boxes per section). Everything else in this skill (contract, accuracy, KaTeX gotchas, no PYQ numbers) still applies.
 
 ## Contract
 ```js
