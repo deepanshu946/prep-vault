@@ -6,7 +6,7 @@
   "paper": "2012",
   "label": "2012",
   "duration_min": 180,
-  "total_marks": 79.0,
+  "total_marks": 100.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -18,6 +18,11 @@
     "id": "PH",
     "name": "Physics (PH)",
     "type": "mcq"
+   },
+   {
+    "id": "GA",
+    "name": "General Aptitude (GA)",
+    "type": "mcq"
    }
   ],
   "negative_fraction": {
@@ -26,7 +31,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 52 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 65 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 51). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -211,31 +216,6 @@
    "number": 8,
    "section": "PH",
    "subject": "phy",
-   "chapter": "msc-quantum-mechanics",
-   "subtopic": "one-dimensional-potentials-tunnelling-and-box",
-   "type": "mcq",
-   "marks": 1.0,
-   "negative": 0.3333,
-   "stem": "A particle is constrained to move in a truncated harmonic potential well ($x>0$) as shown in the figure. Which one of the following statements is CORRECT?\n\n$$\nV(x) =\n\\begin{cases}\n\\infty & x < 0 \\\\\n\\frac{1}{2} k x^2 & x \\ge 0\n\\end{cases}\n$$",
-   "paper_number": 9,
-   "options": [
-    "The parity of the first excited state is even",
-    "The parity of the ground state is even",
-    "The ground state energy is $\\frac{1}{2}\\hbar \\omega$",
-    "The first excited state energy is $\\frac{7}{2}\\hbar \\omega$"
-   ],
-   "answer": 3,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho/"
-  },
-  {
-   "id": "gate_ph-2012-q09",
-   "number": 9,
-   "section": "PH",
-   "subject": "phy",
    "chapter": "msc-nuclear-particle",
    "subtopic": "accelerators-and-detectors",
    "type": "mcq",
@@ -257,8 +237,8 @@
    "source_url": "https://snboseplc.com/nuclear-decay-and-other-topics-gate-csir/"
   },
   {
-   "id": "gate_ph-2012-q10",
-   "number": 10,
+   "id": "gate_ph-2012-q09",
+   "number": 9,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -282,8 +262,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2012-q11",
-   "number": 11,
+   "id": "gate_ph-2012-q10",
+   "number": 10,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -307,8 +287,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-gate/"
   },
   {
-   "id": "gate_ph-2012-q12",
-   "number": 12,
+   "id": "gate_ph-2012-q11",
+   "number": 11,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -332,8 +312,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-gate/"
   },
   {
-   "id": "gate_ph-2012-q13",
-   "number": 13,
+   "id": "gate_ph-2012-q12",
+   "number": 12,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -357,8 +337,8 @@
    "source_url": "https://snboseplc.com/central-force-problem-csir-gate/"
   },
   {
-   "id": "gate_ph-2012-q14",
-   "number": 14,
+   "id": "gate_ph-2012-q13",
+   "number": 13,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -384,8 +364,8 @@
    "flag": "Key on the source page: 'Option Marks to All' (no single correct option)."
   },
   {
-   "id": "gate_ph-2012-q15",
-   "number": 15,
+   "id": "gate_ph-2012-q14",
+   "number": 14,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -409,8 +389,8 @@
    "source_url": "https://snboseplc.com/molecular-physics-csir-gate-jest-tifr/"
   },
   {
-   "id": "gate_ph-2012-q16",
-   "number": 16,
+   "id": "gate_ph-2012-q15",
+   "number": 15,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -434,8 +414,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-gate/"
   },
   {
-   "id": "gate_ph-2012-q17",
-   "number": 17,
+   "id": "gate_ph-2012-q16",
+   "number": 16,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -459,8 +439,8 @@
    "source_url": "https://snboseplc.com/identical-particles-gate-csir-jest-tifr/"
   },
   {
-   "id": "gate_ph-2012-q18",
-   "number": 18,
+   "id": "gate_ph-2012-q17",
+   "number": 17,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -484,8 +464,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2012-q19",
-   "number": 19,
+   "id": "gate_ph-2012-q18",
+   "number": 18,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -509,8 +489,8 @@
    "source_url": "https://snboseplc.com/op-amp-csir-gate/"
   },
   {
-   "id": "gate_ph-2012-q20",
-   "number": 20,
+   "id": "gate_ph-2012-q19",
+   "number": 19,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -534,8 +514,8 @@
    "source_url": "https://snboseplc.com/particle-physics-gate/"
   },
   {
-   "id": "gate_ph-2012-q21",
-   "number": 21,
+   "id": "gate_ph-2012-q20",
+   "number": 20,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -559,8 +539,8 @@
    "source_url": "https://snboseplc.com/small-oscillations-csir-gate/"
   },
   {
-   "id": "gate_ph-2012-q22",
-   "number": 22,
+   "id": "gate_ph-2012-q21",
+   "number": 21,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -582,6 +562,31 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/quantum-statistics-gate/"
+  },
+  {
+   "id": "gate_ph-2012-q22",
+   "number": 22,
+   "section": "PH",
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "one-dimensional-potentials-tunnelling-and-box",
+   "type": "mcq",
+   "marks": 1.0,
+   "negative": 0.3333,
+   "stem": "A particle is constrained to move in a truncated harmonic potential well ($x>0$) as shown in the figure. Which one of the following statements is CORRECT?\n\n$$\nV(x) =\n\\begin{cases}\n\\infty & x < 0 \\\\\n\\frac{1}{2} k x^2 & x \\ge 0\n\\end{cases}\n$$",
+   "paper_number": 24,
+   "options": [
+    "The parity of the first excited state is even",
+    "The parity of the ground state is even",
+    "The ground state energy is $\\frac{1}{2}\\hbar \\omega$",
+    "The first excited state energy is $\\frac{7}{2}\\hbar \\omega$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho/"
   },
   {
    "id": "gate_ph-2012-q23",
@@ -1038,31 +1043,6 @@
    "number": 41,
    "section": "PH",
    "subject": "phy",
-   "chapter": "msc-classical-mechanics",
-   "subtopic": "lagrangian-formulation-and-variational-principle",
-   "type": "mcq",
-   "marks": 2.0,
-   "negative": 0.6667,
-   "stem": "A bead of mass $m$ can slide without friction along a massless rod kept at $45^{\\circ}$ with the vertical as shown in the figure. The rod is rotating about the vertical axis with a constant angular speed $\\omega$. At any instant, $r$ is the distance of the bead from the origin. The momentum conjugate to $r$ is\n\n![](img/snbose/f00efbc8b6a1.png)",
-   "paper_number": 42,
-   "options": [
-    "$m\\dot{r}$",
-    "$\\frac{1}{\\sqrt{2}}m\\dot{r}$",
-    "$\\frac{1}{2}m\\dot{r}$",
-    "$\\sqrt{2}m\\dot{r}$"
-   ],
-   "answer": 0,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/lagrangian-dynamics-csir-gate/"
-  },
-  {
-   "id": "gate_ph-2012-q42",
-   "number": 42,
-   "section": "PH",
-   "subject": "phy",
    "chapter": "msc-math-physics",
    "subtopic": "vector-calculus-and-curvilinear-coordinates",
    "type": "mcq",
@@ -1084,8 +1064,8 @@
    "source_url": "https://snboseplc.com/vector-calculus-gate-csir-jest-tifr/"
   },
   {
-   "id": "gate_ph-2012-q43",
-   "number": 43,
+   "id": "gate_ph-2012-q42",
+   "number": 42,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -1107,6 +1087,31 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/complex-analysis-gate-csir/"
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "angular-momentum-and-spin",
+   "type": "mcq",
+   "stem": "A paramagnetic system consisting of $N$ spin-half particles, is placed in an external magnetic field. It is found that $N/2$ spins are aligned parallel and the remaining $N/2$ spins are aligned antiparallel to the magnetic field. The statistical entropy of the system is,",
+   "options": [
+    "$2Nk_B \\ln 2$",
+    "$\\frac{N}{2}k_B \\ln 2$",
+    "$\\frac{3N}{2}k_B \\ln 2$",
+    "$Nk_B \\ln 2$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q43",
+   "number": 43,
+   "paper_number": 45,
+   "section": "PH",
+   "marks": 2.0,
+   "negative": 0.6667
   },
   {
    "id": "gate_ph-2012-q44",
@@ -1169,7 +1174,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "The wavefunction of a particle moving in free space is given by, $\\psi=e^{ikx}+2e^{-ikx}$\nThe energy of the particle is",
-   "paper_number": 47,
+   "paper_number": 48,
    "options": [
     "$\\frac{5\\hbar^2 k^2}{2m}$",
     "$\\frac{3\\hbar^2 k^2}{4m}$",
@@ -1193,31 +1198,6 @@
    "type": "mcq",
    "marks": 2.0,
    "negative": 0.6667,
-   "stem": "The dispersion relation for a one dimensional monatomic crystal with lattice spacing $a$, which interacts via nearest neighbour harmonic potential is given by\n\n$$\n\\omega=A\\left|\\sin{\\frac{Ka}{2}}\\right|,\n$$\n\nwhere $A$ is a constant of appropriate unit.\nThe group velocity at the boundary of the first Brillouin zone is",
-   "paper_number": 49,
-   "options": [
-    "$0$",
-    "$1$",
-    "$\\sqrt{\\frac{Aa^2}{2}}$",
-    "$\\frac{1}{2}\\sqrt{\\frac{Aa^2}{2}}$"
-   ],
-   "answer": 0,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-gate/"
-  },
-  {
-   "id": "gate_ph-2012-q48",
-   "number": 48,
-   "section": "PH",
-   "subject": "phy",
-   "chapter": "msc-condensed-matter",
-   "subtopic": "band-theory",
-   "type": "mcq",
-   "marks": 2.0,
-   "negative": 0.6667,
    "stem": "The dispersion relation for a one dimensional monatomic crystal with lattice spacing $a$, which interacts via nearest neighbour harmonic potential is given by\n\n$$\n\\omega=A\\left|\\sin{\\frac{Ka}{2}}\\right|,\n$$\n\nwhere $A$ is a constant of appropriate unit.\nThe force constant between the nearest neighbour of the lattice is ($M$ is the mass of the atom)",
    "paper_number": 49,
    "options": [
@@ -1234,8 +1214,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-gate/"
   },
   {
-   "id": "gate_ph-2012-q49",
-   "number": 49,
+   "id": "gate_ph-2012-q48",
+   "number": 48,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1244,7 +1224,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "In a hydrogen atom, consider that the electronic charge is uniformly distributed in a spherical volume of radius $a$ ($=0.5\\times 10^{-10} m$) around the proton. The atom is placed in a uniform electric field $E=30\\times 10^5 V/m$. Assume that the spherical distribution of the negative charge remains undistorted under the electric field.\n\nIn the equilibrium condition, the separation between the positive and the negative charge centers is",
-   "paper_number": 51,
+   "paper_number": 50,
    "options": [
     "$8.66\\times 10^{-16} m$",
     "$2.60\\times 10^{-15} m$",
@@ -1259,8 +1239,8 @@
    "source_url": "https://snboseplc.com/electrostatics-gate/"
   },
   {
-   "id": "gate_ph-2012-q50",
-   "number": 50,
+   "id": "gate_ph-2012-q49",
+   "number": 49,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1282,6 +1262,31 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/electrostatics-gate/"
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "electrostatics-and-boundary-value-problems",
+   "type": "mcq",
+   "stem": "In the equilibrium condition, the separation between the positive and the negative charge centers is",
+   "options": [
+    "$8.66 \\times 10^{-16}\\ \\text{m}$",
+    "$2.60 \\times 10^{-15}\\ \\text{m}$",
+    "$2.60 \\times 10^{-16}\\ \\text{m}$",
+    "$8.66 \\times 10^{-15}\\ \\text{m}$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q50",
+   "number": 50,
+   "paper_number": 52,
+   "section": "PH",
+   "marks": 2.0,
+   "negative": 0.6667
   },
   {
    "id": "gate_ph-2012-q51",
@@ -1309,21 +1314,40 @@
    "source_url": "https://snboseplc.com/lagrangian-dynamics-csir-gate/"
   },
   {
-   "id": "gate_ph-2012-q52",
-   "number": 52,
-   "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
    "subtopic": "lagrangian-formulation-and-variational-principle",
    "type": "mcq",
+   "stem": "The Lagrangian for this particle is given by,",
+   "options": [
+    "$L=\\frac{1}{2}m\\dot{x}^2-mgax^2$",
+    "$L=\\frac{1}{2}m(1+4a^2x^2)\\dot{x}^2-mgax^2$",
+    "$L=\\frac{1}{2}m\\dot{x}^2+mgax^2$",
+    "$L=\\frac{1}{2}m(1+4a^2x^2)\\dot{x}^2+mgax^2$"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q52",
+   "number": 52,
+   "paper_number": 54,
+   "section": "PH",
    "marks": 2.0,
-   "negative": 0.6667,
-   "stem": "A particle of mass $m$ slides under the gravity without friction along the parabolic path $y=ax^2$ as shown in the figure. Here $a$ is a constant.\nThe Lagrange's equation of motion of the particle is\n\n![](img/snbose/0a81555d4efd.png)",
-   "paper_number": 53,
+   "negative": 0.6667
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "The Lagrange's equation of motion of the particle is",
    "options": [
     "$\\ddot{x}=2gax$",
-    "$m(1+4a^2 x^2)\\ddot{x}=-2mgax-4ma^2 x\\dot{x}^2$",
-    "$m(1+4a^2 x^2)\\ddot{x}=2mgax+4ma^2 x\\dot{x}^2$",
+    "$m(1+4a^2x^2)\\ddot{x}=-2mgax-4ma^2x\\dot{x}^2$",
+    "$m(1+4a^2x^2)\\ddot{x}=2mgax+4ma^2x\\dot{x}^2$",
     "$\\ddot{x}=-2gax$"
    ],
    "answer": 1,
@@ -1331,7 +1355,313 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q53",
+   "number": 53,
+   "paper_number": 55,
+   "section": "PH",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "Choose the grammatically $\\textbf{INCORRECT}$ sentence:",
+   "options": [
+    "They gave us the money back less the service charges of Three Hundred rupees.",
+    "This country's expenditure is not less than that of Bangladesh.",
+    "The committee initially asked for a funding of Fifty Lakh rupees, but later settled for a lesser sum.",
+    "This country's expenditure on educational reforms is very less."
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q54",
+   "number": 54,
+   "paper_number": 56,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "Which one of the following options is the closest in meaning to the word given below? Mitigate",
+   "options": [
+    "Diminish",
+    "Divulge",
+    "Dedicate",
+    "Denote"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q55",
+   "number": 55,
+   "paper_number": 57,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "Choose the most appropriate alternative from the options given below to complete the following sentence: Despite several ______ the mission succeeded in its attempt to resolve the conflict.",
+   "options": [
+    "attempts",
+    "setbacks",
+    "meetings",
+    "delegations"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q56",
+   "number": 56,
+   "paper_number": 58,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "The cost function for a product in a firm is given by $5q^2$, where $q$ is the amount of production. The firm can sell the product at a market price of 50 per unit. The number of units to be produced by the firm such that the profit is maximized is",
+   "options": [
+    "5",
+    "10",
+    "15",
+    "25"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q57",
+   "number": 57,
+   "paper_number": 59,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "Choose the most appropriate alternative from the options given below to complete the following sentence: Suresh's dog is the one ______ was hurt in the stampede.",
+   "options": [
+    "that",
+    "which",
+    "who",
+    "whom"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q58",
+   "number": 58,
+   "paper_number": 60,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "Which of the following assertions are $\\textbf{CORRECT}$? P: Adding 7 to each entry in a list adds 7 to the mean of the list Q: Adding 7 to each entry in a list adds 7 to the standard deviation of the list R: Doubling each entry in a list doubles the mean of the list S: Doubling each entry in a list leaves the standard deviation of the list unchanged",
+   "options": [
+    "P, Q",
+    "Q, R",
+    "P, R",
+    "R, S"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q59",
+   "number": 59,
+   "paper_number": 61,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "An automobile plant contracted to buy shock absorbers from two suppliers X and Y. X supplies 60% and Y supplies 40% of the shock absorbers. All shock absorbers are subjected to a quality test. The ones that pass the quality test are considered reliable. Of X's shock absorbers, 96% are reliable. Of Y's shock absorbers, 72% are reliable. The probability that a randomly chosen shock absorber, which is found to be reliable, is made by Y is",
+   "options": [
+    "0.288",
+    "0.334",
+    "0.667",
+    "0.720"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q60",
+   "number": 60,
+   "paper_number": 62,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "A political party orders an arch for the entrance to the ground in which the annual convention is being held. The profile of the arch follows the equation $y = 2x - 0.1x^2$ where $y$ is the height of the arch in meters. The maximum possible height of the arch is",
+   "options": [
+    "8 meters",
+    "10 meters",
+    "12 meters",
+    "14 meters"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q61",
+   "number": 61,
+   "paper_number": 63,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "Wanted Temporary, Part-time persons for the post of Field Interviewer to conduct personal interviews to collect and collate economic data. Requirements: High School-pass, must be available for Day, Evening and Saturday work. Transportation paid, expenses reimbursed. Which one of the following is the best inference from the above advertisement?",
+   "options": [
+    "Gender-discriminatory",
+    "Xenophobic",
+    "Not designed to make the post attractive",
+    "Not gender-discriminatory"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q62",
+   "number": 62,
+   "paper_number": 64,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "series",
+   "type": "mcq",
+   "stem": "Given the sequence of terms, AD CG FK JP, the next term is",
+   "options": [
+    "OV",
+    "OW",
+    "PV",
+    "PW"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2012-q63",
+   "number": 63,
+   "paper_number": 65,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "id": "gate_ph-2012-q64",
+   "number": 64,
+   "section": "PH",
+   "subject": "phy",
+   "chapter": "msc-classical-mechanics",
+   "subtopic": "lagrangian-formulation-and-variational-principle",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.6667,
+   "stem": "A bead of mass $m$ can slide without friction along a massless rod kept at $45^{\\circ}$ with the vertical as shown in the figure. The rod is rotating about the vertical axis with a constant angular speed $\\omega$. At any instant, $r$ is the distance of the bead from the origin. The momentum conjugate to $r$ is\n\n![](img/snbose/f00efbc8b6a1.png)",
+   "paper_number": 42,
+   "options": [
+    "$m\\dot{r}$",
+    "$\\frac{1}{\\sqrt{2}}m\\dot{r}$",
+    "$\\frac{1}{2}m\\dot{r}$",
+    "$\\sqrt{2}m\\dot{r}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
    "source_url": "https://snboseplc.com/lagrangian-dynamics-csir-gate/"
+  },
+  {
+   "id": "gate_ph-2012-q65",
+   "number": 65,
+   "section": "PH",
+   "subject": "phy",
+   "chapter": "msc-condensed-matter",
+   "subtopic": "band-theory",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.6667,
+   "stem": "The dispersion relation for a one dimensional monatomic crystal with lattice spacing $a$, which interacts via nearest neighbour harmonic potential is given by\n\n$$\n\\omega=A\\left|\\sin{\\frac{Ka}{2}}\\right|,\n$$\n\nwhere $A$ is a constant of appropriate unit.\nThe group velocity at the boundary of the first Brillouin zone is",
+   "paper_number": 49,
+   "options": [
+    "$0$",
+    "$1$",
+    "$\\sqrt{\\frac{Aa^2}{2}}$",
+    "$\\frac{1}{2}\\sqrt{\\frac{Aa^2}{2}}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-gate/"
   }
  ]
 }

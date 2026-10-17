@@ -6,7 +6,7 @@
   "paper": "2014",
   "label": "2014",
   "duration_min": 180,
-  "total_marks": 88.0,
+  "total_marks": 94.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -31,7 +31,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 45 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 50 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 45). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -95,7 +95,7 @@
    "marks": 3.0,
    "negative": 1.0,
    "stem": "Suppose a spin $1/2$ particle is in the state\n\n$$\n|\\psi\\rangle=\\frac{1}{\\sqrt{6}}\\begin{bmatrix}1+i\\\\2\\end{bmatrix}\n$$\n\nIf $S_x$ ($x$ component of the spin angular momentum operator) is measured what is the probability of getting $+\\hbar/2$?",
-   "paper_number": 2,
+   "paper_number": 3,
    "options": [
     "$1/3$",
     "$2/3$",
@@ -110,8 +110,35 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-optics",
+   "subtopic": "wave-equation-superposition-and-group-velocity",
+   "type": "mcq",
+   "stem": "For an optical fiber with core and cladding index of $n_1 = 1.45$ and $n_2 = 1.44$, respectively, what is the approximate cut-off angle of incidence? Cut-off angle of incidence is defined as the incidence angle below which light will be guided.",
+   "options": [
+    "$7^\\circ$",
+    "$22^\\circ$",
+    "$5^\\circ$",
+    "$0^\\circ$"
+   ],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "Key printed as '*' (no single correct option); left out of scoring.",
+   "dropped": true,
    "id": "jest-2014-q04",
    "number": 4,
+   "paper_number": 4,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "jest-2014-q05",
+   "number": 5,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -135,8 +162,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q05",
-   "number": 5,
+   "id": "jest-2014-q06",
+   "number": 6,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -160,8 +187,8 @@
    "source_url": "https://snboseplc.com/crystallography-and-xrd-jest-and-tifr/"
   },
   {
-   "id": "jest-2014-q06",
-   "number": 6,
+   "id": "jest-2014-q07",
+   "number": 7,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -185,8 +212,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "jest-2014-q07",
-   "number": 7,
+   "id": "jest-2014-q08",
+   "number": 8,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -210,8 +237,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q08",
-   "number": 8,
+   "id": "jest-2014-q09",
+   "number": 9,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -235,8 +262,8 @@
    "source_url": "https://snboseplc.com/numerical-analysis-csir-jest-and-tifr/"
   },
   {
-   "id": "jest-2014-q09",
-   "number": 9,
+   "id": "jest-2014-q10",
+   "number": 10,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -245,7 +272,7 @@
    "marks": 3.0,
    "negative": 1.0,
    "stem": "The Hamiltonian operator for a two-state system is given by\n\n$$\nH=\\alpha(|1\\rangle\\langle 1|-|2\\rangle\\langle 2|+|1\\rangle\\langle 2|+|2\\rangle\\langle 1|),\n$$\n\nwhere $\\alpha$ is a positive number with the dimension of energy. The energy eigenstates corresponding to the larger and smaller eigenvalues respectively are:",
-   "paper_number": 9,
+   "paper_number": 10,
    "options": [
     "$|1\\rangle-(\\sqrt{2}+1)|2\\rangle, |1\\rangle+(\\sqrt{2}-1)|2\\rangle$",
     "$|1\\rangle+(\\sqrt{2}-1)|2\\rangle, |1\\rangle-(\\sqrt{2}+1)|2\\rangle$",
@@ -260,8 +287,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2014-q10",
-   "number": 10,
+   "id": "jest-2014-q11",
+   "number": 11,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -285,8 +312,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-and-newtons-law-jest/"
   },
   {
-   "id": "jest-2014-q11",
-   "number": 11,
+   "id": "jest-2014-q12",
+   "number": 12,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -295,7 +322,7 @@
    "marks": 3.0,
    "negative": 1.0,
    "stem": "Consider an eigenstate of $\\vec{L}^2$ and $L_z$ operator denoted by $|l, m\\rangle$. Let $A=\\hat{n}\\cdot \\vec{L}$ denote an operator, where $\\hat{n}$ is a unit vector parametrized in terms of two angles as $(n_x, n_y, n_z)=(\\sin{\\theta}\\cos{\\phi}, \\sin{\\theta}\\sin{\\phi}, \\cos{\\theta})$. The width $\\Delta A$ in $|l, m\\rangle$ state is:",
-   "paper_number": 11,
+   "paper_number": 12,
    "options": [
     "$\\sqrt{\\frac{l(l+1)-m^2}{2}}\\hbar\\cos{\\theta}$",
     "$\\sqrt{\\frac{l(l+1)-m^2}{2}}\\hbar\\sin{\\theta}$",
@@ -310,8 +337,33 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "jest-2014-q12",
-   "number": 12,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "laplace-transforms",
+   "type": "mcq",
+   "stem": "The Laplace transformation of $e^{-2t}\\sin 4t$ is",
+   "options": [
+    "$\\frac{4}{s^2+4s+25}$",
+    "$\\frac{4s}{s^2+4s+20}$",
+    "$\\frac{4}{s^2+4s+20}$",
+    "$\\frac{4s}{2s^2+4s+20}$"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2014-q13",
+   "number": 13,
+   "paper_number": 13,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "jest-2014-q14",
+   "number": 14,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -335,8 +387,8 @@
    "source_url": "https://snboseplc.com/others-jest-and-tifr/"
   },
   {
-   "id": "jest-2014-q13",
-   "number": 13,
+   "id": "jest-2014-q15",
+   "number": 15,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -360,8 +412,8 @@
    "source_url": "https://snboseplc.com/digital-jest-tifr/"
   },
   {
-   "id": "jest-2014-q14",
-   "number": 14,
+   "id": "jest-2014-q16",
+   "number": 16,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -385,8 +437,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2014-q15",
-   "number": 15,
+   "id": "jest-2014-q17",
+   "number": 17,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -410,8 +462,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
   },
   {
-   "id": "jest-2014-q16",
-   "number": 16,
+   "id": "jest-2014-q18",
+   "number": 18,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-measurements-error",
@@ -435,8 +487,8 @@
    "source_url": "https://snboseplc.com/error-analysis-csir-gate-and-tifr/"
   },
   {
-   "id": "jest-2014-q17",
-   "number": 17,
+   "id": "jest-2014-q19",
+   "number": 19,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -460,8 +512,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q18",
-   "number": 18,
+   "id": "jest-2014-q20",
+   "number": 20,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -485,8 +537,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2014-q19",
-   "number": 19,
+   "id": "jest-2014-q21",
+   "number": 21,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -510,8 +562,8 @@
    "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
   },
   {
-   "id": "jest-2014-q20",
-   "number": 20,
+   "id": "jest-2014-q22",
+   "number": 22,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -535,8 +587,8 @@
    "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q21",
-   "number": 21,
+   "id": "jest-2014-q23",
+   "number": 23,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -560,8 +612,8 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "jest-2014-q22",
-   "number": 22,
+   "id": "jest-2014-q24",
+   "number": 24,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -585,8 +637,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2014-q23",
-   "number": 23,
+   "id": "jest-2014-q25",
+   "number": 25,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -612,8 +664,8 @@
    "flag": "Key on the source page: 'Option Grace' (no single correct option)."
   },
   {
-   "id": "jest-2014-q24",
-   "number": 24,
+   "id": "jest-2014-q26",
+   "number": 26,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -637,8 +689,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q25",
-   "number": 25,
+   "id": "jest-2014-q27",
+   "number": 27,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -662,8 +714,8 @@
    "source_url": "https://snboseplc.com/small-oscillations-jest-tifr/"
   },
   {
-   "id": "jest-2014-q26",
-   "number": 26,
+   "id": "jest-2014-q28",
+   "number": 28,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -687,8 +739,33 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2014-q27",
-   "number": 27,
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "basic-ideas-wave-function-and-uncertainty-princi",
+   "type": "mcq",
+   "stem": "Consider a Hamiltonian system with a potential energy function given by $V(x) = x^2 - x^4$. Which of the following is correct?",
+   "options": [
+    "The system has one stable point",
+    "The system has two stable points",
+    "The system has three stable points",
+    "The system has four stable points"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2014-q29",
+   "number": 29,
+   "paper_number": 29,
+   "section": "B",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2014-q30",
+   "number": 30,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -712,8 +789,8 @@
    "source_url": "https://snboseplc.com/identical-particles-gate-csir-jest-tifr/"
   },
   {
-   "id": "jest-2014-q28",
-   "number": 28,
+   "id": "jest-2014-q31",
+   "number": 31,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -737,8 +814,8 @@
    "source_url": "https://snboseplc.com/thermal-properties-csir-gate-jest-and-tifr/"
   },
   {
-   "id": "jest-2014-q29",
-   "number": 29,
+   "id": "jest-2014-q32",
+   "number": 32,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -762,8 +839,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q30",
-   "number": 30,
+   "id": "jest-2014-q33",
+   "number": 33,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -787,8 +864,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q31",
-   "number": 31,
+   "id": "jest-2014-q34",
+   "number": 34,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -812,8 +889,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-jest-and-tifr/"
   },
   {
-   "id": "jest-2014-q32",
-   "number": 32,
+   "id": "jest-2014-q35",
+   "number": 35,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -837,8 +914,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-jest/"
   },
   {
-   "id": "jest-2014-q33",
-   "number": 33,
+   "id": "jest-2014-q36",
+   "number": 36,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -862,8 +939,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-jest-2/"
   },
   {
-   "id": "jest-2014-q34",
-   "number": 34,
+   "id": "jest-2014-q37",
+   "number": 37,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -887,8 +964,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
   },
   {
-   "id": "jest-2014-q35",
-   "number": 35,
+   "id": "jest-2014-q38",
+   "number": 38,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -912,8 +989,33 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-jest/"
   },
   {
-   "id": "jest-2014-q36",
-   "number": 36,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "Two point objects A and B have masses 1000 Kg and 3000 Kg respectively. They are initially at rest with a separation equal to 1 m. Their mutual gravitational attraction then draws them together. How far from A's original position will they collide?",
+   "options": [
+    "1/3 m",
+    "1/2 m",
+    "2/3 m",
+    "3/4 m"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2014-q39",
+   "number": 39,
+   "paper_number": 39,
+   "section": "B",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2014-q40",
+   "number": 40,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -937,8 +1039,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
   },
   {
-   "id": "jest-2014-q37",
-   "number": 37,
+   "id": "jest-2014-q41",
+   "number": 41,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -962,8 +1064,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q38",
-   "number": 38,
+   "id": "jest-2014-q42",
+   "number": 42,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -987,8 +1089,8 @@
    "source_url": "https://snboseplc.com/fourier-series-transform-and-dirac-delta-gate-csir-jest-tifr/"
   },
   {
-   "id": "jest-2014-q39",
-   "number": 39,
+   "id": "jest-2014-q43",
+   "number": 43,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1012,8 +1114,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-jest-2/"
   },
   {
-   "id": "jest-2014-q40",
-   "number": 40,
+   "id": "jest-2014-q44",
+   "number": 44,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -1037,8 +1139,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q41",
-   "number": 41,
+   "id": "jest-2014-q45",
+   "number": 45,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -1062,8 +1164,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/"
   },
   {
-   "id": "jest-2014-q42",
-   "number": 42,
+   "id": "jest-2014-q46",
+   "number": 46,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1087,8 +1189,8 @@
    "source_url": "https://snboseplc.com/electrostatics-jest/"
   },
   {
-   "id": "jest-2014-q43",
-   "number": 43,
+   "id": "jest-2014-q47",
+   "number": 47,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -1112,8 +1214,33 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "jest-2014-q44",
-   "number": 44,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "complex-analysis-and-residues",
+   "type": "mcq",
+   "stem": "The value of integral $$I = \\oint_{c} \\frac{\\sin z}{2z - \\pi}\\,dz$$ with $c$ a circle $|z| = 2$, is",
+   "options": [
+    "$0$",
+    "$2\\pi i$",
+    "$\\pi i$",
+    "$-\\pi i$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "jest-2014-q48",
+   "number": 48,
+   "paper_number": 48,
+   "section": "B",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "jest-2014-q49",
+   "number": 49,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1137,8 +1264,8 @@
    "source_url": "https://snboseplc.com/dirac-well-finite-well-and-scattering-state-problems-jest-tifr/"
   },
   {
-   "id": "jest-2014-q45",
-   "number": 45,
+   "id": "jest-2014-q50",
+   "number": 50,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",

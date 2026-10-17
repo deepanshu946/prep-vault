@@ -6,7 +6,7 @@
   "paper": "2022",
   "label": "2022",
   "duration_min": 180,
-  "total_marks": 78.0,
+  "total_marks": 100.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -14,6 +14,11 @@
   "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
   "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
   "sections": [
+   {
+    "id": "GA",
+    "name": "General Aptitude (GA)",
+    "type": "mcq"
+   },
    {
     "id": "PH",
     "name": "Physics (PH)",
@@ -26,13 +31,38 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 52 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 65 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 52). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "You should ______ when to say ______.",
+   "options": [
+    "no/no",
+    "no/know",
+    "know/know",
+    "know/no"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "gate_ph-2022-q01",
    "number": 1,
-   "section": "PH",
+   "paper_number": 1,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "id": "gate_ph-2022-q02",
+   "number": 2,
+   "section": "GA",
    "subject": "phy",
    "chapter": "msc-math-physics",
    "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
@@ -55,8 +85,208 @@
    "source_url": "https://snboseplc.com/others/"
   },
   {
-   "id": "gate_ph-2022-q02",
-   "number": 2,
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "If $p : q = 1 : 2$, $q : r = 4 : 3$, $r : s = 4 : 5$ and $u$ is $50\\%$ more than $s$, what is the ratio $p : u$?",
+   "options": [
+    "2 : 15",
+    "16 : 15",
+    "1 : 5",
+    "16 : 45"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q03",
+   "number": 3,
+   "paper_number": 3,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "stem": "Given the statements: - $P$ is the sister of $Q$. - $Q$ is the husband of $R$. - $R$ is the mother of $S$. - $T$ is the husband of $P$. Based on the above information, $T$ is ______ of $S$.",
+   "options": [
+    "the grandfather",
+    "an uncle",
+    "the father",
+    "a brother"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q04",
+   "number": 4,
+   "paper_number": 4,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "spatial",
+   "type": "mcq",
+   "stem": "In the following diagram, the point $R$ is the center of the circle. The lines $PQ$ and $ZV$ are tangential to the circle. The relation among the areas of the squares, PXWR, RUVZ and SPQT is\n\n![Figure 1](img/gate_ph/2022/q05-f11.png)",
+   "options": [
+    "Area of SPQT = Area of RUVZ = Area of PXWR",
+    "Area of SPQT = Area of PXWR - Area of RUVZ",
+    "Area of PXWR = Area of SPQT - Area of RUVZ",
+    "Area of PXWR = Area of RUVZ - Area of SPQT"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q05",
+   "number": 5,
+   "paper_number": 5,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "Healthy eating is a critical component of healthy aging. When should one start eating healthy? It turns out that it is never too early. For example, babies who start eating healthy in the first year are more likely to have better overall health as they get older. Which one of the following is the CORRECT logical inference based on the information in the above passage?",
+   "options": [
+    "Healthy eating is important for those with good health conditions, but not for others",
+    "Eating healthy can be started at any age, earlier the better",
+    "Eating healthy and better overall health are more correlated at a young age, but not older age",
+    "Healthy eating is more important for adults than kids"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q06",
+   "number": 6,
+   "paper_number": 6,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "P invested $5000$ per month for $6$ months of a year and Q invested $x$ per month for $8$ months of the year in a partnership business. The profit is shared in proportion to the total investment made in that year. If at the end of that investment year, Q receives $\\frac{4}{9}$ of the total profit, what is the value of $x$ (in )?",
+   "options": [
+    "2500",
+    "3000",
+    "4687",
+    "8437"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q07",
+   "number": 7,
+   "paper_number": 7,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "data-interpretation",
+   "type": "mcq",
+   "stem": "The below frequency chart shows the frequency distribution of marks obtained by a set of students in an exam.\n\n![Figure 1](img/gate_ph/2022/q08-f11.png)\n\nFrom the data presented above, which one of the following is CORRECT?",
+   "options": [
+    "mean > mode > median",
+    "mode > median > mean",
+    "mode > mean > median",
+    "median > mode > mean"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q08",
+   "number": 8,
+   "paper_number": 8,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "spatial",
+   "type": "mcq",
+   "stem": "In the square grid shown on the left, a person standing at P2 position is required to move to P5 position. The only movement allowed for a step involves, \"two moves along one direction followed by one move in a perpendicular direction\". The permissible directions for movement are shown as dotted arrows in the right. For example, a person at a given position $\\mathbf{Y}$ can move only to the positions marked X on the right. Without occupying any of the shaded squares at the end of each step, the minimum number of steps required to go from P2 to P5 is\n\n![Figure 1](img/gate_ph/2022/q09-f11.png)\n\n![Figure 2](img/gate_ph/2022/q09-f12.png)",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q09",
+   "number": 9,
+   "paper_number": 9,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "Consider a cube made by folding a single sheet of paper of appropriate shape. The interior faces of the cube are all blank. However, the exterior faces that are not visible in the above view may not be blank. Which one of the following represents a possible unfolding of the cube?",
+   "options": [
+    "![(A)](img/gate_ph/2022/q10-f1.png)",
+    "![(B)](img/gate_ph/2022/q10-f2.png)",
+    "![(C)](img/gate_ph/2022/q10-f3.png)",
+    "![(D)](img/gate_ph/2022/q10-f4.png)"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q10",
+   "number": 10,
+   "paper_number": 10,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "id": "gate_ph-2022-q11",
+   "number": 11,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -80,8 +310,8 @@
    "source_url": "https://snboseplc.com/op-amp-csir-gate/"
   },
   {
-   "id": "gate_ph-2022-q03",
-   "number": 3,
+   "id": "gate_ph-2022-q12",
+   "number": 12,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -105,8 +335,8 @@
    "source_url": "https://snboseplc.com/nuclear-decay-and-other-topics-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q04",
-   "number": 4,
+   "id": "gate_ph-2022-q13",
+   "number": 13,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -130,8 +360,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-gate/"
   },
   {
-   "id": "gate_ph-2022-q05",
-   "number": 5,
+   "id": "gate_ph-2022-q14",
+   "number": 14,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -155,8 +385,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-singlet-and-triplet-gate/"
   },
   {
-   "id": "gate_ph-2022-q06",
-   "number": 6,
+   "id": "gate_ph-2022-q15",
+   "number": 15,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -180,8 +410,8 @@
    "source_url": "https://snboseplc.com/electrostatics-gate/"
   },
   {
-   "id": "gate_ph-2022-q07",
-   "number": 7,
+   "id": "gate_ph-2022-q16",
+   "number": 16,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -205,8 +435,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2022-q08",
-   "number": 8,
+   "id": "gate_ph-2022-q17",
+   "number": 17,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -230,8 +460,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q09",
-   "number": 9,
+   "id": "gate_ph-2022-q18",
+   "number": 18,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -255,8 +485,8 @@
    "source_url": "https://snboseplc.com/shell-and-liquid-drop-model-gate-csir-jest-tifr/"
   },
   {
-   "id": "gate_ph-2022-q10",
-   "number": 10,
+   "id": "gate_ph-2022-q19",
+   "number": 19,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -280,8 +510,8 @@
    "source_url": "https://snboseplc.com/mathematical-physics-csir-gate/"
   },
   {
-   "id": "gate_ph-2022-q11",
-   "number": 11,
+   "id": "gate_ph-2022-q20",
+   "number": 20,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -309,8 +539,8 @@
    "source_url": "https://snboseplc.com/op-amp-csir-gate/"
   },
   {
-   "id": "gate_ph-2022-q12",
-   "number": 12,
+   "id": "gate_ph-2022-q21",
+   "number": 21,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -338,8 +568,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-gate/"
   },
   {
-   "id": "gate_ph-2022-q13",
-   "number": 13,
+   "id": "gate_ph-2022-q22",
+   "number": 22,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -367,8 +597,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-singlet-and-triplet-gate/"
   },
   {
-   "id": "gate_ph-2022-q14",
-   "number": 14,
+   "id": "gate_ph-2022-q23",
+   "number": 23,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -395,8 +625,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-gate/"
   },
   {
-   "id": "gate_ph-2022-q15",
-   "number": 15,
+   "id": "gate_ph-2022-q24",
+   "number": 24,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -423,8 +653,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2022-q16",
-   "number": 16,
+   "id": "gate_ph-2022-q25",
+   "number": 25,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -451,8 +681,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q17",
-   "number": 17,
+   "id": "gate_ph-2022-q26",
+   "number": 26,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -479,8 +709,8 @@
    "source_url": "https://snboseplc.com/fourier-series-transform-and-dirac-delta-gate-csir-jest-tifr/"
   },
   {
-   "id": "gate_ph-2022-q18",
-   "number": 18,
+   "id": "gate_ph-2022-q27",
+   "number": 27,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -507,8 +737,8 @@
    "source_url": "https://snboseplc.com/mathematical-physics-csir-gate/"
   },
   {
-   "id": "gate_ph-2022-q19",
-   "number": 19,
+   "id": "gate_ph-2022-q28",
+   "number": 28,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -536,8 +766,8 @@
    "source_url": "https://snboseplc.com/diodes-csir-gate-jest-tifr/"
   },
   {
-   "id": "gate_ph-2022-q20",
-   "number": 20,
+   "id": "gate_ph-2022-q29",
+   "number": 29,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -555,8 +785,8 @@
    "source_url": "https://snboseplc.com/magnetism-and-superconductivity-csir-gate-and-tifr/"
   },
   {
-   "id": "gate_ph-2022-q21",
-   "number": 21,
+   "id": "gate_ph-2022-q30",
+   "number": 30,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -574,8 +804,8 @@
    "source_url": "https://snboseplc.com/other-circuits-2/"
   },
   {
-   "id": "gate_ph-2022-q22",
-   "number": 22,
+   "id": "gate_ph-2022-q31",
+   "number": 31,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -596,8 +826,8 @@
    "source_url": "https://snboseplc.com/electrostatics-gate/"
   },
   {
-   "id": "gate_ph-2022-q23",
-   "number": 23,
+   "id": "gate_ph-2022-q32",
+   "number": 32,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -618,8 +848,8 @@
    "source_url": "https://snboseplc.com/molecular-physics-csir-gate-jest-tifr/"
   },
   {
-   "id": "gate_ph-2022-q24",
-   "number": 24,
+   "id": "gate_ph-2022-q33",
+   "number": 33,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -640,8 +870,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-gate/"
   },
   {
-   "id": "gate_ph-2022-q25",
-   "number": 25,
+   "id": "gate_ph-2022-q34",
+   "number": 34,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -662,8 +892,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho/"
   },
   {
-   "id": "gate_ph-2022-q26",
-   "number": 26,
+   "id": "gate_ph-2022-q35",
+   "number": 35,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -684,8 +914,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2022-q27",
-   "number": 27,
+   "id": "gate_ph-2022-q36",
+   "number": 36,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -709,8 +939,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-gate/"
   },
   {
-   "id": "gate_ph-2022-q28",
-   "number": 28,
+   "id": "gate_ph-2022-q37",
+   "number": 37,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -734,8 +964,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q29",
-   "number": 29,
+   "id": "gate_ph-2022-q38",
+   "number": 38,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -759,8 +989,8 @@
    "source_url": "https://snboseplc.com/optics-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q30",
-   "number": 30,
+   "id": "gate_ph-2022-q39",
+   "number": 39,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -784,8 +1014,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-and-fine-structure-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q31",
-   "number": 31,
+   "id": "gate_ph-2022-q40",
+   "number": 40,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -809,8 +1039,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-gate/"
   },
   {
-   "id": "gate_ph-2022-q32",
-   "number": 32,
+   "id": "gate_ph-2022-q41",
+   "number": 41,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -834,8 +1064,8 @@
    "source_url": "https://snboseplc.com/lagrangian-dynamics-csir-gate/"
   },
   {
-   "id": "gate_ph-2022-q33",
-   "number": 33,
+   "id": "gate_ph-2022-q42",
+   "number": 42,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -859,8 +1089,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-gate/"
   },
   {
-   "id": "gate_ph-2022-q34",
-   "number": 34,
+   "id": "gate_ph-2022-q43",
+   "number": 43,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -884,8 +1114,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-gate/"
   },
   {
-   "id": "gate_ph-2022-q35",
-   "number": 35,
+   "id": "gate_ph-2022-q44",
+   "number": 44,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -909,8 +1139,33 @@
    "source_url": "https://snboseplc.com/magnetism-and-superconductivity-csir-gate-and-tifr/"
   },
   {
-   "id": "gate_ph-2022-q36",
-   "number": 36,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "group-theory",
+   "type": "mcq",
+   "stem": "For a one-dimensional harmonic oscillator, the creation operator $(a^\\dagger)$ acting on the $n^{\\text{th}}$ state $|\\psi_n\\rangle$, where $n = 0, 1, 2, \\ldots$, gives $a^\\dagger|\\psi_n\\rangle = \\sqrt{n+1}\\,|\\psi_{n+1}\\rangle$. The matrix representation of the position operator $x = \\sqrt{\\frac{\\hbar}{2m\\omega}}\\,(a + a^\\dagger)$ for the first three rows and columns is",
+   "options": [
+    "$\\sqrt{\\frac{\\hbar}{2m\\omega}}\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & \\sqrt{2} & 0 \\\\ 0 & 0 & \\sqrt{3} \\end{pmatrix}$",
+    "$\\sqrt{\\frac{\\hbar}{2m\\omega}}\\begin{pmatrix} 0 & 1 & 0 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 0 \\end{pmatrix}$",
+    "$\\sqrt{\\frac{\\hbar}{2m\\omega}}\\begin{pmatrix} 0 & 1 & 0 \\\\ 1 & 0 & \\sqrt{2} \\\\ 0 & \\sqrt{2} & 0 \\end{pmatrix}$",
+    "$\\sqrt{\\frac{\\hbar}{2m\\omega}}\\begin{pmatrix} 1 & 0 & \\sqrt{3} \\\\ 0 & 0 & 0 \\\\ \\sqrt{3} & 0 & 1 \\end{pmatrix}$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q45",
+   "number": 45,
+   "paper_number": 45,
+   "section": "PH",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "id": "gate_ph-2022-q46",
+   "number": 46,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -934,8 +1189,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q37",
-   "number": 37,
+   "id": "gate_ph-2022-q47",
+   "number": 47,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -962,8 +1217,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q38",
-   "number": 38,
+   "id": "gate_ph-2022-q48",
+   "number": 48,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -972,7 +1227,7 @@
    "marks": 2.0,
    "negative": 0,
    "stem": "A particle of mass m is moving inside a hollow spherical shell of radius $r$ so that\nthe potential is\n\n$$\nV(r)=\n\\left\\{\n\\begin{array}{ll}\n0 & \\text{for }r<a \\\\\n\\infty & \\text{for }r\\geq a\n\\end{array}\n\\right.\n$$\n\nThe ground state energy and wavefunction of the particle are $E_0$ and $R(r)$, respectively. Then which of the following options are correct?",
-   "paper_number": 47,
+   "paper_number": 48,
    "options": [
     "$E_0=\\frac{\\hbar^2 \\pi^2}{2ma^2}$",
     "$-\\frac{\\hbar^2}{2m}\\frac{1}{r^2}\\frac{d}{dr}\\left(r^2\\frac{dR}{dr}\\right)=E_0 R$ ($r<a$)",
@@ -991,8 +1246,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-gate/"
   },
   {
-   "id": "gate_ph-2022-q39",
-   "number": 39,
+   "id": "gate_ph-2022-q49",
+   "number": 49,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1019,8 +1274,8 @@
    "source_url": "https://snboseplc.com/central-force-problem-csir-gate/"
   },
   {
-   "id": "gate_ph-2022-q40",
-   "number": 40,
+   "id": "gate_ph-2022-q50",
+   "number": 50,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1047,8 +1302,8 @@
    "source_url": "https://snboseplc.com/molecular-physics-csir-gate-jest-tifr/"
   },
   {
-   "id": "gate_ph-2022-q41",
-   "number": 41,
+   "id": "gate_ph-2022-q51",
+   "number": 51,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1075,8 +1330,8 @@
    "source_url": "https://snboseplc.com/thermal-properties-csir-gate-jest-and-tifr/"
   },
   {
-   "id": "gate_ph-2022-q42",
-   "number": 42,
+   "id": "gate_ph-2022-q52",
+   "number": 52,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1100,8 +1355,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-gate/"
   },
   {
-   "id": "gate_ph-2022-q43",
-   "number": 43,
+   "id": "gate_ph-2022-q53",
+   "number": 53,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1129,8 +1384,8 @@
    "source_url": "https://snboseplc.com/electrostatics-gate/"
   },
   {
-   "id": "gate_ph-2022-q44",
-   "number": 44,
+   "id": "gate_ph-2022-q54",
+   "number": 54,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1158,8 +1413,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-gate/"
   },
   {
-   "id": "gate_ph-2022-q45",
-   "number": 45,
+   "id": "gate_ph-2022-q55",
+   "number": 55,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1186,8 +1441,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-gate/"
   },
   {
-   "id": "gate_ph-2022-q46",
-   "number": 46,
+   "id": "gate_ph-2022-q56",
+   "number": 56,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1214,8 +1469,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-and-fine-structure-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q47",
-   "number": 47,
+   "id": "gate_ph-2022-q57",
+   "number": 57,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1242,8 +1497,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-gate/"
   },
   {
-   "id": "gate_ph-2022-q48",
-   "number": 48,
+   "id": "gate_ph-2022-q58",
+   "number": 58,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1271,8 +1526,28 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2022-q49",
-   "number": 49,
+   "subject": "phy",
+   "chapter": "msc-electronics",
+   "subtopic": "digital-logic-and-boolean-algebra",
+   "type": "nat",
+   "stem": "The minimum number of two-input NAND gates required to implement the following Boolean expression is ______ $$Y = [A\\bar{B}(C + BD) + \\bar{A}\\bar{B}]C$$",
+   "options": [],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q59",
+   "number": 59,
+   "paper_number": 59,
+   "section": "PH",
+   "marks": 2.0,
+   "negative": 0
+  },
+  {
+   "id": "gate_ph-2022-q60",
+   "number": 60,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1290,8 +1565,8 @@
    "source_url": "https://snboseplc.com/shell-and-liquid-drop-model-gate-csir-jest-tifr/"
   },
   {
-   "id": "gate_ph-2022-q50",
-   "number": 50,
+   "id": "gate_ph-2022-q61",
+   "number": 61,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1312,8 +1587,8 @@
    "source_url": "https://snboseplc.com/relativity-gate-csir/"
   },
   {
-   "id": "gate_ph-2022-q51",
-   "number": 51,
+   "id": "gate_ph-2022-q62",
+   "number": 62,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -1331,8 +1606,31 @@
    "source_url": "https://snboseplc.com/crystallography-and-xrd-csir-and-gate/"
   },
   {
-   "id": "gate_ph-2022-q52",
-   "number": 52,
+   "subject": "phy",
+   "chapter": "msc-thermo-stat",
+   "subtopic": "phase-transitions-and-critical-phenomena",
+   "type": "nat",
+   "stem": "For 1 mole of Nitrogen gas, the ratio $\\left(\\frac{\\Delta S_I}{\\Delta S_{II}}\\right)$ of entropy change of the gas in processes (I) and (II) mentioned below is ______ (Round off to one decimal place) (I) The gas is held at 1 atm and is cooled from 300 K to 77 K. (II) The gas is liquified at 77 K. (Take $C_p = 7.0$ cal mol$^{-1}$K$^{-1}$, Latent heat $L = 1293.6$ cal mol$^{-1}$)",
+   "options": [],
+   "answer": {
+    "min": 0.5,
+    "max": 0.7
+   },
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q63",
+   "number": 63,
+   "paper_number": 63,
+   "section": "PH",
+   "marks": 2.0,
+   "negative": 0
+  },
+  {
+   "id": "gate_ph-2022-q64",
+   "number": 64,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1341,7 +1639,7 @@
    "marks": 2.0,
    "negative": 0,
    "stem": "Frequency bandwidth $\\Delta \\nu$ of a gas laser of frequency $\\nu \\hspace{1mm}\\text{Hz}$ is\n\n$$\n\\Delta \\nu=\\frac{2\\nu}{c}\\sqrt{\\frac{\\alpha}{A}}\n$$\n\nwhere $\\alpha=3.44\\times 10^6\\hspace{1mm}\\text{m}^2\\text{s}^{-2}$ at room temperature and $A$ is the atomic mass of the lasing atom. For $ce{^{4} He}$-$ce{^{20} Ne}$ laser (wavelength $=633 \\hspace{1mm}\\text{nm}$), $\\Delta \\nu=n\\times 10^9 \\hspace{1mm}\\text{Hz}$. The value of $n$ is ------------ (Round off to one decimal place)",
-   "paper_number": 63,
+   "paper_number": 64,
    "answer": {
     "min": 1.2,
     "max": 1.4
@@ -1351,6 +1649,26 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/laser-related-questions-csir-gate-jest-tifr/"
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-em-theory",
+   "subtopic": "dielectrics-and-conductors",
+   "type": "nat",
+   "stem": "A current of 1 A is flowing through a very long solenoid made of winding density 3000 turns/m. As shown in the figure, a parallel plate capacitor, with plates oriented parallel to the solenoid axis and carrying surface charge density $6\\epsilon_0$ C m$^{-2}$, is placed at the middle of the solenoid. The momentum density of the electromagnetic field at the midpoint $X$ of the capacitor is $n \\times 10^{-13}$ N s m$^{-3}$. The value of $n$ is ______ (Round off to the nearest integer) (speed of light $c = 3 \\times 10^8$ m s$^{-1}$)\n\n![Figure 1](img/gate_ph/2022/q65-f11.png)",
+   "options": [],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2022-q65",
+   "number": 65,
+   "paper_number": 65,
+   "section": "PH",
+   "marks": 2.0,
+   "negative": 0
   }
  ]
 }

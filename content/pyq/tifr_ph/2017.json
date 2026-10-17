@@ -6,7 +6,7 @@
   "paper": "2017",
   "label": "2017",
   "duration_min": 180,
-  "total_marks": 47.0,
+  "total_marks": 54.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -26,7 +26,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 47 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks per question are not printed in this paper or an official text for this year, so every question counts 1 mark with no negative marking."
+  "notes": "All 55 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 47). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -380,38 +380,13 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q15",
-   "number": 15,
-   "section": "P",
-   "subject": "phy",
-   "chapter": "msc-quantum-mechanics",
-   "subtopic": "hilbert-space-operators-and-formalism",
-   "type": "nat",
-   "marks": 1.0,
-   "negative": 0,
-   "stem": "The matrix\n\n$$\n\\begin{pmatrix}\n100\\sqrt{2}&x&0\\\\\n-x&0&-x\\\\\n0&x&100\\sqrt{2}\n\\end{pmatrix}\n$$\n\nwhere $x>0$, is known to have two equal eigenvalues. Find the value of $x$.",
-   "paper_number": 15,
-   "answer": 50,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/"
-  },
-  {
-   "id": "tifr_ph-2017-q16",
-   "number": 16,
-   "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
-   "subtopic": "digital-logic-and-boolean-algebra",
+   "subtopic": "diodes-and-rectifiers",
    "type": "mcq",
-   "marks": 1.0,
-   "negative": 0,
-   "stem": "The output (Y) of the following circuit will be\n\n![](img/snbose/ccd235dec5c2.png)",
-   "paper_number": 15,
+   "stem": "The output (Y) of the following circuit will be\n\n![Figure 1](img/tifr_ph/2017/q15-f11.png)",
    "options": [
-    "$\\bar{A}+B+\\bar{C}$",
+    "$\\bar{A} + B + \\bar{C}$",
     "$\\bar{A}$",
     "$\\bar{B}$",
     "$\\bar{C}$"
@@ -421,7 +396,32 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/digital-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2017-q15",
+   "number": 15,
+   "paper_number": 15,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2017-q16",
+   "number": 16,
+   "section": "P",
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "hilbert-space-operators-and-formalism",
+   "type": "nat",
+   "marks": 1.0,
+   "negative": 0,
+   "stem": "The matrix\n\n$$\n\\begin{pmatrix}\n100\\sqrt{2}&x&0\\\\\n-x&0&-x\\\\\n0&x&100\\sqrt{2}\n\\end{pmatrix}\n$$\n\nwhere $x>0$, is known to have two equal eigenvalues. Find the value of $x$.",
+   "paper_number": 16,
+   "answer": 50,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/"
   },
   {
    "id": "tifr_ph-2017-q17",
@@ -443,8 +443,28 @@
    "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-thermo-stat",
+   "subtopic": "quantum-statistics-fermi-and-bose-gases",
+   "type": "nat",
+   "stem": "A system of particles occupying single-particle levels and obeying Maxwell-Boltzmann statistics is in thermal equilibrium with a heat reservoir at temperature $T$. If the population distribution in the non-degenerate energy levels is as shown in the table below, what would be the temperature of the system in degree Kelvin?",
+   "options": [],
+   "answer": 5,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "tifr_ph-2017-q18",
    "number": 18,
+   "paper_number": 18,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2017-q19",
+   "number": 19,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -462,8 +482,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q19",
-   "number": 19,
+   "id": "tifr_ph-2017-q20",
+   "number": 20,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -481,8 +501,28 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q20",
-   "number": 20,
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "identical-particles",
+   "type": "nat",
+   "stem": "A quantum mechanical system consists of a one-dimensional infinite box, as indicated in the figures below. 3 (\n\n![Figure 1](img/tifr_ph/2017/q21-f11.png)\n\nthree) identical non-interacting spin-$\\frac{1}{2}$ particles, are first placed in the box, and the ground state energy of the system is found to be $E_0 = 18$ eV. If 7 (seven) such identical particles are placed in the box, what will be the ground state energy, in units of eV?",
+   "options": [],
+   "answer": 132,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2017-q21",
+   "number": 21,
+   "paper_number": 21,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2017-q22",
+   "number": 22,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -500,8 +540,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q21",
-   "number": 21,
+   "id": "tifr_ph-2017-q23",
+   "number": 23,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -519,8 +559,8 @@
    "source_url": "https://snboseplc.com/particle-physics-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q22",
-   "number": 22,
+   "id": "tifr_ph-2017-q24",
+   "number": 24,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -538,8 +578,8 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q23",
-   "number": 23,
+   "id": "tifr_ph-2017-q25",
+   "number": 25,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -557,8 +597,8 @@
    "source_url": "https://snboseplc.com/other-ckts-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q24",
-   "number": 24,
+   "id": "tifr_ph-2017-q26",
+   "number": 26,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -582,8 +622,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q25",
-   "number": 25,
+   "id": "tifr_ph-2017-q27",
+   "number": 27,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-measurements-error",
@@ -607,8 +647,8 @@
    "source_url": "https://snboseplc.com/error-analysis-csir-gate-and-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q26",
-   "number": 26,
+   "id": "tifr_ph-2017-q28",
+   "number": 28,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -632,8 +672,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q27",
-   "number": 27,
+   "id": "tifr_ph-2017-q29",
+   "number": 29,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -642,7 +682,7 @@
    "marks": 1.0,
    "negative": 0,
    "stem": "An electromagnetic wave in free space is described by\n\n$$\n\\vec{E}(x, y, z, t)=\\hat{z}E_0 \\cos{\\frac{1}{2}}(kx-\\sqrt{3}ky-2\\omega t)\n$$\n\nThe Poynting vector associated with this wave is along the direction",
-   "paper_number": 28,
+   "paper_number": 29,
    "options": [
     "$\\hat{x}+\\sqrt{3}\\hat{y}$",
     "$\\sqrt{3}\\hat{x}+\\hat{y}$",
@@ -657,8 +697,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q28",
-   "number": 28,
+   "id": "tifr_ph-2017-q30",
+   "number": 30,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -682,8 +722,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q29",
-   "number": 29,
+   "id": "tifr_ph-2017-q31",
+   "number": 31,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -707,8 +747,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q30",
-   "number": 30,
+   "id": "tifr_ph-2017-q32",
+   "number": 32,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -732,8 +772,8 @@
    "source_url": "https://snboseplc.com/thermodynamics-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q31",
-   "number": 31,
+   "id": "tifr_ph-2017-q33",
+   "number": 33,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -757,8 +797,8 @@
    "source_url": "https://snboseplc.com/particle-physics-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q32",
-   "number": 32,
+   "id": "tifr_ph-2017-q34",
+   "number": 34,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -782,8 +822,8 @@
    "source_url": "https://snboseplc.com/optics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q33",
-   "number": 33,
+   "id": "tifr_ph-2017-q35",
+   "number": 35,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -807,8 +847,30 @@
    "source_url": "https://snboseplc.com/digital-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q34",
-   "number": 34,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "calculus-and-series",
+   "type": "nat",
+   "stem": "Evaluate the expression $$n!\\int_0^A dx_{n-1}\\int_0^{x_{n-1}} dx_{n-2}\\int_0^{x_{n-2}} dx_{n-3}\\cdots\\int_0^{x_3} dx_2.$$ Ans $= A^n$",
+   "options": [],
+   "answer": null,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The source copy of the paper prints no answer key for this question, so it is left out of scoring.",
+   "dropped": true,
+   "id": "tifr_ph-2017-q36",
+   "number": 36,
+   "paper_number": 36,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2017-q37",
+   "number": 37,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -826,8 +888,8 @@
    "source_url": "https://snboseplc.com/other-mcqs-rigid-body-dynamics-and-newtons-law-etc-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q35",
-   "number": 35,
+   "id": "tifr_ph-2017-q38",
+   "number": 38,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -845,8 +907,53 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q36",
-   "number": 36,
+   "subject": "phy",
+   "chapter": "msc-thermo-stat",
+   "subtopic": "quantum-statistics-fermi-and-bose-gases",
+   "type": "nat",
+   "stem": "Two identical bosons may occupy any of two energy levels $0, \\varepsilon$, where $\\varepsilon > 0$. The lowest energy state is doubly-degenerate and the excited state is non-degenerate. Assume that the two-particle system is in thermal equilibrium at a temperature $T$. Calculate the average energy $\\langle E\\rangle$. What will be the leading term of $$\\frac{\\langle E\\rangle}{\\exp\\left(-\\frac{\\varepsilon}{k_BT}\\right)}$$ at low temperature?",
+   "options": [],
+   "answer": 23,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2017-q39",
+   "number": 39,
+   "paper_number": 39,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2017-q40",
+   "number": 40,
+   "section": "P",
+   "subject": "phy",
+   "chapter": "msc-electronics",
+   "subtopic": "digital-logic-and-boolean-algebra",
+   "type": "mcq",
+   "marks": 1.0,
+   "negative": 0,
+   "stem": "The output (Y) of the following circuit will be\n\n![](img/snbose/ccd235dec5c2.png)",
+   "paper_number": 40,
+   "options": [
+    "$\\bar{A}+B+\\bar{C}$",
+    "$\\bar{A}$",
+    "$\\bar{B}$",
+    "$\\bar{C}$"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/digital-jest-tifr/"
+  },
+  {
+   "id": "tifr_ph-2017-q41",
+   "number": 41,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -870,8 +977,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q37",
-   "number": 37,
+   "id": "tifr_ph-2017-q42",
+   "number": 42,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -895,8 +1002,8 @@
    "source_url": "https://snboseplc.com/hamiltonian-dynamics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q38",
-   "number": 38,
+   "id": "tifr_ph-2017-q43",
+   "number": 43,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -920,8 +1027,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q39",
-   "number": 39,
+   "id": "tifr_ph-2017-q44",
+   "number": 44,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -945,8 +1052,8 @@
    "source_url": "https://snboseplc.com/electrostatics-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q40",
-   "number": 40,
+   "id": "tifr_ph-2017-q45",
+   "number": 45,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -970,8 +1077,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q41",
-   "number": 41,
+   "id": "tifr_ph-2017-q46",
+   "number": 46,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -995,8 +1102,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q42",
-   "number": 42,
+   "id": "tifr_ph-2017-q47",
+   "number": 47,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1020,8 +1127,8 @@
    "source_url": "https://snboseplc.com/other-quantum-mechanics-questions-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q43",
-   "number": 43,
+   "id": "tifr_ph-2017-q48",
+   "number": 48,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1045,8 +1152,8 @@
    "source_url": "https://snboseplc.com/particle-physics-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q44",
-   "number": 44,
+   "id": "tifr_ph-2017-q49",
+   "number": 49,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1070,8 +1177,8 @@
    "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q45",
-   "number": 45,
+   "id": "tifr_ph-2017-q50",
+   "number": 50,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1095,8 +1202,68 @@
    "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q46",
-   "number": 46,
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "partial-differential-equations-and-sturm-liouvil",
+   "type": "nat",
+   "stem": "Write down $x(t)$, where $x(t)$ is the solution of the following differential equation $$\\left(\\frac{d}{dt}+2\\right)\\left(\\frac{d}{dt}+1\\right)x = 1,$$ with the boundary conditions $$\\left.\\frac{dx}{dt}\\right|_{t=0} = 0, \\qquad x(t)|_{t=0} = -\\frac{1}{2}$$",
+   "options": [],
+   "answer": 2212,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2017-q51",
+   "number": 51,
+   "paper_number": 51,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "harmonic-oscillator",
+   "type": "nat",
+   "stem": "A particle of mass $m$, confined to one dimension $x$, is in the ground state of a harmonic oscillator potential with a normalized wave function $$\\Psi_0(x) = \\left(\\frac{2a}{\\pi}\\right)^{\\frac{1}{4}} e^{-ax^2}$$ where $a = m\\omega/2\\hbar$. Find the expectation value of $x^8$ in terms of the parameter $a$.",
+   "options": [],
+   "answer": 1052564,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2017-q52",
+   "number": 52,
+   "paper_number": 52,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-condensed-matter",
+   "subtopic": "lattice-vibrations-and-specific-heat",
+   "type": "nat",
+   "stem": "Electrons in a metal are scattered by both impurities and phonons. The impurity scattering time is $8 \\times 10^{-12}$ s and the phonon scattering time is $2 \\times 10^{-12}$ s. Taking the density of electrons to be $3 \\times 10^{14}$ m$^{-3}$, find the conductivity of the metal in units of A V$^{-1}$ m$^{-1}$. [Assume that the effective mass of the electrons is the same as that of a free electron.]",
+   "options": [],
+   "answer": 13.5106,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2017-q53",
+   "number": 53,
+   "paper_number": 53,
+   "section": "P",
+   "marks": 1.0,
+   "negative": 0
+  },
+  {
+   "id": "tifr_ph-2017-q54",
+   "number": 54,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1114,8 +1281,8 @@
    "source_url": "https://snboseplc.com/shell-and-liquid-drop-model-gate-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2017-q47",
-   "number": 47,
+   "id": "tifr_ph-2017-q55",
+   "number": 55,
    "section": "P",
    "subject": "phy",
    "chapter": "msc-thermo-stat",

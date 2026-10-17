@@ -6,7 +6,7 @@
   "paper": "2013",
   "label": "2013",
   "duration_min": 180,
-  "total_marks": 83.0,
+  "total_marks": 100.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -18,6 +18,11 @@
     "id": "PH",
     "name": "Physics (PH)",
     "type": "mcq"
+   },
+   {
+    "id": "GA",
+    "name": "General Aptitude (GA)",
+    "type": "mcq"
    }
   ],
   "negative_fraction": {
@@ -26,7 +31,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 54 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 65 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 54). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -672,7 +677,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "If $\\vec{A}$ and $\\vec{B}$ are constant vectors, then $\\nabla(\\vec{A}\\cdot \\vec{B}\\times \\vec{r})$ is",
-   "paper_number": 26,
+   "paper_number": 27,
    "options": [
     "$\\vec{A}\\cdot \\vec{B}$",
     "$\\vec{A}\\times \\vec{B}$",
@@ -687,8 +692,33 @@
    "source_url": "https://snboseplc.com/vector-calculus-gate-csir-jest-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "$\\Gamma\\left(n+\\frac{1}{2}\\right)$ is equal to [Given $\\Gamma(n+1)=n\\Gamma(n)$ and $\\Gamma(1/2)=\\sqrt{\\pi}$]",
+   "options": [
+    "$\\frac{n!}{2^n}\\sqrt{\\pi}$",
+    "$\\frac{2n!}{n!\\,2^n}\\sqrt{\\pi}$",
+    "$\\frac{2n!}{n!\\,2^{2n}}\\sqrt{\\pi}$",
+    "$\\frac{n!}{2^{2n}}\\sqrt{\\pi}$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "gate_ph-2013-q28",
    "number": 28,
+   "paper_number": 28,
+   "section": "PH",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "id": "gate_ph-2013-q29",
+   "number": 29,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -712,8 +742,8 @@
    "source_url": "https://snboseplc.com/relativity-gate-csir/"
   },
   {
-   "id": "gate_ph-2013-q29",
-   "number": 29,
+   "id": "gate_ph-2013-q30",
+   "number": 30,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -737,8 +767,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-gate/"
   },
   {
-   "id": "gate_ph-2013-q30",
-   "number": 30,
+   "id": "gate_ph-2013-q31",
+   "number": 31,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -762,8 +792,8 @@
    "source_url": "https://snboseplc.com/nuclear-decay-and-other-topics-gate-csir/"
   },
   {
-   "id": "gate_ph-2013-q31",
-   "number": 31,
+   "id": "gate_ph-2013-q32",
+   "number": 32,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -787,8 +817,8 @@
    "source_url": "https://snboseplc.com/other-questions-rotational-motion-moment-of-inertia-etc-csir-gate/"
   },
   {
-   "id": "gate_ph-2013-q32",
-   "number": 32,
+   "id": "gate_ph-2013-q33",
+   "number": 33,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -812,8 +842,8 @@
    "source_url": "https://snboseplc.com/small-oscillations-csir-gate/"
   },
   {
-   "id": "gate_ph-2013-q33",
-   "number": 33,
+   "id": "gate_ph-2013-q34",
+   "number": 34,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -837,8 +867,8 @@
    "source_url": "https://snboseplc.com/electrostatics-gate/"
   },
   {
-   "id": "gate_ph-2013-q34",
-   "number": 34,
+   "id": "gate_ph-2013-q35",
+   "number": 35,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -862,8 +892,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-rel-gate/"
   },
   {
-   "id": "gate_ph-2013-q35",
-   "number": 35,
+   "id": "gate_ph-2013-q36",
+   "number": 36,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -887,8 +917,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-singlet-and-triplet-gate/"
   },
   {
-   "id": "gate_ph-2013-q36",
-   "number": 36,
+   "id": "gate_ph-2013-q37",
+   "number": 37,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -912,8 +942,8 @@
    "source_url": "https://snboseplc.com/molecular-physics-csir-gate-jest-tifr/"
   },
   {
-   "id": "gate_ph-2013-q37",
-   "number": 37,
+   "id": "gate_ph-2013-q38",
+   "number": 38,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -937,8 +967,8 @@
    "source_url": "https://snboseplc.com/crystallography-and-xrd-csir-and-gate/"
   },
   {
-   "id": "gate_ph-2013-q38",
-   "number": 38,
+   "id": "gate_ph-2013-q39",
+   "number": 39,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -962,8 +992,8 @@
    "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-gate/"
   },
   {
-   "id": "gate_ph-2013-q39",
-   "number": 39,
+   "id": "gate_ph-2013-q40",
+   "number": 40,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -987,8 +1017,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-gate/"
   },
   {
-   "id": "gate_ph-2013-q40",
-   "number": 40,
+   "id": "gate_ph-2013-q41",
+   "number": 41,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -1006,8 +1036,8 @@
    "source_url": "https://snboseplc.com/complex-analysis-gate-csir/"
   },
   {
-   "id": "gate_ph-2013-q41",
-   "number": 41,
+   "id": "gate_ph-2013-q42",
+   "number": 42,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1025,8 +1055,8 @@
    "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-gate/"
   },
   {
-   "id": "gate_ph-2013-q42",
-   "number": 42,
+   "id": "gate_ph-2013-q43",
+   "number": 43,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1044,8 +1074,8 @@
    "source_url": "https://snboseplc.com/particle-physics-gate/"
   },
   {
-   "id": "gate_ph-2013-q43",
-   "number": 43,
+   "id": "gate_ph-2013-q44",
+   "number": 44,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1063,8 +1093,8 @@
    "source_url": "https://snboseplc.com/magnetostatics-gate/"
   },
   {
-   "id": "gate_ph-2013-q44",
-   "number": 44,
+   "id": "gate_ph-2013-q45",
+   "number": 45,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1082,8 +1112,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-gate/"
   },
   {
-   "id": "gate_ph-2013-q45",
-   "number": 45,
+   "id": "gate_ph-2013-q46",
+   "number": 46,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1101,8 +1131,8 @@
    "source_url": "https://snboseplc.com/3d-and-angular-momentum-gate/"
   },
   {
-   "id": "gate_ph-2013-q46",
-   "number": 46,
+   "id": "gate_ph-2013-q47",
+   "number": 47,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1120,8 +1150,8 @@
    "source_url": "https://snboseplc.com/transistor-csir-gate-jest-tifr/"
   },
   {
-   "id": "gate_ph-2013-q47",
-   "number": 47,
+   "id": "gate_ph-2013-q48",
+   "number": 48,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1130,7 +1160,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "There are four energy levels $E, 2E, 3E$ and $4E$ (where $E>0$). The canonical partition function of two particles is, if these particles are\ntwo identical fermions",
-   "paper_number": 47,
+   "paper_number": 48,
    "options": [
     "$e^{-2\\beta E}+e^{-4\\beta E}+e^{-6\\beta E}+e^{-8\\beta E}$",
     "$e^{-3\\beta E}+e^{-4\\beta E}+2e^{-5\\beta E}+e^{-6\\beta E}+e^{-7\\beta E}$",
@@ -1145,8 +1175,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-gate/"
   },
   {
-   "id": "gate_ph-2013-q48",
-   "number": 48,
+   "id": "gate_ph-2013-q49",
+   "number": 49,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1155,7 +1185,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "There are four energy levels $E, 2E, 3E$ and $4E$ (where $E>0$). The canonical partition function of two particles is, if these particles are\ntwo distinguishable particles",
-   "paper_number": 47,
+   "paper_number": 49,
    "options": [
     "$e^{-2\\beta E}+e^{-4\\beta E}+e^{-6\\beta E}+e^{-8\\beta E}$",
     "$e^{-3\\beta E}+e^{-4\\beta E}+2e^{-5\\beta E}+e^{-6\\beta E}+e^{-7\\beta E}$",
@@ -1170,8 +1200,8 @@
    "source_url": "https://snboseplc.com/classical-statistics-gate/"
   },
   {
-   "id": "gate_ph-2013-q49",
-   "number": 49,
+   "id": "gate_ph-2013-q50",
+   "number": 50,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1180,7 +1210,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "To the given unperturbed Hamiltonian\n\n$$\n\\begin{bmatrix}\n5&2&0\\\\\n2&5&0\\\\\n0&0&2\n\\end{bmatrix},\n$$\n\nwe add a small perturbation given by\n\n$$\n\\varepsilon\n\\begin{bmatrix}\n1&1&1\\\\\n1&1&-1\\\\\n1&-1&1\n\\end{bmatrix},\n$$\n\nwhere $\\varepsilon$ is a small quantity.\n$\\\\$\nThe ground state eigenvector of the unperturbed Hamiltonian is",
-   "paper_number": 49,
+   "paper_number": 50,
    "options": [
     "$(1/\\sqrt{2}, 1/\\sqrt{2}, 0)$",
     "$(1/\\sqrt{2}, -1/\\sqrt{2}, 0)$",
@@ -1195,8 +1225,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-and-fine-structure-gate-csir/"
   },
   {
-   "id": "gate_ph-2013-q50",
-   "number": 50,
+   "id": "gate_ph-2013-q51",
+   "number": 51,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1205,7 +1235,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "o the given unperturbed Hamiltonian\n\n$$\n\\begin{bmatrix}\n5&2&0\\\\\n2&5&0\\\\\n0&0&2\n\\end{bmatrix},\n$$\n\nwe add a small perturbation given by\n\n$$\n\\varepsilon\n\\begin{bmatrix}\n1&1&1\\\\\n1&1&-1\\\\\n1&-1&1\n\\end{bmatrix},\n$$\n\nwhere $\\varepsilon$ is a small quantity.\nA pair of eigenvalues of the perturbed Hamiltonian, using first order perturbation theory, is",
-   "paper_number": 49,
+   "paper_number": 51,
    "options": [
     "$3+2\\varepsilon, 7+2\\varepsilon$",
     "$3+2\\varepsilon, 2+\\varepsilon$",
@@ -1220,8 +1250,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-and-fine-structure-gate-csir/"
   },
   {
-   "id": "gate_ph-2013-q51",
-   "number": 51,
+   "id": "gate_ph-2013-q52",
+   "number": 52,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1230,7 +1260,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "In the Schmidt model of nuclear magnetic moments, we have,\n\n$$\n\\vec{\\mu}=\\frac{e\\hbar}{2Mc} (g_l\\vec{l}+g_S\\vec{S})\n$$\n\nwhere the symbols have their usual meaning\nFor the case $J=l+1/2$, where $J$ is the total angular momentum, the expectation value of $\\vec{S}\\cdot \\vec{J}$ in the nuclear ground state is equal to,",
-   "paper_number": 51,
+   "paper_number": 52,
    "options": [
     "$(J-1)/2$",
     "$(J+1)/2$",
@@ -1245,8 +1275,8 @@
    "source_url": "https://snboseplc.com/shell-and-liquid-drop-model-gate-csir-jest-tifr/"
   },
   {
-   "id": "gate_ph-2013-q52",
-   "number": 52,
+   "id": "gate_ph-2013-q53",
+   "number": 53,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1255,7 +1285,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "In the Schmidt model of nuclear magnetic moments, we have,\n\n$$\n\\vec{\\mu}=\\frac{e\\hbar}{2Mc} (g_l\\vec{l}+g_S\\vec{S})\n$$\n\nwhere the symbols have their usual meaning\nFor the ${O^{17}}$ nucleus ($A=17, Z=8$), the effective magnetic moment is given by,\n\n$$\n\\vec{\\mu}_{eff}=\\frac{e\\hbar}{2Mc} g\\vec{J},\n$$\n\nwhere $g$ is equal to, ($g_s=5.59$ for proton and $-3.83$ for neutron)",
-   "paper_number": 51,
+   "paper_number": 53,
    "options": [
     "$1.12$",
     "$-0.77$",
@@ -1270,8 +1300,8 @@
    "source_url": "https://snboseplc.com/shell-and-liquid-drop-model-gate-csir-jest-tifr/"
   },
   {
-   "id": "gate_ph-2013-q53",
-   "number": 53,
+   "id": "gate_ph-2013-q54",
+   "number": 54,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1280,7 +1310,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "Consider the following circuit\nFor this circuit the frequency above which the gain will decrease by $20 dB$ per decade is\n\n![](img/snbose/7a1f9587c05c.png)",
-   "paper_number": 53,
+   "paper_number": 54,
    "options": [
     "$15.9 kHz$",
     "$1.2 kHz$",
@@ -1295,8 +1325,8 @@
    "source_url": "https://snboseplc.com/op-amp-csir-gate/"
   },
   {
-   "id": "gate_ph-2013-q54",
-   "number": 54,
+   "id": "gate_ph-2013-q55",
+   "number": 55,
    "section": "PH",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1305,7 +1335,7 @@
    "marks": 2.0,
    "negative": 0.6667,
    "stem": "Consider the following circuit\nAt $1.2 kHz$ the closed loop gain is\n\n![](img/snbose/c7277af381e9.png)",
-   "paper_number": 53,
+   "paper_number": 55,
    "options": [
     "$1$",
     "$1.5$",
@@ -1318,6 +1348,256 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/op-amp-csir-gate/"
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "A number is as much greater than 75 as it is smaller than 117. The number is:",
+   "options": [
+    "91",
+    "93",
+    "89",
+    "96"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q56",
+   "number": 56,
+   "paper_number": 56,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "The professor I ordered to II the students to go III out of the class IV. Which of the above underlined parts of the sentence is grammatically incorrect?",
+   "options": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q57",
+   "number": 57,
+   "paper_number": 57,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "Which of the following options is the closest in meaning to the word given below: Primeval",
+   "options": [
+    "Modern",
+    "Historic",
+    "Primitive",
+    "Antique"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q58",
+   "number": 58,
+   "paper_number": 58,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "Friendship, no matter how ______ it is, has its limitations.",
+   "options": [
+    "cordial",
+    "intimate",
+    "secret",
+    "pleasant"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q59",
+   "number": 59,
+   "paper_number": 59,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "Select the pair that best expresses a relationship similar to that expressed in the pair: Medicine: Health",
+   "options": [
+    "Science: Experiment",
+    "Wealth: Peace",
+    "Education: Knowledge",
+    "Money: Happiness"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q60",
+   "number": 60,
+   "paper_number": 60,
+   "section": "GA",
+   "marks": 1.0,
+   "negative": 0.3333
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "$X$ and $Y$ are two positive real numbers such that $2X + Y \\leq 6$ and $X + 2Y \\leq 8$. For which of the following values of $(X,Y)$ the function $f(X,Y) = 3X + 6Y$ will give maximum value?",
+   "options": [
+    "$(4/3, 10/3)$",
+    "$(8/3, 20/3)$",
+    "$(8/3, 10/3)$",
+    "$(4/3, 20/3)$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q61",
+   "number": 61,
+   "paper_number": 61,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "If $|4X - 7| = 5$ then the values of $2|X| - |-X|$ is:",
+   "options": [
+    "$2, 1/3$",
+    "$1/2, 3$",
+    "$3/2, 9$",
+    "$2/3, 9$"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q62",
+   "number": 62,
+   "paper_number": 62,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "data-interpretation",
+   "type": "mcq",
+   "stem": "Following table provides figures (in rupees) on annual expenditure of a firm for two years - 2010 and 2011. In 2011, which of the following two categories have registered increase by same percentage?",
+   "options": [
+    "Raw material and Salary & wages",
+    "Salary & wages and Advertising",
+    "Power & fuel and Advertising",
+    "Raw material and Research & Development"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q63",
+   "number": 63,
+   "paper_number": 63,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "stem": "A firm is selling its product at Rs. 60 per unit. The total cost of production is Rs. 100 and firm is earning total profit of Rs. 500. Later, the total cost increased by 30%. By what percentage the price should be increased to maintain the same profit level.",
+   "options": [
+    "5",
+    "10",
+    "15",
+    "30"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q64",
+   "number": 64,
+   "paper_number": 64,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
+  },
+  {
+   "subject": "apt",
+   "chapter": "verbal",
+   "subtopic": "grammar-vocab",
+   "type": "mcq",
+   "stem": "Abhishek is elder to Savar. Savar is younger to Anshul. Which of the given conclusions is logically valid and is inferred from the above statements?",
+   "options": [
+    "Abhishek is elder to Anshul",
+    "Anshul is elder to Abhishek",
+    "Abhishek and Anshul are of the same age",
+    "No conclusion follows"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "gate_ph-2013-q65",
+   "number": 65,
+   "paper_number": 65,
+   "section": "GA",
+   "marks": 2.0,
+   "negative": 0.6667
   }
  ]
 }

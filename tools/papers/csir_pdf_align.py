@@ -21,6 +21,8 @@ def align(rows, pdf, key=None):
     S = [[(len(a & b) / len(a)) if a else 0 for b in B] for a in A]
     if key:  # an answer that agrees with the official key at that number breaks ties between look-alike questions (same circuit, other values)
         for i, r in enumerate(rows):
+            if not isinstance(r["answer"], int):
+                continue
             acc = {r["answer"] + 1, *[a + 1 for a in r.get("alt_answers", [])]}
             for j, q in enumerate(pdf):
                 if S[i][j] >= 0.35 and (set(k) & acc if isinstance(k := key.get(str(q["n"])), list) else k in acc):
@@ -68,10 +70,11 @@ def final_pairs(rows, pdf, key):
     B = [toks(q["stem"]) | set().union(*[toks(o) for o in q["options"]]) for q in pdf]
     cand = []
     for i in un:
-        acc = {rows[i]["answer"] + 1, *[a + 1 for a in rows[i].get("alt_answers", [])]}
+        a0 = rows[i]["answer"]
+        acc = {a0 + 1, *[a + 1 for a in rows[i].get("alt_answers", [])]} if isinstance(a0, int) else set()
         for j in left:
             if pdf[j]["n"] > 20:
-                k = key.get(str(pdf[j]["n"])); ok = bool(set(k) & acc) if isinstance(k, list) else k in acc
+                k = (key or {}).get(str(pdf[j]["n"])); ok = bool(set(k) & acc) if isinstance(k, list) else k in acc
                 cand.append(((len(A[i] & B[j]) / len(A[i]) if A[i] else 0) + (0.3 if ok else 0), i, j))
     cand.sort(reverse=True)
     used_i, used_j, extra = set(), set(), []

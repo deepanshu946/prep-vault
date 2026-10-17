@@ -6,7 +6,7 @@
   "paper": "2025",
   "label": "2025",
   "duration_min": 180,
-  "total_marks": 219.0,
+  "total_marks": 214.0,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
@@ -36,7 +36,7 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 56 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 55 questions the paper's PDF holds, in the original order and parts (the topic pages alone had 52). Questions keep the paper's section and marks; MCQ wrong answers cost 1/3 of the marks where the exam says so, MSQ and numerical answers carry no negative marking."
  },
  "questions": [
   {
@@ -219,31 +219,6 @@
    "number": 8,
    "section": "A",
    "subject": "phy",
-   "chapter": "msc-electronics",
-   "subtopic": "operational-amplifiers",
-   "type": "mcq",
-   "marks": 3.0,
-   "negative": 1.0,
-   "stem": "For the circuit shown on the right, which graph represents $V_{\\text{out}}$\ncorrectly for the $V_{\\text{in}}$ shown below?\n\n![](img/snbose/9e56b5fb8be1.png)\n\n![](img/snbose/b20307d86e2f.png)",
-   "paper_number": 7,
-   "options": [
-    "![(A)](img/snbose/0c547e9f4fbd.jpg)",
-    "![(B)](img/snbose/246c4ebce325.jpg)",
-    "![(C)](img/snbose/d74fb4b32a26.jpg)",
-    "![(D)](img/snbose/98a1db29627f.jpg)"
-   ],
-   "answer": 0,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
-  },
-  {
-   "id": "tifr_ph-2025-q09",
-   "number": 9,
-   "section": "A",
-   "subject": "phy",
    "chapter": "msc-quantum-mechanics",
    "subtopic": "angular-momentum-and-spin",
    "type": "mcq",
@@ -267,8 +242,8 @@
    "flag": "Key on the source page: 'NO OPTIONS ARE CORRECT' (no single correct option)."
   },
   {
-   "id": "tifr_ph-2025-q10",
-   "number": 10,
+   "id": "tifr_ph-2025-q09",
+   "number": 9,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -292,8 +267,8 @@
    "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q11",
-   "number": 11,
+   "id": "tifr_ph-2025-q10",
+   "number": 10,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -315,6 +290,31 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
+  },
+  {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "linear-algebra-vector-spaces-matrices-eigenvalue",
+   "type": "mcq",
+   "stem": "There is an open window of dimension $1\\ \\text{m}\\times 1\\ \\text{m}$ on the north-east (NE) facing wall of a house. At 9 AM, the sun shines through the window and illuminates a certain part of the floor of the house. What is the area $A$ illuminated by the sun? (Assume that the sun rises in the east (E) at 6 AM and is directly overhead $(\\hat{z})$ at 12 noon.)\n\n![Figure 1](img/tifr_ph/2025/q11-f11.png)",
+   "options": [
+    "$\\frac{1}{\\sqrt{2}}\\ \\text{m}^2$",
+    "$1\\ \\text{m}^2$",
+    "$\\frac{1}{2}\\ \\text{m}^2$",
+    "$\\sqrt{2}\\ \\text{m}^2$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2025-q11",
+   "number": 11,
+   "paper_number": 11,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
   },
   {
    "id": "tifr_ph-2025-q12",
@@ -517,8 +517,33 @@
    "source_url": "https://snboseplc.com/op-amp-jest-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-electronics",
+   "subtopic": "diodes-and-rectifiers",
+   "type": "mcq",
+   "stem": "For the circuit shown, which graph correctly represents $V_{\\text{out}}$ for the input $V_{\\text{in}}$ given below?\n\n![Figure 1](img/tifr_ph/2025/q20-f11.png)\n\n![Figure 2](img/tifr_ph/2025/q20-f12.png)",
+   "options": [
+    "![(A)](img/tifr_ph/2025/q20-f1.png)",
+    "![(B)](img/tifr_ph/2025/q20-f2.png)",
+    "![(C)](img/tifr_ph/2025/q20-f3.png)",
+    "![(D)](img/tifr_ph/2025/q20-f4.png)"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
    "id": "tifr_ph-2025-q20",
    "number": 20,
+   "paper_number": 20,
+   "section": "A",
+   "marks": 3.0,
+   "negative": 1.0
+  },
+  {
+   "id": "tifr_ph-2025-q21",
+   "number": 21,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -542,8 +567,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q21",
-   "number": 21,
+   "id": "tifr_ph-2025-q22",
+   "number": 22,
    "section": "A",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -565,31 +590,6 @@
    "reviewed": false,
    "verification": "source_key",
    "source_url": "https://snboseplc.com/magnetostatics-jest-tifr/"
-  },
-  {
-   "id": "tifr_ph-2025-q22",
-   "number": 22,
-   "section": "A",
-   "subject": "phy",
-   "chapter": "msc-thermo-stat",
-   "subtopic": "quantum-statistics-fermi-and-bose-gases",
-   "type": "mcq",
-   "marks": 3.0,
-   "negative": 1.0,
-   "stem": "Two types of particles $A$ and $B$ have the same mass,\nbut are distinguished by an internal degree of freedom.\nA classical ideal gas in a volume $V$ at temperature $T$ contains:\n\nCase (X): $2N$ particles of A-type\nCase (Y): $N$ particles of A-type and $N$ particles of B-type\n\nWhich of the following is true?",
-   "paper_number": 23,
-   "options": [
-    "Pressure of (X) and (Y) are same; (Y) has more entropy than (X)",
-    "Pressure of (X) and (Y) are same; (X) has more entropy than (Y)",
-    "Pressure of (X) is greater than pressure of (Y); (X) has more entropy than (Y)",
-    "Pressure of (X) is greater than pressure of (Y); (Y) has more entropy than (X)"
-   ],
-   "answer": 0,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/quantum-statistics-jest-tifr/"
   },
   {
    "id": "tifr_ph-2025-q23",
@@ -679,7 +679,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Let $|nlm\\rangle$ denote the energy eigenstates of nonrelativistic hydrogen atoms without spin, and $a_{0}$ is the Bohr radius. The matrix element\n\n$$\n\\langle n = 2,\\, l = 1,\\, m_{z} = 0 \\mid \\hat{x} \\mid n = 2,\\, l = 0,\\, m_{z} = 0 \\rangle\n$$\n\nis:",
-   "paper_number": 26,
+   "paper_number": 1,
    "options": [
     "0",
     "$\\sqrt{2}\\,a_{0}$",
@@ -704,7 +704,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The given figure shows some charges and their coordinates in the $x-y$ plane. The\nelectric potential at a point $\\vec{r}$, far from the origin, is given by:\n\n![](img/snbose/895c6d5a6b7f.png)",
-   "paper_number": 27,
+   "paper_number": 2,
    "options": [
     "$\\displaystyle\n\\phi=\\frac{q d\\bigl(\\vec{r}\\cdot\\hat{x}+2\\,\\vec{r}\\cdot\\hat{y}\\bigr)}{4\\pi\\epsilon_{0} r^{3}}$",
     "$\\displaystyle\n\\phi=\\frac{q d}{4\\pi\\epsilon_{0} r^{2}}$",
@@ -729,7 +729,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A massless string of total length $L$ has one end fixed to the ceiling at point $P$.\nThe string is initially completely wrapped around a solid uniform disk of radius $R$\n(with $R \\ll L$) and mass $m$.\n\nThe disk is released from rest at time $t = 0$ and falls vertically under gravity.\nAs it falls, the string unwinds from the disk and always remains taut.\n\nWhat is the velocity of the disk at time $t$, before the string is completely unwound?\n\n![](img/snbose/ccf69b1eac21.png)",
-   "paper_number": 28,
+   "paper_number": 3,
    "options": [
     "$-\\frac{2gt}{3}\\,\\hat{y}$",
     "$-gt\\,\\hat{y}$",
@@ -754,7 +754,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A quantum particle is in the ground state of an infinite potential well of length $L$ with\n\n$$\nV(x) =\n\\begin{cases}\n0 & \\text{for } x \\in [0,L] \\\\\n+\\infty & \\text{otherwise}\n\\end{cases}\n$$\n\nWhat is the expectation value of the operator\n\n$$\n\\hat{O} = \\hat{x}\\hat{p} + \\hat{p}\\hat{x}\n$$\n\nin this state?",
-   "paper_number": 28,
+   "paper_number": 4,
    "options": [
     "0",
     "$i\\hbar$",
@@ -779,7 +779,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a random walker on a 2D plane which starts at the origin. At every step it either moves one unit along the positive x-axis with probability 1/2 or along the positive y-axis with probability 1/2. The distance from the origin after n steps is denoted by $r_n.$ What is the mean square displacement $⟨r_n^2⟩$?",
-   "paper_number": 30,
+   "paper_number": 5,
    "options": [
     "$n(n + 1)/2$",
     "$n(n – 1)/2$",
@@ -804,7 +804,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a quantum particle of mass $m$ in an infinite one–dimensional potential well of length $L$ between points A and B. The particle is in the ground state with an energy $E_{g}$. The wall at B is suddenly shifted to B′ where AB′ has length $2L$. We measure the energy again and obtain the value $E_{1}$. What is the probability that $E_{1} \\ne E_{g}$?\n\n![](img/snbose/1337c594ec3a.png)",
-   "paper_number": 31,
+   "paper_number": 6,
    "options": [
     "$\\frac{1}{2}$",
     "$\\frac{1}{4}$",
@@ -829,7 +829,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A ball $A$ is dropped from a height $h$ onto the floor.\nOn the first bounce, it rises to a height $h/4$.\n\nNow two identical balls $A$ and $B$ are dropped together from the same height $h$,\nwith ball $B$ directly above ball $A$, as shown in the figure.\n\nAssume:\n• The coefficient of restitution between balls $A$ and $B$ is 1\n• Sizes of the balls and their initial separation are negligible\n\nHow high does ball $B$ rise on its first bounce?\n\n![](img/snbose/e0f5de606dd2.png)",
-   "paper_number": 31,
+   "paper_number": 7,
    "options": [
     "$h/4$",
     "$h$",
@@ -854,7 +854,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a spherical planet with radius $R = 6400\\ \\text{km}$.\nThe density varies with radius as $\\rho(r) \\propto r$, where $r$ is the distance\nfrom the centre of the planet.\n\nA tunnel is dug through the centre, and the escape speed is measured at various\ndistances $r$.\n\nAt the planet’s surface, the escape speed is $11.2\\ \\text{km s}^{-1}$.\nAt a distance of $3200\\ \\text{km}$ from the centre, the escape speed is\n$12.7\\ \\text{km s}^{-1}$.\n\nWhat is the escape speed at the centre of the planet?",
-   "paper_number": 33,
+   "paper_number": 8,
    "options": [
     "$12.9\\ \\text{km s}^{-1}$",
     "$14.2\\ \\text{km s}^{-1}$",
@@ -879,7 +879,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "There is a uniform electric field $E\\hat{x}$ between two parallel plates of a capacitor\n(parallel to the $xz$-plane). The plates are placed in a uniform magnetic field\n$B\\hat{z}$ which fills the entire region (inside and outside the capacitor). Charged\nparticles enter the capacitor through a small aperture $A$. They exit from a small\naperture $A'$ at the other end, if they do not deviate from a straight line path.\nThere is a detector plate $D$ in the $xz$-plane passing through $A'$. $D$ detects\nwhere the particles impinge. What is the displacement vector $\\vec{r}$ between the\nimpact point $S$ and the aperture $A'$ for a particle with mass $m$ and charge\n$q$? (This device is a simple version of a mass spectrometer.)\n\n![](img/snbose/1b9eb102dbc7.png)",
-   "paper_number": 34,
+   "paper_number": 9,
    "options": [
     "$-\\frac{2mE}{qB^{2}}\\hat{x}$",
     "$-\\frac{mE}{qB^{2}}\\hat{x}$",
@@ -904,7 +904,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A stream of electrons, each having an energy of 0.5 eV, impinges on a pair of extremely thin slits separated by $10\\,\\mu\\mathrm{m}$. The distance between adjacent minima on a screen $20\\,\\mathrm{m}$ behind the slits would be closest to:",
-   "paper_number": 35,
+   "paper_number": 10,
    "options": [
     "3.48 mm",
     "1.74 mm",
@@ -923,38 +923,13 @@
    "number": 36,
    "section": "B",
    "subject": "phy",
-   "chapter": "msc-optics",
-   "subtopic": "diffraction",
-   "type": "mcq",
-   "marks": 5.0,
-   "negative": 0,
-   "stem": "A stream of electrons, each having an energy of $0.5\\,\\text{eV}$, impinges on a pair of\nextremely thin slits separated by $10\\,\\mu\\text{m}$. The distance between adjacent minima\non a screen $20\\,\\text{m}$ behind the slits would be closest to:",
-   "paper_number": 35,
-   "options": [
-    "$3.48\\,\\text{mm}$",
-    "$1.74\\,\\text{mm}$",
-    "$6.96\\,\\text{cm}$",
-    "$5\\,\\text{m}$"
-   ],
-   "answer": 0,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/optics-jest-tifr/"
-  },
-  {
-   "id": "tifr_ph-2025-q37",
-   "number": 37,
-   "section": "B",
-   "subject": "phy",
    "chapter": "msc-em-theory",
    "subtopic": "maxwell-s-equations-potentials-and-gauges",
    "type": "mcq",
    "marks": 5.0,
    "negative": 0,
    "stem": "A very long square pipe with length $L$ and cross–sectional area $a^{2}$ $(L\\gg a)$ has\nideal conducting walls. A travelling mode with\n\n$$\nE_{z}(\\vec{r},t)=A \\sin\\frac{\\pi x}{a}\\,\\sin\\frac{\\pi y}{a}\\,e^{ikz-i\\omega t}\n$$\n\nis excited in the pipe. What is the relation between $k$ and $\\omega$?\n(Assume $\\varepsilon \\approx \\varepsilon_{0},\\ \\mu \\approx \\mu_{0}$.)\n\n![](img/snbose/8d9c3b4f4b3c.png)",
-   "paper_number": 36,
+   "paper_number": 11,
    "options": [
     "$k=\\sqrt{\\frac{\\omega^{2}}{c^{2}}-\\frac{2\\pi^{2}}{a^{2}}}$",
     "$k=\\sqrt{\\frac{\\omega^{2}}{c^{2}}+\\frac{2\\pi^{2}}{a^{2}}}$",
@@ -969,8 +944,8 @@
    "source_url": "https://snboseplc.com/electrodynamics-and-relativity-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q38",
-   "number": 38,
+   "id": "tifr_ph-2025-q37",
+   "number": 37,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -979,7 +954,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "The general solution of the differential equation\n\n$$\n\\frac{d^3 y}{dx^3} + k^3 y = 0 \\quad (k>0)\n$$\n\nis given by:",
-   "paper_number": 37,
+   "paper_number": 12,
    "options": [
     "$C_1 e^{-kx}\n+ C_2 e^{kx/2}\\cos\\!\\left(\\frac{\\sqrt{3}kx}{2}\\right)\n+ C_3 e^{kx/2}\\sin\\!\\left(\\frac{\\sqrt{3}kx}{2}\\right)$",
     "$C_1 e^{-kx}\n+ C_2 e^{-kx/2}\\cos\\!\\left(\\frac{\\sqrt{3}kx}{2}\\right)\n+ C_3 e^{-kx/2}\\sin\\!\\left(\\frac{\\sqrt{3}kx}{2}\\right)$",
@@ -994,8 +969,8 @@
    "source_url": "https://snboseplc.com/de1-2-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q39",
-   "number": 39,
+   "id": "tifr_ph-2025-q38",
+   "number": 38,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1004,7 +979,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Radiation from the Big–Bang observed today has a black–body spectrum with $T = 2.7\\ \\mathrm{K}$ and its energy density as a function of the wavelength peaks at $\\lambda = 1.1\\ \\mathrm{mm}$. This radiation is red–shifted to longer wavelengths compared to the black–body spectrum when the universe was hotter, say at $270\\ \\mathrm{K}$. What was the photon energy corresponding to the wavelength at which the energy density peaked, when the universe was at $270\\ \\mathrm{K}$?",
-   "paper_number": 38,
+   "paper_number": 13,
    "options": [
     "0.12 eV",
     "1.2 meV",
@@ -1019,8 +994,8 @@
    "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q40",
-   "number": 40,
+   "id": "tifr_ph-2025-q39",
+   "number": 39,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1029,7 +1004,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider the collector–emitter characteristics of a silicon NPN transistor shown\nin the figure.\n\nThe circuit on the right is used to light an LED with an input voltage\n$V_{\\text{in}} = 1\\,\\text{V}$. The LED needs a current of $20\\,\\text{mA}$,\nwhich will be provided by the transistor.\n\nA forward biased silicon PN junction has a $0.7\\,\\text{V}$ drop across it.\nWhat is the closest value of the resistor $R_B$ needed for this purpose?\n\n![](img/snbose/58172e1c596e.png)\n\n![](img/snbose/3c631c0d4c58.png)",
-   "paper_number": 39,
+   "paper_number": 14,
    "options": [
     "$1.3 k\\Omega$",
     "$560\\Omega$",
@@ -1044,8 +1019,8 @@
    "source_url": "https://snboseplc.com/transistor-csir-gate-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q41",
-   "number": 41,
+   "id": "tifr_ph-2025-q40",
+   "number": 40,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1054,7 +1029,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A classical ideal gas at temperature $T$ is placed in a spherically symmetric potential\n\n$$\nV(r) = c\\, r^{3}\n$$\n\nWhat is $\\langle V(r) \\rangle$ per particle?",
-   "paper_number": 39,
+   "paper_number": 15,
    "options": [
     "$kT$",
     "$\\frac{3kT}{2}$",
@@ -1069,9 +1044,9 @@
    "source_url": "https://snboseplc.com/classical-statistics-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q42",
-   "number": 42,
-   "section": "B",
+   "id": "tifr_ph-2025-q41",
+   "number": 41,
+   "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
    "subtopic": "probability-distributions-and-random-walk",
@@ -1079,7 +1054,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider two random variables $x$ and $y$ described by the joint distribution\n\n$$\nP(x,y)=\\frac{1}{2\\pi \\sqrt{1-a^{2}}}\n\\exp\\left(\\frac{2axy - x^{2} - y^{2}}{2(1-a^{2})}\\right),\n$$\n\nwith $0<a<1$.\nIf the above distribution is written in terms of orthogonal coordinates\n$z = x - y$ and $u = x + y$,\nthe probability distribution in $z$ is given by:",
-   "paper_number": 40,
+   "paper_number": 1,
    "options": [
     "A Gaussian with mean $0$ and standard deviation $\\sqrt{2(1-a)}$",
     "A Gaussian with mean $\\sqrt{a}$ and standard deviation $\\sqrt{2(1-a)}$",
@@ -1094,8 +1069,8 @@
    "source_url": "https://snboseplc.com/probability-distribution-and-random-walk-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q43",
-   "number": 43,
+   "id": "tifr_ph-2025-q42",
+   "number": 42,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1104,7 +1079,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a particle with mass $m$ in a quantum harmonic oscillator potential with a frequency $\\omega$, such that its Hamiltonian is\n\n$$\n\\hat{H} = \\frac{\\hat{p}^{2}}{2m} + \\frac{m\\omega^{2}\\hat{x}^{2}}{2}\n$$\n\nThe Hamiltonian is perturbed by adding a term to the potential\n\n$$\n\\Delta \\hat{H} = \\lambda \\sin \\hat{x}\n$$\n\nwhere $\\lambda$ is small compared to $\\hbar\\omega$. The relative change in the ground state energy, to the leading order in $\\lambda/(\\hbar\\omega)$, is given by:",
-   "paper_number": 41,
+   "paper_number": 2,
    "options": [
     "$O\\left(\\frac{\\lambda^{2}}{(\\hbar\\omega)^{2}}\\right)$",
     "$O\\left(\\frac{\\lambda}{\\hbar\\omega}\\right)$",
@@ -1119,8 +1094,8 @@
    "source_url": "https://snboseplc.com/perturbation-theory-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q44",
-   "number": 44,
+   "id": "tifr_ph-2025-q43",
+   "number": 43,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1129,7 +1104,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A relativistic particle moving under the central force of gravity experiences\nthe following effective potential:\n\n$$\nV_{\\text{eff}}(r)\n= -\\frac{GMm}{r}\n+ \\frac{l^{2}}{2mr^{2}}\n- \\frac{GMl^{2}}{mc^{2}r^{3}},\n$$\n\nwhere the last term is the relativistic correction to the Newtonian formula.\n\nThe smallest radius at which a stable circular orbit can exist for some value\nof the angular momentum $l$ is given by:",
-   "paper_number": 42,
+   "paper_number": 3,
    "options": [
     "$\\frac{6GM}{c^{2}}$",
     "$\\frac{3GM}{c^{2}}$",
@@ -1144,6 +1119,31 @@
    "source_url": "https://snboseplc.com/central-force-problem-jest-tifr/"
   },
   {
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "calculus-and-series",
+   "type": "mcq",
+   "stem": "(NB: Due to an ambiguity in the question all test takers will be awarded the full score.) The integral $$\\int \\frac{e^{-ikx}}{k^2+1}\\,dk$$ is given by:",
+   "options": [
+    "$\\pi e^{-x}$",
+    "$\\pi e^{x}$",
+    "$-\\pi e^{-x}$",
+    "$-\\pi e^{x}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "id": "tifr_ph-2025-q44",
+   "number": 44,
+   "paper_number": 4,
+   "section": "C",
+   "marks": 5.0,
+   "negative": 0
+  },
+  {
    "id": "tifr_ph-2025-q45",
    "number": 45,
    "section": "C",
@@ -1154,7 +1154,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a (non-relativistic) gas of fermions in a container with a fixed density $n$.\nWhich plot best describes how the chemical potential $\\mu$ changes with temperature $T$?",
-   "paper_number": 44,
+   "paper_number": 5,
    "options": [
     "![(A)](img/snbose/85a4feae775a.png)",
     "![(B)](img/snbose/b8885c796960.png)",
@@ -1179,7 +1179,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A triangular lattice with lattice constant $a$ has primitive vectors\n$\\vec a_1$ and $\\vec a_2$, as shown in the figure.\n\nThe primitive wavevectors for the reciprocal lattice are given by:\n\n![](img/snbose/6e702ca17a0d.png)",
-   "paper_number": 45,
+   "paper_number": 6,
    "options": [
     "$\\vec b_1 = \\frac{2\\pi}{a}\\,\\hat{x} + \\frac{2\\pi}{a\\sqrt{3}}\\,\\hat{y},\n\\qquad\n\\vec b_2 = \\frac{4\\pi}{a\\sqrt{3}}\\,\\hat{y}$",
     "$\\vec b_1 = \\frac{2\\pi}{a\\sqrt{3}}\\,\\hat{x} + \\frac{2\\pi}{a}\\,\\hat{y},\n\\qquad\n\\vec b_2 = \\frac{4\\pi}{a\\sqrt{3}}\\,\\hat{y}$",
@@ -1204,7 +1204,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a free particle in 3 spatial dimensions described by the Hamiltonian\n\n$$\n\\hat{H} = \\frac{\\hat{p}^{2}}{2m}\n$$\n\nIt is initially in a state described by a normalized wavefunction\n\n$$\n\\psi(\\mathbf{r}, t = 0) = \\left(\\frac{\\gamma}{\\pi}\\right)^{3/4} e^{-\\gamma r^{2}/2}\n$$\n\nWhat is the probability density of finding the particle with energy $E$ at time $t$?\n\n(Hint: Express the wavefunction in momentum space.)\n\n(The following integral might be useful:\n\n$$\n\\int_{-\\infty}^{+\\infty} dx\\, \\frac{1}{\\sqrt{2\\pi}} e^{-ikx} e^{-\\gamma x^{2}/2}\n= \\frac{1}{\\sqrt{\\gamma}} e^{-k^{2}/(2\\gamma)}\n$$",
-   "paper_number": 45,
+   "paper_number": 7,
    "options": [
     "$\\frac{4\\pi m}{\\hbar^{3}} (\\gamma \\pi)^{-3/2} \\sqrt{2mE}\\, e^{-2mE/(\\gamma \\hbar^{2})}$",
     "$\\frac{4\\pi m}{\\hbar^{3}} (\\gamma \\pi)^{-3/2} \\sqrt{\\frac{2m\\hbar}{t}}\\, e^{-2mE/(\\gamma \\hbar^{2})}$",
@@ -1229,7 +1229,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider two relativistic particles, each with mass $m$ and momentum of magnitude\n$p$, colliding head–on. As a result of the collision, two heavier particles are\nproduced, each with mass $\\alpha m$, where $\\alpha > 1$. The minimum value of\n$p$ required for this collision to occur is:",
-   "paper_number": 47,
+   "paper_number": 8,
    "options": [
     "$\\sqrt{\\alpha^{2}-1}\\,m c$",
     "$(\\alpha-1)\\,m c$",
@@ -1248,38 +1248,13 @@
    "number": 49,
    "section": "C",
    "subject": "phy",
-   "chapter": "msc-classical-mechanics",
-   "subtopic": "special-relativity",
-   "type": "mcq",
-   "marks": 5.0,
-   "negative": 0,
-   "stem": "Consider two relativistic particles, each with mass $m$ and momentum of magnitude $p$,\ncolliding head-on. As a result of the collision, two heavier particles are produced,\neach with mass $\\alpha m$, where $\\alpha > 1$.\n\nWhat is the minimum value of $p$ required for this collision to occur?",
-   "paper_number": 47,
-   "options": [
-    "$\\sqrt{\\alpha^{2} - 1}\\, mc$",
-    "$(\\alpha - 1)mc$",
-    "$2\\alpha mc$",
-    "$(\\sqrt{\\alpha} - 1)^{2} mc$"
-   ],
-   "answer": 0,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/relativiyty-jest-tifr/"
-  },
-  {
-   "id": "tifr_ph-2025-q50",
-   "number": 50,
-   "section": "C",
-   "subject": "phy",
    "chapter": "msc-thermo-stat",
    "subtopic": "probability-distributions-and-random-walk",
    "type": "mcq",
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider a particle $P$ moving on a one-dimensional discrete lattice with lattice constant $a$. $P$ can hop from one site to a neighbouring site. The probabilities of moving to the right and left are $p$ and $q = 1 - p$, respectively. Starting from the origin $x = 0$ at time $t = 0$, what is the mean square displacement $\\langle (x - \\langle x\\rangle)^{2}\\rangle$ after $N$ steps, where $\\langle x\\rangle$ is the average position at time $t$?",
-   "paper_number": 48,
+   "paper_number": 9,
    "options": [
     "$4 N a^{2} p q$",
     "$4 N a^{2} (p - q)$",
@@ -1294,8 +1269,8 @@
    "source_url": "https://snboseplc.com/probability-distribution-and-random-walk-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q51",
-   "number": 51,
+   "id": "tifr_ph-2025-q50",
+   "number": 50,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1304,7 +1279,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "In the shell model of a nucleus, states of nucleons (protons or neutrons) in a\nspherically symmetric potential are labelled as $nL_j$, where $n$ is the\nprincipal quantum number, $L$ is the orbital angular momentum quantum number\n($s,p,d,f$ correspond to $L=0,1,2,3$ respectively), and\n$\\vec{J} = \\vec{L} + \\vec{S}$.\n\nThe spin–orbit interaction is given by\n\n$$\n\\hat{H}_{so} = C\\, \\vec{L}\\cdot\\vec{S}.\n$$\n\nIf the strength of the spin–orbit interaction is $C = -2\\,\\text{MeV}$, the\nenergy difference between the two nucleonic states\n$1d_{5/2}$ and $1d_{3/2}$ is",
-   "paper_number": 48,
+   "paper_number": 10,
    "options": [
     "5 MeV",
     "2 MeV",
@@ -1319,8 +1294,8 @@
    "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q52",
-   "number": 52,
+   "id": "tifr_ph-2025-q51",
+   "number": 51,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1329,7 +1304,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A perfect mirror is hanging from the ceiling via a spring of spring constant $K$.\nA plane–wave laser beam with area $A$ and\n\n$$\n\\vec{E}(\\vec{r},t)=E_{0}\\hat{z}\\cos(\\vec{k}\\cdot\\vec{r}-\\omega t)\n$$\n\nis incident on the mirror at an angle $\\theta$, and lifts the mirror by $\\Delta x$.\nWhat is $\\Delta x$ (averaged over a cycle) in terms of $K, E_{0}, \\epsilon_{0}$ and $\\mu_{0}$?\n\n![](img/snbose/2cad670d7744.png)",
-   "paper_number": 50,
+   "paper_number": 11,
    "options": [
     "$\\displaystyle \\Delta x = \\frac{E_{0}^{2}A\\cos\\theta}{Kc}\n\\sqrt{\\frac{\\epsilon_{0}}{\\mu_{0}}}$",
     "$\\displaystyle \\Delta x = \\frac{E_{0}^{2}A\\cos^{2}\\theta}{Kc}\n\\sqrt{\\frac{\\epsilon_{0}}{\\mu_{0}}}$",
@@ -1346,8 +1321,8 @@
    "flag": "Key on the source page: 'NO OPTIONS ARE CORRECT' (no single correct option)."
   },
   {
-   "id": "tifr_ph-2025-q53",
-   "number": 53,
+   "id": "tifr_ph-2025-q52",
+   "number": 52,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1356,7 +1331,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "A composite pendulum consists of two massless rods and a weight $m$.\nThe two rods are connected by a hinge $H'$.\nThe other end of the first rod is connected to the ceiling by a hinge $H$.\nThe rods can move freely about $H, H'$ in the $xy$-plane.\nWhat is the Lagrangian of the system?\n\n![](img/snbose/63a99c61cc7f.png)",
-   "paper_number": 51,
+   "paper_number": 12,
    "options": [
     "$\\frac{L^{2} m}{2}\\left(\\dot{\\theta}_1^{2} + \\dot{\\theta}_2^{2}\n+ 2 \\dot{\\theta}_1 \\dot{\\theta}_2 \\cos(\\theta_1 - \\theta_2)\\right)\n+ g L m (\\cos\\theta_1 + \\cos\\theta_2)$",
     "$\\frac{L^{2} m}{2}\\left(\\dot{\\theta}_1^{2} + \\dot{\\theta}_2^{2}\\right)\n+ g L m (\\cos\\theta_1 + \\cos\\theta_2)$",
@@ -1371,8 +1346,8 @@
    "source_url": "https://snboseplc.com/lagrangian-mechanics-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q54",
-   "number": 54,
+   "id": "tifr_ph-2025-q53",
+   "number": 53,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -1381,7 +1356,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Consider the alpha decay of $^{224}\\mathrm{U}$ at rest, to $^{220}\\mathrm{Th}$.\nThe atomic masses are given below:\n\n$$\nM_{224\\mathrm{U}} = 224.0276\\ \\text{amu}, \\quad\nM_{220\\mathrm{Th}} = 220.0158\\ \\text{amu}, \\quad\nM_{4\\mathrm{He}} = 4.0026\\ \\text{amu}.\n$$\n\nWhat is the estimate of the kinetic energy of the emitted alpha $(^{4}\\mathrm{He})$ particle?\n(One amu corresponds to $931.5\\ \\text{MeV}/c^{2}$.)",
-   "paper_number": 52,
+   "paper_number": 13,
    "options": [
     "$8.4163\\ \\text{MeV}$",
     "$8.5698\\ \\text{MeV}$",
@@ -1396,8 +1371,8 @@
    "source_url": "https://snboseplc.com/particle-physics-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q55",
-   "number": 55,
+   "id": "tifr_ph-2025-q54",
+   "number": 54,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1406,7 +1381,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "Two students perform a counting experiment independently. Student A measures the counts for 1-minute intervals each and repeats the measurement five times. The obtained counts are give below\n\n$$\n\\begin{array}{c|c}\n\\text{Measurement turn} & \\text{Counts} \\\\ \\hline\n1 & 25 \\\\\n2 & 35 \\\\\n3 & 30 \\\\\n4 & 23 \\\\\n5 & 27 \\\\\n\\end{array}\n$$\n\nThis student then takes the mean of these counts and reports the count rate (counts/min). The second student (B) makes one measurement for five minutes. She measures 145 counts and reports the count rate (counts/min). If the clock used for all these measurements is accurate up to 0.1 minutes, and there are no other sources of uncertainties, we can conclude that:",
-   "paper_number": 53,
+   "paper_number": 14,
    "options": [
     "The count rate reported by student A will have a larger uncertainty than that reported by student B.",
     "The count rate reported by student B will have a larger uncertainty than that reported by student A.",
@@ -1421,8 +1396,8 @@
    "source_url": "https://snboseplc.com/probability-distribution-and-random-walk-csir-jest-tifr/"
   },
   {
-   "id": "tifr_ph-2025-q56",
-   "number": 56,
+   "id": "tifr_ph-2025-q55",
+   "number": 55,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1431,7 +1406,7 @@
    "marks": 5.0,
    "negative": 0,
    "stem": "$O_2$ is a linear molecule.\nThe bond length of the oxygen molecule is $1.2\\,\\text{Å}$, and the mass of\nan oxygen atom is $2.7 \\times 10^{-26}\\,\\text{kg}$.\n\nA neutron strikes an $O_2$ molecule and loses energy by exciting a\nrotational energy level of $O_2$.\n\nWhich of the following is the best estimate of the lowest amount of energy\nthe neutron would have to transfer to the $O_2$ molecule?\n\n(Take the transfer of translational kinetic energy to be negligible.)",
-   "paper_number": 54,
+   "paper_number": 15,
    "options": [
     "$3.6 \\times 10^{-4}\\,\\text{eV}$",
     "$7.2 \\times 10^{-4}\\,\\text{eV}$",
