@@ -3,7 +3,7 @@ import { openPage } from './cdp.mjs'
 
 const [outDir, list = 'sepia,oled,blush,sunrise'] = process.argv.slice(2)
 for (const t of list.split(',')) {
-  for (const [name, url, sel] of [['hub', 'http://127.0.0.1:5199/learn', '.learn-grid'], ['view', 'http://127.0.0.1:5199/learn/jee_main/phy/kinematics?p=2', '.learn-view']]) {
+  for (const [name, url, sel] of [['hub', 'http://127.0.0.1:5199/learn', '.learn-grid'], ['view', 'http://127.0.0.1:5199/learn/jee_main/phy/kinematics?p=2', '.lr']]) {
     const p = await openPage(url, { width: 1100, wait: sel })
     try {
       await p.eval(`document.documentElement.dataset.theme = ${JSON.stringify(t)}`)

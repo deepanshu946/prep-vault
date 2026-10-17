@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chapterMatch, fmtBytes, learnSections, neighbours, sheetFileName, type LearnSheet } from './learn'
+import { chapterMatch, fmtBytes, learnSections, neighbours, parseResume, sheetFileName, zoomStep, type LearnSheet } from './learn'
 
 const sheet = (title: string, topics: [string, number][] = [['Vectors', 2]]): LearnSheet => ({
   title, no: 1, subject: 'phy', chapter: 'x', pages: 5, formulas: 40, topics, refs: [], updated: 'Oct 2026', theme: 'ocean',
@@ -51,4 +51,17 @@ describe('neighbours', () => {
 describe('formatting', () => {
   it('formats sizes', () => { expect(fmtBytes(400 * 1024)).toBe('400 KB'); expect(fmtBytes(1.5 * (1 << 20))).toBe('1.5 MB') })
   it('builds a safe download name', () => expect(sheetFileName('JEE Main', 'Physics', { no: 2, name: 'Work, Energy & Power' }, 'pdf')).toBe('Prep Vault - JEE Main - Physics - 02 Work, Energy & Power.pdf'))
+})
+
+describe('zoomStep', () => {
+  it('moves to the next level above or below', () => { expect(zoomStep(1, 1)).toBe(1.25); expect(zoomStep(1, -1)).toBe(0.75) })
+  it('steps from a fitted width that sits between levels', () => { expect(zoomStep(0.45, 1)).toBe(0.5); expect(zoomStep(0.97, 1)).toBe(1); expect(zoomStep(0.97, -1)).toBe(0.75) })
+  it('stays at the ends', () => { expect(zoomStep(4, 1)).toBe(4); expect(zoomStep(0.25, -1)).toBe(0.25) })
+})
+
+describe('parseResume', () => {
+  it('reads a valid saved position', () => expect(parseResume('{"exam":"jee_main","subject":"phy","chapter":"kinematics","page":3}')).toEqual({ exam: 'jee_main', subject: 'phy', chapter: 'kinematics', page: 3 }))
+  it('ignores missing, broken or malformed values', () => {
+    for (const raw of [null, '', 'nope', '{}', '{"exam":"a","subject":"b","chapter":"c","page":0}', '{"exam":"a","subject":"b","chapter":"c","page":"2"}']) expect(parseResume(raw)).toBeNull()
+  })
 })
