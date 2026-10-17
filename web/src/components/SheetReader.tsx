@@ -17,6 +17,14 @@ const I = {
 }
 const NARROW = '(max-width:1000px)'
 
+/** Zoom that fits the page to the pane with a small gutter (wider on desktop than on a phone), capped so a huge monitor does not blow the page up. */
+const fitScale = (v: PDFViewer) => {
+  const pv = v.getPageView(0)
+  if (!pv) return 1
+  const gutter = matchMedia('(max-width:700px)').matches ? 6 : 16, pts = pv.viewport.width / pv.viewport.scale
+  return Math.min((v.container.clientWidth - 2 * gutter) / ((pts * 96) / 72), 1.5)
+}
+
 interface Props {
   pdf: string; title: string; subtitle: string; fileName: string; backTo: string
   /** [section title, page it starts on] */
@@ -33,6 +41,7 @@ export default function SheetReader({ pdf, title, subtitle, fileName, backTo, to
   const root = useRef<HTMLDivElement>(null), scroller = useRef<HTMLDivElement>(null), pagesEl = useRef<HTMLDivElement>(null), railEl = useRef<HTMLDivElement>(null)
   const thumbs = useRef<(HTMLCanvasElement | null)[]>([])
   const viewer = useRef<PDFViewer | null>(null), bus = useRef<EventBus | null>(null), doc = useRef<PDFDocumentProxy | null>(null)
+  const fitMode = useRef(true) // true until the student zooms by hand; then the zoom stays put when the pane resizes
   const cur = useRef(-1), ready = useRef(false), pageRef = useRef(page), onPageRef = useRef(onPage)
   pageRef.current = page; onPageRef.current = onPage
 
@@ -45,7 +54,7 @@ export default function SheetReader({ pdf, title, subtitle, fileName, backTo, to
   // open the PDF in pdf.js (loaded on demand, so the Learn list stays light)
   useEffect(() => {
     let dead = false, task: { destroy(): Promise<void> } | null = null
-    ready.current = false; cur.current = -1
+    ready.current = false; cur.current = -1; fitMode.current = true
     setState('load'); setN(0)
     ;(async () => {
       const lib = await import('pdfjs-dist/legacy/build/pdf.mjs')
@@ -58,7 +67,7 @@ export default function SheetReader({ pdf, title, subtitle, fileName, backTo, to
       const v = new web.PDFViewer({ container: scroller.current!, viewer: pagesEl.current!, eventBus, linkService, findController, removePageBorders: true, maxCanvasPixels: 16_777_216 })
       linkService.setViewer(v)
       eventBus.on('pagesinit', () => {
-        v.currentScaleValue = 'auto'
+        v.currentScale = fitScale(v)
         v.currentPageNumber = Math.min(pageRef.current, v.pagesCount - 1) + 1
         cur.current = v.currentPageNumber - 1; ready.current = true
         setState('ok')
@@ -123,7 +132,7 @@ export default function SheetReader({ pdf, title, subtitle, fileName, backTo, to
       raf = requestAnimationFrame(() => {
         const v = viewer.current
         if (!v) return
-        if (Number.isNaN(Number(v.currentScaleValue))) v.currentScaleValue = v.currentScaleValue
+        if (fitMode.current) v.currentScale = fitScale(v)
         else v.update()
       })
     })
@@ -140,13 +149,13 @@ export default function SheetReader({ pdf, title, subtitle, fileName, backTo, to
     const dist = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY)
     const onWheel = (e: WheelEvent) => {
       if (!(e.ctrlKey || e.metaKey)) return
-      e.preventDefault()
+      e.preventDefault(); fitMode.current = false
       v().updateScale({ scaleFactor: Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) * 0.01), origin: [e.clientX, e.clientY], drawingDelay: 250 })
     }
     const onStart = (e: TouchEvent) => { if (e.touches.length === 2) last = dist(e.touches) }
     const onMove = (e: TouchEvent) => {
       if (e.touches.length !== 2 || !last) return
-      e.preventDefault()
+      e.preventDefault(); fitMode.current = false
       const d = dist(e.touches), t = e.touches
       v().updateScale({ scaleFactor: d / last, origin: [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2], drawingDelay: 150 })
       last = d
@@ -158,7 +167,7 @@ export default function SheetReader({ pdf, title, subtitle, fileName, backTo, to
       if (now - tapT < 300 && Math.hypot(t.clientX - tapX, t.clientY - tapY) < 30) {
         e.preventDefault(); tapT = 0
         const vv = v()
-        if (Number.isNaN(Number(vv.currentScaleValue))) vv.updateScale({ scaleFactor: 2.2, origin: [t.clientX, t.clientY] }); else vv.currentScaleValue = 'page-width'
+        if (fitMode.current) { fitMode.current = false; vv.updateScale({ scaleFactor: 2.2, origin: [t.clientX, t.clientY] }) } else { fitMode.current = true; vv.currentScale = fitScale(vv) }
       } else { tapT = now; tapX = t.clientX; tapY = t.clientY }
     }
     el.addEventListener('wheel', onWheel, { passive: false })
@@ -182,8 +191,8 @@ export default function SheetReader({ pdf, title, subtitle, fileName, backTo, to
 
   const goto = (i: number) => { const v = viewer.current; if (v && i >= 0 && i < v.pagesCount) v.currentPageNumber = i + 1 }
   const jump = (i: number) => { goto(i); if (matchMedia(NARROW).matches) setOpen(null) }
-  const zoom = (dir: 1 | -1) => { const v = viewer.current; if (v) v.currentScale = zoomStep(v.currentScale, dir) }
-  const fit = () => { const v = viewer.current; if (v) v.currentScaleValue = 'page-width' }
+  const zoom = (dir: 1 | -1) => { const v = viewer.current; if (v) { fitMode.current = false; v.currentScale = zoomStep(v.currentScale, dir) } }
+  const fit = () => { const v = viewer.current; if (v) { fitMode.current = true; v.currentScale = fitScale(v) } }
   const find = (query: string, again = false, back = false) => {
     if (!query) { setFound(null); bus.current?.dispatch('findbarclose', { source: root.current }); return }
     bus.current?.dispatch('find', { source: root.current, type: again ? 'again' : '', query, caseSensitive: false, entireWord: false, highlightAll: true, findPrevious: back, matchDiacritics: false })
