@@ -25,6 +25,7 @@ for sid, src in sources.items():
         run(src["builder"])
 print(run("tools/jee_text.py", "apply").strip())  # JEE question images -> reviewed text (tools/jee_text/)
 print(run("tools/apply_verification.py").strip())
+print(run("tools/reshuffle.py").strip())  # sources whose key is piled on one option get their options re-ordered (content/reshuffle.json); after verification: corrections/reviews speak in builder order
 print(run("tools/validate.py").splitlines()[0])
 print(run("tools/exams_validate.py").strip())  # exam info files + live overlays (content/exams, content/live)
 print(run("tools/build_tests.py").strip())  # Test series: appends new ready-made tests when the bank grew (content/tests/<exam>.json), never changes existing ones
