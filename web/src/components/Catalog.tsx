@@ -74,7 +74,7 @@ export function Catalog({ compact = false, tiles = false }: { compact?: boolean;
                     {next && <div className="excat-next">{next}</div>}
                     {isLive && <div className="excat-facts">{papers} paper{papers === 1 ? '' : 's'} · {qCount.toLocaleString()} question{qCount === 1 ? '' : 's'}</div>}
                   </Link>
-                  {isLive && <button className={`btn sm excat-focus${inFocus ? ' on' : ''}`} aria-pressed={inFocus} disabled={isOwned} title={isOwned ? 'You own this exam' : undefined} onClick={() => toggleFocus(e.id)}>{isOwned ? '✓ Unlocked' : inFocus ? '✓ My exam' : '+ Add to my exams'}</button>}
+                  {isLive && <button className={`btn sm excat-focus${inFocus ? ' on' : ''}`} aria-pressed={inFocus} disabled={isOwned} title={isOwned ? 'You own this exam' : undefined} onClick={() => toggleFocus(e.id)}>{isOwned ? '✓ Unlocked' : inFocus ? '✓ My exam' : <><span className="lbl-long">+ Add to my exams</span><span className="lbl-short">+ Add</span></>}</button>}
                 </article>
               )
             })}

@@ -3,6 +3,7 @@ import { useTitle } from '../lib/useTitle'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { ExamCountdownNote } from '../components/ExamCountdownNote'
+import { TestsSwitch } from '../components/TestsSwitch'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
@@ -45,6 +46,7 @@ export function Mocks() {
 
   return (
     <div className="grid" style={{ gap: 18 }}>
+      <TestsSwitch cur="mocks" />
       <div className="page-head">
         <span className="eyebrow">PYQ mock tests</span>
         <h1>Full papers, real timer</h1>
@@ -82,7 +84,7 @@ export function Mocks() {
       )}
 
       <div className="ptool card">
-        <div className="ptool-row mocks-row">
+        <div className="ptool-row tb-compact mocks-row">
           <label className="psearch">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
             <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search by year or shift…" aria-label="Search papers" />

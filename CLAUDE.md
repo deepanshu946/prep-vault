@@ -29,5 +29,8 @@
 - A paper's rows keep ids `{exam}-{code}-q{NN}`, so republishing replaces them in place; `publish_supabase.py --db` writes only changed rows and deletes ids the build no longer makes (no duplicates). After re-running the bank builders (they drop anything that repeats a paper), run `build_tests.py`: it swaps removed bank questions out of the locked tests.
 - Partial papers say so (`partial`, `real_paper_questions`).
 
+## Learn tab (downloadable cheat sheets)
+- A header tab with one PDF sheet per chapter (JEE Main first). **Free for everyone** (static files in `web/public/learn/`, no paywall), written by us in `tools/notes/sheets/*.mjs` from the research briefs in `content/learn/research/`; build with `tools/notes/build_sheet.mjs`, export with `tools/notes/publish_web.mjs`. **No PYQ counts anywhere in the PDFs.** Read `tools/notes/HANDOFF.md` before touching any of it.
+
 ## Also read
-`tools/CONTENT_GUIDE.md` (extraction rules), `ingestion/HANDOFF.md` and `ingestion/HANDOFF_NEW_EXAM.md` (JEE-style image to text pipeline), `supabase/README.md` (publish/setup), `supabase/PAYWALL_HANDOFF.md` (paywall backend enforcement — what's already built on the frontend, what's left).
+`tools/notes/HANDOFF.md` (Learn tab and cheat sheets: state, workflow, lessons), `tools/CONTENT_GUIDE.md` (extraction rules), `ingestion/HANDOFF.md` and `ingestion/HANDOFF_NEW_EXAM.md` (JEE-style image to text pipeline), `supabase/README.md` (publish/setup), `supabase/PAYWALL_HANDOFF.md` (paywall backend enforcement — what's already built on the frontend, what's left).

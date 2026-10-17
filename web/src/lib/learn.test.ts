@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest'
+import { chapterMatch, fmtBytes, learnSections, neighbours, sheetFileName, type LearnSheet } from './learn'
+
+const sheet = (title: string, topics: [string, number][] = [['Vectors', 2]]): LearnSheet => ({
+  title, no: 1, subject: 'phy', chapter: 'x', pages: 5, formulas: 40, topics, refs: [], updated: 'Oct 2026', theme: 'ocean',
+  colors: { acc: '#000', dark: '#000', soft: '#000', tint: '#000' }, pdf: 'a.pdf', pdfBytes: 1, zip: 'a.zip', zipBytes: 1, images: [], thumb: 't.jpg',
+})
+const raw = [{
+  id: 'physics', name: 'Physics',
+  chapters: [
+    { subject: 'phy', ch: { id: 'units', name: 'Units & Measurements' } },
+    { subject: 'phy', ch: { id: 'kinematics', name: 'Kinematics' } },
+    { subject: 'phy', ch: { id: 'laws', name: 'Laws of Motion' } },
+    { subject: 'phy', ch: { id: 'jee-unsorted', name: 'Unsorted' } },
+  ],
+}]
+
+describe('learnSections', () => {
+  const s = learnSections(raw, { 'phy/kinematics': sheet('Kinematics'), 'phy/laws': sheet('Laws') })
+  it('drops unsorted buckets and numbers chapters inside the section', () => {
+    expect(s[0].chapters.map((c) => [c.no, c.id])).toEqual([[1, 'units'], [2, 'kinematics'], [3, 'laws']])
+  })
+  it('attaches sheets by subject/chapter key and counts the ready ones', () => {
+    expect(s[0].ready).toBe(2)
+    expect(s[0].chapters[0].sheet).toBeUndefined()
+    expect(s[0].chapters[1].sheet?.title).toBe('Kinematics')
+  })
+  it('skips sections that have no chapters', () => {
+    expect(learnSections([{ id: 'e', name: 'Empty', chapters: [] }], {})).toEqual([])
+  })
+})
+
+describe('chapterMatch', () => {
+  const s = learnSections(raw, { 'phy/kinematics': sheet('Kinematics', [['Projectile motion', 4], ['Relative velocity', 3]]) })
+  const [units, kin] = s[0].chapters
+  it('matches everything for an empty query', () => expect(chapterMatch(units, '  ')).toBe(''))
+  it('matches the chapter name', () => expect(chapterMatch(kin, 'kinem')).toBe(''))
+  it('matches a topic inside a ready sheet and names it', () => expect(chapterMatch(kin, 'projectile')).toBe('Projectile motion'))
+  it('does not match topics of a chapter without a sheet', () => expect(chapterMatch(units, 'projectile')).toBeNull())
+})
+
+describe('neighbours', () => {
+  const s = learnSections(raw, { 'phy/units': sheet('U'), 'phy/laws': sheet('L') })[0]
+  it('finds the previous and next ready chapter, skipping chapters without a sheet', () => {
+    expect(neighbours(s, 'phy/units')).toEqual({ prev: undefined, next: s.chapters[2] })
+    expect(neighbours(s, 'phy/laws').prev?.id).toBe('units')
+  })
+  it('returns nothing for a chapter without a sheet', () => expect(neighbours(s, 'phy/kinematics')).toEqual({}))
+})
+
+describe('formatting', () => {
+  it('formats sizes', () => { expect(fmtBytes(400 * 1024)).toBe('400 KB'); expect(fmtBytes(1.5 * (1 << 20))).toBe('1.5 MB') })
+  it('builds a safe download name', () => expect(sheetFileName('JEE Main', 'Physics', { no: 2, name: 'Work, Energy & Power' }, 'pdf')).toBe('Prep Vault - JEE Main - Physics - 02 Work, Energy & Power.pdf'))
+})

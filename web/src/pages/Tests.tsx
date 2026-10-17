@@ -3,6 +3,8 @@ import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-route
 import { useTitle } from '../lib/useTitle'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { ExamCountdownNote } from '../components/ExamCountdownNote'
+import { SectionBar } from '../components/ExamSections'
+import { TestsSwitch } from '../components/TestsSwitch'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
 import { Bar, activeMock, lastResult, shortName } from '../components/ui'
@@ -82,6 +84,8 @@ export function Tests() {
 
   const canBuild = facts.bank + facts.pyq > 0 // an exam with no questions has nothing to build from
   const head = (
+    <>
+    <TestsSwitch cur="tests" />
     <div className="head-row">
       <div className="page-head">
         <span className="eyebrow">Test series · {tax.exams[exam] ?? short}</span>
@@ -96,6 +100,7 @@ export function Tests() {
         </Link>
       )}
     </div>
+    </>
   )
   const tabs = targets.length > 1 && (
     <div className="tabs" role="tablist" aria-label="Exam">
@@ -141,6 +146,14 @@ export function Tests() {
   const subjId = mixed.includes(subj) ? subj : mixed[0]
   const statusOpts: (MockStatus | 'locked' | '')[] = ['', 'new', 'progress', 'done', ...(locked ? ['locked' as const] : [])]
 
+  const showNext = defs.length > 0 && !small && !!(next.full || next.topic)
+  const jump = [
+    { id: 't-next', label: 'Next up', show: showNext },
+    { id: 't-full', label: small ? 'Mini mocks' : 'Full tests', show: full.length > 0 },
+    { id: 't-topic', label: small ? 'Subject tests' : 'Topic tests', show: topics.length > 0 },
+    { id: 't-runs', label: 'Your results', show: runs.length > 0 },
+  ].filter((j) => j.show)
+
   return (
     <div className="grid" style={{ gap: 18 }}>
       {head}
@@ -164,6 +177,8 @@ export function Tests() {
       </div>
 
       {tabs}
+
+      {jump.length > 1 && <SectionBar items={jump} className="phone-only" />}
 
       {tf === undefined && <div className="skel skel-card" aria-busy="true" />}
 
@@ -192,8 +207,8 @@ export function Tests() {
         </div>
       )}
 
-      {defs.length > 0 && !small && (next.full || next.topic) && (
-        <section>
+      {showNext && (
+        <section id="t-next">
           <div className="sec-title"><span>Next up</span><span className="h-sub">picked from what you have done so far</span></div>
           <div className="next">
             {next.full && (
@@ -215,13 +230,13 @@ export function Tests() {
       )}
 
       {full.length > 0 && (
-        <section>
+        <section id="t-full">
           <div className="sec-title">
             <span>{small ? 'Mini mocks' : 'Full-length tests'}<span className="h-sub">{prog.full.done} of {prog.full.total} done</span></span>
             <span className="h-sub">{small ? 'Shorter than the real paper, same marking' : `${full.length} full test${full.length === 1 ? '' : 's'} for ${short}. More are added as the question bank grows.`}</span>
           </div>
           <div className="card ptool">
-            <div className="ptool-row">
+            <div className="ptool-row tb-compact">
               <label className="psearch">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
                 <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search by test number…" aria-label="Search tests" />
@@ -245,7 +260,7 @@ export function Tests() {
       )}
 
       {topics.length > 0 && (
-        <section>
+        <section id="t-topic">
           <div className="sec-title">
             <span>{small ? 'Subject tests' : 'Topic tests'}<span className="h-sub">{prog.topic.done} of {prog.topic.total} done</span></span>
             <span className="h-sub">{small ? 'Related topics are grouped, since each chapter is small' : 'About 20 questions each, from one chapter at a time'}</span>
@@ -264,7 +279,7 @@ export function Tests() {
       )}
 
       {runs.length > 0 && (
-        <section>
+        <section id="t-runs">
           <div className="sec-title"><span>Your tests</span><span className="h-sub">newest first</span></div>
           <div className="card"><div className="tscroll"><table className="pattern breakdown">
             <thead><tr><th>Date</th><th>Test</th><th>Type</th><th>Score</th><th>Accuracy</th><th>Time</th><th></th></tr></thead>

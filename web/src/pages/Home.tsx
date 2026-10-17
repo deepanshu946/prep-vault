@@ -147,7 +147,7 @@ function NewHome({ index }: { index: NonNullable<ReturnType<typeof useApp>['inde
         </div>
         <div className="card pad pick-cta">
           <div className="pick-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H4zM9 20h6M12 16v4" /><path d="M8 9.5l2.5 2.5L16 8" /></svg></div>
-          <div><b>Choose from {catalogCount ?? Object.keys(tax.exams).length} exams</b><p className="muted">Engineering, medical, law, banking, SSC, defence and more. Every exam's syllabus and dates stay on the <Link to="/exams">Exams</Link> tab.</p></div>
+          <div><b>Choose from {catalogCount ?? Object.keys(tax.exams).length} exams</b><p className="muted">Engineering, medical, law, banking, SSC, defence and more. Every exam's syllabus and dates are on its <Link to="/exams">exam page</Link>.</p></div>
           <button className="btn primary" onClick={openPicker}>Pick your exam</button>
         </div>
       </section>
@@ -335,9 +335,21 @@ function FocusHome() {
             <div className="row" style={{ gap: 10 }}>
               <span className={`pill ${owned.includes(exam) ? 'ok' : access && onTrial(access) ? 'warnp' : ''}`}>{owned.includes(exam) ? 'Unlocked' : access && onTrial(access) ? `Trial · ${trialDaysLeft(access)} day${trialDaysLeft(access) === 1 ? '' : 's'} left` : 'Free preview'}</span>
               {p.phase && <span className={`pill ${PHASE[p.phase].tone}`}>{PHASE[p.phase].label}</span>}
-              <Link className="fine" to={`/exams/${exam}`}>Syllabus, pattern &amp; dates →</Link>
               {sessionLabel && <Link className="fine" to={`/exams/${exam}#dates`}>{sessionLabel} · change</Link>}
             </div>
+            <nav className="exam-quick" aria-label={`${shortName(tax, exam)} exam details`}>
+              {[
+                ['dates', 'Dates', <path key="d" d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4" />],
+                ['pattern', 'Pattern', <path key="p" d="M4 6h16M4 12h16M4 18h10" />],
+                ['syllabus', 'Syllabus', <path key="s" d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" />],
+                ...(info?.past_stats?.length ? [['results', 'Results', <path key="r" d="M5 20V11M12 20V5M19 20v-7" />]] : []),
+              ].map(([id, label, icon]) => (
+                <Link key={id as string} to={`/exams/${exam}#${id}`}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>{label as string}
+                </Link>
+              ))}
+              <Link className="more" to={`/exams/${exam}`}>All details →</Link>
+            </nav>
           </div>
           <div className="hello-stats">
             {p.daysToExam != null && <div className="cd-tile"><b>{p.expected ? '~' : ''}{p.daysToExam}</b><span>days to {shortName(tax, exam)}</span></div>}
