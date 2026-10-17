@@ -26,6 +26,7 @@ const L = {
   login: () => import('./pages/Login'), mocks: () => import('./pages/Mocks'), exams: () => import('./pages/Exams'),
   unlock: () => import('./pages/Unlock'), practice: () => import('./pages/Practice'), mock: () => import('./pages/Mock'), results: () => import('./pages/Results'),
   tests: () => import('./pages/Tests'), builder: () => import('./pages/TestBuilder'),
+  learn: () => import('./pages/Learn'),
   dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'), account: () => import('./pages/Account'), policy: () => import('./pages/Policy'), bookmarks: () => import('./pages/Bookmarks'),
 }
 const page = <M extends Record<string, unknown>, K extends keyof M>(load: () => Promise<M>, name: K) =>
@@ -35,6 +36,7 @@ const ExamUnlock = page(L.unlock, 'ExamUnlock'), Practice = page(L.practice, 'Pr
 const PracticeIndex = page(L.practice, 'PracticeIndex'), PracticeKind = page(L.practice, 'PracticeKind'), Mock = page(L.mock, 'Mock')
 const Results = page(L.results, 'Results'), Dashboard = page(L.dashboard, 'Dashboard'), AdminReports = page(L.reports, 'AdminReports'), FaqPage = page(L.faq, 'FaqPage')
 const Privacy = page(L.policy, 'Privacy'), Terms = page(L.policy, 'Terms'), Refunds = page(L.policy, 'Refunds'), Contact = page(L.policy, 'Contact'), Delivery = page(L.policy, 'Delivery')
+const LearnHub = page(L.learn, 'LearnHub'), LearnView = page(L.learn, 'LearnView')
 const Tests = page(L.tests, 'Tests'), TestIntro = page(L.tests, 'TestIntro'), TestBuilder = page(L.builder, 'TestBuilder')
 const Bookmarks = page(L.bookmarks, 'Bookmarks'), Account = page(L.account, 'Account'), Purchases = page(L.account, 'Purchases'), Receipt = page(L.account, 'Receipt')
 
@@ -70,6 +72,9 @@ export function App() {
               <Route path="/exams/:id" element={<ExamDetail />} />
               <Route path="/exams/:id/unlock" element={<ExamUnlock />} />
               <Route path="/exam/:id" element={<OldExamRedirect />} />
+              <Route path="/learn" element={<LearnHub />} />
+              <Route path="/learn/:exam" element={<LearnHub />} />
+              <Route path="/learn/:exam/:subject/:chapter" element={<LearnView />} />
               <Route path="/practice" element={<PracticeIndex />} />
               <Route path="/practice/:exam" element={<PracticeExam />} />
               <Route path="/practice/:exam/pyq" element={<PracticeKind kind="pyq" />} />
@@ -112,7 +117,7 @@ function ScrollToTop() {
 function PrefetchPages() {
   useEffect(() => {
     const idle: (f: () => void) => void = (window as any).requestIdleCallback ?? ((f) => setTimeout(f, 2500))
-    idle(() => { for (const load of [L.practice, L.mocks, L.tests, L.dashboard, L.exams]) load().catch(() => {}) })
+    idle(() => { for (const load of [L.practice, L.learn, L.mocks, L.tests, L.dashboard, L.exams]) load().catch(() => {}) })
   }, [])
   return null
 }
@@ -299,6 +304,7 @@ function TabBar() {
   return (
     <nav className="tabbar" aria-label="Main">
       <NavLink to="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></NavLink>
+      <NavLink to="/learn"><svg {...ti}><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" /></svg><span>Learn</span></NavLink>
       <NavLink to="/practice"><svg {...ti}><path d="M5 4h11l3 3v13H5zM9 11h6M9 15h6" /></svg><span>Practice</span></NavLink>
       <NavLink to="/mocks"><svg {...ti}><circle cx="12" cy="13" r="7" /><path d="M12 9v4l2.5 2M9.5 3h5" /></svg><span>Mocks</span></NavLink>
       <NavLink to="/tests"><svg {...ti}><path d="M9 3h6l1 3h3v14H5V6h3zM9 12l2 2 4-4" /></svg><span>Series</span></NavLink>
@@ -336,6 +342,7 @@ function Shell() {
           <NavLink to="/" className="brand"><Logo /><span className="brand-name">Prep Vault</span></NavLink>
           <nav>
             <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/learn">Learn</NavLink>
             <NavLink to="/practice">Practice</NavLink>
             <NavLink to="/mocks">Mock tests</NavLink>
             <NavLink to="/tests">Test series</NavLink>

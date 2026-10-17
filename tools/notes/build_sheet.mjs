@@ -1,35 +1,21 @@
 // Build one chapter sheet and check it:   node tools/notes/build_sheet.mjs phy/kinematics [--theme plum] [--dpi 80]
 // Writes tools/notes/out/<subject>-<chapter>.{html,pdf} and -p-N.png (read the PNGs: that is the visual check).
 // Prints a report: page count, formula cards, sections with pages, per-page fill, and WARN lines for text that would be cut off.
-import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { fileURLToPath } from 'node:url'
-import { doc } from './base.mjs'
-import { coverB, COVER_CSS } from './covers.mjs'
-import { loadSheet, build } from './sheetlib.mjs'
+import { writeHtml, printPdf, dumpDom, OUT as out } from './render.mjs'
 
 const args = process.argv.slice(2)
 const flag = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d)
 const id = args.find((a) => !a.startsWith('--') && a.includes('/'))
 if (!id) { console.error('usage: node tools/notes/build_sheet.mjs <subject>/<chapter> [--theme id] [--dpi n]'); process.exit(2) }
 
-const here = path.dirname(fileURLToPath(import.meta.url)), out = path.join(here, 'out')
-fs.mkdirSync(out, { recursive: true })
-const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-
-const sheet = await loadSheet(id)
-const theme = flag('--theme', sheet.theme)
-const b = build(sheet, theme)
-const name = id.replace('/', '-'), htmlPath = path.join(out, `${name}.html`), pdfPath = path.join(out, `${name}.pdf`)
-
 // measuring script: for each content page, how far down the content reaches versus where the footer starts
 const probe = `<script>document.fonts.ready.then(function(){var r=[].map.call(document.querySelectorAll('.page'),function(p,i){var f=p.querySelector('.pf'),lim=f.offsetTop-4,used=0;[].forEach.call(p.children,function(e){if(e.classList.contains('pf')||e.classList.contains('topbar'))return;used=Math.max(used,e.offsetTop+e.offsetHeight)});var bx=0,nb=0;[].forEach.call(p.querySelectorAll('.box'),function(e){bx+=e.offsetHeight;nb++});return{page:i+2,limit:lim,used:used,top:p.querySelector('.topbar').offsetHeight,box:bx,nbox:nb}});document.body.setAttribute('data-m',JSON.stringify(r))})</script>`
-fs.writeFileSync(htmlPath, doc(`${sheet.meta.title} (${theme})`, [coverB(theme, b.cover), ...b.pages].join('')).replace('</style>', `${COVER_CSS}</style>`).replace('</body>', `${probe}</body>`))
+const { sheet, theme, b, name, htmlPath, pdfPath } = await writeHtml(id, { theme: flag('--theme'), probe })
 
-execFileSync(CHROME, ['--headless', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${pdfPath}`, `file://${htmlPath}`], { stdio: 'ignore' })
-const dom = execFileSync(CHROME, ['--headless', '--disable-gpu', '--virtual-time-budget=5000', '--dump-dom', `file://${htmlPath}`], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] })
-const m = dom.match(/data-m="([^"]*)"/)
+printPdf(htmlPath, pdfPath)
+const m = dumpDom(htmlPath).match(/data-m="([^"]*)"/)
 const fill = m ? JSON.parse(m[1].replace(/&quot;/g, '"')).filter((x) => x.page >= 2) : []
 execFileSync('pdftoppm', ['-r', flag('--dpi', '80'), '-png', pdfPath, path.join(out, `${name}-p`)])
 const pdfPages = Number(execFileSync('pdfinfo', [pdfPath], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/)[1])

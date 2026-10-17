@@ -1,0 +1,64 @@
+// Learn tab data: the downloadable cheat sheets (PDF + page images) built by tools/notes/publish_web.mjs into /learn/.
+// Pure helpers only (no React), so they are unit-tested in learn.test.ts. The sheets are free for everyone: no access check anywhere.
+
+export interface LearnSheet {
+  title: string; no: number; subject: string; chapter: string
+  pages: number; formulas: number
+  /** [section title, page it starts on]; page 1 is the cover */
+  topics: [string, number][]
+  refs: string[]; updated: string
+  theme: string; colors: { acc: string; dark: string; soft: string; tint: string }
+  pdf: string; pdfBytes: number; zip: string; zipBytes: number
+  images: string[]; thumb: string
+}
+export interface LearnManifest { version: number; exams: Record<string, { sheets: Record<string, LearnSheet> }> }
+
+export interface LearnChapter { key: string; subject: string; id: string; name: string; no: number; sheet?: LearnSheet }
+export interface LearnSection { id: string; name: string; chapters: LearnChapter[]; ready: number }
+
+/** Files live under /learn/ on the site itself (static, same origin, so the download attribute works). */
+export const learnUrl = (path: string) => `/learn/${path}`
+
+let cached: Promise<LearnManifest> | null = null
+/** The manifest is small and fetched once per visit; a failed fetch is not cached so a retry can succeed. */
+export function fetchLearn(): Promise<LearnManifest> {
+  cached ??= fetch(learnUrl('index.json'), { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(`learn index: ${r.status}`); return r.json() as Promise<LearnManifest> })
+    .catch((e) => { cached = null; throw e })
+  return cached
+}
+
+type RawSection = { id: string; name: string; chapters: { subject: string; ch: { id: string; name: string } }[] }
+
+/** An exam's syllabus sections as sheet slots. Chapters are numbered inside their section (the same numbering the sheet covers use), "unsorted" buckets are not chapters. */
+export function learnSections(sections: RawSection[], sheets: Record<string, LearnSheet>): LearnSection[] {
+  return sections.map((s) => {
+    const chapters = s.chapters.filter((c) => !c.ch.id.endsWith('unsorted')).map((c, i): LearnChapter => {
+      const key = `${c.subject}/${c.ch.id}`
+      return { key, subject: c.subject, id: c.ch.id, name: c.ch.name, no: i + 1, sheet: sheets[key] }
+    })
+    return { id: s.id, name: s.name, chapters, ready: chapters.filter((c) => c.sheet).length }
+  }).filter((s) => s.chapters.length)
+}
+
+/** Search text against a chapter: '' = the chapter name matches, a topic title = that topic matches, null = no match. */
+export function chapterMatch(c: LearnChapter, query: string): string | null {
+  const q = query.trim().toLowerCase()
+  if (!q) return ''
+  if (c.name.toLowerCase().includes(q)) return ''
+  const t = c.sheet?.topics.find(([title]) => title.toLowerCase().includes(q))
+  return t ? t[0] : null
+}
+
+/** The ready chapters of a section in order, and the neighbours of one chapter among them. */
+export function neighbours(section: LearnSection, key: string): { prev?: LearnChapter; next?: LearnChapter } {
+  const ready = section.chapters.filter((c) => c.sheet)
+  const i = ready.findIndex((c) => c.key === key)
+  return i < 0 ? {} : { prev: ready[i - 1], next: ready[i + 1] }
+}
+
+export const fmtBytes = (n: number) => (n >= 1 << 20 ? `${(n / (1 << 20)).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`)
+
+/** A readable file name for a download: "Prep Vault - JEE Main - Physics - 02 Kinematics.pdf". */
+export const sheetFileName = (exam: string, subject: string, c: { no: number; name: string }, ext: string) =>
+  `Prep Vault - ${exam} - ${subject} - ${String(c.no).padStart(2, '0')} ${c.name.replace(/[\\/:*?"<>|]/g, '')}.${ext}`

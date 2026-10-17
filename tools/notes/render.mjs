@@ -1,0 +1,29 @@
+// Shared by build_sheet.mjs (check one sheet) and publish_web.mjs (export every finished sheet): sheet -> HTML -> PDF with headless Chrome.
+import fs from 'node:fs'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { doc } from './base.mjs'
+import { coverB, COVER_CSS } from './covers.mjs'
+import { loadSheet, build } from './sheetlib.mjs'
+
+export const HERE = path.dirname(fileURLToPath(import.meta.url))
+export const OUT = path.join(HERE, 'out')
+const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+
+/** Build one sheet and write its HTML (cover B + content pages). `probe` is an optional <script> injected before </body> (the page-fill check). */
+export async function writeHtml(id, { theme, probe = '' } = {}) {
+  fs.mkdirSync(OUT, { recursive: true })
+  const sheet = await loadSheet(id)
+  const th = theme ?? sheet.theme
+  const b = build(sheet, th)
+  const name = id.replace('/', '-'), htmlPath = path.join(OUT, `${name}.html`)
+  fs.writeFileSync(htmlPath, doc(`${sheet.meta.title} (${th})`, [coverB(th, b.cover), ...b.pages].join('')).replace('</style>', `${COVER_CSS}</style>`).replace('</body>', `${probe}</body>`))
+  return { sheet, theme: th, b, name, htmlPath, pdfPath: path.join(OUT, `${name}.pdf`) }
+}
+
+export const printPdf = (htmlPath, pdfPath) =>
+  execFileSync(CHROME, ['--headless', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${pdfPath}`, `file://${htmlPath}`], { stdio: 'ignore' })
+
+export const dumpDom = (htmlPath) =>
+  execFileSync(CHROME, ['--headless', '--disable-gpu', '--virtual-time-budget=5000', '--dump-dom', `file://${htmlPath}`], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] })

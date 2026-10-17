@@ -33,7 +33,12 @@ Blocks (`tools/notes/base.mjs`): `h3(n, title, sub)` section heading (every sect
 ## Figures
 Inline SVG in a `.fig` (see Kinematics). Labels are plain `<text>` (never `$..$` inside SVG). Theme classes: `ax` axes, `area` fill, `ln` main line, `dash`, `arrow`, `dim`, `tx` label, `big` bold label. One figure where a picture says what a formula cannot (graphs, trajectories, ray diagrams, circuits, energy diagrams). Chemistry: prefer condensed formulas and tables; draw a structure with simple SVG only when it carries the point (a mechanism step, a shape). Keep SVGs inside your own sheet file.
 
+## After the sheet is clean
+`node tools/notes/publish_web.mjs` exports it to `web/public/learn/` (PDF, page images, zip, manifest) for the Learn tab; commit the result. Full workflow, layout heuristics and the site checks are in `tools/notes/HANDOFF.md`. Do not launch subagents for this work without the owner's explicit permission.
+
 ## Gotchas
+- Page heights: a content page holds about 1056 px (3-card row 125, 2-card row 110, `h3` 40, 2-line concept 38, tip box 55-70, table row 17). Move whole sections between pages instead of shrinking type.
+- Use `\frac`, not `\dfrac`, in a card that stacks several fraction lines. Math inside card titles and table headers keeps its case.
 - Card titles are uppercased by CSS: no variable names or Greek letters in titles ("height h" prints "HEIGHT H", "constant α" prints "CONSTANT Α").
 - Cut words before shrinking type. If a section does not fit a page, move the whole section, not half of it.
 - KaTeX is strict: escape backslashes in JS template strings (`\\dfrac`), and keep `$` out of plain text (write "Rs 5" not "$5").

@@ -16,6 +16,9 @@ Same layout and fonts in every PDF; only the **theme colour** and the **front pa
 | `build_sample.mjs` | Renders `out/covers.html` (3 variants x 4 themes), `out/subjects.html` (subject-book covers from the real outline), `out/kin-<theme>.html`. |
 | `build_pdf.sh` | `DPI=110 sh tools/notes/build_pdf.sh <html>` -> PDF via headless Chrome + `pdftoppm` PNG pages. |
 | `outline.py` | Exam syllabus from the taxonomy. |
+| `build_sheet.mjs`, `render.mjs`, `sheetlib.mjs` | `node tools/notes/build_sheet.mjs <subject>/<chapter>`: build one real sheet and run the page checks (see `notes-write-sheet`). |
+| `publish_web.mjs` | Export finished sheets to `web/public/learn/` + `index.json` for the Learn tab (skips unchanged sheets). |
+| `preview/cdp*.mjs` | Headless-Chrome DevTools helpers: `cdp_shot.mjs` (full-page screenshot, phone or desktop, dark or light), `cdp_check.mjs` (Learn tab behaviour checks), `cdp_themes.mjs` (named site themes). |
 | `preview/learn.html` | The Learn-tab design mock (published as an artifact); `preview/shot.sh` screenshots it. |
 
 ## Design rules

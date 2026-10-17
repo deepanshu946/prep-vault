@@ -1273,7 +1273,7 @@ button.chip:hover{transform:translateY(-1px)}
 .tabbar{display:none}
 @media (max-width:700px){
   .app-top nav{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 0;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600;border-radius:var(--r-md)}
   .tabbar svg{width:24px;height:24px}
   .tabbar a.active{color:var(--accent-2);background:var(--accent-soft)}
@@ -1967,11 +1967,59 @@ html[lang=hi] body{font-family:'Instrument Sans','Noto Sans Devanagari',system-u
 /* ---------- phone tab bar: same icons, tinted from the active theme ---------- */
 .tabbar a svg{fill:color-mix(in srgb,currentColor 12%,transparent)}
 .tabbar a:nth-child(1) svg{color:var(--accent)}
-.tabbar a:nth-child(2) svg{color:var(--ok)}
-.tabbar a:nth-child(3) svg{color:var(--warn)}
-.tabbar a:nth-child(4) svg{color:var(--review)}
-.tabbar a:nth-child(5) svg{color:var(--eosin)}
+.tabbar a:nth-child(2) svg{color:var(--review)}
+.tabbar a:nth-child(3) svg{color:var(--ok)}
+.tabbar a:nth-child(4) svg{color:var(--warn)}
+.tabbar a:nth-child(5) svg{color:var(--accent-2)}
+.tabbar a:nth-child(6) svg{color:var(--eosin)}
 .tabbar a.active svg{color:var(--accent-2);fill:color-mix(in srgb,var(--accent-2) 22%,transparent)}
+
+/* ---------- Learn: downloadable cheat sheets (pages/Learn.tsx). Site tokens only, so every theme works; the sheet images are paper-coloured pages. ---------- */
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,188px),1fr));gap:14px;align-items:start}
+.learn-card{gap:10px;padding:12px}
+.lc-thumb{display:block;aspect-ratio:210/297;border-radius:6px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lc-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.lc-thumb.ph{display:grid;place-items:center;font:600 38px/1 var(--serif);color:var(--line-2)}
+.learn-card.soon .lc-thumb{aspect-ratio:auto;height:52px;font-size:26px;box-shadow:none}
+.learn-card.soon{opacity:.62}
+.learn-card.soon:hover{opacity:1}
+.lc-title{font:600 15px/1.3 var(--ui);color:var(--ink)}
+.lc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--faint)}
+.lc-topics{font-size:12.5px;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lc-hit{font-size:12px;color:var(--accent-2);background:var(--accent-soft);border-radius:5px;padding:2px 7px;width:fit-content;max-width:100%}
+.learn-empty{padding:20px;display:flex;flex-direction:column;gap:10px;max-width:640px}
+.learn-empty h3{font:600 18px var(--serif)}
+.learn-crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.learn-crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.learn-head{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.learn-head p{margin:4px 0 0;font-size:13.5px}
+.learn-acts{display:flex;gap:8px;flex-wrap:wrap}
+.learn-acts .btn small{font:500 11.5px var(--mono);opacity:.8;margin-left:2px}
+.learn-view{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.learn-reader{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:860px}
+.learn-page{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
+.learn-page img{display:block;width:100%;height:auto}
+.learn-pager{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.learn-strip{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:thin}
+.learn-strip button{flex:0 0 auto;width:64px;padding:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;line-height:0}
+.learn-strip button.on{border-color:var(--accent)}
+.learn-strip img{display:block;width:100%;height:auto}
+.learn-full{align-self:flex-start}
+.learn-side{display:flex;flex-direction:column;gap:12px;position:sticky;top:76px}
+.learn-side .card{padding:14px}
+.learn-side h3{font:600 14px var(--ui);margin:0 0 8px}
+.learn-toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.learn-toc button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px;font-size:13.5px;color:var(--ink)}
+.learn-toc .fine{white-space:nowrap}
+.learn-toc button:hover{background:var(--surface-2)}
+.learn-toc button.on{background:var(--accent-soft);color:var(--accent-2);font-weight:600}
+.learn-refs .chips{display:flex;flex-wrap:wrap;gap:6px}
+.learn-refs .chip{white-space:normal}
+.learn-next{display:flex;flex-direction:column;gap:10px}
+.learn-nav{display:flex;justify-content:space-between;gap:8px}
+.learn-nav .btn{white-space:normal;text-align:left;max-width:48%}
+@media (max-width:900px){.learn-view{grid-template-columns:1fr}.learn-side{position:static}}
+@media (max-width:480px){.learn-acts{width:100%}.learn-acts .btn{flex:1}.learn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.learn-card{padding:10px}}
 
 /* ---------- named themes: each one is a complete token set, picked from the header theme button (see lib/theme.ts). Keep them last so they win over the system dark block. ---------- */
 :root[data-theme="sepia"]{--bg:#EADFC9;--surface:#F3EAD7;--surface-2:#E1D3B6;--line:#D4C6A8;--line-2:#BFAE8A;--ink:#3A2E1E;--muted:#66553A;--faint:#736145;--accent:#8A4B1F;--accent-ink:#FFF8EC;--accent-soft:#E8D3B6;--accent-2:#6E3A14;--eosin:#9C3550;--eosin-soft:#EBD0C6;--ok:#46662A;--ok-soft:#DCE3C3;--bad:#A3322A;--bad-soft:#EDCFC4;--warn:#7F5410;--warn-soft:#EAD9A8;--review:#67468A;--review-soft:#E3D6DE;--nv:#BFAE8A;--shadow:0 1px 2px rgba(58,46,30,.06),0 6px 20px -12px rgba(58,46,30,.16);--sh-1:0 1px 2px rgba(58,46,30,.06),0 6px 18px -10px rgba(58,46,30,.18);--sh-2:0 2px 4px rgba(58,46,30,.06),0 14px 30px -14px rgba(58,46,30,.26);--glow:color-mix(in srgb,var(--accent) 9%,transparent);color-scheme:light}
