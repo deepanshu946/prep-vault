@@ -57,6 +57,7 @@ export const EXTRA_CSS = `
 .note{background:#F1EFEA;font-size:8.4pt}.note .bl{background:#7A756B}
 .qc{background:#fff;border:.3mm solid var(--acc)}.qc .bl{background:var(--acc)}.qc .qa{color:var(--acc-2)}
 svg .dash{fill:none}
+svg .fline{stroke:var(--acc);stroke-width:1.05;fill:none}
 svg .thin{stroke:var(--muted);stroke-width:.9;fill:none}
 svg .ln2{stroke:var(--acc-2);stroke-width:1.8;fill:none}
 svg .arr{stroke:var(--trap);stroke-width:1.6}svg .ahd{fill:var(--trap);stroke:none}

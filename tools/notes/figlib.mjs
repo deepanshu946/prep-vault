@@ -51,3 +51,34 @@ export const vspring = (x, y1, y2, coils = 7, amp = 5) => {
 export const svg = (w, h, inner, label) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`
 /** A figure card: the svg and a caption (the caption may hold $..$ maths). */
 export const fig = (s, cap = '') => `<div class="fig">${s}${cap ? `<div class="cap">${cap}</div>` : ''}</div>`
+
+/** A filled arrowhead at (x,y) pointing along angle `ang` (radians, screen coordinates). */
+export const arrowhead = (x, y, ang, kind = 'ahd2', size = 4.2) => {
+  const b = 0.45, p = [[x, y], [x - size * Math.cos(ang - b), y - size * Math.sin(ang - b)], [x - size * Math.cos(ang + b), y - size * Math.sin(ang + b)]]
+  return `<polygon points="${p.map(([a, c]) => `${n1(a)},${n1(c)}`).join(' ')}" class="${kind}"/>`
+}
+/** Electric field lines of point charges [{x,y,q}], traced numerically from `seeds` ([x,y] or [x,y,-1] to trace backwards from a negative charge).
+ *  Lines stop at the box edge or on a charge of the opposite sign; each gets an arrowhead along E near its middle. */
+export function fieldLines(charges, seeds, box, { step = 1.5, max = 1400, stop = 3.4 } = {}) {
+  const E = (x, y) => { let ex = 0, ey = 0; for (const c of charges) { const dx = x - c.x, dy = y - c.y, r3 = Math.pow(dx * dx + dy * dy, 1.5) + 1e-9; ex += (c.q * dx) / r3; ey += (c.q * dy) / r3 } return [ex, ey] }
+  let out = ''
+  for (const [sx, sy, dir = 1] of seeds) {
+    let x = sx, y = sy
+    const p = [[x, y]]
+    for (let i = 0; i < max; i++) {
+      const [ex, ey] = E(x, y), m = Math.hypot(ex, ey) || 1
+      x += (dir * step * ex) / m; y += (dir * step * ey) / m
+      p.push([x, y])
+      if (x < box.x0 || x > box.x1 || y < box.y0 || y > box.y1) break
+      if (charges.some((c) => c.q * dir < 0 && Math.hypot(x - c.x, y - c.y) < stop)) break
+    }
+    out += path(pts(p), 'fline')
+    if (p.length > 8) {
+      const k = Math.floor(p.length / 2), [a, b] = [p[k - 1], p[k]], ang = Math.atan2(b[1] - a[1], b[0] - a[0]) + (dir < 0 ? Math.PI : 0)
+      out += arrowhead(p[k][0], p[k][1], ang)
+    }
+  }
+  return out
+}
+/** n seeds on a small circle around (cx,cy), starting at angle a0. */
+export const ring = (cx, cy, n, r = 3.6, a0 = 0) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(a0 + (2 * Math.PI * i) / n), cy + r * Math.sin(a0 + (2 * Math.PI * i) / n)])

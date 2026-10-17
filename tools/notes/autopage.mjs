@@ -13,19 +13,21 @@ import { EXTRA_CSS } from './blocks.mjs'
 import { COVER_CSS } from './covers.mjs'
 import { dumpDom, OUT } from './render.mjs'
 
-const VOID = new Set(['br', 'hr', 'img', 'input', 'meta', 'link'])
+// SVG shape tags are treated like void tags: a missing '/>' in a figure must not swallow the rest of the sheet
+const VOID = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'path', 'line', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'stop', 'use'])
 
 /** Split HTML into its top-level nodes: balanced elements, and bare tokens such as {{HEADER}}, {{CTA}} and <!--pb-->. */
 export function splitTop(html) {
   const out = []
-  const re = /<!--pb-->|\{\{HEADER\}\}|\{\{CTA\}\}|<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(\/?)>/g
+  const re = /<!--pb-->|\{\{HEADER\}\}|\{\{CTA\}\}|<(\/?)([a-zA-Z][a-zA-Z0-9]*)(?=[\s/>])[^>]*?(\/?)>/g
   let depth = 0, start = -1, m
   while ((m = re.exec(html))) {
     if (!m[2]) { if (depth === 0) out.push(m[0]); continue } // a bare token: its own block between blocks, ignored inside one
     const [, close, tag, self] = m
-    if (VOID.has(tag?.toLowerCase()) || self) { if (depth === 0) out.push(m[0]); continue }
+    if (VOID.has(tag?.toLowerCase()) || self) { if (depth === 0 && !close) out.push(m[0]); continue }
     if (!close) { if (depth === 0) start = m.index; depth++ } else { depth--; if (depth === 0) out.push(html.slice(start, m.index + m[0].length)) }
   }
+  if (depth !== 0) { out.push(html.slice(start)); console.warn('autopage: unbalanced tags near the end of the sheet; the last block was kept whole') }
   return out.filter((x) => x.trim())
 }
 
@@ -88,6 +90,7 @@ function pack(items, cap) {
 }
 
 export async function paginate(html, { title = 'Chapter', meta } = {}) {
+  if (process.env.AUTOPAGE_DUMP) fs.writeFileSync(process.env.AUTOPAGE_DUMP, html)
   const groups = group(splitTop(html))
   const key = createHash('sha1').update(html + title + ['base.mjs', 'blocks.mjs', 'covers.mjs', 'autopage.mjs'].map((f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8')).join('')).digest('hex').slice(0, 16)
   const cacheDir = path.join(OUT, 'cache'), cacheFile = path.join(cacheDir, `${key}.json`)
