@@ -3,6 +3,7 @@
 import { openPage } from './cdp.mjs'
 const base = 'http://127.0.0.1:5199', url = `${base}/learn/jee_main/phy/kinematics`
 let failed = 0
+const KIN = (await (await fetch(`${base}/learn/index.json`)).json()).exams.jee_main.sheets['phy/kinematics'].pages
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? `  (${extra})` : ''}`); if (!ok) failed++ }
 
 // ---- desktop ----
@@ -10,8 +11,8 @@ let p = await openPage(url, { width: 1280, height: 900, scheme: 'light', wait: '
 try {
   check('desktop reader mounts', p.ok)
   check('pdf.js drew the pages (canvas + selectable text layer)', await p.until(`document.querySelectorAll('.lr .page canvas').length > 0 && document.querySelectorAll('.lr .textLayer span').length > 5`, 80))
-  check('5 pages in the document', (await p.eval(`document.querySelector('.lr-pg').textContent`)).includes('of 5'))
-  check('thumbnails drawn (5 canvases with ink)', await p.until(`[...document.querySelectorAll('.lr-thumbs canvas')].filter(c => c.width > 0).length === 5`, 40))
+  check('every page is in the document', (await p.eval(`document.querySelector('.lr-pg').textContent`)).includes(`of ${KIN}`))
+  check('thumbnails drawn', await p.until(`[...document.querySelectorAll('.lr-thumbs canvas')].filter(c => c.width > 0).length === ${KIN}`, 40))
   check('three panes side by side', await p.eval(`(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); const a = r('.lr-rail'), b = r('.lr-stage'), c = r('.lr-side'); return a.right <= b.left + 1 && b.right <= c.left + 1 && b.width > 500 })()`))
   check('page is centred in the stage', await p.eval(`(() => { const s = document.querySelector('.lr-scroll').getBoundingClientRect(), g = document.querySelector('.lr .page').getBoundingClientRect(); return Math.abs((g.left + g.right) / 2 - (s.left + s.right) / 2) < 12 })()`))
   const z0 = await p.eval(`document.querySelector('.lr-zoom').textContent`)

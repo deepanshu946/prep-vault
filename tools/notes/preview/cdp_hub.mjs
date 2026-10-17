@@ -3,6 +3,7 @@
 import { openPage } from './cdp.mjs'
 const base = 'http://127.0.0.1:5199'
 let failed = 0
+const nPhy = Object.keys((await (await fetch(`${base}/learn/index.json`)).json()).exams.jee_main.sheets).filter((k) => k.startsWith('phy/')).length
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? `  (${extra})` : ''}`); if (!ok) failed++ }
 const SAVED = JSON.stringify({ exam: 'jee_main', subject: 'phy', chapter: 'kinematics', page: 3 })
 
@@ -16,7 +17,7 @@ for (const [label, width, height] of [['desktop', 1280, 900], ['phone', 390, 844
     check(`${label}: resume card names the sheet and page and links to it`, r.text.includes('Kinematics') && r.text.includes('page 3 of 5') && r.href === '/learn/jee_main/phy/kinematics?p=3', `${r.text.slice(0, 60)} -> ${r.href}`)
     check(`${label}: resume card fits the screen`, r.w <= r.vw - 20 && (width > 600 || r.btnH >= 44), `${r.w}px`)
     const m = await p.eval(`(() => { const cards = [...document.querySelectorAll('.learn-card:not(.soon)')], c = cards[1], t = c.querySelector('.lc-thumb').getBoundingClientRect(), b = c.getBoundingClientRect(); const pt = (el) => { const r = el.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) }; const open = c.querySelector('.mc-act .btn.primary'), pdf = c.querySelector('.mc-act a[download]'); const pdfR = pdf.getBoundingClientRect(); return { n: cards.length, cols: new Set(cards.map((x) => Math.round(x.getBoundingClientRect().top))).size, thumbRatio: +(t.width / t.height).toFixed(2), cardH: Math.round(b.height), topicsShown: getComputedStyle(c.querySelector('.lc-topics')).display, openShown: getComputedStyle(open).display, pdfH: Math.round(pdfR.height), pdfW: Math.round(pdfR.width), chevron: getComputedStyle(c.querySelector('.lc-go')).display, pdfIcon: getComputedStyle(c.querySelector('.lc-dl')).display, pdfWins: pt(pdf) === pdf || pdf.contains(pt(pdf)), overflow: document.documentElement.scrollWidth > innerWidth } })()`)
-    check(`${label}: 9 ready sheets listed`, m.n === 9)
+    check(`${label}: every ready Physics sheet is listed (${nPhy})`, m.n === nPhy)
     check(`${label}: PDF button stays tappable above the stretched row link`, m.pdfWins)
     if (width > 600) {
       check('desktop: shelf has several covers per row', m.cols <= 3, `${m.n} cards in ${m.cols} rows`)

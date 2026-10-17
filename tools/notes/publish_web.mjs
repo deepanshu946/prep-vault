@@ -28,7 +28,12 @@ const size = (p) => fs.statSync(p).size
 
 // A sheet is re-exported only when its source or the shared design code changed (PDFs are not byte-stable, so re-running would otherwise rewrite every binary).
 const shared = ['base.mjs', 'covers.mjs', 'themes.mjs', 'sheetlib.mjs'].map((f) => fs.readFileSync(path.join(HERE, f), 'utf8')).join('')
-const hashOf = (id) => createHash('sha1').update(shared + fs.readFileSync(path.join(HERE, 'sheets', `${id.replace('/', '-')}.mjs`), 'utf8')).digest('hex').slice(0, 12)
+// sheets that use the extra blocks (blocks.mjs, figlib.mjs) are also re-exported when those change; older sheets do not import them
+const extra = ['blocks.mjs', 'figlib.mjs'].map((f) => fs.readFileSync(path.join(HERE, f), 'utf8')).join('')
+const hashOf = (id) => {
+  const src = fs.readFileSync(path.join(HERE, 'sheets', `${id.replace('/', '-')}.mjs`), 'utf8')
+  return createHash('sha1').update(shared + src + (/blocks\.mjs|figlib\.mjs/.test(src) ? extra : '')).digest('hex').slice(0, 12)
+}
 const force = process.argv.includes('--force')
 
 fs.mkdirSync(dir, { recursive: true })
