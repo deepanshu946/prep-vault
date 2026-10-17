@@ -9,6 +9,7 @@ import { UnlockGateProvider } from './components/UnlockGate'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SiteFooter } from './components/SiteFooter'
 import { ThemePicker } from './components/ThemePicker'
+import { testsHome } from './components/TestsSwitch'
 import { isHindi, setHindi } from './lib/translate'
 import { usePhone } from './lib/viewport'
 import { InstallBar, InstallHowTo, InstallItem } from './components/InstallPrompt'
@@ -255,9 +256,12 @@ function ExamSwitcher() {
         <Menu phone={phone} close={() => setOpen(false)}>
           <div className="acct-who"><b>Your exams</b><span>The whole site follows the exam you pick</span></div>
           {focus.map((e) => (
-            <button key={e} role="menuitemradio" aria-checked={e === active} className={`acct-item sw-item${e === active ? ' on' : ''}`} onClick={() => { setActive(e); setOpen(false); nav('/') }}>
-              <span className={`dot ${dot(e)}`} /><span className="sw-name">{tax?.exams[e] ?? e}</span><span className="sw-st">{status(e)}</span>
-            </button>
+            <div key={e} className={`sw-row${e === active ? ' on' : ''}`}>
+              <button role="menuitemradio" aria-checked={e === active} className={`acct-item sw-item${e === active ? ' on' : ''}`} onClick={() => { setActive(e); setOpen(false); nav('/') }}>
+                <span className={`dot ${dot(e)}`} /><span className="sw-name">{tax?.exams[e] ?? e}</span><span className="sw-st">{status(e)}</span>
+              </button>
+              <Link role="menuitem" className="sw-details" to={`/exams/${e}`} onClick={() => setOpen(false)} aria-label={`${tax?.exams[e] ?? e}: syllabus, pattern and dates`}>Details</Link>
+            </div>
           ))}
           <button role="menuitem" className="acct-item sw-more" onClick={() => { setOpen(false); nav('/exams') }}>+ Add or browse exams</button>
         </Menu>
@@ -299,15 +303,17 @@ function AccessBar() {
 }
 
 const ti = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', viewBox: '0 0 24 24', 'aria-hidden': true } as const
-/** Phone navigation: the header has no room for the links, so the main destinations sit in a bottom tab bar (Exams is reached from the exam switcher) (hidden on wider screens). */
+/** Phone navigation: the header has no room for the links, so the main destinations sit in a bottom tab bar (hidden on wider screens).
+ *  Five tabs: Mock tests and Test series share "Tests" (a switch on top of both pages), and Exams is reached from the Home exam card and the exam switcher. */
 function TabBar() {
+  const { pathname } = useLocation()
+  const inTests = pathname.startsWith('/mocks') || pathname.startsWith('/tests')
   return (
     <nav className="tabbar" aria-label="Main">
       <NavLink to="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></NavLink>
       <NavLink to="/learn"><svg {...ti}><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" /></svg><span>Learn</span></NavLink>
-      <NavLink to="/practice"><svg {...ti}><path d="M5 4h11l3 3v13H5zM9 11h6M9 15h6" /></svg><span>Practice</span></NavLink>
-      <NavLink to="/mocks"><svg {...ti}><circle cx="12" cy="13" r="7" /><path d="M12 9v4l2.5 2M9.5 3h5" /></svg><span>Mocks</span></NavLink>
-      <NavLink to="/tests"><svg {...ti}><path d="M9 3h6l1 3h3v14H5V6h3zM9 12l2 2 4-4" /></svg><span>Series</span></NavLink>
+      <NavLink to="/practice"><svg {...ti}><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3M4 20h5" /></svg><span>Practice</span></NavLink>
+      <NavLink to={inTests ? (pathname.startsWith('/tests') ? '/tests' : '/mocks') : testsHome()} className={inTests ? 'active' : ''}><svg {...ti}><circle cx="12" cy="13.5" r="7" /><path d="m9.2 13.6 2 2 3.8-4M10 3h4" /></svg><span>Tests</span></NavLink>
       <NavLink to="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></NavLink>
     </nav>
   )

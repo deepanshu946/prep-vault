@@ -36,7 +36,7 @@ try {
   check('first thumbnail returns to page 1 and clears ?p', (await p.eval(`document.querySelector('.learn-pager .mono').textContent`)) === 'Page 1 of 5' && (await p.eval('location.search')) === '')
   check('previous is disabled on page 1', await p.eval(`document.querySelector('.learn-pager .btn').disabled`))
   const links = await p.eval(`[...document.querySelectorAll('.learn-acts a')].map(a => a.getAttribute('href') + '|' + a.download)`)
-  check('PDF and image-zip download links', links.length === 2 && links[0].startsWith('/learn/jee_main/phy-kinematics.pdf|Prep Vault') && links[1].includes('-pages.zip|'), links.join(' ; '))
+  check('PDF and image-zip download links', links.length === 2 && links[0].startsWith('/learn/jee_main/Prep-Vault-JEE-Main-Physics-02-Kinematics.pdf|Prep Vault') && links[1].includes('-pages.zip|'), links.join(' ; '))
   check('the page image loads (not broken)', await p.eval(`new Promise(r => { const i = document.querySelector('.learn-page img'); i.complete ? r(i.naturalWidth > 0) : (i.onload = () => r(true), i.onerror = () => r(false)) })`))
   check('practice link goes to the chapter', await p.eval(`document.querySelector('.learn-next a.primary').getAttribute('href') === '/practice/phy/kinematics'`))
   check('next chapter link goes to Laws of Motion', await p.eval(`[...document.querySelectorAll('.learn-nav a')].some(a => a.getAttribute('href') === '/learn/jee_main/phy/laws-of-motion')`))

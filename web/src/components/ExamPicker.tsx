@@ -133,7 +133,7 @@ export function ExamPicker() {
         <header className="xp-head">
           <div className="xp-title">
             <h2 id="xp-h">{needs ? 'Which exam are you preparing for?' : 'Your exams'}</h2>
-            <p>Pick one or more. Home, Practice, Mocks and your Dashboard follow them, and you can change them anytime.</p>
+            <p>Pick one or more.<span className="xp-more"> Home, Practice, Mocks and your Dashboard follow them, and you can change them anytime.</span></p>
           </div>
           <button type="button" className="ibtn xp-x" onClick={close} aria-label="Close"><svg {...p}><path d="M6 6l12 12M18 6L6 18" /></svg></button>
           <label className="xp-search">

@@ -63,23 +63,25 @@ export function LearnHub() {
         </div>
       )}
 
-      {!ready ? (
+      {!ready && (
         <div className="card learn-empty">
           <h3>{name} sheets are on the way</h3>
-          <p className="muted">We're writing the cheat sheets chapter by chapter. {d.withSheets.length ? <>Sheets that are ready now: {d.withSheets.map((e, i) => <span key={e}>{i ? ', ' : ''}<Link to={`/learn/${e}`}>{shortName(tax, e)}</Link></span>)}.</> : 'None are ready yet.'}</p>
+          <p className="muted">We're writing the cheat sheets chapter by chapter, and each one appears below on its own as soon as it is ready. {sections.length ? 'The chapters we are covering are listed here.' : ''} {d.withSheets.length ? <>Ready now: {d.withSheets.map((e, i) => <span key={e}>{i ? ', ' : ''}<Link to={`/learn/${e}`}>{shortName(tax, e)}</Link></span>)}.</> : ''}</p>
           <div className="row"><Link className="btn primary" to={`/practice/${exam}`}>Practice {name} meanwhile</Link></div>
         </div>
-      ) : (
+      )}
+
+      {sections.length > 0 && (
         <>
-          <div className="mock-sum">
-            <div><span className="v mono">{ready} / {total}</span><span className="l">sheets ready</span></div>
-            <div><span className="v mono">{sheets.reduce((n, s) => n + s.pages, 0)}</span><span className="l">pages of notes</span></div>
-            <div><span className="v mono">{sheets.reduce((n, s) => n + s.formulas, 0)}</span><span className="l">formula cards</span></div>
-            <div><span className="v">Free</span><span className="l">no sign-in or payment</span></div>
-          </div>
+          {ready > 0 && (
+            <div className="mock-sum" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+              <div><span className="v mono">{ready} / {total}</span><span className="l">sheets ready</span></div>
+              <div><span className="v">Free</span><span className="l">no sign-in or payment</span></div>
+            </div>
+          )}
 
           <div className="ptool card">
-            <div className="ptool-row">
+            <div className="ptool-row tb-compact">
               <label className="psearch">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
                 <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chapters or topics…" aria-label="Search cheat sheets" />

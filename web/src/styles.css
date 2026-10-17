@@ -1970,8 +1970,7 @@ html[lang=hi] body{font-family:'Instrument Sans','Noto Sans Devanagari',system-u
 .tabbar a:nth-child(2) svg{color:var(--review)}
 .tabbar a:nth-child(3) svg{color:var(--ok)}
 .tabbar a:nth-child(4) svg{color:var(--warn)}
-.tabbar a:nth-child(5) svg{color:var(--accent-2)}
-.tabbar a:nth-child(6) svg{color:var(--eosin)}
+.tabbar a:nth-child(5) svg{color:var(--eosin)}
 .tabbar a.active svg{color:var(--accent-2);fill:color-mix(in srgb,var(--accent-2) 22%,transparent)}
 
 /* ---------- Learn: downloadable cheat sheets (pages/Learn.tsx). Site tokens only, so every theme works; the sheet images are paper-coloured pages. ---------- */
@@ -2178,4 +2177,154 @@ a.sq:hover{transform:scale(1.14);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px
   .xp-act .btn{min-height:42px}
   .pick-cta{grid-template-columns:auto minmax(0,1fr)}
   .pick-cta .btn{grid-column:1/-1}
+}
+
+/* ================= phone density pass: five tabs, compact rows for Mocks / Test series / Exams / Learn =================
+   Phones only (<=700px). Same tokens, colours and card style as before; the cards just carry their facts in less height so many fit on one screen. */
+.lbl-short{display:none}
+.tests-switch,.anchor-bar.phone-only{display:none}
+.exam-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.exam-quick a{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font:600 13px var(--ui);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.exam-quick a svg{width:15px;height:15px;color:var(--accent);flex:none}
+.exam-quick a:hover{border-color:var(--accent)}
+.exam-quick .more{border-color:transparent;background:transparent;color:var(--accent);padding-inline:4px}
+.sw-row{display:flex;align-items:stretch;border-radius:7px}
+.sw-row.on{background:var(--accent-soft)}
+.sw-row .sw-item{flex:1;min-width:0}
+.sw-details{flex:none;display:flex;align-items:center;padding:0 12px;font:600 12.5px var(--ui);color:var(--accent);text-decoration:none;border-radius:7px}
+.sw-details:hover{background:var(--surface-2)}
+[id^="t-"]{scroll-margin-top:calc(var(--hdr,56px) + 58px)}
+@media (max-width:700px){
+  /* the bottom bar: five tabs, fixed height, never shifted by page content */
+  .tabbar{grid-template-columns:repeat(5,1fr);transform:translateZ(0)}
+  /* body already reserves the bar's height below #root, so a short page ends exactly on top of the bar and the site footer rests there */
+  #root{min-height:calc(100vh - 68px - env(safe-area-inset-bottom));min-height:calc(100dvh - 68px - env(safe-area-inset-bottom))}
+  .app-foot{margin-top:24px}
+  .as-sheet .sw-details{min-height:48px;font-size:14px;padding:0 14px}
+
+  /* Mock tests <-> Test series switch */
+  .tests-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md)}
+  .tests-switch a{display:flex;flex-direction:column;align-items:center;padding:6px 6px 7px;border-radius:calc(var(--r-md) - 2px);text-decoration:none;color:var(--muted);line-height:1.25}
+  .tests-switch a b{font:600 14px var(--ui)}
+  .tests-switch a span{font-size:11px;color:var(--faint)}
+  .tests-switch a.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+  .tests-switch a.on span{color:var(--muted)}
+  .anchor-bar.phone-only{display:block}
+
+  /* intros and number strips take less height */
+  .page-head p{-webkit-line-clamp:2}
+  .mock-sum>div:nth-child(n){padding:8px 4px}
+  .mock-sum .v{font-size:17px}
+  .head-row .btn.lg{min-height:44px;font-size:14.5px}
+  .sec-title .h-sub{font-size:12px}
+  .tb-compact{padding:10px 12px;gap:8px}
+  .ptool .tb-compact .presets{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:0;gap:6px;margin-inline:-12px;padding-inline:12px}
+  .tb-compact .presets::-webkit-scrollbar{display:none}
+  .tb-compact .presets .chip{flex:none;height:34px;border:1px solid var(--line);border-radius:var(--r-md)}
+  .tb-compact .presets .chip.on{border-color:var(--accent);box-shadow:none}
+
+  /* mock and test cards: two to a row, so more of the list is on screen */
+  .mock-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mock-card{gap:5px;padding:10px}
+  .mock-card .mc-top{flex-wrap:wrap;justify-content:flex-start;gap:3px 6px}
+  .mock-card .mc-yr{font-size:16px;line-height:1.2}
+  .mock-card .pill{font-size:10.5px;padding:1px 6px}
+  .mock-card .mc-meta{font-size:11.5px}
+  .mock-card .mc-state{min-height:0;font-size:12px;gap:3px}
+  .mock-card .mc-state:empty{display:none}
+  .mock-card .mc-state.muted{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mock-card.locked .mc-state{display:none}
+  .mock-card .mc-act{gap:6px;padding-top:2px}
+  .mock-card .mc-act .btn{min-height:34px;padding:0 6px;font-size:12.5px;white-space:nowrap}
+  .yr-head{margin-top:2px}
+
+  /* Test series: next-up cards and chapter rows */
+  .next{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .nx{padding:10px 12px;gap:4px}
+  .nx h3{font-size:15px}
+  .nx p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}
+  .nx .btn{width:auto}
+  .trow{grid-template-columns:minmax(0,1fr) 76px;gap:4px 12px;padding:10px 12px}
+  .trow .nm{font-size:14px}
+  .trow .sub{font-size:12px}
+  .trow>div:nth-child(2) .fine{font-size:11px}
+  .trow .tc{grid-column:1/-1;gap:5px}
+  .tt{min-width:40px;height:34px}
+
+  /* Exams catalogue: a compact row per exam, categories in one scrolling line */
+  .excat-bar{margin:10px 0 10px;gap:8px}
+  .excat-cats{gap:6px;margin-bottom:14px}
+  .excat-cats .chip{padding:4px 10px;font-size:12.5px}
+  .cat-section{margin-bottom:14px}
+  .cat-section>summary{margin-bottom:10px}
+  .excat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .excat-card{gap:6px;padding:10px}
+  .excat-main{gap:3px;min-width:0}
+  .excat-top{display:block}
+  .excat-card h3{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .excat-card .pill.ok{display:none}
+  .excat-card .pill{display:inline-block;margin-top:3px;font-size:10.5px;padding:1px 6px}
+  .excat-next,.excat-facts{font-size:12px;margin-top:0}
+  .excat-focus{align-self:stretch;justify-content:center;min-height:32px;padding:0 8px}
+  .lbl-long{display:none}.lbl-short{display:inline}
+
+  /* Home: the exam card's shortcuts are four equal buttons */
+  .exam-quick{gap:6px}
+  .exam-quick a{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:8px 2px;font-size:12px}
+  .exam-quick .more{flex:1 1 100%;flex-direction:row;order:9;padding:2px;justify-content:center;font-size:13px}
+
+  /* Learn: one chapter per row with its cover on the left; chapters not written yet are slim rows */
+  .learn-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .learn-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"thumb title act" "thumb meta act" "thumb topics act";column-gap:12px;row-gap:2px;padding:10px 12px;align-items:center}
+  .learn-card .lc-thumb{grid-area:thumb;width:44px;align-self:center;border-radius:4px;box-shadow:none}
+  .learn-card .lc-title{grid-area:title;font-size:14.5px}
+  .learn-card .lc-meta{grid-area:meta}
+  .learn-card .lc-topics{grid-area:topics;-webkit-line-clamp:1;font-size:12px}
+  .learn-card .lc-hit{grid-area:topics}
+  .learn-card:has(.lc-hit) .lc-topics{display:none}
+  .learn-card .mc-act{grid-area:act;flex-direction:column;margin:0;padding:0;gap:6px;min-width:84px;align-self:center}
+  .learn-card .mc-act .btn{min-height:36px;padding:0 12px;width:100%}
+  .learn-card.soon{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title meta";padding:9px 12px}
+  .learn-card.soon .lc-thumb{display:none}
+  .learn-card.soon .lc-hit{display:none}
+}
+
+/* ---- exam picker on phones: every field is on screen at once (a 3-column grid, no sideways scroll), exams are compact rows ---- */
+@media (max-width:720px){
+  .xp-head{padding:12px 14px 10px;gap:8px 12px}
+  .xp-title h2{font-size:18px}
+  .xp-title p{margin-top:2px}
+  .xp-more{display:none}
+  .xp-search .input{height:40px}
+  .xp-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:8px 10px;scrollbar-width:auto}
+  .xp-field{position:relative;width:auto;min-width:0;min-height:44px;padding:6px 8px;gap:7px;border-color:var(--line);background:var(--surface)}
+  .xp-field[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .xp-ic{width:26px;height:26px}
+  .xp-ic svg{width:15px;height:15px}
+  .xp-fn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;font-size:12px;line-height:1.2;padding-right:8px}
+  .xp-n{position:absolute;top:2px;right:3px;min-width:0;padding:0 4px;font-size:10px;line-height:15px}
+  .xp-exams{padding:8px 12px 12px;gap:10px}
+  .xp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .xp-exam{position:relative;grid-template-columns:minmax(0,1fr);align-content:start;padding:8px 10px}
+  .xp-exam .xp-ic{display:none}
+  .xp-exam .xp-box{position:absolute;top:8px;right:8px;width:18px;height:18px}
+  .xp-t b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-right:22px;font-size:13.5px}
+  .xp-t small{font-size:11.5px}
+  .xp-sec h4 span{display:none}
+  .xp-soon{padding:4px 9px;font-size:12.5px}
+  .xp-foot{gap:8px;padding-top:8px}
+}
+
+/* ---- Home "Free right now": two cards to a row, the unlock card spans the row ---- */
+@media (max-width:700px){
+  .free-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 22px}
+  .free-card{padding:10px;gap:4px}
+  .free-card>.meta{margin:0 0 4px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .free-card .yr{font-size:17px}
+  .free-card>.btn{min-height:34px;padding:0 10px;white-space:nowrap}
+  .free-card:nth-last-child(2):nth-child(odd){grid-column:1/-1}
+  .free-card.unlock{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ub act" "us act";column-gap:12px;row-gap:2px;align-items:center}
+  .free-card.unlock b{grid-area:ub}
+  .free-card.unlock span{grid-area:us}
+  .free-card.unlock>.btn{grid-area:act;margin:0}
 }

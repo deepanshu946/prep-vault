@@ -1,7 +1,7 @@
 /** The sections of /exams/:id that come from the exam's own data: key dates, who can apply and how, preparation, past results, the side card.
  * Every section is one `Section` card; inside it the content is arranged as facts, tables, numbered steps, checklists and boxes, never loose lines of text.
  * Formatting rules live in lib/examView.ts. */
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { endOf, type EventStatus, type ExamInfo, type ExamLive, type PhaseInfo } from '../lib/exams'
 import { PHASE, STATUS, inWords, verifiedDay, clipFact, feeRange, fmtDay, fmtLegacyDate, fmtRange, inDays, legacyTimelineRows, officialLinks, splitFact, timelineRows, type TimelineRow } from '../lib/examView'
@@ -524,17 +524,20 @@ export function ExamHero({ info, p, now, sessionLabel, hasLive, legacyNext, buy 
 }
 
 /** Sticky row of chips that scroll to a section and light up the one in view. It sits under the app header, so it measures it. */
-export function SectionBar({ items }: { items: { id: string; label: string }[] }) {
+export function SectionBar({ items, className = '' }: { items: { id: string; label: string }[]; className?: string }) {
   const [cur, setCur] = useState(items[0]?.id)
+  const lock = useRef(0) // a tapped chip stays lit while the page scrolls to it (the last sections can never reach the top of the screen)
   const key = items.map((i) => i.id).join(',')
   useEffect(() => {
     const header = document.querySelector('.app-top') as HTMLElement | null
     const set = () => document.documentElement.style.setProperty('--hdr', `${header?.offsetHeight ?? 54}px`)
     set()
     const spy = () => {
+      if (Date.now() < lock.current) return
       const off = (header?.offsetHeight ?? 54) + 70
       let id = items[0]?.id
       for (const it of items) { const el = document.getElementById(it.id); if (el && el.getBoundingClientRect().top - off <= 0) id = it.id }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) id = items[items.length - 1]?.id // at the very bottom the last chip is the one in view
       setCur(id)
     }
     spy()
@@ -542,9 +545,9 @@ export function SectionBar({ items }: { items: { id: string; label: string }[] }
     return () => { window.removeEventListener('scroll', spy); window.removeEventListener('resize', set) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
-  const go = (e: React.MouseEvent, id: string) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }) }
+  const go = (e: React.MouseEvent, id: string) => { e.preventDefault(); lock.current = Date.now() + 900; setCur(id); document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }) }
   return (
-    <div className="anchor-bar">
+    <div className={`anchor-bar${className ? ` ${className}` : ''}`}>
       <div className="dash-tabs" role="navigation" aria-label="Sections">
         {items.map((i) => <a key={i.id} className={`chip${i.id === cur ? ' on' : ''}`} href={`#${i.id}`} aria-current={i.id === cur ? 'true' : undefined} onClick={(e) => go(e, i.id)}>{i.label}</a>)}
       </div>

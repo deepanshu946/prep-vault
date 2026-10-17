@@ -8,7 +8,7 @@ import path from 'node:path'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
-export async function openPage(url, { width = 1280, scheme = 'dark', wait = 'body' } = {}) {
+export async function openPage(url, { width = 1280, height = 900, scheme = 'dark', wait = 'body' } = {}) {
   const port = 9300 + Math.floor(Math.random() * 500), profile = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-'))
   const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' })
   let list
@@ -22,7 +22,7 @@ export async function openPage(url, { width = 1280, scheme = 'dark', wait = 'bod
   const phone = width < 600, scale = phone ? 2 : 1
   await send('Page.enable')
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }, { name: 'prefers-reduced-motion', value: 'reduce' }] })
-  await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: scale, mobile: phone })
+  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: phone })
   if (phone) await send('Emulation.setTouchEmulationEnabled', { enabled: true })
   await send('Page.navigate', { url })
   const until = async (cond, tries = 120) => { for (let i = 0; i < tries; i++) { if (await ev(cond)) return true; await sleep(250) } return false }
@@ -35,7 +35,7 @@ export async function openPage(url, { width = 1280, scheme = 'dark', wait = 'bod
       await send('Emulation.setDeviceMetricsOverride', { width, height: h, deviceScaleFactor: scale, mobile: phone })
       await sleep(500)
       fs.writeFileSync(out, Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64'))
-      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: scale, mobile: phone })
+      await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: phone })
     },
     async close() { ws.close(); chrome.kill(); await sleep(500); try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }) } catch { /* temp profile */ } },
   }
