@@ -46,18 +46,15 @@ def scheme(exam, year, it, h, typ):
         return ("PH", "Physics (PH)", mk, round(mk / 3, 4) if typ == "mcq" else 0)
     if exam == "jest":
         part = it["part"]
-        if year == 2012:
-            return ("P", "Physics", 1.0, 0)
-        if year <= 2016:
+        if year <= 2016:  # (2012 prints no marks: it takes the 2013 scheme)
             return {"A": ("A", "Part A · three-mark questions", 3.0, 1.0), "B": ("B", "Part B · one-mark questions", 1.0, round(1 / 3, 4))}[part]
         return {"A": ("A", "Part A · 1-mark MCQ", 1.0, round(1 / 3, 4)), "B": ("B", "Part B · 3-mark MCQ", 3.0, 1.0), "C": ("C", "Part C · 3-mark numerical", 3.0, 0)}[part]
     if exam == "tifr_ph":
         if year in (2011, 2012):  # Part A 20 x 3, Part B 8 x 5 (2011) / 10 x 4 (2012), numbered continuously
             return ("A", "Part A", 3.0, 0) if it["k"] <= 20 else ("B", "Part B", 5.0 if year == 2011 else 4.0, 0)
-        if year >= 2019:
-            i = pidx if h["tifr_restart"] else (0 if it["k"] <= 25 else 1 if it["k"] <= 40 else 2)
-            return [("A", "Section A (common)", 3.0, 1.0), ("B", "Section B (Integrated PhD)", 5.0, 0), ("C", "Section C (PhD)", 5.0, 0)][i]
-        return ("P", "Physics", 1.0, 0)  # 2013-2018: the papers print no marks
+        # 2019+ scheme; 2013-2018 print no marks and take it too (parts from the printed PART A / B / C headings, else Q1-25 / 26-40 / 41-55)
+        i = pidx if h["tifr_restart"] else (it["tpart"] if year < 2019 else (0 if it["k"] <= 25 else 1 if it["k"] <= 40 else 2))
+        return [("A", "Section A (common)", 3.0, 1.0), ("B", "Section B (Integrated PhD)", 5.0, 0), ("C", "Section C (PhD)", 5.0, 0)][i]
     raise KeyError(exam)
 
 
@@ -71,6 +68,16 @@ def jest_part(it, h, year):
     if year <= 2016:
         return "A" if it["pn"] <= 25 else "B"
     return "A" if it["pn"] <= 25 else "B" if it["pn"] <= 40 else "C"
+
+
+def tifr_part(it, h):
+    """0/1/2 for TIFR 2013-2018 from the printed 'PART A / B / C' headings when all three are printed (2014-2016: 25 / 15 / 15), else from the question number."""
+    letters = {p[3] for p in h["parts"]}
+    if len(letters) >= 3:
+        pos = (it["page"], it["col"], it["y0"])
+        ls = [p[3] for p in sorted(h["parts"], key=lambda p: (p[0], p[1], p[2])) if (p[0], p[1], p[2]) <= pos]
+        return "ABC".index(ls[-1]) if ls else 0
+    return 0 if it["k"] <= 25 else 1 if it["k"] <= 40 else 2
 
 
 def load(exam, paper, old_dir):
@@ -88,6 +95,8 @@ def load(exam, paper, old_dir):
         base = {"k": q["n"], "pn": q["pn"], "pidx": q["pidx"], "page": q["regions"][0][0], "col": q["regions"][0][1], "y0": q["regions"][0][2], "q": q}
         if exam == "jest":
             base["part"] = jest_part(base, h, year)
+        if exam == "tifr_ph":
+            base["tpart"] = tifr_part(base, h)
         items.append({**base, "row": byj.get(j)})
     return pdf, h, items, [rows[i] for i in un]
 
@@ -184,7 +193,7 @@ def ga_tag(text):
 def key_to_answer(raw, typ, nopt):
     """Printed key -> (type, answer, flag, dropped, alt). MCQ letter/digit -> index; 'A;C' -> msq list; NAT number / 'a to b' -> number / {min, max}; several accepted values -> alt."""
     raw = (raw or "?").strip()
-    if raw in ("-", "–", "—") or (typ == "nat" and not re.search(r"\d", raw)):
+    if raw in ("-", "–", "—") or (typ == "nat" and not re.search(r"\d", raw) and raw.lower() not in ("na", "grace", "bonus", "*")):
         raw = "?"
     if raw in ("?", "") or raw.lower() in ("na", "grace", "bonus", "*"):
         return typ, None, ("The source copy of the paper prints no answer key for this question, so it is left out of scoring." if raw in ("?", "") else f"Key printed as '{raw}' (no single correct option); left out of scoring."), True, []
@@ -267,12 +276,14 @@ def build(old_dir, work, exams):
                     else:
                         ch = guess_chapter(stem + " " + " ".join(opts))
                         sub, st = "phy", pt_tag(ch, stem)
-                    q = {"subject": sub, "chapter": ch, "subtopic": st, "type": typ, "stem": stem, "options": opts if typ != "nat" else [], "answer": ans, "solution": "", "images": [],
+                    q = {"subject": sub, "chapter": ch, "subtopic": st, "type": typ, "stem": stem, "options": opts if typ != "nat" else [], "answer": ans, "solution": t.get("solution", ""), "images": [],
                          "reviewed": False, "verification": "source_key", "source_url": old_meta["source_url"]}
                     if alt:
                         q["alt_answers"] = alt
-                    if t.get("flag") and not flag:
+                    if t.get("flag"):
                         flag = t["flag"]
+                    if t.get("solution"):
+                        q["solution"] = t["solution"]
                     if flag:
                         q["flag"] = flag
                     if dropped:
@@ -293,9 +304,11 @@ def build(old_dir, work, exams):
             for r in extra:  # topic-page rows the PDF text does not contain: kept after the paper (TIFR 2019+: the PhD section the parser could not read)
                 q = dict(r)
                 q.update(id=f"{exam}-{paper}-q{len(qs) + 1:02d}", number=len(qs) + 1)
-                if exam == "tifr_ph" and year >= 2019:
-                    q.update(section="C", marks=5.0, negative=0)
-                q["_sec"] = [q["section"], "Section C (PhD)" if (exam == "tifr_ph" and year >= 2019) else next((s["name"] for s in old_meta["sections"] if s["id"] == q["section"]), q["section"])]
+                if exam == "tifr_ph":  # rows the PDF text did not hold: the last section of the paper (the PhD part where the parser could not read it)
+                    last = qs[-1] if qs else None
+                    sec = "C" if year >= 2019 and max(x["pidx"] for x in pdf) < 2 else (last["section"] if last else "B")
+                    q.update(section=sec, marks=3.0 if sec == "A" else 5.0, negative=1.0 if sec == "A" else 0)
+                q["_sec"] = [q["section"], {"A": "Section A (common)", "B": "Section B (Integrated PhD)", "C": "Section C (PhD)"}[q["section"]] if exam == "tifr_ph" else next((s["name"] for s in old_meta["sections"] if s["id"] == q["section"]), q["section"])]
                 qs.append(q)
             secs, seen = [], set()
             for q in qs:
@@ -317,12 +330,17 @@ def inline_key(exam, year, it, t, opts):
     """Keys printed in the paper itself: 'Answer: 36' under a numerical question, a tick after the right option (TIFR 2013-2018), JEST 2024's 'Option (A) is the Correct Answer for
     All Questions'."""
     for ln in it["q"]["lines"]:
-        m = re.search(r"Answer\s*:?\s*(-?\d+(?:\.\d+)?)\s*$", ln[4])
+        m = re.search(r"Answer\s*:?\s*(-?\d+(?:\.\d+)?)", ln[4])
         if m and (t["type"] == "nat" or not opts):
             return m[1]
-    for i, o in enumerate(it["q"]["options"]):
-        if "✓" in o or "✔" in o:
-            return "ABCD"[i]
+    cur = None  # a tick printed after the right option: the option label is the last '(a).' / 'A.' line before it
+    for ln in it["q"]["lines"]:
+        m = re.match(r"\(?([A-Da-d])\)?\.?(\s|$)", ln[4])
+        if m:
+            cur = m[1].upper()
+        if "✓" in ln[4] or "✔" in ln[4]:
+            if cur:
+                return cur
     if exam == "jest" and year == 2024 and t["type"] != "nat":
         return "A"
     return None
