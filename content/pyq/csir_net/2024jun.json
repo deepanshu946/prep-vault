@@ -6,23 +6,34 @@
   "paper": "2024jun",
   "label": "June",
   "duration_min": 180,
-  "total_marks": 222.5,
+  "total_marks": 277.5,
   "option_labels": "ABCD",
   "practice": true,
   "draft": false,
   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
   "key_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
-  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); the answer key is the one printed there, not cross-checked with the exam body's key; no worked solutions",
+  "license": "Questions of the official paper as reproduced by S. N. Bose Physics Learning Center (snboseplc.com); answer keys are the official CSIR-UGC / NTA final keys printed with the paper; no worked solutions",
   "sections": [
+   {
+    "id": "A",
+    "name": "Part A · General aptitude",
+    "type": "mcq",
+    "attempt": 15,
+    "count": 20
+   },
    {
     "id": "B",
     "name": "Part B · Physics (core)",
-    "type": "mcq"
+    "type": "mcq",
+    "attempt": 20,
+    "count": 25
    },
    {
     "id": "C",
     "name": "Part C · Physics (advanced)",
-    "type": "mcq"
+    "type": "mcq",
+    "attempt": 20,
+    "count": 30
    }
   ],
   "negative_fraction": {
@@ -31,12 +42,493 @@
    "nat": 0
   },
   "msq_scoring": "all-or-nothing",
-  "notes": "The source lists 52 questions of this paper (its physics MCQ / MSQ / NAT items; diagram-only and garbled items are left out), so the paper is shorter than the original. Questions keep the original paper's order, part and marks (located in the full paper; paper_number = the original question number). Marks and negative marking follow the exam's scheme for this year."
+  "notes": "All 75 questions of the paper in their original order and parts (A 20, B 25, C 30). The real paper asks for 15 of Part A, 20 of Part B and 20 of Part C (maximum 200 marks); the mock lets you answer every question, so its total is the sum of all questions. Marks per question: A 2, B 3.5, C 5; 25% negative marking."
  },
  "questions": [
   {
    "id": "csir_net-2024jun-q01",
    "number": 1,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "A referendum on a proposal involved 7000 participants. Among the participants, 3600 were women and the rest were men. 2900 participants, of whom 1300 were women, voted against while 3000 participants voted in favour. 400 women abstained. The ratio of the number of men that did not vote to the total number of participants is:",
+   "options": [
+    "11 : 70",
+    "17 : 35",
+    "1 : 10",
+    "8 : 70"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q02",
+   "number": 2,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Canals $A$ and $B$ join to form canal $C$, all having semi-circular cross-sections of radii which are in the ratio $3 : 4 : 5$, respectively. Assume smooth merger of $A$ and $B$, and ignore the possibility of flooding. If the speed $s$ of water is the same and uniform in both $A$ and $B$, then the speed of water flowing in $C$ is",
+   "options": [
+    "$s$",
+    "$\\frac{7s}{5}$",
+    "$2s$",
+    "$\\frac{5s}{7}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q03",
+   "number": 3,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "On a one-way road, broken lines consisting of 2.5 m length segments separated by 2.5 m gaps are painted along the length of the road to demarcate 3 lanes, and continuous lines are painted along both the borders. What is the total length of the painted lines (in m) over a 250 m stretch of the road?",
+   "options": [
+    "500",
+    "625",
+    "750",
+    "1000"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q04",
+   "number": 4,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "data-interpretation",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "The graph shows observations and a regression line of the number of progeny on the tail length of male birds.\n\n![Figure 1](img/csir_net/2024jun/q04-f11.png)\n\nWhich of the following can be inferred from the graph?",
+   "options": [
+    "Producing less progeny decreases the tail length of the males.",
+    "Males cannot have a tail length lesser than 10 mm.",
+    "Males with longer tails tend to father more progeny.",
+    "For a male with a 25 mm tail, the expected number of progeny is 4."
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q05",
+   "number": 5,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Suppose that the increase in a population can be modeled as\n\n$$\\left(\\frac{dN}{dt}\\right) = rN\\frac{(K - N)}{K}$$\n\nwhere $N$ is the size of the population, $K$ is the carrying capacity, $r$ is the per capita growth rate and $t$ is time. Which of the following statements is correct?",
+   "options": [
+    "When $N \\approx 0$, the change in population $N$ is nearly exponential.",
+    "When $N = K$, the population goes extinct as $dN/dt$ goes to zero.",
+    "When $N \\approx 0$, the population growth $dN/dt$ is maximum.",
+    "When $N \\approx K/4$, the population growth $dN/dt$ is maximum."
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q06",
+   "number": 6,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "series",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "The population of a town is increasing at a uniform rate. If its population was 90,000 and 96,000 in 2022 and 2023 respectively, what would be its population in 2024?",
+   "options": [
+    "102,000",
+    "102,400",
+    "102,720",
+    "102,960"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q07",
+   "number": 7,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "puzzles",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "The squares in the following grid are filled with numbers 1 to 9, without repetition, such that the numbers in the squares forming the top and bottom rows add to 20 and 14 respectively and those forming the column to 23. What is the value of $A$?\n\n![Figure 1](img/csir_net/2024jun/q07-f11.png)",
+   "options": [
+    "4",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The key printed with the paper lists option 3; working the question gives option 4 (only A = 8 satisfies the row and column sums with distinct digits), which is also what the coaching-site solution says."
+  },
+  {
+   "id": "csir_net-2024jun-q08",
+   "number": 8,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "A rectangular tray of 30 cm $\\times$ 60 cm size is used for baking circular biscuits. The diameter of each biscuit is 3 cm before baking, which increases by 10% on baking. What is the maximum number of biscuits that can be baked in the tray such that the base of each biscuit is in contact with the tray?",
+   "options": [
+    "171",
+    "162",
+    "180",
+    "200"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q09",
+   "number": 9,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "A patient requires administration of 500 ml of an intravenous fluid in 1 hour. What is the approximate drip rate (number of drops per minute) at which the fluid should be administered, if the volume of a drop is 0.05 ml?",
+   "options": [
+    "76",
+    "152",
+    "167",
+    "332"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q10",
+   "number": 10,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Among A, B, C, D, E, and F, D is taller than B but shorter than F. E is taller than B but shorter than C. B is not the shortest of all. Then A is",
+   "options": [
+    "the shortest of all.",
+    "the tallest of all.",
+    "taller than E, but shorter than C.",
+    "taller than C, but shorter than F."
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q11",
+   "number": 11,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "A record player stylus moves along a spiral groove cut on an annular portion of a disc with inner radius 4 cm and outer radius 10 cm. If the record turns 100 times when playing, the stylus travels approximately",
+   "options": [
+    "2.2 m",
+    "4.4 m",
+    "22 m",
+    "44 m"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q12",
+   "number": 12,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "In a class of 70 students, 20% of girls have spectacles and 40% of boys have spectacles. If the total number of students having spectacles is 23, the number of boys in the class is",
+   "options": [
+    "45",
+    "14",
+    "18",
+    "25"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q13",
+   "number": 13,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "data-interpretation",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Areas and populations of four states S1, S2, S3, and S4 are shown.\n\n![Figure 1](img/csir_net/2024jun/q13-f11.png)\n\nTheir arrangement in decreasing order of population density would be:",
+   "options": [
+    "S4, S3, S1, S2",
+    "S1, S2, S3, S4",
+    "S4, S1, S3, S2",
+    "S2, S1, S3, S4"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q14",
+   "number": 14,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "Among 1000 squirrel babies, 200 have three stripes on their back, 500 have two stripes on their back and the rest have four stripes on their back. While 90% of the three-striped babies survive to adulthood, only 80% of the two-striped and 70% of the four-striped babies survive to adulthood. The fraction of four-striped squirrels among the adults is nearest to:",
+   "options": [
+    "0.21",
+    "0.3",
+    "0.266",
+    "0.228"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q15",
+   "number": 15,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "An egg tray has 30 cavities to hold eggs in 5 rows and 6 columns. Each cavity is surrounded by 4 raised corners shared by adjacent cavities. How many raised corners does the egg tray have?",
+   "options": [
+    "30",
+    "35",
+    "36",
+    "42"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q16",
+   "number": 16,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "How many three-digit numbers exist whose first and last digits add up to 9?",
+   "options": [
+    "90",
+    "81",
+    "80",
+    "72"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q17",
+   "number": 17,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "A large number of birds, half of which belong to species A and the other half to species B, rest on a tree where they are distributed randomly across the branches. In a random sample of 5 birds from the tree, what is the probability that at least one is from species A?",
+   "options": [
+    "0.03125",
+    "0.15625",
+    "0.84375",
+    "0.96875"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q18",
+   "number": 18,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "In how many distinct ways can 128 identical marbles be arranged in a complete rectangular grid (disregarding the orientation of the grid)?",
+   "options": [
+    "7",
+    "6",
+    "5",
+    "4"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q19",
+   "number": 19,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "If 32XY6 is divisible by 9, X and Y being even decimal digits, then X =",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 3,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q20",
+   "number": 20,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "data-interpretation",
+   "type": "mcq",
+   "marks": 2.0,
+   "negative": 0.5,
+   "stem": "The two graphs show the change in price of two commodities C1 and C2 over 8 weeks.\n\n![Figure 1](img/csir_net/2024jun/q20-f11.png)\n\nWhich of the statements is correct?",
+   "options": [
+    "C1 has higher fluctuation than C2",
+    "Average price of C1 is lower than that of C2",
+    "The largest change in a week is shown by C2",
+    "C1 shows a tendency of reduction"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q21",
+   "number": 21,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-optics",
@@ -56,11 +548,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/optics-gate-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q02",
-   "number": 2,
+   "id": "csir_net-2024jun-q22",
+   "number": 22,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -80,11 +572,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/vector-calculus-gate-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q03",
-   "number": 3,
+   "id": "csir_net-2024jun-q23",
+   "number": 23,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -104,11 +596,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/relativity-gate-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q04",
-   "number": 4,
+   "id": "csir_net-2024jun-q24",
+   "number": 24,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -128,11 +620,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-rel-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q05",
-   "number": 5,
+   "id": "csir_net-2024jun-q25",
+   "number": 25,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -152,11 +644,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrostatics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q06",
-   "number": 6,
+   "id": "csir_net-2024jun-q26",
+   "number": 26,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -176,11 +668,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-questions-rotational-motion-moment-of-inertia-etc-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q07",
-   "number": 7,
+   "id": "csir_net-2024jun-q27",
+   "number": 27,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -200,11 +692,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q08",
-   "number": 8,
+   "id": "csir_net-2024jun-q28",
+   "number": 28,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -224,35 +716,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/hamiltonian-mechanics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q09",
-   "number": 9,
-   "section": "B",
-   "subject": "phy",
-   "chapter": "msc-quantum-mechanics",
-   "subtopic": "central-potentials-and-hydrogen-atom",
-   "type": "mcq",
-   "marks": 3.5,
-   "negative": 0.875,
-   "stem": "A hydrogen atom is in the state\n\n$$\n|\\psi\\rangle = \\sqrt{\\frac{8}{21}}|\\psi_{200}\\rangle + \\sqrt{\\frac{3}{7}}|\\psi_{210}\\rangle + \\sqrt{\\frac{4}{21}}|\\psi_{311}\\rangle,\n$$\n\nwhere $|\\psi_{nlm}\\rangle$ are normalized eigenstates. If $\\hat{L}^2$ is measured in this state, the probability of obtaining the value $2\\hbar^2$ is:",
-   "options": [
-    "$\\frac{13}{21}$",
-    "$\\frac{4}{21}$",
-    "$\\frac{17}{21}$",
-    "$\\frac{3}{7}$"
-   ],
-   "answer": 0,
-   "solution": "",
-   "images": [],
-   "reviewed": false,
-   "verification": "source_key",
-   "source_url": "https://snboseplc.com/3d-and-angular-momentum-csir/"
-  },
-  {
-   "id": "csir_net-2024jun-q10",
-   "number": 10,
+   "id": "csir_net-2024jun-q29",
+   "number": 29,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -272,11 +740,35 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q11",
-   "number": 11,
+   "id": "csir_net-2024jun-q30",
+   "number": 30,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "msc-quantum-mechanics",
+   "subtopic": "central-potentials-and-hydrogen-atom",
+   "type": "mcq",
+   "marks": 3.5,
+   "negative": 0.875,
+   "stem": "A hydrogen atom is in the state\n\n$$\n|\\psi\\rangle = \\sqrt{\\frac{8}{21}}|\\psi_{200}\\rangle + \\sqrt{\\frac{3}{7}}|\\psi_{210}\\rangle + \\sqrt{\\frac{4}{21}}|\\psi_{311}\\rangle,\n$$\n\nwhere $|\\psi_{nlm}\\rangle$ are normalized eigenstates. If $\\hat{L}^2$ is measured in this state, the probability of obtaining the value $2\\hbar^2$ is:",
+   "options": [
+    "$\\frac{13}{21}$",
+    "$\\frac{4}{21}$",
+    "$\\frac{17}{21}$",
+    "$\\frac{3}{7}$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q31",
+   "number": 31,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -296,11 +788,12 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/3d-and-angular-momentum-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/",
+   "flag": "The key printed with the paper lists option 1; working the question gives option 3 (Delta L_x = hbar sqrt((l(l+1) - m^2)/2) = sqrt(2) hbar), which is also what the coaching-site solution says."
   },
   {
-   "id": "csir_net-2024jun-q12",
-   "number": 12,
+   "id": "csir_net-2024jun-q32",
+   "number": 32,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -320,11 +813,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q13",
-   "number": 13,
+   "id": "csir_net-2024jun-q33",
+   "number": 33,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -344,11 +837,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/op-amp-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q14",
-   "number": 14,
+   "id": "csir_net-2024jun-q34",
+   "number": 34,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -368,11 +861,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-circuits-2/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q15",
-   "number": 15,
+   "id": "csir_net-2024jun-q35",
+   "number": 35,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -392,11 +885,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q16",
-   "number": 16,
+   "id": "csir_net-2024jun-q36",
+   "number": 36,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -416,11 +909,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/others/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q17",
-   "number": 17,
+   "id": "csir_net-2024jun-q37",
+   "number": 37,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -440,11 +933,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/thermodynamics-gate-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q18",
-   "number": 18,
+   "id": "csir_net-2024jun-q38",
+   "number": 38,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -464,11 +957,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/b-qm3-linear-algebra-and-formalism-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q19",
-   "number": 19,
+   "id": "csir_net-2024jun-q39",
+   "number": 39,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -488,11 +981,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q20",
-   "number": 20,
+   "id": "csir_net-2024jun-q40",
+   "number": 40,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -512,11 +1005,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/3d-and-angular-momentum-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q21",
-   "number": 21,
+   "id": "csir_net-2024jun-q41",
+   "number": 41,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -536,11 +1029,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrostatics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q22",
-   "number": 22,
+   "id": "csir_net-2024jun-q42",
+   "number": 42,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-measurements-error",
@@ -560,11 +1053,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/error-analysis-csir-gate-and-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q23",
-   "number": 23,
+   "id": "csir_net-2024jun-q43",
+   "number": 43,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -584,11 +1077,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/digital-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q24",
-   "number": 24,
+   "id": "csir_net-2024jun-q44",
+   "number": 44,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -608,11 +1101,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/hamiltonian-mechanics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q25",
-   "number": 25,
+   "id": "csir_net-2024jun-q45",
+   "number": 45,
    "section": "B",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -632,11 +1125,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/central-force-problem-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q26",
-   "number": 26,
+   "id": "csir_net-2024jun-q46",
+   "number": 46,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -656,11 +1149,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/molecular-physics-csir-gate-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q27",
-   "number": 27,
+   "id": "csir_net-2024jun-q47",
+   "number": 47,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -680,11 +1173,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/variational-wkb-and-scattering-gate-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q28",
-   "number": 28,
+   "id": "csir_net-2024jun-q48",
+   "number": 48,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -704,11 +1197,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/particle-physics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q29",
-   "number": 29,
+   "id": "csir_net-2024jun-q49",
+   "number": 49,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -728,11 +1221,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/magnetostatics-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q30",
-   "number": 30,
+   "id": "csir_net-2024jun-q50",
+   "number": 50,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -752,11 +1245,35 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/basics-tise-1d-box-and-lho-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q31",
-   "number": 31,
+   "id": "csir_net-2024jun-q51",
+   "number": 51,
+   "section": "C",
+   "subject": "phy",
+   "chapter": "msc-condensed-matter",
+   "subtopic": "crystal-structure-and-x-ray-diffraction",
+   "type": "mcq",
+   "marks": 5.0,
+   "negative": 1.25,
+   "stem": "Consider a body-centered tetragonal lattice with lattice constants $a = b = a_0$ and $c = \\frac{a_0}{2}$. The number of nearest neighbours, the nearest neighbour distance, the number of next nearest neighbours and the next nearest neighbour distance, respectively, are",
+   "options": [
+    "6, $\\frac{1}{2}a_0$, 8, $\\frac{\\sqrt{3}}{2}a_0$",
+    "8, $\\frac{\\sqrt{3}}{2}a_0$, 6, $a_0$",
+    "2, $\\frac{1}{2}a_0$, 8, $\\frac{3}{4}a_0$",
+    "8, $a_0$, 6, $\\frac{4}{3}a_0$"
+   ],
+   "answer": 2,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q52",
+   "number": 52,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -776,11 +1293,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/nuclear-decay-and-other-topics-gate-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q32",
-   "number": 32,
+   "id": "csir_net-2024jun-q53",
+   "number": 53,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -800,11 +1317,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/fourier-series-transform-and-dirac-delta-gate-csir-jest-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q33",
-   "number": 33,
+   "id": "csir_net-2024jun-q54",
+   "number": 54,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -824,11 +1341,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/dirac-well-finite-well-and-scattering-state-problems-gate-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q34",
-   "number": 34,
+   "id": "csir_net-2024jun-q55",
+   "number": 55,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -848,11 +1365,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/other-circuits-2/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q35",
-   "number": 35,
+   "id": "csir_net-2024jun-q56",
+   "number": 56,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -872,11 +1389,35 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/others/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q36",
-   "number": 36,
+   "id": "csir_net-2024jun-q57",
+   "number": 57,
+   "section": "C",
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "probability-and-distributions",
+   "type": "mcq",
+   "marks": 5.0,
+   "negative": 1.25,
+   "stem": "An astronomer observes 500 objects and classifies them as either of type $A$ or type $B$. She finds 148 objects to be of type $B$. Assuming a binomial distribution, the best estimate of the fraction of type $A$ objects and its associated standard deviation respectively are:",
+   "options": [
+    "0.704, 0.002",
+    "0.70, 0.02",
+    "0.704, 0.031",
+    "0.72, 0.03"
+   ],
+   "answer": 1,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q58",
+   "number": 58,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -896,11 +1437,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q37",
-   "number": 37,
+   "id": "csir_net-2024jun-q59",
+   "number": 59,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -920,11 +1461,35 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-rel-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q38",
-   "number": 38,
+   "id": "csir_net-2024jun-q60",
+   "number": 60,
+   "section": "C",
+   "subject": "phy",
+   "chapter": "msc-math-physics",
+   "subtopic": "probability-and-distributions",
+   "type": "mcq",
+   "marks": 5.0,
+   "negative": 1.25,
+   "stem": "A random walker takes a step of unit length towards right or left at any discrete time step. Starting from $x = 0$ at time $t = 0$, it goes right to reach $x = 1$ at $t = 1$. Hereafter if it repeats the direction taken in the previous step with probability $p$, the probability that it is again at $x = 1$ at $t = 3$ is:",
+   "options": [
+    "$1 - p$",
+    "$(1 - p)^2$",
+    "$2p(1 - p)$",
+    "$4p^2(1 - p)$"
+   ],
+   "answer": 0,
+   "solution": "",
+   "images": [],
+   "reviewed": false,
+   "verification": "source_key",
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
+  },
+  {
+   "id": "csir_net-2024jun-q61",
+   "number": 61,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -944,11 +1509,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/mathematical-physics-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q39",
-   "number": 39,
+   "id": "csir_net-2024jun-q62",
+   "number": 62,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-condensed-matter",
@@ -968,11 +1533,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/band-theory-and-semiconductor-physics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q40",
-   "number": 40,
+   "id": "csir_net-2024jun-q63",
+   "number": 63,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-nuclear-particle",
@@ -992,11 +1557,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/particle-physics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q41",
-   "number": 41,
+   "id": "csir_net-2024jun-q64",
+   "number": 64,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1016,11 +1581,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/small-oscillations-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q42",
-   "number": 42,
+   "id": "csir_net-2024jun-q65",
+   "number": 65,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-atomic-molecular",
@@ -1040,11 +1605,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/fine-str-zeeman-effect-singlet-and-triplet-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q43",
-   "number": 43,
+   "id": "csir_net-2024jun-q66",
+   "number": 66,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1064,11 +1629,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/central-force-problem-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q44",
-   "number": 44,
+   "id": "csir_net-2024jun-q67",
+   "number": 67,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1088,11 +1653,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/quantum-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q45",
-   "number": 45,
+   "id": "csir_net-2024jun-q68",
+   "number": 68,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1112,11 +1677,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/hamiltonian-mechanics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q46",
-   "number": 46,
+   "id": "csir_net-2024jun-q69",
+   "number": 69,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1136,11 +1701,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrodynamics-and-rel-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q47",
-   "number": 47,
+   "id": "csir_net-2024jun-q70",
+   "number": 70,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-electronics",
@@ -1160,11 +1725,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/digital-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q48",
-   "number": 48,
+   "id": "csir_net-2024jun-q71",
+   "number": 71,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-classical-mechanics",
@@ -1184,11 +1749,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/small-oscillations-csir-gate/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q49",
-   "number": 49,
+   "id": "csir_net-2024jun-q72",
+   "number": 72,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-quantum-mechanics",
@@ -1208,11 +1773,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/dirac-well-finite-well-and-scattering-state-problems-gate-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q50",
-   "number": 50,
+   "id": "csir_net-2024jun-q73",
+   "number": 73,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-em-theory",
@@ -1232,11 +1797,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/electrostatics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q51",
-   "number": 51,
+   "id": "csir_net-2024jun-q74",
+   "number": 74,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-thermo-stat",
@@ -1256,11 +1821,11 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/classical-statistics-csir/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   },
   {
-   "id": "csir_net-2024jun-q52",
-   "number": 52,
+   "id": "csir_net-2024jun-q75",
+   "number": 75,
    "section": "C",
    "subject": "phy",
    "chapter": "msc-math-physics",
@@ -1280,7 +1845,7 @@
    "images": [],
    "reviewed": false,
    "verification": "source_key",
-   "source_url": "https://snboseplc.com/numerical-analysis-csir-jest-and-tifr/"
+   "source_url": "https://snboseplc.com/previous-year-question-papers-csir-net-gate-jest-tifr-and-iit-jam-in-physics/"
   }
  ]
 }
