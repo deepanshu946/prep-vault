@@ -52,6 +52,7 @@ export function ExamPicker() {
   const [field, setField] = useState<string | null>(null)
   const [q, setQ] = useState('')
   const box = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLDivElement>(null)
   const needs = !!data && !!index && focus.length === 0
   const auto = needs && !skipped && pathname === '/' // only on Home: never over a policy page, an exam page or a checkout someone was sent to
   const open = manual || (auto && due)
@@ -146,14 +147,14 @@ export function ExamPicker() {
             {groups.map((g) => {
               const f = FIELD[g.name] ?? FALLBACK, n = picked(g)
               return (
-                <button key={g.name} type="button" className={`xp-field t-${f.tone}`} aria-current={!needle && g.name === field} onClick={() => { setField(g.name); setQ('') }}>
+                <button key={g.name} type="button" className={`xp-field t-${f.tone}`} aria-current={!needle && g.name === field} onClick={(e) => { setField(g.name); setQ(''); list.current?.scrollTo(0, 0); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }) }}>
                   <span className="xp-ic">{f.icon}</span><span className="xp-fn">{g.name}</span>
                   <span className={`xp-n${n ? ' sel' : ''}`}>{n || g.live.length + g.soon.length}</span>
                 </button>
               )
             })}
           </nav>
-          <div className="xp-exams">
+          <div className="xp-exams" ref={list}>
             {!cat && <p className="muted">Loading exams…</p>}
             {shown.map((g) => {
               const f = FIELD[g.name] ?? FALLBACK
