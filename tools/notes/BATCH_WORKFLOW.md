@@ -19,6 +19,9 @@
 - A figure with an unclosed tag used to swallow the rest of the sheet; the splitter now warns ("unbalanced tags") when that happens.
 
 ## State
-- Done: 9 short sheets (Units, Kinematics, Laws of Motion, Work-Energy-Power, Rotational, Gravitation, Solids & Liquids, Thermodynamics, Kinetic Theory), then long sheets: Oscillations & Waves (11 pages), Electrostatics.
-- Figure modules already drawn (waiting for their sheet text): `figs/phy-current-electricity.mjs` (9; **not yet rendered by its agent: preview them**), `phy-magnetic-effects.mjs` (9), `phy-emi-ac.mjs` (7; **not rendered yet**), `phy-em-waves.mjs` (3).
-- Next batch (5): Current Electricity, Magnetic Effects, EMI & AC, EM Waves, then Ray & Wave Optics. After that: Dual Nature, Atoms & Nuclei, Electronic Devices, Experimental Skills (needs figure agents first), then Chemistry (21) and Maths (14).
+- Done and published: 9 short sheets (Units, Kinematics, Laws of Motion, Work-Energy-Power, Rotational, Gravitation, Solids & Liquids, Thermodynamics, Kinetic Theory), long sheets Oscillations & Waves (11 pages), Electrostatics (10), Current Electricity (10).
+- Written, built and checked (batch 2026-10-18; publish with the command below): Magnetic Effects (9 pages), EMI & AC (9), EM Waves (6), Ray & Wave Optics (9). Figure modules for all four are in `sheets/figs/` (Optics' was drawn in the main session, no agent).
+  `node tools/notes/publish_web.mjs --only phy/magnetic-effects,phy/emi-ac,phy/em-waves,phy/ray-wave-optics`
+- Next batch: Dual Nature, Atoms & Nuclei, Electronic Devices, Experimental Skills (figures needed first; briefs and concept notes exist), then Chemistry (21) and Maths (14).
+- Working without a GUI session: a background Claude job cannot launch Chrome (bootstrap error 141), so the build/preview/publish commands must be run in a normal terminal; the main session writes the sheet, the owner runs `build_sheet.mjs` (and `fig_preview.mjs`), the main session reads the PNGs. Restarting the Claude daemon from a Terminal window removes this limit.
+- Pitfalls added this batch: a plain `'...'` string with `\vec` or `\theta` loses its backslash (`\v` is a vertical tab and KaTeX throws); use `r\`...\`` everywhere. `r'...'` is not valid JS. `grid(1, ...)` has no CSS: pass the card on its own. The paginator evens page fill, so a big block that does not fit leaves a gap: shrink or drop a decorative figure, or add a derivation to the gap.
