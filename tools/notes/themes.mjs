@@ -8,14 +8,16 @@ export const THEMES = {
   saffron: { name: 'Saffron', acc: '#B4570F', dark: '#7C3A07', soft: '#FBEBDB', tint: '#F0B27A' },
   plum:    { name: 'Plum',    acc: '#7A3B6E', dark: '#55284C', soft: '#F1E5EE', tint: '#D39BC6' },
   rose:    { name: 'Rose',    acc: '#B03A5B', dark: '#7B2540', soft: '#F9E4EA', tint: '#EE9DB4' },
+  copper:  { name: 'Copper',  acc: '#8F4A25', dark: '#5E2F14', soft: '#F6E8DF', tint: '#D9A383' },
   slate:   { name: 'Slate',   acc: '#46535F', dark: '#2B343C', soft: '#E6EAED', tint: '#A5B3BF' },
 }
 
+// Owner rule (2026-10-18): inside one exam every subject has its own colours (no theme in two families), and every exam gets its own cover layout (JEE Main = cover B; A and C in covers.mjs are free for other exams).
 // A subject keeps to its own family so a student's shelf reads as one set; chapters walk through it by position.
 const FAMILY = {
   phy: ['ocean', 'teal', 'indigo'],
-  chem: ['emerald', 'saffron', 'teal'],
-  math: ['plum', 'rose', 'indigo'],
+  chem: ['emerald', 'saffron', 'copper'],
+  math: ['plum', 'rose', 'slate'],
   bio: ['rose', 'emerald', 'saffron'],
   other: ['slate', 'ocean', 'teal'],
 }
