@@ -50,3 +50,6 @@
 
 ## Also read
 `tools/notes/HANDOFF.md` (Learn tab and cheat sheets: state, workflow, lessons), `tools/CONTENT_GUIDE.md` (extraction rules), `ingestion/HANDOFF.md` and `ingestion/HANDOFF_NEW_EXAM.md` (JEE-style image to text pipeline), `supabase/README.md` (publish/setup), `supabase/PAYWALL_HANDOFF.md` (paywall backend enforcement — what's already built on the frontend, what's left).
+
+## SEO (since 2026-10-18)
+- `web/scripts/prerender.mjs` writes a crawlable page for every public route (home, exams, FAQ, practice hubs/chapters/PYQ lists, Learn sheets) plus sitemap.xml and robots.txt; `web/src/lib/useSeo.ts` sets canonical + noindex in the browser. Read `web/SEO.md` before touching either (one canonical per page, unique titles, private pages stay crawlable but noindex, owner checklist for Google Search Console / Bing / Cloudflare). After deploys run `npm run indexnow` in `web/`.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
-import { esc, readPackPrices, renderExamPage, renderExamsIndex, renderSitemap, robotsTxt } from './prerender-lib.mjs'
+import { chapterPages, esc, readPackPrices, renderChapterPage, renderExamPage, renderExamsIndex, renderHome, renderSitemap, robotsTxt } from './prerender-lib.mjs'
 
 const template = '<html><head><title>Prep Vault</title>\n<meta name="description" content="old">\n<meta property="og:title" content="old">\n</head><body><div id="root"></div></body></html>'
 const info = { id: 'jee_main', name: 'JEE Main', full_name: 'Joint Entrance Examination', category: 'Engineering', purpose: 'B.Tech <b>admission</b>', application_fee: 'Not verified for 2026', eligibility: { education: 'Class 12' } }
@@ -41,5 +41,36 @@ describe('prerender', () => {
     expect(h).toContain(`₹${prices[1]} (one exam)`)
     expect(h).toContain(`₹${prices[4]} for four exams`)
     expect(renderExamPage(template, info, null)).not.toContain('Pricing')
+  })
+
+  it('writes exactly one canonical, even when the template already has one, and text with $ patterns survives', () => {
+    const withCanon = template.replace('</head>', '<link rel="canonical" href="https://prepvault.online/">\n</head>')
+    const h = renderExamPage(withCanon, { ...info, purpose: "costs $& and $' more" }, null)
+    expect(h.match(/rel="canonical"/g)).toHaveLength(1)
+    expect(h).toContain('href="https://prepvault.online/exams/jee_main"')
+    expect(h).toContain('costs $&amp; and $&#39; more')
+  })
+  it('titles that would be cut off use shorter wording instead', () => {
+    const h = renderExamPage(template, { ...info, name: 'GATE Computer Science and Information Technology (CS)' }, null)
+    expect(h).toContain('<title>GATE Computer Science and Information Technology (CS) Syllabus | Prep Vault</title>')
+  })
+  it('home and chapter pages carry their own title, canonical and structured data', () => {
+    const index = { papers: [{ exam: 'a' }], taxonomy: { exams: { a: 'Exam A' }, subjects: [{ id: 's', name: 'Physics', chapters: [{ id: 'c1', name: 'Kinematics', subtopics: { x: 'Projectiles' } }, { id: 'tiny', name: 'Tiny' }, { id: 'c-unsorted', name: 'Rest' }] }] }, counts: { a: { 's/c1': { n: 40 }, 's/tiny': { n: 3 }, 's/c-unsorted': { n: 99 } } } }
+    const home = renderHome(template, index, { categories: ['Engineering'], exams: [{ id: 'a', name: 'Exam A', category: 'Engineering' }] })
+    expect(home).toContain('rel="canonical" href="https://prepvault.online/"')
+    expect(home).toContain('"@type":"WebSite"')
+    expect(home).toContain('href="/exams/a"')
+    const pages = chapterPages(index)
+    expect(pages.map((p) => p.ch.id)).toEqual(['c1']) // too few questions and "unsorted" buckets get no page
+    const h = renderChapterPage(template, pages[0], '')
+    expect(h).toContain('<title>Kinematics Questions with Solutions for Exam A | Prep Vault</title>')
+    expect(h).toContain('href="https://prepvault.online/practice/s/c1"')
+    expect(h).toContain('<li>Projectiles</li>')
+  })
+  it('sitemap takes per-page dates, and robots leaves private pages crawlable so their noindex can be read', () => {
+    const x = renderSitemap(['/', { path: '/exams/a', lastmod: '2026-01-02' }], '2026-10-01')
+    expect(x).toContain('<loc>https://prepvault.online/exams/a</loc><lastmod>2026-01-02</lastmod>')
+    expect(x).toContain('<loc>https://prepvault.online/</loc><lastmod>2026-10-01</lastmod>')
+    expect(robotsTxt()).not.toContain('Disallow: /account')
   })
 })

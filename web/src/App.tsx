@@ -12,6 +12,7 @@ import { ThemePicker } from './components/ThemePicker'
 import { testsHome } from './components/TestsSwitch'
 import { isHindi, setHindi } from './lib/translate'
 import { usePhone } from './lib/viewport'
+import { RouteSeo, useNoindex } from './lib/useSeo'
 import { InstallBar, InstallHowTo, InstallItem } from './components/InstallPrompt'
 import { ShortcutsHelp } from './components/ShortcutsHelp'
 import { Celebration } from './components/Celebration'
@@ -48,6 +49,7 @@ export function App() {
   return (
     <AppProvider>
       <BrowserRouter>
+        <RouteSeo />
         <ErrorBoundary>
         <Suspense fallback={<Loading />}>
         <Routes>
@@ -124,6 +126,7 @@ function PrefetchPages() {
 }
 
 function NotFound() {
+  useNoindex()
   return <ErrorState art="lost" title="We couldn't find that page" message="The link may be old or mistyped. Head back to Home, or browse all exams." home />
 }
 
