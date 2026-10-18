@@ -128,10 +128,14 @@ ${grid(2,
 const s7 = r`${h3(7, 'Resonance and LC oscillations')}
 ${DEF('Resonance', r`When $X_L=X_C$ the two reactances cancel, the impedance is smallest ($Z=R$), the current is largest and in phase with the source ($\phi=0$). It happens at $\omega_0=\dfrac1{\sqrt{LC}}$.`)}
 ${SPLIT(G.resonanceCurve, [PTS('Features', [
-  r`Below $\omega_0$ the circuit is capacitive ($X_C>X_L$); above it, inductive.`,
+  r`As $\omega$ rises from zero the current climbs to its peak at $\omega_0$ and then falls again.`,
   r`At resonance $V_L=V_C=QV$: each can be far larger than the supply voltage, though they cancel in the loop.`,
   r`A small $R$ gives a tall, sharp peak (high $Q$); a large $R$ a low, broad one.`
 ])].join(''), 96)}
+${T('Series LCR against frequency', ['Frequency', 'Reactances', 'Circuit behaves as', 'Current'], [
+  [r`$\omega<\omega_0$`, r`$X_C>X_L$`, 'capacitive', r`leads $V$ ($\phi<0$)`],
+  [r`$\omega=\omega_0$`, r`$X_L=X_C$`, 'purely resistive', 'in phase with $V$, at its maximum'],
+  [r`$\omega>\omega_0$`, r`$X_L>X_C$`, 'inductive', r`lags $V$ ($\phi>0$)`]])}
 ${grid(3,
   F('Resonant frequency', r`$\omega_0=\dfrac{1}{\sqrt{LC}},\ \ f_0=\dfrac{1}{2\pi\sqrt{LC}}$`, r`$Z=R,\ I_{max}=V/R,\ \cos\phi=1$`),
   F('Quality factor', r`$Q=\dfrac{\omega_0L}{R}=\dfrac1R\sqrt{\dfrac LC}=\dfrac{\omega_0}{\Delta\omega}$`, r`high $Q$ means a sharp resonance`),
@@ -158,20 +162,20 @@ ${grid(2,
 // ------------------------------------------------------------ 9
 const s9 = r`${h3(9, 'Worked examples')}
 ${grid(2,
-  ex('Hidden resonance', r`<p>A series circuit has $L=\dfrac{100}{\pi}$ mH, $C=\dfrac{10^{-3}}{\pi}$ F, $R=10\ \Omega$ on $220$ V, $50$ Hz. Power factor?</p>`, r`$X_L=100\pi\times\dfrac{0.1}{\pi}=10\ \Omega$ and $X_C=\dfrac{1}{100\pi\times10^{-3}/\pi}=10\ \Omega$, so $Z=R$ and $\cos\phi=1$`),
-  ex('LC peak current', r`<p>A $100\ \mu$F capacitor charged to $12$ V is joined to $6.4$ mH. Maximum current?</p>`, r`$I_{max}=V_0\sqrt{C/L}=12\sqrt{\dfrac{100\times10^{-6}}{6.4\times10^{-3}}}=12\times0.125=1.5$ A`))}
+  ex('Hidden resonance', r`<p>A series circuit has $L=\dfrac{100}{\pi}$ mH, $C=\dfrac{10^{-3}}{\pi}$ F, $R=10\ \Omega$ on $220$ V, $50$ Hz. Power factor?</p>`, r`$X_L=100\pi\times0.1/\pi=10\ \Omega$ and $X_C=1/(100\pi\times10^{-3}/\pi)=10\ \Omega$, so $Z=R$ and $\cos\phi=1$`),
+  ex('LC peak current', r`<p>A $100\ \mu$F capacitor charged to $12$ V is joined to $6.4$ mH. Maximum current?</p>`, r`$I_{max}=V_0\sqrt{C/L}=12\times\sqrt{0.0156}=12\times0.125=1.5$ A`))}
 ${grid(2,
   ex('Current from flux', r`<p>The flux through a coil is $\Phi=5t^2-36t+1$ (Wb) and the resistance is $8\ \Omega$. Current at $t=2$ s?</p>`, r`$\varepsilon=\dfrac{d\Phi}{dt}=10t-36=-16$ V; $|I|=16/8=2$ A`),
-  ex('Transformer', r`<p>Primary $230$ V, turns ratio $10:1$ (step-down), load $46\ \Omega$. Power in the load?</p>`, r`$V_s=23$ V; $P=\dfrac{V_s^2}{R}=\dfrac{529}{46}=11.5$ W`))}
+  ex('Transformer', r`<p>Primary $230$ V, turns ratio $10:1$ (step-down), load $46\ \Omega$. Power in the load?</p>`, r`$V_s=23$ V; $P=V_s^2/R=529/46=11.5$ W`))}
 ${grid(2,
   ex('Rod on rails', r`<p>A rod $l=1$ m moves at $v=5$ m/s with $B=0.2$ T on rails closed by $2\ \Omega$. Emf, current, drag?</p>`, r`$\varepsilon=Blv=1$ V; $I=0.5$ A; $F=BIl=0.1$ N, against the motion`),
   ex('Rotating disc', r`<p>A disc of radius $0.5$ m turns at $10$ rad/s in $B=0.4$ T (along the axis). Emf between centre and rim?</p>`, r`$\tfrac12B\omega r^2=\tfrac12\times0.4\times10\times0.25=0.5$ V`))}
 ${grid(2,
   ex('LR current', r`<p>$L=2$ H, $R=10\ \Omega$, $E=20$ V (no internal resistance). Time constant and the current at $t=\tau$?</p>`, r`$\tau=L/R=0.2$ s; $I=2\left(1-e^{-1}\right)\approx1.26$ A`),
-  ex('Q and bandwidth', r`<p>$L=0.5$ H, $C=2\ \mu$F, $R=10\ \Omega$. Find $Q$ and $\Delta\omega$.</p>`, r`$\omega_0=1/\sqrt{LC}=1000$ rad/s; $Q=\dfrac{\omega_0L}{R}=50$; $\Delta\omega=\dfrac RL=20$ rad/s`))}
+  ex('Q and bandwidth', r`<p>$L=0.5$ H, $C=2\ \mu$F, $R=10\ \Omega$. Find $Q$ and $\Delta\omega$.</p>`, r`$\omega_0=1/\sqrt{LC}=1000$ rad/s; $Q=\omega_0L/R=50$; $\Delta\omega=R/L=20$ rad/s`))}
 ${grid(2,
   ex('Power factor', r`<p>A series circuit has $R=3\ \Omega$ and net reactance $4\ \Omega$ on $100$ V (RMS). Power factor and power?</p>`, r`$Z=5\ \Omega$, $\cos\phi=0.6$; $I=20$ A; $P=I^2R=1200$ W $(=VI\cos\phi)$`),
-  ex('Transmission loss', r`<p>$1$ MW is sent over a line of $10\ \Omega$ at $11$ kV, and then at $110$ kV. Loss in each case?</p>`, r`$P_{loss}=\left(\dfrac PV\right)^2R$: about $83$ kW at $11$ kV, about $0.83$ kW at $110$ kV`))}
+  ex('Transmission loss', r`<p>$1$ MW is sent over a line of $10\ \Omega$ at $11$ kV, and then at $110$ kV. Loss in each case?</p>`, r`$P_{loss}=(P/V)^2R$: about $83$ kW at $11$ kV, about $0.83$ kW at $110$ kV`))}
 
 ${h3(10, 'Last-minute checklist')}
 ${box('key', 'Before you answer', r`<p>Is the angle with the normal or the plane? Is the quantity RMS or peak? Does the circuit sit at resonance ($X_L=X_C$)? Are mH and $\mu$F in SI?</p>`)}
