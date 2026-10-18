@@ -49,7 +49,7 @@ ${T('Concave mirror: image against object position', ['Object', 'Image', 'Nature
   [r`between $F$ and $P$`, r`behind the mirror`, 'virtual, erect, enlarged']])}
 ${grid(2,
   box('trap', 'Trap', r`<p>The mirror formula has a <b>plus</b> ($\frac1v+\frac1u$), the lens formula a <b>minus</b>. Insert the signs with every number, and a focal length in a liquid does not change for a mirror, only for a lens.</p>`),
-  QC(r`A concave mirror has $f=-15$ cm and the object is $10$ cm in front. Where is the image and what is $m$?`, r`$\dfrac1v=\dfrac1f-\dfrac1u=-\dfrac1{15}+\dfrac1{10}=\dfrac1{30}$, so $v=+30$ cm (behind the mirror, virtual) and $m=-\dfrac vu=+3$.`))}`
+  QC(r`A concave mirror has $f=-15$ cm and the object is $10$ cm in front. Where is the image and what is $m$?`, r`$1/v=1/f-1/u=-1/15+1/10=1/30$, so $v=+30$ cm (behind the mirror, virtual) and $m=-v/u=+3$.`))}`
 
 // ------------------------------------------------------------ 3
 const s3 = r`${h3(3, 'Refraction and total internal reflection')}
@@ -102,6 +102,11 @@ ${grid(3,
   F('Minimum deviation', r`$n=\dfrac{\sin\dfrac{A+\delta_m}{2}}{\sin\dfrac A2}$`, r`$n=\cot\dfrac A2\Rightarrow\delta_m=\pi-2A$`),
   F('Angular dispersion', r`$\delta_v-\delta_r=(n_v-n_r)A$`, r`thin prism`),
   F('Dispersive power', r`$\omega=\dfrac{n_v-n_r}{n_y-1}$`, r`$n_y$ for yellow (mean) light; depends only on the material`))}
+${DERIVE('Minimum deviation formula', [
+  [r`$i=e$ and $r_1=r_2=r$`, 'the symmetric crossing, where $\\delta$ is least'],
+  [r`$r_1+r_2=A\ \Rightarrow\ r=\dfrac A2$`, 'geometry of the prism'],
+  [r`$\delta_m=2i-A\ \Rightarrow\ i=\dfrac{A+\delta_m}{2}$`, 'from $\\delta=i+e-A$'],
+  [r`$n=\dfrac{\sin i}{\sin r}=\dfrac{\sin\frac{A+\delta_m}{2}}{\sin\frac A2}$`, "Snell's law at the first face"]])}
 ${grid(2,
   F('Deviation without dispersion', r`$(n_v-n_r)A=(n'_v-n'_r)A'$`, r`two prisms of different glass placed opposite: the colours recombine, the beam is still bent`),
   F('Dispersion without deviation', r`$(n-1)A=(n'-1)A'$`, r`opposed prisms whose deviations cancel; the colours still spread`))}`
@@ -133,6 +138,10 @@ ${SPLIT(G.ydse, [PTS("Young's double slit (YDSE)", [
   r`Bright fringes at $\Delta x=n\lambda$, dark at $(n+\tfrac12)\lambda$; all fringes have equal width $\beta=\dfrac{\lambda D}{d}$, independent of the order.`,
   r`White light: the central fringe is white, coloured fringes on either side.`
 ])].join(''), 96)}
+${DERIVE('Fringe positions in YDSE', [
+  [r`$S_2P-S_1P\approx d\sin\theta\approx\dfrac{yd}{D}$`, 'small angles, $D\\gg d$'],
+  [r`bright: $\dfrac{yd}{D}=n\lambda\ \Rightarrow\ y_n=\dfrac{n\lambda D}{d}$`, 'waves arrive in phase'],
+  [r`$\beta=y_{n+1}-y_n=\dfrac{\lambda D}{d}$`, 'the same for every order']])}
 ${SPLIT(G.yPattern, F('Fringe width', r`$\beta=\dfrac{\lambda D}{d}$`, r`angular width $\dfrac\lambda d$; in a medium $\beta'=\dfrac{\beta}{\mu}$; doubling $d$ halves $\beta$`), 96)}
 ${grid(2,
   F('Thin film on one slit', r`shift $=\dfrac{(\mu-1)tD}{d}$`, r`toward the covered slit; the pattern moves by $\dfrac{(\mu-1)t}{\lambda}$ fringes`),

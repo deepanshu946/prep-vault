@@ -41,16 +41,16 @@ export const lensRay = fig(svg(250, 130,
 
 // 3. Critical angle and total internal reflection (all three rays strike the same point)
 export const criticalAngle = (() => {
-  const B = [125, 70], pt = (L, a) => [B[0] + L * Math.sin(a * D2R), B[1] + L * Math.cos(a * D2R)]
-  const [i1x, i1y] = pt(48, -20), [i2x, i2y] = pt(48, -41.8), [i3x, i3y] = pt(48, -62)
+  const B = [125, 58], pt = (L, a) => [B[0] + L * Math.sin(a * D2R), B[1] + L * Math.cos(a * D2R)]
+  const [i1x, i1y] = pt(44, -20), [i2x, i2y] = pt(44, -41.8), [i3x, i3y] = pt(44, -62)
   const r1 = Math.asin(1.5 * Math.sin(20 * D2R)) / D2R
-  const body = rect(8, 70, 234, 52, 'fl') + line(8, 70, 242, 70, 'wall')
-    + line(125, 18, 125, 122, 'dash')
-    + seg(i1x, i1y, B[0], B[1], 'arr', 0.5) + seg(B[0], B[1], B[0] + 50 * Math.sin(r1 * D2R), B[1] - 50 * Math.cos(r1 * D2R), 'arr2', 0.6)
+  const body = rect(8, 58, 234, 66, 'fl') + line(8, 58, 242, 58, 'wall')
+    + line(125, 12, 125, 124, 'dash')
+    + seg(i1x, i1y, B[0], B[1], 'arr', 0.5) + seg(B[0], B[1], B[0] + 44 * Math.sin(r1 * D2R), B[1] - 44 * Math.cos(r1 * D2R), 'arr2', 0.6)
     + seg(i2x, i2y, B[0], B[1], 'arr', 0.5) + seg(B[0], B[1], B[0] + 62, B[1], 'arr2', 0.7)
-    + seg(i3x, i3y, B[0], B[1], 'arr', 0.5) + seg(B[0], B[1], B[0] + 48 * Math.sin(62 * D2R), B[1] + 48 * Math.cos(62 * D2R), 'arr2', 0.6)
-    + text(14, 30, 'air (rarer)', 'lbs') + text(12, 122, 'glass (denser)', 'lbs')
-    + text(104, 123, 'i < C', 'lbb', 'end') + text(86, 110, 'i = C', 'lbb', 'end') + text(74, 94, 'i > C', 'lbb', 'end')
+    + seg(i3x, i3y, B[0], B[1], 'arr', 0.5) + seg(B[0], B[1], B[0] + 44 * Math.sin(62 * D2R), B[1] + 44 * Math.cos(62 * D2R), 'arr2', 0.6)
+    + text(12, 22, 'air (rarer)', 'lbs') + text(12, 120, 'glass (denser)', 'lbs')
+    + text(110, 114, 'i < C', 'lbb', 'middle') + text(88, 102, 'i = C', 'lbb', 'end') + text(80, 84, 'i > C', 'lbb', 'end')
   return fig(svg(250, 126, body, 'Rays in glass meeting the surface below, at and above the critical angle'),
     r`below $C$ the ray escapes, bending away from the normal; at $C$ it grazes the surface ($r=90^\circ$); beyond $C$ it is totally reflected`)
 })()
@@ -67,9 +67,9 @@ export const prism = (() => {
     // delta against i
     + arrow(140, 108, 244, 108, 'arr2', 4) + arrow(140, 108, 140, 12, 'arr2', 4)
     + text(240, 120, 'i', 'lbb', 'end') + text(146, 16, 'δ', 'lbb')
-    + path(fx((x) => 46 + 46 * ((x - 195) / 50) ** 2, 148, 242, 60), 'ln2')
-    + line(140, 46, 195, 46, 'dash') + line(195, 46, 195, 108, 'dash') + dot(195, 46, 2.6, 'pt2')
-    + text(190, 38, 'δm', 'lbb', 'end') + text(195, 119, 'i = e', 'lbs', 'middle')
+    + path(fx((x) => 70 - 40 * ((x - 195) / 50) ** 2, 148, 242, 60), 'ln2')
+    + line(140, 70, 195, 70, 'dash') + line(195, 70, 195, 108, 'dash') + dot(195, 70, 2.6, 'pt2')
+    + text(190, 64, 'δm', 'lbb', 'end') + text(195, 119, 'i = e', 'lbs', 'middle')
   return fig(svg(250, 126, body, 'Ray through a prism at minimum deviation and the curve of deviation against angle of incidence'),
     r`$\delta=i+e-A$; it is least when the ray crosses symmetrically ($i=e$, $r_1=r_2=A/2$), here $A=60^\circ$, $n=1.5$, $\delta_m=37^\circ$`)
 })()
@@ -123,7 +123,7 @@ export const brewster = (() => {
     + seg(B[0], B[1], B[0] + 45 * u2[0], B[1] + 45 * u2[1], 'arr2', 0.6)
     + path(sq, 'thin') + text(148, 80, '90°', 'lbs')
     + text(14, 30, 'air', 'lbs') + text(14, 114, 'glass (n)', 'lbs')
-    + text(92, 62, 'θB', 'lbb', 'end') + text(130, 100, 'r', 'lbb') + text(176, 28, 'reflected: fully polarised', 'lbs')
+    + text(92, 62, 'θB', 'lbb', 'end') + text(130, 100, 'r', 'lbb') + text(240, 24, 'reflected: fully polarised', 'lbs', 'end')
   return fig(svg(250, 124, body, 'Light striking glass at Brewster angle: reflected and refracted rays at 90 degrees'),
     r`at the polarising angle $\tan\theta_B=n$ the reflected and refracted rays are at $90^\circ$, so $\theta_B+r=90^\circ$ (here $n=1.5$, $\theta_B=56.3^\circ$)`)
 })()
@@ -138,8 +138,8 @@ export const telescope = fig(svg(250, 134,
   + line(150, 81, 190, 92.3, 'fline') + line(150, 81, 190, 77.7, 'fline')
   + seg(190, 92.3, 240, 78.5, 'arr2', 0.7) + seg(190, 77.7, 240, 64, 'arr2', 0.7)
   + arrow(150, 70, 150, 81, 'arr2', 4) + dot(150, 70, 2.2, 'pt')
-  + text(40, 28, 'objective', 'lbs', 'middle') + text(190, 38, 'eyepiece', 'lbs', 'middle')
-  + text(20, 40, 'from a distant object', 'lbs')
+  + text(40, 24, 'objective', 'lbs', 'middle') + text(190, 38, 'eyepiece', 'lbs', 'middle')
+  + text(4, 12, 'from a distant object', 'lbs')
   + dim(40, 118, 150, 118) + text(95, 130, 'fo', 'tx', 'middle') + dim(150, 118, 190, 118) + text(170, 130, 'fe', 'tx', 'middle'),
   'Astronomical telescope in normal adjustment: parallel rays enter, parallel rays leave'),
   r`normal adjustment: the intermediate image sits at the common focus, the tube length is $f_o+f_e$ and $M=\dfrac{f_o}{f_e}$`)
