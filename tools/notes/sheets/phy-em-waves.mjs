@@ -48,7 +48,7 @@ ${grid(3,
   F('Field relation', r`$\dfrac{E_0}{B_0}=c,\ \ E=cB$`, r`holds for peak and for instantaneous values; in a medium $E/B=v$`))}
 ${grid(2,
   F('Wave form', r`$E=E_0\sin(kz-\omega t),\ \ B=B_0\sin(kz-\omega t)$`, r`$k=\dfrac{2\pi}{\lambda}$; $kz-\omega t$ travels towards $+z$, $kz+\omega t$ towards $-z$`),
-  STEPS('Direction of $\vec B$ from $\vec E$', [
+  STEPS(r`Direction of $\vec B$ from $\vec E$`, [
     r`Read the direction of travel from the sign in $kz\mp\omega t$ (minus: $+z$).`,
     r`Pick $\hat B$ so that $\hat E\times\hat B$ points along the travel direction.`,
     r`Use the cyclic triple, $\hat i\times\hat j=\hat k$, $\hat j\times\hat k=\hat i$, $\hat k\times\hat i=\hat j$.`,
