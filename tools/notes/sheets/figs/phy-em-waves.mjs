@@ -3,6 +3,7 @@ import { arrow, fig, fx, line, path, rect, svg, text } from '../../figlib.mjs'
 
 const r = String.raw
 const TAU = 2 * Math.PI
+const sub = (base, t) => `${base}<tspan dy="2" font-size="6">${t}</tspan><tspan dy="-2"></tspan>`
 
 // E (vertical plane) and B (depth plane, squashed) in phase along +x; wavelength 100 units.
 const LAMBDA = 100
@@ -26,9 +27,9 @@ const REG = [
   ['microwave', ['1 mm–', '0.1 m'], 38],
   ['infrared', ['700 nm–', '1 mm'], 36],
   ['visible', ['400–700 nm'], 48],
-  ['UV', ['10–', '400 nm'], 28],
-  ['X-rays', ['0.01–', '10 nm'], 28],
-  ['gamma', ['< 0.01', 'nm'], 30],
+  ['UV', ['1–', '400 nm'], 28],
+  ['X-rays', ['0.001–', '1 nm'], 28],
+  ['gamma', ['< 0.001', 'nm'], 30],
 ]
 const spectrumBody = (() => {
   let x = 6, body = ''
@@ -61,10 +62,10 @@ export const displacementCurrent_s = fig(svg(120, 124,
   + arrow(40, 22, 40, 32, 'arr2', 4) + text(34, 30, 'I', 'tx', 'end')
   + arrow(80, 32, 80, 22, 'arr2', 4) + text(86, 30, 'I', 'tx')
   + arrow(46, 46, 74, 46, 'arr2', 4) + text(60, 41, 'E', 'tx', 'middle')
-  + arrow(46, 60, 74, 60, 'arr', 4) + text(60, 73, 'I_d', 'lbr', 'middle')
+  + arrow(46, 60, 74, 60, 'arr', 4) + text(60, 73, sub('I', 'd'), 'lbr', 'middle')
   + text(60, 86, 'no conduction current', 'lbs', 'middle')
-  + text(60, 97, 'displacement current', 'lbs', 'middle')
-  + text(60, 108, 'I_d = ε₀ dΦ_E/dt', 'lb', 'middle')
-  + text(60, 118, '(I_d = I)', 'lbs', 'middle'),
+  + text(60, 97, 'in the gap, only changing E', 'lbs', 'middle')
+  + text(60, 108, sub('I', 'd') + ' = ε₀ dΦ/dt', 'lbs', 'middle')
+  + text(60, 118, '(' + sub('I', 'd') + ' = I)', 'lbs', 'middle'),
   'Charging capacitor: conduction current in the wires, displacement current between the plates'),
   r`Inside the gap the changing $E$ carries $I_d$, which continues the wire current $I$`)
