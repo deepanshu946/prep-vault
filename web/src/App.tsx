@@ -119,8 +119,13 @@ function ScrollToTop() {
 /** Once the first screen is up, fetch the pages a student is most likely to open next, so clicking them is instant. */
 function PrefetchPages() {
   useEffect(() => {
-    const idle: (f: () => void) => void = (window as any).requestIdleCallback ?? ((f) => setTimeout(f, 2500))
-    idle(() => { for (const load of [L.practice, L.learn, L.mocks, L.tests, L.dashboard, L.exams]) load().catch(() => {}) })
+    // Not before the page has finished loading plus a few seconds: on a slow phone these ~250 KB would share the connection with the content
+    // the first screen is waiting for (they raised mobile load time without making anything the student sees sooner).
+    const run = () => {
+      const idle: (f: () => void) => void = (window as any).requestIdleCallback ?? ((f) => setTimeout(f, 0))
+      setTimeout(() => idle(() => { for (const load of [L.practice, L.learn, L.mocks, L.tests, L.dashboard, L.exams]) load().catch(() => {}) }), 4000)
+    }
+    if (document.readyState === 'complete') run(); else window.addEventListener('load', run, { once: true })
   }, [])
   return null
 }

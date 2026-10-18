@@ -1,3 +1,4 @@
+import { sumCounts } from './counts'
 import { allQids, buildDoc, type TestDoc } from './customTest'
 import type { ExamLive } from './exams'
 import type { ContentFile,ContentIndex, CustomRun, Kind, Meta, PoolFile, Question, TestFile } from './types'
@@ -92,7 +93,8 @@ export const loadAllLive = (): Promise<Record<string, ExamLive>> => cached('live
 /** file -> meta for every paper (a couple hundred small rows, fetched once). */
 const metas = () => cached('sb:metas', async () => Object.fromEntries((await rows<{ file: string; meta: Meta }>('papers?select=file,meta&order=file')).map((r) => [r.file, r.meta])))
 
-export const loadIndex = () => get<ContentIndex>('index.json')
+/** `counts` is not in the file (it is the sum of `counts_by`, see counts.ts): it is rebuilt once, on the cached object. */
+export const loadIndex = () => get<ContentIndex>('index.json').then((i) => { i.counts ??= sumCounts(i.counts_by); return i })
 
 /** Loads a content file; each question gets `file` and `meta` attached. */
 export async function loadFile(file: string): Promise<ContentFile> {

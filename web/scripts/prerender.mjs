@@ -5,6 +5,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createServer } from 'vite'
+import { sumCounts } from '../src/lib/counts.ts'
 import {
   chapterPages, examQuestions, readPackPrices, renderChapterPage, renderExamPage, renderExamsIndex, renderFaqPage, renderHome, renderLearnExam,
   renderPracticeExam, renderPracticeHub, renderPyqPage, renderSheetPage, renderSitemap, robotsTxt,
@@ -19,13 +20,14 @@ const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
 if (!template.includes('<div id="root"></div>')) throw new Error('prerender: dist/index.html has no empty #root to fill')
 const prices = readPackPrices(fs.readFileSync(path.join(ROOT, 'src/lib/paywall.ts'), 'utf8'))
 const catalog = read('content/exams/index.json'), index = read('content/index.json')
+index.counts ??= sumCounts(index.counts_by)
 const learn = fs.existsSync(path.join(DIST, 'learn/index.json')) ? read('learn/index.json') : { exams: {} }
 const today = new Date().toISOString().slice(0, 10)
 const sitemap = []
 const page = (urlPath, html, lastmod) => { write(urlPath === '/' ? 'index.html' : `${urlPath.slice(1)}/index.html`, html); sitemap.push({ path: urlPath, lastmod }) }
 
 // src/lib/faq.ts reads its numbers from paywall.ts, which Node cannot import on its own; Vite's loader can.
-const vite = await createServer({ root: ROOT, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom', configFile: false })
+const vite = await createServer({ root: ROOT, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom', configFile: false })
 const { FAQ } = await vite.ssrLoadModule('/src/lib/faq.ts')
 await vite.close()
 

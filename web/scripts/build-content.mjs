@@ -105,5 +105,5 @@ for (const [key, doc] of SLIM ? [] : Object.entries(shards)) {
 }
 fs.mkdirSync(path.join(DST, 'pool'), { recursive: true })
 for (const [ex, p] of Object.entries(pool)) fs.writeFileSync(path.join(DST, 'pool', `${ex}.json`), JSON.stringify(p))
-fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify({ taxonomy, papers, bank, counts, counts_by, built: new Date().toISOString() }))
+fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify({ taxonomy, papers, bank, counts_by, built: new Date().toISOString() }))
 console.log(`content: ${Object.keys(pool).length} exam pools, ${papers.length} papers, ${bank.length} bank files, ${Object.keys(shards).length} chapter files${SLIM ? ' (slim: questions + images served from Supabase/R2)' : ''}`)
