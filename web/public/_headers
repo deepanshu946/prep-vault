@@ -3,8 +3,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Question content is rewritten in place by the build, so it must revalidate.
+# X-Robots-Tag: these are data files for the app, not pages; keep them out of search results.
 /content/*
   Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
 
 # The small startup files (index, taxonomy, exam catalog) change only at deploy: show the cached copy at once and refresh it in the
 # background, so opening the site does not wait on a revalidation round trip. A deploy reaches visitors on their next visit.
@@ -21,6 +23,19 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /learn/index.json
   Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+/learn/*.zip
+  X-Robots-Tag: noindex
+
+# Search engines re-read these often; a short cache keeps a new deploy's pages from waiting a day.
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
