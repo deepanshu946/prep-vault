@@ -7,7 +7,7 @@ const r = String.raw
 const PI = Math.PI
 const sub = (base, s) => `${base}<tspan dy="2.2" font-size="6.5">${s}</tspan><tspan dy="-2.2"></tspan>`
 // Two-part "into the page" marker: a small circle with a cross (B into the page).
-const into = (x, y, s = 3.2) => circle(x, y, 4.4, 'thin') + path(`M${x - s} ${y}L${x + s} ${y}M${x} ${y - s}L${x} ${y + s}`, 'thin')
+const into = (x, y, s = 3.2) => { const d = s * 0.72; return circle(x, y, 4.4, 'thin') + path(`M${x - d} ${y - d}L${x + d} ${y + d}M${x - d} ${y + d}L${x + d} ${y - d}`, 'thin') }
 
 // ---------------------------------------------------------------- Faraday: flux increasing into the page
 export const faradayLoop_s = (() => {
@@ -103,9 +103,8 @@ export const transformer_s = (() => {
     + arrow(50, 28, 70, 28, 'arr2') + text(60, 18, 'Φ', 'lbb', 'middle')
     + text(24, 58, sub('N', 'p'), 'lb', 'end') + text(24, 70, sub('V', 'p'), 'lbb', 'end')
     + text(96, 58, sub('N', 's'), 'lb') + text(96, 70, sub('V', 's'), 'lbb')
-    + text(60, 108, sub('V', 's') + '/' + sub('V', 'p') + ' = ' + sub('N', 's') + '/' + sub('N', 'p'), 'lb', 'middle')
-    + text(60, 120, 'step-up if N' + '<tspan dy="2.2" font-size="6.5">s</tspan><tspan dy="-2.2"></tspan>' + ' > N' + '<tspan dy="2.2" font-size="6.5">p</tspan><tspan dy="-2.2"></tspan>', 'lbs', 'middle')
-  return fig(svg(120, 124, body, 'Iron-core transformer with primary and secondary coils'), r`An alternating flux $\Phi$ in the core links both coils, so each turn gives the same emf: $V_s/V_p=N_s/N_p$ (ideal)`)
+    + text(60, 108, 'Vs/Vp = Ns/Np', 'lb', 'middle') + text(60, 120, 'step-up: more turns on the secondary', 'lbs', 'middle')
+  return fig(svg(120, 126, body, 'Iron-core transformer with primary and secondary coils'), r`An alternating flux $\Phi$ in the core links both coils, so each turn gives the same emf: $V_s/V_p=N_s/N_p$ (ideal)`)
 })()
 
 // ---------------------------------------------------------------- LR growth and decay
