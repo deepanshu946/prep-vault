@@ -5,7 +5,7 @@ import { arrow, arrowhead, circle, dim, dot, fig, fx, line, path, pts, rect, svg
 const r = String.raw
 
 // Arc of radius r around (cx,cy) from angle a0 to a1 (degrees, screen coordinates), with an arrowhead at the end.
-const arc = (cx, cy, rad, a0, a1, kind = 'arr2') => {
+const arc = (cx, cy, rad, a0, a1) => {
   const n = 24, P = []
   for (let i = 0; i <= n; i++) {
     const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180
@@ -13,7 +13,7 @@ const arc = (cx, cy, rad, a0, a1, kind = 'arr2') => {
   }
   const e = (a1 * Math.PI) / 180, s = a1 > a0 ? 1 : -1
   const ang = Math.atan2(s * Math.cos(e), -s * Math.sin(e))
-  return path(pts(P), kind) + arrowhead(P[n][0], P[n][1], ang, kind === 'arr' ? 'ahd' : 'ahd2', 4)
+  return path(pts(P), 'fline') + arrowhead(P[n][0], P[n][1], ang, 'ahd2', 4)
 }
 
 // 1. Drift of electrons in a conductor (120 wide)
@@ -64,7 +64,7 @@ export const seriesParallel_s = fig(svg(120, 150,
   + line(24, 92, 24, 122, 'ln') + line(96, 92, 96, 122, 'ln')
   + dot(24, 107, 2.4, 'pt') + dot(96, 107, 2.4, 'pt')
   + text(16, 110, 'A', 'lbb', 'end') + text(104, 110, 'B', 'lbb')
-  + text(51, 84, 'R₁', 'lbb', 'middle') + text(51, 142, 'R₂', 'lbb', 'middle'),
+  + text(51, 111, 'R₁', 'lbb', 'middle') + text(51, 142, 'R₂', 'lbb', 'middle'),
   'Series and parallel resistors'),
   r`series: $R=R_1+R_2$ · parallel: $\dfrac{1}{R}=\dfrac{1}{R_1}+\dfrac{1}{R_2}$`)
 
@@ -156,8 +156,38 @@ const kirchhoffBody = line(40, 30, 125, 30, 'ln') + line(125, 30, 210, 30, 'ln')
   + arrow(131, 40, 131, 56, 'arr') + text(138, 50, 'I₃', 'lbr')
   // loop arrows
   + arc(82, 75, 24, -110, 110) + text(82, 112, 'loop 1', 'lbs', 'middle')
-  + arc(168, 75, 24, 70, -70) + text(176, 112, 'loop 2', 'lbs', 'middle')
+  + arc(168, 75, 24, -110, 110) + text(176, 112, 'loop 2', 'lbs', 'middle')
   + text(125, 140, 'at J: I₁ = I₂ + I₃', 'lb', 'middle')
 
 export const kirchhoff = fig(svg(250, 150, kirchhoffBody, 'Two-loop circuit with two cells, three resistors and a junction J'),
   r`each loop: $\sum E = \sum IR$ · at the junction $J$: $I_1 = I_2 + I_3$`)
+
+// 10. Galvanometer turned into an ammeter (shunt S in parallel) and a voltmeter (R in series)
+export const conversion = fig(svg(250, 112,
+  text(62, 12, 'ammeter', 'lbs', 'middle')
+  + line(8, 54, 22, 54, 'ln') + dot(22, 54, 2.4, 'pt') + dot(100, 54, 2.4, 'pt') + line(100, 54, 116, 54, 'ln')
+  + line(22, 54, 22, 34, 'ln') + line(22, 34, 42, 34, 'ln') + circle(52, 34, 9, 'ln') + text(52, 37, 'G', 'lbb', 'middle')
+  + line(61, 34, 100, 34, 'ln') + line(100, 34, 100, 54, 'ln')
+  + line(22, 54, 22, 80, 'ln') + line(22, 80, 40, 80, 'ln') + rect(40, 74, 36, 12, 'fl') + line(76, 80, 100, 80, 'ln') + line(100, 80, 100, 54, 'ln')
+  + text(58, 100, 'shunt S', 'lbb', 'middle') + text(52, 22, 'Ig', 'lbr', 'middle') + text(10, 46, 'I', 'lbr')
+  + text(188, 12, 'voltmeter', 'lbs', 'middle')
+  + line(134, 54, 156, 54, 'ln') + circle(166, 54, 9, 'ln') + text(166, 57, 'G', 'lbb', 'middle')
+  + line(175, 54, 192, 54, 'ln') + rect(192, 48, 30, 12, 'fl') + line(222, 54, 244, 54, 'ln')
+  + text(207, 42, 'R', 'lbb', 'middle')
+  + dim(134, 82, 244, 82) + text(189, 98, 'V to be measured', 'tx', 'middle'),
+  'Galvanometer G with a shunt S (ammeter) and with a series resistance R (voltmeter)'),
+  r`ammeter: small $S$ in parallel, most of $I$ bypasses $G$ · voltmeter: large $R$ in series, $I_g$ flows when $V$ is full scale`)
+
+// 11. Charging and discharging of a capacitor through a resistor
+export const rcCurves = fig(svg(250, 135,
+  arrow(34, 115, 244, 115, 'arr2') + arrow(34, 115, 34, 8, 'arr2')
+  + text(240, 128, 't', 'lbb', 'end') + text(30, 14, 'q', 'lbb', 'end')
+  + line(34, 22, 234, 22, 'dash') + text(38, 18, 'Q₀ = Cε', 'lb')
+  + path(fx((x) => 115 - 93 * (1 - Math.exp((-4 * (x - 34)) / 200)), 34, 234), 'ln')
+  + path(fx((x) => 115 - 93 * Math.exp((-4 * (x - 34)) / 200), 34, 234), 'ln2')
+  + dot(84, 115 - 93 * 0.632, 2.6, 'pt') + text(92, 62, '63 %', 'lb')
+  + dot(84, 115 - 93 * 0.368, 2.6, 'pt2') + text(92, 88, '37 %', 'lb')
+  + line(84, 115, 84, 121, 'ln') + text(84, 131, 'τ = RC', 'lbs', 'middle')
+  + text(176, 44, 'charging', 'lb') + text(176, 78, 'discharging', 'lb'),
+  'Charge on a capacitor against time: charging and discharging'),
+  r`both curves are exponentials with the same time constant $\tau=RC$: after $\tau$ the charge is $63\%$ of its final value when charging and $37\%$ of its start value when discharging`)
