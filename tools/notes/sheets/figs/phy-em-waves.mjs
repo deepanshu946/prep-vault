@@ -27,9 +27,9 @@ const REG = [
   ['microwave', ['1 mm–', '0.1 m'], 38],
   ['infrared', ['700 nm–', '1 mm'], 36],
   ['visible', ['400–700 nm'], 48],
-  ['UV', ['10–', '400 nm'], 28],
-  ['X-rays', ['0.01–', '10 nm'], 28],
-  ['gamma', ['< 0.01', 'nm'], 30],
+  ['UV', ['1–', '400 nm'], 28],
+  ['X-rays', ['0.001–', '1 nm'], 28],
+  ['gamma', ['< 0.001', 'nm'], 30],
 ]
 const spectrumBody = (() => {
   let x = 6, body = ''
