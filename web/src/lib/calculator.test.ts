@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calc, fmt, hasCalculator } from './calculator'
+import { calc, calcKindFor, fmt, hasCalculator } from './calculator'
 
 describe('calc', () => {
   it('order of operations, powers, unary minus, implicit multiplication', () => {
@@ -32,5 +32,9 @@ describe('calc', () => {
     expect(fmt(1 / 0)).toBe('Error')
     expect(fmt(1e15)).toBe('1e+15')
     expect(hasCalculator('gate_cs')).toBe(true); expect(hasCalculator('jam_ph')).toBe(true); expect(hasCalculator('jee_main')).toBe(false)
+  })
+  it('practice: physics, chemistry and maths get the scientific one, the rest the basic one', () => {
+    for (const s of ['phy', 'cu-phy', 'chem', 'cu-chem', 'math', 'cu-math']) expect(calcKindFor(s)).toBe('sci')
+    for (const s of ['bio', 'econ', 'apt', 'qa', 'pg-anatomy', 'lw-eng', undefined]) expect(calcKindFor(s)).toBe('basic')
   })
 })

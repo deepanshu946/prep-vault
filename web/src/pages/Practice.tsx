@@ -4,6 +4,8 @@ import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { ExamCountdownNote } from '../components/ExamCountdownNote'
 import { useUnlockGate } from '../components/gateContext'
 import { Question } from '../components/Question'
+import { Calculator } from '../components/Calculator'
+import { calcKindFor } from '../lib/calculator'
 import { Select } from '../components/Select'
 import { Md } from '../components/Md'
 import { hasPractice } from '../lib/exams'
@@ -320,6 +322,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const [resp, setResp] = useState<Response>(null)
   const [showFilters, setShowFilters] = useState(false)
   const [focus, setFocus] = useState(false)
+  const [calcOpen, setCalcOpen] = useState(false)
   const [visible, setVisible] = useState(PAGE_SIZE)
   const [summary, setSummary] = useState(false)
   const sessionStart = useRef(Date.now()) // the recap covers what was answered since this page opened
@@ -726,6 +729,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
                 <Question key={open.id} q={open} mode="practice" label={open.number ? `Q.${open.number}` : `#${idx + 1}`}
                   crumbs={`${kindOf(open) === 'pyq' ? `${sourceTag(open)} · ` : ''}${chOf(open)?.subj?.name} › ${chOf(open)?.ch.name} › ${chOf(open)?.ch.subtopics[open.subtopic] ?? open.subtopic}`}
                   response={resp} onResponse={setResp} onCheck={check} nav={{ next: next ? goNext : undefined, prev: prev ? goPrev : undefined }}
+                  onCalc={() => setCalcOpen((x) => !x)} calcOn={calcOpen}
                   bookmarked={bms.has(open.id)} note={noteOf.get(open.id)}
                   onNote={(n) => saveNote({ qid: open.id, subject: open.subject, chapter: open.chapter, note: n.note, tags: n.tags, at: Date.now() })}
                   onBookmark={() => toggleBookmark({ qid: open.id, file: open.file!, subject: open.subject, chapter: open.chapter, label: plain(open.stem), tag: kindOf(open) === 'pyq' ? sourceTag(open) : (chOf(open)?.ch.name ?? 'Bank'), at: Date.now() })}
@@ -746,6 +750,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           )}
         </div>
       </div>
+      {calcOpen && open && <Calculator kind={calcKindFor(open.subject)} onClose={() => setCalcOpen(false)} />}
       {summary && <SessionSummary attempts={sessionAttempts} qs={qs ?? []} onClose={() => setSummary(false)} onOpen={(id) => set('q', id)} onRevisit={revisitAll} />}
     </div>
   )

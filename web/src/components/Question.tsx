@@ -39,6 +39,9 @@ export interface QuestionProps {
   locked?: string
   bookmarked?: boolean
   onBookmark?: () => void
+  /** Practice: shows a calculator button beside Bookmark; `calcOn` marks it pressed while the calculator is open. */
+  onCalc?: () => void
+  calcOn?: boolean
   onReport?: (reason: string, text: string) => Promise<void>
   /** practice, free-preview question (unlocked by quota, not owned): the written solution is a paid perk —
    * correctness feedback (verdict, correct-option highlight) still shows, only the explanation is upsold. */
@@ -50,7 +53,7 @@ export interface QuestionProps {
   nav?: { next?: () => void; prev?: () => void; mark?: () => void }
 }
 
-export function Question({ q, label, mode, response, onResponse, onCheck, crumbs, marked, locked, bookmarked, onBookmark, onReport, solutionLocked, nav, note, onNote }: QuestionProps) {
+export function Question({ q, label, mode, response, onResponse, onCheck, crumbs, marked, locked, bookmarked, onBookmark, onCalc, calcOn, onReport, solutionLocked, nav, note, onNote }: QuestionProps) {
   const [noteOpen, setNoteOpen] = useState(false)
   const [draft, setDraft] = useState(note?.note ?? '')
   const gate = useUnlockGate()
@@ -106,6 +109,7 @@ export function Question({ q, label, mode, response, onResponse, onCheck, crumbs
         {q.verified && <span className="vmark" title={q.corrected ? 'The official key was wrong; the answer shown is the corrected one' : 'Answer key checked against the official key and an independent solve'}>✓ {q.corrected ? 'corrected key' : 'checked key'}</span>}
         <span className="q-marks">+{fmtMarks(marksOf(q))}{negMarks ? <> <span className="n">−{fmtMarks(negMarks)}</span></> : q.type !== 'mcq' ? ' · no negative' : ''}{q.partial ? ' · partial marks' : ''}</span>
         <span className="q-tools">
+          {onCalc && <button className={`ibtn ${calcOn ? 'on acc' : ''}`} onClick={onCalc} aria-label="Calculator" aria-pressed={!!calcOn} title="Calculator">{I.calc}</button>}
           {onBookmark && <button className={`ibtn ${bookmarked ? 'on' : ''}`} onClick={onBookmark} aria-label="Bookmark" aria-pressed={!!bookmarked}>{bookmarked ? I.bmOn : I.bm}</button>}
           {!mock && onReport && <button className="ibtn" onClick={() => setReport(report === 'open' ? 'closed' : 'open')} aria-label="Report an error">{I.flag}</button>}
         </span>
