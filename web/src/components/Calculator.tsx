@@ -1,4 +1,5 @@
 import { useEffect, useState, type PointerEvent as PE } from 'react'
+import { I } from './ui'
 import { calc, fmt, type AngleMode, type CalcKind } from '../lib/calculator'
 
 const KEYS: [string, string][][] = [
@@ -76,12 +77,13 @@ export function Calculator({ onClose, kind = 'sci' }: { onClose: () => void; kin
   const back = () => setExpr((x) => x.replace(/(sin|cos|tan|asin|acos|atan|log|ln|sqrt)\($|.$/, ''))
   const neg = () => setExpr((x) => (x ? `−(${x})` : '−'))
   const key = (label: string, tok: string) => (
-    <button key={label} className={`calc-k${tok === '=' ? ' eq' : /^[\d.]$/.test(label) ? ' num' : ' fn'}`} onClick={() => press(tok)}>{label}</button>
+    <button key={label} className={`calc-k ${tok === '=' ? 'eq' : /^[\d.]$/.test(label) ? 'num' : /^[÷×−+]$/.test(label) ? 'op' : 'fn'}`} onClick={() => press(tok)}>{label}</button>
   )
   return (
     <div className={`calc ${kind}`} role="dialog" aria-label={sci ? 'Scientific calculator' : 'Calculator'} style={{ left: box.x, top: box.y, width: box.w, height: box.h, fontSize: `${clamp(box.w / SIZE[kind].w, 0.8, 1.5) * 13}px` }}>
-      <div className="calc-head" onPointerDown={onMove} title="Drag to move"><b>{sci ? 'Scientific calculator' : 'Calculator'}</b><button className="ibtn" aria-label="Close calculator" onClick={onClose}>×</button></div>
+      <div className="calc-head" onPointerDown={onMove} title="Drag to move">{I.calc}<b>{sci ? 'Scientific calculator' : 'Calculator'}</b><span className="calc-grip" aria-hidden="true" /><button className="ibtn" aria-label="Close calculator" onClick={onClose}>×</button></div>
       <div className="calc-screen">
+        {sci && <span className="calc-mode" aria-hidden="true">{angle.toUpperCase()}</span>}
         <input value={expr} onChange={(e) => { setExpr(e.target.value); setOut('') }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); evaluate() } }} inputMode="none" aria-label="Expression" spellCheck={false} autoComplete="off" />
         <output aria-live="polite">{out}</output>
       </div>
@@ -90,17 +92,17 @@ export function Calculator({ onClose, kind = 'sci' }: { onClose: () => void; kin
           <>
             <button className="calc-k fn" onClick={() => setAngle(angle === 'deg' ? 'rad' : 'deg')} aria-pressed={angle === 'rad'}>{angle === 'deg' ? 'DEG' : 'RAD'}</button>
             <button className="calc-k fn" onClick={() => add(fmt(ans))}>Ans</button>
-            <button className="calc-k fn" onClick={clear}>C</button>
+            <button className="calc-k clr" onClick={clear}>C</button>
             <button className="calc-k fn" onClick={back}>⌫</button>
             <button className="calc-k fn" onClick={neg}>±</button>
             {KEYS.map((row) => row.map(([l, t]) => key(l, t)))}
           </>
         ) : (
           <>
-            <button className="calc-k fn" onClick={clear}>C</button>
+            <button className="calc-k clr" onClick={clear}>C</button>
             <button className="calc-k fn" onClick={back}>⌫</button>
             <button className="calc-k fn" onClick={neg}>±</button>
-            <button className="calc-k fn" onClick={() => add('÷')}>÷</button>
+            <button className="calc-k op" onClick={() => add('÷')}>÷</button>
             {BASIC.map((row) => row.map(([l, t]) => key(l, t)))}
           </>
         )}
