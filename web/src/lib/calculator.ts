@@ -5,6 +5,10 @@ export type AngleMode = 'deg' | 'rad'
 /** Exams whose real computer-based test puts a virtual scientific calculator on screen. */
 export const hasCalculator = (exam: string) => /^(gate_|jam_)/.test(exam)
 
+/** Practice: the full scientific calculator for the quantitative sciences (subject ids, incl. the CUET ones); every other subject gets the basic one. */
+export type CalcKind = 'sci' | 'basic'
+export const calcKindFor = (subject: string | undefined): CalcKind => (/^(cu-)?(phy|chem|math)$/.test(subject ?? '') ? 'sci' : 'basic')
+
 const FUNCS: Record<string, (x: number, a: AngleMode) => number> = {
   sin: (x, a) => Math.sin(a === 'deg' ? (x * Math.PI) / 180 : x), cos: (x, a) => Math.cos(a === 'deg' ? (x * Math.PI) / 180 : x), tan: (x, a) => Math.tan(a === 'deg' ? (x * Math.PI) / 180 : x),
   asin: (x, a) => (a === 'deg' ? (Math.asin(x) * 180) / Math.PI : Math.asin(x)), acos: (x, a) => (a === 'deg' ? (Math.acos(x) * 180) / Math.PI : Math.acos(x)), atan: (x, a) => (a === 'deg' ? (Math.atan(x) * 180) / Math.PI : Math.atan(x)),
