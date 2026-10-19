@@ -8,7 +8,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url)
   if (r.method !== 'GET' || u.origin !== self.location.origin) return
-  if (u.pathname.startsWith('/assets/')) { // hashed filenames never change contents: cache first
+  if (u.pathname.startsWith('/assets/') || u.pathname.startsWith('/fonts/')) { // hashed / versioned filenames never change contents: cache first
     e.respondWith(caches.open(V).then(async (c) => (await c.match(r)) || fetch(r).then((res) => { if (res.ok) c.put(r, res.clone()); return res })))
   } else if (r.mode === 'navigate') {
     e.respondWith(fetch(r).catch(() => caches.match('/offline.html')))

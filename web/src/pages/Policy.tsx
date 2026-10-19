@@ -54,7 +54,6 @@ export function Privacy() {
         <li><b>Cloudflare</b>: hosting and delivery of the site.</li>
         <li><b>Amazon Web Services</b>: storage and delivery of question images.</li>
         <li><b>Razorpay</b>: taking payments. Razorpay handles your payment details under its own privacy policy.</li>
-        <li><b>Google Fonts</b>: the typefaces used on the site are loaded from Google.</li>
       </ul>
       <p>We do not use advertising or analytics trackers.</p>
       <h2>Cookies and browser storage</h2>

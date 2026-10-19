@@ -259,13 +259,23 @@ export async function migrateGuestData(b: Backend, uid: string): Promise<void> {
   } catch { /* private mode: merge already committed server-side, only the local cleanup is skipped */ }
 }
 
+export const firebaseConfigured = !!(config.apiKey && config.projectId)
 /** Guest mode: local mode (this browser only) even when Firebase is configured. Switching reloads the app. */
 const GUEST = 'qb:guest'
-export const isGuest = (() => { try { return localStorage.getItem(GUEST) === '1' } catch { return false } })()
+/** Firebase keeps a signed-in user in this IndexedDB database, created the first time Firebase starts in a browser. A first-time visitor (most of
+ * those who arrive from a search) has none, so there is nothing to restore: starting Firebase (~200 KB, plus Google's sign-in iframe) just to learn
+ * "signed out" and then reloading into guest mode (see Gate in App.tsx) cost a phone several seconds. The login page always needs Firebase. */
+async function neverSignedIn() {
+  if (!firebaseConfigured || location.pathname.startsWith('/login')) return false
+  try {
+    const dbs = await indexedDB.databases?.()
+    return !!dbs && !dbs.some((d) => d.name === 'firebaseLocalStorageDb') // no databases(): cannot tell, so start Firebase as before
+  } catch { return false }
+}
+export const isGuest = (() => { try { return localStorage.getItem(GUEST) === '1' } catch { return false } })() || (await neverSignedIn())
 /** `next`: path to return to after signing in (Login reads `?next=`), e.g. the unlock page a guest came from. */
 export function setGuest(on: boolean, next?: string) {
   try { if (on) localStorage.setItem(GUEST, '1'); else localStorage.removeItem(GUEST) } catch {}
   location.assign(on ? '/' : next ? `/login?next=${encodeURIComponent(next)}` : '/login')
 }
-export const firebaseConfigured = !!(config.apiKey && config.projectId)
 export const backend: Promise<Backend> = firebaseConfigured && !isGuest ? firebaseBackend() : Promise.resolve(localBackend())

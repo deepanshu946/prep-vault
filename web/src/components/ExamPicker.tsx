@@ -9,7 +9,7 @@ export const openPicker = () => window.dispatchEvent(new Event('qb-pick'))
 const DISMISSED = 'qb-pick-dismissed' // "Just browsing" keeps the automatic popup away for a few days (stored as a timestamp)
 const QUIET = 3 * 24 * 3600 * 1000
 const wasDismissed = () => { try { return Date.now() - Number(localStorage.getItem(DISMISSED)) < QUIET } catch { return false } }
-const DELAY = 1000 // the popup appears this long after Home shows, not on the very first paint
+const DELAY = 1000 // the popup appears this long after the visitor's first touch, scroll or key press, never on its own
 
 const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', viewBox: '0 0 24 24', 'aria-hidden': true } as const
 /** One line icon and one theme colour pair per field of study. Colours are tokens, so every theme recolours them. */
@@ -36,7 +36,8 @@ const Lock = () => <svg {...p}><rect x="5" y="11" width="14" height="9" rx="2" /
 const Cal = () => <svg {...p}><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16" /></svg>
 
 /**
- * The exam picker. Opens by itself one second after Home shows for anyone with no exam yet (new guest, new account), and from
+ * The exam picker. Opens by itself one second after the visitor first interacts with Home (touch, scroll, key), for anyone with no exam yet
+ * (new guest, new account), and from
  * openPicker() for everyone else. What is ticked becomes the student's exams; the first new one becomes the one the site shows.
  * Any practice exam can be picked, bought or not: without a purchase it gets the 7-day trial, then the free preview.
  */
@@ -46,6 +47,7 @@ export function ExamPicker() {
   const { pathname } = useLocation()
   const [cat, setCat] = useState<ExamCatalogEntry[] | null>(null)
   const [manual, setManual] = useState(false)
+  const [touched, setTouched] = useState(false) // the visitor has used the page: a popup over a page nobody has touched hurts a search landing (Google's intrusive-interstitial rule) and its load speed
   const [due, setDue] = useState(false) // the one-second wait is over
   const [skipped, setSkipped] = useState(wasDismissed)
   const [sel, setSel] = useState<string[]>([])
@@ -58,10 +60,16 @@ export function ExamPicker() {
   const open = manual || (auto && due)
 
   useEffect(() => {
-    if (!auto) { setDue(false); return }
+    if (!auto || touched) return
+    const on = () => setTouched(true), evs = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const
+    evs.forEach((e) => window.addEventListener(e, on, { once: true, passive: true }))
+    return () => evs.forEach((e) => window.removeEventListener(e, on))
+  }, [auto, touched])
+  useEffect(() => {
+    if (!auto || !touched) { setDue(false); return }
     const t = setTimeout(() => setDue(true), DELAY)
     return () => clearTimeout(t)
-  }, [auto])
+  }, [auto, touched])
   useEffect(() => { const on = () => setManual(true); window.addEventListener('qb-pick', on); return () => window.removeEventListener('qb-pick', on) }, [])
   useEffect(() => { if (open && !cat) loadExamsCatalog().then((c) => setCat(c.exams), () => {}) }, [open, cat])
   useEffect(() => { if (open) { setSel(focus.filter((e) => !owned.includes(e))); setQ('') } }, [open]) // eslint-disable-line react-hooks/exhaustive-deps

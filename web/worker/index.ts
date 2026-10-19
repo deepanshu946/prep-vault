@@ -13,6 +13,7 @@
  *   POST /api/razorpay-webhook   -> same grant, straight from Razorpay (covers a closed tab)
  */
 import { createRemoteJWKSet, jwtVerify } from 'jose'
+import { sumCounts } from '../src/lib/counts'
 
 export interface Env {
   ASSETS: { fetch(r: Request): Promise<Response> }
@@ -108,10 +109,11 @@ async function grant(env: Env, orderId: string, paymentId: string, check: { uid?
 
 // Exams that can be sold: in the catalog AND with at least one question. Same index.json the site ships, so /api/checkout can't be asked
 // to take money for an exam that doesn't exist or is still empty (the catalog lists exams whose content hasn't been published yet).
+type Counts = Record<string, Record<string, { n: number; sub: Record<string, number> }>>
 let examIds: Promise<Set<string>> | undefined
 const knownExams = (env: Env, req: Request) => (examIds ??= env.ASSETS.fetch(new Request(new URL('/content/index.json', req.url)))
-  .then((r) => r.json() as Promise<{ taxonomy: { exams: Record<string, unknown> }; counts?: Record<string, Record<string, { n: number }>> }>)
-  .then((i) => new Set(Object.keys(i.taxonomy.exams).filter((e) => Object.values(i.counts?.[e] ?? {}).some((c) => c.n > 0))))
+  .then((r) => r.json() as Promise<{ taxonomy: { exams: Record<string, unknown> }; counts?: Counts; counts_by?: Record<string, Counts> }>)
+  .then((i) => { const counts = i.counts ?? sumCounts(i.counts_by); return new Set(Object.keys(i.taxonomy.exams).filter((e) => Object.values(counts[e] ?? {}).some((c) => c.n > 0))) }) // index.json ships counts_by only (lib/counts.ts)
   .catch((e) => { examIds = undefined; throw e }))
 
 // ---------------- routes ----------------
