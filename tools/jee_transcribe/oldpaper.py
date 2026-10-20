@@ -58,10 +58,9 @@ def tax():
 
 def prep(slug):
     pdf, src = pdf_of(slug)
-    if src == "nta":
-        raise SystemExit(f"{slug}: NTA raster PDF: use the ink route (figpass), not PDF objects")
-    lay = G.layout(slug, str(pdf))
-    figs = G.figures(slug, str(pdf), lay)
+    nta = src == "nta"  # raster PDF (a picture per question): no PDF figure objects, the figure boxes come later from figpass.py (grid + ink snap)
+    lay = {} if nta else G.layout(slug, str(pdf))
+    figs = {} if nta else G.figures(slug, str(pdf), lay)
     d = W / slug
     d.mkdir(parents=True, exist_ok=True)
     (W / "tax.md").write_text(tax())
@@ -76,7 +75,7 @@ def prep(slug):
         if boxes:
             image = str(d / f"{k}.ov.png")
             overlay(str(scan), image, [b["box"] for b in boxes])
-        geom[k] = {"figs": boxes, "words": sorted(words_of(" ".join(w[5] for w in lay[n]["words"])))}
+        geom[k] = {"figs": boxes, "words": [] if nta else sorted(words_of(" ".join(w[5] for w in lay[n]["words"]))), "nta": nta}
         tasks.append({"key": k, "number": n, "subject": q["subject"], "type": q["type"], "options": 4 if q["type"] == "mcq" else 0,
                       "image": image, "figs": [{"id": b["id"], "kind": b["kind"]} for b in boxes]})
     (d / "tasks.json").write_text(json.dumps(tasks, indent=1))
@@ -90,6 +89,9 @@ def build(slug, q, e, geom):
     boxes = {b["id"]: b for b in geom["figs"]}
     texts = [e.get("stem", "")] + list(e.get("options") or [])
     order = []
+    if geom.get("nta"):  # raster paper: markers {fig1}.. in order of appearance, boxes are placeholders until the figure pass (figpass.py) draws them
+        n = len(FIG.findall(" ".join(texts)))
+        boxes = {i: {"id": i, "kind": "img", "box": [0, 0, 4, 4]} for i in range(1, n + 1)}
     for t in texts:
         for m in FIG.findall(t):
             i = int(m)
