@@ -45,9 +45,19 @@ for f in sorted(ROOT.glob("*/**/*.json")):
         q.update({k: r[k] for k in ("stem", "options") if k in r})
         if r.get("status") == "dropped" and not q.get("dropped"):
             q["dropped"], q["flag"] = True, f"Not scored (dropped after review): {r.get('note', '')}"
+        c = CORR.get(q["id"])
+        if q.get("dropped") and c:  # dropped from the official key (NTA gave marks to all): the answer is worked out here
+            if c.get("undrop"):  # a correct option exists: score it
+                q.update({"dropped": False, "answer": c["answer"], "corrected": True, "solution": c.get("solution", c["reason"]),
+                          "flag": f"The NTA dropped this question from its final key. Answer worked out here: {c['reason']}",
+                          "verification": "corrected", "verified": True})
+                counts["corrected"] = counts.get("corrected", 0) + 1
+            else:  # no correct option (or the question is incomplete): stays unscored, with the working shown
+                q["solution"] = c["reason"]
+                q["flag"] = f"The NTA dropped this question from its final key (marks given to all). Worked out here: {c['reason']}"
+            continue
         if q.get("dropped"):
             continue
-        c = CORR.get(q["id"])
         if c:  # rule (b): correct answer shown, official key preserved and mentioned
             q.setdefault("official_answer", q["answer"])
             q["answer"], q["corrected"] = c["answer"], True

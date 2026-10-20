@@ -878,17 +878,20 @@
    "stem": "An ideal gas undergoes a process maintaining relation between pressure ($P$) and volume ($V$) as $p = P_o \\left[1 + \\left(\\dfrac{V_o}{V}\\right)^2\\right]^{-1}$, where $P_o$ and $V_o$ are constants. If two samples $A$ and $B$ (two moles each) with initial volumes $V_o$ and $3V_o$ respectively undergo above mentioned process and attain same pressure, then the difference at the temperatures of these samples, $T_B - T_A$ is __________. ($R = $ gas constant)",
    "images": [],
    "reviewed": false,
-   "verification": "official_key",
+   "verification": "corrected",
    "options": [
     "$\\dfrac{9P_o V_o}{8R}$",
     "$\\dfrac{11P_o V_o}{10R}$",
     "$\\dfrac{7P_o V_o}{6R}$",
     "$\\dfrac{13P_o V_o}{11R}$"
    ],
-   "answer": null,
-   "dropped": true,
-   "flag": "Dropped by the NTA in the final answer key (marks are awarded to all candidates).",
-   "scan": "img/jee_main/20260404s1/q36.png"
+   "answer": 1,
+   "dropped": false,
+   "flag": "The NTA dropped this question from its final key. Answer worked out here: T = pV/(nR) = pV/(2R). A: p = P0/2, V = V0, so T_A = P0V0/(4R). B: p = P0/(1 + 1/9) = 9P0/10, V = 3V0, so T_B = 27P0V0/(20R). T_B - T_A = 22P0V0/(20R) = 11P0V0/(10R) (option 2), taking the given initial states of A and B.",
+   "scan": "img/jee_main/20260404s1/q36.png",
+   "corrected": true,
+   "solution": "T = pV/(nR) = pV/(2R). A: p = P0/2, V = V0, so T_A = P0V0/(4R). B: p = P0/(1 + 1/9) = 9P0/10, V = 3V0, so T_B = 27P0V0/(20R). T_B - T_A = 22P0V0/(20R) = 11P0V0/(10R) (option 2), taking the given initial states of A and B.",
+   "verified": true
   },
   {
    "id": "jee_main-20260404s1-q37",

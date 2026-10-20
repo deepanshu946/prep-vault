@@ -437,8 +437,9 @@
    ],
    "answer": null,
    "dropped": true,
-   "flag": "Dropped by the NTA in the final answer key (marks are awarded to all candidates).",
-   "scan": "img/jee_main/20260122s2/q16.png"
+   "flag": "The NTA dropped this question from its final key (marks given to all). Worked out here: No option is correct for the equation as printed. With r = sqrt(9 + sqrt(x)) the equation becomes (1/2) d ln(1 + 2 sin y) = sqrt(r^2 - 9) dr / (4(4 + r)); integrating from r = 5 (y = pi/2) to r = 4 gives 1 + 2 sin(alpha) = 3 exp(-0.196) = 2.47, so 2 sin(alpha) is about 1.47, which matches none of the options.",
+   "scan": "img/jee_main/20260122s2/q16.png",
+   "solution": "No option is correct for the equation as printed. With r = sqrt(9 + sqrt(x)) the equation becomes (1/2) d ln(1 + 2 sin y) = sqrt(r^2 - 9) dr / (4(4 + r)); integrating from r = 5 (y = pi/2) to r = 4 gives 1 + 2 sin(alpha) = 3 exp(-0.196) = 2.47, so 2 sin(alpha) is about 1.47, which matches none of the options."
   },
   {
    "id": "jee_main-20260122s2-q17",
@@ -648,8 +649,9 @@
    ],
    "answer": null,
    "dropped": true,
-   "flag": "Dropped by the NTA in the final answer key (marks are awarded to all candidates).",
-   "scan": "img/jee_main/20260122s2/q26.png"
+   "flag": "The NTA dropped this question from its final key (marks given to all). Worked out here: No option is correct. Central maximum width = 2 lambda D / a: it grows with wavelength (A true), grows as the slit narrows (C true), and the central intensity grows as lambda decreases (E true). The true set is A, C, E, which is not offered.",
+   "scan": "img/jee_main/20260122s2/q26.png",
+   "solution": "No option is correct. Central maximum width = 2 lambda D / a: it grows with wavelength (A true), grows as the slit narrows (C true), and the central intensity grows as lambda decreases (E true). The true set is A, C, E, which is not offered."
   },
   {
    "id": "jee_main-20260122s2-q27",
@@ -928,17 +930,20 @@
    "stem": "Consider two boxes containing ideal gases $A$ and $B$ such that their temperatures, pressures and number densities are same. The molecular size of $A$ is half of that of $B$ and mass of molecule $A$ is four times that of $B$. If the collision frequency in gas $B$ is $32 \\times 10^8$ /s then collision frequency in gas $A$ is ________/s.",
    "images": [],
    "reviewed": false,
-   "verification": "official_key",
+   "verification": "corrected",
    "options": [
     "$2 \\times 10^8$",
     "$32 \\times 10^8$",
     "$4 \\times 10^8$",
     "$8 \\times 10^8$"
    ],
-   "answer": null,
-   "dropped": true,
-   "flag": "Dropped by the NTA in the final answer key (marks are awarded to all candidates).",
-   "scan": "img/jee_main/20260122s2/q38.png"
+   "answer": 2,
+   "dropped": false,
+   "flag": "The NTA dropped this question from its final key. Answer worked out here: Collision frequency z is proportional to n d^2 sqrt(T/m). With the same n and T, z is proportional to d^2/sqrt(m), so z_A/z_B = (1/2)^2/sqrt(4) = 1/8 and z_A = 32x10^8/8 = 4x10^8 per second (option 3).",
+   "scan": "img/jee_main/20260122s2/q38.png",
+   "corrected": true,
+   "solution": "Collision frequency z is proportional to n d^2 sqrt(T/m). With the same n and T, z is proportional to d^2/sqrt(m), so z_A/z_B = (1/2)^2/sqrt(4) = 1/8 and z_A = 32x10^8/8 = 4x10^8 per second (option 3).",
+   "verified": true
   },
   {
    "id": "jee_main-20260122s2-q39",
