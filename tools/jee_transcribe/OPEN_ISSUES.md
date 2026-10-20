@@ -1,7 +1,7 @@
 # Open issues after the JEE Main 2022-2023 text pass (2026-10-20)
 
-## 1. 14 shifts of 2023 are not converted: question order is not the answer-key order (and their live answers are wrong)
-See `held/README.md` (text is already extracted there). Needs the NTA shift paper with Question IDs, or a re-match of key to question.
+## 1. Shuffled 2023 shifts: 13 fixed, 20230408s1 still wrong
+See `held/README.md`. Answers recovered for 1,103 of 1,170 questions and text applied for 1,013; 67 questions stay unscored (answer not recovered) and about 157 keep their image (flagged by the text gates: run `oldpaper.py pool` + `OLDCHECK.md` to finish them). 8 Apr 2023 S1 needs a usable NTA response sheet.
 
 ## 2. Questions the source itself prints incomplete (need the official text from another source)
 | shift | Q | defect |

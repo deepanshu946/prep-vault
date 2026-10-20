@@ -1,3 +1,6 @@
+# UPDATE 2026-10-20 (later): 13 of the 14 shifts are fixed
+The true type and answer of every printed question were recovered from the NTA response sheet (aglasem.com copies: a candidate's sheet in master order with Question IDs) and the NTA final key, matched by Question ID: `tools/jee_transcribe/shuffle_fix.py` (OCR + text match + Haiku visual option matching; checked by hand on four questions solved independently), result in `tools/jee_main_keyfix.json`, applied by `tools/jee_main_order_fix.py` (run by build_all). 1,103 of 1,170 questions got their true answer (the numerical answers come straight from the key); 67 whose answer could not be read stay unscored with a flag. 8 Apr 2023 S1 is NOT fixed (no usable response sheet found): it keeps the wrong answers. Text of 1,013 questions of the 13 shifts is applied; the rest keep their image.
+
 # Held: 14 JEE Main 2023 shifts whose printed question order is not the answer-key order (found 2026-10-20)
 
 `R.*.json` here are finished Haiku transcriptions (text + tags + figure markers, `OLDREAD.md` format, 15 questions per part) of these shifts:
