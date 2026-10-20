@@ -15,7 +15,7 @@ Cost: about 4k tokens per question per reader. Readers, adjudicators and checker
 ## Status (end of session 2026-09-24)
 **Complete (text + Sonnet-verified figures, practice on):** JEE Advanced 2026 P1, P2; JEE Main 2026 08 Apr S2, 06 Apr S2, 06 Apr S1, 05 Apr S2, 05 Apr S1, 04 Apr S2, 02 Apr S2, 02 Apr S1.
 
-**Text done, figures not yet verified** (listed in `figs_pending.json`; their figure questions show the original image, practice off): JEE Main 2026 04 Apr S1, 28 Jan S2, 28 Jan S1, 24 Jan S2, 24 Jan S1, 23 Jan S2, 23 Jan S1, 22 Jan S2, 22 Jan S1, 21 Jan S2.
+**(2026-10-20: all 2026 papers are now done, see "Figure pass" below; `figs_pending.json` is empty.)** Earlier note: text done, figures not yet verified (listed in `figs_pending.json`; their figure questions show the original image, practice off): JEE Main 2026 04 Apr S1, 28 Jan S2, 28 Jan S1, 24 Jan S2, 24 Jan S1, 23 Jan S2, 23 Jan S1, 22 Jan S2, 22 Jan S1, 21 Jan S2.
 To finish one: `JEE_WORK=... python3 tools/jee_transcribe/figlist.py jee_main:<paper>` -> Sonnet with FIGFIX.md -> `figapply.py jee_main:<paper>` -> remove it from figs_pending.json -> `python3 tools/jee_text.py apply`.
 
 **Not started:** the other 32 JEE Main papers (21 Jan 2026 S1 back to 27 Jan 2024) and JEE Advanced 2024/2025 (and the 2024 Paper 2 paragraph check).
@@ -25,3 +25,13 @@ To finish one: `JEE_WORK=... python3 tools/jee_transcribe/figlist.py jee_main:<p
 **Paragraph questions.** 2026 papers mark passages "Question Stem for Question Nos. ..."; `tools/jee_adv.py` now puts the passage on top of every question of the group. 2024p2 still needs checking (web.archive.org kept resetting).
 
 **Rebuild note.** A different poppler version changes anti-aliasing of every image (not sizes); keep committed images for unaffected questions so checked figure boxes still match their scans.
+
+## Figure pass with Haiku + exact boxes (2026-10-20, replaces FIGFIX/Sonnet)
+Haiku is poor at pixel coordinates, so it only gives *rough* boxes read off a coordinate grid; code makes them exact. One Haiku agent per paper, a recheck agent only for what the checks flag.
+1. `figpass.py prep <paper>`: gridded scans + `tasks.json` of the figure questions (`/tmp/claude-501/figpass/<paper>/`).
+2. **Reader agent** (one per paper, `FIGREAD.md`): re-reads the text, numbers `{figN}` (stem first, then options), draws generous rough boxes -> `R.json`.
+3. `figpass.py snap <paper>`: `figtools.snap` clusters the ink (8 px sideways, 2 px vertically), keeps clusters >= 85 % inside the rough box that are not grazed prose lines, grows to small hugging captions, leaves a margin that never touches other ink. Checks: `{figN}` markers match the boxes, box not tiny, Tesseract finds no running text inside, snapped box vs rough box IoU >= 0.6, reader notes. `V.tasks.json` holds only flagged questions.
+4. **Recheck agent** (one for all flagged questions of several papers, `figpass.py pool ...`, `FIGVERIFY.md` -> `pool.V.json`, `figpass.py split`): looks at the overlay (snapped boxes drawn on the scan), fixes text, markers, rough boxes.
+5. `figpass.py apply <paper>`: writes text/markers/boxes into `tools/jee_text`, cuts the **exact** crops itself (`figtools.cut`; `jee_text.crop()` pads 4 px into neighbouring text and `apply` only cuts missing crops), then `python3 tools/jee_text.py apply`.
+Result for the 8 pending 2026 papers: 88 figure questions, 19 flagged (7 changed by the recheck agent). Tools: `figtools.py` (grid/snap/cut/prose), `figoverlay.py`.
+For the MathonGo PDFs (2015-2023) figures should come from the PDF's own image/vector objects instead (pilot on 2025: 24/28 of the hand-drawn boxes matched); NTA raster PDFs (2026, a few 2021-22 shifts) need this ink route.
