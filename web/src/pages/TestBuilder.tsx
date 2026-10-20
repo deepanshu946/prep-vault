@@ -135,7 +135,7 @@ export function TestBuilder() {
     <div className="grid" style={{ gap: 16 }}>
       <Head short={short} />
       {targets.length > 1 && (
-        <div className="tabs" role="tablist" aria-label="Exam">
+        <div className="tabs hide-phone" role="tablist" aria-label="Exam">
           {targets.map((e) => <button key={e} role="tab" aria-selected={e === exam} className={e === exam ? 'on' : ''} onClick={() => { setActive(e); nav(`/tests/${e}/new`, { replace: true }) }}>{shortName(tax, e)}</button>)}
         </div>
       )}

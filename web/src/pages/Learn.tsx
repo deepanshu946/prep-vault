@@ -60,7 +60,7 @@ export function LearnHub() {
       </div>
 
       {d.chips.length > 1 && (
-        <div className="tabs" role="tablist" aria-label="Exam">
+        <div className="tabs hide-phone" role="tablist" aria-label="Exam">
           {d.chips.map((e) => <Link key={e} role="tab" aria-selected={e === exam} className={e === exam ? 'on' : ''} to={`/learn/${e}`} onClick={() => { setSec(''); setQ('') }}>{shortName(tax, e)}</Link>)}
         </div>
       )}

@@ -29,19 +29,17 @@ export function Mocks() {
   const targets = useTargets()
   const [find, setFind] = useState(''), [status, setStatus] = useState<MockStatus | 'locked' | ''>(''), [year, setYear] = useState(''), [sort, setSort] = useState<MockSort>('newest')
   const active = useActiveExam()
-  const [tab, setTab] = useState(active ?? 'all') // opens on the focus exam; "All exams" shows the rest of your exams
   if (!index || !data) return null
   const tax = index.taxonomy
-  const exams = targets.filter((e) => index.papers.some((p) => p.exam === e))
-  const shown = exams.includes(tab) ? exams.filter((e) => e === tab) : exams
+  const exams = active && targets.includes(active) && index.papers.some((p) => p.exam === active) ? [active] : [] // only the exam picked on Home / in the header
   const papers = index.papers.filter((p) => exams.includes(p.exam))
-  const done = data.mocks.filter((m) => m.submittedAt && m.result && !isCustom(m)) // Test series attempts have their own page
+  const done = data.mocks.filter((m) => m.submittedAt && m.result && !isCustom(m) && exams.includes(m.exam)) // Test series attempts have their own page
   const attempted = new Set(done.map((m) => m.file)).size
   const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a)
   const query = { q: find, status, year, sort }
   const isLocked = (p: PaperEntry) => !isMockUnlocked(index.papers, p.exam, p.file, access)
   const nActive = [find.trim(), status, year].filter(Boolean).length
-  const running = data.mocks.filter((m) => !m.submittedAt && !isCustom(m)).sort((a, b) => b.startedAt - a.startedAt)[0]
+  const running = data.mocks.filter((m) => !m.submittedAt && !isCustom(m) && exams.includes(m.exam)).sort((a, b) => b.startedAt - a.startedAt)[0]
   const runPaper = running && index.papers.find((p) => p.file === running.file)
 
   return (
@@ -51,7 +49,7 @@ export function Mocks() {
         <span className="eyebrow">PYQ mock tests</span>
         <h1>Full papers, real timer</h1>
         <p>Every paper runs with its own clock, section pattern and negative marking, exactly as the exam does. Answers save as you go, and the paper is scored the moment you submit.</p>
-        <ExamCountdownNote exam={tab === 'all' ? active : tab} />
+        <ExamCountdownNote exam={active} />
       </div>
 
       {running && runPaper && (
@@ -74,15 +72,6 @@ export function Mocks() {
         <div><span className="v mono">{done.length ? `${Math.round(Math.max(...done.map((m) => (100 * m.result!.score) / m.result!.total)))}%` : '—'}</span><span className="l">best score</span></div>
       </div>
 
-      {exams.length > 1 && (
-        <div className="tabs" role="tablist">
-          <button role="tab" aria-selected={!exams.includes(tab)} className={!exams.includes(tab) ? 'on' : ''} onClick={() => setTab('all')}>All exams</button>
-          {exams.map((e) => (
-            <button key={e} role="tab" aria-selected={tab === e} className={tab === e ? 'on' : ''} onClick={() => setTab(e)}>{shortName(tax, e)}</button>
-          ))}
-        </div>
-      )}
-
       <div className="ptool card">
         <div className="ptool-row tb-compact mocks-row">
           <label className="psearch">
@@ -100,7 +89,7 @@ export function Mocks() {
         {nActive > 0 && <div className="pactive"><span className="pcount">Filters on</span><button className="linkbtn" style={{ margin: 0 }} onClick={() => { setFind(''); setStatus(''); setYear('') }}>Clear all</button></div>}
       </div>
 
-      {shown.map((e) => {
+      {exams.map((e) => {
         const all = index.papers.filter((p) => p.exam === e)
         const list = filterPapers(all, query, data.mocks, isLocked)
         const neg = all[0]?.negative_fraction ?? {}
@@ -132,7 +121,7 @@ export function Mocks() {
         )
       })}
 
-      {!exams.length && <p className="muted">No past papers for your exams yet. Pick more exams on <Link to="/">Home</Link>.</p>}
+      {!exams.length && <p className="muted">No past papers for {active ? tax.exams[active] ?? active : 'this exam'} yet. Pick another exam in the header.</p>}
     </div>
   )
 }
