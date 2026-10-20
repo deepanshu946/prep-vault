@@ -31,7 +31,7 @@ def words(png, up=2):
         src = pymupdf.Pixmap(str(png))
         d = pymupdf.open(); pg = d.new_page(width=src.width, height=src.height); pg.insert_image(pg.rect, filename=str(png))
         pg.get_pixmap(matrix=pymupdf.Matrix(up, up)).save(big)
-        out = subprocess.run(["tesseract", str(big), "-", "--psm", "3", "tsv"], capture_output=True, text=True).stdout
+        out = subprocess.run(["tesseract", str(big), "-", "--psm", "3", "tsv"], capture_output=True, text=True, errors="replace").stdout
     ws = []
     for w in csv.DictReader(out.splitlines(), delimiter="\t", quoting=csv.QUOTE_NONE):
         t = (w.get("text") or "").strip()

@@ -23,6 +23,7 @@ sources = {k: v for k, v in json.loads((CONTENT / "sources.json").read_text()).i
 for sid, src in sources.items():
     if src["status"] != "retired":
         run(src["builder"])
+print(run("tools/jee_main_order_fix.py").strip())  # JEE Main 2023 shifts printed in a candidate's order: true type + answer from tools/jee_main_keyfix.json
 print(run("tools/jee_text.py", "apply").strip())  # JEE question images -> reviewed text (tools/jee_text/)
 print(run("tools/apply_verification.py").strip())
 print(run("tools/reshuffle.py").strip())  # sources whose key is piled on one option get their options re-ordered (content/reshuffle.json); after verification: corrections/reviews speak in builder order
