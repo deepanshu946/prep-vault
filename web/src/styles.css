@@ -1608,8 +1608,14 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   /* section headings stack: title, then its note, instead of squeezing both on one line */
   .sec-title{flex-direction:column;align-items:flex-start;gap:2px}
   .sec-title .h-sub{display:block;margin:2px 0 0}
-  .resume-bar{flex-direction:column;align-items:stretch;gap:10px}
-  .resume-bar .btn,.build-card .btn{width:100%;justify-content:center}
+  /* resume strip: one compact row (text left, small button right) instead of a tall stacked card */
+  .resume-bar{flex-wrap:nowrap;gap:10px;padding:9px 12px}
+  .resume-bar>div{min-width:0;flex:1}
+  .resume-bar .eyebrow{font-size:12px}
+  .resume-bar h3{font-size:15px;margin:1px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .resume-bar .fine{font-size:12px}
+  .resume-bar .btn{flex:none;min-height:38px;padding:0 14px}
+  .build-card .btn{width:100%;justify-content:center}
   .build-card{padding:16px}
   .nx .btn{width:100%;justify-content:center}
 }

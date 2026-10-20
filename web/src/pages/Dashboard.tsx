@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { LineChart, SHORT, examSections, shortName } from '../components/ui'
-import { Select } from '../components/Select'
 import { MockAnalysis } from '../components/MockAnalysis'
 import { TestSeriesAnalysis } from '../components/TestSeriesAnalysis'
 import { StudyPatterns } from '../components/StudyPatterns'
@@ -38,8 +37,6 @@ export function Dashboard() {
   // the exam chips and the section tabs each change one param and keep the other
   const set = (k: string, v: string | null) => { const n = new URLSearchParams(sp); if (v == null) n.delete(k); else n.set(k, v); setSp(n, { replace: true }) }
   const targets = view === 'all' ? Object.keys(tax.exams) : [view]
-  const breakdown = examBreakdown(data.attempts, data.mocks)
-  const others = breakdown.map((r) => r.exam).filter((e) => !focus.includes(e) && e in tax.exams)
   const ex = view === 'all' ? '' : `?exam=${view}` // practice links stay inside the exam being viewed, even if it is not one of your focus exams
   const viewName = view === 'all' ? 'all exams' : SHORT[view] ?? tax.exams[view]
   const mine = data.attempts.filter((a) => a.exams.some((e) => targets.includes(e)))
@@ -57,12 +54,10 @@ export function Dashboard() {
     </div>
   )
   const exams = (
-    <div className="dash-tabs" role="tablist" aria-label="Dashboard exam">
-      <button role="tab" aria-selected={view === 'all'} className={`chip ${view === 'all' ? 'on' : ''}`} onClick={() => set('exam', 'all')}>All exams</button>
-      {focus.map((e) => <button key={e} role="tab" aria-selected={view === e} className={`chip ${view === e ? 'on' : ''}`} onClick={() => set('exam', e)}>{shortName(tax, e)}</button>)}
-      {others.length > 0 && (
-        <Select variant="chip" label="Other exams" placeholder={`+ ${others.length} more`} active={others.includes(view)} value={others.includes(view) ? view : ''} onChange={(v) => v && set('exam', v)} options={others.map((e) => ({ value: e, label: shortName(tax, e) }))} />
-      )}
+    <div className="dash-tabs">
+      {view === 'all' && activeExam
+        ? <button className="chip" onClick={() => set('exam', null)}>← Back to {shortName(tax, activeExam)}</button>
+        : view !== 'all' && <button className="chip" onClick={() => set('exam', 'all')}>All exams</button>}
     </div>
   )
 
