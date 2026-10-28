@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { useSticky } from '../lib/tabMemory'
 import { useTitle } from '../lib/useTitle'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
@@ -27,7 +28,7 @@ export function Mocks() {
   }, [])
   const access = useAccess()
   const targets = useTargets()
-  const [find, setFind] = useState(''), [status, setStatus] = useState<MockStatus | 'locked' | ''>(''), [year, setYear] = useState(''), [sort, setSort] = useState<MockSort>('newest')
+  const [find, setFind] = useSticky('mocks:find', ''), [status, setStatus] = useSticky<MockStatus | 'locked' | ''>('mocks:status', ''), [year, setYear] = useSticky('mocks:year', ''), [sort, setSort] = useSticky<MockSort>('mocks:sort', 'newest')
   const active = useActiveExam()
   if (!index || !data) return null
   const tax = index.taxonomy

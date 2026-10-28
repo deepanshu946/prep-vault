@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSticky } from '../lib/tabMemory'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
@@ -30,7 +31,7 @@ const pct = (v: number | null) => (v == null ? '—' : `${Math.round(v)}%`)
 function useExam() {
   const { setActive } = useApp()
   const targets = useTargets(), active = useActiveExam()
-  const [tab, setTab] = useState<string | null>(null)
+  const [tab, setTab] = useSticky<string | null>('tests:exam', null)
   const exam = tab && targets.includes(tab) ? tab : active && targets.includes(active) ? active : targets[0]
   return { exam, targets, pick: (e: string) => { setTab(e); setActive(e) } }
 }
@@ -54,7 +55,7 @@ export function Tests() {
   const loc = useLocation(), nav = useNavigate()
   const { exam, targets, pick } = useExam()
   const tf = useTests(exam)
-  const [find, setFind] = useState(''), [status, setStatus] = useState<MockStatus | 'locked' | ''>(''), [sort, setSort] = useState<TestSort>('number'), [subj, setSubj] = useState('')
+  const [find, setFind] = useSticky('tests:find', ''), [status, setStatus] = useSticky<MockStatus | 'locked' | ''>('tests:status', ''), [sort, setSort] = useSticky<TestSort>('tests:sort', 'number'), [subj, setSubj] = useSticky('tests:subj', '')
   // Sent here from a test whose questions turned out to be locked (the trial ended mid-test, an old link): explain once.
   useEffect(() => {
     const e = (loc.state as { locked?: string } | null)?.locked

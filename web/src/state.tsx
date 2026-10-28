@@ -7,6 +7,7 @@ import { hasPractice } from './lib/exams'
 import { foldStats } from './lib/stats'
 import { clearSnaps, readSnap, reconcile, writeSnap } from './lib/snapshot'
 import { todayCount } from './lib/goal'
+import { forgetTabs } from './lib/tabMemory'
 import type { Access, Attempt, Bookmark, ContentIndex, MockSession, Note, User, UserData } from './lib/types'
 
 interface App {
@@ -112,7 +113,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const app: App = {
     be, user, data, index, error, access, active, celebrate, clearCelebrate: () => setCelebrate(false),
     toast, notify: (msg, undo) => setToast({ id: Date.now(), msg, undo }), dismissToast: () => setToast(null),
-    setActive(e) { setActiveState(e); try { localStorage.setItem('qb-active-exam', e) } catch { /* private mode: just won't persist */ } },
+    setActive(e) { if (e !== active) forgetTabs(); setActiveState(e); try { localStorage.setItem('qb-active-exam', e) } catch { /* private mode: just won't persist */ } },
     async refreshAccess(force) {
       const a = await fetchAccess((await be?.idToken(force)) ?? null)
       if (!a) return false // keep what we had: a failed refresh must not downgrade a paying user to "locked"
