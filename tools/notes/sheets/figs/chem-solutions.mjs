@@ -133,10 +133,10 @@ export const henryPlot_s = (() => {
   const body = arrow(14, 100, 14, 8, 'arr2', 4) + arrow(14, 100, 116, 100, 'arr2', 4)
     + text(9, 8, 'x', 'tx', 'end') + text(114, 108, 'p', 'tx', 'end')
     + `<text x="0" y="0" transform="translate(9 64) rotate(-90)" class="lbs" text-anchor="middle">solubility</text>`
-    + line(14, 100, 100, 14, 'ln') + text(46, 82, 'slope = 1/K' + sub('', 'H'), 'lbs')
+    + line(14, 100, 100, 14, 'ln') + text(20, 28, 'lower K' + sub('', 'H'), 'lbs') + text(20, 37, 'more soluble', 'lbs')
     + line(14, 100, 116, 84, 'ln2')
-    + text(116, 62, 'higher K' + sub('', 'H') + ',', 'lbs', 'end')
-    + text(116, 71, 'less soluble gas', 'lbs', 'end')
+    + text(116, 66, 'higher K' + sub('', 'H'), 'lbs', 'end')
+    + text(116, 75, 'less soluble', 'lbs', 'end')
   return fig(svg(120, 110, body, "Henry's law: solubility of a gas against its partial pressure, the steeper line is the more soluble gas"),
-    r`$p = K_H\,x$: a larger $K_H$ means a less soluble gas`)
+    r`slope of each line $=1/K_H$: a larger $K_H$, a less soluble gas`)
 })()

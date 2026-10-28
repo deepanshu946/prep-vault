@@ -52,50 +52,50 @@ const L = 27, h = L * 0.866, c = L * 0.5
 
 // ---------- A: SN 2, 3 and 4 (six shapes), 600 x 130
 const cell = 520 / 6, X = (i) => cell * (i + 0.5)
-export const vseprA = fig(svg(520, 118,
-  shape(X(0), 40, 'Be', [['s', -L, 0, 'Cl'], ['s', L, 0, 'Cl']]) + caption(X(0), 72, 'linear', 'SN 2: 2 bp, sp', 'BeCl₂  180°')
-  + shape(X(1), 40, 'B', [['s', 0, -L, 'F'], ['s', -h, c, 'F'], ['s', h, c, 'F']]) + caption(X(1), 72, 'trigonal planar', 'SN 3: 3 bp, sp²', 'BF₃  120°')
-  + shape(X(2), 38, 'S', [['s', -h * 0.97, c * 1.1, 'O'], ['s', h * 0.97, c * 1.1, 'O'], ['p', 0, -22]]) + caption(X(2), 72, 'bent', 'SN 3: 2 bp + 1 lp, sp²', 'SO₂  ~119°')
-  + shape(X(3), 40, 'C', [['s', 0, -L, 'H'], ['s', -L * 0.85, L * 0.55, 'H'], ['w', L * 0.55, L * 0.75, 'H'], ['d', L * 0.85, -L * 0.3, 'H']]) + caption(X(3), 72, 'tetrahedral', 'SN 4: 4 bp, sp³', 'CH₄  109.5°')
-  + shape(X(4), 38, 'N', [['s', -L * 0.9, L * 0.6, 'H'], ['w', L * 0.15, L * 0.95, 'H'], ['d', L * 0.9, L * 0.45, 'H'], ['p', 0, -22]]) + caption(X(4), 72, 'trigonal pyramidal', 'SN 4: 3 bp + 1 lp, sp³', 'NH₃  107°')
-  + shape(X(5), 38, 'O', [['s', -h * 0.85, c * 1.15, 'H'], ['s', h * 0.85, c * 1.15, 'H'], ['p', -12, -19], ['p', 12, -19]]) + caption(X(5), 72, 'bent', 'SN 4: 2 bp + 2 lp, sp³', 'H₂O  104.5°'), ''),
+export const vseprA = fig(svg(520, 131,
+  shape(X(0), 40, 'Be', [['s', -L, 0, 'Cl'], ['s', L, 0, 'Cl']]) + caption(X(0), 85, 'linear', 'SN 2: 2 bp, sp', 'BeCl₂  180°')
+  + shape(X(1), 40, 'B', [['s', 0, -L, 'F'], ['s', -h, c, 'F'], ['s', h, c, 'F']]) + caption(X(1), 85, 'trigonal planar', 'SN 3: 3 bp, sp²', 'BF₃  120°')
+  + shape(X(2), 38, 'S', [['s', -h * 0.97, c * 1.1, 'O'], ['s', h * 0.97, c * 1.1, 'O'], ['p', 0, -22]]) + caption(X(2), 85, 'bent', 'SN 3: 2 bp + 1 lp, sp²', 'SO₂  ~119°')
+  + shape(X(3), 40, 'C', [['s', 0, -L, 'H'], ['s', -L * 0.85, L * 0.55, 'H'], ['w', L * 0.55, L * 0.75, 'H'], ['d', L * 0.85, -L * 0.3, 'H']]) + caption(X(3), 85, 'tetrahedral', 'SN 4: 4 bp, sp³', 'CH₄  109.5°')
+  + shape(X(4), 38, 'N', [['s', -L * 0.9, L * 0.6, 'H'], ['w', L * 0.15, L * 0.95, 'H'], ['d', L * 0.9, L * 0.45, 'H'], ['p', 0, -22]]) + caption(X(4), 85, 'trigonal pyramidal', 'SN 4: 3 bp + 1 lp, sp³', 'NH₃  107°')
+  + shape(X(5), 38, 'O', [['s', -h * 0.85, c * 1.15, 'H'], ['s', h * 0.85, c * 1.15, 'H'], ['p', -12, -19], ['p', 12, -19]]) + caption(X(5), 85, 'bent', 'SN 4: 2 bp + 2 lp, sp³', 'H₂O  104.5°'), ''),
   r`bp = bond pairs, lp = lone pairs; wedge bond toward the viewer, dashed bond away; each lone pair squeezes the bond angle below its ideal value`)
 
 // ---------- B: SN 5 and 6 (seven shapes), 600 x 134
 const cell7 = 520 / 7, Y = (i) => cell7 * (i + 0.5), LB = 22
 const ax = LB * 0.95
-export const vseprB = fig(svg(520, 126,
-  shape(Y(0), 42, 'P', [['s', 0, -ax, 'Cl'], ['s', 0, ax, 'Cl'], ['s', -LB * 1.0, 0, 'Cl'], ['w', LB * 0.62, LB * 0.55, 'Cl'], ['d', LB * 0.62, -LB * 0.55, 'Cl']]) + caption(Y(0), 74, 'trigonal bipyramidal', 'SN 5: 5 bp, sp³d', 'PCl₅')
-  + shape(Y(1), 42, 'S', [['s', 0, -ax, 'F'], ['s', 0, ax, 'F'], ['w', LB * 0.62, LB * 0.55, 'F'], ['d', LB * 0.62, -LB * 0.55, 'F'], ['p', -LB * 1.0, 0]]) + caption(Y(1), 74, 'see-saw', 'SN 5: 4 bp + 1 lp, sp³d', 'SF₄')
-  + shape(Y(2), 42, 'Cl', [['s', 0, -ax, 'F'], ['s', 0, ax, 'F'], ['s', -LB * 1.0, 0, 'F'], ['p', LB * 0.62, LB * 0.55], ['p', LB * 0.62, -LB * 0.55]]) + caption(Y(2), 74, 'T-shaped', 'SN 5: 3 bp + 2 lp, sp³d', 'ClF₃')
-  + shape(Y(3), 42, 'Xe', [['s', 0, -ax, 'F'], ['s', 0, ax, 'F'], ['p', -LB * 1.0, 0], ['p', LB * 0.62, LB * 0.55], ['p', LB * 0.62, -LB * 0.55]]) + caption(Y(3), 74, 'linear', 'SN 5: 2 bp + 3 lp, sp³d', 'XeF₂')
-  + shape(Y(4), 42, 'S', [['s', 0, -ax, 'F'], ['s', 0, ax, 'F'], ['s', -LB * 1.0, 0, 'F'], ['s', LB * 1.0, 0, 'F'], ['w', -LB * 0.5, LB * 0.62, 'F'], ['d', LB * 0.5, -LB * 0.62, 'F']]) + caption(Y(4), 74, 'octahedral', 'SN 6: 6 bp, sp³d²', 'SF₆  90°')
-  + shape(Y(5), 42, 'Br', [['s', 0, -ax, 'F'], ['s', -LB * 1.0, 0, 'F'], ['s', LB * 1.0, 0, 'F'], ['w', -LB * 0.5, LB * 0.62, 'F'], ['d', LB * 0.5, -LB * 0.62, 'F'], ['p', 0, ax * 0.9]]) + caption(Y(5), 74, 'square pyramidal', 'SN 6: 5 bp + 1 lp, sp³d²', 'BrF₅')
-  + shape(Y(6), 42, 'Xe', [['s', -LB * 1.0, 0, 'F'], ['s', LB * 1.0, 0, 'F'], ['w', -LB * 0.5, LB * 0.62, 'F'], ['d', LB * 0.5, -LB * 0.62, 'F'], ['p', 0, -ax * 0.9], ['p', 0, ax * 0.9]]) + caption(Y(6), 74, 'square planar', 'SN 6: 4 bp + 2 lp, sp³d²', 'XeF₄'), ''),
+export const vseprB = fig(svg(520, 142,
+  shape(Y(0), 42, 'P', [['s', 0, -ax, 'Cl'], ['s', 0, ax, 'Cl'], ['s', -LB * 1.0, 0, 'Cl'], ['w', LB * 0.62, LB * 0.55, 'Cl'], ['d', LB * 0.62, -LB * 0.55, 'Cl']]) + caption(Y(0), 90, 'trigonal bipyramidal', 'SN 5: 5 bp, sp³d', 'PCl₅')
+  + shape(Y(1), 42, 'S', [['s', 0, -ax, 'F'], ['s', 0, ax, 'F'], ['w', LB * 0.62, LB * 0.55, 'F'], ['d', LB * 0.62, -LB * 0.55, 'F'], ['p', -LB * 1.0, 0]]) + caption(Y(1), 90, 'see-saw', 'SN 5: 4 bp + 1 lp, sp³d', 'SF₄')
+  + shape(Y(2), 42, 'Cl', [['s', 0, -ax, 'F'], ['s', 0, ax, 'F'], ['s', -LB * 1.0, 0, 'F'], ['p', LB * 0.62, LB * 0.55], ['p', LB * 0.62, -LB * 0.55]]) + caption(Y(2), 90, 'T-shaped', 'SN 5: 3 bp + 2 lp, sp³d', 'ClF₃')
+  + shape(Y(3), 42, 'Xe', [['s', 0, -ax, 'F'], ['s', 0, ax, 'F'], ['p', -LB * 1.0, 0], ['p', LB * 0.62, LB * 0.55], ['p', LB * 0.62, -LB * 0.55]]) + caption(Y(3), 90, 'linear', 'SN 5: 2 bp + 3 lp, sp³d', 'XeF₂')
+  + shape(Y(4), 42, 'S', [['s', 0, -ax, 'F'], ['s', 0, ax, 'F'], ['s', -LB * 1.0, 0, 'F'], ['s', LB * 1.0, 0, 'F'], ['w', -LB * 0.5, LB * 0.62, 'F'], ['d', LB * 0.5, -LB * 0.62, 'F']]) + caption(Y(4), 90, 'octahedral', 'SN 6: 6 bp, sp³d²', 'SF₆  90°')
+  + shape(Y(5), 42, 'Br', [['s', 0, -ax, 'F'], ['s', -LB * 1.0, 0, 'F'], ['s', LB * 1.0, 0, 'F'], ['w', -LB * 0.5, LB * 0.62, 'F'], ['d', LB * 0.5, -LB * 0.62, 'F'], ['p', 0, ax * 0.9]]) + caption(Y(5), 90, 'square pyramidal', 'SN 6: 5 bp + 1 lp, sp³d²', 'BrF₅')
+  + shape(Y(6), 42, 'Xe', [['s', -LB * 1.0, 0, 'F'], ['s', LB * 1.0, 0, 'F'], ['w', -LB * 0.5, LB * 0.62, 'F'], ['d', LB * 0.5, -LB * 0.62, 'F'], ['p', 0, -ax * 0.9], ['p', 0, ax * 0.9]]) + caption(Y(6), 90, 'square planar', 'SN 6: 4 bp + 2 lp, sp³d²', 'XeF₄'), ''),
   r`in a trigonal bipyramid the lone pairs sit in the equatorial plane (more room); in a square planar molecule the two lone pairs are trans`)
 
-// ---------- Born-Haber for NaCl, to scale: 0.1 px per kJ/mol (sub 108, 1/2 diss 121, IE 496, eg -349, U 787, formation -411)
+// ---------- Born-Haber for NaCl, to scale: 0.2 px per kJ/mol (sub 108, 1/2 diss 121, IE 496, eg -349, U 787, formation -411)
 export const bornHaber = (() => {
-  const k = 0.1, y1 = 130, ySub = y1 - 108 * k, yDis = ySub - 121 * k, yIE = yDis - 496 * k, yEG = yIE + 349 * k, yNaCl = yEG + 787 * k
+  const k = 0.2, yIE = 34, yDis = yIE + 496 * k, ySub = yDis + 121 * k, y1 = ySub + 108 * k, yEG = yIE + 349 * k, yNaCl = y1 + 411 * k
   const lvl = (x0, x1, y) => line(x0, y, x1, y, 'ln')
   const lab = (x, y, a, b) => text(x, y - 11, a, 'lbs', 'middle') + text(x, y - 3.5, b, 'lbs', 'middle')
   let g = ''
-  g += lvl(6, 52, y1) + lab(29, y1, 'Na(s)', '+ ½Cl₂(g)')
-  g += lvl(62, 108, ySub) + lab(85, ySub, 'Na(g)', '+ ½Cl₂(g)')
-  g += lvl(118, 164, yDis) + lab(141, yDis, 'Na(g)', '+ Cl(g)')
-  g += lvl(118, 164, yIE) + lab(141, yIE, 'Na⁺(g) + e⁻', '+ Cl(g)')
-  g += lvl(176, 222, yEG) + lab(199, yEG, 'Na⁺(g)', '+ Cl⁻(g)')
-  g += line(6, yNaCl, 222, yNaCl, 'ln') + text(206, yNaCl - 4, 'NaCl(s)', 'lbs')
+  g += lvl(4, 50, y1) + lab(27, y1, 'Na(s)', '+ ½Cl₂(g)')
+  g += lvl(58, 104, ySub) + lab(81, ySub, 'Na(g)', '+ ½Cl₂(g)')
+  g += lvl(112, 158, yDis) + lab(135, yDis, 'Na(g)', '+ Cl(g)')
+  g += lvl(112, 158, yIE) + lab(135, yIE, 'Na⁺(g) + e⁻', '+ Cl(g)')
+  g += lvl(184, 230, yEG) + lab(207, yEG, 'Na⁺(g)', '+ Cl⁻(g)')
+  g += line(4, yNaCl, 230, yNaCl, 'ln') + text(228, yNaCl + 9, 'NaCl(s)', 'lbs', 'end')
   // connectors and arrows
-  g += line(52, y1, 57, y1, 'thin') + line(57, ySub, 62, ySub, 'thin') + arrow(57, y1, 57, ySub, 'arr2', 4)
-  g += line(108, ySub, 113, ySub, 'thin') + line(113, yDis, 118, yDis, 'thin') + arrow(113, ySub, 113, yDis, 'arr2', 4)
-  g += arrow(160, yDis, 160, yIE, 'arr2', 5)
-  g += line(164, yIE, 170, yIE, 'thin') + line(170, yEG, 176, yEG, 'thin') + arrow(170, yIE, 170, yEG, 'arr', 5)
-  g += arrow(199, yEG, 199, yNaCl, 'arr', 5)
-  g += arrow(18, y1, 18, yNaCl, 'arr', 5) + line(18, y1, 6, y1, 'thin')
-  g += text(57, y1 + 9, 'ΔsubH', 'lbs', 'middle') + text(113, ySub + 9, '½ΔdissH', 'lbs', 'middle')
-  g += text(156, (yDis + yIE) / 2 + 3, 'IE', 'lbb', 'end') + text(166, (yIE + yEG) / 2 + 3, 'ΔegH', 'lbb', 'end')
-  g += text(194, (yEG + yNaCl) / 2 + 3, 'lattice enthalpy U', 'lbb', 'end') + text(24, (y1 + yNaCl) / 2 + 3, 'ΔfH', 'lbr')
-  return fig(svg(250, 188, g, 'Born-Haber cycle for NaCl drawn to scale'),
-    r`to scale: $+108,\ +121,\ +496,\ -349$ then $-787$ kJ mol$^{-1}$ give $\Delta_fH=-411$ kJ mol$^{-1}$`)
+  g += arrow(54, y1, 54, ySub, 'arr2', 4) + line(50, y1, 54, y1, 'thin') + line(54, ySub, 58, ySub, 'thin')
+  g += arrow(108, ySub, 108, yDis, 'arr2', 4) + line(104, ySub, 108, ySub, 'thin') + line(108, yDis, 112, yDis, 'thin')
+  g += arrow(164, yDis, 164, yIE, 'arr2', 5) + line(158, yDis, 164, yDis, 'thin') + line(158, yIE, 164, yIE, 'thin')
+  g += line(164, yIE, 176, yIE, 'thin') + line(176, yEG, 184, yEG, 'thin') + arrow(176, yIE, 176, yEG, 'arr', 5)
+  g += arrow(207, yEG, 207, yNaCl, 'arr', 5)
+  g += arrow(14, y1, 14, yNaCl, 'arr', 5)
+  g += text(60, (y1 + ySub) / 2 + 3, 'ΔsubH +108', 'lbs') + text(111, (ySub + yDis) / 2 + 3, '½ΔdissH +121', 'lbs')
+  g += text(160, (yDis + yIE) / 2 + 3, 'IE +496', 'lbb', 'end') + text(180, (yIE + yEG) / 2 + 4, 'ΔegH −349', 'lbb')
+  g += text(203, (yEG + yNaCl) / 2 + 3, 'U  −787', 'lbb', 'end') + text(19, (y1 + yNaCl) / 2 + 3, 'ΔfH −411', 'lbr')
+  return fig(svg(250, n1(yNaCl + 14), g, 'Born-Haber cycle for NaCl drawn to scale'),
+    r`to scale in kJ mol$^{-1}$: $+108,\ +121,\ +496,\ -349,\ -787$ give $\Delta_fH=-411$`)
 })()

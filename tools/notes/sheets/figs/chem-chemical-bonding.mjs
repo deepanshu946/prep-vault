@@ -148,7 +148,7 @@ export const dipoleVectors = fig(svg(250, 114,
   + atomAt(219, 28, 'N', 5.5) + atomAt(201, 60, 'F') + atomAt(237, 60, 'F') + atomAt(211, 52, 'F')
   + arrow(219, 19, 219, 8, 'arr2', 3) + text(225, 15, 'lp', 'lbs')
   + text(219, 86, 'μ = 0.23 D', 'lb', 'middle')
-  + text(219, 100, 'NF₃, bonds oppose', 'lbs', 'middle') + text(219, 108, 'the lone-pair moment', 'lbs', 'middle')),
+  + text(219, 100, 'NF₃: bond moments', 'lbs', 'middle') + text(219, 108, 'oppose the lp', 'lbs', 'middle')),
   r`net dipole $\vec\mu$ points from $+$ to $-$; bond dipoles add or cancel according to the geometry`)
 
 // 5. Orbital overlap sketches: sigma (end-on, along the axis) and pi (sideways)

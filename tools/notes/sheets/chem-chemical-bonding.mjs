@@ -25,7 +25,7 @@ ${C(r`<ul class="cl">
 </ul>`)}
 ${grid(3,
   F('Formal charge', r`$FC=V-L-\dfrac B2$`, r`$V$ valence electrons of the free atom, $L$ non-bonding electrons, $B$ bonding electrons; the charges add up to the charge of the species`),
-  F('Bond order from resonance', r`$BO=\dfrac{\text{bonds over all structures}}{\text{equivalent positions}}$`, r`all bonds of a hybrid are equal and fractional`),
+  F('Bond order from resonance', r`$BO=\dfrac{\text{bonds in one structure}}{\text{equivalent positions}}$`, r`all bonds of a hybrid are equal and fractional; $\ce{CO3^{2-}}$: $4$ bonds over $3$ positions $=1.33$`),
   F('Bond enthalpy trends', r`$BO\uparrow\Rightarrow$ length $\downarrow$, energy $\uparrow$`, r`H$-$F $\gt$ H$-$Cl $\gt$ H$-$Br $\gt$ H$-$I; but $\ce{F2}$ ($158$) $\lt$ $\ce{Cl2}$ ($242$) because lone pairs on small F repel`))}
 ${grid(2,
   T('Resonance: bond orders', ['Species', 'Structures', 'Bond order'], [
@@ -58,7 +58,7 @@ ${SPLIT(X.bornHaber, [DEF('Lattice enthalpy $U$', r`The energy released when one
 ${T('Born-Haber steps for NaCl (kJ mol$^{-1}$)', ['Step', 'Equation', r`$\Delta H$`], [
   ['sublimation of Na', r`$\ce{Na(s) -> Na(g)}$`, '$+108$'],
   ['ionisation of Na', r`$\ce{Na(g) -> Na+(g) + e-}$`, '$+496$'],
-  [r`half dissociation of $\ce{Cl2}$`, r`$\ce{1/2Cl2(g) -> Cl(g)}$`, '$+121$'],
+  [r`half dissociation of Cl$_2$`, r`$\ce{1/2Cl2(g) -> Cl(g)}$`, '$+121$'],
   ['electron gain of Cl', r`$\ce{Cl(g) + e- -> Cl-(g)}$`, '$-349$'],
   ['lattice formation', r`$\ce{Na+(g) + Cl-(g) -> NaCl(s)}$`, '$-787$'],
   ['overall', r`$\ce{Na(s) + 1/2Cl2(g) -> NaCl(s)}$`, '$-411$']], r`$108+496+121-349-787=-411$. The second electron gain of oxygen, $\ce{O-(g) + e- -> O^{2-}(g)}$, is <b>endothermic</b> (repulsion), yet $\ce{MgO}$ forms because $U$ is huge.`)}
@@ -88,7 +88,7 @@ const s3 = r`${h3(3, 'VSEPR: shapes of molecules and ions')}
 ${DEF('VSEPR', r`Electron pairs (bond pairs and lone pairs) around the central atom repel and take positions of minimum repulsion, so the shape follows from the <b>steric number</b> $SN$ = $\sigma$ bonds + lone pairs on the central atom. Lone-pair repulsion is stronger: $lp\text{-}lp\gt lp\text{-}bp\gt bp\text{-}bp$, so lone pairs squeeze the bond angles.`)}
 ${STEPS('Shape in four steps', [
   r`Valence electrons $V$ of the central atom; add $1$ for each negative charge, subtract $1$ for each positive charge.`,
-  r`Subtract the electrons used in bonds: $1$ per monovalent atom (H, halogen), $2$ per terminal O or S (double bond).`,
+  r`Subtract the electrons used in bonds: $1$ per monovalent atom (H, halogen), $2$ per terminal O or S (whether drawn single or double bonded).`,
   r`Lone pairs $=\dfrac{\text{what is left}}{2}$; $SN=\sigma\ \text{bonds}+\text{lone pairs}$ ($\sigma$ bonds $=$ number of atoms attached).`,
   r`Read shape and hybridisation from the table below: $SN$ $2,3,4,5,6,7$ gives $sp,\ sp^2,\ sp^3,\ sp^3d,\ sp^3d^2,\ sp^3d^3$.`])}
 ${T('Shapes by steric number', ['SN', 'bp + lp', 'Shape', 'Hybrid', 'Examples'], [
@@ -109,6 +109,9 @@ ${T('Shapes by steric number', ['SN', 'bp + lp', 'Shape', 'Hybrid', 'Examples'],
   ['7', '6 + 1', 'distorted octahedral', r`$sp^3d^3$`, r`$\ce{XeF6}$`]])}
 ${X.vseprA}
 ${X.vseprB}
+${grid(2,
+  MEM(r`<p>Steric number $2,3,4,5,6$ gives line, triangle, tetrahedron, bipyramid, octahedron. Each lone pair replaces a bonded atom: $\ce{CH4}\to\ce{NH3}\to\ce{H2O}$ (tetrahedron to pyramid to bent); $\ce{PCl5}\to\ce{SF4}\to\ce{ClF3}\to\ce{XeF2}$; $\ce{SF6}\to\ce{BrF5}\to\ce{XeF4}$. Name the <b>shape</b> from the atoms only, the <b>geometry</b> from atoms plus lone pairs.</p>`),
+  QC(r`Shape and hybridisation of $\ce{XeF4}$ and of $\ce{ClF3}$?`, r`$\ce{XeF4}$: $SN=4+2=6$, $sp^3d^2$, square planar. $\ce{ClF3}$: $SN=3+2=5$, $sp^3d$, T-shaped.`))}
 ${grid(2,
   T('Bond angle comparisons', ['Series', 'Angles (degrees)'], [
     [r`$\ce{NO2+}\gt\ce{NO2}\gt\ce{NO2-}$`, '180, 134, 115'],
