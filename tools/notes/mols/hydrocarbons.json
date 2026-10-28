@@ -1,0 +1,41 @@
+{"figures": {
+ "alkene1": {"w": 250, "caption": "reactions of propene (1): addition of H₂, Br₂, HBr (Markovnikov) and HBr with peroxide (anti-Markovnikov)", "rows": [
+  [{"smi":"C=CC","label":"propene"},{"arrow":"H₂, Ni (Pt, Pd)"},{"smi":"CCC","label":"propane"}],
+  [{"smi":"C=CC"},{"arrow":"Br₂ / CCl₄","below":"anti addition"},{"smi":"BrCC(C)Br","label":"1,2-dibromopropane"}],
+  [{"smi":"C=CC"},{"arrow":"HBr","below":"Markovnikov"},{"smi":"CC(C)Br","label":"2-bromopropane"}],
+  [{"smi":"C=CC"},{"arrow":"HBr, peroxide","below":"anti-Markovnikov"},{"smi":"BrCCC","label":"1-bromopropane"}]
+ ]},
+ "alkene2": {"w": 250, "caption": "reactions of propene (2): hydration, Baeyer test, ozonolysis and oxidative cleavage", "rows": [
+  [{"smi":"C=CC"},{"arrow":"H₂O, dil. H₂SO₄","below":"Markovnikov"},{"smi":"CC(C)O","label":"propan-2-ol"}],
+  [{"smi":"C=CC"},{"arrow":"cold dil. KMnO₄","below":"alkaline, syn"},{"smi":"OCC(C)O","label":"propane-1,2-diol"}],
+  [{"smi":"C=CC"},{"arrow":"1. O₃  2. Zn, H₂O"},{"smi":"C=O","label":"HCHO"},{"plus":1},{"smi":"CC=O","label":"CH₃CHO"}],
+  [{"smi":"C=CC"},{"arrow":"hot KMnO₄ / H⁺"},{"smi":"O=C=O","label":"CO₂"},{"plus":1},{"smi":"CC(=O)O","label":"CH₃COOH"}]
+ ]},
+ "alkyne_w": {"w": 520, "caption": "reactions of alkynes: partial reduction (Lindlar cis, Na/liq. NH₃ trans), hydration (Markovnikov, enol then ketone), double addition of HBr, acidic hydrogen and cyclic trimerisation", "rows": [
+  [{"smi":"CC#CC","label":"but-2-yne"},{"arrow":"H₂, Lindlar","below":"Pd/BaSO₄, quinoline"},{"smi":"C/C=C\\C","label":"cis-but-2-ene"},{"gap":14},{"smi":"CC#CC","label":"but-2-yne"},{"arrow":"Na, liq. NH₃"},{"smi":"C/C=C/C","label":"trans-but-2-ene"}],
+  [{"smi":"C#C","label":"ethyne"},{"arrow":"H₂O, HgSO₄","below":"dil. H₂SO₄, 333 K"},{"smi":"CC=O","label":"ethanal"},{"gap":14},{"smi":"CC#C","label":"propyne"},{"arrow":"H₂O, HgSO₄","below":"dil. H₂SO₄"},{"smi":"CC(C)=O","label":"propanone"}],
+  [{"smi":"CC#C","label":"propyne"},{"arrow":"2 HBr","below":"Markovnikov twice"},{"smi":"CC(C)(Br)Br","label":"2,2-dibromopropane"},{"gap":14},{"smi":"C#C","label":"3 ethyne"},{"arrow":"red-hot Fe tube, 873 K"},{"smi":"c1ccccc1","label":"benzene"}],
+  [{"smi":"CC#C","label":"propyne"},{"arrow":"Na or NaNH₂","below":"terminal H acidic"},{"smi":"CC#C[Na]","label":"sodium propynide"},{"gap":14},{"smi":"CC#C","label":"propyne"},{"arrow":"[Ag(NH₃)₂]⁺","below":"Tollens' reagent"},{"smi":"CC#C[Ag]","label":"silver propynide (white ppt)"}]
+ ]},
+ "eas1": {"w": 250, "caption": "electrophilic substitution of benzene (1): nitration, halogenation, sulphonation, Friedel-Crafts alkylation", "rows": [
+  [{"smi":"c1ccccc1","label":"benzene"},{"arrow":"conc. HNO₃ + conc. H₂SO₄","below":"NO₂⁺, ≤ 333 K"},{"smi":"[O-][N+](=O)c1ccccc1","label":"nitrobenzene"}],
+  [{"smi":"c1ccccc1"},{"arrow":"Cl₂, anhyd. FeCl₃","below":"dark"},{"smi":"Clc1ccccc1","label":"chlorobenzene"}],
+  [{"smi":"c1ccccc1"},{"arrow":"fuming H₂SO₄","below":"SO₃, reversible"},{"smi":"OS(=O)(=O)c1ccccc1","label":"benzenesulphonic acid"}],
+  [{"smi":"c1ccccc1"},{"arrow":"CH₃Cl, anhyd. AlCl₃","below":"CH₃⁺"},{"smi":"Cc1ccccc1","label":"toluene"}]
+ ]},
+ "eas2": {"w": 250, "caption": "electrophilic substitution of benzene (2): Friedel-Crafts acylation, rearrangement in alkylation, and addition reactions", "rows": [
+  [{"smi":"c1ccccc1","label":"benzene"},{"arrow":"CH₃COCl, anhyd. AlCl₃","below":"acylium ion"},{"smi":"CC(=O)c1ccccc1","label":"acetophenone"}],
+  [{"smi":"c1ccccc1"},{"arrow":"n-C₃H₇Cl, AlCl₃","below":"rearranges"},{"smi":"CC(C)c1ccccc1","label":"cumene (not n-propyl)"}],
+  [{"smi":"c1ccccc1"},{"arrow":"3 H₂, Ni, heat, p"},{"smi":"C1CCCCC1","label":"cyclohexane"}],
+  [{"smi":"c1ccccc1"},{"arrow":"3 Cl₂, UV, 500 K"},{"smi":"ClC1C(Cl)C(Cl)C(Cl)C(Cl)C1Cl","label":"C₆H₆Cl₆ (BHC)"}]
+ ]},
+ "directing_w": {"w": 520, "caption": "directing effects and the side chain: activating o/p directors (−CH₃), meta directors (−NO₂); light or heat halogenates the side chain, a Lewis acid the ring; KMnO₄ turns any alkyl side chain into −COOH", "rows": [
+  [{"smi":"Cc1ccccc1","label":"toluene"},{"arrow":"HNO₃ / H₂SO₄","below":"o and p"},{"smi":"Cc1ccccc1[N+](=O)[O-]","label":"o-nitrotoluene"},{"plus":1},{"smi":"Cc1ccc(cc1)[N+](=O)[O-]","label":"p-nitrotoluene"},{"gap":10},{"smi":"[O-][N+](=O)c1ccccc1","label":"nitrobenzene"},{"arrow":"Br₂, FeBr₃","below":"meta"},{"smi":"[O-][N+](=O)c1cccc(Br)c1","label":"m-bromonitrobenzene"}],
+  [{"smi":"Cc1ccccc1","label":"toluene"},{"arrow":"Cl₂, light, no Lewis acid","below":"side chain"},{"smi":"ClCc1ccccc1","label":"benzyl chloride"},{"gap":10},{"smi":"CCc1ccccc1","label":"ethylbenzene"},{"arrow":"KMnO₄, KOH, heat","below":"then H⁺"},{"smi":"OC(=O)c1ccccc1","label":"benzoic acid"},{"gap":6},{"smi":"CC(C)(C)c1ccccc1","label":"tert-butylbenzene","lab2":"no benzylic H: unchanged"}]
+ ]},
+ "mech_w": {"w": 520, "caption": "mechanisms: bromonium ion gives anti addition (trans product); Markovnikov goes through the more stable carbocation, HBr/peroxide through the more stable radical; arenium ion (three resonance forms) is the intermediate of electrophilic substitution", "rows": [
+  [{"smi":"C1=CCCCC1","label":"cyclohexene"},{"arrow":"Br₂"},{"smi":"C1CCC2C(C1)[Br+]2","label":"bromonium ion"},{"arrow":"Br⁻ attacks","below":"from the opposite face"},{"smi":"Br[C@@H]1CCCC[C@H]1Br","label":"trans-1,2-dibromocyclohexane"}],
+  [{"smi":"C=CC","label":"propene"},{"arrow":"H⁺"},{"smi":"C[CH+]C","label":"2° carbocation (more stable)"},{"arrow":"Br⁻"},{"smi":"CC(C)Br","label":"Markovnikov"},{"gap":10},{"smi":"C=CC"},{"arrow":"Br•"},{"smi":"C[CH]CBr","label":"2° radical (more stable)"},{"arrow":"HBr"},{"smi":"BrCCC","label":"anti-Markovnikov"}],
+  [{"smi":"BrC1C=CC=C[CH+]1","label":"arenium ion","lab2":"(σ-complex)"},{"text":"↔","cls":"lb"},{"smi":"BrC1C=C[CH+]C=C1","lab2":"para"},{"text":"↔","cls":"lb"},{"smi":"BrC1[CH+]C=CC=C1","lab2":"ortho"},{"gap":10},{"text":"+ loses H⁺ → bromobenzene|(the fast step restores aromaticity)","cls":"lbs"}]
+ ]}
+}}

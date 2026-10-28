@@ -1,0 +1,36 @@
+{"figures": {
+ "sn2inv_w": {"w": 520, "caption": "SN2 inverts the configuration (Walden inversion): (R)-2-bromobutane gives (S)-butan-2-ol; SN1 goes through the planar carbocation and gives a racemic mixture", "rows": [
+  [{"smi":"CC[C@@H](C)Br","label":"(R)-2-bromobutane"},{"plus":1},{"smi":"[OH-]","label":"nucleophile"},{"arrow":"SN2|backside attack"},{"text":"[HO···C···Br]‡|one pentacoordinate TS","cls":"lbs"},{"arrow":""},{"smi":"CC[C@H](C)O","label":"(S)-butan-2-ol"},{"plus":1},{"smi":"[Br-]"}],
+  [{"smi":"CC[C@@H](C)Br","label":"(R)-2-bromobutane"},{"arrow":"SN1|slow, ionisation"},{"smi":"CC[CH+]C","label":"planar carbocation"},{"arrow":"H₂O|either face"},{"smi":"CC[C@@H](C)O","label":"(R)"},{"plus":1},{"smi":"CC[C@H](C)O","label":"(S): racemic mixture"}]
+ ]},
+ "subst1": {"w": 250, "caption": "nucleophilic substitution products of bromoethane (1)", "rows": [
+  [{"smi":"CCBr"},{"arrow":"aq. KOH","below":"hydrolysis"},{"smi":"CCO","label":"ethanol"}],
+  [{"smi":"CCBr"},{"arrow":"NaOR′","below":"Williamson"},{"smi":"CCOC","label":"ether"}],
+  [{"smi":"CCBr"},{"arrow":"KCN (C attacks)"},{"smi":"CCC#N","label":"nitrile"}],
+  [{"smi":"CCBr"},{"arrow":"AgCN (N attacks)"},{"smi":"CC[N+]#[C-]","label":"isocyanide"}]
+ ]},
+ "subst2": {"w": 250, "caption": "nucleophilic substitution products of bromoethane (2)", "rows": [
+  [{"smi":"CCBr"},{"arrow":"KNO₂ (O attacks)"},{"smi":"CCON=O","label":"alkyl nitrite"}],
+  [{"smi":"CCBr"},{"arrow":"AgNO₂ (N attacks)"},{"smi":"CC[N+](=O)[O-]","label":"nitroalkane"}],
+  [{"smi":"CCBr"},{"arrow":"NH₃ (excess)"},{"smi":"CCN","label":"amine"}],
+  [{"smi":"CCBr"},{"arrow":"R′COOAg"},{"smi":"CCOC(C)=O","label":"ester"}]
+ ]},
+ "prep_w": {"w": 520, "caption": "preparation of haloalkanes from alcohols and alkenes, and halogen exchange", "rows": [
+  [{"smi":"CCCO","label":"propan-1-ol"},{"arrow":"SOCl₂|pyridine","below":"best: SO₂, HCl escape"},{"smi":"CCCCl","label":"1-chloropropane"},{"gap":14},{"smi":"CCCO","label":"propan-1-ol"},{"arrow":"red P + Br₂","below":"(PBr₃ in situ)"},{"smi":"CCCBr","label":"1-bromopropane"}],
+  [{"smi":"CCCO","label":"propan-1-ol"},{"arrow":"HCl, anhyd. ZnCl₂","below":"Groves"},{"smi":"CCCCl"},{"gap":14},{"smi":"CCCCl","label":"R–Cl"},{"arrow":"NaI, dry acetone","below":"Finkelstein: NaCl↓"},{"smi":"CCCI","label":"R–I"}],
+  [{"smi":"C=CC","label":"propene"},{"arrow":"HBr","below":"Markovnikov"},{"smi":"CC(C)Br","label":"2-bromopropane"},{"gap":14},{"smi":"CBr","label":"CH₃Br"},{"arrow":"AgF (Hg₂F₂)","below":"Swarts"},{"smi":"CF","label":"CH₃F"}]
+ ]},
+ "arenes_w": {"w": 520, "caption": "haloarenes from benzenediazonium chloride (Sandmeyer, Gattermann, Balz-Schiemann) and from benzene; Dow process", "rows": [
+  [{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"CuCl / HCl","below":"Sandmeyer"},{"smi":"Clc1ccccc1","label":"chlorobenzene"},{"gap":8},{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"CuBr / HBr","below":"Sandmeyer"},{"smi":"Brc1ccccc1","label":"bromobenzene"}],
+  [{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"Cu powder, HCl","below":"Gattermann"},{"smi":"Clc1ccccc1"},{"gap":8},{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"KI"},{"smi":"Ic1ccccc1","label":"iodobenzene"}],
+  [{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺BF₄⁻"},{"arrow":"heat","below":"Balz-Schiemann"},{"smi":"Fc1ccccc1","label":"fluorobenzene"},{"gap":8},{"smi":"c1ccccc1","label":"benzene"},{"arrow":"Cl₂, FeCl₃","below":"dark; EAS"},{"smi":"Clc1ccccc1","label":"chlorobenzene"}],
+  [{"smi":"Clc1ccccc1","label":"chlorobenzene"},{"arrow":"NaOH, 623 K, 300 atm","below":"then H⁺ (Dow)"},{"smi":"Oc1ccccc1","label":"phenol"},{"gap":8},{"smi":"Clc1ccc(cc1)[N+](=O)[O-]","label":"p-nitrochlorobenzene"},{"arrow":"aq. NaOH, 443 K","below":"then H⁺"},{"smi":"Oc1ccc(cc1)[N+](=O)[O-]","label":"p-nitrophenol"}]
+ ]},
+ "organo_w": {"w": 520, "caption": "organometallic and coupling reactions of halides: Grignard reagent, Wurtz, Wurtz-Fittig and Fittig", "rows": [
+  [{"smi":"CCBr","label":"bromoethane"},{"arrow":"Mg, dry ether"},{"smi":"CC[Mg]Br","label":"Grignard reagent"},{"arrow":"H₂O"},{"smi":"CC","label":"ethane"},{"plus":1},{"text":"Mg(OH)Br","cls":"lbs"},{"gap":18},{"smi":"CBr","label":"2 CH₃Br"},{"arrow":"2 Na, dry ether","below":"Wurtz"},{"smi":"CC","label":"ethane"}],
+  [{"smi":"Brc1ccccc1","label":"bromobenzene"},{"plus":1},{"smi":"CCBr","label":"bromoethane"},{"arrow":"2 Na, dry ether","below":"Wurtz-Fittig"},{"smi":"CCc1ccccc1","label":"ethylbenzene"},{"gap":18},{"smi":"Brc1ccccc1","label":"2 PhBr"},{"arrow":"2 Na","below":"Fittig"},{"smi":"c1ccc(cc1)-c1ccccc1","label":"biphenyl"}]
+ ]},
+ "resonanceCl_w": {"w": 520, "caption": "the lone pair of chlorine delocalises into the ring, so the C–Cl bond has partial double-bond character (shorter, stronger, hard to break)", "rows": [
+  [{"smi":"Clc1ccccc1","label":"chlorobenzene"},{"text":"↔","cls":"lb"},{"smi":"[Cl+]=C1C=CC=C[CH-]1","lab2":"ortho"},{"text":"↔","cls":"lb"},{"smi":"[Cl+]=C1C=C[CH-]C=C1","lab2":"para"},{"gap":18},{"text":"so C–Cl in chlorobenzene (1.69 Å)|is shorter than in CH₃Cl (1.77 Å)","cls":"lbs"}]
+ ]}
+}}
