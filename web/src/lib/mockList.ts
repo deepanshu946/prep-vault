@@ -14,13 +14,14 @@ export function paperState(mocks: MockSession[], file: string) {
   return { status, best, attempts: done.length }
 }
 
-export interface MockQuery { q: string; status: MockStatus | 'locked' | ''; year: string; sort: MockSort }
+export interface MockQuery { q: string; status: MockStatus | 'locked' | ''; year: string; sort: MockSort; subject?: string }
 
-/** Search (year, label, paper name), status, year, sort. `locked` says whether a paper needs unlocking. */
+/** Search (year, label, subject, paper name), status, year, subject, sort. `locked` says whether a paper needs unlocking. */
 export function filterPapers(papers: PaperEntry[], query: MockQuery, mocks: MockSession[], locked: (p: PaperEntry) => boolean): PaperEntry[] {
   const needle = query.q.trim().toLowerCase()
   const out = papers.filter((p) => {
-    if (needle && !`${p.year} ${p.label ?? ''} ${p.name ?? ''}`.toLowerCase().includes(needle)) return false
+    if (needle && !`${p.year} ${p.label ?? ''} ${p.subject ?? ''} ${p.name ?? ''}`.toLowerCase().includes(needle)) return false
+    if (query.subject && p.subject !== query.subject) return false
     if (query.year && String(p.year) !== query.year) return false
     if (query.status === 'locked') return locked(p)
     if (query.status) return paperState(mocks, p.file).status === query.status
