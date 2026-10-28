@@ -41,6 +41,7 @@ FIG = re.compile(r"\{fig(\d+)\}")
 _P = REPO / "tools/jee_transcribe/figs_pending.json"
 PENDING = set(json.loads(_P.read_text())["papers"]) if _P.exists() else set()
 PAD = 4
+IMAGE_FIGURES = {"jee_main", "jee_adv"}  # JEE questions with a drawing are shown as the original image (see apply)
 
 
 # ---------------------------------------------------------------- png (8-bit RGB/RGBA, non-interlaced: what the builders write)
@@ -239,7 +240,10 @@ def apply(verbose=True):
             e = entries.get(k)
             if not e:
                 continue
-            if e.get("figs") and not e.get("boxes_checked") and f"{exam}/{paper}" in PENDING:  # figure boxes not verified yet: show the original image (boxes drawn on the review site are: boxes_checked)
+            has_fig = bool(e.get("figs")) or "{fig" in e.get("stem", "") + "".join(e.get("options") or [])
+            if has_fig and (exam in IMAGE_FIGURES or (not e.get("boxes_checked") and f"{exam}/{paper}" in PENDING)):
+                # a question with any drawing (stem or options) is shown as its original full-question image, options as bare buttons
+                # (figure boxes were wrong too often); text-only questions stay text. JEE: IMAGE_FIGURES. PENDING: boxes not verified yet.
                 scan = scan_of(q)
                 q["stem"] = f"![Q{q['number']}]({scan})"
                 if q["type"] in ("mcq", "msq"):
@@ -247,6 +251,10 @@ def apply(verbose=True):
                 q["images"], q["scan"] = [], scan
                 if e.get("chapter") is not None:
                     q["subject"], q["chapter"], q["subtopic"] = e["subject"], e["chapter"], e["subtopic"]
+                else:
+                    q["chapter"], q["subtopic"] = unsorted(exam), "all"
+                if exam in IMAGE_FIGURES:
+                    done += 1
                 continue
             errs = check_entry(q, e)
             if errs:
