@@ -14,6 +14,9 @@ SRC = Path("/Users/HP/Desktop/Question_bank/sources/papers") if not (REPO / "sou
 DATA = Path(__file__).resolve().parent / "data/jam_bt"
 O = ["(A)", "(B)", "(C)", "(D)"]
 URL = "https://jam2026.iitb.ac.in/files/BT{}.pdf"  # official archive, same file as the PDF in sources/papers
+# scanned papers (no text layer): every question is its crop (tools/papers/jam_bt_scan_crop.py); key entries the table parser cannot read are
+# set from the official key text: 2017 Q44 "6 to 6" (the parser takes the next column), Q59 "4.10 to 4.20 or 0.00 to 0.01"
+SCANS = {2017: ({44: 6.0, 59: {"min": 4.1, "max": 4.2}}, {59: [{"min": 0.0, "max": 0.01}]})}
 
 
 def clean(s):
@@ -23,9 +26,18 @@ def clean(s):
 
 
 def build(y):
-    d = draft_text(str(SRC / f"jam_BT{y}.pdf"))
-    d[1]["stem"] = d[1]["stem"].rsplit("Q.1 ", 1)[-1]  # first-page instructions run into the stem
+    if y in SCANS:
+        d = None
+    else:
+        d = draft_text(str(SRC / f"jam_BT{y}.pdf"))
+        d[1]["stem"] = d[1]["stem"].rsplit("Q.1 ", 1)[-1]  # first-page instructions run into the stem
     keys, alts, missing = parse_jam_key(SRC / f"jam_BT{y}_key.pdf")
+    if y in SCANS:
+        fix, fix_alts = SCANS[y]
+        assert set(missing) <= set(fix), (y, missing)
+        keys.update(fix)
+        alts.update(fix_alts)
+        missing = []
     assert not missing, (y, missing)
     data = json.loads((DATA / f"{y}.json").read_text())
     rows = []
@@ -35,7 +47,7 @@ def build(y):
         opts = r.get("options")
         if opts == "O":
             opts = O
-        elif opts is None:
+        elif opts is None and d is not None:
             opts = [clean(o) for o in d[n]["options"]] if n <= 40 else None
         assert n > 40 or len(opts) == 4, (y, n, "needs options override")
         rows.append((n, r["tag"], stem, opts, r["solution"], r.get("images", [])) + (({"flag": r["flag"]},) if r.get("flag") else ()))
