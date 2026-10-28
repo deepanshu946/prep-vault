@@ -17,7 +17,7 @@ import type { PaperEntry } from '../lib/types'
 
 export function Mocks() {
   useTitle('Mock tests')
-  const { index, data } = useApp()
+  const { index, data, setActive } = useApp()
   const gate = useUnlockGate()
   const loc = useLocation(), nav = useNavigate()
   // Sent here from a locked mock's direct link: explain why (or go to the unlock page), once.
@@ -31,6 +31,7 @@ export function Mocks() {
   const active = useActiveExam()
   if (!index || !data) return null
   const tax = index.taxonomy
+  const tabs = targets.filter((e) => index.papers.some((p) => p.exam === e)) // exams you can switch between (desktop strip; phones use the header dropdown)
   const exams = active && targets.includes(active) && index.papers.some((p) => p.exam === active) ? [active] : [] // only the exam picked on Home / in the header
   const papers = index.papers.filter((p) => exams.includes(p.exam))
   const done = data.mocks.filter((m) => m.submittedAt && m.result && !isCustom(m) && exams.includes(m.exam)) // Test series attempts have their own page
@@ -71,6 +72,12 @@ export function Mocks() {
         <div><span className="v mono">{done.length}</span><span className="l">mocks submitted</span></div>
         <div><span className="v mono">{done.length ? `${Math.round(Math.max(...done.map((m) => (100 * m.result!.score) / m.result!.total)))}%` : '—'}</span><span className="l">best score</span></div>
       </div>
+
+      {tabs.length > 1 && (
+        <div className="tabs hide-phone" role="tablist" aria-label="Exam">
+          {tabs.map((e) => <button key={e} role="tab" aria-selected={e === active} className={e === active ? 'on' : ''} onClick={() => setActive(e)}>{shortName(tax, e)}</button>)}
+        </div>
+      )}
 
       <div className="ptool card">
         <div className="ptool-row tb-compact mocks-row">
