@@ -86,7 +86,7 @@ ${grid(2,
   F('Cell potential', r`$E^\circ_{cell}=E^\circ_{cathode}-E^\circ_{anode}$`, r`both as <b>reduction</b> potentials; positive $E^\circ_{cell}$ means spontaneous; $E^\circ$ is intensive: do not multiply it by stoichiometric factors`))}
 ${SPLIT(G.eSeries, [PTS('Using the series', [
     r`A larger (more positive) $E^\circ$ means a stronger <b>oxidising</b> agent ($\ce{F2}$ strongest); a lower one, a stronger <b>reducing</b> agent ($\ce{Li}$ in water).`,
-    r`A metal displaces from solution any metal lying above it on the scale (i.e. with a higher $E^\circ$): $\ce{Zn}$ displaces $\ce{Cu}$.`,
+    r`A metal displaces from solution the ions of any metal with a higher $E^\circ$ (higher up the scale drawn here): $\ce{Zn}$ ($-0.76$) displaces $\ce{Cu}$ ($+0.34$).`,
     r`Metals below $\ce{H2}$ (negative $E^\circ$) dissolve in dilute acids with $\ce{H2}$; $\ce{Cu}$, $\ce{Ag}$, $\ce{Au}$ do not.`,
     r`Also (V, NCERT values, approximate): $\ce{Ni^{2+}/Ni}$ $-0.25$, $\ce{Pb^{2+}/Pb}$ $-0.13$, $\ce{I2/I-}$ $+0.54$, $\ce{Fe^{3+}/Fe^{2+}}$ $+0.77$, $\ce{O2,H+/H2O}$ $+1.23$, $\ce{Cr2O7^{2-}/Cr^{3+}}$ $+1.33$; Mg is $-2.36$ in NCERT ($-2.37$ elsewhere).`])].join(''), 96)}
 ${grid(2,
