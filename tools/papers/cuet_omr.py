@@ -228,6 +228,8 @@ def check(pid):
 def build(pid):
     p = PAPERS[pid]
     tags = json.loads((DATA / f"{pid}.json").read_text())
+    tf = DATA / f"{pid}.text.json"  # text pass (tools/papers/cuet_text.py): LaTeX stem/options, diagrams, explanation, tag; without it the crop is the stem
+    texts = json.loads(tf.read_text()) if tf.exists() else {}
     key = key_table(p["key"])
     assert sorted(key) == list(range(1, p["n"] + 1)), (pid, len(key))
     sid = SUBJECT_ID[p["code"]]
@@ -236,13 +238,19 @@ def build(pid):
     section_of = lambda n: next(sc[0] for sc in sections if sc[2] <= n <= sc[3])
     qs = []
     for n in p.get("qnos", range(1, p["n"] + 1)):
-        t = tags[str(n)]
+        t, tx = dict(tags[str(n)]), texts.get(str(n))
+        if tx:
+            t["tag"], t["solution"] = tx.get("tag") or t["tag"], tx["explanation"]
+            t["flag"] = tx.get("flag") or t.get("flag")
         c, sub = t["tag"].split("/")
         assert c in TAXO[sid] and sub in TAXO[sid][c], (pid, n, t["tag"])
         dropped = key[n].startswith("Drop")  # NTA dropped the question: no correct option, left out of scoring
         ks = [] if dropped else [int(x) - 1 for x in key[n].split(",")]
         q = {"id": f"cuet_ug-{pid}-q{n:02d}", "number": n, "section": section_of(n), "subject": sid, "chapter": c, "subtopic": sub, "type": "mcq", "marks": 5, "negative": 1,
              "stem": f"![Q{n}](img/cuet_ug/{book}/q{n:02d}.png)", "options": ["", "", "", ""], "answer": ks[0] if ks else None}
+        if tx:
+            figs = lambda s: re.sub(r"\[\[FIG(\d+)\]\]", lambda m: f"![](img/cuet_ug/{book}/q{n:02d}-f{m[1]}.png)", s)
+            q["stem"], q["options"] = figs(tx["stem"]), [figs(o) for o in tx["options"]]
         if dropped:
             q["dropped"], q["flag"] = True, "Dropped by the exam body (no correct option)."
         if len(ks) > 1:
@@ -276,5 +284,5 @@ if __name__ == "__main__":
             if "book" not in PAPERS[pid]:
                 print(pid, crop(pid), "crops")
     else:
-        for pid in sorted(f.stem for f in DATA.glob("*.json")):
+        for pid in sorted(f.stem for f in DATA.glob("*.json") if not f.stem.endswith(".text")):
             print(pid, *build(pid))
