@@ -14,9 +14,9 @@ async function load(saved: Record<string, string>, deviceDark = false) {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('theme + mode', () => {
-  it('a new visitor gets Indigo in the device mode', async () => {
-    expect((await load({})).dataset).toMatchObject({ theme: 'indigo', mode: 'light' })
-    expect((await load({}, true)).dataset).toMatchObject({ theme: 'indigo', mode: 'dark' })
+  it('a new visitor gets Paper & Ink in the device mode', async () => {
+    expect((await load({})).dataset).toMatchObject({ theme: 'ink', mode: 'light' })
+    expect((await load({}, true)).dataset).toMatchObject({ theme: 'ink', mode: 'dark' })
   })
   it('keeps what a visitor of the old single-key version was looking at', async () => {
     expect((await load({ 'qb-theme': 'dark' })).dataset).toMatchObject({ theme: 'ink', mode: 'dark' })
@@ -31,7 +31,7 @@ describe('theme + mode', () => {
     expect(dataset.mode).toBe('light')
   })
   it('an unknown saved theme falls back to the default', async () => {
-    expect((await load({ 'qb-theme': 'gone', 'qb-mode': 'light' })).dataset.theme).toBe('indigo')
+    expect((await load({ 'qb-theme': 'gone', 'qb-mode': 'light' })).dataset.theme).toBe('ink')
   })
   it('tints the phone bar with the shown palette', async () => {
     const { mod, meta } = await load({ 'qb-mode': 'dark' })

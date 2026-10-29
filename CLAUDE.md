@@ -56,7 +56,7 @@
 
 ## Site themes (since 2026-10-29)
 - 11 themes x light/dark. **Edit palettes only in `web/src/lib/themes.json`**, then `npm run themes` (in `web/`) regenerates `src/themes.generated.css` (never hand-edit it) and fails if any text/background pair is under 4.5:1. It also runs before `dev` and `build`.
-- `lib/theme.ts` sets `<html data-theme data-mode>` from `qb-theme` + `qb-mode` (mode `auto` follows the device); `index.html` has the same lookup inline so a saved choice never flashes. Default = `indigo` + auto. Theme ids are stored in visitors' browsers: renaming or removing one resets them to the default.
+- `lib/theme.ts` sets `<html data-theme data-mode>` from `qb-theme` + `qb-mode` (mode `auto` follows the device); `index.html` has the same lookup inline so a saved choice never flashes. Default = `ink` (Paper & Ink) + auto. Theme ids are stored in visitors' browsers: renaming or removing one resets them to the default.
 
 ## Tab memory (since 2026-10-28)
 - Switching top-level tabs (header + phone `TabBar`, both through `TabLink` in `web/src/App.tsx`) returns to the page, query filters and scroll the student left in that tab; tapping the tab already open goes to its start page. `web/src/lib/tabMemory.ts` holds it in **sessionStorage** (`qb:tab:*`; page-local filters via `useSticky`, `qb:s:*`). Switching exam clears it (`forgetTabs`).
