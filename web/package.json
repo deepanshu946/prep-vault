@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "content": "node scripts/build-content.mjs",
-    "predev": "npm run content",
+    "themes": "node scripts/themes.mjs",
+    "predev": "npm run themes && npm run content",
     "dev": "vite",
-    "prebuild": "node scripts/build-content.mjs --production",
+    "prebuild": "npm run themes && node scripts/build-content.mjs --production",
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/prerender.mjs",
     "preview": "vite preview",

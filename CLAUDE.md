@@ -53,3 +53,7 @@
 
 ## SEO (since 2026-10-18)
 - `web/scripts/prerender.mjs` writes a crawlable page for every public route (home, exams, FAQ, practice hubs/chapters/PYQ lists, Learn sheets) plus sitemap.xml and robots.txt; `web/src/lib/useSeo.ts` sets canonical + noindex in the browser. Read `web/SEO.md` before touching either (one canonical per page, unique titles, private pages stay crawlable but noindex, owner checklist for Google Search Console / Bing / Cloudflare). After deploys run `npm run indexnow` in `web/`.
+
+## Site themes (since 2026-10-29)
+- 11 themes x light/dark. **Edit palettes only in `web/src/lib/themes.json`**, then `npm run themes` (in `web/`) regenerates `src/themes.generated.css` (never hand-edit it) and fails if any text/background pair is under 4.5:1. It also runs before `dev` and `build`.
+- `lib/theme.ts` sets `<html data-theme data-mode>` from `qb-theme` + `qb-mode` (mode `auto` follows the device); `index.html` has the same lookup inline so a saved choice never flashes. Default = `indigo` + auto. Theme ids are stored in visitors' browsers: renaming or removing one resets them to the default.
