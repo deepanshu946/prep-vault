@@ -1,0 +1,602 @@
+{
+ "1": {
+  "stem": "If $A$ and $B$ are symmetric matrices of the same order, then $AB - BA$ is a :",
+  "options": [
+   "symmetric matrix",
+   "zero matrix",
+   "skew symmetric matrix",
+   "identity matrix"
+  ],
+  "explanation": "Since $A^T = A$ and $B^T = B$, the transpose of $AB - BA$ is $(AB)^T - (BA)^T = B^TA^T - A^TB^T = BA - AB = -(AB - BA)$. A matrix equal to the negative of its own transpose is skew symmetric. Answer: (3) skew symmetric matrix",
+  "tag": "algebra/matrices",
+  "seen_key": 3
+ },
+ "2": {
+  "stem": "If $A$ is a square matrix of order $4$ and $|A| = 4$, then $|2A|$ will be :",
+  "options": [
+   "$8$",
+   "$64$",
+   "$16$",
+   "$4$"
+  ],
+  "explanation": "For an $n \\times n$ matrix, $|kA| = k^n |A|$. Here $n = 4$ and $k = 2$, so $|2A| = 2^4 \\cdot 4 = 64$. Answer: (2) $64$",
+  "tag": "algebra/determinants",
+  "seen_key": 2
+ },
+ "3": {
+  "stem": "If $[A]_{3\\times 2}\\,[B]_{x\\times y} = [C]_{3\\times 1}$, then :",
+  "options": [
+   "$x = 1, y = 3$",
+   "$x = 2, y = 1$",
+   "$x = 3, y = 3$",
+   "$x = 3, y = 1$"
+  ],
+  "explanation": "A $3\\times 2$ matrix can multiply a $x\\times y$ matrix only if $x = 2$, and the product is $3\\times y$. Matching $[C]_{3\\times 1}$ gives $y = 1$. Answer: (2) $x = 2, y = 1$",
+  "tag": "algebra/matrices",
+  "seen_key": 2
+ },
+ "4": {
+  "stem": "If a function $f(x) = x^2 + bx + 1$ is increasing in the interval $[1, 2]$, then the least value of $b$ is :",
+  "options": [
+   "$5$",
+   "$0$",
+   "$-2$",
+   "$-4$"
+  ],
+  "explanation": "$f'(x) = 2x + b$ must be $\\ge 0$ on $[1, 2]$. The smallest value of $2x + b$ on this interval is at $x = 1$, so $2 + b \\ge 0$, i.e. $b \\ge -2$. The least value of $b$ is $-2$. Answer: (3) $-2$",
+  "tag": "calculus/applications-of-derivatives",
+  "seen_key": 3
+ },
+ "5": {
+  "stem": "Two dice are thrown simultaneously. If $X$ denotes the number of fours, then the expectation of $X$ will be :",
+  "options": [
+   "$\\frac{5}{9}$",
+   "$\\frac{1}{3}$",
+   "$\\frac{4}{7}$",
+   "$\\frac{3}{8}$"
+  ],
+  "explanation": "$P(X=0) = \\frac{25}{36}$, $P(X=1) = \\frac{10}{36}$ and $P(X=2) = \\frac{1}{36}$. So $E(X) = 0 + \\frac{10}{36} + \\frac{2}{36} = \\frac{12}{36} = \\frac{1}{3}$. Answer: (2) $\\frac{1}{3}$",
+  "tag": "probability-distributions/find-probability-distribution-of-discrete-random",
+  "seen_key": 2
+ },
+ "6": {
+  "stem": "For the function $f(x) = 2x^3 - 9x^2 + 12x - 5$, $x \\in [0, 3]$, match List-I with List-II :\n\n| | List-I | | List-II |\n|---|---|---|---|\n| (A) | Absolute maximum value | (I) | $3$ |\n| (B) | Absolute minimum value | (II) | $0$ |\n| (C) | Point of maxima | (III) | $-5$ |\n| (D) | Point of minima | (IV) | $4$ |\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(A) - (IV), (B) - (II), (C) - (I), (D) - (III)",
+   "(A) - (II), (B) - (III), (C) - (I), (D) - (IV)",
+   "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+   "(A) - (IV), (B) - (III), (C) - (I), (D) - (II)"
+  ],
+  "explanation": "$f'(x) = 6x^2 - 18x + 12 = 6(x-1)(x-2)$, so the critical points are $x = 1$ and $x = 2$. The values are $f(0) = -5$, $f(1) = 0$, $f(2) = -1$ and $f(3) = 4$. The absolute maximum $4$ is at $x = 3$ and the absolute minimum $-5$ is at $x = 0$, so (A) is IV and (B) is III. Read as the points where the absolute maximum and minimum occur, the point of maxima is $x = 3$ (I) and the point of minima is $x = 0$ (II). Answer: (4) (A) - (IV), (B) - (III), (C) - (I), (D) - (II)",
+  "tag": "calculus/applications-of-derivatives",
+  "seen_key": 4
+ },
+ "7": {
+  "stem": "An objective function $Z = ax + by$ is maximum at points $(8, 2)$ and $(4, 6)$. If $a \\ge 0$ and $b \\ge 0$ and $ab = 25$, then the maximum value of the function is equal to :",
+  "options": [
+   "$60$",
+   "$50$",
+   "$40$",
+   "$80$"
+  ],
+  "explanation": "If $Z$ is maximum at two points, it is maximum along the whole segment joining them, so the objective line is parallel to that segment. Equal values at the two points give $8a + 2b = 4a + 6b$, so $a = b$. With $ab = 25$, $a = b = 5$, and $Z(8, 2) = 40 + 10 = 50$. Answer: (2) $50$",
+  "tag": "linear-programming/optimization",
+  "seen_key": 2
+ },
+ "8": {
+  "stem": "The area of the region bounded by the lines $x + 2y = 12$, $x = 2$, $x = 6$ and $x$-axis is :",
+  "options": [
+   "$34$ sq units",
+   "$20$ sq units",
+   "$24$ sq units",
+   "$16$ sq units"
+  ],
+  "explanation": "For $2 \\le x \\le 6$ the region lies between $y = 0$ and $y = \\frac{12 - x}{2}$. So the area is $\\int_2^6 \\frac{12 - x}{2}\\,dx = \\frac{1}{2}\\left[12x - \\frac{x^2}{2}\\right]_2^6 = \\frac{1}{2}(54 - 22) = 16$. Answer: (4) $16$ sq units",
+  "tag": "calculus/applications-of-the-integrals",
+  "seen_key": 4
+ },
+ "9": {
+  "stem": "A die is rolled thrice. What is the probability of getting a number greater than $4$ in the first and the second throw of dice and a number less than $4$ in the third throw ?",
+  "options": [
+   "$\\frac{1}{3}$",
+   "$\\frac{1}{6}$",
+   "$\\frac{1}{9}$",
+   "$\\frac{1}{18}$"
+  ],
+  "explanation": "The throws are independent. A number greater than $4$ is $5$ or $6$, with probability $\\frac{2}{6} = \\frac{1}{3}$ in each of the first two throws. A number less than $4$ is $1, 2$ or $3$, with probability $\\frac{1}{2}$ in the third throw. The product is $\\frac{1}{3} \\cdot \\frac{1}{3} \\cdot \\frac{1}{2} = \\frac{1}{18}$. Answer: (4) $\\frac{1}{18}$",
+  "tag": "probability/independent-events",
+  "seen_key": 4
+ },
+ "10": {
+  "stem": "The corner points of the feasible region determined by $x + y \\le 8$, $2x + y \\ge 8$, $x \\ge 0$, $y \\ge 0$ are $A(0, 8)$, $B(4, 0)$ and $C(8, 0)$. If the objective function $Z = ax + by$ has its maximum value on the line segment $AB$, then the relation between $a$ and $b$ is :",
+  "options": [
+   "$8a + 4 = b$",
+   "$a = 2b$",
+   "$b = 2a$",
+   "$8b + 4 = a$"
+  ],
+  "explanation": "Segment $AB$ lies on the line $2x + y = 8$. For the maximum to lie on the whole segment, $Z$ must take equal values at $A$ and $B$: $Z(A) = 8b$ and $Z(B) = 4a$, so $8b = 4a$, i.e. $a = 2b$. (The objective is then parallel to $AB$; the signs of $a$ and $b$ must also keep $C$ from being better.) Answer: (2) $a = 2b$",
+  "tag": "linear-programming/optimization",
+  "seen_key": 2
+ },
+ "11": {
+  "stem": "If $t = e^{2x}$ and $y = \\log_e t^2$, then $\\dfrac{d^2y}{dx^2}$ is :",
+  "options": [
+   "$0$",
+   "$4t$",
+   "$\\frac{4e^{2t}}{t}$",
+   "$\\frac{e^{2t}(4t-1)}{t^2}$"
+  ],
+  "explanation": "Since $\\log_e t = \\log_e e^{2x} = 2x$, we get $y = \\log_e t^2 = 2\\log_e t = 4x$. So $\\frac{dy}{dx} = 4$ and $\\frac{d^2y}{dx^2} = 0$. Answer: (1) $0$",
+  "tag": "calculus/continuity-and-differentiability",
+  "seen_key": 1
+ },
+ "12": {
+  "stem": "$\\displaystyle\\int \\frac{\\pi}{x^{n+1} - x}\\,dx =$",
+  "options": [
+   "$\\frac{\\pi}{n}\\log_e\\left|\\frac{x^n - 1}{x^n}\\right| + C$",
+   "$\\log_e\\left|\\frac{x^n + 1}{x^n - 1}\\right| + C$",
+   "$\\frac{\\pi}{n}\\log_e\\left|\\frac{x^n + 1}{x^n}\\right| + C$",
+   "$\\pi\\log_e\\left|\\frac{x^n}{x^n - 1}\\right| + C$"
+  ],
+  "explanation": "Here $\\frac{\\pi}{x^{n+1} - x} = \\frac{\\pi}{x(x^n - 1)}$. Differentiating $\\log_e\\left|\\frac{x^n - 1}{x^n}\\right|$ gives $\\frac{n x^{n-1}}{x^n - 1} - \\frac{n}{x} = \\frac{n}{x(x^n - 1)}$, so the integral is $\\frac{\\pi}{n}\\log_e\\left|\\frac{x^n - 1}{x^n}\\right| + C$. Answer: (1) $\\frac{\\pi}{n}\\log_e\\left|\\frac{x^n - 1}{x^n}\\right| + C$",
+  "tag": "calculus/integrals",
+  "seen_key": 1
+ },
+ "13": {
+  "stem": "The value of $\\displaystyle\\int_0^1 \\frac{a - bx^2}{\\left(a + bx^2\\right)^2}\\,dx$ is :",
+  "options": [
+   "$\\frac{a - b}{a + b}$",
+   "$\\frac{1}{a - b}$",
+   "$\\frac{a + b}{2}$",
+   "$\\frac{1}{a + b}$"
+  ],
+  "explanation": "$\\frac{d}{dx}\\left(\\frac{x}{a + bx^2}\\right) = \\frac{(a + bx^2) - 2bx^2}{(a + bx^2)^2} = \\frac{a - bx^2}{(a + bx^2)^2}$. So the integral is $\\left[\\frac{x}{a + bx^2}\\right]_0^1 = \\frac{1}{a + b}$. Answer: (4) $\\frac{1}{a + b}$",
+  "tag": "calculus/integrals",
+  "seen_key": 4
+ },
+ "14": {
+  "stem": "The second order derivative of which of the following functions is $5^x$ ?",
+  "options": [
+   "$5^x\\log_e 5$",
+   "$5^x(\\log_e 5)^2$",
+   "$\\frac{5^x}{\\log_e 5}$",
+   "$\\frac{5^x}{(\\log_e 5)^2}$"
+  ],
+  "explanation": "$\\frac{d}{dx}5^x = 5^x\\log_e 5$, so $\\frac{d^2}{dx^2}5^x = 5^x(\\log_e 5)^2$. For $f(x) = \\frac{5^x}{(\\log_e 5)^2}$, $f''(x) = \\frac{5^x(\\log_e 5)^2}{(\\log_e 5)^2} = 5^x$. Answer: (4) $\\frac{5^x}{(\\log_e 5)^2}$",
+  "tag": "calculus/continuity-and-differentiability",
+  "seen_key": 4
+ },
+ "15": {
+  "stem": "The degree of the differential equation $\\left(1 - \\left(\\dfrac{dy}{dx}\\right)^2\\right)^{3/2} = k\\,\\dfrac{d^2y}{dx^2}$ is :",
+  "options": [
+   "$1$",
+   "$2$",
+   "$3$",
+   "$\\frac{3}{2}$"
+  ],
+  "explanation": "Raise both sides to the power $2$ to make the equation polynomial in the derivatives: $\\left(1 - \\left(\\frac{dy}{dx}\\right)^2\\right)^3 = k^2\\left(\\frac{d^2y}{dx^2}\\right)^2$. The highest order derivative $\\frac{d^2y}{dx^2}$ appears with power $2$, so the degree is $2$. Answer: (2) $2$",
+  "tag": "calculus/differential-equations",
+  "seen_key": 2
+ },
+ "16": {
+  "stem": "Let $R$ be the relation over the set $A$ of all straight lines in a plane such that $l_1 \\mathrel{R} l_2 \\Leftrightarrow l_1$ is parallel to $l_2$. Then $R$ is :",
+  "options": [
+   "Symmetric",
+   "An Equivalence relation",
+   "Transitive",
+   "Reflexive"
+  ],
+  "explanation": "Parallelism is reflexive (a line is parallel to itself), symmetric and transitive, so $R$ is an equivalence relation. Answer: (2) An Equivalence relation",
+  "tag": "relations-and-functions/relations-and-functions",
+  "seen_key": 2
+ },
+ "17": {
+  "stem": "The probability of not getting $53$ Tuesdays in a leap year is :",
+  "options": [
+   "$\\frac{2}{7}$",
+   "$\\frac{1}{7}$",
+   "$0$",
+   "$\\frac{5}{7}$"
+  ],
+  "explanation": "A leap year has $366 = 52 \\cdot 7 + 2$ days, so it has 53 of each weekday exactly when its two extra days are one of the 7 consecutive pairs (Sun, Mon), (Mon, Tue), ..., (Sat, Sun). Tuesday occurs an extra time in 2 of these 7 pairs, so $P(53 \\text{ Tuesdays}) = \\frac{2}{7}$ and $P(\\text{not}) = \\frac{5}{7}$. Answer: (4) $\\frac{5}{7}$",
+  "tag": "probability/multiplications-theorem-on-probability",
+  "seen_key": 4
+ },
+ "18": {
+  "stem": "The angle between two lines whose direction ratios are proportional to $1, 1, -2$ and $(\\sqrt{3} - 1), (-\\sqrt{3} - 1), -4$ is :",
+  "options": [
+   "$\\frac{\\pi}{3}$",
+   "$\\pi$",
+   "$\\frac{\\pi}{6}$",
+   "$\\frac{\\pi}{2}$"
+  ],
+  "explanation": "$\\cos\\theta = \\dfrac{|1(\\sqrt3 - 1) + 1(-\\sqrt3 - 1) + (-2)(-4)|}{\\sqrt{6}\\cdot\\sqrt{24}} = \\dfrac{|-2 + 8|}{12} = \\dfrac{1}{2}$, using $(\\sqrt3 - 1)^2 + (\\sqrt3 + 1)^2 + 16 = 24$. So $\\theta = \\frac{\\pi}{3}$. Answer: (1) $\\frac{\\pi}{3}$",
+  "tag": "vectors-and-three-dimensional-geometry/three-dimensional-geometry",
+  "seen_key": 1
+ },
+ "19": {
+  "stem": "If $(\\vec a - \\vec b)\\cdot(\\vec a + \\vec b) = 27$ and $|\\vec a| = 2|\\vec b|$, then $|\\vec b|$ is :",
+  "options": [
+   "$3$",
+   "$2$",
+   "$\\frac{5}{6}$",
+   "$6$"
+  ],
+  "explanation": "$(\\vec a - \\vec b)\\cdot(\\vec a + \\vec b) = |\\vec a|^2 - |\\vec b|^2 = 4|\\vec b|^2 - |\\vec b|^2 = 3|\\vec b|^2 = 27$. So $|\\vec b|^2 = 9$ and $|\\vec b| = 3$. Answer: (1) $3$",
+  "tag": "vectors-and-three-dimensional-geometry/vectors",
+  "seen_key": 1
+ },
+ "20": {
+  "stem": "If $\\tan^{-1}\\left(\\dfrac{2}{3^{-x} + 1}\\right) = \\cot^{-1}\\left(\\dfrac{3}{3^x + 1}\\right)$, then which one of the following is true ?",
+  "options": [
+   "There is no real value of $x$ satisfying the above equation.",
+   "There is one positive and one negative real value of $x$ satisfying the above equation.",
+   "There are two real positive values of $x$ satisfying the above equation.",
+   "There are two real negative values of $x$ satisfying the above equation."
+  ],
+  "explanation": "Since $\\cot^{-1} z = \\tan^{-1}(1/z)$ for $z > 0$, the right side is $\\tan^{-1}\\frac{3^x + 1}{3}$. Put $u = 3^x > 0$: the left argument is $\\frac{2}{u^{-1} + 1} = \\frac{2u}{u + 1}$, so $\\frac{2u}{u + 1} = \\frac{u + 1}{3}$, i.e. $u^2 - 4u + 1 = 0$ and $u = 2 \\pm \\sqrt{3}$. Both are positive, giving $x = \\log_3(2 + \\sqrt3) > 0$ and $x = \\log_3(2 - \\sqrt3) = -\\log_3(2 + \\sqrt3) < 0$. Answer: (2) There is one positive and one negative real value of $x$ satisfying the above equation.",
+  "tag": "relations-and-functions/inverse-trigonometric-functions",
+  "seen_key": 2
+ },
+ "21": {
+  "stem": "If $A$, $B$ and $C$ are three singular matrices given by $A = \\begin{bmatrix} 1 & 4 \\\\ 3 & 2a \\end{bmatrix}$, $B = \\begin{bmatrix} 3b & 5 \\\\ a & 2 \\end{bmatrix}$ and $C = \\begin{bmatrix} a + b + c & c + 1 \\\\ a + c & c \\end{bmatrix}$, then the value of $abc$ is :",
+  "options": [
+   "$15$",
+   "$30$",
+   "$45$",
+   "$90$"
+  ],
+  "explanation": "$|A| = 2a - 12 = 0$ gives $a = 6$. $|B| = 6b - 5a = 0$ gives $b = 5$. $|C| = (a + b + c)c - (c + 1)(a + c) = bc - a - c = 0$, so $c(b - 1) = a$ and $c = \\frac{6}{4} = \\frac{3}{2}$. Then $abc = 6 \\cdot 5 \\cdot \\frac{3}{2} = 45$. Answer: (3) $45$",
+  "tag": "algebra/determinants",
+  "seen_key": 3
+ },
+ "22": {
+  "stem": "The value of the integral $\\displaystyle\\int_{\\log_e 2}^{\\log_e 3} \\frac{e^{2x} - 1}{e^{2x} + 1}\\,dx$ is :",
+  "options": [
+   "$\\log_e 3$",
+   "$\\log_e 4 - \\log_e 3$",
+   "$\\log_e 9 - \\log_e 4$",
+   "$\\log_e 3 - \\log_e 2$"
+  ],
+  "explanation": "$\\frac{e^{2x} - 1}{e^{2x} + 1} = -1 + \\frac{2e^{2x}}{e^{2x} + 1}$, whose antiderivative is $-x + \\log_e(e^{2x} + 1)$. At $x = \\log_e 3$ this is $-\\log_e 3 + \\log_e 10$, and at $x = \\log_e 2$ it is $-\\log_e 2 + \\log_e 5$. The difference is $\\log_e\\frac{10}{3} - \\log_e\\frac{5}{2} = \\log_e\\frac{4}{3}$. Answer: (2) $\\log_e 4 - \\log_e 3$",
+  "tag": "calculus/integrals",
+  "seen_key": 2
+ },
+ "23": {
+  "stem": "If $\\vec a$, $\\vec b$ and $\\vec c$ are three vectors such that $\\vec a + \\vec b + \\vec c = \\vec 0$, where $\\vec a$ and $\\vec b$ are unit vectors and $|\\vec c| = 2$, then the angle between the vectors $\\vec b$ and $\\vec c$ is :",
+  "options": [
+   "$60^\\circ$",
+   "$90^\\circ$",
+   "$120^\\circ$",
+   "$180^\\circ$"
+  ],
+  "explanation": "From $\\vec c = -(\\vec a + \\vec b)$, $4 = |\\vec a + \\vec b|^2 = 2 + 2\\,\\vec a\\cdot\\vec b$, so $\\vec a\\cdot\\vec b = 1$ and $\\vec a = \\vec b$ (both unit vectors). Then $\\vec c = -2\\vec b$, so $\\vec b$ and $\\vec c$ point in opposite directions. Answer: (4) $180^\\circ$",
+  "tag": "vectors-and-three-dimensional-geometry/vectors",
+  "seen_key": 4
+ },
+ "24": {
+  "stem": "Let $[x]$ denote the greatest integer function. Then match List-I with List-II :\n\n| | List-I | | List-II |\n|---|---|---|---|\n| (A) | $\\lvert x - 1\\rvert + \\lvert x - 2\\rvert$ | (I) | is differentiable everywhere except at $x = 0$ |\n| (B) | $x - \\lvert x\\rvert$ | (II) | is continuous everywhere |\n| (C) | $x - [x]$ | (III) | is not differentiable at $x = 1$ |\n| (D) | $x\\lvert x\\rvert$ | (IV) | is differentiable at $x = 1$ |\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
+   "(A) - (I), (B) - (III), (C) - (II), (D) - (IV)",
+   "(A) - (II), (B) - (I), (C) - (III), (D) - (IV)",
+   "(A) - (II), (B) - (IV), (C) - (III), (D) - (I)"
+  ],
+  "explanation": "(A) $|x-1| + |x-2|$ is continuous everywhere (II). (B) $x - |x|$ equals $0$ for $x \\ge 0$ and $2x$ for $x < 0$, so it is differentiable everywhere except $x = 0$ (I). (C) $x - [x]$ is discontinuous at every integer, so it is not differentiable at $x = 1$ (III). (D) $x|x|$ has derivative $2|x|$, so it is differentiable at $x = 1$ (IV). Answer: (3) (A) - (II), (B) - (I), (C) - (III), (D) - (IV)",
+  "tag": "calculus/continuity-and-differentiability",
+  "seen_key": 3
+ },
+ "25": {
+  "stem": "The rate of change (in $\\text{cm}^2/\\text{s}$) of the total surface area of a hemisphere with respect to radius $r$ at $r = \\sqrt[3]{1.331}\\ \\text{cm}$ is :",
+  "options": [
+   "$66\\pi$",
+   "$6.6\\pi$",
+   "$3.3\\pi$",
+   "$4.4\\pi$"
+  ],
+  "explanation": "The total surface area of a hemisphere is $S = 3\\pi r^2$ (curved part $2\\pi r^2$ plus base $\\pi r^2$), so $\\frac{dS}{dr} = 6\\pi r$. With $r = \\sqrt[3]{1.331} = 1.1$, $\\frac{dS}{dr} = 6.6\\pi$. Answer: (2) $6.6\\pi$",
+  "tag": "calculus/applications-of-derivatives",
+  "seen_key": 2
+ },
+ "26": {
+  "stem": "The area of the region bounded by the lines $\\dfrac{x}{7\\sqrt{3}\\,a} + \\dfrac{y}{b} = 4$, $x = 0$ and $y = 0$ is :",
+  "options": [
+   "$56\\sqrt{3}\\,ab$",
+   "$56a$",
+   "$\\frac{ab}{2}$",
+   "$3ab$"
+  ],
+  "explanation": "The intercepts are $x = 4 \\cdot 7\\sqrt3\\,a = 28\\sqrt3\\,a$ and $y = 4b$. The area is $\\frac{1}{2} \\cdot 28\\sqrt3\\,a \\cdot 4b = 56\\sqrt3\\,ab$. Answer: (1) $56\\sqrt3\\,ab$",
+  "tag": "calculus/applications-of-the-integrals",
+  "seen_key": 1
+ },
+ "27": {
+  "stem": "If $A$ is a square matrix and $I$ is an identity matrix such that $A^2 = A$, then $A(I - 2A)^3 + 2A^3$ is equal to :",
+  "options": [
+   "$I + A$",
+   "$I + 2A$",
+   "$I - A$",
+   "$A$"
+  ],
+  "explanation": "$(I - 2A)^2 = I - 4A + 4A^2 = I - 4A + 4A = I$, so $(I - 2A)^3 = I - 2A$. Also $A^3 = A$. Then $A(I - 2A) = A - 2A^2 = -A$, and $2A^3 = 2A$, so the total is $-A + 2A = A$. Answer: (4) $A$",
+  "tag": "algebra/matrices",
+  "seen_key": 4
+ },
+ "28": {
+  "stem": "Match List-I with List-II :\n\n| | List-I | | List-II |\n|---|---|---|---|\n| (A) | Integrating factor of $x\\,dy - (y + 2x^2)\\,dx = 0$ | (I) | $\\frac{1}{x}$ |\n| (B) | Integrating factor of $(2x^2 - 3y)\\,dx = x\\,dy$ | (II) | $x$ |\n| (C) | Integrating factor of $(2y + 3x^2)\\,dx + x\\,dy = 0$ | (III) | $x^2$ |\n| (D) | Integrating factor of $2x\\,dy + (3x^3 + 2y)\\,dx = 0$ | (IV) | $x^3$ |\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(A) - (I), (B) - (III), (C) - (IV), (D) - (II)",
+   "(A) - (I), (B) - (IV), (C) - (III), (D) - (II)",
+   "(A) - (II), (B) - (I), (C) - (III), (D) - (IV)",
+   "(A) - (III), (B) - (IV), (C) - (II), (D) - (I)"
+  ],
+  "explanation": "(A) $\\frac{dy}{dx} - \\frac{y}{x} = 2x$, so the integrating factor is $e^{\\int -1/x\\,dx} = \\frac{1}{x}$ (I). (B) $\\frac{dy}{dx} + \\frac{3y}{x} = 2x$, so it is $e^{3\\log_e x} = x^3$ (IV). (C) $\\frac{dy}{dx} + \\frac{2y}{x} = -3x$, so it is $x^2$ (III). (D) $\\frac{dy}{dx} + \\frac{y}{x} = -\\frac{3x^2}{2}$, so it is $x$ (II). Answer: (2) (A) - (I), (B) - (IV), (C) - (III), (D) - (II)",
+  "tag": "calculus/differential-equations",
+  "seen_key": 2
+ },
+ "29": {
+  "stem": "If the function $f : \\mathbb{N} \\to \\mathbb{N}$ is defined as $f(n) = \\begin{cases} n - 1, & \\text{if } n \\text{ is even} \\\\ n + 1, & \\text{if } n \\text{ is odd} \\end{cases}$, then\n\n(A) $f$ is injective\n\n(B) $f$ is into\n\n(C) $f$ is surjective\n\n(D) $f$ is invertible\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(B) only",
+   "(A), (B) and (D) only",
+   "(A) and (C) only",
+   "(A), (C) and (D) only"
+  ],
+  "explanation": "$f$ swaps $1 \\leftrightarrow 2$, $3 \\leftrightarrow 4$, $5 \\leftrightarrow 6$, and so on, so it is a bijection of $\\mathbb{N}$ and is its own inverse. Hence $f$ is injective, surjective and invertible, while \"into\" is false because $f$ is onto. Answer: (4) (A), (C) and (D) only",
+  "tag": "relations-and-functions/relations-and-functions",
+  "seen_key": 4
+ },
+ "30": {
+  "stem": "$\\displaystyle\\int_0^{\\pi/2} \\frac{1 - \\cot x}{\\operatorname{cosec}\\,x + \\cos x}\\,dx =$",
+  "options": [
+   "$0$",
+   "$\\frac{\\pi}{4}$",
+   "$\\infty$",
+   "$\\frac{\\pi}{12}$"
+  ],
+  "explanation": "Multiplying numerator and denominator by $\\sin x$, the integrand becomes $\\frac{\\sin x - \\cos x}{1 + \\sin x\\cos x}$. Under $x \\to \\frac{\\pi}{2} - x$ the numerator changes sign while the denominator is unchanged, so the integral equals its own negative and is $0$. Answer: (1) $0$",
+  "tag": "calculus/integrals",
+  "seen_key": 1
+ },
+ "31": {
+  "stem": "If the random variable $X$ has the following distribution :\n\n| $X$ | $0$ | $1$ | $2$ | otherwise |\n|---|---|---|---|---|\n| $P(X)$ | $k$ | $2k$ | $3k$ | $0$ |\n\nMatch List-I with List-II :\n\n| | List-I | | List-II |\n|---|---|---|---|\n| (A) | $k$ | (I) | $\\frac{5}{6}$ |\n| (B) | $P(X < 2)$ | (II) | $\\frac{4}{3}$ |\n| (C) | $E(X)$ | (III) | $\\frac{1}{2}$ |\n| (D) | $P(1 \\le X \\le 2)$ | (IV) | $\\frac{1}{6}$ |\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
+   "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+   "(A) - (I), (B) - (II), (C) - (IV), (D) - (III)",
+   "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)"
+  ],
+  "explanation": "The probabilities sum to $1$, so $6k = 1$ and $k = \\frac{1}{6}$ (A is IV). $P(X < 2) = k + 2k = 3k = \\frac{1}{2}$ (B is III). $E(X) = 0 + 2k + 6k = 8k = \\frac{4}{3}$ (C is II). $P(1 \\le X \\le 2) = 2k + 3k = 5k = \\frac{5}{6}$ (D is I). Answer: (2) (A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+  "tag": "probability-distributions/find-probability-distribution-of-discrete-random",
+  "seen_key": 2
+ },
+ "32": {
+  "stem": "For a square matrix $A_{n\\times n}$,\n\n(A) $|\\operatorname{adj} A| = |A|^{n-1}$\n\n(B) $|A| = |\\operatorname{adj} A|^{n-1}$\n\n(C) $A(\\operatorname{adj} A) = |A|$\n\n(D) $|A^{-1}| = \\dfrac{1}{|A|}$\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(B) and (D) only",
+   "(A) and (D) only",
+   "(A), (C) and (D) only",
+   "(B), (C) and (D) only"
+  ],
+  "explanation": "(A) is true. (B) is false: $|\\operatorname{adj}A|^{n-1} = |A|^{(n-1)^2}$, which is not $|A|$ in general. (C) is false: $A(\\operatorname{adj}A) = |A|\\,I$, the scalar matrix, not the number $|A|$. (D) is true since $|A|\\,|A^{-1}| = 1$. Answer: (2) (A) and (D) only",
+  "tag": "algebra/determinants",
+  "seen_key": 2
+ },
+ "33": {
+  "stem": "The matrix $\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$ is a :\n\n(A) scalar matrix\n\n(B) diagonal matrix\n\n(C) skew-symmetric matrix\n\n(D) symmetric matrix\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(A), (B) and (D) only",
+   "(A), (B) and (C) only",
+   "(A), (B), (C) and (D)",
+   "(B), (C) and (D) only"
+  ],
+  "explanation": "The $3\\times 3$ identity matrix is scalar (A), diagonal (B) and symmetric (D). It is not skew-symmetric (C), because its diagonal entries are non-zero. Answer: (1) (A), (B) and (D) only",
+  "tag": "algebra/matrices",
+  "seen_key": 1
+ },
+ "34": {
+  "stem": "The feasible region represented by the constraints $4x + y \\ge 80$, $x + 5y \\ge 115$, $3x + 2y \\le 150$, $x, y \\ge 0$ of an LPP is\n\n[[FIG1]]",
+  "options": [
+   "Region A",
+   "Region B",
+   "Region C",
+   "Region D"
+  ],
+  "explanation": "The region is bounded by $4x + y \\ge 80$, $x + 5y \\ge 115$ and $3x + 2y \\le 150$. Its corners are $(2, 72)$ (where $4x + y = 80$ meets $3x + 2y = 150$), $(15, 20)$ (where $4x + y = 80$ meets $x + 5y = 115$) and $(40, 15)$ (where $x + 5y = 115$ meets $3x + 2y = 150$). This triangle is the dashed region C. Answer: (3) Region C",
+  "tag": "linear-programming/graphical-method-of-solution-for-problems-in-two",
+  "seen_key": 3
+ },
+ "35": {
+  "stem": "The area of the region enclosed between the curves $4x^2 = y$ and $y = 4$ is :",
+  "options": [
+   "$16$ sq. units",
+   "$\\frac{32}{3}$ sq. units",
+   "$\\frac{8}{3}$ sq. units",
+   "$\\frac{16}{3}$ sq. units"
+  ],
+  "explanation": "The curves meet where $4x^2 = 4$, i.e. $x = \\pm 1$. The area is $\\int_{-1}^{1}(4 - 4x^2)\\,dx = 2\\left[4x - \\frac{4x^3}{3}\\right]_0^1 = 2 \\cdot \\frac{8}{3} = \\frac{16}{3}$. Answer: (4) $\\frac{16}{3}$ sq. units",
+  "tag": "calculus/applications-of-the-integrals",
+  "seen_key": 4
+ },
+ "36": {
+  "stem": "$\\displaystyle\\int e^x\\left(\\frac{2x + 1}{2\\sqrt{x}}\\right)dx =$",
+  "options": [
+   "$\\frac{1}{2\\sqrt{x}}e^x + C$",
+   "$-e^x\\sqrt{x} + C$",
+   "$-\\frac{1}{2\\sqrt{x}}e^x + C$",
+   "$e^x\\sqrt{x} + C$"
+  ],
+  "explanation": "$\\frac{2x + 1}{2\\sqrt x} = \\sqrt{x} + \\frac{1}{2\\sqrt{x}}$, and $\\frac{d}{dx}\\sqrt{x} = \\frac{1}{2\\sqrt{x}}$. So the integrand is $e^x(f + f')$ with $f = \\sqrt{x}$, and $\\int e^x(f + f')\\,dx = e^x f + C$. Answer: (4) $e^x\\sqrt{x} + C$",
+  "tag": "calculus/integrals",
+  "seen_key": 4
+ },
+ "37": {
+  "stem": "If $f(x)$, defined by $f(x) = \\begin{cases} kx + 1, & x \\le \\pi \\\\ \\cos x, & x > \\pi \\end{cases}$ is continuous at $x = \\pi$, then the value of $k$ is :",
+  "options": [
+   "$0$",
+   "$\\pi$",
+   "$\\frac{2}{\\pi}$",
+   "$-\\frac{2}{\\pi}$"
+  ],
+  "explanation": "Continuity at $x = \\pi$ needs $k\\pi + 1 = \\cos\\pi = -1$, so $k\\pi = -2$ and $k = -\\frac{2}{\\pi}$. Answer: (4) $-\\frac{2}{\\pi}$",
+  "tag": "calculus/continuity-and-differentiability",
+  "seen_key": 4
+ },
+ "38": {
+  "stem": "If $P = \\begin{bmatrix} -1 \\\\ 2 \\\\ 1 \\end{bmatrix}$ and $Q = \\begin{bmatrix} 2 & -4 & 1 \\end{bmatrix}$ are two matrices, then $(PQ)'$ will be :",
+  "options": [
+   "$\\begin{bmatrix} 4 & 5 & 7 \\\\ -3 & -3 & 0 \\\\ 0 & -3 & -2 \\end{bmatrix}$",
+   "$\\begin{bmatrix} -2 & 4 & 2 \\\\ 4 & -8 & -4 \\\\ -1 & 2 & 1 \\end{bmatrix}$",
+   "$\\begin{bmatrix} 5 & 5 & 2 \\\\ 7 & 6 & 7 \\\\ -9 & -7 & 0 \\end{bmatrix}$",
+   "$\\begin{bmatrix} -2 & 4 & 8 \\\\ 7 & 5 & 7 \\\\ -8 & -2 & 6 \\end{bmatrix}$"
+  ],
+  "explanation": "$PQ$ is a $3\\times 3$ matrix whose $i$-th row is $P_i \\cdot Q$: the rows are $[-2, 4, -1]$, $[4, -8, 2]$ and $[2, -4, 1]$. Transposing gives $(PQ)' = \\begin{bmatrix} -2 & 4 & 2 \\\\ 4 & -8 & -4 \\\\ -1 & 2 & 1 \\end{bmatrix}$. Answer: (2)",
+  "tag": "algebra/matrices",
+  "seen_key": 2
+ },
+ "39": {
+  "stem": "Let $\\Delta = \\begin{vmatrix} 1 & \\cos x & 1 \\\\ -\\cos x & 1 & \\cos x \\\\ -1 & -\\cos x & 1 \\end{vmatrix}$. Then\n\n(A) $\\Delta = 2(1 - \\cos^2 x)$\n\n(B) $\\Delta = 2(2 - \\sin^2 x)$\n\n(C) Minimum value of $\\Delta$ is $2$\n\n(D) Maximum value of $\\Delta$ is $4$\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(A), (C) and (D) only",
+   "(A), (B) and (C) only",
+   "(A), (B), (C) and (D)",
+   "(B), (C) and (D) only"
+  ],
+  "explanation": "With $c = \\cos x$, expanding along the first row gives $\\Delta = (1 + c^2) + 0 + (c^2 + 1) = 2(1 + c^2) = 2(2 - \\sin^2 x)$. So (B) is true and (A) is false. As $0 \\le c^2 \\le 1$, $\\Delta$ ranges over $[2, 4]$, so (C) and (D) are true. Answer: (4) (B), (C) and (D) only",
+  "tag": "algebra/determinants",
+  "seen_key": 4
+ },
+ "40": {
+  "stem": "$f(x) = \\sin x + \\frac{1}{2}\\cos 2x$ in $\\left[0, \\frac{\\pi}{2}\\right]$\n\n(A) $f'(x) = \\cos x - \\sin 2x$\n\n(B) The critical points of the function are $x = \\frac{\\pi}{6}$ and $x = \\frac{\\pi}{2}$\n\n(C) The minimum value of the function is $2$\n\n(D) The maximum value of the function is $\\frac{3}{4}$\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(A), (B) and (D) only",
+   "(A), (B) and (C) only",
+   "(A), (B), (C) and (D)",
+   "(B), (C) and (D) only"
+  ],
+  "explanation": "$f'(x) = \\cos x - \\sin 2x = \\cos x(1 - 2\\sin x)$, so (A) is true. Its zeros in $\\left[0, \\frac{\\pi}{2}\\right]$ are $x = \\frac{\\pi}{6}$ and $x = \\frac{\\pi}{2}$, so (B) is true. The values are $f(0) = \\frac{1}{2}$, $f\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{2} + \\frac{1}{4} = \\frac{3}{4}$ and $f\\left(\\frac{\\pi}{2}\\right) = 1 - \\frac{1}{2} = \\frac{1}{2}$. The minimum is $\\frac{1}{2}$, so (C) is false, and the maximum is $\\frac{3}{4}$, so (D) is true. Answer: (1) (A), (B) and (D) only",
+  "tag": "calculus/applications-of-derivatives",
+  "seen_key": 1
+ },
+ "41": {
+  "stem": "The direction cosines of the line which is perpendicular to the lines with direction ratios $1, -2, -2$ and $0, 2, 1$ are :",
+  "options": [
+   "$\\frac{2}{3}, -\\frac{1}{3}, \\frac{2}{3}$",
+   "$-\\frac{2}{3}, -\\frac{1}{3}, \\frac{2}{3}$",
+   "$\\frac{2}{3}, -\\frac{1}{3}, -\\frac{2}{3}$",
+   "$\\frac{2}{3}, \\frac{1}{3}, \\frac{2}{3}$"
+  ],
+  "explanation": "The required direction is the cross product $(1, -2, -2) \\times (0, 2, 1) = (2, -1, 2)$, which has magnitude $3$. Its direction cosines are $\\left(\\frac{2}{3}, -\\frac{1}{3}, \\frac{2}{3}\\right)$. Answer: (1) $\\frac{2}{3}, -\\frac{1}{3}, \\frac{2}{3}$",
+  "tag": "vectors-and-three-dimensional-geometry/three-dimensional-geometry",
+  "seen_key": 1
+ },
+ "42": {
+  "stem": "Let $X$ denote the number of hours you play during a randomly selected day. The probability that $X$ can take values $x$ has the following form, where $c$ is some constant.\n\n$P(X = x) = \\begin{cases} 0.1, & x = 0 \\\\ cx, & x = 1 \\text{ or } x = 2 \\\\ c(5 - x), & x = 3 \\text{ or } x = 4 \\\\ 0, & \\text{otherwise} \\end{cases}$\n\nMatch List-I with List-II :\n\n| | List-I | | List-II |\n|---|---|---|---|\n| (A) | $c$ | (I) | $0.75$ |\n| (B) | $P(X \\le 2)$ | (II) | $0.3$ |\n| (C) | $P(X = 2)$ | (III) | $0.55$ |\n| (D) | $P(X \\ge 2)$ | (IV) | $0.15$ |\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
+   "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+   "(A) - (I), (B) - (II), (C) - (IV), (D) - (III)",
+   "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)"
+  ],
+  "explanation": "The total probability is $0.1 + c + 2c + 2c + c = 0.1 + 6c = 1$, so $c = 0.15$ (A is IV). $P(X \\le 2) = 0.1 + 0.15 + 0.30 = 0.55$ (B is III). $P(X = 2) = 2c = 0.30$ (C is II). $P(X \\ge 2) = 1 - P(X \\le 1) = 1 - 0.25 = 0.75$ (D is I). Answer: (2) (A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+  "tag": "probability-distributions/find-probability-distribution-of-discrete-random",
+  "seen_key": 2
+ },
+ "43": {
+  "stem": "If $\\sin y = x\\sin(a + y)$, then $\\dfrac{dy}{dx}$ is :",
+  "options": [
+   "$\\frac{\\sin^2 a}{\\sin(a + y)}$",
+   "$\\frac{\\sin(a + y)}{\\sin^2 a}$",
+   "$\\frac{\\sin(a + y)}{\\sin a}$",
+   "$\\frac{\\sin^2(a + y)}{\\sin a}$"
+  ],
+  "explanation": "$x = \\dfrac{\\sin y}{\\sin(a + y)}$, so $\\dfrac{dx}{dy} = \\dfrac{\\cos y\\sin(a + y) - \\sin y\\cos(a + y)}{\\sin^2(a + y)} = \\dfrac{\\sin a}{\\sin^2(a + y)}$. Therefore $\\dfrac{dy}{dx} = \\dfrac{\\sin^2(a + y)}{\\sin a}$. Answer: (4) $\\frac{\\sin^2(a+y)}{\\sin a}$",
+  "tag": "calculus/continuity-and-differentiability",
+  "seen_key": 4
+ },
+ "44": {
+  "stem": "The unit vector perpendicular to each of the vectors $\\vec a + \\vec b$ and $\\vec a - \\vec b$, where $\\vec a = \\hat i + \\hat j + \\hat k$ and $\\vec b = \\hat i + 2\\hat j + 3\\hat k$, is :",
+  "options": [
+   "$\\frac{1}{\\sqrt6}\\hat i + \\frac{2}{\\sqrt6}\\hat j + \\frac{1}{\\sqrt6}\\hat k$",
+   "$-\\frac{1}{\\sqrt6}\\hat i + \\frac{1}{\\sqrt6}\\hat j - \\frac{1}{\\sqrt6}\\hat k$",
+   "$-\\frac{1}{\\sqrt6}\\hat i + \\frac{2}{\\sqrt6}\\hat j + \\frac{2}{\\sqrt6}\\hat k$",
+   "$-\\frac{1}{\\sqrt6}\\hat i + \\frac{2}{\\sqrt6}\\hat j - \\frac{1}{\\sqrt6}\\hat k$"
+  ],
+  "explanation": "$\\vec a + \\vec b = (2, 3, 4)$ and $\\vec a - \\vec b = (0, -1, -2)$. Their cross product is $(2, 3, 4) \\times (0, -1, -2) = (-2, 4, -2)$, with magnitude $\\sqrt{24} = 2\\sqrt6$. The unit vector is $\\frac{(-2, 4, -2)}{2\\sqrt6} = -\\frac{1}{\\sqrt6}\\hat i + \\frac{2}{\\sqrt6}\\hat j - \\frac{1}{\\sqrt6}\\hat k$. Answer: (4)",
+  "tag": "vectors-and-three-dimensional-geometry/vectors",
+  "seen_key": 4
+ },
+ "45": {
+  "stem": "The distance between the lines $\\vec r = \\hat i - 2\\hat j + 3\\hat k + \\lambda(2\\hat i + 3\\hat j + 6\\hat k)$ and $\\vec r = 3\\hat i - 2\\hat j + \\hat k + \\mu(4\\hat i + 6\\hat j + 12\\hat k)$ is :",
+  "options": [
+   "$\\frac{\\sqrt{28}}{7}$",
+   "$\\frac{\\sqrt{199}}{7}$",
+   "$\\frac{\\sqrt{328}}{7}$",
+   "$\\frac{\\sqrt{421}}{7}$"
+  ],
+  "explanation": "The lines are parallel, with common direction $\\vec d = (2, 3, 6)$, $|\\vec d| = 7$. Joining the points $(1, -2, 3)$ and $(3, -2, 1)$ gives $\\vec w = (2, 0, -2)$. Then $\\vec w \\times \\vec d = (6, -16, 6)$, of magnitude $\\sqrt{328}$. The distance is $\\frac{\\sqrt{328}}{7}$. Answer: (3) $\\frac{\\sqrt{328}}{7}$",
+  "tag": "vectors-and-three-dimensional-geometry/three-dimensional-geometry",
+  "seen_key": 3
+ },
+ "46": {
+  "stem": "If $f(x) = 2\\left(\\tan^{-1}(e^x) - \\dfrac{\\pi}{4}\\right)$, then $f(x)$ is :",
+  "options": [
+   "even and is strictly increasing in $(0, \\infty)$",
+   "even and is strictly decreasing in $(0, \\infty)$",
+   "odd and is strictly increasing in $(-\\infty, \\infty)$",
+   "odd and is strictly decreasing in $(-\\infty, \\infty)$"
+  ],
+  "explanation": "Since $\\tan^{-1}(e^{-x}) = \\frac{\\pi}{2} - \\tan^{-1}(e^x)$, we get $f(-x) = -f(x)$, so $f$ is odd. Also $f'(x) = \\dfrac{2e^x}{1 + e^{2x}} > 0$ for all $x$, so $f$ is strictly increasing on $(-\\infty, \\infty)$. Answer: (3) odd and is strictly increasing in $(-\\infty, \\infty)$",
+  "tag": "relations-and-functions/inverse-trigonometric-functions",
+  "seen_key": 3
+ },
+ "47": {
+  "stem": "For the differential equation $(x\\log_e x)\\,dy = (\\log_e x - y)\\,dx$\n\n(A) Degree of the given differential equation is $1$.\n\n(B) It is a homogeneous differential equation.\n\n(C) Solution is $2y\\log_e x + A = (\\log_e x)^2$, where $A$ is an arbitrary constant\n\n(D) Solution is $2y\\log_e x + A = \\log_e(\\log_e x)$, where $A$ is an arbitrary constant\n\nChoose the correct answer from the options given below :",
+  "options": [
+   "(A) and (C) only",
+   "(A), (B) and (C) only",
+   "(A), (B) and (D) only",
+   "(A) and (D) only"
+  ],
+  "explanation": "The equation is linear in $y$ with degree $1$, so (A) is true. It is not homogeneous because of the $\\log_e x$ terms, so (B) is false. Put $t = \\log_e x$: then $\\frac{dy}{dt} + \\frac{y}{t} = 1$, with integrating factor $t$, so $ty = \\frac{t^2}{2} + C$, i.e. $2y\\log_e x = (\\log_e x)^2 + C'$. This is (C) (with $A = -C'$), and (D) is false. Answer: (1) (A) and (C) only",
+  "tag": "calculus/differential-equations",
+  "seen_key": 1
+ },
+ "48": {
+  "stem": "There are two bags. Bag-1 contains $4$ white and $6$ black balls and Bag-2 contains $5$ white and $5$ black balls. A die is rolled, if it shows a number divisible by $3$, a ball is drawn from Bag-1, else a ball is drawn from Bag-2. If the ball drawn is not black in colour, the probability that it was not drawn from Bag-2 is :",
+  "options": [
+   "$\\frac{4}{9}$",
+   "$\\frac{3}{8}$",
+   "$\\frac{2}{7}$",
+   "$\\frac{4}{19}$"
+  ],
+  "explanation": "A die shows a multiple of $3$ with probability $\\frac{1}{3}$ (Bag-1) and otherwise with probability $\\frac{2}{3}$ (Bag-2). P(Bag-1 and not black) $= \\frac{1}{3}\\cdot\\frac{4}{10} = \\frac{2}{15}$. P(Bag-2 and not black) $= \\frac{2}{3}\\cdot\\frac{5}{10} = \\frac{1}{3} = \\frac{5}{15}$. So the required probability is $\\frac{2/15}{2/15 + 5/15} = \\frac{2}{7}$. Answer: (3) $\\frac{2}{7}$",
+  "tag": "probability/baye-s-theorem",
+  "seen_key": 3
+ },
+ "49": {
+  "stem": "Which of the following *cannot* be the direction ratios of the straight line $\\dfrac{x - 3}{2} = \\dfrac{2 - y}{3} = \\dfrac{z + 4}{-1}$ ?",
+  "options": [
+   "$2, -3, -1$",
+   "$-2, 3, 1$",
+   "$2, 3, -1$",
+   "$6, -9, -3$"
+  ],
+  "explanation": "Writing the line as $\\dfrac{x - 3}{2} = \\dfrac{y - 2}{-3} = \\dfrac{z + 4}{-1}$, its direction ratios are proportional to $2, -3, -1$. The options $2, -3, -1$; $-2, 3, 1$ and $6, -9, -3$ are all multiples of $(2, -3, -1)$, but $2, 3, -1$ is not. Answer: (3) $2, 3, -1$",
+  "tag": "vectors-and-three-dimensional-geometry/three-dimensional-geometry",
+  "seen_key": 3
+ },
+ "50": {
+  "stem": "Which one of the following represents the correct feasible region determined by the following constraints of an LPP ?\n\n$x + y \\ge 10$, $2x + 2y \\le 25$, $x \\ge 0$, $y \\ge 0$",
+  "options": [
+   "[[FIG1]]",
+   "[[FIG2]]",
+   "[[FIG3]]",
+   "[[FIG4]]"
+  ],
+  "explanation": "The feasible region is the strip in the first quadrant between the parallel lines $x + y = 10$ and $x + y = 12.5$, including both boundary lines. Only picture option 3 shows a bounded strip of this kind between two parallel lines in the first quadrant. Answer: (3) the strip between the two parallel lines (picture option 3)",
+  "tag": "linear-programming/graphical-method-of-solution-for-problems-in-two",
+  "seen_key": 3
+ }
+}

@@ -1,0 +1,604 @@
+{
+ "1": {
+  "stem": "The transfer of integral number of $\\underline{\\hspace{2cm}}$ is one of the evidence of quantization of electric charge.",
+  "options": [
+   "photons",
+   "nuclei",
+   "electrons",
+   "neutrons"
+  ],
+  "explanation": "Electric charge is quantized: every charge is an integral multiple of the elementary charge $e$, which appears when a whole number of electrons is gained or lost. Photons and neutrons carry no charge and nuclei are not the carriers transferred in ordinary charging. Answer: (3) electrons",
+  "tag": "electrostatics/electric-charges-conservation-of-charge-coulomb",
+  "seen_key": 3
+ },
+ "2": {
+  "stem": "When a slab of insulating material $4\\,\\mathrm{mm}$ thick is introduced between the plates of a parallel plate capacitor of separation $4\\,\\mathrm{mm}$, it is found that the distance between the plates has to be increased by $3.2\\,\\mathrm{mm}$ to restore the capacity to its original value. The dielectric constant of the material is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$2$",
+   "$5$",
+   "$3$",
+   "$7$"
+  ],
+  "explanation": "With a slab of thickness $t$ and dielectric constant $K$ in a gap $d$, the capacitance is $\\varepsilon_0 A/(d - t + t/K)$. The new separation is $4 + 3.2 = 7.2\\,\\mathrm{mm}$, and the effective gap must equal the original $4\\,\\mathrm{mm}$: $7.2 - 4 + 4/K = 4$, so $4/K = 0.8$ and $K = 5$. Answer: (2) $5$",
+  "tag": "electrostatics/conductors-and-insulators-free-charges-and-bound",
+  "seen_key": 2
+ },
+ "3": {
+  "stem": "A copper ball of density $8.0\\,\\mathrm{g/cc}$ and $1\\,\\mathrm{cm}$ in diameter is immersed in oil of density $0.8\\,\\mathrm{g/cc}$. The charge on the ball if it remains just suspended in oil in an electric field of intensity $600\\pi\\,\\mathrm{V/m}$ acting in the upward direction is $\\underline{\\hspace{2cm}}$. (Take $g = 10\\,\\mathrm{m/s^2}$)",
+  "options": [
+   "$2\\times10^{-6}\\,\\mathrm{C}$",
+   "$2\\times10^{-5}\\,\\mathrm{C}$",
+   "$1\\times10^{-5}\\,\\mathrm{C}$",
+   "$1\\times10^{-6}\\,\\mathrm{C}$"
+  ],
+  "explanation": "Volume $V = \\frac{4}{3}\\pi(0.005\\,\\mathrm{m})^3 = 5.24\\times10^{-7}\\,\\mathrm{m^3}$. For suspension $qE = (\\rho_{ball}-\\rho_{oil})Vg = (8000-800)(5.24\\times10^{-7})(10) \\approx 3.77\\times10^{-2}\\,\\mathrm{N}$. With $E = 600\\pi \\approx 1885\\,\\mathrm{V/m}$, $q \\approx 2\\times10^{-5}\\,\\mathrm{C}$; the field points up while the net weight points down, so the charge is positive. Answer: (2) $2\\times10^{-5}\\,\\mathrm{C}$",
+  "tag": "electrostatics/electric-field-electric-field-lines-electric-fie",
+  "seen_key": 2
+ },
+ "4": {
+  "stem": "A metal wire is subjected to a constant potential difference. When the temperature of the metal wire increases, the drift velocity of the electron in it $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "increases, thermal velocity of the electrons decreases",
+   "decreases, thermal velocity of the electrons decreases",
+   "increases, thermal velocity of the electrons increases",
+   "decreases, thermal velocity of the electrons increases"
+  ],
+  "explanation": "Resistance of a metal rises with temperature, so at constant potential difference the current $I = V/R$ falls. Drift velocity $v_d = I/(neA)$ therefore decreases. Thermal (random) speed of the electrons grows with temperature. Answer: (4) decreases, thermal velocity of the electrons increases",
+  "tag": "current-electricity/electric-current-flow-of-electric-charges-in-a",
+  "seen_key": 4
+ },
+ "5": {
+  "stem": "For the given mixed combination of resistors calculate the total resistance between points $A$ and $B$.\n\n[[FIG1]]",
+  "options": [
+   "$9\\,\\Omega$",
+   "$18\\,\\Omega$",
+   "$4\\,\\Omega$",
+   "$14\\,\\Omega$"
+  ],
+  "explanation": "The $8\\,\\Omega$ wire joins the two middle nodes in parallel with the apex path $4\\,\\Omega + 4\\,\\Omega$, giving $8 \\parallel 8 = 4\\,\\Omega$ between them. The middle nodes then form a chain of $4 + 4 + 4 = 12\\,\\Omega$ from the left bottom node to the right bottom node, which is in parallel with the $12\\,\\Omega$ bottom wire, giving $6\\,\\Omega$. Adding the two $6\\,\\Omega$ end resistors: $6 + 6 + 6 = 18\\,\\Omega$. Answer: (2) $18\\,\\Omega$",
+  "tag": "current-electricity/kirchhoff-s-rules-wheatstone-bridge",
+  "seen_key": 2
+ },
+ "6": {
+  "stem": "A cell of emf $1.1\\,\\mathrm{V}$ and internal resistance $0.5\\,\\Omega$ is connected to a wire of resistance $0.5\\,\\Omega$. Another cell of the same emf is now connected in series with the intention of increasing the current but the current in the wire remains the same. The internal resistance of the second cell is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$1\\,\\Omega$",
+   "$2.5\\,\\Omega$",
+   "$1.5\\,\\Omega$",
+   "$2\\,\\Omega$"
+  ],
+  "explanation": "Initially $I = 1.1/(0.5+0.5) = 1.1\\,\\mathrm{A}$. With the second cell in series the emf is $2.2\\,\\mathrm{V}$ and the internal resistance is $0.5 + r$, so $2.2/(1.0 + r) = 1.1$, giving $r = 1\\,\\Omega$. Answer: (1) $1\\,\\Omega$",
+  "tag": "current-electricity/electric-current-flow-of-electric-charges-in-a",
+  "seen_key": 1
+ },
+ "7": {
+  "stem": "P, Q, R and S are four wires of resistances $3\\,\\Omega$, $3\\,\\Omega$, $3\\,\\Omega$ and $4\\,\\Omega$ respectively. They are connected to form the four arms of a Wheatstone bridge circuit. The resistance with which S must be shunted in order that the bridge may be balanced is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$14\\,\\Omega$",
+   "$12\\,\\Omega$",
+   "$15\\,\\Omega$",
+   "$7\\,\\Omega$"
+  ],
+  "explanation": "The exam body dropped this question. Working: balance needs $P/Q = R/S'$ with $P/Q = 1$, so the effective S must be $3\\,\\Omega$. A shunt $X$ across $4\\,\\Omega$ gives $4X/(4+X) = 3$, so $X = 12\\,\\Omega$. Answer: (2) $12\\,\\Omega$ (dropped by the exam body; the working gives this option)",
+  "tag": "current-electricity/kirchhoff-s-rules-wheatstone-bridge",
+  "seen_key": 2,
+  "flag": "dropped by exam body (official key 'Drop'); working gives option 2"
+ },
+ "8": {
+  "stem": "Magnetic moment of a thin bar magnet is '$M$'. If it is bent into a semicircular form, its new magnetic moment will be $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$M/\\pi$",
+   "$M/2$",
+   "$M$",
+   "$2M/\\pi$"
+  ],
+  "explanation": "Magnetic moment is pole strength times the distance between the poles. For a bar of length $L$ it is $M = mL$. Bent into a semicircle of radius $r$ with $\\pi r = L$, the poles sit at the ends of a diameter, $2r$ apart, so $M' = m(2r) = \\frac{2}{\\pi}(mL) = \\frac{2M}{\\pi}$. Answer: (4) $2M/\\pi$",
+  "tag": "magnetic-effects-of-current-and-magnetism/bar-magnet-bar-magnet-as-an-equivalent-solenoid",
+  "seen_key": 4
+ },
+ "9": {
+  "stem": "Ferromagnetic material used in Transformers must have $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "Low permeability and High Hysteresis loss",
+   "High permeability and Low Hysteresis loss",
+   "High permeability and High Hysteresis loss",
+   "Low permeability and Low Hysteresis loss"
+  ],
+  "explanation": "A transformer core needs high permeability to carry a large flux with little magnetizing current, and low hysteresis loss (a narrow B-H loop) so that it does not heat up. Answer: (2) High permeability and Low Hysteresis loss",
+  "tag": "magnetic-effects-of-current-and-magnetism/magnetic-properties-of-materials-para-dia-and-fe",
+  "seen_key": 2
+ },
+ "10": {
+  "stem": "A conducting ring of radius $r$ is placed in a varying magnetic field perpendicular to the plane of the ring. If the rate at which the magnetic field varies is $x$, the electric field intensity at any point of the ring is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$rx$",
+   "$rx/2$",
+   "$2rx$",
+   "$4r/x$"
+  ],
+  "explanation": "By Faraday's law the emf around the ring is $\\pi r^2 x$. The induced electric field is tangential and the same at every point of the ring, so $E \\cdot 2\\pi r = \\pi r^2 x$, giving $E = rx/2$. Answer: (2) $rx/2$",
+  "tag": "electromagnetic-induction-and-alternating-curren/electromagnetic-induction",
+  "seen_key": 2
+ },
+ "11": {
+  "stem": "A $50\\,\\mathrm{Hz}$ ac current of crest value $1\\,\\mathrm{A}$ flows through the primary of a transformer. If the mutual inductance between the primary and secondary be $0.5\\,\\mathrm{H}$, the crest voltage induced in the secondary is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$75\\,\\mathrm{V}$",
+   "$150\\,\\mathrm{V}$",
+   "$100\\,\\mathrm{V}$",
+   "$200\\,\\mathrm{V}$"
+  ],
+  "explanation": "The crest emf induced in the secondary is $E_0 = M\\omega I_0$ with $\\omega = 2\\pi(50) = 100\\pi\\,\\mathrm{rad/s}$. So $E_0 = 0.5 \\times 100\\pi \\times 1 \\approx 157\\,\\mathrm{V}$, which the option $150\\,\\mathrm{V}$ approximates (with $\\pi \\approx 3$). The official key does not follow from $M\\omega I_0$. Answer: (3) $100\\,\\mathrm{V}$ (official key; my working gives option 2)",
+  "tag": "electromagnetic-induction-and-alternating-curren/electromagnetic-induction",
+  "seen_key": 2,
+  "flag": "key mismatch: I get option 2 (150 V, about 157 V exact) because crest emf = M*omega*I0 = 0.5*100*pi*1 = 157 V; the official key 3 (100 V) does not match"
+ },
+ "12": {
+  "stem": "A long solenoid of diameter $0.1\\,\\mathrm{m}$ has $2\\times10^4$ turns per metre. At the centre of the solenoid a coil of $100$ turns and radius $0.01\\,\\mathrm{m}$ is placed with its axis coinciding with the solenoid axis. The current in the solenoid reduces at a constant rate to $0\\,\\mathrm{A}$ from $4\\,\\mathrm{A}$ in $0.05\\,\\mathrm{s}$. If the resistance of the coil is $10\\pi^2\\,\\Omega$, then the total charge flowing through the coil during this time is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$16\\,\\mu\\mathrm{C}$",
+   "$32\\,\\mu\\mathrm{C}$",
+   "$16\\pi\\,\\mu\\mathrm{C}$",
+   "$32\\pi\\,\\mu\\mathrm{C}$"
+  ],
+  "explanation": "The field inside the solenoid is $B = \\mu_0 n I$, and the coil lies entirely inside it, so its flux is $N\\mu_0 n I\\,\\pi a^2$. The flux change is $\\Delta\\Phi = 100 \\times (8\\pi\\times10^{-3}) \\times 4 \\times (\\pi\\times10^{-4}) = 3.2\\pi^2\\times10^{-4}\\,\\mathrm{Wb}$. The charge is $Q = \\Delta\\Phi/R = 3.2\\pi^2\\times10^{-4}/(10\\pi^2) = 32\\,\\mu\\mathrm{C}$. Answer: (2) $32\\,\\mu\\mathrm{C}$",
+  "tag": "electromagnetic-induction-and-alternating-curren/electromagnetic-induction",
+  "seen_key": 2
+ },
+ "13": {
+  "stem": "Lower half of a convex lens is made opaque. Which of the following statement describes the image of the object placed in front of the lens?\n\n(A) No change in image\n(B) Image will show only half of the object\n(C) Intensity of image gets reduced",
+  "options": [
+   "(A) only",
+   "(B) only",
+   "(C) only",
+   "(B) and (C) only"
+  ],
+  "explanation": "Each point of the object is imaged by every part of the lens, so the upper half still forms the complete image: (B) is false. Blocking half the aperture lets less light reach the image, so only its intensity drops: (C) is true and (A) is false. Answer: (3) (C) only",
+  "tag": "optics/proof-of-laws-of-reflection-and-refraction-using",
+  "seen_key": 3
+ },
+ "14": {
+  "stem": "Two slits are made $0.1\\,\\mathrm{mm}$ apart and the screen is placed $2\\,\\mathrm{m}$ away. The fringe separation when a light of wavelength $500\\,\\mathrm{nm}$ is used is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$1\\,\\mathrm{cm}$",
+   "$0.15\\,\\mathrm{cm}$",
+   "$1.5\\,\\mathrm{cm}$",
+   "$0.1\\,\\mathrm{cm}$"
+  ],
+  "explanation": "Fringe width $\\beta = \\lambda D/d = (500\\times10^{-9})(2)/(0.1\\times10^{-3}) = 10^{-2}\\,\\mathrm{m}$, which is $1\\,\\mathrm{cm}$. Answer: (1) $1\\,\\mathrm{cm}$",
+  "tag": "optics/coherent-sources-and-interference-of-light-young",
+  "seen_key": 1
+ },
+ "15": {
+  "stem": "For an astronomical telescope having objective lens of focal length $10\\,\\mathrm{m}$ and eyepiece lens of focal length $10\\,\\mathrm{cm}$, telescope's the tube length and magnification respectively are $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$20\\,\\mathrm{cm},\\ 1$",
+   "$1000\\,\\mathrm{cm},\\ 1$",
+   "$1010\\,\\mathrm{cm},\\ 1$",
+   "$1010\\,\\mathrm{cm},\\ 100$"
+  ],
+  "explanation": "In normal adjustment the tube length is $L = f_o + f_e = 1000\\,\\mathrm{cm} + 10\\,\\mathrm{cm} = 1010\\,\\mathrm{cm}$ and the magnification is $m = f_o/f_e = 1000/10 = 100$. Answer: (4) $1010\\,\\mathrm{cm},\\ 100$",
+  "tag": "optics/optical-instruments",
+  "seen_key": 4
+ },
+ "16": {
+  "stem": "According to Bohr's Model\n\n(A) The radius of the orbiting electron is directly proportional to '$n$'.\n(B) The speed of the orbiting electron is directly proportional to '$1/n$'.\n(C) The magnitude of the total energy of the orbiting electron is directly proportional to '$1/n^2$'.\n(D) The radius of the orbiting electron is directly proportional to '$n^2$'.",
+  "options": [
+   "(A), (B) and (C) only",
+   "(A), (B) and (D) only",
+   "(A), (B), (C) and (D)",
+   "(B), (C) and (D) only"
+  ],
+  "explanation": "In Bohr's model $r_n \\propto n^2$, $v_n \\propto 1/n$ and $E_n \\propto -1/n^2$, so the magnitude of the total energy is proportional to $1/n^2$. Statements (B), (C) and (D) are correct and (A) is wrong. Answer: (4) (B), (C) and (D) only",
+  "tag": "atoms-and-nuclei/alpha-particle-scattering-experiment",
+  "seen_key": 4
+ },
+ "17": {
+  "stem": "For a full wave rectifier, if the input frequency is $50\\,\\mathrm{Hz}$, the output frequency will be $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$50\\,\\mathrm{Hz}$",
+   "$100\\,\\mathrm{Hz}$",
+   "$25\\,\\mathrm{Hz}$",
+   "$0\\,\\mathrm{Hz}$"
+  ],
+  "explanation": "A full-wave rectifier gives two output pulses for each input cycle, so the output frequency is twice the input: $2 \\times 50 = 100\\,\\mathrm{Hz}$. Answer: (2) $100\\,\\mathrm{Hz}$",
+  "tag": "electronic-devices/application-of-junction-diode-diode-as-a-rectifi",
+  "seen_key": 2
+ },
+ "18": {
+  "stem": "For an electric dipole in a non-uniform electric field with dipole moment parallel to direction of the field, the force $F$ and torque $\\tau$ on the dipole respectively are $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$F = 0,\\ \\tau = 0$",
+   "$F \\neq 0,\\ \\tau = 0$",
+   "$F = 0,\\ \\tau \\neq 0$",
+   "$F \\neq 0,\\ \\tau \\neq 0$"
+  ],
+  "explanation": "Torque $\\tau = \\vec p \\times \\vec E = 0$ when $\\vec p$ is parallel to $\\vec E$. The force $\\vec F = (\\vec p\\cdot\\nabla)\\vec E$ is nonzero because the field strength changes from point to point in a non-uniform field. Answer: (2) $F \\neq 0,\\ \\tau = 0$",
+  "tag": "electrostatics/electric-field-electric-field-lines-electric-fie",
+  "seen_key": 2
+ },
+ "19": {
+  "stem": "Two large plane parallel sheets shown in the figure have equal but opposite surface charge densities $+\\sigma$ and $-\\sigma$. A point charge $q$ placed at points $P_1$, $P_2$ and $P_3$ experiences forces $\\vec F_1$, $\\vec F_2$ and $\\vec F_3$ respectively. Then\n\n[[FIG1]]",
+  "options": [
+   "$\\vec F_1 = 0,\\ \\vec F_2 = 0,\\ \\vec F_3 = 0$",
+   "$\\vec F_1 = 0,\\ \\vec F_2 \\neq 0,\\ \\vec F_3 = 0$",
+   "$\\vec F_1 \\neq 0,\\ \\vec F_2 \\neq 0,\\ \\vec F_3 \\neq 0$",
+   "$\\vec F_1 = 0,\\ \\vec F_3 \\neq 0,\\ \\vec F_2 = 0$"
+  ],
+  "explanation": "Outside two oppositely charged sheets the two fields cancel, so $\\vec F_1 = 0$ and $\\vec F_3 = 0$ because $P_1$ and $P_3$ lie outside. Between the sheets the fields add to $\\sigma/\\varepsilon_0$, so $\\vec F_2 = q\\sigma/\\varepsilon_0 \\neq 0$. Answer: (2) $\\vec F_1 = 0,\\ \\vec F_2 \\neq 0,\\ \\vec F_3 = 0$",
+  "tag": "electrostatics/electric-flux-statement-of-gauss-s-theorem-and-i",
+  "seen_key": 2
+ },
+ "20": {
+  "stem": "Two charged metallic spheres with radii $R_1$ and $R_2$ are brought in contact and then separated. The ratio of final charges $Q_1$ and $Q_2$ on the two spheres respectively will be $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$\\dfrac{Q_1}{Q_2} = \\dfrac{R_2}{R_1}$",
+   "$\\dfrac{Q_1}{Q_2} < \\dfrac{R_1}{R_2}$",
+   "$\\dfrac{Q_1}{Q_2} > \\dfrac{R_1}{R_2}$",
+   "$\\dfrac{Q_1}{Q_2} = \\dfrac{R_1}{R_2}$"
+  ],
+  "explanation": "After contact both spheres are at the same potential, so $Q_1/R_1 = Q_2/R_2$ (with $V = kQ/R$), which gives $Q_1/Q_2 = R_1/R_2$. Answer: (4) $\\dfrac{Q_1}{Q_2} = \\dfrac{R_1}{R_2}$",
+  "tag": "electrostatics/electric-potential-potential-difference-electric",
+  "seen_key": 4
+ },
+ "21": {
+  "stem": "Two charged particles, placed at a distance $d$ apart in vacuum, exert a force $F$ on each other. Now, each of the charges is doubled. To keep the force unchanged, the distance between the charges should be changed to $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$4d$",
+   "$2d$",
+   "$d$",
+   "$d/2$"
+  ],
+  "explanation": "$F = kq^2/d^2$. Doubling both charges multiplies the force by 16 at the same distance, so to keep $F$ unchanged the new distance must satisfy $d'^2 = 4d^2$, giving $d' = 2d$. Answer: (2) $2d$",
+  "tag": "electrostatics/electric-charges-conservation-of-charge-coulomb",
+  "seen_key": 2
+ },
+ "22": {
+  "stem": "Two parallel plate capacitors of capacitances $2\\,\\mu\\mathrm{F}$ and $3\\,\\mu\\mathrm{F}$ are joined in series and the combination is connected to a battery of $V$ volts. The values of potential across the two capacitors $V_1$ and $V_2$ and energy stored in the two capacitors $U_1$ and $U_2$ respectively are related as $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$\\dfrac{V_1}{V_2} = \\dfrac{U_1}{U_2} = \\dfrac{3}{2}$",
+   "$\\dfrac{V_1}{V_2} = \\dfrac{U_1}{U_2} = \\dfrac{2}{3}$",
+   "$\\dfrac{V_1}{V_2} = \\dfrac{3}{2}$ and $\\dfrac{U_1}{U_2} = \\dfrac{2}{3}$",
+   "$\\dfrac{V_1}{V_2} = \\dfrac{2}{3}$ and $\\dfrac{U_1}{U_2} = \\dfrac{3}{2}$"
+  ],
+  "explanation": "In series the charge $Q$ is the same on both capacitors. $V_1/V_2 = C_2/C_1 = 3/2$, and since $U = Q^2/2C$, $U_1/U_2 = C_2/C_1 = 3/2$ as well. Answer: (1) $\\dfrac{V_1}{V_2} = \\dfrac{U_1}{U_2} = \\dfrac{3}{2}$",
+  "tag": "electrostatics/conductors-and-insulators-free-charges-and-bound",
+  "seen_key": 1
+ },
+ "23": {
+  "stem": "Two resistances of $100\\,\\Omega$ and $200\\,\\Omega$ are connected in series across a $20\\,\\mathrm{V}$ battery as shown in figure below. The reading in a $200\\,\\Omega$ voltmeter connected across the $200\\,\\Omega$ resistance is $\\underline{\\hspace{2cm}}$.\n\n[[FIG1]]",
+  "options": [
+   "$4\\,\\mathrm{V}$",
+   "$\\dfrac{20}{3}\\,\\mathrm{V}$",
+   "$10\\,\\mathrm{V}$",
+   "$16\\,\\mathrm{V}$"
+  ],
+  "explanation": "The $200\\,\\Omega$ voltmeter is in parallel with the $200\\,\\Omega$ resistor, giving $100\\,\\Omega$. The total resistance is $100 + 100 = 200\\,\\Omega$, so the current is $20/200 = 0.1\\,\\mathrm{A}$. The voltage across the parallel part is $0.1 \\times 100 = 10\\,\\mathrm{V}$. Answer: (3) $10\\,\\mathrm{V}$",
+  "tag": "current-electricity/kirchhoff-s-rules-wheatstone-bridge",
+  "seen_key": 3
+ },
+ "24": {
+  "stem": "The current through a $\\frac{4}{3}\\,\\Omega$ external resistance connected to a parallel combination of two cells of $2\\,\\mathrm{V}$ and $1\\,\\mathrm{V}$ emf and internal resistances of $1\\,\\Omega$ and $2\\,\\Omega$ respectively is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$1\\,\\mathrm{A}$",
+   "$\\dfrac{2}{3}\\,\\mathrm{A}$",
+   "$\\dfrac{3}{4}\\,\\mathrm{A}$",
+   "$\\dfrac{5}{6}\\,\\mathrm{A}$"
+  ],
+  "explanation": "Equivalent emf: $E = \\dfrac{2/1 + 1/2}{1/1 + 1/2} = \\dfrac{5/2}{3/2} = \\dfrac{5}{3}\\,\\mathrm{V}$. Equivalent internal resistance: $r = \\dfrac{1\\cdot 2}{1+2} = \\dfrac{2}{3}\\,\\Omega$. Current: $I = \\dfrac{E}{R + r} = \\dfrac{5/3}{4/3 + 2/3} = \\dfrac{5}{6}\\,\\mathrm{A}$. Answer: (4) $\\dfrac{5}{6}\\,\\mathrm{A}$",
+  "tag": "current-electricity/kirchhoff-s-rules-wheatstone-bridge",
+  "seen_key": 4
+ },
+ "25": {
+  "stem": "A metallic wire of uniform area of cross section has a resistance $R$, resistivity $\\rho$ and power rating $P$ at $V$ volts. The wire is uniformly stretched to reduce the radius to half the original radius. The values of resistance, resistivity and power rating at $V$ volts are now denoted by $R'$, $\\rho'$ and $P'$ respectively. The corresponding values are correctly related as $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$\\rho' = 2\\rho,\\ R' = 2R,\\ P' = 2P$",
+   "$\\rho' = \\tfrac{1}{2}\\rho,\\ R' = \\tfrac{1}{2}R,\\ P' = \\tfrac{1}{2}P$",
+   "$\\rho' = \\rho,\\ R' = 16R,\\ P' = \\tfrac{1}{16}P$",
+   "$\\rho' = \\rho,\\ R' = \\tfrac{1}{16}R,\\ P' = 16P$"
+  ],
+  "explanation": "Resistivity depends only on the material, so $\\rho' = \\rho$. Stretching keeps the volume constant; halving the radius quarters the area and quadruples the length, so $R' = \\rho(4L)/(A/4) = 16R$. At the same voltage $P = V^2/R$, so $P' = P/16$. Answer: (3) $\\rho' = \\rho,\\ R' = 16R,\\ P' = \\tfrac{1}{16}P$",
+  "tag": "current-electricity/electric-current-flow-of-electric-charges-in-a",
+  "seen_key": 3
+ },
+ "26": {
+  "stem": "Three magnetic materials are listed below\n\n(A) paramagnetics\n(B) diamagnetics\n(C) ferromagnetics\n\nChoose the correct order of the materials in increasing order of magnetic susceptibility.",
+  "options": [
+   "(A), (B), (C)",
+   "(C), (A), (B)",
+   "(B), (A), (C)",
+   "(B), (C), (A)"
+  ],
+  "explanation": "Diamagnetic materials have a small negative susceptibility, paramagnetic materials a small positive one, and ferromagnetic materials a very large positive one. Increasing order: (B) < (A) < (C). Answer: (3) (B), (A), (C)",
+  "tag": "magnetic-effects-of-current-and-magnetism/magnetic-properties-of-materials-para-dia-and-fe",
+  "seen_key": 3
+ },
+ "27": {
+  "stem": "Two infinitely long straight parallel conductors carrying currents $I_1$ and $I_2$ are held at a distance $d$ apart in vacuum. The force $F$ on a length $L$ of one of the conductors due to the other is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "proportional to $L$ but independent of $I_1 \\times I_2$",
+   "proportional to $I_1 \\times I_2$ but independent of length $L$",
+   "proportional to $I_1 \\times I_2 \\times L$",
+   "proportional to $\\dfrac{L}{I_1 \\times I_2}$"
+  ],
+  "explanation": "The force between two long parallel currents is $F = \\dfrac{\\mu_0 I_1 I_2 L}{2\\pi d}$, so it is proportional to $I_1 I_2 L$. Answer: (3) proportional to $I_1 \\times I_2 \\times L$",
+  "tag": "magnetic-effects-of-current-and-magnetism/force-on-a-current-carrying-conductor-in-a-unifo",
+  "seen_key": 3
+ },
+ "28": {
+  "stem": "In the circuit shown below, a current $3I$ enters at $A$. The semicircular parts $ABC$ and $ADC$ have equal radii '$r$' but resistances $2R$ and $R$ respectively. The magnetic field at the centre of the circular loop $ABCD$ is $\\underline{\\hspace{2cm}}$.\n\n[[FIG1]]",
+  "options": [
+   "$\\dfrac{\\mu_0 I}{4r}$ out of the plane",
+   "$\\dfrac{\\mu_0 I}{4r}$ into the plane",
+   "$\\dfrac{\\mu_0 3I}{4r}$ out of the plane",
+   "$\\dfrac{\\mu_0 3I}{4r}$ into the plane"
+  ],
+  "explanation": "The current $3I$ divides in inverse ratio to resistance: $ABC$ (resistance $2R$) carries $I$ and $ADC$ (resistance $R$) carries $2I$. The two semicircles have the same radius, so their fields at the centre are $\\mu_0 I/4r$ and $\\mu_0(2I)/4r$, in opposite senses (one arc runs clockwise, the other anticlockwise). The net field is $\\mu_0 I/4r$, directed by the larger $2I$ arc $ADC$, which runs anticlockwise, so it is out of the plane. The straight segment through the centre adds nothing. Answer: (1) $\\dfrac{\\mu_0 I}{4r}$ out of the plane",
+  "tag": "magnetic-effects-of-current-and-magnetism/concept-of-magnetic-field-oersted-s-experiment",
+  "seen_key": 1
+ },
+ "29": {
+  "stem": "A square loop with each side $1\\,\\mathrm{cm}$, carrying a current of $10\\,\\mathrm{A}$, is placed in a magnetic field of $0.2\\,\\mathrm{T}$. The direction of magnetic field is parallel to the plane of the loop. The torque experienced by the loop is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "zero",
+   "$2\\times10^{-4}\\,\\mathrm{N\\,m}$",
+   "$2\\times10^{-2}\\,\\mathrm{N\\,m}$",
+   "$2\\,\\mathrm{N\\,m}$"
+  ],
+  "explanation": "Area $A = (0.01)^2 = 10^{-4}\\,\\mathrm{m^2}$, so the moment is $m = IA = 10\\times10^{-4} = 10^{-3}\\,\\mathrm{A\\,m^2}$. The field lies in the plane of the loop, perpendicular to the moment, so $\\tau = mB = 10^{-3}\\times0.2 = 2\\times10^{-4}\\,\\mathrm{N\\,m}$. Answer: (2) $2\\times10^{-4}\\,\\mathrm{N\\,m}$",
+  "tag": "magnetic-effects-of-current-and-magnetism/moving-coil-galvanometer-its-current-sensitivity",
+  "seen_key": 2
+ },
+ "30": {
+  "stem": "In an ac circuit, the current leads the voltage by $\\pi/2$. The circuit is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "purely resistive",
+   "should have circuit elements with resistance equal to reactance.",
+   "purely inductive",
+   "purely capacitive"
+  ],
+  "explanation": "In a purely capacitive circuit the current leads the voltage by $\\pi/2$; in a purely inductive circuit it lags by $\\pi/2$. Answer: (4) purely capacitive",
+  "tag": "electromagnetic-induction-and-alternating-curren/alternating-currents-peak-and-rms-value-of-alter",
+  "seen_key": 4
+ },
+ "31": {
+  "stem": "In a pair of adjacent coils, for a change of current in one of the coils from $0\\,\\mathrm{A}$ to $10\\,\\mathrm{A}$ in $0.25\\,\\mathrm{s}$, the magnetic flux in the adjacent coil changes by $15\\,\\mathrm{Wb}$. The mutual inductance of the coils is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$120\\,\\mathrm{H}$",
+   "$12\\,\\mathrm{H}$",
+   "$1.5\\,\\mathrm{H}$",
+   "$0.75\\,\\mathrm{H}$"
+  ],
+  "explanation": "Mutual inductance is the flux linked in the second coil per unit change of current in the first: $M = \\Delta\\Phi/\\Delta I = 15\\,\\mathrm{Wb}/10\\,\\mathrm{A} = 1.5\\,\\mathrm{H}$. Answer: (3) $1.5\\,\\mathrm{H}$",
+  "tag": "electromagnetic-induction-and-alternating-curren/electromagnetic-induction",
+  "seen_key": 3
+ },
+ "32": {
+  "stem": "A wire of irregular shape in figure (a) and a circular loop of wire in figure (b) are placed in different uniform magnetic fields as shown in the figures below. In figure (a), the magnetic field is perpendicular into the plane. In figure (b), the magnetic field is perpendicular out of the plane.\n\n[[FIG1]]\n\nThe wire in figure (a) is turning into a circular loop and that in figure (b) into a narrow straight wire. The direction of induced current will be $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "clockwise in both (a) and (b)",
+   "anticlockwise in both (a) and (b)",
+   "clockwise in (a) and anticlockwise in (b)",
+   "anticlockwise in (a) and clockwise in (b)"
+  ],
+  "explanation": "In (a) the enclosed area grows while the field points into the page, so the flux into the page increases. By Lenz's law the induced current is anticlockwise, producing an out-of-page field. In (b) the area shrinks while the out-of-page flux decreases, so the induced current again tries to restore the outward flux, which is anticlockwise. Answer: (2) anticlockwise in both (a) and (b)",
+  "tag": "electromagnetic-induction-and-alternating-curren/electromagnetic-induction",
+  "seen_key": 2
+ },
+ "33": {
+  "stem": "Match List-I has four graphs showing variation of opposition to flow of ac versus frequency with circuit characteristic in List-II.\n\n| List-I | List-II |\n|---|---|\n| (A) [[FIG1]] | (I) Impedance |\n| (B) [[FIG2]] | (II) Capacitive reactance |\n| (C) [[FIG3]] | (III) Inductive reactance |\n| (D) [[FIG4]] | (IV) Resistance |",
+  "options": [
+   "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
+   "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+   "(A) - (I), (B) - (II), (C) - (IV), (D) - (III)",
+   "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)"
+  ],
+  "explanation": "Resistance does not depend on frequency, so the flat line (A) is resistance (IV). Inductive reactance $\\omega L$ is proportional to frequency, a straight line through the origin (B) is (III). Capacitive reactance $1/\\omega C$ falls with frequency (C) is (II). The impedance of an LCR circuit has a minimum at resonance and rises on both sides (D) is (I). Answer: (2) (A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+  "tag": "electromagnetic-induction-and-alternating-curren/alternating-currents-peak-and-rms-value-of-alter",
+  "seen_key": 2
+ },
+ "34": {
+  "stem": "In an electromagnetic wave, the ratio of energy densities of electric and magnetic fields is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$1:1$",
+   "$1:c$",
+   "$c:1$",
+   "$1:c^2$"
+  ],
+  "explanation": "In an electromagnetic wave $E = cB$, and the electric and magnetic energy densities are $u_E = \\varepsilon_0 E^2/2$ and $u_B = B^2/2\\mu_0$. Since $\\varepsilon_0\\mu_0 = 1/c^2$, these are equal, so the ratio is $1:1$. Answer: (1) $1:1$",
+  "tag": "electromagnetic-waves/electromagnetic-waves-their-characteristics-and",
+  "seen_key": 1
+ },
+ "35": {
+  "stem": "Of the following, the correct arrangement of electromagnetic spectrum in decreasing order of wavelength is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "Radio waves, X-rays, Infrared waves, microwaves, visible waves",
+   "Infrared waves, microwaves, Radio waves, X-rays, visible waves",
+   "Radio waves, microwaves, Infrared waves, visible waves, X-rays",
+   "X-rays, visible waves, Infrared waves, microwaves, Radio waves"
+  ],
+  "explanation": "Wavelength falls in the order radio waves, microwaves, infrared, visible, ultraviolet, X-rays. So the decreasing-wavelength order is radio waves, microwaves, infrared, visible waves, X-rays. Answer: (3) Radio waves, microwaves, Infrared waves, visible waves, X-rays",
+  "tag": "electromagnetic-waves/electromagnetic-spectrum-radio-waves-microwaves",
+  "seen_key": 3
+ },
+ "36": {
+  "stem": "Match Electromagnetic waves listed in column I with Production method/device in column II.\n\n| Column-I (Electromagnetic waves) | Column-II (Production method/device) |\n|---|---|\n| (A) Microwaves | (I) LC oscillator |\n| (B) Infrared | (II) Magnetron |\n| (C) X-rays | (III) Vibration of atoms/molecules |\n| (D) Radio waves | (IV) Bombarding large atomic number metal target with fast moving electrons |\n\nThe correctly matched combination is as in option:",
+  "options": [
+   "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
+   "(A) - (II), (B) - (III), (C) - (IV), (D) - (I)",
+   "(A) - (II), (B) - (I), (C) - (IV), (D) - (III)",
+   "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)"
+  ],
+  "explanation": "Microwaves come from a magnetron (A-II). Infrared radiation comes from vibrations of atoms and molecules (B-III). X-rays come from bombarding a high atomic number metal target with fast electrons (C-IV). Radio waves come from an LC oscillator (D-I). Answer: (2) (A) - (II), (B) - (III), (C) - (IV), (D) - (I)",
+  "tag": "electromagnetic-waves/electromagnetic-spectrum-radio-waves-microwaves",
+  "seen_key": 2
+ },
+ "37": {
+  "stem": "In the figure given below, $APB$ is a curved surface of radius of curvature $10\\,\\mathrm{cm}$ separating air and a transparent material ($\\mu = 4/3$). A point object $O$ is placed in air on the principal axis of the surface $20\\,\\mathrm{cm}$ from $P$. The distance of the image of $O$ from $P$ will be $\\underline{\\hspace{2cm}}$.\n\n[[FIG1]]",
+  "options": [
+   "16 cm left of P in air",
+   "16 cm right of P in water",
+   "20 cm right of P in water",
+   "20 cm left of P in air"
+  ],
+  "explanation": "For refraction at a spherical surface, $\\dfrac{\\mu_2}{v} - \\dfrac{\\mu_1}{u} = \\dfrac{\\mu_2 - \\mu_1}{R}$ with $\\mu_1 = 1$, $\\mu_2 = 4/3$, $u = -20\\,\\mathrm{cm}$. The surface bulges toward the material, with its centre of curvature on the air side, so $R = -10\\,\\mathrm{cm}$. Then $\\dfrac{4/3}{v} + \\dfrac{1}{20} = -\\dfrac{1}{30}$, so $\\dfrac{4}{3v} = -\\dfrac{1}{12}$ and $v = -16\\,\\mathrm{cm}$. The image is 16 cm from P on the object side, in air (virtual). Answer: (1) 16 cm left of P in air",
+  "tag": "optics/proof-of-laws-of-reflection-and-refraction-using",
+  "seen_key": 1
+ },
+ "38": {
+  "stem": "For fixed values of radii of curvature of lens, power of the lens will be $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$P \\propto (\\mu - 1)$",
+   "$P \\propto \\mu^2$",
+   "$P \\propto 1/\\mu$",
+   "$P \\propto \\mu^{-2}$"
+  ],
+  "explanation": "Lens maker's formula: $P = (\\mu - 1)\\left(\\dfrac{1}{R_1} - \\dfrac{1}{R_2}\\right)$. For fixed radii the power is proportional to $(\\mu - 1)$. Answer: (1) $P \\propto (\\mu - 1)$",
+  "tag": "optics/proof-of-laws-of-reflection-and-refraction-using",
+  "seen_key": 1
+ },
+ "39": {
+  "stem": "The graph correctly representing the variation of image distance '$v$' for a convex lens of focal length '$f$' versus object distance '$u$' is ____________.\n\nFill in the blank with the correct answer from the options given below.\n\n[[FIG1]]",
+  "options": [
+   "Graph (1)",
+   "Graph (2)",
+   "Graph (3)",
+   "Graph (4)"
+  ],
+  "explanation": "For a convex lens, $\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$ with $u$ negative. Writing $u = -x$, $v = fx/(x-f)$: $v$ tends to $f$ for large object distances and to $+\\infty$ as the object approaches $f$. That is the curve in option (2). Answer: (2) v rises from a finite positive value to +infinity as u approaches the vertical asymptote, with the u axis pointing left",
+  "tag": "optics/proof-of-laws-of-reflection-and-refraction-using",
+  "seen_key": 2
+ },
+ "40": {
+  "stem": "Using light from a monochromatic source to study diffraction in a single slit of width $0.1\\,\\mathrm{mm}$, the linear width of central maxima is measured to be $5\\,\\mathrm{mm}$ on a screen held $50\\,\\mathrm{cm}$ away. The wavelength of light used is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$2.5\\times10^{-7}\\,\\mathrm{m}$",
+   "$4\\times10^{-7}\\,\\mathrm{m}$",
+   "$5\\times10^{-7}\\,\\mathrm{m}$",
+   "$7.5\\times10^{-7}\\,\\mathrm{m}$"
+  ],
+  "explanation": "The linear width of the central maximum is $2\\lambda D/a$, so $\\lambda = \\dfrac{(5\\times10^{-3})(0.1\\times10^{-3})}{2 \\times 0.5} = 5\\times10^{-7}\\,\\mathrm{m}$. Answer: (3) $5\\times10^{-7}\\,\\mathrm{m}$",
+  "tag": "optics/diffraction-due-to-a-single-slit-width-of",
+  "seen_key": 3
+ },
+ "41": {
+  "stem": "Radiation of frequency $2\\nu_0$ is incident on a metal with threshold frequency $\\nu_0$. The correct statement of the following is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "No photoelectrons will be emitted",
+   "All photoelectrons emitted will have kinetic energy equal to $h\\nu_0$",
+   "Maximum kinetic energy of photoelectrons emitted can be $h\\nu_0$",
+   "Maximum kinetic energy of photoelectrons emitted will be $2h\\nu_0$"
+  ],
+  "explanation": "Since $2\\nu_0 > \\nu_0$, photoelectrons are emitted. Einstein's equation gives $K_{max} = h(2\\nu_0) - h\\nu_0 = h\\nu_0$. Electrons that lose energy inside the metal come out with less, so only the maximum equals $h\\nu_0$ and the others can be smaller. Answer: (3) Maximum kinetic energy of photoelectrons emitted can be $h\\nu_0$",
+  "tag": "dual-nature-of-matter-and-radiation/dual-nature-of-radiation-photoelectric-effect-he",
+  "seen_key": 3
+ },
+ "42": {
+  "stem": "A point source causing photoelectric emission from a metallic plate is moved away from the plate. The variation of photoelectric current with distance from the source is correctly represented by the graph $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "[[FIG1]]",
+   "[[FIG2]]",
+   "[[FIG3]]",
+   "[[FIG4]]"
+  ],
+  "explanation": "For a fixed frequency above threshold the photoelectric current is proportional to the light intensity, and a point source gives an intensity falling as $1/d^2$. The current therefore falls as the source moves away, steeply at first and then flattening, which is the falling curve in the bottom-left graph. Answer: (3) the falling curve (graph 3)",
+  "tag": "dual-nature-of-matter-and-radiation/dual-nature-of-radiation-photoelectric-effect-he",
+  "seen_key": 3
+ },
+ "43": {
+  "stem": "A proton accelerated through a potential difference $V$ has a de Broglie wavelength $\\lambda$. On doubling the accelerating potential, de Broglie wavelength of the proton $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "remains unchanged",
+   "becomes double",
+   "becomes four times",
+   "decreases"
+  ],
+  "explanation": "$\\lambda = h/\\sqrt{2meV}$, so $\\lambda \\propto 1/\\sqrt{V}$. Doubling $V$ reduces $\\lambda$ by a factor $\\sqrt{2}$, so it decreases. Answer: (4) decreases",
+  "tag": "dual-nature-of-matter-and-radiation/matter-waves-wave-nature-of-particles-de-broglie",
+  "seen_key": 4
+ },
+ "44": {
+  "stem": "The kinetic energy of an electron in ground level in hydrogen atom is $K$ units. The values of its potential energy and total energy respectively are $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$-2K;\\ -K$",
+   "$+2K;\\ -K$",
+   "$-K,\\ +2K$",
+   "$+K,\\ +2K$"
+  ],
+  "explanation": "In the hydrogen atom the potential energy is $-2K$ and the total energy is $-K$ when the kinetic energy is $K$ (since $E = -K$ and $U = -2K$). Answer: (1) $-2K;\\ -K$",
+  "tag": "atoms-and-nuclei/alpha-particle-scattering-experiment",
+  "seen_key": 1
+ },
+ "45": {
+  "stem": "Two nuclei have mass numbers $A$ and $B$ respectively. The density ratio of the nuclei is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$A : B$",
+   "$\\sqrt{A} : \\sqrt{B}$",
+   "$A^2 : B^2$",
+   "$1 : 1$"
+  ],
+  "explanation": "Nuclear radius is $R = R_0 A^{1/3}$, so the volume is proportional to $A$. The mass is also proportional to $A$, so the density is independent of $A$ and the ratio is $1:1$. Answer: (4) $1 : 1$",
+  "tag": "atoms-and-nuclei/composition-and-size-of-nucleus-atomic-number",
+  "seen_key": 4
+ },
+ "46": {
+  "stem": "The shortest wavelengths emitted in hydrogen spectrum corresponding to different spectral series are as under:\n\n(A) Pfund series\n(B) Balmer series\n(C) Brackett series\n(D) Lyman series\n\nThe wavelengths arranged correctly in decreasing order are $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "(A), (B), (C), (D)",
+   "(A), (C), (B), (D)",
+   "(B), (A), (D), (C)",
+   "(A), (C), (D), (B)"
+  ],
+  "explanation": "The shortest wavelength of a series comes from the transition from infinity to the lower level $n$, so $1/\\lambda_{min} = R/n^2$. Lyman ($n=1$) gives $1/R$, Balmer ($n=2$) gives $4/R$, Brackett ($n=4$) gives $16/R$ and Pfund ($n=5$) gives $25/R$. In decreasing wavelength: Pfund (A), Brackett (C), Balmer (B), Lyman (D). Answer: (2) (A), (C), (B), (D)",
+  "tag": "atoms-and-nuclei/alpha-particle-scattering-experiment",
+  "seen_key": 2
+ },
+ "47": {
+  "stem": "Silicon can be doped using one of the following elements as dopant:\n\n(A) Arsenic\n(B) Indium\n(C) Phosphorus\n(D) Boron\n\nTo get n-type semiconductor, the dopants that can be used are $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "(A) and (C) only",
+   "(B) and (C) only",
+   "(A), (B), (C) and (D)",
+   "(C) and (D) only"
+  ],
+  "explanation": "An n-type semiconductor needs pentavalent donor atoms: arsenic and phosphorus (A and C). Indium and boron are trivalent acceptors used for p-type material. Answer: (1) (A) and (C) only",
+  "tag": "electronic-devices/intrinsic-and-extrinsic-semiconductors-p-type-an",
+  "seen_key": 1
+ },
+ "48": {
+  "stem": "Given below are V versus I graphs for different types of p-n junction diodes marked A, B, C and D.\n\n(A) [[FIG1]]\n\n(B) [[FIG2]]\n\n(C) [[FIG3]]\n\n(D) [[FIG4]]\n\nThe correct sequence of graphs corresponding to forward biased p-n junction; Zener diode; Photo diode and Solar cell in order is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "(D), (C), (A), (B)",
+   "(A), (C), (B), (D)",
+   "(B), (A), (D), (C)",
+   "(C), (B), (D), (A)"
+  ],
+  "explanation": "A forward-biased junction shows the exponential rise in the first quadrant, which is graph (D). A Zener diode shows the sharp reverse breakdown at $V_Z$, which is graph (C). A photodiode works in reverse bias with a small light-controlled current, which is graph (A). A solar cell works in the fourth quadrant between $V_{oc}$ and $I_{sc}$, which is graph (B). Answer: (1) (D), (C), (A), (B)",
+  "tag": "electronic-devices/application-of-junction-diode-diode-as-a-rectifi",
+  "seen_key": 1
+ },
+ "49": {
+  "stem": "A wire carrying current $I$, bent as shown in the figure, is placed in a uniform field $B$ that emerges normally out from the plane of the figure. The force on this wire is $\\underline{\\hspace{2cm}}$.\n\n[[FIG1]]",
+  "options": [
+   "$4BIR$, directed vertically downward",
+   "$3BIR$, directed vertically upward",
+   "$BI(2R + \\pi R)$, vertically downward",
+   "$2\\pi BIR$, from P to Q"
+  ],
+  "explanation": "The force on a current-carrying wire in a uniform field depends only on its end-to-end vector: $\\vec F = I\\,\\vec L_{PQ} \\times \\vec B$. From P to Q the wire spans $R$ (straight) $+ 2R$ (the semicircle's diameter) $+ R$ (straight) $= 4R$ along the current, perpendicular to the out-of-page field. So $F = 4BIR$, and since $\\hat x \\times \\hat z = -\\hat y$ it points vertically downward. Answer: (1) $4BIR$, directed vertically downward",
+  "tag": "magnetic-effects-of-current-and-magnetism/force-on-a-current-carrying-conductor-in-a-unifo",
+  "seen_key": 1
+ },
+ "50": {
+  "stem": "The refractive index of the material of an equilateral prism is $\\sqrt{2}$. The angle of minimum deviation of that prism is $\\underline{\\hspace{2cm}}$.",
+  "options": [
+   "$60^\\circ$",
+   "$75^\\circ$",
+   "$30^\\circ$",
+   "$90^\\circ$"
+  ],
+  "explanation": "At minimum deviation $\\mu = \\dfrac{\\sin\\frac{A+\\delta_m}{2}}{\\sin\\frac{A}{2}}$. With $A = 60^\\circ$ and $\\mu = \\sqrt{2}$: $\\sin\\frac{60^\\circ+\\delta_m}{2} = \\sqrt{2}\\sin 30^\\circ = \\frac{1}{\\sqrt{2}}$, so $\\frac{60^\\circ+\\delta_m}{2} = 45^\\circ$ and $\\delta_m = 30^\\circ$. Answer: (3) $30^\\circ$",
+  "tag": "optics/proof-of-laws-of-reflection-and-refraction-using",
+  "seen_key": 3
+ }
+}
