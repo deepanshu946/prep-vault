@@ -354,6 +354,19 @@ def existing():
     return out
 
 
+# Questions whose option data is broken in Prepp (an option swallowed the question and the other options): (paper, number) -> (the options that survive, index of the key).
+# The 4th option of these exam questions is not in the source and could not be recovered, so they are shown with 3 (the key is one of them).
+OPTION_FIXES = {
+    ("20230602-accountancy-s2", 28): (["Bank Account", "Realisation Account", "Capital Account"], 0),
+    ("20230606-english-s2", 43): (["The captain along with his team", "are practicing very hard", "for the forthcoming matches"], 1),
+    ("20230607-economics-s3", 8): (["(A), (B), (C), and (D) only", "(A), (B), (C), and (E) only", "(A), (B), (D), and (E) only"], 0),
+    ("20230607-economics-s3", 19): (["Unexpected destruction of capital good", "Wear and tear of capital good", "Disuse of capital"], 1),
+    ("20230611-accountancy-s3", 21): (["Added in main or concerned head", "Subtracted from main head", "Shown in Balance-Sheet as Liability"], 0),
+    # Assertive -> Exclamatory: only two fragments survive and the likely real answer ('How well you played!') is not among them: no trustworthy key, left out of scoring
+    ("20230601-english-s2", 16): (["You played well!", "Bravo! You played very well!"], None),
+}
+
+
 def expand():
     """(slug, paper) pairs; an 85-question file (Section A + B1 + B2 = two papers of one booklet) becomes one paper per B section:
     Mathematics = A + B1 and Applied Mathematics = A + B2 (Computer Science = A + B1; B2 is Informatics Practices, not in the taxonomy)."""
@@ -496,7 +509,7 @@ def audit():
             seen_ids.add(q["id"])
             if q["section"] not in secs:
                 err("section", n)
-            if (len(q["options"]) != 4 or not all(o.strip() for o in q["options"])) and not q.get("dropped"):
+            if (len(q["options"]) != 4 or not all(o.strip() for o in q["options"])) and not q.get("dropped") and "kept only" not in q.get("flag", ""):
                 err("options", n)
             if not (isinstance(q["answer"], int) and 0 <= q["answer"] < 4) and not q.get("dropped"):
                 err("answer", n)
@@ -688,6 +701,10 @@ def build():
                 ok = [i for i, o in enumerate(q["options"]) if o["ok"]]
                 rid = f"cuet_ug-{pid}-q{n:02d}"
                 flags = []
+                fix = OPTION_FIXES.get((pid, q["qIndex"] + 1))
+                if fix:
+                    opts, ok = list(fix[0]), [fix[1] if fix[1] is not None else 0]
+                    flags.append(f"The source kept only {len(opts)} of this question's 4 options (the others could not be recovered); the key is as published by the source.")
                 overridden = q.get("official") is not None and [q["official"] - 1] != ok
                 if overridden:  # the source's key differs from NTA's final key (2025 Accountancy / Mathematics): NTA wins, and the source's explanation (written for its own key) is replaced
                     ok = [q["official"] - 1]
@@ -696,7 +713,7 @@ def build():
                        "stem": stem, "options": opts, "answer": ok[0], "solution": sol, "images": [], "reviewed": False, "verification": "official_key" if q.get("official") is not None else "source_key"}
                 if len(ok) > 1:
                     row["alt_answers"] = ok[1:]
-                if len(opts) != 4:  # the source lost options of this question: shown, but left out of scoring (like a question NTA dropped)
+                if len(opts) < 3:  # the source lost the options of this question: shown, but left out of scoring (like a question NTA dropped)
                     row["answer"], row["dropped"] = None, True
                     row.pop("alt_answers", None)
                     flags.append("Left out of scoring: the source data for this question is incomplete (options missing).")
