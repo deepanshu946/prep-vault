@@ -2468,3 +2468,53 @@ a.sq:hover{transform:scale(1.14);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px
 .seo-page ul{padding-left:20px;margin:6px 0}
 .seo-page a{color:var(--accent)}
 .seo-page nav[aria-label=Breadcrumb]{font-size:13px;color:var(--muted)}
+
+/* =====================================================================================================================
+   Refinement pass (2026-10-29): consistency fixes across pages, tokens only so every theme and both modes follow.
+   ===================================================================================================================== */
+/* native controls take the theme's accent everywhere, not only inside the filters panel */
+input[type="checkbox"],input[type="radio"],input[type="range"],progress{accent-color:var(--accent)}
+textarea::placeholder{color:var(--faint)}
+a{text-underline-offset:3px}
+.sec-title a:hover,.card-link:hover .go,.entry .go:hover{text-decoration:underline}
+
+/* buttons: a disabled one does not lift, glow or change border on hover; pressing sinks it */
+.btn[disabled],.btn[disabled]:hover{transform:none;box-shadow:none;filter:none;border-color:var(--line-2)}
+.btn.primary[disabled],.btn.primary[disabled]:hover{background:var(--accent);border-color:var(--accent)}
+.btn:active:not([disabled]){transform:translateY(0) scale(.985)}
+.iconbtn{border-radius:var(--r-ctl);transition:color .15s,border-color .15s,background .15s}
+.iconbtn:hover{background:var(--surface-2)}
+.gbtn{border-radius:var(--r-ctl);transition:border-color .15s,background .15s}
+.gbtn:hover{border-color:var(--ink);background:var(--surface-2)}
+
+/* segmented control: the inner button must be rounder-inside-than-outside, never the other way round */
+.seg{border-radius:calc(var(--r-ctl) + 2px);border:1px solid var(--line);background:var(--surface-2)}
+.seg button{border-radius:calc(var(--r-ctl) - 2px);transition:background .15s,color .15s}
+.seg button:not(.on):hover{color:var(--ink)}
+.seg button.on{box-shadow:var(--sh-1)}
+
+/* dialogs (shortcuts help, install prompt) and the older Home entry cards match the current card language */
+.modal{border-radius:calc(var(--r-card) + 2px);border:1px solid var(--line);box-shadow:var(--sh-2),0 30px 60px -20px rgba(0,0,0,.35)}
+.modal-back{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal th{text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.entry a{border-radius:var(--r-card);box-shadow:var(--sh-1);transition:border-color .15s,box-shadow .2s var(--ease),transform .2s var(--ease)}
+.entry a:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
+
+/* tables on exam pages and mock info: quiet header row, row hover, no hairline under the last row */
+.pattern th{text-transform:uppercase;letter-spacing:.05em;font-size:11.5px;color:var(--faint);border-bottom-color:var(--line-2)}
+.pattern tbody tr{transition:background .12s}
+.pattern tbody tr:hover{background:var(--surface-2)}
+.pattern tbody tr:last-child td{border-bottom:0}
+
+/* lists of chapters and papers: rows react to the pointer */
+.tree summary{border-radius:var(--r-ctl);transition:background .12s}
+.tree summary:hover{background:var(--surface-2)}
+.papers>div{border-radius:var(--r-ctl);transition:background .12s;box-shadow:-8px 0 0 transparent,8px 0 0 transparent}
+.papers>div:hover{background:var(--surface-2);box-shadow:-8px 0 0 var(--surface-2),8px 0 0 var(--surface-2)}
+
+/* small things: progress bars glide, pills and chips share one radius family, the account avatar gets a soft ring */
+.bar>i{transition:width .5s var(--ease)}
+.pill{border-radius:6px}
+.chip{transition:border-color .15s,background .15s,color .15s,transform .15s var(--ease)}
+.avatar{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line-2)}
+.input:hover:not(:focus){border-color:color-mix(in srgb,var(--ink) 35%,var(--line-2))}
