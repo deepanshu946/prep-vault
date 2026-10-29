@@ -1,0 +1,18 @@
+{"figures": {
+ "resonance_w": {"w": 520, "caption": "resonance hybrids: the negative charge is shared, so the anion is stabilised (acetate by two equivalent forms, p-nitrophenoxide by delocalisation onto the nitro group)", "rows": [
+  [{"smi":"CC(=O)[O-]","label":"acetate"},{"text":"↔","cls":"lb"},{"smi":"CC([O-])=O"},{"gap":18},
+   {"smi":"[O-]c1ccccc1","label":"phenoxide"},{"text":"↔","cls":"lb"},{"smi":"O=C1C=CC=C[CH-]1","lab2":"ortho"},{"text":"↔","cls":"lb"},{"smi":"O=C1C=C[CH-]C=C1","lab2":"para"}],
+  [{"smi":"[O-]c1ccc(cc1)[N+](=O)[O-]","label":"p-nitrophenoxide"},{"text":"↔","cls":"lb"},{"smi":"O=C1C=CC(=[N+]([O-])[O-])C=C1","lab2":"charge on the nitro O"},{"gap":14},
+   {"text":"-M group pulls charge onto its O,|so p-nitrophenol is more acidic","cls":"lbs"}]
+ ]},
+ "aromatic_w": {"w": 520, "caption": "Hückel: aromatic needs a cyclic, planar, fully conjugated ring with (4n+2) π electrons; 4n π electrons make it antiaromatic", "rows": [
+  [{"smi":"c1ccccc1","label":"benzene","lab2":"6π"},{"smi":"c1ccncc1","label":"pyridine","lab2":"6π"},{"smi":"c1cc[nH]c1","label":"pyrrole","lab2":"6π (N pair)"},{"smi":"c1ccoc1","label":"furan","lab2":"6π (O pair)"},{"smi":"c1ccsc1","label":"thiophene","lab2":"6π (S pair)"},{"smi":"c1ccc2ccccc2c1","label":"naphthalene","lab2":"10π"},{"smi":"[CH+]1C=CC=CC=C1","label":"tropylium","lab2":"6π"},{"smi":"[CH-]1C=CC=C1","label":"cyclopentadienyl","lab2":"anion 6π"}],
+  [{"smi":"C1=CC=C1","label":"cyclobutadiene","lab2":"4π antiaromatic"},{"smi":"[CH+]1C=CC=C1","label":"cyclopentadienyl","lab2":"cation 4π anti"},{"smi":"C1=CC=CC=CC=C1","label":"cyclooctatetraene","lab2":"tub: non-aromatic"},{"smi":"C1=CC=CCC1","label":"cyclohexa-1,3-diene","lab2":"CH₂ breaks the ring"},{"smi":"C1=CC=CC1","label":"cyclopentadiene","lab2":"sp3 CH2: non-arom."}]
+ ]},
+ "stereo_w": {"w": 520, "caption": "tartaric acid has two similar stereocentres: (2R,3R) and (2S,3S) are enantiomers, the meso (2R,3S) form has a mirror plane and is inactive: 3 stereoisomers (not 4)", "rows": [
+  [{"smi":"OC(=O)[C@H](O)[C@@H](O)C(=O)O","label":"(2R,3R)","lab2":"dextro / active"},{"smi":"OC(=O)[C@@H](O)[C@H](O)C(=O)O","label":"(2S,3S)","lab2":"laevo / active"},{"smi":"OC(=O)[C@H](O)[C@H](O)C(=O)O","label":"meso (2R,3S)","lab2":"inactive, internal mirror"},{"gap":16},
+   {"smi":"C/C=C/C","label":"E (trans)-but-2-ene"},{"smi":"C/C=C\\C","label":"Z (cis)-but-2-ene"}],
+  [{"smi":"CC[C@@H](C)O","label":"(R)-butan-2-ol"},{"smi":"CC[C@H](C)O","label":"(S)-butan-2-ol"},{"text":"enantiomers: same b.p., m.p.;|rotate plane-polarised light equally,|in opposite senses","cls":"lbs"},{"gap":10},
+   {"smi":"CC(=O)C","label":"propanone"},{"arrow":"","kind":"eq"},{"smi":"CC(O)=C","label":"prop-1-en-2-ol","lab2":"keto-enol tautomers"}]
+ ]}
+}}
