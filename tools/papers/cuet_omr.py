@@ -10,6 +10,7 @@ Each booklet is matched to its key table by solving its first questions (the sam
 Every question is shown as an exact crop (labels '1.'..'n.' at the left margin; footer 'SPACE FOR ROUGH WORK'); options are blank (labels 1-4 in the crop).
 Scheme (printed on the booklet): +5 correct, -1 wrong, answer any 40 of 50 (General Test 50 of 60); a question with two keys accepts either.
     python3 tools/papers/cuet_omr.py crop            (PyMuPDF: .venv python) -> content/img/cuet_ug/<paper>/qNN.png
+    python3 tools/papers/cuet_omr.py check           completeness test of the crops (no word or picture left out or split); run after `crop`
     python3 tools/papers/cuet_omr.py                 builds the papers that have a data file (tools/papers/data/cuet/<paper>.json)
 """
 import json, re, subprocess, sys
@@ -109,6 +110,20 @@ def labels(doc, n):
     return found
 
 
+def figures(page):
+    """Text-free pictures on a page: image blocks and vector drawings at least 15x8 pt with no word inside (picture options of a question,
+    as opposed to matrix brackets, fraction bars and tables, which are thin or hold words)."""
+    import pymupdf
+    ws = page.get_text("words")
+    rects = [pymupdf.Rect(i["bbox"]) for i in page.get_image_info()] + [pymupdf.Rect(d["rect"]) for d in page.get_drawings()]
+    out = []
+    for r in rects:
+        if r.width >= 15 and r.height >= 8 and r.width < page.rect.width - 40:
+            if not any(r.x0 <= (w[0] + w[2]) / 2 <= r.x1 and r.y0 <= (w[1] + w[3]) / 2 <= r.y1 for w in ws):
+                out.append(r)
+    return out
+
+
 def starts(doc, marks):
     """Top of each question. The printed label sits mid-height of the first line, so a matrix, determinant or fraction starts ABOVE it:
     a question begins just below the previous question's last option line ('(4)' and any wrapped lines), not at its own label."""
@@ -120,9 +135,14 @@ def starts(doc, marks):
         if c:
             last = max(c, key=lambda w: w[1])
             bottom = last[3]
-            for top_, bot_ in sorted({(round(w[1], 1), w[3]) for w in ws if last[1] < w[1] < y - 8}):  # < y-8: never absorb the next question's own first line
-                if top_ - bottom < 6:
-                    bottom = max(bottom, bot_)
+            figs = sorted(figures(doc[pno]), key=lambda r: r.y0)
+            for _ in range(2):  # text lines, then pictures, then the captions under the pictures
+                for top_, bot_ in sorted({(round(w[1], 1), w[3]) for w in ws if last[1] < w[1] < y - 8}):  # < y-8: never absorb the next question's own first line
+                    if top_ - bottom < 6:
+                        bottom = max(bottom, bot_)
+                for r in figs:  # picture options drawn around or below the '(4)' label still belong to this question
+                    if r.y1 > bottom - 2 and r.y0 < bottom + 14 and r.y1 <= y - 2 and r.y0 > prev_y:
+                        bottom = max(bottom, r.y1)
             out.append(min(bottom + 3, y - 2))  # tall option rows (fractions, arrows) can reach the next label: never start below it (ink starts ~2pt under the label's box)
         elif i == 0 or marks[i - 1][0] != pno:
             out.append(34)  # below the running header '304 E/A (3)'
@@ -170,6 +190,41 @@ def crop(pid):
     return len(marks)
 
 
+def check(pid):
+    """Completeness of the crops of one booklet: every word and every text-free picture on the English question pages lies inside some question's
+    crop, and no picture is split by a crop boundary. Returns the list of problems (empty = fine)."""
+    import pymupdf
+    p = PAPERS[pid]
+    doc = pymupdf.open(SRC / p["pdf"])
+    marks = labels(doc, p["n"])
+    tops = starts(doc, marks)
+    eng = english_pages(doc)
+    spans = {pg: [] for pg in eng}
+    for i, (pno, y, foot) in enumerate(marks):
+        nxt = marks[i + 1] if i + 1 < len(marks) else None
+        for q in [x for x in eng if pno <= x <= (nxt[0] if nxt else pno)]:
+            ws = doc[q].get_text("words")
+            f = min((w[1] for w in ws if w[4] == "SPACE"), default=doc[q].rect.height - 30)
+            a = tops[i] if q == pno else 34
+            b = tops[i + 1] if nxt and q == nxt[0] else f - 2
+            if b - a > 10:
+                spans[q].append((a, b))
+    qpages, bad = {m[0] for m in marks}, []
+    for pg in eng:
+        if pg not in qpages and pg >= max(qpages):  # back-cover instructions
+            continue
+        ws = doc[pg].get_text("words")
+        f = min((w[1] for w in ws if w[4] == "SPACE"), default=doc[pg].rect.height - 30)
+        inside = lambda mid: any(a <= mid <= b for a, b in spans[pg])
+        bad += [(pg + 1, round(w[1]), w[4]) for w in ws if 34 <= w[1] and w[3] <= f - 1 and w[4].strip() and not inside((w[1] + w[3]) / 2)]
+        bounds = {round(v, 1) for a, b in spans[pg] for v in (a, b) if v > 34}
+        for r in figures(doc[pg]):
+            if 34 <= r.y0 and r.y1 <= f and not inside((r.y0 + r.y1) / 2):
+                bad.append((pg + 1, "figure", round(r.y0)))
+            bad += [(pg + 1, "figure split at", round(v)) for v in bounds if r.y0 + 2 < v < r.y1 - 2 and r.height < 400]
+    return bad
+
+
 def build(pid):
     p = PAPERS[pid]
     tags = json.loads((DATA / f"{pid}.json").read_text())
@@ -212,7 +267,11 @@ def build(pid):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["crop"]:
+    if sys.argv[1:] == ["check"]:
+        for pid in PAPERS:
+            if "book" not in PAPERS[pid]:
+                print(pid, "problems:", check(pid))
+    elif sys.argv[1:] == ["crop"]:
         for pid in PAPERS:
             if "book" not in PAPERS[pid]:
                 print(pid, crop(pid), "crops")
