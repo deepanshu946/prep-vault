@@ -73,11 +73,11 @@
     "4. $\\begin{bmatrix} 1 & 1 \\\\ 1 & -1 \\end{bmatrix}$"
    ],
    "answer": 2,
-   "solution": "**Answer: (3)** 3. $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$",
+   "solution": "CHECK: Multiply row $i$ of $A$ by column $j$ of $B$. With $A = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}$ and $B = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$, the entries are $1\\cdot0+0\\cdot1=0$, $1\\cdot1+0\\cdot0=1$, $0\\cdot0+(-1)\\cdot1=-1$ and $0\\cdot1+(-1)\\cdot0=0$. So $AB = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}$, which is not one of the four options. Option 3 is $B$ itself, and option 2 is $BA = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$, so the official key appears to be wrong. Answer: (3) $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed). Key needs review: the explanation could not confirm it."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q03",
@@ -143,11 +143,11 @@
     "$30\\frac{dy}{dx}$"
    ],
    "answer": 1,
-   "solution": "**Answer: (2)** $5\\frac{dy}{dx}$",
+   "solution": "Differentiate $y = 3e^{2x} + 2e^{3x}$ twice: $\\frac{dy}{dx} = 6e^{2x} + 6e^{3x}$ and $\\frac{d^2y}{dx^2} = 12e^{2x} + 18e^{3x}$. Then $6y = 18e^{2x} + 12e^{3x}$, so $\\frac{d^2y}{dx^2} + 6y = 30e^{2x} + 30e^{3x}$. Since $5\\frac{dy}{dx} = 30e^{2x} + 30e^{3x}$, the expression equals $5\\frac{dy}{dx}$. Answer: (2) $5\\frac{dy}{dx}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q06",
@@ -190,11 +190,11 @@
     "$-5e^3$"
    ],
    "answer": 1,
-   "solution": "**Answer: (2)** -$\\frac{1}{e}$",
+   "solution": "For $f(x) = \\frac{\\ln x}{x}$, the quotient rule gives $f'(x) = \\frac{1 - \\ln x}{x^2}$. Setting $f'(x) = 0$ gives $\\ln x = 1$, so the maximum is at $a = e$. Differentiating again, $f''(x) = \\frac{2\\ln x - 3}{x^3}$, so $f''(e) = \\frac{2 - 3}{e^3} = -\\frac{1}{e^3}$. Therefore $a^2 f''(a) = e^2 \\cdot \\left(-\\frac{1}{e^3}\\right) = -\\frac{1}{e}$. Answer: (2) $-\\frac{1}{e}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q08",
@@ -214,11 +214,11 @@
     "$\\frac{5}{2}$"
    ],
    "answer": 3,
-   "solution": "**Answer: (4)** $\\frac{5}{2}$",
+   "solution": "The expression $|x-2|$ changes sign at $x = 2$, so split the integral there. For $1 \\le x \\le 2$, $|x-2| = 2-x$, and $\\int_1^2 (2-x)\\,dx = \\left[2x - \\frac{x^2}{2}\\right]_1^2 = 2 - \\frac{3}{2} = \\frac{1}{2}$. For $2 \\le x \\le 4$, $|x-2| = x-2$, and $\\int_2^4 (x-2)\\,dx = \\left[\\frac{x^2}{2} - 2x\\right]_2^4 = 0 - (-2) = 2$. The total is $\\frac{1}{2} + 2 = \\frac{5}{2}$. Answer: (4) $\\frac{5}{2}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q09",
@@ -307,11 +307,11 @@
     "$3e^{-3x} + 4e^{4y} + C = 0$, where C is constant of integration"
    ],
    "answer": 0,
-   "solution": "**Answer: (1)** $4e^{3x} + 3e^{-4y} + C = 0$, where C is constant of integration",
+   "solution": "Rewrite $\\log_e\\left(\\frac{dy}{dx}\\right) = 3x + 4y$ as $\\frac{dy}{dx} = e^{3x}e^{4y}$. Separate the variables to get $e^{-4y}\\,dy = e^{3x}\\,dx$. Integrating gives $-\\frac{1}{4}e^{-4y} = \\frac{1}{3}e^{3x} + c$. Multiplying by $-12$ gives $3e^{-4y} + 4e^{3x} = -12c$, which is $4e^{3x} + 3e^{-4y} + C = 0$ with $C = 12c$. Answer: (1) $4e^{3x} + 3e^{-4y} + C = 0$, where C is constant of integration",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q13",
@@ -331,11 +331,11 @@
     "$\\frac{9}{16}$"
    ],
    "answer": 2,
-   "solution": "**Answer: (3)** $\\frac{7}{16}$",
+   "solution": "The probabilities must sum to 1: $(1-7a^2) + \\left(\\frac{a}{2} + \\frac{1}{4}\\right) + a^2 = 1$, which simplifies to $24a^2 - 2a - 1 = 0$, i.e. $(4a-1)(6a+1) = 0$. Since $a > 0$, $a = \\frac{1}{4}$. Then $P(X=1) = \\frac{1}{8} + \\frac{1}{4} = \\frac{3}{8}$ and $P(X=2) = a^2 = \\frac{1}{16}$. So $P(0 < X \\le 2) = P(X=1) + P(X=2) = \\frac{3}{8} + \\frac{1}{16} = \\frac{7}{16}$. Answer: (3) $\\frac{7}{16}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q14",
@@ -355,11 +355,11 @@
     "$q = 3p$"
    ],
    "answer": 3,
-   "solution": "**Answer: (4)** $q = 3p$",
+   "solution": "The objective $Z = px + qy$ takes equal maximum values at two corner points, so the value at $(3,4)$ equals the value at $(0,5)$: $3p + 4q = 5q$, which gives $3p = q$, i.e. $q = 3p$. Check the other corners with $q = 3p$: at $(5,0)$, $Z = 5p$; at $(0,0)$, $Z = 0$; at $(3,4)$ and $(0,5)$, $Z = 15p$. So the maximum is $15p$ at both points, and the condition holds. Answer: (4) $q = 3p$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q15",
@@ -471,11 +471,11 @@
     "(A), (C) and (E) only"
    ],
    "answer": 0,
-   "solution": "**Answer: (1)** (A) and (B) only",
+   "solution": "The minors and cofactors of $A = \\begin{bmatrix} 1 & 2 & 1 \\\\ -1 & 3 & 2 \\\\ 2 & 4 & 1 \\end{bmatrix}$ are computed by deleting one row and column. $M_{22} = \\det\\begin{bmatrix} 1 & 1 \\\\ 2 & 1 \\end{bmatrix} = -1$, so (A) is true. $M_{23} = \\det\\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix} = 0$, so $A_{23} = (-1)^5 M_{23} = 0$ and (B) is true, while (D) $M_{23} = 1$ is false. $M_{32} = \\det\\begin{bmatrix} 1 & 1 \\\\ -1 & 2 \\end{bmatrix} = 3$, so (E) $M_{32} = -3$ is false, and $A_{32} = (-1)^5 \\cdot 3 = -3$, so (C) $A_{32} = 3$ is false. The true statements are (A) and (B) only. Answer: (1) (A) and (B) only",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q20",
@@ -590,7 +590,8 @@
    "solution": "**Understanding Solutions for Linear Equations AX=B using Determinants**\n\nA system of linear equations can be represented in matrix form as AX = B, where A is the coefficient matrix, X is the variable matrix, and B is the constant matrix. The nature of the solutions (unique, none, or infinite) depends critically on the determinant of the coefficient matrix A, denoted as $|A|$.\n\n**Analyzing Option (A): Unique Solutions if $|A| = 0$**\n\n- **Statement:** The system has a unique solution if $|A| = 0$.\n\n- **Explanation:** This statement is incorrect. When the determinant of the coefficient matrix A is zero ($|A| = 0$), the matrix A is singular. Singular matrices do not have an inverse ($A^{-1}$). A unique solution exists only when the matrix A is non-singular, meaning its determinant is non-zero ($|A| \\neq 0$). In such cases, the unique solution is given by $X = A^{-1}B$.\n\n**Analyzing Option (B): Unique Solutions if $|A| \\neq 0$**\n\n- **Statement:** The system has a unique solution if $|A| \\neq 0$.\n\n- **Explanation:** This statement is correct. If the determinant of the coefficient matrix A is non-zero ($|A| \\neq 0$), the matrix A is invertible. This guarantees that the system AX = B has exactly one unique solution, which can be found using the formula $X = A^{-1}B$.\n\n**Analyzing Option (C): No Solutions if $|A| = 0$ and $(adj A) B \\neq 0$**\n\n- **Statement:** The system has no solutions if $|A| = 0$ and $(adj A) B \\neq 0$.\n\n- **Explanation:** This statement is correct. When $|A| = 0$, the system might have no solutions or infinitely many solutions. To distinguish between these, we examine the product of the adjoint of A and B, which is $(adj A) B$. If $|A| = 0$ and the resulting matrix $(adj A) B$ is not the zero matrix (i.e., $(adj A) B \\neq 0$), it indicates an inconsistency in the equations, meaning there are no solutions.\n\n**Analyzing Option (D): Infinitely Many Solutions if $|A| = 0$ and $(adj A)B = 0$**\n\n- **Statement:** The system has infinitely many solutions if $|A| = 0$ and $(adj A)B = 0$.\n\n- **Explanation:** This statement is correct. If the determinant is zero ($|A| = 0$) and the product of the adjoint matrix and the constant matrix is the zero matrix ($(adj A) B = 0$), it signifies that the system is consistent but has dependent equations. This scenario leads to an infinite number of solutions.\n\n**Conclusion on Correct Options**\n\nBased on the analysis, the correct conditions for the system AX = B are:\n\n- Option (B) is correct: A unique solution exists if $|A| \\neq 0$.\n\n- Option (C) is correct: No solution exists if $|A| = 0$ and $(adj A) B \\neq 0$.\n\n- Option (D) is correct: Infinitely many solutions exist if $|A| = 0$ and $(adj A)B = 0$.\n\n    Therefore, the options (B), (C), and (D) correctly describe the conditions for the solutions of the system AX = B.",
    "images": [],
    "reviewed": false,
-   "verification": "official_key"
+   "verification": "official_key",
+   "flag": "Key not confirmed: an independent check chose option 4, the source's key is option 2. Needs review."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q25",
@@ -656,11 +657,11 @@
     "$\\sqrt{\\frac{\\pi}{2}} \\sin(\\frac{1}{2})$"
    ],
    "answer": 1,
-   "solution": "**Answer: (2)** $-\\frac{1}{2}\\cos(\\frac{1}{2})$",
+   "solution": "CHECK: Use the chain rule on $y = \\sin(\\cos x^2)$: $\\frac{dy}{dx} = \\cos(\\cos x^2)\\cdot(-\\sin x^2)\\cdot 2x$. At $x = \\sqrt{\\frac{\\pi}{2}}$, $x^2 = \\frac{\\pi}{2}$, so $\\cos x^2 = 0$, $\\cos(0) = 1$, and $\\sin x^2 = 1$. Hence $\\frac{dy}{dx} = -2x = -2\\sqrt{\\frac{\\pi}{2}}$, which is about $-2.51$. None of the four options equals this value; the official option 2, $-\\frac{1}{2}\\cos\\frac{1}{2}$, is about $-0.44$, so the official key appears wrong (the question text may also have a typo). Answer: (2) $-\\frac{1}{2}\\cos\\left(\\frac{1}{2}\\right)$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed). Key needs review: the explanation could not confirm it."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q28",
@@ -703,11 +704,11 @@
     "is neither increasing nor decreasing function on $[0, \\frac{\\pi}{2})$"
    ],
    "answer": 1,
-   "solution": "**Answer: (2)** is an increasing function on $[0, \\frac{\\pi}{2})$",
+   "solution": "Let $f(x) = \\tan x - x$. Then $f'(x) = \\sec^2 x - 1 = \\tan^2 x$. On $[0, \\frac{\\pi}{2})$, $\\tan^2 x \\ge 0$, and it equals zero only at $x = 0$, so $f'(x) > 0$ on the interval except at one point. Therefore $f$ is an increasing function on $[0, \\frac{\\pi}{2})$. Answer: (2) is an increasing function on $[0, \\frac{\\pi}{2})$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q30",
@@ -934,11 +935,11 @@
     "-12"
    ],
    "answer": 1,
-   "solution": "**Answer: (2)** -37",
+   "solution": "Points are collinear when $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$ are parallel. Here $\\overrightarrow{AB} = (5-20, -1-\\lambda) = (-15, -1-\\lambda)$ and $\\overrightarrow{AC} = (10-20, -13-\\lambda) = (-10, -13-\\lambda)$. Parallel vectors have proportional components: $-15(-13-\\lambda) = -10(-1-\\lambda)$, i.e. $195 + 15\\lambda = 10 + 10\\lambda$. So $5\\lambda = -185$ and $\\lambda = -37$. Answer: (2) -37",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q40",
@@ -981,11 +982,11 @@
     "$4\\sqrt{33}$"
    ],
    "answer": 3,
-   "solution": "**Answer: (4)** $4\\sqrt{33}$",
+   "solution": "Vector $\\vec d$ perpendicular to both $\\vec a$ and $\\vec b$ is parallel to $\\vec a \\times \\vec b$. Here $\\vec a \\times \\vec b = (1,4,0)\\times(0,4,1) = (4\\cdot1 - 0\\cdot4,\\ 0\\cdot0 - 1\\cdot1,\\ 1\\cdot4 - 4\\cdot0) = (4, -1, 4)$. Write $\\vec d = t(4,-1,4)$. Then $\\vec c\\cdot\\vec d = t(4 + 0 - 8) = -4t = 16$, so $t = -4$ and $\\vec d = (-16, 4, -16)$. Its magnitude is $\\sqrt{256 + 16 + 256} = \\sqrt{528} = 4\\sqrt{33}$. Answer: (4) $4\\sqrt{33}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q42",
@@ -1051,11 +1052,11 @@
     "$\\sqrt{5}$"
    ],
    "answer": 2,
-   "solution": "**Answer: (3)** $\\surd \\frac{5}{29}$",
+   "solution": "Line 1 has point $(1,2,3)$ and direction $(2,3,4)$. Line 2 has point $(2,4,5)$ and direction $(4,6,8) = 2(2,3,4)$, so the lines are parallel. The distance is $\\frac{|\\vec{P_1P_2}\\times\\vec d|}{|\\vec d|}$ with $\\vec{P_1P_2} = (1,2,2)$. The cross product is $(1,2,2)\\times(2,3,4) = (8-6,\\ -(4-4),\\ 3-4) = (2, 0, -1)$, with magnitude $\\sqrt5$. Also $|\\vec d| = \\sqrt{4+9+16} = \\sqrt{29}$. So the shortest distance is $\\frac{\\sqrt5}{\\sqrt{29}} = \\sqrt{\\frac{5}{29}}$. Answer: (3) $\\surd \\frac{5}{29}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-mathematics-s1-q45",

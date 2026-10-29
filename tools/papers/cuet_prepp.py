@@ -311,7 +311,7 @@ def md(src, flat=False):
     if re.search(tag, t):  # markup that was escaped inside the text (&lt;sup&gt;): run it through once more, keeping '<' inside $..$ out of the parser
         t2 = t.replace("<latex>", "$").replace("</latex>", "$")
         t2 = re.sub(r"<img(?![^>]*src=)[^>]*>|figure class=\"[a-z]+\">", "", t2)
-        t2 = re.sub(r"\$[^$\n]+\$", lambda m: m[0].replace("<", "\u0001"), t2)
+        t2 = re.sub(r"\$[^$\n]+\$", lambda m: re.sub(r"</?(?:sup|sub|strong|b|i|em|span|br)\b[^>]*>", "", m[0]).replace("<", "\u0001"), t2)
         q = MD()
         q.feed(t2)
         t = html.unescape("".join(q.out)).replace("\u0001", "<").replace("\xa0", " ")
@@ -705,6 +705,8 @@ def build():
                     row["solution"] = ex or (f"**Answer: ({row['answer'] + 1})** {opts[row['answer']]}" if row["answer"] is not None else "No answer: this question was left out of scoring.")
                     if not ex and row["answer"] is not None:
                         flags.append("No worked explanation available for this question.")
+                    if ex and ex.startswith("CHECK"):
+                        flags.append("Key needs review: the explanation could not confirm it.")
                 if q["official"] is None if "official" in q else False:
                     row["dropped"], row["answer"] = True, None
                     flags.append("Dropped by NTA (no key in the final answer key).")

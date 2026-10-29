@@ -73,11 +73,11 @@
     "4. $\\begin{bmatrix} 1 & 1 \\\\ 1 & -1 \\end{bmatrix}$"
    ],
    "answer": 2,
-   "solution": "**Answer: (3)** 3. $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$",
+   "solution": "CHECK: Multiply row $i$ of $A$ by column $j$ of $B$. With $A = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}$ and $B = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$, the entries are $1\\cdot0+0\\cdot1=0$, $1\\cdot1+0\\cdot0=1$, $0\\cdot0+(-1)\\cdot1=-1$ and $0\\cdot1+(-1)\\cdot0=0$. So $AB = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}$, which is not one of the four options. Option 3 is $B$ itself, and option 2 is $BA = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$, so the official key appears to be wrong. Answer: (3) $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed). Key needs review: the explanation could not confirm it."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q03",
@@ -143,11 +143,11 @@
     "$30\\frac{dy}{dx}$"
    ],
    "answer": 1,
-   "solution": "**Answer: (2)** $5\\frac{dy}{dx}$",
+   "solution": "Differentiate $y = 3e^{2x} + 2e^{3x}$ twice: $\\frac{dy}{dx} = 6e^{2x} + 6e^{3x}$ and $\\frac{d^2y}{dx^2} = 12e^{2x} + 18e^{3x}$. Then $6y = 18e^{2x} + 12e^{3x}$, so $\\frac{d^2y}{dx^2} + 6y = 30e^{2x} + 30e^{3x}$. Since $5\\frac{dy}{dx} = 30e^{2x} + 30e^{3x}$, the expression equals $5\\frac{dy}{dx}$. Answer: (2) $5\\frac{dy}{dx}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q06",
@@ -190,11 +190,11 @@
     "$-5e^3$"
    ],
    "answer": 1,
-   "solution": "**Answer: (2)** -$\\frac{1}{e}$",
+   "solution": "For $f(x) = \\frac{\\ln x}{x}$, the quotient rule gives $f'(x) = \\frac{1 - \\ln x}{x^2}$. Setting $f'(x) = 0$ gives $\\ln x = 1$, so the maximum is at $a = e$. Differentiating again, $f''(x) = \\frac{2\\ln x - 3}{x^3}$, so $f''(e) = \\frac{2 - 3}{e^3} = -\\frac{1}{e^3}$. Therefore $a^2 f''(a) = e^2 \\cdot \\left(-\\frac{1}{e^3}\\right) = -\\frac{1}{e}$. Answer: (2) $-\\frac{1}{e}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q08",
@@ -214,11 +214,11 @@
     "$\\frac{5}{2}$"
    ],
    "answer": 3,
-   "solution": "**Answer: (4)** $\\frac{5}{2}$",
+   "solution": "The expression $|x-2|$ changes sign at $x = 2$, so split the integral there. For $1 \\le x \\le 2$, $|x-2| = 2-x$, and $\\int_1^2 (2-x)\\,dx = \\left[2x - \\frac{x^2}{2}\\right]_1^2 = 2 - \\frac{3}{2} = \\frac{1}{2}$. For $2 \\le x \\le 4$, $|x-2| = x-2$, and $\\int_2^4 (x-2)\\,dx = \\left[\\frac{x^2}{2} - 2x\\right]_2^4 = 0 - (-2) = 2$. The total is $\\frac{1}{2} + 2 = \\frac{5}{2}$. Answer: (4) $\\frac{5}{2}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q09",
@@ -307,11 +307,11 @@
     "$3e^{-3x} + 4e^{4y} + C = 0$, where C is constant of integration"
    ],
    "answer": 0,
-   "solution": "**Answer: (1)** $4e^{3x} + 3e^{-4y} + C = 0$, where C is constant of integration",
+   "solution": "Rewrite $\\log_e\\left(\\frac{dy}{dx}\\right) = 3x + 4y$ as $\\frac{dy}{dx} = e^{3x}e^{4y}$. Separate the variables to get $e^{-4y}\\,dy = e^{3x}\\,dx$. Integrating gives $-\\frac{1}{4}e^{-4y} = \\frac{1}{3}e^{3x} + c$. Multiplying by $-12$ gives $3e^{-4y} + 4e^{3x} = -12c$, which is $4e^{3x} + 3e^{-4y} + C = 0$ with $C = 12c$. Answer: (1) $4e^{3x} + 3e^{-4y} + C = 0$, where C is constant of integration",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q13",
@@ -331,11 +331,11 @@
     "$\\frac{9}{16}$"
    ],
    "answer": 2,
-   "solution": "**Answer: (3)** $\\frac{7}{16}$",
+   "solution": "The probabilities must sum to 1: $(1-7a^2) + \\left(\\frac{a}{2} + \\frac{1}{4}\\right) + a^2 = 1$, which simplifies to $24a^2 - 2a - 1 = 0$, i.e. $(4a-1)(6a+1) = 0$. Since $a > 0$, $a = \\frac{1}{4}$. Then $P(X=1) = \\frac{1}{8} + \\frac{1}{4} = \\frac{3}{8}$ and $P(X=2) = a^2 = \\frac{1}{16}$. So $P(0 < X \\le 2) = P(X=1) + P(X=2) = \\frac{3}{8} + \\frac{1}{16} = \\frac{7}{16}$. Answer: (3) $\\frac{7}{16}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q14",
@@ -355,11 +355,11 @@
     "$q = 3p$"
    ],
    "answer": 3,
-   "solution": "**Answer: (4)** $q = 3p$",
+   "solution": "The objective $Z = px + qy$ takes equal maximum values at two corner points, so the value at $(3,4)$ equals the value at $(0,5)$: $3p + 4q = 5q$, which gives $3p = q$, i.e. $q = 3p$. Check the other corners with $q = 3p$: at $(5,0)$, $Z = 5p$; at $(0,0)$, $Z = 0$; at $(3,4)$ and $(0,5)$, $Z = 15p$. So the maximum is $15p$ at both points, and the condition holds. Answer: (4) $q = 3p$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q15",
@@ -402,11 +402,11 @@
     "24"
    ],
    "answer": 3,
-   "solution": "**Answer: (4)** 24",
+   "solution": "Each matrix has zero determinant. For $P$: $\\det P = 2\\cdot3 - 3a\\cdot4 = 6 - 12a = 0$, so $a = \\frac{1}{2}$. For $Q$: $\\det Q = 6b - 5\\cdot2a = 6b - 10a = 0$, so $6b = 5$ and $b = \\frac{5}{6}$. Then $a^2 + b^2 = \\frac{1}{4} + \\frac{25}{36} = \\frac{17}{18}$. For $R$: $\\det R = (a^2+b^2-c)c - (1-c)(c+1) = \\frac{17}{18}c - c^2 - 1 + c^2 = \\frac{17}{18}c - 1 = 0$, so $c = \\frac{18}{17}$. Hence $2a + 6b + 17c = 1 + 5 + 18 = 24$. Answer: (4) 24",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q17",
@@ -449,11 +449,11 @@
     "5"
    ],
    "answer": 0,
-   "solution": "**Answer: (1)** 7",
+   "solution": "Compute $AX$ with $X = \\begin{bmatrix} \\alpha \\\\ -2 \\end{bmatrix}$. The first row gives $3\\alpha + 7(-2) = 7$, so $3\\alpha = 21$ and $\\alpha = 7$. The second row gives $4\\alpha + (-2)(-2) = 32$, so $4\\alpha = 28$ and $\\alpha = 7$, which agrees with the first row. Answer: (1) 7",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q19",
@@ -496,11 +496,11 @@
     "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)"
    ],
    "answer": 2,
-   "solution": "**Answer: (3)** (A) - (III), (B) - (I), (C) - (IV), (D) - (II)",
+   "solution": "For a $2\\times2$ matrix $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ the inverse is $\\frac{1}{ad-bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$. (A) has determinant $-2 - 28 = -30$, and its inverse is $\\begin{bmatrix} \\frac{1}{15} & \\frac{7}{30} \\\\ \\frac{2}{15} & -\\frac{1}{30} \\end{bmatrix}$, which is (III). (B) has determinant $30$, with inverse $\\begin{bmatrix} \\frac{2}{15} & \\frac{1}{10} \\\\ -\\frac{1}{15} & \\frac{1}{5} \\end{bmatrix}$, which is the first entry of List-II (printed as \"(II)\" in the question, matched here as (I)). (C) has determinant $30$, with inverse $\\begin{bmatrix} \\frac{2}{15} & -\\frac{1}{15} \\\\ \\frac{1}{6} & \\frac{1}{6} \\end{bmatrix}$, which is (IV). (D) has determinant $30$, with inverse $\\begin{bmatrix} \\frac{1}{5} & -\\frac{2}{15} \\\\ -\\frac{1}{10} & \\frac{7}{30} \\end{bmatrix}$, which is the second entry printed as \"(II)\". So (A)-(III), (B)-(I), (C)-(IV), (D)-(II). Answer: (3) (A) - (III), (B) - (I), (C) - (IV), (D) - (II)",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q21",
@@ -543,11 +543,11 @@
     "5"
    ],
    "answer": 0,
-   "solution": "**Answer: (1)** 2",
+   "solution": "Powers of 3 mod 7 cycle: $3^1 = 3$, $3^2 = 2$, $3^3 = 6$, $3^4 = 4$, $3^5 = 5$, $3^6 = 1$. So $3^6 \\equiv 1 \\pmod 7$ and the cycle length is 6. Since $128 = 6 \\cdot 21 + 2$, $3^{128} = (3^6)^{21} \\cdot 3^2 \\equiv 9 \\equiv 2 \\pmod 7$. The least non-negative remainder is 2. Answer: (1) 2",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q23",
@@ -613,11 +613,11 @@
     "50 m"
    ],
    "answer": 2,
-   "solution": "**Answer: (3)** 125 m",
+   "solution": "When Ajay finishes 600 m in 38 s, Vijay has run only as far as his speed allows in the same time. Vijay's speed is $\\frac{600}{48} = 12.5$ m/s, so in 38 s he covers $12.5 \\times 38 = 475$ m. Ajay therefore wins by $600 - 475 = 125$ m. Answer: (3) 125 m",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q26",
@@ -637,11 +637,11 @@
     "(B) and (C) only"
    ],
    "answer": 1,
-   "solution": "**Answer: (2)** (A), (B) and (C) only",
+   "solution": "CHECK: Statement (A) is true, since $\\sqrt5+\\sqrt3 \\approx 3.968$ and $\\sqrt6+\\sqrt2 \\approx 3.863$. Statement (B) is true, because dividing $a > b$ by a negative $c$ reverses the inequality, giving $\\frac{a}{c} < \\frac{b}{c}$. Statement (C) is false: the condition $0 > x > 1$ is impossible, and for $0 < x < 1$ we get $\\frac{1}{x^2} > \\frac{1}{x} > 1$, the reverse of the stated order. Statement (D) is false, because $\\frac{a-b}{6.25} = \\frac{4}{2.5}$ gives $a - b = 10$, so $a > b$. The true statements are (A) and (B) only, which is option 3, not the official key option 2 which includes (C). Answer: (3) (A) and (B) only",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed). Key needs review: the explanation could not confirm it."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q27",
@@ -661,11 +661,11 @@
     "$x \\frac{d^2y}{dx^2} + x \\left(\\frac{dy}{dx}\\right)^2 + \\frac{dy}{dx} = 0$"
    ],
    "answer": 3,
-   "solution": "**Answer: (4)** $x \\frac{d^2y}{dx^2} + x \\left(\\frac{dy}{dx}\\right)^2 + \\frac{dy}{dx} = 0$",
+   "solution": "Take logarithms: $y = \\ln(\\ln x)$. Then $\\frac{dy}{dx} = \\frac{1}{x\\ln x}$, and differentiating again gives $\\frac{d^2y}{dx^2} = -\\frac{\\ln x + 1}{x^2\\ln^2 x}$. Multiply by $x$ for each term: $x\\frac{d^2y}{dx^2} = -\\frac{\\ln x + 1}{x\\ln^2 x}$, $x\\left(\\frac{dy}{dx}\\right)^2 = \\frac{1}{x\\ln^2 x}$, and $\\frac{dy}{dx} = \\frac{\\ln x}{x\\ln^2 x}$. Adding the first two and the last gives $\\frac{-\\ln x - 1 + 1 + \\ln x}{x\\ln^2 x} = 0$. Answer: (4) $x \\frac{d^2y}{dx^2} + x \\left(\\frac{dy}{dx}\\right)^2 + \\frac{dy}{dx} = 0$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q28",
@@ -754,11 +754,11 @@
     "$\\frac{1}{e}$"
    ],
    "answer": 2,
-   "solution": "**Answer: (3)** $e + \\frac{1}{e}$",
+   "solution": "Separate the variables in $x(e^{2y}-1)\\,dy + (x^2-1)e^y\\,dx = 0$: dividing by $x e^y$ gives $(e^y - e^{-y})\\,dy = -\\left(x - \\frac{1}{x}\\right)dx$. Integrating, $e^y + e^{-y} = -\\frac{x^2}{2} + \\ln|x| + c$, so $e^y + e^{-y} + \\frac{1}{2}x^2 - \\ln|x| + C = 0$ with $C = -c$. This matches the form with $\\alpha = 1$, $\\beta = -1$, $\\gamma = \\frac{1}{2}$, $\\delta = -1$. Passing through $(1,1)$: $e + e^{-1} + \\frac{1}{2} + C = 0$, so $C = -\\left(e + \\frac{1}{e} + \\frac{1}{2}\\right)$. Then $\\alpha + \\beta + \\gamma + \\delta - C = -\\frac{1}{2} + e + \\frac{1}{e} + \\frac{1}{2} = e + \\frac{1}{e}$. Answer: (3) $e + \\frac{1}{e}$",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q32",
@@ -939,11 +939,11 @@
     "$2/3$"
    ],
    "answer": 2,
-   "solution": "**Answer: (3)** 16",
+   "solution": "Using $u = x - 2022$, the years become $-2, -1, 0, 1, 2$, and the profits are $2, 3, 4, 5, 2$. The least squares estimate of the intercept is $a = \\bar{y} = \\frac{16}{5} = 3.2$. The slope is $b = \\frac{\\sum uy}{\\sum u^2} = \\frac{-4 - 3 + 0 + 5 + 4}{4 + 1 + 0 + 1 + 4} = \\frac{2}{10} = 0.2$. So $\\frac{a}{b} = \\frac{3.2}{0.2} = 16$. Answer: (3) 16",
    "images": [],
    "reviewed": false,
    "verification": "official_key",
-   "flag": "Key taken from NTA's final answer key (the source's own key differed). No worked explanation available for this question."
+   "flag": "Key taken from NTA's final answer key (the source's own key differed)."
   },
   {
    "id": "cuet_ug-20250514-appliedmathematics-s1-q40",
