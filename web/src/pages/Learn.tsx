@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { useSticky } from '../lib/tabMemory'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
@@ -40,7 +41,7 @@ export function LearnHub() {
   useTitle('Learn')
   const { exam: param } = useParams()
   const d = useLearnData(param)
-  const [q, setQ] = useState(''), [sec, setSec] = useState(''), [resume] = useState(readResume)
+  const [q, setQ] = useSticky('learn:find', ''), [sec, setSec] = useSticky('learn:section', ''), [resume] = useState(readResume)
   if (d.err) return <ErrorState title="The cheat sheets didn't load" message="Check your connection and try again." onRetry={d.retry} />
   if (!d.tax || !d.m) return <Loading what="Loading cheat sheets" />
   if (!d.exam) return <ErrorState title="We couldn't find that exam" message="Pick an exam from the list on the Learn page." home />

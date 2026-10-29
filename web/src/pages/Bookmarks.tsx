@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSticky } from '../lib/tabMemory'
 import { Link } from 'react-router'
 import { useAccess, useApp } from '../state'
 import { useUnlockGate } from '../components/gateContext'
@@ -52,8 +53,8 @@ function Attempt({ b }: { b: Bookmark }) {
 export function Bookmarks() {
   useTitle('Bookmarks')
   const { data, index, toggleBookmark } = useApp()
-  const [find, setFind] = useState(''), [src, setSrc] = useState(''), [sort, setSort] = useState<'new' | 'old'>('new')
-  const [open, setOpen] = useState<string | null>(null)
+  const [find, setFind] = useSticky('bookmarks:find', ''), [src, setSrc] = useSticky('bookmarks:src', ''), [sort, setSort] = useSticky<'new' | 'old'>('bookmarks:sort', 'new')
+  const [open, setOpen] = useSticky<string | null>('bookmarks:open', null)
   if (!data || !index) return null
   const tax = index.taxonomy
   const sources = [...new Set(data.bookmarks.map(bookmarkTag))].sort()

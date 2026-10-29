@@ -13,6 +13,7 @@ import { fmtMarks } from '../lib/scoring'
 import { acc, groupBy } from '../lib/stats'
 import type { PoolFile, QType } from '../lib/types'
 import { dur } from './Tests'
+import { useSticky } from '../lib/tabMemory'
 
 const DEFAULT_PER_SECTION = 20
 const day = (ts: number) => new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
@@ -20,30 +21,38 @@ const day = (ts: number) => new Date(ts).toLocaleDateString('en-GB', { day: 'num
 /** The builder: choose topics, source, sections, question types, count, time limit and marking; the summary on the right updates as you go. */
 export function TestBuilder() {
   const { exam = '' } = useParams()
+  return <Builder key={exam} exam={exam} /> // one form per exam: its choices are kept per exam (useSticky) and start fresh for another
+}
+
+function Builder({ exam }: { exam: string }) {
   const { index, data, saveMock, setActive } = useApp()
   const access = useAccess(), gate = useUnlockGate()
   const nav = useNavigate()
   const targets = useTargets()
   const [pool, setPool] = useState<PoolFile | undefined>(undefined)
-  const [source, setSource] = useState<Source>('bank')
-  const [att, setAtt] = useState<BuildAtt | ''>('')
-  const [sel, setSel] = useState<Set<string>>(new Set())
-  const [layout, setLayout] = useState<'subject' | 'single'>('subject')
-  const [counts, setCounts] = useState<Record<string, number>>({}), [types, setTypes] = useState<Record<string, QType[]>>({})
-  const [minutes, setMinutes] = useState<number | null>(null), [negative, setNegative] = useState(true)
+  // The form survives leaving the page (another tab, a refresh): a half-built test is still there on coming back
+  const k = (f: string) => `build:${exam}:${f}`
+  const [source, setSource] = useSticky<Source>(k('source'), 'bank')
+  const [att, setAtt] = useSticky<BuildAtt | ''>(k('att'), '')
+  const [selArr, setSelArr] = useSticky<string[]>(k('sel'), [])
+  const sel = useMemo(() => new Set(selArr), [selArr])
+  const setSel = (f: Set<string> | ((s: Set<string>) => Set<string>)) => setSelArr((a) => [...(typeof f === 'function' ? f(new Set(a)) : f)])
+  const [layout, setLayout] = useSticky<'subject' | 'single'>(k('layout'), 'subject')
+  const [counts, setCounts] = useSticky<Record<string, number>>(k('counts'), {}), [types, setTypes] = useSticky<Record<string, QType[]>>(k('types'), {})
+  const [minutes, setMinutes] = useSticky<number | null>(k('minutes'), null), [negative, setNegative] = useSticky(k('negative'), true)
   const [starting, setStarting] = useState(false), [err, setErr] = useState('')
   const known = !!index && exam in index.taxonomy.exams
   useTitle('Build a test')
   useEffect(() => {
     if (!known) return
     let on = true
-    setPool(undefined); setSel(new Set()); setCounts({}); setTypes({}); setMinutes(null); setAtt('')
+    setPool(undefined)
     loadPool(exam).then((p) => on && setPool(p))
     return () => { on = false }
   }, [exam, known])
   const facts = index && known ? examFacts(index, exam) : null
   // exams with no question bank can only use past papers; everything else defaults to the bank
-  useEffect(() => { if (facts) setSource(facts.bank ? 'bank' : 'pyq') }, [exam, facts?.bank])
+  useEffect(() => { if (facts && !facts.bank) setSource('pyq') }, [facts?.bank])
 
   const locked = !hasFullAccess(access, exam)
   const mine = useMemo(() => (data?.attempts ?? []).filter((a) => a.exams.includes(exam)), [data?.attempts, exam])

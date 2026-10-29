@@ -19,6 +19,7 @@ import { Celebration } from './components/Celebration'
 import { Toast } from './components/Toast'
 import { Home } from './pages/Home'
 import { ADMIN_PATH } from './lib/admin'
+import { recallTab, rememberTab, restoreScroll, tabOf, type Tab } from './lib/tabMemory'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -109,11 +110,33 @@ export function App() {
 /** A new page opens at its top, not wherever the last one was scrolled to. Only the path counts: ?q= and filter changes inside a page keep their place.
  * Home is the exception: picking an exam there swaps the whole page (catalog -> exam dashboard, or one exam's dashboard -> another's) on the same path. */
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, search, state } = useLocation()
   const active = useActiveExam(), picked = useFocus().length > 0
   const page = pathname === '/' ? `/${picked}${active}` : pathname
-  useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [page]) // instant: the page has a smooth-scroll style that would animate down from the old position
+  const restore = (state as { restore?: number } | null)?.restore // set by TabLink: the student is coming back to a tab, so return to where they were in it
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) // instant: the page has a smooth-scroll style that would animate down from the old position
+    if (restore) return restoreScroll(restore)
+  }, [page])
+  // Keep the page and scroll offset of the tab being used, for TabLink to return to (see lib/tabMemory.ts)
+  const tab = tabOf(pathname), to = pathname + search
+  useEffect(() => {
+    if (tab === null) return
+    let raf = 0
+    const save = () => { raf = 0; rememberTab(tab, { to, y: Math.round(window.scrollY) }) }
+    const onScroll = () => { raf ||= requestAnimationFrame(save) }
+    save()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
+  }, [tab, to])
   return null
+}
+
+/** A top-level tab link. From another page it returns to where the student left that tab (page, filters and scroll); tapping the tab already open goes to its start page. */
+function TabLink({ tab, root, end, className, children }: { tab: Tab; root: string; end?: boolean; className?: string; children: ReactNode }) {
+  const here = tabOf(useLocation().pathname) === tab
+  const spot = here ? null : recallTab(tab)
+  return <NavLink to={spot?.to ?? root} state={spot ? { restore: spot.y } : undefined} end={end} className={className}>{children}</NavLink>
 }
 
 /** Once the first screen is up, fetch the pages a student is most likely to open next, so clicking them is instant. */
@@ -316,13 +339,15 @@ const ti = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinec
 function TabBar() {
   const { pathname } = useLocation()
   const inTests = pathname.startsWith('/mocks') || pathname.startsWith('/tests')
+  // Mock tests and Test series share this tab: it returns to whichever of the two the student used last
+  const testsTab: Tab = inTests ? tabOf(pathname)! : testsHome() === '/tests' ? 'tests' : 'mocks'
   return (
     <nav className="tabbar" aria-label="Main">
-      <NavLink to="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></NavLink>
-      <NavLink to="/learn"><svg {...ti}><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" /></svg><span>Learn</span></NavLink>
-      <NavLink to="/practice"><svg {...ti}><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3M4 20h5" /></svg><span>Practice</span></NavLink>
-      <NavLink to={inTests ? (pathname.startsWith('/tests') ? '/tests' : '/mocks') : testsHome()} className={inTests ? 'active' : ''}><svg {...ti}><circle cx="12" cy="13.5" r="7" /><path d="m9.2 13.6 2 2 3.8-4M10 3h4" /></svg><span>Tests</span></NavLink>
-      <NavLink to="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></NavLink>
+      <TabLink tab="" root="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></TabLink>
+      <TabLink tab="learn" root="/learn"><svg {...ti}><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" /></svg><span>Learn</span></TabLink>
+      <TabLink tab="practice" root="/practice"><svg {...ti}><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3M4 20h5" /></svg><span>Practice</span></TabLink>
+      <TabLink tab={testsTab} root={inTests ? (pathname.startsWith('/tests') ? '/tests' : '/mocks') : testsHome()} className={inTests ? 'active' : ''}><svg {...ti}><circle cx="12" cy="13.5" r="7" /><path d="m9.2 13.6 2 2 3.8-4M10 3h4" /></svg><span>Tests</span></TabLink>
+      <TabLink tab="dashboard" root="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></TabLink>
     </nav>
   )
 }
@@ -355,13 +380,13 @@ function Shell() {
         <div className="app-top-in">
           <NavLink to="/" className="brand"><Logo /><span className="brand-name">Prep Vault</span></NavLink>
           <nav>
-            <NavLink to="/" end>Home</NavLink>
-            <NavLink to="/learn">Learn</NavLink>
-            <NavLink to="/practice">Practice</NavLink>
-            <NavLink to="/mocks">Mock tests</NavLink>
-            <NavLink to="/tests">Test series</NavLink>
-            <NavLink to="/exams">Exams</NavLink>
-            <NavLink to="/dashboard">Dashboard</NavLink>
+            <TabLink tab="" root="/" end>Home</TabLink>
+            <TabLink tab="learn" root="/learn">Learn</TabLink>
+            <TabLink tab="practice" root="/practice">Practice</TabLink>
+            <TabLink tab="mocks" root="/mocks">Mock tests</TabLink>
+            <TabLink tab="tests" root="/tests">Test series</TabLink>
+            <TabLink tab="exams" root="/exams">Exams</TabLink>
+            <TabLink tab="dashboard" root="/dashboard">Dashboard</TabLink>
           </nav>
           <div className="app-top-act">
             <ExamSwitcher />

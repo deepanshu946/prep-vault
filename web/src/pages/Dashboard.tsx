@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useSticky } from '../lib/tabMemory'
 import { Link, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
@@ -222,7 +222,7 @@ function Overview({ view, targets, ex, mine, latest, mocks }: { view: string; ta
 /** Chapter strength: weakest first by default, the first few rows, the rest behind a button, so a student with 90 chapters and one with 3 get a card of the right size. */
 const SHOWN = 8
 function Strength({ chapters, ex }: { chapters: { k: string; s: string; c: string; name: string; a: number; n: number; done: number; total: number }[]; ex: string }) {
-  const [order, setOrder] = useState<'weak' | 'strong'>('weak'), [all, setAll] = useState(false)
+  const [order, setOrder] = useSticky<'weak' | 'strong'>('dash:order', 'weak'), [all, setAll] = useSticky('dash:all', false)
   if (!chapters.length) return null
   const sorted = [...chapters].sort((x, y) => (order === 'weak' ? x.a - y.a : y.a - x.a))
   const shown = all ? sorted : sorted.slice(0, SHOWN)
