@@ -1,38 +1,11 @@
 /* Visual system from the approved design mockup (design/index.html). */
 :root{
-  /* warm "paper and ink" palette: calmer and less generic than the original violet */
-  --bg:#F5F3EE; --surface:#FFFEFB; --surface-2:#EFECE4; --line:#E1DDD2; --line-2:#CBC6B8;
-  --ink:#1D1C1A; --muted:#5E5A52; --faint:#6E695F;
-  --accent:#23508A; --accent-ink:#FFFFFF; --accent-soft:#E4ECF6; --accent-2:#183C6B;
-  --eosin:#A8385A; --eosin-soft:#F7E6EB;
-  --ok:#2A7A48; --ok-soft:#E3F1E6; --bad:#B53A2E; --bad-soft:#F8E5E1;
-  --warn:#946018; --warn-soft:#F7EDD9; --review:#6E4A96; --review-soft:#EEE7F5;
-  --nv:#C0BBAD;
-  --shadow:0 1px 2px rgba(29,28,26,.06),0 6px 20px -12px rgba(29,28,26,.16);
-  /* one page column: wide enough to use the screen, with a gutter that grows on big displays */
+  /* Colours (--bg, --ink, --accent, ok/bad/warn...) come from themes.generated.css: one block per theme and mode, built from lib/themes.json
+     by scripts/themes.mjs and set on <html data-theme data-mode> by lib/theme.ts. Only layout and type tokens live here. */
   --page-max:1600px; --page-pad:clamp(16px,2.2vw,30px);
   --ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141312; --surface:#1C1B19; --surface-2:#252320; --line:#2F2D29; --line-2:#433F39;
-  --ink:#ECE8E1; --muted:#ABA59A; --faint:#948F84;
-  --accent:#8DB3E3; --accent-ink:#0F1C2E; --accent-soft:#1D2A3A; --accent-2:#B5CDEE;
-  --eosin:#E38BA4; --eosin-soft:#3A2028;
-  --ok:#6CC08A; --ok-soft:#18291D; --bad:#EE8577; --bad-soft:#3A1E1A;
-  --warn:#DDB065; --warn-soft:#322713; --review:#B99AD8; --review-soft:#2A2233;
-  --nv:#4B4740; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -12px rgba(0,0,0,.6); color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#141312; --surface:#1C1B19; --surface-2:#252320; --line:#2F2D29; --line-2:#433F39;
-  --ink:#ECE8E1; --muted:#ABA59A; --faint:#948F84;
-  --accent:#8DB3E3; --accent-ink:#0F1C2E; --accent-soft:#1D2A3A; --accent-2:#B5CDEE;
-  --eosin:#E38BA4; --eosin-soft:#3A2028;
-  --ok:#6CC08A; --ok-soft:#18291D; --bad:#EE8577; --bad-soft:#3A1E1A;
-  --warn:#DDB065; --warn-soft:#322713; --review:#B99AD8; --review-soft:#2A2233;
-  --nv:#4B4740; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -12px rgba(0,0,0,.6); color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
@@ -1003,7 +976,7 @@ kbd{font:600 11.5px var(--mono);padding:1px 6px;border:1px solid var(--line-2);b
 .goal-info{display:flex;flex-direction:column;gap:5px;min-width:0}
 .goal-info b{font:600 16px var(--serif)}
 .streak-line{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted)}
-.streak-line svg{width:14px;height:14px;fill:var(--eosin,#C6502F)}
+.streak-line svg{width:14px;height:14px;fill:var(--eosin)}
 .goal-lede{font:600 15px var(--serif);line-height:1.35}
 .goal-lede .fine{display:block;font:400 12.5px var(--ui);margin-top:2px}
 .goal-dots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -1020,18 +993,24 @@ kbd{font:600 11.5px var(--mono);padding:1px 6px;border:1px solid var(--line-2);b
    ===================================================================================================================== */
 :root{
   --r-card:14px; --r-ctl:10px;
-  --sh-1:0 1px 2px rgba(29,28,26,.05),0 4px 14px -8px rgba(29,28,26,.14);
-  --sh-2:0 2px 4px rgba(29,28,26,.06),0 14px 30px -14px rgba(29,28,26,.26);
-  --ease:cubic-bezier(.2,.8,.2,1);
+  /* shadows and glow are tinted by the theme's own ink and accent; dark mode (below) swaps in black shadows */
+  --shadow:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent),0 6px 20px -12px color-mix(in srgb,var(--ink) 16%,transparent);
+  --sh-1:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 4px 14px -8px color-mix(in srgb,var(--ink) 14%,transparent);
+  --sh-2:0 2px 4px color-mix(in srgb,var(--ink) 6%,transparent),0 14px 30px -14px color-mix(in srgb,var(--ink) 26%,transparent);
   --glow:color-mix(in srgb,var(--accent) 9%,transparent);
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
-:root[data-theme="dark"]{--sh-1:0 1px 2px rgba(0,0,0,.35),0 6px 18px -10px rgba(0,0,0,.6);--sh-2:0 2px 4px rgba(0,0,0,.4),0 18px 36px -16px rgba(0,0,0,.75);--glow:color-mix(in srgb,var(--accent) 12%,transparent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh-1:0 1px 2px rgba(0,0,0,.35),0 6px 18px -10px rgba(0,0,0,.6);--sh-2:0 2px 4px rgba(0,0,0,.4),0 18px 36px -16px rgba(0,0,0,.75);--glow:color-mix(in srgb,var(--accent) 12%,transparent)}}
+:root[data-mode="dark"]{--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -12px rgba(0,0,0,.6);--sh-1:0 1px 2px rgba(0,0,0,.35),0 6px 18px -10px rgba(0,0,0,.6);--sh-2:0 2px 4px rgba(0,0,0,.4),0 18px 36px -16px rgba(0,0,0,.75);--glow:color-mix(in srgb,var(--accent) 12%,transparent)}
 html{scroll-behavior:smooth}
 body{background:radial-gradient(900px 420px at 50% -80px,var(--glow),transparent 70%) no-repeat,var(--bg)}
 ::selection{background:var(--accent-soft);color:var(--accent-2)}
+html{scrollbar-color:var(--line-2) transparent}
+/* switching theme or mode fades the base surfaces instead of snapping; components below set their own transitions and win */
+body,.card,.app-top,.input,.seg{transition:background-color .2s,border-color .2s,color .2s}
 
 .card{border-radius:var(--r-card);box-shadow:var(--sh-1)}
+/* dark mode: a surface is lit from above, so it reads as raised without a heavier shadow (:where keeps specificity low so card variants still win) */
+:where(:root[data-mode="dark"]) .card{box-shadow:var(--sh-1),0 1px 0 color-mix(in srgb,#fff 5%,transparent) inset}
 .btn{border-radius:var(--r-ctl);transition:transform .15s var(--ease),box-shadow .15s var(--ease),border-color .15s,background .15s,filter .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
@@ -1052,7 +1031,7 @@ button.chip:hover{transform:translateY(-1px)}
 
 /* anything that is a clickable card lifts a little */
 .card-link,.free-card,.excat-card,.exam-tile,.feat:not(.soon),.pack,.entry3 a,.plan-row,.purchase{transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .15s}
-.card-link:hover,.free-card:hover,.excat-card:hover,.exam-tile:hover,.feat:not(.soon):hover,.entry3 a:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.card-link:hover,.free-card:hover,.excat-card:hover,.exam-tile:hover,.feat:not(.soon):hover,.entry3 a:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .free-card,.excat-card,.feat,.exam-tile,.entry3 a{border-radius:var(--r-card)}
 .free-card{box-shadow:var(--sh-1)}
 
@@ -1351,7 +1330,7 @@ html.ws-lock .practice-page:not(.focus) .pv-next{position:sticky;bottom:0;z-inde
 
 /* ---------- toast ---------- */
 .toasty{position:fixed;left:50%;bottom:28px;z-index:85;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:var(--r-md);background:var(--ink);color:var(--bg);font:500 13.5px var(--ui);box-shadow:var(--sh-2);animation:toastin .22s var(--ease) both;max-width:calc(100vw - 32px)}
-.toasty svg{width:16px;height:16px;flex:none;color:var(--ok-toast,#6CC08A)}
+.toasty svg{width:16px;height:16px;flex:none;color:var(--ok-toast)}
 .toasty button{border:0;background:transparent;color:inherit;font:700 13px var(--ui);text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
 @keyframes toastin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (max-width:700px){.toasty{bottom:84px}}
@@ -2112,14 +2091,6 @@ html[lang=hi] body{font-family:'Instrument Sans','Noto Sans Devanagari',system-u
   .lr-side,.lr-rail{max-height:68%}
 }
 
-/* ---------- named themes: each one is a complete token set, picked from the header theme button (see lib/theme.ts). Keep them last so they win over the system dark block. ---------- */
-:root[data-theme="sepia"]{--bg:#EADFC9;--surface:#F3EAD7;--surface-2:#E1D3B6;--line:#D4C6A8;--line-2:#BFAE8A;--ink:#3A2E1E;--muted:#66553A;--faint:#736145;--accent:#8A4B1F;--accent-ink:#FFF8EC;--accent-soft:#E8D3B6;--accent-2:#6E3A14;--eosin:#9C3550;--eosin-soft:#EBD0C6;--ok:#46662A;--ok-soft:#DCE3C3;--bad:#A3322A;--bad-soft:#EDCFC4;--warn:#7F5410;--warn-soft:#EAD9A8;--review:#67468A;--review-soft:#E3D6DE;--nv:#BFAE8A;--shadow:0 1px 2px rgba(58,46,30,.06),0 6px 20px -12px rgba(58,46,30,.16);--sh-1:0 1px 2px rgba(58,46,30,.06),0 6px 18px -10px rgba(58,46,30,.18);--sh-2:0 2px 4px rgba(58,46,30,.06),0 14px 30px -14px rgba(58,46,30,.26);--glow:color-mix(in srgb,var(--accent) 9%,transparent);color-scheme:light}
-:root[data-theme="graphite"]{--bg:#181818;--surface:#202020;--surface-2:#292929;--line:#333333;--line-2:#474747;--ink:#ECECEC;--muted:#A8A8A8;--faint:#9A9A9A;--accent:#E0A84B;--accent-ink:#1A1204;--accent-soft:#33270F;--accent-2:#F0C478;--eosin:#E38BA4;--eosin-soft:#3A2028;--ok:#7CC38F;--ok-soft:#1B2B20;--bad:#EE8577;--bad-soft:#3A1E1A;--warn:#DDB065;--warn-soft:#322713;--review:#B99AD8;--review-soft:#2A2233;--nv:#4B4B4B;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -12px rgba(0,0,0,.6);--sh-1:0 1px 2px rgba(0,0,0,.35),0 6px 18px -10px rgba(0,0,0,.6);--sh-2:0 2px 4px rgba(0,0,0,.4),0 18px 36px -16px rgba(0,0,0,.75);--glow:color-mix(in srgb,var(--accent) 12%,transparent);color-scheme:dark}
-:root[data-theme="oled"]{--bg:#000000;--surface:#0A0A0A;--surface-2:#141414;--line:#262626;--line-2:#3A3A3A;--ink:#F5F5F5;--muted:#A3A3A3;--faint:#959595;--accent:#FFFFFF;--accent-ink:#000000;--accent-soft:#1C1C1C;--accent-2:#FFFFFF;--eosin:#E38BA4;--eosin-soft:#2A1219;--ok:#4ADE80;--ok-soft:#0B2415;--bad:#F2877A;--bad-soft:#2E0F0B;--warn:#E0B466;--warn-soft:#2A2008;--review:#BE9FE0;--review-soft:#221A2E;--nv:#3F3F3F;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -12px rgba(0,0,0,.6);--sh-1:0 1px 2px rgba(0,0,0,.35),0 6px 18px -10px rgba(0,0,0,.6);--sh-2:0 2px 4px rgba(0,0,0,.4),0 18px 36px -16px rgba(0,0,0,.75);--glow:transparent;color-scheme:dark}
-:root[data-theme="blush"]{--bg:#FAF0EE;--surface:#FFFBFA;--surface-2:#F4E3E0;--line:#EBD6D2;--line-2:#D9BFBA;--ink:#2B1B1E;--muted:#6E5256;--faint:#7A5E62;--accent:#B03A5B;--accent-ink:#FFFFFF;--accent-soft:#F7DDE4;--accent-2:#8E2645;--eosin:#9E4322;--eosin-soft:#F8E0D2;--ok:#267049;--ok-soft:#DDF0E4;--bad:#B03328;--bad-soft:#F8DFDA;--warn:#8A5A12;--warn-soft:#F7EBD2;--review:#6E4A96;--review-soft:#EEE7F5;--nv:#D2BAB5;--shadow:0 1px 2px rgba(43,27,30,.06),0 6px 20px -12px rgba(43,27,30,.16);--sh-1:0 1px 2px rgba(43,27,30,.06),0 6px 18px -10px rgba(43,27,30,.18);--sh-2:0 2px 4px rgba(43,27,30,.06),0 14px 30px -14px rgba(43,27,30,.26);--glow:color-mix(in srgb,var(--accent) 9%,transparent);color-scheme:light}
-:root[data-theme="paper"]{--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#F3F3F3;--line:#D9D9D9;--line-2:#BDBDBD;--ink:#111111;--muted:#555555;--faint:#626262;--accent:#C1272D;--accent-ink:#FFFFFF;--accent-soft:#FBE5E6;--accent-2:#9E1B20;--eosin:#A8346A;--eosin-soft:#F9E1EA;--ok:#1F7A3E;--ok-soft:#E2F3E7;--bad:#A8280B;--bad-soft:#FDEBE5;--warn:#8A5A12;--warn-soft:#F6EBD3;--review:#6E4A96;--review-soft:#EEE7F5;--nv:#C9C9C9;--shadow:0 1px 2px rgba(17,17,17,.06),0 6px 20px -12px rgba(17,17,17,.16);--sh-1:0 1px 2px rgba(17,17,17,.06),0 6px 18px -10px rgba(17,17,17,.18);--sh-2:0 2px 4px rgba(17,17,17,.06),0 14px 30px -14px rgba(17,17,17,.26);--glow:transparent;color-scheme:light}
-:root[data-theme="sunrise"]{--bg:#FFF6EA;--surface:#FFFCF6;--surface-2:#FAEBD6;--line:#F0DDC4;--line-2:#DEC6A4;--ink:#2A1E10;--muted:#6E5A3A;--faint:#7A6544;--accent:#B85208;--accent-ink:#FFFFFF;--accent-soft:#FBE3CB;--accent-2:#8F3E04;--eosin:#A8385A;--eosin-soft:#F7E0E4;--ok:#3B7426;--ok-soft:#E4F0D6;--bad:#B33A2C;--bad-soft:#F8E1DB;--warn:#8A5A12;--warn-soft:#F7EBCF;--review:#6E4A96;--review-soft:#EEE7F5;--nv:#DEC6A4;--shadow:0 1px 2px rgba(42,30,16,.06),0 6px 20px -12px rgba(42,30,16,.16);--sh-1:0 1px 2px rgba(42,30,16,.06),0 6px 18px -10px rgba(42,30,16,.18);--sh-2:0 2px 4px rgba(42,30,16,.06),0 14px 30px -14px rgba(42,30,16,.26);--glow:color-mix(in srgb,var(--accent) 9%,transparent);color-scheme:light}
-:root[data-theme="slate"]{--bg:#EDF1F4;--surface:#FAFCFD;--surface-2:#E1E8ED;--line:#D5DDE3;--line-2:#BCC7D0;--ink:#17212B;--muted:#4E5D6B;--faint:#5A6977;--accent:#0C7580;--accent-ink:#FFFFFF;--accent-soft:#D8EEF0;--accent-2:#08575F;--eosin:#A8385A;--eosin-soft:#F5E3E8;--ok:#26703F;--ok-soft:#E0F1E5;--bad:#B53A2E;--bad-soft:#F8E3E0;--warn:#8A5A12;--warn-soft:#F6ECD4;--review:#6E4A96;--review-soft:#EEE7F5;--nv:#BCC7D0;--shadow:0 1px 2px rgba(23,33,43,.06),0 6px 20px -12px rgba(23,33,43,.16);--sh-1:0 1px 2px rgba(23,33,43,.06),0 6px 18px -10px rgba(23,33,43,.18);--sh-2:0 2px 4px rgba(23,33,43,.06),0 14px 30px -14px rgba(23,33,43,.26);--glow:color-mix(in srgb,var(--accent) 9%,transparent);color-scheme:light}
 
 /* Dashboard: summary + exam chips + section tabs. Tokens only, so every theme follows. */
 .dash2{display:grid;gap:16px;min-width:0}
