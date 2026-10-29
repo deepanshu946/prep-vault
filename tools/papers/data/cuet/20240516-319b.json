@@ -1,0 +1,343 @@
+{
+ "1": {
+  "tag": "algebra/matrices",
+  "solution": "AB - BA has transpose BA - AB = -(AB - BA), so it is a skew symmetric matrix."
+ },
+ "2": {
+  "tag": "algebra/determinants",
+  "solution": "|kA| = k^n |A| for order n, so |2A| = 2^4 x 4 = 64."
+ },
+ "3": {
+  "tag": "algebra/matrices",
+  "solution": "A (3x2) times B (x x y) needs x = 2 (columns of A) and the product is 3x1, so y = 1."
+ },
+ "4": {
+  "tag": "calculus/applications-of-derivatives",
+  "solution": "f'(x) = 2x + b >= 0 on [1, 2] needs 2 + b >= 0, so the least b is -2."
+ },
+ "5": {
+  "tag": "probability-distributions/find-probability-distribution-of-discrete-random",
+  "solution": "X ~ Binomial(2, 1/6) (each die shows a four with probability 1/6), so E(X) = 2 x 1/6 = 1/3."
+ },
+ "6": {
+  "tag": "calculus/applications-of-derivatives",
+  "solution": "f′(x) = 6(x−1)(x−2): f(0) = −5, f(1) = 0, f(2) = −1, f(3) = 4, so the absolute maximum is 4 (A–IV) and the absolute minimum is −5 (B–III); the official key lists C–I and D–II.",
+  "flag": "The extrema are at x = 1 (maximum) and x = 2 (minimum), which List-II does not contain, so C and D cannot be matched. A-IV and B-III hold. Official key (4) kept."
+ },
+ "7": {
+  "tag": "linear-programming/optimization",
+  "solution": "Equal values at (8,2) and (4,6) give 8a + 2b = 4a + 6b, so a = b; with ab = 25, a = b = 5 and Z = 5(8) + 5(2) = 50."
+ },
+ "8": {
+  "tag": "calculus/applications-of-the-integrals",
+  "solution": "Area = integral from 2 to 6 of (12 - x)/2 dx = 16 sq units."
+ },
+ "9": {
+  "tag": "probability/independent-events",
+  "solution": "P(>4) = 1/3 for the first and second throws, P(<4) = 1/2 for the third; product = 1/3 x 1/3 x 1/2 = 1/18."
+ },
+ "10": {
+  "tag": "linear-programming/optimization",
+  "solution": "Z(A) = 8b and Z(B) = 4a are equal on the segment AB, so 8b = 4a, i.e. a = 2b."
+ },
+ "11": {
+  "tag": "calculus/continuity-and-differentiability",
+  "solution": "y = log_e(t^2) = log_e(e^{4x}) = 4x, so dy/dx = 4 and d2y/dx2 = 0."
+ },
+ "12": {
+  "tag": "calculus/integrals",
+  "solution": "Substituting u = x^n gives (1/n) times the integral of du/(u(u-1)), so the result is (pi/n) log_e|(x^n - 1)/x^n| + C."
+ },
+ "13": {
+  "tag": "calculus/integrals",
+  "solution": "d/dx [x/(a+bx^2)] = (a - bx^2)/(a+bx^2)^2, so the integral from 0 to 1 is 1/(a+b)."
+ },
+ "14": {
+  "tag": "calculus/continuity-and-differentiability",
+  "solution": "d2/dx2 [5^x/(log_e 5)^2] = 5^x (log_e 5)^2 / (log_e 5)^2 = 5^x."
+ },
+ "15": {
+  "tag": "calculus/differential-equations",
+  "solution": "Clearing the fractional power gives (1 - y'^2)^3 = k^2 (y'')^2, whose highest derivative appears with power 2, so the degree is 2."
+ },
+ "16": {
+  "tag": "relations-and-functions/relations-and-functions",
+  "solution": "Parallelism of lines is reflexive, symmetric and transitive, so R is an equivalence relation, the most complete answer."
+ },
+ "17": {
+  "tag": "probability/multiplications-theorem-on-probability",
+  "solution": "A leap year has 2 extra days; 53 Tuesdays needs Tuesday among them, which happens for 2 of the 7 pairs, so P(not 53 Tuesdays) = 5/7."
+ },
+ "18": {
+  "tag": "vectors-and-three-dimensional-geometry/three-dimensional-geometry",
+  "solution": "Dot product = 6, |d1| = sqrt 6, |d2| = 2 sqrt 6, so cos(theta) = 6/12 = 1/2 and theta = pi/3."
+ },
+ "19": {
+  "tag": "vectors-and-three-dimensional-geometry/vectors",
+  "solution": "(a-b).(a+b) = |a|^2 - |b|^2 = 4|b|^2 - |b|^2 = 3|b|^2 = 27 gives |b|^2 = 9, so |b| = 3."
+ },
+ "20": {
+  "tag": "relations-and-functions/inverse-trigonometric-functions",
+  "solution": "With t = 3^x the equation becomes t^2 - 4t + 1 = 0, so t = 2 +/- sqrt(3), giving one positive and one negative x."
+ },
+ "21": {
+  "tag": "algebra/determinants",
+  "solution": "Singularity gives a = 6, 6b = 5a so b = 5, and (b-1)c = a so c = 3/2; abc = 6 x 5 x 3/2 = 45."
+ },
+ "22": {
+  "tag": "calculus/integrals",
+  "solution": "The integrand is tanh x, whose antiderivative is ln cosh x; cosh(ln 3) = 5/3 and cosh(ln 2) = 5/4, so the value is ln(4/3) = log_e 4 - log_e 3."
+ },
+ "23": {
+  "tag": "vectors-and-three-dimensional-geometry/vectors",
+  "solution": "From c = -(a+b), |c|^2 = 2 + 2a.b = 4 gives a.b = 1; then b.c = -(a.b + 1) = -2, so cos(theta) = -2/(1 x 2) = -1 and theta = 180 degrees."
+ },
+ "24": {
+  "tag": "calculus/continuity-and-differentiability",
+  "solution": "A is continuous everywhere, not differentiable at x = 1 (A-II, B-III); B is differentiable except at 0 (B-I); C is not differentiable at 1 (C-III); D is differentiable at 1 (D-IV), giving option 3."
+ },
+ "25": {
+  "tag": "calculus/applications-of-derivatives",
+  "solution": "Total surface area of a hemisphere is 3 pi r^2 (curved 2 pi r^2 plus base pi r^2), so d/dr = 6 pi r = 6 pi (1.1) = 6.6 pi."
+ },
+ "26": {
+  "tag": "calculus/applications-of-the-integrals",
+  "solution": "The intercepts are 28 sqrt(3) a on the x-axis and 4b on the y-axis, so the area is (1/2)(28 sqrt(3) a)(4b) = 56 sqrt(3) ab."
+ },
+ "27": {
+  "tag": "algebra/matrices",
+  "solution": "A^2 = A gives (I - 2A)^2 = I, so A(I - 2A)^3 = A(I - 2A) = -A and 2A^3 = 2A; the sum is A."
+ },
+ "28": {
+  "tag": "calculus/differential-equations",
+  "solution": "Integrating factors: A gives 1/x, B gives x^3, C gives x^2, D gives x, which is option 2."
+ },
+ "29": {
+  "tag": "relations-and-functions/relations-and-functions",
+  "solution": "On positive integers f swaps 1 with 2, 3 with 4, and so on, so it is a bijection: injective, surjective and invertible, and not into."
+ },
+ "30": {
+  "tag": "calculus/integrals",
+  "solution": "Multiplying through by sin x, the integrand is (sin x - cos x)/(1 + sin x cos x), which changes sign under x -> pi/2 - x, so the integral is 0."
+ },
+ "31": {
+  "tag": "probability-distributions/find-probability-distribution-of-discrete-random",
+  "solution": "Sum = 6k = 1 gives k = 1/6; P(X<2) = 1/2, E(X) = 4/3, P(1<=X<=2) = 5/6, so A-IV, B-III, C-II, D-I."
+ },
+ "32": {
+  "tag": "algebra/determinants",
+  "solution": "|adj A| = |A|^(n-1) and |A^-1| = 1/|A| hold, but |A| = |adj A|^(n-1) and A adj A = |A| I do not, so A and D only."
+ },
+ "33": {
+  "tag": "algebra/matrices",
+  "solution": "The 3x3 identity matrix is scalar, diagonal and symmetric, but not skew-symmetric, so the answer is (A), (B) and (D) only."
+ },
+ "34": {
+  "tag": "linear-programming/graphical-method-of-solution-for-problems-in-two",
+  "solution": "Region C is the only area above both 4x + y = 80 and x + 5y = 115 and below 3x + 2y = 150 (e.g. (15,40) satisfies all three)."
+ },
+ "35": {
+  "tag": "calculus/applications-of-the-integrals",
+  "solution": "The curves meet at x = +/-1, so the area is integral from -1 to 1 of (4 - 4x^2) dx = 16/3."
+ },
+ "36": {
+  "tag": "calculus/integrals",
+  "solution": "Since d/dx[sqrt(x) e^x] = e^x(sqrt(x) + 1/(2 sqrt(x))) = e^x (2x+1)/(2 sqrt(x)), the integral is sqrt(x) e^x + C."
+ },
+ "37": {
+  "tag": "calculus/continuity-and-differentiability",
+  "solution": "f(pi) from the left is k*pi + 1 and from the right is cos(pi) = -1, so k*pi = -2 and k = -2/pi."
+ },
+ "38": {
+  "tag": "algebra/matrices",
+  "solution": "PQ is the 3x3 outer product [[-2,4,-1],[4,-8,2],[2,-4,1]], and its transpose is option (2)."
+ },
+ "39": {
+  "tag": "algebra/determinants",
+  "solution": "The determinant expands to 2(1+cos^2 x), so (A) is false, (B), (C) (min 2 at cos^2 x = 0) and (D) (max 4 at cos^2 x = 1) are true, which is option (4)."
+ },
+ "40": {
+  "tag": "calculus/applications-of-derivatives",
+  "solution": "f' = cos x(1 - 2 sin x) gives critical points pi/6 and pi/2, values 3/4 and 1/2 on [0, pi/2], so (A), (B), (D) hold and (C) fails, which is option (1)."
+ },
+ "41": {
+  "tag": "vectors-and-three-dimensional-geometry/three-dimensional-geometry",
+  "solution": "Cross product of (1,-2,-2) and (0,2,1) is (2,-1,2), magnitude 3, giving direction cosines (2/3, -1/3, 2/3)."
+ },
+ "42": {
+  "tag": "probability-distributions/find-probability-distribution-of-discrete-random",
+  "solution": "Sum = 0.1 + 6c = 1 gives c = 0.15; P(X<=2) = 0.55, P(X=2) = 0.30, P(X>=2) = 0.75, so A-IV, B-III, C-II, D-I."
+ },
+ "43": {
+  "tag": "calculus/continuity-and-differentiability",
+  "solution": "Writing x = sin y / sin(a+y) and differentiating gives dx/dy = sin a / sin^2(a+y), so dy/dx = sin^2(a+y)/sin a."
+ },
+ "44": {
+  "tag": "vectors-and-three-dimensional-geometry/vectors",
+  "solution": "(a+b) x (a-b) = (2,3,4) x (0,-1,-2) = (-2,4,-2), and dividing by its length 2*sqrt(6) gives option (4)."
+ },
+ "45": {
+  "tag": "vectors-and-three-dimensional-geometry/three-dimensional-geometry",
+  "solution": "The lines are parallel with direction (2,3,6), and the distance is |(2,0,-2) x (2,3,6)|/7 = sqrt(328)/7, which is option (3)."
+ },
+ "46": {
+  "tag": "relations-and-functions/inverse-trigonometric-functions",
+  "solution": "tan^-1(e^x) + tan^-1(e^-x) = pi/2 makes f odd, and f is strictly increasing on R because e^x is, which is option (3)."
+ },
+ "47": {
+  "tag": "calculus/differential-equations",
+  "solution": "dy/dx + y/(x log x) = 1/x is linear of degree 1 and not homogeneous; integrating factor log x gives 2y log x = (log x)^2 + A, so (A) and (C) only."
+ },
+ "48": {
+  "tag": "probability/baye-s-theorem",
+  "solution": "P(not black) = (1/3)(2/5) + (2/3)(1/2) = 7/15; P(Bag-1 and not black) = 2/15, so the conditional probability is 2/7."
+ },
+ "49": {
+  "tag": "vectors-and-three-dimensional-geometry/three-dimensional-geometry",
+  "solution": "The line's direction ratios are (2,-3,-1) (the y-term gives -3), and options (1), (2) and (4) are scalar multiples of it, so (2,3,-1) in option (3) cannot be."
+ },
+ "50": {
+  "tag": "linear-programming/graphical-method-of-solution-for-problems-in-two",
+  "solution": "The region is the strip between x+y=10 and x+y=12.5 in the first quadrant, shaded between the two parallel lines, which is figure (3)."
+ },
+ "51": {
+  "tag": "numbers-quantification-and-numerical-application/apply-arithmetic-operations-using-modular-arithm",
+  "solution": "3^6 = 1 mod 7 and 51 mod 6 = 3, so 3^51 = 3^3 = 27 = 6 mod 7."
+ },
+ "52": {
+  "tag": "algebra/matrices",
+  "solution": "Equating entries gives y = 2 and 5x + 8 = 2, so x = -6/5, and then 5x + 3y = -6 + 6 = 0."
+ },
+ "53": {
+  "tag": "probability-distributions/find-probability-distribution-of-discrete-random",
+  "solution": "There are 15 equally likely pairs; only {1,2} has sum at most 3, so P(X>3) = 14/15."
+ },
+ "54": {
+  "tag": "time-based-data/distinguish-between-different-components-of-time",
+  "solution": "Irregular, cyclical and trend are components of a time series; chronological component is not one."
+ },
+ "55": {
+  "tag": "inferential-statistics/explain-the-relation-between-parameter-and-stati",
+  "solution": "Mean 23 over 6 values needs sum 138; the given five sum to 126, so x = 12."
+ },
+ "56": {
+  "tag": "financial-mathematics/calculate-rate-of-return-and-nominal-rate-of",
+  "solution": "Effective rate = (1 + 0.10/2)^2 - 1 = 0.1025 = 10.25%."
+ },
+ "57": {
+  "tag": "numbers-quantification-and-numerical-application/understand-the-rule-of-allegation-to-produce-a",
+  "solution": "Apple = 360/(10+x), water = 36x/(10+x) + 9; 4*apple = 5*water gives 225x = 990, so x = 4.4."
+ },
+ "58": {
+  "tag": "algebra/matrices",
+  "solution": "YXY = Y(XY) = YX = Y, and also YXY = Y*Y, so Y^2 = Y and Y^2 + 2Y = 3Y."
+ },
+ "59": {
+  "tag": "probability-distributions/identify-the-bernoulli-trials-and-apply-binomial",
+  "solution": "C(K,3) = C(K,7) gives K = 10; P(8 tails) = C(10,2)/2^10 = 45/1024."
+ },
+ "60": {
+  "tag": "inferential-statistics/central-limit-theorem",
+  "solution": "Half-width 5 = 1.96 * 25/sqrt(n) gives sqrt(n) = 9.8, n = 96.04, so n = 96."
+ },
+ "61": {
+  "tag": "numbers-quantification-and-numerical-application/determine-the-time-taken-by-two-or-more",
+  "solution": "With A = 2B, combined rate 3B = 1/40 gives B = 1/120 and A = 1/60 per minute, so A alone takes 60 minutes = 1 hour."
+ },
+ "62": {
+  "tag": "algebra/determinants",
+  "solution": "Determinants are 4 (A), 194 (B), 229 (C, odd) and 222 (D), so (A), (B) and (D) only."
+ },
+ "63": {
+  "tag": "calculus/continuity-and-differentiability",
+  "solution": "d/dx(5^x/ln5) = 5^x gives A-III; ln5 is a constant so B-IV; d/dx(5^x ln5) = 5^x (ln5)^2 gives C-I; d/dx 5^x = 5^x ln5 gives D-II."
+ },
+ "64": {
+  "tag": "probability-distributions/find-probability-distribution-of-discrete-random",
+  "solution": "Sum of probabilities gives 10k^2 + 9k - 1 = 0, so k = 0.1; then P(X<3) = 0.3, P(X>2) = 0.7, P(2<X<7) = 0.53, giving A-III, B-IV, C-I, D-II."
+ },
+ "65": {
+  "tag": "financial-mathematics/understand-the-concept-of-compound-annual-growth",
+  "solution": "CAGR is used for investment growth, returns and performance comparison; analysing donations received is not a CAGR use."
+ },
+ "66": {
+  "tag": "financial-mathematics/concept-of-linear-method-of-depreciation",
+  "solution": "Straight-line depreciation of 2000 a year reduces 36000 to 6000 in 30000/2000 = 15 years."
+ },
+ "67": {
+  "tag": "numbers-quantification-and-numerical-application/distinguish-between-upstream-and-downstream",
+  "solution": "Upstream speed 3 km/h, downstream 7 km/h; d/3 - d/7 = 1/3 gives d = 1.75 km."
+ },
+ "68": {
+  "tag": "calculus/differential-equations",
+  "solution": "y = x ln x, so y'' = 1/x and y' = ln x + 1; y y'' - y' + 1 = ln x - ln x - 1 + 1 = 0."
+ },
+ "69": {
+  "tag": "probability/independent-events",
+  "solution": "1 - (1/4)^n > 0.9 needs (1/4)^n < 0.1; n = 1 gives 0.75 and n = 2 gives 0.9375, so n = 2."
+ },
+ "70": {
+  "tag": "inferential-statistics/define-population-and-sample",
+  "solution": "A: distribution of sample means tends to normal, the Central Limit Theorem (I); B: subset is a sample (III); C: population mean is a parameter (IV); D: assumptions about population is a hypothesis (II)."
+ },
+ "71": {
+  "tag": "financial-mathematics/calculate-perpetuity",
+  "solution": "Beginning-of-year perpetuity: 100000 = 8000(1 + 1/i), so 1/i = 11.5 and i = 2/23 = 8 16/23 %."
+ },
+ "72": {
+  "tag": "linear-programming/related-terminology-such-as-constraints",
+  "solution": "Constraints are x >= 15000, y >= 25000, x + y <= 75000 and x <= y with x, y >= 0; only option (4) has all of them."
+ },
+ "73": {
+  "tag": "numbers-quantification-and-numerical-application/compare-the-performance-of-two-players-w",
+  "solution": "Amit runs 35 m/s; in 25 s he covers 875 m, so Rahul is 700 - 560 = 140 m behind when Amit finishes (Rahul at 28 m/s covers 560 m in 20 s)."
+ },
+ "74": {
+  "tag": "time-based-data/demonstrate-the-techniques-of-finding-trend-by-d",
+  "solution": "(12+15+18)/3 = 15, (15+18+24)/3 = 19, (18+24+36)/3 = 26."
+ },
+ "75": {
+  "tag": "financial-mathematics/calculate-emi-using-various-methods-c",
+  "solution": "EMI = loan x 0.0064: P 4000000 gives 25600 (I), Q 5000000 gives 32000 (III), R 5500000 gives 35200 (IV), S 6000000 gives 38400 (II); so A-I, B-III, C-IV, D-II."
+ },
+ "76": {
+  "tag": "linear-programming/optimization",
+  "solution": "Z(5,5) = 5a + 5b equals Z(0,20) = 20b when 5a = 15b, so a = 3b."
+ },
+ "77": {
+  "tag": "numbers-quantification-and-numerical-application/describe-the-basic-concepts-of-numerical-inequal",
+  "solution": "Squaring: 9x^2 >= 36 - 36x + 9x^2 gives x >= 1, so the set is [1, infinity)."
+ },
+ "78": {
+  "tag": "algebra/matrices",
+  "solution": "The diagonal entry y must be 0, and skew symmetry gives 3x = 6 so x = 2, so 5x - y = 10."
+ },
+ "79": {
+  "tag": "calculus/applications-of-derivatives",
+  "solution": "Linear demand through (2000, 8) and (3000, 4) is p = 16 - 0.004q, so R = 16q - 0.004q^2 and MR = 16 - 0.008q; at q = 5 this is 15.96."
+ },
+ "80": {
+  "tag": "calculus/applications-of-derivatives",
+  "solution": "Maximum area occurs for the half-hexagon with base 20 and legs 10 at 60 degrees: area = (20+10)/2 x 10 x sin 60 = 75 sqrt(3) cm^2."
+ },
+ "81": {
+  "tag": "probability-distributions/identify-the-bernoulli-trials-and-apply-binomial",
+  "solution": "With p = 3/11: exactly 1 = 576/1331, more than 2 = 27/1331, none = 512/1331, more than 1 = 243/1331."
+ },
+ "82": {
+  "tag": "algebra/matrices",
+  "solution": "The first row gives 2n + 4 = 8 so n = 2, and the second row 4n + 3 = 11 also gives n = 2."
+ },
+ "83": {
+  "tag": "calculus/applications-of-derivatives",
+  "solution": "Implicit differentiation gives y' = -(x/y)^(3/2) = -1/8 at (1,4), so the tangent is x + 8y - 33 = 0."
+ },
+ "84": {
+  "tag": "probability-distributions/calculate-the-variance-and-s",
+  "solution": "Mean = 0.1 and E[X^2] = 1.9, so Var = 1.9 - 0.01 = 1.89."
+ },
+ "85": {
+  "tag": "financial-mathematics/differentiate-between-sinking-fund-and-saving-ac",
+  "solution": "Fund = 12000 x [(1.05^10 - 1)/0.05] = 12000 x 12 = 144000; surplus = 144000 - 72000 = 72000."
+ }
+}

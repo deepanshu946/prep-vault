@@ -313,6 +313,38 @@
   ],
   "status": "live"
  },
+ "gatb_2021_2024": {
+  "kind": "pyq",
+  "exam": "gatb",
+  "name": "GAT-B 2021-2024 (NTA)",
+  "paper_url": "https://nta.ac.in/Download/ExamPaper/",
+  "key_url": "https://nta.ac.in/Download/ExamPaper/",
+  "license": "Question papers and final answer keys: National Testing Agency (GAT-B). Reproduced for education; solutions original.",
+  "builder": "tools/papers/gatb_build.py",
+  "files": [
+   "pyq/gatb/2021.json",
+   "pyq/gatb/2022.json",
+   "pyq/gatb/2023.json",
+   "pyq/gatb/2024.json"
+  ],
+  "status": "live"
+ },
+ "jam_bt_2012_2019": {
+  "kind": "pyq",
+  "exam": "jam_bt",
+  "name": "IIT JAM Biotechnology (BT) 2016-2019",
+  "paper_url": "https://jam2026.iitb.ac.in/files/BT{year}.pdf",
+  "key_url": "https://jam2026.iitb.ac.in/files/BT{year}.pdf",
+  "license": "Official question papers and answer keys (JAM 2016-2019), reproduced for education; solutions original",
+  "builder": "tools/papers/jam_bt_old.py",
+  "files": [
+   "pyq/jam_bt/2016.json",
+   "pyq/jam_bt/2017.json",
+   "pyq/jam_bt/2018.json",
+   "pyq/jam_bt/2019.json"
+  ],
+  "status": "live"
+ },
  "jam_bt_2020": {
   "kind": "pyq",
   "exam": "jam_bt",
@@ -3338,6 +3370,29 @@
    "bank/web_edurev/clat_lw-leg.json",
    "bank/web_edurev/clat_lw-log.json",
    "bank/web_edurev/clat_lw-qt.json"
+  ],
+  "status": "live"
+ },
+ "cuet_ug_2024_omr": {
+  "kind": "pyq",
+  "exam": "cuet_ug",
+  "name": "CUET UG 2024 (OMR, English medium): Biology, Chemistry, Physics, Mathematics, Applied Mathematics, Accountancy, Business Studies, Geography, Political Science, Sociology, General Test",
+  "paper_url": "https://nta.ac.in/Download/ExamPaper/",
+  "key_url": "https://exams.nta.ac.in/CUET-UG/",
+  "license": "Question papers and final answer keys: National Testing Agency (CUET UG 2024). Reproduced for education; solutions original.",
+  "builder": "tools/papers/cuet_omr.py",
+  "files": [
+   "pyq/cuet_ug/20240515-304.json",
+   "pyq/cuet_ug/20240515-306.json",
+   "pyq/cuet_ug/20240515-501.json",
+   "pyq/cuet_ug/20240516-319.json",
+   "pyq/cuet_ug/20240516-319b.json",
+   "pyq/cuet_ug/20240516-322.json",
+   "pyq/cuet_ug/20240517-301.json",
+   "pyq/cuet_ug/20240517-305.json",
+   "pyq/cuet_ug/20240517-313.json",
+   "pyq/cuet_ug/20240518-323.json",
+   "pyq/cuet_ug/20240518-326.json"
   ],
   "status": "live"
  }

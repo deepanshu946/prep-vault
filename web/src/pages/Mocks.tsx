@@ -28,7 +28,7 @@ export function Mocks() {
   }, [])
   const access = useAccess()
   const targets = useTargets()
-  const [find, setFind] = useSticky('mocks:find', ''), [status, setStatus] = useSticky<MockStatus | 'locked' | ''>('mocks:status', ''), [year, setYear] = useSticky('mocks:year', ''), [sort, setSort] = useSticky<MockSort>('mocks:sort', 'newest')
+  const [find, setFind] = useSticky('mocks:find', ''), [status, setStatus] = useSticky<MockStatus | 'locked' | ''>('mocks:status', ''), [year, setYear] = useSticky('mocks:year', ''), [subject, setSubject] = useSticky('mocks:subject', ''), [sort, setSort] = useSticky<MockSort>('mocks:sort', 'newest')
   const active = useActiveExam()
   if (!index || !data) return null
   const tax = index.taxonomy
@@ -38,9 +38,10 @@ export function Mocks() {
   const done = data.mocks.filter((m) => m.submittedAt && m.result && !isCustom(m) && exams.includes(m.exam)) // Test series attempts have their own page
   const attempted = new Set(done.map((m) => m.file)).size
   const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a)
-  const query = { q: find, status, year, sort }
+  const subjects = [...new Set(papers.map((p) => p.subject).filter((x): x is string => !!x))].sort() // multi-subject exams (CUET UG): one heading + filter per subject
+  const query = { q: find, status, year, sort, subject }
   const isLocked = (p: PaperEntry) => !isMockUnlocked(index.papers, p.exam, p.file, access)
-  const nActive = [find.trim(), status, year].filter(Boolean).length
+  const nActive = [find.trim(), status, year, subject].filter(Boolean).length
   const running = data.mocks.filter((m) => !m.submittedAt && !isCustom(m) && exams.includes(m.exam)).sort((a, b) => b.startedAt - a.startedAt)[0]
   const runPaper = running && index.papers.find((p) => p.file === running.file)
 
@@ -84,17 +85,22 @@ export function Mocks() {
         <div className="ptool-row tb-compact mocks-row">
           <label className="psearch">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
-            <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search by year or shift…" aria-label="Search papers" />
+            <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder={subjects.length ? 'Search by subject, year or date…' : 'Search by year or shift…'} aria-label="Search papers" />
           </label>
           <div className="presets" role="group" aria-label="Status">
             {(['', 'new', 'progress', 'done', 'locked'] as const).map((k) => <button key={k || 'all'} className={`chip ${status === k ? 'on' : ''}`} aria-pressed={status === k} onClick={() => setStatus(k)}>{k ? STATUS_LABELS[k] : 'All'}</button>)}
           </div>
+          {subjects.length > 1 && (
+            <div className="presets" role="group" aria-label="Subject">
+              {['', ...subjects].map((k) => <button key={k || 'all'} className={`chip ${subject === k ? 'on' : ''}`} aria-pressed={subject === k} onClick={() => setSubject(k)}>{k || 'All subjects'}</button>)}
+            </div>
+          )}
           <div className="ptool-right">
             {years.length > 1 && <Select label="Year" value={year} onChange={setYear} options={[{ value: '', label: 'All years' }, ...years.map((y) => ({ value: String(y), label: String(y) }))]} />}
             <Select label="Sort papers" prefix="Sort" value={sort} onChange={(v) => setSort(v as MockSort)} options={(Object.keys(MOCK_SORT_LABELS) as MockSort[]).map((m) => ({ value: m, label: MOCK_SORT_LABELS[m] }))} />
           </div>
         </div>
-        {nActive > 0 && <div className="pactive"><span className="pcount">Filters on</span><button className="linkbtn" style={{ margin: 0 }} onClick={() => { setFind(''); setStatus(''); setYear('') }}>Clear all</button></div>}
+        {nActive > 0 && <div className="pactive"><span className="pcount">Filters on</span><button className="linkbtn" style={{ margin: 0 }} onClick={() => { setFind(''); setStatus(''); setYear(''); setSubject('') }}>Clear all</button></div>}
       </div>
 
       {exams.map((e) => {
@@ -111,7 +117,19 @@ export function Mocks() {
             {/* exams with many papers per year (JEE shifts) get a heading per year and their own grid row so
                 same-year shifts cluster together; one-paper-per-year exams share a single grid so every
                 year's card wraps neatly side by side instead of one card per row */}
-            {!list.length ? <p className="muted">No papers match these filters.</p> : list.some((p) => list.some((o) => o !== p && o.year === p.year)) && sort !== 'score' ? (
+            {!list.length ? <p className="muted">No papers match these filters.</p> : list.some((p) => p.subject) ? (
+              [...new Set(list.map((p) => p.subject ?? 'Other'))].sort().map((sj) => {
+                const rows = list.filter((p) => (p.subject ?? 'Other') === sj)
+                return (
+                  <div key={sj} className="grid" style={{ gap: 8 }}>
+                    <h4 className="yr-head">{sj}<span className="fine"> · {rows.length} paper{rows.length === 1 ? '' : 's'}</span></h4>
+                    <div className="mock-grid">
+                      {rows.map((p) => <MockCard key={p.file} p={p} grouped />)}
+                    </div>
+                  </div>
+                )
+              })
+            ) : list.some((p) => list.some((o) => o !== p && o.year === p.year)) && sort !== 'score' ? (
               [...new Set(list.map((p) => p.year))].map((y) => (
                 <div key={y} className="grid" style={{ gap: 8 }}>
                   <h4 className="yr-head">{y}<span className="fine"> · {list.filter((p) => p.year === y).length} paper{list.filter((p) => p.year === y).length === 1 ? '' : 's'}</span></h4>
@@ -135,7 +153,7 @@ export function Mocks() {
 }
 
 /** One paper: year, pattern, and what you did with it last time — locked (with an unlock CTA) if it's neither owned nor a free-preview mock. */
-function MockCard({ p }: { p: PaperEntry }) {
+function MockCard({ p, grouped }: { p: PaperEntry; grouped?: boolean }) {
   const { index, data } = useApp()
   const access = useAccess()
   const gate = useUnlockGate()
@@ -148,7 +166,7 @@ function MockCard({ p }: { p: PaperEntry }) {
   return (
     <article className={`mock-card${act ? ' live' : ''}${unlocked ? '' : ' locked'}`} onPointerEnter={unlocked ? () => prefetchFile(p.file) : undefined} onTouchStart={unlocked ? () => prefetchFile(p.file) : undefined}>
       <div className="mc-top">
-        <span className="mc-yr">{paperTitle(p)}</span>
+        <span className="mc-yr">{grouped && p.subject && p.label ? `${p.year} · ${p.label.replace(`${p.subject} · `, '')}` : paperTitle(p)}</span>
         {!unlocked ? <span className="pill">🔒 Locked</span>
           : act ? <span className="pill warnp">In progress</span>
           : last?.result ? <span className="pill ok">Attempted</span> : null}

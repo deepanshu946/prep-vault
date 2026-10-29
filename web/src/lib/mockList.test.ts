@@ -28,4 +28,9 @@ describe('filterPapers', () => {
     expect(ids(filterPapers(papers, { ...all, q: 'shift 2' }, mocks, () => false))).toBe('c')
     expect(ids(filterPapers(papers, { ...all, status: 'locked' }, mocks, (p) => p.file === 'd'))).toBe('d')
   })
+  it('filters and searches by subject (multi-subject exams)', () => {
+    const subj = [{ ...paper('p', 2024), subject: 'Physics' }, { ...paper('b', 2024), subject: 'Biology', label: 'Biology · 15 May' }] as PaperEntry[]
+    expect(ids(filterPapers(subj, { ...all, subject: 'Biology' }, [], () => false))).toBe('b')
+    expect(ids(filterPapers(subj, { ...all, q: 'physics' }, [], () => false))).toBe('p')
+  })
 })

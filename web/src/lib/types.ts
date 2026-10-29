@@ -53,6 +53,8 @@ export interface FileEntry { file: string; group: string; name: string; license?
 export interface PaperEntry extends FileEntry {
   exam: string; year: number; duration_min?: number; total_marks: number; negative_fraction: NegFrac; sections: Section[]
   paper?: string; label?: string; date?: string; interface?: 'jee'
+  /** Multi-subject exams (CUET UG): the paper's subject, shown as a heading and filter on the mock list. */
+  subject?: string
   /** Live questions per "subject/chapter" in this paper (topic weightage). */
   chapter_n?: Record<string, number>
 }

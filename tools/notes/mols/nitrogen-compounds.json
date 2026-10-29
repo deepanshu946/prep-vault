@@ -1,0 +1,35 @@
+{"figures": {
+ "aminePrep_w": {"w": 600, "caption": "preparation of amines: reduction of nitro compounds, nitriles and amides, ammonolysis of halides (a mixture), Gabriel phthalimide (pure 1°, aliphatic) and Hofmann bromamide (one carbon fewer)", "rows": [
+  [{"smi":"[O-][N+](=O)c1ccccc1","label":"nitrobenzene"},{"arrow":"Sn/HCl, Fe/HCl or H₂/Pd"},{"smi":"Nc1ccccc1","label":"aniline"},{"gap":14},{"smi":"CC#N","label":"ethanenitrile"},{"arrow":"LiAlH₄ or H₂/Ni","below":"+ 1 C vs RX"},{"smi":"CCN","label":"ethylamine"}],
+  [{"smi":"CC(N)=O","label":"ethanamide"},{"arrow":"LiAlH₄, then H₂O"},{"smi":"CCN","label":"ethylamine"},{"gap":14},{"smi":"CCC(N)=O","label":"propanamide"},{"arrow":"Br₂ + 4 NaOH","below":"Hofmann: – 1 C"},{"smi":"CCN","label":"ethylamine"}],
+  [{"smi":"CCBr","label":"bromoethane"},{"arrow":"NH₃ (alc., sealed tube)","below":"excess NH₃ favours 1°"},{"smi":"CCN","label":"1°"},{"plus":1},{"smi":"CCNCC","label":"2°"},{"plus":1},{"smi":"CCN(CC)CC","label":"3°"},{"plus":1},{"smi":"CC[N+](CC)(CC)CC","label":"4° salt"}],
+  [{"smi":"O=C1NC(=O)c2ccccc12","label":"phthalimide"},{"arrow":"1. alc. KOH|2. C₂H₅Br|3. aq. NaOH","below":"Gabriel"},{"smi":"CCN","label":"1° amine only"},{"plus":1},{"smi":"[O-]C(=O)c1ccccc1C(=O)[O-]","label":"phthalate"}]
+ ]},
+ "amineRxn_w": {"w": 600, "caption": "reactions of amines: acylation (1° and 2° only), carbylamine test (1° only), Hinsberg test, reaction with nitrous acid", "rows": [
+  [{"smi":"CCN","label":"ethylamine"},{"arrow":"CH₃COCl, pyridine","below":"acylation"},{"smi":"CCNC(C)=O","label":"N-ethylethanamide"},{"gap":14},{"smi":"CCN","label":"1° amine"},{"arrow":"CHCl₃ + 3 KOH, heat","below":"carbylamine"},{"smi":"CC[N+]#[C-]","label":"isocyanide (foul smell)"}],
+  [{"smi":"CCN","label":"1° amine"},{"arrow":"C₆H₅SO₂Cl","below":"Hinsberg; then NaOH"},{"smi":"CCNS(=O)(=O)c1ccccc1","label":"soluble in alkali (acidic N–H)"},{"gap":14},{"smi":"CCNCC","label":"2° amine"},{"arrow":"C₆H₅SO₂Cl"},{"smi":"CCN(CC)S(=O)(=O)c1ccccc1","label":"insoluble in alkali"}],
+  [{"smi":"CCN","label":"1° aliphatic"},{"arrow":"HNO₂ (NaNO₂/HCl)"},{"smi":"CCO","label":"alcohol"},{"plus":1},{"text":"N₂↑","cls":"lbb"},{"gap":14},{"smi":"CCNCC","label":"2° amine"},{"arrow":"HNO₂"},{"smi":"CCN(CC)N=O","label":"N-nitrosamine (yellow oil)"}]
+ ]},
+ "anilineRxn_w": {"w": 600, "caption": "aniline: electrophilic substitution (strongly activated), nitrous acid at 273 K, carbylamine; sulphanilic acid on baking with conc. H₂SO₄", "rows": [
+  [{"smi":"Nc1ccccc1","label":"aniline"},{"arrow":"Br₂ water"},{"smi":"Nc1c(Br)cc(Br)cc1Br","label":"2,4,6-tribromoaniline (white ppt)"},{"gap":14},{"smi":"Nc1ccccc1","label":"aniline"},{"arrow":"conc. H₂SO₄, 453-473 K","below":"zwitterion"},{"smi":"Nc1ccc(cc1)S(=O)(=O)O","label":"sulphanilic acid"}],
+  [{"smi":"Nc1ccccc1","label":"aniline"},{"arrow":"CHCl₃, KOH, heat","below":"carbylamine"},{"smi":"[C-]#[N+]c1ccccc1","label":"phenyl isocyanide"},{"gap":14},{"smi":"Nc1ccccc1","label":"aniline"},{"arrow":"conc. HNO₃ + H₂SO₄","below":"~51% p, 47% m, 2% o + tar"},{"smi":"Nc1ccc(cc1)[N+](=O)[O-]","label":"p-nitroaniline"},{"plus":1},{"smi":"Nc1cccc(c1)[N+](=O)[O-]","label":"m-nitroaniline"}]
+ ]},
+ "protect_w": {"w": 600, "caption": "protecting the amino group: acetylation tames the activating NH₂, allows a clean para substitution, then hydrolysis returns the amine", "rows": [
+  [{"smi":"Nc1ccccc1","label":"aniline"},{"arrow":"(CH₃CO)₂O","below":"or CH₃COCl, pyridine"},{"smi":"CC(=O)Nc1ccccc1","label":"acetanilide"},{"arrow":"Br₂ / CH₃COOH"},{"smi":"CC(=O)Nc1ccc(Br)cc1","label":"p-bromoacetanilide"},{"arrow":"H₃O⁺ or OH⁻"},{"smi":"Nc1ccc(Br)cc1","label":"p-bromoaniline"}],
+  [{"smi":"CC(=O)Nc1ccccc1","label":"acetanilide"},{"arrow":"HNO₃ / H₂SO₄, 288 K"},{"smi":"CC(=O)Nc1ccc(cc1)[N+](=O)[O-]","label":"p-nitroacetanilide"},{"arrow":"H₃O⁺, heat"},{"smi":"Nc1ccc(cc1)[N+](=O)[O-]","label":"p-nitroaniline"}]
+ ]},
+ "diazoHub1_w": {"w": 600, "caption": "benzenediazonium chloride (made at 273-278 K): replacement of N₂ (Sandmeyer, Gattermann, iodide, Balz-Schiemann, deamination, hydrolysis)", "rows": [
+  [{"smi":"Nc1ccccc1","label":"aniline"},{"arrow":"NaNO₂ + 2 HCl, 273-278 K","below":"diazotisation"},{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"CuCl/HCl or CuBr/HBr","below":"Sandmeyer"},{"smi":"Clc1ccccc1","label":"ArCl, ArBr"}],
+  [{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"CuCN / KCN","below":"Sandmeyer"},{"smi":"N#Cc1ccccc1","label":"benzonitrile"},{"gap":10},{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"KI","below":"no catalyst"},{"smi":"Ic1ccccc1","label":"iodobenzene"}],
+  [{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"1. HBF₄  2. heat","below":"Balz-Schiemann"},{"smi":"Fc1ccccc1","label":"fluorobenzene"},{"gap":10},{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"H₃PO₂ (or C₂H₅OH)","below":"deamination"},{"smi":"c1ccccc1","label":"benzene"}],
+  [{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺Cl⁻"},{"arrow":"H₂O, warm (≥ 283 K)"},{"smi":"Oc1ccccc1","label":"phenol"},{"gap":10},{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺BF₄⁻"},{"arrow":"NaNO₂, Cu, heat"},{"smi":"[O-][N+](=O)c1ccccc1","label":"nitrobenzene"}]
+ ]},
+ "diazoHub2_w": {"w": 600, "caption": "coupling of the diazonium ion (the electrophile keeps N₂) at the para position of an activated ring: phenols in alkaline, anilines in weakly acidic medium; β-naphthol gives an orange-red dye (test for an aromatic 1° amine)", "rows": [
+  [{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺"},{"plus":1},{"smi":"Oc1ccccc1","label":"phenol"},{"arrow":"alkaline, pH 9-10"},{"smi":"Oc1ccc(cc1)N=Nc1ccccc1","label":"p-hydroxyazobenzene (orange)"}],
+  [{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺"},{"plus":1},{"smi":"Nc1ccccc1","label":"aniline"},{"arrow":"weakly acidic, pH 4-5"},{"smi":"Nc1ccc(cc1)N=Nc1ccccc1","label":"p-aminoazobenzene (aniline yellow)"}],
+  [{"smi":"c1ccccc1[N+]#N","label":"ArN₂⁺"},{"plus":1},{"smi":"Oc1ccc2ccccc2c1","label":"β-naphthol"},{"arrow":"NaOH"},{"smi":"Oc1ccc2ccccc2c1N=Nc1ccccc1","label":"orange-red azo dye"}]
+ ]},
+ "resAniline_w": {"w": 600, "caption": "aniline: the lone pair is delocalised into the ring (less available, weak base); in the anilinium ion there is no lone pair, so the ring is not activated and the –NH₃⁺ group directs meta", "rows": [
+  [{"smi":"Nc1ccccc1","label":"aniline"},{"text":"↔","cls":"lb"},{"smi":"[NH2+]=C1C=CC=C[CH-]1","lab2":"ortho"},{"text":"↔","cls":"lb"},{"smi":"[NH2+]=C1C=C[CH-]C=C1","lab2":"para"},{"gap":16},{"smi":"[NH3+]c1ccccc1","label":"anilinium ion","lab2":"no resonance of N"}]
+ ]}
+}}
