@@ -751,7 +751,8 @@ def build():
 
 
 if __name__ == "__main__":
-    assert sys.argv[1] in COMMANDS
-    if sys.argv[1] == "build" and not SRC.exists():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "build"  # tools/build_all.py runs every builder without arguments
+    assert cmd in COMMANDS
+    if cmd == "build" and not SRC.exists():
         sys.exit(0)  # the scrape (git-ignored) is not on this machine: keep the committed content/pyq/cuet_ug files
-    globals()[sys.argv[1]](*sys.argv[2:])
+    globals()[cmd](*sys.argv[2:])
