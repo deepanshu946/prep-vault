@@ -30,7 +30,7 @@ from cuet_prepp import md  # noqa: E402  (Prepp HTML -> Markdown with $LaTeX$; i
 
 SRC = REPO / "sources/ssc_work/prepp"
 DATA = HERE / "data/ssc_prepp"
-FROM = "2022-01-01"  # batch 1; the next batch lowers this (and raises nothing else)
+FROM = "2017-01-01"  # batches 1+2 (2022-2026 and 2017-2021); the next batch lowers this again
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 EXAM_OF = {"cgl": "ssc_cgl", "chsl": "ssc_chsl", "cpo": "ssc_cpo", "gd": "ssc_gd", "mts": "ssc_mts", "je": "ssc_je"}
 SHORT = {"ssc_cgl": "SSC CGL", "ssc_chsl": "SSC CHSL", "ssc_cpo": "SSC CPO", "ssc_gd": "SSC GD", "ssc_mts": "SSC MTS", "ssc_je": "SSC JE"}
@@ -101,8 +101,8 @@ def info_of(slug, d):
         if not pn:
             pn = "1" if d["totalQuestions"] >= 150 else "2"
     if exam == "ssc_cgl" and (tn == "2" or re.search(r"jso|finance and accounting", low)):  # Tier-II: Paper-I (maths, reasoning, English, GA, computer), II = Statistics (JSO), III = Finance (AAO); 2019-21 had them as separate papers
-        k = ("p2" if re.search(r"jso|statistic|paper[- ]?(?:ii|2)\b", low) else "p3" if re.search(r"finance|aao|paper[- ]?(?:iii|3)\b", low) else "quant" if "(quant" in low
-             else "eng" if "(english)" in low else "p1")
+        k = ("p2" if re.search(r"jso|statistic|paper[- ]?(?:ii|2)\b", low) else "p3" if re.search(r"finance|aao|paper[- ]?(?:iii|3)\b", low) else "quant" if re.search(r"\bquant", low) and not pap
+             else "eng" if re.search(r"\benglish\b", low) and not pap else "p1")
         code = "t2" + k
         part = {"p1": "Tier-II Paper-I", "p2": "Tier-II Paper-II (Statistics)", "p3": "Tier-II Paper-III (Finance and Economics)", "quant": "Tier-II Quantitative Abilities", "eng": "Tier-II English Language and Comprehension"}[k]
     elif exam in ("ssc_cgl", "ssc_chsl"):
@@ -673,6 +673,7 @@ def build(exam=None):
         return  # the scrape (git-ignored) is not on this machine: keep the committed content/pyq/ssc_* files
     tags, llm, solve = json.loads((DATA / "tags.json").read_text()), _haiku(), _solve()
     manual = json.loads((DATA / "manual.json").read_text()) if (DATA / "manual.json").exists() else {}
+    overrides = json.loads((DATA / "tag_override.json").read_text()) if (DATA / "tag_override.json").exists() else {}
     tax = _tax()
     kept = plan(False, EXAM_OF.get(exam, exam))
     planned = {(k[1]["exam"], k[0]) for k in kept}
@@ -717,7 +718,11 @@ def build(exam=None):
                 tg = tags[f"{e}:{sha(q)}"]
                 lt = llm.get(f"{e}:{sha(q)}")  # a Haiku-checked tag replaces the classifier's unsure one (tag_margin then absent)
                 lt = lt if lt and lt.split("/")[0] == sub else None
-                assert _fresh(tg, sub) and (lt or tg[1] >= 0), ("untagged or stale tag: run tag / tagin / tagcheck", pid, n, tg, sub)
+                ov = overrides.get(f"{e}:{pid}:{n}")  # one row whose twin in the same paper sits in another subject (same text, two sections): tagged by hand
+                if ov:
+                    lt = ov
+                else:
+                    assert _fresh(tg, sub) and (lt or tg[1] >= 0), ("untagged or stale tag: run tag / tagin / tagcheck", pid, n, tg, sub)
                 ch = (lt or tg[0]).split("/")
                 assert ch[0] == sub and ch[1] in tax[sub] and ch[2] in tax[sub][ch[1]]["subtopics"], (pid, n, tg)
                 ok = [i for i, o in enumerate(q["options"]) if o["ok"]]
