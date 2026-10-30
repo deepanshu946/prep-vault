@@ -36,7 +36,7 @@ EXAM_OF = {"cgl": "ssc_cgl", "chsl": "ssc_chsl", "cpo": "ssc_cpo", "gd": "ssc_gd
 SHORT = {"ssc_cgl": "SSC CGL", "ssc_chsl": "SSC CHSL", "ssc_cpo": "SSC CPO", "ssc_gd": "SSC GD", "ssc_mts": "SSC MTS", "ssc_je": "SSC JE"}
 # section title (lower) -> taxonomy subject; first match wins; {b} = JE branch subject
 SECTION_SUBJECT = [(r"statistic", "ssc-stat"), (r"finance|economics", "ssc-fin"), (r"computer", "ssc-cs"), (r"engineering|civil|electrical|mechanical|structural|\bpart\b", "{b}"),
-                   (r"reasoning|intelligence", "ssc-rea"), (r"awareness|general knowledge|general studies|\bgk\b", "ssc-gs"), (r"quant|mathemat|numerical|arithmetic", "ssc-qa"), (r"english|comprehension", "ssc-eng")]
+                   (r"reasoning|intelligence", "ssc-rea"), (r"awareness|general knowledge|general studies|\bgk\b", "ssc-gs"), (r"quant|math|numerical|arithmetic", "ssc-qa"), (r"english|comprehension", "ssc-eng")]
 BRANCH = {"ce": "ssc-ce", "ee": "ssc-ee", "me": "ssc-me"}
 # Official paper sizes {(questions, total marks)} per (exam, part code), from the SSC notices (content/exams/ssc_*.json "pattern") and checked against what the scrape shows (`counts`).
 # A paper with any other size is left out and listed by `plan`: a mock must have the official question count.
@@ -45,6 +45,8 @@ OFFICIAL = {
     ("ssc_chsl", "t1"): {(100, 200)}, ("ssc_chsl", "t2"): {(135, 405)},
     ("ssc_mts", "mts"): {(90, 270), (100, 100)},  # 2023+: Session I 40 (maths 20 + reasoning 20, 3 marks, no negative) + Session II 50 (GA 25 + English 25, 3 marks, -1); the 2021 cycle (held 2022) was 4 x 25 = 100 marks
     ("ssc_gd", "gd"): {(80, 160)},  # CBE 2022-25: GI&R 20, GK 20, Elementary Maths 20, English 20 (Hindi is the alternative to English); 2021 was 100 questions
+    **{("ssc_je", f"{b}-p1"): {(200, 200)} for b in ("ce", "ee", "me")},  # Paper-I: GI&R 50, GA 50, General Engineering 100 (1 mark, -0.25)
+    **{("ssc_je", f"{b}-p2"): {(100, 300)} for b in ("ce", "ee", "me")},  # Paper-II: the branch's technical paper, 100 questions (3 marks, -1)
     ("ssc_cpo", "p1"): {(200, 200)}, ("ssc_cpo", "p2"): {(200, 200)},  # CPO Paper-I: GI&R 50, GK 50, Quant 50, English 50; Paper-II: English Language & Comprehension 200
     ("ssc_cgl", "t2quant"): {(100, 200)}, ("ssc_cgl", "t2eng"): {(200, 200)},  # CGL 2019-21 Tier-II ran as separate papers (Quant 100, English 200, Statistics 100, Finance 100)
 }
@@ -93,6 +95,11 @@ def info_of(slug, d):
     if exam == "ssc_je":
         b = re.search(r"\bje[- ](ce|ee|me)\b|\b(civil|electrical|mechanical)\b", low)
         branch = (b[1] or {"civil": "ce", "electrical": "ee", "mechanical": "me"}[b[2]]) if b else None
+        if not branch:  # June-2024 titles name neither branch nor paper: the engineering section's name and the size (200 = Paper-I, 100 = Paper-II) say it
+            sb = re.search(r"\b(civil|electrical|mechanical)\b", " ".join(x["name"] for x in d["sections"]).lower())
+            branch = {"civil": "ce", "electrical": "ee", "mechanical": "me"}[sb[1]] if sb else None
+        if not pn:
+            pn = "1" if d["totalQuestions"] >= 150 else "2"
     if exam == "ssc_cgl" and (tn == "2" or re.search(r"jso|finance and accounting", low)):  # Tier-II: Paper-I (maths, reasoning, English, GA, computer), II = Statistics (JSO), III = Finance (AAO); 2019-21 had them as separate papers
         k = ("p2" if re.search(r"jso|statistic|paper[- ]?(?:ii|2)\b", low) else "p3" if re.search(r"finance|aao|paper[- ]?(?:iii|3)\b", low) else "quant" if "(quant" in low
              else "eng" if "(english)" in low else "p1")
@@ -178,6 +185,8 @@ def sections_of(info, d):
     out = []
     for s in d["sections"]:
         t = s["name"].lower()
+        if info["exam"] != "ssc_je":
+            t = re.sub(r"\bpart[- ]?[a-d]?\b[- :]*", "", t)  # "Part-A-General Intelligence ..." (only JE Paper-II uses Part as a technical heading)
         fams = {sj for rx, sj in SECTION_SUBJECT if re.search(rx, t)}
         if forced:
             fams = {forced}
@@ -377,6 +386,7 @@ def tag(exam=None, mode="classifier"):
                     if ch and ch[0] == sub and ch[1] in tax[sub] and e in tax[sub][ch[1]]["exams"] and ch[2] in tax[sub][ch[1]]["subtopics"]:
                         if is_llm:
                             llm[f"{e}:{h}"] = src
+                            cache[f"{e}:{h}"] = [src, -1]  # placeholder: build() takes the Haiku tag above it
                         else:
                             cache[f"{e}:{h}"] = [src, cache[f"{other}:{h}"][1]]
                         reused += 1
@@ -415,6 +425,41 @@ def tag(exam=None, mode="classifier"):
         print(e, len(todo), "questions classified,", miss, "without a tag")
         (DATA / "tags.json").parent.mkdir(parents=True, exist_ok=True)
         (DATA / "tags.json").write_text(json.dumps(cache, indent=0, sort_keys=True))
+
+
+def subjcheck(exam=None, thr="1.0"):
+    """Report-only: questions whose content fits another SSC subject much better (margin >= thr) than their section's, by a classifier trained over all SSC subjects on the tagged bank.
+    Catches questions Prepp filed in the wrong section, but ~2% of questions come out (cloze blanks, comprehension, GA numbers... are legitimate), so the list is read by hand and NOT used to flag rows. -> data/ssc_prepp/subject_suspects.json {exam:sha: [section subject, predicted subject, margin]}."""
+    from embed_tag import classify
+    gold = []
+    for f in sorted((REPO / "content/bank").glob("web_*/ssc_*.json")):
+        for q in json.loads(f.read_text())["questions"]:
+            if q.get("tag_margin", 9) >= 0.3 and len(q["stem"]) > 15:
+                gold.append((q["stem"] + "\n" + "\n".join(map(str, q.get("options") or [])), "all", q["subject"], "x"))
+    items, where = [], {}
+    for pid, info, d, secs in plan(False, EXAM_OF.get(exam, exam)):
+        for _, sub, qs in secs:
+            for q in qs:
+                k = f"{info['exam']}:{sha(q)}"
+                if k not in where:
+                    where[k] = sub
+                    items.append((k, "all", md(q["text"])[0] + "\n" + "\n".join(md(o["c"], True)[0] for o in q["options"])))
+    r = classify("ssc_cgl", items, extra_gold=gold, bootstrap=False)
+    eng = {"ssc-ce", "ssc-ee", "ssc-me"}
+    out = {}
+    for k, sub in where.items():
+        x = r.get(k) or {}
+        pred = x.get("chapter")
+        if pred and pred != sub and not ({pred, sub} <= eng) and x.get("margin", 0) >= float(thr):
+            out[k] = [sub, pred, round(x["margin"], 2)]
+    f = DATA / "subject_suspects.json"
+    old = json.loads(f.read_text()) if f.exists() else {}
+    old.update(out)
+    for k in [k for k in old if k in where and k not in out]:  # re-checked and no longer suspect
+        del old[k]
+    f.write_text(json.dumps(old, indent=0, sort_keys=True))
+    from collections import Counter
+    print(len(items), "questions checked,", len(out), "suspects:", Counter((v[0], v[1]) for v in out.values()).most_common(8))
 
 
 def _haiku():
@@ -736,7 +781,7 @@ def register():
     print("registered", [k for k in d if k.endswith("_prepp") and k.startswith("ssc")])
 
 
-COMMANDS = ("inventory", "counts", "plan", "audit", "tag", "tagin", "tagcheck", "solvein", "solvecheck", "images", "shrink", "build", "register")
+COMMANDS = ("inventory", "counts", "plan", "audit", "tag", "tagin", "tagcheck", "subjcheck", "solvein", "solvecheck", "images", "shrink", "build", "register")
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"  # tools/build_all.py runs every builder without arguments
