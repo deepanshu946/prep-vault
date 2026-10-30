@@ -228,6 +228,8 @@ def build():
         T["exam_syllabus"][e] = {"short": SHORT[e], "source": "Official SSC notice (Scheme of Examination and Syllabus) for " + SHORT[e] + "; SSC lists only broad headings, so chapters split them the way SSC question sources do. See tools/add_ssc.py",
                                  "sections": secs}
         print(e, [(s["id"], len(s["chapters"])) for s in secs])
+    import add_ib_acio  # IB ACIO shares these chapters; the rebuild above reset their `exams`
+    add_ib_acio.apply(T)
     TAXO.write_text(json.dumps(T, indent=1, ensure_ascii=False) + "\n")
 
 

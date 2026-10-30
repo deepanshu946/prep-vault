@@ -34,7 +34,7 @@ const L = {
 }
 const page = <M extends Record<string, unknown>, K extends keyof M>(load: () => Promise<M>, name: K) =>
   lazy(() => load().then((m) => ({ default: m[name] as ComponentType<any> })))
-const Login = page(L.login, 'Login'), Mocks = page(L.mocks, 'Mocks'), ExamsCatalog = page(L.exams, 'ExamsCatalog'), ExamDetail = page(L.exams, 'ExamDetail')
+const Login = page(L.login, 'Login'), Mocks = page(L.mocks, 'Mocks'), ExamsCatalog = page(L.exams, 'ExamsCatalog'), ExamDetail = page(L.exams, 'ExamDetail'), ExamGuide = page(L.exams, 'ExamGuide')
 const ExamUnlock = page(L.unlock, 'ExamUnlock'), Practice = page(L.practice, 'Practice'), PracticeExam = page(L.practice, 'PracticeExam')
 const PracticeIndex = page(L.practice, 'PracticeIndex'), PracticeKind = page(L.practice, 'PracticeKind'), Mock = page(L.mock, 'Mock')
 const Results = page(L.results, 'Results'), Dashboard = page(L.dashboard, 'Dashboard'), AdminReports = page(L.reports, 'AdminReports'), FaqPage = page(L.faq, 'FaqPage')
@@ -74,6 +74,7 @@ export function App() {
               <Route path="/account/purchases/:order" element={<Receipt />} />
               <Route path="/exams" element={<ExamsCatalog />} />
               <Route path="/exams/:id" element={<ExamDetail />} />
+              <Route path="/exams/:id/guide/:gid" element={<ExamGuide />} />
               <Route path="/exams/:id/unlock" element={<ExamUnlock />} />
               <Route path="/exam/:id" element={<OldExamRedirect />} />
               <Route path="/learn" element={<LearnHub />} />

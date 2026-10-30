@@ -20,6 +20,7 @@ const FIELD: Record<string, { tone: string; icon: ReactNode }> = {
   'Law': { tone: 'warn', icon: <svg {...p}><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8" /></svg> },
   'Management': { tone: 'ok', icon: <svg {...p}><path d="M4 19V10M10 19V5M16 19v-7M2 19h20" /></svg> },
   'Civil Services & Defence': { tone: 'accent', icon: <svg {...p}><path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" /></svg> },
+  'Police & Intelligence': { tone: 'review', icon: <svg {...p}><path d="M12 3l8 3v6c0 4.5-3.3 8.2-8 9-4.7-.8-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg> },
   'SSC': { tone: 'ok', icon: <svg {...p}><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16" /></svg> },
   'Banking': { tone: 'warn', icon: <svg {...p}><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /></svg> },
   'Railways': { tone: 'bad', icon: <svg {...p}><rect x="6" y="3" width="12" height="14" rx="3" /><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4M9.5 14h.01M14.5 14h.01" /></svg> },
@@ -29,7 +30,7 @@ const FIELD: Record<string, { tone: string; icon: ReactNode }> = {
 }
 const FALLBACK = FIELD['Science & Research']
 /** Fields in the order most students look for them (by how many sit those exams). */
-const FIELD_ORDER = ['Engineering', 'Medical', 'Civil Services & Defence', 'SSC', 'Banking', 'Management', 'Science & Research', 'Railways', 'Law', 'Teaching', 'Commerce', 'Design']
+const FIELD_ORDER = ['Engineering', 'Medical', 'Civil Services & Defence', 'Police & Intelligence', 'SSC', 'Banking', 'Management', 'Science & Research', 'Railways', 'Law', 'Teaching', 'Commerce', 'Design']
 
 const Check = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 const Lock = () => <svg {...p}><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>

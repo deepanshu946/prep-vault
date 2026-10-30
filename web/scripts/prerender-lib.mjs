@@ -60,6 +60,7 @@ ${papers ? `<h2>Exam pattern</h2>${papers}` : ''}
 ${syllabus ? `<h2>Syllabus</h2>${syllabus}` : ''}
 ${dates.length ? `<h2>Important dates${info.timeline?.cycle ? ` (${esc(info.timeline.cycle)})` : ''}</h2>${list(dates)}` : ''}
 ${ok(info.selection_process) ? `<h2>Selection process</h2><p>${esc(info.selection_process)}</p>` : ''}
+${(info.guides ?? []).length ? `<h2>Stage guides</h2><ul>${info.guides.map((g) => `<li><a href="/exams/${esc(info.id)}/guide/${esc(g.id)}">${esc(g.kicker)}: ${esc(g.title)}</a> — ${esc(g.summary)}</li>`).join('')}</ul>` : ''}
 <h2>Practice ${esc(name)} on Prep Vault</h2>
 ${live ? `<p>${stats.papers} past papers as timed mocks and ${stats.questions.toLocaleString('en-IN')} chapter-wise questions with solutions. A free preview needs no card.</p><p><a href="/practice/${esc(info.id)}">Start free practice</a> · <a href="/exams/${esc(info.id)}/unlock">See what full access includes</a></p>` : `<p>Practice for ${esc(name)} is coming soon. Browse <a href="/exams">all exams</a> we cover.</p>`}
 ${prices ? `<h2>Pricing</h2><p>Unlock ${esc(name)} for ₹${prices[1]} (one exam), ₹${prices[2]} for two exams or ₹${prices[4]} for four exams. One-time payment in INR, with lifetime access for as long as Prep Vault is operated. Every exam has a free preview and a 7-day free trial, so you can try it before you pay.</p>` : ''}
@@ -73,6 +74,24 @@ ${faq.length ? `<h2>Frequently asked questions</h2>${faq.map((f) => `<h3>${esc(f
       ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
     ],
   }
+  return fillTemplate(template, { path, title, description, body, jsonld })
+}
+
+/** One stage guide of an exam (/exams/:id/guide/:gid): the written test or interview that follows the online test. */
+export function renderGuidePage(template, info, g) {
+  const name = info.name, path = `/exams/${info.id}/guide/${g.id}`
+  const title = fit(70, `${name} ${g.title} | Prep Vault`, `${name} ${g.kicker} Guide | Prep Vault`, `${name} ${g.kicker} | Prep Vault`)
+  const description = clip(g.summary, 158)
+  const secs = g.sections.map((s) => `<h2>${esc(s.title)}</h2>${s.lead ? `<p>${esc(s.lead)}</p>` : ''}${s.steps?.length ? `<ol>${s.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${list(s.points ?? [])}${s.table ? `<table><thead><tr>${s.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}${s.note ? `<p>${esc(s.note)}</p>` : ''}`).join('')
+  const body = `<main class="app-body seo-page">
+<nav aria-label="Breadcrumb"><a href="/">Prep Vault</a> › <a href="/exams">Exams</a> › <a href="/exams/${esc(info.id)}">${esc(name)}</a> › ${esc(g.kicker)}</nav>
+<h1>${esc(name)}: ${esc(g.title)}</h1>
+<p>${esc(g.summary)}</p>
+${g.facts?.length ? `<dl>${g.facts.map((f) => row(f.label, f.value)).join('')}</dl>` : ''}
+${secs}
+<p><a href="/exams/${esc(info.id)}">${esc(name)} syllabus, exam pattern and eligibility</a> · <a href="/practice/${esc(info.id)}">Practice ${esc(name)}</a></p>
+</main>`
+  const jsonld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Prep Vault', item: SITE + '/' }, { name: 'Exams', item: SITE + '/exams' }, { name, item: SITE + `/exams/${info.id}` }, { name: g.kicker, item: SITE + path }].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })) }
   return fillTemplate(template, { path, title, description, body, jsonld })
 }
 

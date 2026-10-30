@@ -7,7 +7,7 @@ import path from 'node:path'
 import { createServer } from 'vite'
 import { sumCounts } from '../src/lib/counts.ts'
 import {
-  chapterPages, examQuestions, readPackPrices, renderChapterPage, renderExamPage, renderExamsIndex, renderFaqPage, renderHome, renderLearnExam,
+  chapterPages, examQuestions, readPackPrices, renderChapterPage, renderExamPage, renderGuidePage, renderExamsIndex, renderFaqPage, renderHome, renderLearnExam,
   renderPracticeExam, renderPracticeHub, renderPyqPage, renderSheetPage, renderSitemap, robotsTxt,
 } from './prerender-lib.mjs'
 
@@ -45,6 +45,7 @@ page('/faq', renderFaqPage(template, FAQ), today)
 for (const e of catalog.exams) {
   const info = read(`content/exams/${e.id}.json`)
   page(`/exams/${e.id}`, renderExamPage(template, info, index.taxonomy.exams[e.id] ? statsOf(e.id) : null, prices), dateOr(info.last_verified))
+  for (const g of info.guides ?? []) page(`/exams/${e.id}/guide/${g.id}`, renderGuidePage(template, info, g), dateOr(info.last_verified))
 }
 
 page('/practice', renderPracticeHub(template, index), today)

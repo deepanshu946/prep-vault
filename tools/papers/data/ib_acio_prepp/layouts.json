@@ -1,0 +1,24 @@
+{
+ "_doc": "Papers whose Prepp copy is one unsectioned block of 100 questions: which taxonomy section (qa numerical, rea reasoning, eng English, ga general awareness = current affairs + general studies) every question belongs to. Read question by question (all 400 stems were read; evidence in `note`). `mode` blocks = the paper is made of contiguous blocks, each its own mock section; `single` = subjects are mixed in the paper's order, so it stays one section and only the rows carry the subject. Ranges are 1-based, inclusive, and must cover 1..100 exactly (the builder asserts it).",
+ "2017-10-15": {
+  "mode": "blocks",
+  "names": {"qa": "Numerical Aptitude", "ga": "General Awareness", "rea": "Reasoning and Logical Aptitude", "eng": "English Language"},
+  "ranges": [["qa", 1, 25], ["ga", 26, 50], ["rea", 51, 75], ["eng", 76, 100]],
+  "note": "4 blocks of 25: arithmetic and series; 2017 current affairs then static GS (history, polity, economy); figures, coding, relations, statements; vocabulary, grammar, idioms"
+ },
+ "2013-09-15": {
+  "mode": "single",
+  "ranges": [["qa", 1, 1], ["rea", 2, 3], ["qa", 4, 13], ["rea", 14, 20], ["ga", 21, 89], ["eng", 90, 100]],
+  "note": "1-20 aptitude (Q2 day-of-week and Q3 number series counted as reasoning), 21-89 general awareness (science, history, geography, economy, polity, current affairs, two computer questions), 90-100 English"
+ },
+ "2015-02-22": {
+  "mode": "single",
+  "ranges": [["ga", 1, 17], ["qa", 18, 29], ["ga", 30, 90], ["eng", 91, 100]],
+  "note": "no reasoning questions in this paper: science and GK 1-17, arithmetic and probability 18-29, then physics, history, polity, economy, geography, current affairs; English 91-100"
+ },
+ "2012-09-23": {
+  "mode": "single",
+  "ranges": [["qa", 1, 9], ["rea", 10, 10], ["ga", 11, 11], ["rea", 12, 15], ["ga", 16, 17], ["rea", 18, 24], ["ga", 25, 53], ["rea", 54, 54], ["ga", 55, 100]],
+  "note": "no English questions in this paper: arithmetic 1-9, reasoning (rows, family, coding, direction, calendar) interleaved with 3 GK questions, then general awareness; Q54 is an odd-one-out question"
+ }
+}

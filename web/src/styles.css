@@ -2312,6 +2312,25 @@ a.sq:hover{transform:scale(1.14);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px
 .exam-quick a svg{width:15px;height:15px;color:var(--accent);flex:none}
 .exam-quick a:hover{border-color:var(--accent)}
 .exam-quick .more{border-color:transparent;background:transparent;color:var(--accent);padding-inline:4px}
+/* stage guides (exam page card section, focus Home card, /exams/:id/guide/:gid) */
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.gcard{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.gcard:hover{border-color:var(--accent);background:var(--accent-soft)}
+.gcard b{font:600 16px/1.3 var(--serif)}
+.gcard .muted{font-size:13px;line-height:1.45}
+.gcard-go{margin-top:auto;font:600 13px var(--ui);color:var(--accent)}
+.gcard-inline{display:inline-block;margin-top:12px;font:600 13.5px var(--ui);color:var(--accent);text-decoration:none}
+.gcard-inline:hover{text-decoration:underline}
+.marking-note{margin-top:10px}
+.guides-card .gcards{margin-top:10px}
+.guides-card h3{margin:2px 0 4px}
+.back-link{font:600 13px var(--ui);color:var(--accent);text-decoration:none;margin-bottom:4px}
+.back-link:hover{text-decoration:underline}
+.gfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gfacts>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.gfacts span{font:600 11px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.gfacts b{font:600 15px/1.3 var(--ui)}
+.gnext .btn{text-decoration:none}
 .sw-row{display:flex;align-items:stretch;border-radius:7px}
 .sw-row.on{background:var(--accent-soft)}
 .sw-row .sw-item{flex:1;min-width:0}

@@ -26,8 +26,8 @@ export function Section({ id, title, lead, action, children }: { id: string; tit
 export const Block = ({ title, children }: { title?: string; children: React.ReactNode }) => <div className="blk">{title && <p className="sub">{title}</p>}{children}</div>
 
 type Tone = 'ok' | 'bad' | 'warn'
-const Steps = ({ items }: { items?: string[] }) => (items?.length ? <ol className="steps">{items.map((x) => <li key={x}>{x}</li>)}</ol> : null)
-const Points = ({ items }: { items?: string[] }) => (items?.length ? <ul className="pts">{items.map((x) => <li key={x}>{x}</li>)}</ul> : null)
+export const Steps = ({ items }: { items?: string[] }) => (items?.length ? <ol className="steps">{items.map((x) => <li key={x}>{x}</li>)}</ol> : null)
+export const Points = ({ items }: { items?: string[] }) => (items?.length ? <ul className="pts">{items.map((x) => <li key={x}>{x}</li>)}</ul> : null)
 const Checks = ({ items, tone = 'ok' }: { items?: string[]; tone?: Tone }) => (items?.length ? <ul className={`checks ${tone}`}>{items.map((x) => <li key={x}>{x}</li>)}</ul> : null)
 
 /** Tabs inside a section, in the site's segmented-control look: every group of facts stays one click away without lengthening the page. */
@@ -235,6 +235,9 @@ export function PatternSection({ info, site }: { info: ExamInfo; site?: { title:
                   {pp.marking.notes && <p className="muted">{pp.marking.notes}</p>}
                 </div>
               )}
+              {/* a written round or interview has no per-question marks, only notes */}
+              {pp.marking && pp.marking.correct == null && pp.marking.wrong == null && pp.marking.notes && <p className="muted marking-note">{pp.marking.notes}</p>}
+              {info.guides?.filter((g) => g.paper === pp.name).map((g) => <Link key={g.id} className="gcard-inline" to={`/exams/${info.id}/guide/${g.id}`}>{g.kicker}: open the guide →</Link>)}
             </div>
           ),
         }))} />
@@ -242,6 +245,23 @@ export function PatternSection({ info, site }: { info: ExamInfo; site?: { title:
       {info.pattern?.notes && <p className="note-box">{info.pattern.notes}</p>}
       {site && papers.length > 0 && <details className="sitebox"><summary>How this site's {site.title} paper is set up</summary>{site.node}</details>}
       {site && !papers.length && site.node}
+    </Section>
+  )
+}
+
+/** One card per stage guide (/exams/:id/guide/:gid): the stages that are not an online test, so a student can find how Tier II or the interview works without leaving the exam. */
+export function GuidesSection({ info }: { info: ExamInfo }) {
+  const gs = info.guides ?? []
+  if (!gs.length) return null
+  return (
+    <Section id="guides" title="Stage guides" lead="Each stage after the online test has its own guide: what is asked, how it is marked and how to prepare.">
+      <div className="gcards">
+        {gs.map((g) => (
+          <Link key={g.id} className="gcard" to={`/exams/${info.id}/guide/${g.id}`}>
+            <span className="eyebrow">{g.kicker}</span><b>{g.title}</b><span className="muted">{g.summary}</span><span className="gcard-go">Open the guide →</span>
+          </Link>
+        ))}
+      </div>
     </Section>
   )
 }
