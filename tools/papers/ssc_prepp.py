@@ -44,6 +44,7 @@ OFFICIAL = {
     ("ssc_cgl", "t1"): {(100, 200)}, ("ssc_cgl", "t2p1"): {(150, 450)}, ("ssc_cgl", "t2p2"): {(100, 200)}, ("ssc_cgl", "t2p3"): {(100, 200)},
     ("ssc_chsl", "t1"): {(100, 200)}, ("ssc_chsl", "t2"): {(135, 405)},
     ("ssc_mts", "mts"): {(90, 270), (100, 100)},  # 2023+: Session I 40 (maths 20 + reasoning 20, 3 marks, no negative) + Session II 50 (GA 25 + English 25, 3 marks, -1); the 2021 cycle (held 2022) was 4 x 25 = 100 marks
+    ("ssc_gd", "gd"): {(80, 160)},  # CBE 2022-25: GI&R 20, GK 20, Elementary Maths 20, English 20 (Hindi is the alternative to English); 2021 was 100 questions
     ("ssc_cpo", "p1"): {(200, 200)}, ("ssc_cpo", "p2"): {(200, 200)},  # CPO Paper-I: GI&R 50, GK 50, Quant 50, English 50; Paper-II: English Language & Comprehension 200
     ("ssc_cgl", "t2quant"): {(100, 200)}, ("ssc_cgl", "t2eng"): {(200, 200)},  # CGL 2019-21 Tier-II ran as separate papers (Quant 100, English 200, Statistics 100, Finance 100)
 }
@@ -56,7 +57,13 @@ def papers(exam=None):
         slug = f.stem
         m = re.match(r"ssc-(cgl|chsl|cpo|gd|mts|je)-", slug)
         if m and (exam in (None, EXAM_OF[m[1]])):
-            yield slug, dict(json.loads(f.read_text()), slug=slug)
+            d = dict(json.loads(f.read_text()), slug=slug)
+            if m[1] == "gd" and len(d["sections"]) == 5 and re.search(r"[\u0900-\u097F]|hindi", d["sections"][-1]["name"], re.I):
+                # GD offers English OR Hindi as the 4th section; Prepp prints both (100 questions). The English paper is the official 80.
+                d["sections"] = d["sections"][:-1]
+                d["totalQuestions"] = sum(len(x["questions"]) for x in d["sections"])
+                d["totalMarks"] = sum(q["pm"] for x in d["sections"] for q in x["questions"])
+            yield slug, d
 
 
 def info_of(slug, d):
@@ -67,9 +74,10 @@ def info_of(slug, d):
     if dm:
         day, mon, yr = int(dm[1]), MONTHS.index(dm[2].lower()) + 1, int(dm[3])
     else:
-        dm = re.search(r"([A-Za-z]{3})[a-z]* (\d{1,2}), ?(\d{4})", name) or re.search(r"(\d{1,2})-([a-z]{3})-(20\d\d)", slug)
+        dm = re.search(r"([A-Za-z]{3})[a-z]* (\d{1,2}), ?(\d{4})", name) or re.search(r"(\d{1,2})(?:st|nd|rd|th)? ([A-Za-z]{3})[a-z]* (\d{4})", name) or re.search(r"(\d{1,2})-([a-z]{3})-(20\d\d)", slug)
         if not dm:
             return None
+        dm = [dm[0], dm[1], dm[2].lower() if not dm[1].isdigit() else dm[2][:3].lower(), dm[3]] if dm[1].isdigit() else dm
         if dm[1].isdigit():
             day, mon, yr = int(dm[1]), MONTHS.index(dm[2]) + 1, int(dm[3])
         else:
@@ -137,6 +145,31 @@ T2_MODULES = {
 }
 
 
+# Module order inside a combined section is not the same in every paper (MTS Session II prints GA+English in either order): decide by content.
+CUES = {
+    "ssc-rea": re.compile(r"series|coded|coding|syllogism|venn|analogy|odd one|odd man|classification|blood|dice|cube|mirror|water image|statement|conclusion|sitting|facing|rank|clock|calendar|missing|folded|paper|direction|embedded|related to|same way|alike|letter|symbol", re.I),
+    "ssc-eng": re.compile(r"synonym|antonym|idiom|phrase|error|spelling|spelt|one[- ]word|substitut|voice|speech|narrat|blank|sentence|passage|cloze|comprehension|jumbled|rearrang|grammar|improve|meaning|\bword|spell|underlined|noun|verb|adjective", re.I),
+}
+
+
+# Hand-verified layouts for the odd papers (every question read): the question indexes (0-based, within the combined section) of each module.
+# MTS 16 Oct 2024 shift 1, Session II: English 20, General Awareness 25, then a 5-question English cloze group.
+LAYOUT_OVERRIDE = {("ssc_mts", "2024-10-16", 1, 50): {"ssc-eng": list(range(0, 20)) + list(range(45, 50)), "ssc-gs": list(range(20, 45))}}
+
+
+def _dens(qs, subj):
+    return sum(bool(CUES[subj].search(plain(q["text"]))) for q in qs) / max(1, len(qs))
+
+
+def _swapped(qs, s1, n1, s2, n2):
+    """True when the data fits 'module s2 first, then s1' better than 's1 first, then s2' (cue density of the reasoning / English module)."""
+    if s1 in CUES:
+        return _dens(qs[n2:], s1) - _dens(qs[:n2], s1) > _dens(qs[:n1], s1) - _dens(qs[n1:], s1)
+    if s2 in CUES:
+        return _dens(qs[:n2], s2) - _dens(qs[n2:], s2) > _dens(qs[n1:], s2) - _dens(qs[:n1], s2)
+    return False
+
+
 def sections_of(info, d):
     """-> [(name, subject, [questions in order])] or an error string. The subject comes from the paper kind and the section title; a title that names two subjects
     (CGL Tier-II Paper-I prints 'Maths + Reasoning' / 'English + GA' as one section) is split by the exam's fixed module sizes (30+30, 45+25, then 20), never guessed.
@@ -156,18 +189,37 @@ def sections_of(info, d):
         out.append([s["name"], sub, sorted(s["questions"], key=lambda q: q["qIndex"])])
     mods = T2_MODULES.get((info["exam"], tuple(len(x[2]) for x in out))) if info["code"] in ("t2p1", "t2", "mts") else None
     if mods:
+        printed = [len(x[2]) for x in out]
         flat = [q for x in out for q in x[2]]
-        pos, out = 0, []
-        for name, sub, n in mods:
-            out.append([name, sub, flat[pos:pos + n]])
-            pos += n
+        out, pos, mi = [], 0, 0
+        for size in printed:  # the modules that make up each printed section, in the official order; a pair is turned round when the content says so
+            group, tot = [], 0
+            while tot < size:
+                group.append(mods[mi])
+                tot += mods[mi][2]
+                mi += 1
+            qs = flat[pos:pos + size]
+            ov = LAYOUT_OVERRIDE.get((info["exam"], info["date"], info["shift"], size))
+            if ov and len(group) == 2:
+                for name, sub, n in group:
+                    out.append([name, sub, [qs[i] for i in ov[sub]]])
+                    assert len(out[-1][2]) == n, (info["date"], sub)
+                pos += size
+                d["_swapped"] = True
+                continue
+            if len(group) == 2 and _swapped(qs, group[0][1], group[0][2], group[1][1], group[1][2]):
+                group = group[::-1]
+                d["_swapped"] = True
+            for name, sub, n in group:
+                out.append([name, sub, flat[pos:pos + n]])
+                pos += n
     bad = [x[0] for x in out if x[1] in (None, "mixed")]
     return f"section(s) not in the taxonomy or mixed: {bad}" if bad else [tuple(x) for x in out]
 
 
 def plan(verbose=True, exam=None):
     """-> [(pid, info, paper, subjects)] kept (sorted by date); prints why the others are left out."""
-    kept, seen, skipped, byid = [], {}, [], {}
+    kept, seen, skipped, byid, swapped = [], {}, [], {}, []
     for slug, d in papers(exam):
         info = info_of(slug, d)
         qs = [q for s in d["sections"] for q in s["questions"]]
@@ -204,6 +256,8 @@ def plan(verbose=True, exam=None):
             pid += "b"
         byid[(info["exam"], pid)] = slug
         seen[pid] = (info["exam"], hs, slug)
+        if d.get("_swapped"):
+            swapped.append(pid)
         kept.append((pid, info, d, secs))
     kept.sort(key=lambda k: (k[1]["exam"], k[0]))
     if verbose:
@@ -217,6 +271,7 @@ def plan(verbose=True, exam=None):
         for pid, i, _, _ in kept:
             days[(i["exam"], i["code"], i["date"])].add(i["shift"])
         gaps = [(k, sorted(s - {None})) for k, s in days.items() if s - {None} and sorted(s - {None}) != list(range(1, max(s - {None}) + 1))]
+        print(len(swapped), "combined-section papers whose modules are printed in the other order (detected by content):", swapped[:12])
         print("exam days with a shift number missing (not on the source or not scraped):", gaps if gaps else "none")
     return kept
 
@@ -575,6 +630,16 @@ def build(exam=None):
     manual = json.loads((DATA / "manual.json").read_text()) if (DATA / "manual.json").exists() else {}
     tax = _tax()
     kept = plan(False, EXAM_OF.get(exam, exam))
+    planned = {(k[1]["exam"], k[0]) for k in kept}
+    for e in {k[1]["exam"] for k in kept}:  # a file this plan no longer makes (an old part code, a paper dropped as a copy) must not stay behind
+        for f in (REPO / "content/pyq" / e).glob("*.json"):
+            if (e, f.stem) not in planned:
+                print("removing stale", f.relative_to(REPO))
+                f.unlink()
+        for dd in ((REPO / "content/img" / e).glob("*") if (REPO / "content/img" / e).exists() else []):
+            if dd.is_dir() and (e, dd.name) not in planned:
+                print("removing stale pictures", dd.relative_to(REPO))
+                shutil.rmtree(dd)
     untagged = [k[0] for k in kept if not all(f"{k[1]['exam']}:{sha(q)}" in tags for s in k[2]["sections"] for q in s["questions"])]  # (the tag step covers every question of a kept paper)
     if untagged:
         print(len(untagged), "papers not built: run `tag` first:", untagged[:5])
