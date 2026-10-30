@@ -43,6 +43,7 @@ BRANCH = {"ce": "ssc-ce", "ee": "ssc-ee", "me": "ssc-me"}
 OFFICIAL = {
     ("ssc_cgl", "t1"): {(100, 200)}, ("ssc_cgl", "t2p1"): {(150, 450)}, ("ssc_cgl", "t2p2"): {(100, 200)}, ("ssc_cgl", "t2p3"): {(100, 200)},
     ("ssc_chsl", "t1"): {(100, 200)}, ("ssc_chsl", "t2"): {(135, 405)},
+    ("ssc_cpo", "p1"): {(200, 200)}, ("ssc_cpo", "p2"): {(200, 200)},  # CPO Paper-I: GI&R 50, GK 50, Quant 50, English 50; Paper-II: English Language & Comprehension 200
     ("ssc_cgl", "t2quant"): {(100, 200)}, ("ssc_cgl", "t2eng"): {(200, 200)},  # CGL 2019-21 Tier-II ran as separate papers (Quant 100, English 200, Statistics 100, Finance 100)
 }
 
@@ -91,6 +92,7 @@ def info_of(slug, d):
     elif exam in ("ssc_cgl", "ssc_chsl"):
         code, part = (f"t{tn}", f"Tier-{'I' * int(tn)}") if tn else (None, None)
     elif exam == "ssc_cpo":
+        pn = pn or tn  # Prepp sometimes calls CPO Paper-II "Tier 2"
         code, part = (f"p{pn}", f"Paper-{'I' * int(pn)}") if pn else (None, None)
     elif exam == "ssc_je":
         code, part = (f"{branch}-p{pn}", f"{ {'ce': 'Civil', 'ee': 'Electrical', 'me': 'Mechanical'}[branch] } Paper-{'I' * int(pn)}") if branch and pn else (None, None)
@@ -136,7 +138,7 @@ def sections_of(info, d):
     """-> [(name, subject, [questions in order])] or an error string. The subject comes from the paper kind and the section title; a title that names two subjects
     (CGL Tier-II Paper-I prints 'Maths + Reasoning' / 'English + GA' as one section) is split by the exam's fixed module sizes (30+30, 45+25, then 20), never guessed.
     Paper-II (JSO) and Paper-III (AAO) are Statistics and Finance & Economics whatever Prepp calls their sections ('Quantitative Aptitude', 'Test')."""
-    forced = {"t2p2": "ssc-stat", "t2p3": "ssc-fin"}.get(info["code"]) if info["exam"] == "ssc_cgl" else None
+    forced = {("ssc_cgl", "t2p2"): "ssc-stat", ("ssc_cgl", "t2p3"): "ssc-fin", ("ssc_cpo", "p2"): "ssc-eng"}.get((info["exam"], info["code"]))
     out = []
     for s in d["sections"]:
         t = s["name"].lower()
@@ -295,7 +297,7 @@ def _fresh(entry, sub):
     return bool(entry) and entry[0].split("/")[0] == sub
 
 
-def tag(exam=None):
+def tag(exam=None, mode="classifier"):
     """Chapter/subtopic for every question of the kept papers, restricted to the chapters of the question's section subject that the exam's syllabus holds."""
     from embed_tag import classify
     tax = _tax()
@@ -307,7 +309,37 @@ def tag(exam=None):
                 for q in qs:
                     if not _fresh(cache.get(f"{e}:{sha(q)}"), sub):
                         todo[sha(q)] = (sub, md(q["text"])[0] + "\n" + "\n".join(md(o["c"], True)[0] for o in q["options"]))
+        llm, reused = _haiku(), 0
+        for h, (sub, _) in list(todo.items()):  # the same question in another SSC exam's papers: take that exam's tag when the subject is the same and the chapter belongs to this exam
+            for other in EXAM_OF.values():
+                if other == e:
+                    continue
+                for src, is_llm in ((llm.get(f"{other}:{h}"), True), ((cache.get(f"{other}:{h}") or [None])[0], False)):
+                    ch = src.split("/") if src else None
+                    if ch and ch[0] == sub and ch[1] in tax[sub] and e in tax[sub][ch[1]]["exams"] and ch[2] in tax[sub][ch[1]]["subtopics"]:
+                        if is_llm:
+                            llm[f"{e}:{h}"] = src
+                        else:
+                            cache[f"{e}:{h}"] = [src, cache[f"{other}:{h}"][1]]
+                        reused += 1
+                        todo.pop(h)
+                        break
+                else:
+                    continue
+                break
+        if reused:
+            (DATA / "haiku.json").write_text(json.dumps(llm, indent=0, sort_keys=True))
+            (DATA / "tags.json").write_text(json.dumps(cache, indent=0, sort_keys=True))
+            print(e, reused, "tags reused from the other SSC exams")
         if not todo:
+            continue
+        if mode == "haiku":  # no classifier (needs the Metal GPU): leave a placeholder (margin -1) that `tagin` offers to the Haiku agents; `build` refuses it
+            for h, (sub, _) in todo.items():
+                ch, v = next(iter(tax[sub].items()))
+                ch = next((c for c, v in tax[sub].items() if e in v["exams"]), ch)
+                cache[f"{e}:{h}"] = [f"{sub}/{ch}/{next(iter(tax[sub][ch]['subtopics']))}", -1]
+            (DATA / "tags.json").write_text(json.dumps(cache, indent=0, sort_keys=True))
+            print(e, len(todo), "questions left for the Haiku agents (`tagin`)")
             continue
         gold = []
         for f in sorted((REPO / "content/bank").glob("web_*/ssc_*.json")):
@@ -572,7 +604,7 @@ def build(exam=None):
                 tg = tags[f"{e}:{sha(q)}"]
                 lt = llm.get(f"{e}:{sha(q)}")  # a Haiku-checked tag replaces the classifier's unsure one (tag_margin then absent)
                 lt = lt if lt and lt.split("/")[0] == sub else None
-                assert _fresh(tg, sub), (pid, n, tg, sub)
+                assert _fresh(tg, sub) and (lt or tg[1] >= 0), ("untagged or stale tag: run tag / tagin / tagcheck", pid, n, tg, sub)
                 ch = (lt or tg[0]).split("/")
                 assert ch[0] == sub and ch[1] in tax[sub] and ch[2] in tax[sub][ch[1]]["subtopics"], (pid, n, tg)
                 ok = [i for i, o in enumerate(q["options"]) if o["ok"]]
@@ -642,4 +674,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"  # tools/build_all.py runs every builder without arguments
     if cmd not in COMMANDS:
         sys.exit(__doc__)
-    globals()[cmd](*[EXAM_OF.get(a, a) for a in sys.argv[2:]])
+    args = [EXAM_OF.get(a, a) for a in sys.argv[2:]]
+    if cmd == "plan":
+        plan(True, *args)  # (plan's first parameter is `verbose`)
+    else:
+        globals()[cmd](*args)
