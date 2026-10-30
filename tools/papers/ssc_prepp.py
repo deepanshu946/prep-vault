@@ -43,6 +43,7 @@ BRANCH = {"ce": "ssc-ce", "ee": "ssc-ee", "me": "ssc-me"}
 OFFICIAL = {
     ("ssc_cgl", "t1"): {(100, 200)}, ("ssc_cgl", "t2p1"): {(150, 450)}, ("ssc_cgl", "t2p2"): {(100, 200)}, ("ssc_cgl", "t2p3"): {(100, 200)},
     ("ssc_chsl", "t1"): {(100, 200)}, ("ssc_chsl", "t2"): {(135, 405)},
+    ("ssc_mts", "mts"): {(90, 270), (100, 100)},  # 2023+: Session I 40 (maths 20 + reasoning 20, 3 marks, no negative) + Session II 50 (GA 25 + English 25, 3 marks, -1); the 2021 cycle (held 2022) was 4 x 25 = 100 marks
     ("ssc_cpo", "p1"): {(200, 200)}, ("ssc_cpo", "p2"): {(200, 200)},  # CPO Paper-I: GI&R 50, GK 50, Quant 50, English 50; Paper-II: English Language & Comprehension 200
     ("ssc_cgl", "t2quant"): {(100, 200)}, ("ssc_cgl", "t2eng"): {(200, 200)},  # CGL 2019-21 Tier-II ran as separate papers (Quant 100, English 200, Statistics 100, Finance 100)
 }
@@ -129,6 +130,8 @@ def sha(q):
 T2_MODULES = {
     ("ssc_cgl", (60, 70, 20)): [("Mathematical Abilities", "ssc-qa", 30), ("General Intelligence and Reasoning", "ssc-rea", 30), ("English Language and Comprehension", "ssc-eng", 45),
                                 ("General Awareness", "ssc-gs", 25), ("Computer Knowledge", "ssc-cs", 20)],
+    ("ssc_mts", (40, 50)): [("Numerical and Mathematical Ability", "ssc-qa", 20), ("Reasoning Ability and Problem Solving", "ssc-rea", 20), ("General Awareness", "ssc-gs", 25),
+                            ("English Language and Comprehension", "ssc-eng", 25)],
     ("ssc_chsl", (60, 60, 15)): [("Mathematical Abilities", "ssc-qa", 30), ("General Intelligence and Reasoning", "ssc-rea", 30), ("English Language and Comprehension", "ssc-eng", 40),
                                  ("General Awareness", "ssc-gs", 20), ("Computer Knowledge", "ssc-cs", 15)],
 }
@@ -151,7 +154,7 @@ def sections_of(info, d):
         if sub == "{b}":
             sub = BRANCH.get(info["branch"])
         out.append([s["name"], sub, sorted(s["questions"], key=lambda q: q["qIndex"])])
-    mods = T2_MODULES.get((info["exam"], tuple(len(x[2]) for x in out))) if info["code"] in ("t2p1", "t2") else None
+    mods = T2_MODULES.get((info["exam"], tuple(len(x[2]) for x in out))) if info["code"] in ("t2p1", "t2", "mts") else None
     if mods:
         flat = [q for x in out for q in x[2]]
         pos, out = 0, []
