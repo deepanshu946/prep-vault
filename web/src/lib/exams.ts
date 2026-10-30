@@ -31,8 +31,12 @@ export interface ExamInfo {
   exam_day?: { reporting?: string; allowed?: string[]; prohibited?: string[]; notes?: string }
   counselling?: { body?: string; process?: string; url?: string }
   related?: string[]
+  /** Stage guides: one page per stage that is not an online test (written round, interview...), opened from the exam page at /exams/:id/guide/:gid. */
+  guides?: ExamGuide[]
   sources?: string[]; last_verified?: string
 }
+export interface ExamGuideSection { title: string; lead?: string; steps?: string[]; points?: string[]; table?: { head: string[]; rows: string[][] }; note?: string }
+export interface ExamGuide { id: string; /** name of the pattern paper this guide belongs to: the paper's tab then links to the guide */ paper?: string; kicker: string; title: string; summary: string; facts?: { label: string; value: string }[]; sections: ExamGuideSection[]; sources?: string[] }
 
 /** Stable event keys: what makes "which phase is this exam in?" computable (labels are free text). */
 export const EVENT_KEYS = ['apply_open', 'apply_close', 'correction', 'admit_card', 'exam_start', 'exam_end', 'answer_key', 'result', 'counselling'] as const

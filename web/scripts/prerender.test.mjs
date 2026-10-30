@@ -1,11 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
-import { chapterPages, esc, readPackPrices, renderChapterPage, renderExamPage, renderExamsIndex, renderHome, renderSitemap, robotsTxt } from './prerender-lib.mjs'
+import { chapterPages, esc, readPackPrices, renderChapterPage, renderExamPage, renderExamsIndex, renderGuidePage, renderHome, renderSitemap, robotsTxt } from './prerender-lib.mjs'
 
 const template = '<html><head><title>Prep Vault</title>\n<meta name="description" content="old">\n<meta property="og:title" content="old">\n</head><body><div id="root"></div></body></html>'
 const info = { id: 'jee_main', name: 'JEE Main', full_name: 'Joint Entrance Examination', category: 'Engineering', purpose: 'B.Tech <b>admission</b>', application_fee: 'Not verified for 2026', eligibility: { education: 'Class 12' } }
 
 describe('prerender', () => {
+  it('prerenders a stage guide with its own canonical URL, escaped text and a link back to the exam', () => {
+    const g = { id: 'tier-2', kicker: 'Tier II', title: 'Descriptive <test> guide', summary: 'Essay and precis.', sections: [{ title: 'Plan', steps: ['Read all'], table: { head: ['Part'], rows: [['Essay']] } }] }
+    const h = renderGuidePage(template, { ...info, guides: [g] }, g)
+    expect(h).toContain('<link rel="canonical" href="https://prepvault.online/exams/jee_main/guide/tier-2">')
+    expect(h).toContain('Descriptive &lt;test&gt; guide')
+    expect(h).toContain('<li>Read all</li>')
+    expect(h).toContain('href="/exams/jee_main"')
+    expect(renderExamPage(template, { ...info, guides: [g] }, null)).toContain('/exams/jee_main/guide/tier-2')
+  })
   it('fills title, description, canonical and content, and keeps the app mount point', () => {
     const h = renderExamPage(template, info, { papers: 3, questions: 1200 })
     expect(h).toContain('<title>JEE Main Syllabus, Exam Pattern &amp; Eligibility | Prep Vault</title>')
