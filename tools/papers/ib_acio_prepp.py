@@ -88,8 +88,34 @@ def sha(q):
     return hashlib.sha1((t + "|" + "|".join(optkey(o) for o in q["options"])).encode()).hexdigest()[:12]
 
 
-def sections_of(d):
-    """-> [(name, section id, subject, [questions in order])] or an error string. Exactly the five Tier I sections, once each, 20 questions each."""
+SUBJECT_OF = {"ca": "ssc-gs", "gs": "ssc-gs", "ga": "ssc-gs", "qa": "ssc-qa", "rea": "ssc-rea", "eng": "ssc-eng"}
+SECTION_NAME = {"ca": "Current Affairs", "gs": "General Studies", "qa": "Numerical Aptitude", "rea": "Reasoning and Logical Aptitude", "eng": "English Language", "ga": "General Awareness"}
+
+
+def layout_sections(d, info):
+    """Papers Prepp serves as one unsectioned block (2012-2017): the subject of every question from tools/papers/data/ib_acio_prepp/layouts.json
+    (read by hand, see its _doc). -> [(name, [(section id, subject, question)])] or an error string."""
+    lay = json.loads((DATA / "layouts.json").read_text()).get(info["date"])
+    if not lay:
+        return f"one unsectioned block and no layout for {info['date']} in layouts.json"
+    qs = sorted(d["sections"][0]["questions"], key=lambda q: q["qIndex"])
+    ranges = lay["ranges"]
+    covered = [i for _, a, b in ranges for i in range(a, b + 1)]
+    assert covered == list(range(1, len(qs) + 1)), ("layout does not cover every question exactly once", info["date"])
+    items = [(sid, SUBJECT_OF[sid], qs[i - 1]) for sid, a, b in ranges for i in range(a, b + 1)]
+    if lay["mode"] == "single":
+        return [("Tier I (full paper)", items)]
+    out, start = [], 0
+    for sid, a, b in ranges:
+        out.append((lay["names"][sid], items[start:start + b - a + 1]))
+        start += b - a + 1
+    return out
+
+
+def sections_of(d, info):
+    """-> [(name, [(section id, subject, question)])] or an error string. Normal papers: exactly the five Tier I sections, once each, 20 questions each."""
+    if len(d["sections"]) == 1 and "full test" in d["sections"][0]["name"].lower():
+        return layout_sections(d, info)
     out = []
     titles = [s["name"].lower() for s in d["sections"]]
     two_gs = any("general studies" in t for t in titles) and any("general awareness" in t for t in titles)  # 2021 papers: "General Awareness" = current affairs, "General Studies" = static GS
@@ -103,7 +129,7 @@ def sections_of(d):
         return f"sections {[x[1] for x in out]} are not the five Tier I sections once each"
     if any(len(x[3]) != 20 for x in out):
         return f"section sizes {[len(x[3]) for x in out]}, official 20 each"
-    return out
+    return [(name, [(sid, sub, q) for q in qs]) for name, sid, sub, qs in out]
 
 
 def plan(verbose=True):
@@ -128,7 +154,7 @@ def plan(verbose=True):
         elif sum(1 for q in qs if len(q["options"]) != 4 or sum(o["ok"] for o in q["options"]) != 1) > 0.1 * len(qs):
             why = "more than 10% of the questions lack 4 options or exactly one key"
         if not why:
-            secs = sections_of(d)
+            secs = sections_of(d, info)
             why = secs if isinstance(secs, str) else None
         if not why:
             hs = {sha(q) for q in qs}
@@ -213,7 +239,8 @@ def _tax():
 
 def _allowed(sid):
     tax, secs = _tax()
-    return {c.split("/")[1] for sec in secs if sec["id"] == sid for c in sec["chapters"]}
+    ids = ("ca", "gs") if sid == "ga" else (sid,)  # "ga": the 2012-2017 papers have one general-awareness block (current affairs + general studies)
+    return {c.split("/")[1] for sec in secs if sec["id"] in ids for c in sec["chapters"]}
 
 
 def tag():
@@ -229,8 +256,8 @@ def tag():
             cache[k] = [v, 1.0]
     todo = {}
     for pid, info, d, secs in plan(False):
-        for _, sid, sub, qs in secs:
-            for q in qs:
+        for _, items in secs:
+            for sid, sub, q in items:
                 k = f"{sid}:{sha(q)}"
                 if k not in cache:
                     todo[k] = (sid, sub, md(q["text"])[0] + "\n" + "\n".join(md(o["c"], True)[0] for o in q["options"]))
@@ -270,6 +297,7 @@ def imgname(url, part, n, k):
     return f"q{n:02d}-{part}{k}.{(ext[1].lower() if ext else 'png')}"
 
 
+DECOR = re.compile(r"/content/2022_05_12/star\.png$")  # the star bullet Prepp puts in front of explanation lines (539 uses, never content): dropped
 EMPTY = set()  # picture URLs the source serves as an empty body (tools/papers/data/ib_acio_prepp/empty_images.json): references to them are dropped
 
 
@@ -279,9 +307,10 @@ def render(src, pid, n, part, flat=False):
         EMPTY.update(json.loads((DATA / "empty_images.json").read_text()))
     t, urls = md(src, flat)
     files = [(u, imgname(u, part, n, k)) for k, u in enumerate(urls, 1)]
+    skip = lambda u: u in EMPTY or DECOR.search(u)  # noqa: E731
     for k, (u, f) in enumerate(files, 1):
-        t = t.replace(f"{{{{IMG{k}}}}}", "" if u in EMPTY else f"![](img/{EXAM}/{pid}/{f})")
-    return t, [x for x in files if x[0] not in EMPTY]
+        t = t.replace(f"{{{{IMG{k}}}}}", "" if skip(u) else f"![](img/{EXAM}/{pid}/{f})")
+    return re.sub(r"[ \t]+\n", "\n", t), [x for x in files if not skip(x[0])]
 
 
 def _fields(q):
@@ -291,7 +320,7 @@ def _fields(q):
 def images():
     todo = []
     for pid, info, d, secs in plan(False):
-        for n, q in enumerate((q for _, _, _, sqs in secs for q in sqs), 1):  # n = the row number build() uses
+        for n, q in enumerate((q for _, items in secs for _, _, q in items), 1):  # n = the row number build() uses
             for part, src in _fields(q):
                 for u, f in render(src, pid, n, part)[1]:
                     todo.append((u, REPO / "content/img" / EXAM / pid / f))
@@ -356,9 +385,10 @@ def build():
         return  # the scrape (git-ignored) is not on this machine: keep the committed content/pyq/ib_acio files
     tags = json.loads((DATA / "tags.json").read_text())
     manual = json.loads((DATA / "manual.json").read_text()) if (DATA / "manual.json").exists() else {}
+    by_hand = json.loads((DATA / "manual_tags.json").read_text()) if (DATA / "manual_tags.json").exists() else {}
     tax, _ = _tax()
     kept = plan(False)
-    untagged = [k[0] for k in kept if not all(f"{sid}:{sha(q)}" in tags for _, sid, _, sqs in k[3] for q in sqs)]
+    untagged = [k[0] for k in kept if not all(f"{sid}:{sha(q)}" in tags for _, items in k[3] for sid, _, q in items)]
     if untagged:
         print(len(untagged), "papers not built: run `tag` first:", untagged[:5])
     kept = [k for k in kept if k[0] not in untagged]
@@ -374,24 +404,27 @@ def build():
     live = set()
     for pid, info, d, secs in kept:
         rows, sections = [], []
-        for sname, sid, sub, sqs in secs:
+        for sname, items in secs:
             letter = chr(65 + len(sections))
             sections.append({"id": letter, "name": sname, "group": sname, "type": "mcq"})
-            for q in sqs:
+            for sid, sub, q in items:
                 n = len(rows) + 1
                 stem, _ = render(q["text"], pid, n, "s")
                 if q["parent"]:
                     psg, _ = render(q["parent"], pid, n, "p")
                     stem = "> " + psg.replace("\n", "\n> ") + "\n\n" + stem
                 opts = [render(o["c"], pid, n, f"o{i}-", True)[0] for i, o in enumerate(q["options"], 1)]
-                sol = render(q["sol"], pid, n, "x")[0]
+                sol = re.sub(r"^he ", "The ", render(q["sol"], pid, n, "x")[0].lstrip())  # two explanations arrive without their first letter ("he figure ...")
                 tg = tags[f"{sid}:{sha(q)}"]
                 ch = tg[0].split("/")
                 assert ch[0] == sub and ch[1] in tax[sub] and ch[2] in tax[sub][ch[1]]["subtopics"], (pid, n, tg)
                 ok = [i for i, o in enumerate(q["options"]) if o["ok"]]
                 flags = []
+                checked = f"{sid}:{sha(q)}" in by_hand  # chapter read by hand (manual_tags.json), not predicted
                 row = {"id": f"{EXAM}-{pid}-q{n:02d}", "number": n, "section": letter, "subject": sub, "chapter": ch[1], "subtopic": ch[2], "type": "mcq", "marks": q["pm"], "negative": q["nm"],
                        "stem": stem, "options": opts, "answer": ok[0] if ok else None, "solution": sol, "images": [], "reviewed": False, "verification": "source_key", "tag_margin": tg[1]}
+                if checked:
+                    row["tag_checked"] = True
                 if len(ok) != 1:
                     row["answer"], row["dropped"] = None, True
                     flags.append("Left out of scoring: the source gives " + ("no key" if not ok else "several keys") + " for this question.")
