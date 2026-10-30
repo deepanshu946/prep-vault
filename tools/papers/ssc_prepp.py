@@ -44,7 +44,7 @@ OFFICIAL = {
     ("ssc_cgl", "t1"): {(100, 200)}, ("ssc_cgl", "t2p1"): {(150, 450)}, ("ssc_cgl", "t2p2"): {(100, 200)}, ("ssc_cgl", "t2p3"): {(100, 200)},
     ("ssc_chsl", "t1"): {(100, 200)}, ("ssc_chsl", "t2"): {(135, 405)},
     ("ssc_mts", "mts"): {(90, 270), (100, 100)},  # 2023+: Session I 40 (maths 20 + reasoning 20, 3 marks, no negative) + Session II 50 (GA 25 + English 25, 3 marks, -1); the 2021 cycle (held 2022) was 4 x 25 = 100 marks
-    ("ssc_gd", "gd"): {(80, 160)},  # CBE 2022-25: GI&R 20, GK 20, Elementary Maths 20, English 20 (Hindi is the alternative to English); 2021 was 100 questions
+    ("ssc_gd", "gd"): {(80, 160), (100, 100)},  # CBE 2022-25: GI&R 20, GK 20, Elementary Maths 20, English 20 (Hindi is the alternative to English); 2021 was 100 questions
     **{("ssc_je", f"{b}-p1"): {(200, 200)} for b in ("ce", "ee", "me")},  # Paper-I: GI&R 50, GA 50, General Engineering 100 (1 mark, -0.25)
     **{("ssc_je", f"{b}-p2"): {(100, 300)} for b in ("ce", "ee", "me")},  # Paper-II: the branch's technical paper, 100 questions (3 marks, -1)
     ("ssc_cpo", "p1"): {(200, 200)}, ("ssc_cpo", "p2"): {(200, 200)},  # CPO Paper-I: GI&R 50, GK 50, Quant 50, English 50; Paper-II: English Language & Comprehension 200
@@ -93,7 +93,7 @@ def info_of(slug, d):
     tn = {"i": "1", "ii": "2"}.get(tier[1], tier[1]) if tier else None
     branch = None
     if exam == "ssc_je":
-        b = re.search(r"\bje[- ](ce|ee|me)\b|\b(civil|electrical|mechanical)\b", low)
+        b = re.search(r"\bje\b[^()]{0,12}?\b(ce|ee|me)\b|\b(civil|electrical|mechanical)\b", low)
         branch = (b[1] or {"civil": "ce", "electrical": "ee", "mechanical": "me"}[b[2]]) if b else None
         if not branch:  # June-2024 titles name neither branch nor paper: the engineering section's name and the size (200 = Paper-I, 100 = Paper-II) say it
             sb = re.search(r"\b(civil|electrical|mechanical)\b", " ".join(x["name"] for x in d["sections"]).lower())
@@ -184,7 +184,7 @@ def sections_of(info, d):
     forced = {("ssc_cgl", "t2p2"): "ssc-stat", ("ssc_cgl", "t2p3"): "ssc-fin", ("ssc_cpo", "p2"): "ssc-eng"}.get((info["exam"], info["code"]))
     out = []
     for s in d["sections"]:
-        t = s["name"].lower()
+        t = s["name"].lower().replace("numerical awareness", "numerical ability").replace("awarness", "awareness")
         if info["exam"] != "ssc_je":
             t = re.sub(r"\bpart[- ]?[a-d]?\b[- :]*", "", t)  # "Part-A-General Intelligence ..." (only JE Paper-II uses Part as a technical heading)
         fams = {sj for rx, sj in SECTION_SUBJECT if re.search(rx, t)}
