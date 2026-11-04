@@ -13,6 +13,15 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 FIX = json.loads((REPO / "tools/jee_main_keyfix.json").read_text()) if (REPO / "tools/jee_main_keyfix.json").exists() else {}
 n_fixed = 0
+# Shifts with the same shuffled order but no recovered key yet: kept off the site (draft) instead of showing another question's answer.
+# Remove a slug from HOLD once its entry in jee_main_keyfix.json exists (8 Apr 2023 S1 needs a usable NTA response sheet, see held/README.md).
+HOLD = {"20230408s1"}
+for slug in HOLD - set(FIX):
+    f = REPO / "content/pyq/jee_main" / f"{slug}.json"
+    if f.exists():
+        doc = json.loads(f.read_text())
+        doc["meta"].update({"draft": True, "draft_reason": "Printed question order differs from the answer-key order and the true answers are not recovered yet."})
+        f.write_text(json.dumps(doc, indent=1, ensure_ascii=False))
 for slug, qs in FIX.items():
     if slug.startswith("_"):
         continue
