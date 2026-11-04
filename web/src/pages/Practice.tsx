@@ -15,6 +15,7 @@ import { FROM_DB, chapterFeed, chapterOf, examsOf, kindOf, loadQuestion, plain, 
 import { isCorrect } from '../lib/scoring'
 import { acc, fmtDur, latestByQ, pct } from '../lib/stats'
 import { revisionQueue } from '../lib/revision'
+import { useTitle } from '../lib/useTitle'
 import { ATT_LABELS, SORT_LABELS, attemptInfo, matchesAtt, sortQuestions, yearOf, type AttFilter, type SortMode } from '../lib/practiceFilters'
 import type { Note, QTag } from '../lib/types'
 import { freeQuestionIds, hasFullAccess, isQuestionUnlocked, unlockExamFor } from '../lib/paywall'
@@ -25,6 +26,7 @@ export function PracticeIndex() {
   const { index, data } = useApp()
   const targets = useTargets()
   const active = useActiveExam() // with an exam picked, /practice opens it straight away; the tabs there switch between your exams
+  useTitle('Chapter-wise practice')
   if (!index || !data) return null
   if (active) return <Navigate to={`/practice/${active}`} replace />
   return (
@@ -139,6 +141,7 @@ export function PracticeExam() {
   const { index, data } = useApp()
   const loc = useLocation()
   const [justUnlocked, setJustUnlocked] = useState<string | null>((loc.state as { justUnlocked?: string } | null)?.justUnlocked ?? null)
+  useTitle(index?.taxonomy.exams[exam] ? `${index.taxonomy.exams[exam]} practice` : undefined)
   if (!index || !data) return null
   if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
   return (
@@ -173,6 +176,7 @@ export function PracticeExam() {
 export function PracticeKind({ kind }: { kind: Kind }) {
   const { exam = '' } = useParams()
   const { index } = useApp()
+  useTitle(index?.taxonomy.exams[exam] ? `${index.taxonomy.exams[exam]} ${kind === 'pyq' ? 'previous year papers' : 'question bank'}` : undefined)
   if (!index) return null
   if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
   return (
@@ -336,6 +340,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     return c ? [{ subject, ch: c, subj: sj }] : []
   }, [index, subject, chapter, sectionExam, section])
   const multi = chs.length > 1
+  useTitle(chs.length === 1 ? `${chs[0].ch.name} questions` : undefined)
   const scopeKey = chs.map((c) => `${c.subject}/${c.ch.id}`).join(',')
   const chOf = (q: Q) => chs.find((c) => c.subject === q.subject && c.ch.id === q.chapter)
 

@@ -7,7 +7,7 @@ import path from 'node:path'
 import { createServer } from 'vite'
 import { sumCounts } from '../src/lib/counts.ts'
 import {
-  chapterPages, examQuestions, readPackPrices, renderChapterPage, renderExamPage, renderGuidePage, renderExamsIndex, renderFaqPage, renderHome, renderLearnExam,
+  chapterPages, chapterTitle, examQuestions, readPackPrices, renderChapterPage, renderExamPage, renderGuidePage, renderExamsIndex, renderFaqPage, renderHome, renderLearnExam, plainPages, renderPlain,
   renderPracticeExam, renderPracticeHub, renderPyqPage, renderSheetPage, renderSitemap, robotsTxt,
 } from './prerender-lib.mjs'
 
@@ -29,6 +29,8 @@ const page = (urlPath, html, lastmod) => { write(urlPath === '/' ? 'index.html' 
 // src/lib/faq.ts reads its numbers from paywall.ts, which Node cannot import on its own; Vite's loader can.
 const vite = await createServer({ root: ROOT, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom', configFile: false })
 const { FAQ } = await vite.ssrLoadModule('/src/lib/faq.ts')
+const { BUSINESS } = await vite.ssrLoadModule('/src/lib/business.ts')
+const { TRIAL_DAYS } = await vite.ssrLoadModule('/src/lib/paywall.ts')
 await vite.close()
 
 const statsOf = (id) => ({ papers: index.papers.filter((p) => p.exam === id).length, questions: examQuestions(index, id) })
@@ -57,11 +59,16 @@ for (const id of Object.keys(index.taxonomy.exams)) {
   page(`/practice/${id}`, renderPracticeExam(template, index, id, chapterSet, catalogIds), today)
   if (index.papers.some((p) => p.exam === id)) page(`/practice/${id}/pyq`, renderPyqPage(template, index, id), today)
 }
-const nameCount = new Map()
-for (const c of chapters) nameCount.set(c.ch.name, (nameCount.get(c.ch.name) ?? 0) + 1)
+// Twin chapters (the same name in two subjects, or `phy/kinetic-theory` and `phy/jamph-kinetic-theory`) would share a title: those get a more specific one.
+const level = new Map(chapters.map((c) => [c, 0]))
+for (const l of [1, 2]) {
+  const count = new Map()
+  for (const c of chapters) { const t = chapterTitle(c, level.get(c)); count.set(t, (count.get(t) ?? 0) + 1) }
+  for (const c of chapters) if (count.get(chapterTitle(c, level.get(c))) > 1) level.set(c, l)
+}
 for (const c of chapters) {
   const key = `${c.subject}/${c.ch.id}`
-  page(`/practice/${key}`, renderChapterPage(template, c, sheetKeys.has(key) ? `/learn/${learnExamOf(key)}/${key}` : '', nameCount.get(c.ch.name) > 1), today)
+  page(`/practice/${key}`, renderChapterPage(template, c, sheetKeys.has(key) ? `/learn/${learnExamOf(key)}/${key}` : '', level.get(c)), today)
 }
 
 for (const [examId, { sheets }] of Object.entries(learn.exams)) {
@@ -71,7 +78,9 @@ for (const [examId, { sheets }] of Object.entries(learn.exams)) {
   for (const [key, s] of Object.entries(sheets)) page(`/learn/${examId}/${key}`, renderSheetPage(template, examId, name, key, s), today)
 }
 
-for (const p of ['/privacy', '/terms', '/refunds', '/contact', '/delivery']) sitemap.push({ path: p, lastmod: today })
+// Mocks, Tests, the Learn hub and the policy pages: no data to list, but each needs its own title and description.
+const learnLinks = Object.keys(learn.exams).filter((x) => index.taxonomy.exams[x] && Object.keys(learn.exams[x].sheets).length).map((x) => [`/learn/${x}`, `${index.taxonomy.exams[x]} cheat sheets`])
+for (const p of plainPages({ B: BUSINESS, trialDays: TRIAL_DAYS, learnLinks })) page(p.path, renderPlain(template, p), today)
 write('sitemap.xml', renderSitemap(sitemap, today))
 write('robots.txt', robotsTxt())
 console.log(`prerender: ${sitemap.length} URLs (${chapters.length} chapter pages), sitemap.xml, robots.txt`)

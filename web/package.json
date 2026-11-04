@@ -11,6 +11,7 @@
     "prebuild": "npm run themes && node scripts/build-content.mjs --production",
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/prerender.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "export-users": "node scripts/export-users.mjs",
