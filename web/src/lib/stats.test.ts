@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { examBreakdown, studyPatterns, timeBySubject } from './stats'
+import { examBreakdown, fmtMinutes, studyPatterns, timeBySubject } from './stats'
 import type { Attempt, MockSession } from './types'
 
 const at = (qid: string, exams: string[], ok: boolean, t: number, ms = 1000): Attempt => ({ qid, file: 'f', subject: 's', chapter: 'c', subtopic: 't', exams, ok, at: t, ms, mode: 'practice' })
@@ -23,6 +23,16 @@ describe('examBreakdown', () => {
     const row = examBreakdown([at('q1', ['a'], true, 1)], [m(40, 'pyq/a/2020.json'), m(90, 'custom/a/full-1'), m(70, 'custom/a/topic-x-1')])[0]
     expect(row.mocks).toBe(1); expect(row.mockPct).toBe(40)
     expect(row.tests).toBe(2); expect(row.testPct).toBe(80)
+  })
+})
+
+describe('mock average and minutes', () => {
+  it('counts a negative mock score as 0%, like the test series', () => {
+    const m = (score: number): MockSession => ({ id: String(score), file: 'pyq/a/1.json', exam: 'a', year: 1, title: 't', startedAt: 0, endsAt: 0, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0, submittedAt: 1, result: { score, total: 100, earned: 0, negative: 0, correct: 0, wrong: 0, unattempted: 0 } })
+    expect(examBreakdown([at('q1', ['a'], true, 1)], [m(-20), m(60)])[0].mockPct).toBe(30)
+  })
+  it('writes minutes as hours only when they are whole hours', () => {
+    expect([180, 150, 45, 100].map(fmtMinutes)).toEqual(['3 h', '2h 30m', '45 min', '1h 40m'])
   })
 })
 

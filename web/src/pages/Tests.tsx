@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSticky } from '../lib/tabMemory'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
@@ -15,7 +15,7 @@ import { examFacts } from '../lib/examFacts'
 import { STATUS_LABELS, paperState, type MockStatus } from '../lib/mockList'
 import { hasFullAccess } from '../lib/paywall'
 import { sectionalPlan } from '../lib/sectional'
-import { fmtDur } from '../lib/stats'
+import { fmtDur, fmtMinutes } from '../lib/stats'
 import { TEST_SORT_LABELS, doneRuns, filterTests, nextUp, progressOf, questionsForFirstFullTest, scorePct, seriesStats, testFile, type TestSort } from '../lib/testSeries'
 import { hasCalculator } from '../lib/calculator'
 import type { MockSession, TestDef, TestFile } from '../lib/types'
@@ -23,7 +23,7 @@ import type { MockSession, TestDef, TestFile } from '../lib/types'
 const NEW_DAYS = 14
 /** Added in the last two weeks, and not part of the very first batch (when every test is new, none of them is worth flagging). */
 const isNew = (d: TestDef, all: TestDef[]) => Date.now() - Date.parse(d.added) < NEW_DAYS * 86400000 && all.some((x) => x.added < d.added)
-export const dur = (min: number) => (min % 60 ? (min >= 60 ? `${Math.floor(min / 60)}h ${min % 60}m` : `${min} min`) : `${min / 60} h`)
+export const dur = fmtMinutes
 const day = (ts: number) => new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 const pct = (v: number | null) => (v == null ? '—' : `${Math.round(v)}%`)
 
@@ -61,7 +61,12 @@ export function Tests() {
     const e = (loc.state as { locked?: string } | null)?.locked
     if (e) { nav('.', { replace: true, state: null }); gate(e) }
   }, [])
-  useEffect(() => { setFind(''); setStatus(''); setSort('number'); setSubj('') }, [exam])
+  // Filters belong to one exam: clear them when the exam changes, but not on the first render (that would wipe what useSticky just restored after a tab switch)
+  const shownExam = useRef(exam)
+  useEffect(() => {
+    if (shownExam.current && shownExam.current !== exam) { setFind(''); setStatus(''); setSort('number'); setSubj('') }
+    shownExam.current = exam
+  }, [exam])
   const defs = tf?.tests ?? []
   const full = useMemo(() => defs.filter((d) => d.kind === 'full' || d.kind === 'mini'), [tf])
   if (!index || !data || !exam) return null

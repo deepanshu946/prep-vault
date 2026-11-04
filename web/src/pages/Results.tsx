@@ -26,6 +26,12 @@ export function Results() {
     if (s?.custom) loadTestDoc(s.exam, s.custom, s.title).then((r) => { setDoc(r.doc); setMissing(r.missing) })
     else if (s) loadFile(s.file).then(setDoc)
   }, [s?.id])
+  useEffect(() => {
+    if (!open) return
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(null) }
+    document.addEventListener('keydown', h)
+    return () => document.removeEventListener('keydown', h)
+  }, [open])
 
   if (!data || !index) return null
   if (!s || !s.submittedAt) return <p className="muted">Result not found. <Link to="/mocks">Back to mock tests</Link> or <Link to="/tests">the test series</Link></p>
@@ -202,18 +208,21 @@ export function Results() {
                 <span className="mono">{responseText(p.q, s.answers[p.q.id])}</span>
                 <span className="mono">{p.status === 'dropped' ? 'dropped' : keyText(p.q)}</span>
                 <span className="mono" style={{ color: `var(--${p.marks < 0 ? 'bad' : p.marks > 0 ? 'ok' : 'muted'})` }}>{p.status === 'dropped' ? '—' : signed(p.marks)}</span>
-                <button className={`btn sm ${open === p.q.id ? 'primary' : ''}`} onClick={() => setOpen(open === p.q.id ? null : p.q.id)}>{open === p.q.id ? 'Close' : 'View'}</button>
+                <button className="btn sm" onClick={() => setOpen(p.q.id)}>View</button>
               </div>
             )
           })}
         </div>
         {openP && (
-          <div style={{ marginTop: 14 }}>
+          <div className="modal-back" onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(null) }}>
+            <div className="modal" role="dialog" aria-modal="true" aria-label={`Question ${qLabel(openP.q)}`} style={{ maxWidth: 820, maxHeight: '90dvh', overflowY: 'auto' }}>
+              <div className="row between"><b>Question {qLabel(openP.q)}</b><button className="ibtn" aria-label="Close" onClick={() => setOpen(null)}>×</button></div>
             <Question key={openP.q.id} q={openP.q} mode="review" label={qLabel(openP.q)} response={s.answers[openP.q.id]}
               crumbs={`${s.title} · ${chapterOf(index.taxonomy, openP.q.subject, openP.q.chapter).chapter?.name ?? ''}`}
               bookmarked={bms.has(openP.q.id)}
               onBookmark={() => toggleBookmark({ qid: openP.q.id, file: s.file, subject: openP.q.subject, chapter: openP.q.chapter, label: plain(openP.q.stem), tag: sourceTag(openP.q), at: Date.now() })}
               onReport={(reason, text) => report({ qid: openP.q.id, reason, text })} />
+            </div>
           </div>
         )}
       </div>

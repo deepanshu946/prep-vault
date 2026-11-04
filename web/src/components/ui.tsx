@@ -4,7 +4,7 @@ import { useApp } from '../state'
 import { useUnlockGate } from './gateContext'
 import { Spot, type SpotKind } from './Illustrations'
 import { pickLabels, timeTicks } from '../lib/chartLabels'
-import { acc, accCls, latestByQ, pct } from '../lib/stats'
+import { acc, accCls, fmtMinutes, latestByQ, pct } from '../lib/stats'
 import { mockPath, prefetchFile } from '../lib/content'
 import type { Kind, MockSession, PaperEntry, Taxonomy } from '../lib/types'
 
@@ -190,7 +190,7 @@ export function PaperList({ papers }: { papers: PaperEntry[] }) {
     <div className="papers">
       {papers.map((p) => {
         const to = mockPath(p), act = data && activeMock(data.mocks, p.file), last = data && lastResult(data.mocks, p.file)
-        let meta: ReactNode = <>{p.count} Q · {p.duration_min ? `${p.duration_min / 60} h` : ''} · not attempted</>
+        let meta: ReactNode = <>{p.count} Q · {p.duration_min ? fmtMinutes(p.duration_min) : ''} · not attempted</>
         let btns: ReactNode = <Link className="btn primary sm" to={to}>Start mock</Link>
         if (act) {
           meta = <><span className="inprog">In progress</span> · {Object.keys(act.answers).length}/{p.count}</>
