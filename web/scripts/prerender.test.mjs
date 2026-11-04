@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
-import { chapterPages, esc, readPackPrices, renderChapterPage, renderExamPage, renderExamsIndex, renderGuidePage, renderHome, renderSitemap, robotsTxt } from './prerender-lib.mjs'
+import { chapterPages, chapterTitle, esc, plainPages, renderPlain, readPackPrices, renderChapterPage, renderExamPage, renderExamsIndex, renderGuidePage, renderHome, renderSitemap, robotsTxt } from './prerender-lib.mjs'
 
 const template = '<html><head><title>Prep Vault</title>\n<meta name="description" content="old">\n<meta property="og:title" content="old">\n</head><body><div id="root"></div></body></html>'
 const info = { id: 'jee_main', name: 'JEE Main', full_name: 'Joint Entrance Examination', category: 'Engineering', purpose: 'B.Tech <b>admission</b>', application_fee: 'Not verified for 2026', eligibility: { education: 'Class 12' } }
@@ -81,5 +81,29 @@ describe('prerender', () => {
     expect(x).toContain('<loc>https://prepvault.online/exams/a</loc><lastmod>2026-01-02</lastmod>')
     expect(x).toContain('<loc>https://prepvault.online/</loc><lastmod>2026-10-01</lastmod>')
     expect(robotsTxt()).not.toContain('Disallow: /account')
+  })
+})
+
+describe('prerender: search titles and plain pages', () => {
+  const B = { siteName: 'Prep Vault', supportEmail: 'help@x.in', responseTime: '2 business days', refundWindowDays: 7 }
+  it('every plain page (policies, Mocks, Tests, Learn) gets its own title, description and canonical, and marks its path for the app', () => {
+    const pages = plainPages({ B, trialDays: 7, learnLinks: [['/learn/a', 'A cheat sheets']] })
+    expect(pages.map((p) => p.path)).toEqual(['/mocks', '/tests', '/learn', '/privacy', '/terms', '/refunds', '/contact', '/delivery'])
+    expect(new Set(pages.map((p) => p.title)).size).toBe(pages.length)
+    for (const p of pages) {
+      const h = renderPlain(template, p)
+      expect(h).toContain(`<link rel="canonical" href="https://prepvault.online${p.path}">`)
+      expect(h).toContain(`<meta name="prerender-path" content="${p.path}">`)
+      expect(h).toMatch(/<h1>/)
+      expect(p.intro.length).toBeLessThanOrEqual(158) // not clipped mid-sentence
+    }
+    expect(renderPlain(template, pages.find((p) => p.path === '/learn'))).toContain('href="/learn/a"')
+  })
+  it('a long chapter name keeps all its words (clipped by the search engine, never changed into another name)', () => {
+    const pg = { subjectName: 'ESE Electrical Engineering', ch: { id: 'x', name: 'Engineering Mechanics and Strength of Materials' }, exams: [{ id: 'e', name: 'UPSC Engineering Services (ESE)', short: 'UPSC ESE', n: 40 }] }
+    expect(chapterTitle(pg)).toBe('Engineering Mechanics and Strength of Materials Questions | Prep Vault')
+    expect(chapterTitle(pg, 1)).toContain('Engineering Mechanics and Strength of Materials')
+    expect(chapterTitle(pg, 1)).toContain('UPSC ESE') // twins are told apart by exam, then by subject
+    expect(chapterTitle(pg, 2)).toContain('ESE Electrical Engineering')
   })
 })

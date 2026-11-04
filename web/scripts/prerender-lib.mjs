@@ -4,9 +4,12 @@ import { examFaq, ok } from '../src/lib/examFaq.ts'
 
 export const SITE = (process.env.SITE_URL ?? 'https://prepvault.online').replace(/\/$/, '')
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-/** First title that fits `max` characters; a title cut off with an ellipsis in a search result looks broken, so shorter wording beats clipping. */
-const fit = (max, ...vs) => vs.find((v) => v.length <= max) ?? vs.at(-1)
-const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`)
+/** Longest title a search result shows without cutting it (Google clips by pixels, about 60-65 characters). */
+export const TITLE_MAX = 65
+/** The first template whose title fits TITLE_MAX, else the last (shortest) one with the name whole: a clipped title is still right, a shortened name
+ * can say something else ("Engineering" for "Engineering Mechanics and Strength of Materials"). `tpls`: functions of the page's name, longest first. */
+export const fit = (name, ...tpls) => (tpls.find((t) => t(name).length <= TITLE_MAX) ?? tpls.at(-1))(name)
+const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[\s,;:(–-]+$/, '')}…`)
 
 /** Sets (or adds) a <meta> tag. */
 function setMeta(html, attr, name, content) {
@@ -21,6 +24,7 @@ export function fillTemplate(template, { path, title, description, body, jsonld,
   const url = SITE + path
   let h = template.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`)
   h = setMeta(h, 'name', 'description', description)
+  h = setMeta(h, 'name', 'prerender-path', path) // lets the app tell "this exact page came from the server" (src/lib/useSeo.ts)
   h = setMeta(h, 'property', 'og:title', title); h = setMeta(h, 'property', 'og:description', description)
   h = setMeta(h, 'property', 'og:url', url); h = setMeta(h, 'name', 'twitter:title', title); h = setMeta(h, 'name', 'twitter:description', description)
   if (image) { h = setMeta(h, 'property', 'og:image', image); h = setMeta(h, 'name', 'twitter:image', image) }
@@ -39,8 +43,8 @@ export function renderExamPage(template, info, stats, prices = null) {
   const name = info.name, path = `/exams/${info.id}`
   const faq = examFaq(info)
   const e = info.eligibility ?? {}
-  const title = fit(70, `${name} Syllabus, Exam Pattern & Eligibility | Prep Vault`, `${name} Syllabus & Exam Pattern | Prep Vault`, `${name} Syllabus | Prep Vault`)
-  const description = clip(`${name}${info.full_name && info.full_name !== name ? ` (${info.full_name})` : ''}: syllabus, exam pattern, eligibility and dates${live ? `, with ${stats.papers} past papers and chapter-wise practice on Prep Vault` : '. Practice on Prep Vault is coming soon'}.`, 158)
+  const title = fit(name, (n) => `${n} Syllabus, Exam Pattern & Eligibility | Prep Vault`, (n) => `${n} Syllabus & Exam Pattern | Prep Vault`, (n) => `${n} Syllabus | Prep Vault`)
+  const description = clip(`${name}${info.full_name && !name.toLowerCase().includes(info.full_name.toLowerCase()) ? ` (${info.full_name})` : ''}: syllabus, exam pattern, eligibility and dates${live ? `, with ${stats.papers} past papers and chapter-wise practice on Prep Vault` : '. Practice on Prep Vault is coming soon'}.`, 158)
   const papers = (info.pattern?.papers ?? []).map((p) => {
     const bits = [p.duration_min && `${p.duration_min} min`, p.total_questions && `${p.total_questions} questions`, p.total_marks && `${p.total_marks} marks`].filter(Boolean).join(' · ')
     const secs = (p.sections ?? []).map((s) => `${s.name}${s.questions ? `: ${s.questions} questions` : ''}${s.marks ? `, ${s.marks} marks` : ''}`)
@@ -80,7 +84,7 @@ ${faq.length ? `<h2>Frequently asked questions</h2>${faq.map((f) => `<h3>${esc(f
 /** One stage guide of an exam (/exams/:id/guide/:gid): the written test or interview that follows the online test. */
 export function renderGuidePage(template, info, g) {
   const name = info.name, path = `/exams/${info.id}/guide/${g.id}`
-  const title = fit(70, `${name} ${g.title} | Prep Vault`, `${name} ${g.kicker} Guide | Prep Vault`, `${name} ${g.kicker} | Prep Vault`)
+  const title = fit(name, (n) => `${n} ${g.title} | Prep Vault`, (n) => `${n} ${g.kicker} Guide | Prep Vault`, (n) => `${n} ${g.kicker} | Prep Vault`)
   const description = clip(g.summary, 158)
   const secs = g.sections.map((s) => `<h2>${esc(s.title)}</h2>${s.lead ? `<p>${esc(s.lead)}</p>` : ''}${s.steps?.length ? `<ol>${s.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${list(s.points ?? [])}${s.table ? `<table><thead><tr>${s.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}${s.note ? `<p>${esc(s.note)}</p>` : ''}`).join('')
   const body = `<main class="app-body seo-page">
@@ -114,6 +118,36 @@ const breadcrumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: i
 const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Prep Vault', url: `${SITE}/`, logo: `${SITE}/icon-512.png` }
 const wrap = (inner) => `<main class="app-body seo-page">\n${inner}\n</main>`
+
+/** Pages that list nothing from the data (policies, Mocks, Tests, the Learn hub): each still gets its own title, description and a short summary,
+ * otherwise Cloudflare serves them the home page's HTML and they all share its title. `B`: src/lib/business.ts, `trialDays`: paywall.ts.
+ * `learnLinks`: [href, text] of every exam that has cheat sheets. */
+export function plainPages({ B, trialDays, learnLinks = [] }) {
+  const to = { exams: ['/exams', 'All exams: syllabus, pattern and dates'], practice: ['/practice', 'Chapter-wise practice'], faq: ['/faq', 'FAQ'], contact: ['/contact', 'Contact us'] }
+  return [
+    { path: '/mocks', crumb: 'Mock tests', h1: 'Previous year papers as timed mock tests', title: 'Previous Year Papers as Timed Mock Tests | Prep Vault',
+      intro: 'Sit full previous year papers with a real timer, the exam’s own marking scheme and negative marking, then review every answer with its solution.', links: [to.exams, to.practice, ['/tests', 'Test series']] },
+    { path: '/tests', crumb: 'Test series', h1: 'Test series: ready-made timed tests', title: 'Test Series: Ready-made Mock Tests by Exam | Prep Vault',
+      intro: 'Ready-made timed tests built from the Prep Vault question bank for each exam, or build your own by chapter. Free preview and a ' + trialDays + '-day trial.', links: [['/mocks', 'Previous year papers as mocks'], to.practice, to.exams] },
+    { path: '/learn', crumb: 'Learn', h1: 'Free cheat sheets and formula PDFs', title: 'Free Cheat Sheets & Formula PDFs by Exam | Prep Vault',
+      intro: 'Chapter-wise PDF cheat sheets: concepts, every formula, how each idea is asked and the mistakes that cost marks. Free to read and download.', links: learnLinks },
+    { path: '/privacy', crumb: 'Privacy Policy', h1: 'Privacy Policy', title: 'Privacy Policy | Prep Vault',
+      intro: `What ${B.siteName} collects, why, and who helps run the site. No advertising or analytics trackers, no marketing email, and we never sell your data.`, links: [to.contact, ['/terms', 'Terms & Conditions']] },
+    { path: '/terms', crumb: 'Terms & Conditions', h1: 'Terms & Conditions', title: 'Terms & Conditions | Prep Vault',
+      intro: `The terms for using ${B.siteName}: the free preview, the ${trialDays}-day free trial, paid exam access, payments, fair use of the content and governing law.`, links: [['/privacy', 'Privacy Policy'], ['/refunds', 'Cancellation & Refund Policy'], to.contact] },
+    { path: '/refunds', crumb: 'Cancellation & Refund Policy', h1: 'Cancellation & Refund Policy', title: 'Cancellation & Refund Policy | Prep Vault',
+      intro: `How cancellation and refunds work: instant digital access, a free preview and ${trialDays}-day free trial before you pay, and refund requests within ${B.refundWindowDays} days of payment.`, links: [['/terms', 'Terms & Conditions'], to.contact] },
+    { path: '/contact', crumb: 'Contact Us', h1: 'Contact Us', title: 'Contact Us | Prep Vault',
+      intro: `Email ${B.supportEmail} for help with your account, a payment or a mistake in a question. We reply within ${B.responseTime}.`, links: [to.faq, ['/refunds', 'Cancellation & Refund Policy']] },
+    { path: '/delivery', crumb: 'Delivery Policy', h1: 'Delivery Policy', title: 'Delivery Policy | Prep Vault',
+      intro: `${B.siteName} is a digital service: access starts as soon as your payment succeeds. Nothing is shipped and there are no delivery charges.`, links: [['/refunds', 'Cancellation & Refund Policy'], to.contact] },
+  ]
+}
+
+export function renderPlain(template, p) {
+  const body = wrap(`${crumbs([['/', 'Prep Vault'], [null, p.crumb]])}<h1>${esc(p.h1)}</h1>\n<p>${esc(p.intro)}</p>\n${links(p.links.map(([h, t]) => [h, t]))}`)
+  return fillTemplate(template, { path: p.path, title: p.title, description: clip(p.intro, 158), body, jsonld: { '@context': 'https://schema.org', ...breadcrumbLd([['/', 'Prep Vault'], [p.path, p.crumb]]) } })
+}
 
 /** Total questions an exam has, by the per-exam chapter counts in index.json. */
 export const examQuestions = (index, id) => Object.values(index.counts[id] ?? {}).reduce((s, c) => s + c.n, 0)
@@ -179,7 +213,7 @@ export function chapterPages(index) {
   const out = []
   for (const s of index.taxonomy.subjects) for (const ch of s.chapters) {
     if (ch.id.endsWith('unsorted')) continue
-    const exams = Object.keys(index.taxonomy.exams).map((id) => ({ id, name: index.taxonomy.exams[id], n: index.counts[id]?.[`${s.id}/${ch.id}`]?.n ?? 0 })).filter((e) => e.n).sort((a, b) => b.n - a.n)
+    const exams = Object.keys(index.taxonomy.exams).map((id) => ({ id, name: index.taxonomy.exams[id], short: index.taxonomy.exam_syllabus?.[id]?.short ?? index.taxonomy.exams[id], n: index.counts[id]?.[`${s.id}/${ch.id}`]?.n ?? 0 })).filter((e) => e.n).sort((a, b) => b.n - a.n)
     if (exams[0]?.n >= MIN_CHAPTER_QUESTIONS) out.push({ subject: s.id, subjectName: s.name, ch, exams })
   }
   return out
@@ -191,7 +225,7 @@ export function renderPracticeHub(template, index) {
   const body = wrap(`${crumbs([['/', 'Prep Vault'], [null, 'Practice']])}<h1>Chapter-wise practice for ${ids.length} exams</h1>
 <p>Pick an exam to practise its chapters and subtopics, or sit its previous year papers as timed mocks.</p>
 ${links(ids.map((id) => [`/practice/${id}`, index.taxonomy.exams[id], `${n(examQuestions(index, id))} questions`]))}`)
-  return fillTemplate(template, { path: '/practice', title: 'Chapter-wise Practice Questions for Competitive Exams | Prep Vault', description: clip(`Chapter-wise MCQs with solutions for ${ids.length} exams: JEE Main, NEET UG, GATE, CAT, UPSC, SSC and more. Practise by chapter and subtopic, free preview included.`, 158), body, jsonld: { '@context': 'https://schema.org', ...breadcrumbLd([['/', 'Prep Vault'], ['/practice', 'Practice']]) } })
+  return fillTemplate(template, { path: '/practice', title: 'Chapter-wise Practice Questions by Exam | Prep Vault', description: clip(`Chapter-wise MCQs with solutions for ${ids.length} exams: JEE Main, NEET UG, GATE, CAT, UPSC, SSC and more. Practise by chapter and subtopic, free preview included.`, 158), body, jsonld: { '@context': 'https://schema.org', ...breadcrumbLd([['/', 'Prep Vault'], ['/practice', 'Practice']]) } })
 }
 
 /** "/practice/<exam>": the exam's chapters with question counts, linking to the chapter pages that exist. */
@@ -206,7 +240,7 @@ ${papers.length ? `<p><a href="/practice/${esc(id)}/pyq">${esc(name)} previous y
 ${groups.map((g) => `<h2>${esc(g.name)}</h2>${links(g.chapters.map((c) => [chapterSet.has(`${g.subject}/${c.id}`) ? `/practice/${g.subject}/${c.id}` : path, c.name, `${n(c.n)} questions`]))}`).join('')}
 ${catalogIds.has(id) ? `<p><a href="/exams/${esc(id)}">${esc(name)} syllabus, exam pattern and eligibility</a></p>` : ''}`)
   return fillTemplate(template, {
-    path, title: fit(70, `${name} Practice: Chapter-wise Questions${papers.length ? ' & PYQ Papers' : ''} | Prep Vault`, `${name} Chapter-wise Questions | Prep Vault`, `${name} Practice | Prep Vault`),
+    path, title: fit(name, (n) => `${n} Practice: Chapter-wise Questions${papers.length ? ' & PYQ Papers' : ''} | Prep Vault`, (n) => `${n} Chapter-wise Questions | Prep Vault`, (n) => `${n} Practice | Prep Vault`),
     description: clip(`${n(total)} ${name} questions with solutions, chapter by chapter${papers.length ? `, and ${papers.length} previous year papers as timed mocks` : ''}. Free preview on Prep Vault.`, 158),
     body, jsonld: { '@context': 'https://schema.org', ...breadcrumbLd([['/', 'Prep Vault'], ['/practice', 'Practice'], [path, name]]) },
   })
@@ -224,16 +258,25 @@ export function renderPyqPage(template, index, id) {
 <ul>${papers.map((p) => `<li>${esc(line(p))}</li>`).join('')}</ul>
 <p><a href="/practice/${esc(id)}">${esc(name)} chapter-wise practice</a></p>`)
   return fillTemplate(template, {
-    path, title: fit(70, `${name} Previous Year Question Papers${span ? ` ${span}` : ''} with Solutions | Prep Vault`, `${name} Previous Year Papers${span ? ` ${span}` : ''} with Solutions | Prep Vault`, `${name} Previous Year Papers${span ? ` ${span}` : ''} | Prep Vault`, `${name} Previous Year Papers | Prep Vault`),
+    path, title: fit(name, (n) => `${n} Previous Year Question Papers${span ? ` ${span}` : ''} with Solutions | Prep Vault`, (n) => `${n} Previous Year Papers${span ? ` ${span}` : ''} with Solutions | Prep Vault`, (n) => `${n} Previous Year Papers${span ? ` ${span}` : ''} | Prep Vault`, (n) => `${n} Previous Year Papers | Prep Vault`),
     description: clip(`${papers.length} ${name} previous year question papers${span ? ` from ${span}` : ''} with answer keys and solutions. Practise them as timed mock tests on Prep Vault.`, 158),
     body, jsonld: { '@context': 'https://schema.org', ...breadcrumbLd([['/', 'Prep Vault'], [`/practice/${id}`, name], [path, 'Previous year papers']]) },
   })
 }
 
+/** A chapter page's title. `level` 0: the plain title. 1: another chapter page would get the same title (twin chapters of one subject, or a chapter name
+ * used in two subjects), so the top exam (and the subject, when it fits) go in and only the chapter name is shortened. 2: level 1 still collided, so the
+ * subject goes in whatever the length (a clipped title beats two pages with the same one). `true` counts as 1. */
+export function chapterTitle({ subjectName, ch, exams }, level = 0) {
+  const top = exams.slice(0, 3).map((e) => e.short ?? e.name) // short labels ("ESE", "JAM PH"): the full names are too long for a title
+  if (level === 2) return fit(ch.name, (n) => `${n} (${subjectName}) Questions for ${top[0]} | Prep Vault`, (n) => `${n} (${subjectName}) Questions | Prep Vault`)
+  if (level) return fit(ch.name, (n) => `${n} (${subjectName}) Questions for ${top[0]} | Prep Vault`, (n) => `${n} Questions for ${top[0]} | Prep Vault`)
+  return fit(ch.name, (n) => `${n} Questions with Solutions for ${top.join(', ')} | Prep Vault`, (n) => `${n} Questions with Solutions for ${top[0]} | Prep Vault`, (n) => `${n} Questions with Solutions | Prep Vault`, (n) => `${n} Questions | Prep Vault`)
+}
+
 /** "/practice/<subject>/<chapter>": one chapter across every exam that asks it. */
-export function renderChapterPage(template, page, sheetHref, shared = false) {
+export function renderChapterPage(template, page, sheetHref, level = 0) {
   const { subject, subjectName, ch, exams } = page
-  const label = shared ? `${ch.name} (${subjectName})` : ch.name // two subjects can have a chapter of the same name: keep their titles apart
   const path = `/practice/${subject}/${ch.id}`
   const subs = Object.values(ch.subtopics ?? {})
   const top = exams.slice(0, 3).map((e) => e.name)
@@ -243,7 +286,7 @@ export function renderChapterPage(template, page, sheetHref, shared = false) {
 ${subs.length ? `<h2>Subtopics covered</h2>${list(subs)}` : ''}
 ${sheetHref ? `<p><a href="${esc(sheetHref)}">${esc(ch.name)} cheat sheet (free PDF)</a></p>` : ''}`)
   return fillTemplate(template, {
-    path, title: shared ? fit(70, `${label} Questions for ${top.join(', ')} | Prep Vault`, `${label} Questions for ${top[0]} | Prep Vault`) : fit(70, `${ch.name} Questions with Solutions for ${top.join(', ')} | Prep Vault`, `${ch.name} Questions with Solutions for ${top[0]} | Prep Vault`, `${ch.name} Questions with Solutions | Prep Vault`, `${ch.name} Questions | Prep Vault`),
+    path, title: chapterTitle(page, level),
     description: clip(`${ch.name} (${subjectName}) practice questions with solutions${subs.length ? `, covering ${subs.slice(0, 4).join(', ')}` : ''}. Asked in ${top.join(', ')}${exams.length > 3 ? ' and more' : ''}. Free preview on Prep Vault.`, 158),
     body, jsonld: { '@context': 'https://schema.org', ...breadcrumbLd([['/', 'Prep Vault'], ['/practice', 'Practice'], [path, ch.name]]) },
   })
@@ -257,7 +300,7 @@ export function renderLearnExam(template, examId, examName, sheets) {
 <p>${list_.length} chapter-wise PDF cheat sheets: concepts, every formula, how each idea is asked and the mistakes that cost marks. Free to read and download, no account needed.</p>
 ${links(list_.map(([key, s]) => [`/learn/${examId}/${key}`, s.title, `${s.pages} pages, ${s.formulas} formulas`]))}`)
   return fillTemplate(template, {
-    path, title: `${examName} Cheat Sheets & Formula PDFs, Chapter-wise (Free) | Prep Vault`,
+    path, title: fit(examName, (n) => `${n} Cheat Sheets & Formula PDFs (Free) | Prep Vault`, (n) => `${n} Cheat Sheets (Free) | Prep Vault`),
     description: clip(`Free ${examName} cheat sheets: ${list_.length} chapter-wise PDFs with concepts, all formulas, worked examples and last-minute checklists. Read online or download.`, 158),
     body, jsonld: { '@context': 'https://schema.org', ...breadcrumbLd([['/', 'Prep Vault'], [path, 'Learn']]) },
   })
@@ -273,7 +316,7 @@ export function renderSheetPage(template, examId, examName, key, s) {
 ${s.refs?.length ? `<h2>References</h2>${list(s.refs)}` : ''}
 <p><a href="/learn/${esc(encodeURI(s.pdf))}">Download the PDF (${esc(fmtMB(s.pdfBytes))})</a> · <a href="/practice/${esc(key)}">Practise ${esc(s.title)} questions</a></p>`)
   return fillTemplate(template, {
-    path, image, title: fit(70, `${s.title} Cheat Sheet for ${examName}: Formulas & Concepts (PDF) | Prep Vault`, `${s.title} ${examName} Cheat Sheet: Formulas (PDF) | Prep Vault`, `${s.title} ${examName} Cheat Sheet | Prep Vault`),
+    path, image, title: fit(s.title, (n) => `${n} Cheat Sheet for ${examName}: Formulas & Concepts (PDF) | Prep Vault`, (n) => `${n} ${examName} Cheat Sheet: Formulas (PDF) | Prep Vault`, (n) => `${n} ${examName} Cheat Sheet | Prep Vault`, (n) => `${n} Cheat Sheet | Prep Vault`),
     description: clip(`${s.title} for ${examName}: ${s.pages}-page free PDF cheat sheet with ${s.formulas} formulas, ${s.topics.slice(0, 4).map((t) => t[0]).join(', ')} and more.`, 158),
     body, jsonld: { '@context': 'https://schema.org', '@graph': [breadcrumbLd([['/', 'Prep Vault'], [`/learn/${examId}`, `${examName} cheat sheets`], [path, s.title]]), { '@type': 'LearningResource', name: `${s.title} cheat sheet for ${examName}`, learningResourceType: 'Cheat sheet', inLanguage: 'en', isAccessibleForFree: true, provider: { '@id': ORG['@id'] }, ...(image ? { image } : {}), encoding: { '@type': 'MediaObject', contentUrl: `${SITE}/learn/${encodeURI(s.pdf)}`, encodingFormat: 'application/pdf', contentSize: `${s.pdfBytes}` } }] },
   })
