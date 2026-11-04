@@ -48,6 +48,8 @@ export function fmtDur(ms: number) {
   const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60)
   return h ? `${h}h ${m}m` : m ? `${m}m ${String(s % 60).padStart(2, '0')}s` : `${s}s`
 }
+/** A duration given in minutes: 180 -> "3 h", 150 -> "2h 30m", 45 -> "45 min" (never "0.75 h"). */
+export const fmtMinutes = (min: number) => (min % 60 ? (min >= 60 ? `${Math.floor(min / 60)}h ${min % 60}m` : `${min} min`) : `${min / 60} h`)
 export const clock = (ms: number) => {
   const s = Math.max(0, Math.floor(ms / 1000))
   return [s / 3600, (s % 3600) / 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':')
@@ -75,7 +77,7 @@ export function examBreakdown(attempts: Attempt[], mocks: MockSession[]) {
     const mean = (xs: MockSession[]) => (xs.length ? xs.reduce((s, m) => s + (100 * Math.max(0, m.result!.score)) / m.result!.total, 0) / xs.length : null)
     return {
       exam, solved: latestByQ(mine).size, accuracy: acc(mine), ms: mine.reduce((s, a) => s + a.ms, 0), last: Math.max(...mine.map((a) => a.at)),
-      mocks: scored.length, mockPct: scored.length ? scored.reduce((s, m) => s + (100 * m.result!.score) / m.result!.total, 0) / scored.length : null,
+      mocks: scored.length, mockPct: mean(scored), // negative totals count as 0%, same as the test series and the mock cards
       tests: tested.length, testPct: mean(tested),
     }
   }).sort((a, b) => b.last - a.last)
