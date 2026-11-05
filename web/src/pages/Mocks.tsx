@@ -7,7 +7,7 @@ import { ExamCountdownNote } from '../components/ExamCountdownNote'
 import { TestsSwitch } from '../components/TestsSwitch'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
-import { Bar, activeMock, lastResult, shortName } from '../components/ui'
+import { Bar, activeMock, lastResult, shortName, Loading } from '../components/ui'
 import { mockPath, paperTitle, prefetchFile } from '../lib/content'
 import { isCustom } from '../lib/customTest'
 import { fmtMarks } from '../lib/scoring'
@@ -30,7 +30,7 @@ export function Mocks() {
   const targets = useTargets()
   const [find, setFind] = useSticky('mocks:find', ''), [status, setStatus] = useSticky<MockStatus | 'locked' | ''>('mocks:status', ''), [year, setYear] = useSticky('mocks:year', ''), [subject, setSubject] = useSticky('mocks:subject', ''), [sort, setSort] = useSticky<MockSort>('mocks:sort', 'newest')
   const active = useActiveExam()
-  if (!index || !data) return null
+  if (!index || !data) return <Loading what="Loading" />
   const tax = index.taxonomy
   const tabs = targets.filter((e) => index.papers.some((p) => p.exam === e)) // exams you can switch between (desktop strip; phones use the header dropdown)
   const exams = active && targets.includes(active) && index.papers.some((p) => p.exam === active) ? [active] : [] // only the exam picked on Home / in the header

@@ -1,5 +1,6 @@
 /** The focus exam's sidebar cards on Home: its dates, last cut-off and most-asked chapters.
  * Everything comes from the exam's own file, its live overlay and the papers on this site; a card with nothing to show is left out. */
+import { useAnalysisExams } from '../lib/analysisLinks'
 import { Link } from 'react-router'
 import { endOf, nextEvent, type ExamInfo, type PhaseInfo } from '../lib/exams'
 import { fmtLegacyDate, fmtRange } from '../lib/examView'
@@ -43,11 +44,12 @@ export function CutoffCard({ info }: { info: ExamInfo }) {
 
 /** Sidebar: the chapters past papers ask most, each a link into practice. */
 export function MostAskedCard({ index, exam }: { index: ContentIndex; exam: string }) {
+  const hasAnalysis = useAnalysisExams()?.has(exam)
   const wt = weightage(index, exam).slice(0, 5)
   if (!wt.length) return null
   return (
     <div className="card pad">
-      <div className="sec-title">Most asked <Link to={`/exams/${exam}#trends`}>Trends</Link></div>
+      <div className="sec-title">Most asked {hasAnalysis ? <Link to={`/analysis/${exam}`}>Full analysis</Link> : <Link to={`/exams/${exam}#trends`}>Trends</Link>}</div>
       <div className="side-list">
         {wt.map((r) => { const [s, c] = r.key.split('/'); return <div key={r.key}><Link className="clamp1" to={`/practice/${s}/${c}`}>{chapterOf(index.taxonomy, s!, c!).chapter?.name ?? c}</Link><span className="mono">{r.pct.toFixed(1)}%</span></div> })}
       </div>

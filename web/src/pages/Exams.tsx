@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useAnalysisExams } from '../lib/analysisLinks'
 import { Link, Navigate, useLocation, useParams } from 'react-router'
 import { useApp, useOwnedExams } from '../state'
 import { Loading, PaperList, SyllabusTree, shortName } from '../components/ui'
@@ -42,6 +43,7 @@ export function ExamDetail() {
   const [notFound, setNotFound] = useState(false)
   const [names, setNames] = useState<Record<string, string>>({})
   const live = useExamLive(id)
+  const withAnalysis = useAnalysisExams()
   useTitle(info ? `${info.name} syllabus, pattern & practice` : undefined)
   const { hash } = useLocation()
   useEffect(() => { if (info && hash) document.getElementById(hash.slice(1))?.scrollIntoView() }, [info, hash]) // links from Home use #dates / #prepare
@@ -52,7 +54,7 @@ export function ExamDetail() {
   }, [id])
   useEffect(() => { loadExamsCatalog().then((c) => setNames(Object.fromEntries(c.exams.map((e) => [e.id, e.name])))) }, [])
 
-  if (!index) return null
+  if (!index) return <Loading what="Loading" />
   if (notFound) return <Navigate to="/exams" replace />
   if (!info) return <Loading what="Loading exam" />
 
@@ -78,6 +80,7 @@ export function ExamDetail() {
     { id: 'guides', label: 'Stage guides', show: !!info.guides?.length },
     { id: 'syllabus', label: 'Syllabus', show: liveP || !!info.syllabus?.length },
     { id: 'trends', label: 'Trends', show: liveP && weightage(index, id).length > 0 },
+    { id: 'analysis', label: 'Analysis', show: !!withAnalysis?.has(id) },
     { id: 'prepare', label: 'Prepare', show: !!info.prep },
     { id: 'results', label: 'Results & cutoffs', show: !!info.past_stats?.length },
     { id: 'counselling', label: 'Counselling', show: !!(info.counselling?.body || info.counselling?.process) },
@@ -134,6 +137,12 @@ export function ExamDetail() {
           ) : <SyllabusSection info={info} />}
 
           {liveP && <TrendsSection index={index} exam={id} />}
+          {withAnalysis?.has(id) && (
+            <Section id="analysis" title={`${info.name} analysis`} lead="Every chapter and subtopic ranked by how often past papers asked it, with trends, tiers, difficulty by year and a study order.">
+              <p className="muted">See which chapters carry the most marks, which are rising or falling, how the paper pattern changed, and where to start if time is short. Free for everyone.</p>
+              <p><Link className="btn primary" to={`/analysis/${id}`}>Open the {info.name} analysis →</Link></p>
+            </Section>
+          )}
           <PrepareSection info={info} daysToExam={p.daysToExam} />
           <ResultsSection info={info} />
           <CounsellingSection info={info} />

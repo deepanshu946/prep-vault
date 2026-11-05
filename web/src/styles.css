@@ -1268,7 +1268,7 @@ button.chip:hover{transform:translateY(-1px)}
 .tabbar{display:none}
 @media (max-width:700px){
   .app-top nav{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 0;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600;border-radius:var(--r-md)}
   .tabbar svg{width:24px;height:24px}
   .tabbar a.active{color:var(--accent-2);background:var(--accent-soft)}
@@ -2537,3 +2537,66 @@ a{text-underline-offset:3px}
 .chip{transition:border-color .15s,background .15s,color .15s,transform .15s var(--ease)}
 .avatar{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line-2)}
 .input:hover:not(:focus){border-color:color-mix(in srgb,var(--ink) 35%,var(--line-2))}
+
+/* "asked in X of Y papers" badge and link (components/analysis/AskedBadge.tsx), used on Practice, Learn and the exam page */
+.an-asked{display:inline-flex;margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font:600 11px/1.3 var(--mono);white-space:nowrap;vertical-align:middle}
+.an-asked-line{display:inline-block;margin-top:4px;color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none} .an-asked-line:hover{text-decoration:underline}
+
+/* "New" badge on a freshly added tab (App.tsx NewTag): accent colours, so it follows every theme */
+.newtag{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 9.5px/1.2 var(--ui);letter-spacing:.05em;text-transform:uppercase;vertical-align:2px}
+.tabbar a{position:relative} .tabbar .newtag{position:absolute;top:1px;left:calc(50% + 4px);margin:0;padding:1px 5px;font-size:8.5px;vertical-align:baseline}
+
+/* ---- small motion polish: short, soft, opacity/transform only; page entrances already exist (rise), so nothing here adds another ---- */
+.btn:active,.card-link:active,.chip:active,.tabbar a:active{transform:scale(.98);transition:transform .08s}
+.tests-switch{position:relative}
+.tests-switch::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 9px) / 2);border-radius:calc(var(--r-md) - 2px);background:var(--surface);box-shadow:var(--shadow);transform:translateX(calc(var(--k,0) * (100% + 3px)))}
+.tests-switch a{position:relative;z-index:1}
+.tests-switch a.on{background:transparent;box-shadow:none}
+.tab-ind{position:absolute;top:6px;bottom:calc(6px + env(safe-area-inset-bottom));left:calc(4px + (100% - 8px) * var(--i,0) / 5);width:calc((100% - 8px) / 5);border-radius:var(--r-md);background:var(--accent-soft);pointer-events:none}
+.tab-ind[data-hide="true"]{opacity:0}
+.tabbar a.active{background:transparent}
+.tabbar a{position:relative;z-index:1}
+@media (orientation:landscape) and (max-height:500px) and (max-width:700px){.tab-ind{top:2px;bottom:calc(2px + env(safe-area-inset-bottom))}}
+.app-top nav a{position:relative}
+.app-top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0)}
+.app-top nav a.on::after,.app-top nav a.active::after{transform:scaleX(1)}
+@media (hover:hover){.card-link{transition:border-color .15s,transform .2s var(--ease),box-shadow .2s} .card-link:hover{transform:translateY(-2px);box-shadow:var(--sh-1)}}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes mfill{from{transform:scaleX(0)}} @keyframes mgrow{from{transform:scaleY(0)}}
+  .bar>i,.sacc-bar>i{transform-origin:left;animation:mfill .5s var(--ease) backwards}
+  .hbars>div>i{transform-origin:bottom;animation:mgrow .5s var(--ease) backwards}
+  .ring-arc{transition:stroke-dashoffset .6s var(--ease)}
+  .tests-switch::before{transition:transform .28s var(--ease)}
+  .tab-ind{transition:left .28s var(--ease),opacity .2s}
+  .app-top nav a::after{transition:transform .25s var(--ease)}
+  @keyframes mok{0%{transform:scale(.99)}60%{transform:scale(1.008)}100%{transform:none}}
+  .opt.correct{animation:mok .3s var(--ease)}
+  /* chapter and section rows open and close smoothly where the browser supports it (others just snap, as before) */
+  :root{interpolate-size:allow-keywords}
+  .tree details::details-content{block-size:0;overflow:clip;transition:block-size .22s var(--ease),content-visibility .22s allow-discrete}
+  .tree details[open]::details-content{block-size:auto}
+}
+.countup{font-variant-numeric:tabular-nums}
+
+/* ---- screen polish (Practice, mock, dialogs, results): soft state changes and better touch behaviour; nothing here moves layout ---- */
+button,[role="button"],a,summary,.chip,.opt,.pb,.qrow{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:700px){
+  /* 16px text: a smaller size makes iPhones zoom the page in when a field is tapped */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),select,textarea{font-size:16px}
+}
+.modal,.sheet{overscroll-behavior:contain}
+.opt:active:not([disabled]){transform:scale(.99)} .qrow:active{background:var(--surface-2)}
+.pb{transition:background-color .15s,border-color .15s,color .15s,transform .1s} .pb:active{transform:scale(.94)}
+.track>i{transform-origin:left}
+@media (prefers-reduced-motion:no-preference){
+  /* a dialog on a desktop screen fades and settles in (on a phone it is a bottom sheet and already slides up) */
+  .modal-back{animation:fadein .15s ease both}
+  @media (min-width:701px){.modal{animation:mpop .2s var(--ease) both} @keyframes mpop{from{opacity:0;transform:translateY(8px) scale(.985)}}}
+  /* the verdict and the explanation appear softly after an answer instead of snapping in */
+  .verdict,.sol{animation:selin .2s var(--ease) both}
+  /* the last minutes: the timer breathes gently, no flashing */
+  .timer .t.low{animation:mlow 2s ease-in-out infinite} @keyframes mlow{50%{opacity:.7}}
+  .track>i{animation:mfill .5s var(--ease) backwards}
+  .fgroup::details-content,.faq details::details-content{block-size:0;overflow:clip;transition:block-size .22s var(--ease),content-visibility .22s allow-discrete}
+  .fgroup[open]::details-content,.faq details[open]::details-content{block-size:auto}
+}

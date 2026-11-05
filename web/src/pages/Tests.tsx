@@ -8,7 +8,7 @@ import { SectionBar } from '../components/ExamSections'
 import { TestsSwitch } from '../components/TestsSwitch'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
-import { Bar, activeMock, lastResult, shortName } from '../components/ui'
+import { Bar, activeMock, lastResult, shortName, Loading } from '../components/ui'
 import { chapterOf, loadTests } from '../lib/content'
 import { KIND_LABEL, countOf, isCustom, latestPaper, newSession, runFromDef, sectionRule, totalMarks } from '../lib/customTest'
 import { examFacts } from '../lib/examFacts'
@@ -346,7 +346,7 @@ function TestCard({ def, exam, locked, all }: { def: TestDef; exam: string; lock
 /** Chapter by chapter: its topic tests as numbered buttons with progress, then the "mixed topics" tests of the small chapters. */
 function TopicRows({ defs, exam, locked, onOpen }: { defs: TestDef[]; exam: string; locked: boolean; onOpen: (d: TestDef) => void }) {
   const { index, data } = useApp()
-  if (!index || !data) return null
+  if (!index || !data) return <Loading what="Loading" />
   const byChapter = new Map<string, TestDef[]>()
   for (const d of defs.filter((x) => x.kind === 'topic')) byChapter.set(d.chapter!, [...(byChapter.get(d.chapter!) ?? []), d])
   const rows = [...byChapter].map(([key, list]) => {

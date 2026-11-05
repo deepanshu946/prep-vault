@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { useInView } from '../lib/useInView'
 import { Link } from 'react-router'
 import { useApp } from '../state'
 import { chapterOf } from '../lib/content'
@@ -30,14 +31,15 @@ export function GoalCard({ plain = false }: { plain?: boolean }) {
       {goal > 0 && <button className="linkbtn fine" style={{ margin: 0 }} onClick={() => { setGoal(0); setEditing(false) }}>Remove goal</button>}
     </Wrap>
   )
+  const [ringRef, ringSeen] = useInView<SVGSVGElement>('0px') // the arc sweeps to today's progress once, when the card is first on screen
   const frac = Math.min(1, done / goal), R = 31, C = 2 * Math.PI * R, streak = goalStreak(data.attempts, goal), reached = done >= goal
   return (
     <Wrap>
       <div className="goal-top"><span className="eyebrow">Daily goal</span><button className="linkbtn" style={{ margin: 0 }} onClick={() => setEditing(true)}>Change</button></div>
       <div className="goal-row">
-        <svg viewBox="0 0 76 76" className="ring" role="img" aria-label={`${done} of ${goal} questions today`}>
+        <svg ref={ringRef} viewBox="0 0 76 76" className="ring" role="img" aria-label={`${done} of ${goal} questions today`}>
           <circle cx="38" cy="38" r={R} fill="none" stroke="var(--surface-2)" strokeWidth="7" />
-          <circle className="ring-arc" cx="38" cy="38" r={R} fill="none" stroke={reached ? 'var(--ok)' : 'var(--accent)'} strokeWidth="7" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - frac)} transform="rotate(-90 38 38)" />
+          <circle className="ring-arc" cx="38" cy="38" r={R} fill="none" stroke={reached ? 'var(--ok)' : 'var(--accent)'} strokeWidth="7" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={ringSeen ? C * (1 - frac) : C} transform="rotate(-90 38 38)" />
           <text x="38" y="40" textAnchor="middle" className="ring-t">{reached ? '✓' : done}</text>
           {!reached && <text x="38" y="53" textAnchor="middle" className="ring-s">of {goal}</text>}
         </svg>
