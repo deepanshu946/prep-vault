@@ -176,8 +176,6 @@ export function AnalysisExam() {
   const overdue = inScope.filter((r) => r.gap >= 2 && r.appear >= 0.4).sort((a, b) => b.share - a.share).slice(0, 6)
   const pickY = year ?? ys[ys.length - 1]
   const yearRows = inScope.filter((r) => doc.chapters[r.key].y[pickY]).sort((a, b) => doc.chapters[b.key].y[pickY][1] - doc.chapters[a.key].y[pickY][1]).slice(0, 10)
-  const types = Object.values(doc.chapters).reduce<Record<string, number>>((s, c) => { for (const [k, v] of Object.entries(c.ty)) s[k] = (s[k] ?? 0) + v; return s }, {})
-  const typeTotal = Object.values(types).reduce((a, b) => a + b, 0) || 1
   const par = pareto(inScope)
   const tops = web || scope ? [] : topSubtopics(doc, 12)
   const body = subject || !doc.multi // a one-paper-per-subject exam (CUET) shows weightage only inside a subject
@@ -310,15 +308,6 @@ export function AnalysisExam() {
             {yearRows.length ? <HBars items={yearRows.map((r) => ({ label: r.name, value: doc.chapters[r.key].y[pickY][1], text: web ? `${doc.chapters[r.key].y[pickY][0]} ${W.q}` : `${doc.chapters[r.key].y[pickY][0]} Q · ${doc.chapters[r.key].y[pickY][1]} marks` }))} /> : <p className="an-sub">No paper for this year.</p>}
           </section>
 
-          {!web && (
-            <>
-              <section className="card pad">
-                <h2 className="an-h3">Question types</h2>
-                <p className="an-sub">How many answers were single-choice, multiple-select or numerical across all analysed papers.</p>
-                <HBars items={Object.entries(types).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: { mcq: 'Single correct (MCQ)', msq: 'Multiple correct (MSQ)', nat: 'Numerical answer' }[k] ?? k, value: v, text: `${pct(v / typeTotal, 0)} · ${v.toLocaleString('en-IN')}` }))} />
-              </section>
-            </>
-          )}
         </>
       )}
       <Basis d={doc} />
