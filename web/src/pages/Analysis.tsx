@@ -60,24 +60,6 @@ function Basis({ d }: { d: AnalysisDoc }) {
   )
 }
 
-/** A short plain-language guide to every number on the page, open by default the first time. */
-function HowToRead({ d }: { d: AnalysisDoc }) {
-  const web = d.mode === 'web'
-  return (
-    <details className="card pad an-how">
-      <summary><b>How to read this page</b> <small>(30 seconds)</small></summary>
-      <dl>
-        <dt>Share of {web ? 'marks' : 'marks'}</dt><dd>How much of the whole paper a {web ? 'subject' : 'chapter'} was worth, added over every year shown. A chapter with 8% is worth about 8 marks in a 100-mark paper.</dd>
-        <dt>Tier</dt><dd><b>Must-do</b> chapters are both heavy and asked almost every year. <b>Frequent</b> ones appear in most papers. <b>Occasional</b> and <b>Rare</b> ones can wait until the rest is solid. Tiers are set against this exam's own chapters, so they work for a 6-paper and a 30-paper exam alike.</dd>
-        <dt>Trend</dt><dd>Rising or falling means the chapter's share moved by more than a third of its own average over the years. With fewer than 4 years we say "too few papers" instead of guessing.</dd>
-        {!web && <><dt>Depth</dt><dd>How demanding a chapter's questions are compared with the other chapters, read from numerical answers, marks per question, length and diagrams. It is a guide to <i>style</i>, not a difficulty rating.</dd></>}
-        <dt>Next paper (estimate)</dt><dd>A weighted average of recent years. It shows what has been normal lately, not a prediction of the next paper.</dd>
-        <dt>Difficulty by year</dt><dd>What coaching institutes said about each paper. They are opinions and often disagree, so every source is listed and conflicts are marked.</dd>
-      </dl>
-    </details>
-  )
-}
-
 /* ------------------------------------------------------------------ hub */
 
 export function AnalysisHub() {
@@ -195,7 +177,6 @@ export function AnalysisExam() {
       </header>
 
       <ModeNote d={doc} />
-      <HowToRead d={doc} />
 
       {cards.length > 0 && (
         <section aria-label="What stands out" className="an-stand">
