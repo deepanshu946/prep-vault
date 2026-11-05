@@ -4,11 +4,12 @@ import { Link, useParams } from 'react-router'
 import { useSticky } from '../lib/tabMemory'
 import { useTitle } from '../lib/useTitle'
 import { useApp, useFocus } from '../state'
+import { StudySwitch } from '../components/StudySwitch'
 import { ErrorState, Loading, shortName } from '../components/ui'
 import { get } from '../lib/content'
 import { fetchLearn } from '../lib/learn'
 import {
-  TIER_LABEL, breadth, chapterRows, insightCards, papersIn, pareto, subjectShares, subtopicRows, subtopicYears, topSubtopics, years,
+  TIER_LABEL, breadth, chapterRows, insightCards, papersIn, pareto, subjectShares, subjectsVary, subtopicRows, subtopicYears, topSubtopics, years,
   type AnalysisDoc, type AnalysisIndex, type ChapterRow, type Tier,
 } from '../lib/analysis'
 import { DepthMeter, DifficultyGrid, Heatmap, HBars, InsightCards, ParetoCurve, Spark, StackedYears, SubHeat, TierPill, Treemap, TrendPill, YearBars, pct } from '../components/analysis/charts'
@@ -103,6 +104,7 @@ export function AnalysisHub() {
   )
   return (
     <div className="an">
+      <StudySwitch cur="analysis" />
       <header className="page-head">
         <p className="eyebrow">Analysis</p>
         <h1>What each exam really asks</h1>
@@ -184,6 +186,7 @@ export function AnalysisExam() {
 
   return (
     <div className="an">
+      <StudySwitch cur="analysis" />
       <Crumbs items={[{ to: '/analysis', label: 'Analysis' }, ...(subject ? [{ to: `/analysis/${exam}`, label: name }, { label: doc.subjects[subject] }] : [{ label: name }])]} />
       <header className="page-head">
         <p className="eyebrow">{subject ? `${name} · subject analysis` : web ? 'Published analysis' : 'Exam analysis'}</p>
@@ -230,14 +233,16 @@ export function AnalysisExam() {
         </>
       )}
 
-      {!subject && order.length > 1 && !doc.multi && (
-        <section className="card pad">
-          <h2 className="an-h3">Where the marks come from</h2>
-          <p className="an-sub">Each bar is one year's marks split by subject, so you can see whether the balance between subjects has moved. Click a subject to open its own analysis.</p>
-          <StackedYears rows={subjectShares(doc)} order={order} names={doc.subjects} />
-          <p className="an-links">{order.map((s) => <Link key={s} className="chip" to={`/analysis/${exam}/${s}`}>{doc.subjects[s]} →</Link>)}</p>
-        </section>
-      )}
+      {!subject && order.length > 1 && !doc.multi && (subjectsVary(doc)
+        ? (
+          <section className="card pad">
+            <h2 className="an-h3">Where the marks come from</h2>
+            <p className="an-sub">Each bar is one year's marks split by subject, so you can see whether the balance between subjects has moved. Click a subject to open its own analysis.</p>
+            <StackedYears rows={subjectShares(doc)} order={order} names={doc.subjects} />
+            <p className="an-links">{order.map((s) => <Link key={s} className="chip" to={`/analysis/${exam}/${s}`}>{doc.subjects[s]} →</Link>)}</p>
+          </section>
+        )
+        : <p className="an-links an-subjects"><span>Analysis by subject:</span>{order.map((s) => <Link key={s} className="chip" to={`/analysis/${exam}/${s}`}>{doc.subjects[s]} →</Link>)}</p>)}
       {!subject && doc.multi && (
         <section className="card pad">
           <h2 className="an-h3">Pick a subject</h2>

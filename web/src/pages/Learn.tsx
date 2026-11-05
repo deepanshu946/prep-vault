@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { StudySwitch } from '../components/StudySwitch'
 import { AskedLine } from '../components/analysis/AskedBadge'
 import { useSticky } from '../lib/tabMemory'
 import { Link, useParams, useSearchParams } from 'react-router'
@@ -55,6 +56,7 @@ export function LearnHub() {
 
   return (
     <div className="grid" style={{ gap: 18 }}>
+      <StudySwitch cur="learn" />
       <div className="page-head learn-hub-head">
         <span className="eyebrow">Learn</span>
         <h1>Cheat sheets for {name}</h1>

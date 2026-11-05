@@ -10,6 +10,7 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { SiteFooter } from './components/SiteFooter'
 import { ThemePicker } from './components/ThemePicker'
 import { testsHome } from './components/TestsSwitch'
+import { studyHome } from './components/StudySwitch'
 import { isHindi, setHindi } from './lib/translate'
 import { usePhone } from './lib/viewport'
 import { RouteSeo, useNoindex } from './lib/useSeo'
@@ -349,14 +350,16 @@ function TabBar() {
   const { pathname } = useLocation()
   const inTests = pathname.startsWith('/mocks') || pathname.startsWith('/tests')
   // Mock tests and Test series share this tab: it returns to whichever of the two the student used last
+  const inStudy = pathname.startsWith('/learn') || pathname.startsWith('/analysis')
+  // Cheat sheets and Analysis share this tab: it returns to whichever of the two the student used last
+  const studyTab: Tab = inStudy ? tabOf(pathname)! : studyHome() === '/analysis' ? 'analysis' : 'learn'
   const testsTab: Tab = inTests ? tabOf(pathname)! : testsHome() === '/tests' ? 'tests' : 'mocks'
   return (
     <nav className="tabbar" aria-label="Main">
       <TabLink tab="" root="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></TabLink>
-      <TabLink tab="learn" root="/learn"><svg {...ti}><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" /></svg><span>Learn</span></TabLink>
+      <TabLink tab={studyTab} root={inStudy ? (pathname.startsWith('/analysis') ? '/analysis' : '/learn') : studyHome()} className={inStudy ? 'active' : ''}><svg {...ti}><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" /></svg><span>Study</span><NewTag /></TabLink>
       <TabLink tab="practice" root="/practice"><svg {...ti}><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3M4 20h5" /></svg><span>Practice</span></TabLink>
       <TabLink tab={testsTab} root={inTests ? (pathname.startsWith('/tests') ? '/tests' : '/mocks') : testsHome()} className={inTests ? 'active' : ''}><svg {...ti}><circle cx="12" cy="13.5" r="7" /><path d="m9.2 13.6 2 2 3.8-4M10 3h4" /></svg><span>Tests</span></TabLink>
-      <TabLink tab="analysis" root="/analysis"><svg {...ti}><path d="M4 19h16M6 15l4-5 3 3 5-7" /></svg><span>Analysis</span><NewTag /></TabLink>
       <TabLink tab="dashboard" root="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></TabLink>
     </nav>
   )

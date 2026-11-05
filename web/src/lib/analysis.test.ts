@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { askedIn, difficultyGrid, chapterRows, insightCards, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
+import { subjectsVary, askedIn, difficultyGrid, chapterRows, insightCards, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
 
 const paper = (year: number, subjects: Record<string, number>, marks = 100) => ({ id: String(year), year, label: String(year), n: 10, marks, real: 10, partial: false, negative: {}, subjects, sections: [] })
 const ch = (y: Record<number, [number, number]>, np: number) => {
@@ -116,5 +116,16 @@ describe('insight cards', () => {
     const short = insightCards({ ...doc, papers: doc.papers.slice(0, 3) }, chapterRows({ ...doc, papers: doc.papers.slice(0, 3) }), { noun: 'chapter', unit: 'marks', count: 'questions' })
     expect(short.find((c) => c.kind === 'volatile' || c.kind === 'latest')).toBeUndefined()
     expect(insightCards(doc, [], { noun: 'chapter', unit: 'marks', count: 'questions' })).toEqual([])
+  })
+})
+
+describe('subjectsVary', () => {
+  it('is false for a fixed split and true when a subject moves by two points or more', () => {
+    const both = doc.papers.map((pp) => ({ ...pp, subjects: { s: 10, t: 10 } }))
+    const fixed = { ...doc, papers: both, subjects: { s: 'S', t: 'T' }, chapters: { 's/a': { ...doc.chapters['s/steady'] }, 't/a': { ...doc.chapters['s/steady'] } } }
+    expect(subjectsVary(fixed)).toBe(false)
+    const moving = { ...fixed, chapters: { 's/a': doc.chapters['s/rise'], 't/a': doc.chapters['s/fall'] } }
+    expect(subjectsVary(moving)).toBe(true)
+    expect(subjectsVary({ ...moving, papers: doc.papers })).toBe(false) // papers that lack a subject would fake a swing
   })
 })

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { DEPTH_LABEL, LEVEL_LABEL, sectionLabel, type Insight, TIER_LABEL, TREND_LABEL, difficultyGrid, treemap, type ChapterRow, type Depth, type DifficultyClaim, type Tier, type Trend } from '../../lib/analysis'
 import { usePhone } from '../../lib/viewport'
@@ -35,15 +36,16 @@ export function Spark({ values, w = 92, h = 28, label }: { values: (number | nul
 /** One column per year, height = value. Years with no paper are left empty, not zero. */
 export function YearBars({ years, values, unit, label }: { years: number[]; values: (number | null)[]; unit: string; label: string }) {
   const max = Math.max(...values.map((v) => v ?? 0), 1)
+  const dense = years.length > 12 // too many bars for a value on each: values stay in the tooltip, years show every other one
   return (
-    <div className="an-yb" role="img" aria-label={label}>
+    <div className={`an-yb${dense ? ' dense' : ''}`} role="img" aria-label={label}>
       {years.map((y, i) => {
         const v = values[i]
         return (
           <div key={y} className="an-yb-col" title={v == null ? `${y}: no paper` : `${y}: ${v} ${unit}`}>
-            <span className="an-yb-v">{v ?? ''}</span>
+            <span className="an-yb-v">{dense ? '' : v ?? ''}</span>
             <span className="an-yb-bar"><i style={{ height: `${v ? Math.max(6, (v / max) * 100) : 0}%` }} className={v === 0 ? 'zero' : ''} /></span>
-            <span className="an-yb-y">{String(y).slice(-2)}</span>
+            <span className="an-yb-y">{!dense || i % 2 === 0 ? String(y).slice(-2) : ''}</span>
           </div>
         )
       })}
@@ -92,6 +94,8 @@ export function Heatmap({ rows, years, counts, exam, order, names, max, noLink }
 }) {
   let lastSubject = ''
   return (
+    <>
+    <p className="an-swipe" aria-hidden>Swipe sideways for more years →</p>
     <div className="an-heat-wrap" tabIndex={0} role="region" aria-label="Chapter by year table, scrolls sideways">
       <table className="an-heat">
         <thead>
@@ -128,22 +132,33 @@ export function Heatmap({ rows, years, counts, exam, order, names, max, noLink }
         </tbody>
       </table>
     </div>
+    </>
   )
 }
 
 /** "Importance map": every chapter is a tile whose area is its share of marks, coloured by subject. The tint is capped so the ink on top stays readable in every theme. */
 export function Treemap({ items, exam, order }: { items: { key: string; name: string; subject: string; value: number }[]; exam: string; order: string[] }) {
   const phone = usePhone(), W = 100, H = phone ? 120 : 56
+  const box = useRef<HTMLDivElement>(null)
+  const [px, setPx] = useState(0) // container width in pixels: one layout unit is px / 100 pixels on both axes
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setPx(e.contentRect.width))
+    ro.observe(el); setPx(el.getBoundingClientRect().width)
+    return () => ro.disconnect()
+  }, [])
   const sorted = [...items].sort((a, b) => b.value - a.value)
   const max = sorted[0]?.value || 1, total = sorted.reduce((s, i) => s + i.value, 0) || 1
   return (
-    <div className="an-tm" style={{ aspectRatio: `${W} / ${H}` }} role="list" aria-label="Chapters sized by share of marks">
+    <div ref={box} className="an-tm" style={{ aspectRatio: `${W} / ${H}` }} role="list" aria-label="Chapters sized by share of marks">
       {treemap(sorted, W, H).map((r) => {
-        const share = r.value / total, big = r.w >= 12 && r.h >= (phone ? 7 : 9), mid = r.w >= 7 && r.h >= (phone ? 5 : 6)
+        const share = r.value / total, wp = (r.w * px) / 100, hp = (r.h * px) / 100
+        const name = wp >= 84 && hp >= 40, both = name && hp >= 58, pctOnly = !name && wp >= 36 && hp >= 22
         return (
-          <Link key={r.key} role="listitem" to={`/analysis/${exam}/${r.key}`} className="an-tm-c" title={`${r.name}: ${pct(share)} of marks`}
+          <Link key={r.key} role="listitem" to={`/analysis/${exam}/${r.key}`} className="an-tm-c" title={`${r.name}: ${pct(share)} of marks`} aria-label={`${r.name}, ${pct(share)} of marks`}
             style={{ left: `${(r.x / W) * 100}%`, top: `${(r.y / H) * 100}%`, width: `${(r.w / W) * 100}%`, height: `${(r.h / H) * 100}%`, '--c': subjectColour(order, r.subject), '--t': `${Math.round(14 + 26 * Math.sqrt(r.value / max))}%` } as React.CSSProperties}>
-            {big ? <span><b>{r.name}</b><em>{pct(share)}</em></span> : mid ? <span><em>{pct(share, 0)}</em></span> : null}
+            {name ? <span><b>{r.name}</b>{both && <em>{pct(share)}</em>}</span> : pctOnly ? <span><em>{pct(share, 0)}</em></span> : null}
           </Link>
         )
       })}
@@ -165,7 +180,7 @@ export function ParetoCurve({ rows, at, unit = 'chapters' }: { rows: { name: str
   const line = 'M0 100 ' + cum.map((v, i) => `L${cx(i).toFixed(2)} ${Y(v).toFixed(2)}`).join(' ')
   const gap = Math.min(0.18, 0.25 / n * 100 * 0.3), bw = 100 / n
   const marks = [{ k: k50, p: 0.5 }, { k: k80, p: 0.8 }]
-  const ticks = [...new Set([1, k50, k80, n])].sort((a, b) => a - b)
+  const ticks = ((all) => { const kept: number[] = []; for (const t of all) { if (kept.length && cx(t - 1) - cx(kept[kept.length - 1] - 1) < 8) { if (t === n) kept[kept.length - 1] = t; continue } kept.push(t) } return kept })([...new Set([1, k50, k80, n])].sort((a, b) => a - b))
   return (
     <div className="an-par">
       <div className="an-par-grid">
@@ -211,6 +226,8 @@ export function ParetoCurve({ rows, at, unit = 'chapters' }: { rows: { name: str
 export function SubHeat({ rows, years }: { rows: { id: string; name: string; n: number; byYear: number[] }[]; years: number[] }) {
   const max = Math.max(...rows.flatMap((r) => r.byYear), 1)
   return (
+    <>
+    <p className="an-swipe" aria-hidden>Swipe sideways for more years →</p>
     <div className="an-heat-wrap" tabIndex={0} role="region" aria-label="Subtopic by year table, scrolls sideways">
       <table className="an-heat">
         <thead><tr><th scope="col" className="an-heat-name">Subtopic</th>{years.map((y) => <th key={y} scope="col">{y}</th>)}<th scope="col" className="an-heat-sum">Total</th></tr></thead>
@@ -225,6 +242,7 @@ export function SubHeat({ rows, years }: { rows: { id: string; name: string; n: 
         </tbody>
       </table>
     </div>
+    </>
   )
 }
 
@@ -233,6 +251,7 @@ export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
   const g = difficultyGrid(claims)
   return (
     <>
+      <p className="an-swipe" aria-hidden>Swipe sideways for more sections →</p>
       <div className="an-heat-wrap" tabIndex={0} role="region" aria-label="Difficulty by year and section, scrolls sideways">
         <table className="an-table an-diff">
           <thead><tr><th scope="col">Year</th>{g.cols.map((c) => <th key={c} scope="col">{sectionLabel(c)}</th>)}</tr></thead>
@@ -268,17 +287,23 @@ const KIND_LABEL: Record<Insight['kind'], string> = {
 }
 /** A grid of finding cards: a label, a big figure, a one-line headline, the explanation, and links to the chapters it names. */
 export function InsightCards({ items, exam }: { items: Insight[]; exam: string }) {
+  const phone = usePhone()
+  const [all, setAll] = useState(false)
+  const shown = phone && !all ? items.slice(0, 4) : items
   return (
-    <ul className="an-ins-grid">
-      {items.map((it, i) => (
-        <li key={it.kind + i} className={`an-ins ${it.tone}`}>
-          <span className="an-ins-k">{KIND_LABEL[it.kind]}</span>
-          <b className="an-ins-fig">{it.figure}</b>
-          <h3>{it.title}</h3>
-          <p>{it.body}</p>
-          {it.links.length > 0 && <span className="an-ins-links">{it.links.map((l) => <Link key={l.key} to={`/analysis/${exam}/${l.key}`}>{l.name} →</Link>)}</span>}
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="an-ins-grid">
+        {shown.map((it, i) => (
+          <li key={it.kind + i} className={`an-ins ${it.tone}`}>
+            <span className="an-ins-k">{KIND_LABEL[it.kind]}</span>
+            <b className="an-ins-fig">{it.figure}</b>
+            <h3>{it.title}</h3>
+            <p>{it.body}</p>
+            {it.links.length > 0 && <span className="an-ins-links">{it.links.map((l) => <Link key={l.key} to={`/analysis/${exam}/${l.key}`}>{l.name} →</Link>)}</span>}
+          </li>
+        ))}
+      </ul>
+      {phone && items.length > 4 && <button type="button" className="btn an-ins-more" onClick={() => setAll(!all)}>{all ? 'Show fewer findings' : `Show all ${items.length} findings`}</button>}
+    </>
   )
 }

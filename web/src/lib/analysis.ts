@@ -163,6 +163,17 @@ export function subjectShares(d: AnalysisDoc): { year: number; parts: { subject:
   })
 }
 
+/** True when every paper holds every subject and any subject's share of the marks moves by at least two points between years. A fixed split (JEE Main is 33/33/33 every year) says nothing, so its chart is left out. */
+export function subjectsVary(d: AnalysisDoc, minSpread = 0.02): boolean {
+  // a paper that lacks a subject (UPSC's GS and CSAT are separate papers) would read as 0% and fake a swing, so the chart needs every paper to hold every subject
+  if (!d.papers.every((pp) => Object.keys(d.subjects).every((s) => (pp.subjects[s] ?? 0) > 0))) return false
+  const sh = subjectShares(d)
+  return Object.keys(d.subjects).some((s) => {
+    const v = sh.map((y) => y.parts.find((p) => p.subject === s)?.share ?? 0)
+    return Math.max(...v) - Math.min(...v) >= minSpread
+  })
+}
+
 /** Subtopics of one chapter, most asked first, each with its share and whether the taxonomy knows its name. */
 export function subtopicRows(d: AnalysisDoc, key: string) {
   const c = d.chapters[key], names = d.tax[key]?.subtopics ?? {}
