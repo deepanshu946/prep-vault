@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { subjectsVary, askedIn, difficultyGrid, chapterRows, insightCards, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
+import { examMatches, subjectsVary, askedIn, difficultyGrid, chapterRows, insightCards, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
 
 const paper = (year: number, subjects: Record<string, number>, marks = 100) => ({ id: String(year), year, label: String(year), n: 10, marks, real: 10, partial: false, negative: {}, subjects, sections: [] })
 const ch = (y: Record<number, [number, number]>, np: number) => {
@@ -127,5 +127,16 @@ describe('subjectsVary', () => {
     const moving = { ...fixed, chapters: { 's/a': doc.chapters['s/rise'], 't/a': doc.chapters['s/fall'] } }
     expect(subjectsVary(moving)).toBe(true)
     expect(subjectsVary({ ...moving, papers: doc.papers })).toBe(false) // papers that lack a subject would fake a swing
+  })
+})
+
+describe('examMatches', () => {
+  it('needs every typed word, ignores case and punctuation, and matches everything when empty', () => {
+    expect(examMatches('', 'NEET UG neet_ug')).toBe(true)
+    expect(examMatches('neet', 'NEET UG neet_ug')).toBe(true)
+    expect(examMatches('JEE main', 'JEE Main jee_main')).toBe(true)
+    expect(examMatches('gate ec', 'GATE Electronics & Communication (EC) gate_ec')).toBe(true)
+    expect(examMatches('gate xyz', 'GATE Electronics & Communication (EC) gate_ec')).toBe(false)
+    expect(examMatches('  CAT  ', 'CAT cat')).toBe(true)
   })
 })

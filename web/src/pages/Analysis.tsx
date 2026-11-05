@@ -10,7 +10,7 @@ import { ErrorState, Loading, shortName } from '../components/ui'
 import { get } from '../lib/content'
 import { fetchLearn } from '../lib/learn'
 import {
-  TIER_LABEL, breadth, chapterRows, insightCards, papersIn, pareto, subjectShares, subjectsVary, subtopicRows, subtopicYears, topSubtopics, years,
+  TIER_LABEL, breadth, chapterRows, examMatches, insightCards, papersIn, pareto, subjectShares, subjectsVary, subtopicRows, subtopicYears, topSubtopics, years,
   type AnalysisDoc, type AnalysisIndex, type ChapterRow, type Tier,
 } from '../lib/analysis'
 import { DepthMeter, DifficultyGrid, Heatmap, HBars, InsightCards, ParetoCurve, Spark, StackedYears, SubHeat, TierPill, Treemap, TrendPill, YearBars, pct } from '../components/analysis/charts'
@@ -68,12 +68,15 @@ export function AnalysisHub() {
   useTitle('Analysis')
   const { index } = useApp()
   const focus = useFocus()
+  const [q, setQ] = useSticky('an:hub:q', '')
   const { data, err, retry } = useLoad<AnalysisIndex>('analysis/index.json')
   if (err) return <ErrorState title="The analysis didn't load" message="Check your connection and try again." onRetry={retry} />
   if (!data || !index) return <Loading what="Loading analysis" />
   const tax = index.taxonomy
   const order = (a: AnalysisIndex['exams'][number], b: AnalysisIndex['exams'][number]) => (a.mode === 'pyq' ? 0 : 1) - (b.mode === 'pyq' ? 0 : 1) || b.papers - a.papers
   const mine = data.exams.filter((e) => focus.includes(e.exam)).sort(order), rest = data.exams.filter((e) => !focus.includes(e.exam)).sort(order)
+  const hit = (e: { exam: string; name: string }) => examMatches(q, `${e.name} ${shortName(tax, e.exam)} ${e.exam}`)
+  const shownRest = rest.filter(hit), soon = q.trim() ? data.coming.filter(hit) : []
   const card = (e: AnalysisIndex['exams'][number]) => (
     <Link key={e.exam} to={`/analysis/${e.exam}`} className="card pad card-link an-hubcard">
       <div className="an-hubcard-h"><b>{shortName(tax, e.exam)}</b>
@@ -96,7 +99,14 @@ export function AnalysisHub() {
       </header>
       {mine.length > 0 && <><h2 className="an-h2">Your exams</h2><div className="an-hubgrid">{mine.map(card)}</div></>}
       <h2 className="an-h2">{mine.length ? 'All other exams' : 'All exams'}</h2>
-      <div className="an-hubgrid">{rest.map(card)}</div>
+      <label className="an-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search for your exam, e.g. NEET, CAT, GATE" aria-label="Search exams" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" />
+        {q && <button type="button" className="an-search-x" onClick={() => setQ('')} aria-label="Clear search">×</button>}
+      </label>
+      <div className="an-hubgrid">{shownRest.map(card)}</div>
+      {q.trim() && shownRest.length === 0 && soon.length === 0 && <p className="an-sub">No exam matches “{q.trim()}”. Try a shorter name, like NEET or GATE.</p>}
+      {q.trim() && soon.length > 0 && <p className="an-sub an-soon">Not ready yet: {soon.map((c) => c.name).join(', ')}. {soon.length === 1 ? 'It appears' : 'They appear'} here once past papers are added.</p>}
       {data.coming.length > 0 && (
         <details className="card pad an-how">
           <summary><b>Coming next</b> <small>({data.coming.length} exams)</small></summary>

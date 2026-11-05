@@ -56,6 +56,13 @@ export function askedIn(d: AnalysisDoc, key: string): { asked: number; of: numbe
   return of ? { asked: Math.min(c.np, of), of } : null
 }
 
+/** Does `text` match a search? Every word typed must appear somewhere in it, ignoring case and punctuation ("jee main", "neet ug", "gate ec" all work). An empty search matches everything. */
+export function examMatches(query: string, text: string): boolean {
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  const words = norm(query).split(' ').filter(Boolean), hay = ` ${norm(text)} `
+  return words.every((w) => hay.includes(w))
+}
+
 export const years = (d: AnalysisDoc) => [...new Set(d.papers.map((p) => p.year))].sort((a, b) => a - b)
 export const subjectOf = (key: string) => key.split('/')[0]
 

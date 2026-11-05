@@ -172,3 +172,11 @@
   .an-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
   .an-dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:var(--line-2)} .an-dots button.on{width:20px;background:var(--accent)}
 }
+
+/* exam search on the hub (16px text so phones do not zoom in on focus) */
+.an-search{display:flex;align-items:center;gap:10px;height:46px;padding:0 6px 0 14px;border:1px solid var(--line-2);background:var(--surface);border-radius:12px;color:var(--faint);transition:border-color .15s,box-shadow .15s}
+.an-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.an-search svg{width:18px;height:18px;flex:none}
+.an-search input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--ink);font:500 16px var(--ui);outline:0;appearance:none;-webkit-appearance:none} .an-search input::placeholder{color:var(--faint)} .an-search input::-webkit-search-cancel-button{display:none}
+.an-search-x{width:34px;height:34px;border:0;border-radius:50%;background:var(--surface-2);color:var(--muted);font:500 20px/1 var(--ui);cursor:pointer}
+.an-soon{margin:-2px 0 0}
