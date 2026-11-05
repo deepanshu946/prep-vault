@@ -353,9 +353,11 @@ function TabBar() {
   const inStudy = pathname.startsWith('/learn') || pathname.startsWith('/analysis')
   // Cheat sheets and Analysis share this tab: it returns to whichever of the two the student used last
   const studyTab: Tab = inStudy ? tabOf(pathname)! : studyHome() === '/analysis' ? 'analysis' : 'learn'
+  const tabIdx = pathname === '/' ? 0 : inStudy ? 1 : pathname.startsWith('/practice') ? 2 : inTests ? 3 : pathname.startsWith('/dashboard') ? 4 : -1 // position of the open tab; -1 on pages that are not tabs
   const testsTab: Tab = inTests ? tabOf(pathname)! : testsHome() === '/tests' ? 'tests' : 'mocks'
   return (
     <nav className="tabbar" aria-label="Main">
+      <span className="tab-ind" aria-hidden="true" data-hide={tabIdx < 0} style={{ '--i': Math.max(tabIdx, 0) } as React.CSSProperties} />
       <TabLink tab="" root="/" end><svg {...ti}><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span></TabLink>
       <TabLink tab={studyTab} root={inStudy ? (pathname.startsWith('/analysis') ? '/analysis' : '/learn') : studyHome()} className={inStudy ? 'active' : ''}><svg {...ti}><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" /></svg><span>Study</span><NewTag /></TabLink>
       <TabLink tab="practice" root="/practice"><svg {...ti}><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3M4 20h5" /></svg><span>Practice</span></TabLink>

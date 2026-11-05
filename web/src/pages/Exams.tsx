@@ -54,7 +54,7 @@ export function ExamDetail() {
   }, [id])
   useEffect(() => { loadExamsCatalog().then((c) => setNames(Object.fromEntries(c.exams.map((e) => [e.id, e.name])))) }, [])
 
-  if (!index) return null
+  if (!index) return <Loading what="Loading" />
   if (notFound) return <Navigate to="/exams" replace />
   if (!info) return <Loading what="Loading exam" />
 

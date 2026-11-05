@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { CountUp } from '../components/CountUp'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useApp } from '../state'
 import { Question } from '../components/Question'
@@ -27,7 +28,7 @@ export function Results() {
     else if (s) loadFile(s.file).then(setDoc)
   }, [s?.id])
 
-  if (!data || !index) return null
+  if (!data || !index) return <Loading what="Loading" />
   if (!s || !s.submittedAt) return <p className="muted">Result not found. <Link to="/mocks">Back to mock tests</Link> or <Link to="/tests">the test series</Link></p>
   if (!doc) return <Loading what="Scoring" />
   if (doc.questions.some((q) => q.locked)) // the trial ended or this paper was never bought: the server sends stubs, so there is nothing to score or review
@@ -72,7 +73,7 @@ export function Results() {
       <div className="res-hero">
         <div>
           <div className="eyebrow">{s.custom && <span className="pill acc" style={{ marginRight: 8 }}>{s.custom.kind === 'own' ? 'Test series · own test' : `Test series · ${KIND_LABEL[s.custom.kind]}`}</span>}{s.title} · submitted {new Date(s.submittedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</div>
-          <div className="bigscore" style={{ marginTop: 8 }}>{total.score.toFixed(2)}<small> / {total.max}</small></div>
+          <div className="bigscore" style={{ marginTop: 8 }}><CountUp value={total.score} decimals={2} /><small> / {total.max}</small></div>
           <div className="fine" style={{ marginTop: 6 }}>{fmtDur(used)} of {fmtDur((doc.meta.duration_min ?? 0) * 60000)} used · attempt #{nth}{total.dropped ? ` · ${total.dropped} dropped question${total.dropped > 1 ? 's' : ''} not scored` : ''}</div>
           <div className="row" style={{ marginTop: 10 }}>
             {!s.custom ? <Link className="btn sm" to={mockPath(s)}>Retake</Link>

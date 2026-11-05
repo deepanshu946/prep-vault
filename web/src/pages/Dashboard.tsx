@@ -1,8 +1,9 @@
 import { useSticky } from '../lib/tabMemory'
+import { CountUp } from '../components/CountUp'
 import { Link, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
-import { LineChart, SHORT, examSections, shortName } from '../components/ui'
+import { LineChart, SHORT, examSections, shortName, Loading } from '../components/ui'
 import { MockAnalysis } from '../components/MockAnalysis'
 import { TestSeriesAnalysis } from '../components/TestSeriesAnalysis'
 import { StudyPatterns } from '../components/StudyPatterns'
@@ -28,7 +29,7 @@ export function Dashboard() {
   const { data, index } = useApp()
   const focus = useFocus(), activeExam = useActiveExam()
   const [sp, setSp] = useSearchParams()
-  if (!data || !index) return null
+  if (!data || !index) return <Loading what="Loading" />
   const tax = index.taxonomy, now = Date.now()
   // view: 'all' or one exam id. ?exam= wins, else the focus exam, else everything.
   const param = sp.get('exam')
@@ -81,10 +82,10 @@ export function Dashboard() {
       <section className="card story" aria-label="Summary">
         <p className="story-t">{story.map((p, i) => p.tone ? <strong key={i} className={`t-${p.tone}`}>{p.t}</strong> : <span key={i}>{p.t}</span>)}</p>
         <dl className="kfig">
-          <div><dt>Questions solved</dt><dd className="num">{fmt(solved.length)}</dd><span className={weekSolved ? 'up' : ''}>{weekSolved ? `+${fmt(weekSolved)} this week` : 'none this week'}</span></div>
-          <div><dt>Accuracy · 30 days</dt><dd className="num">{pct(a30)}</dd><span className={a30 != null && aPrev != null ? (a30 >= aPrev ? 'up' : 'down') : ''}>{a30 != null && aPrev != null ? `${a30 >= aPrev ? '+' : '−'}${Math.abs(a30 - aPrev).toFixed(1)} pts vs previous 30 d` : 'practice and mocks'}</span></div>
+          <div><dt>Questions solved</dt><dd className="num"><CountUp value={solved.length} format={(n) => fmt(Math.round(n))} /></dd><span className={weekSolved ? 'up' : ''}>{weekSolved ? `+${fmt(weekSolved)} this week` : 'none this week'}</span></div>
+          <div><dt>Accuracy · 30 days</dt><dd className="num">{a30 == null ? '—' : <CountUp value={a30} format={(n) => pct(Math.round(n))} />}</dd><span className={a30 != null && aPrev != null ? (a30 >= aPrev ? 'up' : 'down') : ''}>{a30 != null && aPrev != null ? `${a30 >= aPrev ? '+' : '−'}${Math.abs(a30 - aPrev).toFixed(1)} pts vs previous 30 d` : 'practice and mocks'}</span></div>
           <div><dt>Time spent</dt><dd className="num">{fmtDur(ms)}</dd><span>{fmtDur(msMonth)} this month{mine.length ? ` · ${fmtDur(ms / mine.length)} per question` : ''}</span></div>
-          <div><dt>Streak</dt><dd className="num">{st.current} day{st.current === 1 ? '' : 's'}</dd><span>best {st.best} · any attempt counts</span></div>
+          <div><dt>Streak</dt><dd className="num"><CountUp value={st.current} format={(n) => String(Math.round(n))} /> day{st.current === 1 ? '' : 's'}</dd><span>best {st.best} · any attempt counts</span></div>
         </dl>
       </section>
 
