@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import { AskedPill } from './analysis/AskedBadge'
+import { useAskedIn } from '../lib/analysisLinks'
 import type { ReactNode } from 'react'
 import { useApp } from '../state'
 import { useUnlockGate } from './gateContext'
@@ -114,6 +116,7 @@ export function examSections(tax: Taxonomy, exam: string) {
 
 export function SyllabusTree({ exam, kind }: { exam: string; kind?: Kind }) {
   const { index, data } = useApp()
+  const asked = useAskedIn(kind === 'bank' ? null : exam) // "8/9 papers": how often past papers asked the chapter
   const opened = readOpen()
   if (!index || !data) return null
   // with `kind`, only that section's questions and attempts count (previous-year papers vs question bank)
@@ -154,7 +157,7 @@ export function SyllabusTree({ exam, kind }: { exam: string; kind?: Kind }) {
                 <details className="chap" key={key} open={opened.has(cid)} onToggle={onToggle(cid)}>
                   <summary>
                     <span className="car">▸</span>
-                    <span><Link to={to}>{c.name}</Link></span>
+                    <span><Link to={to}>{c.name}</Link>{asked(key) && <AskedPill a={asked(key)!} />}</span>
                     <span className="prog"><span>{mine.length} / {n}</span><Bar v={n ? (100 * mine.length) / n : 0} /></span>
                     <span className={`acc ${accCls(a)}`}>{pct(a)}</span>
                   </summary>

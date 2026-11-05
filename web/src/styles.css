@@ -2537,3 +2537,7 @@ a{text-underline-offset:3px}
 .chip{transition:border-color .15s,background .15s,color .15s,transform .15s var(--ease)}
 .avatar{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line-2)}
 .input:hover:not(:focus){border-color:color-mix(in srgb,var(--ink) 35%,var(--line-2))}
+
+/* "asked in X of Y papers" badge and link (components/analysis/AskedBadge.tsx), used on Practice, Learn and the exam page */
+.an-asked{display:inline-flex;margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font:600 11px/1.3 var(--mono);white-space:nowrap;vertical-align:middle}
+.an-asked-line{display:inline-block;margin-top:4px;color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none} .an-asked-line:hover{text-decoration:underline}

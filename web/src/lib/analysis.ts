@@ -47,6 +47,15 @@ export const DEPTH_LABEL: Record<Depth, string> = { recall: 'Recall', applied: '
 /** A trend needs at least this many distinct years; below it the label is "Too few papers" instead of a guess. */
 export const MIN_TREND_YEARS = 4
 
+/** How many of the analysed papers asked this chapter, out of the papers that contain its subject. Only past-paper pages answer; null otherwise. */
+export function askedIn(d: AnalysisDoc, key: string): { asked: number; of: number } | null {
+  if (d.mode !== 'pyq') return null
+  const c = d.chapters[key]
+  if (!c) return null
+  const of = papersIn(d, key.split('/')[0]).length
+  return of ? { asked: Math.min(c.np, of), of } : null
+}
+
 export const years = (d: AnalysisDoc) => [...new Set(d.papers.map((p) => p.year))].sort((a, b) => a - b)
 export const subjectOf = (key: string) => key.split('/')[0]
 

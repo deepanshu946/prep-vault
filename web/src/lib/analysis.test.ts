@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { difficultyGrid, chapterRows, insights, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
+import { askedIn, difficultyGrid, chapterRows, insights, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
 
 const paper = (year: number, subjects: Record<string, number>, marks = 100) => ({ id: String(year), year, label: String(year), n: 10, marks, real: 10, partial: false, negative: {}, subjects, sections: [] })
 const ch = (y: Record<number, [number, number]>, np: number) => {
@@ -88,5 +88,14 @@ describe('difficulty grid', () => {
     expect(g.cells['2024/physics']).toMatchObject({ level: 3, disputed: true, sources: 2 })
     expect(g.cells['2024/chemistry']).toMatchObject({ level: 3, disputed: false })
     expect(g.cells['2023/physics']).toBeUndefined()
+  })
+})
+
+describe('askedIn', () => {
+  it('counts the papers that asked a chapter, and says nothing for unknown chapters or published tables', () => {
+    expect(askedIn(doc, 's/steady')).toEqual({ asked: 5, of: 5 })
+    expect(askedIn(doc, 's/rare')).toEqual({ asked: 1, of: 5 })
+    expect(askedIn(doc, 's/nope')).toBeNull()
+    expect(askedIn({ ...doc, mode: 'web' }, 's/steady')).toBeNull()
   })
 })

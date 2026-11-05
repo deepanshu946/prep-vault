@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { AskedLine } from '../components/analysis/AskedBadge'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { ExamCountdownNote } from '../components/ExamCountdownNote'
@@ -626,6 +627,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           <div className="ptool-title">
             <div className="crumbs">{exam ? <><Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link>{kind && <> › <Link to={`/practice/${exam}/${kind}`}>{KINDS[kind].short}</Link></>}</> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
             <h1 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h1>
+            {exam && !multi && <AskedLine exam={exam} subject={chs[0].subject} chapter={chs[0].ch.id} />}
           </div>
           <label className="psearch">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>

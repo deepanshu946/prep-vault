@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { AskedLine } from '../components/analysis/AskedBadge'
 import { useSticky } from '../lib/tabMemory'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
@@ -175,6 +176,7 @@ export function LearnView() {
         <div>
           <h1 className="h-page">{ch.name}</h1>
           <p className="muted">Chapter {pad(ch.no)} · {section.name} · {sheet.pages} pages · {sheet.formulas} formula cards · free to read and download</p>
+          <AskedLine exam={d.exam} subject={subject} chapter={chapter} />
         </div>
         <div className="learn-acts">
           <a className="btn primary" href={learnUrl(sheet.pdf)} download={pdfName}>Download PDF <small>{fmtBytes(sheet.pdfBytes)}</small></a>
