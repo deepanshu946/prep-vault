@@ -15,25 +15,26 @@ export interface AnalysisChapter {
   fig: number; stem: number; sol: number; solN: number; n: number; np: number; marks: number
 }
 export interface AnalysisDoc {
-  /** pyq: weightage read from past papers; bank: mix of the practice bank for an exam with no papers yet (not exam weightage) */
-  mode: 'pyq' | 'bank' | 'web'
+  /** pyq: counted from the past papers we hold; web: subject tables published by others for an exam whose papers we do not hold */
+  mode: 'pyq' | 'web'
   /** web mode: where the numbers were published (we hold no papers of this exam) */
   web?: { source: string; url: string; retrieved: string; confidence: string; note: string; unit: string }
   exam: string; name: string; built: string; coverage: number; sample: boolean; multi: boolean
+  /** what named sources say about how hard each year/section was (opinions, not official ratings) */
+  difficulty?: { retrieved: string; note: string; claims: DifficultyClaim[] }
   /** papers left out because most of their questions are not sorted by chapter yet */ skipped: { year: number; label: string; n: number }[]
-  /** bank mode: practice questions counted */ questions?: number
-  /** bank mode: the exam's own syllabus sections */ sections?: { id: string; name: string; chapters: string[] }[]
   subjects: Record<string, string>
   tax: Record<string, { name: string; subject: string; subtopics: Record<string, string> }>
   papers: AnalysisPaper[]; chapters: Record<string, AnalysisChapter>
 }
 export interface AnalysisIndexExam {
-  mode: 'pyq' | 'bank' | 'web'; skipped: number
+  mode: 'pyq' | 'web'; skipped: number
   exam: string; name: string; papers: number; from: number; to: number; questions: number; coverage: number
   sample: boolean; multi: boolean; subjects: number; chapters: number; top: { key: string; name: string; share: number }[]
 }
 export interface AnalysisIndex { built: string; exams: AnalysisIndexExam[]; coming: { exam: string; name: string; papers: number; skipped: number; reason: 'few' | 'untagged' | 'none' }[] }
 
+export interface DifficultyClaim { year: number; subject: string; level: number; quote: string; source: string; url: string }
 export type Trend = 'rising' | 'steady' | 'falling' | 'few'
 export type Tier = 'must' | 'frequent' | 'occasional' | 'rare'
 export type Depth = 'recall' | 'applied' | 'multi'
@@ -107,7 +108,6 @@ export function percentiles(vals: number[]): number[] {
 export function chapterRows(d: AnalysisDoc): ChapterRow[] {
   const yrs = years(d)
   const keys = Object.keys(d.chapters)
-  if (d.mode === 'bank') return bankRows(d)
   const latest = Math.max(...yrs)
   // depth proxy inputs, one value per chapter, ranked against the exam's other chapters
   const style = keys.map((k) => {
@@ -181,25 +181,6 @@ export function insights(d: AnalysisDoc, rows = chapterRows(d)): string[] {
   return out.slice(0, 3)
 }
 
-/** Practice-bank mode: no years, so no trend or regularity. Share is the chapter's part of the bank; tier is by share rank (top fifth = must-do ...). */
-function bankRows(d: AnalysisDoc): ChapterRow[] {
-  const keys = Object.keys(d.chapters)
-  const total = keys.reduce((s, k) => s + d.chapters[k].n, 0) || 1
-  const pr = percentiles(keys.map((k) => -d.chapters[k].n)) // 0 = biggest
-  const style = keys.map((k) => { const c = d.chapters[k]; return { nat: (c.ty.nat ?? 0) / c.n, stem: c.stem / c.n, fig: c.fig / c.n } })
-  const pn = percentiles(style.map((x) => x.nat)), ps = percentiles(style.map((x) => x.stem)), pf = percentiles(style.map((x) => x.fig))
-  const dp = percentiles(keys.map((_, i) => (pn[i] + ps[i] + pf[i]) / 3))
-  return keys.map((k, i) => {
-    const c = d.chapters[k], subj = subjectOf(k)
-    return {
-      key: k, name: d.tax[k]?.name ?? k, subject: subj, subjectName: d.subjects[subj] ?? subj,
-      appear: 1, papers: 0, avgQ: 0, avgMarks: 0, share: c.n / total, series: [], last: 0, gap: 0, trend: 'few' as Trend,
-      tier: pr[i] <= 0.2 ? 'must' : pr[i] <= 0.5 ? 'frequent' : pr[i] <= 0.8 ? 'occasional' : 'rare',
-      depth: dp[i] >= 2 / 3 ? 'multi' : dp[i] >= 1 / 3 ? 'applied' : 'recall', depthScore: dp[i], expect: 0,
-    } as ChapterRow
-  })
-}
-
 /** Rectangles filling w x h, one per item, area proportional to value (squarified treemap, Bruls et al.). Items must be sorted largest first. */
 export interface Rect { x: number; y: number; w: number; h: number }
 export function treemap<T extends { value: number }>(items: T[], w: number, h: number): (T & Rect)[] {
@@ -246,4 +227,22 @@ export function topSubtopics(d: AnalysisDoc, limit = 15) {
 export function subtopicYears(d: AnalysisDoc, key: string, limit = 12) {
   const c = d.chapters[key], yrs = years(d)
   return subtopicRows(d, key).slice(0, limit).map((s) => ({ ...s, byYear: yrs.map((y) => c.sy?.[s.id]?.[y] ?? 0) }))
+}
+
+export const LEVEL_LABEL = ['', 'Easy', 'Easy to moderate', 'Moderate', 'Moderate to difficult', 'Difficult']
+export interface DifficultyCell { level: number; min: number; max: number; n: number; sources: number; disputed: boolean; claims: DifficultyClaim[] }
+/** Year x section grid of what sources say. The level is the average of the claims, rounded; two or more steps apart between sources counts as "disputed" and is shown as such. */
+export function difficultyGrid(claims: DifficultyClaim[]) {
+  const ys = [...new Set(claims.map((c) => c.year))].sort((a, b) => a - b)
+  const subjects = ['overall', ...['physics', 'chemistry', 'biology', 'botany', 'zoology', 'maths', 'math'].filter((s) => claims.some((c) => c.subject === s))]
+  const other = [...new Set(claims.map((c) => c.subject))].filter((s) => !subjects.includes(s))
+  const cols = [...subjects, ...other]
+  const cells: Record<string, DifficultyCell> = {}
+  for (const y of ys) for (const s of cols) {
+    const cs = claims.filter((c) => c.year === y && c.subject === s)
+    if (!cs.length) continue
+    const lv = cs.map((c) => c.level), mean = lv.reduce((a, b) => a + b, 0) / lv.length
+    cells[`${y}/${s}`] = { level: Math.round(mean), min: Math.min(...lv), max: Math.max(...lv), n: cs.length, sources: new Set(cs.map((c) => c.source)).size, disputed: Math.max(...lv) - Math.min(...lv) >= 2, claims: cs }
+  }
+  return { years: ys, cols, cells }
 }

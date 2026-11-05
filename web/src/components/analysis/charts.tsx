@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { DEPTH_LABEL, TIER_LABEL, TREND_LABEL, treemap, type ChapterRow, type Depth, type Tier, type Trend } from '../../lib/analysis'
+import { DEPTH_LABEL, LEVEL_LABEL, TIER_LABEL, TREND_LABEL, difficultyGrid, treemap, type ChapterRow, type Depth, type DifficultyClaim, type Tier, type Trend } from '../../lib/analysis'
 import { usePhone } from '../../lib/viewport'
 
 /** Subject colours come from the theme tokens, so every theme and both modes stay readable; extra subjects share one neutral. */
@@ -186,5 +186,49 @@ export function SubHeat({ rows, years }: { rows: { id: string; name: string; n: 
         </tbody>
       </table>
     </div>
+  )
+}
+
+const COL_NAME: Record<string, string> = { overall: 'Overall', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', botany: 'Botany', zoology: 'Zoology' }
+/** Year x section: five pips for the level and its words, so colour is never the only signal. Where sources are two steps apart the cell says so instead of picking one. Every source's own words sit in the list underneath. */
+export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
+  const g = difficultyGrid(claims)
+  return (
+    <>
+      <div className="an-heat-wrap" tabIndex={0} role="region" aria-label="Difficulty by year and section, scrolls sideways">
+        <table className="an-table an-diff">
+          <thead><tr><th scope="col">Year</th>{g.cols.map((c) => <th key={c} scope="col">{COL_NAME[c] ?? c}</th>)}</tr></thead>
+          <tbody>
+            {[...g.years].reverse().map((y) => (
+              <tr key={y}>
+                <th scope="row">{y}</th>
+                {g.cols.map((c) => {
+                  const cell = g.cells[`${y}/${c}`]
+                  if (!cell) return <td key={c} className="an-diff-na">–</td>
+                  return (
+                    <td key={c} title={cell.claims.map((x) => `${x.source}: ${x.quote}`).join('\n')}>
+                      <span className={`an-lv lv${cell.level}${cell.disputed ? ' dis' : ''}`}>
+                        <span className="pips" aria-hidden>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= cell.level ? 'on' : ''} />)}</span>
+                        <b>{cell.disputed ? 'Sources differ' : LEVEL_LABEL[cell.level]}</b>
+                        <small>{cell.disputed ? `${LEVEL_LABEL[cell.min]} to ${LEVEL_LABEL[cell.max]}` : `${cell.sources} source${cell.sources === 1 ? '' : 's'}`}</small>
+                      </span>
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <details className="an-quotes">
+        <summary>Read what each source said</summary>
+        {[...g.years].reverse().map((y) => (
+          <div key={y}>
+            <h4>{y}</h4>
+            <ul>{claims.filter((c) => c.year === y).map((c, i) => <li key={i}><b>{COL_NAME[c.subject] ?? c.subject}</b>: “{c.quote}” <a href={c.url} target="_blank" rel="noopener noreferrer">{c.source}</a></li>)}</ul>
+          </div>
+        ))}
+      </details>
+    </>
   )
 }

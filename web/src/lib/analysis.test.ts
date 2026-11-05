@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chapterRows, insights, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
+import { difficultyGrid, chapterRows, insights, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
 
 const paper = (year: number, subjects: Record<string, number>, marks = 100) => ({ id: String(year), year, label: String(year), n: 10, marks, real: 10, partial: false, negative: {}, subjects, sections: [] })
 const ch = (y: Record<number, [number, number]>, np: number) => {
@@ -59,7 +59,7 @@ describe('analysis maths', () => {
   })
 })
 
-describe('treemap, pareto, subtopics, bank mode', () => {
+describe('treemap, pareto, subtopics', () => {
   it('fills the box exactly, with area proportional to value and no overlap', () => {
     const items = [6, 6, 4, 3, 2, 2, 1].map((value, i) => ({ value, i }))
     const r = treemap(items, 100, 60)
@@ -78,14 +78,15 @@ describe('treemap, pareto, subtopics, bank mode', () => {
     expect(top[0].n).toBeGreaterThanOrEqual(top[1].n)
     expect(subtopicYears(doc, 's/rise')[0].byYear).toEqual([1, 2, 3, 4, 5])
   })
-  it('bank mode ranks by share of the bank and never claims a trend', () => {
-    const bank: AnalysisDoc = {
-      ...doc, mode: 'bank', papers: [],
-      chapters: { 's/big': { ...ch({}, 0), n: 90, marks: 90 }, 's/small': { ...ch({}, 0), n: 10, marks: 10 } },
-      tax: { 's/big': { name: 'Big', subject: 's', subtopics: {} }, 's/small': { name: 'Small', subject: 's', subtopics: {} } },
-    }
-    const r = chapterRows(bank)
-    expect(r.find((x) => x.name === 'Big')!.share).toBeCloseTo(0.9)
-    expect(r.every((x) => x.trend === 'few')).toBe(true)
+})
+
+describe('difficulty grid', () => {
+  const c = (year: number, subject: string, level: number, source: string) => ({ year, subject, level, quote: 'q', source, url: 'u' })
+  it('averages claims per year and section and flags sources that are two or more steps apart', () => {
+    const g = difficultyGrid([c(2024, 'physics', 5, 'A'), c(2024, 'physics', 1, 'B'), c(2024, 'chemistry', 2, 'A'), c(2024, 'chemistry', 3, 'B'), c(2023, 'overall', 3, 'A')])
+    expect(g.years).toEqual([2023, 2024]); expect(g.cols[0]).toBe('overall')
+    expect(g.cells['2024/physics']).toMatchObject({ level: 3, disputed: true, sources: 2 })
+    expect(g.cells['2024/chemistry']).toMatchObject({ level: 3, disputed: false })
+    expect(g.cells['2023/physics']).toBeUndefined()
   })
 })

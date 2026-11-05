@@ -1,10 +1,9 @@
-// Analysis tab data: writes public/content/analysis/<exam>.json + index.json. Counts only, never question text, so the files are small, free to serve and safe to prerender.
+// Analysis tab data (real previous-year papers only; the practice bank is never counted): writes public/content/analysis/<exam>.json + index.json. Counts only, never question text, so the files are small, free to serve and safe to prerender.
 // Runs after build-content.mjs (which wipes public/content). Two modes per exam:
 //   mode "pyq":  past papers. A paper is used only when >= MIN_TAGGED of its questions carry a real chapter tag (untagged JEE years are skipped and listed under `skipped`,
 //                so a half-sorted exam never shows wrong trends). Needs >= 3 usable papers over >= 2 years, else the exam is "coming".
 //   mode "web":  published subject-wise question counts per year (content/analysis_web/<exam>.json, hand-collected from named coaching/aggregator pages) for exams whose papers we do not hold.
 //                Same shape as "pyq" (each subject is one row) plus a `web` block naming the source, so the page can label it as secondary.
-//   mode "bank": exams with no past papers yet (SSC, KCET, NEET PG ...). The mix of the practice bank per chapter/subtopic, labelled in the UI as practice coverage, not exam weightage.
 // A chapter missing from the taxonomy fails the build.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -113,36 +112,26 @@ for (const abs of jsonIn(path.join(SRC, 'analysis_web'))) {
   index.exams.push({ mode: 'web', exam: w.exam, name: doc.name, papers: w.years.length, from: Math.min(...w.years), to: Math.max(...w.years), questions: total, coverage: 1, sample: false, multi: false, skipped: 0, subjects: 1, chapters: Object.keys(chapters).length, top })
 }
 
-/* ------------------------------------------------------- practice-bank mode */
-const wanted = new Set(Object.keys(tax.exams).filter((e) => !index.exams.some((x) => x.exam === e)))
-const bankChapters = {} // exam -> chapters
-const bankDir = path.join(SRC, 'bank')
-for (const src of fs.existsSync(bankDir) ? fs.readdirSync(bankDir) : []) {
-  for (const abs of jsonIn(path.join(bankDir, src))) {
-    let doc
-    try { doc = JSON.parse(fs.readFileSync(abs, 'utf8')) } catch { continue }
-    if (doc.meta?.draft) continue
-    for (const q of doc.questions ?? []) {
-      if (q.dropped || q.retired || untagged(q.chapter)) continue
-      for (const ex of q.exam_tags ?? []) if (wanted.has(ex)) addQ((bankChapters[ex] ??= {}), `${q.subject}/${q.chapter}`, q, null, null)
-    }
-  }
+/* ------------------------------------------------------------- difficulty claims */
+// content/analysis_web/difficulty/<exam>.json: what named sources say about how hard each year/section was. Attached to the exam's doc as-is; lib/analysis.ts works out agreement.
+for (const abs of jsonIn(path.join(SRC, 'analysis_web', 'difficulty'))) {
+  const dfc = JSON.parse(fs.readFileSync(abs, 'utf8'))
+  const file = path.join(DST, `${dfc.exam}.json`)
+  if (!fs.existsSync(file)) { errors.push(`difficulty: ${dfc.exam} has no analysis page`); continue }
+  const bad = dfc.claims.filter((c) => !(c.level >= 1 && c.level <= 5) || !c.source || !c.url || !c.quote)
+  if (bad.length) { errors.push(`difficulty ${dfc.exam}: ${bad.length} claims lack level/source/url/quote`); continue }
+  const doc = JSON.parse(fs.readFileSync(file, 'utf8'))
+  doc.difficulty = { retrieved: dfc.retrieved, note: dfc.note, claims: dfc.claims }
+  fs.writeFileSync(file, JSON.stringify(doc))
 }
-for (const exam of [...wanted].sort()) {
-  const name = tax.exams[exam], chapters = bankChapters[exam] ?? {}
-  const n = Object.values(chapters).reduce((s, c) => s + c.n, 0)
-  if (n < 300) { if (!index.coming.some((c) => c.exam === exam)) index.coming.push({ exam, name, papers: 0, skipped: 0, reason: 'none' }); continue }
-  // the exam's own syllabus sections, so the page can group chapters the way the exam does
-  const sections = (tax.exam_syllabus?.[exam]?.sections ?? []).map((s) => ({ id: s.id, name: s.name, chapters: s.chapters.filter((c) => chapters[c]) })).filter((s) => s.chapters.length)
-  const doc = { mode: 'bank', exam, name, built: index.built, questions: n, subjects: subjectsOf(chapters), tax: taxFor(chapters), sections, chapters, papers: [] }
-  fs.writeFileSync(path.join(DST, `${exam}.json`), JSON.stringify(doc))
-  const top = Object.entries(chapters).sort((a, b) => b[1].n - a[1].n).slice(0, 3).map(([k, c]) => ({ key: k, name: chapterInfo[k].name, share: round(c.n / n, 3) }))
-  index.exams.push({ mode: 'bank', exam, name, papers: 0, from: 0, to: 0, questions: n, coverage: 1, sample: false, multi: false, skipped: 0, subjects: Object.keys(doc.subjects).length, chapters: Object.keys(chapters).length, top })
-  const k = index.coming.findIndex((c) => c.exam === exam)
-  if (k >= 0) index.coming.splice(k, 1)
+
+/* ------------------------------------------------------- exams with no usable data */
+for (const exam of Object.keys(tax.exams).sort()) {
+  if (index.exams.some((e) => e.exam === exam) || index.coming.some((c) => c.exam === exam)) continue
+  index.coming.push({ exam, name: tax.exams[exam], papers: 0, skipped: 0, reason: 'none' })
 }
 
 if (errors.length) { console.error([...new Set(errors)].join('\n')); process.exit(1) }
 fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify(index))
 const n = (m) => index.exams.filter((e) => e.mode === m).length
-console.log(`analysis: ${n('pyq')} exams from past papers, ${n('web')} from published analyses, ${n('bank')} from the practice bank, ${index.coming.length} coming (${index.coming.map((e) => e.exam).join(', ')})`)
+console.log(`analysis: ${n('pyq')} exams from past papers, ${n('web')} from published analyses, ${index.coming.length} coming (${index.coming.map((e) => e.exam).join(', ')})`)
