@@ -8,10 +8,10 @@ import { ErrorState, Loading, shortName } from '../components/ui'
 import { get } from '../lib/content'
 import { fetchLearn } from '../lib/learn'
 import {
-  TIER_LABEL, breadth, chapterRows, insights, papersIn, subjectShares, subtopicRows, years,
+  TIER_LABEL, breadth, chapterRows, insights, papersIn, pareto, subjectShares, subtopicRows, subtopicYears, topSubtopics, years,
   type AnalysisDoc, type AnalysisIndex, type ChapterRow, type Tier,
 } from '../lib/analysis'
-import { DepthMeter, Heatmap, HBars, Spark, StackedYears, TierPill, TrendPill, YearBars, pct } from '../components/analysis/charts'
+import { DepthMeter, Heatmap, HBars, ParetoCurve, Spark, StackedYears, SubHeat, TierPill, Treemap, TrendPill, YearBars, pct } from '../components/analysis/charts'
 
 function useLoad<T>(path: string | null) {
   const [state, set] = useState<{ path: string; data?: T; err?: boolean } | null>(null), [tries, setTries] = useState(0)
@@ -33,9 +33,31 @@ const Stat = ({ k, v, sub }: { k: string; v: string; sub?: string }) => (
   <div className="an-stat"><span>{k}</span><b>{v}</b>{sub && <small>{sub}</small>}</div>
 )
 
+/** Words that change with where the numbers come from: past papers count questions, a published table may count marks. */
+function words(d: AnalysisDoc) {
+  const marks = d.web?.unit === 'marks'
+  return { Q: marks ? 'marks' : 'Qs', q: marks ? 'marks' : 'questions', Qs: marks ? 'Marks' : 'Questions' }
+}
+
+/** What the numbers are made from. Past papers need no warning; a practice-bank mix or a published table always says so, with its source. */
+function ModeNote({ d }: { d: AnalysisDoc }) {
+  if (d.mode === 'bank') return (
+    <aside className="an-note" role="note"><b>Practice mix, not exam weightage.</b> We don't hold past papers for {d.name} yet, so this shows how our {d.questions?.toLocaleString('en-IN')} practice questions are spread across the syllabus. It is a guide to what is covered, not a count of what the exam asked. Real paper analysis appears here as soon as papers are added.</aside>
+  )
+  if (d.mode === 'web' && d.web) return (
+    <aside className="an-note" role="note"><b>From a published analysis.</b> We don't hold {d.name} papers, so these {d.web.unit} per subject come from <a href={d.web.url} target="_blank" rel="noopener noreferrer">{d.web.source}</a> (read {d.web.retrieved}). {d.web.note}</aside>
+  )
+  if (d.skipped.length) return (
+    <aside className="an-note info" role="note"><b>{d.papers.length} papers analysed.</b> {d.skipped.length} older paper{d.skipped.length === 1 ? ' is' : 's are'} left out ({[...new Set(d.skipped.map((s) => s.year))].sort().join(', ')}) because their questions aren't sorted by chapter yet; they will be added when they are.</aside>
+  )
+  return null
+}
+
 /** The honest footnote under every analysis: what it is based on and what it is not. */
 function Basis({ d }: { d: AnalysisDoc }) {
   const ys = years(d)
+  if (d.mode === 'bank') return <p className="an-basis">Based on {d.questions?.toLocaleString('en-IN')} practice questions tagged to this exam. Depth is read from how questions are written, not a difficulty rating.</p>
+  if (d.mode === 'web') return <p className="an-basis">Numbers are copied as published by the source above and have not been checked against the official papers. Where its years do not add up to the full paper, treat single values as approximate.</p>
   return (
     <p className="an-basis">
       Based on {d.papers.length} previous-year paper{d.papers.length === 1 ? '' : 's'} ({ys[0]}–{ys[ys.length - 1]}), {Math.round(d.coverage * 100)}% of their questions. Question-bank practice questions are not counted.
@@ -54,11 +76,14 @@ export function AnalysisHub() {
   if (err) return <ErrorState title="The analysis didn't load" message="Check your connection and try again." onRetry={retry} />
   if (!data || !index) return <Loading what="Loading analysis" />
   const tax = index.taxonomy
-  const mine = data.exams.filter((e) => focus.includes(e.exam)), rest = data.exams.filter((e) => !focus.includes(e.exam))
+  const order = (a: AnalysisIndex['exams'][number], b: AnalysisIndex['exams'][number]) => (a.mode === 'pyq' ? 0 : a.mode === 'web' ? 1 : 2) - (b.mode === 'pyq' ? 0 : b.mode === 'web' ? 1 : 2)
+  const mine = data.exams.filter((e) => focus.includes(e.exam)).sort(order), rest = data.exams.filter((e) => !focus.includes(e.exam)).sort(order)
   const card = (e: AnalysisIndex['exams'][number]) => (
     <Link key={e.exam} to={`/analysis/${e.exam}`} className="card pad card-link an-hubcard">
-      <div className="an-hubcard-h"><b>{shortName(tax, e.exam)}</b>{e.sample && <span className="an-pill tier-rare">Sample</span>}</div>
-      <small>{e.papers} paper{e.papers === 1 ? '' : 's'} · {ver(e)} · {e.questions.toLocaleString('en-IN')} questions</small>
+      <div className="an-hubcard-h"><b>{shortName(tax, e.exam)}</b>
+        {e.mode === 'web' ? <span className="an-pill src">Published data</span> : e.mode === 'bank' ? <span className="an-pill">Practice mix</span> : e.sample ? <span className="an-pill tier-occasional">Sample</span> : <span className="an-pill tier-must">Past papers</span>}
+      </div>
+      <small>{e.mode === 'bank' ? `${e.questions.toLocaleString('en-IN')} practice questions · ${e.chapters} chapters` : `${e.papers} ${e.mode === 'web' ? 'years' : e.papers === 1 ? 'paper' : 'papers'} · ${ver(e)}${e.mode === 'pyq' ? ` · ${e.questions.toLocaleString('en-IN')} questions` : ''}`}</small>
       {e.multi
         ? <p className="an-hubcard-m">A paper for every subject: pick the subject inside.</p>
         : <ol className="an-hubcard-top">{e.top.map((t) => <li key={t.key}><span>{t.name}</span><em>{pct(t.share, 0)}</em></li>)}</ol>}
@@ -70,13 +95,13 @@ export function AnalysisHub() {
       <header className="page-head">
         <p className="eyebrow">Analysis</p>
         <h1>What each exam really asks</h1>
-        <p>Chapter weightage, trends and question style, read from every previous-year paper we hold. Free for everyone.</p>
+        <p>Chapter weightage, trends and question style, read from the previous-year papers we hold. Where we have no papers yet the page says what it is built from instead. Free for everyone.</p>
       </header>
       {mine.length > 0 && <><h2 className="an-h2">Your exams</h2><div className="an-hubgrid">{mine.map(card)}</div></>}
       <h2 className="an-h2">{mine.length ? 'All other exams' : 'All exams'}</h2>
       <div className="an-hubgrid">{rest.map(card)}</div>
       {data.coming.length > 0 && (
-        <p className="an-basis">Coming as chapter tagging finishes: {data.coming.map((c) => c.name).join(', ')}. We only publish trends for exams whose questions are nearly all sorted by chapter.</p>
+        <p className="an-basis">Not ready yet: {data.coming.map((c) => c.name).join(', ')}. {data.coming.some((c) => c.reason === 'few') && 'JEE Advanced has too few chapter-sorted papers so far. '}We add an exam as soon as it has enough papers or a reliable published table.</p>
       )}
     </div>
   )
@@ -88,6 +113,10 @@ type SortKey = 'weight' | 'often' | 'trend' | 'name'
 const SORTS: Record<SortKey, string> = { weight: 'Heaviest first', often: 'Most regular', trend: 'Rising first', name: 'A to Z' }
 const TIERS: Tier[] = ['must', 'frequent', 'occasional', 'rare']
 const TREND_ORDER = { rising: 0, steady: 1, few: 2, falling: 3 }
+const TIER_NOTE: Record<'papers' | 'bank', Record<Tier, string>> = {
+  papers: { must: 'Asked almost every paper, and heavy.', frequent: 'Shows up in most papers.', occasional: 'Appears now and then.', rare: 'Seldom asked.' },
+  bank: { must: 'The biggest parts of the practice bank.', frequent: 'Well covered.', occasional: 'Lightly covered.', rare: 'Thin coverage.' },
+}
 
 function useAnalysisDoc(exam?: string) {
   const { data, err, retry } = useLoad<AnalysisDoc>(exam ? `analysis/${exam}.json` : null)
@@ -112,6 +141,8 @@ export function AnalysisExam() {
   if (!doc || !tax || !exam) return <Loading what="Loading analysis" />
   if (subject && !doc.subjects[subject]) return <ErrorState title="That subject isn't in this exam" message="Pick a subject from the exam's analysis page." home />
 
+  const bank = doc.mode === 'bank', web = doc.mode === 'web'
+  const W = words(doc)
   const order = Object.keys(doc.subjects)
   const scope = subject ?? (subj || '')
   const inScope = all.filter((r) => !scope || r.subject === scope)
@@ -124,11 +155,10 @@ export function AnalysisExam() {
     trend: (a, b) => TREND_ORDER[a.trend] - TREND_ORDER[b.trend] || b.share - a.share, name: (a, b) => a.name.localeCompare(b.name),
   }
   // keep a subject's chapters together so the heatmap can head each group; sort inside the group
-  const sorted = [...shown].sort((a, b) => order.indexOf(a.subject) - order.indexOf(b.subject) || cmp[sort](a, b))
-  const flat = sorted
+  const flat = [...shown].sort((a, b) => order.indexOf(a.subject) - order.indexOf(b.subject) || cmp[sort](a, b))
   const list = all25 || flat.length <= 30 ? flat : flat.slice(0, 30)
   const max = Math.max(...inScope.flatMap((r) => r.series.filter((s): s is number => s != null)), 0.001)
-  const lines = insights(doc, inScope)
+  const lines = bank ? [] : insights(doc, inScope)
   const papers = subject ? papersIn(doc, subject) : doc.papers
   const latest = papers[papers.length - 1]
   const byTier = (t: Tier) => inScope.filter((r) => r.tier === t).sort((a, b) => b.share - a.share)
@@ -139,21 +169,35 @@ export function AnalysisExam() {
   const yearRows = inScope.filter((r) => doc.chapters[r.key].y[pickY]).sort((a, b) => doc.chapters[b.key].y[pickY][1] - doc.chapters[a.key].y[pickY][1]).slice(0, 10)
   const types = Object.values(doc.chapters).reduce<Record<string, number>>((s, c) => { for (const [k, v] of Object.entries(c.ty)) s[k] = (s[k] ?? 0) + v; return s }, {})
   const typeTotal = Object.values(types).reduce((a, b) => a + b, 0) || 1
+  const par = pareto(inScope)
+  const nQ = inScope.reduce((s, r) => s + doc.chapters[r.key].n, 0)
+  const tops = web || scope ? [] : topSubtopics(doc, 12)
+  const multi = (subject || !doc.multi)
+  const sections = bank ? (doc.sections ?? []) : []
 
   return (
     <div className="an">
       <Crumbs items={[{ to: '/analysis', label: 'Analysis' }, ...(subject ? [{ to: `/analysis/${exam}`, label: name }, { label: doc.subjects[subject] }] : [{ label: name }])]} />
       <header className="page-head">
-        <p className="eyebrow">{subject ? `${name} · subject analysis` : 'Exam analysis'}</p>
-        <h1>{subject ? `${doc.subjects[subject]} in ${name}` : `${name}: what gets asked`}</h1>
-        <p>{papers.length} paper{papers.length === 1 ? '' : 's'}, {ver({ from: ys[0], to: ys[ys.length - 1] })}. {doc.sample && <b className="an-warn">Sample only: we hold part of each real paper.</b>}</p>
+        <p className="eyebrow">{subject ? `${name} · subject analysis` : bank ? 'Practice coverage' : web ? 'Published analysis' : 'Exam analysis'}</p>
+        <h1>{subject ? `${doc.subjects[subject]} in ${name}` : bank ? `${name}: what the practice covers` : `${name}: what gets asked`}</h1>
+        <p>{bank ? `${doc.questions?.toLocaleString('en-IN')} practice questions across ${inScope.length} chapters.` : `${papers.length} ${web ? 'year' : 'paper'}${papers.length === 1 ? '' : 's'}, ${ver({ from: ys[0], to: ys[ys.length - 1] })}.`} {doc.sample && <b className="an-warn">Sample only: we hold part of each real paper.</b>}</p>
       </header>
 
+      <ModeNote d={doc} />
+
       <div className="an-stats">
-        <Stat k="Papers analysed" v={String(papers.length)} sub={ver({ from: ys[0], to: ys[ys.length - 1] })} />
-        <Stat k="Questions counted" v={inScope.reduce((s, r) => s + doc.chapters[r.key].n, 0).toLocaleString('en-IN')} sub={`across ${inScope.length} chapters`} />
-        <Stat k="Typical paper" v={latest ? `${latest.n} Qs` : '–'} sub={latest ? `${latest.marks} marks${latest.duration ? ` · ${latest.duration} min` : ''}` : undefined} />
-        <Stat k="Must-do chapters" v={String(byTier('must').length)} sub="regular and heavy" />
+        {bank ? <>
+          <Stat k="Practice questions" v={nQ.toLocaleString('en-IN')} sub="tagged to this exam" />
+          <Stat k="Chapters" v={String(inScope.length)} sub={`${sections.length || order.length} ${sections.length ? 'syllabus sections' : 'subjects'}`} />
+          <Stat k="Biggest chapter" v={pct(par.sorted[0]?.share ?? 0, 0)} sub={par.sorted[0]?.name} />
+          <Stat k="Cover half" v={`${par.at(0.5)} chapters`} sub="of the practice bank" />
+        </> : <>
+          <Stat k={web ? 'Years covered' : 'Papers analysed'} v={String(papers.length)} sub={ver({ from: ys[0], to: ys[ys.length - 1] })} />
+          <Stat k={`${W.Qs} counted`} v={nQ.toLocaleString('en-IN')} sub={`across ${inScope.length} ${web ? 'subjects' : 'chapters'}`} />
+          <Stat k="Typical paper" v={latest ? `${latest.n} ${W.Q}` : '–'} sub={latest && !web ? `${latest.marks} marks${latest.duration ? ` · ${latest.duration} min` : ''}` : undefined} />
+          <Stat k="Cover 80%" v={`${par.at(0.8)} of ${inScope.length}`} sub={`${web ? 'subjects' : 'chapters'} carry 80% of ${W.q}`} />
+        </>}
       </div>
 
       {lines.length > 0 && (
@@ -163,11 +207,35 @@ export function AnalysisExam() {
         </section>
       )}
 
-      {!subject && order.length > 1 && !doc.multi && (
+      {multi && inScope.length > 1 && (
+        <section className="an-two">
+          <div className="card pad">
+            <h2 className="an-h3">{bank ? 'Where the practice goes' : web ? 'Importance map' : 'Importance map'}</h2>
+            <p className="an-sub">Bigger tile = a bigger share of {bank ? 'the practice bank' : W.q}. Colour is the subject. Click a tile to open it.</p>
+            <Treemap items={inScope.map((r) => ({ key: r.key, name: r.name, subject: r.subject, value: Math.max(r.share, 1e-6) }))} exam={exam} order={order} />
+          </div>
+          <div className="card pad">
+            <h2 className="an-h3">How few {web ? 'subjects' : 'chapters'} matter most</h2>
+            <p className="an-sub">Add {web ? 'subjects' : 'chapters'} heaviest first: the {par.at(0.5)} biggest carry half, and {par.at(0.8)} of {inScope.length} carry 80%.</p>
+            <ParetoCurve curve={par.curve} at={par.at} />
+            <ol className="an-top">{par.sorted.slice(0, 5).map((r, i) => <li key={r.key}><i>{i + 1}</i><Link to={`/analysis/${exam}/${r.key}`}>{r.name}</Link><em>{pct(r.share, 1)}</em></li>)}</ol>
+          </div>
+        </section>
+      )}
+
+      {!subject && !bank && order.length > 1 && !doc.multi && (
         <section className="card pad">
           <h2 className="an-h3">Where the marks come from</h2>
           <p className="an-sub">Each bar is one year's marks split by subject. Click a subject below to open its own analysis.</p>
           <StackedYears rows={subjectShares(doc)} order={order} names={doc.subjects} />
+          <p className="an-links">{order.map((s) => <Link key={s} className="chip" to={`/analysis/${exam}/${s}`}>{doc.subjects[s]} →</Link>)}</p>
+        </section>
+      )}
+      {!subject && bank && order.length > 1 && (
+        <section className="card pad">
+          <h2 className="an-h3">By {sections.length ? 'syllabus section' : 'subject'}</h2>
+          <p className="an-sub">How the practice bank splits across the exam's own sections.</p>
+          <HBars items={(sections.length ? sections.map((s) => ({ label: s.name, n: s.chapters.reduce((t, c) => t + (doc.chapters[c]?.n ?? 0), 0) })) : order.map((s) => ({ label: doc.subjects[s], n: all.filter((r) => r.subject === s).reduce((t, r) => t + doc.chapters[r.key].n, 0) }))).sort((a, b) => b.n - a.n).map((x) => ({ label: x.label, value: x.n, text: `${pct(x.n / (nQ || 1), 0)} · ${x.n.toLocaleString('en-IN')}` }))} />
           <p className="an-links">{order.map((s) => <Link key={s} className="chip" to={`/analysis/${exam}/${s}`}>{doc.subjects[s]} →</Link>)}</p>
         </section>
       )}
@@ -179,63 +247,81 @@ export function AnalysisExam() {
         </section>
       )}
 
-      {(subject || !doc.multi) && (
+      {multi && (
         <>
           <section className="card pad">
             <div className="an-bar">
-              <div><h2 className="an-h3">Chapter by year</h2><p className="an-sub">Darker = a bigger share of that year's marks. The number is how many questions.</p></div>
+              <div><h2 className="an-h3">{bank ? 'Every chapter' : 'Chapter by year'}</h2><p className="an-sub">{bank ? 'Ranked by share of the practice bank.' : `Darker = a bigger share of that year's ${W.q}. The number is how many ${W.q}.`}</p></div>
               <div className="an-ctl">
-                {!subject && order.length > 1 && (
+                {!subject && order.length > 1 && !doc.multi && (
                   <select aria-label="Subject" value={subj} onChange={(e) => setSubj(e.target.value)}><option value="">All subjects</option>{order.map((s) => <option key={s} value={s}>{doc.subjects[s]}</option>)}</select>
                 )}
-                <select aria-label="Sort chapters" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+                {!bank && <select aria-label="Sort chapters" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>}
               </div>
             </div>
             <div className="an-tiers" role="group" aria-label="Filter by tier">
               <button type="button" className={`chip${tier === '' ? ' on' : ''}`} onClick={() => setTier('')}>All <small>{inScope.length}</small></button>
               {TIERS.map((t) => <button type="button" key={t} className={`chip${tier === t ? ' on' : ''}`} aria-pressed={tier === t} onClick={() => setTier(tier === t ? '' : t)}>{TIER_LABEL[t]} <small>{byTier(t).length}</small></button>)}
             </div>
-            <Heatmap rows={list} years={ys} counts={counts} exam={exam} order={order} names={doc.subjects} max={max} />
-            {flat.length > 30 && <button type="button" className="btn sm an-more" onClick={() => setAll25(!all25)}>{all25 ? 'Show fewer' : `Show all ${flat.length} chapters`}</button>}
-            {list.length === 0 && <p className="an-sub">No chapter matches this filter.</p>}
+            {bank
+              ? <HBars items={(tier ? shown : [...shown].sort((a, b) => b.share - a.share)).slice(0, all25 ? 999 : 25).map((r) => ({ label: r.name, value: r.share, text: `${pct(r.share, 1)} · ${doc.chapters[r.key].n}` }))} />
+              : <Heatmap rows={list} years={ys} counts={counts} exam={exam} order={order} names={doc.subjects} max={max} />}
+            {(bank ? shown.length > 25 : flat.length > 30) && <button type="button" className="btn sm an-more" onClick={() => setAll25(!all25)}>{all25 ? 'Show fewer' : `Show all ${shown.length} chapters`}</button>}
+            {shown.length === 0 && <p className="an-sub">No chapter matches this filter.</p>}
           </section>
 
           <section className="an-cols">
             {TIERS.map((t) => (
               <div key={t} className={`card pad an-tier tier-${t}`}>
                 <h3 className="an-h3"><TierPill tier={t} /> <small>{byTier(t).length}</small></h3>
-                <p className="an-sub">{{ must: 'Asked almost every paper, and heavy.', frequent: 'Shows up in most papers.', occasional: 'Appears now and then.', rare: 'Seldom asked.' }[t]}</p>
+                <p className="an-sub">{TIER_NOTE[bank ? 'bank' : 'papers'][t]}</p>
                 <ul>{byTier(t).slice(0, 8).map((r) => <li key={r.key}><Link to={`/analysis/${exam}/${r.key}`}>{r.name}</Link><em>{pct(r.share, 1)}</em></li>)}</ul>
-                {byTier(t).length > 8 && <small className="an-sub">+{byTier(t).length - 8} more in the table above</small>}
+                {byTier(t).length > 8 && <small className="an-sub">+{byTier(t).length - 8} more above</small>}
               </div>
             ))}
           </section>
 
-          <section className="an-cols three">
-            <Movers title="Gaining weight" empty="No chapter is clearly rising yet." rows={rising} exam={exam} note={(r) => <TrendPill trend={r.trend} />} />
-            <Movers title="Losing weight" empty="No chapter is clearly falling." rows={falling} exam={exam} note={(r) => <TrendPill trend={r.trend} />} />
-            <Movers title="Overdue" sub="Regular chapters not seen for 2 or more years" empty="Nothing is overdue." rows={overdue} exam={exam} note={(r) => <small>last {r.last}</small>} />
-          </section>
+          {tops.length > 0 && (
+            <section className="card pad">
+              <h2 className="an-h3">The most important topics</h2>
+              <p className="an-sub">Single subtopics ranked by how many {bank ? 'practice ' : ''}questions they{bank ? ' hold' : ' produced'}, with the chapter each sits in.</p>
+              <HBars items={tops.map((t) => ({ label: `${t.name} · ${t.chapterName}`, value: t.n, text: `${pct(t.share, 1)} · ${t.n}` }))} />
+            </section>
+          )}
 
-          <section className="card pad">
-            <div className="an-bar">
-              <div><h2 className="an-h3">Inside one year</h2><p className="an-sub">The ten chapters that carried the most marks.</p></div>
-              <div className="an-ctl"><select aria-label="Year" value={pickY} onChange={(e) => setYear(+e.target.value)}>{ys.map((y) => <option key={y} value={y}>{y}</option>)}</select></div>
-            </div>
-            {yearRows.length ? <HBars items={yearRows.map((r) => ({ label: r.name, value: doc.chapters[r.key].y[pickY][1], text: `${doc.chapters[r.key].y[pickY][0]} Q · ${doc.chapters[r.key].y[pickY][1]} marks` }))} /> : <p className="an-sub">No paper for this year.</p>}
-          </section>
+          {!bank && (
+            <>
+              <section className="an-cols three">
+                <Movers title="Gaining weight" empty="No chapter is clearly rising yet." rows={rising} exam={exam} note={(r) => <TrendPill trend={r.trend} />} />
+                <Movers title="Losing weight" empty="No chapter is clearly falling." rows={falling} exam={exam} note={(r) => <TrendPill trend={r.trend} />} />
+                <Movers title="Overdue" sub="Regular, but not seen for 2 or more years" empty="Nothing is overdue." rows={overdue} exam={exam} note={(r) => <small>last {r.last}</small>} />
+              </section>
 
-          <section className="card pad">
-            <h2 className="an-h3">Paper pattern over the years</h2>
-            <p className="an-sub">Check a change in length, time or marking before comparing years.</p>
-            <PatternTable doc={doc} subject={subject} />
-          </section>
+              <section className="card pad">
+                <div className="an-bar">
+                  <div><h2 className="an-h3">Inside one year</h2><p className="an-sub">The ten {web ? 'subjects' : 'chapters'} that carried the most {W.q}.</p></div>
+                  <div className="an-ctl"><select aria-label="Year" value={pickY} onChange={(e) => setYear(+e.target.value)}>{ys.map((y) => <option key={y} value={y}>{y}</option>)}</select></div>
+                </div>
+                {yearRows.length ? <HBars items={yearRows.map((r) => ({ label: r.name, value: doc.chapters[r.key].y[pickY][1], text: web ? `${doc.chapters[r.key].y[pickY][0]} ${W.q}` : `${doc.chapters[r.key].y[pickY][0]} Q · ${doc.chapters[r.key].y[pickY][1]} marks` }))} /> : <p className="an-sub">No paper for this year.</p>}
+              </section>
 
-          <section className="card pad">
-            <h2 className="an-h3">Question types</h2>
-            <p className="an-sub">Multiple-choice, multiple-select and numerical answers across all analysed papers.</p>
-            <HBars items={Object.entries(types).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: { mcq: 'Single correct (MCQ)', msq: 'Multiple correct (MSQ)', nat: 'Numerical answer' }[k] ?? k, value: v, text: `${pct(v / typeTotal, 0)} · ${v.toLocaleString('en-IN')}` }))} />
-          </section>
+              {!web && (
+                <section className="card pad">
+                  <h2 className="an-h3">Paper pattern over the years</h2>
+                  <p className="an-sub">Check a change in length, time or marking before comparing years.</p>
+                  <PatternTable doc={doc} subject={subject} />
+                </section>
+              )}
+            </>
+          )}
+
+          {!web && (
+            <section className="card pad">
+              <h2 className="an-h3">Question types</h2>
+              <p className="an-sub">Multiple-choice, multiple-select and numerical answers across {bank ? 'the practice questions' : 'all analysed papers'}.</p>
+              <HBars items={Object.entries(types).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: { mcq: 'Single correct (MCQ)', msq: 'Multiple correct (MSQ)', nat: 'Numerical answer' }[k] ?? k, value: v, text: `${pct(v / typeTotal, 0)} · ${v.toLocaleString('en-IN')}` }))} />
+            </section>
+          )}
         </>
       )}
       <Basis d={doc} />
@@ -290,65 +376,89 @@ export function AnalysisChapter() {
   if (err) return <ErrorState title="No analysis for this exam yet" message="Either it isn't ready or the connection dropped." onRetry={retry} />
   if (!doc || !index || !exam) return <Loading what="Loading analysis" />
   const c = doc.chapters[key]
-  if (!c || !row) return <ErrorState title="That chapter isn't in this exam's papers" message="Pick a chapter from the exam's analysis page." home />
+  if (!c || !row) return <ErrorState title="That chapter isn't in this exam's analysis" message="Pick a chapter from the exam's analysis page." home />
+  const bank = doc.mode === 'bank', web = doc.mode === 'web'
+  const W = words(doc)
   const name = shortName(index.taxonomy, exam), ys = years(doc)
   const subs = subtopicRows(doc, key), br = breadth(doc, key)
   const nPapers = Math.round(row.appear * row.papers)
   const neighbours = rows.filter((r) => r.subject === row.subject && r.key !== key).sort((a, b) => b.share - a.share).slice(0, 6)
   const natShare = (c.ty.nat ?? 0) / c.n, msqShare = (c.ty.msq ?? 0) / c.n
+  const practice = web ? `/practice/${exam}` : `/practice/${row.subject}/${key.split('/')[1]}`
+  const crumbs = [{ to: '/analysis', label: 'Analysis' }, { to: `/analysis/${exam}`, label: name }, ...(web ? [] : [{ to: `/analysis/${exam}/${row.subject}`, label: row.subjectName }]), { label: row.name }]
   return (
     <div className="an">
-      <Crumbs items={[{ to: '/analysis', label: 'Analysis' }, { to: `/analysis/${exam}`, label: name }, { to: `/analysis/${exam}/${row.subject}`, label: row.subjectName }, { label: row.name }]} />
+      <Crumbs items={crumbs} />
       <header className="page-head">
-        <p className="eyebrow">{name} · {row.subjectName}</p>
+        <p className="eyebrow">{name}{web ? '' : ` · ${row.subjectName}`}</p>
         <h1>{row.name}</h1>
-        <p><TierPill tier={row.tier} /> <TrendPill trend={row.trend} /> <DepthMeter depth={row.depth} /></p>
+        <p><TierPill tier={row.tier} /> {!bank && <TrendPill trend={row.trend} />} {!web && <DepthMeter depth={row.depth} />}</p>
       </header>
+      <ModeNote d={doc} />
       <div className="an-stats">
-        <Stat k="Asked in" v={`${nPapers} of ${row.papers}`} sub={`papers · last in ${row.last}`} />
-        <Stat k="Questions per paper" v={row.avgQ.toFixed(1)} sub={`${row.avgMarks.toFixed(1)} marks on average`} />
-        <Stat k="Share of marks" v={pct(row.share)} sub="of all marks in these papers" />
-        <Stat k="Next paper (estimate)" v={`~${Math.round(row.expect)} Qs`} sub="if the recent pattern holds" />
+        {bank ? <>
+          <Stat k="Practice questions" v={String(c.n)} sub="in this chapter" />
+          <Stat k="Share of the bank" v={pct(row.share)} sub={`of all ${name} practice`} />
+          <Stat k="Subtopics" v={String(br.asked)} sub={`of ${br.all} in the syllabus`} />
+          <Stat k="Numerical answers" v={pct(natShare, 0)} sub={msqShare > 0 ? `${pct(msqShare, 0)} multi-select` : 'rest are single-answer'} />
+        </> : <>
+          <Stat k="Appeared in" v={`${nPapers} of ${row.papers}`} sub={`${web ? 'years' : 'papers'} · last in ${row.last}`} />
+          <Stat k={`${W.Qs} per ${web ? 'year' : 'paper'}`} v={web ? row.avgQ.toFixed(1) : row.avgQ.toFixed(1)} sub={web ? undefined : `${row.avgMarks.toFixed(1)} marks on average`} />
+          <Stat k={`Share of ${W.q}`} v={pct(row.share)} sub="across the years analysed" />
+          <Stat k="Next paper (estimate)" v={`~${Math.round(row.expect)} ${W.Q}`} sub="if the recent pattern holds" />
+        </>}
       </div>
 
-      <section className="card pad">
-        <div className="an-bar"><div><h2 className="an-h3">Questions by year</h2><p className="an-sub">A gap means the chapter was skipped that year. A blank year means we hold no paper.</p></div><Spark values={row.series} label={`Share of marks by year for ${row.name}`} /></div>
-        <YearBars years={ys} values={ys.map((y) => (papersIn(doc, row.subject, y).length ? c.y[y]?.[0] ?? 0 : null))} unit="questions" label={`Questions per year for ${row.name}`} />
-      </section>
+      {!bank && (
+        <section className="card pad">
+          <div className="an-bar"><div><h2 className="an-h3">{W.Qs} by year</h2><p className="an-sub">A gap means the {web ? 'subject' : 'chapter'} was skipped that year. A blank year means we hold no data.</p></div><Spark values={row.series} label={`Share by year for ${row.name}`} /></div>
+          <YearBars years={ys} values={ys.map((y) => (web || papersIn(doc, row.subject, y).length ? c.y[y]?.[0] ?? 0 : null))} unit={W.q} label={`${W.Qs} per year for ${row.name}`} />
+        </section>
+      )}
 
-      <section className="an-cols two">
-        <div className="card pad">
-          <h2 className="an-h3">What gets asked inside it</h2>
-          <p className="an-sub">Asked from {br.asked} of {br.all} subtopics{br.asked === br.all ? ': the whole chapter is fair game.' : '.'}</p>
-          <HBars items={subs.slice(0, 10).map((s) => ({ label: s.name, value: s.n, text: `${pct(s.share, 0)} · ${s.n}` }))} />
-          {subs.length > 10 && <small className="an-sub">+{subs.length - 10} subtopics asked less often</small>}
-        </div>
-        <div className="card pad">
-          <h2 className="an-h3">How deep the questions go</h2>
-          <p className="an-sub">Read from question style compared with this exam's other chapters, so it means "deeper than most", not "hard".</p>
-          <dl className="an-dl">
-            <dt>Level</dt><dd><DepthMeter depth={row.depth} /></dd>
-            <dt>Numerical answers</dt><dd>{pct(natShare, 0)}{msqShare > 0 && ` · ${pct(msqShare, 0)} multi-select`}</dd>
-            <dt>Marks per question</dt><dd>{(c.marks / c.n).toFixed(2)}</dd>
-            <dt>Has a figure or diagram</dt><dd>{pct(c.fig / c.n, 0)}</dd>
-            <dt>Average question length</dt><dd>{Math.round(c.stem / c.n)} characters</dd>
-          </dl>
-        </div>
-      </section>
+      {!web && (
+        <section className="an-cols two">
+          <div className="card pad">
+            <h2 className="an-h3">What gets {bank ? 'practised' : 'asked'} inside it</h2>
+            <p className="an-sub">{bank ? 'Practice questions' : 'Asked'} from {br.asked} of {br.all} subtopics{br.asked === br.all ? ': the whole chapter is covered.' : '.'}</p>
+            <HBars items={subs.slice(0, 10).map((s) => ({ label: s.name, value: s.n, text: `${pct(s.share, 0)} · ${s.n}` }))} />
+            {subs.length > 10 && <small className="an-sub">+{subs.length - 10} subtopics {bank ? 'covered less' : 'asked less often'}</small>}
+          </div>
+          <div className="card pad">
+            <h2 className="an-h3">How deep the questions go</h2>
+            <p className="an-sub">Read from question style compared with this exam's other chapters, so it means "deeper than most", not "hard".</p>
+            <dl className="an-dl">
+              <dt>Level</dt><dd><DepthMeter depth={row.depth} /></dd>
+              <dt>Numerical answers</dt><dd>{pct(natShare, 0)}{msqShare > 0 && ` · ${pct(msqShare, 0)} multi-select`}</dd>
+              <dt>Marks per question</dt><dd>{(c.marks / c.n).toFixed(2)}</dd>
+              <dt>Has a figure or diagram</dt><dd>{pct(c.fig / c.n, 0)}</dd>
+              <dt>Average question length</dt><dd>{Math.round(c.stem / c.n)} characters</dd>
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {!bank && !web && subs.length > 1 && (
+        <section className="card pad">
+          <h2 className="an-h3">Subtopic by year</h2>
+          <p className="an-sub">Which parts of the chapter were asked in which year. Rows that fill in recently are the ones to watch.</p>
+          <SubHeat rows={subtopicYears(doc, key)} years={ys} />
+        </section>
+      )}
 
       <section className="card pad an-cta">
-        <div><h2 className="an-h3">Put it to work</h2><p className="an-sub">Practise this chapter's questions, or read the one-page sheet if there is one.</p></div>
+        <div><h2 className="an-h3">Put it to work</h2><p className="an-sub">{web ? `Practise ${name} questions, or read the cheat sheets.` : 'Practise this chapter\'s questions, or read the one-page sheet if there is one.'}</p></div>
         <div className="an-links">
-          <Link className="btn primary" to={`/practice/${row.subject}/${key.split('/')[1]}`}>Practise this chapter</Link>
+          <Link className="btn primary" to={practice}>{web ? `Practise ${name}` : 'Practise this chapter'}</Link>
           {sheet && <Link className="btn" to={`/learn/${exam}/${key}`}>Cheat sheet</Link>}
-          <Link className="btn ghost" to={`/analysis/${exam}/${row.subject}`}>All {row.subjectName} chapters</Link>
+          {!web && <Link className="btn ghost" to={`/analysis/${exam}/${row.subject}`}>All {row.subjectName} chapters</Link>}
         </div>
       </section>
 
       {neighbours.length > 0 && (
         <section className="card pad">
-          <h2 className="an-h3">Other heavy chapters in {row.subjectName}</h2>
-          <ul className="an-near">{neighbours.map((r) => <li key={r.key}><Link to={`/analysis/${exam}/${r.key}`}>{r.name}</Link><Spark values={r.series} w={70} h={22} label={`Trend for ${r.name}`} /><em>{pct(r.share, 1)}</em></li>)}</ul>
+          <h2 className="an-h3">Other heavy {web ? 'subjects' : `chapters in ${row.subjectName}`}</h2>
+          <ul className="an-near">{neighbours.map((r) => <li key={r.key}><Link to={`/analysis/${exam}/${r.key}`}>{r.name}</Link>{!bank && <Spark values={r.series} w={70} h={22} label={`Trend for ${r.name}`} />}<em>{pct(r.share, 1)}</em></li>)}</ul>
         </section>
       )}
       <Basis d={doc} />

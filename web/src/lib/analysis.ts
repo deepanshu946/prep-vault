@@ -11,19 +11,28 @@ export interface AnalysisPaper {
 export interface AnalysisChapter {
   /** year -> [questions, marks] */ y: Record<string, [number, number]>
   ty: Record<string, number>; st: Record<string, number>
+  /** subtopic -> year -> questions (past-paper mode only) */ sy: Record<string, Record<string, number>>
   fig: number; stem: number; sol: number; solN: number; n: number; np: number; marks: number
 }
 export interface AnalysisDoc {
-  exam: string; name: string; built: string; coverage: number; sample: boolean; multi: boolean; tagged: number
+  /** pyq: weightage read from past papers; bank: mix of the practice bank for an exam with no papers yet (not exam weightage) */
+  mode: 'pyq' | 'bank' | 'web'
+  /** web mode: where the numbers were published (we hold no papers of this exam) */
+  web?: { source: string; url: string; retrieved: string; confidence: string; note: string; unit: string }
+  exam: string; name: string; built: string; coverage: number; sample: boolean; multi: boolean
+  /** papers left out because most of their questions are not sorted by chapter yet */ skipped: { year: number; label: string; n: number }[]
+  /** bank mode: practice questions counted */ questions?: number
+  /** bank mode: the exam's own syllabus sections */ sections?: { id: string; name: string; chapters: string[] }[]
   subjects: Record<string, string>
   tax: Record<string, { name: string; subject: string; subtopics: Record<string, string> }>
   papers: AnalysisPaper[]; chapters: Record<string, AnalysisChapter>
 }
 export interface AnalysisIndexExam {
+  mode: 'pyq' | 'bank' | 'web'; skipped: number
   exam: string; name: string; papers: number; from: number; to: number; questions: number; coverage: number
   sample: boolean; multi: boolean; subjects: number; chapters: number; top: { key: string; name: string; share: number }[]
 }
-export interface AnalysisIndex { built: string; exams: AnalysisIndexExam[]; coming: { exam: string; name: string; papers: number; from: number; to: number; tagged: number }[] }
+export interface AnalysisIndex { built: string; exams: AnalysisIndexExam[]; coming: { exam: string; name: string; papers: number; skipped: number; reason: 'few' | 'untagged' | 'none' }[] }
 
 export type Trend = 'rising' | 'steady' | 'falling' | 'few'
 export type Tier = 'must' | 'frequent' | 'occasional' | 'rare'
@@ -98,6 +107,7 @@ export function percentiles(vals: number[]): number[] {
 export function chapterRows(d: AnalysisDoc): ChapterRow[] {
   const yrs = years(d)
   const keys = Object.keys(d.chapters)
+  if (d.mode === 'bank') return bankRows(d)
   const latest = Math.max(...yrs)
   // depth proxy inputs, one value per chapter, ranked against the exam's other chapters
   const style = keys.map((k) => {
@@ -169,4 +179,71 @@ export function insights(d: AnalysisDoc, rows = chapterRows(d)): string[] {
   if (rising) out.push(`${rising.name} is gaining weight over ${yrs[0]}-${yrs[yrs.length - 1]}.`)
   else if (falling) out.push(`${falling.name} is losing weight over ${yrs[0]}-${yrs[yrs.length - 1]}.`)
   return out.slice(0, 3)
+}
+
+/** Practice-bank mode: no years, so no trend or regularity. Share is the chapter's part of the bank; tier is by share rank (top fifth = must-do ...). */
+function bankRows(d: AnalysisDoc): ChapterRow[] {
+  const keys = Object.keys(d.chapters)
+  const total = keys.reduce((s, k) => s + d.chapters[k].n, 0) || 1
+  const pr = percentiles(keys.map((k) => -d.chapters[k].n)) // 0 = biggest
+  const style = keys.map((k) => { const c = d.chapters[k]; return { nat: (c.ty.nat ?? 0) / c.n, stem: c.stem / c.n, fig: c.fig / c.n } })
+  const pn = percentiles(style.map((x) => x.nat)), ps = percentiles(style.map((x) => x.stem)), pf = percentiles(style.map((x) => x.fig))
+  const dp = percentiles(keys.map((_, i) => (pn[i] + ps[i] + pf[i]) / 3))
+  return keys.map((k, i) => {
+    const c = d.chapters[k], subj = subjectOf(k)
+    return {
+      key: k, name: d.tax[k]?.name ?? k, subject: subj, subjectName: d.subjects[subj] ?? subj,
+      appear: 1, papers: 0, avgQ: 0, avgMarks: 0, share: c.n / total, series: [], last: 0, gap: 0, trend: 'few' as Trend,
+      tier: pr[i] <= 0.2 ? 'must' : pr[i] <= 0.5 ? 'frequent' : pr[i] <= 0.8 ? 'occasional' : 'rare',
+      depth: dp[i] >= 2 / 3 ? 'multi' : dp[i] >= 1 / 3 ? 'applied' : 'recall', depthScore: dp[i], expect: 0,
+    } as ChapterRow
+  })
+}
+
+/** Rectangles filling w x h, one per item, area proportional to value (squarified treemap, Bruls et al.). Items must be sorted largest first. */
+export interface Rect { x: number; y: number; w: number; h: number }
+export function treemap<T extends { value: number }>(items: T[], w: number, h: number): (T & Rect)[] {
+  const total = items.reduce((s, i) => s + i.value, 0)
+  if (!total || !items.length) return []
+  const scale = (w * h) / total
+  const out: (T & Rect)[] = []
+  let rest = items.map((i) => ({ it: i, a: i.value * scale })), x = 0, y = 0, W = w, H = h
+  const worst = (row: number[], side: number) => { const s = row.reduce((a, b) => a + b, 0); return Math.max((side * side * Math.max(...row)) / (s * s), (s * s) / (side * side * Math.min(...row))) }
+  while (rest.length) {
+    const side = Math.min(W, H)
+    let n = 1
+    while (n < rest.length && worst(rest.slice(0, n + 1).map((r) => r.a), side) <= worst(rest.slice(0, n).map((r) => r.a), side)) n++
+    const row = rest.slice(0, n), sum = row.reduce((s, r) => s + r.a, 0)
+    if (W >= H) { const cw = sum / H; let cy = y; for (const r of row) { const ch = r.a / cw; out.push({ ...r.it, x, y: cy, w: cw, h: ch }); cy += ch } x += cw; W -= cw }
+    else { const rh = sum / W; let cx = x; for (const r of row) { const cw = r.a / rh; out.push({ ...r.it, x: cx, y, w: cw, h: rh }); cx += cw } y += rh; H -= rh }
+    rest = rest.slice(n)
+  }
+  return out
+}
+
+/** Cumulative share of marks as chapters are added heaviest first, and how many chapters it takes to reach a given share. */
+export function pareto(rows: ChapterRow[]) {
+  const sorted = [...rows].sort((a, b) => b.share - a.share)
+  const total = sorted.reduce((s, r) => s + r.share, 0) || 1
+  let acc = 0
+  const curve = sorted.map((r) => (acc += r.share / total))
+  const at = (p: number) => { const i = curve.findIndex((c) => c >= p - 1e-9); return i < 0 ? sorted.length : i + 1 }
+  return { curve, sorted, at }
+}
+
+/** The most important subtopics of the whole exam: share of every counted question, with the chapter each belongs to. */
+export function topSubtopics(d: AnalysisDoc, limit = 15) {
+  const total = Object.values(d.chapters).reduce((s, c) => s + c.n, 0) || 1
+  const rows: { chapter: string; chapterName: string; id: string; name: string; n: number; share: number }[] = []
+  for (const [k, c] of Object.entries(d.chapters)) {
+    const names = d.tax[k]?.subtopics ?? {}
+    for (const [id, n] of Object.entries(c.st)) rows.push({ chapter: k, chapterName: d.tax[k]?.name ?? k, id, name: names[id] ?? id.replace(/-/g, ' '), n, share: n / total })
+  }
+  return rows.sort((a, b) => b.n - a.n).slice(0, limit)
+}
+
+/** Subtopic x year question counts for one chapter, most asked subtopics first. */
+export function subtopicYears(d: AnalysisDoc, key: string, limit = 12) {
+  const c = d.chapters[key], yrs = years(d)
+  return subtopicRows(d, key).slice(0, limit).map((s) => ({ ...s, byYear: yrs.map((y) => c.sy?.[s.id]?.[y] ?? 0) }))
 }

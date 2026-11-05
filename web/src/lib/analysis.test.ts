@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { chapterRows, insights, percentiles, slope, subjectShares, tierOf, trendOf, years, type AnalysisDoc } from './analysis'
+import { chapterRows, insights, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
 
 const paper = (year: number, subjects: Record<string, number>, marks = 100) => ({ id: String(year), year, label: String(year), n: 10, marks, real: 10, partial: false, negative: {}, subjects, sections: [] })
 const ch = (y: Record<number, [number, number]>, np: number) => {
   const n = Object.values(y).reduce((s, v) => s + v[0], 0), marks = Object.values(y).reduce((s, v) => s + v[1], 0)
-  return { y: Object.fromEntries(Object.entries(y)), ty: { mcq: n }, st: { a: n }, fig: 0, stem: n * 50, sol: 0, solN: 0, n, np, marks }
+  return { y: Object.fromEntries(Object.entries(y)), ty: { mcq: n }, st: { a: n }, sy: { a: Object.fromEntries(Object.entries(y).map(([yr, v]) => [yr, v[0]])) }, fig: 0, stem: n * 50, sol: 0, solN: 0, n, np, marks }
 }
 const Y = [2019, 2020, 2021, 2022, 2023]
 // 5 years, one subject. "steady" every year, "rise" grows, "fall" shrinks, "rare" once.
 const doc: AnalysisDoc = {
-  exam: 'x', name: 'X', built: '', coverage: 1, sample: false, multi: false, tagged: 1,
+  mode: 'pyq', skipped: [], exam: 'x', name: 'X', built: '', coverage: 1, sample: false, multi: false,
   subjects: { s: 'S' },
   tax: { 's/steady': { name: 'Steady', subject: 's', subtopics: { a: 'A', b: 'B' } }, 's/rise': { name: 'Rise', subject: 's', subtopics: {} }, 's/fall': { name: 'Fall', subject: 's', subtopics: {} }, 's/rare': { name: 'Rare', subject: 's', subtopics: {} } },
   papers: Y.map((y) => paper(y, { s: 10 })),
@@ -56,5 +56,36 @@ describe('analysis maths', () => {
     expect(years(doc)).toEqual(Y)
     const lines = insights(doc)
     expect(lines.length).toBeGreaterThan(0); expect(lines.length).toBeLessThanOrEqual(3)
+  })
+})
+
+describe('treemap, pareto, subtopics, bank mode', () => {
+  it('fills the box exactly, with area proportional to value and no overlap', () => {
+    const items = [6, 6, 4, 3, 2, 2, 1].map((value, i) => ({ value, i }))
+    const r = treemap(items, 100, 60)
+    expect(r.reduce((s, x) => s + x.w * x.h, 0)).toBeCloseTo(6000)
+    for (const x of r) expect(x.w * x.h).toBeCloseTo((x.value / 24) * 6000)
+    for (const x of r) { expect(x.x).toBeGreaterThanOrEqual(-1e-9); expect(x.x + x.w).toBeLessThanOrEqual(100 + 1e-9); expect(x.y + x.h).toBeLessThanOrEqual(60 + 1e-9) }
+    expect(treemap([], 10, 10)).toEqual([])
+  })
+  it('counts how many chapters it takes to cover a share of marks', () => {
+    const p = pareto(chapterRows(doc))
+    expect(p.curve[p.curve.length - 1]).toBeCloseTo(1)
+    expect(p.at(1)).toBe(4); expect(p.at(0.01)).toBe(1)
+  })
+  it('ranks subtopics exam-wide and by year', () => {
+    const top = topSubtopics(doc, 3)
+    expect(top[0].n).toBeGreaterThanOrEqual(top[1].n)
+    expect(subtopicYears(doc, 's/rise')[0].byYear).toEqual([1, 2, 3, 4, 5])
+  })
+  it('bank mode ranks by share of the bank and never claims a trend', () => {
+    const bank: AnalysisDoc = {
+      ...doc, mode: 'bank', papers: [],
+      chapters: { 's/big': { ...ch({}, 0), n: 90, marks: 90 }, 's/small': { ...ch({}, 0), n: 10, marks: 10 } },
+      tax: { 's/big': { name: 'Big', subject: 's', subtopics: {} }, 's/small': { name: 'Small', subject: 's', subtopics: {} } },
+    }
+    const r = chapterRows(bank)
+    expect(r.find((x) => x.name === 'Big')!.share).toBeCloseTo(0.9)
+    expect(r.every((x) => x.trend === 'few')).toBe(true)
   })
 })

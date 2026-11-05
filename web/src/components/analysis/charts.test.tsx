@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { DepthMeter, Heatmap, HBars, Spark, StackedYears, YearBars } from './charts'
+import { DepthMeter, Heatmap, HBars, ParetoCurve, Spark, StackedYears, SubHeat, Treemap, YearBars } from './charts'
 import type { ChapterRow } from '../../lib/analysis'
 
 const row = (key: string, subject: string, series: (number | null)[]): ChapterRow => ({
@@ -25,5 +25,13 @@ describe('analysis charts', () => {
     expect(renderToStaticMarkup(<HBars items={[{ label: 'a', value: 0, text: '0' }]} />)).toContain('an-hb')
     expect(renderToStaticMarkup(<DepthMeter depth="multi" />)).toContain('Multi-step')
     expect(renderToStaticMarkup(<StackedYears rows={[{ year: 2020, parts: [{ subject: 'p', share: 0.7 }, { subject: 'c', share: 0.3 }] }]} order={['p', 'c']} names={{ p: 'P', c: 'C' }} />)).toContain('70')
+  })
+  it('renders the importance map with one link per chapter, the coverage curve and the subtopic table', () => {
+    const items = [{ key: 'p/a', name: 'Alpha', subject: 'p', value: 0.5 }, { key: 'p/b', name: 'Beta', subject: 'p', value: 0.3 }, { key: 'c/c', name: 'Gamma', subject: 'c', value: 0.2 }]
+    const html = renderToStaticMarkup(<MemoryRouter><Treemap items={items} exam="x" order={['p', 'c']} /></MemoryRouter>)
+    for (const k of ['/analysis/x/p/a', '/analysis/x/p/b', '/analysis/x/c/c']) expect(html).toContain(k)
+    expect(renderToStaticMarkup(<ParetoCurve curve={[0.5, 0.8, 1]} at={(p) => (p <= 0.5 ? 1 : p <= 0.8 ? 2 : 3)} />)).toContain('carry half')
+    expect(renderToStaticMarkup(<ParetoCurve curve={[1]} at={() => 1} />)).toBe('')
+    expect(renderToStaticMarkup(<SubHeat years={[2022, 2023]} rows={[{ id: 'a', name: 'a-b', n: 3, byYear: [1, 2] }]} />)).toContain('a-b')
   })
 })

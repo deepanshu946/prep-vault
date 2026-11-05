@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
-import { DEPTH_LABEL, TIER_LABEL, TREND_LABEL, type ChapterRow, type Depth, type Tier, type Trend } from '../../lib/analysis'
+import { DEPTH_LABEL, TIER_LABEL, TREND_LABEL, treemap, type ChapterRow, type Depth, type Tier, type Trend } from '../../lib/analysis'
+import { usePhone } from '../../lib/viewport'
 
 /** Subject colours come from the theme tokens, so every theme and both modes stay readable; extra subjects share one neutral. */
 const SUBJ = ['var(--accent)', 'var(--ok)', 'var(--warn)', 'var(--review)', 'var(--eosin)', 'var(--bad)']
@@ -124,6 +125,64 @@ export function Heatmap({ rows, years, counts, exam, order, names, max }: {
             )
             return out
           })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** "Importance map": every chapter is a tile whose area is its share of marks, coloured by subject. The tint is capped so the ink on top stays readable in every theme. */
+export function Treemap({ items, exam, order }: { items: { key: string; name: string; subject: string; value: number }[]; exam: string; order: string[] }) {
+  const phone = usePhone(), W = 100, H = phone ? 120 : 56
+  const sorted = [...items].sort((a, b) => b.value - a.value)
+  const max = sorted[0]?.value || 1, total = sorted.reduce((s, i) => s + i.value, 0) || 1
+  return (
+    <div className="an-tm" style={{ aspectRatio: `${W} / ${H}` }} role="list" aria-label="Chapters sized by share of marks">
+      {treemap(sorted, W, H).map((r) => {
+        const share = r.value / total, big = r.w >= 12 && r.h >= (phone ? 7 : 9), mid = r.w >= 7 && r.h >= (phone ? 5 : 6)
+        return (
+          <Link key={r.key} role="listitem" to={`/analysis/${exam}/${r.key}`} className="an-tm-c" title={`${r.name}: ${pct(share)} of marks`}
+            style={{ left: `${(r.x / W) * 100}%`, top: `${(r.y / H) * 100}%`, width: `${(r.w / W) * 100}%`, height: `${(r.h / H) * 100}%`, '--c': subjectColour(order, r.subject), '--t': `${Math.round(14 + 26 * Math.sqrt(r.value / max))}%` } as React.CSSProperties}>
+            {big ? <span><b>{r.name}</b><em>{pct(share)}</em></span> : mid ? <span><em>{pct(share, 0)}</em></span> : null}
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Cumulative share of marks as chapters are added heaviest first: the steeper it rises, the fewer chapters matter. */
+export function ParetoCurve({ curve, at }: { curve: number[]; at: (p: number) => number }) {
+  const n = curve.length, W = 300, H = 120, P = 6
+  if (n < 2) return null
+  const x = (i: number) => P + (i / (n - 1)) * (W - 2 * P), y = (v: number) => H - P - v * (H - 2 * P)
+  const line = curve.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('')
+  const mark = (p: number) => { const k = at(p) - 1; return { cx: x(Math.min(k, n - 1)), cy: y(curve[Math.min(k, n - 1)]), p, k: k + 1 } }
+  return (
+    <svg className="an-pareto" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The top ${at(0.5)} chapters carry half the marks and the top ${at(0.8)} carry 80 percent, out of ${n}.`}>
+      {[0.5, 0.8].map((p) => <line key={p} x1={P} x2={W - P} y1={y(p)} y2={y(p)} className="an-pareto-g" />)}
+      <path d={`${line}L${x(n - 1)} ${y(0)}L${x(0)} ${y(0)}Z`} className="an-pareto-a" />
+      <path d={line} className="an-pareto-l" />
+      {[0.5, 0.8].map(mark).map((m) => <g key={m.p}><circle cx={m.cx} cy={m.cy} r="4" className="an-pareto-d" /><text x={Math.min(m.cx + 8, W - 60)} y={m.cy + 14} className="an-pareto-t">{m.k} ch → {Math.round(m.p * 100)}%</text></g>)}
+    </svg>
+  )
+}
+
+/** Subtopic (rows) by year (columns) question counts for one chapter. */
+export function SubHeat({ rows, years }: { rows: { id: string; name: string; n: number; byYear: number[] }[]; years: number[] }) {
+  const max = Math.max(...rows.flatMap((r) => r.byYear), 1)
+  return (
+    <div className="an-heat-wrap" tabIndex={0} role="region" aria-label="Subtopic by year table, scrolls sideways">
+      <table className="an-heat">
+        <thead><tr><th scope="col" className="an-heat-name">Subtopic</th>{years.map((y) => <th key={y} scope="col">{y}</th>)}<th scope="col" className="an-heat-sum">Total</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.id}>
+              <th scope="row" className="an-heat-name"><span className="an-sub-name">{r.name}</span></th>
+              {r.byYear.map((n, i) => <td key={years[i]} className="an-cell" title={`${r.name}, ${years[i]}: ${n}`} style={{ background: n ? `color-mix(in srgb, var(--accent) ${Math.round(10 + Math.sqrt(n / max) * 60)}%, var(--surface))` : undefined }}><span>{n || ''}</span></td>)}
+              <td className="an-heat-sum">{r.n}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
