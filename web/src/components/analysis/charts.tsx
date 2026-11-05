@@ -189,7 +189,14 @@ export function SubHeat({ rows, years }: { rows: { id: string; name: string; n: 
   )
 }
 
-const COL_NAME: Record<string, string> = { overall: 'Overall', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', botany: 'Botany', zoology: 'Zoology' }
+const COL_NAME: Record<string, string> = {
+  overall: 'Overall', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', botany: 'Botany', zoology: 'Zoology', maths: 'Maths',
+  varc: 'VARC', dilr: 'DILR', qa: 'QA', gs: 'GS Paper 1', csat: 'CSAT', gat: 'GAT', gk: 'GK', ca: 'Current affairs / GK', legal: 'Legal reasoning', logical: 'Logical reasoning', quant: 'Quantitative',
+  ds: 'Data structures', toc: 'Theory of computation', os: 'Operating systems', dbms: 'DBMS', coa: 'Computer architecture', edc: 'EDC', engg_maths: 'Engg. maths', engg_mechanics: 'Engg. mechanics',
+  nat: 'NAT', msq: 'MSQ', mcq: 'MCQ',
+}
+/** Column heading for a difficulty section id: a known name, else the id with spaces ("part_a" -> "Part a" -> "Part A" for single letters). */
+const colName = (id: string) => COL_NAME[id] ?? id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/ ([a-c])$/, (_, l) => ` ${l.toUpperCase()}`)
 /** Year x section: five pips for the level and its words, so colour is never the only signal. Where sources are two steps apart the cell says so instead of picking one. Every source's own words sit in the list underneath. */
 export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
   const g = difficultyGrid(claims)
@@ -197,7 +204,7 @@ export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
     <>
       <div className="an-heat-wrap" tabIndex={0} role="region" aria-label="Difficulty by year and section, scrolls sideways">
         <table className="an-table an-diff">
-          <thead><tr><th scope="col">Year</th>{g.cols.map((c) => <th key={c} scope="col">{COL_NAME[c] ?? c}</th>)}</tr></thead>
+          <thead><tr><th scope="col">Year</th>{g.cols.map((c) => <th key={c} scope="col">{colName(c)}</th>)}</tr></thead>
           <tbody>
             {[...g.years].reverse().map((y) => (
               <tr key={y}>
@@ -225,7 +232,7 @@ export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
         {[...g.years].reverse().map((y) => (
           <div key={y}>
             <h4>{y}</h4>
-            <ul>{claims.filter((c) => c.year === y).map((c, i) => <li key={i}><b>{COL_NAME[c.subject] ?? c.subject}</b>: “{c.quote}” <a href={c.url} target="_blank" rel="noopener noreferrer">{c.source}</a></li>)}</ul>
+            <ul>{claims.filter((c) => c.year === y).map((c, i) => <li key={i}><b>{colName(c.subject)}</b>: “{c.quote}” <a href={c.url} target="_blank" rel="noopener noreferrer">{c.source}</a></li>)}</ul>
           </div>
         ))}
       </details>

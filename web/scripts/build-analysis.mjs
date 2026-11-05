@@ -117,19 +117,29 @@ for (const abs of jsonIn(path.join(SRC, 'analysis_web'))) {
   const ys = w.years
   index.exams.push({ mode: 'web', exam: w.exam, name: doc.name, papers: ys.length, from: Math.min(...ys), to: Math.max(...ys), questions: round(total), coverage: 1, sample: false, multi: false, skipped: 0, subjects: 1, chapters: Object.keys(doc.chapters).length, top })
 }
-// content/analysis_web/earlier/<exam>.json: older years of an exam whose recent papers we do hold. Kept in its own section of the page, never merged into the paper counts.
+// content/analysis_web/earlier/*.json: older years of an exam, from a published table. Each file becomes its own section on the exam's page (several files per exam are fine
+// when sources differ), never merged into the paper counts. Years must not overlap the years the page itself already covers.
+const earlierBy = {}
 for (const abs of jsonIn(path.join(SRC, 'analysis_web', 'earlier'))) {
   const w = JSON.parse(fs.readFileSync(abs, 'utf8'))
-  const file = path.join(DST, `${w.exam}.json`)
-  if (!fs.existsSync(file)) { errors.push(`earlier: ${w.exam} has no analysis page`); continue }
+  ;(earlierBy[w.exam] ??= []).push(w)
+}
+for (const [exam, list] of Object.entries(earlierBy)) {
+  const file = path.join(DST, `${exam}.json`)
+  if (!fs.existsSync(file)) { errors.push(`earlier: ${exam} has no analysis page`); continue }
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'))
-  if (doc.mode !== 'pyq') { errors.push(`earlier: ${w.exam} is not a past-paper page; use analysis_web/${w.exam}.json`); continue }
-  const ours = new Set(doc.papers.map((p) => p.year)), clash = w.years.filter((y) => ours.has(y))
-  if (clash.length) { errors.push(`earlier ${w.exam}: years ${clash.join(', ')} are already covered by our papers`); continue }
-  doc.earlier = webDoc(w)
+  const taken = new Set(doc.papers.map((p) => p.year))
+  const sections = []
+  for (const w of list) {
+    const clash = w.years.filter((y) => taken.has(y))
+    if (clash.length) { errors.push(`earlier ${exam} (${w.source}): years ${clash.join(', ')} are already covered by the page itself or an earlier section`); continue }
+    w.years.forEach((y) => taken.add(y))
+    sections.push(webDoc(w))
+  }
+  doc.earlier = sections.sort((a, b) => Math.max(...b.papers.map((p) => p.year)) - Math.max(...a.papers.map((p) => p.year)))
   fs.writeFileSync(file, JSON.stringify(doc))
-  const e = index.exams.find((x) => x.exam === w.exam)
-  if (e) e.earlier = { from: Math.min(...w.years), to: Math.max(...w.years), years: w.years.length }
+  const e = index.exams.find((x) => x.exam === exam), ys = list.flatMap((w) => w.years)
+  if (e) e.earlier = { from: Math.min(...ys), to: Math.max(...ys), years: new Set(ys).size }
 }
 
 /* ------------------------------------------------------------- difficulty claims */

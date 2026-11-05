@@ -44,9 +44,6 @@ function ModeNote({ d }: { d: AnalysisDoc }) {
   if (d.mode === 'web' && d.web) return (
     <aside className="an-note" role="note"><b>From a published analysis.</b> We don't hold {d.name} papers, so these {d.web.unit} per subject come from <a href={d.web.url} target="_blank" rel="noopener noreferrer">{d.web.source}</a> (read {d.web.retrieved}). {d.web.note}</aside>
   )
-  if (d.skipped.length) return (
-    <aside className="an-note info" role="note"><b>{d.papers.length} papers analysed.</b> {d.skipped.length} older paper{d.skipped.length === 1 ? ' is' : 's are'} left out ({[...new Set(d.skipped.map((s) => s.year))].sort().join(', ')}) because their questions aren't sorted by chapter yet; they will be added when they are.</aside>
-  )
   return null
 }
 
@@ -173,8 +170,6 @@ export function AnalysisExam() {
   const list = showAll || flat.length <= 30 ? flat : flat.slice(0, 30)
   const max = Math.max(...inScope.flatMap((r) => r.series.filter((s): s is number => s != null)), 0.001)
   const lines = insights(doc, inScope)
-  const papers = subject ? papersIn(doc, subject) : doc.papers
-  const latest = papers[papers.length - 1]
   const byTier = (t: Tier) => inScope.filter((r) => r.tier === t).sort((a, b) => b.share - a.share)
   const rising = inScope.filter((r) => r.trend === 'rising').sort((a, b) => b.share - a.share).slice(0, 6)
   const falling = inScope.filter((r) => r.trend === 'falling').sort((a, b) => b.share - a.share).slice(0, 6)
@@ -184,7 +179,6 @@ export function AnalysisExam() {
   const types = Object.values(doc.chapters).reduce<Record<string, number>>((s, c) => { for (const [k, v] of Object.entries(c.ty)) s[k] = (s[k] ?? 0) + v; return s }, {})
   const typeTotal = Object.values(types).reduce((a, b) => a + b, 0) || 1
   const par = pareto(inScope)
-  const nQ = inScope.reduce((s, r) => s + doc.chapters[r.key].n, 0)
   const tops = web || scope ? [] : topSubtopics(doc, 12)
   const body = subject || !doc.multi // a one-paper-per-subject exam (CUET) shows weightage only inside a subject
   const unit = web ? 'subjects' : 'chapters'
@@ -196,18 +190,11 @@ export function AnalysisExam() {
       <header className="page-head">
         <p className="eyebrow">{subject ? `${name} · subject analysis` : web ? 'Published analysis' : 'Exam analysis'}</p>
         <h1>{subject ? `${doc.subjects[subject]} in ${name}` : `${name}: what gets asked`}</h1>
-        <p>{papers.length} {web ? 'year' : 'paper'}{papers.length === 1 ? '' : 's'}, {ver({ from: ys[0], to: ys[ys.length - 1] })}: every question counted comes from a real past paper. {doc.sample && <b className="an-warn">Sample only: we hold part of each real paper.</b>}</p>
+        {doc.sample && <p><b className="an-warn">Sample only: we hold part of each real paper.</b></p>}
       </header>
 
       <ModeNote d={doc} />
       <HowToRead d={doc} />
-
-      <div className="an-stats">
-        <Stat k={web ? 'Years covered' : 'Papers analysed'} v={String(papers.length)} sub={ver({ from: ys[0], to: ys[ys.length - 1] })} />
-        <Stat k={`${W.Qs} counted`} v={nQ.toLocaleString('en-IN')} sub={`across ${inScope.length} ${unit}`} />
-        <Stat k="Typical paper" v={latest ? `${latest.n} ${W.Q}` : '–'} sub={latest && !web ? `${latest.marks} marks${latest.duration ? ` · ${latest.duration} min` : ''}` : undefined} />
-        <Stat k="Cover 80%" v={`${par.at(0.8)} of ${inScope.length}`} sub={`${unit} carry 80% of ${W.q}`} />
-      </div>
 
       {lines.length > 0 && (
         <section className="card pad an-insights" aria-label="Key findings">
@@ -258,7 +245,7 @@ export function AnalysisExam() {
         </section>
       )}
 
-      {doc.earlier && !subject && <EarlierYears d={doc.earlier} exam={exam} />}
+      {doc.earlier && !subject && doc.earlier.map((e, i) => <EarlierYears key={i} d={e} exam={exam} />)}
 
       {doc.difficulty && !subject && (
         <section className="card pad">
@@ -326,11 +313,6 @@ export function AnalysisExam() {
           {!web && (
             <>
               <section className="card pad">
-                <h2 className="an-h3">Paper pattern over the years</h2>
-                <p className="an-sub">Length, time and negative marking by year. A "changed" tag marks the year the format moved, so check it before comparing two years.</p>
-                <PatternTable doc={doc} subject={subject} />
-              </section>
-              <section className="card pad">
                 <h2 className="an-h3">Question types</h2>
                 <p className="an-sub">How many answers were single-choice, multiple-select or numerical across all analysed papers.</p>
                 <HBars items={Object.entries(types).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: { mcq: 'Single correct (MCQ)', msq: 'Multiple correct (MSQ)', nat: 'Numerical answer' }[k] ?? k, value: v, text: `${pct(v / typeTotal, 0)} · ${v.toLocaleString('en-IN')}` }))} />
@@ -367,29 +349,6 @@ function Movers({ title, sub, empty, rows, exam, note }: { title: string; sub?: 
       <h3 className="an-h3">{title}</h3>
       {sub && <p className="an-sub">{sub}</p>}
       {rows.length ? <ul>{rows.map((r) => <li key={r.key}><Link to={`/analysis/${exam}/${r.key}`}>{r.name}</Link>{note(r)}</li>)}</ul> : <p className="an-sub">{empty}</p>}
-    </div>
-  )
-}
-
-/** One row per year (several papers in a year are averaged), with a marker where the length or time changed from the year before. */
-function PatternTable({ doc, subject }: { doc: AnalysisDoc; subject?: string }) {
-  const rows = years(doc).map((y) => {
-    const ps = subject ? papersIn(doc, subject, y) : doc.papers.filter((p) => p.year === y)
-    const avg = (f: (p: AnalysisDoc['papers'][number]) => number) => ps.reduce((s, p) => s + f(p), 0) / (ps.length || 1)
-    const neg = [...new Set(ps.flatMap((p) => Object.entries(p.negative).filter(([, v]) => v).map(([k, v]) => `${k.toUpperCase()} −${+(v as number).toFixed(2)}`)))]
-    return { y, papers: ps.length, n: Math.round(avg((p) => (subject ? p.subjects[subject] ?? 0 : p.n))), marks: Math.round(avg((p) => p.marks)), dur: Math.round(avg((p) => p.duration ?? 0)), neg }
-  }).filter((r) => r.papers)
-  return (
-    <div className="an-heat-wrap" tabIndex={0} role="region" aria-label="Paper pattern by year, scrolls sideways">
-      <table className="an-table">
-        <thead><tr><th scope="col">Year</th><th scope="col">Papers</th><th scope="col">Questions</th><th scope="col">Marks</th><th scope="col">Time</th><th scope="col">Negative marking</th></tr></thead>
-        <tbody>
-          {rows.map((r, i) => {
-            const p = rows[i - 1], changed = p && (p.n !== r.n || p.dur !== r.dur)
-            return <tr key={r.y}><th scope="row">{r.y}</th><td>{r.papers}</td><td>{r.n}{changed && p.n !== r.n && <span className="an-chg" title={`was ${p.n}`}> changed</span>}</td><td>{r.marks}</td><td>{r.dur ? `${r.dur} min` : '–'}{changed && p.dur !== r.dur && <span className="an-chg" title={`was ${p.dur} min`}> changed</span>}</td><td>{r.neg.length ? r.neg.join(' · ') : 'none'}</td></tr>
-          })}
-        </tbody>
-      </table>
     </div>
   )
 }
