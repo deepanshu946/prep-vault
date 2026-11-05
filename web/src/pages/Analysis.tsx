@@ -220,10 +220,10 @@ export function AnalysisExam() {
               <p className="an-sub">Every {web ? 'subject' : 'chapter'} is a tile; the bigger the tile, the bigger its share of {W.q}. Colour shows the subject. Click a tile to open it.</p>
               <Treemap items={inScope.map((r) => ({ key: r.key, name: r.name, subject: r.subject, value: Math.max(r.share, 1e-6) }))} exam={exam} order={order} />
             </div>
-            <div className="card pad">
+            <div className="card pad an-parcard">
               <h2 className="an-h3">How few {unit} matter most</h2>
               <p className="an-sub">Add {unit} heaviest first: the {par.at(0.5)} biggest carry half, and {par.at(0.8)} of {inScope.length} carry 80%. The steeper the curve, the more a short list pays off.</p>
-              <ParetoCurve curve={par.curve} at={par.at} />
+              <ParetoCurve rows={par.sorted.map((r) => ({ name: r.name, share: r.share }))} at={par.at} unit={unit} />
             </div>
           </section>
         </>
@@ -250,7 +250,7 @@ export function AnalysisExam() {
       {doc.difficulty && !subject && (
         <section className="card pad">
           <h2 className="an-h3">How hard each paper was</h2>
-          <p className="an-sub">What coaching institutes and education sites said about each year and section. These are opinions, not official ratings, and they often disagree: a cell marked "sources differ" means two sources were at least two steps apart. Open the list underneath to read each source's own words.</p>
+          <p className="an-sub">What coaching institutes and education sites said about each year and section. These are opinions, not official ratings. A cell marked "Sources differ" means the reviews we read were at least two steps apart, and "Varies" means one paper was rated differently by sitting or shift.</p>
           <DifficultyGrid claims={doc.difficulty.claims} />
           <p className="an-basis">{doc.difficulty.note}</p>
         </section>

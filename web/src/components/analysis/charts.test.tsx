@@ -30,8 +30,10 @@ describe('analysis charts', () => {
     const items = [{ key: 'p/a', name: 'Alpha', subject: 'p', value: 0.5 }, { key: 'p/b', name: 'Beta', subject: 'p', value: 0.3 }, { key: 'c/c', name: 'Gamma', subject: 'c', value: 0.2 }]
     const html = renderToStaticMarkup(<MemoryRouter><Treemap items={items} exam="x" order={['p', 'c']} /></MemoryRouter>)
     for (const k of ['/analysis/x/p/a', '/analysis/x/p/b', '/analysis/x/c/c']) expect(html).toContain(k)
-    expect(renderToStaticMarkup(<ParetoCurve curve={[0.5, 0.8, 1]} at={(p) => (p <= 0.5 ? 1 : p <= 0.8 ? 2 : 3)} />)).toContain('carry half')
-    expect(renderToStaticMarkup(<ParetoCurve curve={[1]} at={() => 1} />)).toBe('')
+    const rows = [{ name: 'A', share: 0.5 }, { name: 'B', share: 0.3 }, { name: 'C', share: 0.2 }]
+    const pareto = renderToStaticMarkup(<ParetoCurve rows={rows} at={(p) => (p <= 0.5 ? 1 : p <= 0.8 ? 2 : 3)} />)
+    expect(pareto).toContain('carry half'); expect(pareto).toContain('from the top 2'); expect(pareto).toContain('A: 50.0%')
+    expect(renderToStaticMarkup(<ParetoCurve rows={[{ name: 'A', share: 1 }]} at={() => 1} />)).toBe('')
     expect(renderToStaticMarkup(<SubHeat years={[2022, 2023]} rows={[{ id: 'a', name: 'a-b', n: 3, byYear: [1, 2] }]} />)).toContain('a-b')
   })
 })

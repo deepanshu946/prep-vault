@@ -151,20 +151,59 @@ export function Treemap({ items, exam, order }: { items: { key: string; name: st
   )
 }
 
-/** Cumulative share of marks as chapters are added heaviest first: the steeper it rises, the fewer chapters matter. */
-export function ParetoCurve({ curve, at }: { curve: number[]; at: (p: number) => number }) {
-  const n = curve.length, W = 300, H = 120, P = 6
+/** Pareto chart: one bar per chapter (its own share of marks, heaviest first), the cumulative share as a line over them, and the point where 50% and 80% are reached.
+ * Bars, line and guides are SVG stretched over the plot box (strokes stay a constant width); labels, dots and tags are HTML so text stays crisp at any width. */
+export function ParetoCurve({ rows, at, unit = 'chapters' }: { rows: { name: string; share: number }[]; at: (p: number) => number; unit?: string }) {
+  const n = rows.length
   if (n < 2) return null
-  const x = (i: number) => P + (i / (n - 1)) * (W - 2 * P), y = (v: number) => H - P - v * (H - 2 * P)
-  const line = curve.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('')
-  const mark = (p: number) => { const k = at(p) - 1; return { cx: x(Math.min(k, n - 1)), cy: y(curve[Math.min(k, n - 1)]), p, k: k + 1 } }
+  const total = rows.reduce((s, r) => s + r.share, 0) || 1
+  const cum: number[] = []
+  let acc = 0
+  for (const r of rows) { acc += r.share / total; cum.push(Math.min(acc, 1)) }
+  const k50 = at(0.5), k80 = at(0.8)
+  const cx = (i: number) => ((i + 0.5) / n) * 100, Y = (v: number) => (1 - v) * 100
+  const line = 'M0 100 ' + cum.map((v, i) => `L${cx(i).toFixed(2)} ${Y(v).toFixed(2)}`).join(' ')
+  const gap = Math.min(0.18, 0.25 / n * 100 * 0.3), bw = 100 / n
+  const marks = [{ k: k50, p: 0.5 }, { k: k80, p: 0.8 }]
+  const ticks = [...new Set([1, k50, k80, n])].sort((a, b) => a - b)
   return (
-    <svg className="an-pareto" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The top ${at(0.5)} chapters carry half the marks and the top ${at(0.8)} carry 80 percent, out of ${n}.`}>
-      {[0.5, 0.8].map((p) => <line key={p} x1={P} x2={W - P} y1={y(p)} y2={y(p)} className="an-pareto-g" />)}
-      <path d={`${line}L${x(n - 1)} ${y(0)}L${x(0)} ${y(0)}Z`} className="an-pareto-a" />
-      <path d={line} className="an-pareto-l" />
-      {[0.5, 0.8].map(mark).map((m) => <g key={m.p}><circle cx={m.cx} cy={m.cy} r="4" className="an-pareto-d" /><text x={Math.min(m.cx + 8, W - 60)} y={m.cy + 14} className="an-pareto-t">{m.k} ch → {Math.round(m.p * 100)}%</text></g>)}
-    </svg>
+    <div className="an-par">
+      <div className="an-par-grid">
+        <div className="an-par-y" aria-hidden>{[100, 75, 50, 25, 0].map((t) => <span key={t} style={{ top: `${100 - t}%` }}>{t}%</span>)}</div>
+        <div className="an-par-plot" role="img" aria-label={`The top ${k50} of ${n} ${unit} carry half the marks and the top ${k80} carry 80 percent.`}>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+            <defs>
+              <linearGradient id="an-par-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: 'var(--accent)', stopOpacity: 0.28 }} /><stop offset="1" style={{ stopColor: 'var(--accent)', stopOpacity: 0.02 }} /></linearGradient>
+            </defs>
+            {[25, 50, 75, 100].map((t) => <line key={t} x1="0" x2="100" y1={100 - t} y2={100 - t} className="an-par-grid-l" vectorEffect="non-scaling-stroke" />)}
+            <path d={`${line} L${cx(n - 1)} 100 Z`} fill="url(#an-par-g)" />
+            {rows.map((r, i) => {
+              const h = (r.share / total) * 100
+              return <rect key={i} x={i * bw + gap} y={100 - h} width={Math.max(bw - gap * 2, 0.2)} height={h} className={i < k80 ? 'an-par-bar on' : 'an-par-bar'}><title>{`${i + 1}. ${r.name}: ${((r.share / total) * 100).toFixed(1)}% (running total ${(cum[i] * 100).toFixed(0)}%)`}</title></rect>
+            })}
+            {marks.map(({ k }) => <g key={k}><line x1={cx(k - 1)} x2={cx(k - 1)} y1={Y(cum[k - 1])} y2="100" className="an-par-guide" vectorEffect="non-scaling-stroke" /></g>)}
+            {marks.map(({ k }) => <line key={`h${k}`} x1="0" x2={cx(k - 1)} y1={Y(cum[k - 1])} y2={Y(cum[k - 1])} className="an-par-guide" vectorEffect="non-scaling-stroke" />)}
+            <path d={line} className="an-par-line" vectorEffect="non-scaling-stroke" />
+          </svg>
+          {marks.map(({ k, p }) => {
+            const x = cx(k - 1), y = Y(cum[k - 1]), flip = x > 62
+            return (
+              <span key={p}>
+                <i className="an-par-dot" style={{ left: `${x}%`, top: `${y}%` }} />
+                <b className={`an-par-tag${flip ? ' flip' : ''}`} style={{ left: `${x}%`, top: `${y}%` }}><em>{Math.round(p * 100)}%</em> from the top {k}</b>
+              </span>
+            )
+          })}
+        </div>
+        <div className="an-par-x" aria-hidden>{ticks.map((t) => <span key={t} style={{ left: `${cx(t - 1)}%` }}>{t}</span>)}</div>
+      </div>
+      <p className="an-par-axis">{unit[0].toUpperCase() + unit.slice(1)}, heaviest first <span className="an-par-key"><i className="on" />carry 80%<i />the rest</span></p>
+      <div className="an-par-stats">
+        <div><b>{k50}<small> of {n}</small></b><span>carry half</span></div>
+        <div><b>{k80}<small> of {n}</small></b><span>carry 80%</span></div>
+        <div><b>{n - k80}</b><span>share the last 20%</span></div>
+      </div>
+    </div>
   )
 }
 
@@ -213,7 +252,7 @@ export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
                   const cell = g.cells[`${y}/${c}`]
                   if (!cell) return <td key={c} className="an-diff-na">–</td>
                   return (
-                    <td key={c} title={cell.claims.map((x) => `${x.source}: ${x.quote}`).join('\n')}>
+                    <td key={c}>
                       <span className={`an-lv lv${cell.level}${cell.kind === 'agree' ? '' : cell.kind === 'dispute' ? ' dis' : ' var'}`}>
                         <span className="pips" aria-hidden>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= cell.level ? 'on' : ''} />)}</span>
                         <b>{cell.kind === 'dispute' ? 'Sources differ' : cell.kind === 'varies' ? 'Varies' : LEVEL_LABEL[cell.level]}</b>
@@ -227,15 +266,6 @@ export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
           </tbody>
         </table>
       </div>
-      <details className="an-quotes">
-        <summary>Read what each source said</summary>
-        {[...g.years].reverse().map((y) => (
-          <div key={y}>
-            <h4>{y}</h4>
-            <ul>{claims.filter((c) => c.year === y).map((c, i) => <li key={i}><b>{colName(c.subject)}</b>: “{c.quote}” <a href={c.url} target="_blank" rel="noopener noreferrer">{c.source}</a></li>)}</ul>
-          </div>
-        ))}
-      </details>
     </>
   )
 }

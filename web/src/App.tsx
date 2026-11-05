@@ -139,6 +139,9 @@ function ScrollToTop() {
 }
 
 /** A top-level tab link. From another page it returns to where the student left that tab (page, filters and scroll); tapping the tab already open goes to its start page. */
+/** A small "New" badge for a tab that was just added. Decorative: the tab's own name is what screen readers announce. */
+const NewTag = () => <span className="newtag" aria-hidden="true">New</span>
+
 function TabLink({ tab, root, end, className, children }: { tab: Tab; root: string; end?: boolean; className?: string; children: ReactNode }) {
   const here = tabOf(useLocation().pathname) === tab
   const spot = here ? null : recallTab(tab)
@@ -353,7 +356,7 @@ function TabBar() {
       <TabLink tab="learn" root="/learn"><svg {...ti}><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" /></svg><span>Learn</span></TabLink>
       <TabLink tab="practice" root="/practice"><svg {...ti}><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3M4 20h5" /></svg><span>Practice</span></TabLink>
       <TabLink tab={testsTab} root={inTests ? (pathname.startsWith('/tests') ? '/tests' : '/mocks') : testsHome()} className={inTests ? 'active' : ''}><svg {...ti}><circle cx="12" cy="13.5" r="7" /><path d="m9.2 13.6 2 2 3.8-4M10 3h4" /></svg><span>Tests</span></TabLink>
-      <TabLink tab="analysis" root="/analysis"><svg {...ti}><path d="M4 19h16M6 15l4-5 3 3 5-7" /></svg><span>Analysis</span></TabLink>
+      <TabLink tab="analysis" root="/analysis"><svg {...ti}><path d="M4 19h16M6 15l4-5 3 3 5-7" /></svg><span>Analysis</span><NewTag /></TabLink>
       <TabLink tab="dashboard" root="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></TabLink>
     </nav>
   )
@@ -390,7 +393,7 @@ function Shell() {
             <TabLink tab="" root="/" end>Home</TabLink>
             <TabLink tab="learn" root="/learn">Learn</TabLink>
             <TabLink tab="practice" root="/practice">Practice</TabLink>
-            <TabLink tab="analysis" root="/analysis">Analysis</TabLink>
+            <TabLink tab="analysis" root="/analysis">Analysis<NewTag /></TabLink>
             <TabLink tab="mocks" root="/mocks">Mock tests</TabLink>
             <TabLink tab="tests" root="/tests">Test series</TabLink>
             <TabLink tab="exams" root="/exams">Exams</TabLink>
