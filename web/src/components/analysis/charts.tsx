@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { DEPTH_LABEL, LEVEL_LABEL, TIER_LABEL, TREND_LABEL, difficultyGrid, treemap, type ChapterRow, type Depth, type DifficultyClaim, type Tier, type Trend } from '../../lib/analysis'
+import { DEPTH_LABEL, LEVEL_LABEL, sectionLabel, type Insight, TIER_LABEL, TREND_LABEL, difficultyGrid, treemap, type ChapterRow, type Depth, type DifficultyClaim, type Tier, type Trend } from '../../lib/analysis'
 import { usePhone } from '../../lib/viewport'
 
 /** Subject colours come from the theme tokens, so every theme and both modes stay readable; extra subjects share one neutral. */
@@ -228,14 +228,6 @@ export function SubHeat({ rows, years }: { rows: { id: string; name: string; n: 
   )
 }
 
-const COL_NAME: Record<string, string> = {
-  overall: 'Overall', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', botany: 'Botany', zoology: 'Zoology', maths: 'Maths',
-  varc: 'VARC', dilr: 'DILR', qa: 'QA', gs: 'GS Paper 1', csat: 'CSAT', gat: 'GAT', gk: 'GK', ca: 'Current affairs / GK', legal: 'Legal reasoning', logical: 'Logical reasoning', quant: 'Quantitative',
-  ds: 'Data structures', toc: 'Theory of computation', os: 'Operating systems', dbms: 'DBMS', coa: 'Computer architecture', edc: 'EDC', engg_maths: 'Engg. maths', engg_mechanics: 'Engg. mechanics',
-  nat: 'NAT', msq: 'MSQ', mcq: 'MCQ',
-}
-/** Column heading for a difficulty section id: a known name, else the id with spaces ("part_a" -> "Part a" -> "Part A" for single letters). */
-const colName = (id: string) => COL_NAME[id] ?? id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/ ([a-c])$/, (_, l) => ` ${l.toUpperCase()}`)
 /** Year x section: five pips for the level and its words, so colour is never the only signal. Where sources are two steps apart the cell says so instead of picking one. Every source's own words sit in the list underneath. */
 export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
   const g = difficultyGrid(claims)
@@ -243,7 +235,7 @@ export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
     <>
       <div className="an-heat-wrap" tabIndex={0} role="region" aria-label="Difficulty by year and section, scrolls sideways">
         <table className="an-table an-diff">
-          <thead><tr><th scope="col">Year</th>{g.cols.map((c) => <th key={c} scope="col">{colName(c)}</th>)}</tr></thead>
+          <thead><tr><th scope="col">Year</th>{g.cols.map((c) => <th key={c} scope="col">{sectionLabel(c)}</th>)}</tr></thead>
           <tbody>
             {[...g.years].reverse().map((y) => (
               <tr key={y}>
@@ -267,5 +259,26 @@ export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
         </table>
       </div>
     </>
+  )
+}
+
+const KIND_LABEL: Record<Insight['kind'], string> = {
+  concentration: 'Where the marks are', mustdo: 'Must-do', rising: 'Rising', falling: 'Falling', hotspot: 'Biggest topic', latest: 'Latest paper', volatile: 'Unpredictable',
+  overdue: 'Overdue', difficulty: 'Difficulty', balance: 'Subject balance', tail: 'The long tail',
+}
+/** A grid of finding cards: a label, a big figure, a one-line headline, the explanation, and links to the chapters it names. */
+export function InsightCards({ items, exam }: { items: Insight[]; exam: string }) {
+  return (
+    <ul className="an-ins-grid">
+      {items.map((it, i) => (
+        <li key={it.kind + i} className={`an-ins ${it.tone}`}>
+          <span className="an-ins-k">{KIND_LABEL[it.kind]}</span>
+          <b className="an-ins-fig">{it.figure}</b>
+          <h3>{it.title}</h3>
+          <p>{it.body}</p>
+          {it.links.length > 0 && <span className="an-ins-links">{it.links.map((l) => <Link key={l.key} to={`/analysis/${exam}/${l.key}`}>{l.name} →</Link>)}</span>}
+        </li>
+      ))}
+    </ul>
   )
 }

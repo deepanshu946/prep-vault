@@ -176,20 +176,181 @@ export function breadth(d: AnalysisDoc, key: string) {
   return { asked, all }
 }
 
-/** A few plain sentences about the exam; each one is a fact read off the rows, so they never overclaim. */
-export function insights(d: AnalysisDoc, rows = chapterRows(d)): string[] {
-  const out: string[] = []
-  const yrs = years(d)
+/** Heading for a difficulty section id: a known name, else the id with spaces ("part_a" -> "Part A"). */
+const SECTION_NAME: Record<string, string> = {
+  overall: 'Overall', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology', botany: 'Botany', zoology: 'Zoology', maths: 'Maths',
+  varc: 'VARC', dilr: 'DILR', qa: 'QA', gs: 'GS Paper 1', csat: 'CSAT', gat: 'GAT', gk: 'GK', ca: 'Current affairs / GK', legal: 'Legal reasoning', logical: 'Logical reasoning', quant: 'Quantitative',
+  ds: 'Data structures', toc: 'Theory of computation', os: 'Operating systems', dbms: 'DBMS', coa: 'Computer architecture', edc: 'EDC', engg_maths: 'Engg. maths', engg_mechanics: 'Engg. mechanics',
+  nat: 'NAT', msq: 'MSQ', mcq: 'MCQ',
+}
+export const sectionLabel = (id: string) => SECTION_NAME[id] ?? id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/ ([a-c])$/, (_, l) => ` ${l.toUpperCase()}`)
+
+export interface Insight {
+  kind: 'concentration' | 'mustdo' | 'rising' | 'falling' | 'hotspot' | 'latest' | 'volatile' | 'overdue' | 'difficulty' | 'balance' | 'tail'
+  /** the headline number or word, shown large */ figure: string
+  title: string; body: string
+  tone: 'info' | 'ok' | 'bad' | 'warn'
+  /** chapters the card talks about, so the page can link them */ links: { key: string; name: string }[]
+}
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0)
+const p1 = (x: number) => `${(x * 100).toFixed(1)}%`
+const p0 = (x: number) => `${Math.round(x * 100)}%`
+const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+/** First `k` names, then "and N more" when there are more. */
+const names = (xs: string[], k = 3) => (xs.length > k ? `${xs.slice(0, k).join(', ')} and ${xs.length - k} more` : list(xs))
+const plural = (noun: string, n: number) => (n === 1 ? noun : `${noun}s`)
+/** Average of the earlier half and of the later half of a series (nulls dropped); needs at least 4 points. */
+function halves(series: (number | null)[]): { early: number; late: number } | null {
+  const v = series.filter((x): x is number => x != null)
+  if (v.length < 4) return null
+  const h = Math.floor(v.length / 2)
+  return { early: mean(v.slice(0, h)), late: mean(v.slice(-h)) }
+}
+
+/**
+ * Plain-language findings read off the numbers, each with a headline figure and the chapters it is about. Nothing here predicts: it says what happened.
+ * A card appears only when its data is solid enough (enough papers, a real gap), so a short list is normal. `noun` is "chapter" or "subject"; `unit` is "questions" or "marks".
+ */
+export function insightCards(d: AnalysisDoc, rows: ChapterRow[], o: { noun: string; unit: string; count?: string; scoped?: boolean }): Insight[] {
+  const out: Insight[] = []
+  const n = rows.length
+  if (!n) return out
+  const { noun, unit } = o
+  const count = o.count ?? 'questions'
+  const nouns = `${noun}s`
+  const yrs = years(d), L = yrs[yrs.length - 1]
+  const link = (rs: ChapterRow[]) => rs.map((r) => ({ key: r.key, name: r.name }))
   const byShare = [...rows].sort((a, b) => b.share - a.share)
-  const top = byShare[0]
-  if (top) out.push(`${top.name} carries the most marks (${(top.share * 100).toFixed(1)}%) and appears in ${Math.round(top.appear * top.papers)} of ${top.papers} papers.`)
-  const must = rows.filter((r) => r.tier === 'must')
-  if (must.length) out.push(`${must.length} chapter${must.length > 1 ? 's' : ''} appear${must.length > 1 ? '' : 's'} almost every year and carry real weight: ${must.slice(0, 3).map((r) => r.name).join(', ')}${must.length > 3 ? ` and ${must.length - 3} more` : ''}.`)
-  const rising = rows.filter((r) => r.trend === 'rising').sort((a, b) => b.share - a.share)[0]
-  const falling = rows.filter((r) => r.trend === 'falling').sort((a, b) => b.share - a.share)[0]
-  if (rising) out.push(`${rising.name} is gaining weight over ${yrs[0]}-${yrs[yrs.length - 1]}.`)
-  else if (falling) out.push(`${falling.name} is losing weight over ${yrs[0]}-${yrs[yrs.length - 1]}.`)
-  return out.slice(0, 3)
+  const sameSubject = new Set(rows.map((r) => r.subject)).size === 1
+  const scope = sameSubject && d.mode === 'pyq' ? `${rows[0].subjectName}${rows[0].subjectName.endsWith('s') ? "'" : "'s"}` : "the paper's"
+  const norm = rows.reduce((s, r) => s + r.share, 0) || 1 // a chapter's share is within its own paper; with several papers (UPSC GS + CSAT) the shares add to more than 1
+  const past = d.mode === 'pyq'
+
+  // 1. how concentrated the marks are
+  if (n >= 6) {
+    const p = pareto(rows), k50 = p.at(0.5), k80 = p.at(0.8), tight = k80 / n <= 0.45
+    out.push({
+      kind: 'concentration', tone: 'info', figure: `${k80} of ${n}`, title: tight ? `A short list carries 80% of the ${unit}` : `The ${unit} are spread wide`,
+      body: `The ${k50} heaviest ${nouns} carry half of all ${unit}, and ${k80} of the ${n} carry 80%. ${tight ? 'Starting there pays off fastest.' : 'No small group dominates, so broad coverage matters more than a short list.'}`,
+      links: link(p.sorted.slice(0, 3)),
+    })
+  }
+
+  // 2. chapters that are both heavy and regular
+  const must = byShare.filter((r) => r.tier === 'must')
+  if (must.length) {
+    out.push({
+      kind: 'mustdo', tone: 'ok', figure: String(must.length), title: `${must.length} ${plural(noun, must.length)} you cannot skip`,
+      body: `${names(must.map((r) => r.name))} ${must.length === 1 ? 'is' : 'are'} asked in almost every paper and carry real weight: together ${p1(must.reduce((s, r) => s + r.share, 0) / norm)} of all ${unit}.`,
+      links: link(must.slice(0, 3)),
+    })
+  }
+
+  // 3. who gained and who lost: early half of the years against the later half
+  const moved = rows.map((r) => ({ r, h: halves(r.series) })).filter((x): x is { r: ChapterRow; h: { early: number; late: number } } => !!x.h && x.r.share >= (byShare[Math.floor(n / 2)]?.share ?? 0))
+  const up = moved.filter((x) => x.r.trend === 'rising').sort((a, b) => b.h.late - b.h.early - (a.h.late - a.h.early))[0]
+  const down = moved.filter((x) => x.r.trend === 'falling').sort((a, b) => a.h.late - a.h.early - (b.h.late - b.h.early))[0]
+  if (up) out.push({ kind: 'rising', tone: 'ok', figure: `+${((up.h.late - up.h.early) * 100).toFixed(1)} pts`, title: `${up.r.name} is gaining ground`, body: `It made up ${p1(up.h.early)} of ${scope} ${unit} in the earlier papers and ${p1(up.h.late)} in the recent ones.`, links: link([up.r]) })
+  if (down) out.push({ kind: 'falling', tone: 'bad', figure: `${((down.h.late - down.h.early) * 100).toFixed(1)} pts`, title: `${down.r.name} is losing ground`, body: `It made up ${p1(down.h.early)} of ${scope} ${unit} in the earlier papers and ${p1(down.h.late)} in the recent ones.`, links: link([down.r]) })
+
+  // 4. the single biggest topic (needs subtopic tags)
+  if (past) {
+    const tops = topSubtopics(d, 5), t = tops[0]
+    if (t && t.n >= 5) {
+      const row = rows.find((r) => r.key === t.chapter)
+      out.push({
+        kind: 'hotspot', tone: 'info', figure: p1(t.share), title: `The biggest single topic: ${t.name}`,
+        body: `${t.name}, inside ${t.chapterName}, produced ${t.n} questions: more than any other subtopic. The five biggest subtopics together make up ${p1(tops.reduce((s, x) => s + x.share, 0))} of everything asked.`,
+        links: row ? link([row]) : [],
+      })
+    }
+  }
+
+  // 5. what the latest year leaned on, or dropped, compared with the usual
+  if (past && yrs.length >= 4) {
+    const diffs = rows.map((r) => {
+      const np = papersIn(d, r.subject, L).length
+      if (!np) return null
+      const now = (d.chapters[r.key].y[L]?.[0] ?? 0) / np
+      return { r, now, usual: r.avgQ, diff: now - r.avgQ }
+    }).filter((x): x is { r: ChapterRow; now: number; usual: number; diff: number } => !!x)
+    const surge = diffs.filter((x) => x.diff >= 2 && x.now >= x.usual * 1.5).sort((a, b) => b.diff - a.diff)[0]
+    const drop = diffs.filter((x) => x.usual >= 3 && x.now <= x.usual * 0.35).sort((a, b) => a.diff - b.diff)[0]
+    const pick = surge && drop ? (surge.diff >= -drop.diff ? surge : drop) : surge ?? drop
+    if (pick) {
+      const hi = pick === surge, f = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1))
+      out.push({
+        kind: 'latest', tone: hi ? 'warn' : 'info', figure: String(L), title: hi ? `${L} leaned on ${pick.r.name}` : `${pick.r.name} almost vanished in ${L}`,
+        body: `${pick.r.name} had ${f(pick.now)} ${count === 'marks' ? 'marks' : plural('question', pick.now)} in ${L}, against about ${f(Math.round(pick.usual * 10) / 10)} in a usual paper.`, links: link([pick.r]),
+      })
+    }
+  }
+
+  // 6. the least predictable heavy chapter
+  if (past && yrs.length >= 4) {
+    const cand = rows.filter((r) => r.avgQ >= 1.5 && r.papers >= 4).map((r) => {
+      const c = d.chapters[r.key]
+      const per = yrs.map((y) => { const np = papersIn(d, r.subject, y).length; return np ? (c.y[y]?.[0] ?? 0) / np : null }).filter((x): x is number => x != null)
+      const m = mean(per), sd = Math.sqrt(mean(per.map((x) => (x - m) ** 2)))
+      return { r, cv: m ? sd / m : 0, min: Math.min(...per), max: Math.max(...per) }
+    }).sort((a, b) => b.cv - a.cv)[0]
+    if (cand && cand.cv >= 0.5 && cand.max - cand.min >= 3) {
+      const f = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1))
+      out.push({ kind: 'volatile', tone: 'warn', figure: `${f(cand.min)} to ${f(cand.max)}`, title: `${cand.r.name} swings a lot`, body: `Its ${count} per paper ranged from ${f(cand.min)} to ${f(cand.max)} between years, so its average of ${cand.r.avgQ.toFixed(1)} hides big swings. Prepare it fully rather than for the average.`, links: link([cand.r]) })
+    }
+  }
+
+  // 7. regular chapters that have gone quiet
+  const overdue = rows.filter((r) => r.gap >= 2 && r.appear >= 0.5 && r.papers >= 4).sort((a, b) => b.avgQ - a.avgQ)
+  if (overdue.length) {
+    const r = overdue[0]
+    out.push({
+      kind: 'overdue', tone: 'warn', figure: `${r.gap} yrs`, title: `${r.name} has gone quiet`,
+      body: `It was asked in ${Math.round(r.appear * r.papers)} of ${r.papers} papers but not since ${r.last}${overdue.length > 1 ? `, and ${overdue.length - 1} other regular ${plural(noun, overdue.length - 1)} ${overdue.length - 1 === 1 ? 'has' : 'have'} missed ${overdue.length === 2 ? 'the last two years or more' : 'recent years too'}` : ''}. A long gap is not a reason to skip a regular ${noun}.`,
+      links: link(overdue.slice(0, 3)),
+    })
+  }
+
+  // 8. how hard reviewers found each section, and whether papers are getting harder
+  if (d.difficulty) {
+    const g = difficultyGrid(d.difficulty.claims)
+    const secs = g.cols.filter((c) => c !== 'overall').map((c) => {
+      const lv = g.years.map((y) => g.cells[`${y}/${c}`]?.level).filter((x): x is number => x != null)
+      return { c, n: lv.length, avg: mean(lv) }
+    }).filter((x) => x.n >= 3).sort((a, b) => b.avg - a.avg)
+    const ov = g.years.map((y) => g.cells[`${y}/overall`]?.level).filter((x): x is number => x != null)
+    const trend = ov.length >= 4 ? (() => { const h = Math.floor(ov.length / 2), e = mean(ov.slice(0, h)), l = mean(ov.slice(-h)); return { e, l, phrase: l - e >= 0.5 ? 'harder overall than' : e - l >= 0.5 ? 'easier overall than' : 'about as hard overall as' } })() : null
+    const gap = secs.length >= 2 ? secs[0].avg - secs[secs.length - 1].avg : 0
+    const showSecs = gap >= 0.3 && secs[0].avg >= 2.5 // calling a section "toughest" when every section was rated easy would mislead
+    const showTrend = !!trend && trend.phrase !== 'about as hard overall as'
+    if (showSecs || showTrend) {
+      const parts: string[] = []
+      if (showSecs) parts.push(`Reviewers rated ${sectionLabel(secs[0].c)} the hardest section on average (${secs[0].avg.toFixed(1)} out of 5, across ${secs[0].n} papers) and ${sectionLabel(secs[secs.length - 1].c)} the easiest (${secs[secs.length - 1].avg.toFixed(1)}).`)
+      if (showTrend) parts.push(`Recent papers were rated ${trend!.phrase} the earlier ones (${trend!.e.toFixed(1)} then, ${trend!.l.toFixed(1)} now).`)
+      out.push({ kind: 'difficulty', tone: 'info', figure: showSecs ? `${secs[0].avg.toFixed(1)}/5` : `${trend!.l.toFixed(1)}/5`, title: showSecs ? `${sectionLabel(secs[0].c)} is the toughest section` : 'How hard the papers have been', body: parts.join(' '), links: [] })
+    }
+  }
+
+  // 9. which subject is gaining or losing share (whole-exam pages with more than one subject)
+  if (!o.scoped && Object.keys(d.subjects).length > 1 && yrs.length >= 4 && !d.multi && d.papers.every((pp) => Object.keys(d.subjects).every((sb) => (pp.subjects[sb] ?? 0) > 0))) {
+    const sh = subjectShares(d)
+    const mv = Object.keys(d.subjects).map((s) => {
+      const h = halves(sh.map((y) => y.parts.find((p) => p.subject === s)?.share ?? null))
+      return h ? { s, ...h, d: h.late - h.early } : null
+    }).filter((x): x is { s: string; early: number; late: number; d: number } => !!x).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0]
+    if (mv && Math.abs(mv.d) >= 0.02) out.push({ kind: 'balance', tone: mv.d > 0 ? 'ok' : 'bad', figure: `${mv.d > 0 ? '+' : ''}${(mv.d * 100).toFixed(1)} pts`, title: `${d.subjects[mv.s]} is ${mv.d > 0 ? 'gaining' : 'losing'} share`, body: `${d.subjects[mv.s]} supplied ${p0(mv.early)} of the marks in the earlier papers and ${p0(mv.late)} in the recent ones.`, links: [] })
+  }
+
+  // 11. the long tail you can leave for last
+  const rare = rows.filter((r) => r.tier === 'rare')
+  if (rare.length >= 2) {
+    out.push({
+      kind: 'tail', tone: 'info', figure: String(rare.length), title: `${rare.length} ${nouns} hardly ever appear`,
+      body: `${rare.length} of the ${n} ${nouns} were asked in fewer than a quarter of the papers, and together carry only ${p1(rare.reduce((s, r) => s + r.share, 0) / norm)} of all ${unit}. They can wait until the rest is solid.`,
+      links: link([...rare].sort((a, b) => b.share - a.share).slice(0, 2)),
+    })
+  }
+  return out.slice(0, 10)
 }
 
 /** Rectangles filling w x h, one per item, area proportional to value (squarified treemap, Bruls et al.). Items must be sorted largest first. */

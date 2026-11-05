@@ -8,10 +8,10 @@ import { ErrorState, Loading, shortName } from '../components/ui'
 import { get } from '../lib/content'
 import { fetchLearn } from '../lib/learn'
 import {
-  TIER_LABEL, breadth, chapterRows, insights, papersIn, pareto, subjectShares, subtopicRows, subtopicYears, topSubtopics, years,
+  TIER_LABEL, breadth, chapterRows, insightCards, papersIn, pareto, subjectShares, subtopicRows, subtopicYears, topSubtopics, years,
   type AnalysisDoc, type AnalysisIndex, type ChapterRow, type Tier,
 } from '../lib/analysis'
-import { DepthMeter, DifficultyGrid, Heatmap, HBars, ParetoCurve, Spark, StackedYears, SubHeat, TierPill, Treemap, TrendPill, YearBars, pct } from '../components/analysis/charts'
+import { DepthMeter, DifficultyGrid, Heatmap, HBars, InsightCards, ParetoCurve, Spark, StackedYears, SubHeat, TierPill, Treemap, TrendPill, YearBars, pct } from '../components/analysis/charts'
 
 function useLoad<T>(path: string | null) {
   const [state, set] = useState<{ path: string; data?: T; err?: boolean } | null>(null), [tries, setTries] = useState(0)
@@ -169,7 +169,7 @@ export function AnalysisExam() {
   const flat = [...shown].sort((a, b) => order.indexOf(a.subject) - order.indexOf(b.subject) || cmp[sort](a, b))
   const list = showAll || flat.length <= 30 ? flat : flat.slice(0, 30)
   const max = Math.max(...inScope.flatMap((r) => r.series.filter((s): s is number => s != null)), 0.001)
-  const lines = insights(doc, inScope)
+  const cards = doc.multi && !subject ? [] : insightCards(doc, inScope, { noun: web ? 'subject' : 'chapter', unit: web ? W.q : 'marks', count: W.q, scoped: !!subject })
   const byTier = (t: Tier) => inScope.filter((r) => r.tier === t).sort((a, b) => b.share - a.share)
   const rising = inScope.filter((r) => r.trend === 'rising').sort((a, b) => b.share - a.share).slice(0, 6)
   const falling = inScope.filter((r) => r.trend === 'falling').sort((a, b) => b.share - a.share).slice(0, 6)
@@ -194,10 +194,13 @@ export function AnalysisExam() {
       <ModeNote d={doc} />
       <HowToRead d={doc} />
 
-      {lines.length > 0 && (
-        <section className="card pad an-insights" aria-label="Key findings">
-          <h2 className="an-h3">What stands out</h2>
-          <ul>{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
+      {cards.length > 0 && (
+        <section aria-label="What stands out" className="an-stand">
+          <div className="an-stand-head">
+            <h2 className="an-h2">What stands out</h2>
+            <p className="an-sub">The findings that matter most, read straight off the numbers below. Each one links to the {web ? 'subjects' : 'chapters'} it is about.</p>
+          </div>
+          <InsightCards items={cards} exam={exam} />
         </section>
       )}
 
@@ -275,6 +278,14 @@ export function AnalysisExam() {
             {shown.length === 0 && <p className="an-sub">No {web ? 'subject' : 'chapter'} matches this filter.</p>}
           </section>
 
+          <section className="card pad">
+            <div className="an-bar">
+              <div><h2 className="an-h3">Inside one year</h2><p className="an-sub">The ten {unit} that carried the most {W.q} in the year you pick.</p></div>
+              <div className="an-ctl"><select aria-label="Year" value={pickY} onChange={(e) => setYear(+e.target.value)}>{ys.map((y) => <option key={y} value={y}>{y}</option>)}</select></div>
+            </div>
+            {yearRows.length ? <HBars items={yearRows.map((r) => ({ label: r.name, value: doc.chapters[r.key].y[pickY][1], text: web ? `${doc.chapters[r.key].y[pickY][0]} ${W.q}` : `${doc.chapters[r.key].y[pickY][0]} Q · ${doc.chapters[r.key].y[pickY][1]} marks` }))} /> : <p className="an-sub">No paper for this year.</p>}
+          </section>
+
           <section className="an-cols">
             {TIERS.map((t) => (
               <div key={t} className={`card pad an-tier tier-${t}`}>
@@ -300,13 +311,6 @@ export function AnalysisExam() {
             <Movers title="Overdue" sub="Regular, but not seen for 2 or more years." empty="Nothing is overdue." rows={overdue} exam={exam} note={(r) => <small>last {r.last}</small>} />
           </section>
 
-          <section className="card pad">
-            <div className="an-bar">
-              <div><h2 className="an-h3">Inside one year</h2><p className="an-sub">The ten {unit} that carried the most {W.q} in the year you pick.</p></div>
-              <div className="an-ctl"><select aria-label="Year" value={pickY} onChange={(e) => setYear(+e.target.value)}>{ys.map((y) => <option key={y} value={y}>{y}</option>)}</select></div>
-            </div>
-            {yearRows.length ? <HBars items={yearRows.map((r) => ({ label: r.name, value: doc.chapters[r.key].y[pickY][1], text: web ? `${doc.chapters[r.key].y[pickY][0]} ${W.q}` : `${doc.chapters[r.key].y[pickY][0]} Q · ${doc.chapters[r.key].y[pickY][1]} marks` }))} /> : <p className="an-sub">No paper for this year.</p>}
-          </section>
 
         </>
       )}

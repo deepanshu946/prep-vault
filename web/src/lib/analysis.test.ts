@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { askedIn, difficultyGrid, chapterRows, insights, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
+import { askedIn, difficultyGrid, chapterRows, insightCards, pareto, percentiles, slope, subjectShares, subtopicYears, tierOf, topSubtopics, treemap, trendOf, years, type AnalysisDoc } from './analysis'
 
 const paper = (year: number, subjects: Record<string, number>, marks = 100) => ({ id: String(year), year, label: String(year), n: 10, marks, real: 10, partial: false, negative: {}, subjects, sections: [] })
 const ch = (y: Record<number, [number, number]>, np: number) => {
@@ -54,8 +54,6 @@ describe('analysis maths', () => {
   it('sums subject shares to 1 per year and writes at most three facts', () => {
     for (const y of subjectShares(doc)) expect(y.parts.reduce((s, p) => s + p.share, 0)).toBeCloseTo(1)
     expect(years(doc)).toEqual(Y)
-    const lines = insights(doc)
-    expect(lines.length).toBeGreaterThan(0); expect(lines.length).toBeLessThanOrEqual(3)
   })
 })
 
@@ -100,5 +98,23 @@ describe('askedIn', () => {
     expect(askedIn(doc, 's/rare')).toEqual({ asked: 1, of: 5 })
     expect(askedIn(doc, 's/nope')).toBeNull()
     expect(askedIn({ ...doc, mode: 'web' }, 's/steady')).toBeNull()
+  })
+})
+
+describe('insight cards', () => {
+  const cards = insightCards(doc, chapterRows(doc), { noun: 'chapter', unit: 'marks', count: 'questions' })
+  const by = (k: string) => cards.find((c) => c.kind === k)
+  it('says what happened, with a figure, a title and a body on every card', () => {
+    expect(cards.length).toBeGreaterThan(2); expect(cards.length).toBeLessThanOrEqual(10)
+    for (const c of cards) { expect(c.figure).not.toMatch(/NaN|undefined|Infinity/); expect(c.title.length).toBeGreaterThan(5); expect(c.body.length).toBeGreaterThan(20); expect(c.body).not.toMatch(/NaN|undefined/) }
+  })
+  it('finds the gainer, the loser and the long tail in the test paper set', () => {
+    expect(by('rising')?.links[0].name).toBe('Rise'); expect(by('falling')?.links[0].name).toBe('Fall')
+    expect(by('tail')).toBeUndefined() // only one rare chapter: not enough for a "long tail"
+  })
+  it('leaves out cards that need data it does not have', () => {
+    const short = insightCards({ ...doc, papers: doc.papers.slice(0, 3) }, chapterRows({ ...doc, papers: doc.papers.slice(0, 3) }), { noun: 'chapter', unit: 'marks', count: 'questions' })
+    expect(short.find((c) => c.kind === 'volatile' || c.kind === 'latest')).toBeUndefined()
+    expect(insightCards(doc, [], { noun: 'chapter', unit: 'marks', count: 'questions' })).toEqual([])
   })
 })
