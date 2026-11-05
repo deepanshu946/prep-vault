@@ -250,9 +250,8 @@ export function AnalysisExam() {
       {doc.difficulty && !subject && (
         <section className="card pad">
           <h2 className="an-h3">How hard each paper was</h2>
-          <p className="an-sub">What coaching institutes and education sites said about each year and section. These are opinions, not official ratings. A cell marked "Sources differ" means the reviews we read were at least two steps apart, and "Varies" means one paper was rated differently by sitting or shift.</p>
+          <p className="an-sub">How hard each paper was, by year and section, as rated by coaching institutes and education sites. These are opinions, not official ratings. "Mixed" means the ratings we read were at least two steps apart; "Varies" means the paper was rated differently by sitting or shift.</p>
           <DifficultyGrid claims={doc.difficulty.claims} />
-          <p className="an-basis">{doc.difficulty.note}</p>
         </section>
       )}
 

@@ -273,8 +273,8 @@ export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
                     <td key={c}>
                       <span className={`an-lv lv${cell.level}${cell.kind === 'agree' ? '' : cell.kind === 'dispute' ? ' dis' : ' var'}`}>
                         <span className="pips" aria-hidden>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= cell.level ? 'on' : ''} />)}</span>
-                        <b>{cell.kind === 'dispute' ? 'Sources differ' : cell.kind === 'varies' ? 'Varies' : LEVEL_LABEL[cell.level]}</b>
-                        <small>{cell.kind !== 'agree' ? `${LEVEL_LABEL[cell.min]} to ${LEVEL_LABEL[cell.max]}` : `${cell.sources} source${cell.sources === 1 ? '' : 's'}`}</small>
+                        <b>{cell.kind === 'dispute' ? 'Mixed' : cell.kind === 'varies' ? 'Varies' : LEVEL_LABEL[cell.level]}</b>
+                        {cell.kind !== 'agree' && <small>{`${LEVEL_LABEL[cell.min]} to ${LEVEL_LABEL[cell.max]}`}</small>}
                       </span>
                     </td>
                   )
