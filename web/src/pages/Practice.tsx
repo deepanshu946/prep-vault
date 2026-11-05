@@ -11,7 +11,7 @@ import { Select } from '../components/Select'
 import { Md } from '../components/Md'
 import { hasPractice } from '../lib/exams'
 import { LIST_QUERY } from '../lib/viewport'
-import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
+import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName, Loading } from '../components/ui'
 import { FROM_DB, chapterFeed, chapterOf, examsOf, kindOf, loadQuestion, plain, sourceTag, stemPreview, type Feed } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, fmtDur, latestByQ, pct } from '../lib/stats'
@@ -28,7 +28,7 @@ export function PracticeIndex() {
   const targets = useTargets()
   const active = useActiveExam() // with an exam picked, /practice opens it straight away; the tabs there switch between your exams
   useTitle('Chapter-wise practice')
-  if (!index || !data) return null
+  if (!index || !data) return <Loading what="Loading" />
   if (active) return <Navigate to={`/practice/${active}`} replace />
   return (
     <div className="grid" style={{ gap: 18 }}>
@@ -143,7 +143,7 @@ export function PracticeExam() {
   const loc = useLocation()
   const [justUnlocked, setJustUnlocked] = useState<string | null>((loc.state as { justUnlocked?: string } | null)?.justUnlocked ?? null)
   useTitle(index?.taxonomy.exams[exam] ? `${index.taxonomy.exams[exam]} practice` : undefined)
-  if (!index || !data) return null
+  if (!index || !data) return <Loading what="Loading" />
   if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
   return (
     <div className="grid" style={{ gap: 16 }}>
@@ -178,7 +178,7 @@ export function PracticeKind({ kind }: { kind: Kind }) {
   const { exam = '' } = useParams()
   const { index } = useApp()
   useTitle(index?.taxonomy.exams[exam] ? `${index.taxonomy.exams[exam]} ${kind === 'pyq' ? 'previous year papers' : 'question bank'}` : undefined)
-  if (!index) return null
+  if (!index) return <Loading what="Loading" />
   if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
   return (
     <div className="grid" style={{ gap: 16 }}>
@@ -546,7 +546,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     document.getElementById(`qr-${id}`)?.scrollIntoView({ block: 'center', behavior: 'instant' })
   }, [f.q, open?.id, visible])
 
-  if (!index || !data) return null
+  if (!index || !data) return <Loading what="Loading" />
   if (!chs.length) return <Navigate to={exam ? `/practice/${exam}${kind ? `/${kind}` : ''}` : '/practice'} replace />
   const title = sec?.name ?? chs[0].ch.name
   const inCh = f.ch.length ? chs.filter((c) => f.ch.includes(`${c.subject}/${c.ch.id}`)) : chs

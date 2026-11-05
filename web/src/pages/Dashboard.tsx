@@ -3,7 +3,7 @@ import { CountUp } from '../components/CountUp'
 import { Link, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
-import { LineChart, SHORT, examSections, shortName } from '../components/ui'
+import { LineChart, SHORT, examSections, shortName, Loading } from '../components/ui'
 import { MockAnalysis } from '../components/MockAnalysis'
 import { TestSeriesAnalysis } from '../components/TestSeriesAnalysis'
 import { StudyPatterns } from '../components/StudyPatterns'
@@ -29,7 +29,7 @@ export function Dashboard() {
   const { data, index } = useApp()
   const focus = useFocus(), activeExam = useActiveExam()
   const [sp, setSp] = useSearchParams()
-  if (!data || !index) return null
+  if (!data || !index) return <Loading what="Loading" />
   const tax = index.taxonomy, now = Date.now()
   // view: 'all' or one exam id. ?exam= wins, else the focus exam, else everything.
   const param = sp.get('exam')

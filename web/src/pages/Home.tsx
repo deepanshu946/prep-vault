@@ -7,7 +7,7 @@ import { GoalCard, RevisionCard } from '../components/StudyCards'
 import { Empty } from '../components/Illustrations'
 import { BookmarksCard } from '../components/BookmarksCard'
 import { CutoffCard, DatesCard, MostAskedCard } from '../components/HomeExam'
-import { Bar, examSections, shortName } from '../components/ui'
+import { Bar, examSections, shortName, Loading } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 import { FREE_MOCKS_PER_EXAM, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
@@ -76,7 +76,7 @@ const SAMPLES: Sample[] = [
 export function Home() {
   const { data, index } = useApp()
   const focus = useFocus()
-  if (!data || !index) return null
+  if (!data || !index) return <Loading what="Loading" />
   return focus.length ? <FocusHome /> : <NewHome index={index} />
 }
 

@@ -28,7 +28,7 @@ export function Results() {
     else if (s) loadFile(s.file).then(setDoc)
   }, [s?.id])
 
-  if (!data || !index) return null
+  if (!data || !index) return <Loading what="Loading" />
   if (!s || !s.submittedAt) return <p className="muted">Result not found. <Link to="/mocks">Back to mock tests</Link> or <Link to="/tests">the test series</Link></p>
   if (!doc) return <Loading what="Scoring" />
   if (doc.questions.some((q) => q.locked)) // the trial ended or this paper was never bought: the server sends stubs, so there is nothing to score or review

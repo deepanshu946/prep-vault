@@ -76,4 +76,21 @@ function adminReview(): Plugin {
 
 // KaTeX + markdown make the main chunk ~750 kB (230 kB gzipped); fine for this app.
 // Dev: /api is the Worker; run `npx wrangler dev` (port 8787) next to `npm run dev`.
-export default defineConfig({ plugins: [react(), adminReview()], build: { chunkSizeWarningLimit: 1000 }, server: { proxy: { '/api': 'http://localhost:8787' } } })
+/** PostCSS: every rule that uses :hover moves into @media (hover:hover), so on a phone a tapped card or button never stays stuck in its hover look. Source order is unchanged. */
+const hoverOnly = () => ({
+  postcssPlugin: 'hover-only',
+  Rule(rule: any, { AtRule }: any) {
+    for (let p = rule.parent; p; p = p.parent) {
+      if (p.type === 'atrule' && (/hover\s*:\s*hover/.test(p.params ?? '') || /keyframes$/.test(p.name))) return // already guarded, or an animation step
+    }
+    const sels: string[] = rule.selectors
+    const hov = sels.filter((s) => s.includes(':hover')), rest = sels.filter((s) => !s.includes(':hover'))
+    if (!hov.length) return
+    const at = new AtRule({ name: 'media', params: '(hover:hover)' })
+    at.append(rule.clone({ selectors: hov }))
+    if (rest.length) { rule.selectors = rest; rule.after(at) } else rule.replaceWith(at)
+  },
+})
+hoverOnly.postcss = true
+
+export default defineConfig({ plugins: [react(), adminReview()], css: { postcss: { plugins: [hoverOnly()] } }, build: { chunkSizeWarningLimit: 1000 }, server: { proxy: { '/api': 'http://localhost:8787' } } })

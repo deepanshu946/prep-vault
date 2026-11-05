@@ -2577,3 +2577,26 @@ a{text-underline-offset:3px}
   .tree details[open]::details-content{block-size:auto}
 }
 .countup{font-variant-numeric:tabular-nums}
+
+/* ---- screen polish (Practice, mock, dialogs, results): soft state changes and better touch behaviour; nothing here moves layout ---- */
+button,[role="button"],a,summary,.chip,.opt,.pb,.qrow{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:700px){
+  /* 16px text: a smaller size makes iPhones zoom the page in when a field is tapped */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),select,textarea{font-size:16px}
+}
+.modal,.sheet{overscroll-behavior:contain}
+.opt:active:not([disabled]){transform:scale(.99)} .qrow:active{background:var(--surface-2)}
+.pb{transition:background-color .15s,border-color .15s,color .15s,transform .1s} .pb:active{transform:scale(.94)}
+.track>i{transform-origin:left}
+@media (prefers-reduced-motion:no-preference){
+  /* a dialog on a desktop screen fades and settles in (on a phone it is a bottom sheet and already slides up) */
+  .modal-back{animation:fadein .15s ease both}
+  @media (min-width:701px){.modal{animation:mpop .2s var(--ease) both} @keyframes mpop{from{opacity:0;transform:translateY(8px) scale(.985)}}}
+  /* the verdict and the explanation appear softly after an answer instead of snapping in */
+  .verdict,.sol{animation:selin .2s var(--ease) both}
+  /* the last minutes: the timer breathes gently, no flashing */
+  .timer .t.low{animation:mlow 2s ease-in-out infinite} @keyframes mlow{50%{opacity:.7}}
+  .track>i{animation:mfill .5s var(--ease) backwards}
+  .fgroup::details-content,.faq details::details-content{block-size:0;overflow:clip;transition:block-size .22s var(--ease),content-visibility .22s allow-discrete}
+  .fgroup[open]::details-content,.faq details[open]::details-content{block-size:auto}
+}
