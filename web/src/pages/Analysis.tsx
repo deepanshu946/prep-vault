@@ -5,6 +5,7 @@ import { useSticky } from '../lib/tabMemory'
 import { useTitle } from '../lib/useTitle'
 import { useApp, useFocus } from '../state'
 import { StudySwitch } from '../components/StudySwitch'
+import { useReveal } from '../lib/useInView'
 import { ErrorState, Loading, shortName } from '../components/ui'
 import { get } from '../lib/content'
 import { fetchLearn } from '../lib/learn'
@@ -63,6 +64,7 @@ function Basis({ d }: { d: AnalysisDoc }) {
 /* ------------------------------------------------------------------ hub */
 
 export function AnalysisHub() {
+  const reveal = useReveal()
   useTitle('Analysis')
   const { index } = useApp()
   const focus = useFocus()
@@ -85,7 +87,7 @@ export function AnalysisHub() {
     </Link>
   )
   return (
-    <div className="an">
+    <div className="an" ref={reveal}>
       <StudySwitch cur="analysis" />
       <header className="page-head">
         <p className="eyebrow">Analysis</p>
@@ -121,6 +123,7 @@ function useAnalysisDoc(exam?: string) {
 
 /** /analysis/:exam and /analysis/:exam/:subject: the whole exam, or one subject of it. */
 export function AnalysisExam() {
+  const reveal = useReveal()
   const { exam, subject } = useParams()
   const { index } = useApp()
   const { doc, rows: all, err, retry } = useAnalysisDoc(exam)
@@ -167,7 +170,7 @@ export function AnalysisExam() {
   const start = par.sorted.slice(0, par.at(0.5))
 
   return (
-    <div className="an">
+    <div className="an" ref={reveal}>
       <StudySwitch cur="analysis" />
       <Crumbs items={[{ to: '/analysis', label: 'Analysis' }, ...(subject ? [{ to: `/analysis/${exam}`, label: name }, { label: doc.subjects[subject] }] : [{ label: name }])]} />
       <header className="page-head">
@@ -335,6 +338,7 @@ function Movers({ title, sub, empty, rows, exam, note }: { title: string; sub?: 
 /* --------------------------------------------------------- chapter page */
 
 export function AnalysisChapter() {
+  const reveal = useReveal()
   const { exam, subject, chapter } = useParams()
   const { index } = useApp()
   const { doc, rows, err, retry } = useAnalysisDoc(exam)
@@ -358,7 +362,7 @@ export function AnalysisChapter() {
   const crumbs = [{ to: '/analysis', label: 'Analysis' }, { to: `/analysis/${exam}`, label: name }, ...(web ? [] : [{ to: `/analysis/${exam}/${row.subject}`, label: row.subjectName }]), { label: row.name }]
   const lastSeen = row.last ? `last asked in ${row.last}` : ''
   return (
-    <div className="an">
+    <div className="an" ref={reveal}>
       <Crumbs items={crumbs} />
       <header className="page-head">
         <p className="eyebrow">{name}{web ? '' : ` · ${row.subjectName}`}</p>

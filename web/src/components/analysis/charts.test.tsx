@@ -36,4 +36,10 @@ describe('analysis charts', () => {
     expect(renderToStaticMarkup(<ParetoCurve rows={[{ name: 'A', share: 1 }]} at={() => 1} />)).toBe('')
     expect(renderToStaticMarkup(<SubHeat years={[2022, 2023]} rows={[{ id: 'a', name: 'a-b', n: 3, byYear: [1, 2] }]} />)).toContain('a-b')
   })
+  it('always carries the final bar sizes in the markup, so print and reduced motion never see an empty chart', () => {
+    const hb = renderToStaticMarkup(<HBars items={[{ label: 'a', value: 4, text: '4' }, { label: 'b', value: 2, text: '2' }]} />)
+    expect(hb).toContain('--w:100%'); expect(hb).toContain('--w:50%')
+    const yb = renderToStaticMarkup(<YearBars years={[2020, 2021]} values={[3, 6]} unit="q" label="l" />)
+    expect(yb).toContain('--h:100%'); expect(yb).toContain('--h:50%')
+  })
 })

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { DEPTH_LABEL, LEVEL_LABEL, sectionLabel, type Insight, TIER_LABEL, TREND_LABEL, difficultyGrid, treemap, type ChapterRow, type Depth, type DifficultyClaim, type Tier, type Trend } from '../../lib/analysis'
 import { usePhone } from '../../lib/viewport'
+import { reducedMotion, useInView } from '../../lib/useInView'
 
 /** Subject colours come from the theme tokens, so every theme and both modes stay readable; extra subjects share one neutral. */
 const SUBJ = ['var(--accent)', 'var(--ok)', 'var(--warn)', 'var(--review)', 'var(--eosin)', 'var(--bad)']
@@ -37,14 +38,15 @@ export function Spark({ values, w = 92, h = 28, label }: { values: (number | nul
 export function YearBars({ years, values, unit, label }: { years: number[]; values: (number | null)[]; unit: string; label: string }) {
   const max = Math.max(...values.map((v) => v ?? 0), 1)
   const dense = years.length > 12 // too many bars for a value on each: values stay in the tooltip, years show every other one
+  const [ref, seen] = useInView<HTMLDivElement>()
   return (
-    <div className={`an-yb${dense ? ' dense' : ''}`} role="img" aria-label={label}>
+    <div ref={ref} className={`an-yb${dense ? ' dense' : ''}${seen ? ' in' : ''}`} role="img" aria-label={label}>
       {years.map((y, i) => {
         const v = values[i]
         return (
           <div key={y} className="an-yb-col" title={v == null ? `${y}: no paper` : `${y}: ${v} ${unit}`}>
             <span className="an-yb-v">{dense ? '' : v ?? ''}</span>
-            <span className="an-yb-bar"><i style={{ height: `${v ? Math.max(6, (v / max) * 100) : 0}%` }} className={v === 0 ? 'zero' : ''} /></span>
+            <span className="an-yb-bar"><i style={{ '--h': `${v ? Math.max(6, (v / max) * 100) : 0}%`, '--i': Math.min(i, 14) } as React.CSSProperties} className={v === 0 ? 'zero' : ''} /></span>
             <span className="an-yb-y">{!dense || i % 2 === 0 ? String(y).slice(-2) : ''}</span>
           </div>
         )
@@ -56,12 +58,13 @@ export function YearBars({ years, values, unit, label }: { years: number[]; valu
 /** Horizontal bars, widest first; `text` is the right-hand figure. */
 export function HBars({ items }: { items: { label: string; value: number; text: string }[] }) {
   const max = Math.max(...items.map((i) => i.value), 1e-9)
+  const [ref, seen] = useInView<HTMLUListElement>()
   return (
-    <ul className="an-hb">
-      {items.map((i) => (
-        <li key={i.label}>
+    <ul ref={ref} className={`an-hb${seen ? ' in' : ''}`}>
+      {items.map((i, k) => (
+        <li key={i.label} style={{ '--i': Math.min(k, 12) } as React.CSSProperties}>
           <span className="an-hb-l" title={i.label}>{i.label}</span>
-          <span className="an-hb-t"><i style={{ width: `${(i.value / max) * 100}%` }} /></span>
+          <span className="an-hb-t"><i style={{ '--w': `${(i.value / max) * 100}%` } as React.CSSProperties} /></span>
           <span className="an-hb-v">{i.text}</span>
         </li>
       ))}
@@ -71,11 +74,12 @@ export function HBars({ items }: { items: { label: string; value: number; text: 
 
 /** Each year a 100% bar split by subject, with the percentages readable in a table for screen readers. */
 export function StackedYears({ rows, order, names }: { rows: { year: number; parts: { subject: string; share: number }[] }[]; order: string[]; names: Record<string, string> }) {
+  const [ref, seen] = useInView<HTMLDivElement>()
   return (
-    <div className="an-stack">
+    <div ref={ref} className={`an-stack${seen ? ' in' : ''}`}>
       <ul className="an-legend">{order.map((s) => <li key={s}><i style={{ background: subjectColour(order, s) }} />{names[s] ?? s}</li>)}</ul>
-      {rows.map((r) => (
-        <div key={r.year} className="an-stack-row">
+      {rows.map((r, k) => (
+        <div key={r.year} className="an-stack-row" style={{ '--i': Math.min(k, 10) } as React.CSSProperties}>
           <span className="an-stack-y">{r.year}</span>
           <span className="an-stack-bar" role="img" aria-label={`${r.year}: ${r.parts.map((p) => `${names[p.subject] ?? p.subject} ${pct(p.share, 0)}`).join(', ')}`}>
             {r.parts.filter((p) => p.share > 0).map((p) => (
@@ -139,7 +143,9 @@ export function Heatmap({ rows, years, counts, exam, order, names, max, noLink }
 /** "Importance map": every chapter is a tile whose area is its share of marks, coloured by subject. The tint is capped so the ink on top stays readable in every theme. */
 export function Treemap({ items, exam, order }: { items: { key: string; name: string; subject: string; value: number }[]; exam: string; order: string[] }) {
   const phone = usePhone(), W = 100, H = phone ? 120 : 56
-  const box = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLDivElement | null>(null)
+  const [vref, seen] = useInView<HTMLDivElement>()
+  const setBox = (el: HTMLDivElement | null) => { box.current = el; vref.current = el }
   const [px, setPx] = useState(0) // container width in pixels: one layout unit is px / 100 pixels on both axes
   useEffect(() => {
     const el = box.current
@@ -151,13 +157,13 @@ export function Treemap({ items, exam, order }: { items: { key: string; name: st
   const sorted = [...items].sort((a, b) => b.value - a.value)
   const max = sorted[0]?.value || 1, total = sorted.reduce((s, i) => s + i.value, 0) || 1
   return (
-    <div ref={box} className="an-tm" style={{ aspectRatio: `${W} / ${H}` }} role="list" aria-label="Chapters sized by share of marks">
-      {treemap(sorted, W, H).map((r) => {
+    <div ref={setBox} className={`an-tm${seen ? ' in' : ''}`} style={{ aspectRatio: `${W} / ${H}` }} role="list" aria-label="Chapters sized by share of marks">
+      {treemap(sorted, W, H).map((r, k) => {
         const share = r.value / total, wp = (r.w * px) / 100, hp = (r.h * px) / 100
         const name = wp >= 84 && hp >= 40, both = name && hp >= 58, pctOnly = !name && wp >= 36 && hp >= 22
         return (
           <Link key={r.key} role="listitem" to={`/analysis/${exam}/${r.key}`} className="an-tm-c" title={`${r.name}: ${pct(share)} of marks`} aria-label={`${r.name}, ${pct(share)} of marks`}
-            style={{ left: `${(r.x / W) * 100}%`, top: `${(r.y / H) * 100}%`, width: `${(r.w / W) * 100}%`, height: `${(r.h / H) * 100}%`, '--c': subjectColour(order, r.subject), '--t': `${Math.round(14 + 26 * Math.sqrt(r.value / max))}%` } as React.CSSProperties}>
+            style={{ left: `${(r.x / W) * 100}%`, top: `${(r.y / H) * 100}%`, width: `${(r.w / W) * 100}%`, height: `${(r.h / H) * 100}%`, '--c': subjectColour(order, r.subject), '--t': `${Math.round(14 + 26 * Math.sqrt(r.value / max))}%`, '--i': Math.min(k, 24) } as React.CSSProperties}>
             {name ? <span><b>{r.name}</b>{both && <em>{pct(share)}</em>}</span> : pctOnly ? <span><em>{pct(share, 0)}</em></span> : null}
           </Link>
         )
@@ -180,9 +186,10 @@ export function ParetoCurve({ rows, at, unit = 'chapters' }: { rows: { name: str
   const line = 'M0 100 ' + cum.map((v, i) => `L${cx(i).toFixed(2)} ${Y(v).toFixed(2)}`).join(' ')
   const gap = Math.min(0.18, 0.25 / n * 100 * 0.3), bw = 100 / n
   const marks = [{ k: k50, p: 0.5 }, { k: k80, p: 0.8 }]
+  const [pref, seen] = useInView<HTMLDivElement>()
   const ticks = ((all) => { const kept: number[] = []; for (const t of all) { if (kept.length && cx(t - 1) - cx(kept[kept.length - 1] - 1) < 8) { if (t === n) kept[kept.length - 1] = t; continue } kept.push(t) } return kept })([...new Set([1, k50, k80, n])].sort((a, b) => a - b))
   return (
-    <div className="an-par">
+    <div ref={pref} className={`an-par${seen ? ' in' : ''}`}>
       <div className="an-par-grid">
         <div className="an-par-y" aria-hidden>{[100, 75, 50, 25, 0].map((t) => <span key={t} style={{ top: `${100 - t}%` }}>{t}%</span>)}</div>
         <div className="an-par-plot" role="img" aria-label={`The top ${k50} of ${n} ${unit} carry half the marks and the top ${k80} carry 80 percent.`}>
@@ -287,14 +294,25 @@ const KIND_LABEL: Record<Insight['kind'], string> = {
 }
 /** A grid of finding cards: a label, a big figure, a one-line headline, the explanation, and links to the chapters it names. */
 export function InsightCards({ items, exam }: { items: Insight[]; exam: string }) {
-  const phone = usePhone()
-  const [all, setAll] = useState(false)
-  const shown = phone && !all ? items.slice(0, 4) : items
+  const ref = useRef<HTMLUListElement>(null)
+  const [active, setActive] = useState(0)
+  // on a phone the cards are a swipeable row; the dots follow whichever card is mostly in view
+  useEffect(() => {
+    const ul = ref.current
+    if (!ul || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i)) }, { root: ul, threshold: 0.6 })
+    ul.querySelectorAll('li').forEach((li) => io.observe(li))
+    return () => io.disconnect()
+  }, [items.length])
+  const go = (i: number) => {
+    const ul = ref.current, li = ul?.children[i] as HTMLElement | undefined
+    if (ul && li) ul.scrollTo({ left: li.offsetLeft - parseFloat(getComputedStyle(ul).paddingLeft), behavior: reducedMotion() ? 'auto' : 'smooth' })
+  }
   return (
     <>
-      <ul className="an-ins-grid">
-        {shown.map((it, i) => (
-          <li key={it.kind + i} className={`an-ins ${it.tone}`}>
+      <ul ref={ref} className="an-ins-grid">
+        {items.map((it, i) => (
+          <li key={it.kind + i} data-i={i} className={`an-ins ${it.tone}`} style={{ '--i': i } as React.CSSProperties}>
             <span className="an-ins-k">{KIND_LABEL[it.kind]}</span>
             <b className="an-ins-fig">{it.figure}</b>
             <h3>{it.title}</h3>
@@ -303,7 +321,7 @@ export function InsightCards({ items, exam }: { items: Insight[]; exam: string }
           </li>
         ))}
       </ul>
-      {phone && items.length > 4 && <button type="button" className="btn an-ins-more" onClick={() => setAll(!all)}>{all ? 'Show fewer findings' : `Show all ${items.length} findings`}</button>}
+      <div className="an-dots">{items.map((it, i) => <button key={it.kind + i} type="button" className={i === active ? 'on' : ''} aria-label={`Finding ${i + 1} of ${items.length}`} onClick={() => go(i)} />)}</div>
     </>
   )
 }

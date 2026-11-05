@@ -35,10 +35,10 @@
 .an-cta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap} .an-cta .an-links{margin:0}
 /* year bars */
 .an-yb{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:6px} .an-yb-col{flex:1;min-width:0;max-width:56px;height:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
-.an-yb-v{font:600 11.5px var(--mono);color:var(--muted);height:14px} .an-yb-bar{flex:1;width:100%;display:flex;align-items:flex-end;background:var(--surface-2);border-radius:6px 6px 3px 3px;overflow:hidden} .an-yb-bar i{display:block;width:100%;background:var(--accent);border-radius:6px 6px 0 0;transition:height .5s var(--ease)} .an-yb-y{font:500 11.5px var(--mono);color:var(--faint)}
+.an-yb-v{font:600 11.5px var(--mono);color:var(--muted);height:14px} .an-yb-bar{flex:1;width:100%;display:flex;align-items:flex-end;background:var(--surface-2);border-radius:6px 6px 3px 3px;overflow:hidden} .an-yb-bar i{display:block;width:100%;height:var(--h,0);background:var(--accent);border-radius:6px 6px 0 0} .an-yb-y{font:500 11.5px var(--mono);color:var(--faint)}
 /* horizontal bars */
 .an-hb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px} .an-hb li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;align-items:center;gap:10px;font-size:13.5px}
-.an-hb-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .an-hb-t{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden} .an-hb-t i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .5s var(--ease)} .an-hb-v{font:500 12.5px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.an-hb-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .an-hb-t{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden} .an-hb-t i{display:block;height:100%;width:var(--w,0);background:var(--accent);border-radius:999px} .an-hb-v{font:500 12.5px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
 /* stacked subject bars */
 .an-stack{display:flex;flex-direction:column;gap:7px} .an-legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:0 0 6px;padding:0;font-size:13px} .an-legend li{display:flex;align-items:center;gap:6px} .an-legend i{width:11px;height:11px;border-radius:3px}
 .an-stack-row{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:10px} .an-stack-y{font:500 12.5px var(--mono);color:var(--muted)} .an-stack-bar{display:flex;height:26px;border-radius:7px;overflow:hidden;background:var(--surface-2)} .an-stack-bar i{display:flex;align-items:center;justify-content:center;font:700 11px var(--mono);color:var(--bg);font-style:normal;min-width:0;overflow:hidden}
@@ -140,3 +140,35 @@
 @media (max-width:380px){.an-stats{grid-template-columns:1fr 1fr} .an-par-stats b small{display:none} .an-ins-fig{font-size:23px}}
 
 .an-subjects{align-items:center;margin:-4px 0 0} .an-subjects>span{font:600 13px var(--ui);color:var(--muted)}
+
+/* ---- touch and motion polish ---- */
+.an a,.an button,.an summary{-webkit-tap-highlight-color:transparent}
+.an-heat-wrap,.an-ins-grid,.an-cols,.an-tiers{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+/* a soft shadow on the right edge of a scrolling table while there is more to scroll to (pure CSS, follows the theme) */
+.an-heat-wrap{background:linear-gradient(to left,var(--surface) 30%,transparent) right center/26px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,color-mix(in srgb,var(--ink) 20%,transparent),transparent) right center/12px 100% no-repeat scroll}
+.card-link:active,.an-ins:active,.an .chip:active,.an .btn:active,.an-start li:active{transform:scale(.985);transition:transform .08s}
+.an-dots{display:none}
+.an-yb-bar i,.an-hb-t i,.an-tm-c,.an-par-dot,.an-par-tag{transition-property:height,width,opacity,transform,filter}
+@media (prefers-reduced-motion:no-preference){
+  .an{animation:an-in .45s var(--ease) backwards}
+  @keyframes an-in{from{opacity:0;transform:translateY(10px)}}
+  .an-rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)} .an-rv.in{opacity:1;transform:none}
+  /* charts play once, when they scroll into view */
+  .an-hb-t i{transition:width .8s var(--ease) calc(var(--i,0)*45ms)} .an-hb:not(.in) .an-hb-t i{width:0}
+  .an-yb-bar i{transition:height .7s var(--ease) calc(var(--i,0)*35ms)} .an-yb:not(.in) .an-yb-bar i{height:0}
+  .an-stack-bar{clip-path:inset(0 0 0 0 round 7px);transition:clip-path .9s var(--ease) calc(var(--i,0)*70ms)} .an-stack:not(.in) .an-stack-bar{clip-path:inset(0 100% 0 0 round 7px)}
+  .an-par-plot svg{clip-path:inset(-10px -10px -10px -10px);transition:clip-path 1s var(--ease)} .an-par:not(.in) .an-par-plot svg{clip-path:inset(-10px 100% -10px -10px)}
+  .an-par-dot,.an-par-tag{transition:opacity .45s ease .85s} .an-par:not(.in) .an-par-dot,.an-par:not(.in) .an-par-tag{opacity:0}
+  .an-tm-c{transition:opacity .55s var(--ease) calc(var(--i,0)*18ms),transform .55s var(--ease) calc(var(--i,0)*18ms),filter .15s} .an-tm:not(.in) .an-tm-c{opacity:0;transform:scale(.93)}
+  .an-ins{animation:an-pop .5s var(--ease) backwards;animation-delay:calc(var(--i,0)*60ms)} @keyframes an-pop{from{opacity:0;transform:translateY(12px)}}
+  .an-dots button{transition:width .25s var(--ease),background .25s}
+}
+@media print{.an-rv{opacity:1!important;transform:none!important} .an-hb-t i{width:var(--w)!important} .an-yb-bar i{height:var(--h)!important} .an-stack-bar,.an-par-plot svg{clip-path:none!important} .an-tm-c,.an-par-dot,.an-par-tag{opacity:1!important;transform:none!important}}
+/* phone: findings and tier cards are swipeable rows that snap card by card, with the next card peeking in */
+@media (max-width:700px){
+  .an-ins-grid,.an-cols:not(.two){display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--page-pad);margin-inline:calc(var(--page-pad)*-1);padding:2px var(--page-pad) 6px;scrollbar-width:none}
+  .an-ins-grid::-webkit-scrollbar,.an-cols:not(.two)::-webkit-scrollbar{display:none}
+  .an-ins-grid>li,.an-cols:not(.two)>*{flex:0 0 82%;scroll-snap-align:start}
+  .an-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+  .an-dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:var(--line-2)} .an-dots button.on{width:20px;background:var(--accent)}
+}
