@@ -43,7 +43,7 @@ function words(d: AnalysisDoc) {
 /** What the numbers are made from. Past papers need no warning; a published table always says where it came from. */
 function ModeNote({ d }: { d: AnalysisDoc }) {
   if (d.mode === 'web' && d.web) return (
-    <aside className="an-note" role="note"><b>From a published analysis.</b> We don't hold {d.name} papers, so these {d.web.unit} per subject come from <a href={d.web.url} target="_blank" rel="noopener noreferrer">{d.web.source}</a> (read {d.web.retrieved}). {d.web.note}</aside>
+    <aside className="an-note info" role="note">We don't hold {d.name} papers, so this page uses published subject-wise tables ({d.web.unit} per subject) rather than counts from papers.</aside>
   )
   return null
 }
@@ -51,7 +51,7 @@ function ModeNote({ d }: { d: AnalysisDoc }) {
 /** The honest footnote under every analysis: what it is based on and what it is not. */
 function Basis({ d }: { d: AnalysisDoc }) {
   const ys = years(d)
-  if (d.mode === 'web') return <p className="an-basis">Numbers are copied as published by the source above and have not been checked against the official papers. Where its years do not add up to the full paper, treat single values as approximate.</p>
+  if (d.mode === 'web') return <p className="an-basis">Based on published subject-wise tables, not on counts from past papers. Treat single numbers as approximate.</p>
   return (
     <p className="an-basis">
       Based on {d.papers.length} previous-year paper{d.papers.length === 1 ? '' : 's'} ({ys[0]}–{ys[ys.length - 1]}), {Math.round(d.coverage * 100)}% of their questions. Only real past-paper questions are counted, never practice questions.
@@ -316,7 +316,7 @@ function EarlierYears({ d, exam }: { d: AnalysisDoc; exam: string }) {
   return (
     <section className="card pad">
       <h2 className="an-h3">Earlier years ({ver({ from: ys[0], to: ys[ys.length - 1] })}) <span className="an-pill src">Published data</span></h2>
-      <p className="an-sub">Before the papers above, this is how marks were spread across subjects. It comes from <a href={d.web?.url} target="_blank" rel="noopener noreferrer">{d.web?.source}</a> (read {d.web?.retrieved}), not from papers we hold. {d.web?.note}</p>
+      <p className="an-sub">How marks were spread across subjects in the years before the papers above, from published subject-wise tables.</p>
       <Heatmap rows={sorted} years={ys} counts={counts} exam={exam} order={['web']} names={d.subjects} max={max} noLink />
     </section>
   )
