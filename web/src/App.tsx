@@ -29,7 +29,7 @@ const L = {
   login: () => import('./pages/Login'), mocks: () => import('./pages/Mocks'), exams: () => import('./pages/Exams'),
   unlock: () => import('./pages/Unlock'), practice: () => import('./pages/Practice'), mock: () => import('./pages/Mock'), results: () => import('./pages/Results'),
   tests: () => import('./pages/Tests'), builder: () => import('./pages/TestBuilder'),
-  learn: () => import('./pages/Learn'),
+  learn: () => import('./pages/Learn'), analysis: () => import('./pages/Analysis'),
   dashboard: () => import('./pages/Dashboard'), reports: () => import('./pages/AdminReports'), faq: () => import('./pages/FaqPage'), account: () => import('./pages/Account'), policy: () => import('./pages/Policy'), bookmarks: () => import('./pages/Bookmarks'),
 }
 const page = <M extends Record<string, unknown>, K extends keyof M>(load: () => Promise<M>, name: K) =>
@@ -40,6 +40,7 @@ const PracticeIndex = page(L.practice, 'PracticeIndex'), PracticeKind = page(L.p
 const Results = page(L.results, 'Results'), Dashboard = page(L.dashboard, 'Dashboard'), AdminReports = page(L.reports, 'AdminReports'), FaqPage = page(L.faq, 'FaqPage')
 const Privacy = page(L.policy, 'Privacy'), Terms = page(L.policy, 'Terms'), Refunds = page(L.policy, 'Refunds'), Contact = page(L.policy, 'Contact'), Delivery = page(L.policy, 'Delivery')
 const LearnHub = page(L.learn, 'LearnHub'), LearnView = page(L.learn, 'LearnView')
+const AnalysisHub = page(L.analysis, 'AnalysisHub'), AnalysisExam = page(L.analysis, 'AnalysisExam'), AnalysisChapter = page(L.analysis, 'AnalysisChapter')
 const Tests = page(L.tests, 'Tests'), TestIntro = page(L.tests, 'TestIntro'), TestBuilder = page(L.builder, 'TestBuilder')
 const Bookmarks = page(L.bookmarks, 'Bookmarks'), Account = page(L.account, 'Account'), Purchases = page(L.account, 'Purchases'), Receipt = page(L.account, 'Receipt')
 
@@ -80,6 +81,10 @@ export function App() {
               <Route path="/learn" element={<LearnHub />} />
               <Route path="/learn/:exam" element={<LearnHub />} />
               <Route path="/learn/:exam/:subject/:chapter" element={<LearnView />} />
+              <Route path="/analysis" element={<AnalysisHub />} />
+              <Route path="/analysis/:exam" element={<AnalysisExam />} />
+              <Route path="/analysis/:exam/:subject" element={<AnalysisExam />} />
+              <Route path="/analysis/:exam/:subject/:chapter" element={<AnalysisChapter />} />
               <Route path="/practice" element={<PracticeIndex />} />
               <Route path="/practice/:exam" element={<PracticeExam />} />
               <Route path="/practice/:exam/pyq" element={<PracticeKind kind="pyq" />} />
@@ -348,6 +353,7 @@ function TabBar() {
       <TabLink tab="learn" root="/learn"><svg {...ti}><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 6v13" /></svg><span>Learn</span></TabLink>
       <TabLink tab="practice" root="/practice"><svg {...ti}><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3M4 20h5" /></svg><span>Practice</span></TabLink>
       <TabLink tab={testsTab} root={inTests ? (pathname.startsWith('/tests') ? '/tests' : '/mocks') : testsHome()} className={inTests ? 'active' : ''}><svg {...ti}><circle cx="12" cy="13.5" r="7" /><path d="m9.2 13.6 2 2 3.8-4M10 3h4" /></svg><span>Tests</span></TabLink>
+      <TabLink tab="analysis" root="/analysis"><svg {...ti}><path d="M4 19h16M6 15l4-5 3 3 5-7" /></svg><span>Analysis</span></TabLink>
       <TabLink tab="dashboard" root="/dashboard"><svg {...ti}><path d="M5 20V11M12 20V5M19 20v-7" /></svg><span>Progress</span></TabLink>
     </nav>
   )
@@ -384,6 +390,7 @@ function Shell() {
             <TabLink tab="" root="/" end>Home</TabLink>
             <TabLink tab="learn" root="/learn">Learn</TabLink>
             <TabLink tab="practice" root="/practice">Practice</TabLink>
+            <TabLink tab="analysis" root="/analysis">Analysis</TabLink>
             <TabLink tab="mocks" root="/mocks">Mock tests</TabLink>
             <TabLink tab="tests" root="/tests">Test series</TabLink>
             <TabLink tab="exams" root="/exams">Exams</TabLink>

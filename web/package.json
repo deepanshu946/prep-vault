@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "content": "node scripts/build-content.mjs",
+    "analysis": "node scripts/build-analysis.mjs",
     "themes": "node scripts/themes.mjs",
-    "predev": "npm run themes && npm run content",
+    "predev": "npm run themes && npm run content && npm run analysis",
     "dev": "vite",
-    "prebuild": "npm run themes && node scripts/build-content.mjs --production",
+    "prebuild": "npm run themes && node scripts/build-content.mjs --production && npm run analysis",
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/prerender.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
