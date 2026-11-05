@@ -220,7 +220,7 @@ export function PatternSection({ info, site }: { info: ExamInfo; site?: { title:
             <div>
               <div className="chips" style={{ marginBottom: 12 }}>
                 {pp.duration_min ? <span className="pill">{pp.duration_min} min</span> : null}{pp.total_questions ? <span className="pill">{pp.total_questions} questions</span> : null}{pp.total_marks ? <span className="pill">{pp.total_marks} marks</span> : null}
-                {pp.question_types?.map((t) => <span key={t} className="pill mcq">{t}</span>)}
+                {pp.question_types?.map((t) => <span key={t} className="pill mcq wrap">{t}</span>)}
               </div>
               {!!pp.sections?.length && (
                 <div className="tscroll"><table className="pattern">

@@ -2600,3 +2600,13 @@ button,[role="button"],a,summary,.chip,.opt,.pb,.qrow{touch-action:manipulation;
   .fgroup::details-content,.faq details::details-content{block-size:0;overflow:clip;transition:block-size .22s var(--ease),content-visibility .22s allow-discrete}
   .fgroup[open]::details-content,.faq details[open]::details-content{block-size:auto}
 }
+
+/* ---- stop long content from widening the page (a phone then zooms out and the fixed tab bar runs off the screen) ---- */
+@media (max-width:980px){.detail-grid{grid-template-columns:minmax(0,1fr)}}
+.detail-grid>*,.grid>*{min-width:0}
+.pill.wrap{white-space:normal;overflow-wrap:anywhere;line-height:1.3;max-width:100%;padding:5px 8px}
+#root{overflow-x:clip} /* backstop: a stray wide element is clipped instead of widening the page (on the body it would not help: body overflow moves to the viewport) */
+.chip{max-width:100%}
+.stages .chip,a.chip{white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.35}
+.dash-tabs .chip,.an-tiers .chip,.presets .chip{white-space:nowrap}
+.dsec .btn{max-width:100%;white-space:normal;text-align:center}
