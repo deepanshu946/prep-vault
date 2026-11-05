@@ -241,19 +241,27 @@ export function subtopicYears(d: AnalysisDoc, key: string, limit = 12) {
 }
 
 export const LEVEL_LABEL = ['', 'Easy', 'Easy to moderate', 'Moderate', 'Moderate to difficult', 'Difficult']
-export interface DifficultyCell { level: number; min: number; max: number; n: number; sources: number; disputed: boolean; claims: DifficultyClaim[] }
-/** Year x section grid of what sources say. The level is the average of the claims, rounded; two or more steps apart between sources counts as "disputed" and is shown as such. */
+export interface DifficultyCell {
+  level: number; min: number; max: number; n: number; sources: number
+  /** 'agree': one reading or sources within one step. 'dispute': separate sources two or more steps apart. 'varies': one source whose own sessions/papers/slots differ by two or more steps. */
+  kind: 'agree' | 'dispute' | 'varies'; claims: DifficultyClaim[]
+}
+/** Year x section grid of what sources say. The level is the average of the source averages, rounded. Separate sources two or more steps apart are a "dispute"; a single source whose sessions or papers differ is "varies", never a dispute. */
 export function difficultyGrid(claims: DifficultyClaim[]) {
   const ys = [...new Set(claims.map((c) => c.year))].sort((a, b) => a - b)
-  const subjects = ['overall', ...['physics', 'chemistry', 'biology', 'botany', 'zoology', 'maths', 'math'].filter((s) => claims.some((c) => c.subject === s))]
-  const other = [...new Set(claims.map((c) => c.subject))].filter((s) => !subjects.includes(s))
-  const cols = [...subjects, ...other]
+  const cols: string[] = ['overall']
+  for (const c of claims) if (!cols.includes(c.subject)) cols.push(c.subject)
   const cells: Record<string, DifficultyCell> = {}
   for (const y of ys) for (const s of cols) {
     const cs = claims.filter((c) => c.year === y && c.subject === s)
     if (!cs.length) continue
-    const lv = cs.map((c) => c.level), mean = lv.reduce((a, b) => a + b, 0) / lv.length
-    cells[`${y}/${s}`] = { level: Math.round(mean), min: Math.min(...lv), max: Math.max(...lv), n: cs.length, sources: new Set(cs.map((c) => c.source)).size, disputed: Math.max(...lv) - Math.min(...lv) >= 2, claims: cs }
+    const bySource = new Map<string, number[]>()
+    for (const c of cs) bySource.set(c.source, [...(bySource.get(c.source) ?? []), c.level])
+    const means = [...bySource.values()].map((l) => l.reduce((a, b) => a + b, 0) / l.length)
+    const mean = means.reduce((a, b) => a + b, 0) / means.length
+    const lv = cs.map((c) => c.level)
+    const kind = bySource.size > 1 && Math.max(...means) - Math.min(...means) >= 2 ? 'dispute' : bySource.size === 1 && Math.max(...lv) - Math.min(...lv) >= 2 ? 'varies' : 'agree'
+    cells[`${y}/${s}`] = { level: Math.round(mean), min: Math.min(...lv), max: Math.max(...lv), n: cs.length, sources: bySource.size, kind, claims: cs }
   }
   return { years: ys, cols, cells }
 }

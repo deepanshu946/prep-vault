@@ -207,10 +207,10 @@ export function DifficultyGrid({ claims }: { claims: DifficultyClaim[] }) {
                   if (!cell) return <td key={c} className="an-diff-na">–</td>
                   return (
                     <td key={c} title={cell.claims.map((x) => `${x.source}: ${x.quote}`).join('\n')}>
-                      <span className={`an-lv lv${cell.level}${cell.disputed ? ' dis' : ''}`}>
+                      <span className={`an-lv lv${cell.level}${cell.kind === 'agree' ? '' : cell.kind === 'dispute' ? ' dis' : ' var'}`}>
                         <span className="pips" aria-hidden>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= cell.level ? 'on' : ''} />)}</span>
-                        <b>{cell.disputed ? 'Sources differ' : LEVEL_LABEL[cell.level]}</b>
-                        <small>{cell.disputed ? `${LEVEL_LABEL[cell.min]} to ${LEVEL_LABEL[cell.max]}` : `${cell.sources} source${cell.sources === 1 ? '' : 's'}`}</small>
+                        <b>{cell.kind === 'dispute' ? 'Sources differ' : cell.kind === 'varies' ? 'Varies' : LEVEL_LABEL[cell.level]}</b>
+                        <small>{cell.kind !== 'agree' ? `${LEVEL_LABEL[cell.min]} to ${LEVEL_LABEL[cell.max]}` : `${cell.sources} source${cell.sources === 1 ? '' : 's'}`}</small>
                       </span>
                     </td>
                   )

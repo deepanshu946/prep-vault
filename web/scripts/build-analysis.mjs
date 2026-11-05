@@ -137,7 +137,11 @@ for (const abs of jsonIn(path.join(SRC, 'analysis_web', 'earlier'))) {
 for (const abs of jsonIn(path.join(SRC, 'analysis_web', 'difficulty'))) {
   const dfc = JSON.parse(fs.readFileSync(abs, 'utf8'))
   const file = path.join(DST, `${dfc.exam}.json`)
-  if (!fs.existsSync(file)) { errors.push(`difficulty: ${dfc.exam} has no analysis page`); continue }
+  if (!fs.existsSync(file)) {
+    // an exam still waiting for papers keeps its difficulty file for later; an exam id that exists nowhere is a typo
+    if (index.coming.some((c) => c.exam === dfc.exam) || tax.exams[dfc.exam]) { console.log(`difficulty: ${dfc.exam} has no page yet, ${dfc.claims.length} claims kept for later`); continue }
+    errors.push(`difficulty: unknown exam ${dfc.exam}`); continue
+  }
   const bad = dfc.claims.filter((c) => !(c.level >= 1 && c.level <= 5) || !c.source || !c.url || !c.quote)
   if (bad.length) { errors.push(`difficulty ${dfc.exam}: ${bad.length} claims lack level/source/url/quote`); continue }
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'))

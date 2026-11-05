@@ -85,9 +85,12 @@ describe('difficulty grid', () => {
   it('averages claims per year and section and flags sources that are two or more steps apart', () => {
     const g = difficultyGrid([c(2024, 'physics', 5, 'A'), c(2024, 'physics', 1, 'B'), c(2024, 'chemistry', 2, 'A'), c(2024, 'chemistry', 3, 'B'), c(2023, 'overall', 3, 'A')])
     expect(g.years).toEqual([2023, 2024]); expect(g.cols[0]).toBe('overall')
-    expect(g.cells['2024/physics']).toMatchObject({ level: 3, disputed: true, sources: 2 })
-    expect(g.cells['2024/chemistry']).toMatchObject({ level: 3, disputed: false })
+    expect(g.cells['2024/physics']).toMatchObject({ level: 3, kind: 'dispute', sources: 2 })
+    expect(g.cells['2024/chemistry']).toMatchObject({ level: 3, kind: 'agree' })
     expect(g.cells['2023/physics']).toBeUndefined()
+    // one source whose own sessions differ is 'varies', not a dispute between sources
+    const v = difficultyGrid([c(2025, 'maths', 5, 'A'), c(2025, 'maths', 2, 'A')])
+    expect(v.cells['2025/maths']).toMatchObject({ kind: 'varies', sources: 1 })
   })
 })
 
