@@ -180,3 +180,11 @@
 .an-search input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--ink);font:500 16px var(--ui);outline:0;appearance:none;-webkit-appearance:none} .an-search input::placeholder{color:var(--faint)} .an-search input::-webkit-search-cancel-button{display:none}
 .an-search-x{width:34px;height:34px;border:0;border-radius:50%;background:var(--surface-2);color:var(--muted);font:500 20px/1 var(--ui);cursor:pointer}
 .an-soon{margin:-2px 0 0}
+
+/* a heading with one compact control (the year picker): control to the right of the heading, on a phone too, with air before the list */
+.an-bar-row{margin-bottom:12px} .an-bar-row .an-sub{margin-bottom:0}
+@media (max-width:700px){
+  .an-bar.an-bar-row{flex-direction:row;align-items:flex-start;justify-content:space-between;flex-wrap:nowrap;gap:12px}
+  .an-bar-row>div:first-child{flex:1;min-width:0}
+  .an-bar-row .an-ctl{width:auto;flex:none} .an-bar-row .an-ctl select{flex:none;width:auto;min-width:88px;height:40px}
+}

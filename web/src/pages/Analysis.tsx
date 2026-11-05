@@ -277,7 +277,7 @@ export function AnalysisExam() {
           </section>
 
           <section className="card pad">
-            <div className="an-bar">
+            <div className="an-bar an-bar-row">
               <div><h2 className="an-h3">Inside one year</h2><p className="an-sub">The ten {unit} that carried the most {W.q} in the year you pick.</p></div>
               <div className="an-ctl"><select aria-label="Year" value={pickY} onChange={(e) => setYear(+e.target.value)}>{ys.map((y) => <option key={y} value={y}>{y}</option>)}</select></div>
             </div>
