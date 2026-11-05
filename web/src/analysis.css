@@ -150,8 +150,6 @@
 .an-dots{display:none}
 .an-yb-bar i,.an-hb-t i,.an-tm-c,.an-par-dot,.an-par-tag{transition-property:height,width,opacity,transform,filter}
 @media (prefers-reduced-motion:no-preference){
-  .an{animation:an-in .45s var(--ease) backwards}
-  @keyframes an-in{from{opacity:0;transform:translateY(10px)}}
   .an-rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)} .an-rv.in{opacity:1;transform:none}
   /* charts play once, when they scroll into view */
   .an-hb-t i{transition:width .8s var(--ease) calc(var(--i,0)*45ms)} .an-hb:not(.in) .an-hb-t i{width:0}
