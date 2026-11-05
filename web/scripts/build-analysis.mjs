@@ -89,13 +89,11 @@ for (const exam of [...pyqExams].sort()) {
 
 /* ------------------------------------------------- published analyses (web) */
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-for (const abs of jsonIn(path.join(SRC, 'analysis_web'))) {
-  const w = JSON.parse(fs.readFileSync(abs, 'utf8'))
-  if (index.exams.some((x) => x.exam === w.exam)) continue // real papers win
-  if (!tax.exams[w.exam]) { errors.push(`analysis_web: unknown exam ${w.exam}`); continue }
+// One published table (years x subjects) -> the same shape as a past-paper doc, plus a `web` block naming the source.
+function webDoc(w) {
   const chapters = {}, taxw = {}, papers = w.years.map((y, i) => {
     const n = w.rows.reduce((s, r) => s + (r.v[i] ?? 0), 0)
-    return { id: String(y), year: y, label: String(y), n, marks: n, real: n, partial: false, negative: {}, subjects: { web: n }, sections: [] }
+    return { id: String(y), year: y, label: String(y), n: round(n), marks: round(n), real: round(n), partial: false, negative: {}, subjects: { web: round(n) }, sections: [] }
   })
   for (const r of w.rows) {
     if (r.v.length !== w.years.length) { errors.push(`analysis_web ${w.exam}: ${r.name} has ${r.v.length} values for ${w.years.length} years`); continue }
@@ -105,11 +103,33 @@ for (const abs of jsonIn(path.join(SRC, 'analysis_web'))) {
     chapters[key] = c
     taxw[key] = { name: r.name, subject: 'web', subtopics: {} }
   }
-  const doc = { mode: 'web', exam: w.exam, name: tax.exams[w.exam], built: index.built, coverage: 1, sample: false, multi: false, skipped: [], subjects: { web: 'Subjects' }, tax: taxw, papers, chapters, web: { source: w.source, url: w.url, retrieved: w.retrieved, confidence: w.confidence, note: w.note, unit: w.unit } }
+  return { mode: 'web', exam: w.exam, name: tax.exams[w.exam], built: index.built, coverage: 1, sample: false, multi: false, skipped: [], subjects: { web: 'Subjects' }, tax: taxw, papers, chapters, web: { source: w.source, url: w.url, retrieved: w.retrieved, confidence: w.confidence, note: w.note, unit: w.unit } }
+}
+// content/analysis_web/<exam>.json: an exam whose papers we do not hold; shown as its own page.
+for (const abs of jsonIn(path.join(SRC, 'analysis_web'))) {
+  const w = JSON.parse(fs.readFileSync(abs, 'utf8'))
+  if (index.exams.some((x) => x.exam === w.exam)) continue // real papers win
+  if (!tax.exams[w.exam]) { errors.push(`analysis_web: unknown exam ${w.exam}`); continue }
+  const doc = webDoc(w)
   fs.writeFileSync(path.join(DST, `${w.exam}.json`), JSON.stringify(doc))
-  const total = Object.values(chapters).reduce((s, c) => s + c.marks, 0) || 1
-  const top = Object.entries(chapters).sort((a, b) => b[1].marks - a[1].marks).slice(0, 3).map(([k, c]) => ({ key: k, name: taxw[k].name, share: round(c.marks / total, 3) }))
-  index.exams.push({ mode: 'web', exam: w.exam, name: doc.name, papers: w.years.length, from: Math.min(...w.years), to: Math.max(...w.years), questions: total, coverage: 1, sample: false, multi: false, skipped: 0, subjects: 1, chapters: Object.keys(chapters).length, top })
+  const total = Object.values(doc.chapters).reduce((s, c) => s + c.marks, 0) || 1
+  const top = Object.entries(doc.chapters).sort((a, b) => b[1].marks - a[1].marks).slice(0, 3).map(([k, c]) => ({ key: k, name: doc.tax[k].name, share: round(c.marks / total, 3) }))
+  const ys = w.years
+  index.exams.push({ mode: 'web', exam: w.exam, name: doc.name, papers: ys.length, from: Math.min(...ys), to: Math.max(...ys), questions: round(total), coverage: 1, sample: false, multi: false, skipped: 0, subjects: 1, chapters: Object.keys(doc.chapters).length, top })
+}
+// content/analysis_web/earlier/<exam>.json: older years of an exam whose recent papers we do hold. Kept in its own section of the page, never merged into the paper counts.
+for (const abs of jsonIn(path.join(SRC, 'analysis_web', 'earlier'))) {
+  const w = JSON.parse(fs.readFileSync(abs, 'utf8'))
+  const file = path.join(DST, `${w.exam}.json`)
+  if (!fs.existsSync(file)) { errors.push(`earlier: ${w.exam} has no analysis page`); continue }
+  const doc = JSON.parse(fs.readFileSync(file, 'utf8'))
+  if (doc.mode !== 'pyq') { errors.push(`earlier: ${w.exam} is not a past-paper page; use analysis_web/${w.exam}.json`); continue }
+  const ours = new Set(doc.papers.map((p) => p.year)), clash = w.years.filter((y) => ours.has(y))
+  if (clash.length) { errors.push(`earlier ${w.exam}: years ${clash.join(', ')} are already covered by our papers`); continue }
+  doc.earlier = webDoc(w)
+  fs.writeFileSync(file, JSON.stringify(doc))
+  const e = index.exams.find((x) => x.exam === w.exam)
+  if (e) e.earlier = { from: Math.min(...w.years), to: Math.max(...w.years), years: w.years.length }
 }
 
 /* ------------------------------------------------------------- difficulty claims */

@@ -97,7 +97,7 @@ export function AnalysisHub() {
       <div className="an-hubcard-h"><b>{shortName(tax, e.exam)}</b>
         {e.mode === 'web' ? <span className="an-pill src">Published data</span> : e.sample ? <span className="an-pill tier-occasional">Sample</span> : <span className="an-pill tier-must">Past papers</span>}
       </div>
-      <small>{e.papers} {e.mode === 'web' ? 'years' : e.papers === 1 ? 'paper' : 'papers'} · {ver(e)}{e.mode === 'pyq' ? ` · ${e.questions.toLocaleString('en-IN')} questions` : ''}</small>
+      <small>{e.papers} {e.mode === 'web' ? 'years' : e.papers === 1 ? 'paper' : 'papers'} · {ver(e)}{e.mode === 'pyq' ? ` · ${e.questions.toLocaleString('en-IN')} questions` : ''}{e.earlier ? ` · plus ${e.earlier.from}–${e.earlier.to} published` : ''}</small>
       {e.multi
         ? <p className="an-hubcard-m">A paper for every subject: pick the subject inside.</p>
         : <ol className="an-hubcard-top">{e.top.map((t) => <li key={t.key}><span>{t.name}</span><em>{pct(t.share, 0)}</em></li>)}</ol>}
@@ -258,6 +258,8 @@ export function AnalysisExam() {
         </section>
       )}
 
+      {doc.earlier && !subject && <EarlierYears d={doc.earlier} exam={exam} />}
+
       {doc.difficulty && !subject && (
         <section className="card pad">
           <h2 className="an-h3">How hard each paper was</h2>
@@ -339,6 +341,23 @@ export function AnalysisExam() {
       )}
       <Basis d={doc} />
     </div>
+  )
+}
+
+/** Older years from a published table, shown apart from the paper counts above because the source, subject names and units differ. */
+function EarlierYears({ d, exam }: { d: AnalysisDoc; exam: string }) {
+  const rows = useMemo(() => chapterRows(d), [d])
+  const ys = years(d)
+  const counts: Record<string, Record<number, number>> = {}
+  for (const r of rows) counts[r.key] = Object.fromEntries(ys.map((y) => [y, d.chapters[r.key].y[y]?.[0] ?? 0]))
+  const max = Math.max(...rows.flatMap((r) => r.series.filter((s): s is number => s != null)), 0.001)
+  const sorted = [...rows].sort((a, b) => b.share - a.share)
+  return (
+    <section className="card pad">
+      <h2 className="an-h3">Earlier years ({ver({ from: ys[0], to: ys[ys.length - 1] })}) <span className="an-pill src">Published data</span></h2>
+      <p className="an-sub">Before the papers above, this is how marks were spread across subjects. It comes from <a href={d.web?.url} target="_blank" rel="noopener noreferrer">{d.web?.source}</a> (read {d.web?.retrieved}), not from papers we hold. {d.web?.note}</p>
+      <Heatmap rows={sorted} years={ys} counts={counts} exam={exam} order={['web']} names={d.subjects} max={max} noLink />
+    </section>
   )
 }
 

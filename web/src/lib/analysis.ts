@@ -20,6 +20,8 @@ export interface AnalysisDoc {
   /** web mode: where the numbers were published (we hold no papers of this exam) */
   web?: { source: string; url: string; retrieved: string; confidence: string; note: string; unit: string }
   exam: string; name: string; built: string; coverage: number; sample: boolean; multi: boolean
+  /** older years from a published table, kept apart from the paper counts */
+  earlier?: AnalysisDoc
   /** what named sources say about how hard each year/section was (opinions, not official ratings) */
   difficulty?: { retrieved: string; note: string; claims: DifficultyClaim[] }
   /** papers left out because most of their questions are not sorted by chapter yet */ skipped: { year: number; label: string; n: number }[]
@@ -28,7 +30,7 @@ export interface AnalysisDoc {
   papers: AnalysisPaper[]; chapters: Record<string, AnalysisChapter>
 }
 export interface AnalysisIndexExam {
-  mode: 'pyq' | 'web'; skipped: number
+  mode: 'pyq' | 'web'; skipped: number; earlier?: { from: number; to: number; years: number }
   exam: string; name: string; papers: number; from: number; to: number; questions: number; coverage: number
   sample: boolean; multi: boolean; subjects: number; chapters: number; top: { key: string; name: string; share: number }[]
 }

@@ -87,8 +87,8 @@ export function StackedYears({ rows, order, names }: { rows: { year: number; par
 }
 
 /** Chapters (rows) by year (columns). Colour depth = share of that year's marks; the number is the question count, set on a plain chip so it stays readable on every theme. */
-export function Heatmap({ rows, years, counts, exam, order, names, max }: {
-  rows: ChapterRow[]; years: number[]; counts: Record<string, Record<number, number>>; exam: string; order: string[]; names: Record<string, string>; max: number
+export function Heatmap({ rows, years, counts, exam, order, names, max, noLink }: {
+  rows: ChapterRow[]; years: number[]; counts: Record<string, Record<number, number>>; exam: string; order: string[]; names: Record<string, string>; max: number; noLink?: boolean
 }) {
   let lastSubject = ''
   return (
@@ -107,7 +107,7 @@ export function Heatmap({ rows, years, counts, exam, order, names, max }: {
             out.push(
               <tr key={r.key}>
                 <th scope="row" className="an-heat-name">
-                  <Link to={`/analysis/${exam}/${r.key}`}>{r.name}</Link>
+                  {noLink ? <span className="an-plain">{r.name}</span> : <Link to={`/analysis/${exam}/${r.key}`}>{r.name}</Link>}
                   <small><TierPill tier={r.tier} /> <TrendPill trend={r.trend} /></small>
                 </th>
                 {years.map((y, i) => {
