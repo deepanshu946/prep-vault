@@ -140,7 +140,7 @@ export function ExamDetail() {
           {withAnalysis?.has(id) && (
             <Section id="analysis" title={`${info.name} analysis`} lead="Every chapter and subtopic ranked by how often past papers asked it, with trends, tiers, difficulty by year and a study order.">
               <p className="muted">See which chapters carry the most marks, which are rising or falling, how the paper pattern changed, and where to start if time is short. Free for everyone.</p>
-              <p><Link className="btn primary" to={`/analysis/${id}`}>Open the {info.name} analysis →</Link></p>
+              <p><Link className="btn primary" to={`/analysis/${id}`}>Open the {shortName(index.taxonomy, id)} analysis →</Link></p>
             </Section>
           )}
           <PrepareSection info={info} daysToExam={p.daysToExam} />
