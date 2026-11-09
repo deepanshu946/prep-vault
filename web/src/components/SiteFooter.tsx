@@ -16,6 +16,7 @@ export function SiteFooter() {
         <nav aria-label="Practise">
           <h3>Practise</h3>
           <Link to="/practice">Question bank</Link>
+          <Link to="/analysis">Exam analysis</Link>
           <Link to="/mocks">PYQ mock tests</Link>
           <Link to="/tests">Test series</Link>
           <Link to="/exams">All exams</Link>

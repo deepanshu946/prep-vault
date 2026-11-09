@@ -7,11 +7,11 @@ import { ExamCountdownNote } from '../components/ExamCountdownNote'
 import { TestsSwitch } from '../components/TestsSwitch'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
-import { Bar, activeMock, lastResult, shortName } from '../components/ui'
+import { Bar, activeMock, lastResult, shortName, Loading } from '../components/ui'
 import { mockPath, paperTitle, prefetchFile } from '../lib/content'
 import { isCustom } from '../lib/customTest'
 import { fmtMarks } from '../lib/scoring'
-import { clock } from '../lib/stats'
+import { clock, fmtMinutes } from '../lib/stats'
 import { isMockUnlocked } from '../lib/paywall'
 import { MOCK_SORT_LABELS, STATUS_LABELS, filterPapers, paperState, type MockSort, type MockStatus } from '../lib/mockList'
 import type { PaperEntry } from '../lib/types'
@@ -30,7 +30,7 @@ export function Mocks() {
   const targets = useTargets()
   const [find, setFind] = useSticky('mocks:find', ''), [status, setStatus] = useSticky<MockStatus | 'locked' | ''>('mocks:status', ''), [year, setYear] = useSticky('mocks:year', ''), [subject, setSubject] = useSticky('mocks:subject', ''), [sort, setSort] = useSticky<MockSort>('mocks:sort', 'newest')
   const active = useActiveExam()
-  if (!index || !data) return null
+  if (!index || !data) return <Loading what="Loading" />
   const tax = index.taxonomy
   const tabs = targets.filter((e) => index.papers.some((p) => p.exam === e)) // exams you can switch between (desktop strip; phones use the header dropdown)
   const exams = active && targets.includes(active) && index.papers.some((p) => p.exam === active) ? [active] : [] // only the exam picked on Home / in the header
@@ -72,7 +72,7 @@ export function Mocks() {
         <div><span className="v mono">{papers.length}</span><span className="l">papers available</span></div>
         <div><span className="v mono">{attempted}</span><span className="l">papers attempted</span></div>
         <div><span className="v mono">{done.length}</span><span className="l">mocks submitted</span></div>
-        <div><span className="v mono">{done.length ? `${Math.round(Math.max(...done.map((m) => (100 * m.result!.score) / m.result!.total)))}%` : '—'}</span><span className="l">best score</span></div>
+        <div><span className="v mono">{done.length ? `${Math.round(Math.max(0, ...done.map((m) => (100 * m.result!.score) / m.result!.total)))}%` : '—'}</span><span className="l">best score</span></div>
       </div>
 
       {tabs.length > 1 && (
@@ -171,7 +171,7 @@ function MockCard({ p, grouped }: { p: PaperEntry; grouped?: boolean }) {
           : act ? <span className="pill warnp">In progress</span>
           : last?.result ? <span className="pill ok">Attempted</span> : null}
       </div>
-      <div className="mc-meta mono">{p.count} Q · {p.total_marks} marks{p.duration_min ? ` · ${p.duration_min / 60} h` : ''}</div>
+      <div className="mc-meta mono">{p.count} Q · {p.total_marks} marks{p.duration_min ? ` · ${fmtMinutes(p.duration_min)}` : ''}</div>
       {!unlocked ? (
         <div className="mc-state muted">Unlock {shortName(index?.taxonomy, p.exam)} for the full paper</div>
       ) : act ? (

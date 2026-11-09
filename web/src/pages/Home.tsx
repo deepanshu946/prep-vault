@@ -7,7 +7,7 @@ import { GoalCard, RevisionCard } from '../components/StudyCards'
 import { Empty } from '../components/Illustrations'
 import { BookmarksCard } from '../components/BookmarksCard'
 import { CutoffCard, DatesCard, MostAskedCard } from '../components/HomeExam'
-import { Bar, examSections, shortName } from '../components/ui'
+import { Bar, examSections, shortName, Loading } from '../components/ui'
 import { chapterOf, mockPath, paperTitle } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 import { FREE_MOCKS_PER_EXAM, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
@@ -76,7 +76,7 @@ const SAMPLES: Sample[] = [
 export function Home() {
   const { data, index } = useApp()
   const focus = useFocus()
-  if (!data || !index) return null
+  if (!data || !index) return <Loading what="Loading" />
   return focus.length ? <FocusHome /> : <NewHome index={index} />
 }
 
@@ -348,6 +348,11 @@ function FocusHome() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>{label as string}
                 </Link>
               ))}
+              {(info?.guides ?? []).map((g) => (
+                <Link key={g.id} to={`/exams/${exam}/guide/${g.id}`}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" /></svg>{g.kicker}
+                </Link>
+              ))}
               <Link className="more" to={`/exams/${exam}`}>All details →</Link>
             </nav>
           </div>
@@ -365,6 +370,21 @@ function FocusHome() {
             <h3>{spot.title}</h3>
             <p>{spot.body}</p>
             {ctaEl && <div className="row">{ctaEl}</div>}
+          </div>
+        )}
+
+        {!!info?.guides?.length && (
+          <div className="card pad guides-card">
+            <span className="eyebrow">After the online test</span>
+            <h3>{shortName(tax, exam)} stage guides</h3>
+            <p className="muted">The written test and the interview are not on screen, so each has its own guide.</p>
+            <div className="gcards">
+              {info.guides.map((g) => (
+                <Link key={g.id} className="gcard" to={`/exams/${exam}/guide/${g.id}`}>
+                  <span className="eyebrow">{g.kicker}</span><b>{g.title}</b><span className="gcard-go">Open the guide →</span>
+                </Link>
+              ))}
+            </div>
           </div>
         )}
 

@@ -11,6 +11,8 @@
 | `/practice`, `/practice/<exam>`, `/practice/<exam>/pyq` | `content/index.json` (chapters, counts, past-paper list) |
 | `/practice/<subject>/<chapter>` | chapters with >= 25 questions in some exam (`MIN_CHAPTER_QUESTIONS`) |
 | `/learn/<exam>`, `/learn/<exam>/<subject>/<chapter>` | `public/learn/index.json` (LearningResource JSON-LD, PDF link, sheet thumbnail as share image) |
+| `/exams/<id>/guide/<gid>` | the exam info file's `guides` |
+| `/mocks`, `/tests`, `/learn`, `/privacy`, `/terms`, `/refunds`, `/contact`, `/delivery` | `plainPages()` in `prerender-lib.mjs` (text from `business.ts` / `paywall.ts`); without a file these were served the home page's title and description |
 
 New exams, papers, chapters and cheat sheets appear in the sitemap on the next deploy by themselves.
 
@@ -19,7 +21,10 @@ In the browser, `src/lib/useSeo.ts` (`RouteSeo`) sets the canonical and robots t
 `public/_headers`: `X-Robots-Tag: noindex` on `/content/*` and cheat-sheet zips (data, not pages), short cache on sitemap/robots, `nosniff` + referrer policy everywhere. `favicon.ico` (48 px) is in `public/` for Google and Bing.
 
 ## Rules to keep
-- Title <= ~70 chars, no ellipsis (`fit()` in `prerender-lib.mjs` picks shorter wording). Titles must be unique (the build does not check): after adding a page type, scan `dist/**/index.html` for duplicate `<title>` values. Chapters that share a name get the subject and top exams in the title.
+- Titles aim for `TITLE_MAX` = 65 chars (`fit()` in `prerender-lib.mjs` tries shorter wording, never a shorter name: a clipped title is still right, "Engineering" for "Engineering Mechanics and ..." is not). Chapter titles use the exam's short label (`taxonomy.exam_syllabus[id].short`).
+- **Titles and descriptions must be unique. After every build run `npm run seo:audit`** (in `web/`): it fails on duplicate titles/descriptions, a page with no `<h1>` or not exactly one canonical, a description under 50 or over 160 chars, and a sitemap URL with no prerendered file. Long titles are only counted. Twin chapters (`phy/kinetic-theory` vs `phy/jamph-kinetic-theory`) are told apart by `chapterTitle()` levels 1-2 (top exam, then subject); `prerender.mjs` raises a page's level only while its title still collides.
+- A new route that search engines may index needs a prerendered page (add it to `plainPages()` if it has no data of its own) AND an entry in the sitemap; the audit catches the second miss.
+- Every prerendered page carries `<meta name="prerender-path">`. While the visitor is still on that exact page (a crawler always is), `useTitle` leaves the title written for search alone; the shorter tab title ("Pricing · Prep Vault") only applies after in-app navigation (`onServedPage` in `useSeo.ts`).
 - Never add a canonical to `index.html`: `fillTemplate` writes it (a leftover one made every exam page carry two, one pointing at `/`).
 - Question text of locked questions is NOT in any page (paywall). Adding question-level pages would need an owner decision about the free rule first.
 

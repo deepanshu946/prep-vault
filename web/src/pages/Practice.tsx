@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { AskedLine } from '../components/analysis/AskedBadge'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { ExamCountdownNote } from '../components/ExamCountdownNote'
@@ -10,11 +11,12 @@ import { Select } from '../components/Select'
 import { Md } from '../components/Md'
 import { hasPractice } from '../lib/exams'
 import { LIST_QUERY } from '../lib/viewport'
-import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName } from '../components/ui'
+import { Bar, ErrorState, LockedTeaser, SyllabusTree, examSections, shortName, Loading } from '../components/ui'
 import { FROM_DB, chapterFeed, chapterOf, examsOf, kindOf, loadQuestion, plain, sourceTag, stemPreview, type Feed } from '../lib/content'
 import { isCorrect } from '../lib/scoring'
 import { acc, fmtDur, latestByQ, pct } from '../lib/stats'
 import { revisionQueue } from '../lib/revision'
+import { useTitle } from '../lib/useTitle'
 import { ATT_LABELS, SORT_LABELS, attemptInfo, matchesAtt, sortQuestions, yearOf, type AttFilter, type SortMode } from '../lib/practiceFilters'
 import type { Note, QTag } from '../lib/types'
 import { freeQuestionIds, hasFullAccess, isQuestionUnlocked, unlockExamFor } from '../lib/paywall'
@@ -25,7 +27,8 @@ export function PracticeIndex() {
   const { index, data } = useApp()
   const targets = useTargets()
   const active = useActiveExam() // with an exam picked, /practice opens it straight away; the tabs there switch between your exams
-  if (!index || !data) return null
+  useTitle('Chapter-wise practice')
+  if (!index || !data) return <Loading what="Loading" />
   if (active) return <Navigate to={`/practice/${active}`} replace />
   return (
     <div className="grid" style={{ gap: 18 }}>
@@ -139,7 +142,8 @@ export function PracticeExam() {
   const { index, data } = useApp()
   const loc = useLocation()
   const [justUnlocked, setJustUnlocked] = useState<string | null>((loc.state as { justUnlocked?: string } | null)?.justUnlocked ?? null)
-  if (!index || !data) return null
+  useTitle(index?.taxonomy.exams[exam] ? `${index.taxonomy.exams[exam]} practice` : undefined)
+  if (!index || !data) return <Loading what="Loading" />
   if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
   return (
     <div className="grid" style={{ gap: 16 }}>
@@ -173,7 +177,8 @@ export function PracticeExam() {
 export function PracticeKind({ kind }: { kind: Kind }) {
   const { exam = '' } = useParams()
   const { index } = useApp()
-  if (!index) return null
+  useTitle(index?.taxonomy.exams[exam] ? `${index.taxonomy.exams[exam]} ${kind === 'pyq' ? 'previous year papers' : 'question bank'}` : undefined)
+  if (!index) return <Loading what="Loading" />
   if (!index.taxonomy.exams[exam]) return <Navigate to="/practice" replace />
   return (
     <div className="grid" style={{ gap: 16 }}>
@@ -336,6 +341,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     return c ? [{ subject, ch: c, subj: sj }] : []
   }, [index, subject, chapter, sectionExam, section])
   const multi = chs.length > 1
+  useTitle(chs.length === 1 ? `${chs[0].ch.name} questions` : undefined)
   const scopeKey = chs.map((c) => `${c.subject}/${c.ch.id}`).join(',')
   const chOf = (q: Q) => chs.find((c) => c.subject === q.subject && c.ch.id === q.chapter)
 
@@ -540,7 +546,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
     document.getElementById(`qr-${id}`)?.scrollIntoView({ block: 'center', behavior: 'instant' })
   }, [f.q, open?.id, visible])
 
-  if (!index || !data) return null
+  if (!index || !data) return <Loading what="Loading" />
   if (!chs.length) return <Navigate to={exam ? `/practice/${exam}${kind ? `/${kind}` : ''}` : '/practice'} replace />
   const title = sec?.name ?? chs[0].ch.name
   const inCh = f.ch.length ? chs.filter((c) => f.ch.includes(`${c.subject}/${c.ch.id}`)) : chs
@@ -621,6 +627,7 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           <div className="ptool-title">
             <div className="crumbs">{exam ? <><Link to={`/practice/${exam}`}>{shortName(index.taxonomy, exam)}</Link>{kind && <> › <Link to={`/practice/${exam}/${kind}`}>{KINDS[kind].short}</Link></>}</> : <Link to="/practice">{chs[0].subj?.name}</Link>} › <b>{title}</b></div>
             <h1 className="h-page">{title}{multi && <span className="h-sub">{chs.length} chapters</span>}</h1>
+            {exam && !multi && <AskedLine exam={exam} subject={chs[0].subject} chapter={chs[0].ch.id} />}
           </div>
           <label className="psearch">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>

@@ -25,6 +25,7 @@ for sid, src in sources.items():
         run(src["builder"])
 print(run("tools/jee_main_order_fix.py").strip())  # JEE Main 2023 shifts printed in a candidate's order: true type + answer from tools/jee_main_keyfix.json
 print(run("tools/jee_text.py", "apply").strip())  # JEE question images -> reviewed text (tools/jee_text/)
+print(run("tools/bank_exam_tags.py").strip())  # IB ACIO exam tag on the SSC bank rows of its chapters (taxonomy chapter `exams`)
 print(run("tools/apply_verification.py").strip())
 print(run("tools/reshuffle.py").strip())  # sources whose key is piled on one option get their options re-ordered (content/reshuffle.json); after verification: corrections/reviews speak in builder order
 print(run("tools/validate.py").splitlines()[0])

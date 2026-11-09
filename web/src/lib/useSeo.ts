@@ -19,11 +19,20 @@ function setHead(tag: 'link' | 'meta', key: 'rel' | 'name', name: string, attr: 
 }
 const setRobots = (v: string) => setHead('meta', 'name', 'robots', 'content', v)
 
+let lastPath: string | null = null, moves = 0
+const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p)
+/** True while the visitor is still on the page the server sent for this exact address (the prerender writes its path into a meta tag). Search engines
+ * load every URL fresh, so on that page the title written for search results must stay; the shorter tab title only applies after in-app navigation. */
+export const onServedPage = (pathname: string) =>
+  moves === 0 && document.querySelector('meta[name="prerender-path"]')?.getAttribute('content') === trim(pathname)
+
 /** Keeps the canonical URL and robots tag in step with the address. The prerendered pages already carry the right ones; every other route is served the
  * home page's HTML by the host, so without this each of them would claim to be a copy of the home page. Mount it before the routes (effects run in tree order). */
 export function RouteSeo() {
   const { pathname } = useLocation()
   useEffect(() => {
+    if (lastPath !== null && lastPath !== pathname) moves++
+    lastPath = pathname
     setHead('link', 'rel', 'canonical', 'href', canonicalOf(pathname))
     setRobots(robotsOf(pathname))
   }, [pathname])

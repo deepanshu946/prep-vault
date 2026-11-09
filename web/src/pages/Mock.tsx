@@ -5,7 +5,7 @@ import { Question } from '../components/Question'
 import { ErrorState, activeMock, lastResult, Loading } from '../components/ui'
 import { examsOf, loadFile, loadTestDoc, paperTitle } from '../lib/content'
 import { fmtMarks, isAttempted, marksOf, negOf, scorePaper } from '../lib/scoring'
-import { clock } from '../lib/stats'
+import { clock, fmtMinutes } from '../lib/stats'
 import { openSection, sectionEndsAt, sectionalPlan } from '../lib/sectional'
 import { isMockUnlocked } from '../lib/paywall'
 import { Calculator } from '../components/Calculator'
@@ -177,7 +177,7 @@ export function Mock() {
         </div>
       )
     }
-    const mins = plan ? plan[plan.length - 1].end : meta.duration_min ?? 180, dur = mins % 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins / 60}h`
+    const mins = plan ? plan[plan.length - 1].end : meta.duration_min ?? 180, dur = fmtMinutes(mins)
     const rules: [string, string][] = [
       ...(plan ? [['Sectional timing', `Each section has its own ${secs.map((x) => `${x.duration_min} min`).filter((v, i, a) => a.indexOf(v) === i).join(' / ')} clock. When it runs out the next section opens by itself, and you cannot go back to a section that has closed, so use each section's time well.`] as [string, string]] : []),
       ['Fixed clock', "The timer runs to a fixed end time. Refreshing, closing the tab or switching devices doesn't pause it, and the paper submits itself at zero."],

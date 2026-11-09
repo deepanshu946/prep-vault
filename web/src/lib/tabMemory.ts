@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 
 /** What each top-level tab remembers while the browser tab is open: the last page (path + query, which already carries Practice/Learn/Dashboard filters)
  * and how far it was scrolled. Coming back to a tab from another one puts the student there again. Session only: a new browser tab starts clean. */
-export type Tab = '' | 'learn' | 'practice' | 'mocks' | 'tests' | 'dashboard' | 'exams'
+export type Tab = '' | 'learn' | 'practice' | 'analysis' | 'mocks' | 'tests' | 'dashboard' | 'exams'
 export interface Spot { to: string; y: number }
 
-const TABS = new Set(['learn', 'practice', 'mocks', 'tests', 'dashboard', 'exams'])
+const TABS = new Set(['learn', 'practice', 'analysis', 'mocks', 'tests', 'dashboard', 'exams'])
 const TAB_KEY = 'qb:tab:', STICKY_KEY = 'qb:s:'
 
 /** The tab a path belongs to ('' is Home), or null for pages that are not tabs (account, faq, bookmarks, results, policies). */
