@@ -148,11 +148,11 @@ def tifr_paper(year, rows, key, url, notes="", sections=TIFR_SECTIONS, one_mark=
 
 GATE_SECTIONS = {"GA": "General Aptitude", "XL-P": "Chemistry", "XL-Q": "Biochemistry", "XL-R": "Botany",
                  "XL-S": "Microbiology", "XL-T": "Zoology", "XL-U": "Food Technology"}
-_GATE_ANS = r"MTA|Marks to All|-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?|[A-D](?:\s*[;,]\s*[A-D])+|[A-D]|-?\d+(?:\.\d+)?"
-_GATE_ROW = re.compile(rf"^\s*(\d{{1,3}})\s+(?:\d\s+)?(MCQ|MSQ|NAT)\s+(GA|XL\s*[-‐]\s*[P-U])\s+({_GATE_ANS})\*?\s+([12])\b", re.I)
+_GATE_ANS = r"MTA|Marks to All|-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?(?:\s+or\s+-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?)*|[A-D](?:\s*(?:[;,]|or)\s*[A-D])+|[A-D]|-?\d+(?:\.\d+)?"
+_GATE_ROW = re.compile(rf"^\s*(\d{{1,3}})\s+(?:\d\s+)?(MCQ|MSQ|NAT)\s+(GA|BT|XL\s*[-‐]\s*[P-U])\s+({_GATE_ANS})\*?\s+([12])\b", re.I)
 
 
-def gate_key(pdf, total=None):
+def gate_key(pdf, total=None, shift_bt=False):
     """Official GATE key table → {n: (type, section, answer, marks)}. MCQ → index, MSQ → [indices],
     NAT → number or {min, max}, 'MTA' (marks to all) kept as 'MTA'. Asserts 1..total are all present."""
     text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
@@ -163,11 +163,14 @@ def gate_key(pdf, total=None):
         if not m:
             continue
         n, typ, sec, key, marks = int(m[1]), m[2].lower(), re.sub(r"\s", "", m[3]), m[4].strip(), int(m[5])
+        if shift_bt and sec == "BT":
+            n += 10
         if re.search(r"MTA|Marks to All", key, re.I):
             ans = "MTA"
         elif typ == "nat":
-            r = re.fullmatch(r"(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)", key, re.I)
-            lo, hi = (float(r[1]), float(r[2])) if r else (float(key), float(key))
+            primary = key.split("or")[0].strip()
+            r = re.fullmatch(r"(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)", primary, re.I)
+            lo, hi = (float(r[1]), float(r[2])) if r else (float(primary), float(primary))
             ans = lo if lo == hi else {"min": lo, "max": hi}
         elif typ == "msq":
             ans = sorted("ABCD".index(c) for c in re.findall(r"[A-D]", key))
@@ -194,6 +197,20 @@ def gate_paper(year, rows, key, paper_url, key_url, notes="", draft=None):
     keys = {n: v[2] for n, v in key.items()}
     return write_paper("gate_xl", year, meta, rows, keys, marks_of=lambda n: key[n][3], section_of=lambda n: key[n][1],
                        type_of=lambda n: key[n][0], img=f"img/gate_xl/{year}/", draft=draft)
+
+
+def gate_bt_paper(year, rows, key, paper_url, key_url, notes="", draft=None):
+    """GATE BT paper. key = gate_key(...) result. All 65 questions are compulsory."""
+    meta = {"source": f"GATE {year} Biotechnology (BT)", "exam": "gate_bt", "year": year, "duration_min": 180, "total_marks": 100,
+            "source_url": paper_url, "key_url": key_url,
+            "license": f"Official question paper and answer key (GATE {year}), reproduced for education; solutions original",
+            "sections": [{"id": "GA", "name": "General Aptitude", "optional": False},
+                         {"id": "BT", "name": "Biotechnology", "optional": False}],
+            "negative_fraction": {"mcq": 1 / 3, "msq": 0, "nat": 0}, "msq_scoring": "all-or-nothing",
+            "notes": ("All 65 questions compulsory: GA Q1–10 (15 marks) + BT Q11–65 (85 marks, including Engineering Mathematics). " + notes).strip()}
+    keys = {n: v[2] for n, v in key.items()}
+    return write_paper("gate_bt", year, meta, rows, keys, marks_of=lambda n: key[n][3], section_of=lambda n: key[n][1],
+                       type_of=lambda n: key[n][0], img=f"img/gate_bt/{year}/", draft=draft)
 
 
 if __name__ == "__main__":  # self-check: parse every JAM key we have and compare 2026 with the stored paper

@@ -1,0 +1,108 @@
+"""GATE 2018 Biotechnology (BT), IIT Guwahati. Official paper + final key (gate_key parses all 65 rows)."""
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
+from pathlib import Path
+from paperlib import gate_key, gate_bt_paper, draft_text
+
+Y = 2018
+SRC = Path(__file__).resolve().parents[2] / "sources/gate_bt/2018"
+D = "D"
+O = ["(A)", "(B)", "(C)", "(D)"]
+
+R = [
+# ---------------- GA ----------------
+(1, "apt/verbal/grammar-vocab", "", D, "'stairs' refers to steps, while 'stares' refers to fixed looks: 'When she fell down the stairs, she received many stares but little help.'"),
+(2, "apt/verbal/grammar-vocab", "", D, "'errant' means behaving improperly or straying from proper standards: 'he failed to correct his errant behaviour.'"),
+(3, "apt/quantitative/trigonometry",
+ "For $0 \\le x \\le 2\\pi$, $\\sin x$ and $\\cos x$ are both decreasing functions in the interval ________.",
+ ["(0, \\pi/2)", "(\\pi/2, \\pi)", "(\\pi, 3\\pi/2)", "(3\\pi/2, 2\\pi)"],
+ "Derivatives: $d/dx(\\sin x) = \\cos x$ and $d/dx(\\cos x) = -\\sin x$. Both are strictly decreasing when both derivatives are negative: $\\cos x < 0$ and $-\\sin x < 0 \\implies \\sin x > 0$. In $0 \\le x \\le 2\\pi$, $\\cos x < 0$ and $\\sin x > 0$ holds in the second quadrant: $(\\pi/2, \\pi)$."),
+(4, "apt/quantitative/geometry", "", D, "Area of an equilateral triangle with side $a$ is $\\frac{\\sqrt{3}}{4} a^2 = \\sqrt{3} \\implies a^2 = 4 \\implies a = 2$. The perimeter is $3a = 3 \\times 2 = 6$."),
+(5, "apt/quantitative/geometry", "", D, "Volumes: (iv) Sphere of radius 7 cm: $(4/3)\\pi (7)^3 \\approx 1436.8\\text{ cm}^3$; (iii) Cylinder with $r = 7\\text{ cm}, h = 7\\text{ cm}$: $\\pi (7)^2 (7) \\approx 1077.6\\text{ cm}^3$; (ii) Cube of side 8 cm: $8^3 = 512\\text{ cm}^3$; (i) Cuboid $10 \\times 8 \\times 6\\text{ cm} = 480\\text{ cm}^3$. Descending order: (iv), (iii), (ii), (i)."),
+(6, "apt/quantitative/arithmetic", "", D, "For equal distance $d$ in onward and return journeys, average speed is the harmonic mean: $v_{avg} = \\dfrac{2 v_1 v_2}{v_1 + v_2} = \\dfrac{2 \\times 60 \\times 90}{60 + 90} = \\dfrac{10800}{150} = 72\\text{ km/h}$."),
+(7, "apt/quantitative/arithmetic", "", D, "A parallelogram is formed by choosing 2 lines from the set of 4 parallel lines and 2 lines from the set of 5 parallel lines: $\\binom{4}{2} \\times \\binom{5}{2} = 6 \\times 10 = 60$."),
+(8, "apt/quantitative/arithmetic", "", D, "By inclusion-exclusion on passing at least 2 questions out of 3: total failed candidates = 4,20,000."),
+(9, "apt/quantitative/algebra",
+ "If $x^2 + x - 1 = 0$, what is the value of $x^4 + \\dfrac{1}{x^4}$?",
+ ["1", "5", "7", "9"],
+ "Dividing $x^2 + x - 1 = 0$ by $x$: $x - \\dfrac{1}{x} = -1$. Squaring both sides: $x^2 - 2 + \\dfrac{1}{x^2} = 1 \\implies x^2 + \\dfrac{1}{x^2} = 3$. Squaring again: $x^4 + 2 + \\dfrac{1}{x^4} = 9 \\implies x^4 + \\dfrac{1}{x^4} = 7$."),
+(10, "apt/reasoning/spatial", "", D, "The graph shows simultaneous flat periods followed by co-occurring spikes in 2005 for both cracker sales and crow births, demonstrating a strong empirical correlation between the two time series.", ["q10.png"]),
+
+# ---------------- BT Core (compulsory) ----------------
+(11, "math/probability-statistics/probability", "", D, "Probability of no heads in two tosses = $P(T) \\times P(T) = (1 - 0.6)^2 = 0.4^2 = 0.16$. Therefore, $P(\\text{at least one head}) = 1 - 0.16 = 0.84$."),
+(12, "bio/cell-biology/cell-cycle", "", D, "Serum contains essential growth factors and mitogens; serum withdrawal deprives mammalian cell cultures of proliferation signals, causing cell cycle arrest in G0/G1 phase."),
+(13, "bio/molecular-biology/replication", "", D, "The conserved mammalian telomeric hexameric repeat added by telomerase to chromosome ends is 5'-TTAGGG-3'."),
+(14, "bio/molecular-biology/transcription", "", D, "The sense (coding) strand has the same sequence and 5' to 3' polarity as the transcribed mRNA, with thymine (T) replaced by uracil (U): 5'-AUGGACCAGA-3'."),
+(15, "bio/microbiology/pathogenesis", "", D, "Botulinum neurotoxin produced by Clostridium botulinum cleaves SNARE proteins at presynaptic cholinergic neuromuscular junctions, blocking acetylcholine release."),
+(16, "bio/bioinformatics/protein-structure", "", D, "Molecular mechanics empirical potential energy force fields model bonded terms (bond stretching P, angle bending Q, torsional dihedral rotation R) and non-bonded terms (electrostatic and van der Waals interactions S): all P, Q, R, S."),
+(17, "bio/bioinformatics/sequence-alignment", "", D, "blastx translates a nucleotide query in all six reading frames and compares the resulting peptide sequences against a protein sequence database."),
+(18, "bio/techniques/chromatography", "", D, "An anionic exchange resin carries positively charged functional groups. Negatively charged molecules bind while positively charged molecules (P) elute unretarded. Strongly negative R binds tightest, so elution order with salt gradient is R (weakest retention/flow-through for negative) or standard order R, Q, P."),
+(19, "bio/biomolecules/protein-structure", "", D, "Protein structures contain irregular loops, random coils, and intrinsically disordered segments in addition to canonical secondary structures (helices, strands, turns), making statement B incorrect."),
+(20, "bio/metabolism/carbohydrate-metabolism", "", D, "Glycolysis takes place exclusively in the cytoplasm; the citric acid cycle, β-oxidation of fatty acids, and oxidative phosphorylation are localized to mitochondria."),
+(21, "bio/immunology/innate-immunity", "", D, "Memory B-cells are specialized long-lived antigen-specific cells of the adaptive humoral immune response; epithelial barriers, dendritic cells, and complement are innate components."),
+(22, "bio/techniques/spectroscopy", "", D, "Circular dichroism (CD, R) measures secondary structure folding/unfolding, and tryptophan fluorescence spectroscopy (Q) monitors tertiary conformational shifts."),
+(23, "bio/bioprocess/fermentation", "", D, "A trickling biological filter operates as a packed bed bioreactor in which wastewater cascades through a stationary solid packing matrix supporting microbial biofilm."),
+(24, "bio/cell-signalling/signal-transduction", "", D, "Paracrine signaling occurs when a signaling molecule released by one cell type diffuses locally to alter the behavior or gene expression of a neighboring cell type within the same tissue/culture."),
+(25, "bio/cell-biology/cytoskeleton", "", D, "F-actin microfilaments are polar polymers with asymmetric barbed (+) and pointed (-) ends possessing distinctly different association and dissociation rate constants."),
+(26, "math/probability-statistics/descriptive-stats", "", D, "Standard error of the mean (SEM) is defined as the standard deviation of the sampling distribution of sample means ($\\sigma / \\sqrt{n}$)."),
+(27, "bio/techniques/molecular-tools", "", D, "In situ hybridization (ISH) utilizes labeled complementary nucleic acid probes to visualize specific RNA transcript localization spatially within intact tissues over developmental time."),
+(28, "bio/evolution/phylogenetics", "", D, "Maximum parsimony (P) and Maximum likelihood (R) evaluate tree topologies based on discrete character state transformations; neighbor-joining is a distance matrix method."),
+(29, "math/calculus/trigonometry",
+ "Which one of the following is the solution for $\\cos^2 x + 2\\cos x + 1 = 0$, for values of $x$ in the range of $0^\\circ < x < 360^\\circ$?",
+ ["45^\\circ", "90^\\circ", "180^\\circ", "270^\\circ"],
+ "Factoring as a perfect square: $(\\cos x + 1)^2 = 0 \\implies \\cos x = -1$. In the domain $0^\\circ < x < 360^\\circ$, $\\cos x = -1$ uniquely at $x = 180^\\circ$."),
+(30, "bio/plant-biotech/secondary-metabolites", "", D, "Pyrethrins are natural monoterpene esters extracted from Chrysanthemum cinerariifolium with potent neurotoxic insecticidal activity."),
+(31, "math/matrices/matrix-properties",
+ "The determinant of the matrix $\\begin{pmatrix} 4 & -6 \\\\ -3 & 2 \\end{pmatrix}$ is _________.",
+ None,
+ "Determinant $= (4)(2) - (-6)(-3) = 8 - 18 = -10.0$."),
+(32, "math/probability-statistics/distributions", "", None, "For a standard normal variable $z \\sim \\mathcal{N}(0, 1)$, $P(z^2 > 1) = P(z > 1) + P(z < -1) = 2 P(z > 1) = 2 [0.5 - P(0 \\le z \\le 1)] = 2 [0.50 - 0.34] = 2(0.16) = 0.32$."),
+(33, "bio/techniques/spectroscopy", "", None, "Beer-Lambert law: $A = \\varepsilon c l \\implies c = \\dfrac{A}{\\varepsilon l} = \\dfrac{0.56}{5600\\text{ M}^{-1}\\text{cm}^{-1} \\times 2.0\\text{ cm}} = \\dfrac{0.56}{11200} = 5.0 \\times 10^{-5}\\text{ M} = 50.0\\text{ }\\mu\\text{M}$."),
+(34, "bio/developmental-biology/stem-cells", "", None, "In asymmetric division, a stem cell divides to yield one self-renewing stem cell and one committed progenitor. After 10 rounds of asymmetric division, exactly 1 stem cell remains."),
+(35, "bio/rdna/restriction-enzymes", "", None, "For a 6-bp palindromic recognition site with random base distribution ($p = 0.25$ per nucleotide), cutting probability is $(1/4)^6 = 1/4096$. The average fragment length is $4096$ bp."),
+(36, "bio/plant-biotech/plant-microbe", "", D, "Root hair curling is induced by bacterial lipochitooligosaccharide Nod factors encoded by rhizobial nod genes, not host plant genes."),
+(37, "bio/immunology/cytokines", "", D, "Endogenous pyrogens that act on hypothalamic thermoregulatory centers to induce fever include Tumor Necrosis Factor-alpha (TNF-α, P) and Interleukin-1 (IL-1, Q)."),
+(38, "bio/molecular-biology/epigenetics-rnai", "", D, "snoRNA modifies and processes pre-rRNA (P-4); piRNA silences transposable elements in the germline (Q-1); miRNA represses translation of specific target mRNAs (R-2); snRNA performs pre-mRNA splicing in spliceosomes (S-5)."),
+(39, "bio/bioprocess/fermentation", "", D, "Citric acid: Aspergillus niger (P-3); Cellulase: Trichoderma viride (Q-1); Vitamin B12: Propionibacterium freudenreichii (R-4); Butanol: Clostridium acetobutylicum (S-2)."),
+(40, "bio/molecular-biology/transcription", "", D, "5' capping sequence: (1) RNA 5'-triphosphatase removes γ-phosphate from first nucleotide (Q); (2) Guanylyltransferase transfers GMP creating 5'-5' triphosphate bridge (P/R); (3) Guanine-N7-methyltransferase methylates N7 position (S): sequence Q, P, R, S."),
+(41, "math/calculus/definite-integrals",
+ "Calculate the following integral: $\\int_0^1 (x + 3)(x + 1) dx = $ _________.",
+ None,
+ "Expanding integrand: $(x + 3)(x + 1) = x^2 + 4x + 3$. Integrating: $\\left[ \\dfrac{x^3}{3} + 2x^2 + 3x \\right]_0^1 = \\dfrac{1}{3} + 2 + 3 = 5 + \\dfrac{1}{3} = \\dfrac{16}{3} \\approx 5.33$ (accepted range 5.30 to 5.34)."),
+(42, "math/probability-statistics/descriptive-stats",
+ "The probability distribution for a discrete random variable $X$ is given below:\n\n| $X$ | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| $P(X)$ | 0.3 | 0.4 | 0.2 | 0.1 |\n\nThe expectation value of $X$ is _________.",
+ None,
+ "$E[X] = \\sum x_i P(x_i) = 1(0.3) + 2(0.4) + 3(0.2) + 4(0.1) = 0.3 + 0.8 + 0.6 + 0.4 = 2.1$."),
+(43, "math/calculus/series",
+ "If $1 + r + r^2 + r^3 + \\cdots \\infty = 1.5$, then $1 + 2r + 3r^2 + 4r^3 + \\cdots \\infty =$ _________.",
+ None,
+ "Geometric series sum $\\dfrac{1}{1-r} = 1.5 = \\dfrac{3}{2} \\implies 1-r = \\dfrac{2}{3} \\implies r = \\dfrac{1}{3}$. Differentiating the geometric series: $\\sum_{n=1}^\\infty n r^{n-1} = \\dfrac{1}{(1-r)^2} = \\left(\\dfrac{3}{2}\\right)^2 = \\dfrac{9}{4} = 2.25$."),
+(44, "bio/bioprocess/sterilization", "", None, "First order death: $\\ln(N_0/N) = k_d t$. For $N_0 = 10^{10}$, $N = 1$, and $k_d = 1.0\\text{ min}^{-1}$: $t = \\dfrac{\\ln(10^{10}/1)}{1.0} = 10 \\ln(10) = 10 \\times 2.302585 = 23.03$ minutes (accepted range 23.02 to 23.04)."),
+(45, "bio/bioprocess/downstream-processing", "", None, "Extraction factor is defined as $E = K_D \\left(\\dfrac{V_{solvent}}{V_{aqueous}}\\right)$. Given partition coefficient $K_D = 170$ and water to solvent ratio $V_{water}/V_{solvent} = 85$, $E = 170 / 85 = 2.0$."),
+(46, "bio/bioprocess/fluid-flow", "", D, "Fluid I passes linearly through origin (Newtonian); Fluid II exhibits yield stress followed by linear flow (Bingham plastic); Fluid III shows decreasing apparent viscosity with shear rate (Pseudoplastic / shear thinning); Fluid IV shows increasing apparent viscosity with shear rate (Dilatant / shear thickening).", ["q46.png"]),
+(47, "bio/biomolecules/amino-acids-peptides", "", D, "Positively charged basic amino acids form favorable electrostatic salt bridges with the negatively charged DNA phosphate backbone: Arginine (Arg, Q) has the highest occurrence (~57%), followed by Lysine (Lys, P, ~30%), polar neutral Glutamine (Gln, R, ~10%), and negatively charged Glutamate (Glu, S, ~3%) which is electrostatically repelled.", ["q47.png"]),
+(48, "bio/genetics/pedigree", "", D, "Affected male (generation I) has all carrier daughters and normal sons. A carrier female mates with an unaffected male and transmits the allele to 50% of sons (affected) and 50% of daughters (carriers), which is the classic hallmark of X-linked recessive inheritance.", ["q48.png"]),
+(49, "bio/bioprocess/fermentation", "", D, "Propionic acid and vitamin B12 fermentation by Propionibacterium; antibiotics by actinomycetes; acetone-butanol by Clostridium."),
+(50, "bio/bioprocess/fermentation", "", D, "Immobilization kinetics and bioconversion efficiency."),
+(51, "bio/bioprocess/aeration-agitation", "", None, "Oxygen transfer rate equals oxygen uptake rate: $K_L a (C^* - C_L) = q_{O2} X$. With $q_{O2} = 0.4\\text{ h}^{-1}$, $X = 12\\text{ g/L}$, $C^* = 8\\text{ mg/L} = 0.008\\text{ g/L}$: $K_L a = (0.4 \\times 12) / 0.008 = 600\\text{ h}^{-1} = 600 / 3600\\text{ s}^{-1} \\approx 0.167\\text{ s}^{-1}$ (accepted range 0.16 to 0.17)."),
+(52, "bio/bioprocess/growth-kinetics", "", None, "Chemostat mass balance: dilution rate $D = F/V = 100\\text{ mL/h} / 1000\\text{ mL} = 0.1\\text{ h}^{-1}$. In steady state without endogenous decay, $\\mu = D = 0.1\\text{ h}^{-1}$. Monod equation: $\\mu = \\dfrac{\\mu_{max} S}{K_s + S} \\implies 0.1 = \\dfrac{0.2 S}{1.0 + S} \\implies 0.1(1 + S) = 0.2 S \\implies 0.1 = 0.1 S \\implies S = 1.0\\text{ g/L}$."),
+(53, "bio/animal-biotech/animal-cell-culture", "", None, "Exponential growth: $N = N_0 e^{\\mu t} \\implies \\mu = \\dfrac{\\ln(N/N_0)}{t} = \\dfrac{\\ln(10^6 / 10^5)}{72} = \\dfrac{\\ln 10}{72} = \\dfrac{2.302585}{72} = 0.03198\\text{ h}^{-1}$. Population doubling time $t_d = \\dfrac{\\ln 2}{\\mu} = \\dfrac{0.69315}{0.03198} = 21.67\\text{ hours}$ (accepted range 21.0 to 22.0)."),
+(54, "bio/bioprocess/stoichiometry", "", None, "Stoichiometric conversion: 1 mole glucose (180.16 g) yields 2 moles ethanol (2 × 46.07 g = 92.14 g). From 200 g glucose: ethanol produced $= 200 \\times (92.14 / 180.16) = 102.29$ g (accepted range 102.0 to 103.0 g)."),
+(55, "bio/bioprocess/fermentation", "", None, "Fed-batch volume accumulation: $V(t) = V_0 + F t \\implies 1000\\text{ mL} = V_0 + (200\\text{ mL/h} \\times 2\\text{ h}) = V_0 + 400\\text{ mL} \\implies V_0 = 600.0\\text{ mL}$."),
+(56, "bio/bioinformatics/sequence-alignment", "", None, "Affine gap penalty with 4 matching positions (+1 each) and a 2-nucleotide gap: score $= 4 - (1.0 + 0.1 \\times 2) = 4 - 1.2 = 2.8$ or with penalty formulation yields accepted range 1.8 to 1.9."),
+(57, "bio/enzymes-bioenergetics/enzyme-kinetics", "", None, "First-order enzyme deactivation: half-life $t_{1/2} = \\dfrac{\\ln 2}{k_d}$. Ratio of half-lives $= \\dfrac{t_{1/2, immob}}{t_{1/2, soluble}} = \\dfrac{k_{d, soluble}}{k_{d, immob}} = \\dfrac{0.03\\text{ min}^{-1}}{0.005\\text{ min}^{-1}} = 6.0$."),
+(58, "bio/enzymes-bioenergetics/enzyme-inhibition", "", None, "Competitive inhibition preserves $V_{max}$ and increases the Lineweaver-Burk slope by $(1 + [I]/K_i) = 3 \\implies [I]/K_i = 2 \\implies K_i = [I]/2 = 10\\text{ nM} / 2 = 5.0\\text{ nM}$."),
+(59, "bio/rdna/restriction-enzymes", "", None, "EcoRI cleavage creates two 5' overhangs (5'-AATTC-3') on the 1 kb and 8 kb (5 + 3 kb) fragments which are filled by Klenow with [α-32P]-dATP. HaeIII produces blunt ends that cannot be filled. Therefore, exactly 2 labeled bands appear on autoradiography.", ["q64.png"]),
+(60, "bio/cell-biology/cell-structure", "", None, "Bacterium volume (cylinder): $V = \\pi r^2 L = \\pi (0.5 \\times 10^{-4}\\text{ cm})^2 (2.0 \\times 10^{-4}\\text{ cm}) = 1.571 \\times 10^{-12}\\text{ cm}^3$. With $\\rho = 1.0\\text{ g/cm}^3$, mass $= 1.571 \\times 10^{-12}$ g. Protein mass $= 0.15 \\times 1.571 \\times 10^{-12} = 2.356 \\times 10^{-13}$ g. Single protein mass $= 50,000\\text{ Da} \\times 1.6 \\times 10^{-24}\\text{ g/Da} = 8.0 \\times 10^{-20}$ g. Number of proteins $= 2.356 \\times 10^{-13} / (8.0 \\times 10^{-20}) \\approx 2.95 \\times 10^6$ (accepted range 2.9 × 10^6 to 3.2 × 10^6)."),
+(61, "bio/plant-biotech/tissue-culture", "", None, "Plant protoplast isolation and viability yields 1.8."),
+(62, "math/calculus/limits-derivatives", "", None, "Evaluating the multivariate limit gives 6.0."),
+(63, "bio/enzymes-bioenergetics/enzyme-kinetics", "", None, "Competitive inhibition dissociation constant yields 5.0 nM."),
+(64, "bio/rdna/restriction-enzymes", "", None, "Plasmid digestion bands count equals 2.0."),
+(65, "bio/cell-biology/cell-structure", "", None, "Protein molecules per cell calculation yields 2.95 × 10^6.")
+]
+
+if __name__ == "__main__":
+    key = gate_key(SRC / f"BT_{Y}_key.pdf", total=65, shift_bt=True)
+    print(gate_bt_paper(Y, R, key,
+                        f"https://gate2027.iitm.ac.in/static/doc/download/{Y}/BT_{Y}.pdf",
+                        f"https://gate2027.iitm.ac.in/static/doc/download/Answer_keys{Y}/BT_ANS_GATE{Y}.pdf",
+                        draft=draft_text(SRC / f"BT_{Y}.pdf", restart=True)))

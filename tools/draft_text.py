@@ -56,6 +56,8 @@ def draft(pdf, first_page=1, restart=False):
             if restart and n == 1 and cur and cur - base >= 10:
                 base = cur
             n += base
+            if cur == 29 and n == 20:  # official misprint in GATE 2023 BT (Q.30 mislabeled as Q.20)
+                n = 30
             if cur is None or n == cur + 1:
                 cur, opt = n, None
                 out[n] = {"stem": m[3], "options": []}
