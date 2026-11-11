@@ -4,7 +4,8 @@
 
 GATE has 30 papers/subjects in total; only the 6 by far highest-registration ones (CS, EC, CE, DA, EE, ME - all
 2,59,922 down to 76,823 candidates in GATE 2026) were catalogued and put on the site's nav, by user decision
-2026-09-27. The other 24 (XE, XH, XL, AR, GG among them - which also have a materially different pattern: multi-section,
+2026-09-27. GATE BT was added as a later, explicit exception on 2026-11-10; its official 2021-2026 paper/key inventory is in `sources/gate_bt/README.md`.
+The other 23 (XE, XH, XL, AR, GG among them - which also have a materially different pattern: multi-section,
 optional-section choice, no single 65Q/100-mark template) were explicitly discarded, not just deferred. GATE XL was
 already live before this (separate, pre-existing work). `gate_cs`/`gate_ec`/`gate_ce`/`gate_da`/`gate_ee`/`gate_me`
 are also wired into `content/taxonomy.json`'s `exams` map so they already show in the site's nav/footer/Home picker
@@ -41,6 +42,7 @@ with an empty "no papers yet" state - PYQ extraction (Stage E onward, `ingestion
 | Engineering | `gate_da` | GATE Data Science & AI (DA) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
 | Engineering | `gate_ee` | GATE Electrical Engineering (EE) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
 | Engineering | `gate_me` | GATE Mechanical Engineering (ME) |  | A | public PDFs (official) | CBT | https://gate2026.iitg.ac.in (organiser site changes yearly) |
+| Science & Research | `gate_bt` | GATE Biotechnology (BT) |  | A | public PDFs (official, 2021-2026 directly linked from the current GATE site) | CBT | https://gate2027.iitm.ac.in |
 | Medical | `neet_ug` | NEET UG |  | A | public PDFs (official) + coaching mirrors | Pen & paper (OMR) | https://neet.nta.nic.in |
 | Medical | `neet_pg` | NEET PG |  | C | not released | CBT (single shift) | https://natboard.edu.in |
 | Medical | `ini_cet` | INI-CET |  | C | not released | CBT | https://www.aiimsexams.ac.in |
