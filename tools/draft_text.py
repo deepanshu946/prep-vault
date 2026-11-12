@@ -11,7 +11,11 @@ from collections import Counter
 def draft(pdf, first_page=1, restart=False):
     """restart=True: numbering restarts at 1 in each section (e.g. TIFR 2020); numbers continue across sections."""
     text = subprocess.run(["pdftotext", "-layout", "-f", str(first_page), str(pdf), "-"], capture_output=True, text=True).stdout
-    text = unicodedata.normalize("NFKC", text).split("Answer Keys")[0]  # key tables appended at the end (TIFR 2018)
+    text = unicodedata.normalize("NFKC", text)
+    for cut in ("Answer Keys", "GATE Previous Year", "GATE\nPrevious year", "GATE\nPrevious Year",
+                "Q.No.\n\nType\n\nSection", "Q.No.  Type  Section", "Q.No. Type Section"):
+        if cut in text:
+            text = text.split(cut)[0]
     # GATE layout centres "Q.45" vertically in its row, so the stem's first line comes before the marker:
     # move a marker found inside a paragraph (block of non-blank lines) to the paragraph's first line.
     def lift(par):
@@ -28,13 +32,24 @@ def draft(pdf, first_page=1, restart=False):
     lines_per_page = [[re.sub(r"\s+", " ", l).strip() for l in p.splitlines() if l.strip()] for p in pages]
     common = Counter(l for p in lines_per_page for l in set(p))
     boiler = {l for l, c in common.items() if c >= max(3, len(pages) // 2)}
-    lines = [l for p in lines_per_page for l in p if l not in boiler
-             and not re.fullmatch(r"([A-Z]{2}|Page)?\s*\d+\s*(/|of)\s*\d+", l) and not re.match(r"Section [A-D]\s*:", l)]
+
+    def is_junk(l):
+        if l in boiler: return True
+        if re.fullmatch(r"([A-Z]{2}|Page)?\s*\d+\s*(/|of)\s*\d+", l): return True
+        if re.match(r"^Section [A-D]\s*:", l): return True
+        if re.match(r"^Q\.\s*\d+\s*[–-]\s*Q\.\s*\d+\b", l): return True
+        if re.match(r"^GATE\s+\d{4}\b", l): return True
+        if re.match(r"^END OF THE QUESTION PAPER", l): return True
+        if re.match(r"^https?://", l): return True
+        if re.search(r"\bXL\s*\(?[P-U]\)?\s*\d+/\d+", l): return True
+        if re.fullmatch(r"[A-Za-z ,&()/-]+\((XL-[P-U]|GA|XL)\)", l): return True
+        if re.fullmatch(r"XL-[P-U]", l) or re.fullmatch(r"XL\([P-U]\)", l): return True
+        if re.fullmatch(r"XE-[A-H]:\s*&.*", l): return True
+        if re.match(r"^\s*Organizing Institute:.*$", l): return True
+        return False
+
+    lines = [l for p in lines_per_page for l in p if not is_junk(l)]
     lines = [re.sub(r"\s+[A-Z]{2} \d+\s*/\s*\d+$", "", l) for l in lines]
-    # GATE boilerplate: "Q.1 – Q.5 Carry ONE mark Each", "Organizing Institute: … Page 3 of 81", "Chemistry (XL-P)"
-    lines = [re.sub(r"\s*Organizing Institute:.*$", "", l) for l in lines]
-    lines = [l for l in lines if l and not re.match(r"^Q\.\s*\d+\s*[–-]\s*Q\.\s*\d+\b", l)
-             and not re.fullmatch(r"[A-Za-z ,&]+\((XL-[P-U]|GA|XL)\)", l)]
     joined = "\n".join(lines)
     # drop section headers like "SECTION – A MULTIPLE CHOICE QUESTIONS (MCQ)" and "Q. 1 – Q.10 carry one mark each."
     joined = re.sub(r"SECTION\s*[–—‐-]\s*[A-D][\s\S]{0,80}?\((?:MCQ|MSQ|NAT)\)", "\n", joined)
@@ -73,7 +88,7 @@ def draft(pdf, first_page=1, restart=False):
         else:
             out[cur]["stem"] += (" " if out[cur]["stem"] else "") + l
     head = r"^[–-]\s*Q\.\s*\d+\s*Carry \w+ marks? [Ee]ach\s*Q\.\s*\d+\s*"               # GATE 2023 "XL-P: Q.11 – Q.19 Carry…"
-    tail = r"\s*(?:[A-Z][A-Za-z ]*[–-]\s*[P-U]\s*\(Compulsory\)\s*)?XL-[P-U]:\s*$"   # "Chemistry – P (Compulsory) XL-P:"
+    tail = r"\s*(?:(?:[A-Z][A-Za-z ]*[–-]\s*[P-U]\s*\(Compulsory\)\s*)?XL-[P-U]:\s*|XL\([P-U]\)\s*\d+/\d+.*|XL-[P-U]\s*\d+/\d+.*|END OF THE QUESTION PAPER.*)$"
     for q in out.values():
         q["stem"] = re.sub(tail, "", re.sub(head, "", q["stem"]))
         if q["options"]:

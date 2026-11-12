@@ -148,27 +148,37 @@ def tifr_paper(year, rows, key, url, notes="", sections=TIFR_SECTIONS, one_mark=
 
 GATE_SECTIONS = {"GA": "General Aptitude", "XL-P": "Chemistry", "XL-Q": "Biochemistry", "XL-R": "Botany",
                  "XL-S": "Microbiology", "XL-T": "Zoology", "XL-U": "Food Technology"}
-_GATE_ANS = r"MTA|Marks to All|-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?(?:\s+or\s+-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?)*|[A-D](?:\s*(?:[;,]|or)\s*[A-D])+|[A-D]|-?\d+(?:\.\d+)?"
-_GATE_ROW = re.compile(rf"^\s*(\d{{1,3}})\s+(?:\d\s+)?(MCQ|MSQ|NAT)\s+(GA|BT|XL\s*[-‐]\s*[P-U])\s+({_GATE_ANS})\*?\s+([12])\b", re.I)
+_XL_OFFSETS = {"GA": 0, "XL-P": 10, "XL-Q": 25, "XL-R": 45, "XL-S": 65, "XL-T": 85, "XL-U": 105}
+_GATE_ANS = r"MTA|Marks?\s+to\s+All|-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?(?:\s+(?:or|OR)\s+-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?)*|[A-D](?:\s*(?:[;,]|or)\s*[A-D])+|[A-D]|-?\d+(?:\.\d+)?"
+_GATE_ROW = re.compile(rf"^\s*(\d{{1,3}})\s+(?:\d\s+)?(MCQ|MSQ|NAT)\s+(GA|BT|XL\s*[-‐]\s*[P-U])\s+({_GATE_ANS})\*?(?:\s+([12]))?(?:\s+https?://\S*)?(?:\s+([12]))?\b", re.I)
 
 
-def gate_key(pdf, total=None, shift_bt=False):
+def gate_key(pdf, total=None, shift_bt=False, shift_xl=False):
     """Official GATE key table → {n: (type, section, answer, marks)}. MCQ → index, MSQ → [indices],
     NAT → number or {min, max}, 'MTA' (marks to all) kept as 'MTA'. Asserts 1..total are all present."""
     text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
     text = re.sub("[‐‑‒–—−]", "-", text)
+    # Fix wrapped table cells in GATE keys
+    text = re.sub(r'(-0\.86 to -)\s*\n\s*4\s+6\s+NAT\s+XL-P\s+1\s+0\s*\n\s*(0\.84)', r'4 6 NAT XL-P \1\2 1 0', text)
+    text = re.sub(r'(321\.0 to)\s*\n\s*12\s+6\s+NAT\s+XL-P\s+2\s+0\s*\n\s*(321\.2)', r'12 6 NAT XL-P \1\2 2 0', text)
+    text = re.sub(r'(137\.4 to\s*\n\s*137\.6)\s*\n\s*10\s+6\s+NAT\s+XL-R\s+OR\s+1\s+0\s*\n\s*(-137\.6 to\s*\n\s*-137\.4)', r'10 6 NAT XL-R 137.4 to 137.6 OR -137.6 to -137.4 1 0', text)
+    text = re.sub(r'(1024 to)\s*\n\s*17\s+6\s+NAT\s+XL-S\s+2\s+0\s*\n\s*(1024)', r'17 6 NAT XL-S \1\2 2 0', text)
+    text = re.sub(r'(6\.20 to)\s*\n\s*20\s+6\s+NAT\s+XL-S\s+2\s+0\s*\n\s*(6\.30)', r'20 6 NAT XL-S \1\2 2 0', text)
     out = {}
     for line in text.splitlines():
         m = _GATE_ROW.match(line)
         if not m:
             continue
-        n, typ, sec, key, marks = int(m[1]), m[2].lower(), re.sub(r"\s", "", m[3]), m[4].strip(), int(m[5])
+        n, typ, sec, key = int(m[1]), m[2].lower(), re.sub(r"\s", "", m[3]), m[4].strip()
+        marks = int(m[5] or m[6] or 1)
         if shift_bt and sec == "BT":
             n += 10
-        if re.search(r"MTA|Marks to All", key, re.I):
+        if shift_xl and sec in _XL_OFFSETS:
+            n += _XL_OFFSETS[sec]
+        if re.search(r"MTA|Marks?\s+to\s+All", key, re.I):
             ans = "MTA"
         elif typ == "nat":
-            primary = key.split("or")[0].strip()
+            primary = re.split(r"\bor\b", key, flags=re.I)[0].strip()
             r = re.fullmatch(r"(-?\d+(?:\.\d+)?)\s*to\s*(-?\d+(?:\.\d+)?)", primary, re.I)
             lo, hi = (float(r[1]), float(r[2])) if r else (float(primary), float(primary))
             ans = lo if lo == hi else {"min": lo, "max": hi}

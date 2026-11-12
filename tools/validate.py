@@ -110,7 +110,7 @@ for img in sorted((ROOT / "img").rglob("*.*")):
 print(f"{len(ids)} questions")
 for title, counter in (("source", by_source), ("exam", by_exam), ("chapter", by_chapter)):
     print(f"\nby {title}:")
-    for k, v in sorted(counter.items()):
+    for k, v in sorted(counter.items(), key=lambda x: str(x[0])):
         print(f"  {v:5}  {k}")
 empty = [f"{s}/{c}" for s in TREE for c in TREE[s] if not by_chapter[f"{s}/{c}"]]
 print(f"\nchapters with no questions ({len(empty)}): {', '.join(empty)}")
