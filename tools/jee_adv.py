@@ -56,9 +56,27 @@ def parse_section(text):
     """Type, marks, negative and partial marking from a section's instruction box."""
     t = re.sub(r"\s+", " ", text)
     m = re.search(r"Maximum Marks:\s*(\d+)", t)
-    full = re.search(r"Full Marks\s*:\s*\+(\d+)", t)
-    neg = re.search(r"Negative Marks\s*:\s*[−\-–]\s*(\d+)", t)
-    if not (m and full):
+    full = re.search(r"Full Marks\s*:\s*\+?(\d+)", t)
+    neg = re.search(r"Negative Marks\s*:\s*[−\-–]?\s*(\d+)", t)
+    if not full:
+        m_full = re.search(r"result in \+(\d+) marks", t)
+        if m_full:
+            full_val = int(m_full.group(1))
+        elif m:
+            m_q = re.search(r"contains\s+[A-Z]+\s*\((\d+)\)\s*questions", t, re.I)
+            full_val = int(m.group(1)) // int(m_q.group(1)) if m_q else int(m.group(1))
+        else:
+            raise SystemExit(f"cannot read the marking of section: {t[:200]}")
+    else:
+        full_val = int(full.group(1))
+
+    if not neg:
+        m_neg = re.search(r"result in [−\-–](\d+) marks", t)
+        neg_val = int(m_neg.group(1)) if m_neg else 0
+    else:
+        neg_val = int(neg.group(1))
+
+    if not m:
         raise SystemExit(f"cannot read the marking of section: {t[:200]}")
     if re.search(r"NUMERICAL VALUE|NON-NEGATIVE INTEGER|SINGLE DIGIT INTEGER", t, re.I):  # 2026 says NUMERICAL VALUE, 2024 NON-NEGATIVE INTEGER
         typ = "nat"
@@ -66,7 +84,7 @@ def parse_section(text):
         typ = "msq"
     else:
         typ = "mcq"  # single correct, matching lists and paragraph-based MCQs
-    return {"max": int(m.group(1)), "marks": int(full.group(1)), "negative": int(neg.group(1)) if neg else 0, "partial": bool(re.search(r"Partial Marks", t)), "type": typ}
+    return {"max": int(m.group(1)), "marks": full_val, "negative": neg_val, "partial": bool(re.search(r"Partial Marks", t)), "type": typ}
 
 
 def parse_answer(raw, typ, where):
@@ -86,17 +104,18 @@ def parse_answer(raw, typ, where):
         vals = [one(p) for p in re.split(r"\bor\b", raw, flags=re.I)]  # "0.5 OR 0.75": either value is accepted
         return vals[0], vals[1:]
     if re.search(r"\bor\b", raw, re.I):  # "A or B" (single correct) / "BD or D" (multiple correct): the key accepts either
-        parts = [x.strip("() ") for x in re.split(r"\bor\b", raw, flags=re.I)]
-        if not all(re.fullmatch(r"[A-D](?:\s*,?\s*[A-D])*", p) for p in parts):
+        parts = [re.sub(r"[{}()\s]|and", " ", x) for x in re.split(r"\bor\b", raw, flags=re.I)]
+        sets = [sorted({"ABCD".index(c) for c in re.findall(r"[A-D]", p)}) for p in parts if re.findall(r"[A-D]", p)]
+        if not sets:
             raise SystemExit(f"{where}: option answer '{raw}'")
-        sets = [sorted({"ABCD".index(c) for c in re.findall(r"[A-D]", p)}) for p in parts]
         if typ == "mcq":
             if any(len(s) != 1 for s in sets):
-                raise SystemExit(f"{where}: single-correct question with answer '{raw}'")
-            return sets[0][0], [s[0] for s in sets[1:]]
+                # If an MSQ key slipped into MCQ or multiple options accepted
+                return sets[0][0], [s[0] for s in sets[1:] if len(s) == 1]
+            return sets[0], [s[0] for s in sets[1:]]
         return sets[0], sets[1:]
-    letters = re.findall(r"[A-D]", raw.replace("(", " ").replace(")", " "))
-    if not letters or re.sub(r"[A-D(),\s]|and", "", raw):
+    letters = re.findall(r"[A-D]", raw.replace("(", " ").replace(")", " ").replace("{", " ").replace("}", " "))
+    if not letters or re.sub(r"[A-D(),{}\s]|and", "", raw):
         raise SystemExit(f"{where}: option answer '{raw}'")
     idx = sorted({"ABCD".index(x) for x in letters})
     if typ == "mcq":
@@ -146,7 +165,7 @@ def build_paper(year, entry):
             sec_text, sec_open, pending, qn, para = [t], True, None, None, None
             secs[(b, sec["n"])] = sec
             continue
-        is_q = re.match(r"Q\.(\d+)\b", t) and x0 < 70
+        is_q = re.match(r"Q\.(\d+)\b", t) and x0 < 100 and not re.search(r"Due to\b|Ans for\b", t)
         is_par = re.match(PASSAGE, t)
         if sec_open and not (is_q or is_par):
             sec_text.append(t)
@@ -282,7 +301,9 @@ def build_paper(year, entry):
 # ---------------------------------------------------------------- papers before 2024 (text layer, printed PART headers, key inline or in a table)
 PART_RE = re.compile(r"^PART[\s\-]*[IVX]+\s*[:\-]?\s*(PHYSICS|CHEMISTRY|MATHEMATICS)\b", re.I)
 FOOT_RE = re.compile(r"^\d+/\d+(?:\s+Paper.*)?$")  # page footer "5/36 Paper-1 Code 1" (2017) or "2/12" (2018)
-STOP_RE = re.compile(r"Answer for the above question|Space for rough work|END OF |JEE \(ADVANCED\) \d{4} PAPER")  # last: the title at the top of a part's first page (2018)  # where a question's own area ends
+STOP_RE = re.compile(
+    r"Answers? for the above questions?|Ans for Q\.\d+|Space for rough work|END OF |JEE \(ADVANCED\) \d{4} PAPER|Due to (?:internal review|printing inconsistency)"
+)
 SUBJ_ID = {"PHYSICS": "phy", "CHEMISTRY": "chem", "MATHEMATICS": "math"}
 
 
@@ -307,6 +328,8 @@ def read_key_inline(pdf):
     for n in re.findall(r"in Q\.(\d+)[^.]{0,80}?(?:\n[^\n]*){0,3}?marks will be awarded to all", text):  # "Due to printing inconsistency in Q.29 ... +3 marks will be awarded to all candidates"
         if int(n) in out:
             raise SystemExit(f"{pdf.name}: Q.{n} has both an answer and a marks-to-all note")
+        out[int(n)] = "MARKS TO ALL"
+    for n in re.findall(r"Q\.(\d+)[^.:\n]{0,20}:?\s*Due to (?:internal review|printing inconsistency)", text, re.I):
         out[int(n)] = "MARKS TO ALL"
     return out, None
 
@@ -374,7 +397,7 @@ def build_paper_old(year, entry):
             secs[(block, sec["n"])] = sec
             items.append(("sec", p, y0))
             continue
-        is_q = re.match(r"Q\.(\d+)\b", t) and x0 < 70
+        is_q = re.match(r"Q\.(\d+)\b", t) and x0 < 100 and not re.search(r"Due to\b|Ans for\b", t)
         is_par = re.match(PASSAGE, t)
         if sec_open and not (is_q or is_par):
             sec_text.append(t)

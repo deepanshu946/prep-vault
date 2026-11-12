@@ -11840,6 +11840,113 @@
    ]
   }
  },
+ "adv-2017p2": {
+  "status": "ok",
+  "substring_classifier": [
+   "phy",
+   "chem",
+   "math"
+  ],
+  "word_classifier": [
+   "phy",
+   "chem",
+   "math"
+  ],
+  "per_question_majority": [
+   "phy",
+   "chem",
+   "math"
+  ],
+  "word_scores": [
+   [
+    89,
+    0,
+    29
+   ],
+   [
+    15,
+    64,
+    5
+   ],
+   [
+    0,
+    0,
+    47
+   ]
+  ],
+  "majority_votes": [
+   {
+    "votes": {
+     "phy": 14,
+     "chem": 0,
+     "math": 4
+    },
+    "share": 0.78
+   },
+   {
+    "votes": {
+     "phy": 0,
+     "chem": 16,
+     "math": 0
+    },
+    "share": 1.0
+   },
+   {
+    "votes": {
+     "phy": 0,
+     "chem": 0,
+     "math": 14
+    },
+    "share": 1.0
+   }
+  ],
+  "margin": [
+   200,
+   94
+  ],
+  "suspect_questions": [
+   {
+    "q": 5,
+    "block_subject": "phy",
+    "looks_like": "math",
+    "scores": {
+     "phy": 0,
+     "chem": 0,
+     "math": 4
+    }
+   },
+   {
+    "q": 13,
+    "block_subject": "phy",
+    "looks_like": "math",
+    "scores": {
+     "phy": 0,
+     "chem": 0,
+     "math": 3
+    }
+   }
+  ],
+  "printed_part_headers": [
+   "phy",
+   "chem",
+   "math"
+  ],
+  "key_subject_columns": "inline answers (no columns)",
+  "blocks": {
+   "phy": [
+    1,
+    18
+   ],
+   "chem": [
+    19,
+    36
+   ],
+   "math": [
+    37,
+    54
+   ]
+  }
+ },
  "adv-2018p1": {
   "status": "ok",
   "substring_classifier": [
@@ -11904,6 +12011,96 @@
    200,
    96
   ],
+  "printed_part_headers": [
+   "phy",
+   "chem",
+   "math"
+  ],
+  "key_subject_columns": [
+   "phy",
+   "chem",
+   "math"
+  ],
+  "blocks": {
+   "phy": [
+    1,
+    18
+   ],
+   "chem": [
+    19,
+    36
+   ],
+   "math": [
+    37,
+    54
+   ]
+  }
+ },
+ "adv-2018p2": {
+  "status": "ok",
+  "substring_classifier": [
+   "phy",
+   "chem",
+   "math"
+  ],
+  "word_classifier": [
+   "phy",
+   "chem",
+   "math"
+  ],
+  "per_question_majority": [
+   "phy",
+   "chem",
+   "math"
+  ],
+  "word_scores": [
+   [
+    97,
+    2,
+    15
+   ],
+   [
+    7,
+    83,
+    4
+   ],
+   [
+    0,
+    4,
+    75
+   ]
+  ],
+  "majority_votes": [
+   {
+    "votes": {
+     "phy": 17,
+     "chem": 0,
+     "math": 1
+    },
+    "share": 0.94
+   },
+   {
+    "votes": {
+     "phy": 1,
+     "chem": 16,
+     "math": 0
+    },
+    "share": 0.94
+   },
+   {
+    "votes": {
+     "phy": 0,
+     "chem": 1,
+     "math": 14
+    },
+    "share": 0.93
+   }
+  ],
+  "margin": [
+   255,
+   105
+  ],
+  "suspect_questions": [],
   "printed_part_headers": [
    "phy",
    "chem",

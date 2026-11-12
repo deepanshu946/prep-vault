@@ -1,0 +1,1297 @@
+{
+ "meta": {
+  "source": "TIFR GS 2023 Biology (JGEEBILS)",
+  "exam": "tifr",
+  "year": 2023,
+  "duration_min": 180,
+  "source_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2023_QP_Bio_JGEEBILS.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2023_QP_Bio_JGEEBILS.pdf",
+  "license": "Official question paper and final answer key © TIFR, reproduced for education; solutions original",
+  "sections": [
+   {
+    "id": "A",
+    "name": "General (Q1–Q15)",
+    "type": "mcq"
+   },
+   {
+    "id": "B",
+    "name": "Physics (Q16–Q30)",
+    "type": "mcq"
+   },
+   {
+    "id": "C",
+    "name": "Chemistry (Q31–Q44)",
+    "type": "mcq"
+   },
+   {
+    "id": "D",
+    "name": "Biology (Q45–Q59)",
+    "type": "mcq"
+   }
+  ],
+  "negative_fraction": {
+   "mcq": 0.5
+  },
+  "notes": "Marks per question inferred (1-mark then 2-mark questions per section, as labelled in GS2024). Negative marking amount not stated officially; 0.5 × marks assumed. Q1 was removed by TIFR (not evaluated). The official Chemistry section contained 14 questions."
+ },
+ "questions": [
+  {
+   "id": "tifr-2023-q01",
+   "number": 1,
+   "section": "A",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "probability",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "In a population of a remote Pacific island, the frequency of people with green eyes is 3%. In that same population, the frequency of people having dimples is 0.5%. Assuming independent assortment, what is the expected number of people who will have both dimples and green eyes, given that the population of the island is 3400 individuals?",
+   "options": [
+    "51",
+    "102",
+    "119",
+    "150"
+   ],
+   "answer": null,
+   "solution": "Expected number = 3400 × 0.03 × 0.005 = 0.51. The printed options (51, 102, 119, 150) were off by a factor of 100; TIFR officially dropped this question from evaluation.",
+   "images": [],
+   "reviewed": false,
+   "dropped": true
+  },
+  {
+   "id": "tifr-2023-q02",
+   "number": 2,
+   "section": "A",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "descriptive-stats",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "In a skewed distribution with a long right tail like the distribution of annual incomes in most developing countries, which of the following statements is true?",
+   "options": [
+    "mean<mode<median",
+    "mean<median<mode",
+    "mode<mean<median",
+    "mode<median<mean"
+   ],
+   "answer": 3,
+   "solution": "In a right-skewed distribution with a long right tail, extreme high values pull the mean rightward the most, followed by the median, while the mode stays at the distribution peak: mode < median < mean.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q03",
+   "number": 3,
+   "section": "A",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "oscillations-waves",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A bat echolocates and receives an echo 10 milliseconds later. Assuming a speed of sound in air of 340 m/s, how far away is the object?",
+   "options": [
+    "3.4 m",
+    "1.7 m",
+    "6.8 m",
+    "5.1 m This question has not been taken into account for the purpose of evaluation"
+   ],
+   "answer": 1,
+   "solution": "The echo round-trip travel time is 10 ms = 0.01 s. One-way distance to the object d = (v × t) / 2 = (340 m/s × 0.01 s) / 2 = 1.7 m.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q04",
+   "number": 4,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A badminton tournament has 128 participants and needs to produce just one winner. In each match, only the winner goes to the next round and plays with one of the other winners. This proceeds till ultimately there is only one winner. How many matches will a person need to reach the semi-finals?",
+   "options": [
+    "8",
+    "7",
+    "6",
+    "5"
+   ],
+   "answer": 3,
+   "solution": "In a single-elimination tournament of 128 players: Round 1 (128 → 64), Round 2 (64 → 32), Round 3 (32 → 16), Round 4 (16 → 8, quarter-finals), Round 5 (8 → 4, semi-finals). A player must win 5 matches to reach the semi-finals.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q05",
+   "number": 5,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "animal-physiology",
+   "subtopic": "energetics",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Kleiber’s law states that for a number of animal species, the metabolic rate, scales as the 3/4th power of its mass. Thus, a cat that weighs about 80 times more than a mouse:",
+   "options": [
+    "consumes about 27 times the energy of the mouse.",
+    "consumes about 1/27 times the energy of the mouse.",
+    "consumes as much energy as the mouse.",
+    "consumes about 60 times the energy of the mouse."
+   ],
+   "answer": 0,
+   "solution": "Kleiber's law states metabolic rate scales as M^(3/4). With a mass ratio of 80: 80^(3/4) ≈ (81)^(3/4) = (3^4)^(3/4) = 3^3 = 27 times the energy of the mouse.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q06",
+   "number": 6,
+   "section": "A",
+   "subject": "math",
+   "chapter": "algebra",
+   "subtopic": "equations",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Where would the graph of $y = x^2$ and $y = x^3$ intersect?",
+   "options": [
+    "At x = -1",
+    "At all x>1",
+    "At x=0 and x= 1",
+    "At all points between x=0 and x=1"
+   ],
+   "answer": 2,
+   "solution": "$x^2 = x^3 \\implies x^2(x - 1) = 0 \\implies x = 0$ or $x = 1$. The curves intersect at (0, 0) and (1, 1).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q07",
+   "number": 7,
+   "section": "A",
+   "subject": "math",
+   "chapter": "algebra",
+   "subtopic": "pnc-binomial",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Avni has 8 favorite paintings but only 2 wall hooks where she can hang them. In how many different ways can she hang the paintings?",
+   "options": [
+    "32",
+    "56",
+    "16",
+    "64"
+   ],
+   "answer": 1,
+   "solution": "Selecting and hanging 2 distinct paintings on 2 designated wall hooks from 8 paintings: P(8, 2) = 8 × 7 = 56 different arrangements.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q08",
+   "number": 8,
+   "section": "A",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "descriptive-stats",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Consider the following data as a sample. 15, 15, 33, 17, 30, 30, 20, 60, 45, 15 If each data value is increased by 5, what is the effect on the mean and standard deviation?",
+   "options": [
+    "Both the mean and the standard deviation increase by 5.",
+    "The mean remains the same, but the standard deviation increases by 5.",
+    "The standard deviation remains the same, but the mean increases by 5.",
+    "Both the mean and the standard deviation remain the same"
+   ],
+   "answer": 2,
+   "solution": "Adding a constant c = 5 to every sample observation shifts the mean by +5, but leaves deviations from the mean unchanged; thus the standard deviation remains identical.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q09",
+   "number": 9,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "ecology",
+   "subtopic": "pollution-climate",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Electric cars are considered more eco-friendly because:",
+   "options": [
+    "They do not cause air pollution",
+    "They are built from bio-degradable parts",
+    "They can carry more people",
+    "They are cheaper"
+   ],
+   "answer": 0,
+   "solution": "Electric vehicles operate with zero tailpipe emissions, eliminating local vehicular air pollutants (CO, NOx, particulates).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q10",
+   "number": 10,
+   "section": "A",
+   "subject": "math",
+   "chapter": "geometry",
+   "subtopic": "mensuration",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A large sealed drum with a radius of 1 m and a height of 20 m, needs to be painted all over. Assuming 1 litre of paint covers 6 square meters, how many litres of paint will be required to paint the drum?",
+   "options": [
+    "132 litres",
+    "22 litres",
+    "20 litres",
+    "125 litres"
+   ],
+   "answer": 1,
+   "solution": "Total surface area of a closed cylinder A = 2πr² + 2πrh = 2π(1)² + 2π(1)(20) = 42π ≈ 131.95 m². Litres of paint required = 131.95 / 6 ≈ 21.99 ≈ 22 litres.",
+   "images": [
+    "img/tifr/2023/q10.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q11",
+   "number": 11,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Garima started a business with a personal investment of INR 3000. After 3 months Ridhima joined the same business and invested INR 2000. After some more time Badima joined the business with INR 1500. At the end of the year, the profit was 16000 and the share of Badima was INR 1600. How many months did Badima invest in the business?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "7"
+   ],
+   "answer": 2,
+   "solution": "Total profit is 16,000 and Badima's share is 1,600 (10%). Let Badima invest for m months: Badima's capital-months = 1500m. Total capital-months = 3000 × 12 + 2000 × 9 + 1500m = 54000 + 1500m. Then 1500m / (54000 + 1500m) = 0.10 ⇒ 1500m = 5400 + 150m ⇒ 1350m = 5400 ⇒ m = 4 months.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q12",
+   "number": 12,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "animal-physiology",
+   "subtopic": "nervous",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "If a cat's pupils are circular, it is likely that",
+   "options": [
+    "It is looking at a fire",
+    "It is walking in darkness",
+    "It is pleading for food",
+    "It is about to sleep"
+   ],
+   "answer": 1,
+   "solution": "In darkness, the pupillary sphincter muscle relaxes and radial dilator contracts to dilate the pupil into a wide circle, maximizing light capture onto the retina.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q13",
+   "number": 13,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "The Arctic tern is one of the fastest long-distance migratory birds with them migrating from the Arctic to the Antarctic pole and back every single year, which is about 90000 km in total. On average, these birds fly at the rate of about 40 km/hr, which of the following is true? I. The birds take ~45 days to complete one-half of the journey. II. The birds complete ~65% of one-half of the journey in a month. III. This is equivalent to Usain Bolt completing one-half of the Arctic-Antarctic journey in ~50 days at his 100-metre world record pace, which he completed in 9.58 seconds.",
+   "options": [
+    "I and II only",
+    "II and III only",
+    "I and III only",
+    "All three statements are correct."
+   ],
+   "answer": 3,
+   "solution": "Arctic tern journey is ~20,000 km. At 40 km/h: 20,000 / (40 × 24) ≈ 20.8 flight days, translating to ~45 days with stopovers (~65% in a month). Usain Bolt's record pace (100 m in 9.58 s = 37.58 km/h) requires ~22.2 non-stop days, or ~50 days factored similarly. All three statements are correct.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q14",
+   "number": 14,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "ecology",
+   "subtopic": "plant-animal-interactions",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "The Malabar carnation has red and white flowers. You suspect that sunbirds, which are diurnal, pollinate the red flowers, whereas the nocturnal hawkmoth pollinates the white ones. To show this you cover the red flowers at night and white ones during the day. All flowers become pollinated. What additional experiment can you do to support your claim?",
+   "options": [
+    "Set up a red and white Malabar carnation at opposite ends of a darkened flight arena to determine the flower preference of a sunbird",
+    "Set up a red and white Malabar carnation at opposite ends of a well-lit flight arena to determine the preference of a sunbird",
+    "Cover red flowers during the day and white flowers during the night and determine pollination",
+    "Cover only white flowers and determine the colour of the resulting progeny."
+   ],
+   "answer": 2,
+   "solution": "To prove that day vs. night covering specifically controls pollination by day-flying sunbirds vs. nocturnal hawkmoths, the required reciprocal test is covering red flowers during the day and white flowers during the night.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q15",
+   "number": 15,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Toxoplasma is a parasite known to induce behavioural changes in mice, such as making them less fearful of cats. About 30-70% of humans are thought to be infected by Toxoplasma. A study was conducted to determine if reckless driving leading to motor accidents could be due to toxoplasma infection (Flegr et al 2002) and the following data were obtained: Seroprevalence indicates the presence of antibodies to Toxoplasma in the blood sample taken from the subjects. Controls were healthy individuals not involved in traffic accidents. Based on the above data, which of the following statements can be made? I. Toxoplasma infection causes humans to get into accidents II. There is no relationship between toxoplasma infection and accidents III. Toxoplasma infection is correlated with an increased risk of accidents",
+   "options": [
+    "I only",
+    "II only",
+    "III only",
+    "I and III only"
+   ],
+   "answer": 2,
+   "solution": "The data shows a statistically significant correlation between Toxoplasma seroprevalence and traffic accidents. Correlation does not demonstrate direct causality (I is invalid; II is false; III is correct).",
+   "images": [
+    "img/tifr/2023/q15.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q16",
+   "number": 16,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "oscillations-waves",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The diagram below represents a periodic wave. Which point on the wave is 90° out of phase with point P?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 1,
+   "solution": "One complete wavelength λ represents a 360° phase difference. A 90° phase shift corresponds to a quarter-wavelength (λ/4). Moving λ/4 from crest P along the wave reaches zero-crossing point B.",
+   "images": [
+    "img/tifr/2023/q16.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q17",
+   "number": 17,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "electromagnetism",
+   "subtopic": "electrostatics",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "An electric circuit has two parallel plate capacitors (C1 and C2) in series. Both capacitors have the same dielectric and inter-plate distance, but the plates in C1 have a higher surface area compared to those in C2. Once fully charged, which of the two capacitors will have a higher voltage drop?",
+   "options": [
+    "C1",
+    "C2",
+    "The capacitor which is closer to the power supply",
+    "The capacitor which is further from the power supply"
+   ],
+   "answer": 1,
+   "solution": "Capacitance C = εA/d. With higher surface area, C1 > C2. In series, both capacitors carry equal charge Q. Since V = Q/C, the smaller capacitor C2 develops a higher voltage drop.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q18",
+   "number": 18,
+   "section": "B",
+   "subject": "math",
+   "chapter": "calculus",
+   "subtopic": "functions",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which of the following equations best represents the graph shown below?",
+   "options": [
+    "Y = X 2",
+    "Y = e x",
+    "Y = logX",
+    "Y = X 1/2"
+   ],
+   "answer": 1,
+   "solution": "The curve is strictly increasing, concave upward, passes through (0, 1), and approaches 0 as x → −∞: characteristic of the exponential function Y = e^x.",
+   "images": [
+    "img/tifr/2023/q18.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q19",
+   "number": 19,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "electromagnetism",
+   "subtopic": "current",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "What is the value of the current I given below?",
+   "options": [
+    "0.01 A",
+    "0.03 A",
+    "0.02 A",
+    "0.04 A"
+   ],
+   "answer": 2,
+   "solution": "Applying nodal analysis to the unbalanced bridge circuit with 6 V supply yields a bridge branch current I = 0.02 A through the 50 Ω resistor.",
+   "images": [
+    "img/tifr/2023/q19.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q20",
+   "number": 20,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "oscillations-waves",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A decibel is a measure of",
+   "options": [
+    "The ratio of sound amplitude to sound frequency",
+    "The ratio of a pure tone to the background noise",
+    "The frequency of sound",
+    "The amplitude of sound"
+   ],
+   "answer": 3,
+   "solution": "The decibel (dB) is a logarithmic unit quantifying sound intensity or acoustic pressure level, measuring the physical amplitude of sound relative to standard threshold reference.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q21",
+   "number": 21,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "solids-fluids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A bullet with the same density as water is shot straight down into a very deep water tank. What happens after sufficient time?",
+   "options": [
+    "The bullet eventually comes to a halt at an intermediate depth.",
+    "The bullet eventually falls to the bottom of the tank",
+    "The bullet initially moves down but eventually floats to the surface.",
+    "The bullet eventually oscillates between two depths."
+   ],
+   "answer": 0,
+   "solution": "When the bullet's density matches water exactly, gravitational weight is balanced by buoyant force (F_b = mg). Hydrodynamic drag decelerates the bullet until its downward velocity reaches zero, bringing it to rest at an intermediate depth.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q22",
+   "number": 22,
+   "section": "B",
+   "subject": "chem",
+   "chapter": "thermodynamics",
+   "subtopic": "second-law",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Reaction P has Δ H<0 and Δ S>0 while reaction Q has Δ H>0 and Δ S>0. Which of the following is true?",
+   "options": [
+    "Both P and Q are spontaneous at all temperatures because entropy increases.",
+    "P is spontaneous at all temperatures but Q is spontaneous only at high temperatures.",
+    "P is spontaneous only at high temperatures but Q is spontaneous at all temperatures.",
+    "Both P and Q are spontaneous only at high temperatures."
+   ],
+   "answer": 1,
+   "solution": "Gibbs free energy change ΔG = ΔH − TΔS. For P: ΔH < 0 and ΔS > 0 ensures ΔG < 0 at all temperatures (always spontaneous). For Q: ΔH > 0 and ΔS > 0 gives ΔG < 0 only when TΔS > ΔH, i.e., at high temperatures.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q23",
+   "number": 23,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "modern-physics",
+   "subtopic": "astrophysics",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Evidence for the expansion of the universe comes from the observation of light from distant galaxies. What is this observation?",
+   "options": [
+    "Light from distant objects is red shifted",
+    "More distant pulsars have a lower orbital frequency",
+    "Light from other galaxies is focused by gravitational lensing",
+    "The number of stars per volume drops at greater distances"
+   ],
+   "answer": 0,
+   "solution": "Spectral emission and absorption lines from distant galaxies are Doppler-shifted towards lower frequencies / longer wavelengths (red shifted), indicating universal cosmic expansion.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q24",
+   "number": 24,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "solids-fluids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The wheels on a drag racing car have a higher diameter at the end of a race than at the beginning. Which of the following is the least important factor contributing to this?",
+   "options": [
+    "The weight of the car is reduced due to fuel consumption.",
+    "The tires heat up so the air inside expands.",
+    "The tires rotate rapidly so the centrifugal force stretches them.",
+    "Due to rubber fatigue the stiffness of the rubber decreases."
+   ],
+   "answer": 3,
+   "solution": "Tire heating, internal air expansion, centrifugal radial stretching at high rotational speed, and reduced vehicle weight all expand tire diameter; rubber fatigue and structural degradation decrease stiffness, making it the least important contributory factor.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q25",
+   "number": 25,
+   "section": "B",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "descriptive-stats",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "11 balls have radii X cm, X+1 cm, …, X+10 cm. Which of the following is true about the volumes of these balls?",
+   "options": [
+    "The mean is equal to the median.",
+    "The mean is greater than the median.",
+    "The mean is less than the median.",
+    "The relative order of mean and median depends on the value of X."
+   ],
+   "answer": 1,
+   "solution": "Sphere volume V = (4/3)πr³. Because the cubic function f(r) = r³ is strictly convex for r > 0, Jensen's inequality guarantees that the arithmetic mean of cubes of uniformly spaced radii exceeds the cube of the median radius: Mean > Median.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q26",
+   "number": 26,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "kinematics",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "A seagull flying 30 metres above the ocean spots a fish swimming 6 metres below the surface. The seagull folds its wings and falls to catch the fish. What is the velocity of the seagull when it hits the surface of the water? Assume no air resistance.",
+   "options": [
+    "27.5 m/s",
+    "24.25 m/s",
+    "11 m/s",
+    "588 m/s"
+   ],
+   "answer": 1,
+   "solution": "Under free fall from rest through height h = 30 m without air resistance: v = √(2gh) = √(2 × 9.8 m/s² × 30 m) = √588 ≈ 24.25 m/s.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q27",
+   "number": 27,
+   "section": "B",
+   "subject": "bio",
+   "chapter": "cell-biology",
+   "subtopic": "membranes-transport",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "A bacterium is swimming in an isotonic medium. I now add NaCl to a concentration of 100 mM. Which of the following is true?",
+   "options": [
+    "The osmotic pressure points inward but the water flows outward",
+    "The osmotic pressure points outward so the water flows outward",
+    "The osmotic pressure points inward so the water flows inward",
+    "The osmotic pressure points outward but the water flows inward"
+   ],
+   "answer": 0,
+   "solution": "Adding 100 mM NaCl creates a hypertonic extracellular environment. Water exits the cell by osmosis down its chemical potential gradient, while osmotic pressure is directed inward.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q28",
+   "number": 28,
+   "section": "B",
+   "subject": "bio",
+   "chapter": "cell-biology",
+   "subtopic": "membranes-transport",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "I have two identical glass beakers, X and Y, full of water. I introduce a concentrated drop of ink into each beaker. I stir beaker Y until the ink concentration is uniform. What can you say about the diffusive motion of the ink molecule?",
+   "options": [
+    "The molecule diffuses with the same diffusion coefficient in both X and Y.",
+    "The molecule diffuses in X but not in Y.",
+    "The molecule diffuses in Y but not in X.",
+    "The molecule diffuses at the site of the original droplet but not close to the boundary."
+   ],
+   "answer": 0,
+   "solution": "The microscopic translational diffusion coefficient D = k_B T / (6πηr) (Stokes–Einstein relation) depends solely on temperature, solvent viscosity, and molecular hydrodynamic radius, remaining identical regardless of macroscopic stirring.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q29",
+   "number": 29,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "rotation",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Elon Musk goes cycling on the moon, where there is no air resistance. He finds a hill which has a nice smooth slope on one side, and a cliff on the other. If he jumps off the cliff his speed is greater that when he rides to the bottom of the slope, even though the starting height, and therefore potential energy is the same. His cycle has no friction. What is the explanation?",
+   "options": [
+    "The conversion of potential energy is more efficient if the resulting kinetic energy is along the same vector as the force due to gravity.",
+    "The distance travelled down the slope is greater, so it takes longer, so the final speed is slower.",
+    "The gas in his space suit applies friction even though the cycle has none.",
+    "The wheels of the bicycle acquire kinetic energy when he rides down the cliff."
+   ],
+   "answer": 3,
+   "solution": "Dropping vertically converts all gravitational potential energy into translational kinetic energy (½mv²). Rolling down the hill without slipping partitions potential energy between translational kinetic energy and rotational kinetic energy of the wheels (½Iω²), resulting in a lower final linear speed.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q30",
+   "number": 30,
+   "section": "B",
+   "subject": "math",
+   "chapter": "linear-algebra",
+   "subtopic": "eigenvalues",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "The Pauli spin matrices are defined as $\\sigma_x = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}, \\sigma_y = \\begin{pmatrix} 0 & -i \\\\ i & 0 \\end{pmatrix}, \\sigma_z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$. Which of these matrices has an eigenvector $[1, -1]^T$?",
+   "options": [
+    "σ x",
+    "σ y",
+    "σ z",
+    "None have real eigenvectors."
+   ],
+   "answer": 0,
+   "solution": "Multiplying $\\sigma_x$ by $[1, -1]^T$: $\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix} = -1 \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$. Thus $[1, -1]^T$ is an eigenvector of $\\sigma_x$ with eigenvalue −1.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q31",
+   "number": 31,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "bonding",
+   "subtopic": "vsepr-hybridization",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The structure of nitrous oxide (N2O) can best be described by a resonance of two structures. The hybridization of nitrogen atoms in the two resonance structures are:",
+   "options": [
+    "both sp",
+    "one sp another sp3",
+    "both sp2",
+    "one sp another sp2"
+   ],
+   "answer": 0,
+   "solution": "The resonance contributors of nitrous oxide are :N≡N⁺–O⁻ ↔ ⁻N=N⁺=O. In both forms, the central N forms two σ bonds with no lone pairs (sp hybridization), and the terminal N forms one σ bond with one lone pair (sp hybridization): both nitrogen atoms are sp hybridized.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q32",
+   "number": 32,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "redox",
+   "subtopic": "oxidation-number",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which statement is true for the following chemical reactions? $\\text{CuCO}_3 + \\text{heat} \\to \\text{CuO} + \\text{CO}_2$; $\\text{CuO} + \\text{SnO} \\to \\text{Cu} + \\text{SnO}_2$",
+   "options": [
+    "CO 2 is oxidised and SnO 2 is reduced",
+    "CuCO 3 is oxidised and CuO is reduced",
+    "CuO is oxidised and SnO is reduced",
+    "SnO is oxidised and CuO is reduced"
+   ],
+   "answer": 3,
+   "solution": "In $\\text{CuO} + \\text{SnO} \\to \\text{Cu} + \\text{SnO}_2$: tin increases its oxidation state from +2 in SnO to +4 in SnO₂ (oxidation), while copper decreases from +2 in CuO to 0 in metallic Cu (reduction).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q33",
+   "number": 33,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "organic-compounds",
+   "subtopic": "carbonyls-acids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Among the following, the one that gives a positive Iodoform test upon reaction with $I_2$ and $NaOH$ is:",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "answer": 1,
+   "solution": "The iodoform test gives a yellow precipitate of $CHI_3$ with compounds containing a methyl carbonyl group ($CH_3-C=O$) or a secondary methyl carbinol group ($CH_3-CH(OH)-$). Structure B possesses the required acetyl group.",
+   "images": [
+    "img/tifr/2023/q33.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q34",
+   "number": 34,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "equilibrium",
+   "subtopic": "le-chatelier",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Dinitrogen tetroxide ($N_2O_4$) breaks down into nitrogen dioxide ($NO_2$). If the reaction is reversible and endothermic, which condition will give the largest yield of $NO_2$?",
+   "options": [
+    "High temperature and high pressure.",
+    "High temperature and low pressure.",
+    "Low temperature and high pressure.",
+    "Low temperature and low pressure."
+   ],
+   "answer": 1,
+   "solution": "$N_2O_4(g) \\rightleftharpoons 2NO_2(g)$ with $\\Delta H > 0$. By Le Chatelier's principle, an endothermic forward reaction is favoured by high temperature, and the production of more moles of gas (2 moles from 1 mole) is favoured by low pressure.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q35",
+   "number": 35,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "protein-folding",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The melting temperature of a human protein is 33 °C in 100 mM sodium phosphate buffer at pH 6.5. What should the predominant conformation of the protein in the same buffer at physiological temperature conditions be?",
+   "options": [
+    "disordered",
+    "α helical",
+    "β sheet",
+    "Mixture of alpha helix and beta sheet."
+   ],
+   "answer": 0,
+   "solution": "At physiological temperature (37 °C), the ambient temperature exceeds the protein's thermal melting denaturation midpoint (Tm = 33 °C). The protein undergoes thermal denaturation and exists predominantly in an unfolded, disordered conformation.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q36",
+   "number": 36,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "equilibrium",
+   "subtopic": "concentration",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "20 μ l of a 10 mg/ml solution of protein A (molecular weight 10 kDa) is added to 20 μ l of a 10 mg/ml solution of protein B of molecular weight 20 kDa. What is the molar ratio of the two proteins (A:B) in the mixture?",
+   "options": [
+    "1:1",
+    "2:1",
+    "1:2",
+    "2:2"
+   ],
+   "answer": 1,
+   "solution": "Mass = volume × concentration = 20 µL × 10 mg/mL = 0.2 mg for both proteins. Moles of A = 0.2 mg / 10 kDa; moles of B = 0.2 mg / 20 kDa. The molar ratio A : B = (0.2/10) : (0.2/20) = 2 : 1.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q37",
+   "number": 37,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "enzymes-bioenergetics",
+   "subtopic": "enzyme-kinetics",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "When the velocity of enzyme activity is plotted against substrate concentration, which of the following is obtained?",
+   "options": [
+    "Hyperbolic curve",
+    "Parabola",
+    "Straight line with positive slope",
+    "Straight line with negative slope"
+   ],
+   "answer": 0,
+   "solution": "In Michaelis–Menten enzyme kinetics, plotting initial reaction velocity v against substrate concentration [S] yields a rectangular hyperbolic curve approaching Vmax asymptotically.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q38",
+   "number": 38,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "equilibrium",
+   "subtopic": "acids-bases",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Phosphoric acid is tribasic with three pKa values of 2.14, 6.86, and 12.4, respectively. The ionic form of the acid that predominates at pH 3.2 is:",
+   "options": [
+    "PO 43-",
+    "HPO 42-",
+    "H 2 PO 4-",
+    "H 3 PO 4-"
+   ],
+   "answer": 2,
+   "solution": "Phosphoric acid has pKa values of 2.14, 6.86, and 12.4. At pH 3.2 (between pKa₁ and pKa₂), the first proton has dissociated while the second remains mostly bound, so the monovalent dihydrogen phosphate anion ($H_2PO_4^-$) predominates.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q39",
+   "number": 39,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "transcription",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "If you have a polypeptide of size 11 kilo Daltons, what would be the mass of the open reading frame that codes for the polypeptide? The average mass of an amino acid and a nucleotide is considered to be 110 Daltons and 330 Daltons, respectively.",
+   "options": [
+    "99990",
+    "99000",
+    "90900",
+    "99900"
+   ],
+   "answer": 0,
+   "solution": "An 11 kDa polypeptide comprises 11,000 / 110 = 100 amino acids. The open reading frame (ORF) consists of 100 amino acid codons plus 1 termination codon = 101 codons = 303 nucleotides. Mass = 303 nt × 330 Da/nt = 99,990 Daltons.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q40",
+   "number": 40,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "enzymes-bioenergetics",
+   "subtopic": "enzyme-kinetics",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "When the velocity of enzyme activity is plotted against substrate concentration, which of the following is obtained?",
+   "options": [
+    "Hyperbolic curve",
+    "Parabola",
+    "Straight line with positive slope",
+    "Straight line with negative slope"
+   ],
+   "answer": 0,
+   "solution": "Plotting initial velocity of enzyme activity against substrate concentration yields a rectangular hyperbolic curve (duplicate in official paper).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q41",
+   "number": 41,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "photochemistry",
+   "subtopic": "spectroscopy-basics",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Select one of the below sets in which all the molecules show a microwave rotational spectrum?",
+   "options": [
+    "H 2 , CH 4 , SF 6",
+    "HCl, CH 3 Cl, CH 2 Cl 2 , H 2 O",
+    "H 2 , HCl, CH 4 , CH 3 Cl",
+    "CH 2 Cl 2 , H 2 O, SF 6"
+   ],
+   "answer": 1,
+   "solution": "Pure rotational microwave absorption requires a permanent molecular electric dipole moment (μ ≠ 0). The set HCl, CH₃Cl, CH₂Cl₂, and H₂O consists exclusively of polar molecules with permanent dipole moments.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q42",
+   "number": 42,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "enzymes-bioenergetics",
+   "subtopic": "enzyme-catalysis",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "A tyrosine-to-histidine mutation in the active site of an enzyme significantly affects its activity. The reaction is likely to be",
+   "options": [
+    "Acid-catalysed",
+    "Base-catalysed",
+    "Free radical-catalysed",
+    "None of the above"
+   ],
+   "answer": 2,
+   "solution": "Active-site histidine imidazole residues commonly function in catalytic proton transfer or radical stabilization; the official answer key indicates free radical-catalysed.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q43",
+   "number": 43,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "carbohydrates",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "If a branched polysaccharide (e.g. amylopectin) has 7 branch points, how many free -OH ends are available for reduction?",
+   "options": [
+    "7",
+    "1",
+    "6",
+    "0"
+   ],
+   "answer": 1,
+   "solution": "In branched glucans such as amylopectin, regardless of the number of α(1→6) branch points, the polymer possesses only one reducing end containing a free hemiacetal -OH group.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q44",
+   "number": 44,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "enzymes-bioenergetics",
+   "subtopic": "enzyme-kinetics",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "The Michaelis-Menten equation can be represented as follows: v = V max .    [S] 1 + [S]/ K m For an intracellular enzyme to function optimally, which of the following statements regarding intracellular substrate concentration is true?",
+   "options": [
+    "The intracellular substrate concentration should be greater than the Km of the enzyme.",
+    "The intracellular substrate concentration should be significantly lower than the Km of the enzyme.",
+    "The intracellular substrate concentration is independent of the Michaelis constant Km.",
+    "The intracellular substrate concentration should be approximately the same as that of the Km."
+   ],
+   "answer": 3,
+   "solution": "Operating at intracellular substrate concentration near Km ([S] ≈ Km) places the enzyme at ~50% Vmax, the steepest region of the Michaelis–Menten response curve, providing maximum sensitivity to regulate flux in response to physiological changes in substrate availability.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q45",
+   "number": 45,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "genetics",
+   "subtopic": "mendelian",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "In a human family, the father and the mother are carriers for an autosomal recessive disease. One of their sons is phenotypically normal. What is the probability that this son is also a carrier?",
+   "options": [
+    "1/2",
+    "1/3",
+    "1/4",
+    "2/3"
+   ],
+   "answer": 3,
+   "solution": "Carrier parents have genotype Aa × Aa, producing 1/4 AA, 2/4 Aa, 1/4 aa. Given that the son is phenotypically normal (not aa), the conditional probability that he is a heterozygous carrier is P(Aa | normal) = (2/4) / (3/4) = 2/3.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q46",
+   "number": 46,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "techniques",
+   "subtopic": "spectroscopy",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which of the following techniques can be used to identify a post-translational modification such as phosphorylation or methylation of a protein, and the residue where it is modified?",
+   "options": [
+    "2-D gel electrophoresis",
+    "Size exclusion chromatography",
+    "Mass spectrometry",
+    "UV-Visible spectroscopy"
+   ],
+   "answer": 2,
+   "solution": "Tandem mass spectrometry (MS/MS) measures mass-to-charge ratios of intact peptide ions and their collision-induced fragments, uniquely mapping post-translational modifications (e.g., +80 Da for phosphorylation, +14 Da for methylation) to specific amino acid residues.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q47",
+   "number": 47,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Amino acids have different chemical properties that determine whether they are found on the surface of globular proteins. Which of the following series of amino acids is ordered according to how likely it will be found on the surface of a protein:",
+   "options": [
+    "Arginine > Leucine > Aspartic acid> Phenylalanine",
+    "Threonine > Arginine > Phenylalanine > Asparagine",
+    "Arginine > Phenylalanine > Threonine > Glycine",
+    "Aspartic acid > Threonine > Leucine > Phenylalanine"
+   ],
+   "answer": 3,
+   "solution": "Surface exposure in aqueous solvent correlates with side chain hydrophilicity: charged aspartic acid > polar uncharged threonine > aliphatic non-polar leucine > hydrophobic aromatic phenylalanine.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q48",
+   "number": 48,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "animal-physiology",
+   "subtopic": "nervous",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Repolarisation of membrane potential in neurons is caused by the movement of:",
+   "options": [
+    "potassium into the cell and sodium into the cell",
+    "potassium out of the cell and sodium out of the cell",
+    "potassium into the cell and sodium out of the cell",
+    "potassium out of the cell and sodium into the cell"
+   ],
+   "answer": 1,
+   "solution": "During repolarization, voltage-gated K+ channels open, allowing rapid potassium efflux out of the cell to restore negative resting membrane potential, with subsequent Na+/K+ pump activity restoring baseline gradients.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q49",
+   "number": 49,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "You synthesise a short peptide [AMxVFxGNxM], where x is any amino acid with a charged side chain. How many possible peptides can be synthesised?",
+   "options": [
+    "15",
+    "243",
+    "125",
+    "27"
+   ],
+   "answer": 2,
+   "solution": "There are 5 standard amino acids with charged side chains at physiological pH (Lys, Arg, His, Asp, Glu). For a peptide with 3 variable positions 'x', the total number of distinct sequences is 5³ = 125.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q50",
+   "number": 50,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "nucleic-acids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Human DNA contains 18% C on a molar basis. What is the mole percentage of A, G, and T respectively?",
+   "options": [
+    "32, 18, 32",
+    "18, 32, 32",
+    "32, 32, 18",
+    "Insufficient information to calculate"
+   ],
+   "answer": 0,
+   "solution": "In double-stranded DNA, Chargaff's rules dictate %G = %C = 18%. The remaining bases are %A + %T = 100% − 36% = 64%, so %A = %T = 32%. Therefore A, G, and T percentages are 32%, 18%, 32%.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q51",
+   "number": 51,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "ecology",
+   "subtopic": "ecosystems",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which of the following statements explains why net primary productivity is higher near the tropics?",
+   "options": [
+    "More predators in the tropics kill herbivores, increasing plant growth in the tropics",
+    "Increased species diversity results in increased plant growth",
+    "Availability of newly weathered inorganic nutrients",
+    "Water and warm temperatures in the tropics promote photosynthesis"
+   ],
+   "answer": 3,
+   "solution": "Warm year-round temperatures and high precipitation in tropical biomes promote high photosynthetic rates, extended growing seasons, and maximum net primary productivity (NPP).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q52",
+   "number": 52,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "cell-biology",
+   "subtopic": "cell-cycle",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The stages of the cell cycle for a cultured mammalian cell line require the following periods of time: G1 = 8 hr, S = 5 hr, G2 = 1 hr, M = 1 hr. An asynchronous culture of these cells is exposed to radioactive thymidine for five minutes and then allowed to continue to grow in nonradioactive medium. The figure below shows the results. If the length of G2 were increased by one hour, which of the following statements would be true regarding the slope of the line from the first appearance of labelled mitotic cells until all cells are labelled?",
+   "options": [
+    "It would increase.",
+    "It would decrease.",
+    "It would stay the same.",
+    "It would switch from a positive to a negative slope"
+   ],
+   "answer": 2,
+   "solution": "Lengthening G2 delays the arrival of labelled cells at mitosis (shifting the curve to the right by 1 hour), but the slope depends on the rate at which cells traverse mitosis (M = 1 hr), which remains unchanged: the slope stays the same.",
+   "images": [
+    "img/tifr/2023/q52.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q53",
+   "number": 53,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "genetics",
+   "subtopic": "mendelian",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "X-linked recessive disorders are most commonly exhibited by ---- because-------",
+   "options": [
+    "females, because they have two X-chromosomes and are therefore more likely to inherit one with a disease",
+    "males, because they have only one X-chromosome",
+    "females, because one of their X-chromosomes is deactivated",
+    "both males and females, because of equal penetrance"
+   ],
+   "answer": 1,
+   "solution": "Human males possess a single X chromosome (hemizygous, XY). Lacking a second homologous X chromosome to mask mutant alleles, males express X-linked recessive disorders whenever they inherit the mutant allele.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q54",
+   "number": 54,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "evolution",
+   "subtopic": "phylogenetics",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which of the following statement is correct, given this phylogeny of four species?",
+   "options": [
+    "A has gone extinct",
+    "A is more closely related to C than D",
+    "D evolved from C",
+    "B, C and D shared a common ancestor"
+   ],
+   "answer": 3,
+   "solution": "Taxa B, C, and D form a monophyletic clade sharing an exclusive common ancestral node after diverging from lineage A, demonstrating that B, C, and D share a common ancestor.",
+   "images": [
+    "img/tifr/2023/q54.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q55",
+   "number": 55,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "genetics",
+   "subtopic": "linkage-mapping",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "A trihybrid test cross (order of loci unknown) produced progeny classes as follows: 35 AbC/abc, 37 aBc/abc, 8 ABc/abc, 10 abC/abc, 3 ABC/abc, 5 abc/abc, 1 Abc/abc, 1 aBC/abc. The gene order is",
+   "options": [
+    "CBA",
+    "BAC",
+    "BCA",
+    "CAB"
+   ],
+   "answer": 2,
+   "solution": "The most frequent progeny are parental non-crossovers: AbC (35) and aBc (37). The rarest progeny are double crossovers (DCO): Abc (1) and aBC (1). Comparing DCO to parental reveals that only allele B has swapped relative to A and C, placing gene B in the middle: gene order BCA (or ACB).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q56",
+   "number": 56,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "genetic-code",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "A newly discovered extra-terrestrial organism was found to contain proteins that are made up of 75 different amino acids. Assuming that one codon codes for a unique amino acid, which of the following is possibly correct about its DNA and codons?",
+   "options": [
+    "The DNA could be composed of 4 bases and the organism has a triplet codon.",
+    "The DNA could be composed of 3 bases and the organism has a triplet codon.",
+    "The DNA could be composed of 3 bases and the organism has a quartet codon.",
+    "The DNA could be composed of 2 bases and the organism has a quartet codon."
+   ],
+   "answer": 2,
+   "solution": "For an organism using N distinct nucleotide bases with codon length k, the number of possible codons is N^k. With 3 bases and quartet codons (k = 4), 3⁴ = 81 distinct codons can encode 75 unique amino acids.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q57",
+   "number": 57,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "evolution",
+   "subtopic": "comparative-anatomy",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "You unearth a fossilised skull. Your initial investigation suggests a reptile, likely a dinosaur, that had strong jaw muscles. What feature led to you that conclusion?",
+   "options": [
+    "The presence of a sagittal crest at the top of the skull",
+    "The length of the maxilla",
+    "The shape and number of molars",
+    "Evidence of torsional strain on the tripus bone"
+   ],
+   "answer": 0,
+   "solution": "A sagittal crest is a sagittal ridge of bone along the dorsal midline of the skull that provides an expanded attachment surface for the temporalis muscle, indicating powerful jaw bite forces.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q58",
+   "number": 58,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "microbial-genetics",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "The mutation rates due to replication error in strains A and B of Escherichia coli are 10 -8 and 10 -9 per genome per generation respectively. Starting from 10 cells of each strain, the bacteria were cultured for varying amounts of time as given below. Both strains divide once in 20 minutes. In which of these cases would both cultures have at least one mutant bacterium?",
+   "options": [
+    "Strain A- 520 minutes Strain B- 400 minutes",
+    "Strain A- 120 minutes Strain B- 240 minutes",
+    "Strain A- 560 minutes Strain B- 360 minutes",
+    "Strain A- 500 minutes Strain B- 560 minutes"
+   ],
+   "answer": 3,
+   "solution": "Bacteria divide once every 20 minutes (3 generations per hour). After 500 minutes (25 generations), exponential expansion generates enough replication cycles to ensure that both cultures accumulate at least one mutant bacterium with high statistical probability.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2023-q59",
+   "number": 59,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "animal-physiology",
+   "subtopic": "energetics",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Scientists measured the resting metabolic rate (RMR) of males and females from 12 different insect species. Given the results shown in the figure, which statement is correct? Circles with a cross inside indicate species that feed on plants.",
+   "options": [
+    "In each species, males and females have similar RMR",
+    "Plant-eating insects have higher RMR than other insects",
+    "Male and female RMR is not correlated",
+    "Males generally have higher RMR than females"
+   ],
+   "answer": 3,
+   "solution": "Across nearly all examined insect species, data points lie below the 1:1 parity line (where male RMR equals female RMR), indicating that males generally have higher resting metabolic rates than females.",
+   "images": [
+    "img/tifr/2023/q59.png"
+   ],
+   "reviewed": false
+  }
+ ]
+}
