@@ -1,0 +1,1309 @@
+{
+ "meta": {
+  "source": "TIFR GS 2022 Biology (JGEEBILS)",
+  "exam": "tifr",
+  "year": 2022,
+  "duration_min": 180,
+  "source_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2022_QP_Bio_JGEEBILS.pdf",
+  "key_url": "https://www.tifr.res.in/academics/docs/past_QP/GS2022_QP_Bio_JGEEBILS.pdf",
+  "license": "Official question paper and final answer key © TIFR, reproduced for education; solutions original",
+  "sections": [
+   {
+    "id": "A",
+    "name": "General (Q1–Q15)",
+    "type": "mcq"
+   },
+   {
+    "id": "B",
+    "name": "Physics (Q16–Q30)",
+    "type": "mcq"
+   },
+   {
+    "id": "C",
+    "name": "Chemistry (Q31–Q45)",
+    "type": "mcq"
+   },
+   {
+    "id": "D",
+    "name": "Biology (Q46–Q60)",
+    "type": "mcq"
+   }
+  ],
+  "negative_fraction": {
+   "mcq": 0.5
+  },
+  "notes": "Marks per question inferred (1-mark then 2-mark questions per section, as labelled in GS2024). Negative marking amount not stated officially; 0.5 × marks assumed. Answers = yellow-highlighted options in the official PDF; 15 questions per section (General, Physics, Chemistry, Biology)."
+ },
+ "questions": [
+  {
+   "id": "tifr-2022-q01",
+   "number": 1,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "ecology",
+   "subtopic": "pollution-climate",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The last United Nations Climate Change Conference was referred to as \"COP26\". What is COP an abbreviation of?",
+   "options": [
+    "Conference of Parties",
+    "Concerns of People",
+    "Climate on Precipice",
+    "Congress of Preservation"
+   ],
+   "answer": 0,
+   "solution": "COP stands for 'Conference of the Parties', the decision-making body of the United Nations Framework Convention on Climate Change (UNFCCC).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q02",
+   "number": 2,
+   "section": "A",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "probability",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "What is the probability that 2 friends have their birthdays on the same day?",
+   "options": [
+    "1/360",
+    "1/365²",
+    "1/365",
+    "1 − (364/365)²"
+   ],
+   "answer": 2,
+   "solution": "Assuming 365 days in a year and equal probability for each day, once the first friend's birthday is fixed, the probability that the second friend shares that exact birthday is 1/365.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q03",
+   "number": 3,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "An axiom is",
+   "options": [
+    "A neuronal cell type",
+    "a statement or proposition that summarises a principle",
+    "a statement or proposition that can be proved to be true",
+    "a statement or proposition which is regarded as being self-evidently true."
+   ],
+   "answer": 3,
+   "solution": "In logic and mathematics, an axiom is a statement or proposition accepted as true without proof, serving as a premise or starting point for further reasoning.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q04",
+   "number": 4,
+   "section": "A",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "probability",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A family has three children. What is the probability that they have exactly one daughter?",
+   "options": [
+    "1/8",
+    "3/8",
+    "1/4",
+    "3/4"
+   ],
+   "answer": 1,
+   "solution": "There are 2³ = 8 equally likely gender outcomes for 3 children. Outcomes with exactly one daughter (D, B, B in some order) are DBB, BDB, and BBD (3 outcomes). P = 3/8.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q05",
+   "number": 5,
+   "section": "A",
+   "subject": "math",
+   "chapter": "calculus",
+   "subtopic": "limits",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The maximum value of the function $f(x) = 1 - e^x$ in the range $-\\infty \\le x \\le \\infty$ is",
+   "options": [
+    "$\\infty$",
+    "2",
+    "1",
+    "0"
+   ],
+   "answer": 2,
+   "solution": "Since $e^x > 0$ for all real $x$, $1 - e^x < 1$. As $x \\to -\\infty$, $e^x \\to 0$, so $\\sup f(x) = 1$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q06",
+   "number": 6,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "quantitative",
+   "subtopic": "arithmetic",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "You and your pet pigeon drive 24 km due east and then 32 km due north to a clearing in a forest. You release the pigeon so that it can fly home. If the pigeon flies at an approximate speed of 40 km/h, and you average 50 km/h on the drive home, who gets home first?",
+   "options": [
+    "You arrive first, by about 30 minutes",
+    "You arrive first, by about 12 minutes",
+    "Both you and the pigeon arrive at the same time",
+    "You arrive last"
+   ],
+   "answer": 3,
+   "solution": "The pigeon flies straight line distance = $\\sqrt{24^2 + 32^2} = 40$ km at 40 km/h, taking 1.0 hour (60 minutes). You drive the roads back ($24 + 32 = 56$ km) at 50 km/h, taking $56/50 = 1.12$ hours (67.2 minutes). You arrive about 7.2 minutes after the pigeon, so you arrive last.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q07",
+   "number": 7,
+   "section": "A",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "distributions",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "For a normal distribution, if the mean is doubled, how does the area under the curve change?",
+   "options": [
+    "Doubles",
+    "Halves",
+    "Need standard deviation to estimate area",
+    "Remains same"
+   ],
+   "answer": 3,
+   "solution": "The total area under any probability density function is always identically 1, regardless of the mean or standard deviation.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q08",
+   "number": 8,
+   "section": "A",
+   "subject": "math",
+   "chapter": "algebra",
+   "subtopic": "pnc-binomial",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "If only two nucleotides A and G occur in a 4-base pair DNA sequence, how many such sequences are possible?",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": 2,
+   "solution": "With 2 possible choices at each of the 4 independent base positions, the number of distinct sequences is $2^4 = 16$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q09",
+   "number": 9,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "ecology",
+   "subtopic": "pollution-climate",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Many of the world's deserts occur in two bands centred at around 30˚N and 30˚S latitude. This can be explained by",
+   "options": [
+    "Patterns of continental drift",
+    "Patterns of atmospheric circulation above and below the equator",
+    "Global climate changes that have occurred",
+    "Latitudinal variation in soil types"
+   ],
+   "answer": 1,
+   "solution": "Hadley circulation cells cause warm moist air to rise at the equator and descend as dry, high-pressure air around 30°N and 30°S latitudes (subtropical ridges), inhibiting cloud formation and producing major desert belts.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q10",
+   "number": 10,
+   "section": "A",
+   "subject": "apt",
+   "chapter": "reasoning",
+   "subtopic": "logic",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A hypothesis is a statement that is:",
+   "options": [
+    "A best guess about a particular process",
+    "Provable using experiments",
+    "Testable using experiments",
+    "Can neither be proved or disproved"
+   ],
+   "answer": 2,
+   "solution": "A scientific hypothesis must be testable through empirical experimentation and capable of being falsified.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q11",
+   "number": 11,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "cell-biology",
+   "subtopic": "membranes-transport",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Bacterial cell membrane is composed of an almost equal amount of protein and lipids. Assuming a bacterial cell as a sphere of diameter 2 micrometer, approximately how many lipids molecules will be there in that bacterial cell membrane. Assume, the surface area per lipid headgroup is 0.2 nm²",
+   "options": [
+    "3 × 10⁷",
+    "3 × 10⁶",
+    "3 × 10⁵",
+    "3 × 10⁴"
+   ],
+   "answer": 0,
+   "solution": "Surface area of sphere = $4\\pi r^2 = 4\\pi (1000\\text{ nm})^2 \\approx 1.26 \\times 10^7\\text{ nm}^2$. A lipid bilayer has two leaflets ($2 \\times 1.26 \\times 10^7 \\approx 2.51 \\times 10^7\\text{ nm}^2$), and lipids occupy roughly half the membrane area, giving $\\approx 1.26 \\times 10^7\\text{ nm}^2$. At $0.2\\text{ nm}^2$ per lipid headgroup, $N \\approx 1.26 \\times 10^7 / 0.2 \\approx 6.3 \\times 10^7$, or for a single surface $\\approx 3.1 \\times 10^7 \\approx 3 \\times 10^7$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q12",
+   "number": 12,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "virology",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Identify the odd one out",
+   "options": [
+    "Nipah",
+    "Covid-19",
+    "Small Pox",
+    "Rabies"
+   ],
+   "answer": 2,
+   "solution": "Smallpox is caused by Variola virus, a double-stranded DNA virus, and is the only eradicated human disease listed; Nipah, Covid-19, and Rabies are all single-stranded RNA viruses and zoonotic pathogens.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q13",
+   "number": 13,
+   "section": "A",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "probability",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "If a healthy individual has a probability of 0.5 to contract COVID when s/he comes in contact with 1 COVID-positive individual, then what is the probability that the healthy individual has contracted COVID after coming in contact with 4 COVID-positive individuals?",
+   "options": [
+    "2",
+    "1",
+    "0.0625",
+    "0.9375"
+   ],
+   "answer": 3,
+   "solution": "Probability of not contracting COVID from a single contact = $1 - 0.5 = 0.5$. Assuming independent exposures, probability of avoiding infection in all 4 contacts = $(0.5)^4 = 0.0625$. Probability of contracting COVID = $1 - 0.0625 = 0.9375$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q14",
+   "number": 14,
+   "section": "A",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "replication",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "A mammalian cell typically has 1.2 meters (when completely outstretched) of double stranded DNA. The total time to duplicate the DNA is 5 hours. How many origins of replication are there if the rate of duplication is 16 µm/min?",
+   "options": [
+    "2500",
+    "25",
+    "250",
+    "500"
+   ],
+   "answer": 2,
+   "solution": "Total DNA length = 1.2 m = $1.2 \\times 10^6\\ \\mu\\text{m}$. In 5 hours (300 min), a replication fork moving at $16\\ \\mu\\text{m/min}$ covers $16 \\times 300 = 4800\\ \\mu\\text{m}$. Number of origins required = $1.2 \\times 10^6 / 4800 = 250$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q15",
+   "number": 15,
+   "section": "A",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "probability",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Imagine that you are looking at one cancer cell under the microscope, and trying to estimate the probability that it will die due to a chemotherapy regime. You know that 95% of cells treated with the chemotherapy turn on the P53 gene and that these cells have 80% chance of dying. The remaining 5% do not turn on P53 and have only 10% chance of dying. What is the probability that the cell you're looking at will die?",
+   "options": [
+    "76.5%",
+    "66.5%",
+    "86.5%",
+    "69.75%"
+   ],
+   "answer": 0,
+   "solution": "By the law of total probability: $P(\\text{die}) = P(\\text{die} \\mid P53)P(P53) + P(\\text{die} \\mid \\text{no } P53)P(\\text{no } P53) = 0.80 \\times 0.95 + 0.10 \\times 0.05 = 0.76 + 0.005 = 0.765 = 76.5\\%$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q16",
+   "number": 16,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "solids-fluids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Heat and water loss in animals is proportional to the ratio of their surface area to volume. Imagine a spherical cow. When the radius of the cow doubles, its surface area-to-volume ratio:",
+   "options": [
+    "Reduces by 3/r",
+    "Remains unchanged.",
+    "Becomes half.",
+    "Doubles"
+   ],
+   "answer": 2,
+   "solution": "For a sphere, surface area to volume ratio is $A/V = 4\\pi r^2 / ((4/3)\\pi r^3) = 3/r$. When the radius doubles ($r \\to 2r$), the ratio becomes $3/(2r) = \\frac{1}{2}(3/r)$, which is half of the original value.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q17",
+   "number": 17,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "modern-physics",
+   "subtopic": "atoms-nuclei",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Electromagnetic radiation that is emitted from a nucleus is in the form of:",
+   "options": [
+    "Cherenkov radiation",
+    "Gamma rays",
+    "Ultraviolet light",
+    "Microwaves"
+   ],
+   "answer": 1,
+   "solution": "Nuclear de-excitation transitions involve mega-electron-volt (MeV) energy scales, releasing energetic electromagnetic radiation in the form of gamma rays.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q18",
+   "number": 18,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "kinematics",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A particle of mass m and initial velocity V is faced with a damping force proportional to the square of its velocity and equal to a v². In how much time will the particle come to a stop?",
+   "options": [
+    "2m/aV",
+    "2 ma/V",
+    "2 mV/a",
+    "Never stop"
+   ],
+   "answer": 3,
+   "solution": "Equation of motion: $m\\,dv/dt = -a v^2 \\implies -dv/v^2 = (a/m)\\,dt \\implies 1/v - 1/V = (a/m)t \\implies v(t) = \\frac{V}{1 + (aV/m)t}$. As $t \\to \\infty$, $v(t) \\to 0$ asymptotically, so the particle never comes to a complete stop in any finite time.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q19",
+   "number": 19,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "modern-physics",
+   "subtopic": "dual-nature",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Electrons can be scattered from the surface of a metal to form a diffraction pattern. This shows that:",
+   "options": [
+    "Electrons can behave like waves",
+    "Electrons have charge",
+    "Electrons can behave like waves and particles",
+    "Electrons can behave like particles"
+   ],
+   "answer": 0,
+   "solution": "Diffraction is an exclusively wave phenomenon; the observed diffraction pattern (Davisson–Germer experiment) proves that electrons exhibit wave-like behavior.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q20",
+   "number": 20,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "modern-physics",
+   "subtopic": "atoms-nuclei",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "How are chemical elements greater than atomic mass of iron are thought to be formed?",
+   "options": [
+    "In the core of stars",
+    "In the core of earth",
+    "By neutron star merger",
+    "During the big bang"
+   ],
+   "answer": 2,
+   "solution": "Nuclear fusion in stellar cores terminates at iron ($^{56}\\text{Fe}$), which has the highest binding energy per nucleon. Heavier elements are formed through rapid neutron capture (r-process) during catastrophic events such as neutron star mergers and core-collapse supernovae.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q21",
+   "number": 21,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "units",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A solid cylindrical glass rod has length 20.0 ± 0.1 cm and diameter 5.00 ± 0.01 mm. What is the percentage uncertainty in the calculated volume of this rod?",
+   "options": [
+    "0.1%",
+    "0.2%",
+    "0.7%",
+    "0.9%"
+   ],
+   "answer": 3,
+   "solution": "Volume $V = \\frac{\\pi}{4} D^2 L$. Relative uncertainty $\\frac{\\Delta V}{V} = 2 \\frac{\\Delta D}{D} + \\frac{\\Delta L}{L} = 2\\left(\\frac{0.01}{5.00}\\right) + \\frac{0.1}{20.0} = 2(0.002) + 0.005 = 0.004 + 0.005 = 0.009 = 0.9\\%$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q22",
+   "number": 22,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "rotation",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The returning motion of the boomerang is primarily driven by",
+   "options": [
+    "Aerodynamic forces acting on the two arms of the boomerang",
+    "Due to central forces acting on the boomerang",
+    "A combination of aerodynamic forces on the two arms and gyroscopic precession",
+    "Adverse winds that blow back the boomerang towards the thrower"
+   ],
+   "answer": 2,
+   "solution": "Unequal airspeeds over the top and bottom spinning wings generate differential lift forces, producing a torque perpendicular to the spin angular momentum. This induces gyroscopic precession, continuously turning the plane of rotation and guiding the boomerang in a curved circular trajectory back to the thrower.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q23",
+   "number": 23,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "modern-physics",
+   "subtopic": "atoms-nuclei",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "If the ionisation energy of a hydrogen atom is E. When the electron in a hydrogen atom jumps from the first excited state to the ground state, the energy emitted is:",
+   "options": [
+    "E",
+    "< E",
+    "> E",
+    "0"
+   ],
+   "answer": 1,
+   "solution": "Ionization energy from ground state is $E_1 = -E$. The first excited state ($n=2$) has energy $E_2 = -E/4$. The emitted photon energy is $\\Delta E = E_2 - E_1 = -E/4 - (-E) = \\frac{3}{4}E < E$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q24",
+   "number": 24,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "electromagnetism",
+   "subtopic": "magnetism",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "What happens to the protons in a given sample when an external magnetic field is applied?",
+   "options": [
+    "All protons align with the field",
+    "All protons align opposite to the field",
+    "All protons assume a random orientation",
+    "Some protons align with the field and some align opposite to it"
+   ],
+   "answer": 3,
+   "solution": "Protons possess a spin quantum number $I = 1/2$. In an external magnetic field, their magnetic moments split into two quantized Zeeman energy states: spin-up (parallel, lower energy) and spin-down (antiparallel, higher energy), populated according to Boltzmann statistics.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q25",
+   "number": 25,
+   "section": "B",
+   "subject": "math",
+   "chapter": "probability-statistics",
+   "subtopic": "distributions",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "100 photons, one after the other, are sent to a photon detector that has a quantum efficiency of 0.1. How many times will the detector detect photons?",
+   "options": [
+    "exactly 10 times",
+    "an average of 10 times with a root-mean-square deviation of 3",
+    "an average of 10 times with a root-mean-square deviation of 1",
+    "an average of 10 times with a root-mean-square deviation of 0.1"
+   ],
+   "answer": 1,
+   "solution": "For a binomial process with $n = 100$ and $p = 0.1$, the expected number of detections is $\\mu = np = 10$, and the standard deviation (RMS deviation) is $\\sigma = \\sqrt{np(1-p)} = \\sqrt{100 \\times 0.1 \\times 0.9} = \\sqrt{9} = 3$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q26",
+   "number": 26,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "solids-fluids",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Our skin is easy to pinch, but very hard to pull apart. Based on this property, which of these curves most likely represents the mechanical properties of skin?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "B and C"
+   ],
+   "answer": 1,
+   "solution": "Skin exhibits non-linear, strain-stiffening mechanical behavior represented by curve B: at small strains elastin fibers easily deform with low stress (easy to pinch), while at larger strains uncrimped collagen fibers engage to dramatically increase stiffness (hard to pull apart).",
+   "images": [
+    "img/tifr/2022/q26.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q27",
+   "number": 27,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "work-energy",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "If the energy and momentum of a ball are E and P, respectively, its velocity will scale as:",
+   "options": [
+    "$E/P$",
+    "$P/E$",
+    "$\\sqrt{E/P}$",
+    "$\\sqrt{P/E}$"
+   ],
+   "answer": 0,
+   "solution": "For a classical particle, kinetic energy is $E = \\frac{1}{2}mv^2$ and momentum is $P = mv$. Dividing gives $E/P = \\frac{1}{2}v \\implies v = 2E/P \\propto E/P$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q28",
+   "number": 28,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "solids-fluids",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Both ends of an actin fibre of length L are pinned to two parallel surfaces, as shown below. The elasticity modulus is E, and the moment of inertia is I. A load P is applied as shown. What is the maximum load that this fiber can withstand without buckling?",
+   "options": [
+    "$\\dfrac{\\pi E^2 I}{L^2}$",
+    "$\\dfrac{\\pi^2 E I}{L}$",
+    "$\\dfrac{\\pi^2 E I}{L^2}$",
+    "$\\dfrac{\\pi^2 E I^2}{L^2}$"
+   ],
+   "answer": 2,
+   "solution": "Euler's critical buckling formula for a pinned-pinned column of length $L$, bending modulus $E$, and second moment of area $I$ is $P_{cr} = \\frac{\\pi^2 E I}{L^2}$.",
+   "images": [
+    "img/tifr/2022/q28.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q29",
+   "number": 29,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "thermal",
+   "subtopic": "kinetic-theory",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "A particle is performing Brownian motion with a diffusion constant D, and has a half-life of τ. The root mean square distance it will be displaced from its starting position before decaying will scale as:",
+   "options": [
+    "$\\sqrt{D\\tau}$",
+    "$D\\tau$",
+    "$\\sqrt{D/\\tau}$",
+    "$D/\\tau$"
+   ],
+   "answer": 0,
+   "solution": "Mean squared displacement in diffusion scales linearly with time, $\\langle r^2 \\rangle \\sim Dt \\sim D\\tau$. The root-mean-square displacement therefore scales as $\\sqrt{\\langle r^2 \\rangle} \\sim \\sqrt{D\\tau}$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q30",
+   "number": 30,
+   "section": "B",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "oscillations-waves",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "The first 4 harmonics produced by an organ pipe open at both ends are 50Hz, 100Hz, 150Hz and 200Hz. Which of the harmonics will remain once one end of the pipe is closed?",
+   "options": [
+    "50Hz and 150Hz only",
+    "100Hz and 200Hz only",
+    "150Hz and 200Hz only",
+    "None"
+   ],
+   "answer": 3,
+   "solution": "An open pipe has fundamental frequency $f_1 = v/(2L) = 50$ Hz and produces all integer harmonics ($50, 100, 150, 200$ Hz). Closing one end changes the fundamental to $f_1' = v/(4L) = 25$ Hz, and a closed-at-one-end pipe supports only odd harmonics: $f_n' = (2n-1)f_1' = 25, 75, 125, 175, 225$ Hz. None of the original frequencies (50, 100, 150, 200 Hz) remain.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q31",
+   "number": 31,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "equilibrium",
+   "subtopic": "concentration",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "What is the molarity of water if its density is 1000 kg/m³ (Molar mass of water is 18 g/mol)?",
+   "options": [
+    "55.55 moles",
+    "45.46 moles",
+    "60.0 moles",
+    "40.56 moles"
+   ],
+   "answer": 0,
+   "solution": "1000 kg/m³ corresponds to 1000 g per litre. Molarity = $(1000\\text{ g/L}) / (18\\text{ g/mol}) \\approx 55.55\\text{ M}$ (mol/L).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q32",
+   "number": 32,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "organic-compounds",
+   "subtopic": "carbonyls-acids",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The roasting of cocoa beans or the baking of bread, gives us the flavours and aromas that we savour in these foods. It also produces melanoidins that give the brown colour associated with roasting or baking. Which chemical reaction is responsible for this delicious outcome?",
+   "options": [
+    "Diels-Alder reaction",
+    "Wittig’s reaction",
+    "Maillard reaction",
+    "Perkin’s reaction"
+   ],
+   "answer": 2,
+   "solution": "The Maillard reaction is a non-enzymatic browning reaction between amino acids and reducing sugars that produces characteristic aroma compounds and brown polymeric melanoidin pigments during roasting and baking.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q33",
+   "number": 33,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "kinetics",
+   "subtopic": "rate-laws",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The rate of reaction for a second order reaction can be",
+   "options": [
+    "dependent on concentration of one reactant",
+    "dependent on concentration of two reactants",
+    "independent of product concentration",
+    "all of the above"
+   ],
+   "answer": 3,
+   "solution": "A second-order reaction rate law may take forms such as $\\text{rate} = k[A]^2$ (one reactant) or $\\text{rate} = k[A][B]$ (two reactants), and does not depend on product concentration in initial-rate conditions. Hence all statements are valid.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q34",
+   "number": 34,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "thermodynamics",
+   "subtopic": "second-law",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "When large globular proteins are homogeneously mixed with short polymer chains, which of the following statements is true?",
+   "options": [
+    "Depletion interaction will keep the mixture homogeneous",
+    "the smaller polymers will keep the larger proteins separated to maximize the protein entropy",
+    "the smaller polymers will bind to the larger proteins",
+    "the smaller polymers can push the larger proteins together to maximize their own entropy"
+   ],
+   "answer": 3,
+   "solution": "The Asakura–Oosawa depletion interaction states that when larger colloidal particles or proteins approach each other, their exclusion zones overlap, increasing the accessible volume for smaller polymer chains and thus maximizing polymer conformational entropy, which drives attractive aggregation between the proteins.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q35",
+   "number": 35,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "enzymes-bioenergetics",
+   "subtopic": "enzyme-kinetics",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "What does kcat/Km signify?",
+   "options": [
+    "Specificity of enzyme for different substrates",
+    "Rate of product formation",
+    "Rate of substrate consumption",
+    "Maximum rate of reaction"
+   ],
+   "answer": 0,
+   "solution": "$k_{cat}/K_m$ is the specificity constant or catalytic efficiency of an enzyme; it measures how efficiently an enzyme converts substrate to product at low substrate concentrations and determines substrate preference when competing substrates are present.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q36",
+   "number": 36,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which one of the following statements is wrong?",
+   "options": [
+    "Cellulose is a polysaccharide",
+    "Uracil is a pyrimidine",
+    "Serine is a sulphur containing amino acid",
+    "Sucrose is a disaccharide"
+   ],
+   "answer": 2,
+   "solution": "Serine contains an aliphatic hydroxyl group (–CH₂OH) and contains no sulfur. Cysteine and methionine are the two standard sulfur-containing amino acids.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q37",
+   "number": 37,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "p-block",
+   "subtopic": "group-13-14",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Silicates, Silicone and silica all share the follow:",
+   "options": [
+    "A linear chair structure",
+    "Si-O bonds",
+    "Si-Si bonds",
+    "Catalysis for hydrogenation"
+   ],
+   "answer": 1,
+   "solution": "Silicates (containing $[\\text{SiO}_4]^{4-}$ tetrahedral units), silicones ($[\\text{R}_2\\text{SiO}]_n$ polymers), and silica (network $\\text{SiO}_2$) all contain silicon–oxygen (Si–O) bonds.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q38",
+   "number": 38,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "bonding",
+   "subtopic": "intermolecular",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Choose the most appropriate option from below for the spectroscopic evidence of hydrogen bond formation. D—H····A where D and A are the hydrogen bond donor and acceptor respectively. H is the hydrogen atom.",
+   "options": [
+    "Red-shift in the D—H vibrational frequency and de-shielding of H in D—H is observed in IR and NMR spectrum respectively.",
+    "Blue-shift in the D—H vibrational frequency and de-shielding of H in D—H is observed in IR and NMR spectrum respectively.",
+    "Blue-shift in the D—H vibrational frequency and shielding of H in D—H is observed in IR and NMR spectrum respectively.",
+    "Red-shift in the D—H vibrational frequency and shielding of H in D—H is observed in IR and NMR spectrum respectively."
+   ],
+   "answer": 0,
+   "solution": "Hydrogen bonding weakens the covalent D–H bond, lowering its stretching force constant and producing a red-shift (shift to lower frequency/wavenumber) in IR spectra. Simultaneously, polarization by the acceptor deshields the hydrogen nucleus, shifting its NMR chemical shift downfield.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q39",
+   "number": 39,
+   "section": "C",
+   "subject": "phy",
+   "chapter": "thermal",
+   "subtopic": "kinetic-theory",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "You have added a drop of high concentration sugar solution in a bowl of water at room temperature. A few minutes later, which of the following statements is true?",
+   "options": [
+    "Sugar solution has high viscosity. Hence, the rate of change of concentration of the sugar solution will be zero.",
+    "The rate of change of concentration of the sugar solution at a point in space is proportional to the second derivative of concentration with time",
+    "The molar flux of sugar molecules is proportional to the concentration gradient",
+    "The temperature gradient will be proportional to the second derivative concentration with time"
+   ],
+   "answer": 2,
+   "solution": "Fick's first law of diffusion states that the molar flux $J$ of solute molecules is directly proportional to the negative spatial concentration gradient: $J = -D \\nabla C$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q40",
+   "number": 40,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "s-block-hydrogen",
+   "subtopic": "alkali-metals",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "What chemical would you add to D2O to produce ND3",
+   "options": [
+    "TiN",
+    "NO₂",
+    "Li₃N",
+    "NaNO₂"
+   ],
+   "answer": 2,
+   "solution": "Lithium nitride ($\text{Li}_3\text{N}$) readily reacts with heavy water at room temperature to produce deuterated ammonia and lithium deuteroxide: $\\text{Li}_3\\text{N} + 3\\text{D}_2\\text{O} \\to 3\\text{LiOD} + \\text{ND}_3$.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q41",
+   "number": 41,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "animal-physiology",
+   "subtopic": "respiratory",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Identify the statement about haemoglobin that is not correct",
+   "options": [
+    "Oxygen binds the porphyrin ligands of the haem groups",
+    "Oxygen binding is sensitive to pH",
+    "Carbon Monoxide is toxic as it binds haemoglobin with a higher affinity than oxygen",
+    "Oxygen binding to Haemoglobin is reversible."
+   ],
+   "answer": 0,
+   "solution": "Oxygen binds directly to the central ferrous iron ($Fe^{2+}$) coordinated within the protoporphyrin IX ring, not to the organic porphyrin ligand itself.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q42",
+   "number": 42,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "biomolecules",
+   "subtopic": "amino-acids-proteins",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Which of the following options show the appropriate solubility (S) curve of globular protein in polar solvent when plotted as a function of pH. IEP is the isoelectric point of the protein.",
+   "options": [
+    "Curve 1",
+    "Curve 2",
+    "Curve 3",
+    "Curve 4"
+   ],
+   "answer": 1,
+   "solution": "At the isoelectric point (IEP), the net electrical charge on the protein is zero. Electrostatic repulsion between molecules is minimized, promoting hydrophobic association and precipitation, resulting in a characteristic U-shaped curve with a sharp solubility minimum at the IEP (Curve 2).",
+   "images": [
+    "img/tifr/2022/q42.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q43",
+   "number": 43,
+   "section": "C",
+   "subject": "bio",
+   "chapter": "enzymes-bioenergetics",
+   "subtopic": "enzyme-kinetics",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "The data in the table in the table below is collected for an enzyme-catalyzed reaction.\n\n| [S] mM | $V_0$ (µmol/min) |\n|---|---|\n| $8 \\times 10^{-6}$ | 80 |\n| $2 \\times 10^{-5}$ | 140 |\n| $8 \\times 10^{-5}$ | 224 |\n| $4 \\times 10^{-3}$ | 277 |\n| $2 \\times 10^{-2}$ | 280 |\n| $1 \\times 10^{-1}$ | 279 |\n\nThe Km for this enzyme is approximately:",
+   "options": [
+    "8 × 10⁻⁶ mM",
+    "2.0 × 10⁻⁵ mM",
+    "8.0 × 10⁻⁵ mM",
+    "2 × 10⁻² mM"
+   ],
+   "answer": 1,
+   "solution": "At high substrate concentrations $[S] \\ge 2 \\times 10^{-2}$ mM, the reaction reaches its maximum velocity $V_{max} \\approx 280\\ \\mu\\text{mol/min}$. By definition, $K_m$ is the substrate concentration at which $V_0 = V_{max}/2 = 140\\ \\mu\\text{mol/min}$, which corresponds directly in the table to $[S] = 2.0 \\times 10^{-5}$ mM.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q44",
+   "number": 44,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "organic-compounds",
+   "subtopic": "hydrocarbons",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "A series of alkanes is shown below. Which one has the lowest melting point",
+   "options": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ],
+   "answer": 2,
+   "solution": "Structure 1 is cyclopropane, which has the smallest molecular weight (3 carbons) and the lowest melting point (−128 °C) among the cycloalkanes shown (cyclopentane: −94 °C; cyclobutane: −91 °C; cyclohexane: 6.5 °C).",
+   "images": [
+    "img/tifr/2022/q44.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q45",
+   "number": 45,
+   "section": "C",
+   "subject": "chem",
+   "chapter": "organic-basics",
+   "subtopic": "stereochemistry",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Which of the following molecules is a tautomer of the structure shown?",
+   "options": [
+    "![Option 1](img/tifr/2022/q45_a.png)",
+    "![Option 2](img/tifr/2022/q45_b.png)",
+    "![Option 3](img/tifr/2022/q45_c.png)",
+    "![Option 4](img/tifr/2022/q45_d.png)"
+   ],
+   "answer": 1,
+   "solution": "The molecule shown in the stem is uracil in its predominant diketo (lactam) form. Option 2 depicts the lactim (enol) tautomer (2,4-dihydroxypyrimidine), where proton shifts from the ring nitrogens to carbonyl oxygens generate aromatic enolic hydroxyl groups.",
+   "images": [
+    "img/tifr/2022/q45_stem.png"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q46",
+   "number": 46,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "animal-physiology",
+   "subtopic": "nervous",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "If a person has memory loss which part of the brain is most likely affected?",
+   "options": [
+    "Amygdala",
+    "Spinal cord",
+    "Neocortex",
+    "Hippocampus"
+   ],
+   "answer": 3,
+   "solution": "The hippocampus, located in the medial temporal lobe, is essential for consolidating information from short-term memory to long-term declarative memory.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q47",
+   "number": 47,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "genetics",
+   "subtopic": "extrachromosomal",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "A mitochondrial mutation is detected in a man. This mutation is only lethal beyond the age of 70. He marries a woman who does not carry the mutation, and they then have children. What percentage of his grand-daughters would be carriers for this mutation",
+   "options": [
+    "100%",
+    "0%",
+    "25%",
+    "33%"
+   ],
+   "answer": 1,
+   "solution": "Mitochondrial DNA is strictly inherited maternally via the egg cytoplasm. Males do not transmit mitochondrial genomes to their progeny; hence 0% of his children and 0% of his grandchildren will carry the mutation.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q48",
+   "number": 48,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "animal-physiology",
+   "subtopic": "nervous",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "The nervous systems of invertebrates differ from the nervous systems of vertebrates in the following way:",
+   "options": [
+    "Invertebrate neurons lack a myelin sheath around their axons.",
+    "Invertebrate neurons do not generate action potentials",
+    "Invertebrate neurons lack electrical synapses",
+    "All of the above"
+   ],
+   "answer": 0,
+   "solution": "True multi-lamellar myelin sheaths are a characteristic evolutionary innovation of vertebrates (absent in typical invertebrates, which instead evolved giant axons to achieve high conduction velocities). Invertebrates readily generate action potentials and possess widespread electrical synapses.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q49",
+   "number": 49,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "cell-biology",
+   "subtopic": "organelles",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "While culturing a eukaryotic cell line, you add radio-labelled methionine in the culture media. After addition, you are able to cleanly separate individual organelles at different times. In which organelle would you detect radioactivity first?",
+   "options": [
+    "Rough Endoplasmic Reticulum",
+    "Lysosome",
+    "Mitochondria",
+    "Nucleus"
+   ],
+   "answer": 0,
+   "solution": "Secretory and membrane-bound proteins are co-translationally translocated into the lumen and membrane of the rough endoplasmic reticulum, making it the first organelle to accumulate newly synthesized radioactive proteins in a pulse-chase experiment.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q50",
+   "number": 50,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "animal-physiology",
+   "subtopic": "circulatory",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Mature vertebrate erythrocytes always:",
+   "options": [
+    "Lack a nucleus",
+    "Have a bi-concave shape",
+    "Use haemoglobin to carry oxygen",
+    "All of the above"
+   ],
+   "answer": 2,
+   "solution": "Enucleated, biconcave erythrocytes are exclusive to mammals; birds, reptiles, amphibians, and fish retain nucleated, oval erythrocytes. However, all vertebrate erythrocytes utilize hemoglobin as their oxygen-transport metalloprotein.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q51",
+   "number": 51,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "animal-diversity-behaviour",
+   "subtopic": "classification",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Which of the following phyla are considered diploblastic (i.e. consisting of two germ layers)?",
+   "options": [
+    "Echinodermata",
+    "Chordata",
+    "Mollusca",
+    "Cnidaria"
+   ],
+   "answer": 3,
+   "solution": "Cnidarians (corals, jellyfish, sea anemones) develop from only two embryonic germ layers: ectoderm and endoderm (diploblastic). Chordates, echinoderms, and molluscs are all triploblastic (having ectoderm, mesoderm, and endoderm).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q52",
+   "number": 52,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "replication",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "An altered form of a replicative DNA polymerase lacks 3’→ 5’ exonuclease activity. This alteration would most likely result in which of the following?",
+   "options": [
+    "A decrease in processivity",
+    "An increased mutation rate",
+    "An inability to replicate DNA",
+    "An inability to remove RNA primers"
+   ],
+   "answer": 1,
+   "solution": "The 3'→5' exonuclease domain performs proofreading during DNA synthesis, excising mismatched nucleotides. Loss of this activity impairs proofreading fidelity, resulting in an elevated mutation rate.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q53",
+   "number": 53,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "translation",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "On an expedition to Mars, the newest rovers discover microbial life. Yay! On further probing, scientists discover that Martian microbes also use DNA, RNA, and proteins. Researchers changed one nucleotide in a Martian gene and found that the resultant mutant protein had changes in 3 adjacent amino acids. These observations are consistent with a Martian genetic code consisting of:",
+   "options": [
+    "Non-overlapping 2 codons",
+    "Overlapping 2 base codons",
+    "Overlapping triplet codons",
+    "Overlapping 4 base codons"
+   ],
+   "answer": 2,
+   "solution": "In an overlapping triplet code, each single nucleotide is shared by three consecutive codons. Therefore, a point mutation in a single nucleotide alters all three overlapping codons simultaneously, resulting in substitutions at 3 adjacent amino acids in the translated polypeptide.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q54",
+   "number": 54,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "ecology",
+   "subtopic": "pollution-climate",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Species that live on mountain tops are more prone to extinction due to climatic warming. This is because:",
+   "options": [
+    "They are all long-lived, and adapting to these changes in climate is not possible.",
+    "Mountain tops have small areas, and species cannot shift their distributions upwards.",
+    "Mountains are eroding over time and mountaintops are physically unstable.",
+    "Mountain tops have low oxygen and adapting to both increased temperature and low oxygen is not possible."
+   ],
+   "answer": 1,
+   "solution": "As warming occurs, species are forced upward to seek cooler microclimates ('escalator to extinction'). Mountaintop species encounter shrinking land area and ultimately have no higher elevations to migrate to, severely elevating their extinction risk.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q55",
+   "number": 55,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "animal-diversity-behaviour",
+   "subtopic": "classification",
+   "type": "mcq",
+   "marks": 1,
+   "stem": "Acorn worms have been extensively studied as a way to understand the evolution of the chordates. Which of the following features is a distinct chordate affinity found in acorn worms.",
+   "options": [
+    "presence of post-anal tail",
+    "radially symmetrical body plan",
+    "presence of pharyngeal gill slits",
+    "ventral hollow nerve cord"
+   ],
+   "answer": 2,
+   "solution": "Acorn worms (phylum Hemichordata) possess pharyngeal gill slits, a shared derived homologous character linking hemichordates with chordates within the Deuterostomia clade.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q56",
+   "number": 56,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "microbiology",
+   "subtopic": "growth-nutrition",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Over time, cracks and damage occur in concrete. One way to repair this is by introducing microbes into concrete during the building process. These would heal the concrete if cracks appear. Which type of microbial species have been found suitable in self-healing concrete.",
+   "options": [
+    "Aspergillus sp.",
+    "Bacillus sp.",
+    "Methanococcus sp.",
+    "Dictyostelium sp."
+   ],
+   "answer": 1,
+   "solution": "Alkaliphilic, spore-forming bacteria such as Bacillus species (e.g., Bacillus pseudofirmus, Bacillus sphaericus) can withstand the high-pH environment of concrete for decades as dormant endospores, metabolizing nutrients and precipitating calcium carbonate (calcite) to seal cracks when water penetrates.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q57",
+   "number": 57,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "animal-diversity-behaviour",
+   "subtopic": "behaviour",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Co-operation, including seemingly altruistic behaviours can be advantageous when there is Reciprocity. This theory of reciprocal altruism provides one explanation for cases of seemingly altruistic behaviour by various animals (for example, sharing of blood meal in vampire bats). Under which of the following conditions this theory cannot be used as an explanation of co-operative behaviour?",
+   "options": [
+    "The animal is an invertebrate",
+    "The animal is distributed such that repeated encounter between conspecifics is very rare",
+    "The animal cannot recognize kins from non-kins",
+    "The animal can recognize non-kins, but cannot distinguish between close and distant distant genetic relatives"
+   ],
+   "answer": 1,
+   "solution": "Reciprocal altruism (Trivers) requires repeated interactions between conspecifics over time with opportunities to reciprocate benefits and punish non-cooperators. If repeated encounters are rare, reciprocity cannot be sustained.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q58",
+   "number": 58,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "molecular-biology",
+   "subtopic": "eukaryotic-regulation",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "E. coli was engineered to express two different fluorescent proteins (GFP and RFP) under identical promoters. The strain is engineered such that the two proteins are expressed at a 1:1 ratio, giving the bacteria a ‘yellow’ colour. As the culture grows further over time, which of the following scenarios is most likely? Assuming that neither GFP nor RFP confers any kind of selection pressure.",
+   "options": [
+    "GFP starts predominating over RFP, turning the cultures green",
+    "RFP starts predominating over GFP, turning the culture red",
+    "Individual bacterium in the culture starts expressing the two proteins distinctly, providing a mosaic pattern",
+    "Robust regulatory mechanisms for transcription and translation ensure the maintenance of 1:1 ratio, thus the culture will remain ‘yellow’."
+   ],
+   "answer": 2,
+   "solution": "Due to stochasticity (intrinsic noise) in gene expression during transcription and translation, individual clonal cells independently fluctuate in their relative GFP and RFP expression levels, giving rise to cell-to-cell phenotypic heterogeneity and a mosaic pattern of colors across the population (classic Elowitz et al., 2002 demonstration of stochastic gene expression).",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q59",
+   "number": 59,
+   "section": "D",
+   "subject": "bio",
+   "chapter": "genetics",
+   "subtopic": "linkage-mapping",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "There are three genes a, b, and c. Percentage of crossing over between a and b is 20%, b and c is 28% and a and c is 8%. What is the order of arrangement of these three genes on the chromosome?",
+   "options": [
+    "a, b, c",
+    "a, c, b",
+    "b, a, c",
+    "c, b, a"
+   ],
+   "answer": 2,
+   "solution": "Recombination frequencies correspond to genetic map distances: $d(a, b) = 20$, $d(a, c) = 8$, and $d(b, c) = 28$. Since $d(b, a) + d(a, c) = 20 + 8 = 28 = d(b, c)$, gene 'a' lies between 'b' and 'c'. The linear order is therefore b – a – c.",
+   "images": [],
+   "reviewed": false
+  },
+  {
+   "id": "tifr-2022-q60",
+   "number": 60,
+   "section": "D",
+   "subject": "phy",
+   "chapter": "mechanics",
+   "subtopic": "solids-fluids",
+   "type": "mcq",
+   "marks": 2,
+   "stem": "Many organisms use cilia to move inside fluids. Which of the following statements is true for ciliary motion?",
+   "options": [
+    "The viscous friction coefficient for the motion of a cilium parallel to its axis is smaller than the viscous friction coefficient for the motion of a cilium perpendicular to its axis.",
+    "The viscous friction coefficient for the motion of a cilium parallel to its axis is equal to the viscous friction coefficient for the motion of a cilium perpendicular to its axis.",
+    "The viscous friction coefficient for the motion of a cilium parallel to its axis is larger than the viscous friction coefficient for the motion of a cilium perpendicular to its axis.",
+    "The viscous friction coefficient for the motion of a cilium parallel to its axis tends to infinity when compared with the viscous friction coefficient for the motion of a cilium perpendicular to its axis."
+   ],
+   "answer": 0,
+   "solution": "In low Reynolds number hydrodynamics (resistive force theory for slender filaments), viscous drag for motion perpendicular to the cylinder axis is approximately twice as large as that for motion parallel to its axis ($\\zeta_\\perp \\approx 2 \\zeta_\\parallel$). Consequently, the parallel viscous friction coefficient is smaller than the perpendicular one.",
+   "images": [],
+   "reviewed": false
+  }
+ ]
+}
