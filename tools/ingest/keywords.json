@@ -1,206 +1,2416 @@
 {
-"apt/verbal/grammar-vocab": ["\\bgrammar\\b", "\\btense\\b", "\\bpreposition\\b", "\\barticle\\b", "sentence correction", "error spotting", "\\bsynonym\\b", "\\bantonym\\b", "meaning of the word", "\\bidiom\\b", "\\bone word\\b", "\\bvocabulary\\b", "\\banalogy\\b", "odd one out", "\\bspelling\\b"],
-"apt/verbal/comprehension": ["\\bpassage\\b", "\\bcomprehension\\b", "\\baccording to the passage\\b"],
-"apt/reasoning/spatial": ["\\bfigure shows\\b", "\\bpanel\\b.*\\bview\\b", "\\bfront view\\b", "\\btop view\\b", "3d structure", "\\bfold(ed|ing)?\\b.*\\bpaper\\b", "\\btile\\b.*\\bpattern\\b", "\\bmirror image\\b", "\\brotat"],
-"apt/reasoning/algorithms": ["\\bpseudocode\\b", "\\bflowchart\\b", "\\balgorithm\\b.*\\bsteps\\b"],
-"apt/reasoning/puzzles": ["\\bmedal\\b", "\\bgold\\b.*\\bsilver\\b", "\\branking\\b", "\\bseating arrangement\\b", "\\bblood relation\\b", "\\btournament\\b", "\\bknock-?out\\b", "\\bcredits?\\b.*\\benroll\\b"],
-"apt/reasoning/logic": ["\\bif.*then.*not necessarily true\\b", "\\bstatement\\b.*\\btrue\\b", "\\ball students\\b", "\\bsyllogism\\b"],
-"cs/engineering-mathematics/discrete-math": ["\\bpropositional\\b", "predicate logic", "\\bnfa\\b", "\\bdfa\\b", "\\bset theory\\b", "\\brelations?\\b.*\\breflexive\\b", "\\bposet\\b", "\\blattice\\b", "\\bgraph\\b.*\\bcolor", "\\bpermutation", "\\bcombination", "pigeonhole", "\\brecurrence relation", "generating function", "\\bgroup theory\\b", "\\bring\\b", "\\bmonoid\\b"],
-"cs/engineering-mathematics/linear-algebra": ["\\bmatrix\\b", "\\bmatrices\\b", "\\beigen", "\\bdeterminant", "\\brank of\\b", "\\bnull space\\b", "\\bvector space\\b", "\\blinear (independence|transformation)\\b", "\\borthogonal\\b", "\\binverse of a matrix\\b"],
-"cs/engineering-mathematics/calculus": ["\\bderivative\\b", "\\bcontinuous at\\b", "\\bdifferentiable\\b", "\\blimit\\b.*\\bx\\s*\\\\to\\b", "\\bmaxima\\b", "\\bminima\\b", "\\bintegral\\b", "\\bpartial derivative"],
-"cs/engineering-mathematics/probability-statistics": ["\\bprobability\\b", "\\brandom variable\\b", "\\bexpectation\\b", "\\bvariance\\b", "\\bunbiased\\b.*\\bdice\\b", "\\bconditional probability\\b", "\\bbayes\\b", "\\bdistribution\\b"],
-"cs/digital-logic/boolean-algebra": ["\\bboolean\\b", "\\bminterm\\b", "\\bmaxterm\\b", "\\bk-?map\\b", "karnaugh", "\\bsop\\b", "\\bpos\\b", "\\bxor\\b", "\\bxnor\\b"],
-"cs/digital-logic/combinational-circuits": ["\\bmultiplexer\\b", "\\bdemultiplexer\\b", "\\bencoder\\b", "\\bdecoder\\b", "\\badder\\b", "\\bcombinational circuit\\b", "\\bhalf adder\\b", "\\bfull adder\\b"],
-"cs/digital-logic/sequential-circuits": ["\\bflip-?flop\\b", "\\blatch\\b", "\\bcounter\\b", "\\bstate table\\b", "\\bnext state\\b", "\\bfinite state machine\\b", "\\bsequential circuit\\b"],
-"cs/digital-logic/number-representation": ["\\bsign-?magnitude\\b", "\\b2's complement\\b", "\\btwo's complement\\b", "\\bieee 754\\b", "\\bfloating.point\\b", "\\bbinary representation\\b", "\\boverflow\\b.*\\bbit"],
-"cs/computer-organization/machine-instructions": ["\\baddressing mode\\b", "\\binstruction (format|set)\\b", "\\bload-store\\b", "\\bopcode\\b", "\\bregister operand\\b"],
-"cs/computer-organization/alu-datapath-control": ["\\bdatapath\\b", "\\bcontrol unit\\b", "\\bmicroprogram", "\\balu\\b"],
-"cs/computer-organization/pipelining": ["\\bpipelin", "\\bdata hazard\\b", "\\bcontrol hazard\\b", "\\bstructural hazard\\b", "\\bforwarding\\b", "\\bbranch prediction\\b", "\\bex stage\\b", "\\bclock cycle\\b.*\\bstage"],
-"cs/computer-organization/memory-hierarchy": ["\\bcache\\b", "\\btlb\\b", "\\bmmu\\b", "\\bmemory hierarchy\\b", "\\bpage table\\b", "\\bvirtual memory\\b", "\\bset-?associative\\b", "\\bdirect mapped\\b", "\\btag field\\b"],
-"cs/computer-organization/io": ["\\bhard disk\\b", "\\brotational\\b", "\\bseek time\\b", "\\bdma\\b", "\\binterrupt\\b.*\\bi/o\\b", "\\bsector"],
-"cs/programming-data-structures/programming-in-c": ["\\bstruct\\b", "\\bpointer\\b", "printf\\(", "\\bC statements\\b", "\\brecursive function\\b", "\\bcode segment\\b", "```c", "int main\\("],
-"cs/programming-data-structures/arrays-stacks-queues": ["\\bstack\\b", "\\bqueue\\b", "\\barray\\b.*\\bindex", "\\bcircular queue\\b"],
-"cs/programming-data-structures/linked-lists": ["\\blinked list\\b", "\\bsingly linked\\b", "\\bdoubly linked\\b", "\\bpointer variable\\b.*\\bnode\\b"],
-"cs/programming-data-structures/trees": ["\\bbinary tree\\b", "\\bbinary search tree\\b", "\\bbst\\b", "\\bpreorder\\b", "\\bpostorder\\b", "\\binorder\\b", "\\bheap\\b", "\\bminheap\\b", "\\bheight of a\\b.*\\btree"],
-"cs/programming-data-structures/graphs-ds": ["\\badjacency (list|matrix)\\b", "\\bgraph representation\\b"],
-"cs/programming-data-structures/hashing": ["\\bhash (table|function)\\b", "\\bopen addressing\\b", "\\blinear probing\\b", "\\bcollision\\b"],
-"cs/algorithms/asymptotic-complexity": ["\\btime complexity\\b", "\\basymptotic\\b", "\\bbig-?o\\b", "\\btheta\\b.*\\bnotation\\b", "\\brunning time\\b"],
-"cs/algorithms/searching-sorting": ["\\bsorting\\b", "\\bquicksort\\b", "\\bmergesort\\b", "\\bbinary search\\b", "\\bheapsort\\b"],
-"cs/algorithms/divide-and-conquer": ["\\brecurrence relation\\b.*T\\(", "\\bmaster theorem\\b", "\\bdivide and conquer\\b"],
-"cs/algorithms/greedy": ["\\bgreedy\\b"],
-"cs/algorithms/dynamic-programming": ["\\bdynamic programming\\b", "\\bmemoiz"],
-"cs/algorithms/graph-algorithms": ["\\bshortest path\\b", "\\bdijkstra\\b", "\\bminimum spanning tree\\b", "\\bmst\\b", "\\bvertex cover\\b", "\\bdfs\\b", "\\bbfs\\b", "\\bdepth-first search\\b", "\\bbreadth-first search\\b", "matching(s)? in.*graph", "\\b2-?colorable\\b", "discovery time", "finishing time"],
-"cs/theory-of-computation/regular-languages-automata": ["\\bnfa\\b", "\\bdfa\\b", "\\bfinite automaton\\b", "\\bregular (language|expression)\\b", "\\bminimal.*deterministic\\b"],
-"cs/theory-of-computation/context-free-languages": ["\\bcontext-free\\b", "\\bpushdown\\b", "\\bgrammar\\b.*\\bstart symbol\\b", "\\bderivation\\b.*\\bgrammar\\b"],
-"cs/theory-of-computation/turing-machines": ["\\bturing machine\\b"],
-"cs/theory-of-computation/undecidability": ["\\bundecidab", "\\bhalting problem\\b", "\\breducib"],
-"cs/compiler-design/lexical-analysis": ["\\blexical analysis\\b", "\\btoken\\b.*\\blexer\\b"],
-"cs/compiler-design/parsing": ["\\bll\\(1\\)\\b", "\\bslr\\b", "\\blr\\(0\\)\\b", "\\bparser\\b", "\\bparsing\\b", "left-recursive", "left-factored"],
-"cs/compiler-design/syntax-directed-translation": ["\\bsyntax-directed\\b", "\\bsdd\\b", "\\bsemantic rules\\b", "\\btype declaration\\b.*grammar"],
-"cs/compiler-design/runtime-environments": ["\\bactivation record\\b", "\\bruntime environment\\b", "\\bstack frame\\b"],
-"cs/compiler-design/code-optimization": ["\\bcontrol flow graph\\b", "\\bcommon subexpression\\b", "\\bcode optimization\\b", "\\bbasic block"],
-"cs/operating-systems/processes-threads": ["\\bfork\\(\\)", "\\bprocess creation\\b", "\\bthread\\b", "\\bsystem call\\b"],
-"cs/operating-systems/concurrency-synchronization": ["\\bsemaphore\\b", "\\bmutex\\b", "\\bcritical section\\b", "\\bsynchroniz"],
-"cs/operating-systems/deadlock": ["\\bdeadlock\\b", "\\bresource\\b.*\\binstances\\b"],
-"cs/operating-systems/scheduling": ["\\bcpu (burst|scheduling)\\b", "\\bround robin\\b", "\\bpreemptive\\b", "\\bfcfs\\b", "\\bsjf\\b"],
-"cs/operating-systems/memory-management": ["\\bpaging\\b", "\\bsegmentation\\b", "\\bpage fault\\b", "\\bdemand paging\\b"],
-"cs/operating-systems/file-systems": ["\\bfile system\\b", "\\binode\\b", "\\bdirectory structure\\b"],
-"cs/databases/er-relational-model": ["\\ber (model|diagram)\\b", "\\bentity-relationship\\b"],
-"cs/databases/relational-algebra": ["\\bfunctional dependenc", "\\brelational schema\\b", "\\bcandidate key", "\\bsuperkey", "\\brelational algebra\\b"],
-"cs/databases/sql": ["\\bselect\\b.*\\bfrom\\b", "\\bsql query\\b"],
-"cs/databases/normalization": ["\\bnormal form\\b", "\\bnormalization\\b", "\\bbcnf\\b"],
-"cs/databases/transactions-concurrency": ["\\btransaction\\b.*\\bconcurren", "\\bacid propert", "\\bserializab"],
-"cs/databases/indexing": ["\\bb\\+.?tree\\b", "\\bindexing\\b", "\\bfile organization\\b"],
-"cs/computer-networks/layering": ["\\bosi (layer|model)\\b", "\\bnetwork layer\\b.*\\bstack"],
-"cs/computer-networks/addressing-routing": ["\\bip address\\b", "\\bcidr\\b", "\\bsubnet", "\\brouting\\b"],
-"cs/computer-networks/transport-protocols": ["\\btcp\\b", "\\budp\\b", "\\bcongestion control\\b", "\\bsliding window\\b", "\\bslow-start\\b"],
-"cs/computer-networks/application-protocols": ["\\bhttp\\b", "\\bweb browser\\b.*\\bserver\\b", "\\bdns\\b", "\\bftp\\b"],
-"cs/computer-networks/network-security": ["\\bencryption\\b", "\\bcryptograph", "\\bfirewall\\b"],
-"ec/engineering-mathematics/linear-algebra": ["\\bmatrix\\b", "\\beigen", "\\bdeterminant", "\\brank of\\b"],
-"ec/engineering-mathematics/calculus": ["\\bderivative\\b", "\\bmaxima\\b", "\\bminima\\b", "\\bintegral\\b"],
-"ec/engineering-mathematics/differential-equations": ["\\bdifferential equation\\b", "\\blaplace transform\\b.*\\bsolve\\b"],
-"ec/engineering-mathematics/complex-analysis": ["\\bcomplex (number|plane|function)\\b", "\\bcauchy\\b", "\\bresidue theorem\\b", "\\bcontour integral\\b"],
-"ec/engineering-mathematics/probability-statistics": ["\\bprobability\\b", "\\brandom variable\\b", "\\bdistribution\\b"],
-"ec/networks/circuit-analysis": ["\\bresistor\\b", "\\bcircuit\\b.*\\b(current|voltage)\\b", "\\bkirchhoff\\b", "\\bthevenin\\b", "\\bnorton\\b"],
-"ec/networks/transient-response": ["\\btransient\\b", "\\brc circuit\\b", "\\brl circuit\\b", "\\bstep response\\b"],
-"ec/networks/two-port-networks": ["\\btwo-?port\\b", "\\bimpedance parameters\\b", "\\bh-?parameter"],
-"ec/signals-systems/continuous-time": ["\\bcontinuous-time signal\\b", "\\blti system\\b"],
-"ec/signals-systems/discrete-time": ["\\bdiscrete-time\\b", "\\bz-transform\\b", "\\bdifference equation\\b"],
-"ec/signals-systems/fourier-laplace-z": ["\\bfourier (transform|series)\\b", "\\blaplace transform\\b", "\\bz-transform\\b"],
-"ec/signals-systems/sampling": ["\\bsampling theorem\\b", "\\bnyquist\\b", "\\baliasing\\b"],
-"ec/electronic-devices/semiconductor-physics": ["\\bsemiconductor\\b", "\\bfermi level\\b", "\\bdoping\\b", "\\bcarrier concentration\\b"],
-"ec/electronic-devices/diodes": ["\\bdiode\\b", "\\bp-n junction\\b", "\\bzener\\b"],
-"ec/electronic-devices/bjt": ["\\bbjt\\b", "\\btransistor\\b.*\\b(base|emitter|collector)\\b"],
-"ec/electronic-devices/mosfet": ["\\bmosfet\\b", "\\bthreshold voltage\\b", "\\bsaturation region\\b"],
-"ec/analog-circuits/diode-circuits": ["\\brectifier\\b", "\\bclipper\\b", "\\bclamper\\b"],
-"ec/analog-circuits/amplifiers": ["\\bamplifier\\b", "\\bgain\\b.*\\bcircuit\\b", "\\bcommon-emitter\\b", "\\bcommon-source\\b"],
-"ec/analog-circuits/opamp": ["\\bop-?amp\\b", "\\boperational amplifier\\b", "\\bvirtual ground\\b"],
-"ec/analog-circuits/oscillators-feedback": ["\\boscillator\\b", "\\bfeedback amplifier\\b", "\\bbarkhausen\\b"],
-"ec/digital-circuits/boolean-algebra-ec": ["\\bboolean\\b", "\\blogic gate\\b"],
-"ec/digital-circuits/combinational-circuits-ec": ["\\bmultiplexer\\b", "\\bencoder\\b", "\\bdecoder\\b"],
-"ec/digital-circuits/sequential-circuits-ec": ["\\bflip-?flop\\b", "\\bcounter\\b", "\\bshift register\\b"],
-"ec/digital-circuits/adc-dac": ["\\badc\\b", "\\bdac\\b", "\\bquantization\\b"],
-"ec/control-systems/transfer-function": ["\\btransfer function\\b", "\\bblock diagram\\b.*\\bcontrol\\b"],
-"ec/control-systems/time-response": ["\\btime response\\b", "\\bsettling time\\b", "\\bovershoot\\b", "\\bdamping ratio\\b"],
-"ec/control-systems/stability": ["\\brouth\\b", "\\bhurwitz\\b", "\\bstability\\b.*\\bsystem\\b"],
-"ec/control-systems/root-locus-bode": ["\\broot locus\\b", "\\bbode plot\\b", "\\bgain margin\\b", "\\bphase margin\\b"],
-"ec/control-systems/state-space": ["\\bstate-?space\\b", "\\bstate variable\\b", "\\bcontrollab", "\\bobservab"],
-"ec/communications/analog-modulation": ["\\bamplitude modulation\\b", "\\bfrequency modulation\\b", "\\bam\\b.*\\bmodulat", "\\bfm\\b.*\\bmodulat"],
-"ec/communications/digital-modulation": ["\\bpsk\\b", "\\bqam\\b", "\\bfsk\\b", "\\bdigital modulation\\b"],
-"ec/communications/information-theory": ["\\bentropy\\b.*\\binformation\\b", "\\bchannel capacity\\b", "\\bshannon\\b", "\\bhamming code\\b"],
-"ec/communications/noise": ["\\bnoise figure\\b", "\\bsignal-to-noise\\b", "\\bsnr\\b"],
-"ec/electromagnetics/electrostatics": ["\\belectric field\\b", "\\bgauss'?s law\\b", "\\belectrostatic"],
-"ec/electromagnetics/magnetostatics": ["\\bmagnetic field\\b", "\\bampere'?s law\\b", "\\bbiot-savart\\b"],
-"ec/electromagnetics/maxwells-equations": ["\\bmaxwell'?s equations\\b", "\\bwave equation\\b.*\\belectromagnetic\\b", "\\bplane wave\\b"],
-"ec/electromagnetics/transmission-lines": ["\\btransmission line\\b", "\\bcharacteristic impedance\\b", "\\bvswr\\b", "\\bsmith chart\\b"],
-"ec/electromagnetics/waveguides": ["\\bwaveguide\\b", "\\bantenna\\b", "\\bradiation pattern\\b"],
-"varc/reading-comprehension/main-idea": ["main idea", "central (idea|theme|point)", "title", "best (describes|captures|summari)", "primary (purpose|concern)", "passage is about", "gist", "overall"],
-"varc/reading-comprehension/inference": ["infer", "implie", "suggest", "can be concluded", "most likely", "reasonably", "conclude"],
-"varc/reading-comprehension/specific-detail": ["according to the (passage|author)", "as per the passage", "not true", "except", "mentioned in the passage", "stated", "which of the following is true"],
-"varc/reading-comprehension/tone-purpose": ["tone", "attitude", "author'?s? (view|stance|opinion|position)", "purpose", "author (would|believes|feels)", "stance", "sentiment"],
-"varc/reading-comprehension/application": ["analog", "weaken", "strengthen", "similar to", "parallel", "most closely", "hypothetical", "apply", "consistent with"],
-"varc/reading-comprehension/vocab-context": ["meaning of", "as used in", "closest in meaning", "word", "phrase", "expression"],
-"varc/reading-comprehension/structure": ["function of", "role of", "paragraph", "structure", "serves to", "organi[sz]ed", "in order to"],
-"qa/geometry/triangles": ["triangle", "isosceles", "equilateral", "median", "altitude", "incircle", "circumcircle", "similar", "pythagoras", "right.angled"],
-"qa/geometry/circles": ["circle", "chord", "tangent", "arc", "radius", "radii", "diameter", "sector", "concentric"],
-"qa/geometry/polygons": ["polygon", "hexagon", "pentagon", "rectangle", "square", "rhombus", "parallelogram", "trapezi", "quadrilateral", "octagon"],
-"qa/geometry/coordinate-geometry": ["coordinate", "slope", "x.axis", "y.axis", "straight line", "origin", "locus", "intercept", "vertices at"],
-"qa/geometry/trigonometry": ["sin", "cos", "tan", "elevation", "depression", "trigonometr", "height of"],
-"qa/mensuration/mensuration-2d": ["area", "perimeter", "circumference", "lawn", "path", "rectangle", "square", "circle", "triangle"],
-"qa/mensuration/mensuration-3d": ["volume", "cylinder", "cone", "sphere", "cube", "cuboid", "hemisphere", "surface area", "prism", "frustum", "pyramid", "melted", "recast"],
-"qa/number-system/divisibility-remainders": ["remainder", "divisible", "divisib", "modulo", "leaves a remainder"],
-"qa/number-system/hcf-lcm": ["hcf", "lcm", "gcd", "highest common", "least common", "greatest common"],
-"qa/number-system/factors-primes": ["factor", "prime", "composite", "divisors", "number of divisors", "perfect square"],
-"qa/number-system/base-systems": ["base", "binary", "octal", "hexadecimal", "radix"],
-"qa/number-system/digits-cyclicity": ["unit digit", "units digit", "last digit", "last two digits", "factorial", "trailing zero", "cyclicity", "sum of the digits", "digit"],
-"qa/number-system/integer-solutions": ["integer solution", "positive integers", "non.negative integer", "natural number", "integral", "ordered pairs", "how many integers"],
-"qa/algebra/linear-equations": ["linear equation", "two equations", "simultaneous", "system of equations", "pair of equations"],
-"qa/algebra/quadratic-polynomials": ["quadratic", "roots", "polynomial", "discriminant", "real roots", "sum of the roots", "product of the roots"],
-"qa/algebra/inequalities-modulus": ["inequalit", "modulus", "absolute value", "\\|x"],
-"qa/algebra/functions-graphs": ["function", "f\\(x\\)", "graph of", "domain", "range of", "floor", "ceiling", "min\\(", "max\\("],
-"qa/algebra/logs-indices": ["log", "logarithm", "surd", "indices", "exponent", "power of", "index"],
-"qa/algebra/progressions": ["ap\\b", "gp\\b", "progression", "sequence", "series", "nth term", "arithmetic mean", "geometric mean", "terms of"],
-"qa/algebra/max-min": ["maximum value", "minimum value", "greatest value", "least value", "maximi[sz]e", "minimi[sz]e", "optimal"],
-"dilr/data-interpretation/tables": ["table"],
-"dilr/data-interpretation/bar-line-charts": ["bar (graph|chart)", "line (graph|chart)", "histogram"],
-"dilr/data-interpretation/pie-charts": ["pie"],
-"dilr/data-interpretation/other-charts": ["radar", "bubble", "area chart", "scatter"],
-"dilr/data-interpretation/caselets": ["caselet", "following information", "according to the information"],
-"dilr/arrangements/linear": ["in a line", "in a row", "facing", "left of", "right of", "next to", "adjacent"],
-"dilr/arrangements/circular": ["circular", "round table", "around a table", "seated around", "circle"],
-"dilr/arrangements/grid": ["grid", "matrix", "cell", "square layout", "row and column", "rows and columns", "floor"],
-"dilr/arrangements/grouping-selection": ["group", "select", "team", "committee", "choose", "panel"],
-"dilr/arrangements/scheduling": ["schedule", "slot", "timetable", "monday", "tuesday", "week", "meeting", "session"],
-"dilr/arrangements/ranking-ordering": ["rank", "tallest", "heavier", "taller", "ordering", "position"],
-"dilr/games-tournaments/round-robin": ["round.robin", "league", "each team plays", "every team plays", "plays against every"],
-"dilr/games-tournaments/knockout": ["knockout", "eliminat", "semi.?final", "quarter.?final"],
-"dilr/games-tournaments/scoring": ["points", "won", "lost", "draw", "score", "matches"],
-"dilr/puzzles-logic/statements-truth": ["truth", "liar", "lies", "tells the truth", "true statement", "false statement"],
-"dilr/puzzles-logic/number-puzzles": ["digits", "number", "sum of", "product of"],
-"dilr/puzzles-logic/conditional-rules": ["unless", "only if", "must", "cannot", "condition", "rule"],
-"dilr/puzzles-logic/allocation": ["allocat", "assign", "distribut", "each person", "each student", "each employee"],
-"dilr/puzzles-logic/binary-logic": ["yes", "no", "binary", "true or false"],
-"dilr/networks-routes/routes": ["route", "path", "road", "city", "cities", "travel"],
-"dilr/networks-routes/flow": ["node", "flow", "edge", "connect", "network", "link"],
-"ca-bm/ratio-and-proportion-indices-and-logarithms/ratio-and-proportion": ["ratio", "proportion", "time and work", "work done", "complete the work", "complete a work", "pipe", "cistern", "tap", "indices", "index law", "exponent", "surd", "logarithm", "antilog", "log", "ln", "mean proportional", "duplicate ratio", "compounded ratio", "men can"],
-"ca-bm/equations/simultaneous-linear-equations": ["simultaneous", "linear equation", "quadratic", "cubic", "roots? of", "discriminant", "sum of the roots", "product of the roots", "system of equations", "solve for", "equation"],
-"ca-bm/linear-inequalities/inequalities-in-one-variable": ["inequalit", "solution space", "feasible", "satisf(y|ies) the inequalit"],
-"ca-bm/mathematics-of-finance/simple-interest": ["simple interest", "compound interest", "per annum", "p.a", "rate of interest", "nominal rate", "effective rate", "present value", "net present value", "npv", "future value", "perpetuity", "annuit", "sinking fund", "emi", "equated monthly", "cagr", "compound annual growth", "depreciation", "interest", "instalment", "installment", "loan", "deposit", "compounded (annually|semi|half|quarterly|monthly)", "simple interest"],
-"ca-bm/mathematics-of-finance/compound-interest": ["compound interest", "compounded"],
-"ca-bm/mathematics-of-finance/present-value": ["present value"],
-"ca-bm/mathematics-of-finance/net-present-value": ["net present value", "npv"],
-"ca-bm/mathematics-of-finance/future-value": ["future value", "amount of"],
-"ca-bm/mathematics-of-finance/perpetuity": ["perpetuity"],
-"ca-bm/mathematics-of-finance/annuities": ["annuit"],
-"ca-bm/mathematics-of-finance/sinking-funds": ["sinking fund"],
-"ca-bm/mathematics-of-finance/emi": ["emi", "equated monthly", "instalment"],
-"ca-bm/mathematics-of-finance/cagr": ["cagr", "compound annual"],
-"ca-bm/permutations-and-combinations/factorial": ["permutation", "combination", "factorial", "arrangement", "in how many ways", "how many ways", "committee", "circular", "words? can be formed", "digits? numbers?", "npr", "ncr", "selected from"],
-"ca-bm/sequence-and-series/sequences-and-series": ["progression", "arithmetic progression", "geometric progression", "common difference", "common ratio", "sum of n terms", "nth term", "n-th term", "series", "sequence", "ap", "gp", "harmonic", "am and gm", "terms? of"],
-"ca-bm/sets-relations-and-functions/sets": ["set", "sets", "union", "intersection", "subset", "cardinality", "universal set", "relation", "reflexive", "symmetric", "transitive", "function", "domain", "range of", "one-one", "onto", "bijective", "limit", "lim", "continuous", "continuity", "venn"],
-"ca-bm/differential-and-integral-calculus/differentiation-in-business": ["derivative", "differentiat", "integral", "integrat", "marginal cost", "marginal revenue", "maxima", "minima", "maximum", "minimum", "average cost", "profit function", "revenue function", "cost function", "dy/dx", "rate of change"],
-"ca-lr/number-series-coding-decoding-and-odd-man-out/number-series": ["number series", "next (number|term)", "missing (number|term)", "coded", "code language", "decoded", "coding", "odd man", "odd one", "does not belong", "different from the rest", "series", "letters? series", "alphabet"],
-"ca-lr/number-series-coding-decoding-and-odd-man-out/coding-and-decoding": ["coded", "code language", "decoded", "coding"],
-"ca-lr/number-series-coding-decoding-and-odd-man-out/odd-man-out": ["odd man", "odd one", "does not belong"],
-"ca-lr/direction-tests/direction-tests": ["north", "south", "east", "west", "direction", "facing", "turns? (left|right)", "walks?", "kilometres?", "km towards", "metres? towards"],
-"ca-lr/seating-arrangements/linear-seating": ["sitting", "seated", "seat", "row", "circle", "circular table", "round table", "facing the centre", "facing outside", "to the left of", "to the right of", "arranged in", "immediate left", "immediate right", "neighbour"],
-"ca-lr/seating-arrangements/circular-seating": ["circle", "circular", "round table"],
-"ca-lr/blood-relations/blood-relations": ["father", "mother", "brother", "sister", "uncle", "aunt", "nephew", "niece", "son", "daughter", "grandfather", "grandmother", "grandson", "husband", "wife", "cousin", "in-law", "related to", "relation of", "pointing to"],
-"ca-stat/statistical-representation-of-data/diagrammatic-representation": ["histogram", "frequency polygon", "ogive", "pie chart", "pie diagram", "bar diagram", "bar chart", "diagram", "frequency distribution", "class interval", "class mark", "class width", "class boundar", "cumulative frequency", "tally", "frequency curve", "class", "frequency", "graphical", "less than ogive"],
-"ca-stat/statistical-representation-of-data/histogram": ["histogram"],
-"ca-stat/statistical-representation-of-data/frequency-polygon-and-ogive": ["polygon", "ogive"],
-"ca-stat/statistical-representation-of-data/pie-chart": ["pie"],
-"ca-stat/statistical-representation-of-data/frequency-distribution": ["frequency", "class interval"],
-"ca-stat/sampling/sampling-theory": ["sampl", "population", "census", "enumeration", "stratified", "systematic", "cluster", "simple random", "non-sampling", "sampling error", "judgement", "quota", "parameter", "statistic", "lottery method", "random numbers?"],
-"ca-stat/measures-of-central-tendency-and-dispersion/mean": ["mean", "median", "mode", "modal", "average", "mean deviation", "quartile", "decile", "percentile", "standard deviation", "variance", "coefficient of variation", "dispersion", "range", "skewness", "weighted", "arithmetic mean", "geometric mean", "harmonic mean", "interquartile", "mean", "average"],
-"ca-stat/measures-of-central-tendency-and-dispersion/median": ["median"],
-"ca-stat/measures-of-central-tendency-and-dispersion/mode": ["mode", "modal"],
-"ca-stat/measures-of-central-tendency-and-dispersion/mean-deviation": ["mean deviation"],
-"ca-stat/measures-of-central-tendency-and-dispersion/quartiles-and-quartile-deviation": ["quartile", "decile", "percentile"],
-"ca-stat/measures-of-central-tendency-and-dispersion/standard-deviation": ["standard deviation", "variance"],
-"ca-stat/measures-of-central-tendency-and-dispersion/coefficient-of-variation": ["coefficient of variation"],
-"ca-stat/probability/independent-and-dependent-events": ["probability", "dice", "die", "coin", "cards?", "urn", "bag contains", "balls?", "independent events", "mutually exclusive", "conditional", "bayes", "at random", "favourable", "sample space", "exhaustive", "at least one", "defective"],
-"ca-stat/probability/bayes-theorem": ["bayes"],
-"ca-stat/probability/mutually-exclusive-events": ["mutually exclusive"],
-"ca-stat/theoretical-distributions/random-variables": ["random variable", "expectation", "expected value", "variance of", "binomial", "poisson", "normal distribution", "normal curve", "standard normal", "probability distribution", "probability mass", "probability density", "mean and variance", "bernoulli", "trials?"],
-"ca-stat/theoretical-distributions/binomial-distribution": ["binomial"],
-"ca-stat/theoretical-distributions/poisson-distribution": ["poisson"],
-"ca-stat/theoretical-distributions/normal-distribution": ["normal"],
-"ca-stat/correlation-and-regression/scatter-diagram": ["correlation", "regression", "scatter", "rank", "karl pearson", "spearman", "regression line", "regression coefficient", "coefficient of correlation", "bxy", "byx", "lines? of regression", "covariance"],
-"ca-stat/correlation-and-regression/rank-correlation": ["rank", "spearman"],
-"ca-stat/correlation-and-regression/regression-lines": ["regression line", "lines? of regression"],
-"ca-stat/correlation-and-regression/karl-pearson-s-coefficient-of-correlation": ["karl pearson", "coefficient of correlation"],
-"ca-stat/index-numbers/uses-of-index-numbers": ["index number", "price index", "quantity index", "laspeyres", "paasche", "fisher", "marshall", "edgeworth", "weighted aggregate", "base year", "cost of living", "time reversal", "factor reversal", "consumer price index", "cpi", "wpi", "sensex", "nifty", "chain base", "splicing", "deflating", "price relative", "dorbish", "bowley", "index"],
-"ca-econ/introduction-to-business-economics/meaning-and-scope-of-business-economics": ["economics", "scarcity", "opportunity cost", "production possibility", "ppc", "basic problems", "what to produce", "price mechanism", "positive economics", "normative", "microeconomics", "macroeconomics", "economic problem", "scarce", "wants", "economic system", "capitalis", "socialis", "mixed economy", "central problems?"],
-"ca-econ/theory-of-demand-and-supply/demand-and-its-determinants": ["demand", "supply", "elastic", "elasticity", "indifference", "budget line", "marginal rate of substitution", "mrs", "utility", "equilibrium price", "shortage", "surplus", "normal good", "inferior good", "giffen", "veblen", "substitute", "complement", "price ceiling", "price floor", "consumer's surplus", "consumer surplus", "producer surplus", "market equilibrium", "social efficiency", "law of demand", "law of supply"],
-"ca-econ/theory-of-demand-and-supply/elasticity-of-demand": ["elasticity of demand", "price elasticity", "income elasticity", "cross elasticity", "elastic"],
-"ca-econ/theory-of-demand-and-supply/indifference-curve-approach": ["indifference", "budget line", "utility"],
-"ca-econ/theory-of-production-and-cost/factors-of-production": ["production", "factors? of production", "short run", "long run", "fixed factor", "variable factor", "variable proportions", "diminishing returns", "marginal product", "average product", "total product", "returns to scale", "increasing returns", "constant returns", "economies of scale", "isoquant", "isocost", "iso-cost", "producer's equilibrium", "expansion path", "total cost", "fixed cost", "variable cost", "average cost", "marginal cost", "afc", "avc", "atc", "tfc", "explicit cost", "implicit cost", "sunk cost", "cost curve"],
-"ca-econ/price-determination-in-different-markets/perfect-competition": ["perfect competition", "monopoly", "monopolistic", "oligopoly", "duopoly", "game theory", "prisoner", "nash", "dominant strategy", "price discrimination", "kinked", "collusion", "cartel", "price leader", "marginal revenue", "average revenue", "break-even", "shutdown", "normal profit", "supernormal", "abnormal profit", "differentiated", "barriers? to entry", "homogeneous", "price taker", "price maker", "market structure", "firm"],
-"ca-econ/determination-of-national-income/macroeconomic-aggregates": ["national income", "gdp", "gnp", "nnp", "ndp", "factor cost", "market price", "circular flow", "consumption function", "propensity to consume", "mpc", "mps", "multiplier", "investment", "aggregate demand", "aggregate supply", "keynes", "injection", "leakage", "two.sector", "three.sector", "four.sector", "net exports", "disposable income", "per capita income", "value added", "nominal gdp", "real gdp", "deflator", "macroeconomic aggregate", "saving"],
-"ca-econ/business-cycles/meaning-and-phases-of-business-cycles": ["business cycle", "trough", "peak", "recession", "depression", "boom", "recovery", "expansion", "contraction", "cyclical", "stagflation", "upswing", "downswing", "phase", "cycle"],
-"ca-econ/public-finance/fiscal-functions": ["public finance", "fiscal", "budget", "deficit", "revenue receipts", "capital receipts", "public goods?", "externalit", "market failure", "tax", "subsidy", "public debt", "government expenditure", "frbm", "progressive", "regressive", "direct tax", "indirect tax", "gst", "merit goods?", "free rider", "taxation", "union budget", "primary deficit", "non-rival", "non-excludable", "government intervention"],
-"ca-econ/money-market/demand-for-money": ["money supply", "money demand", "demand for money", "monetary policy", "rbi", "repo", "reverse repo", "crr", "slr", "interest rate", "liquidity preference", "quantity theory", "cryptocurrency", "m1", "m3", "inflation", "bank rate", "open market operations", "money multiplier", "transactions? demand", "speculative", "precautionary", "cambridge", "money market", "central bank", "high powered money", "reserve money"],
-"ca-econ/international-trade/theories-of-international-trade": ["international trade", "comparative advantage", "absolute advantage", "heckscher", "ohlin", "krugman", "tariff", "quota", "exchange rate", "balance of payments", "fdi", "wto", "appreciation", "devaluation", "foreign direct", "portfolio", "trade policy", "dumping", "free trade", "protection", "terms of trade", "intra-industry", "current account", "capital account", "forex", "exports?", "imports?", "brics", "gatt", "foreign exchange", "trade negotiation"],
-"ca-econ/indian-economy/indian-economy-before-1950": ["indian economy", "chanakya", "arthashastra", "nand", "oecd", "1991", "new economic policy", "liberali[sz]ation", "privati[sz]ation", "globali[sz]ation", "five.year plan", "licen[cs]e raj", "swadeshi", "colonial", "mauryan", "pre-independence", "lpg", "reforms", "niti", "green revolution", "public sector", "planning commission", "mahalanobis"]
+ "apt/verbal/grammar-vocab": [
+  "\\bgrammar\\b",
+  "\\btense\\b",
+  "\\bpreposition\\b",
+  "\\barticle\\b",
+  "sentence correction",
+  "error spotting",
+  "\\bsynonym\\b",
+  "\\bantonym\\b",
+  "meaning of the word",
+  "\\bidiom\\b",
+  "\\bone word\\b",
+  "\\bvocabulary\\b",
+  "\\banalogy\\b",
+  "odd one out",
+  "\\bspelling\\b"
+ ],
+ "apt/verbal/comprehension": [
+  "\\bpassage\\b",
+  "\\bcomprehension\\b",
+  "\\baccording to the passage\\b"
+ ],
+ "apt/reasoning/spatial": [
+  "\\bfigure shows\\b",
+  "\\bpanel\\b.*\\bview\\b",
+  "\\bfront view\\b",
+  "\\btop view\\b",
+  "3d structure",
+  "\\bfold(ed|ing)?\\b.*\\bpaper\\b",
+  "\\btile\\b.*\\bpattern\\b",
+  "\\bmirror image\\b",
+  "\\brotat"
+ ],
+ "apt/reasoning/algorithms": [
+  "\\bpseudocode\\b",
+  "\\bflowchart\\b",
+  "\\balgorithm\\b.*\\bsteps\\b"
+ ],
+ "apt/reasoning/puzzles": [
+  "\\bmedal\\b",
+  "\\bgold\\b.*\\bsilver\\b",
+  "\\branking\\b",
+  "\\bseating arrangement\\b",
+  "\\bblood relation\\b",
+  "\\btournament\\b",
+  "\\bknock-?out\\b",
+  "\\bcredits?\\b.*\\benroll\\b"
+ ],
+ "apt/reasoning/logic": [
+  "\\bif.*then.*not necessarily true\\b",
+  "\\bstatement\\b.*\\btrue\\b",
+  "\\ball students\\b",
+  "\\bsyllogism\\b"
+ ],
+ "cs/engineering-mathematics/discrete-math": [
+  "\\bpropositional\\b",
+  "predicate logic",
+  "\\bnfa\\b",
+  "\\bdfa\\b",
+  "\\bset theory\\b",
+  "\\brelations?\\b.*\\breflexive\\b",
+  "\\bposet\\b",
+  "\\blattice\\b",
+  "\\bgraph\\b.*\\bcolor",
+  "\\bpermutation",
+  "\\bcombination",
+  "pigeonhole",
+  "\\brecurrence relation",
+  "generating function",
+  "\\bgroup theory\\b",
+  "\\bring\\b",
+  "\\bmonoid\\b"
+ ],
+ "cs/engineering-mathematics/linear-algebra": [
+  "\\bmatrix\\b",
+  "\\bmatrices\\b",
+  "\\beigen",
+  "\\bdeterminant",
+  "\\brank of\\b",
+  "\\bnull space\\b",
+  "\\bvector space\\b",
+  "\\blinear (independence|transformation)\\b",
+  "\\borthogonal\\b",
+  "\\binverse of a matrix\\b"
+ ],
+ "cs/engineering-mathematics/calculus": [
+  "\\bderivative\\b",
+  "\\bcontinuous at\\b",
+  "\\bdifferentiable\\b",
+  "\\blimit\\b.*\\bx\\s*\\\\to\\b",
+  "\\bmaxima\\b",
+  "\\bminima\\b",
+  "\\bintegral\\b",
+  "\\bpartial derivative"
+ ],
+ "cs/engineering-mathematics/probability-statistics": [
+  "\\bprobability\\b",
+  "\\brandom variable\\b",
+  "\\bexpectation\\b",
+  "\\bvariance\\b",
+  "\\bunbiased\\b.*\\bdice\\b",
+  "\\bconditional probability\\b",
+  "\\bbayes\\b",
+  "\\bdistribution\\b"
+ ],
+ "cs/digital-logic/boolean-algebra": [
+  "\\bboolean\\b",
+  "\\bminterm\\b",
+  "\\bmaxterm\\b",
+  "\\bk-?map\\b",
+  "karnaugh",
+  "\\bsop\\b",
+  "\\bpos\\b",
+  "\\bxor\\b",
+  "\\bxnor\\b"
+ ],
+ "cs/digital-logic/combinational-circuits": [
+  "\\bmultiplexer\\b",
+  "\\bdemultiplexer\\b",
+  "\\bencoder\\b",
+  "\\bdecoder\\b",
+  "\\badder\\b",
+  "\\bcombinational circuit\\b",
+  "\\bhalf adder\\b",
+  "\\bfull adder\\b"
+ ],
+ "cs/digital-logic/sequential-circuits": [
+  "\\bflip-?flop\\b",
+  "\\blatch\\b",
+  "\\bcounter\\b",
+  "\\bstate table\\b",
+  "\\bnext state\\b",
+  "\\bfinite state machine\\b",
+  "\\bsequential circuit\\b"
+ ],
+ "cs/digital-logic/number-representation": [
+  "\\bsign-?magnitude\\b",
+  "\\b2's complement\\b",
+  "\\btwo's complement\\b",
+  "\\bieee 754\\b",
+  "\\bfloating.point\\b",
+  "\\bbinary representation\\b",
+  "\\boverflow\\b.*\\bbit"
+ ],
+ "cs/computer-organization/machine-instructions": [
+  "\\baddressing mode\\b",
+  "\\binstruction (format|set)\\b",
+  "\\bload-store\\b",
+  "\\bopcode\\b",
+  "\\bregister operand\\b"
+ ],
+ "cs/computer-organization/alu-datapath-control": [
+  "\\bdatapath\\b",
+  "\\bcontrol unit\\b",
+  "\\bmicroprogram",
+  "\\balu\\b"
+ ],
+ "cs/computer-organization/pipelining": [
+  "\\bpipelin",
+  "\\bdata hazard\\b",
+  "\\bcontrol hazard\\b",
+  "\\bstructural hazard\\b",
+  "\\bforwarding\\b",
+  "\\bbranch prediction\\b",
+  "\\bex stage\\b",
+  "\\bclock cycle\\b.*\\bstage"
+ ],
+ "cs/computer-organization/memory-hierarchy": [
+  "\\bcache\\b",
+  "\\btlb\\b",
+  "\\bmmu\\b",
+  "\\bmemory hierarchy\\b",
+  "\\bpage table\\b",
+  "\\bvirtual memory\\b",
+  "\\bset-?associative\\b",
+  "\\bdirect mapped\\b",
+  "\\btag field\\b"
+ ],
+ "cs/computer-organization/io": [
+  "\\bhard disk\\b",
+  "\\brotational\\b",
+  "\\bseek time\\b",
+  "\\bdma\\b",
+  "\\binterrupt\\b.*\\bi/o\\b",
+  "\\bsector"
+ ],
+ "cs/programming-data-structures/programming-in-c": [
+  "\\bstruct\\b",
+  "\\bpointer\\b",
+  "printf\\(",
+  "\\bC statements\\b",
+  "\\brecursive function\\b",
+  "\\bcode segment\\b",
+  "```c",
+  "int main\\("
+ ],
+ "cs/programming-data-structures/arrays-stacks-queues": [
+  "\\bstack\\b",
+  "\\bqueue\\b",
+  "\\barray\\b.*\\bindex",
+  "\\bcircular queue\\b"
+ ],
+ "cs/programming-data-structures/linked-lists": [
+  "\\blinked list\\b",
+  "\\bsingly linked\\b",
+  "\\bdoubly linked\\b",
+  "\\bpointer variable\\b.*\\bnode\\b"
+ ],
+ "cs/programming-data-structures/trees": [
+  "\\bbinary tree\\b",
+  "\\bbinary search tree\\b",
+  "\\bbst\\b",
+  "\\bpreorder\\b",
+  "\\bpostorder\\b",
+  "\\binorder\\b",
+  "\\bheap\\b",
+  "\\bminheap\\b",
+  "\\bheight of a\\b.*\\btree"
+ ],
+ "cs/programming-data-structures/graphs-ds": [
+  "\\badjacency (list|matrix)\\b",
+  "\\bgraph representation\\b"
+ ],
+ "cs/programming-data-structures/hashing": [
+  "\\bhash (table|function)\\b",
+  "\\bopen addressing\\b",
+  "\\blinear probing\\b",
+  "\\bcollision\\b"
+ ],
+ "cs/algorithms/asymptotic-complexity": [
+  "\\btime complexity\\b",
+  "\\basymptotic\\b",
+  "\\bbig-?o\\b",
+  "\\btheta\\b.*\\bnotation\\b",
+  "\\brunning time\\b"
+ ],
+ "cs/algorithms/searching-sorting": [
+  "\\bsorting\\b",
+  "\\bquicksort\\b",
+  "\\bmergesort\\b",
+  "\\bbinary search\\b",
+  "\\bheapsort\\b"
+ ],
+ "cs/algorithms/divide-and-conquer": [
+  "\\brecurrence relation\\b.*T\\(",
+  "\\bmaster theorem\\b",
+  "\\bdivide and conquer\\b"
+ ],
+ "cs/algorithms/greedy": [
+  "\\bgreedy\\b"
+ ],
+ "cs/algorithms/dynamic-programming": [
+  "\\bdynamic programming\\b",
+  "\\bmemoiz"
+ ],
+ "cs/algorithms/graph-algorithms": [
+  "\\bshortest path\\b",
+  "\\bdijkstra\\b",
+  "\\bminimum spanning tree\\b",
+  "\\bmst\\b",
+  "\\bvertex cover\\b",
+  "\\bdfs\\b",
+  "\\bbfs\\b",
+  "\\bdepth-first search\\b",
+  "\\bbreadth-first search\\b",
+  "matching(s)? in.*graph",
+  "\\b2-?colorable\\b",
+  "discovery time",
+  "finishing time"
+ ],
+ "cs/theory-of-computation/regular-languages-automata": [
+  "\\bnfa\\b",
+  "\\bdfa\\b",
+  "\\bfinite automaton\\b",
+  "\\bregular (language|expression)\\b",
+  "\\bminimal.*deterministic\\b"
+ ],
+ "cs/theory-of-computation/context-free-languages": [
+  "\\bcontext-free\\b",
+  "\\bpushdown\\b",
+  "\\bgrammar\\b.*\\bstart symbol\\b",
+  "\\bderivation\\b.*\\bgrammar\\b"
+ ],
+ "cs/theory-of-computation/turing-machines": [
+  "\\bturing machine\\b"
+ ],
+ "cs/theory-of-computation/undecidability": [
+  "\\bundecidab",
+  "\\bhalting problem\\b",
+  "\\breducib"
+ ],
+ "cs/compiler-design/lexical-analysis": [
+  "\\blexical analysis\\b",
+  "\\btoken\\b.*\\blexer\\b"
+ ],
+ "cs/compiler-design/parsing": [
+  "\\bll\\(1\\)\\b",
+  "\\bslr\\b",
+  "\\blr\\(0\\)\\b",
+  "\\bparser\\b",
+  "\\bparsing\\b",
+  "left-recursive",
+  "left-factored"
+ ],
+ "cs/compiler-design/syntax-directed-translation": [
+  "\\bsyntax-directed\\b",
+  "\\bsdd\\b",
+  "\\bsemantic rules\\b",
+  "\\btype declaration\\b.*grammar"
+ ],
+ "cs/compiler-design/runtime-environments": [
+  "\\bactivation record\\b",
+  "\\bruntime environment\\b",
+  "\\bstack frame\\b"
+ ],
+ "cs/compiler-design/code-optimization": [
+  "\\bcontrol flow graph\\b",
+  "\\bcommon subexpression\\b",
+  "\\bcode optimization\\b",
+  "\\bbasic block"
+ ],
+ "cs/operating-systems/processes-threads": [
+  "\\bfork\\(\\)",
+  "\\bprocess creation\\b",
+  "\\bthread\\b",
+  "\\bsystem call\\b"
+ ],
+ "cs/operating-systems/concurrency-synchronization": [
+  "\\bsemaphore\\b",
+  "\\bmutex\\b",
+  "\\bcritical section\\b",
+  "\\bsynchroniz"
+ ],
+ "cs/operating-systems/deadlock": [
+  "\\bdeadlock\\b",
+  "\\bresource\\b.*\\binstances\\b"
+ ],
+ "cs/operating-systems/scheduling": [
+  "\\bcpu (burst|scheduling)\\b",
+  "\\bround robin\\b",
+  "\\bpreemptive\\b",
+  "\\bfcfs\\b",
+  "\\bsjf\\b"
+ ],
+ "cs/operating-systems/memory-management": [
+  "\\bpaging\\b",
+  "\\bsegmentation\\b",
+  "\\bpage fault\\b",
+  "\\bdemand paging\\b"
+ ],
+ "cs/operating-systems/file-systems": [
+  "\\bfile system\\b",
+  "\\binode\\b",
+  "\\bdirectory structure\\b"
+ ],
+ "cs/databases/er-relational-model": [
+  "\\ber (model|diagram)\\b",
+  "\\bentity-relationship\\b"
+ ],
+ "cs/databases/relational-algebra": [
+  "\\bfunctional dependenc",
+  "\\brelational schema\\b",
+  "\\bcandidate key",
+  "\\bsuperkey",
+  "\\brelational algebra\\b"
+ ],
+ "cs/databases/sql": [
+  "\\bselect\\b.*\\bfrom\\b",
+  "\\bsql query\\b"
+ ],
+ "cs/databases/normalization": [
+  "\\bnormal form\\b",
+  "\\bnormalization\\b",
+  "\\bbcnf\\b"
+ ],
+ "cs/databases/transactions-concurrency": [
+  "\\btransaction\\b.*\\bconcurren",
+  "\\bacid propert",
+  "\\bserializab"
+ ],
+ "cs/databases/indexing": [
+  "\\bb\\+.?tree\\b",
+  "\\bindexing\\b",
+  "\\bfile organization\\b"
+ ],
+ "cs/computer-networks/layering": [
+  "\\bosi (layer|model)\\b",
+  "\\bnetwork layer\\b.*\\bstack"
+ ],
+ "cs/computer-networks/addressing-routing": [
+  "\\bip address\\b",
+  "\\bcidr\\b",
+  "\\bsubnet",
+  "\\brouting\\b"
+ ],
+ "cs/computer-networks/transport-protocols": [
+  "\\btcp\\b",
+  "\\budp\\b",
+  "\\bcongestion control\\b",
+  "\\bsliding window\\b",
+  "\\bslow-start\\b"
+ ],
+ "cs/computer-networks/application-protocols": [
+  "\\bhttp\\b",
+  "\\bweb browser\\b.*\\bserver\\b",
+  "\\bdns\\b",
+  "\\bftp\\b"
+ ],
+ "cs/computer-networks/network-security": [
+  "\\bencryption\\b",
+  "\\bcryptograph",
+  "\\bfirewall\\b"
+ ],
+ "ec/engineering-mathematics/linear-algebra": [
+  "\\bmatrix\\b",
+  "\\beigen",
+  "\\bdeterminant",
+  "\\brank of\\b"
+ ],
+ "ec/engineering-mathematics/calculus": [
+  "\\bderivative\\b",
+  "\\bmaxima\\b",
+  "\\bminima\\b",
+  "\\bintegral\\b"
+ ],
+ "ec/engineering-mathematics/differential-equations": [
+  "\\bdifferential equation\\b",
+  "\\blaplace transform\\b.*\\bsolve\\b"
+ ],
+ "ec/engineering-mathematics/complex-analysis": [
+  "\\bcomplex (number|plane|function)\\b",
+  "\\bcauchy\\b",
+  "\\bresidue theorem\\b",
+  "\\bcontour integral\\b"
+ ],
+ "ec/engineering-mathematics/probability-statistics": [
+  "\\bprobability\\b",
+  "\\brandom variable\\b",
+  "\\bdistribution\\b"
+ ],
+ "ec/networks/circuit-analysis": [
+  "\\bresistor\\b",
+  "\\bcircuit\\b.*\\b(current|voltage)\\b",
+  "\\bkirchhoff\\b",
+  "\\bthevenin\\b",
+  "\\bnorton\\b"
+ ],
+ "ec/networks/transient-response": [
+  "\\btransient\\b",
+  "\\brc circuit\\b",
+  "\\brl circuit\\b",
+  "\\bstep response\\b"
+ ],
+ "ec/networks/two-port-networks": [
+  "\\btwo-?port\\b",
+  "\\bimpedance parameters\\b",
+  "\\bh-?parameter"
+ ],
+ "ec/signals-systems/continuous-time": [
+  "\\bcontinuous-time signal\\b",
+  "\\blti system\\b"
+ ],
+ "ec/signals-systems/discrete-time": [
+  "\\bdiscrete-time\\b",
+  "\\bz-transform\\b",
+  "\\bdifference equation\\b"
+ ],
+ "ec/signals-systems/fourier-laplace-z": [
+  "\\bfourier (transform|series)\\b",
+  "\\blaplace transform\\b",
+  "\\bz-transform\\b"
+ ],
+ "ec/signals-systems/sampling": [
+  "\\bsampling theorem\\b",
+  "\\bnyquist\\b",
+  "\\baliasing\\b"
+ ],
+ "ec/electronic-devices/semiconductor-physics": [
+  "\\bsemiconductor\\b",
+  "\\bfermi level\\b",
+  "\\bdoping\\b",
+  "\\bcarrier concentration\\b"
+ ],
+ "ec/electronic-devices/diodes": [
+  "\\bdiode\\b",
+  "\\bp-n junction\\b",
+  "\\bzener\\b"
+ ],
+ "ec/electronic-devices/bjt": [
+  "\\bbjt\\b",
+  "\\btransistor\\b.*\\b(base|emitter|collector)\\b"
+ ],
+ "ec/electronic-devices/mosfet": [
+  "\\bmosfet\\b",
+  "\\bthreshold voltage\\b",
+  "\\bsaturation region\\b"
+ ],
+ "ec/analog-circuits/diode-circuits": [
+  "\\brectifier\\b",
+  "\\bclipper\\b",
+  "\\bclamper\\b"
+ ],
+ "ec/analog-circuits/amplifiers": [
+  "\\bamplifier\\b",
+  "\\bgain\\b.*\\bcircuit\\b",
+  "\\bcommon-emitter\\b",
+  "\\bcommon-source\\b"
+ ],
+ "ec/analog-circuits/opamp": [
+  "\\bop-?amp\\b",
+  "\\boperational amplifier\\b",
+  "\\bvirtual ground\\b"
+ ],
+ "ec/analog-circuits/oscillators-feedback": [
+  "\\boscillator\\b",
+  "\\bfeedback amplifier\\b",
+  "\\bbarkhausen\\b"
+ ],
+ "ec/digital-circuits/boolean-algebra-ec": [
+  "\\bboolean\\b",
+  "\\blogic gate\\b"
+ ],
+ "ec/digital-circuits/combinational-circuits-ec": [
+  "\\bmultiplexer\\b",
+  "\\bencoder\\b",
+  "\\bdecoder\\b"
+ ],
+ "ec/digital-circuits/sequential-circuits-ec": [
+  "\\bflip-?flop\\b",
+  "\\bcounter\\b",
+  "\\bshift register\\b"
+ ],
+ "ec/digital-circuits/adc-dac": [
+  "\\badc\\b",
+  "\\bdac\\b",
+  "\\bquantization\\b"
+ ],
+ "ec/control-systems/transfer-function": [
+  "\\btransfer function\\b",
+  "\\bblock diagram\\b.*\\bcontrol\\b"
+ ],
+ "ec/control-systems/time-response": [
+  "\\btime response\\b",
+  "\\bsettling time\\b",
+  "\\bovershoot\\b",
+  "\\bdamping ratio\\b"
+ ],
+ "ec/control-systems/stability": [
+  "\\brouth\\b",
+  "\\bhurwitz\\b",
+  "\\bstability\\b.*\\bsystem\\b"
+ ],
+ "ec/control-systems/root-locus-bode": [
+  "\\broot locus\\b",
+  "\\bbode plot\\b",
+  "\\bgain margin\\b",
+  "\\bphase margin\\b"
+ ],
+ "ec/control-systems/state-space": [
+  "\\bstate-?space\\b",
+  "\\bstate variable\\b",
+  "\\bcontrollab",
+  "\\bobservab"
+ ],
+ "ec/communications/analog-modulation": [
+  "\\bamplitude modulation\\b",
+  "\\bfrequency modulation\\b",
+  "\\bam\\b.*\\bmodulat",
+  "\\bfm\\b.*\\bmodulat"
+ ],
+ "ec/communications/digital-modulation": [
+  "\\bpsk\\b",
+  "\\bqam\\b",
+  "\\bfsk\\b",
+  "\\bdigital modulation\\b"
+ ],
+ "ec/communications/information-theory": [
+  "\\bentropy\\b.*\\binformation\\b",
+  "\\bchannel capacity\\b",
+  "\\bshannon\\b",
+  "\\bhamming code\\b"
+ ],
+ "ec/communications/noise": [
+  "\\bnoise figure\\b",
+  "\\bsignal-to-noise\\b",
+  "\\bsnr\\b"
+ ],
+ "ec/electromagnetics/electrostatics": [
+  "\\belectric field\\b",
+  "\\bgauss'?s law\\b",
+  "\\belectrostatic"
+ ],
+ "ec/electromagnetics/magnetostatics": [
+  "\\bmagnetic field\\b",
+  "\\bampere'?s law\\b",
+  "\\bbiot-savart\\b"
+ ],
+ "ec/electromagnetics/maxwells-equations": [
+  "\\bmaxwell'?s equations\\b",
+  "\\bwave equation\\b.*\\belectromagnetic\\b",
+  "\\bplane wave\\b"
+ ],
+ "ec/electromagnetics/transmission-lines": [
+  "\\btransmission line\\b",
+  "\\bcharacteristic impedance\\b",
+  "\\bvswr\\b",
+  "\\bsmith chart\\b"
+ ],
+ "ec/electromagnetics/waveguides": [
+  "\\bwaveguide\\b",
+  "\\bantenna\\b",
+  "\\bradiation pattern\\b"
+ ],
+ "varc/reading-comprehension/main-idea": [
+  "main idea",
+  "central (idea|theme|point)",
+  "title",
+  "best (describes|captures|summari)",
+  "primary (purpose|concern)",
+  "passage is about",
+  "gist",
+  "overall"
+ ],
+ "varc/reading-comprehension/inference": [
+  "infer",
+  "implie",
+  "suggest",
+  "can be concluded",
+  "most likely",
+  "reasonably",
+  "conclude"
+ ],
+ "varc/reading-comprehension/specific-detail": [
+  "according to the (passage|author)",
+  "as per the passage",
+  "not true",
+  "except",
+  "mentioned in the passage",
+  "stated",
+  "which of the following is true"
+ ],
+ "varc/reading-comprehension/tone-purpose": [
+  "tone",
+  "attitude",
+  "author'?s? (view|stance|opinion|position)",
+  "purpose",
+  "author (would|believes|feels)",
+  "stance",
+  "sentiment"
+ ],
+ "varc/reading-comprehension/application": [
+  "analog",
+  "weaken",
+  "strengthen",
+  "similar to",
+  "parallel",
+  "most closely",
+  "hypothetical",
+  "apply",
+  "consistent with"
+ ],
+ "varc/reading-comprehension/vocab-context": [
+  "meaning of",
+  "as used in",
+  "closest in meaning",
+  "word",
+  "phrase",
+  "expression"
+ ],
+ "varc/reading-comprehension/structure": [
+  "function of",
+  "role of",
+  "paragraph",
+  "structure",
+  "serves to",
+  "organi[sz]ed",
+  "in order to"
+ ],
+ "qa/geometry/triangles": [
+  "triangle",
+  "isosceles",
+  "equilateral",
+  "median",
+  "altitude",
+  "incircle",
+  "circumcircle",
+  "similar",
+  "pythagoras",
+  "right.angled"
+ ],
+ "qa/geometry/circles": [
+  "circle",
+  "chord",
+  "tangent",
+  "arc",
+  "radius",
+  "radii",
+  "diameter",
+  "sector",
+  "concentric"
+ ],
+ "qa/geometry/polygons": [
+  "polygon",
+  "hexagon",
+  "pentagon",
+  "rectangle",
+  "square",
+  "rhombus",
+  "parallelogram",
+  "trapezi",
+  "quadrilateral",
+  "octagon"
+ ],
+ "qa/geometry/coordinate-geometry": [
+  "coordinate",
+  "slope",
+  "x.axis",
+  "y.axis",
+  "straight line",
+  "origin",
+  "locus",
+  "intercept",
+  "vertices at"
+ ],
+ "qa/geometry/trigonometry": [
+  "sin",
+  "cos",
+  "tan",
+  "elevation",
+  "depression",
+  "trigonometr",
+  "height of"
+ ],
+ "qa/mensuration/mensuration-2d": [
+  "area",
+  "perimeter",
+  "circumference",
+  "lawn",
+  "path",
+  "rectangle",
+  "square",
+  "circle",
+  "triangle"
+ ],
+ "qa/mensuration/mensuration-3d": [
+  "volume",
+  "cylinder",
+  "cone",
+  "sphere",
+  "cube",
+  "cuboid",
+  "hemisphere",
+  "surface area",
+  "prism",
+  "frustum",
+  "pyramid",
+  "melted",
+  "recast"
+ ],
+ "qa/number-system/divisibility-remainders": [
+  "remainder",
+  "divisible",
+  "divisib",
+  "modulo",
+  "leaves a remainder"
+ ],
+ "qa/number-system/hcf-lcm": [
+  "hcf",
+  "lcm",
+  "gcd",
+  "highest common",
+  "least common",
+  "greatest common"
+ ],
+ "qa/number-system/factors-primes": [
+  "factor",
+  "prime",
+  "composite",
+  "divisors",
+  "number of divisors",
+  "perfect square"
+ ],
+ "qa/number-system/base-systems": [
+  "base",
+  "binary",
+  "octal",
+  "hexadecimal",
+  "radix"
+ ],
+ "qa/number-system/digits-cyclicity": [
+  "unit digit",
+  "units digit",
+  "last digit",
+  "last two digits",
+  "factorial",
+  "trailing zero",
+  "cyclicity",
+  "sum of the digits",
+  "digit"
+ ],
+ "qa/number-system/integer-solutions": [
+  "integer solution",
+  "positive integers",
+  "non.negative integer",
+  "natural number",
+  "integral",
+  "ordered pairs",
+  "how many integers"
+ ],
+ "qa/algebra/linear-equations": [
+  "linear equation",
+  "two equations",
+  "simultaneous",
+  "system of equations",
+  "pair of equations"
+ ],
+ "qa/algebra/quadratic-polynomials": [
+  "quadratic",
+  "roots",
+  "polynomial",
+  "discriminant",
+  "real roots",
+  "sum of the roots",
+  "product of the roots"
+ ],
+ "qa/algebra/inequalities-modulus": [
+  "inequalit",
+  "modulus",
+  "absolute value",
+  "\\|x"
+ ],
+ "qa/algebra/functions-graphs": [
+  "function",
+  "f\\(x\\)",
+  "graph of",
+  "domain",
+  "range of",
+  "floor",
+  "ceiling",
+  "min\\(",
+  "max\\("
+ ],
+ "qa/algebra/logs-indices": [
+  "log",
+  "logarithm",
+  "surd",
+  "indices",
+  "exponent",
+  "power of",
+  "index"
+ ],
+ "qa/algebra/progressions": [
+  "ap\\b",
+  "gp\\b",
+  "progression",
+  "sequence",
+  "series",
+  "nth term",
+  "arithmetic mean",
+  "geometric mean",
+  "terms of"
+ ],
+ "qa/algebra/max-min": [
+  "maximum value",
+  "minimum value",
+  "greatest value",
+  "least value",
+  "maximi[sz]e",
+  "minimi[sz]e",
+  "optimal"
+ ],
+ "dilr/data-interpretation/tables": [
+  "table"
+ ],
+ "dilr/data-interpretation/bar-line-charts": [
+  "bar (graph|chart)",
+  "line (graph|chart)",
+  "histogram"
+ ],
+ "dilr/data-interpretation/pie-charts": [
+  "pie"
+ ],
+ "dilr/data-interpretation/other-charts": [
+  "radar",
+  "bubble",
+  "area chart",
+  "scatter"
+ ],
+ "dilr/data-interpretation/caselets": [
+  "caselet",
+  "following information",
+  "according to the information"
+ ],
+ "dilr/arrangements/linear": [
+  "in a line",
+  "in a row",
+  "facing",
+  "left of",
+  "right of",
+  "next to",
+  "adjacent"
+ ],
+ "dilr/arrangements/circular": [
+  "circular",
+  "round table",
+  "around a table",
+  "seated around",
+  "circle"
+ ],
+ "dilr/arrangements/grid": [
+  "grid",
+  "matrix",
+  "cell",
+  "square layout",
+  "row and column",
+  "rows and columns",
+  "floor"
+ ],
+ "dilr/arrangements/grouping-selection": [
+  "group",
+  "select",
+  "team",
+  "committee",
+  "choose",
+  "panel"
+ ],
+ "dilr/arrangements/scheduling": [
+  "schedule",
+  "slot",
+  "timetable",
+  "monday",
+  "tuesday",
+  "week",
+  "meeting",
+  "session"
+ ],
+ "dilr/arrangements/ranking-ordering": [
+  "rank",
+  "tallest",
+  "heavier",
+  "taller",
+  "ordering",
+  "position"
+ ],
+ "dilr/games-tournaments/round-robin": [
+  "round.robin",
+  "league",
+  "each team plays",
+  "every team plays",
+  "plays against every"
+ ],
+ "dilr/games-tournaments/knockout": [
+  "knockout",
+  "eliminat",
+  "semi.?final",
+  "quarter.?final"
+ ],
+ "dilr/games-tournaments/scoring": [
+  "points",
+  "won",
+  "lost",
+  "draw",
+  "score",
+  "matches"
+ ],
+ "dilr/puzzles-logic/statements-truth": [
+  "truth",
+  "liar",
+  "lies",
+  "tells the truth",
+  "true statement",
+  "false statement"
+ ],
+ "dilr/puzzles-logic/number-puzzles": [
+  "digits",
+  "number",
+  "sum of",
+  "product of"
+ ],
+ "dilr/puzzles-logic/conditional-rules": [
+  "unless",
+  "only if",
+  "must",
+  "cannot",
+  "condition",
+  "rule"
+ ],
+ "dilr/puzzles-logic/allocation": [
+  "allocat",
+  "assign",
+  "distribut",
+  "each person",
+  "each student",
+  "each employee"
+ ],
+ "dilr/puzzles-logic/binary-logic": [
+  "yes",
+  "no",
+  "binary",
+  "true or false"
+ ],
+ "dilr/networks-routes/routes": [
+  "route",
+  "path",
+  "road",
+  "city",
+  "cities",
+  "travel"
+ ],
+ "dilr/networks-routes/flow": [
+  "node",
+  "flow",
+  "edge",
+  "connect",
+  "network",
+  "link"
+ ],
+ "ca-bm/ratio-and-proportion-indices-and-logarithms/ratio-and-proportion": [
+  "ratio",
+  "proportion",
+  "time and work",
+  "work done",
+  "complete the work",
+  "complete a work",
+  "pipe",
+  "cistern",
+  "tap",
+  "indices",
+  "index law",
+  "exponent",
+  "surd",
+  "logarithm",
+  "antilog",
+  "log",
+  "ln",
+  "mean proportional",
+  "duplicate ratio",
+  "compounded ratio",
+  "men can"
+ ],
+ "ca-bm/equations/simultaneous-linear-equations": [
+  "simultaneous",
+  "linear equation",
+  "quadratic",
+  "cubic",
+  "roots? of",
+  "discriminant",
+  "sum of the roots",
+  "product of the roots",
+  "system of equations",
+  "solve for",
+  "equation"
+ ],
+ "ca-bm/linear-inequalities/inequalities-in-one-variable": [
+  "inequalit",
+  "solution space",
+  "feasible",
+  "satisf(y|ies) the inequalit"
+ ],
+ "ca-bm/mathematics-of-finance/simple-interest": [
+  "simple interest",
+  "compound interest",
+  "per annum",
+  "p.a",
+  "rate of interest",
+  "nominal rate",
+  "effective rate",
+  "present value",
+  "net present value",
+  "npv",
+  "future value",
+  "perpetuity",
+  "annuit",
+  "sinking fund",
+  "emi",
+  "equated monthly",
+  "cagr",
+  "compound annual growth",
+  "depreciation",
+  "interest",
+  "instalment",
+  "installment",
+  "loan",
+  "deposit",
+  "compounded (annually|semi|half|quarterly|monthly)",
+  "simple interest"
+ ],
+ "ca-bm/mathematics-of-finance/compound-interest": [
+  "compound interest",
+  "compounded"
+ ],
+ "ca-bm/mathematics-of-finance/present-value": [
+  "present value"
+ ],
+ "ca-bm/mathematics-of-finance/net-present-value": [
+  "net present value",
+  "npv"
+ ],
+ "ca-bm/mathematics-of-finance/future-value": [
+  "future value",
+  "amount of"
+ ],
+ "ca-bm/mathematics-of-finance/perpetuity": [
+  "perpetuity"
+ ],
+ "ca-bm/mathematics-of-finance/annuities": [
+  "annuit"
+ ],
+ "ca-bm/mathematics-of-finance/sinking-funds": [
+  "sinking fund"
+ ],
+ "ca-bm/mathematics-of-finance/emi": [
+  "emi",
+  "equated monthly",
+  "instalment"
+ ],
+ "ca-bm/mathematics-of-finance/cagr": [
+  "cagr",
+  "compound annual"
+ ],
+ "ca-bm/permutations-and-combinations/factorial": [
+  "permutation",
+  "combination",
+  "factorial",
+  "arrangement",
+  "in how many ways",
+  "how many ways",
+  "committee",
+  "circular",
+  "words? can be formed",
+  "digits? numbers?",
+  "npr",
+  "ncr",
+  "selected from"
+ ],
+ "ca-bm/sequence-and-series/sequences-and-series": [
+  "progression",
+  "arithmetic progression",
+  "geometric progression",
+  "common difference",
+  "common ratio",
+  "sum of n terms",
+  "nth term",
+  "n-th term",
+  "series",
+  "sequence",
+  "ap",
+  "gp",
+  "harmonic",
+  "am and gm",
+  "terms? of"
+ ],
+ "ca-bm/sets-relations-and-functions/sets": [
+  "set",
+  "sets",
+  "union",
+  "intersection",
+  "subset",
+  "cardinality",
+  "universal set",
+  "relation",
+  "reflexive",
+  "symmetric",
+  "transitive",
+  "function",
+  "domain",
+  "range of",
+  "one-one",
+  "onto",
+  "bijective",
+  "limit",
+  "lim",
+  "continuous",
+  "continuity",
+  "venn"
+ ],
+ "ca-bm/differential-and-integral-calculus/differentiation-in-business": [
+  "derivative",
+  "differentiat",
+  "integral",
+  "integrat",
+  "marginal cost",
+  "marginal revenue",
+  "maxima",
+  "minima",
+  "maximum",
+  "minimum",
+  "average cost",
+  "profit function",
+  "revenue function",
+  "cost function",
+  "dy/dx",
+  "rate of change"
+ ],
+ "ca-lr/number-series-coding-decoding-and-odd-man-out/number-series": [
+  "number series",
+  "next (number|term)",
+  "missing (number|term)",
+  "coded",
+  "code language",
+  "decoded",
+  "coding",
+  "odd man",
+  "odd one",
+  "does not belong",
+  "different from the rest",
+  "series",
+  "letters? series",
+  "alphabet"
+ ],
+ "ca-lr/number-series-coding-decoding-and-odd-man-out/coding-and-decoding": [
+  "coded",
+  "code language",
+  "decoded",
+  "coding"
+ ],
+ "ca-lr/number-series-coding-decoding-and-odd-man-out/odd-man-out": [
+  "odd man",
+  "odd one",
+  "does not belong"
+ ],
+ "ca-lr/direction-tests/direction-tests": [
+  "north",
+  "south",
+  "east",
+  "west",
+  "direction",
+  "facing",
+  "turns? (left|right)",
+  "walks?",
+  "kilometres?",
+  "km towards",
+  "metres? towards"
+ ],
+ "ca-lr/seating-arrangements/linear-seating": [
+  "sitting",
+  "seated",
+  "seat",
+  "row",
+  "circle",
+  "circular table",
+  "round table",
+  "facing the centre",
+  "facing outside",
+  "to the left of",
+  "to the right of",
+  "arranged in",
+  "immediate left",
+  "immediate right",
+  "neighbour"
+ ],
+ "ca-lr/seating-arrangements/circular-seating": [
+  "circle",
+  "circular",
+  "round table"
+ ],
+ "ca-lr/blood-relations/blood-relations": [
+  "father",
+  "mother",
+  "brother",
+  "sister",
+  "uncle",
+  "aunt",
+  "nephew",
+  "niece",
+  "son",
+  "daughter",
+  "grandfather",
+  "grandmother",
+  "grandson",
+  "husband",
+  "wife",
+  "cousin",
+  "in-law",
+  "related to",
+  "relation of",
+  "pointing to"
+ ],
+ "ca-stat/statistical-representation-of-data/diagrammatic-representation": [
+  "histogram",
+  "frequency polygon",
+  "ogive",
+  "pie chart",
+  "pie diagram",
+  "bar diagram",
+  "bar chart",
+  "diagram",
+  "frequency distribution",
+  "class interval",
+  "class mark",
+  "class width",
+  "class boundar",
+  "cumulative frequency",
+  "tally",
+  "frequency curve",
+  "class",
+  "frequency",
+  "graphical",
+  "less than ogive"
+ ],
+ "ca-stat/statistical-representation-of-data/histogram": [
+  "histogram"
+ ],
+ "ca-stat/statistical-representation-of-data/frequency-polygon-and-ogive": [
+  "polygon",
+  "ogive"
+ ],
+ "ca-stat/statistical-representation-of-data/pie-chart": [
+  "pie"
+ ],
+ "ca-stat/statistical-representation-of-data/frequency-distribution": [
+  "frequency",
+  "class interval"
+ ],
+ "ca-stat/sampling/sampling-theory": [
+  "sampl",
+  "population",
+  "census",
+  "enumeration",
+  "stratified",
+  "systematic",
+  "cluster",
+  "simple random",
+  "non-sampling",
+  "sampling error",
+  "judgement",
+  "quota",
+  "parameter",
+  "statistic",
+  "lottery method",
+  "random numbers?"
+ ],
+ "ca-stat/measures-of-central-tendency-and-dispersion/mean": [
+  "mean",
+  "median",
+  "mode",
+  "modal",
+  "average",
+  "mean deviation",
+  "quartile",
+  "decile",
+  "percentile",
+  "standard deviation",
+  "variance",
+  "coefficient of variation",
+  "dispersion",
+  "range",
+  "skewness",
+  "weighted",
+  "arithmetic mean",
+  "geometric mean",
+  "harmonic mean",
+  "interquartile",
+  "mean",
+  "average"
+ ],
+ "ca-stat/measures-of-central-tendency-and-dispersion/median": [
+  "median"
+ ],
+ "ca-stat/measures-of-central-tendency-and-dispersion/mode": [
+  "mode",
+  "modal"
+ ],
+ "ca-stat/measures-of-central-tendency-and-dispersion/mean-deviation": [
+  "mean deviation"
+ ],
+ "ca-stat/measures-of-central-tendency-and-dispersion/quartiles-and-quartile-deviation": [
+  "quartile",
+  "decile",
+  "percentile"
+ ],
+ "ca-stat/measures-of-central-tendency-and-dispersion/standard-deviation": [
+  "standard deviation",
+  "variance"
+ ],
+ "ca-stat/measures-of-central-tendency-and-dispersion/coefficient-of-variation": [
+  "coefficient of variation"
+ ],
+ "ca-stat/probability/independent-and-dependent-events": [
+  "probability",
+  "dice",
+  "die",
+  "coin",
+  "cards?",
+  "urn",
+  "bag contains",
+  "balls?",
+  "independent events",
+  "mutually exclusive",
+  "conditional",
+  "bayes",
+  "at random",
+  "favourable",
+  "sample space",
+  "exhaustive",
+  "at least one",
+  "defective"
+ ],
+ "ca-stat/probability/bayes-theorem": [
+  "bayes"
+ ],
+ "ca-stat/probability/mutually-exclusive-events": [
+  "mutually exclusive"
+ ],
+ "ca-stat/theoretical-distributions/random-variables": [
+  "random variable",
+  "expectation",
+  "expected value",
+  "variance of",
+  "binomial",
+  "poisson",
+  "normal distribution",
+  "normal curve",
+  "standard normal",
+  "probability distribution",
+  "probability mass",
+  "probability density",
+  "mean and variance",
+  "bernoulli",
+  "trials?"
+ ],
+ "ca-stat/theoretical-distributions/binomial-distribution": [
+  "binomial"
+ ],
+ "ca-stat/theoretical-distributions/poisson-distribution": [
+  "poisson"
+ ],
+ "ca-stat/theoretical-distributions/normal-distribution": [
+  "normal"
+ ],
+ "ca-stat/correlation-and-regression/scatter-diagram": [
+  "correlation",
+  "regression",
+  "scatter",
+  "rank",
+  "karl pearson",
+  "spearman",
+  "regression line",
+  "regression coefficient",
+  "coefficient of correlation",
+  "bxy",
+  "byx",
+  "lines? of regression",
+  "covariance"
+ ],
+ "ca-stat/correlation-and-regression/rank-correlation": [
+  "rank",
+  "spearman"
+ ],
+ "ca-stat/correlation-and-regression/regression-lines": [
+  "regression line",
+  "lines? of regression"
+ ],
+ "ca-stat/correlation-and-regression/karl-pearson-s-coefficient-of-correlation": [
+  "karl pearson",
+  "coefficient of correlation"
+ ],
+ "ca-stat/index-numbers/uses-of-index-numbers": [
+  "index number",
+  "price index",
+  "quantity index",
+  "laspeyres",
+  "paasche",
+  "fisher",
+  "marshall",
+  "edgeworth",
+  "weighted aggregate",
+  "base year",
+  "cost of living",
+  "time reversal",
+  "factor reversal",
+  "consumer price index",
+  "cpi",
+  "wpi",
+  "sensex",
+  "nifty",
+  "chain base",
+  "splicing",
+  "deflating",
+  "price relative",
+  "dorbish",
+  "bowley",
+  "index"
+ ],
+ "ca-econ/introduction-to-business-economics/meaning-and-scope-of-business-economics": [
+  "economics",
+  "scarcity",
+  "opportunity cost",
+  "production possibility",
+  "ppc",
+  "basic problems",
+  "what to produce",
+  "price mechanism",
+  "positive economics",
+  "normative",
+  "microeconomics",
+  "macroeconomics",
+  "economic problem",
+  "scarce",
+  "wants",
+  "economic system",
+  "capitalis",
+  "socialis",
+  "mixed economy",
+  "central problems?"
+ ],
+ "ca-econ/theory-of-demand-and-supply/demand-and-its-determinants": [
+  "demand",
+  "supply",
+  "elastic",
+  "elasticity",
+  "indifference",
+  "budget line",
+  "marginal rate of substitution",
+  "mrs",
+  "utility",
+  "equilibrium price",
+  "shortage",
+  "surplus",
+  "normal good",
+  "inferior good",
+  "giffen",
+  "veblen",
+  "substitute",
+  "complement",
+  "price ceiling",
+  "price floor",
+  "consumer's surplus",
+  "consumer surplus",
+  "producer surplus",
+  "market equilibrium",
+  "social efficiency",
+  "law of demand",
+  "law of supply"
+ ],
+ "ca-econ/theory-of-demand-and-supply/elasticity-of-demand": [
+  "elasticity of demand",
+  "price elasticity",
+  "income elasticity",
+  "cross elasticity",
+  "elastic"
+ ],
+ "ca-econ/theory-of-demand-and-supply/indifference-curve-approach": [
+  "indifference",
+  "budget line",
+  "utility"
+ ],
+ "ca-econ/theory-of-production-and-cost/factors-of-production": [
+  "production",
+  "factors? of production",
+  "short run",
+  "long run",
+  "fixed factor",
+  "variable factor",
+  "variable proportions",
+  "diminishing returns",
+  "marginal product",
+  "average product",
+  "total product",
+  "returns to scale",
+  "increasing returns",
+  "constant returns",
+  "economies of scale",
+  "isoquant",
+  "isocost",
+  "iso-cost",
+  "producer's equilibrium",
+  "expansion path",
+  "total cost",
+  "fixed cost",
+  "variable cost",
+  "average cost",
+  "marginal cost",
+  "afc",
+  "avc",
+  "atc",
+  "tfc",
+  "explicit cost",
+  "implicit cost",
+  "sunk cost",
+  "cost curve"
+ ],
+ "ca-econ/price-determination-in-different-markets/perfect-competition": [
+  "perfect competition",
+  "monopoly",
+  "monopolistic",
+  "oligopoly",
+  "duopoly",
+  "game theory",
+  "prisoner",
+  "nash",
+  "dominant strategy",
+  "price discrimination",
+  "kinked",
+  "collusion",
+  "cartel",
+  "price leader",
+  "marginal revenue",
+  "average revenue",
+  "break-even",
+  "shutdown",
+  "normal profit",
+  "supernormal",
+  "abnormal profit",
+  "differentiated",
+  "barriers? to entry",
+  "homogeneous",
+  "price taker",
+  "price maker",
+  "market structure",
+  "firm"
+ ],
+ "ca-econ/determination-of-national-income/macroeconomic-aggregates": [
+  "national income",
+  "gdp",
+  "gnp",
+  "nnp",
+  "ndp",
+  "factor cost",
+  "market price",
+  "circular flow",
+  "consumption function",
+  "propensity to consume",
+  "mpc",
+  "mps",
+  "multiplier",
+  "investment",
+  "aggregate demand",
+  "aggregate supply",
+  "keynes",
+  "injection",
+  "leakage",
+  "two.sector",
+  "three.sector",
+  "four.sector",
+  "net exports",
+  "disposable income",
+  "per capita income",
+  "value added",
+  "nominal gdp",
+  "real gdp",
+  "deflator",
+  "macroeconomic aggregate",
+  "saving"
+ ],
+ "ca-econ/business-cycles/meaning-and-phases-of-business-cycles": [
+  "business cycle",
+  "trough",
+  "peak",
+  "recession",
+  "depression",
+  "boom",
+  "recovery",
+  "expansion",
+  "contraction",
+  "cyclical",
+  "stagflation",
+  "upswing",
+  "downswing",
+  "phase",
+  "cycle"
+ ],
+ "ca-econ/public-finance/fiscal-functions": [
+  "public finance",
+  "fiscal",
+  "budget",
+  "deficit",
+  "revenue receipts",
+  "capital receipts",
+  "public goods?",
+  "externalit",
+  "market failure",
+  "tax",
+  "subsidy",
+  "public debt",
+  "government expenditure",
+  "frbm",
+  "progressive",
+  "regressive",
+  "direct tax",
+  "indirect tax",
+  "gst",
+  "merit goods?",
+  "free rider",
+  "taxation",
+  "union budget",
+  "primary deficit",
+  "non-rival",
+  "non-excludable",
+  "government intervention"
+ ],
+ "ca-econ/money-market/demand-for-money": [
+  "money supply",
+  "money demand",
+  "demand for money",
+  "monetary policy",
+  "rbi",
+  "repo",
+  "reverse repo",
+  "crr",
+  "slr",
+  "interest rate",
+  "liquidity preference",
+  "quantity theory",
+  "cryptocurrency",
+  "m1",
+  "m3",
+  "inflation",
+  "bank rate",
+  "open market operations",
+  "money multiplier",
+  "transactions? demand",
+  "speculative",
+  "precautionary",
+  "cambridge",
+  "money market",
+  "central bank",
+  "high powered money",
+  "reserve money"
+ ],
+ "ca-econ/international-trade/theories-of-international-trade": [
+  "international trade",
+  "comparative advantage",
+  "absolute advantage",
+  "heckscher",
+  "ohlin",
+  "krugman",
+  "tariff",
+  "quota",
+  "exchange rate",
+  "balance of payments",
+  "fdi",
+  "wto",
+  "appreciation",
+  "devaluation",
+  "foreign direct",
+  "portfolio",
+  "trade policy",
+  "dumping",
+  "free trade",
+  "protection",
+  "terms of trade",
+  "intra-industry",
+  "current account",
+  "capital account",
+  "forex",
+  "exports?",
+  "imports?",
+  "brics",
+  "gatt",
+  "foreign exchange",
+  "trade negotiation"
+ ],
+ "ca-econ/indian-economy/indian-economy-before-1950": [
+  "indian economy",
+  "chanakya",
+  "arthashastra",
+  "nand",
+  "oecd",
+  "1991",
+  "new economic policy",
+  "liberali[sz]ation",
+  "privati[sz]ation",
+  "globali[sz]ation",
+  "five.year plan",
+  "licen[cs]e raj",
+  "swadeshi",
+  "colonial",
+  "mauryan",
+  "pre-independence",
+  "lpg",
+  "reforms",
+  "niti",
+  "green revolution",
+  "public sector",
+  "planning commission",
+  "mahalanobis"
+ ],
+ "econ/jamen-descriptive-statistics/central-tendency-dispersion": [
+  "\\barithmetic mean\\b",
+  "\\bgeometric mean\\b",
+  "\\bharmonic mean\\b",
+  "\\bmedian\\b",
+  "\\bmode\\b",
+  "\\bstandard deviation\\b",
+  "\\bvariance\\b",
+  "\\bcoefficient of variation\\b",
+  "\\bquartile deviation\\b",
+  "\\bmean deviation\\b",
+  "\\brange\\b.*\\bdispersion\\b",
+  "\\bmeasures? of dispersion\\b",
+  "\\bmeasures? of central tendency\\b",
+  "\\binterquartile\\b",
+  "\\bpercentile\\b",
+  "\\bdecile\\b"
+ ],
+ "econ/jamen-descriptive-statistics/moments-skewness-kurtosis": [
+  "\\bmoment(s)? about (the )?mean\\b",
+  "\\bmoments? about origin\\b",
+  "\\bskewness\\b",
+  "\\bkurtosis\\b",
+  "\\bleptokurtic\\b",
+  "\\bplatykurtic\\b",
+  "\\bmesokurtic\\b",
+  "\\bfrequency distribution\\b",
+  "\\bfrequency polygon\\b",
+  "\\bogive\\b",
+  "\\bhistogram\\b",
+  "\\bKarl Pearson.*skewness\\b",
+  "\\bBowley.*skewness\\b"
+ ],
+ "econ/jamen-descriptive-statistics/index-numbers": [
+  "\\bindex number(s)?\\b",
+  "\\bLaspeyres\\b",
+  "\\bPaasche\\b",
+  "\\bFisher('s)? (ideal )?index\\b",
+  "\\bMarshall-Edgeworth\\b",
+  "\\btime reversal test\\b",
+  "\\bfactor reversal test\\b",
+  "\\bbase year\\b",
+  "\\bcost of living index\\b",
+  "\\bwholesale price index\\b",
+  "\\bconsumer price index\\b"
+ ],
+ "econ/jamen-probability/probability-basics": [
+  "\\bsample space\\b",
+  "\\bconditional probability\\b",
+  "\\bBayes('s)? theorem\\b",
+  "\\bindependent events\\b",
+  "\\bmutually exclusive\\b",
+  "\\baxioms? of probability\\b",
+  "\\blaw of total probability\\b",
+  "\\bVenn diagram.*probability\\b"
+ ],
+ "econ/jamen-probability/random-variables-distributions": [
+  "\\brandom variable\\b",
+  "\\bprobability density function\\b",
+  "\\bprobability mass function\\b",
+  "\\bcumulative distribution function\\b",
+  "\\bmoment generating function\\b",
+  "\\bBernoulli distribution\\b",
+  "\\bBinomial distribution\\b",
+  "\\bPoisson distribution\\b",
+  "\\bnormal distribution\\b",
+  "\\buniform distribution\\b",
+  "\\bexponential distribution\\b",
+  "\\bMarkov('s)? inequality\\b",
+  "\\bChebyshev('s)? inequality\\b"
+ ],
+ "econ/jamen-probability/joint-distributions": [
+  "\\bjoint(ly)? (distributed|distribution|probability)\\b",
+  "\\bmarginal (distribution|density|pdf|pmf)\\b",
+  "\\bconditional (density|distribution|expectation)\\b",
+  "\\bcovariance\\b",
+  "\\bjoint density\\b"
+ ],
+ "econ/jamen-mathematical-statistics/sampling-estimation": [
+  "\\bsampling distribution\\b",
+  "\\brandom sampling\\b",
+  "\\bpoint estimat",
+  "\\binterval estimat",
+  "\\bmaximum likelihood\\b",
+  "\\bmethod of moments\\b",
+  "\\bconfidence interval\\b",
+  "\\bdegrees of freedom\\b"
+ ],
+ "econ/jamen-mathematical-statistics/estimator-properties": [
+  "\\bunbiased(ness)?\\b",
+  "\\bconsistent(cy)? estimator\\b",
+  "\\befficiency of estimator\\b",
+  "\\bminimum variance unbiased\\b",
+  "\\bMVUE\\b",
+  "\\bCramer-Rao\\b",
+  "\\bBLUE\\b.*estimator"
+ ],
+ "econ/jamen-mathematical-statistics/limit-theorems": [
+  "\\bcentral limit theorem\\b",
+  "\\blaw of large numbers\\b",
+  "\\bconvergence in probability\\b",
+  "\\bconvergence in distribution\\b",
+  "\\bSlutsky('s)? theorem\\b",
+  "\\bweak law\\b"
+ ],
+ "econ/jamen-hypothesis-testing/test-statistics": [
+  "\\bnull hypothesis\\b",
+  "\\balternative hypothesis\\b",
+  "\\bp-value\\b",
+  "\\btest statistic\\b",
+  "\\bcritical region\\b",
+  "\\blevel of significance\\b",
+  "\\bchi-square test\\b",
+  "\\bStudent('s)? t-test\\b",
+  "\\bF-test\\b"
+ ],
+ "econ/jamen-hypothesis-testing/errors-power": [
+  "\\bType I error\\b",
+  "\\bType II error\\b",
+  "\\bpower of (a |the )?test\\b",
+  "\\bsize of (a |the )?test\\b",
+  "\\bNeyman-Pearson\\b",
+  "\\blikelihood ratio test\\b"
+ ],
+ "econ/jamen-hypothesis-testing/two-sample-tests": [
+  "\\btwo[- ]sample test\\b",
+  "\\bpaired t-test\\b",
+  "\\bdifference of (two )?means\\b",
+  "\\btest of equality of variances\\b"
+ ],
+ "econ/jamen-correlation-regression/correlation": [
+  "\\bcorrelation coefficient\\b",
+  "\\bPearson('s)? correlation\\b",
+  "\\bSpearman('s)? rank\\b",
+  "\\bscatter diagram\\b",
+  "\\bpartial correlation\\b",
+  "\\brank correlation\\b"
+ ],
+ "econ/jamen-correlation-regression/ols-clrm": [
+  "\\border least squares\\b",
+  "\\bOLS estimator\\b",
+  "\\bCLRM\\b",
+  "\\bclassical linear regression\\b",
+  "\\bGauss-Markov\\b",
+  "\\bhomoskedasticity\\b",
+  "\\bheteroskedasticity\\b",
+  "\\bmulticollinearity\\b",
+  "\\bautocorrelation\\b"
+ ],
+ "econ/jamen-correlation-regression/fit-variance": [
+  "\\bgoodness of fit\\b",
+  "\\bR-squared\\b",
+  "\\badjusted R-squared\\b",
+  "\\bcoefficient of determination\\b",
+  "\\bresidual sum of squares\\b",
+  "\\btotal sum of squares\\b",
+  "\\bstandard error of estimate\\b"
+ ],
+ "econ/jamen-consumer-theory/preferences-utility": [
+  "\\bindifference curve\\b",
+  "\\butility function\\b",
+  "\\bmarginal rate of substitution\\b",
+  "\\bMRS\\b",
+  "\\bbudget constraint\\b",
+  "\\bbudget line\\b",
+  "\\bmonotonicity\\b.*preference",
+  "\\bconvex preferences\\b",
+  "\\blexicographic\\b",
+  "\\bCobb-Douglas utility\\b",
+  "\\bCES utility\\b",
+  "\\bquasi-linear\\b"
+ ],
+ "econ/jamen-consumer-theory/demand-slutsky": [
+  "\\bMarshallian demand\\b",
+  "\\bHicksian demand\\b",
+  "\\bcompensated demand\\b",
+  "\\bSlutsky (equation|matrix)\\b",
+  "\\bincome effect\\b",
+  "\\bsubstitution effect\\b",
+  "\\bEngel curve\\b",
+  "\\bprice elasticity of demand\\b",
+  "\\bcross-price elasticity\\b",
+  "\\bincome elasticity of demand\\b",
+  "\\bGiffen good\\b"
+ ],
+ "econ/jamen-consumer-theory/revealed-preference": [
+  "\\brevealed preference\\b",
+  "\\bWARP\\b",
+  "\\bSARP\\b",
+  "\\bGARP\\b",
+  "\\bweak axiom of revealed preference\\b"
+ ],
+ "econ/jamen-production-cost/production-technology": [
+  "\\bisoquant\\b",
+  "\\bmarginal product\\b",
+  "\\breturns to scale\\b",
+  "\\bmarginal rate of technical substitution\\b",
+  "\\bMRTS\\b",
+  "\\bCobb-Douglas production\\b",
+  "\\bCES production\\b",
+  "\\bisocost\\b",
+  "\\bdiminishing marginal returns\\b"
+ ],
+ "econ/jamen-production-cost/costs": [
+  "\\bshort run cost\\b",
+  "\\blong run cost\\b",
+  "\\bmarginal cost\\b",
+  "\\baverage cost\\b",
+  "\\baverage variable cost\\b",
+  "\\baverage fixed cost\\b",
+  "\\bcost minimization\\b",
+  "\\bexpansion path\\b",
+  "\\beconomies of scale\\b",
+  "\\benvelope curve\\b.*cost"
+ ],
+ "econ/jamen-market-structure/competition-monopoly": [
+  "\\bperfect competition\\b",
+  "\\bmonopoly\\b",
+  "\\bprofit maximiz",
+  "\\bproducer surplus\\b",
+  "\\bconsumer surplus\\b",
+  "\\bdeadweight loss\\b",
+  "\\bLerner index\\b",
+  "\\bnatural monopoly\\b",
+  "\\bshut[- ]down point\\b"
+ ],
+ "econ/jamen-market-structure/price-discrimination": [
+  "\\bprice discrimination\\b",
+  "\\bfirst degree price discrimination\\b",
+  "\\bsecond degree price discrimination\\b",
+  "\\bthird degree price discrimination\\b",
+  "\\btwo-part tariff\\b",
+  "\\bpeak-load pricing\\b"
+ ],
+ "econ/jamen-market-structure/monopolistic-oligopoly": [
+  "\\bmonopolistic competition\\b",
+  "\\boligopoly\\b",
+  "\\bCournot\\b",
+  "\\bBertrand\\b",
+  "\\bStackelberg\\b",
+  "\\breaction function\\b",
+  "\\breaction curve\\b",
+  "\\bkinked demand\\b",
+  "\\bcollusion\\b",
+  "\\bcartel\\b"
+ ],
+ "econ/jamen-game-theory/strategic-form-nash": [
+  "\\bNash equilibrium\\b",
+  "\\bdominant strategy\\b",
+  "\\bdominated strategy\\b",
+  "\\bpayoff matrix\\b",
+  "\\bstrategic form\\b",
+  "\\bnormal form game\\b",
+  "\\bbest response\\b"
+ ],
+ "econ/jamen-game-theory/mixed-strategies": [
+  "\\bmixed strategy\\b",
+  "\\bmixed extension\\b",
+  "\\bexpected payoff\\b",
+  "\\bsaddle point\\b.*game"
+ ],
+ "econ/jamen-game-theory/classic-games": [
+  "\\bprisoner('s)? dilemma\\b",
+  "\\bbattle of the sexes\\b",
+  "\\bhawk-dove\\b",
+  "\\bmatching pennies\\b",
+  "\\bbackward induction\\b",
+  "\\bsubgame perfect\\b",
+  "\\bextensive form\\b"
+ ],
+ "econ/jamen-market-failure/externalities-public-goods": [
+  "\\bexternality\\b",
+  "\\bexternalities\\b",
+  "\\bPigouvian tax\\b",
+  "\\bPigovian\\b",
+  "\\bCoase theorem\\b",
+  "\\bpublic goods?\\b",
+  "\\bnon-rival\\b",
+  "\\bnon-excludable\\b",
+  "\\bfree rider\\b",
+  "\\bSamuelson condition\\b",
+  "\\bLindahl\\b"
+ ],
+ "econ/jamen-market-failure/asymmetric-information": [
+  "\\basymmetric information\\b",
+  "\\badverse selection\\b",
+  "\\bmoral hazard\\b",
+  "\\bmarket for lemons\\b",
+  "\\bsignaling\\b.*economic",
+  "\\bscreening\\b.*contract",
+  "\\bprincipal-agent\\b"
+ ],
+ "econ/jamen-general-equilibrium/exchange-production-equilibrium": [
+  "\\bEdgeworth box\\b",
+  "\\bcontract curve\\b",
+  "\\bPareto efficient\\b",
+  "\\bPareto optimal\\b",
+  "\\bgeneral equilibrium\\b",
+  "\\bWalras('s)? law\\b",
+  "\\bexcess demand\\b"
+ ],
+ "econ/jamen-general-equilibrium/welfare-theorems": [
+  "\\bfirst (fundamental )?theorem of welfare\\b",
+  "\\bsecond (fundamental )?theorem of welfare\\b",
+  "\\bwelfare economics\\b",
+  "\\bsocial welfare function\\b",
+  "\\bArrow('s)? impossibility\\b"
+ ],
+ "econ/jamen-national-income/income-accounting": [
+  "\\bGDP\\b",
+  "\\bGNP\\b",
+  "\\bNDP\\b",
+  "\\bNNP\\b",
+  "\\bnominal GDP\\b",
+  "\\breal GDP\\b",
+  "\\bGDP deflator\\b",
+  "\\bvalue added method\\b",
+  "\\bcircular flow of income\\b",
+  "\\bnet factor income from abroad\\b"
+ ],
+ "econ/jamen-national-income/sector-variables": [
+  "\\bfiscal deficit\\b",
+  "\\brevenue deficit\\b",
+  "\\bprimary deficit\\b",
+  "\\bcurrent account deficit\\b"
+ ],
+ "econ/jamen-macro-functions/consumption-functions": [
+  "\\bKeynesian consumption\\b",
+  "\\bmarginal propensity to consume\\b",
+  "\\bMPC\\b",
+  "\\bpermanent income hypothesis\\b",
+  "\\blife cycle hypothesis\\b",
+  "\\babsolute income hypothesis\\b",
+  "\\btwo-period consumption\\b"
+ ],
+ "econ/jamen-macro-functions/investment-money-production": [
+  "\\bmoney multiplier\\b",
+  "\\bhigh powered money\\b",
+  "\\bmonetary base\\b",
+  "\\bM1\\b.*\\bM3\\b",
+  "\\bTobin('s)? q\\b",
+  "\\baccelerator principle\\b",
+  "\\bliquidity preference\\b",
+  "\\bBaumol-Tobin\\b",
+  "\\bprecautionary demand\\b",
+  "\\bspeculative demand\\b"
+ ],
+ "econ/jamen-closed-economy/cycles-classical-keynesian": [
+  "\\bclassical model\\b.*economic",
+  "\\bSay('s)? law\\b",
+  "\\bquantity theory of money\\b",
+  "\\bKeynesian model\\b",
+  "\\bbusiness cycle(s)?\\b"
+ ],
+ "econ/jamen-closed-economy/keynesian-cross-multiplier": [
+  "\\bKeynesian cross\\b",
+  "\\binvestment multiplier\\b",
+  "\\btax multiplier\\b",
+  "\\bbalanced budget multiplier\\b"
+ ],
+ "econ/jamen-closed-economy/is-lm": [
+  "\\bIS-LM\\b",
+  "\\bIS curve\\b",
+  "\\bLM curve\\b",
+  "\\bcrowding out\\b",
+  "\\bmonetary transmission\\b",
+  "\\bliquidity trap\\b"
+ ],
+ "econ/jamen-open-economy/mundell-fleming": [
+  "\\bMundell-Fleming\\b",
+  "\\bIS-LM-BP\\b",
+  "\\binterest rate parity\\b",
+  "\\bpurchasing power parity\\b",
+  "\\breal exchange rate\\b",
+  "\\bfixed exchange rate\\b",
+  "\\bflexible exchange rate\\b",
+  "\\bcapital mobility\\b",
+  "\\bimpossible trinity\\b"
+ ],
+ "econ/jamen-open-economy/ad-as": [
+  "\\bAD-AS\\b",
+  "\\baggregate demand curve\\b",
+  "\\baggregate supply curve\\b",
+  "\\bshort-run aggregate supply\\b",
+  "\\blong-run aggregate supply\\b"
+ ],
+ "econ/jamen-inflation-unemployment/inflation": [
+  "\\bdemand-pull inflation\\b",
+  "\\bcost-push inflation\\b",
+  "\\bhyperinflation\\b",
+  "\\bcore inflation\\b",
+  "\\bheadline inflation\\b",
+  "\\bCPI\\b.*\\bWPI\\b",
+  "\\bFisher equation\\b",
+  "\\bseigniorage\\b"
+ ],
+ "econ/jamen-inflation-unemployment/unemployment": [
+  "\\bPhillips curve\\b",
+  "\\bNAIRU\\b",
+  "\\bnatural rate of unemployment\\b",
+  "\\bfrictional unemployment\\b",
+  "\\bstructural unemployment\\b",
+  "\\bcyclical unemployment\\b",
+  "\\bOkun('s)? law\\b"
+ ],
+ "econ/jamen-growth-models/harrod-domar-solow": [
+  "\\bHarrod-Domar\\b",
+  "\\bwarranted rate of growth\\b",
+  "\\bnatural rate of growth\\b",
+  "\\bSolow(-Swan)? model\\b",
+  "\\bsteady state\\b.*capital",
+  "\\bgolden rule of capital\\b",
+  "\\bconditional convergence\\b",
+  "\\bSolow residual\\b",
+  "\\bgrowth accounting\\b"
+ ],
+ "econ/jamen-growth-models/endogenous-growth": [
+  "\\bendogenous growth\\b",
+  "\\bAK model\\b",
+  "\\bRomer('s)? model\\b",
+  "\\bhuman capital\\b.*growth",
+  "\\bSchumpeterian\\b"
+ ],
+ "econ/jamen-differential-calculus/limits-differentiation": [
+  "\\blimit(s)? of (a )?function\\b",
+  "\\bcontinuity of f\\b",
+  "\\bdifferentiab",
+  "\\bmean value theorem\\b",
+  "\\bRolle('s)? theorem\\b",
+  "\\bTaylor('s)? theorem\\b",
+  "\\bL'Hopital('s)? rule\\b",
+  "\\bderivative of\\b",
+  "\\bdy/dx\\b"
+ ],
+ "econ/jamen-differential-calculus/partial-derivatives": [
+  "\\bpartial derivative\\b",
+  "\\bpartial differentiation\\b",
+  "\\bgradient vector\\b",
+  "\\bHessian matrix\\b",
+  "\\bcross partial\\b",
+  "\\bYoung('s)? theorem\\b"
+ ],
+ "econ/jamen-differential-calculus/implicit-homogeneous": [
+  "\\bimplicit function theorem\\b",
+  "\\bhomogeneous function\\b",
+  "\\bEuler('s)? theorem for homogeneous\\b",
+  "\\bhomothetic function\\b",
+  "\\bcomparative statics\\b"
+ ],
+ "econ/jamen-integral-calculus/definite-indefinite": [
+  "\\bdefinite integral\\b",
+  "\\bindefinite integral\\b",
+  "\\bfundamental theorem of calculus\\b",
+  "\\bintegration by parts\\b",
+  "\\barea under (the )?curve\\b"
+ ],
+ "econ/jamen-difference-differential-eqs/first-order-equations": [
+  "\\bdifferential equation\\b",
+  "\\bdifference equation\\b",
+  "\\bfirst-order ordinary\\b",
+  "\\bsteady state\\b.*stability",
+  "\\bphase diagram\\b",
+  "\\bintegrating factor\\b",
+  "\\bhomogeneous differential equation\\b"
+ ],
+ "econ/jamen-linear-algebra/matrices-systems": [
+  "\\bmatrix operations\\b",
+  "\\bsystem(s)? of linear equations\\b",
+  "\\brank of (a |the )?matrix\\b",
+  "\\bdeterminant of\\b",
+  "\\binverse (of |a )?matrix\\b",
+  "\\bCramer('s)? rule\\b",
+  "\\blinearly (in)?dependent vectors\\b",
+  "\\bvector space\\b"
+ ],
+ "econ/jamen-linear-algebra/eigen-quadratic-forms": [
+  "\\beigenvalue\\b",
+  "\\beigenvector\\b",
+  "\\bcharacteristic equation\\b",
+  "\\bquadratic form\\b",
+  "\\bpositive definite\\b",
+  "\\bnegative definite\\b",
+  "\\bsemidefinite\\b",
+  "\\bsymmetric matrix\\b",
+  "\\bdiagonalization\\b"
+ ],
+ "econ/jamen-optimization/unconstrained": [
+  "\\blocal (maxima|minima|optima)\\b",
+  "\\bglobal (maxima|minima|optima)\\b",
+  "\\bcritical point\\b.*calculus",
+  "\\bfirst order necessary condition\\b",
+  "\\bsecond order condition\\b"
+ ],
+ "econ/jamen-optimization/constrained-lagrange": [
+  "\\bLagrange multiplier\\b",
+  "\\bLagrangian\\b",
+  "\\bbordered Hessian\\b",
+  "\\bKarush-Kuhn-Tucker\\b",
+  "\\bKKT conditions?\\b",
+  "\\bcomplementary slackness\\b"
+ ],
+ "econ/jamen-optimization/envelope-lp": [
+  "\\benvelope theorem\\b",
+  "\\bRoy('s)? identity\\b",
+  "\\bShephard('s)? lemma\\b",
+  "\\blinear programming\\b",
+  "\\bsimplex method\\b",
+  "\\bduality theorem\\b",
+  "\\bprimal.*dual\\b"
+ ],
+ "econ/jamen-functions-preliminaries/sets-functions": [
+  "\\bset theory\\b",
+  "\\bsubset\\b",
+  "\\bunion and intersection\\b",
+  "\\bCartesian product\\b",
+  "\\bpolynomial function\\b",
+  "\\blevel curve(s)?\\b",
+  "\\blevel set\\b"
+ ],
+ "econ/jamen-functions-preliminaries/convexity-concavity": [
+  "\\bconvex set\\b",
+  "\\bconcave function\\b",
+  "\\bconvex function\\b",
+  "\\bquasi-concave\\b",
+  "\\bquasi-convex\\b",
+  "\\bJensen('s)? inequality\\b"
+ ],
+ "econ/jamen-functions-preliminaries/sequences-complex": [
+  "\\bconvergence of sequence\\b",
+  "\\bgeometric progression\\b",
+  "\\bgeometric series\\b",
+  "\\bcomplex numbers?\\b",
+  "\\bDe Moivre\\b"
+ ],
+ "econ/jamen-india-before-1950/colonial-economy": [
+  "\\bdrain of wealth\\b",
+  "\\btransfer of tribute\\b",
+  "\\bdeindustrialization\\b",
+  "\\bcommercialization of agriculture\\b",
+  "\\bzamindari\\b",
+  "\\bryotwari\\b",
+  "\\bpermanent settlement\\b",
+  "\\bDadabhai Naoroji\\b"
+ ],
+ "econ/jamen-planning-development/planning-models": [
+  "\\bFive Year Plan\\b",
+  "\\bMahalanobis model\\b",
+  "\\bPlanning Commission\\b",
+  "\\bNITI Aayog\\b",
+  "\\bagriculture[- ]industry\\b",
+  "\\bimport substitution\\b",
+  "\\bheavy industry strategy\\b",
+  "\\bgreen revolution\\b",
+  "\\bland reforms\\b"
+ ],
+ "econ/jamen-india-after-1991/bop-crisis-reforms": [
+  "\\b1991 crisis\\b",
+  "\\b1991 reforms\\b",
+  "\\bLPG\\b.*india",
+  "\\bliberalization\\b",
+  "\\bprivatization\\b",
+  "\\bglobalization\\b",
+  "\\bstructural adjustment\\b",
+  "\\bIMF conditionality\\b"
+ ],
+ "econ/jamen-india-after-1991/trade-investment-reforms": [
+  "\\bforeign direct investment\\b",
+  "\\bFDI\\b.*india",
+  "\\bFII\\b",
+  "\\btariff reduction\\b",
+  "\\bconvertibility of rupee\\b",
+  "\\bexport promotion\\b",
+  "\\bWTO\\b.*india"
+ ],
+ "econ/jamen-banking-finance/banking-crr-slr": [
+  "\\bcash reserve ratio\\b",
+  "\\bCRR\\b",
+  "\\bstatutory liquidity ratio\\b",
+  "\\bSLR\\b",
+  "\\brepo rate\\b",
+  "\\breverse repo\\b",
+  "\\bbank rate\\b",
+  "\\bmarginal standing facility\\b",
+  "\\bMSF\\b",
+  "\\bopen market operations\\b",
+  "\\bmonetary policy committee\\b",
+  "\\bMPC\\b.*RBI",
+  "\\binflation targeting\\b.*RBI"
+ ],
+ "econ/jamen-banking-finance/financial-fiscal-monetary": [
+  "\\bNarasimham committee\\b",
+  "\\bFRBM act\\b",
+  "\\bnon-performing assets\\b",
+  "\\bNPA(s)?\\b",
+  "\\bInsolvency and Bankruptcy\\b",
+  "\\bIBC\\b",
+  "\\bdisinvestment\\b",
+  "\\bGST\\b",
+  "\\bFinance Commission\\b"
+ ],
+ "econ/jamen-social-development/health-education-disparities": [
+  "\\bHuman Development Index\\b",
+  "\\bHDI\\b",
+  "\\bmultidimensional poverty\\b",
+  "\\binfant mortality rate\\b",
+  "\\bIMR\\b",
+  "\\bmaternal mortality\\b",
+  "\\bMMR\\b",
+  "\\bliteracy rate\\b",
+  "\\bgross enrolment ratio\\b",
+  "\\binter-state disparities\\b"
+ ],
+ "econ/jamen-poverty/poverty-estimation": [
+  "\\bpoverty line\\b",
+  "\\bTendulkar committee\\b",
+  "\\bRangarajan committee\\b",
+  "\\bLakdawala\\b",
+  "\\bheadcount ratio\\b",
+  "\\bpoverty gap\\b",
+  "\\bcalorie norm\\b",
+  "\\bNSSO consumption\\b",
+  "\\bMPCE\\b"
+ ],
+ "econ/jamen-labour-market/unemployment-lfpr": [
+  "\\blabour force participation\\b",
+  "\\bLFPR\\b",
+  "\\bworker population ratio\\b",
+  "\\bWPR\\b",
+  "\\busual principal status\\b",
+  "\\bUPS\\b",
+  "\\bcurrent weekly status\\b",
+  "\\bcurrent daily status\\b",
+  "\\binformal sector\\b.*india",
+  "\\bPeriodic Labour Force Survey\\b",
+  "\\bPLFS\\b"
+ ]
 }
