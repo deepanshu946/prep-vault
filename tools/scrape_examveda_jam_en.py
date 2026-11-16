@@ -101,34 +101,6 @@ TOPICS = [
         "course": "Examveda › General Knowledge › Indian Economy",
         "max_sections": 2,
     },
-    {
-        "slug": "commerce__business-finance",
-        "url_base": f"{BASE}/commerce/practice-mcq-question-on-business-finance/",
-        "title": "Business Finance & Macro Policy",
-        "course": "Examveda › Commerce › Business Finance",
-        "max_sections": 8,
-    },
-    {
-        "slug": "arithmetic__probability",
-        "url_base": f"{BASE}/arithmetic-ability/practice-mcq-question-on-probability/",
-        "title": "Probability",
-        "course": "Examveda › Arithmetic Ability › Probability",
-        "max_sections": 1,
-    },
-    {
-        "slug": "arithmetic__logarithm",
-        "url_base": f"{BASE}/arithmetic-ability/practice-mcq-question-on-logarithm/",
-        "title": "Logarithm",
-        "course": "Examveda › Arithmetic Ability › Logarithm",
-        "max_sections": 1,
-    },
-    {
-        "slug": "arithmetic__algebra",
-        "url_base": f"{BASE}/arithmetic-ability/practice-mcq-question-on-algebra/",
-        "title": "Algebra",
-        "course": "Examveda › Arithmetic Ability › Algebra",
-        "max_sections": 1,
-    },
 ]
 
 

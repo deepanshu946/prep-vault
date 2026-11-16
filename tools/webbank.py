@@ -57,7 +57,20 @@ SELF_TRAIN = {"jee_main", "jee_adv", "neet_pg", "cuet_ug", "ssc_cgl", "ssc_je"} 
 EMBED_MARGIN = 0.1  # low bar (not the 1.15 96%-precision JEE calibration): prioritize volume over strictness per user direction
 OFF_SYLLABUS = {  # source-test title patterns that are NOT this exam's syllabus at all, per exam - exclusion only
     "jam_ma": [r"Trigonometric", r"Dimensional Geometry", r"Probability and Statistics", r"Vector Calculus"],
+    "jam_en": [r"Algebra", r"Logarithm", r"Business Finance", r"Corporate Finance"],
 }
+NOT_ECON = re.compile(
+    r"\b(capital budgeting|internal rate of return|\bIRR\b|net present value|\bNPV\b|profitability index|"
+    r"WACC|cost of equity|cost of debt|debenture(s)?|bonus share(s)?|sweat equity|preference share(s)?|"
+    r"working capital management|inventory management|operating cycle|cash flow statement|funds flow statement|"
+    r"financial leverage|operating leverage|\bEBIT\b|\bEPS\b|Walter('s)? (valuation )?model|Gordon('s)? dividend|"
+    r"Modigliani-Miller dividend|surveyor(s)?|loss assessor(s)?|fire sprinkler(s)?|marine insurance|life insurance|"
+    r"endowment policy|presidency bank(s)?|bank of hindustan|general bank of india|bank of calcutta|"
+    r"cheque endorsement|demand draft|\bATM\b|credit card|debit card|e-banking|passbook|locker\b|\bKYC\b|\bRTGS\b|\bNEFT\b|\bIMPS\b|"
+    r"RTI Act|Right to Information|project supervisor|thesis supervisor|dissertation supervisor|questionnaire design|"
+    r"Likert scale|\bSPSS\b|\bSTATA\b|Mini Tab|bibliography formatting)\b|a\s*\*\s*b\s*=",
+    re.I
+)
 _TAGGERS = {}
 
 
@@ -168,6 +181,8 @@ def entries(site, exam):
             continue
         if exam == "clat_pg" and NOT_LAW.search(q["stem"]):
             continue  # English-language items inside the LL.B. subject courses (CLAT PG has no English section)
+        if exam == "jam_en" and NOT_ECON.search(q["stem"] + " " + " ".join(q["options"])):
+            continue  # Corporate finance, bank clerk operations, qualitative research, and arithmetic puzzles outside JAM EN syllabus
         if exam in DEFENCE and re.search(r"[\u0900-\u097F]", q["stem"] + "".join(q["options"])):
             continue  # Hindi-medium item: the bank is English, Hindi comes from the site's translate switch
         is_nat = not q["options"]
@@ -607,6 +622,15 @@ def select(exam):
         elif exam in SELF_TRAIN and e and e.get("chapter"):  # always the classifier's best chapter; its margin travels with the question
             t = _full_tag(subject, e["chapter"], e.get("subtopic")) or (f"{subject}/{e['chapter']}/{_first_sub(subject, e['chapter'])}" if _first_sub(subject, e["chapter"]) else None)
             q = dict(q, _margin=e.get("margin", 0))
+        elif exam == "jam_en":
+            # For JAM EN: keyword rule match is primary and most accurate
+            zs_res = zs.tag(q["stem"], q["options"], subject=subject)
+            if zs_res.tag and zs_res.confident and zs_res.margin >= 0.2:
+                t = zs_res.tag
+            elif e and e.get("chapter") and e.get("margin", 0) >= 0.35:
+                t = _full_tag(subject, e["chapter"], e.get("subtopic"))
+            else:
+                t = None
         elif e and e.get("chapter") and e.get("margin", 0) >= EMBED_MARGIN:
             t = _full_tag(subject, e["chapter"], e["subtopic"])
             if exam == "tifr":
