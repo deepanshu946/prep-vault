@@ -73,9 +73,9 @@ for (const c of chapters) {
 
 for (const [examId, { sheets }] of Object.entries(learn.exams)) {
   if (!index.taxonomy.exams[examId] || !Object.keys(sheets).length) continue
-  const name = index.taxonomy.exams[examId]
+  const name = index.taxonomy.exams[examId], short = index.taxonomy.exam_syllabus?.[examId]?.short ?? name
   page(`/learn/${examId}`, renderLearnExam(template, examId, name, sheets), today)
-  for (const [key, s] of Object.entries(sheets)) page(`/learn/${examId}/${key}`, renderSheetPage(template, examId, name, key, s), today)
+  for (const [key, s] of Object.entries(sheets)) page(`/learn/${examId}/${key}`, renderSheetPage(template, examId, name, key, s, short), today)
 }
 
 // Mocks, Tests, the Learn hub and the policy pages: no data to list, but each needs its own title and description.

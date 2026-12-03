@@ -6,7 +6,7 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { ErrorState, Loading, examSections, shortName } from '../components/ui'
-import { chapterMatch, fetchLearn, fmtBytes, learnSections, learnUrl, neighbours, readResume, saveResume, sheetFileName, type LearnChapter, type LearnManifest, type LearnSection } from '../lib/learn'
+import { chapterMatch, examNeighbours, fetchLearn, fmtBytes, learnSections, learnUrl, neighbours, readResume, saveResume, sheetFileName, type LearnChapter, type LearnManifest, type LearnSection } from '../lib/learn'
 
 const SheetReader = lazy(() => import('../components/SheetReader'))
 
@@ -49,10 +49,15 @@ export function LearnHub() {
   if (!d.exam) return <ErrorState title="We couldn't find that exam" message="Pick an exam from the list on the Learn page." home />
   const { tax, m, exam, sections } = d
   const name = shortName(tax, exam)
-  const section = sections.find((s) => s.id === sec) ?? sections.find((s) => s.ready) ?? sections[0]
+  const manySmall = sections.length > 4 && sections.every((s) => s.chapters.length <= 4)
+  const showAll = manySmall && (!sec || sec === 'all')
+  const section = showAll ? null : (sections.find((s) => s.id === sec) ?? sections.find((s) => s.ready) ?? sections[0])
   const ready = sections.reduce((n, s) => n + s.ready, 0), total = sections.reduce((n, s) => n + s.chapters.length, 0)
-  const sheets = sections.flatMap((s) => s.chapters.flatMap((c) => (c.sheet ? [c.sheet] : [])))
-  const shown = section ? section.chapters.map((c) => ({ c, hit: chapterMatch(c, q) })).filter((x): x is { c: LearnChapter; hit: string } => x.hit !== null) : []
+  const visibleSections = (showAll ? sections : section ? [section] : []).map((s) => ({
+    s,
+    items: s.chapters.map((c) => ({ c, hit: chapterMatch(c, q) })).filter((x): x is { c: LearnChapter; hit: string } => x.hit !== null),
+  }))
+  const anyHits = visibleSections.some((v) => v.items.length > 0)
 
   return (
     <div className="grid" style={{ gap: 18 }}>
@@ -96,24 +101,27 @@ export function LearnHub() {
           })()}
 
           <div className="ptool card">
-            <div className="ptool-row tb-compact">
+            <div className={`ptool-row tb-compact${manySmall ? ' learn-many' : ''}`}>
               <label className="psearch">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
                 <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chapters or topics…" aria-label="Search cheat sheets" />
               </label>
               <div className="presets" role="group" aria-label="Subject">
-                {sections.map((s) => <button key={s.id} className={`chip ${section?.id === s.id ? 'on' : ''}`} aria-pressed={section?.id === s.id} onClick={() => setSec(s.id)}>{s.name}<small>{s.ready}/{s.chapters.length}</small></button>)}
+                {manySmall && <button className={`chip ${showAll ? 'on' : ''}`} aria-pressed={showAll} onClick={() => setSec('all')}>All<small>{ready}/{total}</small></button>}
+                {sections.map((s) => <button key={s.id} className={`chip ${!showAll && section?.id === s.id ? 'on' : ''}`} aria-pressed={!showAll && section?.id === s.id} onClick={() => setSec(s.id)}>{s.name}<small>{s.ready}/{s.chapters.length}</small></button>)}
               </div>
             </div>
           </div>
 
-          {section && (
-            <section className="grid" style={{ gap: 10 }}>
-              <div className="sec-title"><span>{section.name} <span className="h-sub">{section.ready} of {section.chapters.length} chapters ready</span></span></div>
-              {!shown.length ? <p className="muted">No chapter or topic matches "{q}". Try a shorter word.</p> : (
-                <div className="learn-grid">{shown.map(({ c, hit }) => <SheetCard key={c.key} exam={exam} examName={name} section={section} c={c} hit={hit} />)}</div>
-              )}
-            </section>
+          {showAll && !anyHits && q.trim() ? <p className="muted">No chapter or topic matches "{q}". Try a shorter word.</p> : (
+            visibleSections.filter((v) => !showAll || !q.trim() || v.items.length > 0).map(({ s, items }) => (
+              <section key={s.id} className="grid" style={{ gap: 10 }}>
+                <div className="sec-title"><span>{s.name} <span className="h-sub">{s.ready} of {s.chapters.length} chapters ready</span></span></div>
+                {!items.length ? <p className="muted">No chapter or topic matches "{q}". Try a shorter word.</p> : (
+                  <div className="learn-grid">{items.map(({ c, hit }) => <SheetCard key={c.key} exam={exam} examName={name} section={s} c={c} hit={hit} />)}</div>
+                )}
+              </section>
+            ))
           )}
         </>
       )}
@@ -169,7 +177,8 @@ export function LearnView() {
       <div className="card learn-empty"><h3>{ch.name} is being written</h3><p className="muted">This cheat sheet isn't ready yet. The chapter's practice questions are open meanwhile.</p><div className="row"><Link className="btn primary" to={`/practice/${subject}/${chapter}`}>Practice this chapter</Link></div></div>
     </div>
   )
-  const name = shortName(d.tax, d.exam), { prev, next } = neighbours(section, ch.key)
+  const name = shortName(d.tax, d.exam)
+  const { prev, next } = section.chapters.length > 1 ? neighbours(section, ch.key) : examNeighbours(d.sections, ch.key)
   const pdfName = sheetFileName(name, section.name, ch, 'pdf')
 
   return (

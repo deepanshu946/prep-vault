@@ -307,8 +307,9 @@ ${links(list_.map(([key, s]) => [`/learn/${examId}/${key}`, s.title, `${s.pages}
 }
 
 /** "/learn/<exam>/<subject>/<chapter>": one cheat sheet, with its table of contents as text. */
-export function renderSheetPage(template, examId, examName, key, s) {
+export function renderSheetPage(template, examId, examName, key, s, examShort = examName) {
   const path = `/learn/${examId}/${key}`
+  const tag = examShort || examName
   const image = s.thumb ? `${SITE}/learn/${encodeURI(s.thumb)}` : undefined
   const body = wrap(`${crumbs([['/', 'Prep Vault'], [`/learn/${examId}`, `${examName} cheat sheets`], [null, s.title]])}<h1>${esc(s.title)}: ${esc(examName)} cheat sheet</h1>
 <p>${s.pages} pages, ${s.formulas} formulas. ${s.updated ? `Updated ${esc(s.updated)}. ` : ''}Free to read and download.</p>
@@ -316,7 +317,7 @@ export function renderSheetPage(template, examId, examName, key, s) {
 ${s.refs?.length ? `<h2>References</h2>${list(s.refs)}` : ''}
 <p><a href="/learn/${esc(encodeURI(s.pdf))}">Download the PDF (${esc(fmtMB(s.pdfBytes))})</a> · <a href="/practice/${esc(key)}">Practise ${esc(s.title)} questions</a></p>`)
   return fillTemplate(template, {
-    path, image, title: fit(s.title, (n) => `${n} Cheat Sheet for ${examName}: Formulas & Concepts (PDF) | Prep Vault`, (n) => `${n} ${examName} Cheat Sheet: Formulas (PDF) | Prep Vault`, (n) => `${n} ${examName} Cheat Sheet | Prep Vault`, (n) => `${n} Cheat Sheet | Prep Vault`),
+    path, image, title: fit(s.title, (n) => `${n} Cheat Sheet for ${examName}: Formulas & Concepts (PDF) | Prep Vault`, (n) => `${n} ${examName} Cheat Sheet: Formulas (PDF) | Prep Vault`, (n) => `${n} ${examName} Cheat Sheet | Prep Vault`, (n) => `${n} ${tag} Cheat Sheet | Prep Vault`, (n) => `${n} (${tag}) Cheat Sheet | Prep Vault`),
     description: clip(`${s.title} for ${examName}: ${s.pages}-page free PDF cheat sheet with ${s.formulas} formulas, ${s.topics.slice(0, 4).map((t) => t[0]).join(', ')} and more.`, 158),
     body, jsonld: { '@context': 'https://schema.org', '@graph': [breadcrumbLd([['/', 'Prep Vault'], [`/learn/${examId}`, `${examName} cheat sheets`], [path, s.title]]), { '@type': 'LearningResource', name: `${s.title} cheat sheet for ${examName}`, learningResourceType: 'Cheat sheet', inLanguage: 'en', isAccessibleForFree: true, provider: { '@id': ORG['@id'] }, ...(image ? { image } : {}), encoding: { '@type': 'MediaObject', contentUrl: `${SITE}/learn/${encodeURI(s.pdf)}`, encodingFormat: 'application/pdf', contentSize: `${s.pdfBytes}` } }] },
   })

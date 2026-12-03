@@ -57,6 +57,13 @@ export function neighbours(section: LearnSection, key: string): { prev?: LearnCh
   return i < 0 ? {} : { prev: ready[i - 1], next: ready[i + 1] }
 }
 
+/** Across all sections of an exam (for exams whose syllabus gives one chapter per section). */
+export function examNeighbours(sections: LearnSection[], key: string): { prev?: LearnChapter; next?: LearnChapter } {
+  const ready = sections.flatMap((s) => s.chapters).filter((c) => c.sheet)
+  const i = ready.findIndex((c) => c.key === key)
+  return i < 0 ? {} : { prev: ready[i - 1], next: ready[i + 1] }
+}
+
 export const fmtBytes = (n: number) => (n >= 1 << 20 ? `${(n / (1 << 20)).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`)
 
 /** A readable file name for a download: "Prep Vault - JEE Main - Physics - 02 Kinematics.pdf". */

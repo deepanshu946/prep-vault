@@ -2007,6 +2007,10 @@ html[lang=hi] body{font-family:'Instrument Sans','Noto Sans Devanagari',system-u
 .learn-next{display:flex;flex-direction:column;gap:10px}
 .learn-nav{display:flex;justify-content:space-between;gap:8px}
 .learn-nav .btn{white-space:normal;text-align:left;max-width:48%}
+.learn-many{display:flex!important;flex-wrap:wrap!important;align-items:center}
+.learn-many .presets{display:flex;flex-wrap:wrap;gap:6px;border:0;border-radius:0;overflow:visible;background:transparent;width:100%}
+.learn-many .presets .chip{flex:0 0 auto;border:1px solid var(--line);border-radius:var(--r-md);height:32px;padding:0 10px;font-size:12.5px}
+.learn-many .presets .chip.on{border-color:var(--accent);box-shadow:none}
 @media (max-width:480px){.learn-acts{width:100%}.learn-acts .btn{flex:1}.learn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.learn-card{padding:10px}}
 
 /* ---------- Learn reader (components/SheetReader.tsx): pdf.js pages. Desktop = thumbnails | pages | contents; <=1000px the side panes become a bottom sheet; phones (<=700px) get a full-screen reader. Tokens only; the sheet pages stay paper-white. ---------- */
