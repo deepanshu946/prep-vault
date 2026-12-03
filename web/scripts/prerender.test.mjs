@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
-import { chapterPages, chapterTitle, esc, plainPages, renderPlain, readPackPrices, renderChapterPage, renderExamPage, renderExamsIndex, renderGuidePage, renderHome, renderSitemap, robotsTxt } from './prerender-lib.mjs'
+import { chapterPages, chapterTitle, esc, plainPages, renderPlain, readPackPrices, renderChapterPage, renderExamPage, renderExamsIndex, renderGuidePage, renderHome, renderSheetPage, renderSitemap, robotsTxt } from './prerender-lib.mjs'
 
 const template = '<html><head><title>Prep Vault</title>\n<meta name="description" content="old">\n<meta property="og:title" content="old">\n</head><body><div id="root"></div></body></html>'
 const info = { id: 'jee_main', name: 'JEE Main', full_name: 'Joint Entrance Examination', category: 'Engineering', purpose: 'B.Tech <b>admission</b>', application_fee: 'Not verified for 2026', eligibility: { education: 'Class 12' } }
@@ -105,5 +105,14 @@ describe('prerender: search titles and plain pages', () => {
     expect(chapterTitle(pg, 1)).toContain('Engineering Mechanics and Strength of Materials')
     expect(chapterTitle(pg, 1)).toContain('UPSC ESE') // twins are told apart by exam, then by subject
     expect(chapterTitle(pg, 2)).toContain('ESE Electrical Engineering')
+  })
+  it('shared cheat-sheet chapters keep their exam label so titles never collide across exams', () => {
+    const s = { title: 'Atomic and Molecular Physics', pages: 9, formulas: 22, topics: [['Spectra', 2]], pdf: 'a.pdf', pdfBytes: 1024 }
+    const h1 = renderSheetPage(template, 'csir_net', 'CSIR NET Physical Sciences', 'phy/msc-atomic-molecular', s, 'CSIR NET PS')
+    const h2 = renderSheetPage(template, 'gate_ph', 'GATE Physics (PH)', 'phy/msc-atomic-molecular', s, 'GATE PH')
+    const t1 = h1.match(/<title>([^<]*)<\/title>/)[1], t2 = h2.match(/<title>([^<]*)<\/title>/)[1]
+    expect(t1).not.toBe(t2)
+    expect(t1).toContain('CSIR NET PS')
+    expect(t2).toContain('GATE PH')
   })
 })

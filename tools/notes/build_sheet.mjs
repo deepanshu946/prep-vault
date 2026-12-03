@@ -1,5 +1,5 @@
-// Build one chapter sheet and check it:   node tools/notes/build_sheet.mjs phy/kinematics [--theme plum] [--dpi 80]
-// Writes tools/notes/out/<subject>-<chapter>.{html,pdf} and -p-N.png (read the PNGs: that is the visual check).
+// Build one chapter sheet and check it:   node tools/notes/build_sheet.mjs phy/kinematics [--exam jee_main] [--theme plum] [--dpi 80]
+// Writes tools/notes/out/[<exam>-]<subject>-<chapter>.{html,pdf} and -p-N.png (read the PNGs: that is the visual check).
 // Prints a report: page count, formula cards, sections with pages, per-page fill, and WARN lines for text that would be cut off.
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -7,12 +7,13 @@ import { writeHtml, printPdf, dumpDom, OUT as out } from './render.mjs'
 
 const args = process.argv.slice(2)
 const flag = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d)
-const id = args.find((a) => !a.startsWith('--') && a.includes('/'))
-if (!id) { console.error('usage: node tools/notes/build_sheet.mjs <subject>/<chapter> [--theme id] [--dpi n]'); process.exit(2) }
+const exam = flag('--exam', 'jee_main')
+const id = args.find((a, i) => !a.startsWith('--') && a.includes('/') && !args[i - 1]?.startsWith('--'))
+if (!id) { console.error('usage: node tools/notes/build_sheet.mjs <subject>/<chapter> [--exam id] [--theme id] [--dpi n]'); process.exit(2) }
 
 // measuring script: for each content page, how far down the content reaches versus where the footer starts
 const probe = `<script>document.fonts.ready.then(function(){var r=[].map.call(document.querySelectorAll('.page'),function(p,i){var f=p.querySelector('.pf'),lim=f.offsetTop-4,used=0;[].forEach.call(p.children,function(e){if(e.classList.contains('pf')||e.classList.contains('topbar'))return;used=Math.max(used,e.offsetTop+e.offsetHeight)});var bx=0,nb=0;[].forEach.call(p.querySelectorAll('.box'),function(e){bx+=e.offsetHeight;nb++});var ex=p.querySelectorAll('.def,.steps,.der,.vs,.pts').length;return{page:i+2,limit:lim,used:used,top:p.querySelector('.topbar').offsetHeight,box:bx,nbox:nb,aids:ex}});document.body.setAttribute('data-m',JSON.stringify(r))})</script>`
-const { sheet, theme, b, name, htmlPath, pdfPath } = await writeHtml(id, { theme: flag('--theme'), probe })
+const { sheet, theme, b, name, htmlPath, pdfPath } = await writeHtml(id, { exam, theme: flag('--theme'), probe })
 
 printPdf(htmlPath, pdfPath)
 const m = dumpDom(htmlPath).match(/data-m="([^"]*)"/)
@@ -41,5 +42,6 @@ if (!fill.length) W('could not measure page fill (script did not run)')
 const have = (t) => b.sections.some(([s]) => s.toLowerCase().includes(t))
 if (!have('worked example')) W('no "Worked examples" section (the cover promises one)')
 if (!have('checklist')) W('no "Last-minute checklist" section (the cover promises one)')
-if (b.total < 4 || b.total > 12) W(`${b.total} pages in total: a sheet is a cover plus as many content pages as the chapter needs (usually 5 to 8), never fewer than 3`)
+const minP = exam === 'jee_main' ? 4 : 9, maxP = exam === 'jee_main' ? 12 : 16
+if (b.total < minP || b.total > maxP) W(`${b.total} pages in total: expected ${minP} to ${maxP} pages for ${exam}`)
 console.log(warn ? `\n${warn} warning(s). Fix, rebuild, then read every PNG: ${out}/${name}-p-N.png` : `\nOK. Now read every PNG: ${out}/${name}-p-N.png`)

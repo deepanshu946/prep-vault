@@ -50,13 +50,13 @@ const measureScript = `<script>document.fonts.ready.then(function(){var p=docume
 var h=[].map.call(document.querySelectorAll('.mb'),function(e){return e.offsetHeight});
 document.body.setAttribute('data-m',JSON.stringify({cap:lim-top,h:h}))})</script>`
 
-function measure(groups, title, meta) {
-  const m = { exam: 'JEE Main', subject: 'Physics', num: '10', title, refs: meta?.refs ?? [], scope: meta?.scope ?? '' }
+function measure(groups, title, meta, theme = 'ocean') {
+  const m = { exam: 'JEE Main', subject: 'Physics', num: '10', title, refs: [], scope: '', ...meta }
   const fill = (h) => h.replace('{{HEADER}}', chHeader(m)).replace('{{CTA}}', ctaBar(m))
   const blocks = groups.filter((g) => !g.pb).map((g) => `<div class="mb" style="display:flow-root">${fill(g.html)}</div>`).join('')
   const inner = `<div id="m0"></div>${blocks}`
   // one real page frame (for the footer position), made tall so every block lays out at the true content width
-  const html = doc('measure', page('ocean', inner, { left: 'x', right: 'y' }).replace('class="page" style="', 'class="page" style="height:auto;overflow:visible;')).replace('</style>', `${COVER_CSS}${EXTRA_CSS}.page .pf{position:static;margin-top:8mm}</style>`).replace('</body>', `${measureScript}</body>`)
+  const html = doc('measure', page(theme, inner, { left: 'x', right: 'y' }).replace('class="page" style="', 'class="page" style="height:auto;overflow:visible;')).replace('</style>', `${COVER_CSS}${EXTRA_CSS}.page .pf{position:static;margin-top:8mm}</style>`).replace('</body>', `${measureScript}</body>`)
   // footer as a static element would sit below all blocks; the cap must come from a normal page, so measure that separately
   const cap = capacity()
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'autopage-')), 'm.html')
@@ -89,13 +89,14 @@ function pack(items, cap) {
   return pages
 }
 
-export async function paginate(html, { title = 'Chapter', meta } = {}) {
+export async function paginate(html, { title = 'Chapter', meta, theme = 'ocean' } = {}) {
   if (process.env.AUTOPAGE_DUMP) fs.writeFileSync(process.env.AUTOPAGE_DUMP, html)
   const groups = group(splitTop(html))
-  const key = createHash('sha1').update(html + title + ['base.mjs', 'blocks.mjs', 'covers.mjs', 'autopage.mjs'].map((f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8')).join('')).digest('hex').slice(0, 16)
+  const extra = meta?.exam && meta.exam !== 'JEE Main' ? `${meta.exam}|${meta.subject}|${meta.num}|${theme}` : ''
+  const key = createHash('sha1').update(html + title + extra + ['base.mjs', 'blocks.mjs', 'covers.mjs', 'autopage.mjs'].map((f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8')).join('')).digest('hex').slice(0, 16)
   const cacheDir = path.join(OUT, 'cache'), cacheFile = path.join(cacheDir, `${key}.json`)
   if (fs.existsSync(cacheFile)) return JSON.parse(fs.readFileSync(cacheFile, 'utf8'))
-  const { h, cap } = measure(groups, title, meta)
+  const { h, cap } = measure(groups, title, meta, theme)
   let k = 0
   const items = groups.map((g) => (g.pb ? { pb: true } : { html: g.html, h: h[k++] }))
   const SAFE = 10, CAP = cap - SAFE

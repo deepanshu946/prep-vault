@@ -4,7 +4,7 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { doc } from './base.mjs'
-import { coverB, COVER_CSS } from './covers.mjs'
+import { renderCover, COVER_CSS } from './covers.mjs'
 import { EXTRA_CSS } from './blocks.mjs'
 import { loadSheet, build } from './sheetlib.mjs'
 
@@ -15,15 +15,16 @@ const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/M
 /** "Prep Vault - JEE Main - Physics - 02 Kinematics": the PDF's title, the stored file name and (with .pdf) the name a download is saved under. */
 export const readableName = (m) => `Prep Vault - ${m.exam} - ${m.subject} - ${m.num} ${m.title}`.replace(/[\\/:*?"<>|]/g, '')
 
-/** Build one sheet and write its HTML (cover B + content pages). `probe` is an optional <script> injected before </body> (the page-fill check). */
-export async function writeHtml(id, { theme, probe = '' } = {}) {
+/** Build one sheet and write its HTML (exam cover + content pages). `probe` is an optional <script> injected before </body> (the page-fill check). */
+export async function writeHtml(id, { exam = 'jee_main', theme, probe = '' } = {}) {
   fs.mkdirSync(OUT, { recursive: true })
-  const sheet = await loadSheet(id)
+  const sheet = await loadSheet(id, exam)
   const th = theme ?? sheet.theme
   const b = build(sheet, th)
-  const name = id.replace('/', '-'), htmlPath = path.join(OUT, `${name}.html`)
+  const prefix = exam === 'jee_main' ? '' : `${exam}-`
+  const name = `${prefix}${id.replace('/', '-')}`, htmlPath = path.join(OUT, `${name}.html`)
   const m = sheet.meta
-  fs.writeFileSync(htmlPath, doc(`${readableName(m)}`.replace(/&/g, '&amp;'), [coverB(th, b.cover), ...b.pages].join('')).replace('</style>', `${COVER_CSS}${EXTRA_CSS}</style>`).replace('</body>', `${probe}</body>`))
+  fs.writeFileSync(htmlPath, doc(`${readableName(m)}`.replace(/&/g, '&amp;'), [renderCover(exam, th, b.cover), ...b.pages].join('')).replace('</style>', `${COVER_CSS}${EXTRA_CSS}</style>`).replace('</body>', `${probe}</body>`))
   return { sheet, theme: th, b, name, htmlPath, pdfPath: path.join(OUT, `${name}.pdf`) }
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chapterMatch, fmtBytes, learnSections, neighbours, parseResume, sheetFileName, zoomStep, type LearnSheet } from './learn'
+import { chapterMatch, examNeighbours, fmtBytes, learnSections, neighbours, parseResume, sheetFileName, zoomStep, type LearnSheet } from './learn'
 
 const sheet = (title: string, topics: [string, number][] = [['Vectors', 2]]): LearnSheet => ({
   title, no: 1, subject: 'phy', chapter: 'x', pages: 5, formulas: 40, topics, refs: [], updated: 'Oct 2026', theme: 'ocean',
@@ -46,6 +46,18 @@ describe('neighbours', () => {
     expect(neighbours(s, 'phy/laws').prev?.id).toBe('units')
   })
   it('returns nothing for a chapter without a sheet', () => expect(neighbours(s, 'phy/kinematics')).toEqual({}))
+})
+
+describe('examNeighbours', () => {
+  const secs = learnSections([
+    { id: 's1', name: 'S1', chapters: [{ subject: 'phy', ch: { id: 'a', name: 'A' } }] },
+    { id: 's2', name: 'S2', chapters: [{ subject: 'phy', ch: { id: 'b', name: 'B' } }] },
+    { id: 's3', name: 'S3', chapters: [{ subject: 'phy', ch: { id: 'c', name: 'C' } }] },
+  ], { 'phy/a': sheet('A'), 'phy/c': sheet('C') })
+  it('walks across sections for single-chapter section exams', () => {
+    expect(examNeighbours(secs, 'phy/a').next?.id).toBe('c')
+    expect(examNeighbours(secs, 'phy/c').prev?.id).toBe('a')
+  })
 })
 
 describe('formatting', () => {

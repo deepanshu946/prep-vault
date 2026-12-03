@@ -94,6 +94,120 @@ export function coverC(theme, d) {
 
 export const COVERS = { A: coverA, B: coverB, C: coverC }
 
+export function coverCsirNet(theme, d) {
+  return `<section class="cover cN" style="${themeVars(theme)}">
+  <div class="n-band">
+    <div class="top">${logo}<span class="ed">Edition ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
+    <div class="n-head">
+      <div class="n-title">
+        <div class="eyebrow">${d.exam} · ${d.paper} · ${d.subject}</div>
+        <h1 class="${titleSize(d.title)}">${d.title}</h1>
+        <div class="sub">${kindLabel(d)}</div>
+      </div>
+      ${d.num ? `<div class="n-num">${d.num}</div>` : ''}
+    </div>
+  </div>
+  <div class="n-body">
+    <p class="lede n-lede">${d.lede}</p>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real past-paper questions on Prep Vault. Written for complete revision.</div>
+  </div>
+</section>`
+}
+
+export function coverGatePh(theme, d) {
+  return `<section class="cover cG" style="${themeVars(theme)}">
+  <div class="g-rail"></div>
+  <div class="g-top">
+    <div class="top">${logo}<span class="ed">Edition ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
+    <div class="g-head">
+      <div>
+        <div class="eyebrow">${d.exam} · ${d.paper} · ${d.subject}</div>
+        <h1 class="${titleSize(d.title)}">${d.title}</h1>
+        <div class="sub">${kindLabel(d)}</div>
+      </div>
+      ${d.num ? `<div class="g-badge"><span>CH</span><b>${d.num}</b></div>` : ''}
+    </div>
+  </div>
+  <div class="g-body">
+    <div class="g-spec"><span class="g-tag">Chapter scope</span><p class="lede">${d.lede}</p></div>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real past-paper questions on Prep Vault. Written for complete revision.</div>
+  </div>
+</section>`
+}
+
+export function coverJest(theme, d) {
+  return `<section class="cover cJ" style="${themeVars(theme)}">
+  <aside class="j-rail">
+    <div class="top">${logo}</div>
+    <div class="j-mid">
+      ${d.num ? `<div class="j-num">${d.num}</div>` : ''}
+      <div class="j-rule"></div>
+      <div class="eyebrow">${d.exam}</div>
+      <div class="j-paper">${d.paper}</div>
+      <div class="j-subj">${d.subject}</div>
+    </div>
+    <div class="j-foot">Edition ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</div>
+  </aside>
+  <div class="j-body">
+    <div class="j-kicker">${kindLabel(d)}</div>
+    <h1 class="${titleSize(d.title)}">${d.title}</h1>
+    <div class="j-bar"></div>
+    <p class="lede">${d.lede}</p>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real past-paper questions on Prep Vault. Written for complete revision.</div>
+  </div>
+</section>`
+}
+
+export function coverTifrPh(theme, d) {
+  return `<section class="cover cT" style="${themeVars(theme)}">
+  <div class="t-frame">
+    <div class="t-ribbon">${logo}<span class="ed">${d.exam} · ${d.paper} · Edition ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
+    <div class="t-body">
+      <div class="t-head">
+        ${d.num ? `<div class="t-seal"><span>CH</span><b>${d.num}</b></div>` : ''}
+        <div>
+          <div class="eyebrow">${d.exam} · ${d.subject}</div>
+          <h1 class="${titleSize(d.title)}">${d.title}</h1>
+          <div class="sub">${kindLabel(d)}</div>
+        </div>
+      </div>
+      <div class="t-div"></div>
+      <p class="lede">${d.lede}</p>
+      <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'sheet'}</div>
+      ${rows(d)}
+      ${refs(d)}
+      ${how(d)}
+      ${legend}
+      <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real past-paper questions on Prep Vault. Written for complete revision.</div>
+    </div>
+  </div>
+</section>`
+}
+
+export const EXAM_COVERS = {
+  jee_main: coverB,
+  csir_net: coverCsirNet,
+  gate_ph: coverGatePh,
+  jest: coverJest,
+  tifr_ph: coverTifrPh,
+}
+export const renderCover = (examId, theme, d) => (EXAM_COVERS[examId] ?? coverB)(theme, d)
+
 export const COVER_CSS = `
 .cover{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always}
 .cover .logo{width:10mm;height:10mm;border-radius:2.8mm;background:#fff;color:var(--acc-2);display:grid;place-items:center;font-weight:800;font-size:10.5pt}
@@ -158,4 +272,89 @@ export const COVER_CSS = `
 .cC h1{font-size:40pt;color:var(--acc-2)}.cC .ksub{font-size:10.6pt;color:var(--muted);margin-top:-1mm}
 .cC .lede{font-size:10.6pt;margin:0}.cC .stats{padding:3mm 0;border-top:.25mm solid var(--line);border-bottom:.25mm solid var(--line)}.cC .stats b{color:var(--acc-2)}.cC .stats span{color:var(--muted)}
 .cC .lh{color:var(--acc)}.cC .inside{margin-top:0}.cC .inside li{--rule:var(--line);font-size:10pt;padding:2.2mm 0}.cC .inside .n{color:var(--acc)}.cC .legend{margin-top:auto;font-size:7.8pt}.cC .refs{margin:1mm 0}
+
+/* CSIR NET PS: Monograph Header (.cN) */
+.cN{background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.cN .n-band{background:var(--acc-2);color:#fff;padding:13mm 16mm 11mm;border-bottom:2.4mm solid var(--acc);position:relative;overflow:hidden}
+.cN .n-band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:.8mm;background:var(--tint)}
+.cN .ed{font-size:8.4pt;opacity:.8}.cN .n-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;margin-top:16mm}
+.cN .n-title{flex:1;min-width:0}.cN .eyebrow{color:var(--tint);font-size:9pt;margin-bottom:2.5mm}
+.cN h1{font-size:40pt;color:#fff;line-height:1.04}.cN h1.long{font-size:32pt}.cN h1.xl{font-size:26pt}
+.cN .sub{font-size:11pt;opacity:.85;margin-top:2.5mm}
+.cN .n-num{font:800 84pt/.82 var(--serif);color:transparent;-webkit-text-stroke:.65mm var(--tint);opacity:.88;flex:none}
+.cN .n-body{flex:1;padding:9mm 16mm 12mm;display:flex;flex-direction:column}
+.cN .n-lede{font-size:10.6pt;margin:0 0 6mm;padding-left:4mm;border-left:1.2mm solid var(--acc);color:var(--ink)}
+.cN .lh{color:var(--acc)}.cN .inside{margin-bottom:2mm}
+.cN .inside li{--rule:var(--line);padding:1.6mm 0;font-size:9.6pt}.cN .inside.c2 li{font-size:8.8pt;padding:1.4mm 0}.cN .inside .n{color:var(--acc)}
+.cN .how{margin:2mm 0 0}.cN .how .lh{margin-bottom:2.5mm}.cN .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;counter-reset:s}
+.cN .how li{counter-increment:s;font-size:8.4pt;line-height:1.35;color:var(--muted)}
+.cN .how li:before{content:counter(s);display:grid;place-items:center;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:8.2pt;margin-bottom:1.4mm}
+.cN .how b{display:block;color:var(--ink);font-size:9.2pt;margin-bottom:.4mm}
+.cN .legend{color:var(--ink);margin-top:auto;padding-top:3.5mm;border-top:.25mm solid var(--line)}.cN .fine{margin-top:3mm;color:var(--muted)}
+
+/* GATE PH: Technical Blueprint (.cG) */
+.cG{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;padding-left:4mm}
+.cG .g-rail{position:absolute;left:0;top:0;bottom:0;width:4mm;background:linear-gradient(to bottom,var(--acc-2) 0 78mm,var(--acc) 78mm 100%)}
+.cG .g-top{padding:13mm 16mm 10mm 14mm;background-color:var(--acc-soft);border-bottom:.5mm solid var(--acc);
+  background-image:linear-gradient(rgba(20,102,75,.08) .25mm,transparent .25mm),linear-gradient(90deg,rgba(20,102,75,.08) .25mm,transparent .25mm);background-size:7mm 7mm}
+.cG .logo{background:var(--acc-2);color:#fff}.cG .ed{font-size:8.4pt;color:var(--muted)}
+.cG .g-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8mm;margin-top:15mm}
+.cG .eyebrow{color:var(--acc);font-size:9pt}.cG h1{font-size:40pt;color:var(--acc-2);margin:2.5mm 0 2mm;line-height:1.04}
+.cG h1.long{font-size:32pt}.cG h1.xl{font-size:26pt}.cG .sub{font-size:11pt;color:var(--muted)}
+.cG .g-badge{flex:none;width:24mm;height:24mm;border:.6mm solid var(--acc);border-radius:2.4mm;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--acc-2)}
+.cG .g-badge span{font-size:7.6pt;font-weight:800;letter-spacing:.14em;color:var(--acc)}.cG .g-badge b{font:800 26pt/1 var(--serif)}
+.cG .g-body{flex:1;padding:8mm 16mm 12mm 14mm;display:flex;flex-direction:column}
+.cG .g-spec{background:#fff;border:.3mm solid var(--line);border-left:1.3mm solid var(--acc);border-radius:1.6mm;padding:3mm 4mm;margin-bottom:5.5mm}
+.cG .g-tag{display:inline-block;font-size:7.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:1mm}
+.cG .g-spec .lede{font-size:10pt;margin:0;color:var(--ink)}
+.cG .lh{color:var(--acc)}.cG .inside{margin-bottom:2mm}
+.cG .inside li{--rule:var(--line);padding:1.6mm 0;font-size:9.5pt}.cG .inside.c2 li{font-size:8.7pt;padding:1.35mm 0}.cG .inside .n{color:var(--acc)}
+.cG .how{margin:2mm 0 0}.cG .how .lh{margin-bottom:2.5mm}.cG .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;counter-reset:s}
+.cG .how li{counter-increment:s;font-size:8.4pt;line-height:1.35;color:var(--muted)}
+.cG .how li:before{content:counter(s);display:grid;place-items:center;width:5.5mm;height:5.5mm;border-radius:1.4mm;background:var(--acc);color:#fff;font-weight:700;font-size:8.2pt;margin-bottom:1.4mm}
+.cG .how b{display:block;color:var(--ink);font-size:9.2pt;margin-bottom:.4mm}
+.cG .legend{color:var(--ink);margin-top:auto;padding-top:3.5mm;border-top:.25mm solid var(--line)}.cG .fine{margin-top:3mm;color:var(--muted)}
+
+/* JEST: Folio Split Rail (.cJ) */
+.cJ{background:var(--paper);color:var(--ink);display:flex}
+.cJ .j-rail{width:54mm;background:var(--acc-2);color:#fff;padding:14mm 7mm 12mm;display:flex;flex-direction:column;border-right:2.6mm solid var(--tint);flex:none}
+.cJ .j-mid{margin:auto 0}
+.cJ .j-num{font:800 72pt/.88 var(--serif);color:var(--tint);margin-bottom:5mm}
+.cJ .j-rule{width:14mm;height:.8mm;background:var(--tint);margin-bottom:5mm}
+.cJ .j-rail .eyebrow{font-size:10.5pt;color:#fff;letter-spacing:.14em}.cJ .j-paper{font-size:9pt;opacity:.78;margin-top:1mm}
+.cJ .j-subj{font-size:10.5pt;font-weight:600;color:var(--tint);margin-top:5mm;line-height:1.35}
+.cJ .j-foot{font-size:7.8pt;opacity:.72}
+.cJ .j-body{flex:1;min-width:0;padding:15mm 15mm 12mm 13mm;display:flex;flex-direction:column}
+.cJ .j-kicker{font-size:8.5pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-top:4mm}
+.cJ h1{font-size:36pt;color:var(--acc-2);margin:2.5mm 0 3mm;line-height:1.05}.cJ h1.long{font-size:29pt}.cJ h1.xl{font-size:24pt}
+.cJ .j-bar{width:28mm;height:1.1mm;background:var(--acc);margin-bottom:4.5mm}
+.cJ .lede{font-size:10.2pt;margin:0 0 6mm;color:var(--ink)}
+.cJ .lh{color:var(--acc)}.cJ .inside{margin-bottom:2mm}
+.cJ .inside.c2{column-gap:5mm}.cJ .inside li{--rule:var(--line);padding:1.5mm 0;font-size:9pt}.cJ .inside.c2 li{font-size:8.2pt;padding:1.25mm 0}.cJ .inside .n{color:var(--acc);width:5mm}
+.cJ .how{margin:2mm 0 0}.cJ .how .lh{margin-bottom:2mm}.cJ .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2.8mm 4mm;counter-reset:s}
+.cJ .how li{counter-increment:s;font-size:8.2pt;line-height:1.32;color:var(--muted);padding-left:6.5mm;position:relative}
+.cJ .how li:before{content:counter(s);position:absolute;left:0;top:.2mm;display:grid;place-items:center;width:4.8mm;height:4.8mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:7.6pt}
+.cJ .how b{display:inline;color:var(--ink);font-size:8.6pt;margin-right:1.2mm}
+.cJ .legend{color:var(--ink);margin-top:auto;padding-top:3.5mm;border-top:.25mm solid var(--line);font-size:8pt}.cJ .fine{margin-top:2.8mm;color:var(--muted)}
+
+/* TIFR PH: Framed Academic Dossier (.cT) */
+.cT{background:var(--paper);color:var(--ink);padding:8mm;display:flex}
+.cT .t-frame{flex:1;border:.55mm solid var(--acc);outline:.2mm solid var(--tint);outline-offset:-2.2mm;display:flex;flex-direction:column;background:var(--paper)}
+.cT .t-ribbon{background:var(--acc-2);color:#fff;padding:4mm 10mm;display:flex;align-items:center;justify-content:space-between}
+.cT .t-ribbon .ed{font-size:8.2pt;opacity:.88;letter-spacing:.04em}
+.cT .t-body{flex:1;padding:10mm 12mm 10mm;display:flex;flex-direction:column}
+.cT .t-head{display:flex;align-items:center;gap:6mm;margin-top:5mm}
+.cT .t-seal{flex:none;width:22mm;height:22mm;border-radius:50%;background:var(--acc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 1.4mm var(--acc-soft)}
+.cT .t-seal span{font-size:6.8pt;font-weight:800;letter-spacing:.14em;opacity:.85}.cT .t-seal b{font:800 22pt/1 var(--serif)}
+.cT .eyebrow{color:var(--acc);font-size:9pt}.cT h1{font-size:38pt;color:var(--acc-2);margin:2mm 0 1.5mm;line-height:1.04}
+.cT h1.long{font-size:30pt}.cT h1.xl{font-size:25pt}.cT .sub{font-size:10.8pt;color:var(--muted)}
+.cT .t-div{height:.6mm;background:linear-gradient(to right,var(--acc) 0 42mm,var(--line) 42mm 100%);margin:6mm 0 5mm}
+.cT .lede{font-size:10.3pt;margin:0 0 6mm;color:var(--ink)}
+.cT .lh{color:var(--acc)}.cT .inside{margin-bottom:2mm}
+.cT .inside li{--rule:var(--line);padding:1.6mm 0;font-size:9.5pt}.cT .inside.c2 li{font-size:8.7pt;padding:1.35mm 0}.cT .inside .n{color:var(--acc)}
+.cT .how{margin:2mm 0 0}.cT .how .lh{margin-bottom:2.5mm}.cT .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;counter-reset:s}
+.cT .how li{counter-increment:s;font-size:8.3pt;line-height:1.35;color:var(--muted)}
+.cT .how li:before{content:counter(s);display:grid;place-items:center;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--acc-2);color:#fff;font-weight:700;font-size:8pt;margin-bottom:1.4mm}
+.cT .how b{display:block;color:var(--ink);font-size:9pt;margin-bottom:.4mm}
+.cT .legend{color:var(--ink);margin-top:auto;padding-top:3.5mm;border-top:.25mm solid var(--line)}.cT .fine{margin-top:3mm;color:var(--muted)}
 `
