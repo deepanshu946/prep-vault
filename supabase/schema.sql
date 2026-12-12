@@ -156,3 +156,34 @@ create table if not exists exam_live (
 alter table exam_live enable row level security;
 drop policy if exists "public read" on exam_live;
 create policy "public read" on exam_live for select using (true);
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- Cookieless aggregate campaign visit counts (written and read only by the Worker, web/worker/index.ts).
+-- Zero PII, zero cookies, zero user IDs: only daily aggregate counts by UTM tag and landing path.
+create table if not exists utm_daily (
+  day          date   not null default current_date,
+  utm_source   text   not null default '',
+  utm_medium   text   not null default '',
+  utm_campaign text   not null default '',
+  utm_content  text   not null default '',
+  landing_path text   not null default '/',
+  hits         bigint not null default 1,
+  primary key (day, utm_source, utm_medium, utm_campaign, utm_content, landing_path)
+);
+alter table utm_daily enable row level security;
+revoke all on utm_daily from anon, authenticated;
+
+create or replace function record_utm_hit(
+  p_source text,
+  p_medium text default '',
+  p_campaign text default '',
+  p_content text default '',
+  p_path text default '/'
+) returns void language sql security definer set search_path = public as $$
+  insert into utm_daily (day, utm_source, utm_medium, utm_campaign, utm_content, landing_path, hits)
+  values (current_date, coalesce(p_source, ''), coalesce(p_medium, ''), coalesce(p_campaign, ''), coalesce(p_content, ''), coalesce(p_path, '/'), 1)
+  on conflict (day, utm_source, utm_medium, utm_campaign, utm_content, landing_path)
+  do update set hits = utm_daily.hits + 1;
+$$;
+revoke execute on function record_utm_hit(text, text, text, text, text) from public, anon, authenticated;
+grant execute on function record_utm_hit(text, text, text, text, text) to service_role;

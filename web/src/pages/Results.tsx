@@ -3,6 +3,7 @@ import { CountUp } from '../components/CountUp'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useApp } from '../state'
 import { Question } from '../components/Question'
+import { ShareCard } from '../components/ShareCard'
 import { Loading } from '../components/ui'
 import { chapterOf, loadFile, loadTestDoc, mockPath, plain, sourceTag } from '../lib/content'
 import { KIND_LABEL, newSession, retryRun } from '../lib/customTest'
@@ -96,6 +97,14 @@ export function Results() {
           <div><div className="v">{total.unattempted}</div><div className="l">left unattempted</div></div>
         </div>
       </div>
+
+      <ShareCard
+        title="Challenge a friend"
+        subtitle="Share your score and invite a study partner to try this exam on Prep Vault."
+        text={`I just scored ${total.score.toFixed(1)}/${total.max} (${total.attempted ? Math.round((100 * total.correct) / total.attempted) : 0}% accuracy) on ${s.title} on Prep Vault! Try the free preview:`}
+        path={s.custom ? `/exams/${s.exam}` : mockPath(s)}
+        campaign="result-share"
+      />
 
       {missing > 0 && <div className="note warn" role="status">{missing} question{missing === 1 ? ' was' : 's were'} removed from the question bank after you took this test, so {missing === 1 ? 'it is' : 'they are'} not shown or scored here.</div>}
       <div className="card pad">

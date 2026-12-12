@@ -7,6 +7,7 @@ import { useApp, useFocus } from '../state'
 import { StudySwitch } from '../components/StudySwitch'
 import { useReveal } from '../lib/useInView'
 import { ErrorState, Loading, shortName } from '../components/ui'
+import { ShareCard } from '../components/ShareCard'
 import { get } from '../lib/content'
 import { fetchLearn } from '../lib/learn'
 import {
@@ -312,6 +313,13 @@ export function AnalysisExam() {
 
         </>
       )}
+      <ShareCard
+        title={`Share ${name} analysis`}
+        subtitle="Send this chapter weightage & PYQ trend breakdown to your study group."
+        text={`Data-backed ${name} PYQ weightage & high-yield chapter breakdown (free on Prep Vault):`}
+        path={`/analysis/${exam}${subject ? `/${subject}` : ''}`}
+        campaign="analysis-share"
+      />
       <Basis d={doc} />
     </div>
   )

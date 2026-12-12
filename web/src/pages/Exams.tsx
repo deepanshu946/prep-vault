@@ -10,6 +10,7 @@ import { useExamLive } from '../lib/useExamLive'
 import { ApplySection, CounsellingSection, DatesSection, ExamHero, GuidesSection, PatternSection, Points, PrepareSection, Steps, RelatedChips, ResultsSection, Section, SectionBar, SideCard, SyllabusSection, TrendsSection, hasApply } from '../components/ExamSections'
 import { weightage } from '../lib/examFacts'
 import { Catalog } from '../components/Catalog'
+import { ShareCard } from '../components/ShareCard'
 import { paperTitle } from '../lib/content'
 import { onTrial, trialDaysLeft } from '../lib/paywall'
 import { examFaq } from '../lib/examFaq'
@@ -160,6 +161,13 @@ export function ExamDetail() {
           )}
 
           {!!info.related?.some((r) => names[r]) && <RelatedChips ids={info.related} names={names} />}
+          <ShareCard
+            title={`Share ${info.name} with a friend`}
+            subtitle="Syllabus, exam pattern, past papers & chapter-wise practice in one place."
+            text={liveP ? `${info.name} past papers, CBT mocks and chapter-wise practice with solutions on Prep Vault (free preview + 7-day trial):` : `${info.name} syllabus, exam pattern, eligibility and key dates on Prep Vault:`}
+            path={`/exams/${id}`}
+            campaign="exam-share"
+          />
         </div>
 
         <SideCard info={info} p={p} now={now} legacyNext={legacyNext ? { label: legacyNext.label, date: legacyNext.date, ts: legacyNext.ts, upcoming: legacyNext.upcoming } : null} />

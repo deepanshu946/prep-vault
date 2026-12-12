@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { createHmac } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import worker, { PACK_PRICE_INR, captured, contentArgs, hmacOk, packFromBody, type Env } from './index'
+import worker, { PACK_PRICE_INR, captured, contentArgs, hmacOk, packFromBody, utmArgs, type Env } from './index'
 
 const env: Env = {
   ASSETS: { fetch: async () => new Response('{}') }, FIREBASE_PROJECT_ID: 'p', SUPABASE_URL: 'https://sb.test', SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_x',
@@ -173,5 +173,24 @@ describe('api', () => {
     const calls = fakeSupabase()
     expect((await worker.fetch(hook({ event: 'payment.failed', payload: {} }), env)).status).toBe(200)
     expect(calls).toEqual([])
+  })
+  it('utmArgs: sanitizes tags and rejects missing/unsafe sources', () => {
+    expect(utmArgs({ source: 'telegram', medium: 'social', campaign: 'dec26', content: 'd01a', path: '/exams/jee_main?x=1' }))
+      .toEqual({ p_source: 'telegram', p_medium: 'social', p_campaign: 'dec26', p_content: 'd01a', p_path: '/exams/jee_main' })
+    expect(utmArgs({ source: '' })).toBeNull()
+    expect(utmArgs({ source: 'bad space!' })).toBeNull()
+    expect(utmArgs({ source: 'youtube', path: 'not-a-path' })).toEqual({ p_source: 'youtube', p_medium: '', p_campaign: '', p_content: '', p_path: '/' })
+  })
+  it('utm: public aggregate counter works without sign-in; utm-stats requires admin', async () => {
+    const calls = fakeSupabase()
+    const bad = await worker.fetch(new Request('https://site.test/api/utm', { method: 'POST', body: '{}' }), env)
+    expect(bad.status).toBe(400)
+    const ok = await worker.fetch(new Request('https://site.test/api/utm', {
+      method: 'POST',
+      body: JSON.stringify({ source: 'pinterest', medium: 'social', campaign: 'dec26', content: 'pin1', path: '/learn/jee_main' }),
+    }), env)
+    expect(ok.status).toBe(200)
+    expect(calls).toEqual(['POST rpc/record_utm_hit'])
+    expect((await worker.fetch(new Request('https://site.test/api/utm-stats'), env)).status).toBe(401)
   })
 })

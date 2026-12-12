@@ -6,6 +6,7 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { ErrorState, Loading, examSections, shortName } from '../components/ui'
+import { ShareCard } from '../components/ShareCard'
 import { chapterMatch, examNeighbours, fetchLearn, fmtBytes, learnSections, learnUrl, neighbours, readResume, saveResume, sheetFileName, type LearnChapter, type LearnManifest, type LearnSection } from '../lib/learn'
 
 const SheetReader = lazy(() => import('../components/SheetReader'))
@@ -213,6 +214,14 @@ export function LearnView() {
           )}
         />
       </Suspense>
+
+      <ShareCard
+        title={`Share ${ch.name} cheat sheet`}
+        subtitle="Free PDF with formulas, concepts & worked examples — no sign-in required."
+        text={`Free ${name} cheat sheet PDF for ${ch.name} (${sheet.pages} pages, ${sheet.formulas} formulas) on Prep Vault:`}
+        path={`/learn/${d.exam}/${subject}/${chapter}`}
+        campaign="learn-share"
+      />
     </div>
   )
 }

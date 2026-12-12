@@ -11,6 +11,8 @@
  *   POST /api/checkout {exams}   -> creates a Razorpay order for a pack of 1, 2 or 4 exams, price set here ({exam} = a pack of one)
  *   POST /api/verify {...}       -> checks Razorpay's signature for the payment the browser just made, grants the exam
  *   POST /api/razorpay-webhook   -> same grant, straight from Razorpay (covers a closed tab)
+ *   POST /api/utm                -> cookieless aggregate UTM visit counter (zero PII/cookies)
+ *   GET  /api/utm-stats          -> admin-only daily UTM visit counts
  */
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 import { sumCounts } from '../src/lib/counts'
@@ -253,17 +255,51 @@ async function publicContent(url: URL, env: Env, ctx?: Ctx) {
   return res
 }
 
+/** Sanitizes a cookieless UTM beacon payload; returns null if source is missing or invalid. */
+export function utmArgs(b: Record<string, unknown>): { p_source: string; p_medium: string; p_campaign: string; p_content: string; p_path: string } | null {
+  const clean = (v: unknown, def = '') => {
+    if (typeof v !== 'string') return def
+    const s = v.trim().slice(0, 80)
+    return /^[a-zA-Z0-9_./:-]+$/.test(s) ? s : def
+  }
+  const p_source = clean(b.source)
+  if (!p_source) return null
+  const rawPath = typeof b.path === 'string' && b.path.startsWith('/') ? b.path.split('?')[0].slice(0, 80) : '/'
+  const p_path = /^\/[a-zA-Z0-9_./-]*$/.test(rawPath) ? rawPath : '/'
+  return { p_source, p_medium: clean(b.medium), p_campaign: clean(b.campaign), p_content: clean(b.content), p_path }
+}
+
+async function utmHit(req: Request, env: Env, ctx?: Ctx) {
+  const b = (await req.json().catch(() => null)) as Record<string, unknown> | null
+  const args = b ? utmArgs(b) : null
+  if (!args) return json({ error: 'Bad request.' }, 400)
+  const p = write(env, 'rpc/record_utm_hit', 'POST', args).catch((e) => console.error('utm hit', (e as Error)?.message ?? e))
+  if (ctx) ctx.waitUntil(p)
+  else await p
+  return json({ ok: true })
+}
+
+async function utmStats(env: Env, who: Who) {
+  if (!who.admin) return json({ error: 'Forbidden.' }, 403)
+  const rows = await read<{ day: string; utm_source: string; utm_medium: string; utm_campaign: string; utm_content: string; landing_path: string; hits: number }>(
+    env, 'utm_daily?order=day.desc,hits.desc&limit=500',
+  )
+  return json({ rows })
+}
+
 export default {
   async fetch(req: Request, env: Env, ctx?: Ctx): Promise<Response> {
     const url = new URL(req.url), { pathname } = url
     try {
       if (pathname === '/api/razorpay-webhook' && req.method === 'POST') return await webhook(req, env)
-      const route = { '/api/me': 'GET', '/api/purchases': 'GET', '/api/content': 'GET', '/api/public-content': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST' }[pathname]
+      const route = { '/api/me': 'GET', '/api/purchases': 'GET', '/api/content': 'GET', '/api/public-content': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST', '/api/utm': 'POST', '/api/utm-stats': 'GET' }[pathname]
       if (!route) return json({ error: 'Not found.' }, 404)
       if (req.method !== route) return json({ error: 'Method not allowed.' }, 405)
       if (pathname === '/api/public-content') return await publicContent(url, env, ctx)
+      if (pathname === '/api/utm') return await utmHit(req, env, ctx)
       const who = await whoIs(req, env)
       if (!who) return json({ error: 'Sign in first.' }, 401)
+      if (pathname === '/api/utm-stats') return await utmStats(env, who)
       if (pathname === '/api/content') return await content(url, env, who)
       if (pathname === '/api/purchases') return await purchases(env, who)
       return pathname === '/api/me' ? await me(env, who) : pathname === '/api/checkout' ? await checkout(req, env, who) : await verify(req, env, who)

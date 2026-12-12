@@ -53,6 +53,7 @@ export function App() {
     <AppProvider>
       <BrowserRouter>
         <RouteSeo />
+        <UtmBeacon />
         <ErrorBoundary>
         <Suspense fallback={<Loading />}>
         <Routes>
@@ -112,6 +113,34 @@ export function App() {
       </BrowserRouter>
     </AppProvider>
   )
+}
+
+/** Records a single cookieless aggregate UTM visit when a visitor arrives from a campaign link (?utm_source=...). Zero cookies or PII. */
+function UtmBeacon() {
+  const { pathname, search } = useLocation()
+  useEffect(() => {
+    const sp = new URLSearchParams(search)
+    const source = sp.get('utm_source') ?? sp.get('ref')
+    if (!source) return
+    try {
+      const key = `pv:utm:${source}:${sp.get('utm_content') ?? ''}`
+      if (sessionStorage.getItem(key)) return
+      sessionStorage.setItem(key, '1')
+    } catch {
+      // ignore storage errors
+    }
+    const payload = JSON.stringify({
+      source,
+      medium: sp.get('utm_medium') ?? '',
+      campaign: sp.get('utm_campaign') ?? '',
+      content: sp.get('utm_content') ?? '',
+      path: pathname,
+    })
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/utm', new Blob([payload], { type: 'application/json' }))
+    else fetch('/api/utm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {})
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return null
 }
 
 /** A new page opens at its top, not wherever the last one was scrolled to. Only the path counts: ?q= and filter changes inside a page keep their place.
