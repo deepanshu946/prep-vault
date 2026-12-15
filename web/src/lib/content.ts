@@ -4,11 +4,10 @@ import type { ExamLive } from './exams'
 import type { ContentFile,ContentIndex, CustomRun, Kind, Meta, PoolFile, Question, TestFile } from './types'
 
 const env = import.meta.env
-/** 'supabase': questions from Supabase, images from R2 (see tools/publish_supabase.py). Default: static files under /content. */
-const SB = env.VITE_CONTENT_SOURCE === 'supabase'
+/** 'supabase' | 'db': questions from Turso via Worker (/api/*), images from CloudFront (see tools/publish_db.py). Default: static files under /content. */
+const SB = env.VITE_CONTENT_SOURCE === 'supabase' || env.VITE_CONTENT_SOURCE === 'db'
 /** True when questions come from the database (so a chapter can be read a page at a time, and a list row has no written solution yet). */
 export const FROM_DB = SB
-const KEY = String(env.VITE_SUPABASE_ANON_KEY ?? '')
 const IMG = String(env.VITE_IMG_BASE ?? '').replace(/\/$/, '')
 
 const cache = new Map<string, Promise<any>>()
@@ -43,55 +42,49 @@ async function paged<T>(urlAt: (offset: number) => string, headers: () => Promis
     if (pages.some((p) => p.length < PAGE)) return out
   }
 }
-const anonHeaders = async (): Promise<HeadersInit> => (KEY.startsWith('eyJ') ? { apikey: KEY, Authorization: `Bearer ${KEY}` } : { apikey: KEY }) // new sb_publishable_ keys are apikey-only
-/** All rows of a Supabase REST query with the public key. `query` must include an `order`. */
-const rows = <T,>(query: string) => paged<T>((o) => `${env.VITE_SUPABASE_URL}/rest/v1/${query}&limit=1000&offset=${o}`, anonHeaders)
 const eq = encodeURIComponent
+const okJson = async <T>(r: Response): Promise<T> => { if (!r.ok) throw new Error(`Could not load (${r.status})`); return r.json() }
 
-/** Who is reading. Signed-in viewers go through the Worker (/api/content), which knows what they unlocked; guests read the public
- * view `questions_public`, where everything they have not unlocked is a stub (`locked: true`, no stem/options/answer). Set by state.tsx
- * before any content loads; switching clears the cache so an upgrade (trial started, exam bought) refetches. */
+/** Who is reading. Signed-in viewers go through /api/content with their token; guests go through edge-cached /api/public-content,
+ * where everything they have not unlocked is a stub (`locked: true`, no stem/options/answer). Set by state.tsx before any content loads. */
 let token: (() => Promise<string | null>) | null = null
 export function setContentAuth(getToken: (() => Promise<string | null>) | null) { token = getToken; cache.clear() }
-/** Forget every loaded chapter/paper: what a viewer may see just changed (bought an exam, trial started), so a chapter fetched
- * as locked stubs must be fetched again. */
 export const clearContentCache = () => cache.clear()
 
 type Where = { file: string } | { subject: string; chapter: string } | { id: string } | { ids: string[] }
-const publicFilter = (w: Where) => ('file' in w ? `file=eq.${eq(w.file)}` : 'ids' in w ? `id=in.(${w.ids.map((i) => eq(`"${i}"`)).join(',')})` : 'id' in w ? `id=eq.${eq(w.id)}` : `live=eq.true&subject=eq.${eq(w.subject)}&chapter=eq.${eq(w.chapter)}`)
 async function questionDocs(w: Where): Promise<Question[]> {
   const t = token
+  const qs = new URLSearchParams('ids' in w ? { ids: w.ids.join(',') } : w)
   const got = t
-    ? await paged<{ doc: Question }>((o) => `/api/content?${new URLSearchParams({ ...('ids' in w ? { ids: w.ids.join(',') } : w), offset: String(o) })}`, async () => ({ Authorization: `Bearer ${await t()}` }))
-    : await rows<{ doc: Question }>(`questions_public?select=doc&${publicFilter(w)}&order=seq`)
+    ? await paged<{ doc: Question }>((o) => `/api/content?${qs}&offset=${o}`, async () => ({ Authorization: `Bearer ${await t()}` }))
+    : await paged<{ doc: Question }>((o) => `/api/public-content?${qs}&offset=${o}`, async () => ({}))
   return got.map((r) => r.doc)
 }
-/** The live overlay for one exam (dates, status, notices), or null when there is none or it cannot be fetched: callers then use the exam file's own timeline.
- * Supabase `exam_live` is the fresh copy (public read, updated by tools/publish_exam_live.py without a deploy); the static /content/live file is the
- * snapshot from the last deploy. Never throws, so a Supabase outage cannot break an exam page. */
+
 export const loadExamLive = (exam: string): Promise<ExamLive | null> => cached(`live:${exam}`, async () => {
   if (SB) {
     try {
-      const [row] = await rows<{ doc: ExamLive }>(`exam_live?select=doc&exam=eq.${eq(exam)}&order=exam`)
+      const [row] = await okJson<{ exam: string; doc: ExamLive }[]>(await fetch(`/api/exam-live?exam=${eq(exam)}`))
       if (row) return row.doc
     } catch { /* fall through to the snapshot */ }
   }
   return get<ExamLive>(`live/${exam}.json`).catch(() => null)
 })
 
-/** Every exam's live overlay at once, exam id -> overlay: what the home page and the catalog use. The copy shipped with the deploy is the base and Supabase rows
- * (one request) replace it exam by exam, so a half-published table cannot hide an exam. Never throws: nothing loaded is an empty object. */
 export const loadAllLive = (): Promise<Record<string, ExamLive>> => cached('live:all', async () => {
   const snapshot = await get<Record<string, ExamLive>>('live/_all.json').catch(() => ({}) as Record<string, ExamLive>)
   if (!SB) return snapshot
   try {
-    const r = await rows<{ exam: string; doc: ExamLive }>('exam_live?select=exam,doc&order=exam')
+    const r = await okJson<{ exam: string; doc: ExamLive }[]>(await fetch('/api/exam-live'))
     return { ...snapshot, ...Object.fromEntries(r.map((x) => [x.exam, x.doc])) }
   } catch { return snapshot }
 })
 
-/** file -> meta for every paper (a couple hundred small rows, fetched once). */
-const metas = () => cached('sb:metas', async () => Object.fromEntries((await rows<{ file: string; meta: Meta }>('papers?select=file,meta&order=file')).map((r) => [r.file, r.meta])))
+/** file -> meta for every paper (fetched once, edge-cached at /api/papers). */
+const metas = () => cached('db:metas', async () => {
+  const r = await okJson<{ file: string; meta: Meta }[]>(await fetch('/api/papers'))
+  return Object.fromEntries(r.map((x) => [x.file, x.meta]))
+})
 
 /** `counts` is not in the file (it is the sum of `counts_by`, see counts.ts): it is rebuilt once, on the cached object. */
 export const loadIndex = () => get<ContentIndex>('index.json').then((i) => { i.counts ??= sumCounts(i.counts_by); return i })
@@ -140,12 +133,7 @@ async function chapterPage(subject: string, chapter: string, after: number, limi
   if (o.kind) p.set('kind', o.kind)
   const json = async (r: Response) => { if (!r.ok) throw new Error(`Could not load questions (${r.status})`); return r.json() }
   if (t) return json(await fetch(`/api/content?${p}`, { headers: { Authorization: `Bearer ${await t()}` } }))
-  try { return await json(await fetch(`/api/public-content?${p}`)) } catch { /* no Worker here: read the public view directly */ }
-  const q = [`select=doc,seq`, `live=eq.true`, `subject=eq.${eq(subject)}`, `chapter=eq.${eq(chapter)}`, `seq=gt.${after}`, `order=seq`, `limit=${limit}`]
-  if (o.sub?.length) q.push(`subtopic=in.(${o.sub.map((s) => eq(`"${s}"`)).join(',')})`)
-  if (o.exams?.length) q.push(`exams=ov.${eq(`{${o.exams.join(',')}}`)}`)
-  if (o.kind) q.push(`file=${o.kind === 'pyq' ? '' : 'not.'}like.pyq/*`)
-  return json(await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/questions_public_list?${q.join('&')}`, { headers: await anonHeaders() }))
+  return json(await fetch(`/api/public-content?${p}`))
 }
 
 /** The questions of these chapters in order (chapter by chapter), a page at a time. Students work through a list from the top, so the first

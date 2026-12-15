@@ -13,7 +13,7 @@ const DST = path.resolve(import.meta.dirname, '../public/content')
 // build that never saw the dashboard's variables (PR previews did not) is still the small one. `npm run dev` stays on static files.
 const fromFile = () => { try { return fs.readFileSync(path.resolve(import.meta.dirname, '../.env.production'), 'utf8').match(/^VITE_CONTENT_SOURCE=(.*)$/m)?.[1].trim() } catch { return undefined } }
 const SOURCE = process.env.VITE_CONTENT_SOURCE ?? (process.argv.includes('--production') ? fromFile() : undefined)
-const SLIM = SOURCE === 'supabase'
+const SLIM = SOURCE === 'supabase' || SOURCE === 'db'
 fs.rmSync(DST, { recursive: true, force: true })
 const PRIVATE = ['sources.json', 'reviews.json', 'review_queue.json', 'corrections.json']
 const HEAVY = ['img', 'pyq', 'bank']

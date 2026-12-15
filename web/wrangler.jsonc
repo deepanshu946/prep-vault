@@ -5,8 +5,8 @@
   //
   // worker/index.ts serves /api/* (payments, trial, gated content); every other path is the static site below.
   // Its settings are NOT in this file: set them in the dashboard (Worker -> Settings -> Variables and Secrets), or `npx wrangler secret put NAME`:
-  //   variables: FIREBASE_PROJECT_ID, SUPABASE_URL, RAZORPAY_KEY_ID
-  //   secrets:   SUPABASE_SERVICE_ROLE_KEY, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
+  //   variables: FIREBASE_PROJECT_ID, RAZORPAY_KEY_ID
+  //   secrets:   TURSO_DATABASE_URL, TURSO_AUTH_TOKEN, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
   // Local: copy web/.dev.vars.example to web/.dev.vars, run `npx wrangler dev` next to `npm run dev` (vite proxies /api to it).
   // keep_vars: without it, every `wrangler deploy` (i.e. every Workers Builds run) replaces the dashboard's plain-text variables with the
   // ones in this file, which has none, so FIREBASE_PROJECT_ID / SUPABASE_URL / RAZORPAY_KEY_ID would vanish after each merge (secrets survive).

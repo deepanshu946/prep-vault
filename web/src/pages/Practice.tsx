@@ -391,14 +391,13 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
   const needle = f.find.trim().toLowerCase()
 
   // ---- how the list is read ----
-  // A list opens with its first page and gets the next one as the student nears the end; the server narrows it by chapter, subtopic, exam and kind.
-  // Whatever only the browser can work out (the student's own history, question text: status, attempts, tags, search, sort, year, type, verified), a
-  // question opened by link that is not on a loaded page yet, or several exams at once, reads the whole scope instead, a page at a time in the background.
+  // A list opens with its first page (50 slim rows) and gets the next one via "Load 50 more" or scrolling; the server narrows by chapter, subtopic, exam and kind.
+  // Only browser-only filters (status, attempts, tags, search, sort, year, type, verified) or a deep-linked question not yet loaded fetch the rest.
   const scopeExam = scope.length === 1 ? scope[0] : null
   const serverSub = multi ? [] : f.sub
   const clientFilter = f.status !== 'all' || f.sort !== 'default' || f.verified || !!(f.att.length || f.tag.length || f.yr.length || f.type.length || needle || (multi && f.sub.length))
   const deepLink = !!f.q && !!qs && !done && !qs.some((x) => x.id === f.q)
-  const needAll = !scopeExam || clientFilter || deepLink
+  const needAll = clientFilter || deepLink
   const feedChs = useMemo(() => (f.ch.length ? chs.filter((c) => f.ch.includes(`${c.subject}/${c.ch.id}`)) : chs).filter((c) => index && Object.values(index.counts).some((n) => n[`${c.subject}/${c.ch.id}`])), [index, chs, f.ch.join()])
   const feedKey = `${feedChs.map((c) => `${c.subject}/${c.ch.id}`).join()}|${scope.join()}|${kind ?? ''}|${serverSub.join()}`
   const pull = (n: number) => {
@@ -714,8 +713,8 @@ export function Practice({ kind: kindProp }: { kind?: Kind }) {
           {(list.length > shown.length || (!done && !needAll && !err)) && (
             <div className="qlist-more" ref={moreRef}>
               <div className="qlist-more-info">
-                <span className="mono muted">{shown.length} of {listN(list.length).toLocaleString()}{!done && needAll ? '+' : ''}</span>
-                <Bar v={(100 * shown.length) / Math.max(1, listN(list.length))} />
+                <span className="mono muted">{shown.length} of {listN(list.length).toLocaleString()}{!done && (needAll || !counts) ? '+' : ''}</span>
+                {(counts || done) && <Bar v={(100 * shown.length) / Math.max(1, listN(list.length))} />}
               </div>
               <button className="btn sm" onClick={() => { setVisible((v) => v + PAGE_SIZE); pull(PAGE_SIZE) }}>Load {PAGE_SIZE} more</button>
             </div>

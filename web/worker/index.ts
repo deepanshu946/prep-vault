@@ -1,14 +1,16 @@
 /**
  * Cloudflare Worker in front of the static site (wrangler.jsonc: only /api/* reaches it, everything else is the SPA).
  * The browser is never trusted for access: this is the one place that knows who paid, who is on a trial, and what
- * a viewer may read. State lives in Supabase (tables in supabase/schema.sql, service-role key only); identity comes
- * from verifying the Firebase ID token the browser sends.
+ * a viewer may read. State and content live in Turso libSQL (db/schema.sql); identity comes from verifying the
+ * Firebase ID token the browser sends.
  *
+ *   GET  /api/papers             -> edge-cached paper metadata [{ file, meta }]
+ *   GET  /api/exam-live          -> edge-cached live exam overlays [{ exam, doc }]
  *   GET  /api/me                 -> { exams, trialEndsAt }  (starts the trial on a verified account's first call)
  *   GET  /api/content?...        -> questions as this viewer may see them (locked ones as stubs); signed-in viewers only
- *   GET  /api/public-content?... -> a chapter page as a GUEST sees it (locked stubs + free questions): identical for everyone, so cached at the edge
+ *   GET  /api/public-content?... -> questions as a GUEST sees them (locked stubs + free preview): edge-cached
  *   GET  /api/purchases          -> the signed-in user's own paid orders (for the receipts page)
- *   POST /api/checkout {exams}   -> creates a Razorpay order for a pack of 1, 2 or 4 exams, price set here ({exam} = a pack of one)
+ *   POST /api/checkout {exams}   -> creates a Razorpay order for a pack of 1, 2 or 4 exams, price set here
  *   POST /api/verify {...}       -> checks Razorpay's signature for the payment the browser just made, grants the exam
  *   POST /api/razorpay-webhook   -> same grant, straight from Razorpay (covers a closed tab)
  *   POST /api/utm                -> cookieless aggregate UTM visit counter (zero PII/cookies)
@@ -16,12 +18,14 @@
  */
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 import { sumCounts } from '../src/lib/counts'
+import {
+  buildContentStmt, execTx, formatContentRows, pipeline, query,
+  type DbEnv, type RawContentRow,
+} from './db'
 
-export interface Env {
+export interface Env extends DbEnv {
   ASSETS: { fetch(r: Request): Promise<Response> }
   FIREBASE_PROJECT_ID: string
-  SUPABASE_URL: string
-  SUPABASE_SERVICE_ROLE_KEY: string
   RAZORPAY_KEY_ID: string
   RAZORPAY_KEY_SECRET: string
   RAZORPAY_WEBHOOK_SECRET: string
@@ -61,21 +65,6 @@ async function whoIs(req: Request, env: Env): Promise<Who | null> {
   }
 }
 
-// ---------------- Supabase (PostgREST, service role) ----------------
-const headers = (env: Env, extra: Record<string, string> = {}) => {
-  const k = env.SUPABASE_SERVICE_ROLE_KEY // new sb_secret_ keys are apikey-only, legacy JWT keys also go in Authorization
-  return { apikey: k, ...(k.startsWith('eyJ') ? { Authorization: `Bearer ${k}` } : {}), 'Content-Type': 'application/json', ...extra }
-}
-async function read<T>(env: Env, path: string): Promise<T[]> {
-  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { headers: headers(env) })
-  if (!r.ok) throw new Error(`Supabase read ${path.split('?')[0]} failed (${r.status})`)
-  return r.json()
-}
-async function write(env: Env, path: string, method: 'POST' | 'PATCH', body: unknown, prefer = 'return=minimal') {
-  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { method, headers: headers(env, { Prefer: prefer }), body: JSON.stringify(body) })
-  if (!r.ok) throw new Error(`Supabase write ${path.split('?')[0]} failed (${r.status})`)
-}
-
 // ---------------- Razorpay ----------------
 const hex = (s: string) => Uint8Array.from(s.match(/../g)?.map((b) => parseInt(b, 16)) ?? [])
 /** Constant-time HMAC-SHA256 check of a hex signature (crypto.subtle.verify compares in constant time). */
@@ -85,9 +74,7 @@ export async function hmacOk(secret: string, message: string, signatureHex: stri
   return crypto.subtle.verify('HMAC', key, hex(signatureHex), new TextEncoder().encode(message))
 }
 
-/** Asks Razorpay itself (not the browser) whether this payment is real, for this order and amount, and has the money collected.
- * A payment that is only "authorized" (the dashboard's capture setting is manual, or delayed) is captured here, so access never
- * depends on that setting. The HMAC alone proves Razorpay issued the ids, not that the amount is right or the money moved. */
+/** Asks Razorpay itself (not the browser) whether this payment is real, for this order and amount, and has the money collected. */
 export async function captured(env: Env, paymentId: string, orderId: string, amount: number): Promise<boolean> {
   const h = { Authorization: `Basic ${btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`)}`, 'Content-Type': 'application/json' }
   const call = async (path: string, init?: RequestInit) => (await fetch(`https://api.razorpay.com/v1/payments/${eq(paymentId)}${path}`, { ...init, headers: h })).json() as Promise<{ status?: string; order_id?: string; amount?: number; currency?: string }>
@@ -97,45 +84,87 @@ export async function captured(env: Env, paymentId: string, orderId: string, amo
   return p.status === 'captured'
 }
 
-/** Marks an order paid and gives its user every exam in the pack (`payments.exam` holds them comma-joined). Safe to run twice (verify and webhook both call it).
- * `uid`: when set, the order must belong to that user. `amount`: when set, must equal what we asked for.
- * `confirm`: ask Razorpay whether the money is really collected first (the browser path; the webhook already says so). */
+/** Marks an order paid and gives its user every exam in the pack (`payments.exam` holds them comma-joined). Safe to run twice (verify and webhook both call it). */
 async function grant(env: Env, orderId: string, paymentId: string, check: { uid?: string; amount?: number; confirm?: boolean } = {}): Promise<boolean> {
-  const [p] = await read<{ uid: string; exam: string; amount: number }>(env, `payments?order_id=eq.${eq(orderId)}&select=uid,exam,amount`)
+  const [p] = await query<{ uid: string; exam: string; amount: number }>(env, 'SELECT uid, exam, amount FROM payments WHERE order_id = ?', [orderId])
   if (!p || (check.uid && p.uid !== check.uid) || (check.amount !== undefined && check.amount !== p.amount)) return false
   if (check.confirm && !(await captured(env, paymentId, orderId, p.amount))) return false
-  await write(env, `payments?order_id=eq.${eq(orderId)}`, 'PATCH', { status: 'paid', payment_id: paymentId })
-  await write(env, 'entitlements?on_conflict=uid,exam', 'POST', p.exam.split(',').map((exam) => ({ uid: p.uid, exam, order_id: orderId })), 'resolution=ignore-duplicates,return=minimal')
+  const exams = p.exam.split(',')
+  const ph = exams.map(() => '(?, ?, ?)').join(', ')
+  await execTx(env, [
+    { sql: "UPDATE payments SET status = 'paid', payment_id = ? WHERE order_id = ?", args: [paymentId, orderId] },
+    { sql: `INSERT OR IGNORE INTO entitlements (uid, exam, order_id) VALUES ${ph}`, args: exams.flatMap((exam) => [p.uid, exam, orderId]) },
+  ])
   return true
 }
 
-// Exams that can be sold: in the catalog AND with at least one question. Same index.json the site ships, so /api/checkout can't be asked
-// to take money for an exam that doesn't exist or is still empty (the catalog lists exams whose content hasn't been published yet).
+// Exams that can be sold: in the catalog AND with at least one question.
 type Counts = Record<string, Record<string, { n: number; sub: Record<string, number> }>>
 let examIds: Promise<Set<string>> | undefined
 const knownExams = (env: Env, req: Request) => (examIds ??= env.ASSETS.fetch(new Request(new URL('/content/index.json', req.url)))
   .then((r) => r.json() as Promise<{ taxonomy: { exams: Record<string, unknown> }; counts?: Counts; counts_by?: Record<string, Counts> }>)
-  .then((i) => { const counts = i.counts ?? sumCounts(i.counts_by); return new Set(Object.keys(i.taxonomy.exams).filter((e) => Object.values(counts[e] ?? {}).some((c) => c.n > 0))) }) // index.json ships counts_by only (lib/counts.ts)
+  .then((i) => { const counts = i.counts ?? sumCounts(i.counts_by); return new Set(Object.keys(i.taxonomy.exams).filter((e) => Object.values(counts[e] ?? {}).some((c) => c.n > 0))) })
   .catch((e) => { examIds = undefined; throw e }))
 
-// ---------------- routes ----------------
-async function me(env: Env, who: Who) {
-  const [trial, owned] = await Promise.all([
-    read<{ ends_at: string }>(env, `trials?uid=eq.${eq(who.uid)}&select=ends_at`),
-    read<{ exam: string }>(env, `entitlements?uid=eq.${eq(who.uid)}&select=exam`),
-  ])
-  let ends = trial[0]?.ends_at
-  if (!ends && who.verified) { // first call of a verified account: the trial starts now (ignore-duplicates: two tabs can't restart it)
-    await write(env, 'trials?on_conflict=uid', 'POST', { uid: who.uid, ends_at: new Date(Date.now() + TRIAL_DAYS * DAY).toISOString() }, 'resolution=ignore-duplicates,return=minimal')
-    ends = (await read<{ ends_at: string }>(env, `trials?uid=eq.${eq(who.uid)}&select=ends_at`))[0]?.ends_at
-  }
-  return json({ exams: owned.map((r) => r.exam), trialEndsAt: ends ? Date.parse(ends) : 0 })
+// ---------------- Edge cache helper ----------------
+export const PUBLIC_TTL = 300
+export const PUBLIC_PAPERS_TTL = 3600
+interface Ctx { waitUntil(p: Promise<unknown>): void }
+
+async function edgeCached(url: URL, ttl: number, ctx: Ctx | undefined, load: () => Promise<unknown>): Promise<Response> {
+  const edge = (globalThis as unknown as { caches?: { default: Cache } }).caches?.default
+  const sorted = new URLSearchParams([...url.searchParams].sort())
+  const qs = sorted.toString()
+  const key = new Request(`${url.origin}${url.pathname}${qs ? `?${qs}` : ''}`)
+  const hit = await edge?.match(key)
+  if (hit) return hit
+  const data = await load()
+  const res = Response.json(data, { headers: { 'Cache-Control': `public, max-age=${ttl}` } })
+  if (edge) ctx?.waitUntil(edge.put(key, res.clone()))
+  return res
 }
 
-/** This user's paid orders, newest first. `payments.created_at` is when the order was opened (there is no separate paid-at column), seconds to minutes before payment. */
+// ---------------- routes ----------------
+async function papersRoute(url: URL, env: Env, ctx?: Ctx) {
+  return edgeCached(url, PUBLIC_PAPERS_TTL, ctx, async () => {
+    const rows = await query<{ file: string; meta: string }>(env, 'SELECT file, meta FROM papers ORDER BY file')
+    return rows.map((r) => ({ file: r.file, meta: JSON.parse(r.meta) }))
+  })
+}
+
+async function examLiveRoute(url: URL, env: Env, ctx?: Ctx) {
+  const exam = url.searchParams.get('exam')
+  return edgeCached(url, PUBLIC_TTL, ctx, async () => {
+    const rows = exam
+      ? await query<{ exam: string; doc: string }>(env, 'SELECT exam, doc FROM exam_live WHERE exam = ?', [exam])
+      : await query<{ exam: string; doc: string }>(env, 'SELECT exam, doc FROM exam_live ORDER BY exam')
+    return rows.map((r) => ({ exam: r.exam, doc: JSON.parse(r.doc) }))
+  })
+}
+
+async function me(env: Env, who: Who) {
+  const [trialRows, ownedRows] = await pipeline(env, [
+    { sql: 'SELECT ends_at FROM trials WHERE uid = ?', args: [who.uid] },
+    { sql: 'SELECT exam FROM entitlements WHERE uid = ?', args: [who.uid] },
+  ])
+  let ends = (trialRows[0] as { ends_at?: string } | undefined)?.ends_at
+  if (!ends && who.verified) {
+    const newEnds = new Date(Date.now() + TRIAL_DAYS * DAY).toISOString()
+    const [, after] = await pipeline(env, [
+      { sql: 'INSERT OR IGNORE INTO trials (uid, ends_at) VALUES (?, ?)', args: [who.uid, newEnds] },
+      { sql: 'SELECT ends_at FROM trials WHERE uid = ?', args: [who.uid] },
+    ])
+    ends = (after[0] as { ends_at?: string } | undefined)?.ends_at
+  }
+  return json({ exams: ownedRows.map((r) => String(r.exam)), trialEndsAt: ends ? Date.parse(ends) : 0 })
+}
+
 async function purchases(env: Env, who: Who) {
-  const rows = await read<{ order_id: string; payment_id: string | null; exam: string; amount: number; created_at: string }>(env,
-    `payments?uid=eq.${eq(who.uid)}&status=eq.paid&order=created_at.desc&select=order_id,payment_id,exam,amount,created_at`)
+  const rows = await query<{ order_id: string; payment_id: string | null; exam: string; amount: number; created_at: string }>(
+    env,
+    "SELECT order_id, payment_id, exam, amount, created_at FROM payments WHERE uid = ? AND status = 'paid' ORDER BY created_at DESC",
+    [who.uid],
+  )
   return json({ purchases: rows.map((r) => ({ orderId: r.order_id, paymentId: r.payment_id, exams: r.exam.split(','), amountPaise: r.amount, at: Date.parse(r.created_at) })) })
 }
 
@@ -146,14 +175,15 @@ async function checkout(req: Request, env: Env, who: Who) {
   if (pack.length !== asked || !PACK_PRICE_INR[pack.length]) return json({ error: 'Choose 1, 2 or 4 different exams.' }, 400)
   const known = await knownExams(env, req)
   if (!pack.every((e) => known.has(e))) return json({ error: 'Unknown exam.' }, 400)
-  const owned = await read<{ exam: string }>(env, `entitlements?uid=eq.${eq(who.uid)}&exam=in.(${pack.map(eq).join(',')})&select=exam`)
-  if (owned.length) return json({ error: owned.length === pack.length && pack.length === 1 ? 'You already own this exam.' : `You already own ${owned.map((o) => o.exam).join(', ')}. Pick other exams.` }, 409)
-  // A pack is stored as its exam ids joined with commas (sorted), so one payments row = one order, whatever the pack size.
   const key = pack.join(',')
-  // Double-click / two tabs: reuse this user's unpaid order for this pack from the last 30 minutes instead of opening a second one.
-  // Razorpay refuses a second payment on an already-paid order, so two windows can never charge the same person twice.
   const since = new Date(Date.now() - 30 * 60000).toISOString()
-  const [open] = await read<{ order_id: string; amount: number }>(env, `payments?uid=eq.${eq(who.uid)}&exam=eq.${eq(key)}&status=eq.created&created_at=gte.${eq(since)}&order=created_at.desc&limit=1&select=order_id,amount`)
+  const ph = pack.map(() => '?').join(',')
+  const [owned, openRows] = await pipeline(env, [
+    { sql: `SELECT exam FROM entitlements WHERE uid = ? AND exam IN (${ph})`, args: [who.uid, ...pack] },
+    { sql: "SELECT order_id, amount FROM payments WHERE uid = ? AND exam = ? AND status = 'created' AND created_at >= ? ORDER BY created_at DESC LIMIT 1", args: [who.uid, key, since] },
+  ])
+  if (owned.length) return json({ error: owned.length === pack.length && pack.length === 1 ? 'You already own this exam.' : `You already own ${owned.map((o) => o.exam).join(', ')}. Pick other exams.` }, 409)
+  const open = openRows[0] as { order_id: string; amount: number } | undefined
   if (open) return json({ orderId: open.order_id, keyId: env.RAZORPAY_KEY_ID, amount: open.amount, currency: 'INR' })
   const r = await fetch('https://api.razorpay.com/v1/orders', {
     method: 'POST',
@@ -162,7 +192,7 @@ async function checkout(req: Request, env: Env, who: Who) {
   })
   if (!r.ok) { console.error('Razorpay order failed', r.status, await r.text()); return json({ error: 'Could not start the payment. Try again in a moment.' }, 502) }
   const order = (await r.json()) as { id: string; amount: number; currency: string }
-  await write(env, 'payments', 'POST', { order_id: order.id, uid: who.uid, exam: key, amount: order.amount })
+  await query(env, 'INSERT INTO payments (order_id, uid, exam, amount) VALUES (?, ?, ?, ?)', [order.id, who.uid, key, order.amount])
   return json({ orderId: order.id, keyId: env.RAZORPAY_KEY_ID, amount: order.amount, currency: order.currency })
 }
 
@@ -178,19 +208,13 @@ async function webhook(req: Request, env: Env) {
   if (!(await hmacOk(env.RAZORPAY_WEBHOOK_SECRET, raw, req.headers.get('X-Razorpay-Signature') ?? ''))) return json({ error: 'Bad signature.' }, 401)
   const ev = JSON.parse(raw) as { event: string; payload?: { payment?: { entity?: { id: string; order_id?: string; amount: number } } } }
   const pay = ev.payload?.payment?.entity
-  // Only captured money counts; other events (failed, refunded, ...) are acknowledged and ignored. A Supabase failure throws -> 500 -> Razorpay retries.
   if ((ev.event === 'payment.captured' || ev.event === 'order.paid') && pay?.order_id) await grant(env, pay.order_id, pay.id, { amount: pay.amount })
   return json({ ok: true })
 }
 
-/** Most question ids one `?ids=` request may carry (a full-length test is at most 180 questions). */
 export const MAX_IDS = 200
-
 type Arg = string | number | boolean | string[]
-interface Ctx { waitUntil(p: Promise<unknown>): void }
 
-/** Optional narrowing of a chapter request: keyset cursor (`after` = last seq received), page size, subtopics, exams, kind and slim rows.
- * A bad value is dropped (the request then asks for more, never for something the viewer may not have: locking is the database's job). */
 function chapterOpts(p: URLSearchParams): Record<string, Arg> {
   const list = (k: string, max: number) => { const v = (p.get(k) ?? '').split(',').filter(Boolean); return v.length && v.length <= max && v.every((x) => x.length <= 200) ? v : undefined }
   const int = (k: string) => (/^\d{1,9}$/.test(p.get(k) ?? '') ? Number(p.get(k)) : undefined)
@@ -199,8 +223,6 @@ function chapterOpts(p: URLSearchParams): Record<string, Arg> {
   return Object.fromEntries(Object.entries(all).filter(([, v]) => v !== undefined)) as Record<string, Arg>
 }
 
-/** Arguments of content_for (schema.sql) for one of exactly four request shapes (?file= | ?subject=&chapter= | ?id= | ?ids=a,b,c), or null.
- * Values travel as JSON arguments, never inside a query string, so nothing a caller sends can change what is asked. */
 export function contentArgs(p: URLSearchParams): Record<string, Arg> | null {
   const ok = (k: string) => { const v = p.get(k); return v && v.length <= 200 ? v : null }
   const [file, subject, chapter, id] = ['file', 'subject', 'chapter', 'id'].map(ok)
@@ -212,50 +234,34 @@ export function contentArgs(p: URLSearchParams): Record<string, Arg> | null {
   return null
 }
 
-/** content_for for one viewer's rights; throws with PostgREST's error text (it holds no secrets and is what we needed last time) when it fails. */
-async function contentRpc(env: Env, rights: { owned: string[]; everything: boolean }, offset: number, args: Record<string, Arg>) {
-  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/content_for`, {
-    method: 'POST', headers: headers(env), body: JSON.stringify({ ...rights, p_offset: offset, ...args }),
-  })
-  if (!r.ok) throw new Error(`content_for failed (${r.status}): ${(await r.text()).slice(0, 300)}`)
-  return r
-}
-
-/** One page of questions as this viewer may see them, streamed straight from Supabase.
- * The database decides what is locked (content_for in schema.sql): trial and admin see everything, buyers see their exams in full,
- * everything else comes back as stubs. Nothing is parsed here, so a big chapter costs almost no CPU. */
+/** Signed-in content: fetches trials, entitlements, and questions in ONE Turso HTTP pipeline round trip. */
 async function content(url: URL, env: Env, who: Who) {
   const args = contentArgs(url.searchParams)
   if (!args) return json({ error: 'Bad request.' }, 400)
   const offset = Math.max(0, parseInt(url.searchParams.get('offset') ?? '0', 10) || 0)
-  const [trial, owned] = await Promise.all([
-    read<{ ends_at: string }>(env, `trials?uid=eq.${eq(who.uid)}&select=ends_at`),
-    read<{ exam: string }>(env, `entitlements?uid=eq.${eq(who.uid)}&select=exam`),
+  const [trialRows, ownedRows, questionRows] = await pipeline(env, [
+    { sql: 'SELECT ends_at FROM trials WHERE uid = ?', args: [who.uid] },
+    { sql: 'SELECT exam FROM entitlements WHERE uid = ?', args: [who.uid] },
+    buildContentStmt(args, offset),
   ])
-  // Admin sees everything only when looking up ONE question by id (the reports page). For chapters and papers the admin is treated like
-  // anyone else (trial / bought exams), so the paywall can be tested honestly with the admin's own account.
-  const everything = (who.admin && 'p_id' in args) || (!!trial[0] && Date.parse(trial[0].ends_at) > Date.now())
-  const r = await contentRpc(env, { owned: owned.map((o) => o.exam), everything }, offset, args)
-  return new Response(r.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
+  const trial = trialRows[0] as { ends_at?: string } | undefined
+  const everything = (who.admin && 'p_id' in args) || (!!trial?.ends_at && Date.parse(trial.ends_at) > Date.now())
+  const owned = ownedRows.map((o) => String(o.exam))
+  const out = await formatContentRows(questionRows as unknown as RawContentRow[], { owned, everything }, Boolean(args.p_slim))
+  return json(out)
 }
 
-/** A chapter page as a guest sees it: locked stubs and the free preview, the same bytes for every visitor, so Cloudflare keeps it for
- * PUBLIC_TTL seconds and only the first visitor per edge location waits for the database. No sign-in; chapter lists only. */
-export const PUBLIC_TTL = 300
+/** Guest content (locked stubs + free preview): identical for every visitor, edge-cached at Cloudflare PoPs. */
 async function publicContent(url: URL, env: Env, ctx?: Ctx) {
   const args = contentArgs(url.searchParams)
-  if (!args || !('p_subject' in args)) return json({ error: 'Bad request.' }, 400)
-  const edge = (globalThis as unknown as { caches?: { default: Cache } }).caches?.default
-  const key = new Request(`${url.origin}${url.pathname}?${new URLSearchParams([...url.searchParams].sort())}`) // same page = same key, whatever the parameter order
-  const hit = await edge?.match(key)
-  if (hit) return hit
-  const r = await contentRpc(env, { owned: [], everything: false }, 0, args)
-  const res = new Response(r.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${PUBLIC_TTL}` } })
-  if (edge) ctx?.waitUntil(edge.put(key, res.clone()))
-  return res
+  if (!args) return json({ error: 'Bad request.' }, 400)
+  const offset = Math.max(0, parseInt(url.searchParams.get('offset') ?? '0', 10) || 0)
+  return edgeCached(url, PUBLIC_TTL, ctx, async () => {
+    const rows = await query<RawContentRow>(env, buildContentStmt(args, offset).sql, buildContentStmt(args, offset).args)
+    return formatContentRows(rows, { owned: [], everything: false }, Boolean(args.p_slim))
+  })
 }
 
-/** Sanitizes a cookieless UTM beacon payload; returns null if source is missing or invalid. */
 export function utmArgs(b: Record<string, unknown>): { p_source: string; p_medium: string; p_campaign: string; p_content: string; p_path: string } | null {
   const clean = (v: unknown, def = '') => {
     if (typeof v !== 'string') return def
@@ -273,7 +279,12 @@ async function utmHit(req: Request, env: Env, ctx?: Ctx) {
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null
   const args = b ? utmArgs(b) : null
   if (!args) return json({ error: 'Bad request.' }, 400)
-  const p = write(env, 'rpc/record_utm_hit', 'POST', args).catch((e) => console.error('utm hit', (e as Error)?.message ?? e))
+  const p = query(
+    env,
+    "INSERT INTO utm_daily (day, utm_source, utm_medium, utm_campaign, utm_content, landing_path, hits) VALUES (date('now'), ?, ?, ?, ?, ?, 1) "
+    + 'ON CONFLICT(day, utm_source, utm_medium, utm_campaign, utm_content, landing_path) DO UPDATE SET hits = hits + 1',
+    [args.p_source, args.p_medium, args.p_campaign, args.p_content, args.p_path],
+  ).catch((e) => console.error('utm hit', (e as Error)?.message ?? e))
   if (ctx) ctx.waitUntil(p)
   else await p
   return json({ ok: true })
@@ -281,8 +292,9 @@ async function utmHit(req: Request, env: Env, ctx?: Ctx) {
 
 async function utmStats(env: Env, who: Who) {
   if (!who.admin) return json({ error: 'Forbidden.' }, 403)
-  const rows = await read<{ day: string; utm_source: string; utm_medium: string; utm_campaign: string; utm_content: string; landing_path: string; hits: number }>(
-    env, 'utm_daily?order=day.desc,hits.desc&limit=500',
+  const rows = await query<{ day: string; utm_source: string; utm_medium: string; utm_campaign: string; utm_content: string; landing_path: string; hits: number }>(
+    env,
+    'SELECT day, utm_source, utm_medium, utm_campaign, utm_content, landing_path, hits FROM utm_daily ORDER BY day DESC, hits DESC LIMIT 500',
   )
   return json({ rows })
 }
@@ -292,9 +304,22 @@ export default {
     const url = new URL(req.url), { pathname } = url
     try {
       if (pathname === '/api/razorpay-webhook' && req.method === 'POST') return await webhook(req, env)
-      const route = { '/api/me': 'GET', '/api/purchases': 'GET', '/api/content': 'GET', '/api/public-content': 'GET', '/api/checkout': 'POST', '/api/verify': 'POST', '/api/utm': 'POST', '/api/utm-stats': 'GET' }[pathname]
+      const route = {
+        '/api/papers': 'GET',
+        '/api/exam-live': 'GET',
+        '/api/me': 'GET',
+        '/api/purchases': 'GET',
+        '/api/content': 'GET',
+        '/api/public-content': 'GET',
+        '/api/checkout': 'POST',
+        '/api/verify': 'POST',
+        '/api/utm': 'POST',
+        '/api/utm-stats': 'GET',
+      }[pathname]
       if (!route) return json({ error: 'Not found.' }, 404)
       if (req.method !== route) return json({ error: 'Method not allowed.' }, 405)
+      if (pathname === '/api/papers') return await papersRoute(url, env, ctx)
+      if (pathname === '/api/exam-live') return await examLiveRoute(url, env, ctx)
       if (pathname === '/api/public-content') return await publicContent(url, env, ctx)
       if (pathname === '/api/utm') return await utmHit(req, env, ctx)
       const who = await whoIs(req, env)
@@ -304,7 +329,7 @@ export default {
       if (pathname === '/api/purchases') return await purchases(env, who)
       return pathname === '/api/me' ? await me(env, who) : pathname === '/api/checkout' ? await checkout(req, env, who) : await verify(req, env, who)
     } catch (e) {
-      console.error(pathname, (e as Error)?.message ?? e) // the message itself: Cloudflare's log view shows only the stack frames for an Error object
+      console.error(pathname, (e as Error)?.message ?? e)
       return json({ error: 'Something went wrong. Try again.' }, 500)
     }
   },

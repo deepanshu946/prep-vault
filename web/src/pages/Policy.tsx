@@ -50,7 +50,7 @@ export function Privacy() {
       <h2>Who helps us run the site</h2>
       <ul>
         <li><b>Google Firebase</b>: sign-in and your saved study data.</li>
-        <li><b>Supabase</b>: the question bank and payment records.</li>
+        <li><b>Turso</b>: the question bank and payment records.</li>
         <li><b>Cloudflare</b>: hosting and delivery of the site.</li>
         <li><b>Amazon Web Services</b>: storage and delivery of question images.</li>
         <li><b>Razorpay</b>: taking payments. Razorpay handles your payment details under its own privacy policy.</li>
