@@ -17,7 +17,10 @@ LABEL = {"jam_bt": r"JAM\s*Biotech|IIT JAM Biotechnology", "gate_xl": r"GATE Lif
          "jam_gg": r"IIT\s*JAM\s*Geology\b", "jam_en": r"IIT\s*JAM\s*Economics\b",
          "gate_cs": r"GATE\s*(Computer Science|CS\b|CSE\b)", "gate_ec": r"Electronics\s*(and|&)\s*Communication\s*Engineering|\bECE\b|Engineering Mathematics",
          "jee_main": r"JEE\s*Main\b", "jee_adv": r"JEE\s*Advanced\b",
-         "neet_pg": r"NEET[\s-]*PG\b", "cuet_ug": r"CUET", "cat": r"\bCAT\b", "ca_foundation": r"CA\s*Foundation"}
+         "neet_pg": r"NEET[\s-]*PG\b", "cuet_ug": r"CUET", "cat": r"\bCAT\b", "ca_foundation": r"CA\s*Foundation",
+         "rrb_ntpc": r"RRB\s*NTPC\b", "rrb_group_d": r"RRB\s*Group\s*D\b", "rrb_alp": r"RRB\s*ALP\b|Assistant\s*Loco\s*Pilot",
+         "rrb_je": r"RRB\s*JE\b|RRB\s*Junior\s*Engineer\b", "rpf_constable": r"RPF\s*Constable\b",
+         "rpf_si": r"RPF\s*(?:SI|Sub[\s-]*Inspector)\b", "rrb_technician": r"RRB\s*Technician\b"}
 
 
 def text(h, tokens=True):

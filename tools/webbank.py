@@ -806,7 +806,7 @@ def chapter_exams(exam, tag):
         return sorted(e for e in CH_EXAMS[(s, c)] if e in LAW_SHARE[exam]) or [exam]
     if exam not in SSC:
         return [exam]
-    return [e for e in CH_EXAMS[(s, c)] if e.startswith("ssc_") or e == "ib_acio"]  # IB ACIO Tier I shares the SSC chapters (tools/add_ib_acio.py)
+    return [e for e in CH_EXAMS[(s, c)] if e.startswith(("ssc_", "rrb_", "rpf_")) or e == "ib_acio"]  # IB ACIO Tier I and Railway exams share the SSC chapters
 
 
 def write(site, exam):
