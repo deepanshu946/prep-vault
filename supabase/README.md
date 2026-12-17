@@ -1,4 +1,9 @@
-# Content database (Supabase) + images (AWS S3 + CloudFront)
+# Content database (Legacy Supabase — Migrated to Turso on 2026-12-16)
+
+> [!NOTE]
+> **Prep Vault migrated off Supabase Postgres to Turso (libSQL) on 2026-12-16.**
+> For current setup, publishing, and verification, use **`db/README.md`**, **`db/schema.sql`**, **`tools/publish_db.py`**, and **`tools/publish_exam_live_db.py`**.
+> This folder is kept for historical reference and payment architecture docs (`supabase/PAYMENTS_GUIDE.md`).
 
 Git (`content/*.json`, `tools/build_all.py`) stays the source of truth. `tools/publish_supabase.py` copies it to the serving stores;
 the site reads them when built with `VITE_CONTENT_SOURCE=supabase`. User data stays on Firebase, untouched.

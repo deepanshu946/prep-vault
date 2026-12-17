@@ -53,7 +53,7 @@ Deployed as a **Workers** static site (`web/wrangler.jsonc`). Cloudflare Pages a
 2. Cloudflare dashboard → **Workers & Pages → Create → Workers → Import a repository**, pick the repo.
 3. Build settings: **Path** `/web`, **build command** `npm run build`, **deploy command** `npx wrangler deploy`.
    Leave *Protect with Cloudflare Access* off, or visitors hit a login wall.
-4. Under **Variables**, add the six `VITE_FIREBASE_*` values. Vite inlines them at build time, so a change needs a new build, not just a restart.
+4. Under **Variables**, add `FIREBASE_PROJECT_ID`, `RAZORPAY_KEY_ID`, and the six `VITE_FIREBASE_*` values (Vite inlines `VITE_*` at build time, so a change needs a new build, not just a restart). Under **Secrets**, add `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET` (see `../db/README.md`; for local `npx wrangler dev`, copy `web/.dev.vars.example` to `web/.dev.vars`).
 5. Deploy, then add the deployed host (`<name>.<subdomain>.workers.dev` and any custom domain) to
    Firebase → Authentication → Settings → **Authorized domains**, or Google sign-in fails there.
 
