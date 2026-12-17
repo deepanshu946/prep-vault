@@ -70,7 +70,7 @@ export function AdminReports() {
               <b className="mono">{qid}</b>
               <button className="btn sm" onClick={() => copy(reportText(qid, q, rs), qid)}>{copied === qid ? 'Copied' : 'Copy'}</button>
             </div>
-            {q === undefined ? <span className="fine">Loading question…</span> : q === null ? <span className="fine">Question not found (or the site isn't in Supabase mode).</span> : <>
+            {q === undefined ? <span className="fine">Loading question…</span> : q === null ? <span className="fine">Question not found (or the site isn't in database mode).</span> : <>
               <div className="fine">
                 {q.file} · {[q.meta?.source, q.source_label].filter(Boolean).join(' · ')}
                 {(q.source_url ?? q.meta?.source_url) && <> · <a href={q.source_url ?? q.meta?.source_url} target="_blank" rel="noreferrer">source</a></>}

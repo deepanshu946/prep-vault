@@ -127,7 +127,8 @@ export interface Feed { readonly done: boolean; more(n: number): Promise<Questio
  * public view where there is no Worker (local dev). Cost does not grow with how deep into the chapter the page is. */
 async function chapterPage(subject: string, chapter: string, after: number, limit: number, o: FeedOpts): Promise<{ doc: Question; seq: number }[]> {
   const t = token
-  const p = new URLSearchParams({ subject, chapter, after: String(after), limit: String(limit), slim: '1' })
+  const p = new URLSearchParams({ subject, chapter, limit: String(limit), slim: '1' })
+  if (after >= 0) p.set('after', String(after))
   if (o.sub?.length) p.set('sub', o.sub.join(','))
   if (o.exams?.length) p.set('exams', o.exams.join(','))
   if (o.kind) p.set('kind', o.kind)
@@ -139,7 +140,7 @@ async function chapterPage(subject: string, chapter: string, after: number, limi
 /** The questions of these chapters in order (chapter by chapter), a page at a time. Students work through a list from the top, so the first
  * screen needs the first 50 questions, not the 17,000 a big chapter holds. Static builds (no database) load the files whole and hand out slices. */
 export function chapterFeed(chs: { subject: string; chapter: string }[], o: FeedOpts = {}): Feed {
-  let ci = 0, after = 0, pos = 0, done = !chs.length, all: Question[] | null = null
+  let ci = 0, after = -1, pos = 0, done = !chs.length, all: Question[] | null = null
   return {
     get done() { return done },
     async more(n) {
@@ -155,7 +156,7 @@ export function chapterFeed(chs: { subject: string; chapter: string }[], o: Feed
         const c = chs[ci], want = n - out.length
         const [rows, m] = await Promise.all([chapterPage(c.subject, c.chapter, after, want, o), metas()])
         for (const r of rows) { r.doc.meta = m[r.doc.file!]; out.push(r.doc) }
-        if (rows.length < want) { ci++; after = 0; done = ci >= chs.length } else after = rows[rows.length - 1].seq
+        if (rows.length < want) { ci++; after = -1; done = ci >= chs.length } else after = rows[rows.length - 1].seq
       }
       return out
     },

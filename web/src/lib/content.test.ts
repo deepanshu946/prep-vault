@@ -90,7 +90,7 @@ function feedFetch(url: string) {
   calls.push(url)
   const u = new URL(url, 'https://site.test'), p = u.searchParams
   if (u.pathname === '/api/papers') return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(PAPERS) })
-  const after = Number(p.get('after')), limit = Number(p.get('limit'))
+  const after = p.has('after') ? Number(p.get('after')) : -1, limit = Number(p.get('limit'))
   const sub = (p.get('sub') ?? '').split(',').filter(Boolean)
   const exams = (p.get('exams') ?? '').split(',').filter(Boolean)
   const kind = p.get('kind')
@@ -113,7 +113,7 @@ describe('chapterFeed', () => {
     for (let i = 0; i < 10 && !feed.done; i++) sizes.push((await feed.more(50)).length)
     expect(sizes).toEqual([50, 50, 50, 5])
     const pages = calls.filter((c) => c.startsWith('/api/public-content?'))
-    expect(pages.map((c) => new URL(c, 'https://x').searchParams.get('after'))).toEqual(['0', '50', '100', '0', '1019'])
+    expect(pages.map((c) => new URL(c, 'https://x').searchParams.get('after'))).toEqual([null, '50', '100', null, '1019'])
     expect(pages.every((c) => !c.includes('offset') && c.includes('slim=1'))).toBe(true)
   })
 
