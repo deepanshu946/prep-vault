@@ -1,91 +1,662 @@
 {
- "categories": ["Engineering", "Medical", "Science & Research", "Law", "Management", "Civil Services & Defence", "Police & Intelligence", "SSC", "Banking", "Railways", "Teaching", "Design", "Commerce"],
+ "categories": [
+  "Engineering",
+  "GATE",
+  "Medical",
+  "Science & Research",
+  "Law",
+  "Management",
+  "Civil Services & Defence",
+  "Police & Intelligence",
+  "SSC",
+  "Banking",
+  "Railways",
+  "Teaching",
+  "Design",
+  "Commerce"
+ ],
  "exams": [
-  {"id": "jee_main", "name": "JEE Main", "category": "Engineering", "on_site": true},
-  {"id": "jee_adv", "name": "JEE Advanced", "category": "Engineering", "on_site": true},
-  {"id": "bitsat", "name": "BITSAT", "category": "Engineering", "on_site": false},
-  {"id": "viteee", "name": "VITEEE", "category": "Engineering", "on_site": false},
-  {"id": "mht_cet", "name": "MHT CET", "category": "Engineering", "on_site": false},
-  {"id": "wbjee", "name": "WBJEE", "category": "Engineering", "on_site": false},
-  {"id": "kcet", "name": "KCET", "category": "Engineering", "on_site": false},
-  {"id": "comedk", "name": "COMEDK UGET", "category": "Engineering", "on_site": false},
-  {"id": "gate_cs", "name": "GATE Computer Science and Information Technology (CS)", "category": "Engineering", "on_site": false},
-  {"id": "gate_ec", "name": "GATE Electronics and Communication Engineering (EC)", "category": "Engineering", "on_site": false},
-  {"id": "gate_ce", "name": "GATE Civil Engineering (CE)", "category": "Engineering", "on_site": false},
-  {"id": "gate_da", "name": "GATE Data Science and Artificial Intelligence (DA)", "category": "Engineering", "on_site": false},
-  {"id": "gate_ee", "name": "GATE Electrical Engineering (EE)", "category": "Engineering", "on_site": false},
-  {"id": "gate_me", "name": "GATE Mechanical Engineering (ME)", "category": "Engineering", "on_site": false},
-  {"id": "gate_bt", "name": "GATE Biotechnology (BT)", "category": "Science & Research", "on_site": true},
-  {"id": "neet_ug", "name": "NEET UG", "category": "Medical", "on_site": true},
-  {"id": "neet_pg", "name": "NEET PG", "category": "Medical", "on_site": false},
-  {"id": "fmge", "name": "FMGE", "category": "Medical", "on_site": false},
-  {"id": "tifr", "name": "TIFR GS Biology (JGEEBILS)", "category": "Science & Research", "on_site": true},
-  {"id": "gate_xl", "name": "GATE Life Sciences (XL)", "category": "Science & Research", "on_site": true},
-  {"id": "jam_bt", "name": "IIT JAM Biotechnology (BT)", "category": "Science & Research", "on_site": true},
-  {"id": "jam_cy", "name": "IIT JAM Chemistry (CY)", "category": "Science & Research", "on_site": false},
-  {"id": "jam_en", "name": "IIT JAM Economics (EN)", "category": "Science & Research", "on_site": false},
-  {"id": "jam_gg", "name": "IIT JAM Geology (GG)", "category": "Science & Research", "on_site": false},
-  {"id": "jam_ma", "name": "IIT JAM Mathematics (MA)", "category": "Science & Research", "on_site": false},
-  {"id": "jam_ms", "name": "IIT JAM Mathematical Statistics (MS)", "category": "Science & Research", "on_site": false},
-  {"id": "jam_ph", "name": "IIT JAM Physics (PH)", "category": "Science & Research", "on_site": false},
-  {"id": "gatb", "name": "GAT-B / BET", "category": "Science & Research", "on_site": true},
-  {"id": "iiser_iat", "name": "IISER Aptitude Test (IAT)", "category": "Science & Research", "on_site": false},
-  {"id": "nest", "name": "NEST", "category": "Science & Research", "on_site": false},
-  {"id": "cuet_ug", "name": "CUET UG", "category": "Science & Research", "on_site": true},
-  {"id": "cuet_pg", "name": "CUET PG", "category": "Science & Research", "on_site": false},
-  {"id": "csir_net", "name": "CSIR NET Physical Sciences", "category": "Science & Research", "on_site": true},
-  {"id": "ugc_net", "name": "UGC NET", "category": "Science & Research", "on_site": false},
-  {"id": "jest", "name": "JEST Physics", "category": "Science & Research", "on_site": true},
-  {"id": "icmr_jrf", "name": "ICMR JRF", "category": "Science & Research", "on_site": false},
-  {"id": "clat", "name": "CLAT UG", "category": "Law", "on_site": true},
-  {"id": "clat_pg", "name": "CLAT PG", "category": "Law", "on_site": true},
-  {"id": "cat", "name": "CAT", "category": "Management", "on_site": true},
-  {"id": "xat", "name": "XAT", "category": "Management", "on_site": false},
-  {"id": "cmat", "name": "CMAT", "category": "Management", "on_site": false},
-  {"id": "snap", "name": "SNAP", "category": "Management", "on_site": false},
-  {"id": "nmat", "name": "NMAT", "category": "Management", "on_site": false},
-  {"id": "ipmat", "name": "IPMAT (IIM Indore)", "category": "Management", "on_site": false},
-  {"id": "upsc_cse", "name": "UPSC Civil Services (CSE)", "category": "Civil Services & Defence", "on_site": false},
-  {"id": "nda", "name": "UPSC NDA & NA", "category": "Civil Services & Defence", "on_site": false},
-  {"id": "cds", "name": "UPSC CDS", "category": "Civil Services & Defence", "on_site": false},
-  {"id": "uppsc_pcs", "name": "UPPSC PCS", "category": "Civil Services & Defence", "on_site": false},
-  {"id": "afcat", "name": "AFCAT", "category": "Civil Services & Defence", "on_site": false},
-  {"id": "ssc_cgl", "name": "SSC CGL", "category": "SSC", "on_site": true},
-  {"id": "ssc_chsl", "name": "SSC CHSL", "category": "SSC", "on_site": true},
-  {"id": "ssc_gd", "name": "SSC GD", "category": "SSC", "on_site": true},
-  {"id": "ibps_po", "name": "IBPS PO", "category": "Banking", "on_site": false},
-  {"id": "sbi_po", "name": "SBI PO", "category": "Banking", "on_site": false},
-  {"id": "ibps_clerk", "name": "IBPS Clerk", "category": "Banking", "on_site": false},
-  {"id": "sbi_clerk", "name": "SBI Clerk", "category": "Banking", "on_site": false},
-  {"id": "ibps_rrb", "name": "IBPS RRB (Office Assistant and Officer Scale I)", "category": "Banking", "on_site": false},
-  {"id": "rrb_ntpc", "name": "RRB NTPC", "category": "Railways", "on_site": true},
-  {"id": "rrb_group_d", "name": "RRB Group D", "category": "Railways", "on_site": true},
-  {"id": "ctet", "name": "CTET", "category": "Teaching", "on_site": false},
-  {"id": "nift", "name": "NIFT Entrance", "category": "Design", "on_site": false},
-  {"id": "uceed", "name": "UCEED", "category": "Design", "on_site": false},
-  {"id": "nata", "name": "NATA", "category": "Design", "on_site": false},
-  {"id": "ca_foundation", "name": "CA Foundation", "category": "Commerce", "on_site": true},
-  {"id": "rbi_grade_b", "name": "RBI Grade B", "category": "Banking", "on_site": false},
-  {"id": "ibps_so", "name": "IBPS SO", "category": "Banking", "on_site": false},
-  {"id": "nabard_gr_a", "name": "NABARD Grade A (Assistant Manager, RDBS)", "category": "Banking", "on_site": false},
-  {"id": "rrb_alp", "name": "RRB ALP", "category": "Railways", "on_site": true},
-  {"id": "ssc_mts", "name": "SSC MTS", "category": "SSC", "on_site": true},
-  {"id": "ssc_cpo", "name": "SSC CPO", "category": "SSC", "on_site": true},
-  {"id": "ssc_je", "name": "SSC JE", "category": "SSC", "on_site": true},
-  {"id": "capf_ac", "name": "CAPF (AC)", "category": "Civil Services & Defence", "on_site": false},
-  {"id": "upsc_ese", "name": "UPSC Engineering Services (ESE)", "category": "Civil Services & Defence", "on_site": false},
-  {"id": "neet_mds", "name": "NEET MDS", "category": "Medical", "on_site": false},
-  {"id": "ini_cet", "name": "INI-CET", "category": "Medical", "on_site": false},
-  {"id": "ailet", "name": "AILET", "category": "Law", "on_site": true},
-  {"id": "jipmat", "name": "JIPMAT", "category": "Management", "on_site": false},
-  {"id": "nimcet", "name": "NIMCET", "category": "Science & Research", "on_site": false},
-  {"id": "ceed", "name": "CEED", "category": "Design", "on_site": false},
-  {"id": "gate_ph", "category": "Science & Research", "name": "GATE Physics (PH)", "on_site": true},
-  {"id": "tifr_ph", "category": "Science & Research", "name": "TIFR GS Physics", "on_site": true},
-  {"id": "ib_acio", "name": "IB ACIO", "category": "Police & Intelligence", "on_site": true},
-  {"id": "rrb_je", "name": "RRB JE", "category": "Railways", "on_site": true},
-  {"id": "rpf_constable", "name": "RPF Constable", "category": "Railways", "on_site": true},
-  {"id": "rpf_si", "name": "RPF SI", "category": "Railways", "on_site": true},
-  {"id": "rrb_technician", "name": "RRB Technician", "category": "Railways", "on_site": true}
+  {
+   "id": "jee_main",
+   "name": "JEE Main",
+   "category": "Engineering",
+   "on_site": true
+  },
+  {
+   "id": "jee_adv",
+   "name": "JEE Advanced",
+   "category": "Engineering",
+   "on_site": true
+  },
+  {
+   "id": "bitsat",
+   "name": "BITSAT",
+   "category": "Engineering",
+   "on_site": false
+  },
+  {
+   "id": "viteee",
+   "name": "VITEEE",
+   "category": "Engineering",
+   "on_site": false
+  },
+  {
+   "id": "mht_cet",
+   "name": "MHT CET",
+   "category": "Engineering",
+   "on_site": false
+  },
+  {
+   "id": "wbjee",
+   "name": "WBJEE",
+   "category": "Engineering",
+   "on_site": false
+  },
+  {
+   "id": "kcet",
+   "name": "KCET",
+   "category": "Engineering",
+   "on_site": false
+  },
+  {
+   "id": "comedk",
+   "name": "COMEDK UGET",
+   "category": "Engineering",
+   "on_site": false
+  },
+  {
+   "id": "gate_cs",
+   "name": "GATE Computer Science and Information Technology (CS)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_ec",
+   "name": "GATE Electronics and Communication Engineering (EC)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_ce",
+   "name": "GATE Civil Engineering (CE)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_da",
+   "name": "GATE Data Science and Artificial Intelligence (DA)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_ee",
+   "name": "GATE Electrical Engineering (EE)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_me",
+   "name": "GATE Mechanical Engineering (ME)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_in",
+   "name": "GATE Instrumentation Engineering (IN)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_pi",
+   "name": "GATE Production and Industrial Engineering (PI)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_bt",
+   "name": "GATE Biotechnology (BT)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_xl",
+   "name": "GATE Life Sciences (XL)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_ph",
+   "name": "GATE Physics (PH)",
+   "category": "GATE",
+   "on_site": true
+  },
+  {
+   "id": "gate_ch",
+   "name": "GATE Chemical Engineering (CH)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_cy",
+   "name": "GATE Chemistry (CY)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_ma",
+   "name": "GATE Mathematics (MA)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_st",
+   "name": "GATE Statistics (ST)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_ae",
+   "name": "GATE Aerospace Engineering (AE)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_ag",
+   "name": "GATE Agricultural Engineering (AG)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_ar",
+   "name": "GATE Architecture and Planning (AR)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_bm",
+   "name": "GATE Biomedical Engineering (BM)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_es",
+   "name": "GATE Environmental Science and Engineering (ES)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_ey",
+   "name": "GATE Ecology and Evolution (EY)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_ge",
+   "name": "GATE Geomatics Engineering (GE)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_gg",
+   "name": "GATE Geology and Geophysics (GG)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_mn",
+   "name": "GATE Mining Engineering (MN)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_mt",
+   "name": "GATE Metallurgical Engineering (MT)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_nm",
+   "name": "GATE Naval Architecture and Marine Engineering (NM)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_pe",
+   "name": "GATE Petroleum Engineering (PE)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_tf",
+   "name": "GATE Textile Engineering and Fibre Science (TF)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_xe",
+   "name": "GATE Engineering Sciences (XE)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "gate_xh",
+   "name": "GATE Humanities and Social Sciences (XH)",
+   "category": "GATE",
+   "on_site": false
+  },
+  {
+   "id": "neet_ug",
+   "name": "NEET UG",
+   "category": "Medical",
+   "on_site": true
+  },
+  {
+   "id": "neet_pg",
+   "name": "NEET PG",
+   "category": "Medical",
+   "on_site": false
+  },
+  {
+   "id": "fmge",
+   "name": "FMGE",
+   "category": "Medical",
+   "on_site": false
+  },
+  {
+   "id": "tifr",
+   "name": "TIFR GS Biology (JGEEBILS)",
+   "category": "Science & Research",
+   "on_site": true
+  },
+  {
+   "id": "jam_bt",
+   "name": "IIT JAM Biotechnology (BT)",
+   "category": "Science & Research",
+   "on_site": true
+  },
+  {
+   "id": "jam_cy",
+   "name": "IIT JAM Chemistry (CY)",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "jam_en",
+   "name": "IIT JAM Economics (EN)",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "jam_gg",
+   "name": "IIT JAM Geology (GG)",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "jam_ma",
+   "name": "IIT JAM Mathematics (MA)",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "jam_ms",
+   "name": "IIT JAM Mathematical Statistics (MS)",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "jam_ph",
+   "name": "IIT JAM Physics (PH)",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "gatb",
+   "name": "GAT-B / BET",
+   "category": "Science & Research",
+   "on_site": true
+  },
+  {
+   "id": "iiser_iat",
+   "name": "IISER Aptitude Test (IAT)",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "nest",
+   "name": "NEST",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "cuet_ug",
+   "name": "CUET UG",
+   "category": "Science & Research",
+   "on_site": true
+  },
+  {
+   "id": "cuet_pg",
+   "name": "CUET PG",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "csir_net",
+   "name": "CSIR NET Physical Sciences",
+   "category": "Science & Research",
+   "on_site": true
+  },
+  {
+   "id": "ugc_net",
+   "name": "UGC NET",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "jest",
+   "name": "JEST Physics",
+   "category": "Science & Research",
+   "on_site": true
+  },
+  {
+   "id": "icmr_jrf",
+   "name": "ICMR JRF",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "clat",
+   "name": "CLAT UG",
+   "category": "Law",
+   "on_site": true
+  },
+  {
+   "id": "clat_pg",
+   "name": "CLAT PG",
+   "category": "Law",
+   "on_site": true
+  },
+  {
+   "id": "cat",
+   "name": "CAT",
+   "category": "Management",
+   "on_site": true
+  },
+  {
+   "id": "xat",
+   "name": "XAT",
+   "category": "Management",
+   "on_site": false
+  },
+  {
+   "id": "cmat",
+   "name": "CMAT",
+   "category": "Management",
+   "on_site": false
+  },
+  {
+   "id": "snap",
+   "name": "SNAP",
+   "category": "Management",
+   "on_site": false
+  },
+  {
+   "id": "nmat",
+   "name": "NMAT",
+   "category": "Management",
+   "on_site": false
+  },
+  {
+   "id": "ipmat",
+   "name": "IPMAT (IIM Indore)",
+   "category": "Management",
+   "on_site": false
+  },
+  {
+   "id": "upsc_cse",
+   "name": "UPSC Civil Services (CSE)",
+   "category": "Civil Services & Defence",
+   "on_site": false
+  },
+  {
+   "id": "nda",
+   "name": "UPSC NDA & NA",
+   "category": "Civil Services & Defence",
+   "on_site": false
+  },
+  {
+   "id": "cds",
+   "name": "UPSC CDS",
+   "category": "Civil Services & Defence",
+   "on_site": false
+  },
+  {
+   "id": "uppsc_pcs",
+   "name": "UPPSC PCS",
+   "category": "Civil Services & Defence",
+   "on_site": false
+  },
+  {
+   "id": "afcat",
+   "name": "AFCAT",
+   "category": "Civil Services & Defence",
+   "on_site": false
+  },
+  {
+   "id": "ssc_cgl",
+   "name": "SSC CGL",
+   "category": "SSC",
+   "on_site": true
+  },
+  {
+   "id": "ssc_chsl",
+   "name": "SSC CHSL",
+   "category": "SSC",
+   "on_site": true
+  },
+  {
+   "id": "ssc_gd",
+   "name": "SSC GD",
+   "category": "SSC",
+   "on_site": true
+  },
+  {
+   "id": "ibps_po",
+   "name": "IBPS PO",
+   "category": "Banking",
+   "on_site": false
+  },
+  {
+   "id": "sbi_po",
+   "name": "SBI PO",
+   "category": "Banking",
+   "on_site": false
+  },
+  {
+   "id": "ibps_clerk",
+   "name": "IBPS Clerk",
+   "category": "Banking",
+   "on_site": false
+  },
+  {
+   "id": "sbi_clerk",
+   "name": "SBI Clerk",
+   "category": "Banking",
+   "on_site": false
+  },
+  {
+   "id": "ibps_rrb",
+   "name": "IBPS RRB (Office Assistant and Officer Scale I)",
+   "category": "Banking",
+   "on_site": false
+  },
+  {
+   "id": "rrb_ntpc",
+   "name": "RRB NTPC",
+   "category": "Railways",
+   "on_site": true
+  },
+  {
+   "id": "rrb_group_d",
+   "name": "RRB Group D",
+   "category": "Railways",
+   "on_site": true
+  },
+  {
+   "id": "ctet",
+   "name": "CTET",
+   "category": "Teaching",
+   "on_site": false
+  },
+  {
+   "id": "nift",
+   "name": "NIFT Entrance",
+   "category": "Design",
+   "on_site": false
+  },
+  {
+   "id": "uceed",
+   "name": "UCEED",
+   "category": "Design",
+   "on_site": false
+  },
+  {
+   "id": "nata",
+   "name": "NATA",
+   "category": "Design",
+   "on_site": false
+  },
+  {
+   "id": "ca_foundation",
+   "name": "CA Foundation",
+   "category": "Commerce",
+   "on_site": true
+  },
+  {
+   "id": "rbi_grade_b",
+   "name": "RBI Grade B",
+   "category": "Banking",
+   "on_site": false
+  },
+  {
+   "id": "ibps_so",
+   "name": "IBPS SO",
+   "category": "Banking",
+   "on_site": false
+  },
+  {
+   "id": "nabard_gr_a",
+   "name": "NABARD Grade A (Assistant Manager, RDBS)",
+   "category": "Banking",
+   "on_site": false
+  },
+  {
+   "id": "rrb_alp",
+   "name": "RRB ALP",
+   "category": "Railways",
+   "on_site": true
+  },
+  {
+   "id": "ssc_mts",
+   "name": "SSC MTS",
+   "category": "SSC",
+   "on_site": true
+  },
+  {
+   "id": "ssc_cpo",
+   "name": "SSC CPO",
+   "category": "SSC",
+   "on_site": true
+  },
+  {
+   "id": "ssc_je",
+   "name": "SSC JE",
+   "category": "SSC",
+   "on_site": true
+  },
+  {
+   "id": "capf_ac",
+   "name": "CAPF (AC)",
+   "category": "Civil Services & Defence",
+   "on_site": false
+  },
+  {
+   "id": "upsc_ese",
+   "name": "UPSC Engineering Services (ESE)",
+   "category": "Civil Services & Defence",
+   "on_site": false
+  },
+  {
+   "id": "neet_mds",
+   "name": "NEET MDS",
+   "category": "Medical",
+   "on_site": false
+  },
+  {
+   "id": "ini_cet",
+   "name": "INI-CET",
+   "category": "Medical",
+   "on_site": false
+  },
+  {
+   "id": "ailet",
+   "name": "AILET",
+   "category": "Law",
+   "on_site": true
+  },
+  {
+   "id": "jipmat",
+   "name": "JIPMAT",
+   "category": "Management",
+   "on_site": false
+  },
+  {
+   "id": "nimcet",
+   "name": "NIMCET",
+   "category": "Science & Research",
+   "on_site": false
+  },
+  {
+   "id": "ceed",
+   "name": "CEED",
+   "category": "Design",
+   "on_site": false
+  },
+  {
+   "id": "tifr_ph",
+   "category": "Science & Research",
+   "name": "TIFR GS Physics",
+   "on_site": true
+  },
+  {
+   "id": "ib_acio",
+   "name": "IB ACIO",
+   "category": "Police & Intelligence",
+   "on_site": true
+  },
+  {
+   "id": "rrb_je",
+   "name": "RRB JE",
+   "category": "Railways",
+   "on_site": true
+  },
+  {
+   "id": "rpf_constable",
+   "name": "RPF Constable",
+   "category": "Railways",
+   "on_site": true
+  },
+  {
+   "id": "rpf_si",
+   "name": "RPF SI",
+   "category": "Railways",
+   "on_site": true
+  },
+  {
+   "id": "rrb_technician",
+   "name": "RRB Technician",
+   "category": "Railways",
+   "on_site": true
+  }
  ]
 }
