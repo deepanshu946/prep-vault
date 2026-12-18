@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CountUp } from '../components/CountUp'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -11,6 +11,7 @@ import { KIND_LABEL, newSession, retryRun } from '../lib/customTest'
 import { fmtMarks, keyText, negOf, responseText, scorePaper, signed, type Status } from '../lib/scoring'
 import { fmtDur } from '../lib/stats'
 import { byTopic, previousAttempt, sectionTime } from '../lib/resultAnalysis'
+import { orderBySections } from '../lib/sectional'
 import type { ContentFile } from '../lib/types'
 
 const f2 = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(2)}` : v.toFixed(2))
@@ -38,6 +39,15 @@ export function Results() {
     return () => { document.body.style.overflow = prevOverflow; document.removeEventListener('keydown', h) }
   }, [open])
 
+  const { questions: orderedQs, reordered } = useMemo(
+    () => orderBySections(doc?.questions ?? [], doc?.meta.sections),
+    [doc],
+  )
+  const numById = useMemo(
+    () => new Map(orderedQs.map((q, i) => [q.id, i + 1])),
+    [orderedQs],
+  )
+
   if (!data || !index) return <Loading what="Loading" />
   if (!s || !s.submittedAt) return <p className="muted">Result not found. <Link to="/mocks">Back to mock tests</Link> or <Link to="/tests">the test series</Link></p>
   if (!doc) return <Loading what="Scoring" />
@@ -45,7 +55,7 @@ export function Results() {
     return <div className="card pad"><h3>This paper is locked</h3><p className="muted">Unlock {s.exam} to review your answers and solutions for {s.title}.</p><Link className="btn primary" to={`/exams/${s.exam}/unlock`}>Unlock {s.exam} →</Link></div>
   const neg = doc.meta.negative_fraction ?? {}
   // Re-scored from the current key, so corrections to the key show up here.
-  const { per, total, sections } = scorePaper(doc.questions, s.answers, neg)
+  const { per, total, sections } = scorePaper(orderedQs, s.answers, neg)
   const secs = doc.meta.sections?.length ? doc.meta.sections : [{ id: '', name: 'All', type: 'mcq' as const }]
   const used = s.submittedAt - s.startedAt
   const nth = data.mocks.filter((m) => m.file === s.file && m.submittedAt && m.submittedAt <= s.submittedAt!).length
@@ -67,10 +77,11 @@ export function Results() {
     nav(`/test/${n.id}`)
   }
   // papers that number per subject (JEE Advanced) repeat Q.1, Q.2, ...: name the subject then
-  const perSubject = new Set(doc.questions.map((q) => q.number)).size < doc.questions.length
-  const qLabel = (q: { number?: number; section?: string }) => {
+  const perSubject = !reordered && new Set(orderedQs.map((q) => q.number)).size < orderedQs.length
+  const qLabel = (q: { id: string; number?: number; section?: string }) => {
     const g = perSubject ? doc.meta.sections?.find((x) => x.id === q.section)?.group : undefined
-    return `${g ? `${g.slice(0, 4)} ` : ''}Q.${q.number}`
+    const n = reordered ? numById.get(q.id) ?? q.number : q.number
+    return `${g ? `${g.slice(0, 4)} ` : ''}Q.${n}`
   }
 
   // time-per-question chart

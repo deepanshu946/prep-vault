@@ -245,20 +245,21 @@ math{font-size:1.08em}
 .mock-q .q{border-radius:8px}
 .mock-btns{display:flex;gap:8px;flex-wrap:wrap}
 .mock-btns .right{margin-left:auto;display:flex;gap:8px}
-.palette{border-left:1px solid var(--line);background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:14px}
+.mock-leave{align-self:flex-start;display:inline-block;width:fit-content}
+.palette{border-left:1px solid var(--line);background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow-x:hidden}
 @media (max-width:860px){.palette{border-left:0;border-top:1px solid var(--line)}}
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12px;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:6px}
-.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:3px;margin:-3px}
 .pb{aspect-ratio:1;max-width:100%;border:1px solid var(--line-2);background:var(--surface);border-radius:7px;font:600 12.5px var(--mono);display:grid;place-items:center;position:relative;color:var(--ink);padding:0}
-.pb.nv{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
-.pb.na{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);border-radius:7px 7px 14px 14px}
-.pb.an{background:var(--ok);border-color:var(--ok);color:var(--surface);border-radius:7px 14px 7px 7px}
-.pb.mr{background:var(--review);border-color:var(--review);color:var(--surface);border-radius:50%}
-.pb.am{background:var(--review);border-color:var(--review);color:var(--surface);border-radius:50%}
-.pb.am::after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--surface)}
-.pb.cur{outline:2px solid var(--ink);outline-offset:2px}
-.legend .pb{width:22px;font-size:10px;aspect-ratio:1}
+.pb.pb-nv{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+.pb.pb-na{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);border-radius:7px 7px 14px 14px}
+.pb.pb-an{background:var(--ok);border-color:var(--ok);color:var(--surface);border-radius:7px 14px 7px 7px}
+.pb.pb-mr{background:var(--review);border-color:var(--review);color:var(--surface);border-radius:50%}
+.pb.pb-am{background:var(--review);border-color:var(--review);color:var(--surface);border-radius:50%}
+.pb.pb-am::after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--surface)}
+.pb.cur{outline:2px solid var(--ink);outline-offset:1px}
+.legend .pb{width:22px;height:22px;flex:none;font-size:10px;aspect-ratio:1}
 .modal-back{position:absolute;inset:0;background:rgba(10,12,25,.45);display:grid;place-items:center;padding:16px}
 .modal{background:var(--surface);border-radius:7px;max-width:520px;width:100%;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 50px -10px rgba(0,0,0,.4)}
 .modal table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -393,12 +394,12 @@ a.srow{color:inherit;text-decoration:none}a.srow:hover{background:var(--surface-
 /* mock console */
 .mock{min-height:100vh}
 .mock-main{flex:1}
-.modal-back{position:fixed;z-index:60}
+.modal-back{position:fixed;z-index:80}
 .grab,.palbtn{display:none}
 @media (max-width:860px){
   .palbtn,.grab{display:inline-flex}
   .grab{display:block;width:40px;height:4px;border-radius:6px;background:var(--line-2);margin:0 auto;cursor:pointer}
-  .palette{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px -10px rgba(0,0,0,.35);max-height:75vh;overflow:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .palette{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px -10px rgba(0,0,0,.35);max-height:75vh;overflow:auto;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
   .palette.open{display:flex}
   .palette .pal{grid-template-columns:repeat(7,1fr)}
   .mock-btns .right{margin-left:0;width:100%}
@@ -635,8 +636,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 /* ---- JEE-style test screen: subject tabs, section sub-tabs, bare 1-4 options, numeric keypad, instructions ---- */
 .mock-top .cand{display:flex;flex-direction:column;gap:1px;margin-left:auto;text-align:right;line-height:1.25}
 .mock-top .cand b{font-size:14px}
-.mock.jee .timer{margin-left:0}
+.mock-top .cand+.timer{margin-left:0}
 .mock:not(.jee) .mock-top .cand{display:none}
+.mock .sectabs{margin-bottom:0}
+.mock .sectabs button{flex:none;cursor:pointer}
 .sectabs.subjects{padding:0 12px;background:var(--surface)}
 .sectabs.subjects button{font-size:14.5px;padding:11px 20px}
 .sectabs.sub{background:var(--surface-2);padding-left:12px}
@@ -1458,7 +1461,9 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
 @media (max-width:860px){
   .pal-back{display:block}
   .palette{z-index:75}
-  .palette .pal{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+  .palette .pal{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+  .mock .sectabs.subjects button{font-size:13.5px;padding:9px 14px}
+  .mock .sectabs.sub button{font-size:12.5px;padding:7px 12px}
   /* the clock and Submit stay in view while the question scrolls */
   .mock-top{position:sticky;top:0;z-index:25;flex-wrap:nowrap;gap:10px;padding:8px 12px}
   .mock-top>div:first-child{min-width:0;flex:1}
@@ -1481,6 +1486,9 @@ html:has(.mock),html:has(.practice-page.focus){overscroll-behavior-y:contain}
   .calc-long{display:none}.calc-short{display:inline}
   body:has(.mock){padding-bottom:0}
   .jee-intro .row .btn,.mock-intro .row .btn{flex:1}
+}
+@media (max-width:480px){
+  .mock-btns .btn{font-size:13px;padding:0 10px;white-space:nowrap}
 }
 /* dialogs sit at the bottom of a phone screen, where the thumb is */
 @media (max-width:560px){
