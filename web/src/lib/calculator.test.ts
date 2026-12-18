@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calc, calcKindFor, fmt, hasCalculator } from './calculator'
+import { calc, calcKindFor, fmt, hasCalculator, mockCalcKind } from './calculator'
 
 describe('calc', () => {
   it('order of operations, powers, unary minus, implicit multiplication', () => {
@@ -27,14 +27,22 @@ describe('calc', () => {
     expect(() => calc('(2+3')).toThrow()
     expect(() => calc('foo(2)')).toThrow()
   })
-  it('formats, and only GATE and JAM get a calculator', () => {
+  it('formats, and calculator-enabled exams (GATE, JAM, TIFR, JEST, CAT, CA Foundation) get a calculator', () => {
     expect(fmt(0.1 + 0.2)).toBe('0.3')
     expect(fmt(1 / 0)).toBe('Error')
     expect(fmt(1e15)).toBe('1e+15')
-    expect(hasCalculator('gate_cs')).toBe(true); expect(hasCalculator('jam_ph')).toBe(true); expect(hasCalculator('jee_main')).toBe(false)
+    for (const ex of ['gate_cs', 'gate_ph', 'jam_ph', 'tifr', 'tifr_ph', 'jest']) {
+      expect(hasCalculator(ex)).toBe(true)
+      expect(mockCalcKind(ex)).toBe('sci')
+    }
+    for (const ex of ['cat', 'ca_foundation']) {
+      expect(hasCalculator(ex)).toBe(true)
+      expect(mockCalcKind(ex)).toBe('basic')
+    }
+    for (const ex of ['jee_main', 'neet_ug', 'csir_net', 'rrb_ntpc']) expect(hasCalculator(ex)).toBe(false)
   })
-  it('practice: physics, chemistry and maths get the scientific one, the rest the basic one', () => {
-    for (const s of ['phy', 'cu-phy', 'chem', 'cu-chem', 'math', 'cu-math']) expect(calcKindFor(s)).toBe('sci')
+  it('practice: quantitative sciences and engineering subjects get the scientific one, the rest the basic one', () => {
+    for (const s of ['phy', 'cu-phy', 'chem', 'cu-chem', 'math', 'cu-math', 'cs', 'ec', 'ee', 'me', 'ce', 'in', 'pi']) expect(calcKindFor(s)).toBe('sci')
     for (const s of ['bio', 'econ', 'apt', 'qa', 'pg-anatomy', 'lw-eng', undefined]) expect(calcKindFor(s)).toBe('basic')
   })
 })

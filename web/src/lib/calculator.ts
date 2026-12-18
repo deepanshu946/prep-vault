@@ -2,12 +2,14 @@
  * constants pi and e, and sin cos tan asin acos atan log ln sqrt abs exp fact. Angles are in degrees or radians. */
 export type AngleMode = 'deg' | 'rad'
 
-/** Exams whose real computer-based test puts a virtual scientific calculator on screen. */
-export const hasCalculator = (exam: string) => /^(gate_|jam_)/.test(exam)
+/** Exams whose real computer-based test puts an on-screen calculator on screen (GATE, JAM, TIFR, JEST = scientific; CAT, CA Foundation = basic). */
+export const hasCalculator = (exam: string) => /^(gate_|jam_|tifr)|^(jest|cat|ca_foundation)$/.test(exam)
 
-/** Practice: the full scientific calculator for the quantitative sciences (subject ids, incl. the CUET ones); every other subject gets the basic one. */
+/** Practice & Mock: scientific calculator for quantitative science/engineering exams & subjects; basic for the rest. */
 export type CalcKind = 'sci' | 'basic'
-export const calcKindFor = (subject: string | undefined): CalcKind => (/^(cu-)?(phy|chem|math)$/.test(subject ?? '') ? 'sci' : 'basic')
+export const mockCalcKind = (exam: string): CalcKind => (/^(cat|ca_foundation)$/.test(exam) ? 'basic' : 'sci')
+export const calcKindFor = (subject: string | undefined): CalcKind =>
+  (/^(cu-)?(phy|chem|math|cs|ec|ee|me|ce|da|in|pi|bt|xl|stat|ph|cy|ma|ms|gg)$/.test(subject ?? '') ? 'sci' : 'basic')
 
 const FUNCS: Record<string, (x: number, a: AngleMode) => number> = {
   sin: (x, a) => Math.sin(a === 'deg' ? (x * Math.PI) / 180 : x), cos: (x, a) => Math.cos(a === 'deg' ? (x * Math.PI) / 180 : x), tan: (x, a) => Math.tan(a === 'deg' ? (x * Math.PI) / 180 : x),

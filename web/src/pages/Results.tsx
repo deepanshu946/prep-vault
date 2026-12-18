@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { CountUp } from '../components/CountUp'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useApp } from '../state'
@@ -30,9 +31,11 @@ export function Results() {
   }, [s?.id])
   useEffect(() => {
     if (!open) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const h = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(null) }
     document.addEventListener('keydown', h)
-    return () => document.removeEventListener('keydown', h)
+    return () => { document.body.style.overflow = prevOverflow; document.removeEventListener('keydown', h) }
   }, [open])
 
   if (!data || !index) return <Loading what="Loading" />
@@ -223,17 +226,20 @@ export function Results() {
             )
           })}
         </div>
-        {openP && (
+        {openP && createPortal(
           <div className="modal-back" onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(null) }}>
-            <div className="modal" role="dialog" aria-modal="true" aria-label={`Question ${qLabel(openP.q)}`} style={{ maxWidth: 820, maxHeight: '90dvh', overflowY: 'auto' }}>
-              <div className="row between"><b>Question {qLabel(openP.q)}</b><button className="ibtn" aria-label="Close" onClick={() => setOpen(null)}>×</button></div>
-            <Question key={openP.q.id} q={openP.q} mode="review" label={qLabel(openP.q)} response={s.answers[openP.q.id]}
-              crumbs={`${s.title} · ${chapterOf(index.taxonomy, openP.q.subject, openP.q.chapter).chapter?.name ?? ''}`}
-              bookmarked={bms.has(openP.q.id)}
-              onBookmark={() => toggleBookmark({ qid: openP.q.id, file: s.file, subject: openP.q.subject, chapter: openP.q.chapter, label: plain(openP.q.stem), tag: sourceTag(openP.q), at: Date.now() })}
-              onReport={(reason, text) => report({ qid: openP.q.id, reason, text })} />
+            <div className="modal res-qmodal" role="dialog" aria-modal="true" aria-label={`Question ${qLabel(openP.q)}`}>
+              <div className="row between res-qmodal-head"><b>Question {qLabel(openP.q)}</b><button className="ibtn" aria-label="Close" onClick={() => setOpen(null)}>×</button></div>
+              <div className="res-qmodal-body">
+                <Question key={openP.q.id} q={openP.q} mode="review" label={qLabel(openP.q)} response={s.answers[openP.q.id]}
+                  crumbs={`${s.title} · ${chapterOf(index.taxonomy, openP.q.subject, openP.q.chapter).chapter?.name ?? ''}`}
+                  bookmarked={bms.has(openP.q.id)}
+                  onBookmark={() => toggleBookmark({ qid: openP.q.id, file: s.file, subject: openP.q.subject, chapter: openP.q.chapter, label: plain(openP.q.stem), tag: sourceTag(openP.q), at: Date.now() })}
+                  onReport={(reason, text) => report({ qid: openP.q.id, reason, text })} />
+              </div>
             </div>
-          </div>
+          </div>,
+          document.body,
         )}
       </div>
     </div>

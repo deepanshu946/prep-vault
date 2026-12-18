@@ -9,7 +9,7 @@ import { clock, fmtMinutes } from '../lib/stats'
 import { openSection, sectionEndsAt, sectionalPlan } from '../lib/sectional'
 import { isMockUnlocked } from '../lib/paywall'
 import { Calculator } from '../components/Calculator'
-import { hasCalculator } from '../lib/calculator'
+import { hasCalculator, mockCalcKind } from '../lib/calculator'
 import type { ContentFile, MockSession, Question as Q, Response } from '../lib/types'
 
 type PB = 'nv' | 'na' | 'an' | 'mr' | 'am'
@@ -347,7 +347,7 @@ export function Mock() {
         {sheet && <div className="sheet-back pal-back" onClick={() => setSheet(false)} />}
         {palette}
       </div>
-      {calcOpen && <Calculator onClose={() => setCalcOpen(false)} />}
+      {calcOpen && <Calculator kind={mockCalcKind(examId)} onClose={() => setCalcOpen(false)} />}
       {confirm && (
         <div className="modal-back" onClick={(e) => e.target === e.currentTarget && setConfirm(false)}>
           <div className="modal" role="dialog" aria-modal="true" aria-labelledby="sub-t">
