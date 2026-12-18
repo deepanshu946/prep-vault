@@ -211,7 +211,7 @@ export const examsOf = (q: Question) => (q.meta?.exam ? [q.meta.exam] : q.exam_t
 export function sourceTag(q: Question): string {
   if (kindOf(q) === 'bank') return 'Bank' // bank questions never reveal where they were scraped from
   const m = q.meta
-  if (m?.exam && m.year) return `${({ jam_bt: 'JAM', jam_ph: 'JAM PH', jam_cy: 'JAM CY', jam_ma: 'JAM MA', jam_ms: 'JAM MS', jam_gg: 'JAM GG', jam_en: 'JAM EN', tifr: 'TIFR', gate_xl: 'GATE', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Adv', neet_ug: 'NEET UG', neet_pg: 'NEET PG' } as Record<string, string>)[m.exam] ?? m.exam.replace(/_/g, ' ').toUpperCase()} ${String(m.year).slice(-2)}`
+  if (m?.exam && m.year) return `${({ jam_bt: 'JAM', jam_ph: 'JAM PH', jam_cy: 'JAM CY', jam_ma: 'JAM MA', jam_ms: 'JAM MS', jam_gg: 'JAM GG', jam_en: 'JAM EN', tifr: 'TIFR', gate_xl: 'GATE', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Adv', neet_ug: 'NEET UG', neet_pg: 'NEET PG', rrb_ntpc: 'RRB NTPC', rrb_group_d: 'RRB Group D', rrb_alp: 'RRB ALP', rrb_je: 'RRB JE', rpf_constable: 'RPF Const.', rpf_si: 'RPF SI', rrb_technician: 'RRB Tech.' } as Record<string, string>)[m.exam] ?? m.exam.replace(/_/g, ' ').toUpperCase()} ${String(m.year).slice(-2)}`
   if (q.source_label) return q.source_label.split(' · ')[0]
   return (q.file?.split('/')[1] ?? 'bank').toUpperCase()
 }

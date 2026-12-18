@@ -36,7 +36,8 @@ TARGET = {"jam_bt": 5000, "gate_xl": 5000, "tifr": 10 ** 6, "jam_ph": 5000, "jam
           "jam_ms": 5000, "jam_gg": 5000, "jam_en": 5000, "gate_cs": 5000, "gate_ec": 5000, "gatb": 5000,
           "jee_main": 10 ** 6, "jee_adv": 10 ** 6, "neet_pg": 10 ** 6, "cuet_ug": 10 ** 6, "cat": 10 ** 6,
           "ssc_cgl": 10 ** 6, "ssc_je": 10 ** 6, "ca_foundation": 15000, "clat": 10 ** 6, "clat_pg": 10 ** 6,
-          "upsc_cse": 10 ** 6, "uppsc_pcs": 10 ** 6, "upsc_ese": 10 ** 6, "cds": 10 ** 6, "nda": 10 ** 6, "capf_ac": 10 ** 6, "afcat": 10 ** 6}  # no cap: take everything usable
+          "upsc_cse": 10 ** 6, "uppsc_pcs": 10 ** 6, "upsc_ese": 10 ** 6, "cds": 10 ** 6, "nda": 10 ** 6, "capf_ac": 10 ** 6, "afcat": 10 ** 6,
+          "rrb_ntpc": 4000}  # capped at ~3.5-4k net new Railway bank questions (General Science + GA/Maths/Reasoning)
 # "ssc_cgl" = the shared pool of the five general SSC exams (CGL, CHSL, CPO, GD, MTS: reasoning / maths / English / GA / computer), "ssc_je" = JE (+ engineering).
 # Both tag against their exam_syllabus; a question's exam_tags then come from the exams of the tagged CHAPTER (chapter_exams), not from the pool name.
 SSC = {"ssc_cgl", "ssc_je"}
@@ -50,10 +51,12 @@ DEFENCE = {"upsc_cse", "uppsc_pcs", "upsc_ese", "cds", "nda", "capf_ac", "afcat"
 # (uppsc_pcs also feeds upsc_cse: its sources are the UPSC-level NCERT / Laxmikanth / mock courses; the gs-up chapters stay UPPSC-only)
 DEFENCE_SHARE = {"upsc_cse": {"upsc_cse", "uppsc_pcs", "capf_ac"}, "uppsc_pcs": {"uppsc_pcs", "upsc_cse"}, "upsc_ese": {"upsc_ese"},
                  "nda": {"nda", "cds", "afcat", "capf_ac"}, "cds": {"nda", "cds", "afcat", "capf_ac"}, "afcat": {"nda", "cds", "afcat", "capf_ac"}, "capf_ac": {"nda", "cds", "afcat", "capf_ac", "upsc_cse", "uppsc_pcs"}}
-BULK = SSC | DEFENCE | LAW  # big pools: sketch-based near-duplicate check, keep-everything stem lengths, source explanations cleaned like SSC's
+RRB = {"rrb_ntpc"}
+RRB_ALL = {"rrb_ntpc", "rrb_group_d", "rrb_alp", "rrb_je", "rpf_constable", "rpf_si", "rrb_technician"}
+BULK = SSC | DEFENCE | LAW | RRB  # big pools: sketch-based near-duplicate check, keep-everything stem lengths, source explanations cleaned like SSC's
 FIG = re.compile(r"\b(figure|diagram|graph|pedigree|picture|image|shown below|as shown|the above|table (below|given)|in the table|following (structure|scheme|curve|plot|table|reaction)|plot)\b", re.I)
 SUBJECT_MARGIN = 1.2
-SELF_TRAIN = {"jee_main", "jee_adv", "neet_pg", "cuet_ug", "ssc_cgl", "ssc_je"} | DEFENCE | LAW  # every question gets a tag: classify, retrain on its own most confident tags, repeat; tag_margin is kept per question
+SELF_TRAIN = {"jee_main", "jee_adv", "neet_pg", "cuet_ug", "ssc_cgl", "ssc_je"} | DEFENCE | LAW | RRB  # every question gets a tag: classify, retrain on its own most confident tags, repeat; tag_margin is kept per question
 EMBED_MARGIN = 0.1  # low bar (not the 1.15 96%-precision JEE calibration): prioritize volume over strictness per user direction
 OFF_SYLLABUS = {  # source-test title patterns that are NOT this exam's syllabus at all, per exam - exclusion only
     "jam_ma": [r"Trigonometric", r"Dimensional Geometry", r"Probability and Statistics", r"Vector Calculus"],
@@ -365,6 +368,8 @@ def _audit(exam, pool, label_of, folds=5):
     classified by a model trained on the OTHER folds' labels; a confident disagreement on the subject (margin >= 0.5) or on the chapter (>= 1.0) means the label or the question is
     off-syllabus for this chapter, so it is not published. Returns the keys to drop."""
     ex = [(f"{e[0]}#{e[1]}", e) for e in pool if (label_of(e[0], e[1]) or "").count("/") == 1 or (exam in DEFENCE and label_of(e[0], e[1]) not in (None, "", "-") and "/" not in label_of(e[0], e[1]))]  # defence: subject-only labels too
+    if not ex:
+        return set()
     text = lambda e: e[2]["stem"] + "\n" + "\n".join(e[2]["options"] or [])
     lab = lambda e: label_of(e[0], e[1]).split("/")
     extra = _cgl_subject_sample() if exam == "ssc_je" else []  # JE: engineering vs the shared reasoning / GA / English / maths
@@ -557,7 +562,7 @@ def select(exam):
         inf = embed_classify(exam, [(f"{e[0]}#{e[1]}", "all", e[2]["stem"] + "\n" + "\n".join(e[2]["options"] or [])) for e in unk], extra_gold=sg, bootstrap=False)
         for e in unk:
             r = inf.get(f"{e[0]}#{e[1]}")
-            if r and r.get("chapter"):  # always assigned; held-out JEE PYQs: 97.7% right overall, 99.8% at margin >= 1.2
+            if r and r.get("chapter") and (exam not in RRB or r.get("margin", 0) >= 0.4):  # always assigned; Railway requires margin >= 0.4 on subject inference
                 inferred[f"{e[0]}#{e[1]}"] = r["chapter"]
     if exam == "ssc_je":  # reasoning / GA / English items of the JE mocks are in the ssc_cgl pool already (their chapters are tagged for ssc_je too): only engineering stays
         pool = [e for e in pool if subject_of(e[0], e[1]) in ("ssc-ce", "ssc-ee", "ssc-me") or _qid(exam, e[0], e[1]) in prev]  # (a published one stays, even if it was mis-filed)
@@ -653,6 +658,16 @@ def select(exam):
         tagged = _tifr_final(tagged)
     if exam in LAW:
         tagged = _law_final(exam, tagged)
+    if exam in RRB:
+        n0 = len(tagged)
+        tagged = [
+            e for e in tagged
+            if len(e[2].get("options") or []) == 4
+            and e[2].get("key") in (0, 1, 2, 3)
+            and {x.strip().lower() for x in e[2]["options"]} - {"true", "false"}
+            and e[2].get("_margin", 0.0) >= 0.35
+        ]
+        print(f"{exam}: {n0 - len(tagged)} dropped (non-4-option / low tag margin < 0.35)", file=sys.stderr)
     tagged.sort(key=lambda e: (e[1] not in curated or e[0] != "edurev",))  # curated first, stable otherwise
     chosen, per, cap, seen, seen_idx = [], {}, 10 ** 9, [], {}
     by_key, rank = {}, {}
@@ -804,9 +819,11 @@ def chapter_exams(exam, tag):
         return sorted(e for e in CH_EXAMS[(s, c)] if e in DEFENCE_SHARE[exam]) or [exam]
     if exam in LAW:
         return sorted(e for e in CH_EXAMS[(s, c)] if e in LAW_SHARE[exam]) or [exam]
+    if exam in RRB:
+        return sorted(e for e in CH_EXAMS[(s, c)] if e in RRB_ALL) or [exam]
     if exam not in SSC:
         return [exam]
-    return [e for e in CH_EXAMS[(s, c)] if e.startswith("ssc_") or e == "ib_acio"]  # IB ACIO Tier I shares the SSC chapters (tools/add_ib_acio.py)
+    return [e for e in CH_EXAMS[(s, c)] if e.startswith(("ssc_", "rrb_", "rpf_")) or e == "ib_acio"]  # IB ACIO Tier I and Railway exams share the SSC chapters
 
 
 def write(site, exam):
@@ -839,7 +856,7 @@ def write(site, exam):
         qs.sort(key=lambda d: pos.get(d["id"], len(pos)))  # stable: new questions stay in build order
     # SSC pools are 10-20k questions per site: one file per subject (ids stay <site>-<exam>-<test>-qNN, the file split is only for size)
     groups = {f"{exam}_{s.removeprefix('ssc-')}": [q for q in qs if q["subject"] == s] for s in sorted({q["subject"] for q in qs})} if exam in BULK else {exam: qs}
-    if exam in DEFENCE:  # a subject that no longer has questions must not leave its old file behind (duplicate ids, stale unregistered files)
+    if exam in DEFENCE or exam in RRB:  # a subject that no longer has questions must not leave its old file behind (duplicate ids, stale unregistered files)
         for old in (REPO / "content/bank" / f"web_{site}").glob(f"{exam}_*.json"):
             if old.stem not in groups:
                 old.unlink()

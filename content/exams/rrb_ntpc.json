@@ -1,85 +1,122 @@
 {
  "id": "rrb_ntpc",
  "name": "RRB NTPC",
- "full_name": "RRB Non-Technical Popular Categories (Graduate & Under-Graduate levels)",
+ "full_name": "Railway Recruitment Boards Non-Technical Popular Categories (NTPC — Graduate & Undergraduate Levels)",
  "category": "Railways",
- "purpose": "Recruitment: Station Master, Goods Guard, Clerk-cum-Typist, Accounts, Traffic Assistant etc.",
- "conducting_body": "Railway Recruitment Boards (RRBs) via RRB Chandigarh CEN",
+ "purpose": "Recruitment to Non-Technical Popular Categories (NTPC) posts across Indian Railways zones and production units: Graduate-level posts (Pay Levels 4, 5, 6 — such as Station Master, Goods Train Manager, Chief Commercial cum Ticket Supervisor, Senior Clerk cum Typist, Junior Account Assistant cum Typist, Traffic Assistant) and Undergraduate-level posts (Pay Levels 2, 3 — such as Commercial cum Ticket Clerk, Accounts Clerk cum Typist, Junior Clerk cum Typist, Trains Clerk).",
+ "conducting_body": "Railway Recruitment Boards (RRBs), Ministry of Railways, Government of India",
  "official_website": "https://www.rrbcdg.gov.in",
  "level": "Recruitment",
- "frequency": "Irregular (CEN cycle)",
+ "frequency": "Irregular (notified via Centralised Employment Notices)",
  "mode": "CBT",
  "languages": [
   "English",
   "Hindi",
-  "15 regional languages"
+  "Assamese",
+  "Bengali",
+  "Gujarati",
+  "Kannada",
+  "Konkani",
+  "Malayalam",
+  "Manipuri",
+  "Marathi",
+  "Odia",
+  "Punjabi",
+  "Tamil",
+  "Telugu",
+  "Urdu"
  ],
  "approx_applicants": null,
  "seats_or_vacancies": null,
  "eligibility": {
-  "education": "Graduate (Graduate level) / Class 12 (UG level)",
-  "age": "18-33 (relaxations)",
+  "education": "Graduate-level posts (Pay Levels 4, 5, 6): Bachelor's Degree from a recognised university. Undergraduate-level posts (Pay Levels 2, 3): 12th (+2 Stage) or its equivalent examination from a recognised board. Typing proficiency (30 wpm in English or 25 wpm in Hindi) is required at the skill-test stage for typist and clerk-cum-typist posts.",
+  "age": "Undergraduate-level posts: 18 to 30 years (one-time 3-year relaxation up to 33 years in recent CENs). Graduate-level posts: 18 to 33 years (one-time 3-year relaxation up to 36 years in recent CENs). Upper-age relaxations apply for OBC-NCL (3 years), SC/ST (5 years), PwBD, ex-servicemen and serving Railway staff as per CEN rules.",
   "attempts": null,
-  "nationality": "Indian"
+  "nationality": "Citizen of India, or eligible subjects of Nepal/Bhutan, Tibetan refugees or specified migrants as per the RRB Centralised Employment Notice."
  },
- "application_fee": "Not verified",
+ "application_fee": "Rs 500 for UR/OBC/EWS (Rs 400 refunded on appearing in CBT-1); Rs 250 for SC/ST/Ex-Servicemen/Female/Transgender/Minorities/EBC (refunded on appearing in CBT-1).",
+ "fees": [
+  {
+   "category": "All candidates except the concessional group below (UR / OBC / EWS)",
+   "amount": 500,
+   "note": "Rs 400 refunded, duly deducting bank charges, on appearing in CBT-1; online payment only"
+  },
+  {
+   "category": "SC, ST, Ex-Servicemen, PwBD, Female, Transgender, Minorities, Economically Backward Class (EBC)",
+   "amount": 250,
+   "note": "Rs 250 refunded, duly deducting bank charges, on appearing in CBT-1; valid category/EBC certificate required"
+  },
+  {
+   "category": "Application modification (all candidates)",
+   "amount": 250,
+   "note": "Non-refundable, per occasion during the modification window; switching from the Rs 250 group to the Rs 500 group also requires paying the Rs 250 difference"
+  }
+ ],
  "pattern": {
   "stages": [
-   "CBT 1",
-   "CBT 2",
-   "Typing test / CBAT / Document verification (post-dependent)"
+   "CBT-1 (screening)",
+   "CBT-2 (merit)",
+   "Post-specific Computer Based Aptitude Test (CBAT) or Typing Skill Test (where applicable)",
+   "Document Verification",
+   "Medical Examination"
   ],
   "papers": [
    {
-    "name": "CBT 1",
+    "name": "CBT-1",
     "duration_min": 90,
     "total_questions": 100,
     "total_marks": 100,
     "question_types": [
-     "MCQ"
+     "MCQ (4 options, single correct)"
     ],
     "marking": {
      "correct": 1,
-     "wrong": "-1/3",
+     "wrong": -0.3333,
      "unattempted": 0,
-     "notes": "Standard: Mathematics 30, General Intelligence & Reasoning 30, General Awareness 40; screening"
+     "notes": "1/3 mark deducted per wrong answer. Screening only: CBT-1 marks are not counted in the final merit list. Shortlisting for CBT-2 is RRB-wise and post/pay-level-wise on normalised marks (15 times the vacancies in recent CENs)."
     },
     "sections": [
-     {
-      "name": "Mathematics",
-      "questions": 30,
-      "marks": 30,
-      "notes": null
-     },
-     {
-      "name": "General Intelligence & Reasoning",
-      "questions": 30,
-      "marks": 30,
-      "notes": null
-     },
      {
       "name": "General Awareness",
       "questions": 40,
       "marks": 40,
       "notes": null
+     },
+     {
+      "name": "Mathematics",
+      "questions": 30,
+      "marks": 30,
+      "notes": null
+     },
+     {
+      "name": "General Intelligence & Reasoning",
+      "questions": 30,
+      "marks": 30,
+      "notes": null
      }
     ]
    },
    {
-    "name": "CBT 2",
+    "name": "CBT-2",
     "duration_min": 90,
     "total_questions": 120,
     "total_marks": 120,
     "question_types": [
-     "MCQ"
+     "MCQ (4 options, single correct)"
     ],
     "marking": {
      "correct": 1,
-     "wrong": "-1/3",
+     "wrong": -0.3333,
      "unattempted": 0,
-     "notes": "Standard: Mathematics 35, Reasoning 35, GA 50; verify for 2026 UG"
+     "notes": "1/3 mark deducted per wrong answer. CBT-2 normalised marks form the merit score for all posts (combined 70:30 with CBAT for Station Master / Traffic Assistant)."
     },
     "sections": [
+     {
+      "name": "General Awareness",
+      "questions": 50,
+      "marks": 50,
+      "notes": null
+     },
      {
       "name": "Mathematics",
       "questions": 35,
@@ -91,41 +128,50 @@
       "questions": 35,
       "marks": 35,
       "notes": null
-     },
-     {
-      "name": "General Awareness",
-      "questions": 50,
-      "marks": 50,
-      "notes": null
      }
     ]
    }
   ],
-  "notes": null
+  "notes": "Minimum qualifying percentage in CBT-1 and CBT-2: UR and EWS 40%, OBC-NCL 30%, SC 30%, ST 25% (with 2% relaxation for PwBD candidates where required). Eligible PwBD candidates using a scribe receive 120 minutes. Post-CBT-2 skill stages: CBAT (minimum T-score of 42 in each test battery, no negative marking, 70% CBT-2 + 30% CBAT merit) for Station Master and Traffic Assistant; qualifying Typing Skill Test (30 wpm English or 25 wpm Hindi on PC without editing tools) for typist/clerk posts."
  },
  "syllabus": [
   {
    "section": "Mathematics",
    "units": [
     {
-     "name": "Number system",
-     "topics": []
+     "name": "Number System and Basic Arithmetic",
+     "topics": [
+      "Number system",
+      "Decimals",
+      "Fractions",
+      "LCM and HCF",
+      "Ratio and proportion",
+      "Percentages",
+      "Simplification and BODMAS",
+      "Square root"
+     ]
     },
     {
-     "name": "Percentage, ratio, profit & loss, SI/CI",
-     "topics": []
+     "name": "Commercial Arithmetic and Time-Rate Problems",
+     "topics": [
+      "Simple and compound interest",
+      "Profit and loss",
+      "Time and work",
+      "Time and distance",
+      "Pipes and cistern",
+      "Age calculations"
+     ]
     },
     {
-     "name": "Time & work, time-speed-distance",
-     "topics": []
-    },
-    {
-     "name": "Geometry, mensuration, algebra",
-     "topics": []
-    },
-    {
-     "name": "Data interpretation, statistics",
-     "topics": []
+     "name": "Algebra, Geometry, Trigonometry and Statistics",
+     "topics": [
+      "Elementary algebra",
+      "Geometry and trigonometry",
+      "Mensuration",
+      "Elementary statistics",
+      "Calendar and clock",
+      "Data interpretation (tables, bar graphs, pie charts)"
+     ]
     }
    ]
   },
@@ -133,16 +179,30 @@
    "section": "General Intelligence & Reasoning",
    "units": [
     {
-     "name": "Analogies, series, coding-decoding",
-     "topics": []
+     "name": "Verbal and Analytical Reasoning",
+     "topics": [
+      "Analogies",
+      "Completion of number and alphabetical series",
+      "Coding and decoding",
+      "Mathematical operations",
+      "Similarities and differences",
+      "Relationships (blood relations)",
+      "Analytical reasoning",
+      "Syllogism"
+     ]
     },
     {
-     "name": "Syllogism, Venn, direction, blood relations",
-     "topics": []
-    },
-    {
-     "name": "Puzzles, Data sufficiency",
-     "topics": []
+     "name": "Logical, Visual and Data Reasoning",
+     "topics": [
+      "Jumbling",
+      "Venn diagrams",
+      "Puzzles",
+      "Data sufficiency",
+      "Statement — conclusion",
+      "Statement — courses of action",
+      "Decision making",
+      "Maps and interpretation of graphs"
+     ]
     }
    ]
   },
@@ -150,25 +210,44 @@
    "section": "General Awareness",
    "units": [
     {
-     "name": "Current events",
-     "topics": []
+     "name": "Current Affairs, Sports and Culture",
+     "topics": [
+      "Current events of national and international importance",
+      "Games and sports",
+      "Art and culture of India",
+      "Indian literature",
+      "Monuments and places of India",
+      "Important government and public sector organisations of India"
+     ]
     },
     {
-     "name": "History, polity, geography",
-     "topics": []
+     "name": "Science, Technology and Environment",
+     "topics": [
+      "General Science and Life Science (up to 10th CBSE)",
+      "Basics of computers and computer applications",
+      "Common abbreviations",
+      "Transport systems in India",
+      "Space and nuclear programmes of India",
+      "Environmental issues concerning India and the world at large",
+      "General scientific and technological developments"
+     ]
     },
     {
-     "name": "General science",
-     "topics": []
-    },
-    {
-     "name": "Sports, awards",
-     "topics": []
+     "name": "History, Polity, Geography and Economy",
+     "topics": [
+      "History of India and freedom struggle",
+      "Physical, social and economic geography of India and the world",
+      "Indian polity and governance — constitution and political system",
+      "Indian economy",
+      "Flagship government programmes",
+      "Flora and fauna of India",
+      "UN and other important world organisations"
+     ]
     }
    ]
   }
  ],
- "syllabus_source": "RRB CEN notification",
+ "syllabus_source": "https://www.rrbcdg.gov.in",
  "timeline": {
   "cycle": "CEN 07/2025 (UG level)",
   "events": [
@@ -181,39 +260,163 @@
     "date": "2026-09-17"
    }
   ],
-  "typical_months": "Varies by CEN; CBT 1 then CBT 2 ~3 months later"
+  "typical_months": "Varies by CEN; CBT-1 is held several months after application close and CBT-2 typically follows about 3 months after CBT-1."
  },
- "selection_process": "CBT 1 -> CBT 2 -> post-specific test -> DV -> medical",
- "cutoff_notes": "Zone-wise",
- "pyq_availability": "RRB releases candidate response sheets/keys via login; no public papers (memory-based sets exist)",
- "question_bank_fit": "Maths/reasoning/GA - outside bio scope",
+ "selection_process": "CBT-1 (screening; RRB- and level-wise shortlisting) -> CBT-2 (merit) -> CBAT / Typing Skill Test (post-dependent) -> Document Verification -> Medical Examination",
+ "cutoff_notes": "Normalised CBT cut-offs are declared RRB-wise, post-wise and category-wise; minimum qualifying marks are UR/EWS 40%, OBC-NCL/SC 30%, ST 25%.",
+ "pyq_availability": "RRBs provide candidate response sheets and provisional keys via portal login during the objection window; no permanent public archive of papers is hosted.",
+ "question_bank_fit": "High overlap in Mathematics, General Intelligence & Reasoning and General Awareness with SSC CGL, SSC CHSL, RRB Group D, RPF Constable and RPF SI.",
  "extraction": {
-  "paper_access": "login-only",
+  "paper_access": "login-only (response sheets)",
   "pyq_papers": [],
   "question_formats": [
    "MCQ"
   ],
-  "key_format": "Question-ID key on RRB portal",
+  "key_format": "Question-ID based provisional and final answer keys on RRB login portal",
   "sample_or_mock_papers": [],
-  "chapter_tagging": "See ibps_po/ssc_cgl",
+  "chapter_tagging": "Maps directly to shared SSC Quantitative Aptitude, Reasoning and General Awareness chapters (tools/add_rrb.py).",
   "overlap_with": [
    "rrb_group_d",
    "ssc_cgl",
-   "ssc_chsl"
+   "ssc_chsl",
+   "rpf_constable",
+   "rpf_si"
   ],
   "legal_notes": "Official papers only or mirrors of official papers; never copy coaching-site questions/solutions (tools/CONTENT_GUIDE.md rule 5).",
   "gotchas": [
-   "Shift-wise normalization"
+   "Shift-wise score normalisation across multiple sittings",
+   "CBT-2 packs 120 questions into the same 90 minutes as the 100-question CBT-1 (45 seconds per question)"
   ],
   "suggested_first_steps": [
-   "Skip PYQ"
+   "Check rrbcdg.gov.in for official CEN PDFs and mock links when active"
   ]
  },
- "confidence": "medium-low: Graduate-level CEN dates not captured",
+ "apply": {
+  "steps": [
+   "Read the Graduate or Undergraduate RRB NTPC CEN carefully on your chosen RRB website (such as rrbcdg.gov.in) and check post-wise qualification, typing/CBAT rules and medical standards.",
+   "Register or log in on the central RRB portal (www.rrbapply.gov.in) using Aadhaar or DigiLocker authentication; match name, parents' names and date of birth strictly with the Class 10 certificate.",
+   "Select one RRB per CEN (Graduate and Undergraduate levels have separate applications), enter qualification, category, exam language and post preference order.",
+   "Capture the live photograph on the portal, upload your running-handwriting signature, and pay the fee online (Rs 500 or Rs 250) before the fee deadline.",
+   "Use the post-submission modification window (Rs 250 per occasion) if corrections are needed; the chosen RRB and registration account details cannot be changed."
+  ],
+  "documents": [
+   "Class 10 (Matriculation) certificate for name and date of birth",
+   "10+2 / Class 12 certificate (for Undergraduate posts) or Bachelor's degree and mark sheets (for Graduate posts)",
+   "Aadhaar or DigiLocker authentication and an Aadhaar-seeded bank account for the CBT-1 fee refund",
+   "SC, ST, OBC-NCL, EWS, EBC, PwBD or Ex-Servicemen certificates in the prescribed CEN annexure formats"
+  ],
+  "correction": "Modification window opens briefly after application close against a Rs 250 non-refundable fee per occasion; chosen RRB and account details cannot be changed.",
+  "url": "https://www.rrbapply.gov.in"
+ },
+ "exam_day": {
+  "reporting": "Exam city and date intimation are released about 10 days before the test and e-call letters about 4 days before; reporting time, gate closure and shift are printed on the e-call letter.",
+  "allowed": [
+   "Printed e-call letter (only paper allowed inside the hall)",
+   "Original valid photo ID matching the application details",
+   "Original Aadhaar (or e-verified Aadhaar printout) for biometric authentication at the centre",
+   "Recent passport-size colour photograph"
+  ],
+  "prohibited": [
+   "Mobile phones, smart watches, earphones, Bluetooth devices, health bands, calculators, books, notes, bags, wallets, belts and metallic accessories",
+   "Henna or ink on hands/feet that interferes with biometric capture"
+  ],
+  "notes": "A pen is provided at the exam hall. Candidates write the self-declaration paragraph, sign (not in block capitals) and give a thumb impression on the e-call letter inside the hall in front of the invigilator."
+ },
+ "prep": {
+  "strategy": [
+   "General Awareness is 40% of CBT-1 (40/100) and 41.7% of CBT-2 (50/120) — build steady NCERT static GK (History, Polity, Geography, General Science) plus 12 months of current affairs and computer/space/transport facts.",
+   "CBT-2 increases question load from 100 to 120 in the same 90 minutes (45 seconds per question): drill arithmetic shortcuts and reasoning pattern recognition for speed without guessing under 1/3 negative marking.",
+   "Because CBT-1 and CBT-2 share identical subjects, prepare at CBT-2 depth from the beginning and keep CBT-1 focused on safe shortlisting.",
+   "If aiming for typing posts (Clerk/Typist/JAA) or Station Master/Traffic Assistant, start daily 15-minute touch-typing practice (30 wpm English / 25 wpm Hindi) or RDSO CBAT familiarisation before CBT-2 results."
+  ],
+  "plan_by_months": [
+   {
+    "months": 6,
+    "focus": [
+     "Complete Arithmetic, Algebra, Geometry, Mensuration and Trigonometry fundamentals from Class 8-10 NCERT level",
+     "Cover Reasoning question families (series, coding, syllogism, Venn, puzzles, data sufficiency)",
+     "Build static GK foundation across NCERT History, Geography, Polity, Economy and Class 10 General Science"
+    ]
+   },
+   {
+    "months": 3,
+    "focus": [
+     "Daily 45-minute General Awareness drills covering current affairs, awards, sports, books, computers and Indian Railways/space programmes",
+     "Timed 100-question CBT-1 and 120-question CBT-2 mocks in 90 minutes with strict 1/3 negative-marking discipline",
+     "Begin typing speed drills (for typist posts) and error-log revision for weak Maths/Reasoning chapters"
+    ]
+   },
+   {
+    "months": 1,
+    "focus": [
+     "Full-length 90-minute CBT mocks every alternate day at exam-slot timing",
+     "Revise formulas, static GK tables, current affairs compilations and frequently missed mock questions",
+     "Verify Aadhaar biometrics and keep application/document copies ready"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "name": "RRB Chandigarh official portal (CEN notices & syllabus)",
+    "type": "official",
+    "note": "https://www.rrbcdg.gov.in"
+   },
+   {
+    "name": "NCERT Mathematics & Science (Classes 8-10)",
+    "type": "book",
+    "note": "Covers arithmetic, mensuration, geometry and General Science base"
+   },
+   {
+    "name": "NCERT Social Science (History, Geography, Polity, Economy — Classes 6-12 selective)",
+    "type": "book",
+    "note": "Primary static foundation for the 40-mark CBT-1 / 50-mark CBT-2 General Awareness section"
+   },
+   {
+    "name": "SSC CGL / CHSL and RRB official shift response-sheet practice sets",
+    "type": "practice",
+    "note": "High syllabus and difficulty alignment across QA, Reasoning and GK"
+   }
+  ],
+  "section_targets": [
+   {
+    "section": "General Awareness (CBT-1: 40 Qs / CBT-2: 50 Qs)",
+    "target": "Attempt 32-36 in CBT-1 (40-44 in CBT-2) in ~15-18 minutes",
+    "note": "Recall-based section: answer quickly and bank time for Maths and Reasoning"
+   },
+   {
+    "section": "Mathematics (CBT-1: 30 Qs / CBT-2: 35 Qs)",
+    "target": "Attempt 25-27 in CBT-1 (29-32 in CBT-2) with 90%+ accuracy in ~35-40 minutes",
+    "note": "Solve direct arithmetic and DI first; mark lengthy geometry/mensuration for second pass"
+   },
+   {
+    "section": "General Intelligence & Reasoning (CBT-1: 30 Qs / CBT-2: 35 Qs)",
+    "target": "Attempt 26-28 in CBT-1 (30-33 in CBT-2) with 90%+ accuracy in ~30-35 minutes",
+    "note": "High-scoring anchor; do not get stuck on a single seating/puzzle set"
+   }
+  ],
+  "common_mistakes": [
+   "Treating CBT-2 pacing like CBT-1: 120 questions in 90 minutes leaves only 45 seconds per question.",
+   "Neglecting General Awareness although it accounts for over 40% of marks in both CBT-1 and CBT-2.",
+   "Waiting until after CBT-2 results to start typing practice for Clerk/Typist posts (30 wpm English / 25 wpm Hindi without backspace/spellcheck leeway).",
+   "Guessing carelessly despite the 1/3 negative marking penalty.",
+   "Choosing an RRB zone without checking post-wise vacancies and medical standards (e.g. A-2 vision for Station Master)."
+  ]
+ },
+ "related": [
+  "rrb_group_d",
+  "rrb_alp",
+  "rrb_je",
+  "rpf_constable",
+  "rpf_si",
+  "rrb_technician",
+  "ssc_cgl",
+  "ssc_chsl"
+ ],
+ "confidence": "Medium-high: CBT-1 and CBT-2 pattern, marking (+1/-0.3333), syllabus topics, eligibility, fee refund rules and skill-test structure follow official RRB NTPC CEN notices; cycle-specific Graduate-level dates and vacancy counts are left null.",
  "sources": [
   "https://www.rrbcdg.gov.in",
-  "https://www.careerpower.in/rrb-ntpc-exam-pattern.html",
-  "https://www.shiksha.com/exams/rrb-ntpc-exam"
+  "https://www.rrbapply.gov.in",
+  "https://rrb.indianrailways.gov.in"
  ],
- "last_verified": "2026-09-25"
+ "last_verified": "2026-12-18"
 }
