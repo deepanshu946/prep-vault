@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { openSection, sectionEndsAt, sectionalPlan, totalMinutes } from './sectional'
+import { openSection, orderBySections, sectionEndsAt, sectionalPlan, totalMinutes } from './sectional'
 
 const cat = [{ id: 'varc', duration_min: 40 }, { id: 'dilr', duration_min: 40 }, { id: 'qa', duration_min: 40 }]
 const MIN = 60000
@@ -41,5 +41,52 @@ describe('openSection', () => {
   it('gives the end time of a section', () => {
     expect(sectionEndsAt(plan, 0, t0)).toBe(t0 + 40 * MIN)
     expect(sectionEndsAt(plan, 2, t0)).toBe(t0 + 120 * MIN)
+  })
+})
+
+describe('orderBySections', () => {
+  const secs = [{ id: 'A' }, { id: 'B' }, { id: 'C' }]
+
+  it('groups interleaved questions contiguously in section order while preserving relative order', () => {
+    const qs = [
+      { id: 'c1', section: 'C' },
+      { id: 'b1', section: 'B' },
+      { id: 'c2', section: 'C' },
+      { id: 'a1', section: 'A' },
+      { id: 'b2', section: 'B' },
+      { id: 'a2', section: 'A' },
+    ]
+    const res = orderBySections(qs, secs)
+    expect(res.reordered).toBe(true)
+    expect(res.questions.map((q) => q.id)).toEqual(['a1', 'a2', 'b1', 'b2', 'c1', 'c2'])
+  })
+
+  it('returns the original array with reordered=false when already grouped', () => {
+    const qs = [
+      { id: 'a1', section: 'A' },
+      { id: 'a2', section: 'A' },
+      { id: 'b1', section: 'B' },
+      { id: 'c1', section: 'C' },
+    ]
+    const res = orderBySections(qs, secs)
+    expect(res.reordered).toBe(false)
+    expect(res.questions).toBe(qs)
+  })
+
+  it('returns the original array when sections are empty or undefined', () => {
+    const qs = [{ id: '1', section: 'B' }, { id: '2', section: 'A' }]
+    expect(orderBySections(qs, undefined)).toEqual({ questions: qs, reordered: false })
+    expect(orderBySections(qs, [])).toEqual({ questions: qs, reordered: false })
+  })
+
+  it('sorts questions with unknown or missing sections after declared sections', () => {
+    const qs = [
+      { id: 'u1', section: 'Z' },
+      { id: 'm1' },
+      { id: 'a1', section: 'A' },
+    ]
+    const res = orderBySections(qs, secs)
+    expect(res.reordered).toBe(true)
+    expect(res.questions.map((q) => q.id)).toEqual(['a1', 'u1', 'm1'])
   })
 })

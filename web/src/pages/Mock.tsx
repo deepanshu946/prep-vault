@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useAccess, useApp } from '../state'
 import { Question } from '../components/Question'
@@ -6,7 +6,7 @@ import { ErrorState, activeMock, lastResult, Loading } from '../components/ui'
 import { examsOf, loadFile, loadTestDoc, paperTitle } from '../lib/content'
 import { fmtMarks, isAttempted, marksOf, negOf, scorePaper } from '../lib/scoring'
 import { clock, fmtMinutes } from '../lib/stats'
-import { openSection, sectionEndsAt, sectionalPlan } from '../lib/sectional'
+import { openSection, orderBySections, sectionEndsAt, sectionalPlan } from '../lib/sectional'
 import { isMockUnlocked } from '../lib/paywall'
 import { Calculator } from '../components/Calculator'
 import { hasCalculator, mockCalcKind } from '../lib/calculator'
@@ -60,7 +60,10 @@ export function Mock() {
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
 
   const s = custom ? run : paper && data ? activeMock(data.mocks, paper.file) : undefined
-  const qs = doc?.questions ?? []
+  const { questions: qs, reordered } = useMemo(
+    () => orderBySections(doc?.questions ?? [], doc?.meta.sections),
+    [doc],
+  )
   const stubbed = qs.some((q) => q.locked) // the server withheld this paper: its questions are placeholders and must never be scored
   const left = s ? s.endsAt - now : 0
   // Sectional timing (CAT): every section has its own clock, runs after the previous one and closes for good; which one is open follows from the clock.
@@ -71,8 +74,9 @@ export function Mock() {
   const [closed, setClosed] = useState('') // name of the section that just ran out (banner)
   const seenOpen = useRef(0)
 
+  const clamp = (i: number) => Math.min(Math.max(0, i), Math.max(0, qs.length - 1))
   const withTime = (m: MockSession): MockSession => {
-    const q = qs[m.cur], t = Date.now() - since.current
+    const q = qs[clamp(m.cur)], t = Date.now() - since.current
     since.current = Date.now()
     return q ? { ...m, timeMs: { ...m.timeMs, [q.id]: (m.timeMs[q.id] ?? 0) + t } } : m
   }
@@ -96,14 +100,14 @@ export function Mock() {
   useEffect(() => { if (s && doc && !stubbed && left <= 0) submit() }, [s?.id, doc, stubbed, left <= 0])
   useEffect(() => {
     if (!s || stubbed) return
-    const q = qs[s.cur]
+    const q = qs[clamp(s.cur)]
     if (q && !s.visited.includes(q.id)) saveMock({ ...s, visited: [...s.visited, q.id] })
   }, [s?.cur, doc])
   // a section closed: move to the first question of the one that is open now (also when the test is resumed after its earlier sections ran out), and say so
   useEffect(() => {
     if (!plan || !s || stubbed) return
     const first = qs.findIndex((q) => (q.section ?? '') === openId)
-    if (first >= 0 && (qs[s.cur]?.section ?? '') !== openId) saveMock({ ...withTime(s), cur: first }, true)
+    if (first >= 0 && (qs[clamp(s.cur)]?.section ?? '') !== openId) saveMock({ ...withTime(s), cur: first }, true)
     if (openIdx > seenOpen.current) {
       setClosed(doc!.meta.sections!.find((x) => x.id === plan[openIdx - 1].id)?.name ?? '')
       const t = setTimeout(() => setClosed(''), 10000)
@@ -149,7 +153,7 @@ export function Mock() {
             <ol className="rules">
               <li>The clock runs from a fixed end time and is shown at the top right. Refreshing, closing the tab or switching devices does not pause it. When it reaches zero the paper is submitted automatically.</li>
               <li>The question palette on the right shows each question's status:
-                <div className="legend rules-legend">{LEGEND.map(([k, l]) => <span key={k}><i className={`pb ${k}`} />{l}</span>)}</div>
+                <div className="legend rules-legend">{LEGEND.map(([k, l]) => <span key={k}><i className={`pb pb-${k}`} />{l}</span>)}</div>
               </li>
               <li>Choose a subject tab at the top, then a section, to move between parts of the paper. Click a number in the palette to jump to that question.</li>
               <li>Select an option to answer; select it again, or press <b>Clear response</b>, to remove your answer. Numerical answers are entered with the on-screen keypad.</li>
@@ -240,9 +244,11 @@ export function Mock() {
   const inSec = (id: string) => qs.map((q, i) => [q, i] as const).filter(([q]) => (q.section ?? '') === id)
   // sectional: the question shown is always in the open section (the saved position can lag behind the clock for a moment), and navigation stays inside it
   const open = plan ? inSec(openId) : []
-  const ci = plan && open.length && (qs[s.cur]?.section ?? '') !== openId ? open[0][1] : s.cur
+  const rawCi = clamp(s.cur)
+  const ci = plan && open.length && (qs[rawCi]?.section ?? '') !== openId ? open[0][1] : rawCi
   const lo = open.length ? open[0][1] : 0, hi = open.length ? open[open.length - 1][1] : qs.length - 1
   const cur = qs[ci], sec = secs.find((x) => x.id === (cur.section ?? '')) ?? secs[0]
+  const qNum = (q: Q, i: number) => (reordered ? i + 1 : q.number ?? i + 1)
   const secAnswered = (id: string) => inSec(id).filter(([q]) => answered(q)).length
   // JEE: sections sit under subject tabs (Physics / Chemistry / Mathematics); the palette lists the whole subject
   const groups = plan ? [] : [...new Set(secs.map((x) => x.group).filter((g): g is string => !!g))] // (sectional papers: the sections are the tabs)
@@ -277,12 +283,12 @@ export function Mock() {
   const palette = (
     <aside className={`palette ${sheet ? 'open' : ''}`}>
       <div className="grab" onClick={() => setSheet(false)} />
-      <div className="legend">{LEGEND.map(([k, l]) => <span key={k} style={k === 'am' ? { gridColumn: '1/-1' } : undefined}><i className={`pb ${k}`}>{legendQs.filter((q) => state(q) === k).length}</i>{l}</span>)}</div>
+      <div className="legend">{LEGEND.map(([k, l]) => <span key={k} style={k === 'am' ? { gridColumn: '1/-1' } : undefined}><i className={`pb pb-${k}`}>{legendQs.filter((q) => state(q) === k).length}</i>{l}</span>)}</div>
       {shownSecs.map((x) => (
         <div key={x.id}>
-          <div className="eyebrow" style={{ marginBottom: 8 }}>{sec.group && !plan ? `${sec.group} · ${plain(x)}` : x.name}{x.attempt_limit ? ` · attempted ${secAnswered(x.id)} / ${x.attempt_limit}` : ''}</div>
+          <div className="eyebrow" style={{ marginBottom: 8 }}>{sec.group && !plan && plain(x) !== sec.group ? `${sec.group} · ${plain(x)}` : x.name}{x.attempt_limit ? ` · attempted ${secAnswered(x.id)} / ${x.attempt_limit}` : ''}</div>
           <div className="pal">{inSec(x.id).map(([q, i]) => (
-            <button key={q.id} className={`pb ${state(q)} ${i === ci ? 'cur' : ''}`} onClick={() => go(i)} aria-label={`Question ${q.number ?? i + 1}, ${state(q)}`}>{q.number ?? i + 1}</button>
+            <button key={q.id} className={`pb pb-${state(q)} ${i === ci ? 'cur' : ''}`} onClick={() => go(i)} aria-label={`Question ${qNum(q, i)}, ${state(q)}`}>{qNum(q, i)}</button>
           ))}</div>
         </div>
       ))}
@@ -302,7 +308,7 @@ export function Mock() {
           <button className="btn primary sm" onClick={() => setConfirm(true)}>Submit</button>
         </div>
       </div>
-      {groups.length > 0 && (
+      {groups.length > 1 && (
         <div className="sectabs subjects" role="tablist">
           {groups.map((g) => {
             const first = groupQs(g)[0], all = groupQs(g)
@@ -314,22 +320,24 @@ export function Mock() {
           })}
         </div>
       )}
-      <div className={`sectabs ${groups.length ? 'sub' : ''}`}>
-        {tabSecs.map((x) => {
-          const first = inSec(x.id)[0], k = plan ? plan.findIndex((p) => p.id === x.id) : -1
-          const shut = plan && k >= 0 && k !== openIdx ? (k < openIdx ? 'closed' : 'locked') : '' // sectional: only the open section can be visited
-          return first ? (
-            <button key={x.id} className={x.id === sec.id ? 'on' : ''} disabled={!!shut} title={shut ? (shut === 'closed' ? 'This section has closed' : 'Opens when the previous section ends') : undefined} onClick={() => go(first[1])}>
-              {plain(x)}<small>{shut || `${secAnswered(x.id)}/${x.attempt_limit ?? inSec(x.id).length}`}</small>
-            </button>
-          ) : null
-        })}
-      </div>
+      {tabSecs.length > 1 && (
+        <div className={`sectabs ${groups.length > 1 ? 'sub' : ''}`}>
+          {tabSecs.map((x) => {
+            const first = inSec(x.id)[0], k = plan ? plan.findIndex((p) => p.id === x.id) : -1
+            const shut = plan && k >= 0 && k !== openIdx ? (k < openIdx ? 'closed' : 'locked') : '' // sectional: only the open section can be visited
+            return first ? (
+              <button key={x.id} className={x.id === sec.id ? 'on' : ''} disabled={!!shut} title={shut ? (shut === 'closed' ? 'This section has closed' : 'Opens when the previous section ends') : undefined} onClick={() => go(first[1])}>
+                {plain(x)}<small>{shut || `${secAnswered(x.id)}/${x.attempt_limit ?? inSec(x.id).length}`}</small>
+              </button>
+            ) : null
+          })}
+        </div>
+      )}
       {closed && <div className="localbar" role="status">Time is up for {closed}. {sec.name} is open now; you can't go back to {closed}.</div>}
       {missing > 0 && <div className="localbar" role="status">{missing} question{missing === 1 ? '' : 's'} of this test {missing === 1 ? "was" : "were"} removed from the question bank after the test was made, so {missing === 1 ? "it is" : "they are"} left out.</div>}
       <div className="mock-main">
         <div className="mock-q">
-          <Question key={cur.id} q={cur} mode="mock" label={`Q.${cur.number ?? ci + 1}`} response={s.answers[cur.id]} onResponse={setAnswer}
+          <Question key={cur.id} q={cur} mode="mock" label={`Q.${qNum(cur, ci)}`} response={s.answers[cur.id]} onResponse={setAnswer}
             marked={s.marked.includes(cur.id)} locked={lockMsg}
             nav={{ next: () => go(ci + 1), prev: ci > lo ? () => go(ci - 1) : undefined, mark: () => update({ marked: s.marked.includes(cur.id) ? s.marked.filter((x) => x !== cur.id) : [...s.marked, cur.id] }) }} />
           <div className="mock-btns">
@@ -342,7 +350,7 @@ export function Mock() {
               <button className="btn primary" onClick={() => go(ci + 1)} disabled={ci === hi}>Save &amp; next</button>
             </div>
           </div>
-          <Link className="fine" to={custom ? '/tests' : `/exams/${examId}`}>Leave (answers are saved, the clock keeps running)</Link>
+          <Link className="fine mock-leave" to={custom ? '/tests' : `/exams/${examId}`}>Leave (answers are saved, the clock keeps running)</Link>
         </div>
         {sheet && <div className="sheet-back pal-back" onClick={() => setSheet(false)} />}
         {palette}

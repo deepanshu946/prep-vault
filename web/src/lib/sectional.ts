@@ -19,3 +19,20 @@ export function openSection(plan: Slot[], startedAt: number, now: number): numbe
 
 /** When section `i` closes (ms). */
 export const sectionEndsAt = (plan: Slot[], i: number, startedAt: number) => startedAt + plan[i].end * 60000
+
+/** Group questions contiguously in the order of `secs`, preserving relative order within each section.
+ *  Unknown or missing section ids sort after declared sections. Returns whether any question moved. */
+export function orderBySections<T extends { section?: string }>(
+  qs: T[],
+  secs?: { id: string }[],
+): { questions: T[]; reordered: boolean } {
+  if (!secs?.length || qs.length <= 1) return { questions: qs, reordered: false }
+  const rank = new Map(secs.map((s, i) => [s.id, i]))
+  const fallback = secs.length
+  const sorted = qs
+    .map((q, idx) => ({ q, idx, r: rank.get(q.section ?? '') ?? fallback }))
+    .sort((a, b) => a.r - b.r || a.idx - b.idx)
+    .map((x) => x.q)
+  const reordered = sorted.some((q, i) => q !== qs[i])
+  return { questions: reordered ? sorted : qs, reordered }
+}
