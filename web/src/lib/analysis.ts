@@ -52,7 +52,7 @@ export function askedIn(d: AnalysisDoc, key: string): { asked: number; of: numbe
   if (d.mode !== 'pyq') return null
   const c = d.chapters[key]
   if (!c) return null
-  const of = papersIn(d, key.split('/')[0]).length
+  const of = papersIn(d, chapterSubject(d, key)).length
   return of ? { asked: Math.min(c.np, of), of } : null
 }
 
@@ -65,6 +65,8 @@ export function examMatches(query: string, text: string): boolean {
 
 export const years = (d: AnalysisDoc) => [...new Set(d.papers.map((p) => p.year))].sort((a, b) => a - b)
 export const subjectOf = (key: string) => key.split('/')[0]
+/** Resolved subject id for a chapter: uses `tax[key].subject` (syllabus section id when mapped) before falling back to the raw key prefix. */
+const chapterSubject = (d: AnalysisDoc, key: string) => d.tax[key]?.subject ?? subjectOf(key)
 
 /** Papers of one year that contain the subject (CUET has a paper per subject; NEET's single paper contains all three). */
 export const papersIn = (d: AnalysisDoc, subject: string, year?: number) => d.papers.filter((p) => (p.subjects[subject] ?? 0) > 0 && (year == null || p.year === year))
@@ -134,7 +136,7 @@ export function chapterRows(d: AnalysisDoc): ChapterRow[] {
   })
   const pn = percentiles(style.map((s) => s.nat)), pm = percentiles(style.map((s) => s.marksPerQ)), ps = percentiles(style.map((s) => s.stem)), pf = percentiles(style.map((s) => s.fig))
   const raw = keys.map((k) => {
-    const c = d.chapters[k], subj = subjectOf(k)
+    const c = d.chapters[k], subj = chapterSubject(d, k)
     const sp = papersIn(d, subj)
     const totalMarks = sp.reduce((s, p) => s + p.marks, 0) || 1
     const series = yrs.map((y) => { const den = marksIn(d, subj, y); return den ? (c.y[y]?.[1] ?? 0) / den : null })
@@ -164,7 +166,7 @@ export function chapterRows(d: AnalysisDoc): ChapterRow[] {
 export function subjectShares(d: AnalysisDoc): { year: number; parts: { subject: string; share: number }[] }[] {
   return years(d).map((y) => {
     const tot: Record<string, number> = {}
-    for (const k of Object.keys(d.chapters)) { const s = subjectOf(k); tot[s] = (tot[s] ?? 0) + (d.chapters[k].y[y]?.[1] ?? 0) }
+    for (const k of Object.keys(d.chapters)) { const s = chapterSubject(d, k); tot[s] = (tot[s] ?? 0) + (d.chapters[k].y[y]?.[1] ?? 0) }
     const all = Object.values(tot).reduce((a, b) => a + b, 0) || 1
     return { year: y, parts: Object.keys(d.subjects).map((s) => ({ subject: s, share: (tot[s] ?? 0) / all })) }
   })
