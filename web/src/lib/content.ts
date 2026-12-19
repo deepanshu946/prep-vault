@@ -81,10 +81,28 @@ export const loadAllLive = (): Promise<Record<string, ExamLive>> => cached('live
 })
 
 /** file -> meta for every paper (fetched once, edge-cached at /api/papers). */
-const metas = () => cached('db:metas', async () => {
-  const r = await okJson<{ file: string; meta: Meta }[]>(await fetch('/api/papers'))
+const fetchMetas = async (v?: string): Promise<Record<string, Meta>> => {
+  const url = v ? `/api/papers?v=${eq(v)}` : '/api/papers'
+  const r = await okJson<{ file: string; meta: Meta }[]>(await fetch(url))
   return Object.fromEntries(r.map((x) => [x.file, x.meta]))
+}
+
+const metas = () => cached('db:metas', async () => {
+  const idxP = cache.get('index.json') as Promise<ContentIndex> | undefined
+  const idx = idxP ? await idxP.catch(() => null) : null
+  const v = idx ? `${idx.papers.length}-${idx.bank.length}` : undefined
+  return fetchMetas(v)
 })
+
+/** Returns the paper metadata map, re-fetching with a cache-buster once if any loaded question's file is absent (stale edge cache after publish). */
+async function metasFor(files: (string | undefined)[]): Promise<Record<string, Meta>> {
+  const m = await metas()
+  if (files.some((f) => f && !(f in m))) {
+    cache.delete('db:metas')
+    return cached('db:metas', () => fetchMetas(`r${Date.now()}`))
+  }
+  return m
+}
 
 /** `counts` is not in the file (it is the sum of `counts_by`, see counts.ts): it is rebuilt once, on the cached object. */
 export const loadIndex = () => get<ContentIndex>('index.json').then((i) => { i.counts ??= sumCounts(i.counts_by); return i })
@@ -92,10 +110,10 @@ export const loadIndex = () => get<ContentIndex>('index.json').then((i) => { i.c
 /** Loads a content file; each question gets `file` and `meta` attached. */
 export async function loadFile(file: string): Promise<ContentFile> {
   const doc = await (SB
-    ? cached(`sb:${file}`, async () => ({
-        meta: (await metas())[file],
-        questions: await questionDocs({ file }),
-      }))
+    ? cached(`sb:${file}`, async () => {
+        const [questions, m] = await Promise.all([questionDocs({ file }), metasFor([file])])
+        return { meta: m[file], questions }
+      })
     : get<ContentFile>(file))
   for (const q of doc.questions) { q.file = file; q.meta = doc.meta }
   return doc
@@ -108,7 +126,7 @@ export const prefetchFile = (file: string) => { loadFile(file).catch(() => {}) }
 export async function loadChapter(subject: string, chapter: string): Promise<Question[]> {
   if (SB) {
     const qs = await cached(`sb:${subject}/${chapter}`, () => questionDocs({ subject, chapter }))
-    const m = await metas()
+    const m = await metasFor(qs.map((q) => q.file))
     for (const q of qs) q.meta = m[q.file!]
     return qs
   }
@@ -154,7 +172,10 @@ export function chapterFeed(chs: { subject: string; chapter: string }[], o: Feed
       const out: Question[] = []
       while (out.length < n && !done) {
         const c = chs[ci], want = n - out.length
-        const [rows, m] = await Promise.all([chapterPage(c.subject, c.chapter, after, want, o), metas()])
+        const [rows, initialM] = await Promise.all([chapterPage(c.subject, c.chapter, after, want, o), metas()])
+        const m = rows.some((r) => r.doc.file && !(r.doc.file in initialM))
+          ? await metasFor(rows.map((r) => r.doc.file))
+          : initialM
         for (const r of rows) { r.doc.meta = m[r.doc.file!]; out.push(r.doc) }
         if (rows.length < want) { ci++; after = -1; done = ci >= chs.length } else after = rows[rows.length - 1].seq
       }
