@@ -140,3 +140,37 @@ describe('examMatches', () => {
     expect(examMatches('  CAT  ', 'CAT cat')).toBe(true)
   })
 })
+
+describe('mapped syllabus subjects', () => {
+  it('resolves chapter subject from tax[key].subject when key prefix differs from paper.subjects (e.g. ssc-gs/physics -> sci)', () => {
+    const mapped: AnalysisDoc = {
+      ...doc,
+      subjects: { sci: 'General Science', qa: 'Mathematics' },
+      tax: {
+        'ssc-gs/physics': { name: 'Physics', subject: 'sci', subtopics: {} },
+        'ssc-qa/percentage': { name: 'Percentage', subject: 'qa', subtopics: {} },
+      },
+      papers: Y.map((y) => paper(y, { sci: 5, qa: 5 }, 100)),
+      chapters: {
+        'ssc-gs/physics': ch({ 2019: [5, 50], 2020: [5, 50], 2021: [5, 50], 2022: [5, 50], 2023: [5, 50] }, 5),
+        'ssc-qa/percentage': ch({ 2019: [5, 50], 2020: [5, 50], 2021: [5, 50], 2022: [5, 50], 2023: [5, 50] }, 5),
+      },
+    }
+    const rows = chapterRows(mapped)
+    for (const r of rows) {
+      expect(r.papers).toBe(5)
+      expect(r.share).toBeGreaterThan(0)
+      expect(r.share).toBeLessThan(1)
+      expect(r.appear).toBe(1)
+      expect(r.trend).toBe('steady')
+    }
+    expect(askedIn(mapped, 'ssc-gs/physics')).toEqual({ asked: 5, of: 5 })
+    expect(askedIn(mapped, 'ssc-qa/percentage')).toEqual({ asked: 5, of: 5 })
+    const shares = subjectShares(mapped)
+    for (const yr of shares) {
+      const sum = yr.parts.reduce((s, p) => s + p.share, 0)
+      expect(sum).toBeCloseTo(1, 5)
+      expect(yr.parts.find((p) => p.subject === 'sci')?.share).toBeCloseTo(0.5, 5)
+    }
+  })
+})
