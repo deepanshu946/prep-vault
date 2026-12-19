@@ -191,3 +191,34 @@ describe('subjectLabel', () => {
     expect(subjectLabel(tax, 'jee_main', 'physics')).toBe('Physics')
   })
 })
+
+describe('stale /api/papers cache busting', () => {
+  it('re-fetches /api/papers with a cache-buster when a newly published paper file is missing', async () => {
+    vi.resetModules()
+    vi.stubEnv('VITE_CONTENT_SOURCE', 'db')
+    const seen: string[] = []
+    const gateMeta = { source: 'GATE IN 2024', exam: 'gate_in', year: 2024 }
+    const gateQ = { id: 'gate_in-2024-q01', seq: 1, file: 'pyq/gate_in/2024.json', subject: 'in', chapter: 'gi-engineering-mathematics', subtopic: 'calculus', live: true }
+    vi.stubGlobal('fetch', vi.fn((url: string) => {
+      seen.push(url)
+      const u = new URL(url, 'https://site.test')
+      if (u.pathname === '/api/papers') {
+        const rows = u.searchParams.get('v')?.startsWith('r')
+          ? [{ file: 'pyq/gate_in/2024.json', meta: gateMeta }]
+          : []
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(rows) })
+      }
+      if (u.pathname === '/api/public-content') {
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([{ doc: gateQ, seq: 1 }]) })
+      }
+      return Promise.reject(new Error(`unexpected ${url}`))
+    }))
+    const { chapterFeed, examsOf, kindOf } = await import('./content')
+    const qs = await chapterFeed([{ subject: 'in', chapter: 'gi-engineering-mathematics' }], { exams: ['gate_in'], kind: 'pyq' }).more(50)
+    expect(qs).toHaveLength(1)
+    expect(qs[0].meta).toEqual(gateMeta)
+    expect(examsOf(qs[0])).toEqual(['gate_in'])
+    expect(kindOf(qs[0])).toBe('pyq')
+    expect(seen.some((u) => u.startsWith('/api/papers?v=r'))).toBe(true)
+  })
+})
