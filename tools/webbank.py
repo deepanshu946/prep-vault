@@ -37,7 +37,8 @@ TARGET = {"jam_bt": 5000, "gate_xl": 5000, "tifr": 10 ** 6, "jam_ph": 5000, "jam
           "jee_main": 10 ** 6, "jee_adv": 10 ** 6, "neet_pg": 10 ** 6, "cuet_ug": 10 ** 6, "cat": 10 ** 6,
           "ssc_cgl": 10 ** 6, "ssc_je": 10 ** 6, "ca_foundation": 15000, "clat": 10 ** 6, "clat_pg": 10 ** 6,
           "upsc_cse": 10 ** 6, "uppsc_pcs": 10 ** 6, "upsc_ese": 10 ** 6, "cds": 10 ** 6, "nda": 10 ** 6, "capf_ac": 10 ** 6, "afcat": 10 ** 6,
-          "rrb_ntpc": 4000}  # capped at ~3.5-4k net new Railway bank questions (General Science + GA/Maths/Reasoning)
+          "rrb_ntpc": 4000,  # capped at ~3.5-4k net new Railway bank questions (General Science + GA/Maths/Reasoning)
+          "gate_ce": 3500, "gate_ee": 3500, "gate_me": 3500, "gate_da": 3500, "gate_in": 3500, "gate_bt": 3500}
 # "ssc_cgl" = the shared pool of the five general SSC exams (CGL, CHSL, CPO, GD, MTS: reasoning / maths / English / GA / computer), "ssc_je" = JE (+ engineering).
 # Both tag against their exam_syllabus; a question's exam_tags then come from the exams of the tagged CHAPTER (chapter_exams), not from the pool name.
 SSC = {"ssc_cgl", "ssc_je"}
@@ -56,7 +57,8 @@ RRB_ALL = {"rrb_ntpc", "rrb_group_d", "rrb_alp", "rrb_je", "rpf_constable", "rpf
 BULK = SSC | DEFENCE | LAW | RRB  # big pools: sketch-based near-duplicate check, keep-everything stem lengths, source explanations cleaned like SSC's
 FIG = re.compile(r"\b(figure|diagram|graph|pedigree|picture|image|shown below|as shown|the above|table (below|given)|in the table|following (structure|scheme|curve|plot|table|reaction)|plot)\b", re.I)
 SUBJECT_MARGIN = 1.2
-SELF_TRAIN = {"jee_main", "jee_adv", "neet_pg", "cuet_ug", "ssc_cgl", "ssc_je"} | DEFENCE | LAW | RRB  # every question gets a tag: classify, retrain on its own most confident tags, repeat; tag_margin is kept per question
+GATE_NEW = {"gate_ce", "gate_ee", "gate_me", "gate_da", "gate_in", "gate_bt"}
+SELF_TRAIN = {"jee_main", "jee_adv", "neet_pg", "cuet_ug", "ssc_cgl", "ssc_je"} | DEFENCE | LAW | RRB | GATE_NEW  # every question gets a tag: classify, retrain on its own most confident tags, repeat; tag_margin is kept per question
 EMBED_MARGIN = 0.1  # low bar (not the 1.15 96%-precision JEE calibration): prioritize volume over strictness per user direction
 OFF_SYLLABUS = {  # source-test title patterns that are NOT this exam's syllabus at all, per exam - exclusion only
     "jam_ma": [r"Trigonometric", r"Dimensional Geometry", r"Probability and Statistics", r"Vector Calculus"],

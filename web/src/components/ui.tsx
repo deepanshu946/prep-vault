@@ -80,7 +80,9 @@ export function LockedTeaser({ exam, examName }: { exam: string; examName: strin
 
 export const SHORT: Record<string, string> = {
   tifr: 'TIFR', gate_xl: 'GATE XL', jam_bt: 'JAM BT', jam_ph: 'JAM PH', jam_cy: 'JAM CY', jam_ma: 'JAM MA', jam_ms: 'JAM MS', jam_gg: 'JAM GG', jam_en: 'JAM EN', gatb: 'GAT-B', jee_main: 'JEE Main', jee_adv: 'JEE Advanced', neet_ug: 'NEET UG', neet_pg: 'NEET PG',
-  gate_cs: 'GATE CS', gate_ec: 'GATE EC', gate_ce: 'GATE CE', gate_da: 'GATE DA', gate_ee: 'GATE EE', gate_me: 'GATE ME', gate_bt: 'GATE BT',
+  gate_ae: 'GATE AE', gate_ag: 'GATE AG', gate_ar: 'GATE AR', gate_bm: 'GATE BM', gate_bt: 'GATE BT', gate_ce: 'GATE CE', gate_ch: 'GATE CH', gate_cs: 'GATE CS', gate_cy: 'GATE CY', gate_da: 'GATE DA',
+  gate_ec: 'GATE EC', gate_ee: 'GATE EE', gate_es: 'GATE ES', gate_ey: 'GATE EY', gate_ge: 'GATE GE', gate_gg: 'GATE GG', gate_in: 'GATE IN', gate_ma: 'GATE MA', gate_me: 'GATE ME', gate_mn: 'GATE MN',
+  gate_mt: 'GATE MT', gate_nm: 'GATE NM', gate_pe: 'GATE PE', gate_ph: 'GATE PH', gate_pi: 'GATE PI', gate_st: 'GATE ST', gate_tf: 'GATE TF', gate_xe: 'GATE XE', gate_xh: 'GATE XH',
   kcet: 'KCET', wbjee: 'WBJEE',
 }
 /** Short exam label; new exams get theirs from taxonomy.exam_syllabus[exam].short. */

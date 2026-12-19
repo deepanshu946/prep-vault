@@ -15,7 +15,7 @@
   "gate_cs": "GATE Computer Science and IT (CS)",
   "gate_ec": "GATE Electronics & Communication (EC)",
   "gate_ce": "GATE Civil Engineering (CE)",
-  "gate_da": "GATE Data Science & AI (DA)",
+  "gate_da": "GATE Data Science and Artificial Intelligence (DA)",
   "gate_ee": "GATE Electrical Engineering (EE)",
   "gate_me": "GATE Mechanical Engineering (ME)",
   "neet_ug": "NEET UG",
@@ -53,7 +53,9 @@
   "rrb_je": "RRB JE",
   "rpf_constable": "RPF Constable",
   "rpf_si": "RPF SI",
-  "rrb_technician": "RRB Technician"
+  "rrb_technician": "RRB Technician",
+  "gate_in": "GATE Instrumentation Engineering (IN)",
+  "gate_pi": "GATE Production and Industrial Engineering (PI)"
  },
  "subjects": [
   {
@@ -3367,7 +3369,13 @@
       "gate_ph",
       "gate_xl",
       "tifr",
-      "gate_bt"
+      "gate_bt",
+      "gate_in",
+      "gate_pi",
+      "gate_ee",
+      "gate_me",
+      "gate_ce",
+      "gate_da"
      ],
      "subtopics": {
       "arithmetic": "Arithmetic (Percentages, Ratios, Averages)",
@@ -3385,7 +3393,13 @@
       "gate_ph",
       "gate_xl",
       "tifr",
-      "gate_bt"
+      "gate_bt",
+      "gate_in",
+      "gate_pi",
+      "gate_ee",
+      "gate_me",
+      "gate_ce",
+      "gate_da"
      ],
      "subtopics": {
       "logic": "Logic & Deduction",
@@ -3403,7 +3417,13 @@
       "gate_ec",
       "gate_ph",
       "gate_xl",
-      "gate_bt"
+      "gate_bt",
+      "gate_in",
+      "gate_pi",
+      "gate_ee",
+      "gate_me",
+      "gate_ce",
+      "gate_da"
      ],
      "subtopics": {
       "grammar-vocab": "Grammar & Vocabulary",
@@ -3438,6 +3458,66 @@
      ],
      "subtopics": {
       "all": "All"
+     }
+    },
+    {
+     "id": "gate_in-unsorted",
+     "name": "GATE IN (chapters to be tagged)",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "all": "All questions"
+     }
+    },
+    {
+     "id": "gate_pi-unsorted",
+     "name": "GATE PI (chapters to be tagged)",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "all": "All questions"
+     }
+    },
+    {
+     "id": "gate_ee-unsorted",
+     "name": "GATE EE (chapters to be tagged)",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "all": "All questions"
+     }
+    },
+    {
+     "id": "gate_me-unsorted",
+     "name": "GATE ME (chapters to be tagged)",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "all": "All questions"
+     }
+    },
+    {
+     "id": "gate_ce-unsorted",
+     "name": "GATE CE (chapters to be tagged)",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "all": "All questions"
+     }
+    },
+    {
+     "id": "gate_da-unsorted",
+     "name": "GATE DA (chapters to be tagged)",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "all": "All questions"
      }
     }
    ]
@@ -17091,6 +17171,1127 @@
      }
     }
    ]
+  },
+  {
+   "id": "in",
+   "name": "Instrumentation Engineering",
+   "chapters": [
+    {
+     "id": "gi-engineering-mathematics",
+     "name": "Engineering Mathematics",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "linear-algebra": "Linear Algebra",
+      "calculus": "Calculus & Vector Calculus",
+      "differential-equations": "Differential Equations",
+      "complex-analysis": "Complex Analysis",
+      "probability-statistics": "Probability & Statistics",
+      "numerical-methods": "Numerical Methods",
+      "transform-theory": "Transform Theory & Miscellaneous"
+     }
+    },
+    {
+     "id": "gi-electricity-magnetism",
+     "name": "Electricity and Magnetism",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "electrostatics": "Electrostatics & Electric Fields",
+      "magnetostatics": "Magnetostatics & Magnetic Circuits",
+      "time-varying-fields": "Faraday's Law, Maxwell's Equations & EM Waves"
+     }
+    },
+    {
+     "id": "gi-electrical-circuits-machines",
+     "name": "Electrical Circuits and Machines",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "circuit-analysis": "Network Elements, KCL/KVL & Theorems",
+      "transient-steady-state": "Transient & Sinusoidal Steady-State Analysis",
+      "three-phase-two-port": "Three-Phase Circuits & Two-Port Networks",
+      "transformers": "Transformers",
+      "dc-induction-machines": "DC, Induction & Synchronous Machines"
+     }
+    },
+    {
+     "id": "gi-signals-systems",
+     "name": "Signals and Systems",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "signals-lti": "Continuous & Discrete-Time Signals and LTI Systems",
+      "laplace-fourier-z": "Laplace, Fourier & Z-Transforms",
+      "sampling-dft-fft": "Sampling Theorem, DFT & FFT",
+      "digital-filters": "Digital Filters (FIR & IIR)"
+     }
+    },
+    {
+     "id": "gi-control-systems",
+     "name": "Control Systems",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "modeling-time-response": "Block Diagrams, SFG & Time Response Analysis",
+      "stability-frequency": "Routh-Hurwitz, Root Locus, Bode & Nyquist Plots",
+      "controllers-state-space": "Compensators & State Variable Analysis",
+      "process-control": "Process Control (P, PI, PID & Advanced Control)"
+     }
+    },
+    {
+     "id": "gi-analog-electronics",
+     "name": "Analog Electronics",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "diodes-bjt-mosfet": "Diode Circuits, BJT & MOSFET Amplifiers",
+      "feedback-oscillators": "Frequency Response, Feedback & Oscillators",
+      "opamp-instrumentation": "Op-Amps, Instrumentation & Chopper Amplifiers",
+      "active-filters-pll": "Active Filters, Converters & PLL"
+     }
+    },
+    {
+     "id": "gi-digital-electronics",
+     "name": "Digital Electronics",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "boolean-combinational": "Number Systems, Boolean Algebra & Combinational Circuits",
+      "sequential-circuits": "Sequential Circuits, Counters & Shift Registers",
+      "logic-families-timers": "Logic Families, Memories & 555 Timer",
+      "adc-dac-microprocessor": "ADC, DAC & Microprocessors"
+     }
+    },
+    {
+     "id": "gi-measurements",
+     "name": "Measurements",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "errors-standards-shielding": "Error Analysis, Standards & Shielding/Grounding",
+      "indicating-instruments-bridges": "Indicating Instruments, Bridges & Potentiometers",
+      "power-energy-transformers": "Power, Energy & Instrument Transformers",
+      "oscilloscopes-digital": "CRO/DSO, Digital Instruments & Time/Frequency Measurement"
+     }
+    },
+    {
+     "id": "gi-sensors-industrial-instrumentation",
+     "name": "Sensors and Industrial Instrumentation",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "electrical-sensors": "Resistive, Capacitive, Inductive, Piezo & Hall Sensors",
+      "mechanical-process-sensors": "Motion, Force, Torque, Pressure, Flow, Level & Temperature",
+      "analytical-signal-conditioning": "Humidity, pH, Viscosity, Gas Sensors & Signal Conditioning"
+     }
+    },
+    {
+     "id": "gi-communication-optical-instrumentation",
+     "name": "Communication and Optical Instrumentation",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "analog-digital-communication": "Analog, Pulse & Digital Modulation",
+      "optical-instrumentation": "Optical Sources, Detectors, Polarization & Fiber Optics",
+      "analytical-instrumentation": "Analytical Instrumentation (Spectroscopy, Chromatography)"
+     }
+    },
+    {
+     "id": "gi-biomedical-instrumentation",
+     "name": "Biomedical Instrumentation",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "bioelectric-signals": "Bioelectric Signals & Electrodes (ECG, EEG, EMG)",
+      "medical-imaging": "Medical Measurement & Imaging"
+     }
+    },
+    {
+     "id": "gate_in-unsorted",
+     "name": "GATE IN (chapters to be tagged)",
+     "exams": [
+      "gate_in"
+     ],
+     "subtopics": {
+      "all": "All questions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pi",
+   "name": "Production & Industrial Engineering",
+   "chapters": [
+    {
+     "id": "gp-engineering-mathematics",
+     "name": "Engineering Mathematics",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "linear-algebra": "Linear Algebra",
+      "calculus": "Calculus & Vector Calculus",
+      "differential-equations": "Differential Equations",
+      "complex-analysis": "Complex Variable",
+      "probability-statistics": "Probability & Statistics",
+      "numerical-methods": "Numerical Methods & Transform Theory"
+     }
+    },
+    {
+     "id": "gp-engineering-materials",
+     "name": "Engineering Materials",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "structure-phase-diagrams": "Crystal Structure & Phase Diagrams",
+      "heat-treatment-alloys": "Heat Treatment & Ferrous/Non-Ferrous Alloys",
+      "polymers-ceramics-composites": "Polymers, Ceramics & Composites"
+     }
+    },
+    {
+     "id": "gp-engineering-mechanics",
+     "name": "Engineering Mechanics",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "statics-equilibrium-trusses": "Statics, Equilibrium & Trusses",
+      "friction-kinematics-dynamics": "Friction, Kinematics & Dynamics"
+     }
+    },
+    {
+     "id": "gp-strength-of-materials",
+     "name": "Strength of Materials",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "stress-strain-complex": "Simple & Complex Stresses, Thin Cylinders",
+      "sfd-bmd-bending": "Shear Force, Bending Moment & Pure Bending",
+      "deflection-torsion-cylinders": "Deflection of Beams & Torsion"
+     }
+    },
+    {
+     "id": "gp-theory-of-machines-design",
+     "name": "Theory of Machines & Machine Design",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "mechanisms-flywheel-vibrations": "Plane Mechanisms, Flywheels & Vibrations",
+      "static-fatigue-design": "Design for Static & Fatigue Loading",
+      "gears-bearings-joints": "Gears, Bearings & Joints"
+     }
+    },
+    {
+     "id": "gp-thermodynamics",
+     "name": "Thermodynamics",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "laws-of-thermodynamics": "Laws of Thermodynamics & Pure Substances",
+      "entropy-irreversibility-cycles": "Entropy, Irreversibility & Power Cycles"
+     }
+    },
+    {
+     "id": "gp-fluid-mechanics",
+     "name": "Fluid Mechanics",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "fluid-statics-kinematics": "Fluid Statics & Kinematics",
+      "fluid-dynamics": "Fluid Dynamics & Bernoulli's Equation",
+      "laminar-turbulent-flow": "Laminar & Turbulent Flow in Pipes"
+     }
+    },
+    {
+     "id": "gp-heat-transfer",
+     "name": "Heat Transfer",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "conduction-fins": "Conduction, Fins & Transient Heat Conduction",
+      "convection-heat-exchangers": "Convection & Heat Exchangers",
+      "radiation": "Thermal Radiation"
+     }
+    },
+    {
+     "id": "gp-casting",
+     "name": "Casting",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "patterns-moulding-gating": "Patterns, Moulding & Gating/Riser Design",
+      "solidification-special-casting": "Solidification, Defects & Special Casting"
+     }
+    },
+    {
+     "id": "gp-metal-forming",
+     "name": "Metal Forming",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "bulk-metal-forming": "Rolling, Forging, Extrusion & Drawing",
+      "sheet-metal-forming": "Sheet Metal Forming Processes",
+      "powder-metallurgy-polymers": "Powder Metallurgy & Polymer Processing"
+     }
+    },
+    {
+     "id": "gp-joining-of-materials",
+     "name": "Joining of Materials",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "fusion-solid-state-welding": "Arc, Gas, Resistance & Solid-State Welding",
+      "brazing-soldering-defects": "Brazing, Soldering & Weld Inspection"
+     }
+    },
+    {
+     "id": "gp-machine-tools-machining",
+     "name": "Machine Tools and Machining",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "metal-cutting-mechanics": "Metal Cutting Mechanics & Tool Life",
+      "machining-machine-tools": "Machining Operations & Machine Tools",
+      "non-traditional-cnc-cim": "Non-Traditional Machining, CNC & CIM"
+     }
+    },
+    {
+     "id": "gp-metrology-inspection",
+     "name": "Metrology and Inspection",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "limits-fits-tolerances": "Limits, Fits & Tolerances",
+      "precision-measurement-gdt": "Comparators, Interferometry, Surface Finish & GD&T"
+     }
+    },
+    {
+     "id": "gp-quality-reliability",
+     "name": "Quality and Reliability",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "sqc-control-charts": "Statistical Quality Control & Control Charts",
+      "acceptance-sampling-reliability": "Acceptance Sampling, Six Sigma & Reliability"
+     }
+    },
+    {
+     "id": "gp-industrial-engineering",
+     "name": "Industrial Engineering & Operations Research",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "forecasting-inventory-control": "Forecasting, Inventory Control & MRP",
+      "work-study-facility-layout": "Work Study, Line Balancing & Facility Design",
+      "linear-programming-queuing": "Linear Programming, Transportation & Queuing",
+      "pert-cpm-scheduling": "PERT/CPM & Production Scheduling",
+      "engineering-economy-costing": "Engineering Economy & Costing"
+     }
+    },
+    {
+     "id": "gate_pi-unsorted",
+     "name": "GATE PI (chapters to be tagged)",
+     "exams": [
+      "gate_pi"
+     ],
+     "subtopics": {
+      "all": "All questions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ee",
+   "name": "Electrical Engineering",
+   "chapters": [
+    {
+     "id": "ee-analog-electronics",
+     "name": "Analog Electronics",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "bjt-and-mosfet-biasing": "BJT and MOSFET Biasing",
+      "diode-circuits-and-applications": "Diode Circuits and Applications",
+      "feedback-amplifiers-and-oscillator-circuits": "Feedback Amplifiers and Oscillator Circuits",
+      "operational-amplifier": "Operational Amplifier",
+      "small-signal-modeling": "Small Signal Modeling"
+     }
+    },
+    {
+     "id": "ee-control-systems",
+     "name": "Control Systems",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "basics-of-control-system": "Basics of Control System",
+      "block-diagram-and-signal-flow-graph": "Block Diagram and Signal Flow Graph",
+      "controller-and-compensator": "Controller and Compensator",
+      "polar-nyquist-and-bode-plot": "Polar Nyquist and Bode Plot",
+      "root-locus-techniques": "Root Locus Techniques",
+      "routh-hurwitz-stability": "Routh Hurwitz Stability",
+      "state-variable-analysis": "State Variable Analysis",
+      "time-response-analysis": "Time Response Analysis"
+     }
+    },
+    {
+     "id": "ee-digital-electronics",
+     "name": "Digital Electronics",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "analog-to-digital-and-digital-to-analog-converter": "Analog to Digital and Digital to Analog Converter",
+      "boolean-algebra": "Boolean Algebra",
+      "combinational-circuits": "Combinational Circuits",
+      "logic-families-and-memories": "Logic Families and Memories",
+      "logic-gates": "Logic Gates",
+      "microprocessor": "Microprocessor",
+      "minimization": "Minimization",
+      "sequential-circuits": "Sequential Circuits"
+     }
+    },
+    {
+     "id": "ee-electric-circuits",
+     "name": "Electric Circuits",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "graph-theory": "Graph Theory",
+      "network-elements": "Network Elements",
+      "network-theorems": "Network Theorems",
+      "sinusoidal-steady-state-analysis": "Sinusoidal Steady State Analysis",
+      "three-phase-circuits": "Three Phase Circuits",
+      "transient-response": "Transient Response",
+      "two-port-networks": "Two Port Networks"
+     }
+    },
+    {
+     "id": "ee-electrical-and-electronics-measurement",
+     "name": "Electrical and Electronics Measurement",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "basic-of-indicating-instruments": "Basic of Indicating Instruments",
+      "cathode-ray-oscilloscope": "Cathode Ray Oscilloscope",
+      "digital-voltmeters-questions": "Digital Voltmeters Questions",
+      "error-analysis-and-measurement": "Error Analysis and Measurement",
+      "measurement-of-energy-and-power": "Measurement of Energy and Power",
+      "measurement-of-resistance-and-ac-bridges": "Measurement of Resistance and AC Bridges",
+      "potentiometer-and-instrument-transformers": "Potentiometer and Instrument Transformers"
+     }
+    },
+    {
+     "id": "ee-electrical-machines",
+     "name": "Electrical Machines",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "dc-machines": "DC Machines",
+      "induction-machines": "Induction Machines",
+      "synchronous-machines": "Synchronous Machines",
+      "transformers": "Transformers"
+     }
+    },
+    {
+     "id": "ee-electromagnetic-fields",
+     "name": "Electromagnetic Fields",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "electrostatics": "Electrostatics",
+      "magnetostatics": "Magnetostatics",
+      "time-varying-fields": "Time Varying Fields"
+     }
+    },
+    {
+     "id": "ee-engineering-mathematics",
+     "name": "Engineering Mathematics",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "calculus": "Calculus",
+      "complex-variable": "Complex Variable",
+      "differential-equations": "Differential Equations",
+      "linear-algebra": "Linear Algebra",
+      "numerical-methods": "Numerical Methods",
+      "probability-and-statistics": "Probability and Statistics",
+      "transform-theory": "Transform Theory",
+      "vector-calculus": "Vector Calculus"
+     }
+    },
+    {
+     "id": "ee-power-electronics",
+     "name": "Power Electronics",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "ac-voltage-controllers": "AC Voltage Controllers",
+      "choppers-and-commutation-techniques": "Choppers and Commutation Techniques",
+      "inverters": "Inverters",
+      "power-semiconductor-devices": "Power Semiconductor Devices",
+      "single-and-three-phase-rectifier": "Single and Three Phase Rectifier"
+     }
+    },
+    {
+     "id": "ee-power-system-analysis",
+     "name": "Power System Analysis",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "circuit-breaker": "Circuit Breaker",
+      "generating-power-station": "Generating Power Station",
+      "high-voltage-dc-transmission": "High Voltage DC Transmission",
+      "load-flow-studies": "Load Flow Studies",
+      "parameters-and-performance-of-transmission-lines": "Parameters and Performance of Transmission Lines",
+      "per-unit-system": "Per Unit System",
+      "power-generation-cost": "Power Generation Cost",
+      "power-system-stability": "Power System Stability",
+      "switch-gear-and-protection": "Switch Gear and Protection",
+      "symmetrical-components-and-symmetrical-and-unsymmetrical-faults": "Symmetrical Components and Symmetrical and Unsymmetrical Faults"
+     }
+    },
+    {
+     "id": "ee-signals-and-systems",
+     "name": "Signals and Systems",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "continuous-and-discrete-time-signals": "Continuous and Discrete Time Signals",
+      "continuous-time-periodic-signal-fourier-series": "Continuous Time Periodic Signal Fourier Series",
+      "continuous-time-signal-fourier-transform": "Continuous Time Signal Fourier Transform",
+      "continuous-time-signal-laplace-transform": "Continuous Time Signal Laplace Transform",
+      "discrete-time-signal-z-transformation": "Discrete Time Signal Z Transformation",
+      "linear-time-invariant-systems": "Linear Time Invariant Systems",
+      "miscellaneous": "Miscellaneous",
+      "sampling-theorem": "Sampling Theorem"
+     }
+    },
+    {
+     "id": "gate_ee-unsorted",
+     "name": "GATE EE (other topics)",
+     "exams": [
+      "gate_ee"
+     ],
+     "subtopics": {
+      "all": "All topics"
+     }
+    }
+   ]
+  },
+  {
+   "id": "me",
+   "name": "Mechanical Engineering",
+   "chapters": [
+    {
+     "id": "me-engineering-mathematics",
+     "name": "Engineering Mathematics",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "calculus": "Calculus",
+      "complex-variable": "Complex Variable",
+      "differential-equations": "Differential Equations",
+      "linear-algebra": "Linear Algebra",
+      "numerical-methods": "Numerical Methods",
+      "probability-and-statistics": "Probability and Statistics",
+      "transform-theory": "Transform Theory",
+      "vector-calculus": "Vector Calculus"
+     }
+    },
+    {
+     "id": "me-engineering-mechanics",
+     "name": "Engineering Mechanics",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "engineering-mechanics-static-and-dynamics": "Engineering Mechanics Static and Dynamics"
+     }
+    },
+    {
+     "id": "me-fluid-mechanics",
+     "name": "Fluid Mechanics",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "boundary-layer": "Boundary Layer",
+      "fluid-dynamics": "Fluid Dynamics",
+      "fluid-kinematics": "Fluid Kinematics",
+      "fluid-properties": "Fluid Properties",
+      "fluid-statics": "Fluid Statics",
+      "laminar-flow": "Laminar Flow",
+      "turbulent-flow": "Turbulent Flow"
+     }
+    },
+    {
+     "id": "me-heat-transfer",
+     "name": "Heat Transfer",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "conduction": "Conduction",
+      "convection": "Convection",
+      "fin-design-and-transient-heat-conduction": "Fin Design and Transient Heat Conduction",
+      "heat-exchangers": "Heat Exchangers",
+      "radiation": "Radiation"
+     }
+    },
+    {
+     "id": "me-industrial-engineering",
+     "name": "Industrial Engineering",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "assignment": "Assignment",
+      "forecasting": "Forecasting",
+      "inventory-control": "Inventory Control",
+      "linear-programming": "Linear Programming",
+      "pert-and-cpm": "PERT and CPM",
+      "production-planning-and-control": "Production Planning and Control",
+      "queuing": "Queuing",
+      "scheduling": "Scheduling",
+      "transportation": "Transportation"
+     }
+    },
+    {
+     "id": "me-machine-design",
+     "name": "Machine Design",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "bolted-riveted-and-welded-joints": "Bolted Riveted and Welded Joints",
+      "design-for-static-loading": "Design for Static Loading",
+      "design-of-bearings": "Design of Bearings",
+      "design-of-brakes-and-clutches": "Design of Brakes and Clutches",
+      "design-of-spur-gears": "Design of Spur Gears",
+      "fatigue-strength": "Fatigue Strength"
+     }
+    },
+    {
+     "id": "me-production-engineering",
+     "name": "Production Engineering",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "advance-machine-tools": "Advance Machine Tools",
+      "casting": "Casting",
+      "engineering-materials": "Engineering Materials",
+      "machining": "Machining",
+      "metal-cutting": "Metal Cutting",
+      "metal-forming": "Metal Forming",
+      "metrology-and-inspection": "Metrology and Inspection",
+      "sheet-metal-forming-processes": "Sheet Metal Forming Processes",
+      "welding-process": "Welding Process"
+     }
+    },
+    {
+     "id": "me-strength-of-materials",
+     "name": "Strength of Materials",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "columns-and-struts": "Columns and Struts",
+      "complex-stresses": "Complex Stresses",
+      "deflection-of-beams": "Deflection of Beams",
+      "moment-of-inertia": "Moment of Inertia",
+      "pure-bending": "Pure Bending",
+      "shear-force-and-bending-moment": "Shear Force and Bending Moment",
+      "simple-stress-and-strain": "Simple Stress and Strain",
+      "springs": "Springs",
+      "strain-energy-method": "Strain Energy Method",
+      "stresses-in-beams": "Stresses in Beams",
+      "thin-cylinders": "Thin Cylinders",
+      "torsion": "Torsion"
+     }
+    },
+    {
+     "id": "me-theory-of-machines",
+     "name": "Theory of Machines",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "analysis-of-plane-mechanisms": "Analysis of Plane Mechanisms",
+      "flywheel": "Flywheel",
+      "gears-and-gear-trains": "Gears and Gear Trains",
+      "vibrations": "Vibrations"
+     }
+    },
+    {
+     "id": "me-thermodynamics",
+     "name": "Thermodynamics",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "availability": "Availability",
+      "basic-concepts-and-zeroth-law": "Basic Concepts and Zeroth Law",
+      "calculation-of-work-and-heat": "Calculation of Work and Heat",
+      "entropy-and-irreversibility": "Entropy and Irreversibility",
+      "first-law-of-thermodynamics": "First Law of Thermodynamics",
+      "properties-of-pure-substances": "Properties of Pure Substances",
+      "rankine-cycle": "Rankine Cycle",
+      "second-law-of-thermodynamics": "Second Law of Thermodynamics"
+     }
+    },
+    {
+     "id": "me-turbo-machinery",
+     "name": "Turbo Machinery",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "turbo-machinery": "Turbo Machinery"
+     }
+    },
+    {
+     "id": "gate_me-unsorted",
+     "name": "GATE ME (other topics)",
+     "exams": [
+      "gate_me"
+     ],
+     "subtopics": {
+      "all": "All topics"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ce",
+   "name": "Civil Engineering",
+   "chapters": [
+    {
+     "id": "ce-construction-material-and-management",
+     "name": "Construction Material and Management",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "construction-materials": "Construction Materials",
+      "critical-path-method": "Critical Path Method",
+      "program-evolution-review-technique": "Program Evolution Review Technique"
+     }
+    },
+    {
+     "id": "ce-engineering-mathematics",
+     "name": "Engineering Mathematics",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "calculus": "Calculus",
+      "complex-variable": "Complex Variable",
+      "differential-equations": "Differential Equations",
+      "linear-algebra": "Linear Algebra",
+      "numerical-methods": "Numerical Methods",
+      "probability-and-statistics": "Probability and Statistics",
+      "transform-theory": "Transform Theory",
+      "vector-calculus": "Vector Calculus"
+     }
+    },
+    {
+     "id": "ce-engineering-mechanics",
+     "name": "Engineering Mechanics",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "equilibrium-of-force-systems": "Equilibrium of Force Systems",
+      "work-energy-principle-and-impulse-momentum-equation": "Work Energy Principle and Impulse Momentum Equation"
+     }
+    },
+    {
+     "id": "ce-environmental-engineering",
+     "name": "Environmental Engineering",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "air-pollution": "Air Pollution",
+      "disposal-of-sewage-effluent": "Disposal of Sewage Effluent",
+      "noise-pollution": "Noise Pollution",
+      "quality-control-of-water": "Quality Control of Water",
+      "sewage-system-and-sewer-appurtenances": "Sewage System and Sewer Appurtenances",
+      "solid-waste-management": "Solid Waste Management",
+      "sources-and-coveyances-water": "Sources and Coveyances Water",
+      "treatment-of-sewage": "Treatment of Sewage",
+      "treatment-of-water": "Treatment of Water",
+      "waste-water-characteristics": "Waste Water Characteristics"
+     }
+    },
+    {
+     "id": "ce-fluid-mechanics-and-hydraulic-machines",
+     "name": "Fluid Mechanics and Hydraulic Machines",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "boundary-layer-theory": "Boundary Layer Theory",
+      "buoyancy-and-floatation": "Buoyancy and Floatation",
+      "dimensional-analysis": "Dimensional Analysis",
+      "drag-and-lift": "Drag and Lift",
+      "flow-through-pipes": "Flow Through Pipes",
+      "fluid-dynamics": "Fluid Dynamics",
+      "fluid-pressure-and-measurement": "Fluid Pressure and Measurement",
+      "fluid-statics": "Fluid Statics",
+      "hydraulic-machines": "Hydraulic Machines",
+      "hydrostatic-forces": "Hydrostatic Forces",
+      "laminar-flow": "Laminar Flow",
+      "open-channel-flow": "Open Channel Flow",
+      "properties-of-fluids": "Properties of Fluids"
+     }
+    },
+    {
+     "id": "ce-geomatics-engineering-or-surveying",
+     "name": "Geomatics Engineering or Surveying",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "angular-measurements-and-compass-survey": "Angular Measurements and Compass Survey",
+      "basic-concepts": "Basic Concepts",
+      "basics-of-gis-gps-and-remote-sensing": "Basics of Gis Gps and Remote Sensing",
+      "curves": "Curves",
+      "field-astronomy-and-photogrammetric-surveying": "Field Astronomy and Photogrammetric Surveying",
+      "levelling": "Levelling",
+      "linear-measurements-and-chain-survey": "Linear Measurements and Chain Survey",
+      "measurement-of-area-volume-and-theory-of-errors-and-survey-adjustment": "Measurement of Area Volume and Theory of Errors and Survey Adjustment",
+      "tacheometric-and-triangulation-surveying": "Tacheometric and Triangulation Surveying",
+      "theodolites-and-plane-table-surveying": "Theodolites and Plane Table Surveying",
+      "traversing": "Traversing"
+     }
+    },
+    {
+     "id": "ce-geotechnical-engineering",
+     "name": "Geotechnical Engineering",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "classification-of-soils-and-clay-mineralogy": "Classification of Soils and Clay Mineralogy",
+      "compaction-of-soil": "Compaction of Soil",
+      "compressibility-and-consolidation": "Compressibility and Consolidation",
+      "definitions-and-properties-of-soils": "Definitions and Properties of Soils",
+      "effective-stress-and-permeability": "Effective Stress and Permeability",
+      "origin-of-soils": "Origin of Soils",
+      "pile-foundation": "Pile Foundation",
+      "retaining-wall-and-earth-pressure": "Retaining Wall and Earth Pressure",
+      "seepage-analysis": "Seepage Analysis",
+      "shallow-foundation": "Shallow Foundation",
+      "shear-strength-of-soil": "Shear Strength of Soil",
+      "soil-stabilization": "Soil Stabilization",
+      "stability-of-slopes": "Stability of Slopes",
+      "stress-distribution-of-soil": "Stress Distribution of Soil"
+     }
+    },
+    {
+     "id": "ce-hydrology",
+     "name": "Hydrology",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "evaporation-and-transpiration": "Evaporation and Transpiration",
+      "flood-estimation-and-flood-routing": "Flood Estimation and Flood Routing",
+      "hydrograph": "Hydrograph",
+      "infiltration": "Infiltration",
+      "precipitation-and-frequency-of-rainfall-data": "Precipitation and Frequency of Rainfall Data",
+      "well-hydraulics-and-river-gauging": "Well Hydraulics and River Gauging"
+     }
+    },
+    {
+     "id": "ce-irrigation",
+     "name": "Irrigation",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "gravity-dams-and-spillways": "Gravity Dams and Spillways",
+      "water-requirement-of-crops": "Water Requirement of Crops"
+     }
+    },
+    {
+     "id": "ce-reinforced-cement-concrete",
+     "name": "Reinforced Cement Concrete",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "bond": "Bond",
+      "doubly-reinforced-sections": "Doubly Reinforced Sections",
+      "flanged-beams": "Flanged Beams",
+      "footings": "Footings",
+      "limit-state-of-collapse-compression": "Limit State of Collapse Compression",
+      "limit-state-of-collapse-shear": "Limit State of Collapse Shear",
+      "limit-state-of-collapse-torsion": "Limit State of Collapse Torsion",
+      "limit-state-of-serviceability": "Limit State of Serviceability",
+      "prestressed-concrete": "Prestressed Concrete",
+      "singly-reinforced-sections": "Singly Reinforced Sections",
+      "slabs": "Slabs",
+      "workmenship-and-fundamentals": "Workmenship and Fundamentals"
+     }
+    },
+    {
+     "id": "ce-steel-structures",
+     "name": "Steel Structures",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "beams": "Beams",
+      "compression-members": "Compression Members",
+      "eccentric-connections": "Eccentric Connections",
+      "materials-and-specifications": "Materials and Specifications",
+      "plate-girder": "Plate Girder",
+      "riveted-joints-and-bolted-joints": "Riveted Joints and Bolted Joints",
+      "tension-members": "Tension Members",
+      "welded-connections": "Welded Connections"
+     }
+    },
+    {
+     "id": "ce-strength-of-materials-or-solid-mechanics",
+     "name": "Strength of Materials or Solid Mechanics",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "centroid-and-moment-of-inertia": "Centroid and Moment of Inertia",
+      "columns-and-struts": "Columns and Struts",
+      "complex-stress": "Complex Stress",
+      "deflection-of-beams": "Deflection of Beams",
+      "propped-cantilever-beam": "Propped Cantilever Beam",
+      "pure-bending": "Pure Bending",
+      "shear-force-and-bending-moment": "Shear Force and Bending Moment",
+      "shear-stress-in-beams": "Shear Stress in Beams",
+      "simple-stresses": "Simple Stresses",
+      "strain-energy-method": "Strain Energy Method",
+      "thin-cylinder": "Thin Cylinder",
+      "torsion": "Torsion"
+     }
+    },
+    {
+     "id": "ce-structural-analysis",
+     "name": "Structural Analysis",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "arches-and-cable": "Arches and Cable",
+      "energy-principle": "Energy Principle",
+      "indeterminacy": "Indeterminacy",
+      "influence-line-diagram": "Influence Line Diagram",
+      "matrix-method": "Matrix Method",
+      "methods-of-analysis": "Methods of Analysis",
+      "moment-distribution-method": "Moment Distribution Method",
+      "plastic-analysis": "Plastic Analysis",
+      "slope-deflection-method": "Slope Deflection Method",
+      "stability-and-static-indeterminacy": "Stability and Static Indeterminacy",
+      "truss": "Truss"
+     }
+    },
+    {
+     "id": "ce-transportation-engineering",
+     "name": "Transportation Engineering",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "highway-devolopment-and-planning": "Highway Devolopment and Planning",
+      "highway-geometric-design": "Highway Geometric Design",
+      "highway-materials": "Highway Materials",
+      "pavement-design": "Pavement Design",
+      "railway-runway-and-taxiway-design": "Railway Runway and Taxiway Design",
+      "traffic-engineering": "Traffic Engineering"
+     }
+    },
+    {
+     "id": "gate_ce-unsorted",
+     "name": "GATE CE (other topics)",
+     "exams": [
+      "gate_ce"
+     ],
+     "subtopics": {
+      "all": "All topics"
+     }
+    }
+   ]
+  },
+  {
+   "id": "da",
+   "name": "Data Science and Artificial Intelligence",
+   "chapters": [
+    {
+     "id": "da-algorithms",
+     "name": "Algorithms",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "complexity-analysis-and-asymptotic-notations": "Complexity Analysis and Asymptotic Notations",
+      "divide-and-conquer-method": "Divide and Conquer Method",
+      "dynamic-programming": "Dynamic Programming",
+      "searching-and-sorting": "Searching and Sorting"
+     }
+    },
+    {
+     "id": "da-artificial-intelligence",
+     "name": "Artificial Intelligence",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "logic-propositional-predicate": "Logic Propositional Predicate",
+      "reasoning-under-uncertainty": "Reasoning Under Uncertainty",
+      "search-algorithms-informed-uninformed-adversarial": "Search Algorithms Informed Uninformed Adversarial"
+     }
+    },
+    {
+     "id": "da-calculus-and-optimization",
+     "name": "Calculus and Optimization",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "functions-of-a-single-variable-limit-continuity-differentiability-taylor-series": "Functions of a Single Variable Limit Continuity Differentiability Taylor Series",
+      "maxima-and-minima-optimization-involving-a-single-variable": "Maxima and Minima Optimization Involving a Single Variable"
+     }
+    },
+    {
+     "id": "da-data-structures",
+     "name": "Data Structures",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "graphs": "Graphs",
+      "hashing": "Hashing",
+      "stacks-and-queues": "Stacks and Queues",
+      "trees": "Trees"
+     }
+    },
+    {
+     "id": "da-database-management-system-and-warehousing",
+     "name": "Database Management System and Warehousing",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "data-warehousing": "Data Warehousing",
+      "er-diagrams": "ER Diagrams",
+      "file-structures-and-indexing": "File Structures and Indexing",
+      "functional-dependencies-and-normalization": "Functional Dependencies and Normalization",
+      "relational-algebra": "Relational Algebra",
+      "structured-query-language": "Structured Query Language"
+     }
+    },
+    {
+     "id": "da-linear-algebra",
+     "name": "Linear Algebra",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "determinant-rank-nullity-quadratic-forms": "Determinant Rank Nullity Quadratic Forms",
+      "eigenvalues-eigenvectors-lu-qr-decomposition": "Eigenvalues Eigenvectors LU QR Decomposition",
+      "matrices-types-operations-special-matrices-22-25-properties": "Matrices Types Operations Special Matrices 22 25 Properties",
+      "systems-of-linear-equations-gaussian-elimination": "Systems of Linear Equations Gaussian Elimination",
+      "vectors-vector-spaces-subspaces-linear-dependence-independence": "Vectors Vector Spaces Subspaces Linear Dependence Independence"
+     }
+    },
+    {
+     "id": "da-machine-learning",
+     "name": "Machine Learning",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "classification-algorithms": "Classification Algorithms",
+      "clustering-algorithms": "Clustering Algorithms",
+      "dimensionality-reduction": "Dimensionality Reduction",
+      "machine-learning": "Machine Learning",
+      "model-evaluation": "Model Evaluation",
+      "neural-networks": "Neural Networks",
+      "regression-methods": "Regression Methods"
+     }
+    },
+    {
+     "id": "da-probability-and-statistics",
+     "name": "Probability and Statistics",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "conditional-joint-marginal-probability-bayes-theorem": "Conditional Joint Marginal Probability Bayes Theorem",
+      "counting-permutations-combinations": "Counting Permutations Combinations",
+      "expectation-variance-central-limit-theorem": "Expectation Variance Central Limit Theorem",
+      "mean-median-mode-sd-correlation-covariance": "Mean Median Mode SD Correlation Covariance",
+      "probability-axioms-sample-space-events": "Probability Axioms Sample Space Events",
+      "random-variables-probability-distributions": "Random Variables Probability Distributions"
+     }
+    },
+    {
+     "id": "da-python-programming",
+     "name": "Python Programming",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "python-programming": "Python Programming"
+     }
+    },
+    {
+     "id": "gate_da-unsorted",
+     "name": "GATE DA (other topics)",
+     "exams": [
+      "gate_da"
+     ],
+     "subtopics": {
+      "all": "All topics"
+     }
+    }
+   ]
   }
  ],
  "exam_syllabus": {
@@ -21811,6 +23012,215 @@
       "ssc-gs/economy",
       "ssc-gs/static-gk",
       "ssc-gs/current-affairs"
+     ]
+    }
+   ]
+  },
+  "gate_in": {
+   "short": "GATE IN",
+   "source": "GATE 2026/2027 IN syllabus & ExamSIDE gate-in",
+   "sections": [
+    {
+     "id": "ga",
+     "name": "General Aptitude",
+     "chapters": [
+      "apt/quantitative",
+      "apt/reasoning",
+      "apt/verbal",
+      "apt/gate_in-unsorted"
+     ]
+    },
+    {
+     "id": "core",
+     "name": "Instrumentation Engineering",
+     "chapters": [
+      "in/gi-engineering-mathematics",
+      "in/gi-electricity-magnetism",
+      "in/gi-electrical-circuits-machines",
+      "in/gi-signals-systems",
+      "in/gi-control-systems",
+      "in/gi-analog-electronics",
+      "in/gi-digital-electronics",
+      "in/gi-measurements",
+      "in/gi-sensors-industrial-instrumentation",
+      "in/gi-communication-optical-instrumentation",
+      "in/gi-biomedical-instrumentation",
+      "in/gate_in-unsorted"
+     ]
+    }
+   ]
+  },
+  "gate_pi": {
+   "short": "GATE PI",
+   "source": "GATE 2026/2027 PI syllabus & ExamSIDE gate-pi",
+   "sections": [
+    {
+     "id": "ga",
+     "name": "General Aptitude",
+     "chapters": [
+      "apt/quantitative",
+      "apt/reasoning",
+      "apt/verbal",
+      "apt/gate_pi-unsorted"
+     ]
+    },
+    {
+     "id": "core",
+     "name": "Production & Industrial Engineering",
+     "chapters": [
+      "pi/gp-engineering-mathematics",
+      "pi/gp-engineering-materials",
+      "pi/gp-engineering-mechanics",
+      "pi/gp-strength-of-materials",
+      "pi/gp-theory-of-machines-design",
+      "pi/gp-thermodynamics",
+      "pi/gp-fluid-mechanics",
+      "pi/gp-heat-transfer",
+      "pi/gp-casting",
+      "pi/gp-metal-forming",
+      "pi/gp-joining-of-materials",
+      "pi/gp-machine-tools-machining",
+      "pi/gp-metrology-inspection",
+      "pi/gp-quality-reliability",
+      "pi/gp-industrial-engineering",
+      "pi/gate_pi-unsorted"
+     ]
+    }
+   ]
+  },
+  "gate_ee": {
+   "short": "GATE EE",
+   "source": "GATE official syllabus & ExamSIDE subject index",
+   "sections": [
+    {
+     "id": "ga",
+     "name": "General Aptitude",
+     "chapters": [
+      "apt/quantitative",
+      "apt/reasoning",
+      "apt/verbal",
+      "apt/gate_ee-unsorted"
+     ]
+    },
+    {
+     "id": "core",
+     "name": "Electrical Engineering",
+     "chapters": [
+      "ee/ee-analog-electronics",
+      "ee/ee-control-systems",
+      "ee/ee-digital-electronics",
+      "ee/ee-electric-circuits",
+      "ee/ee-electrical-and-electronics-measurement",
+      "ee/ee-electrical-machines",
+      "ee/ee-electromagnetic-fields",
+      "ee/ee-engineering-mathematics",
+      "ee/ee-power-electronics",
+      "ee/ee-power-system-analysis",
+      "ee/ee-signals-and-systems",
+      "ee/gate_ee-unsorted"
+     ]
+    }
+   ]
+  },
+  "gate_me": {
+   "short": "GATE ME",
+   "source": "GATE official syllabus & ExamSIDE subject index",
+   "sections": [
+    {
+     "id": "ga",
+     "name": "General Aptitude",
+     "chapters": [
+      "apt/quantitative",
+      "apt/reasoning",
+      "apt/verbal",
+      "apt/gate_me-unsorted"
+     ]
+    },
+    {
+     "id": "core",
+     "name": "Mechanical Engineering",
+     "chapters": [
+      "me/me-engineering-mathematics",
+      "me/me-engineering-mechanics",
+      "me/me-fluid-mechanics",
+      "me/me-heat-transfer",
+      "me/me-industrial-engineering",
+      "me/me-machine-design",
+      "me/me-production-engineering",
+      "me/me-strength-of-materials",
+      "me/me-theory-of-machines",
+      "me/me-thermodynamics",
+      "me/me-turbo-machinery",
+      "me/gate_me-unsorted"
+     ]
+    }
+   ]
+  },
+  "gate_ce": {
+   "short": "GATE CE",
+   "source": "GATE official syllabus & ExamSIDE subject index",
+   "sections": [
+    {
+     "id": "ga",
+     "name": "General Aptitude",
+     "chapters": [
+      "apt/quantitative",
+      "apt/reasoning",
+      "apt/verbal",
+      "apt/gate_ce-unsorted"
+     ]
+    },
+    {
+     "id": "core",
+     "name": "Civil Engineering",
+     "chapters": [
+      "ce/ce-construction-material-and-management",
+      "ce/ce-engineering-mathematics",
+      "ce/ce-engineering-mechanics",
+      "ce/ce-environmental-engineering",
+      "ce/ce-fluid-mechanics-and-hydraulic-machines",
+      "ce/ce-geomatics-engineering-or-surveying",
+      "ce/ce-geotechnical-engineering",
+      "ce/ce-hydrology",
+      "ce/ce-irrigation",
+      "ce/ce-reinforced-cement-concrete",
+      "ce/ce-steel-structures",
+      "ce/ce-strength-of-materials-or-solid-mechanics",
+      "ce/ce-structural-analysis",
+      "ce/ce-transportation-engineering",
+      "ce/gate_ce-unsorted"
+     ]
+    }
+   ]
+  },
+  "gate_da": {
+   "short": "GATE DA",
+   "source": "GATE official syllabus & ExamSIDE subject index",
+   "sections": [
+    {
+     "id": "ga",
+     "name": "General Aptitude",
+     "chapters": [
+      "apt/quantitative",
+      "apt/reasoning",
+      "apt/verbal",
+      "apt/gate_da-unsorted"
+     ]
+    },
+    {
+     "id": "core",
+     "name": "Data Science and Artificial Intelligence",
+     "chapters": [
+      "da/da-algorithms",
+      "da/da-artificial-intelligence",
+      "da/da-calculus-and-optimization",
+      "da/da-data-structures",
+      "da/da-database-management-system-and-warehousing",
+      "da/da-linear-algebra",
+      "da/da-machine-learning",
+      "da/da-probability-and-statistics",
+      "da/da-python-programming",
+      "da/gate_da-unsorted"
      ]
     }
    ]
