@@ -10,7 +10,7 @@ import { StudyPatterns } from '../components/StudyPatterns'
 import { GoalCard, RevisionCard } from '../components/StudyCards'
 import { BookmarksCard } from '../components/BookmarksCard'
 import { ReadinessCard } from '../components/Readiness'
-import { chapterOf } from '../lib/content'
+import { chapterOf, subjectLabel } from '../lib/content'
 import { isCustom } from '../lib/customTest'
 import { doneRuns } from '../lib/testSeries'
 import { progressStory } from '../lib/dashStory'
@@ -47,7 +47,7 @@ export function Dashboard() {
   const ms = mine.reduce((s, a) => s + a.ms, 0), msMonth = mine.filter((a) => a.at > now - 30 * DAY).reduce((s, a) => s + a.ms, 0)
   const done = data.mocks.filter((m) => m.submittedAt && m.result && !isCustom(m) && targets.includes(m.exam)).sort((a, b) => a.submittedAt! - b.submittedAt!) // past-paper mocks only
   const testRuns = doneRuns(data.mocks).filter((m) => targets.includes(m.exam)) // Test series: their own tab
-  const story = progressStory(mine, (s) => tax.subjects.find((x) => x.id === s)?.name ?? s, (s, c) => chapterOf(tax, s, c).chapter?.name ?? c, now)
+  const story = progressStory(mine, (s) => subjectLabel(tax, view === 'all' ? undefined : view, s), (s, c) => chapterOf(tax, s, c).chapter?.name ?? c, now)
 
   const head = (
     <div className="dhead">
@@ -102,7 +102,7 @@ export function Dashboard() {
       {tab === 'habits' && (
         <div className="dgrid">
           {mine.length >= 10
-            ? <StudyPatterns attempts={mine} tax={tax} />
+            ? <StudyPatterns attempts={mine} tax={tax} exam={view === 'all' ? undefined : view} />
             : <section className="card pad c12 dempty"><h3>Not enough for a pattern yet</h3><p>After 10 questions this shows when you study, on which days, and where your time goes.</p><Link className="btn sm" to={view === 'all' ? '/practice' : `/practice/${view}`}>Practise</Link></section>}
           <div className="c6"><GoalCard /></div>
           <div className="c6"><ReadinessCard exams={view === 'all' ? focus.slice(0, 3) : [view]} /></div>

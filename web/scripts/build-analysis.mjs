@@ -36,8 +36,15 @@ function addQ(chapters, key, q, year, seen) {
   if ((q.images?.length ?? 0) > 0 || /img\//.test(q.stem ?? '')) c.fig++
   if (q.solution) { c.sol += q.solution.length; c.solN++ }
 }
-const taxFor = (chapters) => Object.fromEntries(Object.keys(chapters).filter((k) => chapterInfo[k]).map((k) => [k, { name: chapterInfo[k].name, subject: k.split('/')[0], subtopics: chapterInfo[k].subtopics }]))
-const subjectsOf = (chapters) => Object.fromEntries([...new Set(Object.keys(chapters).map((k) => k.split('/')[0]))].map((s) => [s, subjectName[s] ?? s]))
+const taxFor = (chapters, chToSec) => Object.fromEntries(Object.keys(chapters).filter((k) => chapterInfo[k]).map((k) => [k, { name: chapterInfo[k].name, subject: chToSec?.get(k) ?? k.split('/')[0], subtopics: chapterInfo[k].subtopics }]))
+const subjectsOf = (chapters, sylSecs, chToSec) => {
+  if (!sylSecs?.length || !chToSec?.size) return Object.fromEntries([...new Set(Object.keys(chapters).map((k) => k.split('/')[0]))].map((s) => [s, subjectName[s] ?? s]))
+  const used = new Set(Object.keys(chapters).map((k) => chToSec.get(k) ?? k.split('/')[0]))
+  const out = {}
+  for (const s of sylSecs) if (used.has(s.id)) out[s.id] = s.name
+  for (const s of used) if (!out[s]) out[s] = subjectName[s] ?? s
+  return out
+}
 
 fs.rmSync(DST, { recursive: true, force: true })
 fs.mkdirSync(DST, { recursive: true })
@@ -47,6 +54,10 @@ const index = { built: new Date().toISOString(), exams: [], coming: [] }
 const pyqExams = new Set(fs.readdirSync(path.join(SRC, 'pyq')))
 for (const exam of [...pyqExams].sort()) {
   const papers = [], skipped = [], chapters = {}
+  const sylSecs = tax.exam_syllabus?.[exam]?.sections ?? []
+  // Exams that reuse shared `ssc-*` subjects (Railways, IB ACIO, SSC) map chapters onto their own syllabus sections (e.g. General Science vs General Awareness).
+  const usesSylSections = sylSecs.length > 0 && sylSecs.some((s) => s.chapters.some((c) => c.startsWith('ssc-')))
+  const chToSec = usesSylSections ? new Map(sylSecs.flatMap((s) => s.chapters.map((c) => [c, s.id]))) : null
   let live = 0, real = 0
   for (const abs of jsonIn(path.join(SRC, 'pyq', exam))) {
     const { meta, questions } = JSON.parse(fs.readFileSync(abs, 'utf8'))
@@ -59,9 +70,10 @@ for (const exam of [...pyqExams].sort()) {
     const subjects = {}, seen = new Set()
     let marks = 0
     for (const q of ok) {
-      subjects[q.subject] = (subjects[q.subject] ?? 0) + 1
+      const key = `${q.subject}/${q.chapter}`, sid = chToSec?.get(key) ?? q.subject
+      subjects[sid] = (subjects[sid] ?? 0) + 1
       marks += q.marks ?? 0
-      addQ(chapters, `${q.subject}/${q.chapter}`, q, meta.year, seen)
+      addQ(chapters, key, q, meta.year, seen)
     }
     const nreal = meta.real_paper_questions ?? qs.length
     real += meta.partial ? nreal : qs.length
@@ -80,7 +92,7 @@ for (const exam of [...pyqExams].sort()) {
   }
   papers.sort((a, b) => a.year - b.year || a.id.localeCompare(b.id))
   const coverage = round(live / real)
-  const doc = { mode: 'pyq', exam, name, built: index.built, coverage, sample: coverage < 0.6, multi: papers.some((p) => p.subject), skipped, subjects: subjectsOf(chapters), tax: taxFor(chapters), papers, chapters }
+  const doc = { mode: 'pyq', exam, name, built: index.built, coverage, sample: coverage < 0.6, multi: papers.some((p) => p.subject), skipped, subjects: subjectsOf(chapters, sylSecs, chToSec), tax: taxFor(chapters, chToSec), papers, chapters }
   fs.writeFileSync(path.join(DST, `${exam}.json`), JSON.stringify(doc))
   const total = Object.values(chapters).reduce((s, c) => s + c.marks, 0) || 1
   const top = doc.multi ? [] : Object.entries(chapters).sort((a, b) => b[1].marks - a[1].marks).slice(0, 3).map(([k, c]) => ({ key: k, name: chapterInfo[k].name, share: round(c.marks / total, 3) }))

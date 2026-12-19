@@ -8,7 +8,7 @@ import { Empty } from '../components/Illustrations'
 import { BookmarksCard } from '../components/BookmarksCard'
 import { CutoffCard, DatesCard, MostAskedCard } from '../components/HomeExam'
 import { Bar, examSections, shortName, Loading } from '../components/ui'
-import { chapterOf, mockPath, paperTitle } from '../lib/content'
+import { chapterOf, mockPath, paperTitle, subjectLabel } from '../lib/content'
 import { DAY, acc, accCls, ago, clock, latestByQ, pct, streak, weakSubtopics } from '../lib/stats'
 import { FREE_MOCKS_PER_EXAM, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDaysLeft } from '../lib/paywall'
 import { examPhase, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
@@ -290,7 +290,7 @@ function FocusHome() {
     const a = acc(ch)
     cont = (
       <div className="card">
-        <span className="eyebrow">Practice · {tax.subjects.find((s) => s.id === lastPr.subject)?.name}</span>
+        <span className="eyebrow">Practice · {subjectLabel(tax, exam, lastPr.subject, lastPr.chapter)}</span>
         <h3>{chapter?.name ?? lastPr.chapter}</h3>
         <div className="row between muted" style={{ fontSize: 13 }}><span className="mono">{ch.length} / {total} solved</span><span>accuracy <b className={`acc ${accCls(a)}`}>{pct(a)}</b></span></div>
         <Bar v={total ? (100 * ch.length) / total : 0} />

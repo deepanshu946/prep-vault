@@ -375,7 +375,7 @@ export function AnalysisChapter() {
   const nPapers = Math.round(row.appear * row.papers)
   const neighbours = rows.filter((r) => r.subject === row.subject && r.key !== key).sort((a, b) => b.share - a.share).slice(0, 6)
   const natShare = (c.ty.nat ?? 0) / c.n, msqShare = (c.ty.msq ?? 0) / c.n
-  const practice = web ? `/practice/${exam}` : `/practice/${row.subject}/${key.split('/')[1]}`
+  const practice = web ? `/practice/${exam}` : `/practice/${key}`
   const crumbs = [{ to: '/analysis', label: 'Analysis' }, { to: `/analysis/${exam}`, label: name }, ...(web ? [] : [{ to: `/analysis/${exam}/${row.subject}`, label: row.subjectName }]), { label: row.name }]
   const lastSeen = row.last ? `last asked in ${row.last}` : ''
   return (

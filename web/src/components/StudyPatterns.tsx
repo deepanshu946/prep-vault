@@ -1,4 +1,5 @@
 import { studyPatterns, timeBySubject, fmtDur, pct, acc, accCls } from '../lib/stats'
+import { subjectLabel } from '../lib/content'
 import type { Attempt, Taxonomy } from '../lib/types'
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -6,7 +7,7 @@ const hourLabel = (h: number) => `${h % 12 || 12}${h < 12 ? 'a' : 'p'}`
 const band = (n: number, ok: number) => (n < 5 ? 'var(--faint)' : ok / n >= 0.7 ? 'var(--ok)' : ok / n >= 0.55 ? 'var(--warn)' : 'var(--bad)')
 
 /** Dashboard panel: when you study, how much, and where the time goes. Bars for hours are coloured by accuracy (grey = fewer than 5 questions). */
-export function StudyPatterns({ attempts, tax }: { attempts: Attempt[]; tax: Taxonomy }) {
+export function StudyPatterns({ attempts, tax, exam }: { attempts: Attempt[]; tax: Taxonomy; exam?: string }) {
   if (attempts.length < 10) return null // too little to call it a pattern
   const { hours, weekdays } = studyPatterns(attempts)
   const maxH = Math.max(...hours.map((h) => h.n)), maxD = Math.max(...weekdays.map((d) => d.ms))
@@ -32,7 +33,7 @@ export function StudyPatterns({ attempts, tax }: { attempts: Attempt[]; tax: Tax
         <div className="strength">
           {subjects.map((s) => (
             <div className="srow wide" key={s.subject}>
-              <span className="clamp1">{tax.subjects.find((x) => x.id === s.subject)?.name ?? s.subject}</span>
+              <span className="clamp1">{subjectLabel(tax, exam, s.subject)}</span>
               <span className="track"><i style={{ width: `${(100 * s.ms) / maxS}%`, background: 'var(--accent)' }} /></span>
               <span className={`acc ${accCls(s.a)}`}>{pct(s.a)}</span>
               <span className="cov">{fmtDur(s.ms)} · {fmtDur(s.ms / s.n)}/Q</span>

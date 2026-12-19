@@ -361,9 +361,13 @@ export function TrendsSection({ index, exam }: { index: ContentIndex; exam: stri
   if (!wt.length) return null
   const tax = index.taxonomy
   const years = [...new Set(wt.flatMap((r) => Object.keys(r.byYear).map(Number)))].sort().slice(-6)
-  const subjName = (s: string) => tax.subjects.find((x) => x.id === s)?.name ?? s
+  const sylSecs = tax.exam_syllabus?.[exam]?.sections ?? []
+  const usesSyl = sylSecs.length > 0 && sylSecs.some((s) => s.chapters.some((c) => c.startsWith('ssc-')))
+  const chToSec = usesSyl ? new Map(sylSecs.flatMap((s) => s.chapters.map((c) => [c, s.id]))) : null
+  const secNames = new Map(sylSecs.map((s) => [s.id, s.name]))
+  const subjName = (s: string) => secNames.get(s) ?? tax.subjects.find((x) => x.id === s)?.name ?? s
   const bySubj = new Map<string, Record<number, number>>()
-  for (const r of wt) { const s = r.key.split('/')[0]!, row = bySubj.get(s) ?? {}; for (const y of years) row[y] = (row[y] ?? 0) + (r.byYear[y] ?? 0); bySubj.set(s, row) }
+  for (const r of wt) { const s = chToSec?.get(r.key) ?? r.key.split('/')[0]!, row = bySubj.get(s) ?? {}; for (const y of years) row[y] = (row[y] ?? 0) + (r.byYear[y] ?? 0); bySubj.set(s, row) }
   const yearTotal = Object.fromEntries(years.map((y) => [y, [...bySubj.values()].reduce((t, r) => t + (r[y] ?? 0), 0)]))
   const sumOf = (r: Record<number, number>) => years.reduce((t, y) => t + (r[y] ?? 0), 0)
   const subjects = [...bySubj.entries()].sort((a, b) => sumOf(b[1]) - sumOf(a[1]))

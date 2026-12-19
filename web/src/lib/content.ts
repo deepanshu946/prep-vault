@@ -233,6 +233,26 @@ export function chapterOf(tax: import('./types').Taxonomy, subject: string, chap
   return { subject: s, chapter: s?.chapters.find((c) => c.id === chapter) }
 }
 
+/** Exam-aware subject display name. Uses `taxonomy.exam_syllabus[exam].sections` when the exam reuses shared
+ *  subjects (e.g. Railways / IB ACIO reusing `ssc-*`), falling back to `taxonomy.subjects`. */
+export function subjectLabel(tax: import('./types').Taxonomy | undefined, exam: string | undefined, subjectId: string, chapterId?: string): string {
+  const secs = exam ? tax?.exam_syllabus?.[exam]?.sections : undefined
+  if (secs?.length) {
+    if (chapterId) {
+      const hit = secs.find((s) => s.chapters.includes(`${subjectId}/${chapterId}`))
+      if (hit) return hit.name
+    }
+    if (subjectId.startsWith('ssc-')) {
+      const matched = secs.filter((s) => s.chapters.some((c) => c.startsWith(`${subjectId}/`)))
+      if (matched.length === 1) return matched[0].name
+      if (matched.length > 1) return matched.map((s) => s.name).join(' & ')
+    }
+  }
+  const raw = tax?.subjects.find((x) => x.id === subjectId)?.name ?? subjectId
+  if (exam && !exam.startsWith('ssc_') && raw.startsWith('SSC ')) return raw.replace(/^SSC (?:JE )?/, '')
+  return raw
+}
+
 /** First paragraph of a markdown stem without images/tables, for list rows. */
 export const stemPreview = (md: string) =>
   (md.split(/\n\s*\n/)[0] ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, '[figure]').replace(/^\|.*$/gm, '').trim()
