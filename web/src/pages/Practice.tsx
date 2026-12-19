@@ -3,6 +3,7 @@ import { AskedLine } from '../components/analysis/AskedBadge'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { ExamCountdownNote } from '../components/ExamCountdownNote'
+import { ExamTabStrip } from '../components/ExamTabStrip'
 import { useUnlockGate } from '../components/gateContext'
 import { Question } from '../components/Question'
 import { Calculator } from '../components/Calculator'
@@ -127,10 +128,10 @@ function ExamHead({ exam, kind }: { exam: string; kind?: Kind }) {
       <div className="page-head"><span className="eyebrow">{kind ? KINDS[kind].short : 'Practice'}</span><h1>{index.taxonomy.exams[exam]}</h1><ExamCountdownNote exam={exam} /></div>
       <PracticeSearch exam={exam} kind={kind} />
       {tabs.length > 1 && (
-        <nav className="tabs hide-phone" aria-label="Your exams">
+        <ExamTabStrip role="navigation" label="Your exams" activeKey={exam}>
           {tabs.map((e) => <Link key={e} className={e === exam ? 'on' : ''} aria-current={e === exam ? 'page' : undefined} to={kind ? `/practice/${e}/${kind}` : `/practice/${e}`}>{shortName(index.taxonomy, e)}</Link>)}
           <Link to="/exams">+ More exams</Link>
-        </nav>
+        </ExamTabStrip>
       )}
     </>
   )

@@ -21,6 +21,8 @@ interface App {
   setTargets(t: string[]): void
   /** Pick which session of a multi-session exam you sit (JEE Main Jan/Apr): the countdown and plan follow it. */
   setSession(exam: string, key: string): void
+  /** Atomically update multiple profile fields at once (e.g. completing onboarding). */
+  saveProfilePatch(patch: Partial<UserData['profile']>): void
   /** Set when the last answers just took today's count past the daily goal; Celebration shows it, then calls `clearCelebrate`. */
   celebrate: boolean
   /** A short confirmation at the bottom of the screen ('Bookmarked'), with an optional Undo. */
@@ -109,6 +111,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const edited = () => { if (stale.current.on) stale.current.other = true }
   const persist = (p: Promise<unknown> | undefined) => p?.catch((e) => setError(`Save failed: ${e.message ?? e}`))
   const uid = user?.uid ?? ''
+  const updateProfile = (fn: (p: UserData['profile']) => UserData['profile']) => {
+    edited()
+    setData((d) => {
+      if (!d) return d
+      const profile = fn(d.profile)
+      persist(be?.saveProfile(uid, profile))
+      return { ...d, profile }
+    })
+  }
 
   const app: App = {
     be, user, data, index, error, access, active, celebrate, clearCelebrate: () => setCelebrate(false),
@@ -126,29 +137,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (u) { setUser(u); await app.refreshAccess(true) }
     },
     setTargets(targets) {
-      if (!data) return
-      edited()
-      const profile = { ...data.profile, targets }
-      setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
+      updateProfile((p) => ({ ...p, targets }))
     },
     setSession(exam, key) {
-      if (!data) return
-      edited()
-      const profile = { ...data.profile, sessions: { ...data.profile.sessions, [exam]: key } }
-      setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
+      updateProfile((p) => ({ ...p, sessions: { ...p.sessions, [exam]: key } }))
+    },
+    saveProfilePatch(patch) {
+      updateProfile((p) => ({
+        ...p,
+        ...patch,
+        sessions: patch.sessions ? { ...p.sessions, ...patch.sessions } : p.sessions,
+      }))
     },
     setName(n) {
-      if (!data || !n.trim()) return
-      edited()
-      const profile = { ...data.profile, name: n.trim().slice(0, 60) }
-      setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
+      if (!n.trim()) return
+      updateProfile((p) => ({ ...p, name: n.trim().slice(0, 60) }))
     },
     setGoal(n) {
-      if (!data) return
-      edited()
-      const profile = { ...data.profile, goal: Math.max(0, Math.min(Math.round(n) || 0, 500)) } // 0 = none: Firestore merges would keep an old value if the field were dropped
-      setData({ ...data, profile }); persist(be?.saveProfile(uid, profile))
-      app.notify(profile.goal ? `Daily goal set to ${profile.goal} questions` : 'Daily goal removed')
+      const goal = Math.max(0, Math.min(Math.round(n) || 0, 500)) // 0 = none: Firestore merges would keep an old value if the field were dropped
+      updateProfile((p) => ({ ...p, goal }))
+      app.notify(goal ? `Daily goal set to ${goal} questions` : 'Daily goal removed')
     },
     addAttempts(list) {
       if (stale.current.on) stale.current.added.push(...list)

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { StudySwitch } from '../components/StudySwitch'
+import { ExamTabStrip } from '../components/ExamTabStrip'
 import { AskedLine } from '../components/analysis/AskedBadge'
 import { useSticky } from '../lib/tabMemory'
 import { Link, useParams, useSearchParams } from 'react-router'
@@ -70,9 +71,9 @@ export function LearnHub() {
       </div>
 
       {d.chips.length > 1 && (
-        <div className="tabs hide-phone" role="tablist" aria-label="Exam">
+        <ExamTabStrip activeKey={exam}>
           {d.chips.map((e) => <Link key={e} role="tab" aria-selected={e === exam} className={e === exam ? 'on' : ''} to={`/learn/${e}`} onClick={() => { setSec(''); setQ('') }}>{shortName(tax, e)}</Link>)}
-        </div>
+        </ExamTabStrip>
       )}
 
       {!ready && (

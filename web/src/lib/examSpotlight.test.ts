@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { arrangePlan, comingUp, countdownLine, liveChanges, paceLine, snapOf, spotlight, tileLine, type PlanRow } from './examSpotlight'
+import { arrangePlan, buildTodayPlan, comingUp, countdownLine, liveChanges, paceLine, snapOf, spotlight, tileLine, type PlanRow } from './examSpotlight'
 import { examPhase, type ExamInfo, type ExamLive } from './exams'
 
 const root = path.resolve(import.meta.dirname, '../../../content')
@@ -127,5 +127,37 @@ describe('countdownLine and paceLine', () => {
     expect(paceLine(40, 40, 60)).toBeNull()
     expect(paceLine(10, 40, null)).toBeNull()
     expect(paceLine(10, 40, 0)).toBeNull()
+  })
+})
+
+describe('buildTodayPlan', () => {
+  it('always provides starter actions on Day 1 (zero attempts)', () => {
+    const rows = buildTodayPlan({
+      exam: 'jee_main',
+      examName: 'JEE Main',
+      prepFocus: 'fresh',
+      daysToExam: 90,
+      nextMock: { title: 'Jan 2025 Shift 1', count: 75, to: '/mock/jee_main/2025' },
+      topChapter: { title: 'Current Electricity', pct: 6.8, to: '/practice/phy/current' },
+      hasLearn: true,
+    })
+    expect(rows.map((r) => r.key)).toEqual(['mock', 'top-chapter', 'learn-sheets'])
+    expect(rows[1]!.sub).toContain('6.8%')
+  })
+
+  it('puts active mocks and due revisions first for returning students, and prioritizes mocks in sprint mode', () => {
+    const rows = buildTodayPlan({
+      exam: 'ssc_cgl',
+      examName: 'SSC CGL',
+      prepFocus: 'sprint',
+      daysToExam: 18,
+      activeMock: { title: 'Tier-I 2024', answered: 22, to: '/mock/ssc_cgl/2024' },
+      dueRevision: { count: 5, chapterName: 'Trigonometry', to: '/practice/math/trig?status=due' },
+      resumeChapter: { title: 'Algebra', left: 10, to: '/practice/math/alg' },
+      weakSubtopic: { title: 'Surds', accuracyPct: '42%', to: '/practice/math/alg?sub=surds' },
+      nextMock: { title: 'Tier-I 2025', count: 100, to: '/mock/ssc_cgl/2025' },
+    })
+    expect(rows.map((r) => r.key)).toEqual(['active-mock', 'due-rev', 'mock', 'weak'])
+    expect(rows[2]!.tag).toBe('Priority mock')
   })
 })

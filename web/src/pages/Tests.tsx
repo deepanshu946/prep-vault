@@ -4,6 +4,7 @@ import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-route
 import { useTitle } from '../lib/useTitle'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { ExamCountdownNote } from '../components/ExamCountdownNote'
+import { ExamTabStrip } from '../components/ExamTabStrip'
 import { SectionBar } from '../components/ExamSections'
 import { TestsSwitch } from '../components/TestsSwitch'
 import { useUnlockGate } from '../components/gateContext'
@@ -109,9 +110,9 @@ export function Tests() {
     </>
   )
   const tabs = targets.length > 1 && (
-    <div className="tabs hide-phone" role="tablist" aria-label="Exam">
-      {targets.map((e) => <button key={e} role="tab" aria-selected={e === exam} className={e === exam ? 'on' : ''} onClick={() => pick(e)}>{shortName(tax, e)}</button>)}
-    </div>
+    <ExamTabStrip activeKey={exam}>
+      {targets.map((e) => <button key={e} type="button" role="tab" aria-selected={e === exam} className={e === exam ? 'on' : ''} onClick={() => pick(e)}>{shortName(tax, e)}</button>)}
+    </ExamTabStrip>
   )
   const buildCard = (text: string) => (
     <div className="card build-card">

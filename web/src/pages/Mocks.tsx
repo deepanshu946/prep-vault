@@ -4,6 +4,7 @@ import { useTitle } from '../lib/useTitle'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAccess, useActiveExam, useApp, useTargets } from '../state'
 import { ExamCountdownNote } from '../components/ExamCountdownNote'
+import { ExamTabStrip } from '../components/ExamTabStrip'
 import { TestsSwitch } from '../components/TestsSwitch'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
@@ -76,9 +77,9 @@ export function Mocks() {
       </div>
 
       {tabs.length > 1 && (
-        <div className="tabs hide-phone" role="tablist" aria-label="Exam">
-          {tabs.map((e) => <button key={e} role="tab" aria-selected={e === active} className={e === active ? 'on' : ''} onClick={() => setActive(e)}>{shortName(tax, e)}</button>)}
-        </div>
+        <ExamTabStrip activeKey={active}>
+          {tabs.map((e) => <button key={e} type="button" role="tab" aria-selected={e === active} className={e === active ? 'on' : ''} onClick={() => setActive(e)}>{shortName(tax, e)}</button>)}
+        </ExamTabStrip>
       )}
 
       <div className="ptool card">
@@ -147,7 +148,17 @@ export function Mocks() {
         )
       })}
 
-      {!exams.length && <p className="muted">No past papers for {active ? tax.exams[active] ?? active : 'this exam'} yet. Pick another exam in the header.</p>}
+      {!exams.length && (
+        <div className="card pad mocks-empty">
+          <span className="eyebrow">Past papers coming soon</span>
+          <h3>No timed past papers for {active ? tax.exams[active] ?? active : 'this exam'} yet</h3>
+          <p className="muted">You can still practise chapter-wise questions or build a custom timed test from the question bank right now.</p>
+          <div className="row" style={{ gap: 10, flexWrap: 'wrap', marginTop: 6 }}>
+            {active && <Link className="btn primary sm" to={`/practice/${active}`}>Practice {shortName(tax, active)} chapter-wise →</Link>}
+            {active && <Link className="btn sm" to={`/tests/${active}/new`}>Build a custom test →</Link>}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

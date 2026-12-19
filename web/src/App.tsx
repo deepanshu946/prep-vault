@@ -172,10 +172,35 @@ function ScrollToTop() {
 /** A small "New" badge for a tab that was just added. Decorative: the tab's own name is what screen readers announce. */
 const NewTag = () => <span className="newtag" aria-hidden="true">New</span>
 
+const prefetched = new Set<Tab>()
+function prefetchTab(tab: Tab) {
+  if (prefetched.has(tab)) return
+  prefetched.add(tab)
+  const map: Partial<Record<Tab, (() => Promise<unknown>)[]>> = {
+    practice: [L.practice],
+    mocks: [L.mocks, L.tests],
+    learn: [L.learn, L.analysis],
+    exams: [L.exams],
+    dashboard: [L.dashboard],
+  }
+  for (const load of map[tab] ?? []) load().catch(() => {})
+}
+
 function TabLink({ tab, root, end, className, children }: { tab: Tab; root: string; end?: boolean; className?: string; children: ReactNode }) {
   const here = tabOf(useLocation().pathname) === tab
   const spot = here ? null : recallTab(tab)
-  return <NavLink to={spot?.to ?? root} state={spot ? { restore: spot.y } : undefined} end={end} className={className}>{children}</NavLink>
+  return (
+    <NavLink
+      to={spot?.to ?? root}
+      state={spot ? { restore: spot.y } : undefined}
+      end={end}
+      className={className}
+      onPointerEnter={() => prefetchTab(tab)}
+      onFocus={() => prefetchTab(tab)}
+    >
+      {children}
+    </NavLink>
+  )
 }
 
 /** Once the first screen is up, fetch the pages a student is most likely to open next, so clicking them is instant. */

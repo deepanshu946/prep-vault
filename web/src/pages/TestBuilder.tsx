@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useTitle } from '../lib/useTitle'
 import { useAccess, useApp, useTargets } from '../state'
 import { useUnlockGate } from '../components/gateContext'
+import { ExamTabStrip } from '../components/ExamTabStrip'
 import { shortName } from '../components/ui'
 import { chapterOf, loadPool } from '../lib/content'
 import { BUILD_ATT_LABELS, TYPES, TYPE_LABEL, buildRun, candidates, countOf, examMarking, latestPaper, newSession, pickForBuild, suggestMinutes, type BuildAtt, type BuildSection, type BuildSpec, type PickContext, type Source } from '../lib/customTest'
@@ -144,9 +145,9 @@ function Builder({ exam }: { exam: string }) {
     <div className="grid" style={{ gap: 16 }}>
       <Head short={short} />
       {targets.length > 1 && (
-        <div className="tabs hide-phone" role="tablist" aria-label="Exam">
-          {targets.map((e) => <button key={e} role="tab" aria-selected={e === exam} className={e === exam ? 'on' : ''} onClick={() => { setActive(e); nav(`/tests/${e}/new`, { replace: true }) }}>{shortName(tax, e)}</button>)}
-        </div>
+        <ExamTabStrip activeKey={exam}>
+          {targets.map((e) => <button key={e} type="button" role="tab" aria-selected={e === exam} className={e === exam ? 'on' : ''} onClick={() => { setActive(e); nav(`/tests/${e}/new`, { replace: true }) }}>{shortName(tax, e)}</button>)}
+        </ExamTabStrip>
       )}
       {pool === undefined ? <div className="skel skel-card" aria-busy="true" /> : (
         <div className="bld">

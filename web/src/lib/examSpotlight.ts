@@ -90,7 +90,7 @@ export function liveChanges(prev: Record<string, LiveSnap>, live: Record<string,
   return out
 }
 
-export interface PlanRow { key: string; title: string; sub: string; go: string; to: string }
+export interface PlanRow { key: string; title: string; sub: string; go: string; to: string; tag?: string }
 /** Today's plan near the exam: in the last 30 days full mocks and revision come first and a half-finished chapter drops out; otherwise the order is unchanged. */
 export function arrangePlan(rows: PlanRow[], daysToExam: number | null): PlanRow[] {
   if (daysToExam == null || daysToExam > 30) return rows
@@ -98,6 +98,135 @@ export function arrangePlan(rows: PlanRow[], daysToExam: number | null): PlanRow
   const mock = by('mock'), weak = by('weak')
   const final = [mock && { ...mock, sub: `${mock.sub} · your final-month priority` }, weak, ...rows.filter((r) => !['mock', 'weak', 'resume'].includes(r.key))].filter((r): r is PlanRow => !!r)
   return final.length ? final : rows
+}
+
+export interface TodayPlanInput {
+  exam: string
+  examName: string
+  prepFocus?: 'fresh' | 'chapters' | 'mocks' | 'sprint' | null
+  daysToExam: number | null
+  activeMock?: { title: string; answered: number; to: string; isCustom?: boolean } | null
+  resumeChapter?: { title: string; left: number; to: string } | null
+  dueRevision?: { count: number; chapterName: string; to: string } | null
+  weakSubtopic?: { title: string; accuracyPct: string; to: string } | null
+  nextMock?: { title: string; count: number; to: string } | null
+  topChapter?: { title: string; pct: number; to: string } | null
+  hasLearn?: boolean
+  hasAnalysis?: boolean
+}
+
+/**
+ * Builds Today's Focus action deck for Home.
+ * Always returns 2–4 concrete, exam-specific actions even on Day 1 (zero attempts).
+ */
+export function buildTodayPlan(input: TodayPlanInput): PlanRow[] {
+  const rows: PlanRow[] = []
+
+  if (input.activeMock) {
+    rows.push({
+      key: 'active-mock',
+      tag: 'In progress',
+      title: `Resume ${input.activeMock.title}`,
+      sub: `${input.activeMock.answered} answered · timer running`,
+      go: 'Resume',
+      to: input.activeMock.to,
+    })
+  }
+
+  if (input.dueRevision && input.dueRevision.count > 0) {
+    rows.push({
+      key: 'due-rev',
+      tag: 'Revise',
+      title: `Revise ${input.dueRevision.chapterName}`,
+      sub: `${input.dueRevision.count} due today · spaced repetition`,
+      go: 'Revise',
+      to: input.dueRevision.to,
+    })
+  }
+
+  const nearOrSprint = (input.daysToExam != null && input.daysToExam <= 30) || input.prepFocus === 'sprint' || input.prepFocus === 'mocks'
+
+  const mockRow: PlanRow | null = input.nextMock ? {
+    key: 'mock',
+    tag: nearOrSprint ? 'Priority mock' : 'Full mock',
+    title: `Take ${input.examName} ${input.nextMock.title}`,
+    sub: `${input.nextMock.count} Q · real CBT timer${input.daysToExam != null && input.daysToExam <= 30 ? ' · final-month priority' : ''}`,
+    go: 'Start',
+    to: input.nextMock.to,
+  } : null
+
+  const resumeRow: PlanRow | null = input.resumeChapter && input.resumeChapter.left > 0 ? {
+    key: 'resume',
+    tag: 'Continue',
+    title: `Finish ${input.resumeChapter.title}`,
+    sub: `${input.resumeChapter.left} unsolved questions left`,
+    go: 'Go',
+    to: input.resumeChapter.to,
+  } : null
+
+  const weakRow: PlanRow | null = input.weakSubtopic ? {
+    key: 'weak',
+    tag: 'Fix weak spot',
+    title: `Drill ${input.weakSubtopic.title}`,
+    sub: `Your weakest topic · ${input.weakSubtopic.accuracyPct} accuracy`,
+    go: 'Practice',
+    to: input.weakSubtopic.to,
+  } : null
+
+  if (nearOrSprint) {
+    if (mockRow) rows.push(mockRow)
+    if (weakRow) rows.push(weakRow)
+    if (resumeRow && rows.length < 3) rows.push(resumeRow)
+  } else {
+    if (resumeRow) rows.push(resumeRow)
+    if (weakRow) rows.push(weakRow)
+    if (mockRow) rows.push(mockRow)
+  }
+
+  // Day-1 / zero-history fallback so Today's Focus is never empty
+  if (rows.length < 2 && input.topChapter) {
+    rows.push({
+      key: 'top-chapter',
+      tag: 'High yield',
+      title: `Start ${input.topChapter.title}`,
+      sub: `Most-asked chapter · ${input.topChapter.pct.toFixed(1)}% of ${input.examName} papers`,
+      go: 'Practice',
+      to: input.topChapter.to,
+    })
+  }
+
+  if (rows.length < 3) {
+    if (input.hasLearn) {
+      rows.push({
+        key: 'learn-sheets',
+        tag: 'Cheat sheets',
+        title: `Open ${input.examName} formula sheets`,
+        sub: 'Free chapter-wise PDFs & quick revision',
+        go: 'Open',
+        to: `/learn/${input.exam}`,
+      })
+    } else if (input.hasAnalysis) {
+      rows.push({
+        key: 'analysis',
+        tag: 'PYQ insights',
+        title: `Check ${input.examName} weightage & trends`,
+        sub: 'See which chapters carry the most marks',
+        go: 'Explore',
+        to: `/analysis/${input.exam}`,
+      })
+    } else {
+      rows.push({
+        key: 'exam-hub',
+        tag: 'Exam hub',
+        title: `Review ${input.examName} pattern & syllabus`,
+        sub: 'Marking scheme, dates, and cut-offs',
+        go: 'View',
+        to: `/exams/${input.exam}`,
+      })
+    }
+  }
+
+  return rows.slice(0, 4)
 }
 
 /** The one-line "N days to <exam>" note on Practice / Mocks / Tests. Null when the exam has no dated exam start (nothing honest to say). */
