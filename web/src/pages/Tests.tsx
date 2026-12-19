@@ -9,7 +9,7 @@ import { TestsSwitch } from '../components/TestsSwitch'
 import { useUnlockGate } from '../components/gateContext'
 import { Select } from '../components/Select'
 import { Bar, activeMock, lastResult, shortName, Loading } from '../components/ui'
-import { chapterOf, loadTests } from '../lib/content'
+import { chapterOf, loadTests, subjectLabel } from '../lib/content'
 import { KIND_LABEL, countOf, isCustom, latestPaper, newSession, runFromDef, sectionRule, totalMarks } from '../lib/customTest'
 import { examFacts } from '../lib/examFacts'
 import { STATUS_LABELS, paperState, type MockStatus } from '../lib/mockList'
@@ -275,7 +275,7 @@ export function Tests() {
             {mixed.map((s) => {
               const own = topics.filter((d) => d.subject === s)
               const done = own.filter((d) => paperState(data.mocks, testFile(exam, d.id)).status === 'done').length
-              return <button key={s} className={`chip ${s === subjId ? 'on' : ''}`} aria-pressed={s === subjId} onClick={() => setSubj(s)}>{tax.subjects.find((x) => x.id === s)?.name ?? s}<small>{done}/{own.length}</small></button>
+              return <button key={s} className={`chip ${s === subjId ? 'on' : ''}`} aria-pressed={s === subjId} onClick={() => setSubj(s)}>{subjectLabel(tax, exam, s)}<small>{done}/{own.length}</small></button>
             })}
           </div>
           <div className="card rows">

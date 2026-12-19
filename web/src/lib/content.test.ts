@@ -147,3 +147,47 @@ describe('chapterFeed', () => {
     expect(qs.every((q) => q.subtopic === 'a' && q.file!.startsWith('pyq/'))).toBe(true)
   })
 })
+
+describe('subjectLabel', () => {
+  const tax = {
+    exams: { rrb_group_d: 'RRB Group D', rpf_constable: 'RPF Constable', rrb_je: 'RRB JE', jee_main: 'JEE Main', ssc_cgl: 'SSC CGL' },
+    subjects: [
+      { id: 'ssc-qa', name: 'SSC Quantitative Aptitude', chapters: [] },
+      { id: 'ssc-gs', name: 'SSC General Awareness', chapters: [] },
+      { id: 'ssc-ce', name: 'SSC JE Civil Engineering', chapters: [] },
+      { id: 'physics', name: 'Physics', chapters: [] },
+    ],
+    exam_syllabus: {
+      rrb_group_d: {
+        short: 'RRB Group D',
+        sections: [
+          { id: 'sci', name: 'General Science', chapters: ['ssc-gs/physics', 'ssc-gs/chemistry'] },
+          { id: 'qa', name: 'Mathematics', chapters: ['ssc-qa/percentage'] },
+          { id: 'ga', name: 'General Awareness and Current Affairs', chapters: ['ssc-gs/polity'] },
+        ],
+      },
+      rpf_constable: {
+        short: 'RPF Constable',
+        sections: [
+          { id: 'qa', name: 'Arithmetic', chapters: ['ssc-qa/percentage'] },
+        ],
+      },
+      rrb_je: {
+        short: 'RRB JE',
+        sections: [
+          { id: 'ce', name: 'Civil Engineering', chapters: ['ssc-ce/surveying'] },
+        ],
+      },
+    },
+  } as unknown as import('./types').Taxonomy
+
+  it('resolves exam-specific section names for shared ssc-* subjects', async () => {
+    const { subjectLabel } = await load()
+    expect(subjectLabel(tax, 'rrb_group_d', 'ssc-qa')).toBe('Mathematics')
+    expect(subjectLabel(tax, 'rrb_group_d', 'ssc-gs', 'physics')).toBe('General Science')
+    expect(subjectLabel(tax, 'rrb_group_d', 'ssc-gs')).toBe('General Science & General Awareness and Current Affairs')
+    expect(subjectLabel(tax, 'rpf_constable', 'ssc-qa')).toBe('Arithmetic')
+    expect(subjectLabel(tax, 'rrb_je', 'ssc-ce')).toBe('Civil Engineering')
+    expect(subjectLabel(tax, 'jee_main', 'physics')).toBe('Physics')
+  })
+})
