@@ -35,6 +35,12 @@ const collectImgs = (v) => {
 
 const taxonomy = JSON.parse(fs.readFileSync(path.join(SRC, 'taxonomy.json'), 'utf8'))
 const papers = [], bank = [], counts = {}, shards = {}
+const ch_keys = [], chKeyIdx = new Map()
+const keyId = (k) => {
+  let id = chKeyIdx.get(k)
+  if (id === undefined) { id = ch_keys.length; ch_keys.push(k); chKeyIdx.set(k, id) }
+  return id
+}
 const pool = {} // pool/<exam>.json for the Test series builder: per chapter, [id, type, kind, year] of every live question that has an answer key
 const TYPE_IDX = { mcq: 0, msq: 1, nat: 2 }
 const counts_by = { pyq: {}, bank: {} } // same shape as counts, split by kind for the PYQ / question-bank sections
@@ -71,10 +77,11 @@ for (const kind of ['pyq', 'bank']) {
     }
     const chapter_n = {} // live questions per chapter in this paper: drives the topic-weightage view on the unlock page
     for (const q of live) { const k = `${q.subject}/${q.chapter}`; chapter_n[k] = (chapter_n[k] ?? 0) + 1 }
-    const base = { file, group, name: meta.source, license: meta.license, count: qs.length, chapters }
-    if (kind === 'bank') { bank.push(base); continue }
+    if (kind === 'bank') { bank.push({ file, group, name: meta.source, count: qs.length }); continue }
+    const cn = []
+    for (const [k, n] of Object.entries(chapter_n)) cn.push(keyId(k), n)
     papers.push({
-      ...base, chapter_n,
+      file, group, name: meta.source, count: qs.length, cn,
       exam: meta.exam, year: meta.year, duration_min: meta.duration_min,
       paper: meta.paper, label: meta.label, date: meta.date, interface: meta.interface, subject: meta.subject,
       ...(meta.optional_pick ? { optional_pick: meta.optional_pick } : {}),
@@ -83,7 +90,7 @@ for (const kind of ['pyq', 'bank']) {
       sections: (meta.sections ?? []).map((s) => {
         const sq = qs.filter((q) => q.section === s.id)
         const num = (xs) => [...new Set(xs)].sort((a, b) => a - b)
-        return { ...s, count: sq.length, marks: num(sq.map((q) => q.marks)), negative: num(sq.filter((q) => q.negative != null).map((q) => q.negative)), partial: sq.some((q) => q.partial) }
+        return { ...s, count: sq.length, marks: num(sq.map((q) => q.marks)), negative: num(sq.filter((q) => q.negative != null).map((q) => q.negative)), ...(sq.some((q) => q.partial) ? { partial: true } : {}) }
       }),
     })
   }
@@ -106,5 +113,5 @@ for (const [key, doc] of SLIM ? [] : Object.entries(shards)) {
 }
 fs.mkdirSync(path.join(DST, 'pool'), { recursive: true })
 for (const [ex, p] of Object.entries(pool)) fs.writeFileSync(path.join(DST, 'pool', `${ex}.json`), JSON.stringify(p))
-fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify({ taxonomy, papers, bank, counts_by, built: new Date().toISOString() }))
+fs.writeFileSync(path.join(DST, 'index.json'), JSON.stringify({ taxonomy, ch_keys, papers, bank, counts_by, built: new Date().toISOString() }))
 console.log(`content: ${Object.keys(pool).length} exam pools, ${papers.length} papers, ${bank.length} bank files, ${Object.keys(shards).length} chapter files${SLIM ? ' (slim: questions + images served from Supabase/R2)' : ''}`)

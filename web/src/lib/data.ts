@@ -266,7 +266,7 @@ const GUEST = 'qb:guest'
  * those who arrive from a search) has none, so there is nothing to restore: starting Firebase (~200 KB, plus Google's sign-in iframe) just to learn
  * "signed out" and then reloading into guest mode (see Gate in App.tsx) cost a phone several seconds. The login page always needs Firebase. */
 async function neverSignedIn() {
-  if (!firebaseConfigured || location.pathname.startsWith('/login')) return false
+  if (!firebaseConfigured || typeof location === 'undefined' || location.pathname.startsWith('/login')) return false
   try {
     const dbs = await indexedDB.databases?.()
     return !!dbs && !dbs.some((d) => d.name === 'firebaseLocalStorageDb') // no databases(): cannot tell, so start Firebase as before
@@ -278,4 +278,4 @@ export function setGuest(on: boolean, next?: string) {
   try { if (on) localStorage.setItem(GUEST, '1'); else localStorage.removeItem(GUEST) } catch {}
   location.assign(on ? '/' : next ? `/login?next=${encodeURIComponent(next)}` : '/login')
 }
-export const backend: Promise<Backend> = firebaseConfigured && !isGuest ? firebaseBackend() : Promise.resolve(localBackend())
+export const backend: Promise<Backend> = firebaseConfigured && !isGuest && typeof window !== 'undefined' ? firebaseBackend() : Promise.resolve(localBackend())

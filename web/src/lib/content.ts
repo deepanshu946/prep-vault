@@ -20,7 +20,7 @@ const cached = <T,>(key: string, load: () => Promise<T>): Promise<T> => {
   return cache.get(key)!
 }
 /** Fetches and caches a static file under /content (exam catalog, index, chapter shards — never Supabase). */
-export const get = <T,>(path: string): Promise<T> => cached(path, () => fetch(`/content/${path}`).then((r) => {
+export const get = <T,>(path: string): Promise<T> => cached(path, () => fetch(`/content/${path}`, { credentials: 'omit' }).then((r) => {
   if (!r.ok) throw new Error(`Could not load ${path} (${r.status})`)
   return r.json()
 }))
@@ -104,8 +104,28 @@ async function metasFor(files: (string | undefined)[]): Promise<Record<string, M
   return m
 }
 
+/** Expands compact `ch_keys`/`cn` weightage arrays and rebuilds `counts` once on the cached index object. */
+export function hydrateIndex(i: ContentIndex): ContentIndex {
+  i.counts ??= sumCounts(i.counts_by)
+  if (Array.isArray(i.ch_keys)) {
+    const keys = i.ch_keys
+    for (const p of i.papers) {
+      if (Array.isArray(p.cn) && !p.chapter_n) {
+        const cn: Record<string, number> = {}
+        for (let k = 0; k < p.cn.length; k += 2) {
+          const key = keys[p.cn[k]]
+          if (key) cn[key] = p.cn[k + 1]
+        }
+        p.chapter_n = cn
+        delete p.cn
+      }
+    }
+  }
+  return i
+}
+
 /** `counts` is not in the file (it is the sum of `counts_by`, see counts.ts): it is rebuilt once, on the cached object. */
-export const loadIndex = () => get<ContentIndex>('index.json').then((i) => { i.counts ??= sumCounts(i.counts_by); return i })
+export const loadIndex = () => get<ContentIndex>('index.json').then(hydrateIndex)
 
 /** Loads a content file; each question gets `file` and `meta` attached. */
 export async function loadFile(file: string): Promise<ContentFile> {

@@ -11,7 +11,8 @@
 try{var l=localStorage,t=l.getItem('qb-theme'),m=l.getItem('qb-mode'),r=document.documentElement,o=/^(light|dark)$/.test(t);
 if(m===null&&t)m=o?t:/^(graphite|oled)$/.test(t)?'dark':'light';if(o)t='ink';
 if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-r.dataset.theme=t||'ink';r.dataset.mode=m}catch(e){}</script>
+r.dataset.theme=t||'ink';r.dataset.mode=m;r.dataset.js='1';setTimeout(function(){if(document.querySelector('.seo-page'))delete r.dataset.js},12000)}catch(e){}</script>
+<style>html{background:#F5F3EE;color:#141312;margin:0}html[data-mode=dark]{background:#141312;color:#F3F1EC}html[data-js="1"] .seo-page>*{display:none}html[data-js="1"] .seo-page{max-width:1100px;margin:0 auto;padding:72px 24px 40px;display:flex;flex-direction:column;gap:14px}html[data-js="1"] .seo-page::before,html[data-js="1"] .seo-page::after{content:"";display:block;border-radius:8px;background:linear-gradient(90deg,rgba(128,128,128,.12) 25%,rgba(128,128,128,.22) 37%,rgba(128,128,128,.12) 63%);background-size:400% 100%;animation:pv-skel 1.4s ease infinite}html[data-js="1"] .seo-page::before{height:30px;width:38%;max-width:340px}html[data-js="1"] .seo-page::after{height:14px;width:46%;max-width:420px}@keyframes pv-skel{0%{background-position:100% 50%}100%{background-position:0 50%}}@media (prefers-reduced-motion:reduce){html[data-js="1"] .seo-page::before,html[data-js="1"] .seo-page::after{animation:none}}</style>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
@@ -35,7 +36,7 @@ r.dataset.theme=t||'ink';r.dataset.mode=m}catch(e){}</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="preload" href="/content/index.json" as="fetch" crossorigin fetchpriority="low">
+<link rel="preload" href="/content/index.json" as="fetch" crossorigin fetchpriority="high">
 <link rel="preload" href="/fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>/* Self-hosted copies of the Google Fonts files (latin, latin-ext, devanagari), so the page waits on no other site. */
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}

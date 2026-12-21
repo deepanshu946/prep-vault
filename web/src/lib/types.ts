@@ -51,7 +51,7 @@ export interface ContentFile { meta: Meta; questions: Question[] }
 
 export type Kind = 'pyq' | 'bank'
 export type Counts = Record<string, Record<string, { n: number; sub: Record<string, number> }>>
-export interface FileEntry { file: string; group: string; name: string; license?: string; count: number; chapters: string[] }
+export interface FileEntry { file: string; group: string; name: string; license?: string; count: number; chapters?: string[] }
 export interface PaperEntry extends FileEntry {
   exam: string; year: number; duration_min?: number; total_marks: number; negative_fraction: NegFrac; sections: Section[]
   optional_pick?: number
@@ -60,6 +60,8 @@ export interface PaperEntry extends FileEntry {
   subject?: string
   /** Live questions per "subject/chapter" in this paper (topic weightage). */
   chapter_n?: Record<string, number>
+  /** Compact [chKeyIdx, count, ...] encoding of `chapter_n` in `index.json`. */
+  cn?: number[]
 }
 export interface Taxonomy {
   exams: Record<string, string>
@@ -68,7 +70,7 @@ export interface Taxonomy {
   exam_syllabus?: Record<string, { short: string; source?: string; sections: { id: string; name: string; chapters: string[] }[] }>
 }
 export interface ContentIndex {
-  taxonomy: Taxonomy; papers: PaperEntry[]; bank: FileEntry[]
+  taxonomy: Taxonomy; ch_keys?: string[]; papers: PaperEntry[]; bank: FileEntry[]
   counts: Counts
   /** counts split by kind: previous-year papers vs question bank */
   counts_by?: Record<Kind, Counts>

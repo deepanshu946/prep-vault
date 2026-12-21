@@ -222,3 +222,37 @@ describe('stale /api/papers cache busting', () => {
     expect(seen.some((u) => u.startsWith('/api/papers?v=r'))).toBe(true)
   })
 })
+
+describe('hydrateIndex', () => {
+  it('expands compact ch_keys/cn into chapter_n and computes counts from counts_by', async () => {
+    const { hydrateIndex } = await load()
+    const raw: any = {
+      taxonomy: { exams: { gate_xl: 'GATE XL' }, subjects: [] },
+      ch_keys: ['bio/genetics', 'chem/kinetics'],
+      papers: [{ file: 'pyq/gate_xl/2024.json', group: 'pyq', name: 'GATE XL 2024', count: 15, exam: 'gate_xl', year: 2024, total_marks: 100, negative_fraction: {}, sections: [], cn: [0, 10, 1, 5] }],
+      bank: [],
+      counts_by: {
+        pyq: { gate_xl: { 'bio/genetics': { n: 10, sub: { mendel: 10 } } } },
+        bank: { gate_xl: { 'bio/genetics': { n: 4, sub: { mendel: 4 } } } },
+      },
+    }
+    const hydrated = hydrateIndex(raw)
+    expect(hydrated.papers[0].chapter_n).toEqual({ 'bio/genetics': 10, 'chem/kinetics': 5 })
+    expect(hydrated.papers[0].cn).toBeUndefined()
+    expect(hydrated.counts.gate_xl['bio/genetics'].n).toBe(14)
+    expect(hydrateIndex(hydrated).papers[0].chapter_n).toEqual({ 'bio/genetics': 10, 'chem/kinetics': 5 })
+  })
+
+  it('preserves pre-expanded chapter_n when ch_keys/cn are absent', async () => {
+    const { hydrateIndex } = await load()
+    const raw: any = {
+      taxonomy: { exams: { gate_xl: 'GATE XL' }, subjects: [] },
+      papers: [{ file: 'pyq/gate_xl/2024.json', group: 'pyq', name: 'GATE XL 2024', count: 5, exam: 'gate_xl', year: 2024, total_marks: 100, negative_fraction: {}, sections: [], chapter_n: { 'bio/genetics': 5 } }],
+      bank: [],
+      counts_by: { pyq: {}, bank: {} },
+    }
+    const hydrated = hydrateIndex(raw)
+    expect(hydrated.papers[0].chapter_n).toEqual({ 'bio/genetics': 5 })
+    expect(hydrated.counts).toEqual({})
+  })
+})
