@@ -63,6 +63,24 @@ EMBED_MARGIN = 0.1  # low bar (not the 1.15 96%-precision JEE calibration): prio
 OFF_SYLLABUS = {  # source-test title patterns that are NOT this exam's syllabus at all, per exam - exclusion only
     "jam_ma": [r"Trigonometric", r"Dimensional Geometry", r"Probability and Statistics", r"Vector Calculus"],
     "jam_en": [r"Algebra", r"Logarithm", r"Business Finance", r"Corporate Finance"],
+    "gate_xl": [
+        r"IIT\s*JAM", r"CSIR\s*NET", r"CUET\s*PG",
+        r"Organometallic", r"Bio\s*Inorganic", r"Bioinorganic",
+        r"Solid\s*State", r"Spectroscopy\s*Level", r"(?:Molecular|Physical|NMR|IR)\s*Spectroscopy",
+        r"Pericyclic", r"Photochemistry", r"Group\s*Theory", r"Phase\s*diagrams", r"Gibbs\s*Phase\s*Rule",
+        r"Chemical\s*-\s*Phase\s*-\s*Ionic", r"Quantum\s*Mechanical\s*Model", r"Atomic\s*Structure\s*&\s*Quantum",
+        r"Kinetics\s*-\s*Nuclear\s*-\s*Surface", r"Main\s*Group", r"Mole\s*Concept", r"Mole\s*-\s*Volumetry",
+        r"Level\s*-\s*[34]",
+    ],
+    "gate_bt": [
+        r"IIT\s*JAM", r"CSIR\s*NET", r"CUET\s*PG",
+        r"Mole\s*Concept", r"Mole\s*-\s*Volumetry", r"Molecular\s*Spectroscopy",
+        r"Organometallic", r"Bio\s*Inorganic", r"Bioinorganic",
+        r"General\s*Organic\s*Chemistry", r"Level\s*-\s*[34]",
+    ],
+    "gate_ph": [
+        r"IIT\s*JAM\s*Physics", r"CSIR\s*NET\s*Physical\s*Science\s*Mock\s*Test",
+    ],
 }
 NOT_ECON = re.compile(
     r"\b(capital budgeting|internal rate of return|\bIRR\b|net present value|\bNPV\b|profitability index|"

@@ -36,3 +36,27 @@ export function orderBySections<T extends { section?: string }>(
   const reordered = sorted.some((q, i) => q !== qs[i])
   return { questions: reordered ? sorted : qs, reordered }
 }
+
+/** Remaining ms on a mock session (frozen at `pausedAt` while paused). */
+export const mockTimeLeft = (m: { endsAt: number; pausedAt?: number }, now = Date.now()) => m.endsAt - (m.pausedAt ?? now)
+
+/** Freeze a running mock session's clock. */
+export function pauseMockSession<T extends { endsAt: number; pausedAt?: number }>(m: T, now = Date.now()): T {
+  return m.pausedAt != null ? m : { ...m, pausedAt: now }
+}
+
+/** Resume a paused mock session, shifting `endsAt` and `pausedMs` forward by the paused duration. */
+export function resumeMockSession<T extends { endsAt: number; pausedAt?: number; pausedMs?: number }>(m: T, now = Date.now()): T {
+  if (m.pausedAt == null) return m
+  const delta = Math.max(0, now - m.pausedAt)
+  return { ...m, pausedAt: undefined, endsAt: m.endsAt + delta, pausedMs: (m.pausedMs ?? 0) + delta }
+}
+
+/** Effective start timestamp for sectional timers (shifts forward by accumulated pause time). */
+export const effectiveStart = (m: { startedAt: number; pausedMs?: number }) => m.startedAt + (m.pausedMs ?? 0)
+
+/** Active elapsed time in ms, excluding any paused intervals. */
+export const activeElapsedMs = (
+  m: { startedAt: number; submittedAt?: number; pausedMs?: number; pausedAt?: number },
+  now = Date.now(),
+) => Math.max(0, (m.submittedAt ?? m.pausedAt ?? now) - m.startedAt - (m.pausedMs ?? 0))

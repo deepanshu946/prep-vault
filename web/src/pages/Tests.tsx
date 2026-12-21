@@ -15,7 +15,7 @@ import { KIND_LABEL, countOf, isCustom, latestPaper, newSession, runFromDef, sec
 import { examFacts } from '../lib/examFacts'
 import { STATUS_LABELS, paperState, type MockStatus } from '../lib/mockList'
 import { hasFullAccess } from '../lib/paywall'
-import { sectionalPlan } from '../lib/sectional'
+import { activeElapsedMs, mockTimeLeft, sectionalPlan } from '../lib/sectional'
 import { fmtDur, fmtMinutes } from '../lib/stats'
 import { TEST_SORT_LABELS, doneRuns, filterTests, nextUp, progressOf, questionsForFirstFullTest, scorePct, seriesStats, testFile, type TestSort } from '../lib/testSeries'
 import { hasCalculator } from '../lib/calculator'
@@ -165,16 +165,19 @@ export function Tests() {
     <div className="grid" style={{ gap: 18 }}>
       {head}
 
-      {running && (
-        <div className="resume-bar">
-          <div>
-            <span className="eyebrow">Test in progress</span>
-            <h3>{running.title}</h3>
-            <span className="mono fine">{countAnswered(running)} answered · {running.endsAt > Date.now() ? `${clockLeft(running.endsAt - Date.now())} left` : 'time up'}</span>
+      {running && (() => {
+        const left = mockTimeLeft(running)
+        return (
+          <div className="resume-bar">
+            <div>
+              <span className="eyebrow">{running.pausedAt != null ? 'Test paused' : 'Test in progress'}</span>
+              <h3>{running.title}</h3>
+              <span className="mono fine">{countAnswered(running)} answered · {running.pausedAt != null ? `Paused · ${clockLeft(Math.max(0, left))} left` : left > 0 ? `${clockLeft(left)} left` : 'time up'}</span>
+            </div>
+            <Link className="btn primary" to={`/test/${running.id}`}>Resume test</Link>
           </div>
-          <Link className="btn primary" to={`/test/${running.id}`}>Resume test</Link>
-        </div>
-      )}
+        )
+      })()}
 
       <div className="mock-sum" aria-label="Your test numbers">
         <div><span className="v mono">{stats.taken}</span><span className="l">tests taken</span></div>
@@ -295,7 +298,7 @@ export function Tests() {
               return (
                 <tr key={m.id}>
                   <td>{day(m.submittedAt!)}</td><td><b>{m.title}</b></td><td><span className={`pill ${m.custom!.kind === 'own' ? '' : m.custom!.kind === 'topic' || m.custom!.kind === 'mix' ? 'ok' : 'acc'}`}>{KIND_LABEL[m.custom!.kind]}</span></td>
-                  <td className="mono">{r.score.toFixed(r.score % 1 ? 2 : 0)} / {r.total}</td><td className="mono">{a ? `${Math.round((100 * r.correct) / a)}%` : '—'}</td><td className="mono">{fmtDur(m.submittedAt! - m.startedAt)}</td>
+                  <td className="mono">{r.score.toFixed(r.score % 1 ? 2 : 0)} / {r.total}</td><td className="mono">{a ? `${Math.round((100 * r.correct) / a)}%` : '—'}</td><td className="mono">{fmtDur(activeElapsedMs(m))}</td>
                   <td><div className="row" style={{ gap: 6, flexWrap: 'nowrap' }}><Link className="btn sm" to={`/result/${m.id}`}>Review</Link>{m.custom!.testId ? <Link className="btn ghost sm" to={`/tests/${exam}/${m.custom!.testId}`}>Retake</Link> : <button className="btn ghost sm" onClick={() => retake(m)}>Retake</button>}</div></td>
                 </tr>
               )
@@ -323,11 +326,14 @@ function TestCard({ def, exam, locked, all }: { def: TestDef; exam: string; lock
     <article className={`mock-card${act ? ' live' : ''}${locked ? ' locked' : ''}`}>
       <div className="mc-top">
         <span className="mc-yr">{def.title}</span>
-        {locked ? <span className="pill">🔒 Locked</span> : act ? <span className="pill warnp">In progress</span> : last?.result ? <span className="pill ok">Attempted</span> : isNew(def, all) ? <span className="pill new">New</span> : def.kind === 'mini' ? <span className="pill acc">Mini</span> : null}
+        {locked ? <span className="pill">🔒 Locked</span> : act ? <span className="pill warnp">{act.pausedAt != null ? 'Paused' : 'In progress'}</span> : last?.result ? <span className="pill ok">Attempted</span> : isNew(def, all) ? <span className="pill new">New</span> : def.kind === 'mini' ? <span className="pill acc">Mini</span> : null}
       </div>
       <div className="mc-meta mono">{def.n} Q · {+marks.toFixed(2)} marks · {dur(def.duration_min)}</div>
       {locked ? <div className="mc-state muted">Unlock this exam for every test</div>
-        : act ? <div className="mc-state"><span><b>{Object.keys(act.answers).length}</b> of {def.n} answered · {act.endsAt > Date.now() ? `${clockLeft(act.endsAt - Date.now())} left` : 'time up'}</span></div>
+        : act ? (() => {
+          const left = mockTimeLeft(act)
+          return <div className="mc-state"><span><b>{Object.keys(act.answers).length}</b> of {def.n} answered · {act.pausedAt != null ? `Paused · ${clockLeft(Math.max(0, left))} left` : left > 0 ? `${clockLeft(left)} left` : 'time up'}</span></div>
+        })()
         : last?.result ? (
           <div className="mc-state">
             <div className="row between"><span><b className="mono">{last.result.score.toFixed(last.result.score % 1 ? 2 : 0)}</b> / {last.result.total}</span><span className="fine">{day(last.submittedAt!)}</span></div>

@@ -77,6 +77,7 @@ for (const kind of ['pyq', 'bank']) {
       ...base, chapter_n,
       exam: meta.exam, year: meta.year, duration_min: meta.duration_min,
       paper: meta.paper, label: meta.label, date: meta.date, interface: meta.interface, subject: meta.subject,
+      ...(meta.optional_pick ? { optional_pick: meta.optional_pick } : {}),
       total_marks: meta.total_marks ?? qs.filter((q) => !q.dropped).reduce((s, q) => s + (q.marks ?? 0), 0),
       negative_fraction: meta.negative_fraction ?? {},
       sections: (meta.sections ?? []).map((s) => {

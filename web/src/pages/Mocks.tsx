@@ -13,6 +13,7 @@ import { mockPath, paperTitle, prefetchFile } from '../lib/content'
 import { isCustom } from '../lib/customTest'
 import { fmtMarks } from '../lib/scoring'
 import { clock, fmtMinutes } from '../lib/stats'
+import { mockTimeLeft } from '../lib/sectional'
 import { isMockUnlocked } from '../lib/paywall'
 import { MOCK_SORT_LABELS, STATUS_LABELS, filterPapers, paperState, type MockSort, type MockStatus } from '../lib/mockList'
 import type { PaperEntry } from '../lib/types'
@@ -56,18 +57,24 @@ export function Mocks() {
         <ExamCountdownNote exam={active} />
       </div>
 
-      {running && runPaper && (
-        <div className="resume-bar">
-          <div>
-            <span className="eyebrow">Mock in progress</span>
-            <h3>{running.title}</h3>
-            <span className="mono fine">{Object.keys(running.answers).length} of {runPaper.count} answered · {running.endsAt > Date.now() ? `${clock(running.endsAt - Date.now())} left` : 'time up'}</span>
+      {running && runPaper && (() => {
+        const left = mockTimeLeft(running)
+        const qTarget = runPaper.sections.some((s) => s.optional) ? 65 : runPaper.count
+        return (
+          <div className="resume-bar">
+            <div>
+              <span className="eyebrow">{running.pausedAt != null ? 'Mock paused' : 'Mock in progress'}</span>
+              <h3>{running.title}</h3>
+              <span className="mono fine">
+                {Object.keys(running.answers).length} of {qTarget} answered · {running.pausedAt != null ? `Paused · ${clock(Math.max(0, left))} left` : left > 0 ? `${clock(left)} left` : 'time up'}
+              </span>
+            </div>
+            {isMockUnlocked(index.papers, runPaper.exam, runPaper.file, access)
+              ? <Link className="btn primary" to={mockPath(running)}>Resume mock</Link>
+              : <button className="btn primary" onClick={() => gate(runPaper.exam)}>Unlock to resume</button>}
           </div>
-          {isMockUnlocked(index.papers, runPaper.exam, runPaper.file, access)
-            ? <Link className="btn primary" to={mockPath(running)}>Resume mock</Link>
-            : <button className="btn primary" onClick={() => gate(runPaper.exam)}>Unlock to resume</button>}
-        </div>
-      )}
+        )
+      })()}
 
       <div className="mock-sum">
         <div><span className="v mono">{papers.length}</span><span className="l">papers available</span></div>
@@ -173,21 +180,26 @@ function MockCard({ p, grouped }: { p: PaperEntry; grouped?: boolean }) {
   const last = data && lastResult(data.mocks, p.file)
   const pctScore = last?.result ? Math.max(0, (100 * last.result.score) / last.result.total) : null
   const unlocked = index ? isMockUnlocked(index.papers, p.exam, p.file, access) : true
+  const optSecs = p.sections.filter((s) => s.optional)
+  const optPick = optSecs.length ? Math.min(optSecs.length, Math.max(1, p.optional_pick ?? 2)) : 0
 
   return (
     <article className={`mock-card${act ? ' live' : ''}${unlocked ? '' : ' locked'}`} onPointerEnter={unlocked ? () => prefetchFile(p.file) : undefined} onTouchStart={unlocked ? () => prefetchFile(p.file) : undefined}>
       <div className="mc-top">
         <span className="mc-yr">{grouped && p.subject && p.label ? `${p.year} · ${p.label.replace(`${p.subject} · `, '')}` : paperTitle(p)}</span>
         {!unlocked ? <span className="pill">🔒 Locked</span>
-          : act ? <span className="pill warnp">In progress</span>
+          : act ? <span className="pill warnp">{act.pausedAt != null ? 'Paused' : 'In progress'}</span>
           : last?.result ? <span className="pill ok">Attempted</span> : null}
       </div>
-      <div className="mc-meta mono">{p.count} Q · {p.total_marks} marks{p.duration_min ? ` · ${fmtMinutes(p.duration_min)}` : ''}</div>
+      <div className="mc-meta mono">{optSecs.length ? `65 of ${p.count}` : p.count} Q · {p.total_marks} marks{p.duration_min ? ` · ${fmtMinutes(p.duration_min)}` : ''}</div>
+      {optSecs.length > 0 && <div className="fine" style={{ marginTop: -2 }}>Choose {optPick} of {optSecs.length} optional sections</div>}
       {!unlocked ? (
         <div className="mc-state muted">Unlock {shortName(index?.taxonomy, p.exam)} for the full paper</div>
-      ) : act ? (
-        <div className="mc-state"><span><b>{Object.keys(act.answers).length}</b> of {p.count} answered · {act.endsAt > Date.now() ? `${clock(act.endsAt - Date.now())} left` : 'time up'}</span></div>
-      ) : last?.result ? (
+      ) : act ? (() => {
+        const left = mockTimeLeft(act)
+        const qTarget = optSecs.length ? 65 : p.count
+        return <div className="mc-state"><span><b>{Object.keys(act.answers).length}</b> of {qTarget} answered · {act.pausedAt != null ? `Paused · ${clock(Math.max(0, left))} left` : left > 0 ? `${clock(left)} left` : 'time up'}</span></div>
+      })() : last?.result ? (
         <div className="mc-state">
           <div className="row between"><span><b className="mono">{last.result.score.toFixed(2)}</b> / {last.result.total}</span><span className="fine">{new Date(last.submittedAt!).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></div>
           <Bar v={pctScore ?? 0} />

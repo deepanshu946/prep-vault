@@ -1,5 +1,4 @@
-"""GATE 2025 Life Sciences (XL), IIT Roorkee. Official paper + official key (122 rows counted).
-Not included: Q113 (heating/cooling arrow notation lost from the text layer)."""
+"""GATE 2025 Life Sciences (XL), IIT Roorkee. Official paper + official key (122 rows counted)."""
 import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
 from pathlib import Path
 from paperlib import gate_key, gate_paper, draft_text
@@ -121,6 +120,7 @@ R = [
 (110,"bio/food-technology/food-chemistry","",D,"Interesterification (transesterification) and hydrogenation change the fatty-acid make-up, creating new fats; degumming and winterisation only remove components."),
 (111,"bio/food-technology/food-engineering","",None,"Porosity = 1 − ρ_bulk/ρ_true = 1 − 740/1280 = 0.42."),
 (112,"bio/food-technology/food-products","",D,"Cured meats are packed without O₂ (which fades cured colour and allows oxidation), with CO₂ to inhibit microbes and N₂ as filler."),
+(113,"bio/food-technology/food-chemistry","Which of the following sequence of events occurs during formation of egg-white gel?\n\nAssume: P_N: Native protein; P_D: Denatured protein; P_A: Aggregated protein; P_G: Protein gel\n→: forward reaction; ⇌: reversible reaction; Δ: heating; ∇: cooling",["$P_N \\xrightleftharpoons{\\Delta} P_D \\xrightleftharpoons{\\nabla} P_A \\xrightleftharpoons{\\nabla} P_G$","$P_N \\xrightleftharpoons{\\Delta} P_D \\xrightarrow{\\Delta} P_A \\xrightarrow{\\Delta} P_G$","$P_N \\xrightleftharpoons{\\Delta} P_D \\xrightarrow{\\nabla} P_G$","$P_N \\xrightleftharpoons{\\Delta} P_A \\xrightarrow{\\Delta} P_G$"],"Egg-white protein undergoes reversible heat denaturation ($P_N \\rightleftharpoons P_D$), followed by irreversible heat-induced aggregation ($P_D \\to P_A$) and gel network formation ($P_A \\to P_G$), option (B)."),
 (114,"bio/food-technology/food-engineering","",D,"Ball's method counts 42% of the come-up time as effective process time: B = t_p + 0.42 t_c."),
 (115,"bio/food-technology/food-products","",D,"BOPP/LDPE gives good moisture barrier, clarity and sealability at low cost, suited to dry fruits."),
 (116,"bio/food-technology/food-products","",D,"Poultry dressing: slaughter and bleed → scald (loosen feathers) → defeather → eviscerate → chill."),
@@ -134,4 +134,4 @@ R = [
 if __name__ == "__main__":
     key = gate_key(SRC / f"gate_XL{Y}_key.pdf", total=122)
     print(gate_paper(Y, R, key, "https://gate2025.iitr.ac.in/question-papers.html", "https://gate2025.iitr.ac.in/doc/2025/2025_Key/XL_Keys.pdf",
-                     draft=draft_text(SRC / f"gate_XL{Y}.pdf"), notes="Q113 is not included in this mock."))
+                     draft=draft_text(SRC / f"gate_XL{Y}.pdf")))

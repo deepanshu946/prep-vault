@@ -74,4 +74,39 @@ describe('scoring', () => {
     expect(responseText(q, 0)).toBe('1')
     expect(keyText(mcq)).toBe('B')
   })
+
+  it('GATE XL optional sections: only chosen 2 optional sections count toward total max and score', () => {
+    const xlMeta = {
+      source: 'GATE XL',
+      optional_pick: 2,
+      negative_fraction: { mcq: 1 / 3, msq: 0, nat: 0 },
+      sections: [
+        { id: 'GA', name: 'GA', type: 'mcq' as const, optional: false },
+        { id: 'XL-P', name: 'Chem', type: 'mcq' as const, optional: false },
+        { id: 'XL-Q', name: 'Biochem', type: 'mcq' as const, optional: true },
+        { id: 'XL-R', name: 'Botany', type: 'mcq' as const, optional: true },
+        { id: 'XL-S', name: 'Micro', type: 'mcq' as const, optional: true },
+      ],
+    }
+    const mk = (id: string, sec: string, marks: number): Question => ({
+      ...base, id, section: sec, type: 'mcq', marks, options: ['a', 'b', 'c', 'd'], answer: 0, meta: xlMeta,
+    })
+    const qs = [
+      mk('ga1', 'GA', 15),
+      mk('p1', 'XL-P', 25),
+      mk('q1', 'XL-Q', 30),
+      mk('r1', 'XL-R', 30),
+      mk('s1', 'XL-S', 30),
+    ]
+    // Answered Q (correct), R (wrong), S (correct), but explicitly chose Q and S
+    const res = scorePaper(qs, { ga1: 0, p1: 0, q1: 0, r1: 1, s1: 0 }, xlMeta.negative_fraction, ['XL-Q', 'XL-S'])
+    expect(res.total.max).toBe(100)
+    expect(res.total.score).toBe(100)
+    expect(res.sections['XL-R'].excluded).toBe(true)
+    expect(res.sections['XL-Q'].excluded).toBeUndefined()
+    // Fallback without explicit chosenSections picks the two most-attempted optional sections
+    const auto = scorePaper(qs, { ga1: 0, q1: 0, s1: 0 }, xlMeta.negative_fraction)
+    expect(auto.total.max).toBe(100)
+    expect(auto.sections['XL-R'].excluded).toBe(true)
+  })
 })

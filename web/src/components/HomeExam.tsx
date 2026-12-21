@@ -128,11 +128,11 @@ export function ExamScoreCard({
         <div className="score-side-grid">
           <div>
             <span className="fine">Best score</span>
-            <b className="mono">{best.result!.score} <span className="muted">/ {best.result!.total}</span></b>
+            <b className="mono">{best.result!.score.toFixed(2)} <span className="muted">/ {best.result!.total}</span></b>
           </div>
           <div>
             <span className="fine">Latest</span>
-            <b className="mono">{latest.result!.score} <span className="muted">/ {latest.result!.total}</span></b>
+            <b className="mono">{latest.result!.score.toFixed(2)} <span className="muted">/ {latest.result!.total}</span></b>
           </div>
         </div>
         <div className="row between muted" style={{ fontSize: 12.5, marginTop: 10 }}>

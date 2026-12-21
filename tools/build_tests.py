@@ -282,20 +282,27 @@ def generate(exam, pool, tpl_full, tax, existing, added, variants=None):
         used[group(t)].update(q for s in t["sections"] for q in s["qids"])
     for t in tests:
         for s in t["sections"]:
-            for i, qid in enumerate(s["qids"]):
+            kept_qids = []
+            for qid in s["qids"]:
                 if qid in by_id:
+                    kept_qids.append(qid)
                     continue
-                gone = {"id": qid}
                 cand = sorted((q for q in pool if q["id"] not in used[group(t)] and q["type"] == s["type"]
                                and (not t.get("chapter") or (q["subject"], q["chapter"]) == tuple(t["chapter"].split("/")))
                                and (not t.get("subject") or q["subject"] == t["subject"])), key=lambda q: rank(exam, t["id"], q["id"]))
                 if cand:
-                    s["qids"][i] = cand[0]["id"]; used[group(t)].add(cand[0]["id"])
+                    kept_qids.append(cand[0]["id"])
+                    used[group(t)].add(cand[0]["id"])
                     t.setdefault("replaced", []).append({"from": qid, "to": cand[0]["id"], "on": added})
                     report.append(f"{t['id']}: {qid} left the bank, replaced by {cand[0]['id']}")
                 else:
-                    report.append(f"WARNING {t['id']}: {qid} left the bank and no unused question can replace it")
+                    report.append(f"{t['id']}: {qid} left the bank and was pruned (no unused replacement)")
+            s["qids"] = kept_qids
+        t["sections"] = [s for s in t["sections"] if s["qids"]]
+        t["n"] = sum(len(s["qids"]) for s in t["sections"])
+        t["chapters"] = sorted({f"{by_id[qid]['subject']}/{by_id[qid]['chapter']}" for s in t["sections"] for qid in s["qids"] if qid in by_id})
         t["sha"] = sha_of(t["sections"])
+    tests = [t for t in tests if t["n"] > 0]
 
     # 2. topic tests: per chapter, then "mixed topics" per subject for the chapters too small to have their own
     by_ch = defaultdict(list)

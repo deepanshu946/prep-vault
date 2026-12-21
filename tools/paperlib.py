@@ -149,11 +149,12 @@ def tifr_paper(year, rows, key, url, notes="", sections=TIFR_SECTIONS, one_mark=
 GATE_SECTIONS = {"GA": "General Aptitude", "XL-P": "Chemistry", "XL-Q": "Biochemistry", "XL-R": "Botany",
                  "XL-S": "Microbiology", "XL-T": "Zoology", "XL-U": "Food Technology"}
 _XL_OFFSETS = {"GA": 0, "XL-P": 10, "XL-Q": 25, "XL-R": 45, "XL-S": 65, "XL-T": 85, "XL-U": 105}
+_XL_LEGACY = {"XL-H": "XL-P", "XL-I": "XL-Q", "XL-J": "XL-R", "XL-K": "XL-S", "XL-L": "XL-T", "XL-M": "XL-U"}
 _GATE_ANS = r"MTA|Marks?\s+to\s+All|-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?(?:\s+(?:or|OR)\s+-?\d+(?:\.\d+)?\s*to\s*-?\d+(?:\.\d+)?)*|[A-D](?:\s*(?:[;,]|or)\s*[A-D])+|[A-D]|-?\d+(?:\.\d+)?"
-_GATE_ROW = re.compile(rf"^\s*(\d{{1,3}})\s+(?:\d\s+)?(MCQ|MSQ|NAT)\s+(GA|BT|XL\s*[-‐]\s*[P-U])\s+({_GATE_ANS})\*?(?:\s+([12]))?(?:\s+https?://\S*)?(?:\s+([12]))?\b", re.I)
+_GATE_ROW = re.compile(rf"^\s*(\d{{1,3}})\s+(?:\d\s+)?(MCQ|MSQ|NAT)\s+(GA|BT|PI|XL\s*[-‐]\s*[H-MP-U])\s+({_GATE_ANS})\*?(?:\s+([12]))?(?:\s+https?://\S*)?(?:\s+([12]))?\b", re.I)
 
 
-def gate_key(pdf, total=None, shift_bt=False, shift_xl=False):
+def gate_key(pdf, total=None, shift_bt=False, shift_xl=False, shift_pi=False):
     """Official GATE key table → {n: (type, section, answer, marks)}. MCQ → index, MSQ → [indices],
     NAT → number or {min, max}, 'MTA' (marks to all) kept as 'MTA'. Asserts 1..total are all present."""
     text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
@@ -169,9 +170,12 @@ def gate_key(pdf, total=None, shift_bt=False, shift_xl=False):
         m = _GATE_ROW.match(line)
         if not m:
             continue
-        n, typ, sec, key = int(m[1]), m[2].lower(), re.sub(r"\s", "", m[3]), m[4].strip()
+        n, typ, sec, key = int(m[1]), m[2].lower(), re.sub(r"\s", "", m[3]).upper(), m[4].strip()
+        sec = _XL_LEGACY.get(sec, sec)
         marks = int(m[5] or m[6] or 1)
         if shift_bt and sec == "BT":
+            n += 10
+        if shift_pi and sec == "PI":
             n += 10
         if shift_xl and sec in _XL_OFFSETS:
             n += _XL_OFFSETS[sec]
@@ -199,7 +203,7 @@ def gate_paper(year, rows, key, paper_url, key_url, notes="", draft=None):
         if key[n][1] not in secs:
             secs.append(key[n][1])
     meta = {"source": f"GATE {year} Life Sciences (XL)", "exam": "gate_xl", "year": year, "duration_min": 180, "total_marks": 100,
-            "source_url": paper_url, "key_url": key_url,
+            "optional_pick": 2, "source_url": paper_url, "key_url": key_url,
             "license": f"Official question paper and answer key (GATE {year}), reproduced for education; solutions original",
             "sections": [{"id": s, "name": f"{GATE_SECTIONS[s]} ({s})", "optional": s not in ("GA", "XL-P")} for s in secs],
             "negative_fraction": {"mcq": 1 / 3, "msq": 0, "nat": 0}, "msq_scoring": "all-or-nothing",

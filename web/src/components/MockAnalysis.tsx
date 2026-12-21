@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { loadFile } from '../lib/content'
 import { scorePaper } from '../lib/scoring'
+import { activeElapsedMs } from '../lib/sectional'
 import { fmtDur } from '../lib/stats'
 import type { ContentFile, MockSession } from '../lib/types'
 
@@ -14,7 +15,7 @@ function Sections({ m }: { m: MockSession }) {
   useEffect(() => { loadFile(m.file).then(setDoc, () => setDoc({ meta: {} as ContentFile['meta'], questions: [] })) }, [m.file])
   if (!doc) return <p className="muted">Loading sections…</p>
   if (!doc.questions.length || doc.questions.some((q) => q.locked)) return <p className="muted">Section-wise detail is available once this exam is unlocked. <Link to={`/exams/${m.exam}/unlock`}>See what's included →</Link></p>
-  const { per, sections } = scorePaper(doc.questions, m.answers, doc.meta.negative_fraction ?? {})
+  const { per, sections } = scorePaper(doc.questions, m.answers, doc.meta.negative_fraction ?? {}, m.chosenSections)
   const secs = doc.meta.sections?.length ? doc.meta.sections : [{ id: '', name: 'All' }]
   return (
     <div className="tscroll">
@@ -36,7 +37,7 @@ export function MockAnalysis({ mocks }: { mocks: MockSession[] }) {
   const list = [...mocks].sort((a, b) => b.submittedAt! - a.submittedAt!)
   const pcts = list.map(pctOf)
   const avg = pcts.reduce((s, v) => s + v, 0) / pcts.length
-  const used = list.map((m) => (m.submittedAt! - m.startedAt) / Math.max(1, m.endsAt - m.startedAt))
+  const used = list.map((m) => activeElapsedMs(m) / Math.max(1, m.endsAt - m.startedAt - (m.pausedMs ?? 0)))
   const lost = list.reduce((s, m) => s + Math.abs(m.result!.negative), 0)
   return (
     <div className="card pad c12 mock-analysis">
@@ -56,7 +57,7 @@ export function MockAnalysis({ mocks }: { mocks: MockSession[] }) {
               <span className="ma-title clamp1">{m.title}</span>
               <span className="mono">{f2(r.score)} / {r.total}</span>
               <span className="ma-pct">{Math.round(p)}%{prev != null && <small className={p >= prev ? 'up' : 'down'}> {p >= prev ? '▲' : '▼'}{Math.abs(p - prev).toFixed(0)}</small>}</span>
-              <span className="muted ma-det">{r.correct} ✓ · {r.wrong} ✗ · {r.unattempted} skipped · −{f2(Math.abs(r.negative))} · {fmtDur(m.submittedAt! - m.startedAt)} of {fmtDur(m.endsAt - m.startedAt)}</span>
+              <span className="muted ma-det">{r.correct} ✓ · {r.wrong} ✗ · {r.unattempted} skipped · −{f2(Math.abs(r.negative))} · {fmtDur(activeElapsedMs(m))} of {fmtDur(m.endsAt - m.startedAt - (m.pausedMs ?? 0))}</span>
             </summary>
             <div className="ma-body"><Sections m={m} /><Link className="btn sm" to={`/result/${m.id}`}>Full review with solutions →</Link></div>
           </details>

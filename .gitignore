@@ -61,3 +61,7 @@ sources/gatb/*.pdf
 
 # IB ACIO Prepp scrape (tools/papers/ib_acio_recv.py): re-downloadable
 sources/ib_acio_work/
+
+# Turso incremental publish state cache (tracks per-table hashes to avoid redundant writes)
+.turso_publish_cache.json
+sources/gate_pi/
