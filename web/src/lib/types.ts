@@ -11,6 +11,8 @@ export type NegFrac = Partial<Record<QType, number>>
 export interface Meta {
   source: string; source_url?: string; license?: string; exam?: string; year?: number
   duration_min?: number; total_marks?: number; sections?: Section[]; negative_fraction?: NegFrac; notes?: string
+  /** Number of optional sections counted toward the score (e.g. GATE XL/XE: 2, GATE XH: 1). */
+  optional_pick?: number
   /** Several papers per exam-year (JEE shifts): unique slug within the exam, a short label and an ISO date for ordering. */
   paper?: string; label?: string; date?: string
   /** 'jee': NTA-style test screen (subject tabs, on-screen numeric keypad, instructions page). */
@@ -52,6 +54,7 @@ export type Counts = Record<string, Record<string, { n: number; sub: Record<stri
 export interface FileEntry { file: string; group: string; name: string; license?: string; count: number; chapters: string[] }
 export interface PaperEntry extends FileEntry {
   exam: string; year: number; duration_min?: number; total_marks: number; negative_fraction: NegFrac; sections: Section[]
+  optional_pick?: number
   paper?: string; label?: string; date?: string; interface?: 'jee'
   /** Multi-subject exams (CUET UG): the paper's subject, shown as a heading and filter on the mock list. */
   subject?: string
@@ -112,6 +115,12 @@ export interface MockSession {
   /** slug of the paper within the exam (JEE shifts); absent for one-paper-per-year exams */
   paper?: string
   startedAt: number; endsAt: number
+  /** Epoch ms when the student paused the clock; absent while running. */
+  pausedAt?: number
+  /** Total accumulated paused ms (keeps sectional timers aligned when resumed). */
+  pausedMs?: number
+  /** IDs of optional sections selected for evaluation (e.g. GATE XL/XE pick 2). */
+  chosenSections?: string[]
   answers: Record<string, Response>; marked: string[]; visited: string[]; timeMs: Record<string, number>; cur: number
   submittedAt?: number; result?: MockResult
 }

@@ -6,7 +6,7 @@ import { ErrorState, activeMock, lastResult, Loading } from '../components/ui'
 import { examsOf, loadFile, loadTestDoc, paperTitle } from '../lib/content'
 import { fmtMarks, isAttempted, marksOf, negOf, scorePaper } from '../lib/scoring'
 import { clock, fmtMinutes } from '../lib/stats'
-import { openSection, orderBySections, sectionEndsAt, sectionalPlan } from '../lib/sectional'
+import { openSection, orderBySections, sectionEndsAt, sectionalPlan, mockTimeLeft, pauseMockSession, resumeMockSession, effectiveStart } from '../lib/sectional'
 import { isMockUnlocked } from '../lib/paywall'
 import { Calculator } from '../components/Calculator'
 import { hasCalculator, mockCalcKind } from '../lib/calculator'
@@ -48,6 +48,9 @@ export function Mock() {
   const [confirm, setConfirm] = useState(false)
   const [sheet, setSheet] = useState(false)
   const [read, setRead] = useState(false)
+  const [preChosen, setPreChosen] = useState<string[]>([])
+  const [resumedBanner, setResumedBanner] = useState('')
+  const pausedHere = useRef(false)
   const since = useRef(Date.now())
   const submitting = useRef(false)
 
@@ -65,12 +68,14 @@ export function Mock() {
     [doc],
   )
   const stubbed = qs.some((q) => q.locked) // the server withheld this paper: its questions are placeholders and must never be scored
-  const left = s ? s.endsAt - now : 0
+  const effectiveNow = s?.pausedAt ?? now
+  const left = s ? mockTimeLeft(s, effectiveNow) : 0
   // Sectional timing (CAT): every section has its own clock, runs after the previous one and closes for good; which one is open follows from the clock.
   const plan = doc ? sectionalPlan((doc.meta.sections ?? []).filter((x) => qs.some((q) => (q.section ?? '') === x.id))) : null
-  const openIdx = plan && s ? openSection(plan, s.startedAt, now) : 0
+  const start0 = s ? effectiveStart(s) : 0
+  const openIdx = plan && s ? openSection(plan, start0, effectiveNow) : 0
   const openId = plan ? plan[openIdx].id : ''
-  const secLeft = plan && s ? sectionEndsAt(plan, openIdx, s.startedAt) - now : 0
+  const secLeft = plan && s ? sectionEndsAt(plan, openIdx, start0) - effectiveNow : 0
   const [closed, setClosed] = useState('') // name of the section that just ran out (banner)
   const seenOpen = useRef(0)
 
@@ -83,21 +88,31 @@ export function Mock() {
   const submit = async () => {
     if (!s || !doc || stubbed || submitting.current) return
     submitting.current = true
-    const m = withTime(s)
-    const { total, per } = scorePaper(qs, m.answers, doc.meta.negative_fraction ?? {})
+    const base = s.pausedAt != null ? resumeMockSession(s, Date.now()) : withTime(s)
+    const { total, per } = scorePaper(qs, base.answers, doc.meta.negative_fraction ?? {}, base.chosenSections)
     const done: MockSession = {
-      ...m, submittedAt: Math.min(Date.now(), m.endsAt),
+      ...base, submittedAt: Math.min(Date.now(), base.endsAt),
       result: { score: total.score, total: total.max, earned: total.earned, negative: total.negative, correct: total.correct, wrong: total.wrong, unattempted: total.unattempted },
     }
     await saveMock(done, true)
-    addAttempts(per.filter((p) => p.status === 'correct' || p.status === 'wrong').map(({ q, status }) => ({
-      qid: q.id, file: m.file, subject: q.subject, chapter: q.chapter, subtopic: q.subtopic, exams: examsOf(q),
-      ok: status === 'correct', at: done.submittedAt!, ms: m.timeMs[q.id] ?? 0, mode: 'mock' as const,
+    addAttempts(per.filter((p) => !p.excluded && (p.status === 'correct' || p.status === 'wrong')).map(({ q, status }) => ({
+      qid: q.id, file: base.file, subject: q.subject, chapter: q.chapter, subtopic: q.subtopic, exams: examsOf(q),
+      ok: status === 'correct', at: done.submittedAt!, ms: base.timeMs[q.id] ?? 0, mode: 'mock' as const,
     })))
     nav(`/result/${done.id}`, { replace: true })
   }
-  // time up (also covers resuming after the end time passed)
-  useEffect(() => { if (s && doc && !stubbed && left <= 0) submit() }, [s?.id, doc, stubbed, left <= 0])
+  // Auto-resume when returning to a mock that was paused before leaving
+  useEffect(() => {
+    if (!s || s.pausedAt == null || pausedHere.current || stubbed) return
+    const resumed = resumeMockSession(s, Date.now())
+    since.current = Date.now()
+    saveMock(resumed, true)
+    setResumedBanner(`Clock resumed · ${clock(Math.max(0, mockTimeLeft(resumed)))} left`)
+    const t = setTimeout(() => setResumedBanner(''), 6000)
+    return () => clearTimeout(t)
+  }, [s?.id, s?.pausedAt, stubbed])
+  // time up (only while running, never while paused)
+  useEffect(() => { if (s && doc && !stubbed && s.pausedAt == null && left <= 0) submit() }, [s?.id, s?.pausedAt, doc, stubbed, left <= 0])
   useEffect(() => {
     if (!s || stubbed) return
     const q = qs[clamp(s.cur)]
@@ -131,7 +146,13 @@ export function Mock() {
   if (doc.questions.some((q) => q.locked)) return <Navigate to={custom ? '/tests' : '/mocks'} state={{ locked: examId }} replace />
   if (!doc.questions.length) return <div className="app-body"><ErrorState title="This test has no questions left" message="Its questions were removed from the question bank. Go back to the test series and pick another test." onRetry={() => nav('/tests')} /></div>
   const meta = doc.meta, secs = meta.sections?.length ? meta.sections : [{ id: '', name: 'All questions', type: 'mcq' as const }]
+  const optSecs = secs.filter((x) => x.optional), hasOpt = optSecs.length > 0
+  const optPick = hasOpt ? Math.min(optSecs.length, Math.max(1, meta.optional_pick ?? 2)) : 0
   const title = custom ? run!.title : `${index.taxonomy.exams[paper!.exam] ?? paper!.exam} ${paperTitle(paper!)}`, jee = meta.interface === 'jee'
+
+  const togglePreOpt = (id: string) => {
+    setPreChosen((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < optPick ? [...prev, id] : [...prev.slice(1), id])
+  }
 
   if (!s) {
     if (!paper) return null // unreachable: a Test series attempt always has its session
@@ -141,7 +162,7 @@ export function Mock() {
       if (fullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
       const t = Date.now()
       since.current = t
-      saveMock({ id: `${paper.exam}-${paper.paper ?? paper.year}-${t}`, file: paper.file, exam: paper.exam, year: paper.year, paper: paper.paper, title, startedAt: t, endsAt: t + (plan ? plan[plan.length - 1].end : meta.duration_min ?? 180) * 60000, answers: {}, marked: [], visited: [], timeMs: {}, cur: 0 }, true)
+      saveMock({ id: `${paper.exam}-${paper.paper ?? paper.year}-${t}`, file: paper.file, exam: paper.exam, year: paper.year, paper: paper.paper, title, startedAt: t, endsAt: t + (plan ? plan[plan.length - 1].end : meta.duration_min ?? 180) * 60000, ...(preChosen.length ? { chosenSections: preChosen } : {}), answers: {}, marked: [], visited: [], timeMs: {}, cur: 0 }, true)
     }
     if (jee) {
       return (
@@ -196,7 +217,7 @@ export function Mock() {
           <span className="eyebrow">Full-length past-year mock</span>
           <h1>{meta.source ?? title}</h1>
           <div className="intro-facts">
-            <div><b>{qs.length}</b><span>questions</span></div>
+            <div><b>{hasOpt ? `65 of ${qs.length}` : qs.length}</b><span>questions</span></div>
             <div><b>{paper.total_marks}</b><span>marks</span></div>
             <div><b>{dur}</b><span>duration</span></div>
             <div><b>{secs.length}</b><span>section{secs.length === 1 ? '' : 's'}</span></div>
@@ -210,9 +231,23 @@ export function Mock() {
                 <thead><tr><th>Section</th><th>Questions</th>{plan && <th>Time</th>}<th>Negative marking</th></tr></thead>
                 <tbody>{secs.map((x) => {
                   const f = meta.negative_fraction?.[x.type] ?? 0
-                  return <tr key={x.id}><td>{x.name}{x.attempt_limit ? ` · attempt any ${x.attempt_limit}` : ''}</td><td>{qs.filter((q) => (q.section ?? '') === x.id).length}</td>{plan && <td className="mono">{x.duration_min} min</td>}<td className={f ? 'neg' : 'zero'}>{f ? `−${fmtMarks(f)} × marks` : 'None'}</td></tr>
+                  return <tr key={x.id}><td>{x.name}{x.optional ? <span className="pill" style={{ marginLeft: 6 }}>Optional</span> : null}{x.attempt_limit ? ` · attempt any ${x.attempt_limit}` : ''}</td><td>{qs.filter((q) => (q.section ?? '') === x.id).length}</td>{plan && <td className="mono">{x.duration_min} min</td>}<td className={f ? 'neg' : 'zero'}>{f ? `−${fmtMarks(f)} × marks` : 'None'}</td></tr>
                 })}</tbody>
               </table></div>
+              {hasOpt && (
+                <div className="opt-intro opt-callout">
+                  <b>How optional sections work</b>
+                  <p className="fine">
+                    <b>{secs.filter((s) => !s.optional).map((s) => s.name).join(' + ')}</b> {secs.filter((s) => !s.optional).length === 1 ? 'is' : 'are'} compulsory.
+                    You can view all <b>{optSecs.length}</b> optional sections during the exam, but only <b>{optPick}</b> optional section{optPick === 1 ? '' : 's'} will count toward your <b>{paper.total_marks}</b> marks — just like the real GATE CBT.
+                    Pre-select {optPick} below, or pick/switch anytime during the test:
+                  </p>
+                  <div className="optchips">{optSecs.map((x) => {
+                    const on = preChosen.includes(x.id)
+                    return <button key={x.id} type="button" className={`optchip ${on ? 'on' : ''}`} onClick={() => togglePreOpt(x.id)}>{on ? '✓ ' : ''}{x.name}</button>
+                  })}</div>
+                </div>
+              )}
             </section>
             <section className="card intro-card">
               <h3>Before you begin</h3>
@@ -262,6 +297,23 @@ export function Mock() {
   const lockMsg = limitHit ? `Locked — ${sec.name} attempt limit (${sec.attempt_limit}) reached. Clear another answer to attempt this one.` : undefined
 
   const update = (patch: Partial<MockSession>) => saveMock({ ...s, ...patch })
+  const chosenOpt = s.chosenSections ?? []
+  const toggleOpt = (id: string) => {
+    const next = chosenOpt.includes(id)
+      ? chosenOpt.filter((x) => x !== id)
+      : chosenOpt.length < optPick ? [...chosenOpt, id] : [...chosenOpt.slice(1), id]
+    update({ chosenSections: next })
+  }
+  const pause = () => {
+    const m = withTime(s)
+    pausedHere.current = true
+    saveMock(pauseMockSession(m, Date.now()), true)
+  }
+  const resume = () => {
+    pausedHere.current = false
+    since.current = Date.now()
+    saveMock(resumeMockSession(s, Date.now()), true)
+  }
   const go = (i: number, patch: Partial<MockSession> = {}) => {
     if (i < lo) return
     const to = Math.min(i, hi)
@@ -270,9 +322,16 @@ export function Mock() {
   const setAnswer = (r: Response) => {
     if (limitHit) return
     const answers = { ...s.answers }
-    if (isAttempted(cur, r)) answers[cur.id] = r
+    const attempted = isAttempted(cur, r)
+    if (attempted) answers[cur.id] = r
     else delete answers[cur.id]
-    update({ answers })
+    // Auto-select an optional section the first time the student answers in it if slots remain
+    const curSecId = cur.section ?? ''
+    if (attempted && hasOpt && sec.optional && !chosenOpt.includes(curSecId) && chosenOpt.length < optPick) {
+      update({ answers, chosenSections: [...chosenOpt, curSecId] })
+    } else {
+      update({ answers })
+    }
   }
   const counts = (id: string) => {
     const st = inSec(id).map(([q]) => state(q))
@@ -303,8 +362,12 @@ export function Mock() {
         {jee && user && <div className="cand"><span className="fine">Candidate</span><b>{user.name}</b></div>}
         <div className="timer">
           {hasCalculator(examId) && <button className={`btn sm${calcOpen ? ' on' : ''}`} onClick={() => setCalcOpen(!calcOpen)} aria-pressed={calcOpen} aria-label="Calculator"><span className="calc-long">Calculator</span><span className="calc-short" aria-hidden="true">Calc</span></button>}
+          <button className="btn sm pause-btn" onClick={pause} disabled={s.pausedAt != null} aria-label="Pause clock" title="Pause clock">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.8" /><rect x="7" y="1.5" width="3" height="9" rx="0.8" /></svg>
+            <span>Pause</span>
+          </button>
           <span className="fine">{plan ? `${sec.name} time left` : 'Time left'}</span>
-          <span className={`t mono ${(plan ? secLeft : left) < 300000 ? 'low' : ''}`} role="timer">{clock(plan ? secLeft : left)}</span>
+          <span className={`t mono ${(plan ? secLeft : left) < 300000 ? 'low' : ''}`} role="timer">{clock(Math.max(0, plan ? secLeft : left))}</span>
           <button className="btn primary sm" onClick={() => setConfirm(true)}>Submit</button>
         </div>
       </div>
@@ -325,12 +388,36 @@ export function Mock() {
           {tabSecs.map((x) => {
             const first = inSec(x.id)[0], k = plan ? plan.findIndex((p) => p.id === x.id) : -1
             const shut = plan && k >= 0 && k !== openIdx ? (k < openIdx ? 'closed' : 'locked') : '' // sectional: only the open section can be visited
+            const optPicked = !!x.optional && chosenOpt.includes(x.id)
+            const optUnpicked = !!x.optional && !optPicked
             return first ? (
-              <button key={x.id} className={x.id === sec.id ? 'on' : ''} disabled={!!shut} title={shut ? (shut === 'closed' ? 'This section has closed' : 'Opens when the previous section ends') : undefined} onClick={() => go(first[1])}>
-                {plain(x)}<small>{shut || `${secAnswered(x.id)}/${x.attempt_limit ?? inSec(x.id).length}`}</small>
+              <button key={x.id} className={`${x.id === sec.id ? 'on' : ''}${optUnpicked ? ' opt-unpicked' : ''}`} disabled={!!shut} title={shut ? (shut === 'closed' ? 'This section has closed' : 'Opens when the previous section ends') : optUnpicked ? 'Optional section (view only unless selected)' : undefined} onClick={() => go(first[1])}>
+                {optPicked ? '✓ ' : ''}{plain(x)}<small>{shut || `${secAnswered(x.id)}/${x.attempt_limit ?? inSec(x.id).length}${optUnpicked ? ' · preview' : ''}`}</small>
               </button>
             ) : null
           })}
+        </div>
+      )}
+      {hasOpt && (
+        <div className="optbar" role="group" aria-label="Optional sections to evaluate">
+          <span className="fine">Pick any <b>{optPick}</b> optional section{optPick === 1 ? '' : 's'} to score ({chosenOpt.length}/{optPick}) — view all sections and switch anytime before submitting:</span>
+          <div className="optchips">
+            {optSecs.map((x) => {
+              const on = chosenOpt.includes(x.id)
+              return (
+                <button key={x.id} type="button" className={`optchip ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => toggleOpt(x.id)}>
+                  {on ? '✓ ' : ''}{x.name}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+      {resumedBanner && <div className="localbar" role="status">{resumedBanner}</div>}
+      {hasOpt && sec.optional && !chosenOpt.includes(sec.id) && chosenOpt.length >= optPick && (
+        <div className="localbar opt-preview" role="status">
+          <span>Preview only — <b>{sec.name}</b> is not in your {optPick} selected sections for scoring.</span>
+          <button type="button" className="btn sm" onClick={() => toggleOpt(sec.id)}>Count this section</button>
         </div>
       )}
       {closed && <div className="localbar" role="status">Time is up for {closed}. {sec.name} is open now; you can't go back to {closed}.</div>}
@@ -350,21 +437,41 @@ export function Mock() {
               <button className="btn primary" onClick={() => go(ci + 1)} disabled={ci === hi}>Save &amp; next</button>
             </div>
           </div>
-          <Link className="fine mock-leave" to={custom ? '/tests' : `/exams/${examId}`}>Leave (answers are saved, the clock keeps running)</Link>
+          <Link className="fine mock-leave" to={custom ? '/tests' : `/exams/${examId}`}>Leave without pausing (answers are saved, the clock keeps running)</Link>
         </div>
         {sheet && <div className="sheet-back pal-back" onClick={() => setSheet(false)} />}
         {palette}
       </div>
       {calcOpen && <Calculator kind={mockCalcKind(examId)} onClose={() => setCalcOpen(false)} />}
+      {s.pausedAt != null && (
+        <div className="modal-back mock-paused-back">
+          <div className="modal mock-paused" role="dialog" aria-modal="true" aria-labelledby="pause-t">
+            <span className="eyebrow">Clock paused</span>
+            <h3 id="pause-t" style={{ fontSize: 20 }}>{title}</h3>
+            <p className="muted" style={{ fontSize: 14 }}>
+              Your timer is frozen at <b className="mono" style={{ color: 'var(--ink)' }}>{clock(Math.max(0, left))}</b> ({qs.filter(answered).length} of {qs.length} answered).
+              Leave anytime — when you come back to this mock, the clock will resume automatically.
+            </p>
+            <div className="row" style={{ justifyContent: 'flex-end', gap: 10 }}>
+              <Link className="btn" to={custom ? '/tests' : '/mocks'}>Leave &amp; resume later</Link>
+              <button className="btn primary" onClick={resume}>Resume mock</button>
+            </div>
+          </div>
+        </div>
+      )}
       {confirm && (
         <div className="modal-back" onClick={(e) => e.target === e.currentTarget && setConfirm(false)}>
           <div className="modal" role="dialog" aria-modal="true" aria-labelledby="sub-t">
             <h3 id="sub-t" style={{ fontSize: 19 }}>Submit {title}?</h3>
-            <p className="muted" style={{ fontSize: 14 }}>You still have <b className="mono" style={{ color: 'var(--ink)' }}>{clock(left)}</b>. After submitting you can't change answers.{plan && openIdx < plan.length - 1 ? ' The sections that have not opened yet will be left unattempted.' : ''}</p>
+            <p className="muted" style={{ fontSize: 14 }}>You still have <b className="mono" style={{ color: 'var(--ink)' }}>{clock(Math.max(0, left))}</b>. After submitting you can't change answers.{plan && openIdx < plan.length - 1 ? ' The sections that have not opened yet will be left unattempted.' : ''}</p>
             <div className="tscroll"><table>
               <thead><tr><th>Section</th><th>Answered</th><th>Not answered</th><th>Marked</th><th>Not visited</th></tr></thead>
-              <tbody>{secs.map((x) => { const c = counts(x.id); return <tr key={x.id}><td>{x.name}</td><td>{c.an}</td><td>{c.na}</td><td>{c.mr}</td><td>{c.nv}</td></tr> })}</tbody>
+              <tbody>{secs.map((x) => {
+                const c = counts(x.id), evalOpt = !x.optional || chosenOpt.includes(x.id)
+                return <tr key={x.id} className={x.optional && !evalOpt ? 'opt-excl' : undefined}><td>{x.name}{x.optional ? <span className="pill" style={{ marginLeft: 6 }}>{evalOpt ? 'Evaluated' : 'Not evaluated'}</span> : null}</td><td>{c.an}</td><td>{c.na}</td><td>{c.mr}</td><td>{c.nv}</td></tr>
+              })}</tbody>
             </table></div>
+            {hasOpt && chosenOpt.length < optPick && <div className="warnbox">You selected {chosenOpt.length} of {optPick} optional sections — the remaining slot{optPick - chosenOpt.length > 1 ? 's' : ''} will be auto-picked from your most-attempted section.</div>}
             {markedEmpty > 0 && <div className="warnbox">{markedEmpty} question{markedEmpty > 1 ? 's are' : ' is'} marked for review without an answer — {markedEmpty > 1 ? 'they' : 'it'} will score 0.</div>}
             <div className="row" style={{ justifyContent: 'flex-end' }}>
               <button className="btn" onClick={() => setConfirm(false)}>Back to test</button>

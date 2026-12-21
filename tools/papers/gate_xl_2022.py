@@ -1,5 +1,5 @@
 """GATE 2022 Life Sciences (XL), IIT Kharagpur. Official paper with official key appended (gate2025.iitr.ac.in archive; 122 rows counted).
-Not included: Q120 (dimensionless-number formulas lost from the text layer). Q61 key corrected (see corrections.json)."""
+Q61 key corrected (see corrections.json)."""
 import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
 from pathlib import Path
 from paperlib import gate_key, gate_paper, draft_text
@@ -129,11 +129,11 @@ R = [
 (117,"bio/food-technology/food-chemistry","Which among the following are ω-6 polyunsaturated essential fatty acids?",["18:2 Linoleic acid","18:3 α-Linolenic acid","18:3 γ-Linolenic acid","20:4 Arachidonic acid"],"Linoleic, γ-linolenic and arachidonic acids are ω-6; α-linolenic acid is ω-3."),
 (118,"bio/biomolecules/protein-folding","Which among the following statements are true with respect to protein denaturation?",["There may be an increase in α-helix and β-sheet structure","It is an irreversible process","When fully denatured, globular proteins resemble a random coil","The peptide bonds are broken"],"Denaturants can even increase some helix/sheet (e.g. in some solvents), and fully unfolded proteins behave as random coils. Denaturation is often reversible and does not break peptide bonds."),
 (119,"bio/food-technology/food-engineering","",D,"Mist polishers – rice; break rolls – wheat milling; Beall degermer – maize. Rubber-roll hullers are for paddy, not pigeon pea (dal)."),
+(120,"bio/food-technology/food-engineering","Which among the following expression(s) is/are correct?",["Reynolds number = $\\dfrac{\\text{Density} \\times \\text{Velocity} \\times \\text{Characteristic dimension}}{\\text{Viscosity}}$","Nusselt number = $\\dfrac{\\text{Convective heat transfer coefficient} \\times \\text{Characteristic dimension}}{\\text{Thermal conductivity of solid}}$","Schmidt number = $\\dfrac{\\text{Kinematic viscosity of fluid}}{\\text{Diffusivity}}$","Biot number = $\\dfrac{\\text{Convective heat transfer coefficient} \\times \\text{Characteristic dimension}}{\\text{Thermal conductivity of fluid}}$"],"Reynolds number = ρvD/μ (A) and Schmidt number = ν/D (C). Nusselt uses fluid thermal conductivity (not solid) and Biot uses solid thermal conductivity (not fluid)."),
 (121,"bio/food-technology/food-engineering","In a dairy processing plant, milk enters a 30 m long and 2 cm diameter tube at 60 °C and leaves at 57 °C. The total heat loss over the tube length is 381.15 W. The specific heat capacity, density and viscosity of milk are 3.85 kJ kg⁻¹ K⁻¹, 1020 kg m⁻³ and 1.20 cP, respectively. The Reynolds number for the flow is ______ (round off to the nearest integer). Given: π = 3.14",None,"ṁ = Q/(c_pΔT) = 381.15/(3850 × 3) = 0.0330 kg/s. v = ṁ/(ρA) = 0.0330/(1020 × 3.14 × 10⁻⁴) = 0.103 m/s. Re = ρvD/μ = 1020 × 0.103 × 0.02/0.0012 ≈ 1750."),
 (122,"bio/food-technology/food-engineering","The dry bulb temperature and relative humidity of air inside a storage chamber are 37 °C and 50%, respectively. The saturation pressure of water vapour at 37 °C and the barometric pressure are 6.28 kPa and 101.32 kPa, respectively. The humidity ratio of air inside the chamber is ______ kg water (kg dry air)⁻¹ (round off to three decimal places). Given: molecular weights of water vapour and dry air are 18.02 g mol⁻¹ and 28.97 g mol⁻¹, respectively.",None,"p_v = 0.5 × 6.28 = 3.14 kPa. W = 0.622 p_v/(P − p_v) = 0.622 × 3.14/98.18 = 0.0199 ≈ 0.020."),
 ]
 if __name__ == "__main__":
     key = gate_key(SRC / f"gate_XL{Y}.pdf", total=122)
     print(gate_paper(Y, R, key, "https://gate2025.iitr.ac.in/doc/download/2022/xl_2022.pdf",
-                     "https://gate2025.iitr.ac.in/doc/download/2022/xl_2022.pdf", draft=draft_text(SRC / f"gate_XL{Y}.pdf"),
-                     notes="Q120 is not included in this mock."))
+                     "https://gate2025.iitr.ac.in/doc/download/2022/xl_2022.pdf", draft=draft_text(SRC / f"gate_XL{Y}.pdf")))

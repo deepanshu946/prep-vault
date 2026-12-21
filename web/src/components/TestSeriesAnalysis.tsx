@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { LineChart } from './ui'
 import { KIND_LABEL, GROUP_LABEL, groupOf, type TestGroup } from '../lib/customTest'
 import { chapterOf } from '../lib/content'
+import { activeElapsedMs } from '../lib/sectional'
 import { accCls, fmtDur, pct } from '../lib/stats'
 import { byGroup, scorePct, seriesStats, testAttempts, weakChapters } from '../lib/testSeries'
 import type { Attempt, MockSession, Taxonomy } from '../lib/types'
@@ -81,7 +82,7 @@ export function TestSeriesAnalysis({ runs, attempts, tax, exam }: { runs: MockSe
                     <span className="ma-title clamp1"><span className={`pill ${PILL[g]}`} style={{ marginRight: 8 }}>{KIND_LABEL[m.custom!.kind]}</span>{m.title}</span>
                     <span className="mono">{r.score.toFixed(r.score % 1 ? 2 : 0)} / {r.total}</span>
                     <span className="ma-pct">{Math.round(scorePct(m))}%{prev && <small className={scorePct(m) >= scorePct(prev) ? 'up' : 'down'}> {scorePct(m) >= scorePct(prev) ? '▲' : '▼'}{Math.abs(scorePct(m) - scorePct(prev)).toFixed(0)}</small>}</span>
-                    <span className="muted ma-det">{r.correct} ✓ · {r.wrong} ✗ · {r.unattempted} skipped · {r.negative ? `−${Math.abs(r.negative).toFixed(2)} · ` : ''}{fmtDur(m.submittedAt! - m.startedAt)} of {fmtDur(m.endsAt - m.startedAt)}</span>
+                    <span className="muted ma-det">{r.correct} ✓ · {r.wrong} ✗ · {r.unattempted} skipped · {r.negative ? `−${Math.abs(r.negative).toFixed(2)} · ` : ''}{fmtDur(activeElapsedMs(m))} of {fmtDur(m.endsAt - m.startedAt - (m.pausedMs ?? 0))}</span>
                   </Link>
                 )
               })}

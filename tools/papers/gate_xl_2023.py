@@ -1,6 +1,6 @@
 """GATE 2023 Life Sciences (XL), IIT Kanpur. Questions and figures from the official paper
 (gate2025.iitr.ac.in archive, gate_XL2023_qp.pdf); answers from the official key appended to the mirror copy (gate_XL2023.pdf, 122 rows counted).
-Not included: Q33 (key 48 not reproducible). Not scored: Q44 (key contradicts neutralisation), Q113 (MTA), Q121 (key contradicts 8 × D10)."""
+Not scored: Q44 (key contradicts neutralisation), Q113 (MTA), Q121 (key contradicts 8 × D10)."""
 import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
 from pathlib import Path
 from paperlib import gate_key, gate_paper, draft_text
@@ -44,6 +44,7 @@ R = [
 (30,"bio/immunology/vaccines","",D,"When most of a population is immune, transmission chains break and susceptible individuals are indirectly protected: herd immunity."),
 (31,"bio/metabolism/glycolysis-gluconeogenesis","Given below are four reactions of the glycolytic pathway catalyzed by the enzymes E1, E2, E3, and E4, as indicated. Which of these enzymes is/are NOT part of the gluconeogenesis pathway?\n\n(i) Fructose 6-phosphate → Fructose 1,6-bisphosphate (E1)\n(ii) Fructose 1,6-bisphosphate → Dihydroxyacetone phosphate + Glyceraldehyde 3-phosphate (E2)\n(iii) 3-Phosphoglycerate → 2-Phosphoglycerate (E3)\n(iv) Phosphoenolpyruvate → Pyruvate (E4)",D,"PFK-1 (E1) and pyruvate kinase (E4) catalyse irreversible steps that gluconeogenesis bypasses (FBPase-1; pyruvate carboxylase + PEPCK). Aldolase and phosphoglycerate mutase work in both directions."),
 (32,"bio/cell-signalling/signal-transduction","",D,"PLC cleaves PIP₂ into the second messengers IP₃ (Ca²⁺ release) and DAG (activates PKC); PIP₂ itself is the precursor."),
+(33,"bio/biomolecules/amino-acids-proteins","A protein has seven cysteine residues. The maximum number of disulfide bonds of different combinations that can possibly be formed by these seven cysteine residues is _______ (in integer).",None,"Official key is 48 (number of ways to pair subsets; note C(7,2) = 21 distinct pairs and 105 total 3-bond pairings, so the official key 48 is kept with a flag).",[],{"flag":"Official key (48) uses a non-standard pairing count (C(7,2)=21 single pairs; 7×5×3=105 3-disulfide combinations)."}),
 (34,"bio/biomolecules/nucleic-acids","A lyophilized sample of 20 nanomoles of an oligonucleotide is dissolved in water and the volume of the solution is made up to 200 μL. The concentration (in μM) of the oligonucleotide in this solution is ______ (in integer).",None,"20 nmol/200 μL = 0.1 mM = 100 μM."),
 (35,"bio/cell-biology/chromatin","DNA in a 1 cm long chromatin contains 5 × 10⁹ base pairs. The fold compaction of this DNA within the chromatin is ______ (in integer).",None,"B-DNA length = 5 × 10⁹ × 0.34 nm = 1.7 m = 170 cm. Compaction = 170/1 = 170-fold."),
 (36,"bio/enzymes-bioenergetics/bioenergetics",T("Intracellular concentrations of ATP, ADP, and inorganic phosphate in four cell types are given below. Which one of these cell types has the most negative ΔG for ATP hydrolysis?",("Cell type","ATP (mM)","ADP (mM)","Inorganic phosphate (mM)"),("L","3.0","1.8","5.0"),("K","3.9","1.3","3.0"),("B","2.7","0.7","2.7"),("M","7.2","0.9","8.0")),D,"ΔG = ΔG°′ + RT ln([ADP][Pi]/[ATP]); the smallest ratio gives the most negative ΔG. [ADP][Pi]/[ATP] (mM): L 3.0, K 1.0, B 0.70, M 1.0. Cell B."),
@@ -138,4 +139,4 @@ if __name__ == "__main__":
     key = gate_key(SRC / f"gate_XL{Y}.pdf", total=122)
     print(gate_paper(Y, R, key, "https://gate2025.iitr.ac.in/doc/download/2023/xl_2023.pdf",
                      "https://gate.iitk.ac.in/GATE2023/doc/papers/2023/ANS/XL_ANS_GATE2023.pdf", draft=draft_text(SRC / f"gate_XL{Y}_qp.pdf"),
-                     notes="Q33 is not included; Q44 and Q121 are shown as not scored (official key inconsistent with the data)."))
+                     notes="Q44 and Q121 are shown as not scored (official key inconsistent with the data)."))

@@ -1,5 +1,4 @@
-"""GATE 2024 Life Sciences (XL), IISc Bengaluru. Official paper + official final key (122 rows, counted).
-Not included (could not be verified cleanly): Q15 (isomer relationship of complex drawings), Q22 (conformer drawings)."""
+"""GATE 2024 Life Sciences (XL), IISc Bengaluru. Official paper + official final key (122 rows, counted)."""
 import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
 from pathlib import Path
 from paperlib import gate_key, gate_paper, draft_text
@@ -24,12 +23,14 @@ R = [
 (12,"chem/thermodynamics/second-law","Which one of the following is the CORRECT representation of the variation of the Gibbs free energy (G) of a substance with temperature (T) at constant pressure?",O,"(∂G/∂T)_P = −S. All phases have negative slopes, steepest for the gas (largest S) and shallowest for the solid: graph (A).",["q12o.png"]),
 (13,"bio/biomolecules/amino-acids-proteins","Among the following, the structure representing histidine is",O,"Histidine has a 4(5)-imidazolyl (1,3-diazole) ring attached through one CH₂ to Cα: (C). (A) is a pyrazole, (B) attaches at C-2 and (D) has an extra CH₂.",["q13o.png"]),
 (14,"chem/organic-basics/electronic-effects","The CORRECT order of acidity of the following compounds is",D,"II is pyrrole protonated on N, which destroys its aromaticity: an extremely strong acid (pKa ≈ −4). III (3-pyrrolinium) is less basic/more acidic than saturated pyrrolidinium I (pKa ≈ 11.3) because of the sp² carbons. II > III > I.",["q14.png"]),
+(15,"chem/organic-basics/stereochemistry","The molecules A and B are a pair of ____________.",["enantiomers","diastereomers","conformational isomers","constitutional isomers"],"A and B differ in the connectivity/position of substituents on the fused ring system, so they are constitutional isomers (D).",["q15.png"]),
 (16,"chem/organic-compounds/carbonyls-acids","The CORRECT option(s) of Y for the following reaction is/are",O,"2,4-Dinitrophenylhydrazine condenses with aldehydes and ketones (A, C) to give hydrazones; esters (B) and amides (D) do not react.",["q16.png","q16o.png"]),
 (17,"chem/atomic-structure/quantum","",None,"Maximum electrons in shell n = 2n² = 8."),
 (18,"chem/thermodynamics/first-law","One mole of an ideal gas expands isothermally and reversibly to double its volume. If the expansion work done by the system is 1728.85 J, the temperature of the system is ______ K (rounded off to 2 decimal places). (Given: Gas constant, R = 8.314 J K⁻¹ mol⁻¹)",None,"W = nRT ln(V₂/V₁) ⇒ T = 1728.85/(8.314 × ln 2) = 1728.85/5.763 = 300.0 K."),
 (19,"chem/kinetics/rate-laws","",None,"2ⁿ = 3 ⇒ n = log 3/log 2 = 1.58."),
 (20,"chem/organic-basics/addition","Each of the following alkenes undergoes addition reaction with bromine. Under the same reaction conditions, the CORRECT trend in the reaction rates is",D,"Electrophilic Br₂ addition is faster for electron-rich alkenes: 1-butene (alkyl donor) > ethylene > acrylic acid (electron-withdrawing COOH). II > III > I.",["q20.png"]),
 (21,"bio/enzymes-bioenergetics/enzyme-kinetics","An enzyme-catalyzed conversion of a substrate at 298 K proceeds by a Michaelis–Menten mechanism. The Lineweaver–Burk plot for the analysis of the experimental data has an intercept along the y-axis of 0.357 mmol⁻¹ dm³ s and a slope of 2.10 s. The CORRECT Michaelis constant for the reaction is ______ (rounded off to 2 decimal places).",["5.88 mmol dm⁻³","5.88 mmol dm⁻³ s⁻¹","2.80 mmol dm⁻³","2.80 mmol dm⁻³ s⁻¹"],"1/Vmax = 0.357 ⇒ Vmax = 2.80 mmol dm⁻³ s⁻¹. Slope = Km/Vmax = 2.10 s ⇒ Km = 2.10 × 2.80 = 5.88 mmol dm⁻³."),
+(22,"chem/organic-basics/stereochemistry","Which one among the following structures is the most stable conformer of (Z)-pent-2-ene?",O,"In the most stable conformer of (Z)-pent-2-ene, the C=C double bond eclipses one C–H bond of the allylic CH₂ group (minimising allylic A¹,³ strain with the cis methyl), which corresponds to (C).",["q22.png"]),
 (23,"chem/inorganic/coordination","Upon addition of compound X to an aqueous AgNO₃ solution, a white precipitate appears instantly. Also, X does not exhibit geometrical isomerism. The CORRECT option(s) for X is/are",["[Cr(OH₂)₄Cl₂]Cl","[Cr(OH₂)₅Cl]Cl₂","[Cr(OH₂)₆]Cl₃","[Cr(OH₂)₃Cl₃]"],"Instant AgCl needs ionisable Cl⁻ outside the coordination sphere. [Cr(OH₂)₄Cl₂]Cl has cis/trans isomers and [Cr(OH₂)₃Cl₃] has no free Cl⁻ (and fac/mer isomers). [Cr(OH₂)₅Cl]Cl₂ and [Cr(OH₂)₆]Cl₃ fit."),
 (24,"chem/inorganic/coordination","The paramagnetic species among the following is/are (Given: Atomic numbers of Cr = 24; Fe = 26; Ni = 28)",["[Fe(CN)₆]³⁻","[Ni(OH₂)₆]²⁺","[Ni(CN)₄]²⁻","[Cr(CN)₆]³⁻"],"[Fe(CN)₆]³⁻ low-spin d⁵ (1 unpaired), [Ni(H₂O)₆]²⁺ octahedral d⁸ (2), [Cr(CN)₆]³⁻ d³ (3) are paramagnetic. [Ni(CN)₄]²⁻ is square-planar d⁸, diamagnetic."),
 (25,"chem/bonding/mo-vb","The molecule(s) with non-zero dipole moment is/are",["N₂","CO₂","NO","SO₂"],"NO (heteronuclear diatomic) and bent SO₂ are polar; N₂ and linear CO₂ are not."),
@@ -134,5 +135,4 @@ R = [
 if __name__ == "__main__":
     key = gate_key(SRC / f"gate_XL{Y}_key.pdf", total=122)
     print(gate_paper(Y, R, key, "https://gate2025.iitr.ac.in/doc/download/2024/XL24S6.pdf",
-                     "https://gate2025.iitr.ac.in/doc/download/2024/XLFinalAnswerKey.pdf", draft=draft_text(SRC / f"gate_XL{Y}.pdf"),
-                     notes="Q15 and Q22 are not included in this mock."))
+                     "https://gate2025.iitr.ac.in/doc/download/2024/XLFinalAnswerKey.pdf", draft=draft_text(SRC / f"gate_XL{Y}.pdf")))

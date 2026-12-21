@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { openSection, orderBySections, sectionEndsAt, sectionalPlan, totalMinutes } from './sectional'
+import { activeElapsedMs, effectiveStart, mockTimeLeft, openSection, orderBySections, pauseMockSession, resumeMockSession, sectionEndsAt, sectionalPlan, totalMinutes } from './sectional'
 
 const cat = [{ id: 'varc', duration_min: 40 }, { id: 'dilr', duration_min: 40 }, { id: 'qa', duration_min: 40 }]
 const MIN = 60000
@@ -88,5 +88,25 @@ describe('orderBySections', () => {
     const res = orderBySections(qs, secs)
     expect(res.reordered).toBe(true)
     expect(res.questions.map((q) => q.id)).toEqual(['a1', 'u1', 'm1'])
+  })
+})
+
+describe('pause and resume clock', () => {
+  it('freezes remaining time while paused and shifts endsAt and pausedMs on resume', () => {
+    const s0: { startedAt: number; endsAt: number; pausedAt?: number; pausedMs?: number } = { startedAt: 1000, endsAt: 1000 + 180 * MIN }
+    const p1 = pauseMockSession(s0, 1000 + 30 * MIN)
+    expect(p1.pausedAt).toBe(1000 + 30 * MIN)
+    // Time left stays frozen at 150 min even 2 hours later
+    expect(mockTimeLeft(p1, 1000 + 150 * MIN)).toBe(150 * MIN)
+    // Resuming after 20 min pause shifts endsAt by +20 min and records pausedMs
+    const r1 = resumeMockSession(p1, 1000 + 50 * MIN)
+    expect(r1.pausedAt).toBeUndefined()
+    expect(r1.pausedMs).toBe(20 * MIN)
+    expect(r1.endsAt).toBe(1000 + 200 * MIN)
+    expect(mockTimeLeft(r1, 1000 + 50 * MIN)).toBe(150 * MIN)
+    // Effective start shifts by 20 min so sectional timers stay aligned
+    expect(effectiveStart(r1)).toBe(1000 + 20 * MIN)
+    // Active elapsed excludes paused time
+    expect(activeElapsedMs({ ...r1, submittedAt: 1000 + 70 * MIN })).toBe(50 * MIN)
   })
 })

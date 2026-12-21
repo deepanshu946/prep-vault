@@ -6,7 +6,8 @@ import { useApp } from '../state'
 import { useUnlockGate } from './gateContext'
 import { Spot, type SpotKind } from './Illustrations'
 import { pickLabels, timeTicks } from '../lib/chartLabels'
-import { acc, accCls, fmtMinutes, latestByQ, pct } from '../lib/stats'
+import { acc, accCls, clock, fmtMinutes, latestByQ, pct } from '../lib/stats'
+import { mockTimeLeft } from '../lib/sectional'
 import { mockPath, prefetchFile } from '../lib/content'
 import type { Kind, MockSession, PaperEntry, Taxonomy } from '../lib/types'
 
@@ -195,10 +196,14 @@ export function PaperList({ papers }: { papers: PaperEntry[] }) {
     <div className="papers">
       {papers.map((p) => {
         const to = mockPath(p), act = data && activeMock(data.mocks, p.file), last = data && lastResult(data.mocks, p.file)
-        let meta: ReactNode = <>{p.count} Q · {p.duration_min ? fmtMinutes(p.duration_min) : ''} · not attempted</>
+        const optSecs = p.sections.filter((s) => s.optional)
+        const optPick = optSecs.length ? Math.min(optSecs.length, Math.max(1, p.optional_pick ?? 2)) : 0
+        const qTarget = optSecs.length ? 65 : p.count
+        let meta: ReactNode = <>{optSecs.length ? `65 of ${p.count} Q (pick ${optPick} optional)` : `${p.count} Q`} · {p.duration_min ? fmtMinutes(p.duration_min) : ''} · not attempted</>
         let btns: ReactNode = <Link className="btn primary sm" to={to}>Start mock</Link>
         if (act) {
-          meta = <><span className="inprog">In progress</span> · {Object.keys(act.answers).length}/{p.count}</>
+          const left = mockTimeLeft(act)
+          meta = <><span className="inprog">{act.pausedAt != null ? 'Paused' : 'In progress'}</span> · {Object.keys(act.answers).length}/{qTarget} · {act.pausedAt != null ? `${clock(Math.max(0, left))} left` : left > 0 ? `${clock(left)} left` : 'time up'}</>
           btns = <Link className="btn primary sm" to={to}>Resume</Link>
         } else if (last?.result) {
           meta = <><span className="score">{last.result.score.toFixed(2)}</span><span className="muted"> / {last.result.total} · {new Date(last.submittedAt!).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></>

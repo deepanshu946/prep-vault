@@ -115,6 +115,8 @@ export function ExamDetail() {
   }
 
   // This site's own build of the latest paper: sections with their question types and negative marking.
+  const latestOpt = latest ? latest.sections.filter((s) => s.optional) : []
+  const latestPick = latestOpt.length ? Math.min(latestOpt.length, Math.max(1, latest?.optional_pick ?? 2)) : 0
   const siteTable = liveP && latest ? (
     <div className="tscroll">
       <table className="pattern">
@@ -133,6 +135,11 @@ export function ExamDetail() {
           })}
         </tbody>
       </table>
+      {latestOpt.length > 0 && (
+        <p className="fine" style={{ marginTop: 8 }}>
+          Compulsory sections + choose any <b>{latestPick}</b> of {latestOpt.length} optional sections during the exam (65 questions evaluated, {latest.total_marks} marks total).
+        </p>
+      )}
     </div>
   ) : null
 

@@ -12,6 +12,7 @@ import { BookmarksCard } from '../components/BookmarksCard'
 import { ReadinessCard } from '../components/Readiness'
 import { chapterOf, subjectLabel } from '../lib/content'
 import { isCustom } from '../lib/customTest'
+import { activeElapsedMs } from '../lib/sectional'
 import { doneRuns } from '../lib/testSeries'
 import { progressStory } from '../lib/dashStory'
 import type { Attempt, MockSession } from '../lib/types'
@@ -146,7 +147,7 @@ function Overview({ view, targets, ex, mine, latest, mocks }: { view: string; ta
     ...[...groupBy(mine.filter((a) => a.mode === 'practice'), (a) => `${dayKey(a.at)}|${a.subject}/${a.chapter}`)].map(([k, l]) => ({
       at: Math.max(...l.map((a) => a.at)), text: <>Practised <b>{chapterOf(tax, l[0].subject, l[0].chapter).chapter?.name}</b> · {l.length} Q · {l.filter((a) => a.ok).length} correct</>, k,
     })),
-    ...mocks.map((m) => ({ at: m.submittedAt!, k: m.id, text: <>{isCustom(m) ?<span className="pill acc" style={{ marginRight: 6 }}>Test series</span> : 'Mock '}<Link to={`/result/${m.id}`}><b>{m.title}</b></Link> · {m.result!.score.toFixed(2)} / {m.result!.total} · {fmtDur(m.submittedAt! - m.startedAt)}</> })),
+    ...mocks.map((m) => ({ at: m.submittedAt!, k: m.id, text: <>{isCustom(m) ?<span className="pill acc" style={{ marginRight: 6 }}>Test series</span> : 'Mock '}<Link to={`/result/${m.id}`}><b>{m.title}</b></Link> · {m.result!.score.toFixed(2)} / {m.result!.total} · {fmtDur(activeElapsedMs(m))}</> })),
   ].sort((a, b) => b.at - a.at).slice(0, 7)
   const when = (t: number) => (dayKey(t) === dayKey(now) ? 'Today' : dayKey(t) === dayKey(now - DAY) ? 'Yesterday' : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))
   const bd = view === 'all' ? <Breakdown /> : null

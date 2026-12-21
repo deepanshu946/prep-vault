@@ -25,21 +25,31 @@ def local():
 def publish_db(docs):
     db.need("TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN")
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    have_rows = db.query("SELECT exam, doc FROM exam_live ORDER BY exam")
+    have_docs = {r["exam"]: json.loads(r["doc"]) for r in have_rows}
+    changed = [
+        (e, d) for e, d in docs.items()
+        if e not in have_docs or have_docs[e] != d
+    ]
     stmts = [
         (
             "INSERT INTO exam_live (exam, doc, updated_at) VALUES (?, ?, ?) "
             "ON CONFLICT(exam) DO UPDATE SET doc=excluded.doc, updated_at=excluded.updated_at",
             (e, json.dumps(d, ensure_ascii=False, separators=(",", ":")), now),
         )
-        for e, d in docs.items()
+        for e, d in changed
     ]
-    have = {r["exam"] for r in db.query("SELECT exam FROM exam_live ORDER BY exam")}
-    gone = sorted(have - set(docs))
+    gone = sorted(set(have_docs) - set(docs))
     if gone:
         ph = ",".join("?" for _ in gone)
         stmts.append((f"DELETE FROM exam_live WHERE exam IN ({ph})", gone))
-    db.exec_tx(stmts)
-    print(f"published {len(docs)} live overlays" + (f", removed {len(gone)} ({', '.join(gone)})" if gone else ""))
+    if stmts:
+        db.exec_tx(stmts)
+    print(
+        f"published {len(changed)}/{len(docs)} changed live overlays"
+        + (f", {len(docs) - len(changed)} unchanged" if len(docs) != len(changed) else "")
+        + (f", removed {len(gone)} ({', '.join(gone)})" if gone else "")
+    )
 
 
 def verify(docs):

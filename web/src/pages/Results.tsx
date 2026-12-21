@@ -11,7 +11,7 @@ import { KIND_LABEL, newSession, retryRun } from '../lib/customTest'
 import { fmtMarks, keyText, negOf, responseText, scorePaper, signed, type Status } from '../lib/scoring'
 import { fmtDur } from '../lib/stats'
 import { byTopic, previousAttempt, sectionTime } from '../lib/resultAnalysis'
-import { orderBySections } from '../lib/sectional'
+import { activeElapsedMs, orderBySections } from '../lib/sectional'
 import type { ContentFile } from '../lib/types'
 
 const f2 = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(2)}` : v.toFixed(2))
@@ -55,17 +55,18 @@ export function Results() {
     return <div className="card pad"><h3>This paper is locked</h3><p className="muted">Unlock {s.exam} to review your answers and solutions for {s.title}.</p><Link className="btn primary" to={`/exams/${s.exam}/unlock`}>Unlock {s.exam} →</Link></div>
   const neg = doc.meta.negative_fraction ?? {}
   // Re-scored from the current key, so corrections to the key show up here.
-  const { per, total, sections } = scorePaper(orderedQs, s.answers, neg)
+  const { per, total, sections } = scorePaper(orderedQs, s.answers, neg, s.chosenSections)
+  const countedPer = per.filter((p) => !p.excluded)
   const secs = doc.meta.sections?.length ? doc.meta.sections : [{ id: '', name: 'All', type: 'mcq' as const }]
-  const used = s.submittedAt - s.startedAt
+  const used = activeElapsedMs(s)
   const nth = data.mocks.filter((m) => m.file === s.file && m.submittedAt && m.submittedAt <= s.submittedAt!).length
   const t = (id: string) => s.timeMs[id] ?? 0
-  const avg = per.length ? per.reduce((a, p) => a + t(p.q.id), 0) / per.length : 0
+  const avg = countedPer.length ? countedPer.reduce((a, p) => a + t(p.q.id), 0) / countedPer.length : 0
   const prev = previousAttempt(data.mocks, s)
   const prevAcc = prev?.result && prev.result.correct + prev.result.wrong > 0 ? (100 * prev.result.correct) / (prev.result.correct + prev.result.wrong) : null
-  const topics = byTopic(per)
-  const secTimes = sectionTime(per, secs.map((x) => ({ id: x.id, name: x.name })), s.timeMs, doc.meta.duration_min ?? 0)
-  const wrongNeg = per.filter((p) => p.marks < 0).length
+  const topics = byTopic(countedPer)
+  const secTimes = sectionTime(countedPer, secs.filter((x) => !sections[x.id]?.excluded).map((x) => ({ id: x.id, name: x.name })), s.timeMs, doc.meta.duration_min ?? 0)
+  const wrongNeg = countedPer.filter((p) => p.marks < 0).length
   const shown = per.filter((p) => filter === 'all' || (filter === 'marked' ? s.marked.includes(p.q.id) : p.status === filter))
   const openP = per.find((p) => p.q.id === open)
   const bms = new Set(data.bookmarks.map((b) => b.qid))
@@ -131,7 +132,7 @@ export function Results() {
             // JEE questions carry their own negative marks; older papers use a fraction of the question's marks
             const marks = [...new Set(sq.map((p) => negOf(p.q, neg)))].filter((n) => n > 0).sort((a, b) => b - a)
             const f = neg[x.type] ?? 0, label = sq.some((p) => p.q.negative != null) ? (marks.length ? `−${marks.map(fmtMarks).join(' / ')}` : 'no negative') : f ? `−${fmtMarks(f)} of marks` : 'no negative'
-            return <tr key={x.id}><td>{x.name} ({label})</td><td>{c.attempted} / {c.count - c.dropped}</td><td>{c.correct}{c.partial ? ` + ${c.partial} partial` : ''}</td><td>{c.wrong}</td><td>+{c.earned.toFixed(2)}</td><td className={c.negative ? 'n' : ''}>{f2(c.negative)}</td><td>{c.score.toFixed(2)} / {c.max}</td><td>{fmtDur(time / Math.max(1, c.count))}</td></tr>
+            return <tr key={x.id} className={c.excluded ? 'opt-excl' : undefined}><td>{x.name} ({label}){c.excluded && <span className="pill" style={{ marginLeft: 6 }}>Not evaluated</span>}</td><td>{c.attempted} / {c.count - c.dropped}</td><td>{c.correct}{c.partial ? ` + ${c.partial} partial` : ''}</td><td>{c.wrong}</td><td>+{c.earned.toFixed(2)}</td><td className={c.negative ? 'n' : ''}>{f2(c.negative)}</td><td>{c.excluded ? '—' : `${c.score.toFixed(2)} / ${c.max}`}</td><td>{fmtDur(time / Math.max(1, c.count))}</td></tr>
           })}</tbody>
           <tfoot><tr><td>Total</td><td>{total.attempted} / {total.count - total.dropped}</td><td>{total.correct}</td><td>{total.wrong}</td><td>+{total.earned.toFixed(2)}</td><td className="n">{f2(total.negative)}</td><td>{total.score.toFixed(2)} / {total.max}</td><td>{fmtDur(avg)}</td></tr></tfoot>
         </table></div>

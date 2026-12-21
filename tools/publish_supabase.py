@@ -45,15 +45,24 @@ def need(*names):
 
 def assign_seq(questions, have):
     """Stable `seq` (global order). `have` = {id: seq} already in the database; offline it is empty.
-    Per file, in file order: if the rows already published are a leading run with increasing seq, they keep their seq and new rows get fresh
-    numbers after the current maximum. Otherwise (a row inserted mid-file or the order changed) the whole file is renumbered, so a paper never
-    shows out of order. Numbering rows by their position in the whole walk made one new file rewrite every row after it (hash includes seq).
-    Cost: across files a chapter lists in publish order, not path order."""
+    - For bank files (`bank/...`): row order within a file is not paper order, so every surviving row keeps its
+      existing `seq` unconditionally and only new rows get fresh numbers after the current maximum. Deleting or
+      auditing bank rows therefore causes 0 cascading seq rewrites on remaining rows.
+    - For PYQ files (`pyq/...`): if existing rows are a leading run with increasing seq, they keep their seq and
+      new rows get fresh numbers after max; otherwise only that single paper is renumbered in paper order."""
     by_file = {}
     for r in questions:
         by_file.setdefault(r["file"], []).append(r)
     nxt = max(have.values(), default=-1) + 1
-    for rows in by_file.values():
+    for file, rows in by_file.items():
+        if file.startswith("bank/"):
+            for r in rows:
+                old_seq = have.get(r["id"])
+                if old_seq is not None:
+                    r["seq"] = old_seq
+                else:
+                    r["seq"], nxt = nxt, nxt + 1
+            continue
         old = [have.get(r["id"]) for r in rows]
         k = next((i for i, x in enumerate(old) if x is None), len(old))
         if any(x is not None for x in old[k:]) or any(a >= b for a, b in zip(old, old[1:k])):

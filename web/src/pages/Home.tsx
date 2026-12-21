@@ -204,7 +204,7 @@ function AccessCard({ exam, index }: { exam: string; index: NonNullable<ReturnTy
             {freeMocks.slice(0, FREE_MOCKS_PER_EXAM).map((p) => (
               <div className="free-card" key={p.file}>
                 <div className="row" style={{ gap: 8 }}><span className="pill ok">Free mock</span><span className="yr">{p.year}</span></div>
-                <span className="meta">{p.label ? p.label : ''} · {p.count} Q, real timer</span>
+                <span className="meta">{p.label ? p.label : ''} · {p.sections.some((s) => s.optional) ? `65 of ${p.count}` : p.count} Q, real timer</span>
                 <Link className="btn sm" to={mockPath(p)}>Start mock</Link>
               </div>
             ))}
@@ -419,7 +419,7 @@ function FocusHome() {
     } : null,
     nextMock: nextPaper ? {
       title: paperTitle(nextPaper),
-      count: nextPaper.count,
+      count: nextPaper.sections.some((s) => s.optional) ? 65 : nextPaper.count,
       to: mockPath(nextPaper),
     } : null,
     topChapter,

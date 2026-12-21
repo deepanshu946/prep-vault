@@ -50,19 +50,63 @@ export function evaluate(q: Question, r: Response, neg: NegFrac = q.meta?.negati
   return { status: 'wrong', marks: m ? -m : 0 }
 }
 
-export interface Tally { attempted: number; correct: number; partial: number; wrong: number; unattempted: number; dropped: number; earned: number; negative: number; score: number; max: number; count: number }
+export interface Tally { attempted: number; correct: number; partial: number; wrong: number; unattempted: number; dropped: number; earned: number; negative: number; score: number; max: number; count: number; excluded?: boolean }
 const tally = (): Tally => ({ attempted: 0, correct: 0, partial: 0, wrong: 0, unattempted: 0, dropped: 0, earned: 0, negative: 0, score: 0, max: 0, count: 0 })
 
+/** Resolve which section IDs count toward the score when a paper has `optional: true` sections (e.g. GATE XL/XE pick 2, GATE XH pick 1).
+ *  Returns all compulsory section IDs + up to `optionalPick` optional section IDs (explicitly chosen first, padded by most-attempted, then paper order). */
+export function resolveOptionalSections(
+  secs: { id: string; optional?: boolean }[] | undefined,
+  qs: Question[],
+  responses: Record<string, Response>,
+  optionalPick?: number,
+  chosenSections?: string[],
+): Set<string> | null {
+  if (!secs?.length) return null
+  const optSecs = secs.filter((s) => s.optional)
+  if (!optSecs.length) return null
+  const pick = Math.min(optSecs.length, Math.max(1, optionalPick ?? 2))
+  const optIds = new Set(optSecs.map((s) => s.id))
+  const counted = new Set(secs.filter((s) => !s.optional).map((s) => s.id))
+  const picked: string[] = []
+  for (const id of chosenSections ?? []) {
+    if (optIds.has(id) && !picked.includes(id) && picked.length < pick) picked.push(id)
+  }
+  if (picked.length < pick) {
+    const attemptCount = new Map<string, number>()
+    for (const q of qs) {
+      const sid = q.section ?? ''
+      if (optIds.has(sid) && isAttempted(q, responses[q.id])) {
+        attemptCount.set(sid, (attemptCount.get(sid) ?? 0) + 1)
+      }
+    }
+    const remaining = optSecs
+      .map((s, idx) => ({ id: s.id, idx, n: attemptCount.get(s.id) ?? 0 }))
+      .filter((x) => !picked.includes(x.id))
+      .sort((a, b) => b.n - a.n || a.idx - b.idx)
+    for (const x of remaining) {
+      if (picked.length >= pick) break
+      picked.push(x.id)
+    }
+  }
+  for (const id of picked) counted.add(id)
+  return counted
+}
+
 /** Score a full paper. Returns per-question verdicts plus totals overall and per section. */
-export function scorePaper(qs: Question[], responses: Record<string, Response>, neg: NegFrac = {}) {
+export function scorePaper(qs: Question[], responses: Record<string, Response>, neg: NegFrac = {}, chosenSections?: string[]) {
   const sections: Record<string, Tally> = {}, answered: Record<string, number> = {}
+  const meta = qs.find((q) => q.meta)?.meta
+  const counted = resolveOptionalSections(meta?.sections, qs, responses, meta?.optional_pick, chosenSections)
   const limitOf = (q: Question) => q.meta?.sections?.find((s) => s.id === (q.section ?? ''))?.attempt_limit
   const per = qs.map((q) => {
     const id = q.section ?? '', limit = limitOf(q)
+    const excluded = counted !== null && !counted.has(id)
     let v = evaluate(q, responses[q.id], neg)
     // "attempt any N" section (JEE Main 2022-24 numericals): only the first N answered questions, in paper order, are evaluated
     if (limit && v.status !== 'dropped' && v.status !== 'unattempted' && (answered[id] = (answered[id] ?? 0) + 1) > limit) v = { status: 'unattempted', marks: 0 }
     const t = (sections[id] ??= tally())
+    if (excluded) t.excluded = true
     t.count++
     if (v.status === 'dropped') t.dropped++
     else {
@@ -73,7 +117,7 @@ export function scorePaper(qs: Question[], responses: Record<string, Response>, 
       else t.negative += v.marks
       t.score += v.marks
     }
-    return { q, ...v }
+    return { q, ...v, excluded }
   })
   // ...and only N questions count towards such a section's maximum and its unattempted tally
   for (const [id, t] of Object.entries(sections)) {
@@ -85,7 +129,13 @@ export function scorePaper(qs: Question[], responses: Record<string, Response>, 
     }
   }
   const total = tally()
-  for (const t of Object.values(sections)) for (const k of Object.keys(total) as (keyof Tally)[]) total[k] += t[k]
+  for (const t of Object.values(sections)) {
+    if (t.excluded) continue
+    for (const k of Object.keys(total) as (keyof Tally)[]) {
+      if (k === 'excluded') continue
+      total[k] += t[k] as number
+    }
+  }
   return { per, total, sections }
 }
 
