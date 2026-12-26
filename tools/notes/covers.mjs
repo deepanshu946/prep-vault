@@ -200,10 +200,34 @@ export function coverTifrPh(theme, d) {
 </section>`
 }
 
+export function coverGateXl(theme, d) {
+  return `<section class="cover cXL" style="${themeVars(theme)}">
+  <div class="xl-top">${logo}<span class="ed">${d.exam} · ${d.paper} · Edition ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
+  <div class="xl-body">
+    <div class="xl-hero">
+      ${d.num ? `<div class="xl-num"><span>UNIT</span><b>${d.num}</b></div>` : ''}
+      <div>
+        <div class="eyebrow">${d.exam} · ${d.subject}</div>
+        <h1 class="${titleSize(d.title)}">${d.title}</h1>
+        <div class="sub">${kindLabel(d)}</div>
+      </div>
+    </div>
+    <p class="lede">${d.lede}</p>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'revision sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real GATE XL past-paper questions on Prep Vault. Written for complete last-minute revision.</div>
+  </div>
+</section>`
+}
+
 export const EXAM_COVERS = {
   jee_main: coverB,
   csir_net: coverCsirNet,
   gate_ph: coverGatePh,
+  gate_xl: coverGateXl,
   jest: coverJest,
   tifr_ph: coverTifrPh,
 }
@@ -359,4 +383,23 @@ export const COVER_CSS = `
 .cT .how li:before{content:counter(s);display:grid;place-items:center;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--acc-2);color:#fff;font-weight:700;font-size:8pt;margin-bottom:1.4mm}
 .cT .how b{display:block;color:var(--ink);font-size:9pt;margin-bottom:.4mm}
 .cT .legend{color:var(--ink);margin-top:auto;padding-top:3.5mm;border-top:.25mm solid var(--line)}.cT .fine{margin-top:3mm;color:var(--muted)}
+
+/* GATE XL: Laboratory Dossier (.cXL) */
+.cXL{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;border-top:2.2mm solid var(--acc)}
+.cXL .xl-top{background:var(--acc-soft);color:var(--ink);padding:5.5mm 14mm;display:flex;align-items:center;justify-content:space-between;border-bottom:.35mm solid var(--tint)}
+.cXL .xl-top .ed{font-size:8.4pt;color:var(--acc-2);font-weight:600;letter-spacing:.03em}
+.cXL .xl-body{flex:1;padding:10mm 14mm 11mm;display:flex;flex-direction:column}
+.cXL .xl-hero{display:flex;align-items:center;gap:6mm;padding-left:4.5mm;border-left:1.6mm solid var(--acc);margin-bottom:5.5mm}
+.cXL .xl-num{flex:none;width:19mm;height:21mm;border-radius:2.8mm;background:var(--acc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cXL .xl-num span{font-size:6.8pt;font-weight:800;letter-spacing:.14em;opacity:.85}.cXL .xl-num b{font:800 22pt/1 var(--serif);margin-top:.6mm}
+.cXL .eyebrow{color:var(--acc);font-size:8.8pt}.cXL h1{font-size:36pt;color:var(--acc-2);margin:1.5mm 0 1mm;line-height:1.04}
+.cXL h1.long{font-size:28pt}.cXL h1.xl{font-size:23pt}.cXL .sub{font-size:10.4pt;color:var(--muted)}
+.cXL .lede{font-size:10pt;margin:0 0 5.5mm;color:var(--ink);line-height:1.45}
+.cXL .lh{color:var(--acc)}.cXL .inside{margin-bottom:2mm}
+.cXL .inside li{--rule:var(--line);padding:1.45mm 0;font-size:9.2pt}.cXL .inside.c2 li{font-size:8.4pt;padding:1.2mm 0}.cXL .inside .n{color:var(--acc)}
+.cXL .how{margin:2mm 0 0}.cXL .how .lh{margin-bottom:2.2mm}.cXL .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.2mm;counter-reset:s}
+.cXL .how li{counter-increment:s;font-size:8.1pt;line-height:1.34;color:var(--muted)}
+.cXL .how li:before{content:counter(s);display:grid;place-items:center;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:7.8pt;margin-bottom:1.3mm}
+.cXL .how b{display:block;color:var(--ink);font-size:8.8pt;margin-bottom:.35mm}
+.cXL .legend{color:var(--ink);margin-top:auto;padding-top:3.2mm;border-top:.25mm solid var(--line)}.cXL .fine{margin-top:2.8mm;color:var(--muted)}
 `

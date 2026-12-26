@@ -19,6 +19,7 @@ export const EXAM_META = {
   jee_main: { exam: 'JEE Main', paper: 'Paper 1', updated: 'Oct 2026' },
   csir_net: { exam: 'CSIR NET PS', paper: 'Parts B & C', updated: 'Dec 2026' },
   gate_ph:  { exam: 'GATE PH', paper: 'Physics (PH)', updated: 'Dec 2026' },
+  gate_xl:  { exam: 'GATE XL', paper: 'Life Sciences (XL)', updated: 'Dec 2026' },
   jest:     { exam: 'JEST', paper: 'Physics', updated: 'Dec 2026' },
   tifr_ph:  { exam: 'TIFR PH', paper: 'GS Physics', updated: 'Dec 2026' },
 }
@@ -49,7 +50,7 @@ export async function loadSheet(id, exam = 'jee_main') {
     examId: exam, exam: em.exam, paper: em.paper, subject: ch.section, subjectId: subject, chapterId: chapter, chapterNo: ch.no, num: String(ch.no).padStart(2, '0'),
     title: ch.name, updated: em.updated, refs: [], ...pyqStrip(subject, chapter, exam), ...modMeta,
   }
-  const theme = themeFor(subject, ch.no, exam)
+  const theme = themeFor(subject, ch.no, exam, ch.section)
   const rawHtml = typeof mod.renderHtml === 'function' ? mod.renderHtml(exam, meta) : mod.html
   const content = mod.content ?? await paginate(rawHtml, { title: ch.name, meta, theme })
   return { id, exam, sheetPath, meta, theme, content }

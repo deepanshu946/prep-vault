@@ -30,6 +30,7 @@ const SUBJECT_PALETTE = {
   chem: 'emerald',
   math: 'plum',
   bio: 'rose',
+  apt: 'indigo',
   bt: 'emerald',
   xl: 'emerald',
   cs: 'indigo',
@@ -51,9 +52,23 @@ const SUBJECT_PALETTE = {
   commerce: 'pine',
   other: 'slate',
 }
-/** Theme id for a chapter: fixed exam-level theme if set, otherwise fixed per-subject signature palette. */
-export const themeFor = (subject, chapterNo = 0, exam = 'jee_main') => {
+const GATE_XL_SECTION_PALETTE = {
+  'General Aptitude': 'indigo',
+  'XL0 · Chemistry (compulsory)': 'emerald',
+  'XL1 · Biochemistry': 'teal',
+  'XL2 · Botany': 'pine',
+  'XL3 · Microbiology': 'cobalt',
+  'XL4 · Zoology': 'rose',
+  'XL5 · Food Technology': 'saffron',
+}
+
+/** Theme id for a chapter: fixed exam-level theme if set, otherwise per-section or per-subject signature palette. */
+export const themeFor = (subject, chapterNo = 0, exam = 'jee_main', section = '') => {
   if (EXAM_THEME[exam]) return EXAM_THEME[exam]
+  if (exam === 'gate_xl') {
+    if (subject === 'math') return 'plum'
+    if (GATE_XL_SECTION_PALETTE[section]) return GATE_XL_SECTION_PALETTE[section]
+  }
   return SUBJECT_PALETTE[subject] ?? SUBJECT_PALETTE.other
 }
 export const themeVars = (id) => {

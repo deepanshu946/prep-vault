@@ -33,7 +33,9 @@ This document is the single source of truth for generating high-precision, visua
 ### C. Shaded Single-Line Formula Cards & Flexible Bento Grid
 - **No mid-line formula wrapping**: Every equation inside `.f` sits inside `.fe .eq` with `white-space: nowrap` and a **very light subject-tinted highlight band + subtle soft shadow** (`color-mix(in srgb, var(--acc-soft) 55%, #fff)`).
 - **Variable-width 12-column Bento Grid**: Use `bento(span(N, ...), ...)` from `tools/notes/base.mjs` instead of forcing every card into `grid3`. Wide formulas automatically get `span(6)`, `span(7)`, `span(8)`, or `span(12)` so every equation renders cleanly on **one unbroken line**.
-- **Variable Sheet Length**: Rigid min/max page caps are removed. A light chapter may be 4–6 pages; a heavy high-weightage chapter (e.g., Human Physiology, Integral Calculus, Organic Oxygen Compounds) may naturally be 12–20+ pages. Never pad, and never cut a concept to hit a page number.
+- **Comprehensive Revision Sheet Standard (v2.1+)**: Starting from GATE XL onward, sheets are **complete last-minute revision guides** rather than minimal formula cards:
+  - **Variable Page Length (Typically 8–13 pages for major Bio/Chem/STEM chapters, 6–9 pages for lighter units)**: Explain every subtopic descriptively in concise, crystal-clear prose + bullet points so a student can read the sheet right before the exam and cover 100% of the syllabus without needing a textbook open.
+  - **Biology Diagram Standard (6–10 Zoom-Proof Diagrams per Chapter)**: Never compromise on Biology diagrams. Every key structure, organelle, pathway, cycle, physiological system, or experimental technique gets a crisp, zoom-proof vector diagram with **every part accurately labelled** AND a **concise explanation of its key points/mechanism** placed beside or directly beneath the figure.
 
 ---
 
