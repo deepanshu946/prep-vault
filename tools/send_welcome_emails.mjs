@@ -194,7 +194,7 @@ https://prepvault.online
 
 A quick favor — if PrepVault is useful to you, please share it with your friends who are also preparing. Word of mouth from students like you is the biggest way we grow.
 
-Also, if you ever spot an error, miss a paper/topic, or want a feature added, just reply directly to this email. I read every reply personally.
+Also, if you have any problem with the content, spot an error, miss a paper/topic, or anything else about the site, just reply directly to this email. I read every reply personally.
 
 Wishing you the very best with your preparation!
 
@@ -208,7 +208,7 @@ Founder, PrepVault`;
 <p>I built PrepVault to make serious exam preparation simpler and more focused — so whether you're revising past questions, practicing topic-wise, or building a daily streak, I hope it helps you stay on track.</p>
 <p>Start practicing anytime:<br><a href="https://prepvault.online">https://prepvault.online</a></p>
 <p>A quick favor — if PrepVault is useful to you, please <strong>share it with your friends</strong> who are also preparing. Word of mouth from students like you is the biggest way we grow.</p>
-<p>Also, if you ever spot an error, miss a paper/topic, or want a feature added, <strong>just reply directly to this email</strong>. I read every reply personally.</p>
+<p>Also, if you have any problem with the content, spot an error, miss a paper/topic, or anything else about the site, <strong>just reply directly to this email</strong>. I read every reply personally.</p>
 <p>Wishing you the very best with your preparation!</p>
 <p>Warm regards,<br><strong>Deepanshu Agarwal</strong><br>Founder, PrepVault</p>
 </div>`;
@@ -226,7 +226,7 @@ https://prepvault.online
 
 If you're preparing alongside friends, feel free to share PrepVault with them too — studying together makes consistency much easier.
 
-And if you can't find the exam you're looking for or need any help getting started, just reply to this email and I'll be happy to help.
+And if you can't find the exam you're looking for, have any problem with the content, or anything else about the site, just reply directly to this email and I'll be happy to help.
 
 Wishing you all the best with your prep!
 
@@ -239,7 +239,7 @@ Founder, PrepVault`;
 <p>Welcome to PrepVault!</p>
 <p>I noticed you haven't selected your target exam yet. Whenever you get a minute, please log in, <strong>pick your target exam</strong>, and start your preparation — it only takes a few seconds and tailors your practice right away:<br><a href="https://prepvault.online">https://prepvault.online</a></p>
 <p>If you're preparing alongside friends, feel free to <strong>share PrepVault with them</strong> too — studying together makes consistency much easier.</p>
-<p>And if you can't find the exam you're looking for or need any help getting started, <strong>just reply to this email</strong> and I'll be happy to help.</p>
+<p>And if you can't find the exam you're looking for, have any problem with the content, or anything else about the site, <strong>just reply directly to this email</strong> and I'll be happy to help.</p>
 <p>Wishing you all the best with your prep!</p>
 <p>Warm regards,<br><strong>Deepanshu Agarwal</strong><br>Founder, PrepVault</p>
 </div>`;
