@@ -1,0 +1,44 @@
+name: welcome-emails
+# Sends customized welcome emails (Email A: target exam set, Email B: not set)
+# 15+ minutes after sign-up so students have time to pick their target exam.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview pending welcome emails without sending"
+        type: boolean
+        default: false
+
+concurrency:
+  group: welcome-emails
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install script dependencies
+        run: npm install --no-save firebase-admin nodemailer
+
+      - name: Run welcome email automation
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node tools/send_welcome_emails.mjs --dry-run
+          else
+            node tools/send_welcome_emails.mjs
+          fi
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MIN_AGE_MINUTES: "15"
+          MAX_SEND_PER_RUN: "30"
