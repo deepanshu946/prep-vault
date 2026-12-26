@@ -21,7 +21,10 @@ export const math = (s) => s
 
 // Building blocks. Card titles are uppercased by CSS: keep variable names out of them ("height h" would read "HEIGHT H").
 // lines separated by <br> that contain tall \dfrac fractions get a small gap so the fraction bars do not touch the line above
-export const F = (title, eq, note = '') => `<div class="f"><div class="ft">${title}</div><div class="fe">${eq.includes('\\dfrac') ? eq.replaceAll('<br>', '<i class="gap"></i>') : eq}</div>${note ? `<div class="fn">${note}</div>` : ''}</div>`
+const splitEq = (eq) => eq.split(/<br\s*\/?>/i).map((line) => `<div class="eq">${line}</div>`).join('')
+export const F = (title, eq, note = '', s = 0) => `<div class="f${s ? ` span-${s}` : ''}"><div class="ft">${title}</div><div class="fe">${splitEq(eq)}</div>${note ? `<div class="fn">${note}</div>` : ''}</div>`
+export const bento = (...items) => `<div class="bento">${items.join('')}</div>`
+export const span = (n, html) => (/^<[a-zA-Z0-9]+\s+class="/.test(html) ? html.replace(/^(<[a-zA-Z0-9]+\s+class=")/, `$1span-${n} `) : `<div class="span-${n}">${html}</div>`)
 export const box = (cls, label, body) => `<div class="box ${cls}"><span class="bl">${label}</span>${body}</div>`
 /** Table card for trends, reactions, comparisons. head: ['Col', ...]; rows: [['cell', ...], ...]; cells may hold $..$ maths and \ce{}. */
 export const T = (title, head, rows, note = '') => `<div class="f tb"><div class="ft">${title}</div><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${note ? `<div class="fn">${note}</div>` : ''}</div>`
@@ -86,9 +89,14 @@ h3{font-size:12pt;margin:4.5mm 0 2.2mm;color:var(--acc-2);display:flex;align-ite
 .num{width:6mm;height:6mm;border-radius:50%;background:var(--acc);color:#fff;font-size:9pt;display:grid;place-items:center;font-weight:700;flex:none}
 .h-sub{font-weight:400;font-size:8.6pt;color:var(--muted)}
 .grid2,.grid3{display:grid;gap:2.4mm;margin-bottom:2.4mm}.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.tight{margin:0;align-content:start}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2.4mm;margin-bottom:2.4mm;align-items:stretch}
+.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-9{grid-column:span 9}.span-10{grid-column:span 10}.span-12{grid-column:span 12}
 .f{border:.3mm solid var(--line);border-left:1.1mm solid var(--acc);border-radius:1.6mm;background:#fff;padding:2mm 2.6mm}
 .ft{font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);font-weight:700;margin-bottom:1mm}
-.fe{font-size:10.2pt;line-height:1.7}.fe .katex{font-size:1.04em}
+.fe{font-size:10.2pt;line-height:1.4}.fe .katex{font-size:1.04em}
+.fe .eq{background:color-mix(in srgb,var(--acc-soft) 55%,#fff);box-shadow:0 .3mm .9mm rgba(0,0,0,.045);border-radius:1.1mm;padding:.2mm 1.4mm;margin:.25mm 0;white-space:nowrap}
+.bento .fe .eq{padding:.65mm 1.8mm;margin:.55mm 0}
+.fe .eq:first-child{margin-top:.2mm}.fe .eq:last-child{margin-bottom:.1mm}
 .fn{font-size:7.9pt;color:var(--muted);margin-top:1mm;line-height:1.35}
 .box{border-radius:1.8mm;padding:2.2mm 3mm 2mm;margin:0 0 2.4mm}.box p{margin:1.2mm 0 0}
 .bl{display:inline-block;font-size:7.4pt;text-transform:uppercase;letter-spacing:.1em;font-weight:800;padding:.3mm 2mm;border-radius:1mm;color:#fff}

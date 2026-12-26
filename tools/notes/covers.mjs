@@ -6,7 +6,8 @@
 //          sections: [[title, page]], stats: [[value, label]], refs: [text], edition }
 import { themeVars } from './themes.mjs'
 
-const logo = '<span class="lg"><span class="logo">PV</span><span class="brand">Prep Vault</span></span>'
+const logoSvg = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(-6 11 12)"><rect x="3.6" y="3.4" width="12.8" height="17.2" rx="1.6" stroke="currentColor" stroke-width="1.7"/><path d="M6.4 9h7M6.4 12.6h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></g><path d="M14.4 1.8h6.4v13.4l-3.2-2.7-3.2 2.7z" fill="#C6502F"/><path d="M14.4 1.8h3.2v14.1l-3.2-.7z" fill="#E2703F"/></svg>'
+const logo = `<span class="lg"><span class="logo">${logoSvg}</span><span class="brand">Prep Vault</span></span>`
 const kindLabel = (d) => (d.kind === 'subject' ? 'Subject book' : 'Formula & concept sheet')
 const legend = `<div class="legend">
   <span><i class="sw" style="background:var(--acc)"></i><b>Formula</b> memorise</span>
@@ -210,7 +211,8 @@ export const renderCover = (examId, theme, d) => (EXAM_COVERS[examId] ?? coverB)
 
 export const COVER_CSS = `
 .cover{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always}
-.cover .logo{width:10mm;height:10mm;border-radius:2.8mm;background:#fff;color:var(--acc-2);display:grid;place-items:center;font-weight:800;font-size:10.5pt}
+.cover .logo{width:9.5mm;height:9.5mm;background:transparent;color:inherit;display:grid;place-items:center}
+.cover .logo svg{width:100%;height:100%;display:block}
 .cover .brand{font-weight:700;font-size:11.5pt;letter-spacing:.02em}
 .cover .top{display:flex;align-items:center;justify-content:space-between}.cover .lg{display:flex;align-items:center;gap:3mm}
 .cover .eyebrow{font-size:10pt;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
@@ -245,7 +247,7 @@ export const COVER_CSS = `
 .cB .spine span{position:absolute;left:50%;bottom:14mm;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;color:#fff;font-weight:700;letter-spacing:.2em;font-size:9pt;text-transform:uppercase}
 .cB .spine:after{content:"";position:absolute;left:0;right:0;top:0;height:60mm;background:var(--acc-2)}
 .cB .body{flex:1;padding:15mm 16mm 14mm 15mm;display:flex;flex-direction:column}
-.cB .top{justify-content:space-between;color:var(--ink)}.cB .logo{background:var(--acc-2);color:#fff}.cB .ed{font-size:8.4pt;color:var(--muted)}
+.cB .top{justify-content:space-between;color:var(--ink)}.cB .ed{font-size:8.4pt;color:var(--muted)}
 .cB .head{display:flex;align-items:flex-end;gap:7mm;margin:30mm 0 7mm}
 .cB .bignum{font:800 110pt/.8 var(--serif);color:var(--acc-soft);-webkit-text-stroke:.6mm var(--acc);flex:none}
 .cB .rule{border-top:.5mm solid var(--acc);margin:0 0 6mm}
@@ -297,7 +299,7 @@ export const COVER_CSS = `
 .cG .g-rail{position:absolute;left:0;top:0;bottom:0;width:4mm;background:linear-gradient(to bottom,var(--acc-2) 0 78mm,var(--acc) 78mm 100%)}
 .cG .g-top{padding:13mm 16mm 10mm 14mm;background-color:var(--acc-soft);border-bottom:.5mm solid var(--acc);
   background-image:linear-gradient(rgba(20,102,75,.08) .25mm,transparent .25mm),linear-gradient(90deg,rgba(20,102,75,.08) .25mm,transparent .25mm);background-size:7mm 7mm}
-.cG .logo{background:var(--acc-2);color:#fff}.cG .ed{font-size:8.4pt;color:var(--muted)}
+.cG .ed{font-size:8.4pt;color:var(--muted)}
 .cG .g-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8mm;margin-top:15mm}
 .cG .eyebrow{color:var(--acc);font-size:9pt}.cG h1{font-size:40pt;color:var(--acc-2);margin:2.5mm 0 2mm;line-height:1.04}
 .cG h1.long{font-size:32pt}.cG h1.xl{font-size:26pt}.cG .sub{font-size:11pt;color:var(--muted)}

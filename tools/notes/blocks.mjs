@@ -7,7 +7,7 @@
 //   FIGROW(fig, fig, ..)       2 or 3 figures in a row; SPLIT(left, right, widthMm) a figure beside text or cards
 //   PTS(title, [html, ..])     a compact "key points" list with ticks
 import { fig } from './figlib.mjs'
-import { box } from './base.mjs'
+import { box, T } from './base.mjs'
 export { fig }
 
 export const DEF = (term, html) => `<div class="def"><span class="dt">${term}</span>${html}</div>`
@@ -24,6 +24,14 @@ export const LINK = (html) => box('link', 'Connects to', html)       // the link
 export const NOTE = (html) => box('note', 'Syllabus note', html)     // scope caveats, kept out of headings
 export const QC = (q, a) => box('qc', 'Quick check', `<p>${q}</p><p class="qa"><b>Answer:</b> ${a}</p>`) // one-line question with its answer
 export const PTS = (title, items) => `<div class="pts"><div class="pt-t">${title}</div><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`
+export const MAP = (title, svgOrHtml, cap = '') => `<div class="cmap"><div class="cm-t">${title}</div><div class="cm-b">${svgOrHtml}</div>${cap ? `<div class="cap">${cap}</div>` : ''}</div>`
+export const PATTERN = (items) => `<div class="pat">${items.map(([k, v]) => `<span class="pat-i"><b>${k}:</b> ${v}</span>`).join('')}</div>`
+export const SOURCE = (label, html) => `<div class="box src"><span class="bl">${label}</span>${html}</div>`
+export const NCERT = (html) => SOURCE('NCERT / Standard Text', html)
+export const GALLERY = (title, ...figs) => `<div class="gal"><div class="gt">${title}</div><div class="figrow n${Math.min(figs.length, 3)}">${figs.join('')}</div></div>`
+export const DIMCHK = (title, items) => `<div class="dimchk"><div class="dt-t">${title}</div><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`
+export const TIMELINE = (title, events) => `<div class="tl"><div class="tl-t">${title}</div><div class="tl-list">${events.map(([k, h, d]) => `<div class="tl-it"><span class="tl-k">${k}</span><div><b>${h}</b>${d ? ` — ${d}` : ''}</div></div>`).join('')}</div></div>`
+export const MATRIX = (title, head, rows, note = '') => T(title, head, rows, note)
 
 export const EXTRA_CSS = `
 .def{border-left:1.2mm solid var(--acc);background:var(--acc-soft);border-radius:0 1.6mm 1.6mm 0;padding:1.7mm 3mm 1.8mm;margin:0 0 2.4mm;font-size:9pt;line-height:1.45}
@@ -67,4 +75,17 @@ svg .fl{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.2}
 svg .wall{stroke:var(--ink);stroke-width:1.8;fill:none}
 svg .lb{font:9px var(--sans);fill:var(--ink)}svg .lbs{font:7.6px var(--sans);fill:var(--muted)}svg .lbb{font:700 9px var(--sans);fill:var(--acc-2)}
 svg .lbr{font:700 9px var(--sans);fill:var(--trap)}
+/* v2 blocks: concept map, pyq pattern strip, source callout, diagram gallery, dimensional check, timeline */
+.cmap,.gal,.dimchk,.tl{border:.3mm solid var(--line);border-radius:1.8mm;background:#fff;padding:2mm 2.8mm;margin:0 0 2.4mm}
+.cm-t,.gt,.dt-t,.tl-t{font-size:7.6pt;text-transform:uppercase;letter-spacing:.09em;color:var(--acc);font-weight:800;margin-bottom:1.2mm}
+.cm-b svg{width:100%;display:block;max-height:75mm}
+.pat{display:flex;flex-wrap:wrap;gap:1.6mm;margin:0 0 2.4mm}
+.pat-i{background:var(--acc-soft);color:var(--acc-2);padding:.8mm 2.4mm;border-radius:1.2mm;font-size:8pt;border:.25mm solid var(--tint)}
+.src{background:#F4F6F9;border-left:1.1mm solid var(--acc-2)}.src .bl{background:var(--acc-2)}
+.gal .figrow{margin-bottom:0}
+.dimchk ul{margin:0;padding-left:4.2mm;font-size:8.6pt;line-height:1.4}.dimchk li{margin:0 0 .8mm}.dimchk li::marker{color:var(--acc)}
+.tl-list{display:flex;flex-direction:column;gap:1.1mm}
+.tl-it{display:grid;grid-template-columns:22mm 1fr;gap:2.5mm;align-items:baseline;font-size:8.6pt;line-height:1.38;border-top:.25mm solid var(--line);padding-top:1mm}
+.tl-it:first-child{border-top:0;padding-top:0}
+.tl-k{font-weight:700;color:var(--acc-2);font-size:8pt}
 `

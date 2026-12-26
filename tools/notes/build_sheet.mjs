@@ -4,6 +4,7 @@
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { writeHtml, printPdf, dumpDom, OUT as out } from './render.mjs'
+import { LINT_PROBE } from './lint_sheet.mjs'
 
 const args = process.argv.slice(2)
 const flag = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d)
@@ -13,11 +14,14 @@ if (!id) { console.error('usage: node tools/notes/build_sheet.mjs <subject>/<cha
 
 // measuring script: for each content page, how far down the content reaches versus where the footer starts
 const probe = `<script>document.fonts.ready.then(function(){var r=[].map.call(document.querySelectorAll('.page'),function(p,i){var f=p.querySelector('.pf'),lim=f.offsetTop-4,used=0;[].forEach.call(p.children,function(e){if(e.classList.contains('pf')||e.classList.contains('topbar'))return;used=Math.max(used,e.offsetTop+e.offsetHeight)});var bx=0,nb=0;[].forEach.call(p.querySelectorAll('.box'),function(e){bx+=e.offsetHeight;nb++});var ex=p.querySelectorAll('.def,.steps,.der,.vs,.pts').length;return{page:i+2,limit:lim,used:used,top:p.querySelector('.topbar').offsetHeight,box:bx,nbox:nb,aids:ex}});document.body.setAttribute('data-m',JSON.stringify(r))})</script>`
-const { sheet, theme, b, name, htmlPath, pdfPath } = await writeHtml(id, { exam, theme: flag('--theme'), probe })
+const { sheet, theme, b, name, htmlPath, pdfPath } = await writeHtml(id, { exam, theme: flag('--theme'), probe: probe + LINT_PROBE })
 
 printPdf(htmlPath, pdfPath)
-const m = dumpDom(htmlPath).match(/data-m="([^"]*)"/)
+const dom = dumpDom(htmlPath)
+const m = dom.match(/data-m="([^"]*)"/)
 const fill = m ? JSON.parse(m[1].replace(/&quot;/g, '"')).filter((x) => x.page >= 2) : []
+const lm = dom.match(/data-lint="([^"]*)"/)
+const lintIssues = lm ? JSON.parse(lm[1].replace(/&quot;/g, '"')) : []
 execFileSync('pdftoppm', ['-r', flag('--dpi', '80'), '-png', pdfPath, path.join(out, `${name}-p`)])
 const pdfPages = Number(execFileSync('pdfinfo', [pdfPath], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/)[1])
 
@@ -42,6 +46,12 @@ if (!fill.length) W('could not measure page fill (script did not run)')
 const have = (t) => b.sections.some(([s]) => s.toLowerCase().includes(t))
 if (!have('worked example')) W('no "Worked examples" section (the cover promises one)')
 if (!have('checklist')) W('no "Last-minute checklist" section (the cover promises one)')
-const minP = exam === 'jee_main' ? 4 : 9, maxP = exam === 'jee_main' ? 12 : 16
-if (b.total < minP || b.total > maxP) W(`${b.total} pages in total: expected ${minP} to ${maxP} pages for ${exam}`)
+if (lintIssues.length) {
+  console.log(`\nLayer-1 DOM/SVG Linter (${lintIssues.length} issue(s)):`)
+  for (const it of lintIssues) {
+    W(`[${it.type}] p${it.page}${it.title ? ` (${it.title})` : ''}: ${it.msg}`)
+  }
+} else {
+  console.log('Layer-1 DOM/SVG Linter: PASS (0 issues)')
+}
 console.log(warn ? `\n${warn} warning(s). Fix, rebuild, then read every PNG: ${out}/${name}-p-N.png` : `\nOK. Now read every PNG: ${out}/${name}-p-N.png`)

@@ -24,20 +24,37 @@ export const EXAM_THEME = {
   tifr_ph: 'garnet',
 }
 
-// Owner rule (2026-10-18): inside one exam every subject has its own colours (no theme in two families), and every exam gets its own cover layout (JEE Main = cover B; A and C in covers.mjs are free for other exams).
-// A subject keeps to its own family so a student's shelf reads as one set; chapters walk through it by position.
-const FAMILY = {
-  phy: ['ocean', 'teal', 'indigo'],
-  chem: ['emerald', 'saffron', 'copper'],
-  math: ['plum', 'rose', 'slate'],
-  bio: ['rose', 'emerald', 'saffron'],
-  other: ['slate', 'ocean', 'teal'],
+// Fixed signature color palette per subject within an exam: switching subject switches palette cleanly.
+const SUBJECT_PALETTE = {
+  phy: 'ocean',
+  chem: 'emerald',
+  math: 'plum',
+  bio: 'rose',
+  bt: 'emerald',
+  xl: 'emerald',
+  cs: 'indigo',
+  da: 'cobalt',
+  ec: 'teal',
+  ee: 'saffron',
+  me: 'copper',
+  ce: 'slate',
+  quant: 'ocean',
+  reasoning: 'indigo',
+  english: 'teal',
+  gk: 'saffron',
+  gs: 'copper',
+  polity: 'cobalt',
+  history: 'copper',
+  geography: 'pine',
+  economy: 'emerald',
+  law: 'garnet',
+  commerce: 'pine',
+  other: 'slate',
 }
-/** Theme id for a chapter: exams with a fixed exam-level theme keep it across every chapter; otherwise walk the subject family. */
+/** Theme id for a chapter: fixed exam-level theme if set, otherwise fixed per-subject signature palette. */
 export const themeFor = (subject, chapterNo = 0, exam = 'jee_main') => {
   if (EXAM_THEME[exam]) return EXAM_THEME[exam]
-  const f = FAMILY[subject] ?? FAMILY.other
-  return f[chapterNo ? (chapterNo - 1) % f.length : 0]
+  return SUBJECT_PALETTE[subject] ?? SUBJECT_PALETTE.other
 }
 export const themeVars = (id) => {
   const t = THEMES[id]
