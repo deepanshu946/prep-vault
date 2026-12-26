@@ -42,7 +42,8 @@ Q = [
  ["15 min","30 min","45 min","90 min"],1,
  "0.05 → 0.40 is an 8-fold increase = 2³, so three doublings in 90 min: 30 min each."),
 ]
-qs = [{"id": f"orig-tifr-{k}", "subject": t.split('/')[0], "chapter": t.split('/')[1], "subtopic": t.split('/')[2], "exam_tags": ALL,
+qs = [{"id": f"orig-tifr-{k}", "subject": t.split('/')[0], "chapter": t.split('/')[1], "subtopic": t.split('/')[2],
+       "exam_tags": [x for x in ALL if not (k == "diffusion-time" and x == "gate_xl")],
        "type": "mcq", "stem": stem, "options": opts, "answer": a, "solution": sol, "images": [], "reviewed": False}
       for k, t, stem, opts, a, sol in Q]
 doc = {"meta": {"kind": "original", "source": "Original TIFR-style questions (drafted by Claude)", "source_url": "n/a", "license": "Original content of this site",

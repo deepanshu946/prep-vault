@@ -557,6 +557,28 @@
   ],
   "status": "live"
  },
+ "web_indiabix_gate_xl": {
+  "kind": "web_bank",
+  "name": "IndiaBIX · GATE XL General Aptitude",
+  "paper_url": "https://www.indiabix.com/aptitude/questions-and-answers/",
+  "license": "Questions from IndiaBIX aptitude/reasoning/verbal pages (per-question source_url); answer key and explanation as published there; excludes past-paper pages",
+  "builder": "tools/papers/bank_web_indiabix_gate_xl.py",
+  "files": [
+   "bank/web_indiabix/gate_xl.json"
+  ],
+  "status": "live"
+ },
+ "orig_gate_xl_curated": {
+  "kind": "original",
+  "name": "Original · GATE XL curated gap bank",
+  "paper_url": "n/a",
+  "license": "Original content of this site",
+  "builder": "tools/papers/bank_gate_xl_curated.py",
+  "files": [
+   "bank/original/gate_xl_curated.json"
+  ],
+  "status": "live"
+ },
  "web_tifr": {
   "kind": "web_bank",
   "name": "TIFR GS Part A practice questions (EduRev, IndiaBIX, EasyBiologyClass)",

@@ -499,6 +499,96 @@ def _law_final(exam, tagged):
     return out
 
 
+def _gate_xl_final(tagged):
+    """GATE XL: restrict to the 27 official syllabus chapters, apply quality gates + Helium audit manifest (if present), and balance chapters."""
+    syl_chs = {c for sec in TAX["exam_syllabus"]["gate_xl"]["sections"] for c in sec["chapters"]}
+    audit_path = REPO / "tools/papers/data/gate_xl_audit.json"
+    audit = json.loads(audit_path.read_text()) if audit_path.exists() else {}
+    margin = lambda e: e[2].get("_margin", 9.0)
+
+    def ok(e):
+        si, k, q, t = e
+        ch = t.rsplit("/", 1)[0]
+        if ch not in syl_chs:
+            return False
+        o = {x.strip().lower() for x in q["options"]}
+        if len(q["options"]) < 4 or o <= {"true", "false"}:
+            return False
+        if len(_IMG_MD.sub("", q["stem"]).strip()) < 25:
+            return False
+        if _PYQ_YEAR.search(q["stem"] + " " + " ".join(q["options"])):
+            return False
+        if _dangling(t, q):
+            return False
+        if si != "ebc" and len(q.get("explanation", "").strip()) < 20 and not audit:
+            # Prefer questions with explanations, but allow ebc (which has no explanations)
+            pass
+        return True
+
+    good = []
+    dropped_audit = 0
+    retagged_audit = 0
+    skipped_unaudited = 0
+    for e in tagged:
+        si, k, q, t = e
+        qid = _qid("gate_xl", si, k)
+        if audit:
+            if qid not in audit:
+                skipped_unaudited += 1
+                continue
+            act = audit[qid]
+            if act.get("action") == "DROP":
+                dropped_audit += 1
+                continue
+            if act.get("action") == "RETAG" and act.get("chapter"):
+                new_ch = act["chapter"]
+                if new_ch in syl_chs:
+                    sub, ch_id = new_ch.split("/")
+                    subt = _first_sub(sub, ch_id)
+                    if subt:
+                        t = f"{sub}/{ch_id}/{subt}"
+                        e = (si, k, q, t)
+                        retagged_audit += 1
+        if ok(e):
+            good.append(e)
+
+    print(f"gate_xl: {len(tagged)} -> {len(good)} after quality/syllabus filter (audit dropped={dropped_audit}, retagged={retagged_audit}, unaudited={skipped_unaudited})", file=sys.stderr)
+
+    if audit:
+        print(f"gate_xl: keeping all {len(good)} audited questions", file=sys.stderr)
+        return good
+
+    # Balance per section: XL0 chem (~800), GA (~350), XL1-XL5 bio (~2000)
+    secs = {s["id"]: set(s["chapters"]) for s in TAX["exam_syllabus"]["gate_xl"]["sections"]}
+    sec_budget = {"ga": 350, "xl0": 800}
+    bio_chs = {c for sid, chs in secs.items() if sid not in ("ga", "xl0") for c in chs}
+
+    out = []
+    used_chs = set()
+    for sid, b in sec_budget.items():
+        by_ch = {}
+        for e in good:
+            ch = e[3].rsplit("/", 1)[0]
+            if ch in secs[sid]:
+                by_ch.setdefault(ch, []).append(e)
+        used_chs |= set(by_ch)
+        quota = _waterfill({k: len(v) for k, v in by_ch.items()}, b)
+        for k, v in by_ch.items():
+            out += _order(v, quota[k], lambda e: e[0], lambda e: e[2].get("explanation", ""), margin)
+
+    by_ch_bio = {}
+    for e in good:
+        ch = e[3].rsplit("/", 1)[0]
+        if ch in bio_chs and ch not in used_chs:
+            by_ch_bio.setdefault(ch, []).append(e)
+    quota_bio = _waterfill({k: len(v) for k, v in by_ch_bio.items()}, 2000)
+    for k, v in by_ch_bio.items():
+        out += _order(v, quota_bio[k], lambda e: e[0], lambda e: e[2].get("explanation", ""), margin)
+
+    print(f"gate_xl: final balanced {len(out)} questions across {len(used_chs) + len(by_ch_bio)} chapters", file=sys.stderr)
+    return out
+
+
 def _tifr_final(tagged):
     secs = {s["id"]: set(s["chapters"]) for s in TAX["exam_syllabus"]["tifr"]["sections"]}
     margin = lambda e: e[2].get("_margin", 0.0)
@@ -676,6 +766,8 @@ def select(exam):
         tagged = _ssc_final(exam, tagged, prev)
     if exam == "tifr":
         tagged = _tifr_final(tagged)
+    if exam == "gate_xl":
+        tagged = _gate_xl_final(tagged)
     if exam in LAW:
         tagged = _law_final(exam, tagged)
     if exam in RRB:
