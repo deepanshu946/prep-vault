@@ -63,14 +63,20 @@ for (const EXAM of exams) {
     fs.rmSync(path.join(dir, `${slug}.pdf`), { force: true }); fs.rmSync(path.join(dir, `${slug}-pages.zip`), { force: true })
     fs.rmSync(imgs, { recursive: true, force: true }); fs.mkdirSync(imgs, { recursive: true })
     fs.copyFileSync(pdfPath, pdf)
-    execFileSync('pdftoppm', ['-r', '110', '-jpeg', '-jpegopt', 'quality=82', pdfPath, path.join(imgs, 'p')])
+    execFileSync('pdftoppm', ['-r', '180', '-png', pdfPath, path.join(imgs, 'p')])
+    const pngs = fs.readdirSync(imgs).filter((f) => /^p-\d+\.png$/.test(f)).sort((a, c) => parseInt(a.slice(2)) - parseInt(c.slice(2)))
+    for (const f of pngs) {
+      const png = path.join(imgs, f), webp = path.join(imgs, f.replace(/\.png$/, '.webp'))
+      execFileSync('cwebp', ['-quiet', '-q', '80', png, '-o', webp])
+      fs.rmSync(png, { force: true })
+    }
     execFileSync('pdftoppm', ['-r', '36', '-jpeg', '-jpegopt', 'quality=72', '-f', '1', '-l', '1', '-singlefile', pdfPath, path.join(imgs, 'thumb')])
-    const files = fs.readdirSync(imgs).filter((f) => /^p-\d+\.jpg$/.test(f)).sort((a, c) => parseInt(a.slice(2)) - parseInt(c.slice(2)))
+    const files = fs.readdirSync(imgs).filter((f) => /^p-\d+\.webp$/.test(f)).sort((a, c) => parseInt(a.slice(2)) - parseInt(c.slice(2)))
     const zip = path.join(dir, `${nice}-pages.zip`)
     fs.rmSync(zip, { force: true })
     // inside the zip every image carries the chapter name, so a folder of pages from several chapters stays sorted
     const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'sheet-'))
-    const staged = files.map((f) => { const to = path.join(stage, `${readableName(sheet.meta)} - page ${parseInt(f.slice(2))}.jpg`); fs.copyFileSync(path.join(imgs, f), to); return to })
+    const staged = files.map((f) => { const to = path.join(stage, `${readableName(sheet.meta)} - page ${parseInt(f.slice(2))}${path.extname(f)}`); fs.copyFileSync(path.join(imgs, f), to); return to })
     execFileSync('zip', ['-qj', zip, ...staged])
     fs.rmSync(stage, { recursive: true })
 

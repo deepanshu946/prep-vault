@@ -97,9 +97,21 @@ export function LearnHub() {
 
       {!ready && (
         <div className="card learn-empty">
-          <h3>{name} sheets are on the way</h3>
-          <p className="muted">We're writing the cheat sheets chapter by chapter, and each one appears below on its own as soon as it is ready. {sections.length ? 'The chapters we are covering are listed here.' : ''} {d.withSheets.length ? <>Ready now: {d.withSheets.map((e, i) => <span key={e}>{i ? ', ' : ''}<Link to={`/learn/${e}`}>{shortName(tax, e)}</Link></span>)}.</> : ''}</p>
-          <div className="row"><Link className="btn primary" to={`/practice/${exam}`}>Practice {name} meanwhile</Link></div>
+          <div className="le-head">
+            <div>
+              <h3>{name} sheets are on the way</h3>
+              <p className="muted">We're publishing chapters one by one.{sections.length ? ' Browse the syllabus below or practice meanwhile.' : ''}</p>
+            </div>
+            <Link className="btn primary le-cta" to={`/practice/${exam}`}>Practice {name} →</Link>
+          </div>
+          {d.withSheets.length > 0 && (
+            <div className="le-ready">
+              <span className="eyebrow">Ready now</span>
+              <div className="le-chips">
+                {d.withSheets.map((e) => <Link key={e} className="chip" to={`/learn/${e}`}>{shortName(tax, e)}</Link>)}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
