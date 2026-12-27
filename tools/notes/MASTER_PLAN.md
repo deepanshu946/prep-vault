@@ -111,18 +111,25 @@ Before writing *any* sheet, create a **Chapter Research Dossier** under `content
    - Catches: formula line-wrapping, formula horizontal overflow, page footer overflow, horizontal page overflow, SVG `<text>` clipping outside `viewBox`, pairwise `<text>` overlaps, raw ASCII math (`^`, `_`, `$`) in SVGs, missing plot axes, and unrendered LaTeX.
    - **Rule**: Fix all Layer-1 WARNs before invoking any verifier agent.
 
-2. **Layer 2 — Single-Call Python Accuracy Check (Low Cost)**
-   - For quantitative/STEM chapters, run one focused check that recomputes every worked example, constant, unit, and limiting case in Python. (Skip for purely descriptive non-numeric theory chapters.)
+2. **Layer 2 — Automated Dossier, Structure & Python Math Checker (0 LLM Tokens)**
+   - Runs automatically inside `build_sheet.mjs` via `tools/notes/layer2_check.mjs` (skip only with `--no-layer2`).
+   - Checks:
+     1. **Dossier-to-sheet coverage**: verifies headings from `content/learn/research/<exam>/...` are matched in the rendered sheet text.
+     2. **Revision depth & structure**: counts non-logo SVG diagrams, worked examples (`.ex`), `PATTERN`, `MAP`, checklist, page depth, empty SVGs, and duplicate SVG element IDs.
+     3. **HTML/text sanity**: catches accidental `undefined`, `NaN`, `{{TOKEN}}`, or `TODO`/`TBD`/`FIXME`.
+     4. **Companion Python assertion check**: automatically executes `tools/notes/checks/<exam>-<subject>-<chapter>.py` if present (recompute worked examples, units, limiting cases, and balanced equations with `sympy`/`numpy`/`chemcheck.py`).
+   - **Rule**: Fix all Layer-2 WARNs before invoking Layer 3.
 
-3. **Layer 3 — Token-Lean Visual + Domain Verifier Agent**
+3. **Layer 3 — Contact-Sheet Visual + Domain Verifier Agent (70–85% Fewer Vision Tokens)**
+   - `build_sheet.mjs` automatically runs `tools/notes/make_contact_sheet.py`, which performs a **0-token pixel pre-filter** (near-blank pages, large empty bottom bands, edge-ink clipping) and stitches all rendered pages into 2–3 labeled JPEG contact sheets (`tools/notes/out/<name>-grid-K.jpg`, 2×2 or 3×2 tiles).
    - Invoke one verifier subagent with:
      - The Research Dossier path + the generated sheet `.mjs` path
-     - **Medium-DPI PNGs** (`--dpi 75`) of all rendered pages in a single batched pass
+     - The **compact contact-sheet grids** (`-grid-K.jpg`) instead of 10–14 separate full-page PNGs
    - Verifier checks:
      1. **Completeness**: Every dossier concept/formula/diagram is present.
      2. **Scientific & Diagram Accuracy**: Axes, arrows, FBD directions, chemical valencies, biological structures, and callout labels are 100% accurate.
      3. **Visual Polish**: Balanced pages, legible formulas, zero cramped text, clean shaded equations.
-   - *Token optimization*: Only request high-DPI (`--dpi 150`) crops of specific diagrams/pages if something looks borderline at 75 DPI. Loop fixes → rebuild → re-verify until **0 issues** remain.
+   - *Exception-only zoom*: Only open individual full-page PNGs (`-p-N.png`) or re-render a `--dpi 150` crop for specific diagrams/pages that look ambiguous on the contact sheet. Loop fixes → rebuild → re-verify until **0 issues** remain.
 
 ---
 

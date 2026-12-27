@@ -1,16 +1,21 @@
-// Build one chapter sheet and check it:   node tools/notes/build_sheet.mjs phy/kinematics [--exam jee_main] [--theme plum] [--dpi 80]
-// Writes tools/notes/out/[<exam>-]<subject>-<chapter>.{html,pdf} and -p-N.png (read the PNGs: that is the visual check).
-// Prints a report: page count, formula cards, sections with pages, per-page fill, and WARN lines for text that would be cut off.
+// Build one chapter sheet and check it:   node tools/notes/build_sheet.mjs phy/kinematics [--exam jee_main] [--theme plum] [--dpi 80] [--no-layer2] [--no-grid]
+// Writes tools/notes/out/[<exam>-]<subject>-<chapter>.{html,pdf}, -p-N.png, and -grid-K.jpg (contact sheets for cheap Layer-3 visual QA).
+// Prints a report: page count, formula cards, sections with pages, per-page fill, Layer-1 DOM/SVG lint, Layer-2 coverage/depth/Python check, and Layer-3 pixel pre-filter.
+import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { writeHtml, printPdf, dumpDom, OUT as out } from './render.mjs'
 import { LINT_PROBE } from './lint_sheet.mjs'
+import { runLayer2Checks } from './layer2_check.mjs'
 
+const PY = fs.existsSync('/opt/homebrew/bin/python3') ? '/opt/homebrew/bin/python3' : (fs.existsSync('/opt/anaconda3/bin/python3') ? '/opt/anaconda3/bin/python3' : 'python3')
 const args = process.argv.slice(2)
 const flag = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d)
 const exam = flag('--exam', 'jee_main')
+const skipLayer2 = args.includes('--no-layer2')
+const skipGrid = args.includes('--no-grid')
 const id = args.find((a, i) => !a.startsWith('--') && a.includes('/') && !args[i - 1]?.startsWith('--'))
-if (!id) { console.error('usage: node tools/notes/build_sheet.mjs <subject>/<chapter> [--exam id] [--theme id] [--dpi n]'); process.exit(2) }
+if (!id) { console.error('usage: node tools/notes/build_sheet.mjs <subject>/<chapter> [--exam id] [--theme id] [--dpi n] [--no-layer2] [--no-grid]'); process.exit(2) }
 
 // measuring script: for each content page, how far down the content reaches versus where the footer starts
 const probe = `<script>document.fonts.ready.then(function(){var r=[].map.call(document.querySelectorAll('.page'),function(p,i){var f=p.querySelector('.pf'),lim=f.offsetTop-4,used=0;[].forEach.call(p.children,function(e){if(e.classList.contains('pf')||e.classList.contains('topbar'))return;used=Math.max(used,e.offsetTop+e.offsetHeight)});var bx=0,nb=0;[].forEach.call(p.querySelectorAll('.box'),function(e){bx+=e.offsetHeight;nb++});var ex=p.querySelectorAll('.def,.steps,.der,.vs,.pts').length;return{page:i+2,limit:lim,used:used,top:p.querySelector('.topbar').offsetHeight,box:bx,nbox:nb,aids:ex}});document.body.setAttribute('data-m',JSON.stringify(r))})</script>`
@@ -54,4 +59,30 @@ if (lintIssues.length) {
 } else {
   console.log('Layer-1 DOM/SVG Linter: PASS (0 issues)')
 }
-console.log(warn ? `\n${warn} warning(s). Fix, rebuild, then read every PNG: ${out}/${name}-p-N.png` : `\nOK. Now read every PNG: ${out}/${name}-p-N.png`)
+
+if (!skipLayer2) {
+  const l2 = runLayer2Checks({ exam, id, name, htmlPath, pdfPages, sections: b.sections })
+  console.log(`\nLayer-2 Deterministic Checker: ${l2.info.join(' | ')}`)
+  if (l2.issues.length) {
+    for (const it of l2.issues) W(`[${it.type}] ${it.msg}`)
+  } else {
+    console.log('Layer-2 Deterministic Checker: PASS (0 issues)')
+  }
+}
+
+let gridHint = `${out}/${name}-p-N.png`
+if (!skipGrid) {
+  try {
+    const gridOut = execFileSync(PY, [path.join(path.dirname(new URL(import.meta.url).pathname), 'make_contact_sheet.py'), '--dir', out, '--name', name], { encoding: 'utf8' }).trim()
+    console.log('\nLayer-3 Pre-filter & Contact Sheets:')
+    for (const line of gridOut.split('\n')) {
+      if (line.startsWith('PIXEL_WARN ')) W(`[l3-pixel] ${line.slice(11)}`)
+      else console.log(line)
+    }
+    gridHint = `${out}/${name}-grid-K.jpg (zoom to -p-N.png only if a tile looks ambiguous)`
+  } catch (e) {
+    W(`[l3-grid] Contact sheet generation failed: ${(e.stderr || e.message || '').trim()}`)
+  }
+}
+
+console.log(warn ? `\n${warn} warning(s). Fix Layers 1-2 first, then inspect: ${gridHint}` : `\nOK (Layers 1-2 clean). Inspect contact sheets: ${gridHint}`)
