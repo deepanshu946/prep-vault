@@ -27,7 +27,7 @@ const sitemap = []
 const page = (urlPath, html, lastmod) => { write(urlPath === '/' ? 'index.html' : `${urlPath.slice(1)}/index.html`, html); sitemap.push({ path: urlPath, lastmod }) }
 
 // src/lib/faq.ts reads its numbers from paywall.ts, which Node cannot import on its own; Vite's loader can.
-const vite = await createServer({ root: ROOT, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom', configFile: false })
+const vite = await createServer({ root: ROOT, logLevel: 'error', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', configFile: false })
 const { FAQ } = await vite.ssrLoadModule('/src/lib/faq.ts')
 const { BUSINESS } = await vite.ssrLoadModule('/src/lib/business.ts')
 const { TRIAL_DAYS } = await vite.ssrLoadModule('/src/lib/paywall.ts')
