@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process'
 import { writeHtml, printPdf, readableName, HERE } from './render.mjs'
 import { THEMES } from './themes.mjs'
 import { allChapters, resolveSheetPath } from './sheetlib.mjs'
+import { splitLearnIndex } from './split_learn_index.mjs'
 
 const flag = (n, d) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d)
 const exams = flag('--exam', 'jee_main').split(',')
@@ -88,4 +89,5 @@ for (const EXAM of exams) {
   console.log(`prepared ${EXAM}: ${Object.keys(manifest.exams[EXAM].sheets).length} sheets`)
 }
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 1) + '\n')
-console.log(`wrote ${rel(manifestPath)}`)
+const split = splitLearnIndex(pub)
+console.log(`wrote ${rel(manifestPath)} + summary.json (${(split.summaryBytes / 1024).toFixed(1)} KB) + ${split.exams} per-exam indexes (max ${(split.maxExamBytes / 1024).toFixed(1)} KB)`)

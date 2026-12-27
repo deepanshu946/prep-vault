@@ -16,7 +16,7 @@ import { FREE_MOCKS_PER_EXAM, UNLOCK_PRICE_INR, freeMockFiles, onTrial, trialDay
 import { examPhase, loadExamInfo, loadExamsCatalog, nextEvent, type ExamInfo } from '../lib/exams'
 import { PHASE } from '../lib/examView'
 import { examFacts, weightage } from '../lib/examFacts'
-import { fetchLearn } from '../lib/learn'
+import { fetchLearnSummary } from '../lib/learn'
 import { useAnalysisExams } from '../lib/analysisLinks'
 import { FALLBACK, FIELD, readPrepFocus, savePrepFocus, type PrepFocus } from '../lib/examPickerData'
 import { dueByChapter, inExam, revisionQueue } from '../lib/revision'
@@ -297,8 +297,8 @@ function FocusHome() {
     setPrepStage(readPrepFocus(exam))
     if (!exam) return
     setLearnCount(0)
-    fetchLearn()
-      .then((m) => setLearnCount(Object.keys(m.exams[exam]?.sheets ?? {}).length))
+    fetchLearnSummary()
+      .then((m) => setLearnCount(m.exams[exam]?.count ?? 0))
       .catch(() => setLearnCount(0))
   }, [exam])
 

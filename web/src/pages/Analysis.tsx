@@ -9,7 +9,7 @@ import { useReveal } from '../lib/useInView'
 import { ErrorState, Loading, shortName } from '../components/ui'
 import { ShareCard } from '../components/ShareCard'
 import { get } from '../lib/content'
-import { fetchLearn } from '../lib/learn'
+import { fetchLearnExam } from '../lib/learn'
 import {
   TIER_LABEL, breadth, chapterRows, examMatches, insightCards, papersIn, pareto, subjectShares, subjectsVary, subtopicRows, subtopicYears, topSubtopics, years,
   type AnalysisDoc, type AnalysisIndex, type ChapterRow, type Tier,
@@ -361,7 +361,7 @@ export function AnalysisChapter() {
   const { doc, rows, err, retry } = useAnalysisDoc(exam)
   const key = `${subject}/${chapter}`
   const [sheet, setSheet] = useState(false)
-  useEffect(() => { if (exam) fetchLearn().then((m) => setSheet(!!m.exams[exam]?.sheets[key])).catch(() => setSheet(false)) }, [exam, key])
+  useEffect(() => { if (exam) fetchLearnExam(exam).then((m) => setSheet(!!m.sheets[key])).catch(() => setSheet(false)) }, [exam, key])
   const row = rows.find((r) => r.key === key)
   useTitle(row ? `${row.name} · ${shortName(index?.taxonomy, exam ?? '')} analysis` : 'Analysis')
   if (err) return <ErrorState title="No analysis for this exam yet" message="Either it isn't ready or the connection dropped." onRetry={retry} />

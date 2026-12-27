@@ -8,36 +8,46 @@ import { useTitle } from '../lib/useTitle'
 import { useActiveExam, useApp, useFocus } from '../state'
 import { ErrorState, Loading, examSections, shortName } from '../components/ui'
 import { ShareCard } from '../components/ShareCard'
-import { chapterMatch, examNeighbours, fetchLearn, fmtBytes, learnSections, learnUrl, neighbours, readResume, saveResume, sheetFileName, type LearnChapter, type LearnManifest, type LearnSection } from '../lib/learn'
+import { chapterMatch, examNeighbours, fetchLearnExam, fetchLearnSummary, fmtBytes, learnSections, learnUrl, neighbours, readResume, saveResume, sheetFileName, type LearnChapter, type LearnSection, type LearnSheet, type LearnSummary } from '../lib/learn'
 
 const SheetReader = lazy(() => import('../components/SheetReader'))
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-function useManifest() {
-  const [m, setM] = useState<LearnManifest | null>(null), [err, setErr] = useState(false), [tries, setTries] = useState(0)
-  useEffect(() => {
-    let live = true
-    setErr(false)
-    fetchLearn().then((x) => { if (live) setM(x) }).catch(() => { if (live) setErr(true) })
-    return () => { live = false }
-  }, [tries])
-  return { m, err, retry: () => setTries((n) => n + 1) }
-}
-
-/** Which exam is shown, the syllabus sections of its chapters, and which chapters have a sheet. Follows the focus exam like Practice and Mocks. */
 function useLearnData(param?: string) {
   const { index } = useApp()
   const active = useActiveExam(), picked = useFocus()
-  const { m, err, retry } = useManifest()
+  const [summary, setSummary] = useState<LearnSummary | null>(null), [err, setErr] = useState(false), [tries, setTries] = useState(0)
+  const [sheets, setSheets] = useState<Record<string, LearnSheet>>({})
+  const [sheetsReady, setSheetsReady] = useState(false)
   const tax = index?.taxonomy
-  const withSheets = m && tax ? Object.keys(m.exams).filter((e) => e in tax.exams && Object.keys(m.exams[e].sheets).length) : []
+
+  useEffect(() => {
+    let live = true
+    setErr(false)
+    fetchLearnSummary().then((x) => { if (live) setSummary(x) }).catch(() => { if (live) setErr(true) })
+    return () => { live = false }
+  }, [tries])
+
+  const withSheets = summary && tax ? Object.keys(summary.exams).filter((e) => e in tax.exams && summary.exams[e].count > 0) : []
   // tabs: the student's own exams plus any exam that has sheets (useTargets would list every exam for a visitor who has picked none)
   const chips = tax ? [...new Set([...picked, ...withSheets])].filter((e) => e in tax.exams) : []
-  const exam = !tax ? null : param ? (param in tax.exams ? param : null) : active && chips.includes(active) ? active : withSheets[0] ?? chips[0] ?? null
-  const sheets = (exam && m?.exams[exam]?.sheets) || {}
-  const sections = useMemo(() => (tax && exam ? learnSections(examSections(tax, exam), sheets) : []), [tax, exam, m]) // eslint-disable-line react-hooks/exhaustive-deps
-  return { tax, m, err, retry, exam, chips, sections, withSheets }
+  const exam = !tax || !summary ? null : param ? (param in tax.exams ? param : null) : active && chips.includes(active) ? active : withSheets[0] ?? chips[0] ?? null
+  const hasExam = !!(exam && summary?.exams[exam]?.count)
+
+  useEffect(() => {
+    if (!exam) return
+    if (!hasExam) { setSheets({}); setSheetsReady(true); return }
+    let live = true
+    setSheetsReady(false); setErr(false)
+    fetchLearnExam(exam)
+      .then((x) => { if (live) { setSheets(x.sheets); setSheetsReady(true) } })
+      .catch(() => { if (live) setErr(true) })
+    return () => { live = false }
+  }, [exam, hasExam, tries])
+
+  const sections = useMemo(() => (tax && exam && sheetsReady ? learnSections(examSections(tax, exam), sheets) : []), [tax, exam, sheets, sheetsReady])
+  return { tax, summary, sheetsReady, sheets, err, retry: () => setTries((n) => n + 1), exam, chips, sections, withSheets }
 }
 
 /** /learn and /learn/:exam: every chapter of the exam as a sheet card, ready ones open and download, the rest say they are coming. Free for everyone. */
@@ -46,10 +56,19 @@ export function LearnHub() {
   const { exam: param } = useParams()
   const d = useLearnData(param)
   const [q, setQ] = useSticky('learn:find', ''), [sec, setSec] = useSticky('learn:section', ''), [resume] = useState(readResume)
+  const [resumeSheet, setResumeSheet] = useState<LearnSheet | null>(null)
+  useEffect(() => {
+    if (!resume || !d.summary?.exams[resume.exam]?.count) { setResumeSheet(null); return }
+    const key = `${resume.subject}/${resume.chapter}`
+    if (resume.exam === d.exam && d.sheetsReady) { setResumeSheet(d.sheets[key] ?? null); return }
+    let live = true
+    fetchLearnExam(resume.exam).then((x) => { if (live) setResumeSheet(x.sheets[key] ?? null) }).catch(() => { if (live) setResumeSheet(null) })
+    return () => { live = false }
+  }, [resume, d.summary, d.exam, d.sheets, d.sheetsReady])
   if (d.err) return <ErrorState title="The cheat sheets didn't load" message="Check your connection and try again." onRetry={d.retry} />
-  if (!d.tax || !d.m) return <Loading what="Loading cheat sheets" />
+  if (!d.tax || !d.summary || (d.exam && !d.sheetsReady)) return <Loading what="Loading cheat sheets" />
   if (!d.exam) return <ErrorState title="We couldn't find that exam" message="Pick an exam from the list on the Learn page." home />
-  const { tax, m, exam, sections } = d
+  const { tax, exam, sections } = d
   const name = shortName(tax, exam)
   const manySmall = sections.length > 4 && sections.every((s) => s.chapters.length <= 4)
   const showAll = manySmall && (!sec || sec === 'all')
@@ -86,8 +105,8 @@ export function LearnHub() {
 
       {sections.length > 0 && (
         <>
-          {resume && resume.exam in tax.exams && m.exams[resume.exam]?.sheets[`${resume.subject}/${resume.chapter}`] && (() => {
-            const rs = m.exams[resume.exam].sheets[`${resume.subject}/${resume.chapter}`], pg = Math.min(resume.page, rs.pages)
+          {resume && resume.exam in tax.exams && resumeSheet && (() => {
+            const rs = resumeSheet, pg = Math.min(resume.page, rs.pages)
             return (
               <Link className="card learn-resume" to={`/learn/${resume.exam}/${resume.subject}/${resume.chapter}${pg > 1 ? `?p=${pg}` : ''}`}>
                 <img src={learnUrl(rs.thumb)} alt="" width="44" height="62" />
@@ -171,7 +190,7 @@ export function LearnView() {
   useEffect(() => { if (sheet) saveResume({ exam: ex, subject, chapter, page: Math.min(page + 1, sheet.pages) }) }, [sheet, ex, subject, chapter, page])
 
   if (d.err) return <ErrorState title="The cheat sheet didn't load" message="Check your connection and try again." onRetry={d.retry} />
-  if (!d.tax || !d.m) return <Loading what="Loading the cheat sheet" />
+  if (!d.tax || !d.summary || (d.exam && !d.sheetsReady)) return <Loading what="Loading the cheat sheet" />
   if (!d.exam || !section || !ch) return <ErrorState title="We couldn't find that chapter" message="The link may be old. Browse the cheat sheets from the Learn page." home />
   if (!sheet) return (
     <div className="grid" style={{ gap: 14 }}>
@@ -199,7 +218,7 @@ export function LearnView() {
 
       <Suspense fallback={<Loading what="Opening the sheet" />}>
         <SheetReader
-          key={ch.key} pdf={learnUrl(sheet.pdf)} title={ch.name} subtitle={`${name} · ${section.name}`} fileName={pdfName} backTo={`/learn/${d.exam}`}
+          key={ch.key} pdf={learnUrl(sheet.pdf)} images={sheet.images.map(learnUrl)} title={ch.name} subtitle={`${name} · ${section.name}`} fileName={pdfName} backTo={`/learn/${d.exam}`}
           topics={sheet.topics} page={page} onPage={go}
           side={(
             <>

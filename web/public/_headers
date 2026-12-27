@@ -30,9 +30,15 @@
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 # Learn tab cheat sheets (tools/notes/publish_web.mjs): static PDFs and page images that change only when a sheet is re-published.
-# Cached for an hour and refreshed in the background; the manifest revalidates so a new sheet shows up at once.
+# Cached hard for a day and refreshed in the background; manifests revalidate so a new sheet shows up quickly.
 /learn/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/learn/summary.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  X-Robots-Tag: noindex
+/learn/index/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  X-Robots-Tag: noindex
 /learn/index.json
   Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: noindex

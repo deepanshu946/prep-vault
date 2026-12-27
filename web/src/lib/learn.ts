@@ -12,15 +12,42 @@ export interface LearnSheet {
   images: string[]; thumb: string
 }
 export interface LearnManifest { version: number; exams: Record<string, { sheets: Record<string, LearnSheet> }> }
+export interface LearnSummary { version: number; exams: Record<string, { count: number }> }
+export interface LearnExamManifest { version: number; exam: string; sheets: Record<string, LearnSheet> }
 
 export interface LearnChapter { key: string; subject: string; id: string; name: string; no: number; sheet?: LearnSheet }
 export interface LearnSection { id: string; name: string; chapters: LearnChapter[]; ready: number }
 
-/** Files live under /learn/ on the site itself (static, same origin, so the download attribute works). */
-export const learnUrl = (path: string) => `/learn/${encodeURI(path)}`
+const BASE = String((import.meta as { env?: Record<string, string | undefined> }).env?.VITE_LEARN_BASE ?? '').replace(/\/$/, '') || '/learn'
 
+/** Files live under /learn/ locally, or on Cloudflare R2 (VITE_LEARN_BASE=https://cdn.prepvault.online/learn) in production. */
+export const learnUrl = (path: string) => `${BASE}/${encodeURI(path)}`
+
+let summaryCache: Promise<LearnSummary> | null = null
+const examCache = new Map<string, Promise<LearnExamManifest>>()
 let cached: Promise<LearnManifest> | null = null
-/** The manifest is small and fetched once per visit; a failed fetch is not cached so a retry can succeed. */
+
+/** Tiny summary (~0.5 KB): exams with sheets and their counts. Failed fetches are not cached so retries succeed. */
+export function fetchLearnSummary(): Promise<LearnSummary> {
+  summaryCache ??= fetch(learnUrl('summary.json'), { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(`learn summary: ${r.status}`); return r.json() as Promise<LearnSummary> })
+    .catch((e) => { summaryCache = null; throw e })
+  return summaryCache
+}
+
+/** One exam's sheet index (~12–102 KB raw, ~3–15 KB compressed). Failed fetches are not cached so retries succeed. */
+export function fetchLearnExam(exam: string): Promise<LearnExamManifest> {
+  let p = examCache.get(exam)
+  if (!p) {
+    p = fetch(learnUrl(`index/${exam}.json`), { cache: 'no-cache' })
+      .then((r) => { if (!r.ok) throw new Error(`learn index (${exam}): ${r.status}`); return r.json() as Promise<LearnExamManifest> })
+      .catch((e) => { examCache.delete(exam); throw e })
+    examCache.set(exam, p)
+  }
+  return p
+}
+
+/** Legacy full manifest helper (kept for backwards compatibility). Prefer fetchLearnSummary / fetchLearnExam. */
 export function fetchLearn(): Promise<LearnManifest> {
   cached ??= fetch(learnUrl('index.json'), { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(`learn index: ${r.status}`); return r.json() as Promise<LearnManifest> })
