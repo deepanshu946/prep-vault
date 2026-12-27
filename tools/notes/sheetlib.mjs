@@ -24,6 +24,12 @@ export const EXAM_META = {
   gate_ec:  { exam: 'GATE EC', paper: 'Electronics & Comm. (EC)', updated: 'Dec 2026' },
   gate_ee:  { exam: 'GATE EE', paper: 'Electrical Engg. (EE)', updated: 'Dec 2026' },
   gate_me:  { exam: 'GATE ME', paper: 'Mechanical Engg. (ME)', updated: 'Dec 2026' },
+  ssc_cgl:  { exam: 'SSC CGL', paper: 'Tiers I & II', updated: 'Dec 2026' },
+  ssc_chsl: { exam: 'SSC CHSL', paper: 'Tiers I & II', updated: 'Dec 2026' },
+  ssc_cpo:  { exam: 'SSC CPO', paper: 'SI (Papers I & II)', updated: 'Dec 2026' },
+  ssc_gd:   { exam: 'SSC GD', paper: 'Constable (GD)', updated: 'Dec 2026' },
+  ssc_je:   { exam: 'SSC JE', paper: 'Junior Engineer', updated: 'Dec 2026' },
+  ssc_mts:  { exam: 'SSC MTS', paper: 'MTS & Havaldar', updated: 'Dec 2026' },
   jest:     { exam: 'JEST', paper: 'Physics', updated: 'Dec 2026' },
   tifr_ph:  { exam: 'TIFR PH', paper: 'GS Physics', updated: 'Dec 2026' },
 }
@@ -56,9 +62,10 @@ export const allChapters = (exam = 'jee_main') =>
 export function resolveSheetPath(id, exam = 'jee_main') {
   const file = `${id.replace('/', '-')}.mjs`
   const shared = SHARED_SHEET_MAP[id] ? [path.join(here, 'sheets', SHARED_SHEET_MAP[id])] : []
+  const sscShared = exam.startsWith('ssc_') ? [path.join(here, 'sheets', 'ssc', file)] : []
   const candidates = exam === 'jee_main'
     ? [path.join(here, 'sheets', file)]
-    : [path.join(here, 'sheets', exam, file), ...shared, path.join(here, 'sheets', 'msc', file), path.join(here, 'sheets', file)]
+    : [path.join(here, 'sheets', exam, file), ...sscShared, ...shared, path.join(here, 'sheets', 'msc', file), path.join(here, 'sheets', file)]
   return candidates.find((p) => fs.existsSync(p)) ?? null
 }
 
@@ -71,8 +78,8 @@ export async function loadSheet(id, exam = 'jee_main') {
   const mod = await import(sheetPath)
   const em = EXAM_META[exam] ?? { exam: outline(exam).name, paper: 'Physics', updated: 'Dec 2026' }
   const modMeta = typeof mod.metaFor === 'function' ? mod.metaFor(exam, ch) : mod.meta
-  const isReused = Boolean(SHARED_SHEET_MAP[id] && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`)))
-  const localizeExam = (s) => (typeof s === 'string' && isReused ? s.replace(/\bGATE (XL|CS|EC|EE|ME|PH)\b/g, em.exam) : s)
+  const isReused = Boolean(SHARED_SHEET_MAP[id] && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`))) || (exam.startsWith('ssc_') && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`)) && fs.existsSync(path.join(here, 'sheets', 'ssc', `${id.replace('/', '-')}.mjs`)))
+  const localizeExam = (s) => (typeof s === 'string' && isReused ? s.replace(/\b(GATE (XL|CS|EC|EE|ME|PH)|SSC (CGL|CHSL|CPO|GD|JE|MTS))\b/g, em.exam) : s)
   const rawMeta = {
     examId: exam, exam: em.exam, paper: em.paper, subject: ch.section, subjectId: subject, chapterId: chapter, chapterNo: ch.no, num: String(ch.no).padStart(2, '0'),
     title: ch.name, updated: em.updated, refs: [], ...pyqStrip(subject, chapter, exam), ...modMeta,

@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 const PY = fs.existsSync('/opt/anaconda3/bin/python3') ? '/opt/anaconda3/bin/python3' : 'python3'
 
 const SKIP_HEADING_RE = /\b(syllabus|weightage|diagram blueprint|blueprint|pyq|trend|trap|reference|textbook|checklist|worked example|dossier|overview|summary|notes?|sources?|how to use|pattern|strategy|high-yield)\b/i
-const LIGHT_SUBJECT_RE = /^(apt|ga|eng|varc|lr|di|dilr|gs|gk|verbal|reasoning)$/i
+const LIGHT_SUBJECT_RE = /^(apt|ga|eng|varc|lr|di|dilr|gs|gk|verbal|reasoning|ssc-rea|ssc-qa|ssc-eng|ssc-gs|ssc-cs|ssc-stat|ssc-fin)$/i
 const STOPWORDS = new Set([
   'the', 'and', 'for', 'with', 'from', 'into', 'over', 'under', 'that', 'this', 'your', 'their',
   'about', 'using', 'based', 'type', 'types', 'part', 'unit', 'chapter', 'topic', 'topics',

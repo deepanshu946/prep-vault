@@ -13,7 +13,7 @@ export { fig }
 export const DEF = (term, html) => `<div class="def"><span class="dt">${term}</span>${html}</div>`
 export const STEPS = (title, items) => `<div class="steps"><div class="st-t">${title}</div><ol>${items.map((i) => `<li>${i}</li>`).join('')}</ol></div>`
 export const DERIVE = (title, lines, stack = false) => `<div class="der${stack ? ' stack' : ''}"><div class="dh">${title}</div>${lines.map(([m, w]) => `<div class="dl"><span class="dm">${m}</span><span class="dw">${w}</span></div>`).join('')}</div>`
-export const VS = (a, b) => `<div class="vs">${[a, b].map((x) => `<div><h4>${x.title}</h4><ul>${x.items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`
+export const VS = (a, b, c, d) => { const fmt = (t, body) => (typeof body === 'string' ? `<div><h4>${t}</h4>${body}</div>` : `<div><h4>${t}</h4><ul>${(body ?? []).map((i) => `<li>${i}</li>`).join('')}</ul></div>`); if (typeof a === 'string') return `<div class="vs">${fmt(a, b)}${fmt(c, d)}</div>`; return `<div class="vs">${[a, b].map((x) => fmt(x?.title ?? '', x?.items ?? [])).join('')}</div>` }
 export const FIGROW = (...figs) => `<div class="figrow n${figs.length}">${figs.join('')}</div>`
 export const SPLIT = (left, right, mm = 78) => `<div class="split" style="--lw:${mm}mm">${left}<div class="col">${right}</div></div>`
 // More tip boxes, each with its own job (the shared box() has Key idea, Trap, How it is asked):

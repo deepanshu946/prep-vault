@@ -50,6 +50,16 @@ const SUBJECT_PALETTE = {
   economy: 'emerald',
   law: 'garnet',
   commerce: 'pine',
+  'ssc-rea': 'indigo',
+  'ssc-qa': 'ocean',
+  'ssc-eng': 'teal',
+  'ssc-gs': 'saffron',
+  'ssc-cs': 'cobalt',
+  'ssc-stat': 'plum',
+  'ssc-fin': 'emerald',
+  'ssc-ce': 'slate',
+  'ssc-ee': 'copper',
+  'ssc-me': 'garnet',
   other: 'slate',
 }
 const GATE_XL_SECTION_PALETTE = {

@@ -321,6 +321,37 @@ export function coverGateMe(theme, d) {
 </section>`
 }
 
+export function coverSsc(cls, theme, d, footNote) {
+  return `<section class="cover ${cls}" style="${themeVars(theme)}">
+  <div class="ssc-head">
+    <div class="ssc-top">${logo}<span class="ed">${d.exam} · ${d.paper} · Ed ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
+    <div class="ssc-hero">
+      ${d.num ? `<div class="ssc-badge"><span>CH</span><b>${d.num}</b></div>` : ''}
+      <div>
+        <div class="eyebrow">${d.exam} · ${d.subject}</div>
+        <h1 class="${titleSize(d.title)}">${d.title}</h1>
+        <div class="sub">${kindLabel(d)}</div>
+      </div>
+    </div>
+  </div>
+  <div class="ssc-body">
+    <p class="lede">${d.lede}</p>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'revision sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">${footNote}</div>
+  </div>
+</section>`
+}
+export const coverSscCgl  = (t, d) => coverSsc('cSCGL',  t, d, 'Practise this chapter with real SSC CGL past-paper questions on Prep Vault.')
+export const coverSscChsl = (t, d) => coverSsc('cSCHSL', t, d, 'Practise this chapter with real SSC CHSL past-paper questions on Prep Vault.')
+export const coverSscCpo  = (t, d) => coverSsc('cSCPO',  t, d, 'Practise this chapter with real SSC CPO past-paper questions on Prep Vault.')
+export const coverSscGd   = (t, d) => coverSsc('cSGD',   t, d, 'Practise this chapter with real SSC GD past-paper questions on Prep Vault.')
+export const coverSscJe   = (t, d) => coverSsc('cSJE',   t, d, 'Practise this chapter with real SSC JE past-paper questions on Prep Vault.')
+export const coverSscMts  = (t, d) => coverSsc('cSMTS',  t, d, 'Practise this chapter with real SSC MTS past-paper questions on Prep Vault.')
+
 export const EXAM_COVERS = {
   jee_main: coverB,
   csir_net: coverCsirNet,
@@ -330,6 +361,12 @@ export const EXAM_COVERS = {
   gate_ec: coverGateEc,
   gate_ee: coverGateEe,
   gate_me: coverGateMe,
+  ssc_cgl: coverSscCgl,
+  ssc_chsl: coverSscChsl,
+  ssc_cpo: coverSscCpo,
+  ssc_gd: coverSscGd,
+  ssc_je: coverSscJe,
+  ssc_mts: coverSscMts,
   jest: coverJest,
   tifr_ph: coverTifrPh,
 }
@@ -582,4 +619,32 @@ export const COVER_CSS = `
 .cME .how li:before{content:counter(s);display:grid;place-items:center;width:5mm;height:5mm;border-radius:1mm;background:var(--acc-2);color:#fff;font-weight:700;font-size:7.6pt;margin-bottom:1.2mm}
 .cME .how b{display:block;color:var(--ink);font-size:8.6pt;margin-bottom:.3mm}
 .cME .legend{color:var(--ink);margin-top:auto;padding-top:3mm;border-top:.25mm solid var(--line)}.cME .fine{margin-top:2.6mm;color:var(--muted)}
+
+/* SSC family shared skeleton with 6 distinct per-exam cover headers */
+.cSCGL,.cSCHSL,.cSCPO,.cSGD,.cSJE,.cSMTS{background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.ssc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6mm}
+.ssc-top .ed{font-size:8.2pt;font-weight:600;opacity:.88;letter-spacing:.03em}
+.ssc-hero{display:flex;align-items:center;gap:5.5mm}
+.ssc-badge{flex:none;width:19mm;height:20mm;border-radius:2.4mm;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ssc-badge span{font-size:6.5pt;letter-spacing:.14em;font-weight:800}.ssc-badge b{font:800 22pt/1 var(--serif);margin-top:.5mm}
+.ssc-body{flex:1;padding:9mm 14mm 10mm;display:flex;flex-direction:column}
+.ssc-body .lede{font-size:9.9pt;margin:0 0 5mm;color:var(--ink);line-height:1.45}
+.ssc-body .lh{color:var(--acc)}.ssc-body .inside li{--rule:var(--line);padding:1.35mm 0;font-size:9pt}.ssc-body .inside.c2 li{font-size:8.2pt;padding:1.15mm 0}.ssc-body .inside .n{color:var(--acc)}
+.ssc-body .how{margin:2mm 0 0}.ssc-body .how .lh{margin-bottom:2mm}.ssc-body .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.2mm;counter-reset:s}
+.ssc-body .how li{counter-increment:s;font-size:8pt;line-height:1.32;color:var(--muted)}
+.ssc-body .how li:before{content:counter(s);display:grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:7.6pt;margin-bottom:1.2mm}
+.ssc-body .how b{display:block;color:var(--ink);font-size:8.6pt;margin-bottom:.3mm}
+.ssc-body .legend{color:var(--ink);margin-top:auto;padding-top:3mm;border-top:.25mm solid var(--line)}.ssc-body .fine{margin-top:2.6mm;color:var(--muted)}
+.cSCGL .ssc-head{background:var(--acc-2);color:#fff;padding:7mm 14mm 8.5mm;border-bottom:2.4mm solid var(--tint)}
+.cSCGL .ssc-badge{background:var(--acc);border:.5mm solid var(--tint);color:#fff}.cSCGL .eyebrow{color:var(--tint);font-size:8.8pt}.cSCGL h1{font-size:34pt;color:#fff;margin:1.5mm 0 1mm}.cSCGL h1.long{font-size:26pt}.cSCGL h1.xl{font-size:22pt}.cSCGL .sub{color:rgba(255,255,255,.82)}
+.cSCHSL .ssc-head{background:var(--acc-soft);color:var(--ink);padding:7mm 14mm 8mm;border-top:2.8mm solid var(--acc);border-bottom:.5mm solid var(--tint)}
+.cSCHSL .ssc-badge{background:var(--acc-2);color:#fff}.cSCHSL .eyebrow{color:var(--acc);font-size:8.8pt}.cSCHSL h1{font-size:34pt;color:var(--acc-2);margin:1.5mm 0 1mm}.cSCHSL h1.long{font-size:26pt}.cSCHSL h1.xl{font-size:22pt}.cSCHSL .sub{color:var(--muted)}
+.cSCPO .ssc-head{background:linear-gradient(115deg,var(--acc-2) 0 65%,var(--acc) 100%);color:#fff;padding:7mm 14mm 8.5mm;border-bottom:2.2mm solid var(--tint)}
+.cSCPO .ssc-badge{background:rgba(255,255,255,.14);border:.6mm solid #fff;color:#fff;border-radius:50%}.cSCPO .eyebrow{color:var(--tint);font-size:8.8pt}.cSCPO h1{font-size:34pt;color:#fff;margin:1.5mm 0 1mm}.cSCPO h1.long{font-size:26pt}.cSCPO h1.xl{font-size:22pt}.cSCPO .sub{color:rgba(255,255,255,.84)}
+.cSGD .ssc-head{background:#fff;color:var(--ink);padding:7mm 14mm 8mm;border-left:5mm solid var(--acc-2);border-bottom:.7mm solid var(--acc)}
+.cSGD .ssc-badge{background:var(--acc);color:#fff}.cSGD .eyebrow{color:var(--acc);font-size:8.8pt}.cSGD h1{font-size:34pt;color:var(--acc-2);margin:1.5mm 0 1mm}.cSGD h1.long{font-size:26pt}.cSGD h1.xl{font-size:22pt}.cSGD .sub{color:var(--muted)}
+.cSJE .ssc-head{background:var(--acc-2);color:#fff;padding:7mm 14mm 8.5mm;border-bottom:2mm solid var(--tint);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:6mm 6mm}
+.cSJE .ssc-badge{background:rgba(255,255,255,.1);border:.5mm solid var(--tint);color:#fff}.cSJE .eyebrow{color:var(--tint);font-size:8.8pt}.cSJE h1{font-size:34pt;color:#fff;margin:1.5mm 0 1mm}.cSJE h1.long{font-size:26pt}.cSJE h1.xl{font-size:22pt}.cSJE .sub{color:rgba(255,255,255,.82)}
+.cSMTS .ssc-head{background:var(--acc-soft);color:var(--ink);padding:7mm 14mm 8mm;border-bottom:1.6mm solid var(--acc)}
+.cSMTS .ssc-badge{background:#fff;border:.7mm solid var(--acc);color:var(--acc-2)}.cSMTS .eyebrow{color:var(--acc);font-size:8.8pt}.cSMTS h1{font-size:34pt;color:var(--acc-2);margin:1.5mm 0 1mm}.cSMTS h1.long{font-size:26pt}.cSMTS h1.xl{font-size:22pt}.cSMTS .sub{color:var(--muted)}
 `
