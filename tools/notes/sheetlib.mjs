@@ -20,20 +20,45 @@ export const EXAM_META = {
   csir_net: { exam: 'CSIR NET PS', paper: 'Parts B & C', updated: 'Dec 2026' },
   gate_ph:  { exam: 'GATE PH', paper: 'Physics (PH)', updated: 'Dec 2026' },
   gate_xl:  { exam: 'GATE XL', paper: 'Life Sciences (XL)', updated: 'Dec 2026' },
+  gate_cs:  { exam: 'GATE CS', paper: 'CS & IT (CS)', updated: 'Dec 2026' },
+  gate_ec:  { exam: 'GATE EC', paper: 'Electronics & Comm. (EC)', updated: 'Dec 2026' },
+  gate_ee:  { exam: 'GATE EE', paper: 'Electrical Engg. (EE)', updated: 'Dec 2026' },
+  gate_me:  { exam: 'GATE ME', paper: 'Mechanical Engg. (ME)', updated: 'Dec 2026' },
   jest:     { exam: 'JEST', paper: 'Physics', updated: 'Dec 2026' },
   tifr_ph:  { exam: 'TIFR PH', paper: 'GS Physics', updated: 'Dec 2026' },
+}
+
+// Smart cross-exam sheet reuse map:
+// Lets exams with identical/overlapping syllabus chapters reuse one canonical sheet module
+// with ZERO builder tokens while rendering the target exam's own cover, paper title, color theme, and PYQ stats.
+const SHARED_SHEET_MAP = {
+  // General Aptitude (reused across all GATE exams from gate_xl)
+  'apt/quantitative': 'gate_xl/apt-quantitative.mjs',
+  'apt/reasoning':    'gate_xl/apt-reasoning.mjs',
+  'apt/verbal':       'gate_xl/apt-verbal.mjs',
+  // GATE EE reusing overlapping GATE EC core sheets (rendered with gate_ee cover + saffron theme)
+  'ee/ee-engineering-mathematics': 'gate_ec/ec-engineering-mathematics.mjs',
+  'ee/ee-analog-electronics':      'gate_ec/ec-analog-circuits.mjs',
+  'ee/ee-digital-electronics':     'gate_ec/ec-digital-circuits.mjs',
+  'ee/ee-electric-circuits':       'gate_ec/ec-networks.mjs',
+  'ee/ee-signals-and-systems':     'gate_ec/ec-signals-systems.mjs',
+  'ee/ee-control-systems':         'gate_ec/ec-control-systems.mjs',
+  'ee/ee-electromagnetic-fields':  'gate_ec/ec-electromagnetics.mjs',
+  // GATE ME reusing Engineering Mathematics (rendered with gate_me cover + copper theme)
+  'me/me-engineering-mathematics': 'gate_ec/ec-engineering-mathematics.mjs',
 }
 
 /** All sheet ids ('phy/kinematics') in syllabus order, with their number inside the section. */
 export const allChapters = (exam = 'jee_main') =>
   outline(exam).sections.flatMap((s) => s.chapters.map((c, i) => ({ id: `${c.subject}/${c.id}`, subject: c.subject, chapter: c.id, no: i + 1, name: c.name, section: s.name })))
 
-/** Resolve the module file for a chapter and exam (exam-specific override -> msc shared -> flat sheets/). */
+/** Resolve the module file for a chapter and exam (exam-specific override -> shared reuse map -> msc shared -> flat sheets/). */
 export function resolveSheetPath(id, exam = 'jee_main') {
   const file = `${id.replace('/', '-')}.mjs`
+  const shared = SHARED_SHEET_MAP[id] ? [path.join(here, 'sheets', SHARED_SHEET_MAP[id])] : []
   const candidates = exam === 'jee_main'
     ? [path.join(here, 'sheets', file)]
-    : [path.join(here, 'sheets', exam, file), path.join(here, 'sheets', 'msc', file), path.join(here, 'sheets', file)]
+    : [path.join(here, 'sheets', exam, file), ...shared, path.join(here, 'sheets', 'msc', file), path.join(here, 'sheets', file)]
   return candidates.find((p) => fs.existsSync(p)) ?? null
 }
 
@@ -46,10 +71,15 @@ export async function loadSheet(id, exam = 'jee_main') {
   const mod = await import(sheetPath)
   const em = EXAM_META[exam] ?? { exam: outline(exam).name, paper: 'Physics', updated: 'Dec 2026' }
   const modMeta = typeof mod.metaFor === 'function' ? mod.metaFor(exam, ch) : mod.meta
-  const meta = {
+  const isReused = Boolean(SHARED_SHEET_MAP[id] && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`)))
+  const localizeExam = (s) => (typeof s === 'string' && isReused ? s.replace(/\bGATE (XL|CS|EC|EE|ME|PH)\b/g, em.exam) : s)
+  const rawMeta = {
     examId: exam, exam: em.exam, paper: em.paper, subject: ch.section, subjectId: subject, chapterId: chapter, chapterNo: ch.no, num: String(ch.no).padStart(2, '0'),
     title: ch.name, updated: em.updated, refs: [], ...pyqStrip(subject, chapter, exam), ...modMeta,
   }
+  const meta = isReused
+    ? { ...rawMeta, lede: localizeExam(rawMeta.lede), refs: (rawMeta.refs ?? []).map(localizeExam) }
+    : rawMeta
   const theme = themeFor(subject, ch.no, exam, ch.section)
   const rawHtml = typeof mod.renderHtml === 'function' ? mod.renderHtml(exam, meta) : mod.html
   const content = mod.content ?? await paginate(rawHtml, { title: ch.name, meta, theme })

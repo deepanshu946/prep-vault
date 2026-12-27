@@ -163,6 +163,9 @@ export function runLayer2Checks({ exam, id, name, htmlPath, pdfPages, sections }
   if (!hasChecklist) {
     issues.push({ type: 'l2-structure', msg: 'Missing Last-minute checklist section' })
   }
+  if (sections.length < 4) {
+    issues.push({ type: 'l2-toc', msg: `Cover Table of Contents has only ${sections.length} entry/entries (use <h3 data-sec="..."> or h3(n, title) instead of plain <h3>)` })
+  }
   if (!isLight && pdfPages < 6) {
     issues.push({ type: 'l2-depth', msg: `Only ${pdfPages} pages (target 8-14 for STEM/Bio, 6-9 for lighter GA/aptitude units)` })
   }

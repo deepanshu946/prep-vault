@@ -14,6 +14,7 @@ Self-test:
     /opt/anaconda3/bin/python3 tools/notes/plotfig.py --self-test
 """
 import argparse
+import hashlib
 import io
 import os
 import re
@@ -48,6 +49,20 @@ def run_svgo(svg_text: str) -> str:
         return svg_text
     p = subprocess.run([svgo, '-', '-o', '-'], input=svg_text, text=True, capture_output=True)
     return p.stdout if p.returncode == 0 and p.stdout.strip() else svg_text
+
+
+def namespace_svg_ids(svg_text: str, prefix: str) -> str:
+    """Prefix every SVG id and matching url(#id)/href="#id" so multiple plots never collide in one HTML/PDF."""
+    ids = re.findall(r'\bid="([^"]+)"', svg_text)
+    if not ids:
+        return svg_text
+    # Sort longest-first to avoid partial prefix replacements (e.g., patch_1 vs patch_10)
+    for old_id in sorted(set(ids), key=len, reverse=True):
+        new_id = f'{prefix}_{old_id}'
+        svg_text = re.sub(rf'\bid="{re.escape(old_id)}"', f'id="{new_id}"', svg_text)
+        svg_text = re.sub(rf'url\(#{re.escape(old_id)}\)', f'url(#{new_id})', svg_text)
+        svg_text = re.sub(rf'((?:xlink:)?href="#){re.escape(old_id)}"', rf'\1{new_id}"', svg_text)
+    return svg_text
 
 
 class PlotCanvas:
@@ -115,7 +130,9 @@ class PlotCanvas:
         root.attrib['role'] = 'img'
         root.attrib['aria-label'] = aria_label
         root.attrib['data-kind'] = 'plot'
-        return etree.tostring(root, encoding='unicode')
+        svg_out = etree.tostring(root, encoding='unicode')
+        prefix = 'pf_' + hashlib.sha1((aria_label + svg_out[:400]).encode('utf-8')).hexdigest()[:8]
+        return namespace_svg_ids(svg_out, prefix)
 
 
 def self_test():

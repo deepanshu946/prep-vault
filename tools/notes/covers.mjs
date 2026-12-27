@@ -223,11 +223,113 @@ export function coverGateXl(theme, d) {
 </section>`
 }
 
+export function coverGateCs(theme, d) {
+  return `<section class="cover cCS" style="${themeVars(theme)}">
+  <div class="cs-head">
+    <div class="cs-top">${logo}<span class="ed">${d.exam} · ${d.paper} · Ed ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
+    <div class="cs-hero">
+      ${d.num ? `<div class="cs-tag"><span>MOD</span><b>${d.num}</b></div>` : ''}
+      <div>
+        <div class="eyebrow">${d.exam} // ${d.subject}</div>
+        <h1 class="${titleSize(d.title)}">${d.title}</h1>
+        <div class="sub">${kindLabel(d)}</div>
+      </div>
+    </div>
+  </div>
+  <div class="cs-body">
+    <p class="lede">${d.lede}</p>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'revision sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real GATE CS past-paper questions on Prep Vault. Written for complete last-minute revision.</div>
+  </div>
+</section>`
+}
+
+export function coverGateEc(theme, d) {
+  return `<section class="cover cEC" style="${themeVars(theme)}">
+  <div class="ec-side">
+    <div class="ec-logo">${logo}</div>
+    <div class="ec-mid">${d.num ? `<div class="ec-num"><span>CH</span><b>${d.num}</b></div>` : ''}<div class="ec-div"></div><div class="ec-tag">${d.exam}</div><div class="ec-sub">${d.paper}</div></div>
+    <div class="ec-foot">Ed ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</div>
+  </div>
+  <div class="ec-body">
+    <div class="eyebrow">${d.exam} · ${d.subject}</div>
+    <h1 class="${titleSize(d.title)}">${d.title}</h1>
+    <div class="sub">${kindLabel(d)}</div>
+    <div class="ec-rule"></div>
+    <p class="lede">${d.lede}</p>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'revision sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real GATE EC past-paper questions on Prep Vault. Written for complete last-minute revision.</div>
+  </div>
+</section>`
+}
+
+export function coverGateEe(theme, d) {
+  return `<section class="cover cEE" style="${themeVars(theme)}">
+  <div class="ee-bar"></div>
+  <div class="ee-top">${logo}<span class="ed">${d.exam} · ${d.paper} · Edition ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
+  <div class="ee-body">
+    <div class="ee-hero">
+      <div class="ee-copy">
+        <div class="eyebrow">${d.exam} · ${d.subject}</div>
+        <h1 class="${titleSize(d.title)}">${d.title}</h1>
+        <div class="sub">${kindLabel(d)}</div>
+      </div>
+      ${d.num ? `<div class="ee-badge"><span>UNIT</span><b>${d.num}</b></div>` : ''}
+    </div>
+    <p class="lede">${d.lede}</p>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'revision sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real GATE EE past-paper questions on Prep Vault. Written for complete last-minute revision.</div>
+  </div>
+</section>`
+}
+
+export function coverGateMe(theme, d) {
+  return `<section class="cover cME" style="${themeVars(theme)}">
+  <div class="me-frame">
+    <div class="me-top">${logo}<span class="ed">${d.exam} · ${d.paper} · Edition ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
+    <div class="me-body">
+      <div class="me-head">
+        ${d.num ? `<div class="me-num"><b>${d.num}</b><span>SHEET</span></div>` : ''}
+        <div>
+          <div class="eyebrow">${d.exam} · ${d.subject}</div>
+          <h1 class="${titleSize(d.title)}">${d.title}</h1>
+          <div class="sub">${kindLabel(d)}</div>
+        </div>
+      </div>
+      <div class="me-line"></div>
+      <p class="lede">${d.lede}</p>
+      <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'revision sheet'}</div>
+      ${rows(d)}
+      ${refs(d)}
+      ${how(d)}
+      ${legend}
+      <div class="fine">Practise this ${d.kind === 'subject' ? 'subject' : 'chapter'} with real GATE ME past-paper questions on Prep Vault. Written for complete last-minute revision.</div>
+    </div>
+  </div>
+</section>`
+}
+
 export const EXAM_COVERS = {
   jee_main: coverB,
   csir_net: coverCsirNet,
   gate_ph: coverGatePh,
   gate_xl: coverGateXl,
+  gate_cs: coverGateCs,
+  gate_ec: coverGateEc,
+  gate_ee: coverGateEe,
+  gate_me: coverGateMe,
   jest: coverJest,
   tifr_ph: coverTifrPh,
 }
@@ -402,4 +504,82 @@ export const COVER_CSS = `
 .cXL .how li:before{content:counter(s);display:grid;place-items:center;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:7.8pt;margin-bottom:1.3mm}
 .cXL .how b{display:block;color:var(--ink);font-size:8.8pt;margin-bottom:.35mm}
 .cXL .legend{color:var(--ink);margin-top:auto;padding-top:3.2mm;border-top:.25mm solid var(--line)}.cXL .fine{margin-top:2.8mm;color:var(--muted)}
+
+/* GATE CS: Blueprint Header (.cCS) */
+.cCS{background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.cCS .cs-head{background:var(--acc-2);color:#fff;padding:7mm 14mm 9mm;border-bottom:2.2mm solid var(--tint);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:7mm 7mm}
+.cCS .cs-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7mm}
+.cCS .cs-top .ed{font-size:8.2pt;opacity:.88;letter-spacing:.05em}
+.cCS .cs-hero{display:flex;align-items:center;gap:5.5mm}
+.cCS .cs-tag{flex:none;width:19mm;height:20mm;border:.5mm solid var(--tint);border-radius:2.2mm;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cCS .cs-tag span{font-size:6.5pt;letter-spacing:.14em;color:var(--tint);font-weight:800}.cCS .cs-tag b{font:800 21pt/1 var(--serif);color:#fff;margin-top:.5mm}
+.cCS .eyebrow{color:var(--tint);font-size:8.8pt}.cCS h1{font-size:35pt;color:#fff;margin:1.5mm 0 1mm;line-height:1.05}
+.cCS h1.long{font-size:27pt}.cCS h1.xl{font-size:22pt}.cCS .sub{font-size:10pt;color:rgba(255,255,255,.82)}
+.cCS .cs-body{flex:1;padding:9mm 14mm 10mm;display:flex;flex-direction:column}
+.cCS .lede{font-size:9.9pt;margin:0 0 5mm;color:var(--ink);line-height:1.45}
+.cCS .lh{color:var(--acc)}.cCS .inside{margin-bottom:2mm}
+.cCS .inside li{--rule:var(--line);padding:1.4mm 0;font-size:9.1pt}.cCS .inside.c2 li{font-size:8.3pt;padding:1.15mm 0}.cCS .inside .n{color:var(--acc)}
+.cCS .how{margin:2mm 0 0}.cCS .how .lh{margin-bottom:2.2mm}.cCS .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.2mm;counter-reset:s}
+.cCS .how li{counter-increment:s;font-size:8pt;line-height:1.33;color:var(--muted)}
+.cCS .how li:before{content:counter(s);display:grid;place-items:center;width:5mm;height:5mm;border-radius:1.2mm;background:var(--acc);color:#fff;font-weight:700;font-size:7.6pt;margin-bottom:1.2mm}
+.cCS .how b{display:block;color:var(--ink);font-size:8.6pt;margin-bottom:.3mm}
+.cCS .legend{color:var(--ink);margin-top:auto;padding-top:3mm;border-top:.25mm solid var(--line)}.cCS .fine{margin-top:2.6mm;color:var(--muted)}
+
+/* GATE EC: Signal Rail (.cEC) */
+.cEC{background:var(--paper);color:var(--ink);display:flex}
+.cEC .ec-side{width:46mm;flex:none;background:var(--acc-2);color:#fff;padding:10mm 6mm 10mm;display:flex;flex-direction:column;justify-content:space-between;border-right:2mm solid var(--tint)}
+.cEC .ec-mid{margin:auto 0}.cEC .ec-num span{display:block;font-size:7.5pt;letter-spacing:.16em;color:var(--tint);font-weight:800}.cEC .ec-num b{font:800 54pt/.9 var(--serif);color:#fff}
+.cEC .ec-div{width:14mm;height:.8mm;background:var(--tint);margin:4.5mm 0}.cEC .ec-tag{font-size:10.5pt;font-weight:800;letter-spacing:.08em}.cEC .ec-sub{font-size:8.6pt;opacity:.8;margin-top:1mm}
+.cEC .ec-foot{font-size:7.4pt;opacity:.72}
+.cEC .ec-body{flex:1;min-width:0;padding:13mm 14mm 11mm 12mm;display:flex;flex-direction:column}
+.cEC .eyebrow{color:var(--acc);font-size:8.8pt}.cEC h1{font-size:35pt;color:var(--acc-2);margin:2mm 0 1.2mm;line-height:1.05}
+.cEC h1.long{font-size:27pt}.cEC h1.xl{font-size:22pt}.cEC .sub{font-size:10.2pt;color:var(--muted)}
+.cEC .ec-rule{width:28mm;height:1.1mm;background:var(--acc);margin:4.5mm 0}
+.cEC .lede{font-size:9.9pt;margin:0 0 5mm;color:var(--ink);line-height:1.45}
+.cEC .lh{color:var(--acc)}.cEC .inside li{--rule:var(--line);padding:1.4mm 0;font-size:9pt}.cEC .inside.c2 li{font-size:8.2pt;padding:1.15mm 0}.cEC .inside .n{color:var(--acc)}
+.cEC .how{margin:2mm 0 0}.cEC .how .lh{margin-bottom:2mm}.cEC .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 4mm;counter-reset:s}
+.cEC .how li{counter-increment:s;font-size:8pt;line-height:1.32;color:var(--muted);padding-left:6.2mm;position:relative}
+.cEC .how li:before{content:counter(s);position:absolute;left:0;top:.2mm;display:grid;place-items:center;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:7.4pt}
+.cEC .how b{display:inline;color:var(--ink);font-size:8.5pt;margin-right:1mm}
+.cEC .legend{color:var(--ink);margin-top:auto;padding-top:3mm;border-top:.25mm solid var(--line)}.cEC .fine{margin-top:2.6mm;color:var(--muted)}
+
+/* GATE EE: Power Grid (.cEE) */
+.cEE{background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.cEE .ee-bar{height:4mm;background:linear-gradient(90deg,var(--acc-2) 0 40%,var(--acc) 40% 78%,var(--tint) 78% 100%)}
+.cEE .ee-top{padding:5.5mm 14mm;display:flex;align-items:center;justify-content:space-between;border-bottom:.35mm solid var(--line)}
+.cEE .ee-top .ed{font-size:8.2pt;color:var(--muted);font-weight:600}
+.cEE .ee-body{flex:1;padding:9mm 14mm 10mm;display:flex;flex-direction:column}
+.cEE .ee-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:6mm;margin-bottom:5.5mm;padding-bottom:5mm;border-bottom:.5mm solid var(--tint)}
+.cEE .ee-copy{flex:1;min-width:0}
+.cEE .ee-badge{flex:none;width:21mm;height:21mm;border-radius:3mm;background:var(--acc-soft);border:.6mm solid var(--acc);color:var(--acc-2);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cEE .ee-badge span{font-size:6.5pt;letter-spacing:.14em;font-weight:800}.cEE .ee-badge b{font:800 23pt/1 var(--serif)}
+.cEE .eyebrow{color:var(--acc);font-size:8.8pt}.cEE h1{font-size:35pt;color:var(--acc-2);margin:1.5mm 0 1mm;line-height:1.05}
+.cEE h1.long{font-size:27pt}.cEE h1.xl{font-size:22pt}.cEE .sub{font-size:10.2pt;color:var(--muted)}
+.cEE .lede{font-size:9.9pt;margin:0 0 5mm;color:var(--ink);line-height:1.45}
+.cEE .lh{color:var(--acc)}.cEE .inside li{--rule:var(--line);padding:1.4mm 0;font-size:9.1pt}.cEE .inside.c2 li{font-size:8.3pt;padding:1.15mm 0}.cEE .inside .n{color:var(--acc)}
+.cEE .how{margin:2mm 0 0}.cEE .how .lh{margin-bottom:2.2mm}.cEE .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.2mm;counter-reset:s}
+.cEE .how li{counter-increment:s;font-size:8pt;line-height:1.33;color:var(--muted)}
+.cEE .how li:before{content:counter(s);display:grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:7.6pt;margin-bottom:1.2mm}
+.cEE .how b{display:block;color:var(--ink);font-size:8.6pt;margin-bottom:.3mm}
+.cEE .legend{color:var(--ink);margin-top:auto;padding-top:3mm;border-top:.25mm solid var(--line)}.cEE .fine{margin-top:2.6mm;color:var(--muted)}
+
+/* GATE ME: CAD Drafting Sheet (.cME) */
+.cME{background:var(--paper);color:var(--ink);padding:7mm;display:flex}
+.cME .me-frame{flex:1;border:.6mm solid var(--acc-2);display:flex;flex-direction:column}
+.cME .me-top{background:var(--acc-soft);padding:4.5mm 10mm;display:flex;align-items:center;justify-content:space-between;border-bottom:.5mm solid var(--acc-2)}
+.cME .me-top .ed{font-size:8pt;color:var(--acc-2);font-weight:700;letter-spacing:.04em}
+.cME .me-body{flex:1;padding:9mm 11mm 9mm;display:flex;flex-direction:column}
+.cME .me-head{display:flex;align-items:center;gap:5.5mm;margin-top:2mm}
+.cME .me-num{flex:none;width:19mm;height:21mm;border:.6mm solid var(--acc);background:#fff;color:var(--acc-2);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cME .me-num b{font:800 22pt/1 var(--serif)}.cME .me-num span{font-size:6.3pt;font-weight:800;letter-spacing:.14em;color:var(--acc);margin-top:.6mm}
+.cME .eyebrow{color:var(--acc);font-size:8.8pt}.cME h1{font-size:35pt;color:var(--acc-2);margin:1.5mm 0 1mm;line-height:1.05}
+.cME h1.long{font-size:27pt}.cME h1.xl{font-size:22pt}.cME .sub{font-size:10.2pt;color:var(--muted)}
+.cME .me-line{height:.6mm;background:linear-gradient(90deg,var(--acc) 0 40mm,var(--line) 40mm 100%);margin:5mm 0}
+.cME .lede{font-size:9.9pt;margin:0 0 5mm;color:var(--ink);line-height:1.45}
+.cME .lh{color:var(--acc)}.cME .inside li{--rule:var(--line);padding:1.4mm 0;font-size:9.1pt}.cME .inside.c2 li{font-size:8.3pt;padding:1.15mm 0}.cME .inside .n{color:var(--acc)}
+.cME .how{margin:2mm 0 0}.cME .how .lh{margin-bottom:2.2mm}.cME .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.2mm;counter-reset:s}
+.cME .how li{counter-increment:s;font-size:8pt;line-height:1.33;color:var(--muted)}
+.cME .how li:before{content:counter(s);display:grid;place-items:center;width:5mm;height:5mm;border-radius:1mm;background:var(--acc-2);color:#fff;font-weight:700;font-size:7.6pt;margin-bottom:1.2mm}
+.cME .how b{display:block;color:var(--ink);font-size:8.6pt;margin-bottom:.3mm}
+.cME .legend{color:var(--ink);margin-top:auto;padding-top:3mm;border-top:.25mm solid var(--line)}.cME .fine{margin-top:2.6mm;color:var(--muted)}
 `

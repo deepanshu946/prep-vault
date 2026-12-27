@@ -122,14 +122,17 @@ Before writing *any* sheet, create a **Chapter Research Dossier** under `content
 
 3. **Layer 3 — Contact-Sheet Visual + Domain Verifier Agent (70–85% Fewer Vision Tokens)**
    - `build_sheet.mjs` automatically runs `tools/notes/make_contact_sheet.py`, which performs a **0-token pixel pre-filter** (near-blank pages, large empty bottom bands, edge-ink clipping) and stitches all rendered pages into 2–3 labeled JPEG contact sheets (`tools/notes/out/<name>-grid-K.jpg`, 2×2 or 3×2 tiles).
-   - Invoke one verifier subagent with:
+   - Invoke one **lean** verifier/builder subagent (prefer a stripped-down `define_subagent` type with an inline 15-line template over `TypeName: "self"`, so builders do not re-read `MASTER_PLAN.md` or old sheets on every run):
      - The Research Dossier path + the generated sheet `.mjs` path
-     - The **compact contact-sheet grids** (`-grid-K.jpg`) instead of 10–14 separate full-page PNGs
+     - The **compact contact-sheet grids** (`-grid-K.jpg`) read explicitly with `MediaResolution: "medium"` (never `"high"` on the grid pass)
    - Verifier checks:
      1. **Completeness**: Every dossier concept/formula/diagram is present.
      2. **Scientific & Diagram Accuracy**: Axes, arrows, FBD directions, chemical valencies, biological structures, and callout labels are 100% accurate.
      3. **Visual Polish**: Balanced pages, legible formulas, zero cramped text, clean shaded equations.
-   - *Exception-only zoom*: Only open individual full-page PNGs (`-p-N.png`) or re-render a `--dpi 150` crop for specific diagrams/pages that look ambiguous on the contact sheet. Loop fixes → rebuild → re-verify until **0 issues** remain.
+   - *Exception-only zoom*: Only open individual full-page PNGs (`-p-N.png`) at `MediaResolution: "high"` (or re-render a `--dpi 150` crop) for specific diagrams/pages that look ambiguous on the contact sheet. Loop fixes → rebuild → re-verify until **0 issues** remain.
+   - *Zero-token reuse & batching*: Map exact/near-exact overlapping chapters (GATE GA, EC→EE, Eng Math, and **all canonical `sheets/shared/` SSC/Banking/Railways/Defence topics**) directly in `SHARED_SHEET_MAP` inside `tools/notes/sheetlib.mjs` instead of spawning builder subagents. Skip full Layer-3 visual QA on `reused=yes` sheets (only check Page 1 cover once per exam).
+   - *Model tiering*: Reused chapters = **0 LLM tokens** (Node/Chrome only via `batch_build.mjs`); lighter factual/GA/English chapters = faster/cheaper model tier; heavy STEM/diagram-rich chapters = `Gemini Helium (Low)`. For 0-PYQ exams, run **1 batched web search per exam**, not inside every chapter subagent.
+   - *Shared presets & quiet wave builds*: Import `tools/notes/fig_presets.py` in `gen_*_figs.py` (removes boilerplate & auto-namespaces SVG IDs). Prefer write-only builders → orchestrator runs `node tools/notes/batch_build.mjs --exam <exam> <ch1> <ch2> ...` (`--quiet`, 0 LLM tokens, `<65%` non-last-page fill threshold) → wake a builder **only** if a chapter emits a WARN. Batch orchestrator status updates per completed wave.
 
 ---
 

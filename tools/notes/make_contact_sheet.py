@@ -128,8 +128,8 @@ def main():
         pn = page_num(p)
         warns, _ = analyze_page(p)
         for w in warns:
-            # Skip bottom-band warning on cover page (p.1) since covers can be lighter
-            if pn == 1 and "bottom band" in w:
+            # Skip bottom-band & edge-ink warnings on cover page (p.1) since covers use full-bleed banners
+            if pn == 1 and ("bottom band" in w or "touches left/right/bottom" in w):
                 continue
             pixel_warns.append(f"p{pn}: {w}")
 
