@@ -108,7 +108,7 @@ export function LearnHub() {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
                 <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chapters or topics…" aria-label="Search cheat sheets" />
               </label>
-              <div className="presets" role="group" aria-label="Subject">
+              <div className="presets" role="group" aria-label="Subject" onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && e.currentTarget.scrollWidth > e.currentTarget.clientWidth) { e.currentTarget.scrollLeft += e.deltaY; e.preventDefault() } }}>
                 {manySmall && <button className={`chip ${showAll ? 'on' : ''}`} aria-pressed={showAll} onClick={() => setSec('all')}>All<small>{ready}/{total}</small></button>}
                 {sections.map((s) => <button key={s.id} className={`chip ${!showAll && section?.id === s.id ? 'on' : ''}`} aria-pressed={!showAll && section?.id === s.id} onClick={() => setSec(s.id)}>{s.name}<small>{s.ready}/{s.chapters.length}</small></button>)}
               </div>

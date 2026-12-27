@@ -12,7 +12,7 @@ export { fig }
 
 export const DEF = (term, html) => `<div class="def"><span class="dt">${term}</span>${html}</div>`
 export const STEPS = (title, items) => { if (Array.isArray(title)) { items = title; title = '' } return `<div class="steps">${title ? `<div class="st-t">${title}</div>` : ''}<ol>${(items ?? []).map((i) => `<li>${i}</li>`).join('')}</ol></div>` }
-export const DERIVE = (title, lines, stack = false) => `<div class="der${stack ? ' stack' : ''}"><div class="dh">${title}</div>${lines.map(([m, w]) => `<div class="dl"><span class="dm">${m}</span><span class="dw">${w}</span></div>`).join('')}</div>`
+export const DERIVE = (title, lines, stack = false) => `<div class="der${stack ? ' stack' : ''}"><div class="dh">${title}</div>${(lines ?? []).map((x) => { const [m, w] = Array.isArray(x) ? x : [x, '']; return `<div class="dl"><span class="dm">${m}</span><span class="dw">${w ?? ''}</span></div>` }).join('')}</div>`
 export const VS = (a, b, c, d) => { const fmt = (t, body) => (typeof body === 'string' ? `<div><h4>${t}</h4>${body}</div>` : `<div><h4>${t}</h4><ul>${(body ?? []).map((i) => `<li>${i}</li>`).join('')}</ul></div>`); if (typeof a === 'string') return `<div class="vs">${fmt(a, b)}${fmt(c, d)}</div>`; return `<div class="vs">${[a, b].map((x) => fmt(x?.title ?? '', x?.items ?? [])).join('')}</div>` }
 export const FIGROW = (...figs) => `<div class="figrow n${figs.length}">${figs.join('')}</div>`
 export const SPLIT = (left, right, mm = 78) => `<div class="split" style="--lw:${mm}mm">${left}<div class="col">${right}</div></div>`
@@ -29,7 +29,7 @@ export const PATTERN = (items) => `<div class="pat">${items.map(([k, v]) => `<sp
 export const SOURCE = (label, html) => `<div class="box src"><span class="bl">${label}</span>${html}</div>`
 export const NCERT = (html) => SOURCE('NCERT / Standard Text', html)
 export const GALLERY = (title, ...figs) => `<div class="gal"><div class="gt">${title}</div><div class="figrow n${Math.min(figs.length, 3)}">${figs.join('')}</div></div>`
-export const DIMCHK = (title, items) => `<div class="dimchk"><div class="dt-t">${title}</div><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`
+export const DIMCHK = (title, items) => { if (Array.isArray(title)) { items = title; title = 'Dimensional / Sanity Check' } return `<div class="dimchk"><div class="dt-t">${title}</div><ul>${(items ?? []).map((i) => `<li>${i}</li>`).join('')}</ul></div>` }
 export const TIMELINE = (title, events) => { if (Array.isArray(title)) { events = title; title = '' } return `<div class="tl">${title ? `<div class="tl-t">${title}</div>` : ''}<div class="tl-list">${(events ?? []).map(([k, h, d]) => `<div class="tl-it"><span class="tl-k">${k}</span><div><b>${h}</b>${d ? ` — ${d}` : ''}</div></div>`).join('')}</div></div>` }
 export const MATRIX = (title, head, rows, note = '') => {
   if (Array.isArray(title) && Array.isArray(title[0])) return T('', title[0].length === 2 ? ['Item', 'Rule / Detail'] : title[0].map((_, i) => `Col ${i + 1}`), title, head ?? '')

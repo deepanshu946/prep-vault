@@ -15,7 +15,19 @@ export const katexCss = fs.readFileSync(path.join(nm, 'katex/dist/katex.min.css'
 export const REPO = root
 
 /** $..$ inline and $$..$$ display maths -> KaTeX HTML. Never put maths inside SVG <text> (it renders as HTML and breaks the figure). */
-const cleanKatex = (m) => m.replace(/\\text\{\s*₹\s*\}/g, '\\text{Rs.\\,}').replace(/₹/g, '\\text{Rs.\\,}')
+const cleanKatex = (m) => m
+  .replace(/\x08/g, '\\b')
+  .replace(/\x0b/g, '\\v')
+  .replace(/\x0c/g, '\\f')
+  .replace(/\^'/g, "'")
+  .replace(/\^''/g, "''")
+  .replace(/\\text\{\s*₹\s*\}/g, '\\text{Rs.\\,}')
+  .replace(/₹/g, '\\text{Rs.\\,}')
+  .replace(/⚥/g, '\\text{(bisex.)}')
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/(\\text\{[^}]*)\&amp;([^}]*\})/g, '$1\\&$2')
+  .replace(/(\\text\{[^}]*)(?<!\\)&([^}]*\})/g, '$1\\&$2')
 export const math = (s) => s
   .replace(/\$\$([^$]+)\$\$/g, (_, m) => katex.renderToString(cleanKatex(m), { displayMode: true, throwOnError: true }))
   .replace(/\$([^$]+)\$/g, (_, m) => katex.renderToString(cleanKatex(m), { throwOnError: true }))

@@ -30,6 +30,14 @@ export const EXAM_META = {
   ssc_gd:   { exam: 'SSC GD', paper: 'Constable (GD)', updated: 'Dec 2026' },
   ssc_je:   { exam: 'SSC JE', paper: 'Junior Engineer', updated: 'Dec 2026' },
   ssc_mts:  { exam: 'SSC MTS', paper: 'MTS & Havaldar', updated: 'Dec 2026' },
+  neet_ug:  { exam: 'NEET UG', paper: 'Medical (UG)', updated: 'Dec 2026' },
+  jam_bt:   { exam: 'IIT JAM BT', paper: 'Biotechnology', updated: 'Dec 2026' },
+  jam_cy:   { exam: 'IIT JAM CY', paper: 'Chemistry', updated: 'Dec 2026' },
+  jam_en:   { exam: 'IIT JAM EN', paper: 'Economics', updated: 'Dec 2026' },
+  jam_gg:   { exam: 'IIT JAM GG', paper: 'Geology', updated: 'Dec 2026' },
+  jam_ma:   { exam: 'IIT JAM MA', paper: 'Mathematics', updated: 'Dec 2026' },
+  jam_ms:   { exam: 'IIT JAM MS', paper: 'Math. Statistics', updated: 'Dec 2026' },
+  jam_ph:   { exam: 'IIT JAM PH', paper: 'Physics', updated: 'Dec 2026' },
   jest:     { exam: 'JEST', paper: 'Physics', updated: 'Dec 2026' },
   tifr_ph:  { exam: 'TIFR PH', paper: 'GS Physics', updated: 'Dec 2026' },
 }
@@ -52,6 +60,21 @@ const SHARED_SHEET_MAP = {
   'ee/ee-electromagnetic-fields':  'gate_ec/ec-electromagnetics.mjs',
   // GATE ME reusing Engineering Mathematics (rendered with gate_me cover + copper theme)
   'me/me-engineering-mathematics': 'gate_ec/ec-engineering-mathematics.mjs',
+  // Smart IIT JAM cross-exam reuse (rendered with target exam cover, palette & PYQ stats)
+  'chem/jamcy-atomic-structure':       'gate_xl/chem-atomic-structure.mjs',
+  'chem/jamcy-chemical-bonding':       'gate_xl/chem-bonding.mjs',
+  'chem/jamcy-thermodynamics':         'gate_xl/chem-thermodynamics.mjs',
+  'chem/jamcy-equilibria':             'gate_xl/chem-equilibrium.mjs',
+  'phy/jamph-circuits':                'gate_ec/ec-networks.mjs',
+  'phy/jamph-analog-electronics':      'gate_ec/ec-analog-circuits.mjs',
+  'phy/jamph-digital-electronics':     'gate_ec/ec-digital-circuits.mjs',
+  'stat/jams-descriptive-statistics':  'ssc/ssc-stat-data-presentation.mjs',
+  'stat/jams-probability':             'ssc/ssc-stat-probability-theory.mjs',
+  'stat/jams-hypothesis-testing':      'ssc/ssc-stat-sampling-inference.mjs',
+  'econ/jamen-descriptive-statistics': 'ssc/ssc-stat-data-presentation.mjs',
+  'econ/jamen-probability':            'ssc/ssc-stat-probability-theory.mjs',
+  'econ/jamen-hypothesis-testing':     'ssc/ssc-stat-sampling-inference.mjs',
+  'econ/jamen-correlation-regression': 'ssc/ssc-stat-correlation-regression.mjs',
 }
 
 /** All sheet ids ('phy/kinematics') in syllabus order, with their number inside the section. */
@@ -63,9 +86,10 @@ export function resolveSheetPath(id, exam = 'jee_main') {
   const file = `${id.replace('/', '-')}.mjs`
   const shared = SHARED_SHEET_MAP[id] ? [path.join(here, 'sheets', SHARED_SHEET_MAP[id])] : []
   const sscShared = exam.startsWith('ssc_') ? [path.join(here, 'sheets', 'ssc', file)] : []
+  const jamBtShared = exam === 'jam_bt' ? [path.join(here, 'sheets', 'gate_xl', file)] : []
   const candidates = exam === 'jee_main'
     ? [path.join(here, 'sheets', file)]
-    : [path.join(here, 'sheets', exam, file), ...sscShared, ...shared, path.join(here, 'sheets', 'msc', file), path.join(here, 'sheets', file)]
+    : [path.join(here, 'sheets', exam, file), ...sscShared, ...jamBtShared, ...shared, path.join(here, 'sheets', 'msc', file), path.join(here, 'sheets', file)]
   return candidates.find((p) => fs.existsSync(p)) ?? null
 }
 
@@ -78,8 +102,13 @@ export async function loadSheet(id, exam = 'jee_main') {
   const mod = await import(sheetPath)
   const em = EXAM_META[exam] ?? { exam: outline(exam).name, paper: 'Physics', updated: 'Dec 2026' }
   const modMeta = typeof mod.metaFor === 'function' ? mod.metaFor(exam, ch) : mod.meta
-  const isReused = Boolean(SHARED_SHEET_MAP[id] && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`))) || (exam.startsWith('ssc_') && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`)) && fs.existsSync(path.join(here, 'sheets', 'ssc', `${id.replace('/', '-')}.mjs`)))
-  const localizeExam = (s) => (typeof s === 'string' && isReused ? s.replace(/\b(GATE (XL|CS|EC|EE|ME|PH)|SSC (CGL|CHSL|CPO|GD|JE|MTS))\b/g, em.exam) : s)
+  const isReused = Boolean(
+    (SHARED_SHEET_MAP[id] && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`)))
+    || (exam.startsWith('ssc_') && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`)) && fs.existsSync(path.join(here, 'sheets', 'ssc', `${id.replace('/', '-')}.mjs`)))
+    || (exam === 'jam_bt' && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`)) && fs.existsSync(path.join(here, 'sheets', 'gate_xl', `${id.replace('/', '-')}.mjs`)))
+    || (exam === 'neet_ug' && !fs.existsSync(path.join(here, 'sheets', exam, `${id.replace('/', '-')}.mjs`)) && fs.existsSync(path.join(here, 'sheets', `${id.replace('/', '-')}.mjs`)))
+  )
+  const localizeExam = (s) => (typeof s === 'string' && isReused ? s.replace(/\b(JEE Main|GATE (XL|CS|EC|EE|ME|PH)|SSC (CGL|CHSL|CPO|GD|JE|MTS))\b/g, em.exam) : s)
   const rawMeta = {
     examId: exam, exam: em.exam, paper: em.paper, subject: ch.section, subjectId: subject, chapterId: chapter, chapterNo: ch.no, num: String(ch.no).padStart(2, '0'),
     title: ch.name, updated: em.updated, refs: [], ...pyqStrip(subject, chapter, exam), ...modMeta,

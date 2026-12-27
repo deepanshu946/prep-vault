@@ -60,6 +60,9 @@ const SUBJECT_PALETTE = {
   'ssc-ce': 'slate',
   'ssc-ee': 'copper',
   'ssc-me': 'garnet',
+  econ: 'emerald',
+  geo: 'pine',
+  stat: 'plum',
   other: 'slate',
 }
 const GATE_XL_SECTION_PALETTE = {

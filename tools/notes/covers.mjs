@@ -352,6 +352,54 @@ export const coverSscGd   = (t, d) => coverSsc('cSGD',   t, d, 'Practise this ch
 export const coverSscJe   = (t, d) => coverSsc('cSJE',   t, d, 'Practise this chapter with real SSC JE past-paper questions on Prep Vault.')
 export const coverSscMts  = (t, d) => coverSsc('cSMTS',  t, d, 'Practise this chapter with real SSC MTS past-paper questions on Prep Vault.')
 
+export function coverNeetUg(theme, d) {
+  return `<section class="cover cNEET" style="${themeVars(theme)}">
+  <div class="neet-head">
+    <div class="neet-top">${logo}<span class="ed">${d.exam} · ${d.paper} · Ed ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</span></div>
+    <div class="neet-hero">
+      ${d.num ? `<div class="neet-pill"><span>CH</span><b>${d.num}</b></div>` : ''}
+      <div>
+        <div class="eyebrow">${d.exam} · ${d.subject}</div>
+        <h1 class="${titleSize(d.title)}">${d.title}</h1>
+        <div class="sub">${kindLabel(d)}</div>
+      </div>
+    </div>
+  </div>
+  <div class="neet-body">
+    <p class="lede">${d.lede}</p>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'revision sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">Practise this chapter with real NEET UG past-paper questions on Prep Vault. Aligned strictly with NCERT.</div>
+  </div>
+</section>`
+}
+
+export function coverJam(cls, theme, d) {
+  return `<section class="cover ${cls}" style="${themeVars(theme)}">
+  <div class="jam-side">
+    <div class="jam-logo">${logo}</div>
+    <div class="jam-mid">${d.num ? `<div class="jam-num"><span>UNIT</span><b>${d.num}</b></div>` : ''}<div class="jam-bar"></div><div class="jam-ex">${d.exam}</div><div class="jam-pp">${d.paper}</div></div>
+    <div class="jam-ft">Ed ${d.edition ?? 1}${d.updated ? ` · ${d.updated}` : ''}</div>
+  </div>
+  <div class="jam-body">
+    <div class="eyebrow">${d.exam} · ${d.subject}</div>
+    <h1 class="${titleSize(d.title)}">${d.title}</h1>
+    <div class="sub">${kindLabel(d)}</div>
+    <div class="jam-rule"></div>
+    <p class="lede">${d.lede}</p>
+    <div class="lh">Inside this ${d.kind === 'subject' ? 'book' : 'revision sheet'}</div>
+    ${rows(d)}
+    ${refs(d)}
+    ${how(d)}
+    ${legend}
+    <div class="fine">Practise this chapter with real ${d.exam} past-paper questions on Prep Vault. Written for deep conceptual revision.</div>
+  </div>
+</section>`
+}
+
 export const EXAM_COVERS = {
   jee_main: coverB,
   csir_net: coverCsirNet,
@@ -367,6 +415,14 @@ export const EXAM_COVERS = {
   ssc_gd: coverSscGd,
   ssc_je: coverSscJe,
   ssc_mts: coverSscMts,
+  neet_ug: coverNeetUg,
+  jam_bt: (t, d) => coverJam('cJAM cJBT', t, d),
+  jam_cy: (t, d) => coverJam('cJAM cJCY', t, d),
+  jam_en: (t, d) => coverJam('cJAM cJEN', t, d),
+  jam_gg: (t, d) => coverJam('cJAM cJGG', t, d),
+  jam_ma: (t, d) => coverJam('cJAM cJMA', t, d),
+  jam_ms: (t, d) => coverJam('cJAM cJMS', t, d),
+  jam_ph: (t, d) => coverJam('cJAM cJPH', t, d),
   jest: coverJest,
   tifr_ph: coverTifrPh,
 }
@@ -647,4 +703,44 @@ export const COVER_CSS = `
 .cSJE .ssc-badge{background:rgba(255,255,255,.1);border:.5mm solid var(--tint);color:#fff}.cSJE .eyebrow{color:var(--tint);font-size:8.8pt}.cSJE h1{font-size:34pt;color:#fff;margin:1.5mm 0 1mm}.cSJE h1.long{font-size:26pt}.cSJE h1.xl{font-size:22pt}.cSJE .sub{color:rgba(255,255,255,.82)}
 .cSMTS .ssc-head{background:var(--acc-soft);color:var(--ink);padding:7mm 14mm 8mm;border-bottom:1.6mm solid var(--acc)}
 .cSMTS .ssc-badge{background:#fff;border:.7mm solid var(--acc);color:var(--acc-2)}.cSMTS .eyebrow{color:var(--acc);font-size:8.8pt}.cSMTS h1{font-size:34pt;color:var(--acc-2);margin:1.5mm 0 1mm}.cSMTS h1.long{font-size:26pt}.cSMTS h1.xl{font-size:22pt}.cSMTS .sub{color:var(--muted)}
+
+/* NEET UG: Clinical NCERT Dossier (.cNEET) */
+.cNEET{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;border-top:2.8mm solid var(--acc)}
+.cNEET .neet-head{background:var(--acc-soft);padding:7mm 14mm 8.5mm;border-bottom:.7mm solid var(--acc)}
+.cNEET .neet-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6mm}
+.cNEET .neet-top .ed{font-size:8.2pt;font-weight:700;color:var(--acc-2)}
+.cNEET .neet-hero{display:flex;align-items:center;gap:5.5mm}
+.cNEET .neet-pill{flex:none;width:19mm;height:21mm;border-radius:3.6mm;background:var(--acc-2);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 1.2mm var(--tint)}
+.cNEET .neet-pill span{font-size:6.5pt;letter-spacing:.14em;font-weight:800;color:var(--tint)}.cNEET .neet-pill b{font:800 22pt/1 var(--serif);margin-top:.5mm}
+.cNEET .eyebrow{color:var(--acc);font-size:8.8pt}.cNEET h1{font-size:34pt;color:var(--acc-2);margin:1.5mm 0 1mm;line-height:1.05}
+.cNEET h1.long{font-size:26pt}.cNEET h1.xl{font-size:22pt}.cNEET .sub{color:var(--muted);font-size:10pt}
+.cNEET .neet-body{flex:1;padding:9mm 14mm 10mm;display:flex;flex-direction:column}
+.cNEET .lede{font-size:9.8pt;margin:0 0 5mm;color:var(--ink);line-height:1.45}
+.cNEET .lh{color:var(--acc)}.cNEET .inside li{--rule:var(--line);padding:1.35mm 0;font-size:9pt}.cNEET .inside.c2 li{font-size:8.2pt;padding:1.15mm 0}.cNEET .inside .n{color:var(--acc)}
+.cNEET .how{margin:2mm 0 0}.cNEET .how .lh{margin-bottom:2mm}.cNEET .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.2mm;counter-reset:s}
+.cNEET .how li{counter-increment:s;font-size:8pt;line-height:1.32;color:var(--muted)}
+.cNEET .how li:before{content:counter(s);display:grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:7.6pt;margin-bottom:1.2mm}
+.cNEET .how b{display:block;color:var(--ink);font-size:8.6pt;margin-bottom:.3mm}
+.cNEET .legend{color:var(--ink);margin-top:auto;padding-top:3mm;border-top:.25mm solid var(--line)}.cNEET .fine{margin-top:2.6mm;color:var(--muted)}
+
+/* IIT JAM Family: Academic Sidebar Cover (.cJAM) */
+.cJAM{background:var(--paper);color:var(--ink);display:flex}
+.cJAM .jam-side{width:46mm;flex:none;background:var(--acc-2);color:#fff;padding:10mm 6mm;display:flex;flex-direction:column;justify-content:space-between;border-right:2.4mm solid var(--tint)}
+.cJCY .jam-side{background:linear-gradient(180deg,var(--acc-2) 0 60%,var(--acc) 100%)}
+.cJPH .jam-side{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:5mm 5mm}
+.cJMA .jam-side{border-right-style:double;border-right-width:3mm}
+.cJAM .jam-mid{margin:auto 0}.cJAM .jam-num span{display:block;font-size:7.2pt;letter-spacing:.16em;color:var(--tint);font-weight:800}.cJAM .jam-num b{font:800 50pt/.9 var(--serif);color:#fff}
+.cJAM .jam-bar{width:14mm;height:.8mm;background:var(--tint);margin:4.5mm 0}.cJAM .jam-ex{font-size:10pt;font-weight:800;letter-spacing:.06em}.cJAM .jam-pp{font-size:8.5pt;opacity:.82;margin-top:1mm}
+.cJAM .jam-ft{font-size:7.4pt;opacity:.72}
+.cJAM .jam-body{flex:1;min-width:0;padding:12mm 14mm 10mm 12mm;display:flex;flex-direction:column}
+.cJAM .eyebrow{color:var(--acc);font-size:8.8pt}.cJAM h1{font-size:34pt;color:var(--acc-2);margin:1.8mm 0 1.2mm;line-height:1.05}
+.cJAM h1.long{font-size:26pt}.cJAM h1.xl{font-size:22pt}.cJAM .sub{font-size:10pt;color:var(--muted)}
+.cJAM .jam-rule{width:28mm;height:1.1mm;background:var(--acc);margin:4.5mm 0}
+.cJAM .lede{font-size:9.8pt;margin:0 0 5mm;color:var(--ink);line-height:1.45}
+.cJAM .lh{color:var(--acc)}.cJAM .inside li{--rule:var(--line);padding:1.35mm 0;font-size:9pt}.cJAM .inside.c2 li{font-size:8.2pt;padding:1.15mm 0}.cJAM .inside .n{color:var(--acc)}
+.cJAM .how{margin:2mm 0 0}.cJAM .how .lh{margin-bottom:2mm}.cJAM .how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 4mm;counter-reset:s}
+.cJAM .how li{counter-increment:s;font-size:8pt;line-height:1.32;color:var(--muted);padding-left:6.2mm;position:relative}
+.cJAM .how li:before{content:counter(s);position:absolute;left:0;top:.2mm;display:grid;place-items:center;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:7.4pt}
+.cJAM .how b{display:inline;color:var(--ink);font-size:8.5pt;margin-right:1mm}
+.cJAM .legend{color:var(--ink);margin-top:auto;padding-top:3mm;border-top:.25mm solid var(--line)}.cJAM .fine{margin-top:2.6mm;color:var(--muted)}
 `
