@@ -15,9 +15,10 @@ export const katexCss = fs.readFileSync(path.join(nm, 'katex/dist/katex.min.css'
 export const REPO = root
 
 /** $..$ inline and $$..$$ display maths -> KaTeX HTML. Never put maths inside SVG <text> (it renders as HTML and breaks the figure). */
+const cleanKatex = (m) => m.replace(/\\text\{\s*₹\s*\}/g, '\\text{Rs.\\,}').replace(/₹/g, '\\text{Rs.\\,}')
 export const math = (s) => s
-  .replace(/\$\$([^$]+)\$\$/g, (_, m) => katex.renderToString(m, { displayMode: true, throwOnError: true }))
-  .replace(/\$([^$]+)\$/g, (_, m) => katex.renderToString(m, { throwOnError: true }))
+  .replace(/\$\$([^$]+)\$\$/g, (_, m) => katex.renderToString(cleanKatex(m), { displayMode: true, throwOnError: true }))
+  .replace(/\$([^$]+)\$/g, (_, m) => katex.renderToString(cleanKatex(m), { throwOnError: true }))
 
 // Building blocks. Card titles are uppercased by CSS: keep variable names out of them ("height h" would read "HEIGHT H").
 // lines separated by <br> that contain tall \dfrac fractions get a small gap so the fraction bars do not touch the line above
