@@ -97,7 +97,7 @@ ${MAP('Standard Venn Relations', `<svg viewBox="0 0 680 125" xmlns="http://www.w
   <text x="565" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#581c87">A</text>
   <text x="628" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#581c87">B</text>
   <text x="594" y="116" text-anchor="middle" font-size="10.5" fill="#334155">Some A are not B</text>
-</svg>', 'Draw the minimum-overlap (most restrictive) diagram first; test a conclusion only if it holds in ALL valid diagrams.')}
+</svg>`, 'Draw the minimum-overlap (most restrictive) diagram first; test a conclusion only if it holds in ALL valid diagrams.')}
 
 ${key('<strong>Expense &le; Income rule:</strong> A term with value 100 in the statement can become 100 or 50 in the conclusion. A term with value 50 can <em>never</em> become 100. For example, from “Some stars are planets”, you cannot conclude “All stars are planets”.')}
 ${trap('<strong>Do not use real-world knowledge.</strong> Even if a statement says “All apples are blue” or “No planet is a comet”, treat it as 100% true inside the question.')}

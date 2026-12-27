@@ -27,7 +27,7 @@ export const bento = (...items) => `<div class="bento">${items.join('')}</div>`
 export const span = (n, html) => (/^<[a-zA-Z0-9]+\s+class="/.test(html) ? html.replace(/^(<[a-zA-Z0-9]+\s+class=")/, `$1span-${n} `) : `<div class="span-${n}">${html}</div>`)
 export const box = (cls, label, body) => `<div class="box ${cls}"><span class="bl">${label}</span>${body}</div>`
 /** Table card for trends, reactions, comparisons. head: ['Col', ...]; rows: [['cell', ...], ...]; cells may hold $..$ maths and \ce{}. */
-export const T = (title, head, rows, note = '') => { if (Array.isArray(title)) { note = rows ?? ''; rows = head; head = title; title = '' } return `<div class="f tb">${title ? `<div class="ft">${title}</div>` : ''}<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${note ? `<div class="fn">${note}</div>` : ''}</div>` }
+export const T = (title, head, rows, note = '') => { if (Array.isArray(title)) { note = rows ?? ''; rows = head; head = title; title = '' } return `<div class="f tb">${title ? `<div class="ft">${title}</div>` : ''}<table><thead><tr>${(Array.isArray(head) ? head : [head]).map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${(Array.isArray(rows) ? rows : []).map((r) => `<tr>${(Array.isArray(r) ? r : [r]).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${note ? `<div class="fn">${note}</div>` : ''}</div>` }
 
 /** Chapter-tagged PYQ numbers for the header chip and the practice bar. Only some papers carry chapter tags (JEE Main: 2019, 2024, 2025, 2026), so the chip names that sample. */
 export function pyqStrip(subject, chapter, exam = 'jee_main') {

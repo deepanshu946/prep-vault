@@ -11,7 +11,7 @@ import { box, T } from './base.mjs'
 export { fig }
 
 export const DEF = (term, html) => `<div class="def"><span class="dt">${term}</span>${html}</div>`
-export const STEPS = (title, items) => `<div class="steps"><div class="st-t">${title}</div><ol>${items.map((i) => `<li>${i}</li>`).join('')}</ol></div>`
+export const STEPS = (title, items) => { if (Array.isArray(title)) { items = title; title = '' } return `<div class="steps">${title ? `<div class="st-t">${title}</div>` : ''}<ol>${(items ?? []).map((i) => `<li>${i}</li>`).join('')}</ol></div>` }
 export const DERIVE = (title, lines, stack = false) => `<div class="der${stack ? ' stack' : ''}"><div class="dh">${title}</div>${lines.map(([m, w]) => `<div class="dl"><span class="dm">${m}</span><span class="dw">${w}</span></div>`).join('')}</div>`
 export const VS = (a, b, c, d) => { const fmt = (t, body) => (typeof body === 'string' ? `<div><h4>${t}</h4>${body}</div>` : `<div><h4>${t}</h4><ul>${(body ?? []).map((i) => `<li>${i}</li>`).join('')}</ul></div>`); if (typeof a === 'string') return `<div class="vs">${fmt(a, b)}${fmt(c, d)}</div>`; return `<div class="vs">${[a, b].map((x) => fmt(x?.title ?? '', x?.items ?? [])).join('')}</div>` }
 export const FIGROW = (...figs) => `<div class="figrow n${figs.length}">${figs.join('')}</div>`
@@ -23,15 +23,19 @@ export const CHK = (html) => box('chk', 'Sanity check', html)        // a limiti
 export const LINK = (html) => box('link', 'Connects to', html)       // the link to another chapter or idea
 export const NOTE = (html) => box('note', 'Syllabus note', html)     // scope caveats, kept out of headings
 export const QC = (q, a) => box('qc', 'Quick check', `<p>${q}</p><p class="qa"><b>Answer:</b> ${a}</p>`) // one-line question with its answer
-export const PTS = (title, items) => `<div class="pts"><div class="pt-t">${title}</div><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`
+export const PTS = (title, items) => { if (Array.isArray(title)) { items = title; title = '' } return `<div class="pts">${title ? `<div class="pt-t">${title}</div>` : ''}<ul>${(items ?? []).map((i) => `<li>${i}</li>`).join('')}</ul></div>` }
 export const MAP = (title, svgOrHtml, cap = '') => `<div class="cmap"><div class="cm-t">${title}</div><div class="cm-b">${svgOrHtml}</div>${cap ? `<div class="cap">${cap}</div>` : ''}</div>`
 export const PATTERN = (items) => `<div class="pat">${items.map(([k, v]) => `<span class="pat-i"><b>${k}:</b> ${v}</span>`).join('')}</div>`
 export const SOURCE = (label, html) => `<div class="box src"><span class="bl">${label}</span>${html}</div>`
 export const NCERT = (html) => SOURCE('NCERT / Standard Text', html)
 export const GALLERY = (title, ...figs) => `<div class="gal"><div class="gt">${title}</div><div class="figrow n${Math.min(figs.length, 3)}">${figs.join('')}</div></div>`
 export const DIMCHK = (title, items) => `<div class="dimchk"><div class="dt-t">${title}</div><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`
-export const TIMELINE = (title, events) => `<div class="tl"><div class="tl-t">${title}</div><div class="tl-list">${events.map(([k, h, d]) => `<div class="tl-it"><span class="tl-k">${k}</span><div><b>${h}</b>${d ? ` — ${d}` : ''}</div></div>`).join('')}</div></div>`
-export const MATRIX = (title, head, rows, note = '') => T(title, head, rows, note)
+export const TIMELINE = (title, events) => { if (Array.isArray(title)) { events = title; title = '' } return `<div class="tl">${title ? `<div class="tl-t">${title}</div>` : ''}<div class="tl-list">${(events ?? []).map(([k, h, d]) => `<div class="tl-it"><span class="tl-k">${k}</span><div><b>${h}</b>${d ? ` — ${d}` : ''}</div></div>`).join('')}</div></div>` }
+export const MATRIX = (title, head, rows, note = '') => {
+  if (Array.isArray(title) && Array.isArray(title[0])) return T('', title[0].length === 2 ? ['Item', 'Rule / Detail'] : title[0].map((_, i) => `Col ${i + 1}`), title, head ?? '')
+  if (Array.isArray(head) && Array.isArray(head[0]) && !Array.isArray(rows)) return T(title, head[0].length === 2 ? ['Property / Item', 'Key Fact / Detail'] : head[0].map((_, i) => `Col ${i + 1}`), head, rows ?? '')
+  return T(title, head, rows, note)
+}
 
 export const EXTRA_CSS = `
 .def{border-left:1.2mm solid var(--acc);background:var(--acc-soft);border-radius:0 1.6mm 1.6mm 0;padding:1.7mm 3mm 1.8mm;margin:0 0 2.4mm;font-size:9pt;line-height:1.45}
